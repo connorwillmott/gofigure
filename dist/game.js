@@ -70,6 +70,7 @@ const game = document.querySelector("#game");
 const progress = document.querySelector("#progress");
 const restart = document.querySelector("#restart");
 const restartDialog = document.querySelector("#restart-dialog");
+const practiceIntro = document.querySelector("#practice-intro");
 const analytics = window.GoFigureAnalytics || {track() {}};
 const questionProperties = (puzzle, round) => ({
   edition,
@@ -128,6 +129,21 @@ function startDailyGame() {
   save();
   show("heading");
 }
+function skipPracticeIntro() {
+  if (practiceIntro.open) practiceIntro.close();
+  markDemoSeen();
+  show("heading");
+}
+document.querySelector("#try-practice").onclick = () => {
+  practiceIntro.close();
+  markDemoSeen();
+  showPracticeDemo("heading");
+};
+document.querySelector("#skip-practice-intro").onclick = skipPracticeIntro;
+practiceIntro.addEventListener("cancel", event => {
+  event.preventDefault();
+  skipPracticeIntro();
+});
 function showPracticeDemo(focus) {
   const sampleRows = demoPuzzle.rows.slice(0, 5).map(([, country, value], index) =>
     `<li class="row"><span class="rank">${index + 1}</span><span class="country">${country}</span><span class="value">${value}</span></li>`
@@ -184,7 +200,11 @@ function show(focus) {
   if (state === null) {
     progress.textContent = "";
     if (!hasSeenDemo()) {
-      showPracticeDemo(focus);
+      game.innerHTML = "";
+      if (!practiceIntro.open) {
+        practiceIntro.showModal();
+        if (focus) practiceIntro.querySelector("h2").focus();
+      }
       return;
     }
     game.innerHTML = `
