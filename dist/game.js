@@ -52,7 +52,9 @@ const pacificDate = new Intl.DateTimeFormat("en-CA", {
 }).format(new Date());
 const startDate = Date.UTC(2026, 10, 27);
 const day = Math.floor((Date.parse(pacificDate + "T00:00:00Z") - startDate) / 86400000);
-const requested = new URLSearchParams(location.search).get("game");
+const query = new URLSearchParams(location.search);
+const requested = query.get("game");
+const shareReferral = query.get("ref") === "scorecard";
 const defaultId = editionIds[Math.min(6, Math.max(0, day))];
 const edition = requested === "playtest" || editionIds.includes(requested) ? requested : defaultId;
 const schedule = edition === "playtest" ? ["P.1","P.2","P.3","P.4","P.5"] : schedules[editionIds.indexOf(edition)];
@@ -77,7 +79,8 @@ const questionProperties = (puzzle, round) => ({
   question_number: state.index + 1,
   question_type: puzzle.type,
   difficulty: puzzle.level,
-  answer_mode: round.converted ? "converted_choice" : puzzle.type === "choice" ? "multiple_choice" : puzzle.type === "ranking" ? "ranking" : "free_form"
+  answer_mode: round.converted ? "converted_choice" : puzzle.type === "choice" ? "multiple_choice" : puzzle.type === "ranking" ? "ranking" : "free_form",
+  referral_source: state?.referralSource || (shareReferral ? "scorecard" : null)
 });
 function trackQuestionCompleted(puzzle, round) {
   const attempts = puzzle.type === "free" && !round.converted
@@ -112,6 +115,10 @@ function restore() {
   return null;
 }
 let state = restore();
+if (state && shareReferral && state.referralSource !== "scorecard") {
+  state.referralSource = "scorecard";
+  save();
+}
 let feedback = "";
 let demoAnswered = false;
 let demoCorrect = false;
@@ -125,7 +132,8 @@ function startDailyGame() {
   markDemoSeen();
   state = fresh();
   state.startedAt = Date.now();
-  analytics.track("game_started", { edition, question_count: puzzles.length });
+  state.referralSource = shareReferral ? "scorecard" : null;
+  analytics.track("game_started", { edition, question_count: puzzles.length, referral_source: state.referralSource });
   save();
   show("heading");
 }
@@ -265,6 +273,7 @@ function show(focus) {
         question_count: rounds.length,
         questions_solved: rounds.filter(round => round.solved).length,
         total_points: total,
+        referral_source: state.referralSource || null,
         duration_seconds: state.startedAt ? Math.round((Date.now() - state.startedAt) / 1000) : null
       });
     }
@@ -276,7 +285,9 @@ function show(focus) {
       <div class="controls"><button type="button" class="primary" id="copy">Copy scorecard</button></div>
       <p class="message" role="status" id="copy-status"></p><textarea class="share" id="share-text" aria-label="Scorecard text" readonly hidden></textarea></section>`;
     game.querySelector("#copy").onclick = async () => {
-      const share = `Go Figure · ${edition}\n${squares} ${total}/25\n${location.href}`;
+      const shareUrl = new URL(location.href);
+      shareUrl.searchParams.set("ref", "scorecard");
+      const share = `Go Figure · ${edition}\n${squares} ${total}/25\n${shareUrl}`;
       analytics.track("scorecard_share_clicked", { edition, total_points: total });
       try {
         await navigator.clipboard.writeText(share);
@@ -416,5 +427,5 @@ function show(focus) {
   if (focus === "choices") game.querySelector("[data-choice]")?.focus();
   if (focus === "reveal") game.querySelector(".reveal").focus();
 }
-analytics.track("app_opened", { edition, saved_game: state !== null });
+analytics.track("app_opened", { edition, saved_game: state !== null, referral_source: shareReferral ? "scorecard" : null });
 show();
