@@ -9,11 +9,11 @@
 - Instrumented anonymous funnel events for app/game opens, question starts/completions, free-form result categories, choice conversion, give-up, score sharing and restart. Raw guesses, autocapture, pageviews and session recordings are disabled.
 - First-time visitors can play a sourced, unscored sample question. A browser-stored marker skips the demo on later visits.
 - PostHog is active on the Vercel deployment. Verified `app_opened`, `game_started` and `game_completed` events, then saved the "Go Figure daily game completion" funnel with a 24-hour window and a filter excluding the `playtest` edition.
+- Public custom domain `playgofigure.com` is connected to Vercel production. `www.playgofigure.com` serves the game over HTTPS, and the apex domain redirects to `www`.
 
 ## Next
 - Use PostHog feature flags and experiments for future A/B tests once a testable hypothesis is chosen.
 - Playtest first-attempt accuracy, choice conversion use, completion time and ranking difficulty. Replace weak distractors using actual wrong answers.
 - Add calibrated warm/cold/hot feedback for free-form guesses, then award bounded partial credit based on how closely a guess matches the target. Validate the percentage-to-points mapping against curated near misses before launch.
 - Build an editorial queue for fresh editions after the seven-day run. Broaden culture and sports coverage and verify each new dataset.
-- Configure a public custom domain.
 - Benchmark a server-side model judge for unfamiliar free-form guesses. Keep common rulings local. Cache by puzzle and rubric version and preserve attempts on request failures.
