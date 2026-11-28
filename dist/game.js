@@ -58,6 +58,8 @@ const edition = requested === "playtest" || editionIds.includes(requested) ? req
 const schedule = edition === "playtest" ? ["P.1","P.2","P.3","P.4","P.5"] : schedules[editionIds.indexOf(edition)];
 const puzzles = schedule.map((ref,index)=>curate(ref,index,editions,playtest));
 const storageKey = "go-figure-mixed-v1-" + edition;
+const demoStorageKey = "go-figure-demo-seen-v1";
+const demoPuzzle = editions["RF-001"][1];
 const picker = document.querySelector("#edition");
 for (const id of [...editionIds, "playtest"]) {
   picker.add(new Option(id === "playtest" ? "Original playtest" : id, id, false, id === edition));
@@ -110,6 +112,43 @@ function restore() {
 }
 let state = restore();
 let feedback = "";
+let demoAnswered = false;
+let demoCorrect = false;
+function hasSeenDemo() {
+  try { return localStorage.getItem(demoStorageKey) === "1"; } catch { return true; }
+}
+function markDemoSeen() {
+  try { localStorage.setItem(demoStorageKey, "1"); } catch {}
+}
+function startDailyGame() {
+  markDemoSeen();
+  state = fresh();
+  state.startedAt = Date.now();
+  analytics.track("game_started", { edition, question_count: puzzles.length });
+  save();
+  show("heading");
+}
+function showPracticeDemo(focus) {
+  const sampleRows = demoPuzzle.rows.slice(0, 5).map(([, country, value], index) =>
+    `<li class="row"><span class="rank">${index + 1}</span><span class="country">${country}</span><span class="value">${value}</span></li>`
+  ).join("");
+  const choices = [demoPuzzle.answer, "Tea leaf production", "Cocoa bean production", "Sugarcane production"];
+  const question = `<section class="practice"><p class="message">Quick practice · no points</p><div class="round"><h2 tabindex="-1">Guess the metric</h2><span class="level">Sample</span></div><ol class="board" aria-label="Ranked countries">${sampleRows}</ol><div class="choices">${choices.map((choice, index) => `<button type="button" data-demo-choice="${index}">${choice}</button>`).join("")}</div><button type="button" class="text-button" id="skip-demo">Skip practice</button></section>`;
+  const reveal = `<section class="reveal${demoCorrect ? " is-correct" : ""}" tabindex="-1"><h2>${demoPuzzle.answer}</h2><p class="outcome">${demoCorrect ? "Correct" : "Not quite"} · practice only</p><p>${demoPuzzle.detail}</p><a href="${demoPuzzle.source}" target="_blank" rel="noopener noreferrer">${demoPuzzle.attribution}</a></section><div class="controls"><button type="button" class="primary" id="begin-daily">Start today’s puzzle</button></div>`;
+  game.innerHTML = demoAnswered ? reveal : question;
+  if (demoAnswered) {
+    game.querySelector("#begin-daily").onclick = startDailyGame;
+    if (focus) game.querySelector(".reveal").focus();
+    return;
+  }
+  game.querySelectorAll("[data-demo-choice]").forEach(button => button.onclick = () => {
+    demoCorrect = Number(button.dataset.demoChoice) === 0;
+    demoAnswered = true;
+    showPracticeDemo("reveal");
+  });
+  game.querySelector("#skip-demo").onclick = () => { markDemoSeen(); show("heading"); };
+  if (focus) game.querySelector(".round h2").focus();
+}
 restart.onclick = () => { restartDialog.returnValue = ""; restartDialog.showModal(); };
 restartDialog.addEventListener("close", () => {
   if (restartDialog.returnValue !== "restart") return;
@@ -144,6 +183,10 @@ function show(focus) {
   restart.hidden = state === null;
   if (state === null) {
     progress.textContent = "";
+    if (!hasSeenDemo()) {
+      showPracticeDemo(focus);
+      return;
+    }
     game.innerHTML = `
       <section class="welcome">
         <h2 tabindex="-1">How to play</h2>
@@ -154,13 +197,7 @@ function show(focus) {
         </ol>
         <button class="primary" id="start">Start puzzle</button>
       </section>`;
-    game.querySelector("#start").onclick = () => {
-      state = fresh();
-      state.startedAt = Date.now();
-      analytics.track("game_started", { edition, question_count: puzzles.length });
-      save();
-      show("heading");
-    };
+    game.querySelector("#start").onclick = startDailyGame;
     if (focus) game.querySelector("h2").focus();
     return;
   }
