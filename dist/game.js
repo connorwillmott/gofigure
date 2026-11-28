@@ -112,6 +112,11 @@ function rankingComparison(puzzle, round) {
 function save() {
   try { localStorage.setItem(storageKey, JSON.stringify(state)); } catch {}
 }
+function celebrateCorrect() {
+  try {
+    if (typeof navigator !== "undefined" && typeof navigator.vibrate === "function") navigator.vibrate(24);
+  } catch {}
+}
 function show(focus) {
   restart.hidden = state === null;
   if (state === null) {
@@ -178,7 +183,7 @@ function show(focus) {
     ).join("")}</ol>
     ${puzzle.rows.length > 5 ? `<button type="button" class="text-button" id="expand" aria-expanded="${!!round.expanded}" aria-controls="ranking">${round.expanded ? "Show fewer countries" : "Show " + (puzzle.rows.length - 5) + " more countries"}</button>` : ""}`}
     ${finished ? `
-      <section class="reveal" tabindex="-1" aria-labelledby="answer"><h2 id="answer">${puzzle.answer}</h2>
+      <section class="reveal${round.solved ? " is-correct" : ""}" tabindex="-1" aria-labelledby="answer"><h2 id="answer">${puzzle.answer}</h2>
       <p class="outcome">${round.outcome ? `${round.outcome} · ${round.score}/5` : round.solved ? `Solved · +${round.score} point${round.score === 1 ? "" : "s"}` : "Gave up · 0 points"}</p>
       <p>${round.pairReport || ""}</p><p>${puzzle.year} · ${puzzle.detail.replace(/^2022 · /,"")}</p><a href="${puzzle.source}" target="_blank" rel="noopener noreferrer">${puzzle.attribution}</a></section>
       <div class="controls"><button class="primary" id="next">${index === puzzles.length - 1 ? "See score" : "Next round"}</button></div>`
@@ -227,7 +232,7 @@ function show(focus) {
       round.solved=round.options[Number(button.dataset.choice)]===puzzle.answer;
       round.score=round.solved ? remaining : 0;
       round.outcome=round.solved ? "Correct" : "Incorrect";
-      save();show("reveal");
+      save();show("reveal");if(round.solved) celebrateCorrect();
     };
     if(ranking) bindRanking(game,round,()=>{save();show();},()=>{
       const result=pairScore(round.order);
@@ -236,7 +241,7 @@ function show(focus) {
       round.pairReport=`${result.right} of ${result.pairs} country pairs in the right order.`;
       round.submittedOrder=[...round.order];
       round.correctOrder=rankingIndices(puzzle);
-      round.expanded=true;save();show("reveal");
+      round.expanded=true;save();show("reveal");if(round.solved) celebrateCorrect();
     });
     if(form) form.onsubmit = event => {
       event.preventDefault();
@@ -256,8 +261,10 @@ function show(focus) {
         round.guesses.push(guess);
         feedback = judge(puzzle, guess);
       }
+      const correct = round.solved;
       save();
       show(round.score === null ? "input" : "reveal");
+      if (correct) celebrateCorrect();
     };
   }
   if (focus === "heading") game.querySelector("h2").focus();
