@@ -47,7 +47,7 @@ function curate(ref, index, banks, legacy) {
   const year = day === 'P' ? [2023,2022,2026,2025,'2025–26'][Number(slot)-1] : 2022;
   return {...source, year, type:['choice','choice','free','free','ranking'][index],
     level:['Easy','Easy','Easy','Medium','Expert'][index],
-    clues:hints[id][Number(slot)-1], options:[source.answer,...(alternatives[ref] || [])]};
+    options:[source.answer,...(alternatives[ref] || [])]};
 }
 function shuffled(items) {
   const copy = [...items];
