@@ -166,7 +166,7 @@ function show(focus) {
   const remaining = Math.max(0, 5 - round.guesses.length);
   const used = round.hintsUsed || 0;
   const ranking = puzzle.type === "ranking";
-  const choice = puzzle.type === "choice" || round.converted;
+  const choice = puzzle.type === "choice";
   const order = ranking ? rankingIndices(puzzle) : [];
   const clues = ranking ? order.map((v,i)=>`${puzzle.rows[v][1]} ranks ${i+1} of these ${order.length}.`) : puzzle.clues;
   const clueCount = used - (round.converted ? 1 : 0);
@@ -223,8 +223,6 @@ function show(focus) {
       show("reveal");
     }
     game.querySelector("#give-up").onclick = giveUp;
-    const convert = game.querySelector("#convert");
-    if(convert) convert.onclick=()=>{if(!hintsLeft || round.converted)return;round.converted=true;round.hintsUsed=used+1;save();show("heading");};
     for(const button of game.querySelectorAll("[data-choice]")) button.onclick=()=>{
       round.solved=round.options[Number(button.dataset.choice)]===puzzle.answer;
       round.score=round.solved ? remaining : 0;
