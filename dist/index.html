@@ -86,7 +86,7 @@ button:hover { text-decoration: underline; }
 footer { padding-bottom: 2rem; color: var(--muted); font-size: .9rem; }
 select { font: inherit; color: var(--ink); background: var(--paper); padding: .35rem; }
 .choices {display:grid;gap:.45rem;margin:.75rem 0}.choices button{text-align:left}.sort-row{display:flex;align-items:center;gap:.35rem;border-bottom:1px solid var(--rule);padding:.4rem 0}.sort-row span{flex:1}.sort-row button{padding:.35rem .65rem}.sort-list{margin:.6rem 0}.sort-row[draggable]{cursor:grab}button:disabled{opacity:.6}
-</style>
+.ranking-comparison{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.25rem;margin:1rem 0}.ranking-column{border-top:2px solid var(--ink);min-width:0}.ranking-column h3{font:700 1.25rem/1.2 var(--serif);margin:.65rem 0}.ranking-column ol{margin:0;padding:0;list-style:none}.ranking-result{display:grid;grid-template-columns:1.5rem minmax(0,1fr);gap:.25rem .5rem;padding:.55rem .1rem;border-bottom:1px solid var(--rule)}.ranking-result .rank{grid-row:1 / span 2}.ranking-result .country{overflow-wrap:anywhere}.ranking-result .value{grid-column:2;text-align:left;font-size:.9rem}.position-result{grid-column:2;color:var(--muted);font-size:.84rem}.ranking-result.moved .position-result{color:var(--red);font-weight:700}.ranking-result.right .position-result{font-weight:700}@media(max-width:560px){.ranking-comparison{grid-template-columns:1fr;gap:1rem}}\n</style>
 </head>
 <body>
 <header class="shell mast"><h1 class="brand">Go Figure</h1><div class="mast-actions"><span class="progress" id="progress"></span><button class="text-button" type="button" id="restart" hidden>Start over</button></div></header>
