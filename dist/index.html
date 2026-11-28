@@ -56,12 +56,6 @@ button:hover { text-decoration: underline; }
 .primary { background: var(--red); color: white; border-color: var(--red); }
 .text-button { border-color: transparent; padding-inline: .15rem; text-decoration: underline; text-underline-offset: .2em; }
 .controls { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .25rem .75rem; margin-top: .45rem; }
-.hint-action { display: inline-flex; align-items: center; gap: .55rem; margin: .4rem .5rem 0 0; border-color: var(--rule); }
-.hint-dots { display: inline-flex; gap: .24rem; }
-.hint-dot { width: .68rem; height: .68rem; border: 1.5px solid var(--muted); border-radius: 50%; }
-.hint-dot.available { background: var(--red); border-color: var(--red); }
-.hint-count { font-size: .875rem; font-weight: 500; }
-.hint-action:disabled { color: var(--muted); cursor: default; }
 .guess-status { margin-top: .45rem; font-weight: 750; }
 .guess-status:empty { margin-top: 0; }
 #guess-help { margin-top: .4rem; }
@@ -104,7 +98,6 @@ select { font: inherit; color: var(--ink); background: var(--paper); padding: .3
 </dialog>
 <footer class="shell"><label for="edition">Game edition </label><select id="edition"></select></footer>
 <script src="./week.js" defer></script>
-<script src="./hints.js" defer></script>
 <script src="./judge.js" defer></script>
 <script src="./formats.js" defer></script>
 <script src="./game.js" defer></script>
