@@ -6,9 +6,10 @@
 - Free-form rounds can be converted to four options, with a clear three-point penalty that caps the question at two points. Daily results stay out of 25, with a spoiler-free share link.
 - Four-country ranking supports dragging, move buttons and pairwise partial credit. After submission, the player's order is compared side by side with the correct order, including values and clear placement feedback.
 - GitHub source and Vercel deployment are connected.
+- Instrumented anonymous funnel events for app/game opens, question starts/completions, free-form result categories, choice conversion, give-up, score sharing and restart. Raw guesses, autocapture, pageviews and session recordings are disabled.
 
 ## Next
-- Playtest first-attempt accuracy, choice conversion use, completion time and ranking difficulty. Replace weak distractors using actual wrong answers.
+- Add the PostHog project token to `dist/analytics-config.js`, verify events in the dashboard, then create the first completion funnel and A/B experiment.- Playtest first-attempt accuracy, choice conversion use, completion time and ranking difficulty. Replace weak distractors using actual wrong answers.
 - Add calibrated warm/cold/hot feedback for free-form guesses, then award bounded partial credit based on how closely a guess matches the target. Validate the percentage-to-points mapping against curated near misses before launch.
 - Build an editorial queue for fresh editions after the seven-day run. Broaden culture and sports coverage and verify each new dataset.
 - Configure a public custom domain.
