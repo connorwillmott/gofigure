@@ -195,6 +195,37 @@ function celebrateCorrect() {
     if (typeof navigator !== "undefined" && typeof navigator.vibrate === "function") navigator.vibrate(24);
   } catch {}
 }
+function animatePoints(counter, points) {
+  const reducedMotion = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+  if (!counter || !points || reducedMotion) {
+    if (counter) counter.textContent = String(points);
+    return;
+  }
+  const started = performance.now();
+  const duration = 620;
+  function tick(now) {
+    const progress = Math.min(1, (now - started) / duration);
+    const eased = 1 - Math.pow(1 - progress, 3);
+    counter.textContent = String(Math.round(points * eased));
+    if (progress < 1) requestAnimationFrame(tick);
+  }
+  requestAnimationFrame(tick);
+}
+function playResultWash(kind) {
+  if (window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) return;
+  const body = document.body;
+  for (const tone of ["correct", "wrong", "partial"]) body.classList.remove(`result-wash-${tone}`);
+  void body.offsetWidth;
+  const className = `result-wash-${kind}`;
+  const animationName = `paper-wash-${kind}`;
+  const clear = event => {
+    if (event.target !== body || event.animationName !== animationName) return;
+    body.classList.remove(className);
+    body.removeEventListener("animationend", clear);
+  };
+  body.addEventListener("animationend", clear);
+  body.classList.add(className);
+}
 function show(focus) {
   restart.hidden = state === null;
   if (state === null) {
@@ -273,6 +304,11 @@ function show(focus) {
   const choice = puzzle.type === "choice" || round.converted === true;
   const order = ranking ? rankingIndices(puzzle) : [];
   const lastGuess = round.guesses.at(-1);
+  const guessStatus = feedback
+    ? `${feedback} · ${round.guesses.length <= 5 ? "−1 point" : "No points left to lose"} · ${remaining ? `${remaining} scoring ${remaining === 1 ? "guess" : "guesses"} left` : "keep guessing for a zero-point solve"}`
+    : lastGuess ? judge(puzzle, lastGuess) : "";
+  const resultKind = round.solved ? "correct" : round.score > 0 ? "partial" : round.outcome === "Gave up" ? "revealed" : "wrong";
+  const resultLabel = round.solved ? "Correct" : round.score > 0 ? "Partial credit" : round.outcome === "Gave up" ? "Answer revealed" : "Not quite";
   game.innerHTML = `
     <div class="round"><h2 tabindex="-1">${ranking ? puzzle.answer : "Guess the metric"}</h2><span class="level">${puzzle.level}</span></div>
     ${ranking && finished ? rankingComparison(puzzle, round) : ranking ? rankingView(puzzle,round) : `<ol id="ranking" class="board" aria-label="Ranked countries">${puzzle.rows.map(([, country, value, rank], i) =>
@@ -280,14 +316,14 @@ function show(focus) {
     ).join("")}</ol>
     ${puzzle.rows.length > 5 ? `<button type="button" class="text-button" id="expand" aria-expanded="${!!round.expanded}" aria-controls="ranking">${round.expanded ? "Show fewer countries" : "Show " + (puzzle.rows.length - 5) + " more countries"}</button>` : ""}`}
     ${finished ? `
-      <section class="reveal${round.solved ? " is-correct" : ""}" tabindex="-1" aria-labelledby="answer"><h2 id="answer">${puzzle.answer}</h2>
-      <p class="outcome">${round.outcome ? `${round.outcome} · ${round.score}/5` : round.solved ? `Solved · +${round.score} point${round.score === 1 ? "" : "s"}` : "Gave up · 0 points"}</p>
+      <section class="reveal is-${resultKind}" tabindex="-1" aria-labelledby="answer"><div class="result-heading"><p class="outcome" role="status" aria-label="${resultLabel}. ${round.score} of 5 points earned.">${resultLabel}</p><p class="points-earned" aria-label="${round.score} of 5 points earned"><span aria-hidden="true">${round.score ? "+" : ""}</span><span aria-hidden="true" data-score-counter>${round.score && focus === "reveal" ? "0" : round.score}</span><span aria-hidden="true"> / 5 points</span><span class="sr-only">${round.score} of 5 points earned</span></p></div>
+      <h2 id="answer">${puzzle.answer}</h2>
       <p>${round.pairReport || ""}</p><p>${puzzle.year} · ${puzzle.detail.replace(/^2022 · /,"")}</p><a href="${puzzle.source}" target="_blank" rel="noopener noreferrer">${puzzle.attribution}</a></section>
       <div class="controls"><button class="primary" id="next">${index === puzzles.length - 1 ? "See score" : "Next round"}</button></div>`
     : `
       ${ranking ? "" : choice ? `${round.converted ? `<p class="message">Choice mode · up to 2 points for this question.</p>` : ""}${choiceView(round)}` : `<form><input aria-label="Your guess" aria-describedby="guess-help" name="guess" placeholder="Type your guess" maxlength="120" autocomplete="off" required><button class="primary">Guess</button></form>
-      <p class="message guess-status" role="status">${feedback || (lastGuess ? judge(puzzle, lastGuess) : "")}</p>
-      <p class="message" id="guess-help">${remaining ? `${remaining} scoring ${remaining === 1 ? "guess" : "guesses"} left` : "Keep guessing for a zero-point solve"}.</p>`}
+      <p class="message guess-status${feedback ? " is-wrong" : ""}" role="status">${guessStatus}</p>
+      <p class="message" id="guess-help">${feedback ? "Try another way to describe it." : remaining ? `${remaining} scoring ${remaining === 1 ? "guess" : "guesses"} left` : "Keep guessing for a zero-point solve"}.</p>`}
       ${puzzle.type==="free" && !choice ? `<button class="text-button" id="convert" type="button">Switch to choices · max 2 points</button>` : ""}
       <button class="text-button" id="give-up" type="button">Give up</button>`
     }`;
@@ -370,6 +406,10 @@ function show(focus) {
       show(round.score === null ? "input" : "reveal");
       if (correct) celebrateCorrect();
     };
+  }
+  if (focus === "reveal") {
+    animatePoints(game.querySelector("[data-score-counter]"), round.score);
+    if (resultKind !== "revealed") playResultWash(resultKind);
   }
   if (focus === "heading") game.querySelector("h2").focus();
   if (focus === "input") game.querySelector("input").focus();
