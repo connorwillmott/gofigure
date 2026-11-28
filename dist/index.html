@@ -14,6 +14,8 @@
   --muted: #625950;
   --rule: #cec3b4;
   --red: #983d36;
+  --green: #356f43;
+  --green-wash: #edf4e9;
   --serif: Georgia, "Times New Roman", serif;
 }
 * { box-sizing: border-box; }
@@ -66,6 +68,20 @@ button:hover { text-decoration: underline; }
 #guess-help { margin-top: .4rem; }
 .message { color: var(--muted); font-size: .9rem; }
 .reveal { margin-top: 1rem; border-left: 3px solid var(--red); padding: .1rem 0 .1rem .75rem; }
+.reveal.is-correct {
+  border-left-color: var(--green);
+  background: var(--green-wash);
+  padding: .75rem;
+  animation: correct-answer .36s ease-out;
+}
+.reveal.is-correct .outcome { color: var(--green); }
+@keyframes correct-answer {
+  from { opacity: .72; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .reveal.is-correct { animation: none; }
+}
 .reveal h2, .results h2 { font: 700 clamp(1.65rem, 5vw, 2.25rem)/1.06 var(--serif); letter-spacing: -.035em; }
 .reveal p { margin-top: .4rem; }
 .reveal a { display: inline-block; margin-top: .45rem; color: var(--ink); text-underline-offset: .2em; }
