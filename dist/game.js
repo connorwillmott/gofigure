@@ -68,6 +68,27 @@ const game = document.querySelector("#game");
 const progress = document.querySelector("#progress");
 const restart = document.querySelector("#restart");
 const restartDialog = document.querySelector("#restart-dialog");
+const analytics = window.GoFigureAnalytics || {track() {}};
+const questionProperties = (puzzle, round) => ({
+  edition,
+  question_number: state.index + 1,
+  question_type: puzzle.type,
+  difficulty: puzzle.level,
+  answer_mode: round.converted ? "converted_choice" : puzzle.type === "choice" ? "multiple_choice" : puzzle.type === "ranking" ? "ranking" : "free_form"
+});
+function trackQuestionCompleted(puzzle, round) {
+  const attempts = puzzle.type === "free" && !round.converted
+    ? round.guesses.length + (round.solved ? 1 : 0)
+    : round.solved || puzzle.type === "choice" || round.converted || puzzle.type === "ranking" ? 1 : round.guesses.length;
+  analytics.track("question_completed", {
+    ...questionProperties(puzzle, round),
+    outcome: round.solved ? "correct" : round.outcome === "Partial credit" ? "partial_credit" : round.outcome === "Gave up" ? "gave_up" : "incorrect",
+    solved: !!round.solved,
+    points: round.score,
+    attempts,
+    duration_seconds: round.analyticsStartedAt ? Math.round((Date.now() - round.analyticsStartedAt) / 1000) : null
+  });
+}
 const fresh = () => ({ version: 3, index: 0, rounds: puzzles.map(startRound) });
 function restore() {
   try {
@@ -92,6 +113,7 @@ let feedback = "";
 restart.onclick = () => { restartDialog.returnValue = ""; restartDialog.showModal(); };
 restartDialog.addEventListener("close", () => {
   if (restartDialog.returnValue !== "restart") return;
+  analytics.track("game_restarted", { edition, question_reached: state ? Math.min(state.index + 1, puzzles.length) : 0 });
   state = null;
   feedback = "";
   save();
@@ -132,7 +154,13 @@ function show(focus) {
         </ol>
         <button class="primary" id="start">Start puzzle</button>
       </section>`;
-    game.querySelector("#start").onclick = () => { state = fresh(); save(); show("heading"); };
+    game.querySelector("#start").onclick = () => {
+      state = fresh();
+      state.startedAt = Date.now();
+      analytics.track("game_started", { edition, question_count: puzzles.length });
+      save();
+      show("heading");
+    };
     if (focus) game.querySelector("h2").focus();
     return;
   }
@@ -141,6 +169,17 @@ function show(focus) {
   progress.textContent = puzzle ? `Round ${index + 1} of ${puzzles.length}` : "Puzzle complete";
   if (!puzzle) {
     const total = rounds.reduce((sum, round) => sum + round.score, 0);
+    if (!state.analyticsCompleted) {
+      state.analyticsCompleted = true;
+      save();
+      analytics.track("game_completed", {
+        edition,
+        question_count: rounds.length,
+        questions_solved: rounds.filter(round => round.solved).length,
+        total_points: total,
+        duration_seconds: state.startedAt ? Math.round((Date.now() - state.startedAt) / 1000) : null
+      });
+    }
     const squares = rounds.map(round => round.solved ? "🟩" : round.score ? "🟨" : "⬜").join(" ");
     game.innerHTML = `
       <section class="results"><h2 tabindex="-1">${total} / 25</h2>
@@ -150,6 +189,7 @@ function show(focus) {
       <p class="message" role="status" id="copy-status"></p><textarea class="share" id="share-text" aria-label="Scorecard text" readonly hidden></textarea></section>`;
     game.querySelector("#copy").onclick = async () => {
       const share = `Go Figure · ${edition}\n${squares} ${total}/25\n${location.href}`;
+      analytics.track("scorecard_share_clicked", { edition, total_points: total });
       try {
         await navigator.clipboard.writeText(share);
         game.querySelector("#copy-status").textContent = "Scorecard copied.";
@@ -165,6 +205,11 @@ function show(focus) {
     return;
   }
   const round = rounds[index];
+  if (!round.analyticsStartedAt) {
+    round.analyticsStartedAt = Date.now();
+    save();
+    analytics.track("question_started", questionProperties(puzzle, round));
+  }
   const finished = round.score !== null;
   const remaining = Math.max(0, 5 - round.guesses.length);
   const ranking = puzzle.type === "ranking";
@@ -192,6 +237,7 @@ function show(focus) {
   const expand = game.querySelector("#expand");
   if (expand) expand.onclick = () => {
     round.expanded = !round.expanded;
+    if (round.expanded) analytics.track("ranking_list_expanded", questionProperties(puzzle, round));
     for (const row of game.querySelectorAll(".row:nth-child(n+6)")) row.hidden = !round.expanded;
     expand.setAttribute("aria-expanded", String(round.expanded));
     expand.textContent = round.expanded ? "Show fewer countries" : "Show " + (puzzle.rows.length - 5) + " more countries";
@@ -204,12 +250,15 @@ function show(focus) {
     const convertButton = game.querySelector("#convert");
     if (convertButton) convertButton.onclick = () => {
       round.converted = true;
+      analytics.track("choice_conversion_used", { ...questionProperties(puzzle, round), points_cap: 2, prior_wrong_guesses: round.guesses.length });
       save();
       show("choices");
     };
     function giveUp() {
       round.solved = false;
       round.score = 0;
+      round.outcome = "Gave up";
+      trackQuestionCompleted(puzzle, round);
       save();
       show("reveal");
     }
@@ -218,6 +267,7 @@ function show(focus) {
       round.solved=round.options[Number(button.dataset.choice)]===puzzle.answer;
       round.score=round.solved ? (round.converted ? Math.min(2, remaining) : remaining) : 0;
       round.outcome=round.solved ? (round.converted ? "Correct with choices" : "Correct") : "Incorrect";
+      trackQuestionCompleted(puzzle, round);
       save();show("reveal");if(round.solved) celebrateCorrect();
     };
     if(ranking) bindRanking(game,round,()=>{save();show();},()=>{
@@ -227,7 +277,9 @@ function show(focus) {
       round.pairReport=`${result.right} of ${result.pairs} country pairs in the right order.`;
       round.submittedOrder=[...round.order];
       round.correctOrder=rankingIndices(puzzle);
-      round.expanded=true;save();show("reveal");if(round.solved) celebrateCorrect();
+      round.expanded=true;
+      trackQuestionCompleted(puzzle, round);
+      save();show("reveal");if(round.solved) celebrateCorrect();
     });
     if(form) form.onsubmit = event => {
       event.preventDefault();
@@ -240,14 +292,23 @@ function show(focus) {
         game.querySelector('[role="status"]').textContent = feedback;
         form.elements.guess.select();
         return;
-      } else if (judge(puzzle, guess) === "Correct") {
-        round.solved = true;
-        round.score = remaining;
       } else {
-        round.guesses.push(guess);
-        feedback = judge(puzzle, guess);
+        const result = judge(puzzle, guess);
+        analytics.track("guess_evaluated", {
+          ...questionProperties(puzzle, round),
+          attempt_number: round.guesses.length + 1,
+          result: result.toLowerCase()
+        });
+        if (result === "Correct") {
+          round.solved = true;
+          round.score = remaining;
+        } else {
+          round.guesses.push(guess);
+          feedback = result;
+        }
       }
       const correct = round.solved;
+      if (correct) trackQuestionCompleted(puzzle, round);
       save();
       show(round.score === null ? "input" : "reveal");
       if (correct) celebrateCorrect();
@@ -258,4 +319,5 @@ function show(focus) {
   if (focus === "choices") game.querySelector("[data-choice]")?.focus();
   if (focus === "reveal") game.querySelector(".reveal").focus();
 }
+analytics.track("app_opened", { edition, saved_game: state !== null });
 show();
