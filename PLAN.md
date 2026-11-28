@@ -7,7 +7,8 @@
 - Four-country ranking supports dragging, move buttons and pairwise partial credit. After submission, the player's order is compared side by side with the correct order, including values and clear placement feedback.
 - GitHub source and Vercel deployment are connected.
 - Instrumented anonymous funnel events for app/game opens, question starts/completions, free-form result categories, choice conversion, give-up, score sharing and restart. Raw guesses, autocapture, pageviews and session recordings are disabled.
-- First-time visitors can play a sourced, unscored sample question. A browser-stored marker skips the demo on later visits.
+- First-time visitors see a brief modal explaining the hidden-statistic question and five-round format, then can try a sourced, unscored sample or skip to the game instructions. A browser-stored marker skips onboarding on later visits.
+- Added a custom SVG Go Figure favicon using the game's newspaper palette.
 - PostHog is active on the Vercel deployment. Verified `app_opened`, `game_started` and `game_completed` events, then saved the "Go Figure daily game completion" funnel with a 24-hour window and a filter excluding the `playtest` edition.
 - Public custom domain `playgofigure.com` is connected to Vercel production. `www.playgofigure.com` serves the game over HTTPS, and the apex domain redirects to `www`.
 
