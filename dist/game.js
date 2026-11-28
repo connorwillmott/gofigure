@@ -68,8 +68,7 @@ const game = document.querySelector("#game");
 const progress = document.querySelector("#progress");
 const restart = document.querySelector("#restart");
 const restartDialog = document.querySelector("#restart-dialog");
-const hintLimit = 5;
-const fresh = () => ({ version: 2, index: 0, rounds: puzzles.map(startRound) });
+const fresh = () => ({ version: 3, index: 0, rounds: puzzles.map(startRound) });
 function restore() {
   try {
     const saved = JSON.parse(localStorage.getItem(storageKey));
@@ -81,6 +80,8 @@ function restore() {
         }
         saved.version = 2;
       }
+      for (const round of saved.rounds) delete round.hintsUsed;
+      saved.version = 3;
       return saved;
     }
   } catch {}
@@ -126,9 +127,8 @@ function show(focus) {
         <h2 tabindex="-1">How to play</h2>
         <p>Five questions, 25 possible points.</p>
         <ol><li>Choose the metric in the first two rounds. Each choice is final.</li>
-        <li>Type your guesses in rounds three and four. Each miss costs one point. Spend a hint to see four choices.</li>
+        <li>Type your guesses in rounds three and four. Each miss costs one point. You can switch to choices for up to 2 points.</li>
         <li>Finish by ordering countries from highest to lowest. Each correctly ordered pair counts.</li>
-        <li>Share ${hintLimit} hints across the game. Use none to earn a bonus star.</li>
         </ol>
         <button class="primary" id="start">Start puzzle</button>
       </section>`;
@@ -138,20 +138,18 @@ function show(focus) {
   }
   const { index, rounds } = state;
   const puzzle = puzzles[index];
-  const hintsLeft = hintLimit - rounds.reduce((sum, r) => sum + (r.hintsUsed || 0), 0);
-  const bonus = hintsLeft === hintLimit ? "★ Hint-free" : "";
   progress.textContent = puzzle ? `Round ${index + 1} of ${puzzles.length}` : "Puzzle complete";
   if (!puzzle) {
     const total = rounds.reduce((sum, round) => sum + round.score, 0);
     const squares = rounds.map(round => round.solved ? "🟩" : round.score ? "🟨" : "⬜").join(" ");
     game.innerHTML = `
       <section class="results"><h2 tabindex="-1">${total} / 25</h2>
-      <p class="summary">${rounds.filter(round => round.solved).length} of 5 rankings solved ${bonus}</p>
+      <p class="summary">${rounds.filter(round => round.solved).length} of 5 questions solved</p>
       <ol>${puzzles.map((item, i) => `<li class="result-row"><span>${item.answer}</span><strong>${rounds[i].outcome || (rounds[i].solved ? "Solved" : "Gave up")} · ${rounds[i].score}/5</strong></li>`).join("")}</ol>
       <div class="controls"><button type="button" class="primary" id="copy">Copy scorecard</button></div>
       <p class="message" role="status" id="copy-status"></p><textarea class="share" id="share-text" aria-label="Scorecard text" readonly hidden></textarea></section>`;
     game.querySelector("#copy").onclick = async () => {
-      const share = `Go Figure · ${edition}\n${squares} ${total}/25${bonus ? " · " + bonus : ""}\n${location.href}`;
+      const share = `Go Figure · ${edition}\n${squares} ${total}/25\n${location.href}`;
       try {
         await navigator.clipboard.writeText(share);
         game.querySelector("#copy-status").textContent = "Scorecard copied.";
@@ -169,12 +167,9 @@ function show(focus) {
   const round = rounds[index];
   const finished = round.score !== null;
   const remaining = Math.max(0, 5 - round.guesses.length);
-  const used = round.hintsUsed || 0;
   const ranking = puzzle.type === "ranking";
-  const choice = puzzle.type === "choice";
+  const choice = puzzle.type === "choice" || round.converted === true;
   const order = ranking ? rankingIndices(puzzle) : [];
-  const clues = ranking ? order.map((v,i)=>`${puzzle.rows[v][1]} ranks ${i+1} of these ${order.length}.`) : puzzle.clues;
-  const clueCount = used - (round.converted ? 1 : 0);
   const lastGuess = round.guesses.at(-1);
   game.innerHTML = `
     <div class="round"><h2 tabindex="-1">${ranking ? puzzle.answer : "Guess the metric"}</h2><span class="level">${puzzle.level}</span></div>
@@ -188,17 +183,11 @@ function show(focus) {
       <p>${round.pairReport || ""}</p><p>${puzzle.year} · ${puzzle.detail.replace(/^2022 · /,"")}</p><a href="${puzzle.source}" target="_blank" rel="noopener noreferrer">${puzzle.attribution}</a></section>
       <div class="controls"><button class="primary" id="next">${index === puzzles.length - 1 ? "See score" : "Next round"}</button></div>`
     : `
-      ${ranking ? "" : choice ? choiceView(round) : `<form><input aria-label="Your guess" aria-describedby="guess-help" name="guess" placeholder="Type your guess" maxlength="120" autocomplete="off" required><button class="primary">Guess</button></form>
+      ${ranking ? "" : choice ? `${round.converted ? `<p class="message">Choice mode · up to 2 points for this question.</p>` : ""}${choiceView(round)}` : `<form><input aria-label="Your guess" aria-describedby="guess-help" name="guess" placeholder="Type your guess" maxlength="120" autocomplete="off" required><button class="primary">Guess</button></form>
       <p class="message guess-status" role="status">${feedback || (lastGuess ? judge(puzzle, lastGuess) : "")}</p>
       <p class="message" id="guess-help">${remaining ? `${remaining} scoring ${remaining === 1 ? "guess" : "guesses"} left` : "Keep guessing for a zero-point solve"}.</p>`}
-      <button class="hint-action" id="hint" type="button" ${hintsLeft && clueCount < clues.length ? "" : "disabled"}>
-        <span>Request hint</span>
-        <span class="hint-dots" aria-hidden="true">${Array.from({length: hintLimit}, (_, i) => `<i class="hint-dot${i < hintsLeft ? " available" : ""}"></i>`).join("")}</span>
-        <span class="hint-count">${hintsLeft} left</span>
-      </button>
-      ${puzzle.type==="free" && !choice ? `<button class="text-button" id="convert" ${hintsLeft ? "" : "disabled"}>Show choices (1 hint)</button>` : ""}
-      <button class="text-button" id="give-up" type="button">Give up</button>
-      <div aria-live="polite" id="clues">${clues.slice(0, clueCount).map(clue => `<p>${clue}</p>`).join("")}</div>`
+      ${puzzle.type==="free" && !choice ? `<button class="text-button" id="convert" type="button">Switch to choices · max 2 points</button>` : ""}
+      <button class="text-button" id="give-up" type="button">Give up</button>`
     }`;
   const expand = game.querySelector("#expand");
   if (expand) expand.onclick = () => {
@@ -212,14 +201,11 @@ function show(focus) {
     game.querySelector("#next").onclick = () => { state.index++; feedback = ""; save(); show("heading"); };
   } else {
     const form = game.querySelector("form");
-    const hintButton = game.querySelector("#hint");
-    hintButton.onclick = () => {
-      if (hintsLeft <= 0 || round.hintsUsed > used) return;
-      round.hintsUsed = used + 1;
+    const convertButton = game.querySelector("#convert");
+    if (convertButton) convertButton.onclick = () => {
+      round.converted = true;
       save();
-      const draft = form?.elements.guess.value;
-      show(form ? "input" : undefined);
-      if(form) game.querySelector("form").elements.guess.value = draft;
+      show("choices");
     };
     function giveUp() {
       round.solved = false;
@@ -230,8 +216,8 @@ function show(focus) {
     game.querySelector("#give-up").onclick = giveUp;
     for(const button of game.querySelectorAll("[data-choice]")) button.onclick=()=>{
       round.solved=round.options[Number(button.dataset.choice)]===puzzle.answer;
-      round.score=round.solved ? remaining : 0;
-      round.outcome=round.solved ? "Correct" : "Incorrect";
+      round.score=round.solved ? (round.converted ? Math.min(2, remaining) : remaining) : 0;
+      round.outcome=round.solved ? (round.converted ? "Correct with choices" : "Correct") : "Incorrect";
       save();show("reveal");if(round.solved) celebrateCorrect();
     };
     if(ranking) bindRanking(game,round,()=>{save();show();},()=>{
@@ -269,6 +255,7 @@ function show(focus) {
   }
   if (focus === "heading") game.querySelector("h2").focus();
   if (focus === "input") game.querySelector("input").focus();
+  if (focus === "choices") game.querySelector("[data-choice]")?.focus();
   if (focus === "reveal") game.querySelector(".reveal").focus();
 }
 show();
