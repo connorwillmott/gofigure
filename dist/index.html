@@ -1,133 +1,34 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-look="arcade">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="A quick daily country-statistics puzzle. Guess what the rankings measure.">
-<meta name="theme-color" content="#f8f4ea">
+<meta name="theme-color" content="#2339bd">
 <title>Go Figure</title>
-<link rel="icon" type="image/svg+xml" href="./favicon.svg">
+<script src="./look.js"></script>
+<link rel="icon" type="image/svg+xml" href="./favicon.svg?v=arcade">
 <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Go Figure">
 <meta property="og:title" content="Go Figure — Daily Country Puzzle">
 <meta property="og:description" content="A quick daily country-statistics puzzle. Guess what the rankings measure.">
 <meta property="og:url" content="https://www.playgofigure.com/">
-<meta property="og:image" content="https://www.playgofigure.com/share-preview.png">
+<meta property="og:image" content="https://www.playgofigure.com/share-preview-arcade.png">
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="A country ranking and question mark beside the Go Figure mark">
+<meta property="og:image:alt" content="Go Figure daily country puzzle with a cobalt, cream, and yellow scoreboard">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Go Figure — Daily Country Puzzle">
 <meta name="twitter:description" content="A quick daily country-statistics puzzle. Guess what the rankings measure.">
-<meta name="twitter:image" content="https://www.playgofigure.com/share-preview.png">
-<style>
-:root {
-  color-scheme: light;
-  --paper: #f8f4ea;
-  --ink: #211e1a;
-  --muted: #625950;
-  --rule: #cec3b4;
-  --red: #983d36;
-  --green: #356f43;
-  --serif: Georgia, "Times New Roman", serif;
-}
-* { box-sizing: border-box; }
-body { margin: 0; background: var(--paper); color: var(--ink); font: 1rem/1.45 system-ui, sans-serif; }
-.shell { width: min(100% - 36px, 36rem); margin-inline: auto; }
-.mast {
-  display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between;
-  gap: .25rem 1rem; padding-block: 1rem .7rem; border-bottom: 3px double var(--ink);
-}
-.brand { margin: 0; font: 700 clamp(1.85rem, 6vw, 2.35rem)/1 var(--serif); letter-spacing: -.06em; }
-.mast-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0 .75rem; }
-.progress { font-size: .875rem; color: var(--muted); font-variant-numeric: tabular-nums; }
-main { margin-block: 1rem 2.5rem; }
-h2, p { margin: 0; }
-.round { display: flex; align-items: baseline; justify-content: space-between; gap: .5rem; margin-bottom: .45rem; }
-.round h2 { font-size: 1rem; font-weight: 650; }
-.level { color: var(--muted); font-size: .875rem; }
-ol { list-style: none; margin: 0; padding: 0; }
-.board { border-block: 1px solid var(--ink); }
-.row {
-  display: grid; grid-template-columns: 1.75rem minmax(0, 1fr) auto;
-  align-items: baseline; gap: .6rem; min-height: 3rem; padding: .68rem .15rem;
-  border-bottom: 1px solid var(--rule);
-}
-.row[hidden] { display: none; }
-.row:last-child { border-bottom: 0; }
-.rank, .value { font-variant-numeric: tabular-nums; }
-.rank { color: var(--muted); font-size: .875rem; }
-.country { font-size: 1.125rem; font-weight: 750; line-height: 1.25; overflow-wrap: anywhere; }
-.value { text-align: right; color: var(--muted); }
-form { display: flex; gap: .5rem; margin-top: 1rem; }
-input, button, textarea { font: inherit; }
-input, button { min-height: 44px; border: 1px solid var(--ink); border-radius: 2px; }
-input { flex: 1; min-width: 0; background: transparent; color: var(--ink); padding: .55rem .65rem; }
-input::placeholder { color: var(--muted); }
-button { cursor: pointer; background: transparent; color: var(--ink); font-weight: 700; padding: .55rem .85rem; }
-button:hover { text-decoration: underline; }
-:focus-visible { outline: 2px solid var(--red); outline-offset: 3px; }
-.primary { background: var(--red); color: white; border-color: var(--red); }
-.text-button { border-color: transparent; padding-inline: .15rem; text-decoration: underline; text-underline-offset: .2em; }
-.controls { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .25rem .75rem; margin-top: .45rem; }
-.guess-status { margin-top: .45rem; font-weight: 750; }
-.guess-status:empty { margin-top: 0; }
-#guess-help { margin-top: .4rem; }
-.message { color: var(--muted); font-size: .9rem; }
-.reveal { margin-top: 1rem; border-left: 3px solid var(--red); padding: .1rem 0 .1rem .75rem; }
-.reveal:focus-visible { outline: none; }
-.reveal.is-correct { border-left-color: var(--green); }
-.reveal.is-correct .outcome { color: var(--green); }
-.reveal.is-partial { border-left-color: #80633a; }
-.reveal.is-revealed { border-left-color: var(--rule); }
-.result-heading { display: flex; align-items: baseline; justify-content: space-between; gap: .75rem; margin-bottom: .4rem; }
-.result-heading .outcome { margin: 0; text-transform: uppercase; letter-spacing: .06em; }
-.reveal .points-earned { margin: 0; color: var(--red); font: 700 1.2rem/1 var(--serif); font-variant-numeric: tabular-nums; white-space: nowrap; }
-.points-earned [data-score-counter] { font-size: 1.65rem; }
-.reveal.is-correct .points-earned { color: var(--green); }
-.reveal.is-partial .outcome, .reveal.is-partial .points-earned { color: #80633a; }
-.reveal.is-revealed .outcome, .reveal.is-revealed .points-earned { color: var(--muted); }
-.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
-body.result-wash-correct { animation: paper-wash-correct .7s ease-out; }
-body.result-wash-wrong { animation: paper-wash-wrong .7s ease-out; }
-body.result-wash-partial { animation: paper-wash-partial .7s ease-out; }
-@keyframes paper-wash-correct { 0%,100% { background-color: var(--paper); } 32% { background-color: #e9efe5; } }
-@keyframes paper-wash-wrong { 0%,100% { background-color: var(--paper); } 32% { background-color: #f3e3e0; } }
-@keyframes paper-wash-partial { 0%,100% { background-color: var(--paper); } 32% { background-color: #f0eadc; } }
-.guess-status.is-wrong { color: var(--red); animation: guess-blush .55s ease-out; }
-@keyframes guess-blush { 0% { background-color: #f3e3e0; } 100% { background-color: transparent; } }
-.reveal h2, .results h2 { font: 700 clamp(1.65rem, 5vw, 2.25rem)/1.06 var(--serif); letter-spacing: -.035em; }
-.reveal p { margin-top: .4rem; }
-.reveal a { display: inline-block; margin-top: .45rem; color: var(--ink); text-underline-offset: .2em; }
-.outcome { color: var(--red); font-size: .875rem; font-weight: 750; }
-.reveal + .controls { justify-content: flex-end; margin-top: .85rem; }
-.welcome h2, .restart h2 { font: 700 2rem/1.1 var(--serif); }
-.welcome p, .welcome ol, .restart p { margin-block: .65rem 1rem; }
-.welcome ol { list-style: decimal; padding-left: 1.4rem; }
-.welcome li + li { margin-top: .5rem; }
-.restart { max-width: min(90vw, 25rem); background: var(--paper); color: var(--ink); border: 1px solid var(--ink); padding: 1rem; }
-.restart form { justify-content: flex-end; }
-.onboarding { width: min(90vw, 28rem); max-width: none; background: var(--paper); color: var(--ink); border: 1px solid var(--ink); padding: 1.2rem; }
-.onboarding::backdrop { background: rgb(33 30 26 / 58%); }
-.onboarding h2 { font: 700 2rem/1.1 var(--serif); }
-.onboarding p { margin-top: .75rem; }
-.onboarding .controls { justify-content: flex-start; gap: .4rem .7rem; margin-top: 1.15rem; }
-.summary { margin-block: .45rem .85rem; color: var(--muted); }
-@media(prefers-reduced-motion:reduce){body.result-wash-correct,body.result-wash-wrong,body.result-wash-partial,.guess-status.is-wrong{animation:none}}
-.result-row { display: flex; justify-content: space-between; gap: .75rem; padding: .55rem 0; border-bottom: 1px solid var(--rule); }
-.result-row:first-child { border-top: 1px solid var(--ink); }
-.result-row strong { white-space: nowrap; }
-.results .controls { margin-top: .85rem; }
-.share { width: 100%; margin-top: .65rem; min-height: 5rem; padding: .5rem; color: var(--ink); background: transparent; border: 1px solid var(--rule); }
-footer { padding-bottom: 2rem; color: var(--muted); font-size: .9rem; }
-select { font: inherit; color: var(--ink); background: var(--paper); padding: .35rem; }
-.choices {display:grid;gap:.45rem;margin:.75rem 0}.choices button{text-align:left}.sort-row{display:flex;align-items:center;gap:.35rem;border-bottom:1px solid var(--rule);padding:.4rem 0}.sort-row span{flex:1}.sort-row button{padding:.35rem .65rem}.sort-list{margin:.6rem 0}.sort-row[draggable]{cursor:grab}button:disabled{opacity:.6}
-.ranking-comparison{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.25rem;margin:1rem 0}.ranking-column{border-top:2px solid var(--ink);min-width:0}.ranking-column h3{font:700 1.25rem/1.2 var(--serif);margin:.65rem 0}.ranking-column ol{margin:0;padding:0;list-style:none}.ranking-result{display:grid;grid-template-columns:1.5rem minmax(0,1fr);gap:.25rem .5rem;padding:.55rem .1rem;border-bottom:1px solid var(--rule)}.ranking-result .rank{grid-row:1 / span 2}.ranking-result .country{overflow-wrap:anywhere}.ranking-result .value{grid-column:2;text-align:left;font-size:.9rem}.position-result{grid-column:2;color:var(--muted);font-size:.84rem}.ranking-result.moved .position-result{color:var(--red);font-weight:700}.ranking-result.right .position-result{font-weight:700}@media(max-width:560px){.ranking-comparison{grid-template-columns:1fr;gap:1rem}}\n</style>
+<meta name="twitter:image" content="https://www.playgofigure.com/share-preview-arcade.png">
+<link rel="stylesheet" href="./game.css">
+<link rel="stylesheet" href="./arcade.css">
 </head>
 <body>
 <header class="shell mast"><h1 class="brand">Go Figure</h1><div class="mast-actions"><span class="progress" id="progress"></span><button class="text-button" type="button" id="restart" hidden>Start over</button></div></header>
+<div class="shell round-track" id="round-track" aria-hidden="true" hidden><span></span><span></span><span></span><span></span><span></span></div>
 <main class="shell" id="game"></main>
 <dialog class="onboarding" id="practice-intro" aria-labelledby="practice-intro-title" aria-describedby="practice-intro-copy practice-game-format">
   <h2 id="practice-intro-title" tabindex="-1">A quick warm-up</h2>
@@ -143,7 +44,10 @@ select { font: inherit; color: var(--ink); background: var(--paper); padding: .3
     <button class="primary" value="restart">Start over</button>
   </form>
 </dialog>
-<footer class="shell"><label for="edition">Game edition </label><select id="edition"></select></footer>
+<footer class="shell settings">
+  <label>Game edition <select id="edition"></select></label>
+  <label>Game look <select id="look"><option value="arcade" selected>Arcade</option><option value="classic">Classic</option></select></label>
+</footer>
 <script src="./analytics-config.js" defer></script>
 <script src="./analytics.js" defer></script>
 <script src="./week.js" defer></script>

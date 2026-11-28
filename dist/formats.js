@@ -9,44 +9,123 @@ const schedules = [
   ['7.1','7.2','P.3','7.4','7.3']
 ];
 const alternatives = {
-  '1.1':['Urban population','Working-age population','Mobile phone subscriptions'],
-  '1.2':['Tea leaf production','Cocoa bean production','Sugarcane production'],
-  '1.3':['Median age','Healthy life expectancy','Life expectancy at age 65'],
-  '1.4':['Air freight traffic','Merchant fleet capacity','Maritime cargo tonnage'],
-  '2.1':['Total forest area','Agricultural land area','Freshwater surface area'],
-  '2.2':['Coffee bean production','Cashew nut production','Natural rubber production'],
-  '2.3':['Income per worker','Household income per person','Output per hour worked'],
-  '2.4':['Wild fish catch','Seafood exports','Marine fishing fleet capacity'],
-  '3.1':['Total household spending','Annual exports','Industrial output'],
-  '3.2':['Mango production','Pineapple production','Orange production'],
-  'P.2':['Men’s World Cup runner-up finishes','Men’s Olympic football titles','Men’s World Cup hostings'],
-  '3.4':['International tourist arrivals','Rail passengers carried','Domestic air passengers'],
-  '4.1':['Urban population density','Road density','Housing density'],
-  '4.2':['Wheat production','Maize production','Soybean production'],
-  '4.3':['Average household size','Average children per household','Annual population growth'],
-  '4.4':['Imports of goods and services','Exports of manufactured goods','Exports of commercial services'],
-  '5.1':['Rural population','Working-age population','Number of internet users'],
-  '5.2':['Barley production','Maize production','Rice production'],
-  '5.3':['Share of retired workers','Median population age','Share of people aged 75 or older'],
-  '5.4':['Farmed seafood output','Seafood exports','Inland fish catch'],
-  '6.1':['Soybean production','Wheat production','Rice production'],
-  '6.2':['Arable land area','Forest area','Permanent pasture area'],
-  'P.4':['Daily cups of tea per person','Daily servings of milk per person','Daily soft drinks per person'],
-  '6.4':['Motor vehicle exports','Industrial machinery exports','Consumer electronics exports'],
-  '7.1':['Cassava production','Sweet potato production','Sugar beet production'],
-  '7.2':['Sugar beet production','Maize production','Coffee bean production'],
+  '1.1':['Urban population','Mobile cellular subscriptions','Annual CO₂ emissions'],
+  '1.2':['Agricultural land area','Exports of goods and services','Forest area'],
+  '1.3':['Income per worker','Median age','Share of people aged 65 or older'],
+  '1.4':['Exports of goods and services','Mobile cellular subscriptions','Total population'],
+  '2.1':['Agricultural land area','Renewable internal freshwater resources','Urban population'],
+  '2.2':['Forest area','Urban population','Exports of goods and services'],
+  '2.3':['Income per worker','Median age','Life expectancy at birth'],
+  '2.4':['Rice production','Mobile cellular subscriptions','Exports of goods and services'],
+  '3.1':['Exports of goods and services','Government expenditure','Electricity consumption'],
+  '3.2':['Total population','Gross domestic product','Rice production'],
+  'P.2':['Men’s World Cup final appearances','Olympic gold medals','Number of countries sharing a land border'],
+  '3.4':['International tourist arrivals','Total population','Mobile cellular subscriptions'],
+  '4.1':['Urban population density','GDP per capita','Internet use per 100 people'],
+  '4.2':['Wheat production','Urban population','Mobile cellular subscriptions'],
+  '4.3':['Annual birth rate','Child mortality rate','Share of people aged 65 or older'],
+  '4.4':['Imports of goods and services','Gross domestic product','Electricity consumption'],
+  '5.1':['Total population','Mobile cellular subscriptions','Annual CO₂ emissions'],
+  '5.2':['Agricultural land area','Total population','Gross domestic product'],
+  '5.3':['Median age','Life expectancy at birth','GDP per capita'],
+  '5.4':['Container port traffic','Total population','Rice production'],
+  '6.1':['Total population','Agricultural land area','Gross domestic product'],
+  '6.2':['Renewable internal freshwater resources','Total population','Gross domestic product'],
+  'P.4':['Daily cups of tea per person','Mobile cellular subscriptions','Urban population'],
+  '6.4':['Exports of goods and services','GDP per capita','Mobile cellular subscriptions'],
+  '7.1':['Total population','Mobile cellular subscriptions','Gross domestic product'],
+  '7.2':['Total population','Mobile cellular subscriptions','Exports of goods and services'],
   'P.3':['Number of official languages','Number of overseas territories','Number of neighboring capitals within 500 km'],
-  '7.4':['Annual deaths per thousand people','Annual migrants per thousand people','Annual marriages per thousand people'],
-  'P.1':['Urban population','Total workforce','Mobile phone subscriptions'],
+  '7.4':['Total fertility rate','Child mortality rate','Share of people aged 65 or older'],
+  'P.1':['Urban population','Mobile cellular subscriptions','Annual CO₂ emissions'],
   'P.5':['Two-star Michelin restaurants','Michelin-rated hotels','Restaurants with one Michelin star']
 };
+// Keep units visible beside the numbers so players can make informed guesses.
+// Agricultural output stays in metric tons: familiar across crops, without
+// giving away an answer through a crop-specific unit such as bushels.
+const displayUnits = {
+  'Total population': {suffix:' people'},
+  'Coffee bean production': {suffix:' metric tons'},
+  'Life expectancy at birth': {suffix:' years'},
+  'Container port traffic': {suffix:' TEU'},
+  'Personal remittances received': {prefix:'US$'},
+  'Land area': {suffix:' km²'},
+  'Cocoa bean production': {suffix:' metric tons'},
+  'GDP per capita': {prefix:'US$',suffix:'/person'},
+  'Farmed fish and seafood production': {suffix:' metric tons'},
+  'Resident patent applications': {suffix:' applications'},
+  'Gross domestic product': {prefix:'US$'},
+  'Banana production': {suffix:' metric tons'},
+  'Forest area': {suffix:' km²'},
+  'Air passengers carried by registered airlines': {suffix:' passengers'},
+  'Cereal yield per hectare': {suffix:' kg/ha'},
+  'Population density': {suffix:' people/km²'},
+  'Rice production': {suffix:' metric tons'},
+  'Total fertility rate': {suffix:' births/woman', hideInQuestion:true},
+  'Exports of goods and services': {prefix:'US$'},
+  'Renewable internal freshwater resources': {suffix:' billion m³'},
+  'Urban population': {suffix:' people'},
+  'Wheat production': {suffix:' metric tons'},
+  'Share of people aged 65 or older': {suffix:'%'},
+  'Wild fish and seafood catch': {suffix:' metric tons'},
+  'Total reserves including gold': {prefix:'US$'},
+  'Maize production': {suffix:' metric tons'},
+  'Agricultural land area': {suffix:' km²'},
+  'Mobile cellular subscriptions': {suffix:' subscriptions'},
+  'High-technology exports': {prefix:'US$'},
+  'Old-age dependency ratio': {suffix:'% of working-age population'},
+  'Potato production': {suffix:' metric tons'},
+  'Sugarcane production': {suffix:' metric tons'},
+  'Departures by registered airlines': {suffix:' departures'},
+  'Annual births per thousand people': {suffix:' births/1,000 people'},
+  'Irrigated share of agricultural land': {suffix:'%'},
+  'Men’s FIFA World Cup titles': {suffix:' titles'},
+  'Number of countries sharing a land border': {suffix:' countries'},
+  'Daily cups of coffee per person': {suffix:' cups/person/day'},
+  'Number of three-star Michelin restaurants': {suffix:' restaurants'}
+};
+const countryRegions = {
+  'India':'IN','China':'CN','United States':'US','Indonesia':'ID','Pakistan':'PK',
+  'Nigeria':'NG','Brazil':'BR','Bangladesh':'BD','Russia':'RU','Mexico':'MX',
+  'Vietnam':'VN','Colombia':'CO','Ethiopia':'ET','Uganda':'UG','Peru':'PE',
+  'Honduras':'HN','Central African Republic':'CF','Monaco':'MC','San Marino':'SM',
+  'Liechtenstein':'LI','Andorra':'AD','Japan':'JP','Singapore':'SG','South Korea':'KR',
+  'Malaysia':'MY','United Arab Emirates':'AE','Spain':'ES','Philippines':'PH',
+  'France':'FR','Canada':'CA','Australia':'AU','Argentina':'AR','Kazakhstan':'KZ',
+  'Algeria':'DZ','Ivory Coast':'CI','Ghana':'GH','Ecuador':'EC','Cameroon':'CM',
+  'Dominican Republic':'DO','Luxembourg':'LU','Norway':'NO','Ireland':'IE',
+  'Germany':'DE','United Kingdom':'GB','Türkiye':'TR','Italy':'IT','Angola':'AO',
+  'Guatemala':'GT','Tanzania':'TZ','DR Congo':'CD','Oman':'OM',
+  'St. Vincent and the Grenadines':'VC','Kuwait':'KW','Qatar':'QA','Bahrain':'BH',
+  'Maldives':'MV','Malta':'MT','Thailand':'TH','Myanmar':'MM','Cambodia':'KH',
+  'Somalia, Fed. Rep.':'SO','Chad':'TD','Niger':'NE','Ukraine':'UA','Portugal':'PT',
+  'Finland':'FI','Switzerland':'CH','South Africa':'ZA','Egypt':'EG'
+};
+function countryFlag(country) {
+  const code = countryRegions[country];
+  return code ? String.fromCodePoint(...[...code].map(letter => 127397 + letter.charCodeAt(0))) : '';
+}
+function formatFigure(puzzle, value, revealed = false, includeUnit = true) {
+  const raw = String(value);
+  const match = /^(\d+)(\.\d+)?([KMBT]?)$/.exec(raw);
+  let consistentValue = raw;
+  if (match && !match[2]) {
+    const suffix = match[3];
+    const hasDecimals = puzzle.rows.some(row => new RegExp(`^\\d+\\.\\d+${suffix}$`).test(String(row[2])));
+    if (hasDecimals) consistentValue = `${match[1]}.0${suffix}`;
+  }
+  const unit = displayUnits[puzzle.answer];
+  const hideUnit = unit?.hideInQuestion && !revealed;
+  return `${includeUnit ? unit?.prefix ?? '' : ''}${consistentValue}${includeUnit && !hideUnit ? unit?.suffix ?? '' : ''}`;
+}
 function curate(ref, index, banks, legacy) {
   const [day, slot] = ref.split('.');
   const id = day === 'P' ? 'playtest' : 'RF-' + day.padStart(3,'0');
   const source = (day === 'P' ? legacy : banks[id])[Number(slot)-1];
+  const rows = source.rows.map(([flag, country, ...figure]) => [countryFlag(country) || flag, country, ...figure]);
   const year = day === 'P' ? [2023,2022,2026,2025,'2025–26'][Number(slot)-1] : 2022;
-  return {...source, year, type:['choice','choice','free','free','ranking'][index],
-    level:['Easy','Easy','Easy','Medium','Expert'][index],
+  return {...source, rows, year, type:['choice','choice','free','free','ranking'][index],
+    level:['Easy','Moderate','Easy','Medium','Expert'][index],
     options:[source.answer,...(alternatives[ref] || [])]};
 }
 function shuffled(items) {
@@ -81,7 +160,7 @@ function choiceView(round) {
   return '<div class="choices">'+round.options.map((o,i)=>`<button type="button" data-choice="${i}">${o}</button>`).join('')+'</div>';
 }
 function rankingView(puzzle,round) {
-  return '<p>Arrange highest to lowest.</p><ol class="board sort-list">'+round.order.map((v,i)=>`<li class="sort-row" draggable="true" data-pos="${i}"><span>${i+1}. <strong>${puzzle.rows[v][1]}</strong></span><button aria-label="Move ${puzzle.rows[v][1]} up" data-step="-1" ${i===0?'disabled':''}>↑</button><button aria-label="Move ${puzzle.rows[v][1]} down" data-step="1" ${i===round.order.length-1?'disabled':''}>↓</button></li>`).join('')+'</ol><button class="primary" id="commit">Submit ranking</button>';
+  return '<p>Arrange highest to lowest.</p><ol class="board sort-list">'+round.order.map((v,i)=>`<li class="sort-row" draggable="true" data-pos="${i}"><span>${i+1}. <strong>${puzzle.rows[v][0] ? `<span class="flag" aria-hidden="true">${puzzle.rows[v][0]}</span> ` : ''}${puzzle.rows[v][1]}</strong></span><button aria-label="Move ${puzzle.rows[v][1]} up" data-step="-1" ${i===0?'disabled':''}>↑</button><button aria-label="Move ${puzzle.rows[v][1]} down" data-step="1" ${i===round.order.length-1?'disabled':''}>↓</button></li>`).join('')+'</ol><button class="primary" id="commit">Submit ranking</button>';
 }
 function bindRanking(container,round,refresh,submit) {
   function move(from,to) {
