@@ -6,6 +6,7 @@
 - Free-form rounds can be converted to four options, with a clear three-point penalty that caps the question at two points. Daily results stay out of 25, with a spoiler-free share link.
 - Four-country ranking supports dragging, move buttons and pairwise partial credit. After submission, the player's order is compared side by side with the correct order, including values and clear placement feedback.
 - Answer reveals clearly label correct, incorrect, partial-credit and give-up outcomes, count earned points up, and use brief motion-safe paper-color cues. Free-form misses show the point cost and scoring guesses remaining.
+- Added Open Graph metadata and a branded preview image so shared Go Figure links render a rich card in Messages and other link previews.
 - GitHub source and Vercel deployment are connected.
 - Instrumented anonymous funnel events for app/game opens, question starts/completions, free-form result categories, choice conversion, give-up, score sharing and restart. Raw guesses, autocapture, pageviews and session recordings are disabled.
 - First-time visitors see a brief modal explaining the hidden-statistic question and five-round format, then can try a sourced, unscored sample or skip to the game instructions. A browser-stored marker skips onboarding on later visits.
