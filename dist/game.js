@@ -97,6 +97,18 @@ restartDialog.addEventListener("close", () => {
   show("heading");
 });
 const normalize = value => value.toLowerCase().normalize("NFKD").replace(/[\u0300-\u036f]/g, "").replace(/[’']/g, "").replace(/[^a-z0-9]+/g, " ").trim().replace(/^(the |most )/, "");
+function rankingComparison(puzzle, round) {
+  const submitted = round.submittedOrder || round.order;
+  const correct = round.correctOrder || rankingIndices(puzzle);
+  const column = (label, order, comparison) => `<section class="ranking-column"><h3>${label}</h3><ol>${order.map((rowIndex, position) => {
+    const [, country, value] = puzzle.rows[rowIndex];
+    const correctPosition = correct.indexOf(rowIndex);
+    const isRight = correctPosition === position;
+    const result = comparison ? (isRight ? "Right position" : `Belongs at ${correctPosition + 1}`) : "";
+    return `<li class="ranking-result ${comparison ? (isRight ? "right" : "moved") : ""}"><span class="rank">${position + 1}</span><span class="country">${country}</span><span class="value">${value}</span>${result ? `<span class="position-result">${result}</span>` : ""}</li>`;
+  }).join("")}</ol></section>`;
+  return `<div class="ranking-comparison" aria-label="Your submitted ranking compared with the correct ranking">${column("Your order", submitted, true)}${column("Correct order", correct, false)}</div>`;
+}
 function save() {
   try { localStorage.setItem(storageKey, JSON.stringify(state)); } catch {}
 }
@@ -161,10 +173,10 @@ function show(focus) {
   const lastGuess = round.guesses.at(-1);
   game.innerHTML = `
     <div class="round"><h2 tabindex="-1">${ranking ? puzzle.answer : "Guess the metric"}</h2><span class="level">${puzzle.level}</span></div>
-    ${!ranking || finished ? `<ol id="ranking" class="board" aria-label="Ranked countries">${puzzle.rows.map(([, country, value, rank], i) =>
+    ${ranking && finished ? rankingComparison(puzzle, round) : ranking ? rankingView(puzzle,round) : `<ol id="ranking" class="board" aria-label="Ranked countries">${puzzle.rows.map(([, country, value, rank], i) =>
       `<li class="row"${i >= 5 && !round.expanded ? " hidden" : ""}><span class="rank">${rank ?? i + 1}</span><span class="country">${country}</span><span class="value">${value}</span></li>`
     ).join("")}</ol>
-    ${puzzle.rows.length > 5 ? `<button type="button" class="text-button" id="expand" aria-expanded="${!!round.expanded}" aria-controls="ranking">${round.expanded ? "Show fewer countries" : "Show " + (puzzle.rows.length - 5) + " more countries"}</button>` : ""}` : rankingView(puzzle,round)}
+    ${puzzle.rows.length > 5 ? `<button type="button" class="text-button" id="expand" aria-expanded="${!!round.expanded}" aria-controls="ranking">${round.expanded ? "Show fewer countries" : "Show " + (puzzle.rows.length - 5) + " more countries"}</button>` : ""}`}
     ${finished ? `
       <section class="reveal" tabindex="-1" aria-labelledby="answer"><h2 id="answer">${puzzle.answer}</h2>
       <p class="outcome">${round.outcome ? `${round.outcome} · ${round.score}/5` : round.solved ? `Solved · +${round.score} point${round.score === 1 ? "" : "s"}` : "Gave up · 0 points"}</p>
@@ -223,7 +235,9 @@ function show(focus) {
       const result=pairScore(round.order);
       round.score=result.points;round.solved=result.right===result.pairs;
       round.outcome=round.solved ? "Correct" : result.right ? "Partial credit" : "Incorrect";
-      round.pairReport=`${result.right} of ${result.pairs} pairs in order.`;
+      round.pairReport=`${result.right} of ${result.pairs} country pairs in the right order.`;
+      round.submittedOrder=[...round.order];
+      round.correctOrder=rankingIndices(puzzle);
       round.expanded=true;save();show("reveal");
     });
     if(form) form.onsubmit = event => {
