@@ -7,12 +7,18 @@ window.GoFigureCatalog = (async () => {
     if (!response.ok) throw new Error(`Could not load ${url} (${response.status})`);
     return response.json();
   };
-  const query = new URLSearchParams(location.search);
-  const isLocalReviewHost = location.hostname === "localhost" || location.hostname === "127.0.0.1";
-  const reviewMode = isLocalReviewHost && query.get("review") === "1";
-  const requested = reviewMode ? query.get("game") : null;
-  const shareReferral = query.get("ref") === "scorecard";
-  if (!reviewMode && location.search) history.replaceState(null, "", location.pathname || "/");
+  const urlContext = window.GoFigureUrlContext || (() => {
+    const query = new URLSearchParams(location.search);
+    const isLocalReviewHost = location.hostname === "localhost" || location.hostname === "127.0.0.1";
+    const reviewMode = isLocalReviewHost && query.get("review") === "1";
+    if (!reviewMode && location.search) history.replaceState(null, "", `${location.pathname || "/"}${location.hash}`);
+    return {
+      reviewMode,
+      requested: reviewMode ? query.get("game") : null,
+      shareReferral: query.get("ref") === "scorecard"
+    };
+  })();
+  const {reviewMode, requested, shareReferral} = urlContext;
   const manifest = await getJSON("./content/manifest.json");
   const editions = manifest.editions || [];
   if (!editions.length) throw new Error("The daily game catalog is empty.");
