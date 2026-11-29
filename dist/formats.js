@@ -1,3 +1,9 @@
+function displayCountryName(name) {
+  const key=String(name || "").normalize("NFKD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]+/g," ").trim();
+  if(key==="west bank and gaza" || key==="palestine") return "Palestine";
+  if(key==="viet nam" || key==="vietnam") return "Vietnam";
+  return name;
+}
 // Reference the published, dated observations and their matching editorial clues.
 const schedules = [
   ['1.1','1.2','1.3','1.4','3.3'],
@@ -166,18 +172,15 @@ function startRound(puzzle) {
   }
   return round;
 }
-function pairScore(order) {
-  let right=0, pairs=0;
-  for(let i=0;i<order.length;i++) for(let j=i+1;j<order.length;j++) {
-    pairs++; if(order[i]<order[j]) right++;
-  }
-  return {points:Math.round(5*right/pairs),right,pairs};
+function rankingScore(order, correctOrder) {
+  const right=order.reduce((count,rowIndex,position)=>count+(rowIndex===correctOrder[position]?1:0),0);
+  return {points:right,right,positions:correctOrder.length};
 }
 function choiceView(round) {
   return '<div class="choices">'+round.options.map((o,i)=>`<button type="button" data-choice="${i}">${o}</button>`).join('')+'</div>';
 }
 function rankingView(puzzle,round) {
-  return `<section class="question-context ranking-question-context"><p class="context-lead">Put these countries in order by</p><h3>${puzzle.answer}</h3><p id="ranking-help">Drag the dotted handle to reorder, or use the arrow buttons. Arrange highest to lowest.</p></section><ol class="board sort-list" aria-describedby="ranking-help">${round.order.map((v,i)=>`<li class="sort-row" data-pos="${i}" data-item="${v}"><span><span class="drag-handle" aria-hidden="true">⠿</span> ${i+1}. <strong>${puzzle.rows[v][0] ? `<span class="flag" aria-hidden="true">${puzzle.rows[v][0]}</span> ` : ''}${puzzle.rows[v][1]}</strong></span><button aria-label="Move ${puzzle.rows[v][1]} up" data-step="-1" ${i===0?'disabled':''}>↑</button><button aria-label="Move ${puzzle.rows[v][1]} down" data-step="1" ${i===round.order.length-1?'disabled':''}>↓</button></li>`).join('')}</ol><button class="primary" id="commit">Submit ranking</button>`;
+  return `<section class="question-context ranking-question-context"><p class="context-lead">Put these countries in order by</p><h3>${puzzle.answer}</h3><p id="ranking-help">Drag the dotted handle to reorder, or use the arrow buttons. Arrange highest to lowest.</p></section><ol class="board sort-list" aria-describedby="ranking-help">${round.order.map((v,i)=>`<li class="sort-row" data-pos="${i}" data-item="${v}"><span><span class="drag-handle" aria-hidden="true">⠿</span> ${i+1}. <strong>${puzzle.rows[v][0] ? `<span class="flag" aria-hidden="true">${puzzle.rows[v][0]}</span> ` : ''}${displayCountryName(puzzle.rows[v][1])}</strong></span><button aria-label="Move ${displayCountryName(puzzle.rows[v][1])} up" data-step="-1" ${i===0?'disabled':''}>↑</button><button aria-label="Move ${displayCountryName(puzzle.rows[v][1])} down" data-step="1" ${i===round.order.length-1?'disabled':''}>↓</button></li>`).join('')}</ol><button class="primary" id="commit">Submit ranking</button>`;
 }
 function bindRanking(container,round,refresh,submit) {
   const list=container.querySelector('.sort-list');

@@ -4,12 +4,14 @@
 - The production game is fixed to Arcade and Country games. Its five rounds are two multiple-choice questions, odd one out, country ranking, and a five-guess Top 5–7 country board. The board uses spelling-tolerant typeahead suggestions from a full country list without revealing answers; odd-one-out choices use a single aligned list on desktop and mobile.
 - Arcade question banners state the action for every round; category context and supporting instructions sit directly below for odd-one-out, country-board and ranking rounds.
 - Choice order and editable ranking order persist locally per edition. The mixed-format release uses a new save namespace.
-- Free-form rounds can be converted to four options, with a clear three-point penalty that caps the question at two points. Daily results stay out of 25, with a spoiler-free share link.
-- Four-country ranking supports pointer-based dragging on touch screens and desktop, move buttons and pairwise partial credit. After submission, the player's order is compared side by side with the correct order, including values and clear placement feedback.
+- Country games scores increase with each round: 1, 2, 3, 4, and 5 points, for a daily maximum of 15. The ranking round awards one point for each country in the correct position; the country board awards one point per country found. Saved progress migrates to the new scoring rules.
+- Free-form rounds can be converted to four options, with a clear three-point penalty that caps the question at two points. Daily results include a spoiler-free share link.
+- Four-country ranking supports pointer-based dragging on touch screens and desktop, move buttons and one point per country in the correct position. After submission, the player's order is compared side by side with the correct order, including values and clear placement feedback.
 - Answer reveals clearly label correct, incorrect, partial-credit and give-up outcomes, count earned points up, and use brief, motion-safe paper-color cues. Free-form misses show the point cost and scoring guesses remaining.
 - Added Open Graph metadata and a branded preview image so shared Go Figure links render a rich card in Messages and other link previews.
 - Scorecard links include `ref=scorecard`; analytics records that referral on app opens, game starts/completions and question events.
 - GitHub source and Vercel deployment are connected.
+- The reviewed daily release schedule is live, beginning November 29, 2026, with 14 games scheduled through December 12.
 - Instrumented anonymous funnel events for app/game opens, question starts/completions, free-form result categories, choice conversion, give-up, score sharing and restart. Raw guesses, autocapture, pageviews and session recordings are disabled.
 - First-time visitors see a brief modal explaining the hidden-statistic question and five-round format, then can try a sourced, unscored sample or skip to the game instructions. A browser-stored marker skips onboarding on later visits.
 - Added a custom SVG Go Figure favicon in the Arcade palette.
@@ -20,7 +22,8 @@
 - Arcade hides difficulty labels and uses one size and weight for rank, country and value text in each country row.
 - Arcade distinguishes correct and missed answers with a brief color flash and a persistent outcome marker. Ranking results align matching positions side by side and mark each submitted placement.
 - Clarified gross school enrollment and primary completion questions that can validly exceed 100%, and show the explanation before the player answers.
-- Standardized familiar country-picker names with alternate names in parentheses, including DR Congo, Turkey, Côte d’Ivoire, and Palestine.
+- Standardized familiar country-picker names with alternate names in parentheses, including DR Congo, Turkey, Côte d’Ivoire, and Palestine. The game displays Palestine instead of West Bank and Gaza, and Vietnam instead of Viet Nam.
+- Reworked country-picker matching to use ISO country codes for selected suggestions and board flags. China is shown as “China” across browsers; common name variants remain accepted, and existing saved guesses are reconciled so accepted aliases do not cost an extra guess.
 - Audited repeated metrics across all 100 editions. Replaced RF-008 Q1, RF-009 Q5, and RF-012 Q2 and Q5 with different sourced categories. The existing 100-indicator pool still repeats metrics across distant editions; expanding the source pool is needed to remove those remaining repeats.
 - Swapped Country games rounds 4 and 5 so ranking comes before the final country-finding board. Existing saved Country games progress migrates to the new order.
 - Reviewed all daily multiple-choice sets and the choice-conversion options against their country rankings and value scales; replaced implausible options and near-sibling distractors. Reworded aquaculture as farmed fish and seafood production and clarified that its figures measure production by weight, not exports.
@@ -31,7 +34,7 @@
 - Public custom domain `playgofigure.com` is connected to Vercel production. `www.playgofigure.com` serves the game over HTTPS, and the apex domain redirects to `www`.
 
 ## Next
-- The first 14 editions are approved and scheduled for November 29 through December 12, 2026. Commit the approval files and dated manifest to `main` to deploy the schedule; after launch, approve a seven-game batch each Monday.
+- After launch, approve a seven-game batch each Monday to keep the schedule replenished.
 - Expand and rebalance the metric pool to reduce repeated country-stat categories across editions; the current 100 indicators support 100 daily games but recur across the 500 round appearances.
 - Playtest the reviewed catalog for clarity, difficulty, and variety. Automated source and structure checks do not establish question quality; keep tuning options from real wrong answers. The new editions use World Bank indicators throughout; add other trusted sources for future culture, sports, and everyday-life topics.
 - Review and refresh legacy datasets that still use 2022 values when a newer complete, comparable release is available. Every country list now has at least ten entries outside the four-country ranking challenge, with the source year and citation shown in the reveal.
