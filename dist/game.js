@@ -333,15 +333,13 @@ function show(focus) {
   if (state === null) {
     progress.textContent = "";
     game.innerHTML = `
-      <section class="welcome">
+            <section class="welcome">
         <h2 tabindex="-1">How to play</h2>
-        <p>Five rounds · up to ${MAX_GAME_POINTS} points.</p>
-        <ol><li><strong>Round 1 · Choose the statistic.</strong> Read the country figures and choose what they measure. The answer is final and worth up to 1 point.</li>
-        <li><strong>Round 2 · Choose the statistic.</strong> Read the country figures and choose what they measure. The answer is final and worth up to 2 points.</li>
-        <li><strong>Round 3 · Odd one out.</strong> Four countries are in the category’s top five; one is outside it. Choose the outsider for 3 points.</li>
-        <li><strong>Round 4 · Rank the countries.</strong> Put four countries from highest to lowest. Earn 1 point for each country in the correct position, up to 4.</li>
-        <li><strong>Round 5 · Find countries.</strong> Guess countries on the hidden Top ${Math.min(7,puzzles[4].rows.length)} board. You get five guesses total and earn 1 point for each country you find there, up to 5.</li>
-        </ol>
+        <p>Five quick rounds · up to ${MAX_GAME_POINTS} points.</p>
+        <ol><li><strong>Rounds 1–2 · Choose the statistic</strong></li>
+        <li><strong>Round 3 · Odd one out</strong></li>
+        <li><strong>Round 4 · Rank the countries</strong></li>
+        <li><strong>Round 5 · Find countries</strong></li></ol>
         <button class="primary" id="start">Start puzzle</button>
       </section>`;
     game.querySelector("#start").onclick = startDailyGame;
@@ -379,8 +377,8 @@ function show(focus) {
       <section class="results"><h2 tabindex="-1">${total} / ${MAX_GAME_POINTS}</h2>
       <p class="summary">${rounds.filter(round => round.solved).length} of 5 questions solved</p>
       <ol>${puzzles.map((item, i) => `<li class="result-row"><span>${item.answer}</span><strong>${rounds[i].outcome || (rounds[i].solved ? "Solved" : "Gave up")} · ${roundPoints(rounds[i])}/${maxPointsForRound(i)}</strong></li>`).join("")}</ol>
-      <div class="controls"><button type="button" class="primary" id="copy">Copy scorecard</button></div>
-      <p class="message" role="status" id="copy-status"></p><textarea class="share" id="share-text" aria-label="Scorecard text" readonly hidden></textarea></section>`;
+      <div class="controls"><button type="button" class="primary" id="copy">Share score</button></div>
+      <p class="message" role="status" id="copy-status"></p><textarea class="share" id="share-text" aria-label="Score text" readonly hidden></textarea></section>`;
     game.querySelector("#copy").onclick = async () => {
       const shareUrl = new URL("https://playgofigure.com/");
       const scheduledDate = manifest.releaseSchedule?.find(item => item.edition === edition)?.date;
@@ -388,17 +386,34 @@ function show(focus) {
       const gameLabel = scorecardDate
         ? new Intl.DateTimeFormat(undefined, { timeZone: "UTC", year: "numeric", month: "short", day: "numeric" }).format(new Date(`${scorecardDate}T00:00:00Z`))
         : edition;
-      const share = `Go Figure · ${gameLabel}\nI scored ${total}/${MAX_GAME_POINTS}. Can you beat me?\n${squares}\n${shareUrl}`;
+      const shareText = `Go Figure · ${gameLabel}\nI scored ${total}/${MAX_GAME_POINTS}. Can you beat me?\n${squares}`;
+      const share = `${shareText}\n${shareUrl}`;
       analytics.track("scorecard_share_clicked", { edition, total_points: total });
+      let copyPromise;
       try {
-        await navigator.clipboard.writeText(share);
-        game.querySelector("#copy-status").textContent = "Scorecard copied.";
+        copyPromise = navigator.clipboard.writeText(share);
+      } catch {
+        copyPromise = Promise.reject();
+      }
+      let nativeShareOpened = false;
+      try {
+        const shareData = {text: share};
+        if (typeof navigator.share === "function" && (!navigator.canShare || navigator.canShare(shareData))) {
+          nativeShareOpened = true;
+          navigator.share(shareData).catch(error => {
+            if (error.name !== "AbortError") game.querySelector("#copy-status").textContent = "Score copied. You can share it from your clipboard.";
+          });
+        }
+      } catch {}
+      try {
+        await copyPromise;
+        game.querySelector("#copy-status").textContent = "Score copied.";
       } catch {
         const field = game.querySelector("#share-text");
         field.hidden = false;
         field.value = share;
         field.select();
-        game.querySelector("#copy-status").textContent = "Scorecard ready to copy.";
+        game.querySelector("#copy-status").textContent = nativeShareOpened ? "Choose an app to share your score." : "Score ready to copy.";
       }
     };
     if (focus) game.querySelector("h2").focus();
