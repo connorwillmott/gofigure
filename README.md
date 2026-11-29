@@ -2,8 +2,28 @@
 
 A daily country ranking game. Built as a static mobile-friendly web app.
 
-## Run locally
+## Play locally
 
 Open `dist/index.html` in a browser or serve the `dist` folder with any static file server.
 
-The game contains seven dated daily editions. Use the edition selector to switch games.
+## Review and approve editions
+
+The production game is fixed to the Arcade look and Country games question style. The local review page lets you choose an edition, play all five rounds, and approve it into the ordered release queue. Review-mode runs do not send PostHog events.
+
+From the repository root, run:
+
+```sh
+python3 scripts/review_server.py
+```
+
+The page opens at `http://127.0.0.1:8765/tools/review/`. Keep the terminal open while reviewing; press `Ctrl+C` to stop the local server. Review status and approvals are saved in `content/review-status.json` and `content/release-queue.json`.
+
+## Weekly release cadence
+
+- Each Monday, play and approve seven editions.
+- Approve at least 14 editions before preparing the first schedule, so the launch starts with a two-week runway.
+- In the review page, choose **Prepare release dates**. The first game is assigned for the next day; new approvals append after already scheduled editions.
+- Commit the changed review files and `dist/content/manifest.json` to `main`. Vercel deploys the update, and the app selects one approved edition per date at midnight Pacific. There is no daily deploy.
+- GitHub Actions checks the scheduled runway each Monday and opens a reminder issue when fewer than 14 releases remain. It closes that issue after the schedule is replenished.
+
+The 100 existing editions remain available for review and archive access. Once a date-based release schedule begins, the app does not silently recycle old daily games. If the schedule is empty for a date, the app says the next game is not scheduled.

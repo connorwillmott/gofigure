@@ -8,6 +8,18 @@ const schedules = [
   ['6.1','6.2','P.4','6.4','1.5'],
   ['7.1','7.2','P.3','7.4','7.3']
 ];
+// A separate, source-backed ranked metric for each edition's odd-one-out round.
+// Each reference has a full country list so the outsider has a real rank and value.
+const oddOutSchedules = {
+  'RF-001':'2.1',
+  'RF-002':'1.4',
+  'RF-003':'3.3',
+  'RF-004':'3.4',
+  'RF-005':'1.1',
+  'RF-006':'4.5',
+  'RF-007':'2.5',
+  'playtest':'6.1'
+};
 const alternatives = {
   '1.1':['Urban population','Mobile cellular subscriptions','Annual CO₂ emissions'],
   '1.2':['Agricultural land area','Exports of goods and services','Forest area'],
@@ -114,7 +126,7 @@ function formatFigure(puzzle, value, revealed = false, includeUnit = true) {
     const hasDecimals = puzzle.rows.some(row => new RegExp(`^\\d+\\.\\d+${suffix}$`).test(String(row[2])));
     if (hasDecimals) consistentValue = `${match[1]}.0${suffix}`;
   }
-  const unit = displayUnits[puzzle.answer];
+  const unit = puzzle.unitFormat || displayUnits[puzzle.answer];
   const hideUnit = unit?.hideInQuestion && !revealed;
   return `${includeUnit ? unit?.prefix ?? '' : ''}${consistentValue}${includeUnit && !hideUnit ? unit?.suffix ?? '' : ''}`;
 }
@@ -142,6 +154,11 @@ function rankingIndices(puzzle) {
 }
 function startRound(puzzle) {
   const round = {guesses:[],score:null,options:shuffled(puzzle.options)};
+  if(puzzle.type==='country-board') round.hits=[];
+  if(puzzle.type==='odd-one-out') {
+    const omitted=Math.floor(Math.random()*5);
+    round.options=shuffled([...Array.from({length:5},(_,index)=>index).filter(index=>index!==omitted),'odd-out']);
+  }
   if(puzzle.type==='ranking') {
     const correct=rankingIndices(puzzle);
     round.order=shuffled(correct);
@@ -160,19 +177,49 @@ function choiceView(round) {
   return '<div class="choices">'+round.options.map((o,i)=>`<button type="button" data-choice="${i}">${o}</button>`).join('')+'</div>';
 }
 function rankingView(puzzle,round) {
-  return '<p>Arrange highest to lowest.</p><ol class="board sort-list">'+round.order.map((v,i)=>`<li class="sort-row" draggable="true" data-pos="${i}"><span>${i+1}. <strong>${puzzle.rows[v][0] ? `<span class="flag" aria-hidden="true">${puzzle.rows[v][0]}</span> ` : ''}${puzzle.rows[v][1]}</strong></span><button aria-label="Move ${puzzle.rows[v][1]} up" data-step="-1" ${i===0?'disabled':''}>↑</button><button aria-label="Move ${puzzle.rows[v][1]} down" data-step="1" ${i===round.order.length-1?'disabled':''}>↓</button></li>`).join('')+'</ol><button class="primary" id="commit">Submit ranking</button>';
+  return `<section class="question-context ranking-question-context"><p class="context-lead">Put these countries in order by</p><h3>${puzzle.answer}</h3><p id="ranking-help">Drag the dotted handle to reorder, or use the arrow buttons. Arrange highest to lowest.</p></section><ol class="board sort-list" aria-describedby="ranking-help">${round.order.map((v,i)=>`<li class="sort-row" data-pos="${i}" data-item="${v}"><span><span class="drag-handle" aria-hidden="true">⠿</span> ${i+1}. <strong>${puzzle.rows[v][0] ? `<span class="flag" aria-hidden="true">${puzzle.rows[v][0]}</span> ` : ''}${puzzle.rows[v][1]}</strong></span><button aria-label="Move ${puzzle.rows[v][1]} up" data-step="-1" ${i===0?'disabled':''}>↑</button><button aria-label="Move ${puzzle.rows[v][1]} down" data-step="1" ${i===round.order.length-1?'disabled':''}>↓</button></li>`).join('')}</ol><button class="primary" id="commit">Submit ranking</button>`;
 }
 function bindRanking(container,round,refresh,submit) {
+  const list=container.querySelector('.sort-list');
+  const rows=()=>[...list.querySelectorAll('[data-item]')];
+  let drag=null;
   function move(from,to) {
     if(!Number.isInteger(from)||from<0||to<0||from>=round.order.length||to>=round.order.length)return;
     round.order.splice(to,0,round.order.splice(from,1)[0]); refresh();
     container.querySelector(`[data-pos="${to}"] button:not(:disabled)`)?.focus();
   }
-  for(const row of container.querySelectorAll('[data-pos]')) {
+  list.addEventListener('pointerdown',event=>{
+    const handle=event.target.closest('.drag-handle');
+    if(!handle || (event.pointerType==='mouse' && event.button!==0))return;
+    const row=handle.closest('[data-item]');
+    event.preventDefault();
+    handle.setPointerCapture(event.pointerId);
+    drag={pointerId:event.pointerId,handle,row,startY:event.clientY,active:false};
+  });
+  list.addEventListener('pointermove',event=>{
+    if(!drag || drag.pointerId!==event.pointerId)return;
+    if(!drag.active && Math.abs(event.clientY-drag.startY)<5)return;
+    if(!drag.active){drag.active=true;drag.row.classList.add('is-dragging');}
+    const target=document.elementFromPoint(event.clientX,event.clientY)?.closest('.sort-row');
+    if(!target || target===drag.row)return;
+    const rect=target.getBoundingClientRect();
+    list.insertBefore(drag.row,event.clientY<rect.top+rect.height/2?target:target.nextSibling);
+  });
+  function finish(event,commit) {
+    if(!drag || drag.pointerId!==event.pointerId)return;
+    const current=drag;
+    drag=null;
+    if(current.active){
+      current.row.classList.remove('is-dragging');
+      if(commit)round.order=rows().map(row=>Number(row.dataset.item));
+      refresh();
+    }
+    if(current.handle.hasPointerCapture(event.pointerId))current.handle.releasePointerCapture(event.pointerId);
+  }
+  list.addEventListener('pointerup',event=>finish(event,true));
+  list.addEventListener('pointercancel',event=>finish(event,false));
+  for(const row of rows()) {
     const pos=Number(row.dataset.pos);
-    row.ondragstart=e=>e.dataTransfer.setData('text/plain',String(pos));
-    row.ondragover=e=>e.preventDefault();
-    row.ondrop=e=>{e.preventDefault();const raw=e.dataTransfer.getData('text/plain');if(/^\d+$/.test(raw))move(Number(raw),pos);};
     for(const button of row.querySelectorAll('[data-step]')) button.onclick=()=>move(pos,pos+Number(button.dataset.step));
   }
   container.querySelector('#commit').onclick=submit;

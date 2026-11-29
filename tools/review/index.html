@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Go Figure · Edition review</title>
+  <link rel="stylesheet" href="review.css">
+</head>
+<body>
+  <header class="masthead">
+    <p class="eyebrow">GO FIGURE · EDITORIAL DESK</p>
+    <h1>Edition review</h1>
+    <p>Play an edition before it joins the daily release line.</p>
+  </header>
+
+  <main>
+    <section class="review-bar" aria-label="Choose an edition to review">
+      <label>Edition <select id="edition-picker"></select></label>
+      <button id="previous" type="button">Previous</button>
+      <button id="next" type="button">Next</button>
+    </section>
+
+    <section class="edition-status" aria-live="polite">
+      <h2 id="edition-title">Loading editions…</h2>
+      <p id="play-status"></p>
+      <p id="approval-status"></p>
+    </section>
+
+    <div class="game-frame-wrap">
+      <iframe id="game-frame" title="Play the selected Go Figure edition"></iframe>
+    </div>
+
+    <section class="actions">
+      <button id="approve" type="button" disabled>Approve for release</button>
+      <button id="withdraw" type="button" hidden>Withdraw approval</button>
+      <p id="action-message" role="status"></p>
+    </section>
+
+    <section class="queue-section">
+      <div>
+        <p class="eyebrow">RELEASE LINE</p>
+        <h2>Approved editions</h2>
+        <p id="queue-summary">No editions approved yet.</p>
+        <ol id="release-queue"></ol>
+      </div>
+      <aside class="cadence-note">
+        <h3>Weekly rhythm</h3>
+        <p>Each Monday, play and approve seven games. Start with 14 approved games so there is a two-week runway.</p>
+        <p>The first schedule needs 14 approved games. Later approvals append after the scheduled games.</p>
+        <button id="prepare-release" type="button" disabled>Prepare release dates</button>
+        <p id="publish-message" role="status"></p>
+        <p>Preparing dates does not deploy. Commit the approval files and updated manifest to <code>main</code>; Vercel will publish them. Each scheduled game appears at midnight Pacific.</p>
+      </aside>
+    </section>
+  </main>
+  <script src="review.js"></script>
+</body>
+</html>

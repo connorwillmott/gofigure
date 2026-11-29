@@ -1,0 +1,40 @@
+name: Daily game release runway
+
+on:
+  schedule:
+    - cron: "0 17 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  check-runway:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check scheduled editions
+        id: runway
+        continue-on-error: true
+        run: python3 scripts/release_schedule.py check --warning-days 14
+      - name: Open a review reminder when runway is low
+        if: steps.runway.outcome == 'failure'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          issue_number=$(gh issue list --state open --json number,title --jq '[.[] | select(.title == "Review Go Figure daily release queue")][0].number // ""')
+          if [ -z "$issue_number" ]; then
+            gh issue create \
+              --title "Review Go Figure daily release queue" \
+              --body "The approved daily game schedule has fewer than 14 days remaining. Review and approve the next weekly batch at the local edition review page, prepare release dates, then commit the queue and manifest to main."
+          fi
+      - name: Close the reminder after the queue is replenished
+        if: steps.runway.outcome == 'success'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          issue_number=$(gh issue list --state open --json number,title --jq '[.[] | select(.title == "Review Go Figure daily release queue")][0].number // ""')
+          if [ -n "$issue_number" ]; then
+            gh issue close "$issue_number" --comment "The daily release schedule has at least 14 days of runway again."
+          fi

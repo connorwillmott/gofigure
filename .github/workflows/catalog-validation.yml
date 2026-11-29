@@ -1,0 +1,25 @@
+name: Validate game catalog
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check Python and browser scripts
+        run: |
+          python3 -m py_compile scripts/*.py
+          node --check dist/game.js
+          node --check dist/week.js
+          node --check dist/formats.js
+      - name: Validate source catalog
+        run: python3 scripts/catalog.py validate
+      - name: Validate release schedule
+        run: python3 scripts/release_schedule.py check --warning-days 0

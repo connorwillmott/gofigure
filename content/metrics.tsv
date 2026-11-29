@@ -1,0 +1,101 @@
+code	label	family	format	unit	aliases
+SP.POP.TOTL	Total population	people	compact	 people	population|number of people|how many people live in the country
+SP.URB.TOTL	People living in cities	people	compact	 people	urban population|people in cities|city population
+SP.RUR.TOTL	People living in rural areas	people	compact	 people	rural population|people in the countryside|country population outside cities
+EN.POP.DNST	Population density	people	decimal	 people/km²	people per square kilometre|people per square kilometer|population per square kilometre|population per square kilometer
+SP.POP.65UP.TO.ZS	Share of population aged 65 or older	age	percent	%	share of people over 65|percentage of the population over 65|population aged 65 and over|older population share|People aged 65 or older
+SP.POP.0014.TO.ZS	Share of population under 15	age	percent	%	share of children|population under 15|children as a share of the population|people aged 0 to 14|Children under 15
+SP.POP.1564.TO.ZS	Share of population aged 15 to 64	age	percent	%	people aged 15 to 64|share of working-age people|population aged 15 to 64|Working-age population
+SP.POP.GROW	Population growth	people	rate	%/year	annual population growth|yearly population growth|population growth rate
+SP.URB.GROW	City population growth	people	rate	%/year	urban population growth|growth of city populations|yearly growth in urban population
+SP.DYN.LE00.IN	Life expectancy	people	decimal	 years	life expectancy at birth|average lifespan|expected years of life|how long people live on average
+SP.DYN.TFRT.IN	Births per woman	people	decimal	 births/woman	fertility rate|total fertility rate|children per woman|children per mother|average number of births per woman
+SP.DYN.CBRT.IN	Births per 1,000 people	people	decimal	 births/1,000 people	birth rate|annual birth rate|births per thousand people|crude birth rate
+SP.DYN.CDRT.IN	Deaths per 1,000 people	people	decimal	 deaths/1,000 people	death rate|annual death rate|deaths per thousand people|crude death rate
+SP.DYN.IMRT.IN	Infant deaths per 1,000 births	health	decimal	 deaths/1,000 births	infant mortality|infant mortality rate|deaths of babies under one|deaths before age one
+SH.DYN.MORT	Deaths before age five per 1,000 births	health	decimal	 deaths/1,000 births	under-five mortality|under five mortality rate|child mortality under five|deaths of children under five
+NY.GDP.MKTP.CD	Total economic output	economy	money	US$	GDP|gross domestic product|size of the economy|national economic output
+NY.GDP.PCAP.CD	Economic output per person	economy	money_pc	US$	GDP per capita|GDP per person|economic output per person|income per person
+NY.GDP.MKTP.KD.ZG	Annual GDP growth	economy	percent	%	GDP growth|annual GDP growth|yearly economic growth|growth of the economy|Annual economic growth
+NY.GDP.PCAP.PP.CD	Economic output per person, adjusted for prices	economy	money_pc_int	Intl$	GDP per person adjusted for prices|GDP per capita at purchasing power parity|GDP per person PPP|purchasing power adjusted GDP per person
+NE.CON.PRVT.CD	Household spending	economy	money	US$	household consumption|household spending|consumer spending|household final consumption
+NE.EXP.GNFS.CD	Exports of goods and services	trade	money	US$	exports|goods and services exports|value of exports|export earnings
+NE.IMP.GNFS.CD	Imports of goods and services	trade	money	US$	imports|goods and services imports|value of imports|import spending
+NE.TRD.GNFS.ZS	Trade as a share of the economy	trade	percent	%	trade as a share of GDP|trade as a percentage of GDP|trade compared with GDP
+BX.KLT.DINV.WD.GD.ZS	Foreign investment as a share of the economy	trade	percent	%	foreign direct investment|FDI|foreign investment compared with GDP|investment from abroad
+BX.TRF.PWKR.CD	Money sent home from abroad	trade	money	US$	remittances|money sent home|personal transfers received|money sent by people living abroad
+FP.CPI.TOTL.ZG	Inflation	economy	percent	%	inflation rate|consumer price inflation|annual inflation|change in consumer prices
+SL.UEM.TOTL.ZS	Unemployment rate	work	percent	%	unemployment|share of people unemployed|unemployed people|joblessness
+SL.TLF.TOTL.IN	People in the labor force	work	compact	 people	labour force|labor force|people working or looking for work|working population
+SL.AGR.EMPL.ZS	Share of workers in farming	work	percent	%	employment in agriculture|farm workers|share of workers in agriculture|agricultural employment
+SL.IND.EMPL.ZS	Share of workers in industry	work	percent	%	industrial employment|share of workers in industry|industry jobs
+SL.SRV.EMPL.ZS	Share of workers in services	work	percent	%	service-sector employment|share of workers in services|services jobs
+IC.BUS.NDNS.ZS	New businesses per 1,000 working-age people	work	decimal	 businesses/1,000 people	new business registrations|new businesses|business start-ups per 1,000 people|business creation rate
+FI.RES.TOTL.CD	Foreign currency and gold reserves	finance	money	US$	foreign reserves|currency reserves|gold and foreign currency reserves|international reserves
+AG.LND.TOTL.K2	Land area	land	area	 km²	country size|size of the country|land size|area of the country
+AG.LND.AGRI.K2	Agricultural land area	land	area	 km²	farm land area|farmland area|land used for agriculture|agricultural area
+AG.LND.AGRI.ZS	Share of land used for agriculture	land	percent	%	agricultural land share|farmland as a share of land|percentage of land used for agriculture|Land used for agriculture
+AG.LND.ARBL.ZS	Share of land suitable for growing crops	land	percent	%	arable land|share of arable land|land used for crops|farmable land|Land suitable for growing crops
+AG.LND.FRST.K2	Forest area	land	area	 km²	forest land area|size of forests|forested area
+AG.LND.FRST.ZS	Share of land covered by forests	land	percent	%	forest cover|forest share|forests as a share of land|percentage of land covered by forests|Land covered by forests
+AG.LND.CROP.ZS	Share of land used for permanent crops	land	percent	%	permanent cropland|share of land used for permanent crops|land used for orchards and plantations|Land used for permanent crops
+AG.LND.IRIG.AG.ZS	Share of farmland with irrigation	land	percent	%	irrigated farmland|irrigated agricultural land|share of farmland that is irrigated|Farm land with irrigation
+ER.LND.PTLD.ZS	Share of land protected for nature	land	percent	%	protected land|land in protected areas|terrestrial protected areas|share of land protected|Land protected for nature
+ER.MRN.PTMR.ZS	Share of territorial waters protected for nature	land	percent	%	marine protected areas|protected ocean|protected coastal waters|share of territorial waters protected|Ocean and coastal waters protected
+EN.GHG.ALL.MT.CE.AR5	Greenhouse gas emissions	environment	mass	 Mt CO₂e	total greenhouse gas emissions|national greenhouse emissions|greenhouse gases released
+EN.GHG.ALL.PC.CE.AR5	Greenhouse gas emissions per person	environment	decimal	 tonnes CO₂e/person	greenhouse emissions per capita|emissions per person|greenhouse gases per person|climate emissions per person
+EG.ELC.ACCS.ZS	Share of people with access to electricity	energy	percent	%	electricity access|share of people with electricity|population with electricity|People with access to electricity
+EG.ELC.RNEW.ZS	Share of electricity from renewable sources	energy	percent	%	renewable electricity|renewable share of electricity|share of electricity that is renewable|Electricity from renewable sources
+EG.FEC.RNEW.ZS	Share of energy from renewable sources	energy	percent	%	renewable energy use|renewable share of energy|share of energy from renewable sources|Energy from renewable sources
+EG.USE.ELEC.KH.PC	Electricity use per person	energy	decimal	 kWh/person	electricity consumption per person|electricity used per capita|power use per person
+EG.USE.PCAP.KG.OE	Energy use per person	energy	decimal	 kg oil-equivalent/person	energy consumption per person|energy used per capita|per-person energy use
+EG.ELC.COAL.ZS	Share of electricity generated from coal	energy	percent	%	coal power|coal's share of electricity|share of electricity from coal|Electricity generated from coal
+EG.ELC.HYRO.ZS	Share of electricity generated from hydropower	energy	percent	%	hydroelectric power|hydropower share of electricity|electricity from water|Electricity generated from hydropower
+EG.ELC.NGAS.ZS	Share of electricity generated from natural gas	energy	percent	%	natural gas power|gas share of electricity|electricity from gas|Electricity generated from natural gas
+EG.ELC.NUCL.ZS	Share of electricity generated from nuclear power	energy	percent	%	nuclear power|nuclear share of electricity|electricity from nuclear energy|Electricity generated from nuclear power
+EG.ELC.PETR.ZS	Share of electricity generated from oil	energy	percent	%	oil power|oil's share of electricity|electricity from oil|Electricity generated from oil
+ER.H2O.INTR.K3	Renewable freshwater resources	nature	volume	 billion m³	freshwater resources|renewable water resources|available renewable water|internal freshwater resources
+ER.H2O.INTR.PC	Renewable freshwater per person	nature	decimal	 m³/person	freshwater per capita|renewable water per person|water resources per person
+ER.H2O.FWTL.K3	Freshwater withdrawn each year	nature	volume	 billion m³/year	freshwater withdrawals|annual water use|water taken from freshwater sources
+ER.H2O.FWST.ZS	Freshwater withdrawals as a share of available supply	nature	percent	%	water stress|water stress level|freshwater withdrawals as a share of available water|Freshwater use compared with supply
+ER.FSH.CAPT.MT	Wild fish catch by weight	food	mass	 metric tons	capture fisheries production|wild fish catch|wild-caught fish production|fish caught at sea
+ER.FSH.PROD.MT	Fish and farmed seafood production	food	mass	 metric tons	total fisheries production|fish farming production|farmed fish and seafood production|seafood production by weight
+EN.ATM.PM25.MC.M3	Air pollution from fine particles	environment	decimal	 µg/m³	PM2.5 air pollution|fine particle pollution|average fine-particle exposure|air pollution exposure
+EN.URB.LCTY.UR.ZS	Share of urban population in the largest city	cities	percent	%	share of urban population in the largest city|population in largest city|largest city share|urban population in biggest city|Urban residents in the largest city
+EN.URB.MCTY.TL.ZS	Share of population living in cities over one million	cities	percent	%	population in cities over one million|share living in million-plus cities|people in large urban areas|People living in cities over one million
+AG.PRD.CREL.MT	Grain production	food	mass	 metric tons	cereal production|grain output|grain harvest|production of cereals
+AG.YLD.CREL.KG	Grain harvested per hectare	food	decimal	 kg/hectare	cereal yield|grain yield|crop yield per hectare|grain produced per hectare
+AG.LND.CREL.HA	Land used to grow grain	food	area	 hectares	land under cereal production|grain-growing area|hectares used to grow cereals
+AG.CON.FERT.ZS	Fertilizer used per hectare of arable land	food	decimal	 kg/hectare	fertilizer use|fertilizer use per hectare|fertilizer consumption per area of farmland
+EG.CFT.ACCS.ZS	Share of people with access to clean cooking fuels	energy	percent	%	clean cooking access|access to clean fuels|people using clean cooking fuels|share of people with clean cooking|People with access to clean cooking fuels
+SH.MED.PHYS.ZS	Doctors per 1,000 people	health	decimal	 doctors/1,000 people	physicians per 1,000 people|number of doctors per person|medical doctors per 1,000 people
+SH.MED.BEDS.ZS	Hospital beds per 1,000 people	health	decimal	 beds/1,000 people	beds per 1,000 people|hospital beds per person|number of hospital beds
+SH.XPD.CHEX.GD.ZS	Health spending as a share of the economy	health	percent	%	health expenditure as a share of GDP|health spending as a percentage of GDP|healthcare spending compared with GDP
+SH.XPD.CHEX.PC.CD	Health spending per person	health	money_pc	US$	health expenditure per capita|healthcare spending per person|health spending per capita|medical spending per person
+SH.STA.BRTC.ZS	Share of births attended by trained health workers	health	percent	%	births with skilled health staff|skilled birth attendance|births attended by a doctor or midwife|Births attended by trained health workers
+SH.H2O.BASW.ZS	Share of people with basic drinking water	health	percent	%	basic drinking water access|people using basic drinking water services|access to drinking water|People with basic drinking water
+SH.STA.BASS.ZS	Share of people with basic sanitation	health	percent	%	basic sanitation access|people using basic sanitation services|access to toilets and sanitation|People with basic sanitation
+SE.ADT.LITR.ZS	Share of adults who can read and write	education	percent	%	adult literacy|adult literacy rate|literacy among adults|share of adults who can read and write|Adults who can read and write
+SE.PRM.ENRR	Gross primary school enrollment rate	education	percent	%	primary school enrollment rate|enrollment in primary school|primary education enrollment|children enrolled in elementary school|Primary school enrollment
+SE.SEC.ENRR	Gross secondary school enrollment rate	education	percent	%	secondary school enrollment rate|enrollment in secondary school|secondary education enrollment|high school enrollment|Secondary school enrollment
+SE.TER.ENRR	Gross college and university enrollment rate	education	percent	%	college and university enrollment rate|tertiary school enrollment|university enrollment|college enrollment|higher education enrollment|College and university enrollment
+SE.PRM.CMPT.ZS	Primary school completion rate	education	percent	%	primary school completion rate|primary education completion|children finishing elementary school|Children completing primary school
+SE.COM.DURS	Years of required schooling	education	decimal	 years	compulsory education duration|years of compulsory education|how many years children must attend school
+IT.NET.USER.ZS	Share of people using the internet	digital	percent	%	internet use|internet users|share of people online|population using the internet|People using the internet
+IT.CEL.SETS.P2	Mobile phone subscriptions per 100 people	digital	decimal	 subscriptions/100 people	mobile subscriptions|mobile phone subscriptions per 100 people|cell phone subscriptions|mobile phone lines
+IT.NET.BBND.P2	Fixed broadband subscriptions per 100 people	digital	decimal	 subscriptions/100 people	broadband subscriptions|fixed internet subscriptions|fixed broadband lines per 100 people
+IS.AIR.PSGR	Air passengers carried	transport	compact	 passengers	airline passengers|air travel passengers|passengers carried by air|air passenger traffic
+IS.AIR.DPRT	Departures by registered airlines	transport	compact	 departures	registered airline departures|airline flights|air transport departures|number of flights by national airlines
+IS.AIR.GOOD.MT.K1	Air freight carried	transport	decimal	 million ton-km	air cargo|air freight|air cargo transported|freight carried by plane
+IS.RRS.GOOD.MT.K6	Rail freight moved	transport	decimal	 million ton-km	goods transported by rail|rail freight|freight carried by train|rail cargo
+IS.RRS.PASG.KM	Rail passenger travel	transport	decimal	 million passenger-km	passengers carried by rail|rail passengers|train passenger travel|passenger-kilometres by rail
+IS.RRS.TOTL.KM	Length of railway lines	transport	area	 km	railway length|rail network length|train track length|length of rail lines
+IS.SHP.GOOD.TU	Shipping containers handled at ports	transport	compact	 TEU	container port traffic|shipping containers handled|port container throughput|container units moved through ports|Container cargo through ports
+ST.INT.ARVL	International tourist arrivals	travel	compact	 arrivals	international visitors|tourist arrivals|visitors from abroad|foreign tourist arrivals
+ST.INT.DPRT	Trips abroad by residents	travel	compact	 departures	international tourist departures|residents travelling abroad|trips taken abroad|outbound tourism
+ST.INT.RCPT.CD	Money earned from international visitors	travel	money	US$	tourism receipts|tourism revenue|money spent by foreign visitors|international visitor spending received
+ST.INT.XPND.CD	Residents' spending on trips abroad	travel	money	US$	tourism spending abroad|international travel spending|money spent by residents travelling abroad|travel expenditure
+ST.INT.RCPT.XP.ZS	Tourism earnings as a share of exports	travel	percent	%	tourism receipts compared with exports|tourism share of exports|tourism revenue as a share of exports
+SG.GEN.PARL.ZS	Share of seats in parliament held by women	society	percent	%	women in parliament|women's share of parliament seats|female members of parliament|percentage of parliamentary seats held by women|Seats in parliament held by women
+SL.EMP.TOTL.SP.FE.ZS	Share of women aged 15 or older who are employed	society	percent	%	female employment rate|women's employment|employment-to-population ratio for women|share of women who work
+FX.OWN.TOTL.ZS	Share of adults with a bank or mobile-money account	finance	percent	%	account ownership|bank account ownership|financial account ownership|adults with a financial account|Adults with a bank or mobile-money account

@@ -92,6 +92,19 @@
 [data-look="arcade"] :focus-visible { outline-color: var(--ink); }
 [data-look="arcade"] :is(.mast, .settings) :focus-visible { outline-color: var(--accent); }
 [data-look="arcade"] .choices button:focus-visible:hover { outline-color: var(--paper); }
+[data-look="arcade"] .country-answer.is-hit { background: color-mix(in srgb, var(--accent) 16%, var(--paper)); }
+[data-look="arcade"] .odd-choice.is-answer { background: var(--accent); color: var(--ink); border-color: var(--ink); }
+[data-look="arcade"] .odd-choice.is-miss { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+[data-look="arcade"] .odd-choice.is-muted { opacity: .7; }
+[data-look="arcade"] .odd-choices { grid-template-columns: minmax(0, 1fr); }
+[data-look="arcade"] .odd-choices li + li { border-color: color-mix(in srgb, var(--ink) 24%, var(--paper)); }
+[data-look="arcade"] .odd-choices button { display: grid; grid-template-columns: 2rem 1.5rem minmax(0, 1fr); min-height: 3.15rem; }
+[data-look="arcade"] .odd-choice-letter { font-family: var(--body); font-weight: 700; }
+[data-look="arcade"] .question-context h3,
+[data-look="arcade"] .odd-order h3 { font-family: var(--body); font-size: 1.1rem; }
+[data-look="arcade"] .context-lead { font-weight: 650; }
+[data-look="arcade"] .country-suggestions li[aria-selected="true"],
+[data-look="arcade"] .country-suggestions li:hover { background: var(--ink); color: var(--paper); }
 
 [data-look="arcade"] .reveal,
 [data-look="arcade"] .reveal.is-correct { padding: .55rem 0 .2rem; border: 0; border-top: 1px solid var(--ink); }

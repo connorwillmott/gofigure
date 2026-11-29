@@ -6,7 +6,6 @@
 <meta name="description" content="A quick daily country-statistics puzzle. Guess what the rankings measure.">
 <meta name="theme-color" content="#2339bd">
 <title>Go Figure</title>
-<script src="./look.js"></script>
 <link rel="icon" type="image/svg+xml" href="./favicon.svg?v=arcade">
 <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png">
 <meta property="og:type" content="website">
@@ -33,7 +32,7 @@
 <dialog class="onboarding" id="practice-intro" aria-labelledby="practice-intro-title" aria-describedby="practice-intro-copy practice-game-format">
   <h2 id="practice-intro-title" tabindex="-1">A quick warm-up</h2>
   <p id="practice-intro-copy">Each round shows countries ranked by a hidden statistic. Read the values, then choose what you think they measure.</p>
-  <p id="practice-game-format">This example has no score. The daily game has five rounds: two choices, two typed guesses, and one country ranking.</p>
+  <p id="practice-game-format">This example has no score. The daily game has five Country games rounds, ending with a board of countries to find.</p>
   <div class="controls"><button type="button" class="primary" id="try-practice">Try the example</button><button type="button" class="text-button" id="skip-practice-intro">Skip to game instructions</button></div>
 </dialog>
 <dialog class="restart" id="restart-dialog" aria-labelledby="restart-title">
@@ -44,10 +43,6 @@
     <button class="primary" value="restart">Start over</button>
   </form>
 </dialog>
-<footer class="shell settings">
-  <label>Game edition <select id="edition"></select></label>
-  <label>Game look <select id="look"><option value="arcade" selected>Arcade</option><option value="classic">Classic</option></select></label>
-</footer>
 <script src="./analytics-config.js" defer></script>
 <script src="./analytics.js" defer></script>
 <script src="./week.js" defer></script>

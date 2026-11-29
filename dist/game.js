@@ -1,140 +1,44 @@
-const playtest = [
-  {
-    level: "Easy", answer: "Total population",
-    rows: [["🇮🇳","India","1.4B"],["🇨🇳","China","1.4B"],["🇺🇸","United States","340M"],["🇮🇩","Indonesia","278M"],["🇵🇰","Pakistan","240M"],["🇳🇬","Nigeria","224M"]],
-    aliases: ["population","total population","population size","most populous countries","number of people","people","inhabitants","population by country","country population","countries by population", "how many people live there", "population count"],
-    hot: ["population density", "population growth", "population change", "adult population", "working age population", "registered voters"],
-    warm: ["birth rate", "fertility rate", "urban population", "median age", "life expectancy", "gdp", "labor force", "immigration rate", "household size", "urbanization", "families"],
-    detail: "Population estimates for 2023, rounded. India was slightly ahead of China even though both round to 1.4 billion.",
-    source: "https://population.un.org/wpp/", attribution: "UN World Population Prospects"
-  },
-  {
-    level: "Medium", answer: "Men’s FIFA World Cup titles",
-    rows: [["🇧🇷","Brazil","5"],["🇩🇪","Germany","4"],["🇮🇹","Italy","4",2],["🇦🇷","Argentina","3"],["🇫🇷","France","2"],["🇺🇾","Uruguay","2",5]],
-    aliases: ["world cup","fifa world cup","world cup wins","world cups won","world cup titles","fifa world cup titles","fifa world cup wins","mens world cup","mens world cup titles","mens fifa world cup titles","soccer world cup wins","number of world cup wins","world cup trophies","world cup winners", "mens soccer world cup championships", "football world cups won", "men's fifa world cup championships", "fifa men's world cup titles", "number of men's world cup titles", "world cup championships won by men", "men's football world cup wins", "men's soccer world cup titles",
-      "times a country won the mens world cup",
-      "times a national team won the fifa world cup",
-      "mens national soccer world championships",
-      "how often they won the football world cup",
-      "how many world cups the mens teams have won",
-      "how many times they have been world cup champions",
-      "how many fifa world cup trophies their mens team has",
-      "world cup trophies lifted by the mens national team",
-      "fifa titles won in the mens world cup",
-      "mens senior football world cup winners by titles",
-      "mens soccer world champion titles",
-      "times crowned mens world champions in football",
-      "count of mens fifa world cup trophies",
-      "mens world cup tournament wins",
-      "finals won in the mens fifa world cup"
-    ],
-    hot: ["world cup appearances", "world cup goals", "world cup matches won", "world cup finals", "world cup finals reached", "world cup goals scored", "womens world cup titles", "world cup final wins", "men's world cup runner up finishes", "world cup tournament wins", "fifa world cup championships"],
-    warm: ["fifa rankings", "soccer rankings", "olympic medals", "euro titles", "soccer", "football", "super bowl wins", "superbowl wins", "super bowl titles", "super bowl championships", "nfl championships", "champions league wins", "olympic gold medals", "continental soccer championships", "sports", "international football tournaments", "national soccer teams", "football rankings"],
-    detail: "Men’s tournament titles through 2022. Uruguay won the inaugural tournament in 1930 and won again in 1950.",
-    source: "https://www.fifa.com/en/tournaments/mens/worldcup/articles/teams-most-wins-titles-trophies", attribution: "FIFA"
-  },
-  {
-    level: "Medium", answer: "Number of countries sharing a land border",
-    rows: [["🇨🇳","China","14"],["🇷🇺","Russia","14",1],["🇧🇷","Brazil","10"],["🇫🇷","France","10",3],["🇨🇩","DR Congo","9"],["🇩🇪","Germany","9",5]],
-    aliases: ["borders","land borders","number of borders","number of land borders","bordering countries","neighboring countries","neighbouring countries","number of neighboring countries","number of neighbouring countries","land neighbors","land neighbours","countries they share borders with","countries sharing a land border","number of countries sharing a land border","countries bordered", "number of land neighbors", "countries sharing borders", "how many countries border it by land", "how many land neighbors it has", "number of countries it borders", "countries it shares a land boundary with", "number of neighboring nations by land", "count of countries sharing its land borders",
-      "land neighbour count",
-      "land neighbor count",
-      "number of adjoining countries",
-      "number of contiguous countries",
-      "count of countries directly bordering it",
-      "count of countries with a shared land boundary",
-      "foreign countries bordering it on land",
-      "how many other countries touch it by land",
-      "how many countries it physically borders",
-      "how many different countries it shares a land border with",
-      "how many land borders with other countries it has",
-      "how many neighbouring states share a land boundary",
-      "number of sovereign countries on its land borders",
-      "number of countries connected to it by a land border",
-      "count of international neighbors by land"
-    ],
-    hot: ["border length", "longest border", "number of borders including maritime borders", "length of land borders", "border crossings", "maritime neighbors", "neighbors", "number of land neighbors", "contiguous neighbors", "countries with a shared land boundary", "bordering nations", "land boundary count"],
-    warm: ["time zones", "land area", "coastline length", "number of bordering oceans", "number of time zones", "coastline length", "land area", "maps", "geography", "island countries", "international borders", "country size", "mountain ranges"],
-    detail: "France borders Brazil and Suriname via French Guiana. The displayed counts follow the source’s border conventions.",
-    source: "https://x.com/stats_feed/status/2125663999752646658", attribution: "World of Statistics"
-  },
-  {
-    level: "Hard", answer: "Daily cups of coffee per person",
-    rows: [["🇱🇺","Luxembourg","5.3"],["🇫🇮","Finland","3.8"],["🇸🇪","Sweden","2.6"],["🇳🇴","Norway","2.6"],["🇩🇰","Denmark","2.0"],["🇦🇹","Austria","2.0"],["🇧🇷","Brazil","1.6",12]],
-    aliases: ["coffee","coffee consumption","coffee drinking","cups of coffee","cups of coffee per day","coffee per capita","coffee consumption per capita","daily coffee consumption","daily cups of coffee per person","coffee drunk per person", "coffee intake", "cups of coffee drunk per person", "daily cups per person", "cups per person per day", "cups of coffee per capita per day", "average daily coffee cups per person", "how many cups of coffee people drink per day", "coffee cups consumed per person each day", "daily coffee intake per person",
-      "average cups of coffee per person per day",
-      "average coffee consumption per person per day",
-      "coffee cups drunk daily per capita",
-      "coffee cups per head each day",
-      "cups of coffee per resident per day",
-      "cups of coffee per day for the average person",
-      "coffee consumed daily in cups per person",
-      "average number of coffees drunk each day",
-      "daily coffees per person",
-      "how many coffees people have a day",
-      "how many cups of coffee the average person drinks daily",
-      "how much coffee one person drinks in a day",
-      "cups of coffee a person drinks on a typical day",
-      "average cups of coffee drunk by one person every day",
-      "per person coffee consumption in cups per day"
-    ],
-    hot: ["coffee production", "coffee exports", "coffee imports", "coffee sales", "coffee grown", "coffee beans", "coffee shops", "coffee sold", "coffee per household", "coffee bean imports", "coffee consumption per person", "coffee cups per day", "coffee consumption by capita", "daily caffeine from coffee"],
-    warm: ["tea", "tea consumption", "beer consumption", "alcohol consumption", "caffeine consumption", "caffeine", "beverage consumption", "energy drink consumption", "tea drunk per person", "cafes per capita", "cafes", "drinks", "hot drink consumption", "coffee culture", "beverage preferences", "milk consumption"],
-    detail: "These are Cafely’s 2025 estimates of daily coffee consumption across the countries it compared.",
-    source: "https://cafely.com/blogs/research/which-country-consumes-the-most-coffee", attribution: "Cafely, 2025"
-  },
-  {
-    level: "Difficult", answer: "Number of three-star Michelin restaurants",
-    rows: [["🇫🇷","France","31"],["🇯🇵","Japan","20"],["🇪🇸","Spain","16"],["🇺🇸","United States","16",3],["🇮🇹","Italy","15"],["🇩🇪","Germany","12"]],
-    aliases: ["3 star michelin restaurants","three star michelin restaurants","michelin three star restaurants","michelin 3 star restaurants","number of three star michelin restaurants","three michelin stars","3 michelin stars","restaurants with three michelin stars","restaurants with 3 michelin stars", "restaurants awarded three michelin stars", "michelin restaurants with three stars"],
-    hot: ["michelin stars", "michelin restaurants", "michelin starred restaurants", "michelin star restaurants", "most michelin stars", "michelin", "two star michelin restaurants", "two star restaurants", "michelin star count", "michelin stars per capita"],
-    warm: ["fine dining", "number of restaurants", "restaurants", "best restaurants", "restaurant awards", "fine dining spending", "celebrity chefs", "restaurant reservations", "food", "chefs"],
-    detail: "Counts from the rankings compiled from 2025–2026 Michelin Guide editions. The source groups Monaco with France.",
-    source: "https://twiscan.com/en/x/stats_feed", attribution: "World of Statistics, via Michelin Guide"
-  }
+(async function startGoFigure() {
+const catalog = await window.GoFigureCatalog;
+const {manifest,edition,payload,demo:demoPuzzle,shareReferral} = catalog;
+const reviewMode = new URLSearchParams(location.search).get("review") === "1";
+if (!payload) return;
+const questionStyle = "country-games";
+const basePuzzles = payload.questions;
+const puzzles = [
+  basePuzzles[0],
+  basePuzzles[1],
+  {...payload.countryGames.oddOneOut,type:"odd-one-out"},
+  basePuzzles[4],
+  {...basePuzzles[3],type:"country-board",boardLimit:Math.min(7,basePuzzles[3].rows.length)}
 ];
-
-const editionIds = Object.keys(editions);
-const pacificDate = new Intl.DateTimeFormat("en-CA", {
-  timeZone: "America/Los_Angeles", year: "numeric", month: "2-digit", day: "2-digit"
-}).format(new Date());
-const startDate = Date.UTC(2026, 10, 27);
-const day = Math.floor((Date.parse(pacificDate + "T00:00:00Z") - startDate) / 86400000);
-const query = new URLSearchParams(location.search);
-const requested = query.get("game");
-const shareReferral = query.get("ref") === "scorecard";
-const defaultId = editionIds[Math.min(6, Math.max(0, day))];
-const edition = requested === "playtest" || editionIds.includes(requested) ? requested : defaultId;
-const schedule = edition === "playtest" ? ["P.1","P.2","P.3","P.4","P.5"] : schedules[editionIds.indexOf(edition)];
-const puzzles = schedule.map((ref,index)=>curate(ref,index,editions,playtest));
-const storageKey = "go-figure-mixed-v1-" + edition;
+const storageKey = "go-figure-country-v4-" + edition;
+const previousCountryStorageKeys = ["go-figure-country-v3-","go-figure-country-v2-","go-figure-country-v1-"].map(prefix=>prefix+edition);
+const roundPoints = round => Number.isFinite(round.score) ? round.score : 0;
 const demoStorageKey = "go-figure-demo-seen-v1";
-const demoPuzzle = curate("1.2", 1, editions, playtest);
-const picker = document.querySelector("#edition");
-for (const id of [...editionIds, "playtest"]) {
-  picker.add(new Option(id === "playtest" ? "Original playtest" : id, id, false, id === edition));
-}
-picker.onchange = () => { location.search = "?game=" + picker.value; };
-history.replaceState(null, "", "?game=" + edition);
+history.replaceState(null, "", `?game=${edition}${reviewMode ? "&review=1" : ""}`);
 const game = document.querySelector("#game");
 const progress = document.querySelector("#progress");
 const roundTrack = document.querySelector("#round-track");
 const restart = document.querySelector("#restart");
 const restartDialog = document.querySelector("#restart-dialog");
 const practiceIntro = document.querySelector("#practice-intro");
-const analytics = window.GoFigureAnalytics || {track() {}};
+const analytics = reviewMode ? {track() {}} : (window.GoFigureAnalytics || {track() {}});
 const questionProperties = (puzzle, round) => ({
   edition,
   question_number: state.index + 1,
   question_type: puzzle.type,
   difficulty: puzzle.level,
-  answer_mode: round.converted ? "converted_choice" : puzzle.type === "choice" ? "multiple_choice" : puzzle.type === "ranking" ? "ranking" : "free_form",
+  answer_mode: round.converted ? "converted_choice" : puzzle.type === "choice" ? "multiple_choice" : puzzle.type === "ranking" ? "ranking" : puzzle.type === "country-board" ? "country_board" : puzzle.type === "odd-one-out" ? "odd_one_out" : "free_form",
+  question_style: questionStyle,
   referral_source: state?.referralSource || (shareReferral ? "scorecard" : null)
 });
 function trackQuestionCompleted(puzzle, round) {
-  const attempts = puzzle.type === "free" && !round.converted
-    ? round.guesses.length + (round.solved ? 1 : 0)
-    : round.solved || puzzle.type === "choice" || round.converted || puzzle.type === "ranking" ? 1 : round.guesses.length;
+  const attempts = puzzle.type === "country-board" ? round.guesses.length
+    : puzzle.type === "odd-one-out" ? (round.selected === undefined ? 0 : 1)
+    : puzzle.type === "free" && !round.converted
+      ? round.guesses.length + (round.solved ? 1 : 0)
+      : round.solved || puzzle.type === "choice" || round.converted || puzzle.type === "ranking" ? 1 : round.guesses.length;
   analytics.track("question_completed", {
     ...questionProperties(puzzle, round),
     outcome: round.solved ? "correct" : round.outcome === "Partial credit" ? "partial_credit" : round.outcome === "Gave up" ? "gave_up" : "incorrect",
@@ -144,10 +48,16 @@ function trackQuestionCompleted(puzzle, round) {
     duration_seconds: round.analyticsStartedAt ? Math.round((Date.now() - round.analyticsStartedAt) / 1000) : null
   });
 }
-const fresh = () => ({ version: 3, index: 0, rounds: puzzles.map(startRound) });
+const fresh = () => ({ version: 4, index: 0, rounds: puzzles.map(startRound) });
 function restore() {
+  let previousKey=null;
   try {
-    const saved = JSON.parse(localStorage.getItem(storageKey));
+    let raw=localStorage.getItem(storageKey);
+    if(!raw) for(const oldKey of previousCountryStorageKeys) {
+      raw=localStorage.getItem(oldKey);
+      if(raw) {previousKey=oldKey;break;}
+    }
+    const saved = JSON.parse(raw);
     if (saved && Number.isInteger(saved.index) && saved.index >= 0 && saved.index <= puzzles.length && saved.rounds.length === puzzles.length && saved.rounds.every(round => Array.isArray(round.guesses) && [null, 0, 1, 2, 3, 4, 5].includes(round.score))) {
       if (!saved.version) {
         for (const round of saved.rounds) {
@@ -157,7 +67,19 @@ function restore() {
         saved.version = 2;
       }
       for (const round of saved.rounds) delete round.hintsUsed;
-      saved.version = 3;
+      for (const round of saved.rounds) if(round.outcome==="Gave up" && round.score===null) round.score=0;
+      saved.version = 4;
+      if(previousKey===`go-figure-country-v3-${edition}`) {
+        [saved.rounds[3],saved.rounds[4]]=[saved.rounds[4],saved.rounds[3]];
+        if(saved.index===4) saved.index=3;
+        saved.analyticsCompleted=false;
+        try { localStorage.setItem(storageKey,JSON.stringify(saved)); } catch {}
+      } else if(previousKey) {
+        saved.rounds=[...saved.rounds.slice(0,2),...puzzles.slice(2).map(startRound)];
+        saved.index=Math.min(saved.index,2);
+        saved.analyticsCompleted=false;
+        try { localStorage.setItem(storageKey,JSON.stringify(saved)); } catch {}
+      }
       return saved;
     }
   } catch {}
@@ -183,7 +105,7 @@ function startDailyGame() {
   state = fresh();
   state.startedAt = Date.now();
   state.referralSource = shareReferral ? "scorecard" : null;
-  analytics.track("game_started", { edition, question_count: puzzles.length, referral_source: state.referralSource });
+  analytics.track("game_started", { edition, question_count: puzzles.length, question_style: questionStyle, referral_source: state.referralSource });
   save();
   show("heading");
 }
@@ -233,13 +155,104 @@ function showPracticeDemo(focus) {
 restart.onclick = () => { restartDialog.returnValue = ""; restartDialog.showModal(); };
 restartDialog.addEventListener("close", () => {
   if (restartDialog.returnValue !== "restart") return;
-  analytics.track("game_restarted", { edition, question_reached: state ? Math.min(state.index + 1, puzzles.length) : 0 });
+  analytics.track("game_restarted", { edition, question_style: questionStyle, question_reached: state ? Math.min(state.index + 1, puzzles.length) : 0 });
   state = null;
   feedback = "";
   save();
   show("heading");
 });
 const normalize = value => value.toLowerCase().normalize("NFKD").replace(/[\u0300-\u036f]/g, "").replace(/[’']/g, "").replace(/[^a-z0-9]+/g, " ").trim().replace(/^(the |most )/, "");
+const countryAliases = {
+  us:"united states",usa:"united states",america:"united states", "united states of america":"united states",
+  uk:"united kingdom",britain:"united kingdom", "great britain":"united kingdom",
+  turkey:"turkiye", turkiye:"turkiye", "turkey turkiye":"turkiye", "viet nam":"vietnam", "korea south":"south korea", "republic of korea":"south korea",
+  drc:"dr congo", congo:"dr congo", "congo kinshasa":"dr congo", "democratic republic of congo":"dr congo", "democratic republic of the congo":"dr congo",
+  "congo the democratic republic of the":"dr congo", "congo democratic republic":"dr congo", "dr congo congo kinshasa":"dr congo",
+  "congo brazzaville":"republic of the congo", "congo rep":"republic of the congo", "republic of the congo congo brazzaville":"republic of the congo",
+  "cote d ivoire":"ivory coast", "cote divoire":"ivory coast", "ivory coast cote d ivoire":"ivory coast", "ivory coast cote divoire":"ivory coast",
+  "cape verde cabo verde":"cape verde", "cabo verde":"cape verde",
+  "palestine":"west bank and gaza", "palestinian territories":"west bank and gaza", "palestine west bank and gaza":"west bank and gaza",
+  "russian federation":"russia", "somalia fed rep":"somalia",
+  "korea democratic peoples republic":"north korea", "korea the democratic peoples republic of":"north korea", "democratic peoples republic of korea":"north korea",
+  "iran islamic republic of":"iran", "lao peoples democratic republic":"laos", "brunei darussalam":"brunei",
+  "moldova republic of":"moldova", "syrian arab republic":"syria", "tanzania united republic of":"tanzania",
+  "venezuela bolivarian republic of":"venezuela", "bolivia plurinational state of":"bolivia"
+};
+function canonicalCountry(value) {
+  const key=normalize(String(value || ""));
+  return countryAliases[key] || key;
+}
+const countryRegionNames = new Intl.DisplayNames(["en"],{type:"region"});
+const countryNameOverrides = {
+  CV:"Cape Verde (Cabo Verde)", CG:"Republic of the Congo (Congo-Brazzaville)",
+  CI:"Ivory Coast (Côte d’Ivoire)", CD:"DR Congo (Congo-Kinshasa)",
+  PS:"Palestine (West Bank and Gaza)", TR:"Turkey (Türkiye)"
+};
+const countryCodes = `AF AL DZ AD AO AG AR AM AU AT AZ BS BH BD BB BY BE BZ BJ BT BO BA BW BR BN BG BF BI CV KH CM CA CF TD CL CN CO KM CG CR CI HR CU CY CZ KP CD DK DJ DM DO EC EG SV GQ ER EE SZ ET FJ FI FR GA GM GE DE GH GR GD GT GN GW GY HT HN HU IS IN ID IR IQ IE IL IT JM JP JO KZ KE KI KW KG LA LV LB LS LR LY LI LT LU MG MW MY MV ML MT MH MR MU MX FM MC MN ME MA MZ MM NA NR NP NL NZ NI NE NG MK NO OM PK PW PS PA PG PY PE PH PL PT QA KR MD RO RU RW KN LC VC WS SM ST SA SN RS SC SL SG SK SI SB SO ZA SS ES LK SD SR SE CH SY TJ TZ TH TL TG TO TT TN TR TM TV UG UA AE GB US UY UZ VU VA VE VN YE ZM ZW`.split(/\s+/);
+const countryFlagForCode = code => String.fromCodePoint(...[...code].map(letter => 127397 + letter.charCodeAt(0)));
+const countryCatalog = countryCodes.map(code=>({code,name:countryNameOverrides[code] || countryRegionNames.of(code),flag:countryFlagForCode(code)})).sort((a,b)=>a.name.localeCompare(b.name));
+function editDistance(a,b) {
+  if(Math.abs(a.length-b.length)>2) return 3;
+  let previous=Array.from({length:b.length+1},(_,i)=>i);
+  for(let i=1;i<=a.length;i++) {
+    const current=[i];
+    for(let j=1;j<=b.length;j++) current[j]=Math.min(current[j-1]+1,previous[j]+1,previous[j-1]+(a[i-1]===b[j-1]?0:1));
+    previous=current;
+  }
+  return previous[b.length];
+}
+function countrySuggestions(query) {
+  const q=normalize(query);
+  if(!q) return [];
+  const aliases=Object.entries(countryAliases);
+  return countryCatalog.map(country=>{
+    const key=canonicalCountry(country.name);
+    const terms=[normalize(country.name),...aliases.filter(([,target])=>target===key).map(([alias])=>alias)];
+    let score=Infinity;
+    for(const term of terms) {
+      if(term.startsWith(q)) score=Math.min(score,0);
+      else if(term.split(" ").some(word=>word.startsWith(q))) score=Math.min(score,1);
+      else if(term.includes(q)) score=Math.min(score,2);
+      else if(q.length>=3) {
+        const distance=Math.min(...term.split(" ").map(word=>editDistance(q,word)),editDistance(q,term));
+        const allowance=q.length>=7?2:1;
+        if(distance<=allowance) score=Math.min(score,3+distance);
+      }
+    }
+    return {country,score};
+  }).filter(item=>Number.isFinite(item.score)).sort((a,b)=>a.score-b.score||a.country.name.localeCompare(b.country.name)).slice(0,8).map(item=>item.country);
+}
+function countryBoardView(puzzle,round,finished) {
+  const hits=new Set(round.hits || []);
+  const visibleLimit=finished && round.boardExpanded ? puzzle.rows.length : puzzle.boardLimit;
+  const entries=puzzle.rows.slice(0,visibleLimit);
+  return `<section class="question-context"><p class="context-lead">Top ${puzzle.boardLimit} by</p><h3>${puzzle.answer}</h3></section><ol class="board country-board" aria-label="Top ${puzzle.boardLimit} countries">${entries.map(([flag,country,value],index)=>{
+    const known=finished || hits.has(index);
+    return `<li class="row country-answer${hits.has(index)?" is-hit":""}"><span class="rank">${index+1}</span><span class="country">${known?`${flag?`<span class="flag" aria-hidden="true">${flag}</span> `:""}${country}`:"········"}</span><span class="value">${known?formatFigure(puzzle,value,true):""}</span></li>`;
+  }).join("")}</ol>${finished && puzzle.rows.length>puzzle.boardLimit?`<button type="button" class="text-button" id="expand-board" aria-expanded="${!!round.boardExpanded}">${round.boardExpanded?"Show the scored board":`Show ${puzzle.rows.length-puzzle.boardLimit} more countries`}</button>`:""}`;
+}
+function oddOneOutView(puzzle,round,finished) {
+  const choices=`<ol class="odd-choices" aria-label="Choose the country outside the top five">${round.options.map((option,index)=>{
+    const odd=option==="odd-out";
+    const [flag,country]=odd?[puzzle.oddOut.flag,puzzle.oddOut.country]:puzzle.rows[option];
+    const selected=round.selected===option;
+    const stateClass=finished?(odd?" is-answer":selected?" is-miss":" is-muted"):"";
+    return `<li><button type="button" data-odd-choice="${index}" class="odd-choice${stateClass}" ${finished?"disabled":""}><span class="odd-choice-letter" aria-hidden="true">${String.fromCharCode(65+index)}</span><span class="flag" aria-hidden="true">${flag||""}</span><span class="odd-choice-country">${country}</span></button></li>`;
+  }).join("")}</ol>`;
+  if(!finished) return `<section class="question-context"><p class="context-lead">Four countries rank in the top five for</p><h3>${puzzle.answer}</h3><p class="message">Choose the one outside that group.</p></section>${choices}`;
+  const ordered=[...puzzle.rows.slice(0,5),[puzzle.oddOut.flag,puzzle.oddOut.country,puzzle.oddOut.value,puzzle.oddOut.rank]]
+    .map((row,index)=>({row,rank:row[3]??index+1}))
+    .sort((a,b)=>a.rank-b.rank);
+  return `<section class="question-context"><p class="context-lead">Four countries rank in the top five for</p><h3>${puzzle.answer}</h3><p class="message">Choose the one outside that group.</p></section>${choices}<section class="odd-order"><h3>Actual order</h3><p class="message">Highest to lowest, including the country outside the top five.</p><ol class="board">${ordered.map(({row,rank})=>`<li class="row"><span class="rank">${rank}</span><span class="country">${row[0]?`<span class="flag" aria-hidden="true">${row[0]}</span> `:""}${row[1]}</span><span class="value">${formatFigure(puzzle,row[2],true)}</span></li>`).join("")}</ol></section>`;
+}
+function finishCountryBoard(puzzle,round,outcome) {
+  round.score=(round.hits || []).length;
+  round.solved=round.score===5;
+  round.outcome=round.solved?"Five hits":outcome==="Gave up"?"Gave up":round.score?"Partial credit":"Incorrect";
+  round.pairReport=`You found ${round.score} of ${puzzle.boardLimit} countries on the board.`;
+  trackQuestionCompleted(puzzle,round);
+  save();show("reveal");if(round.solved)celebrateCorrect();
+}
 function rankingComparison(puzzle, round) {
   const submitted = round.submittedOrder || round.order;
   const correct = round.correctOrder || rankingIndices(puzzle);
@@ -307,10 +320,11 @@ function show(focus) {
     game.innerHTML = `
       <section class="welcome">
         <h2 tabindex="-1">How to play</h2>
-        <p>Five questions, 25 possible points.</p>
-        <ol><li>Choose the metric in the first two rounds. Each choice is final.</li>
-        <li>Type your guesses in rounds three and four. Each miss costs one point. You can switch to choices for up to 2 points.</li>
-        <li>Finish by ordering countries from highest to lowest. Each correctly ordered pair counts.</li>
+        <p>Five rounds · up to 25 points.</p>
+        <ol><li><strong>Rounds 1–2 · Choose the statistic.</strong> Read the country figures and choose what they measure. Each answer is final and can earn up to 5 points.</li>
+        <li><strong>Round 3 · Odd one out.</strong> Four countries are in the category’s top five; one is outside it. Choose the outsider.</li>
+        <li><strong>Round 4 · Rank the countries.</strong> Put four countries from highest to lowest. Earn points for each pair you place in the correct relative order.</li>
+        <li><strong>Round 5 · Find countries.</strong> Guess countries on the hidden Top ${Math.min(7,puzzles[4].rows.length)} board. You get five guesses total and earn 1 point for each country you find there.</li>
         </ol>
         <button class="primary" id="start">Start puzzle</button>
       </section>`;
@@ -326,12 +340,13 @@ function show(focus) {
   }
   progress.textContent = puzzle ? `Round ${index + 1} of ${puzzles.length}` : "Puzzle complete";
   if (!puzzle) {
-    const total = rounds.reduce((sum, round) => sum + round.score, 0);
+    const total = rounds.reduce((sum, round) => sum + roundPoints(round), 0);
     if (!state.analyticsCompleted) {
       state.analyticsCompleted = true;
       save();
       analytics.track("game_completed", {
         edition,
+        question_style: questionStyle,
         question_count: rounds.length,
         questions_solved: rounds.filter(round => round.solved).length,
         total_points: total,
@@ -339,17 +354,24 @@ function show(focus) {
         duration_seconds: state.startedAt ? Math.round((Date.now() - state.startedAt) / 1000) : null
       });
     }
+    if (reviewMode && window.parent !== window) {
+      window.parent.postMessage({ type: "gofigure:review-complete", edition, questionStyle }, location.origin);
+    }
     const squares = rounds.map(round => round.solved ? "🟩" : round.score ? "🟨" : "⬜").join(" ");
     game.innerHTML = `
       <section class="results"><h2 tabindex="-1">${total} / 25</h2>
       <p class="summary">${rounds.filter(round => round.solved).length} of 5 questions solved</p>
-      <ol>${puzzles.map((item, i) => `<li class="result-row"><span>${item.answer}</span><strong>${rounds[i].outcome || (rounds[i].solved ? "Solved" : "Gave up")} · ${rounds[i].score}/5</strong></li>`).join("")}</ol>
+      <ol>${puzzles.map((item, i) => `<li class="result-row"><span>${item.answer}</span><strong>${rounds[i].outcome || (rounds[i].solved ? "Solved" : "Gave up")} · ${roundPoints(rounds[i])}/5</strong></li>`).join("")}</ol>
       <div class="controls"><button type="button" class="primary" id="copy">Copy scorecard</button></div>
       <p class="message" role="status" id="copy-status"></p><textarea class="share" id="share-text" aria-label="Scorecard text" readonly hidden></textarea></section>`;
     game.querySelector("#copy").onclick = async () => {
       const shareUrl = new URL(location.href);
       shareUrl.searchParams.set("ref", "scorecard");
-      const share = `Go Figure · ${edition}\n${squares} ${total}/25\n${shareUrl}`;
+      const releaseDate = manifest.releaseSchedule?.find(item => item.edition === edition)?.date;
+      const gameLabel = releaseDate
+        ? new Date(`${releaseDate}T12:00:00`).toLocaleDateString(undefined, { year: "numeric", month: "short", day: "numeric" })
+        : edition;
+      const share = `Go Figure · ${gameLabel}\n${squares} ${total}/25\n${shareUrl}`;
       analytics.track("scorecard_share_clicked", { edition, total_points: total });
       try {
         await navigator.clipboard.writeText(share);
@@ -374,6 +396,8 @@ function show(focus) {
   const finished = round.score !== null;
   const remaining = Math.max(0, 5 - round.guesses.length);
   const ranking = puzzle.type === "ranking";
+  const countryBoard = puzzle.type === "country-board";
+  const oddOneOut = puzzle.type === "odd-one-out";
   const choice = puzzle.type === "choice" || round.converted === true;
   const showUnits = finished || !choice;
   const order = ranking ? rankingIndices(puzzle) : [];
@@ -383,30 +407,44 @@ function show(focus) {
     Warm: "Related topic, but a different measure.",
     Cold: "Try a different topic."
   }[feedback];
-  const guessStatus = feedback
-    ? `${feedback} · ${feedbackGuide} · ${round.guesses.length <= 5 ? "−1 point" : "No points left to lose"} · ${remaining ? `${remaining} scoring ${remaining === 1 ? "guess" : "guesses"} left` : "keep guessing for a zero-point solve"}`
+  const guessStatus = countryBoard ? (round.boardFeedback || `${remaining} guesses left · one point for each country on the board`)
+    : feedback ? `${feedback} · ${feedbackGuide} · ${round.guesses.length <= 5 ? "−1 point" : "No points left to lose"} · ${remaining ? `${remaining} scoring ${remaining === 1 ? "guess" : "guesses"} left` : "keep guessing for a zero-point solve"}`
     : lastGuess ? judge(puzzle, lastGuess) : "";
   const resultKind = round.solved ? "correct" : round.score > 0 ? "partial" : round.outcome === "Gave up" ? "revealed" : "wrong";
-  const resultLabel = round.solved ? "Correct" : round.score > 0 ? "Partial credit" : round.outcome === "Gave up" ? "Answer revealed" : "Not quite";
-  game.innerHTML = `
-    <div class="round"><h2 tabindex="-1">${ranking ? puzzle.answer : "Guess the metric"}</h2></div>
-    ${ranking && finished ? rankingComparison(puzzle, round) : ranking ? rankingView(puzzle,round) : `<ol id="ranking" class="board" aria-label="Ranked countries">${puzzle.rows.map(([flag, country, value, rank], i) =>
+  const resultLabel = round.solved ? (countryBoard ? "Five hits" : "Correct") : round.score > 0 ? "Partial credit" : round.outcome === "Gave up" ? "Answer revealed" : countryBoard ? "No countries found" : "Not quite";
+  const questionNote = puzzle.questionNote ? `<p class="message question-note">${puzzle.questionNote}</p>` : "";
+  const questionTitle = ranking ? "Rank the countries" : countryBoard ? "Find countries" : oddOneOut ? "Pick the odd one out" : "Guess the metric";
+  const questionContent = ranking
+    ? finished ? rankingComparison(puzzle, round) : rankingView(puzzle,round)
+    : countryBoard ? countryBoardView(puzzle,round,finished)
+    : oddOneOut ? oddOneOutView(puzzle,round,finished)
+    : `<ol id="ranking" class="board" aria-label="Ranked countries">${puzzle.rows.map(([flag, country, value, rank], i) =>
       `<li class="row"${i >= 5 && !round.expanded ? " hidden" : ""}><span class="rank">${rank ?? i + 1}</span><span class="country">${flag ? `<span class="flag" aria-hidden="true">${flag}</span> ` : ""}${country}</span><span class="value">${formatFigure(puzzle, value, finished, showUnits)}</span></li>`
     ).join("")}</ol>
-    ${puzzle.rows.length > 5 ? `<button type="button" class="text-button" id="expand" aria-expanded="${!!round.expanded}" aria-controls="ranking">${round.expanded ? "Show fewer countries" : "Show " + (puzzle.rows.length - 5) + " more countries"}</button>` : ""}`}
+    ${puzzle.rows.length > 5 ? `<button type="button" class="text-button" id="expand" aria-expanded="${!!round.expanded}" aria-controls="ranking">${round.expanded ? "Show fewer countries" : "Show " + (puzzle.rows.length - 5) + " more countries"}</button>` : ""}`;
+  game.innerHTML = `
+    <div class="round"><h2 tabindex="-1">${questionTitle}</h2></div>
+    ${questionNote}
+    ${questionContent}
     ${finished ? `
       <section class="reveal is-${resultKind}${focus === "reveal" ? " is-fresh" : ""}" tabindex="-1" aria-labelledby="answer"><div class="result-heading"><p class="outcome" role="status" aria-label="${resultLabel}. ${round.score} of 5 points earned.">${resultLabel}</p><p class="points-earned" aria-label="${round.score} of 5 points earned"><span aria-hidden="true">${round.score ? "+" : ""}</span><span aria-hidden="true" data-score-counter>${round.score && focus === "reveal" ? "0" : round.score}</span><span aria-hidden="true"> / 5 points</span><span class="sr-only">${round.score} of 5 points earned</span></p></div>
       <h2 id="answer">${puzzle.answer}</h2>
       <p>${round.pairReport || ""}</p><p>${puzzle.year} · ${puzzle.detail.replace(/^2022 · /,"")}</p><a href="${puzzle.source}" target="_blank" rel="noopener noreferrer">${puzzle.attribution}</a></section>
       <div class="controls"><button class="primary" id="next">${index === puzzles.length - 1 ? "See score" : "Next round"}</button></div>`
     : `
-      ${ranking ? "" : choice ? `${round.converted ? `<p class="message">Choice mode · up to 2 points for this question.</p>` : ""}${choiceView(round)}` : `<form><input aria-label="Your guess" aria-describedby="guess-help" name="guess" placeholder="Type your guess" maxlength="120" autocomplete="off" required><button class="primary">Guess</button></form>
+      ${ranking ? "" : countryBoard ? `<form id="country-guess-form"><div class="country-autocomplete"><input aria-label="Guess a country" aria-describedby="guess-help" aria-autocomplete="list" aria-controls="country-suggestions" aria-expanded="false" role="combobox" name="country" placeholder="Guess a country" maxlength="80" autocomplete="off" required><ul id="country-suggestions" class="country-suggestions" role="listbox" aria-label="Country suggestions" hidden></ul></div><button class="primary">Guess</button></form><p class="message guess-status" role="status">${guessStatus}</p><p class="message" id="guess-help">${remaining} guesses left · one point for each country found.</p>` : oddOneOut ? "" : choice ? `${round.converted ? `<p class="message">Choice mode · up to 2 points for this question.</p>` : ""}${choiceView(round)}` : `<form><input aria-label="Your guess" aria-describedby="guess-help" name="guess" placeholder="Type your guess" maxlength="120" autocomplete="off" required><button class="primary">Guess</button></form>
       <p class="message guess-status${feedback ? " is-wrong" : ""}" role="status">${guessStatus}</p>
       <p class="message" id="guess-help">${feedback ? "Try another way to describe it." : remaining ? `${remaining} scoring ${remaining === 1 ? "guess" : "guesses"} left` : "Keep guessing for a zero-point solve"}.</p>`}
       ${puzzle.type==="free" && !choice ? `<button class="text-button" id="convert" type="button">Switch to choices · max 2 points</button>` : ""}
       <button class="text-button" id="give-up" type="button">Give up</button>`
     }`;
   const expand = game.querySelector("#expand");
+  const expandBoard = game.querySelector("#expand-board");
+  if (expandBoard) expandBoard.onclick = () => {
+    round.boardExpanded = !round.boardExpanded;
+    save();
+    show();
+  };
   if (expand) expand.onclick = () => {
     round.expanded = !round.expanded;
     if (round.expanded) analytics.track("ranking_list_expanded", questionProperties(puzzle, round));
@@ -427,6 +465,10 @@ function show(focus) {
       show("choices");
     };
     function giveUp() {
+      if(countryBoard) {
+        finishCountryBoard(puzzle,round,"Gave up");
+        return;
+      }
       round.solved = false;
       round.score = 0;
       round.outcome = "Gave up";
@@ -435,6 +477,79 @@ function show(focus) {
       show("reveal");
     }
     game.querySelector("#give-up").onclick = giveUp;
+    const countryGuessForm=game.querySelector("#country-guess-form");
+    if(countryGuessForm) countryGuessForm.onsubmit=event=>{
+      event.preventDefault();
+      const guess=canonicalCountry(countryGuessForm.elements.country.value);
+      if(!guess) return;
+      if(round.guesses.includes(guess)) {
+        round.boardFeedback="You already tried that country. It didn’t use a guess.";
+        show("input");
+        return;
+      }
+      round.guesses.push(guess);
+      const boardRows=puzzle.rows.slice(0,puzzle.boardLimit);
+      const hitIndex=boardRows.findIndex(row=>canonicalCountry(row[1])===guess);
+      if(hitIndex>=0) {
+        round.hits ||= [];
+        round.hits.push(hitIndex);
+        round.boardFeedback=`On the board: #${hitIndex+1}. ${round.hits.length} found · ${Math.max(0,5-round.guesses.length)} guesses left.`;
+      } else {
+        const outsideIndex=puzzle.rows.findIndex(row=>canonicalCountry(row[1])===guess);
+        round.boardFeedback=outsideIndex>=puzzle.boardLimit
+          ? `Just outside the Top ${puzzle.boardLimit}. ${Math.max(0,5-round.guesses.length)} guesses left.`
+          : `Not on the board. ${Math.max(0,5-round.guesses.length)} guesses left.`;
+      }
+      if(round.guesses.length>=5) finishCountryBoard(puzzle,round,"Out of guesses");
+      else {save();show("input");}
+    };
+    if(countryGuessForm) {
+      const input=countryGuessForm.elements.country;
+      const list=countryGuessForm.querySelector("#country-suggestions");
+      let active=-1;
+      const closeSuggestions=()=>{list.hidden=true;list.innerHTML="";input.setAttribute("aria-expanded","false");input.removeAttribute("aria-activedescendant");active=-1;};
+      const updateSuggestions=()=>{
+        const matches=countrySuggestions(input.value);
+        list.innerHTML=matches.map((country,index)=>`<li id="country-suggestion-${index}" role="option" aria-selected="false" data-country-suggestion="${index}" data-country-name="${encodeURIComponent(country.name)}"><span aria-hidden="true">${country.flag}</span> ${country.name}</li>`).join("");
+        list.hidden=matches.length===0;
+        input.setAttribute("aria-expanded",String(matches.length>0));
+        input.removeAttribute("aria-activedescendant");
+        active=-1;
+      };
+      const selectSuggestion=option=>{input.value=decodeURIComponent(option.dataset.countryName);closeSuggestions();input.focus();};
+      input.addEventListener("input",updateSuggestions);
+      input.addEventListener("keydown",event=>{
+        const options=[...list.querySelectorAll("[role=option]")];
+        if(event.key==="Escape"){closeSuggestions();return;}
+        if(list.hidden||!options.length)return;
+        if(event.key==="ArrowDown"||event.key==="ArrowUp") {
+          event.preventDefault();
+          active=(active+(event.key==="ArrowDown"?1:-1)+options.length)%options.length;
+          options.forEach((option,index)=>option.setAttribute("aria-selected",String(index===active)));
+          input.setAttribute("aria-activedescendant",options[active].id);
+        } else if(event.key==="Enter"&&active>=0) {
+          event.preventDefault();selectSuggestion(options[active]);
+        }
+      });
+      list.addEventListener("pointerdown",event=>{
+        const option=event.target.closest("[data-country-suggestion]");
+        if(!option)return;
+        event.preventDefault();selectSuggestion(option);
+      });
+      input.addEventListener("blur",()=>setTimeout(closeSuggestions,120));
+    }
+    for(const button of game.querySelectorAll("[data-odd-choice]")) button.onclick=()=>{
+      const selected=round.options[Number(button.dataset.oddChoice)];
+      round.selected=selected;
+      round.solved=selected==="odd-out";
+      round.score=round.solved?5:0;
+      round.outcome=round.solved?"Correct":"Incorrect";
+      round.pairReport=round.solved
+        ? `${puzzle.oddOut.country} is outside the top five for this category.`
+        : `${puzzle.oddOut.country} is the only choice outside the top five for this category.`;
+      trackQuestionCompleted(puzzle,round);
+      save();show("reveal");if(round.solved)celebrateCorrect();
+    };
     for(const button of game.querySelectorAll("[data-choice]")) button.onclick=()=>{
       round.solved=round.options[Number(button.dataset.choice)]===puzzle.answer;
       round.score=round.solved ? (round.converted ? Math.min(2, remaining) : remaining) : 0;
@@ -453,7 +568,7 @@ function show(focus) {
       trackQuestionCompleted(puzzle, round);
       save();show("reveal");if(round.solved) celebrateCorrect();
     });
-    if(form) form.onsubmit = event => {
+    if(form && !countryBoard) form.onsubmit = event => {
       event.preventDefault();
       const guess = normalizeGuess(form.elements.guess.value);
       if (guess === "give up") {
@@ -499,3 +614,5 @@ function show(focus) {
 }
 analytics.track("app_opened", { edition, saved_game: state !== null, referral_source: shareReferral ? "scorecard" : null });
 show();
+
+})().catch(error => console.error("Go Figure could not start:", error));
