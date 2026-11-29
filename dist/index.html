@@ -3,19 +3,6 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<script>
-(() => {
-  const query = new URLSearchParams(location.search);
-  const isLocalReviewHost = location.hostname === "localhost" || location.hostname === "127.0.0.1";
-  const reviewMode = isLocalReviewHost && query.get("review") === "1";
-  window.GoFigureUrlContext = {
-    reviewMode,
-    requested: reviewMode ? query.get("game") : null,
-    shareReferral: query.get("ref") === "scorecard"
-  };
-  if (!reviewMode && location.search) history.replaceState(null, "", `${location.pathname || "/"}${location.hash}`);
-})();
-</script>
 <meta name="description" content="A quick daily country-statistics puzzle. Guess what the rankings measure.">
 <meta name="theme-color" content="#2339bd">
 <title>Go Figure</title>
@@ -51,6 +38,7 @@
     <button class="primary" value="restart">Start over</button>
   </form>
 </dialog>
+<script src="./url-context.js" defer></script>
 <script src="./analytics-config.js" defer></script>
 <script src="./analytics.js" defer></script>
 <script src="./week.js" defer></script>
