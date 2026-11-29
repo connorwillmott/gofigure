@@ -1,6 +1,6 @@
 (async function startGoFigure() {
 const catalog = await window.GoFigureCatalog;
-const {manifest,edition,payload,demo:demoPuzzle,shareReferral} = catalog;
+const {manifest,edition,gameDate,payload,demo:demoPuzzle,shareReferral} = catalog;
 const reviewMode = new URLSearchParams(location.search).get("review") === "1";
 if (!payload) return;
 const questionStyle = "country-games";
@@ -447,9 +447,10 @@ function show(focus) {
     game.querySelector("#copy").onclick = async () => {
       const shareUrl = new URL(location.href);
       shareUrl.searchParams.set("ref", "scorecard");
-      const releaseDate = manifest.releaseSchedule?.find(item => item.edition === edition)?.date;
-      const gameLabel = releaseDate
-        ? new Date(`${releaseDate}T12:00:00`).toLocaleDateString(undefined, { year: "numeric", month: "short", day: "numeric" })
+      const scheduledDate = manifest.releaseSchedule?.find(item => item.edition === edition)?.date;
+      const scorecardDate = edition === "playtest" ? null : gameDate || scheduledDate;
+      const gameLabel = scorecardDate
+        ? new Intl.DateTimeFormat(undefined, { timeZone: "UTC", year: "numeric", month: "short", day: "numeric" }).format(new Date(`${scorecardDate}T00:00:00Z`))
         : edition;
       const share = `Go Figure · ${gameLabel}\n${squares} ${total}/${MAX_GAME_POINTS}\n${shareUrl}`;
       analytics.track("scorecard_share_clicked", { edition, total_points: total });

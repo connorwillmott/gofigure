@@ -9,7 +9,7 @@
 - Four-country ranking supports pointer-based dragging on touch screens and desktop, move buttons and one point per country in the correct position. After submission, the player's order is compared side by side with the correct order, including values and clear placement feedback.
 - Answer reveals clearly label correct, incorrect, partial-credit and give-up outcomes, count earned points up, and use brief, motion-safe paper-color cues. Free-form misses show the point cost and scoring guesses remaining.
 - Added Open Graph metadata and a branded preview image so shared Go Figure links render a rich card in Messages and other link previews.
-- Scorecard links include `ref=scorecard`; analytics records that referral on app opens, game starts/completions and question events.
+- Scorecard links include `ref=scorecard`, display the Pacific date the game was served, and analytics records that referral on app opens, game starts/completions and question events.
 - GitHub source and Vercel deployment are connected.
 - The reviewed daily release schedule is live, beginning November 29, 2026, with 14 games scheduled through December 12.
 - Instrumented anonymous funnel events for app/game opens, question starts/completions, free-form result categories, choice conversion, give-up, score sharing and restart. Raw guesses, autocapture, pageviews and session recordings are disabled.

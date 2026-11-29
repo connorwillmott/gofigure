@@ -31,7 +31,7 @@ window.GoFigureCatalog = (async () => {
   const file = edition === "playtest" ? manifest.playtestFile : (selectedEntry || defaultEntry)?.file;
   if (!file) {
     document.querySelector("#game").innerHTML = '<section class="welcome"><h2>Today’s game is not scheduled yet</h2><p>We’re lining up the next approved edition. Please check back soon.</p></section>';
-    return { manifest, edition: null, payload: null, demo: null, editionIds: editions.map(item => item.id), shareReferral: false };
+    return { manifest, edition: null, gameDate: pacificDate, payload: null, demo: null, editionIds: editions.map(item => item.id), shareReferral: false };
   }
   let firstVisit = false;
   try { firstVisit = localStorage.getItem("go-figure-demo-seen-v1") !== "1"; } catch {}
@@ -42,6 +42,7 @@ window.GoFigureCatalog = (async () => {
   return {
     manifest,
     edition,
+    gameDate: pacificDate,
     payload,
     demo,
     editionIds: editions.map(item => item.id),
