@@ -18,7 +18,6 @@ const POINTS_BY_ROUND = [1,2,3,4,5];
 const MAX_GAME_POINTS = POINTS_BY_ROUND.reduce((sum,points)=>sum+points,0);
 const maxPointsForRound = index => POINTS_BY_ROUND[index] || 0;
 const roundPoints = round => Number.isFinite(round.score) ? round.score : 0;
-history.replaceState(null, "", `?game=${edition}${reviewMode ? "&review=1" : ""}`);
 const game = document.querySelector("#game");
 const progress = document.querySelector("#progress");
 const roundTrack = document.querySelector("#round-track");
