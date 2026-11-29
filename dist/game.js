@@ -1,6 +1,6 @@
 (async function startGoFigure() {
 const catalog = await window.GoFigureCatalog;
-const {manifest,edition,gameDate,payload,demo:demoPuzzle,shareReferral} = catalog;
+const {manifest,edition,gameDate,payload,shareReferral} = catalog;
 const reviewMode = new URLSearchParams(location.search).get("review") === "1";
 if (!payload) return;
 const questionStyle = "country-games";
@@ -18,14 +18,12 @@ const POINTS_BY_ROUND = [1,2,3,4,5];
 const MAX_GAME_POINTS = POINTS_BY_ROUND.reduce((sum,points)=>sum+points,0);
 const maxPointsForRound = index => POINTS_BY_ROUND[index] || 0;
 const roundPoints = round => Number.isFinite(round.score) ? round.score : 0;
-const demoStorageKey = "go-figure-demo-seen-v1";
 history.replaceState(null, "", `?game=${edition}${reviewMode ? "&review=1" : ""}`);
 const game = document.querySelector("#game");
 const progress = document.querySelector("#progress");
 const roundTrack = document.querySelector("#round-track");
 const restart = document.querySelector("#restart");
 const restartDialog = document.querySelector("#restart-dialog");
-const practiceIntro = document.querySelector("#practice-intro");
 const analytics = reviewMode ? {track() {}} : (window.GoFigureAnalytics || {track() {}});
 const questionProperties = (puzzle, round) => ({
   edition,
@@ -119,66 +117,13 @@ if (state && shareReferral && state.referralSource !== "scorecard") {
   save();
 }
 let feedback = "";
-let demoAnswered = false;
-let demoCorrect = false;
-let demoExpanded = false;
-function hasSeenDemo() {
-  try { return localStorage.getItem(demoStorageKey) === "1"; } catch { return true; }
-}
-function markDemoSeen() {
-  try { localStorage.setItem(demoStorageKey, "1"); } catch {}
-}
 function startDailyGame() {
-  markDemoSeen();
   state = fresh();
   state.startedAt = Date.now();
   state.referralSource = shareReferral ? "scorecard" : null;
   analytics.track("game_started", { edition, question_count: puzzles.length, question_style: questionStyle, referral_source: state.referralSource });
   save();
   show("heading");
-}
-function skipPracticeIntro() {
-  if (practiceIntro.open) practiceIntro.close();
-  markDemoSeen();
-  show("heading");
-}
-document.querySelector("#try-practice").onclick = () => {
-  practiceIntro.close();
-  markDemoSeen();
-  showPracticeDemo("heading");
-};
-document.querySelector("#skip-practice-intro").onclick = skipPracticeIntro;
-practiceIntro.addEventListener("cancel", event => {
-  event.preventDefault();
-  skipPracticeIntro();
-});
-function showPracticeDemo(focus) {
-  const sampleRows = demoPuzzle.rows.map(([flag, country, value], index) =>
-    `<li class="row"${index >= 5 && !demoExpanded ? " hidden" : ""}><span class="rank">${index + 1}</span><span class="country">${flag ? `<span class="flag" aria-hidden="true">${flag}</span> ` : ""}${displayCountryName(country)}</span><span class="value">${value}</span></li>`
-  ).join("");
-  const choices = [demoPuzzle.answer, "Tea leaf production", "Cocoa bean production", "Sugarcane production"];
-  const question = `<section class="practice"><p class="message">Quick practice · no points</p><div class="round"><h2 tabindex="-1">Guess the metric</h2><span class="level">Sample</span></div><ol class="board" id="practice-ranking" aria-label="Ranked countries">${sampleRows}</ol>${demoPuzzle.rows.length > 5 ? `<button type="button" class="text-button" id="expand-demo" aria-expanded="${demoExpanded}" aria-controls="practice-ranking">${demoExpanded ? "Show fewer countries" : `Show ${demoPuzzle.rows.length - 5} more countries`}</button>` : ""}<div class="choices">${choices.map((choice, index) => `<button type="button" data-demo-choice="${index}">${choice}</button>`).join("")}</div><button type="button" class="text-button" id="skip-demo">Skip practice</button></section>`;
-  const reveal = `<section class="reveal${demoCorrect ? " is-correct" : ""}" tabindex="-1"><h2>${demoPuzzle.answer}</h2><p class="outcome">${demoCorrect ? "Correct" : "Not quite"} · practice only</p><p>${demoPuzzle.detail}</p><a href="${demoPuzzle.source}" target="_blank" rel="noopener noreferrer">${demoPuzzle.attribution}</a></section><div class="controls"><button type="button" class="primary" id="begin-daily">Start today’s puzzle</button></div>`;
-  game.innerHTML = demoAnswered ? reveal : question;
-  if (demoAnswered) {
-    game.querySelector("#begin-daily").onclick = startDailyGame;
-    if (focus) game.querySelector(".reveal").focus();
-    return;
-  }
-  game.querySelectorAll("[data-demo-choice]").forEach(button => button.onclick = () => {
-    demoCorrect = Number(button.dataset.demoChoice) === 0;
-    demoAnswered = true;
-    showPracticeDemo("reveal");
-  });
-  const expandDemo = game.querySelector("#expand-demo");
-  if (expandDemo) expandDemo.onclick = () => {
-    demoExpanded = !demoExpanded;
-    for (const row of game.querySelectorAll("#practice-ranking .row:nth-child(n+6)")) row.hidden = !demoExpanded;
-    expandDemo.setAttribute("aria-expanded", String(demoExpanded));
-    expandDemo.textContent = demoExpanded ? "Show fewer countries" : `Show ${demoPuzzle.rows.length - 5} more countries`;
-  };
-  game.querySelector("#skip-demo").onclick = () => { markDemoSeen(); show("heading"); };
-  if (focus) game.querySelector(".round h2").focus();
 }
 restart.onclick = () => { restartDialog.returnValue = ""; restartDialog.showModal(); };
 restartDialog.addEventListener("close", () => {
@@ -387,14 +332,6 @@ function show(focus) {
   roundTrack.hidden = state === null;
   if (state === null) {
     progress.textContent = "";
-    if (!hasSeenDemo()) {
-      game.innerHTML = "";
-      if (!practiceIntro.open) {
-        practiceIntro.showModal();
-        if (focus) practiceIntro.querySelector("h2").focus();
-      }
-      return;
-    }
     game.innerHTML = `
       <section class="welcome">
         <h2 tabindex="-1">How to play</h2>
