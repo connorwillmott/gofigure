@@ -7,6 +7,12 @@ window.GoFigureCatalog = (async () => {
     if (!response.ok) throw new Error(`Could not load ${url} (${response.status})`);
     return response.json();
   };
+  const query = new URLSearchParams(location.search);
+  const isLocalReviewHost = location.hostname === "localhost" || location.hostname === "127.0.0.1";
+  const reviewMode = isLocalReviewHost && query.get("review") === "1";
+  const requested = reviewMode ? query.get("game") : null;
+  const shareReferral = query.get("ref") === "scorecard";
+  if (!reviewMode && location.search) history.replaceState(null, "", location.pathname || "/");
   const manifest = await getJSON("./content/manifest.json");
   const editions = manifest.editions || [];
   if (!editions.length) throw new Error("The daily game catalog is empty.");
@@ -17,7 +23,6 @@ window.GoFigureCatalog = (async () => {
   const firstDay = Date.parse(`${manifest.cycleStartDate}T00:00:00Z`);
   const currentDay = Date.parse(`${pacificDate}T00:00:00Z`);
   const dayIndex = Math.floor((currentDay - firstDay) / 86400000);
-  const requested = new URLSearchParams(location.search).get("game");
   const selectedEntry = editions.find(item => item.id === requested);
   const useReleaseSchedule = !!manifest.releaseStartDate && pacificDate >= manifest.releaseStartDate;
   let scheduledEntry = null;
@@ -40,7 +45,7 @@ window.GoFigureCatalog = (async () => {
     gameDate: pacificDate,
     payload,
     editionIds: editions.map(item => item.id),
-    shareReferral: new URLSearchParams(location.search).get("ref") === "scorecard"
+    shareReferral
   };
 })().catch(error => {
   console.error("Go Figure catalog could not load:", error);
