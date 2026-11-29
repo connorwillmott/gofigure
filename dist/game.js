@@ -382,14 +382,13 @@ function show(focus) {
       <div class="controls"><button type="button" class="primary" id="copy">Copy scorecard</button></div>
       <p class="message" role="status" id="copy-status"></p><textarea class="share" id="share-text" aria-label="Scorecard text" readonly hidden></textarea></section>`;
     game.querySelector("#copy").onclick = async () => {
-      const shareUrl = new URL(location.href);
-      shareUrl.searchParams.set("ref", "scorecard");
+      const shareUrl = new URL("https://playgofigure.com/");
       const scheduledDate = manifest.releaseSchedule?.find(item => item.edition === edition)?.date;
       const scorecardDate = edition === "playtest" ? null : gameDate || scheduledDate;
       const gameLabel = scorecardDate
         ? new Intl.DateTimeFormat(undefined, { timeZone: "UTC", year: "numeric", month: "short", day: "numeric" }).format(new Date(`${scorecardDate}T00:00:00Z`))
         : edition;
-      const share = `Go Figure · ${gameLabel}\n${squares} ${total}/${MAX_GAME_POINTS}\n${shareUrl}`;
+      const share = `Go Figure · ${gameLabel}\nI scored ${total}/${MAX_GAME_POINTS}. Can you beat me?\n${squares}\n${shareUrl}`;
       analytics.track("scorecard_share_clicked", { edition, total_points: total });
       try {
         await navigator.clipboard.writeText(share);
