@@ -415,6 +415,13 @@ test('site metadata, structured data, crawler rules, and sitemap stay aligned', 
   const sitemap = fs.readFileSync(path.join(root, 'dist/sitemap.xml'), 'utf8');
   assert.match(sitemap, /<loc>https:\/\/www\.playgofigure\.com\/<\/loc>/);
   assert.doesNotMatch(sitemap, /\?game=|\?ref=/);
+
+  const footballHtml = fs.readFileSync(path.join(root, 'dist/nfl/index.html'), 'utf8');
+  assert.match(footballHtml, /<link rel="canonical" href="https:\/\/www\.playgofigure\.com\/nfl\/">/);
+  assert.match(footballHtml, /<meta property="og:url" content="https:\/\/www\.playgofigure\.com\/nfl\/">/);
+  assert.match(footballHtml, /<meta property="og:image" content="https:\/\/www\.playgofigure\.com\/share-preview-football\.png">/);
+  assert.match(footballHtml, /<meta property="og:image:type" content="image\/png">/);
+  assert.match(footballHtml, /<meta name="twitter:image" content="https:\/\/www\.playgofigure\.com\/share-preview-football\.png">/);
 });
 
 test('scorecard links stay on the plain homepage with no game or referral query string', () => {
@@ -426,6 +433,7 @@ test('scorecard links stay on the plain homepage with no game or referral query 
   assert.match(game, /navigator\.share\(shareData\)/);
   assert.match(game, /textContent = "Score copied\."/);
   assert.doesNotMatch(game, /solved · .*partial · .*missed/i);
-  assert.match(game, /if \(football\) \{\s+shareUrl\.pathname = "\/nfl\/";\s+shareUrl\.searchParams\.set\("day", catalog\.pilotDay\);/);
+  assert.match(game, /if \(football\) \{\s+shareUrl\.pathname = "\/nfl\/";/);
+  assert.doesNotMatch(game, /shareUrl\.searchParams\.set\("day"/);
   assert.doesNotMatch(game, /history\.replaceState/);
 });

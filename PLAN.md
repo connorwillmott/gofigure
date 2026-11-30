@@ -43,16 +43,16 @@
 - PostHog is active on the Vercel deployment. Verified `app_opened`, `game_started` and `game_completed` events, then saved the "Go Figure daily game completion" funnel with a 24-hour window and a filter excluding the `playtest` edition.
 - Public custom domain `playgofigure.com` is connected to Vercel production. `www.playgofigure.com` serves the game over HTTPS, and the apex domain redirects to `www`.
 
-## Football pilot
+## Football games
 - Football lives at `/nfl/` with its own Pacific-time release calendar, separate from the country game at `/`. The first edition is Draft Night 2025 on November 29, 2026, followed by 19 shuffled editions released daily. Football shares scores link to `/nfl/` so the same link always opens that day’s game.
-- The pilot uses nflverse player stats and credits NFL, Packers and Pro Football Hall of Fame records for historical boards. The live-season figures are frozen through Week 11 of 2026. Sports Reference permission for a direct feed is pending.
-- Rebuild the pilot from nflverse CSV snapshots with `python3 scripts/build_football_pilot.py PATH_TO_SNAPSHOTS`. Use `stats_player_reg_YEAR.csv` for 1999, 2004 and 2016–2025 and `stats_player_week_2026.csv` for 2026. Save each file as `YEAR.csv` in that directory. Add the historical weekly files as `week-YEAR.csv` and nflverse’s `teams_colors_logos.csv` as `team-logos.csv` to rebuild the single-season team logos. Save the nflverse player metadata release as `player-metadata.csv` for rookie eligibility and the draft results release as `draft-picks.csv`.
+- Football questions use nflverse player stats and credit NFL, Packers and Pro Football Hall of Fame records for historical boards. The live-season figures are frozen through Week 11 of 2026. Sports Reference permission for a direct feed is pending.
+- Rebuild Football data from nflverse CSV snapshots with `python3 scripts/build_football_pilot.py PATH_TO_SNAPSHOTS`. Use `stats_player_reg_YEAR.csv` for 1999, 2004 and 2016–2025 and `stats_player_week_2026.csv` for 2026. Save each file as `YEAR.csv` in that directory. Add the historical weekly files as `week-YEAR.csv` and nflverse’s `teams_colors_logos.csv` as `team-logos.csv` to rebuild the single-season team logos. Save the nflverse player metadata release as `player-metadata.csv` for rookie eligibility and the draft results release as `draft-picks.csv`.
 
 - Single-season Football stats show team logos based on regular-season appearances. Draft Night covers every draft from 2016 through 2026, with the drafting team shown at each pick. The Hall of Fame, Super Bowl MVP and single-season player boards also show team clues. The player board accepts unambiguous surnames and can submit a highlighted suggestion with Enter.
 
 - Football multiple-choice rounds use handpicked player samples, with alternatives checked against their stat lines. Sample rows omit rank numbers. The odd-one-out prompt asks “Who had the fewest?” across Football editions, with the metric named directly below it; answer reveals use the same plain wording.
 - The Football instructions page features a compact playbook diagram in the game palette, with two receivers tracing their routes, a defender reacting, and a pass arriving at the end. The play runs once per visit to the instructions and respects reduced-motion settings.
-- The Football URL has a dedicated Open Graph and Twitter share card matching its play diagram.
+- Both games have separate 1200×630 share cards with the five-round tracker and a “Play now!” button. The country card shows flags, and the Football card shows 2018 wide receivers and their teams under “Guess the stat.”
 
 ## Next
 - Verify the site in Google Search Console and Bing Webmaster Tools, submit the sitemap, and inspect crawler/indexing reports after publication.

@@ -522,7 +522,7 @@ function show(focus, answerHaptic, questionTransition = false) {
         <h2 tabindex="-1">How to play</h2>
         ${football ? `<p class="football-theme"><strong>${theme}</strong></p>${welcomeFootballPlay()}` : welcomeAtlas()}
         <p>Five quick rounds · up to ${MAX_GAME_POINTS} points.</p>
-        <ol><li><strong>Rounds 1–2 · Choose the statistic</strong></li>
+        <ol><li><strong>Rounds 1–2 · ${football ? "Guess the stat" : "Choose the statistic"}</strong></li>
         <li><strong>Round 3 · Odd one out</strong></li>
         <li><strong>Round 4 · ${football ? "Put them in order" : "Rank the countries"}</strong></li>
         <li><strong>Round 5 · Find ${entities}</strong></li></ol>
@@ -649,7 +649,7 @@ function show(focus, answerHaptic, questionTransition = false) {
     : ranking && round.solved ? "Perfect order"
     : round.solved ? (countryBoard ? "Five hits" : "Correct") : round.score > 0 ? "Partial credit" : round.outcome === "Gave up" ? "Answer revealed" : countryBoard ? `No ${entities} found` : "Not quite";
   const questionNote = puzzle.questionNote ? `<p class="message question-note">${puzzle.questionNote}</p>` : "";
-  const questionTitle = ranking ? (football ? "Put them in order" : "Rank the countries") : countryBoard ? `Find ${entities}` : oddOneOut ? "Pick the odd one out" : "Guess the metric";
+  const questionTitle = ranking ? (football ? "Put them in order" : "Rank the countries") : countryBoard ? `Find ${entities}` : oddOneOut ? "Pick the odd one out" : (football ? "Guess the stat" : "Guess the metric");
   const questionContent = ranking
     ? finished ? rankingComparison(puzzle, round, focus === "reveal" && round.outcome !== "Gave up") : rankingView(puzzle, round, football ? "players" : "countries")
     : countryBoard ? countryBoardView(puzzle, round, finished,
