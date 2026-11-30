@@ -14,7 +14,7 @@ const puzzles = football ? basePuzzles : [
   basePuzzles[1],
   {...payload.countryGames.oddOneOut,type:"odd-one-out"},
   basePuzzles[4],
-  {...basePuzzles[3],type:"country-board",boardLimit:Math.min(7,basePuzzles[3].rows.length)}
+  {...basePuzzles[3],type:"country-board",boardLimit:Math.min(basePuzzles[3].rows.length, Math.max(1, Math.trunc(Number(basePuzzles[3].boardLimit) || 7)))}
 ];
 const storageKey = (football ? `go-figure-football-v${payload.revision || 1}-` : "go-figure-country-v5-") + edition;
 const previousCountryStorageKeys = ["go-figure-country-v4-","go-figure-country-v3-","go-figure-country-v2-","go-figure-country-v1-"].map(prefix=>prefix+edition);

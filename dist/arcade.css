@@ -9,8 +9,10 @@
 [data-look="arcade"] body { min-height: 100vh; min-height: 100svh; background: var(--ink); }
 [data-look="arcade"] .shell { width: min(100% - 2rem, 40rem); }
 [data-look="arcade"] .mast {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
   align-items: center;
-  column-gap: .65rem;
+  gap: .5rem .65rem;
   padding-block: 1rem .65rem;
   border: 0;
   color: var(--paper);
@@ -20,14 +22,17 @@
   letter-spacing: -.035em;
 }
 [data-look="arcade"] .text-button { background: transparent; }
-[data-look="arcade"] .mast-actions { flex-wrap: nowrap; }
-[data-look="arcade"] .mast:has(#restart:not([hidden])) .mast-actions { margin-top: .6rem; }
+[data-look="arcade"] .mast-actions { display: contents; }
+[data-look="arcade"] .mast .brand { grid-column: 1; grid-row: 1; }
+[data-look="arcade"] .mast .progress { grid-column: 1; grid-row: 2; }
+[data-look="arcade"] .mast #restart { grid-column: 2; grid-row: 2; justify-self: end; }
+[data-look="arcade"] .mast .progress:empty { display: none; }
 [data-look="arcade"] .mast-actions .text-button { color: var(--paper); white-space: nowrap; }
 [data-look="arcade"] .help-button {
-  position: fixed;
-  z-index: 20;
-  top: calc(.5rem + env(safe-area-inset-top));
-  right: max(calc((100vw - 40rem) / 2 - 2.75rem), calc(.5rem + env(safe-area-inset-right)));
+  position: static;
+  grid-column: 2;
+  grid-row: 1;
+  justify-self: end;
   display: grid;
   place-items: center;
   width: 2.75rem;

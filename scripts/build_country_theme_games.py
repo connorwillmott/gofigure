@@ -301,22 +301,61 @@ def game_rank(row):
     return row.get("gameRank", row["rank"])
 
 
+# Five opening clues chosen for recognizable contrasts, not just leaders.
+# Extra entries remain sourced and retain their actual global ranks.
+MC_CLUE_COUNTRIES = {
+    "connected-world-r1": "ARE KOR USA IND ETH",
+    "connected-world-r2": "FJI ARE USA CHN IND",
+    "what-we-eat-r1": "CHN IDN PER NOR USA",
+    "what-we-eat-r2": "CHN IND VNM NOR EGY",
+    "age-mix-r1": "JPN ITA USA IND NER",
+    "age-mix-r2": "NER NGA IND USA JPN",
+    "people-at-work-r1": "ZAF ESP FRA USA JPN",
+    "people-at-work-r2": "CHN IND USA BRA JPN",
+    "water-we-use-r1": "BRA RUS CAN IND EGY",
+    "water-we-use-r2": "PAK IND EGY USA DEU",
+    "city-life-r3": "SGP JPN USA BRA DEU",
+    "city-life-r2": "CHN IND BRA USA GBR",
+    "school-days-r1": "SLE RWA IND GBR JPN",
+    "school-days-r2": "KIR ZAF NZL CHN SGP",
+    "healthy-lives-r1": "NGA PAK IND BRA JPN",
+    "healthy-lives-r2": "GRC DEU USA JPN NGA",
+    "nature-counts-r1": "SUR BRA CAN GBR EGY",
+    "nature-counts-r2": "SYC BRA DEU USA IND",
+    "getting-around-r1": "USA CHN IRL ARE IND",
+    "getting-around-r2": "USA CHN ARE DEU IND",
+    "power-and-fuel-r1": "USA BRA IND NGA TCD",
+    "power-and-fuel-r2": "ZAF IND CHN USA FRA",
+    "island-nations-r1": "GBR JPN IDN ISL MDV",
+    "island-nations-r2": "IDN JPN GBR ISL MDV",
+    "money-across-borders-r1": "CHN USA DEU JPN IND",
+    "money-across-borders-r2": "USA CHN DEU GBR IND",
+    "women-around-world-r1": "RWA MEX SWE USA JPN",
+    "women-around-world-r2": "MDG SWE USA IND EGY",
+    "weather-report-r4": "IDN GBR BRA EGY AUS",
+    "weather-report-r5": "RUS CAN USA GBR SGP",
+}
+
+
 def choose_mc_rows(dataset):
     rows = playable_rows(dataset)
-    count = min(10, len(rows))
-    # Spread clues across the table: recognizable leaders and middle/lower
-    # examples make these rounds less like an obscure top-ten trivia quiz.
-    targets = [1, 2, 4, 8, 15, 25, 40, 60, 80, 105]
-    picked = []
-    used = set()
-    for target in targets:
-        candidate = min((row for row in rows if row["iso3"] not in used), key=lambda row: abs(game_rank(row) - target), default=None)
-        if candidate:
-            picked.append(candidate)
-            used.add(candidate["iso3"])
-        if len(picked) == count:
+    lookup = {row["iso3"]: row for row in rows}
+    wanted = MC_CLUE_COUNTRIES[dataset["id"]].split()
+    picked = [lookup[code] for code in wanted if code in lookup]
+    # Coverage differs by source/year. Fill missing clues with familiar countries
+    # from different parts of the ranking, never fabricated observations.
+    for target in [1, len(rows)//4, len(rows)//2, 3*len(rows)//4, len(rows)]:
+        if len(picked) >= 5:
             break
-    return sorted(picked, key=game_rank)
+        unused = [row for row in rows if row not in picked]
+        picked.append(min(unused, key=lambda row: abs(game_rank(row)-target) - (10 if row["iso3"] in FAMILIAR_COUNTRIES else 0)))
+    opening = sorted(picked, key=game_rank)
+    extras = []
+    for target in [1, 8, 25, 60, 105]:
+        unused = [row for row in rows if row not in opening and row not in extras]
+        if unused:
+            extras.append(min(unused, key=lambda row: abs(game_rank(row)-target)))
+    return opening + sorted(extras, key=game_rank)
 
 
 def by_theme(datasets):
