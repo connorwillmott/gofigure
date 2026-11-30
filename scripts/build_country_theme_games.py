@@ -487,11 +487,17 @@ def build_theme(theme_id, datasets, decoy_rank, label_catalog):
             used_regions.add(row["region"])
     chosen.sort(key=game_rank)
     board_source = ordered[4]
-    board_rows = playable_rows(board_source)
+    # Board positions rank the complete eligible country list, not a sample of
+    # a broader country-and-territory table. Keep source ranks in the snapshot.
+    board_rows = [dict(row, gameRank=index + 1)
+                  for index, row in enumerate(playable_rows(board_source))]
     board = metric_puzzle(board_source, labels[4], 5, board_rows[:10])
     board["type"] = "free"
     board["boardLimit"] = 7
     board["boardHintNote"] = board_hint(board_source, labels[4])
+    board["boardHintNote"] += " Ranked among countries with reported data; territories excluded."
+    board["detail"] += " Board ranks cover countries with reported data, excluding territories."
+    board["rankingScope"] = "island-countries-with-data" if theme_id == "island-nations" else "countries-with-data"
     if theme_id == "island-nations":
         board["boardHintNote"] += " Island and archipelagic countries only."
     if board_source.get("interpretationNote"):
@@ -549,8 +555,11 @@ def main():
             raise ValueError(f"{theme_id}: first two rounds each need four choices")
         if len(base[4]["rows"]) != 4 or len({row[2] for row in base[4]["rows"]}) != 4:
             raise ValueError(f"{theme_id}: ranking needs four distinct values")
-        if base[3]["boardLimit"] != 7 or len(base[3]["rows"]) < 7:
-            raise ValueError(f"{theme_id}: board must support seven answers")
+        board = base[3]
+        if not 7 <= board["boardLimit"] <= 10 or len(board["rows"]) < board["boardLimit"]:
+            raise ValueError(f"{theme_id}: board must support seven to ten answers")
+        if [row[3] for row in board["rows"]] != list(range(1, len(board["rows"]) + 1)):
+            raise ValueError(f"{theme_id}: country board ranks must be consecutive from one")
         file = f"{theme_id}.json"
         (OUTPUT_DIR / file).write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
         entries.append({"id": payload["id"], "themeId": theme_id, "title": payload["theme"], "file": file, "sourceDatasetIds": payload["sourceDatasets"]})

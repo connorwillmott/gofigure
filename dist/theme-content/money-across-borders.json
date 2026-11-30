@@ -298,7 +298,7 @@
       ],
       "hot": [],
       "warm": [],
-      "detail": "Personal transfers received from abroad, converted to current US dollars. Reported for 137 countries. Values are rounded to one decimal place.",
+      "detail": "Personal transfers received from abroad, converted to current US dollars. Reported for 137 countries. Values are rounded to one decimal place. Board ranks cover countries with reported data, excluding territories.",
       "source": "https://api.worldbank.org/v2/country/all/indicator/BX.TRF.PWKR.CD?date=2024&format=json&per_page=400",
       "sourceApi": "https://api.worldbank.org/v2/country/all/indicator/BX.TRF.PWKR.CD?date=2024&format=json&per_page=400",
       "attribution": "World Bank World Development Indicators",
@@ -378,7 +378,8 @@
         "Money received from abroad by people in the country"
       ],
       "boardLimit": 7,
-      "boardHintNote": "Figures are total current US dollars, not per person."
+      "boardHintNote": "Figures are total current US dollars, not per person. Ranked among countries with reported data; territories excluded.",
+      "rankingScope": "countries-with-data"
     },
     {
       "level": "Medium",

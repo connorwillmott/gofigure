@@ -512,3 +512,7 @@ Round 5: **Girls entering the last year of primary school (per 100 girls of that
 
 Countries: Monaco 136.2; Fiji 113.8; Vanuatu 113.2; Nepal 112.6; St. Vincent and the Grenadines 111.3; Hungary 110.0; Tonga 109.8
 
+
+## Round 5 rank integrity
+
+All 15 boards match the first ten entries of their complete eligible country tables, with consecutive positions #1–10. Territories are excluded and that scope is stated beside the question. Original source ranks remain in the source snapshot. All 100 daily catalog boards also have consecutive ranks.

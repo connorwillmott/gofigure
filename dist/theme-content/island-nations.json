@@ -297,7 +297,7 @@
       ],
       "hot": [],
       "warm": [],
-      "detail": "Renewable freshwater generated within the country, divided by its population. Reported for 38 countries. Values are rounded to one decimal place.",
+      "detail": "Renewable freshwater generated within the country, divided by its population. Reported for 38 countries. Values are rounded to one decimal place. Board ranks cover countries with reported data, excluding territories.",
       "source": "https://api.worldbank.org/v2/country/all/indicator/ER.H2O.INTR.PC?date=2021&format=json&per_page=400",
       "sourceApi": "https://api.worldbank.org/v2/country/all/indicator/ER.H2O.INTR.PC?date=2021&format=json&per_page=400",
       "attribution": "World Bank World Development Indicators",
@@ -377,7 +377,8 @@
         "Renewable freshwater per person per year"
       ],
       "boardLimit": 7,
-      "boardHintNote": "Figures are m³ per person per year. Island and archipelagic countries only."
+      "boardHintNote": "Figures are m³ per person per year. Ranked among countries with reported data; territories excluded. Island and archipelagic countries only.",
+      "rankingScope": "island-countries-with-data"
     },
     {
       "level": "Medium",
