@@ -2,6 +2,28 @@
 
 A daily country ranking game. Built as a static mobile-friendly web app.
 
+## Run tests
+
+The project uses Node's built-in test runner, so no npm packages are needed. From the repository root, run:
+
+```sh
+node --test tests/*.test.js
+```
+
+GitHub Actions runs these tests, checks browser-script syntax, validates all 100 daily editions, and checks the release schedule on every push to `main` and pull request.
+
+## Run browser tests
+
+The browser tests use Playwright to serve the static app, play a full daily edition in Chromium, check scorecard persistence, and exercise the mobile-sized restart flow. Install Node.js and npm, then run:
+
+```sh
+npm install
+npx playwright install chromium
+npm run test:browser
+```
+
+GitHub Actions installs Chromium and runs this browser session alongside the unit tests.
+
 ## Play locally
 
 Open `dist/index.html` in a browser or serve the `dist` folder with any static file server.

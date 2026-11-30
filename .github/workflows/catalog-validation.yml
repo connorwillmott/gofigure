@@ -13,12 +13,21 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
       - name: Check Python and browser scripts
         run: |
           python3 -m py_compile scripts/*.py
-          node --check dist/game.js
-          node --check dist/week.js
-          node --check dist/formats.js
+          for file in dist/*.js tools/review/*.js; do node --check "$file"; done
+      - name: Run unit tests
+        run: node --test tests/*.test.js
+      - name: Install browser-test dependency
+        run: npm install --no-audit --no-fund
+      - name: Install Chromium for browser tests
+        run: npx playwright install --with-deps chromium
+      - name: Run full browser session tests
+        run: npm run test:browser
       - name: Validate source catalog
         run: python3 scripts/catalog.py validate
       - name: Validate release schedule

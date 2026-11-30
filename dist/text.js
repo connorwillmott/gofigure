@@ -1,0 +1,63 @@
+(function(root, factory) {
+  const api = factory();
+  if (typeof module === "object" && module.exports) module.exports = api;
+  if (root) root.GoFigureText = api;
+})(typeof globalThis === "undefined" ? this : globalThis, function() {
+const normalize = value => value.toLowerCase().normalize("NFKD").replace(/[\u0300-\u036f]/g, "").replace(/[’']/g, "").replace(/[^a-z0-9]+/g, " ").trim().replace(/^(the |most )/, "");
+const countryAliases = {
+  us:"united states",usa:"united states",america:"united states", "united states of america":"united states",
+  uk:"united kingdom",britain:"united kingdom", "great britain":"united kingdom",
+  "china mainland":"china","mainland china":"china","peoples republic of china":"china","people republic of china":"china",
+  czechia:"czech republic","nauru":"naoero","kyrgyz republic":"kyrgyzstan","slovak republic":"slovakia",
+  "micronesia federated states":"micronesia","federated states of micronesia":"micronesia",
+  "china prc":"china","prc china":"china",
+  turkey:"turkiye", turkiye:"turkiye", "turkey turkiye":"turkiye", "viet nam":"vietnam", "korea south":"south korea", "republic of korea":"south korea",
+  drc:"dr congo", congo:"dr congo", "congo kinshasa":"dr congo", "democratic republic of congo":"dr congo", "democratic republic of the congo":"dr congo",
+  "congo the democratic republic of the":"dr congo", "congo democratic republic":"dr congo", "dr congo congo kinshasa":"dr congo",
+  "congo brazzaville":"republic of the congo", "congo rep":"republic of the congo", "republic of the congo congo brazzaville":"republic of the congo",
+  "cote d ivoire":"ivory coast", "cote divoire":"ivory coast", "ivory coast cote d ivoire":"ivory coast", "ivory coast cote divoire":"ivory coast",
+  "cape verde cabo verde":"cape verde", "cabo verde":"cape verde",
+  "palestine":"west bank and gaza", "palestinian territories":"west bank and gaza", "palestine west bank and gaza":"west bank and gaza",
+  "russian federation":"russia", "somalia fed rep":"somalia",
+  "korea democratic peoples republic":"north korea", "korea the democratic peoples republic of":"north korea", "democratic peoples republic of korea":"north korea",
+  "iran islamic republic of":"iran", "lao peoples democratic republic":"laos", "brunei darussalam":"brunei",
+  "moldova republic of":"moldova", "syrian arab republic":"syria", "tanzania united republic of":"tanzania",
+  "venezuela bolivarian republic of":"venezuela", "bolivia plurinational state of":"bolivia"
+};
+function canonicalCountry(value) {
+  const key=normalize(String(value || ""));
+  return countryAliases[key] || key;
+}
+function editDistance(a,b) {
+  if(Math.abs(a.length-b.length)>2) return 3;
+  let previous=Array.from({length:b.length+1},(_,i)=>i);
+  for(let i=1;i<=a.length;i++) {
+    const current=[i];
+    for(let j=1;j<=b.length;j++) current[j]=Math.min(current[j-1]+1,previous[j]+1,previous[j-1]+(a[i-1]===b[j-1]?0:1));
+    previous=current;
+  }
+  return previous[b.length];
+}
+function countrySuggestions(query,countryCatalog) {
+  const q=normalize(query);
+  if(!q) return [];
+  const aliases=Object.entries(countryAliases);
+  return countryCatalog.map(country=>{
+    const key=canonicalCountry(country.name);
+    const terms=[normalize(country.name),...aliases.filter(([,target])=>target===key).map(([alias])=>alias)];
+    let score=Infinity;
+    for(const term of terms) {
+      if(term.startsWith(q)) score=Math.min(score,0);
+      else if(term.split(" ").some(word=>word.startsWith(q))) score=Math.min(score,1);
+      else if(term.includes(q)) score=Math.min(score,2);
+      else if(q.length>=3) {
+        const distance=Math.min(...term.split(" ").map(word=>editDistance(q,word)),editDistance(q,term));
+        const allowance=q.length>=7?2:1;
+        if(distance<=allowance) score=Math.min(score,3+distance);
+      }
+    }
+    return {country,score};
+  }).filter(item=>Number.isFinite(item.score)).sort((a,b)=>a.score-b.score||a.country.name.localeCompare(b.country.name)).slice(0,8).map(item=>item.country);
+}
+  return {normalize,canonicalCountry,editDistance,countrySuggestions};
+});

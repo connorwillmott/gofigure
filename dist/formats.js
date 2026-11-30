@@ -179,8 +179,23 @@ function rankingScore(order, correctOrder) {
 function choiceView(round) {
   return '<div class="choices">'+round.options.map((o,i)=>`<button type="button" data-choice="${i}">${o}</button>`).join('')+'</div>';
 }
-function rankingView(puzzle,round) {
-  return `<section class="question-context ranking-question-context"><p class="context-lead">Put these countries in order by</p><h3>${puzzle.answer}</h3><p id="ranking-help">Drag the dotted handle to reorder, or use the arrow buttons. Arrange highest to lowest.</p></section><ol class="board sort-list" aria-describedby="ranking-help">${round.order.map((v,i)=>`<li class="sort-row" data-pos="${i}" data-item="${v}"><span><span class="drag-handle" aria-hidden="true">⠿</span> ${i+1}. <strong>${puzzle.rows[v][0] ? `<span class="flag" aria-hidden="true">${puzzle.rows[v][0]}</span> ` : ''}${displayCountryName(puzzle.rows[v][1])}</strong></span><button aria-label="Move ${displayCountryName(puzzle.rows[v][1])} up" data-step="-1" ${i===0?'disabled':''}>↑</button><button aria-label="Move ${displayCountryName(puzzle.rows[v][1])} down" data-step="1" ${i===round.order.length-1?'disabled':''}>↓</button></li>`).join('')}</ol><button class="primary" id="commit">Submit ranking</button>`;
+function rankingView(puzzle, round) {
+  const rows = round.order.map((rowIndex, position) => {
+    const [flag, name] = puzzle.rows[rowIndex];
+    const country = displayCountryName(name);
+    return `<li class="sort-row" data-pos="${position}" data-item="${rowIndex}">
+      <span class="drag-handle" aria-hidden="true">⠿</span>
+      <span class="rank">${position + 1}</span>
+      <span class="country">${flag ? `<span class="flag" aria-hidden="true">${flag}</span> ` : ""}${country}</span>
+      <button type="button" aria-label="Move ${country} up" data-step="-1" ${position === 0 ? "disabled" : ""}>↑</button>
+      <button type="button" aria-label="Move ${country} down" data-step="1" ${position === round.order.length - 1 ? "disabled" : ""}>↓</button>
+    </li>`;
+  }).join("");
+  return `<section class="question-context"><p class="context-lead">Put these countries in order by</p>
+    <h3>${puzzle.answer}</h3><p class="message" id="ranking-help">Highest to lowest. Drag the handle or use the arrows.</p></section>
+    <ol class="board sort-list" aria-describedby="ranking-help">${rows}</ol>
+    <div class="controls"><button type="button" class="primary" id="commit">Submit ranking</button>
+      <button type="button" class="text-button" id="give-up">Give up</button></div>`;
 }
 function bindRanking(container,round,refresh,submit) {
   const list=container.querySelector('.sort-list');
@@ -193,11 +208,12 @@ function bindRanking(container,round,refresh,submit) {
   }
   list.addEventListener('pointerdown',event=>{
     const handle=event.target.closest('.drag-handle');
-    if(!handle || (event.pointerType==='mouse' && event.button!==0))return;
+    if(drag || !handle || (event.pointerType==='mouse' && event.button!==0))return;
     const row=handle.closest('[data-item]');
     event.preventDefault();
-    handle.setPointerCapture(event.pointerId);
-    drag={pointerId:event.pointerId,handle,row,startY:event.clientY,active:false};
+    // Keep the capture on the list, since the handle moves with its row.
+    list.setPointerCapture(event.pointerId);
+    drag={pointerId:event.pointerId,row,startY:event.clientY,active:false};
   });
   list.addEventListener('pointermove',event=>{
     if(!drag || drag.pointerId!==event.pointerId)return;
@@ -212,15 +228,18 @@ function bindRanking(container,round,refresh,submit) {
     if(!drag || drag.pointerId!==event.pointerId)return;
     const current=drag;
     drag=null;
+    if(list.hasPointerCapture(event.pointerId))list.releasePointerCapture(event.pointerId);
     if(current.active){
       current.row.classList.remove('is-dragging');
       if(commit)round.order=rows().map(row=>Number(row.dataset.item));
       refresh();
     }
-    if(current.handle.hasPointerCapture(event.pointerId))current.handle.releasePointerCapture(event.pointerId);
   }
   list.addEventListener('pointerup',event=>finish(event,true));
   list.addEventListener('pointercancel',event=>finish(event,false));
+  list.addEventListener('lostpointercapture',event=>{
+    if(event.target===list)finish(event,false);
+  });
   for(const row of rows()) {
     const pos=Number(row.dataset.pos);
     for(const button of row.querySelectorAll('[data-step]')) button.onclick=()=>move(pos,pos+Number(button.dataset.step));

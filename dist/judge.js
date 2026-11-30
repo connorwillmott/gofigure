@@ -1,3 +1,4 @@
+const normalize = window.GoFigureText.normalize;
 const ignoreWords = new Set("the of by and in for with number amount total countries country most highest ranked a".split(" "));
 function normalizeGuess(text) {
   return normalize(text.replace(/%/g, " percent ").replace(/(\d)\s*\+/g, "$1 plus "));
