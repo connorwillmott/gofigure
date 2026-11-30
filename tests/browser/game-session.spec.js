@@ -154,7 +154,9 @@ test.describe('short phone viewport', () => {
     await expect(page.locator('.is-dragging')).toHaveCount(0);
     const [firstPlace, secondPlace, thirdPlace, fourthPlace] = correctRankingOrder(edition.questions[4].rows);
     await arrangeRanking(page, [firstPlace, secondPlace, fourthPlace, thirdPlace]);
-    await page.getByRole('button', {name: 'Submit ranking'}).tap();
+    // The drag above used raw CDP touch events. Use a normal activation here so
+    // Playwright doesn't stack a second synthetic touch sequence on that session.
+    await page.getByRole('button', {name: 'Submit ranking'}).click();
     expect(await page.locator('[data-score-counter]').textContent()).toBe('2');
     await expect(page.getByRole('status')).toHaveText('2 of 4 correct');
     await expect(page.locator('.points-earned')).toContainText('2 / 4 points');
