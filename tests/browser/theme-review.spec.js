@@ -34,6 +34,8 @@ for (const width of [375, 1280]) {
         expect(await page.locator('.football-choice-figures .country').first().evaluate(el => el.getBoundingClientRect().width)).toBeGreaterThan(120);
         await page.getByRole('button', {name: 'Show 5 more countries', exact: true}).click();
         await expect(page.locator('#extra-countries')).toBeVisible();
+        expect(await page.locator('#extra-countries .country').evaluateAll(cells => cells.every(cell => cell.getBoundingClientRect().width > 120))).toBe(true);
+        await layoutCheck(page);
         await page.getByRole('button', {name: 'Show fewer countries', exact: true}).click();
         const correct = payload.questions[round].answer;
         if (round === 0) {
@@ -44,6 +46,9 @@ for (const width of [375, 1280]) {
           await page.getByRole('button', {name: wrong, exact: true}).click();
           await expect(page.getByRole('status')).toHaveText('Not quite');
         }
+        await page.getByRole('button', {name: 'Show 5 more countries', exact: true}).click();
+        await expect(page.locator('#extra-countries')).toBeVisible();
+        expect(await page.locator('#extra-countries .country').evaluateAll(cells => cells.every(cell => cell.getBoundingClientRect().width > 120))).toBe(true);
         await layoutCheck(page);
         await expect(page.locator('.measure-details')).not.toHaveAttribute('open', '');
         await page.locator('.measure-details summary').click();

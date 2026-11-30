@@ -211,7 +211,7 @@ function expandableCountryList(rows, {limit, expanded, label, boardClass = "", i
   return `<ol class="board ${boardClass}" aria-label="${label}">${rows.slice(0, limit).join("")}</ol>
     ${more > 0 ? `<button type="button" class="text-button" id="${id}" aria-expanded="${!!expanded}"
       aria-controls="extra-countries" data-extra-count="${more}">${expandLabel(more, expanded)}</button>
-      <ol class="board extra-countries" id="extra-countries" aria-label="More ranked entries" start="${limit + 1}" ${expanded ? "" : "hidden"}>${rows.slice(limit).join("")}</ol>` : ""}`;
+      <ol class="board extra-countries ${boardClass.includes("football-choice-figures") ? "football-choice-figures" : ""}" id="extra-countries" aria-label="More ranked entries" start="${limit + 1}" ${expanded ? "" : "hidden"}>${rows.slice(limit).join("")}</ol>` : ""}`;
 }
 function expandLabel(count, expanded) {
   return expanded ? `Show fewer ${entities}` : `Show ${count} more ${Number(count) === 1 ? entity : entities}`;
