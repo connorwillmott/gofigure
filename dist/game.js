@@ -648,7 +648,9 @@ function show(focus, answerHaptic, questionTransition = false) {
   const resultLabel = rankingPartial ? rankingCreditLabel(round, maxPoints)
     : ranking && round.solved ? "Perfect order"
     : round.solved ? (countryBoard ? "Five hits" : "Correct") : round.score > 0 ? "Partial credit" : round.outcome === "Gave up" ? "Answer revealed" : countryBoard ? `No ${entities} found` : "Not quite";
-  const questionNote = puzzle.questionNote ? `<p class="message question-note">${puzzle.questionNote}</p>` : "";
+  const questionNote = puzzle.questionNote && !(countryBoard && finished)
+    ? `<p class="message question-note">${puzzle.questionNote}</p>`
+    : "";
   const questionTitle = ranking ? (football ? "Put them in order" : "Rank the countries") : countryBoard ? `Find ${entities}` : oddOneOut ? "Pick the odd one out" : (football ? "Guess the stat" : "Guess the metric");
   const questionContent = ranking
     ? finished ? rankingComparison(puzzle, round, focus === "reveal" && round.outcome !== "Gave up") : rankingView(puzzle, round, football ? "players" : "countries")
@@ -676,7 +678,9 @@ function show(focus, answerHaptic, questionTransition = false) {
     ${questionContent}
     ${finished ? `
       <section class="reveal" aria-labelledby="answer">
-      <p>${rankingPartial ? "" : round.pairReport || ""}</p><p>${puzzle.year} · ${puzzle.detail.replace(/^2022 · /,"")}</p><a href="${puzzle.source}" target="_blank" rel="noopener noreferrer">${puzzle.attribution}</a>${(puzzle.additionalSources || []).map(source => ` · <a href="${source.url}" target="_blank" rel="noopener noreferrer">${source.label}</a>`).join("")}</section>
+      ${!rankingPartial && round.pairReport ? `<p>${round.pairReport}</p>` : ""}
+      ${countryBoard ? `${puzzle.year} · ` : `<p>${puzzle.year} · ${puzzle.detail.replace(/^2022 · /,"")}</p>`}
+      <a href="${puzzle.source}" target="_blank" rel="noopener noreferrer">${puzzle.attribution}</a>${(puzzle.additionalSources || []).map(source => ` · <a href="${source.url}" target="_blank" rel="noopener noreferrer">${source.label}</a>`).join("")}</section>
       <div class="controls"><button class="primary" id="next">${index === puzzles.length - 1 ? "See score" : "Next round"}</button></div>`
     : `
       ${ranking || countryBoard || oddOneOut ? "" : choice ? `${round.converted ? `<p class="message">Choice mode · up to ${Math.min(2,maxPoints)} ${Math.min(2,maxPoints)===1?"point":"points"} for this question.</p>` : ""}${choiceView(round)}` : `<form><input aria-label="Your guess" aria-describedby="guess-help" name="guess" placeholder="Type your guess" maxlength="120" autocomplete="off" required><button class="primary">Guess</button></form>

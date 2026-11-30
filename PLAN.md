@@ -19,7 +19,7 @@
 - Polished the five-round Arcade layout and score screen. Results appear above the tables, ranking comparisons align on phones with room for both columns, and the country finder shows one guess count.
 - Made the phone scroll flow more predictable. Answers appear with their results, expanded lists keep their toggle in place, and the country picker fits the visible viewport and keeps the same input between guesses.
 - Round 4 shows how many placements were correct beside the points earned. Placement marks reveal in order, and a perfect ranking gets a gold sweep across both lists. The scorecard shows the total and the round breakdown.
-- Round 5 reveals unfound countries in rank order after the fifth guess or when the player gives up. Found countries stay visible throughout.
+- Round 5 reveals unfound entries in order after the fifth guess or when the player gives up. Found entries stay visible throughout. Country and Football reveals show the board, score, source year and citations without repeating gameplay instructions.
 - Moving to the next question uses a 210 ms fade and 8 px rise, with the transition disabled when reduced motion is preferred.
 - Touch-only browsers no longer keep the arcade hover highlight on a choice after the instructions screen is tapped.
 - The Round 5 guess field sits above the board to keep the first slot in view with a phone keyboard open. A hit names the country and its rank beside the input.
