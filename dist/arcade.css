@@ -192,6 +192,17 @@
     animation: arcade-placement-reveal .26s cubic-bezier(.2,.8,.3,1) both;
   }
 }
+
+@media (hover: none) {
+  [data-look="arcade"] button:not(.text-button):enabled:hover {
+    background: var(--paper);
+    color: var(--ink);
+  }
+  [data-look="arcade"] button.primary:enabled:hover {
+    background: var(--accent);
+    color: var(--ink);
+  }
+}
 @keyframes arcade-result-flash {
   20%, 42% { background-color: var(--flash); }
 }

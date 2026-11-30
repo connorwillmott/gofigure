@@ -407,7 +407,7 @@ function showAtlasWhenReady(atlas) {
     image.addEventListener("error", ready, {once: true});
   }
 }
-function show(focus, answerHaptic) {
+function show(focus, answerHaptic, questionTransition = false) {
   game.classList.remove("country-miss-flash");
   restart.hidden = state === null;
   roundTrack.hidden = state === null;
@@ -576,6 +576,15 @@ function show(focus, answerHaptic) {
       ${puzzle.type==="free" && !choice ? `<button class="text-button" id="convert" type="button">Switch to choices · max ${Math.min(2,maxPoints)} ${Math.min(2,maxPoints)===1?"point":"points"}</button>` : ""}
       ${ranking ? "" : '<button class="text-button" id="give-up" type="button">Give up</button>'}`
     }`;
+  if (questionTransition && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    for (const element of game.children) {
+      if (typeof element.animate !== "function") continue;
+      element.animate(
+        [{opacity: 0.35, transform: "translateY(8px)"}, {opacity: 1, transform: "translateY(0)"}],
+        {duration: 210, easing: "cubic-bezier(.2,.7,.3,1)"}
+      );
+    }
+  }
   const expand = game.querySelector("#expand, #expand-board");
   if (expand) expand.onclick = () => {
     const key = countryBoard ? "boardExpanded" : "expanded";
@@ -587,7 +596,12 @@ function show(focus, answerHaptic) {
     save();
   };
   if (finished) {
-    game.querySelector("#next").onclick = () => { state.index++; feedback = ""; save(); show("heading"); };
+    game.querySelector("#next").onclick = () => {
+      state.index++;
+      feedback = "";
+      save();
+      show("heading", undefined, state.index < puzzles.length);
+    };
   } else {
     const form = game.querySelector("form");
     const convertButton = game.querySelector("#convert");
