@@ -1,1 +1,511 @@
-��+������{�%�w�߯�z���.��^��b�y趗��+my�ۊ�jǺ���z�讉➛�
+{
+  "schemaVersion": 1,
+  "id": "THEME-getting-around",
+  "themeId": "getting-around",
+  "theme": "Getting Around",
+  "status": "playable-review-draft",
+  "sourceDatasets": [
+    "getting-around-r1",
+    "getting-around-r2",
+    "getting-around-r3",
+    "getting-around-r4",
+    "getting-around-r5"
+  ],
+  "questions": [
+    {
+      "level": "Easy",
+      "answer": "Air passengers carried",
+      "aliases": [
+        "Air passengers carried",
+        "Air transport, passengers carried"
+      ],
+      "hot": [],
+      "warm": [],
+      "detail": "Air transport, passengers carried. Reported for 149 countries. Values are rounded to one decimal place.",
+      "source": "https://api.worldbank.org/v2/country/all/indicator/IS.AIR.PSGR?date=2022&format=json&per_page=400",
+      "sourceApi": "https://api.worldbank.org/v2/country/all/indicator/IS.AIR.PSGR?date=2022&format=json&per_page=400",
+      "attribution": "World Bank World Development Indicators",
+      "year": "2022",
+      "indicatorCode": "IS.AIR.PSGR",
+      "metricFamily": "getting-around",
+      "unitFormat": {
+        "prefix": "",
+        "suffix": " passengers",
+        "hideInQuestion": true
+      },
+      "rows": [
+        [
+          "🇺🇸",
+          "United States",
+          "852.8M",
+          1
+        ],
+        [
+          "🇨🇳",
+          "China",
+          "250.8M",
+          2
+        ],
+        [
+          "🇮🇳",
+          "India",
+          "140.0M",
+          4
+        ],
+        [
+          "🇧🇷",
+          "Brazil",
+          "84.3M",
+          8
+        ],
+        [
+          "🇫🇷",
+          "France",
+          "59.3M",
+          15
+        ],
+        [
+          "🇶🇦",
+          "Qatar",
+          "29.5M",
+          25
+        ],
+        [
+          "🇪🇬",
+          "Egypt",
+          "12.2M",
+          40
+        ],
+        [
+          "🇹🇳",
+          "Tunisia",
+          "3.8M",
+          60
+        ],
+        [
+          "🇨🇷",
+          "Costa Rica",
+          "1.6M",
+          80
+        ],
+        [
+          "🇬🇭",
+          "Ghana",
+          "548.1K",
+          105
+        ]
+      ],
+      "type": "choice",
+      "questionNote": null,
+      "options": [
+        "Air passengers carried",
+        "Air freight carried (million ton-km)",
+        "Rail freight moved (million ton-km)",
+        "Rail passenger travel (million passenger-km)"
+      ]
+    },
+    {
+      "level": "Moderate",
+      "answer": "Air freight carried (million ton-km)",
+      "aliases": [
+        "Air freight carried (million ton-km)",
+        "Air freight carried",
+        "Air transport, freight (million ton-km)"
+      ],
+      "hot": [],
+      "warm": [],
+      "detail": "Air transport, freight (million ton-km). Reported for 159 countries. Values are rounded to one decimal place.",
+      "source": "https://api.worldbank.org/v2/country/all/indicator/IS.AIR.GOOD.MT.K1?date=2022&format=json&per_page=400",
+      "sourceApi": "https://api.worldbank.org/v2/country/all/indicator/IS.AIR.GOOD.MT.K1?date=2022&format=json&per_page=400",
+      "attribution": "World Bank World Development Indicators",
+      "year": "2022",
+      "indicatorCode": "IS.AIR.GOOD.MT.K1",
+      "metricFamily": "getting-around",
+      "unitFormat": {
+        "prefix": "",
+        "suffix": " million ton-km",
+        "hideInQuestion": true
+      },
+      "rows": [
+        [
+          "🇺🇸",
+          "United States",
+          "45,972.8",
+          1
+        ],
+        [
+          "🇨🇳",
+          "China",
+          "18,964.4",
+          2
+        ],
+        [
+          "🇰🇷",
+          "South Korea",
+          "13,741.0",
+          4
+        ],
+        [
+          "🇹🇷",
+          "Turkey (Türkiye)",
+          "8,421.5",
+          8
+        ],
+        [
+          "🇨🇦",
+          "Canada",
+          "3,097.6",
+          15
+        ],
+        [
+          "🇨🇭",
+          "Switzerland",
+          "1,313.2",
+          25
+        ],
+        [
+          "🇪🇬",
+          "Egypt",
+          "512.4",
+          40
+        ],
+        [
+          "🇿🇲",
+          "Zambia",
+          "99.6",
+          60
+        ],
+        [
+          "🇻🇺",
+          "Vanuatu",
+          "17.3",
+          80
+        ],
+        [
+          "🇲🇿",
+          "Mozambique",
+          "3.1",
+          105
+        ]
+      ],
+      "type": "choice",
+      "questionNote": null,
+      "options": [
+        "Air freight carried (million ton-km)",
+        "Air passengers carried",
+        "Rail freight moved (million ton-km)",
+        "Rail passenger travel (million passenger-km)"
+      ]
+    },
+    {
+      "level": "Easy",
+      "answer": "Rail freight moved (million ton-km)",
+      "aliases": [
+        "Rail freight moved (million ton-km)",
+        "Rail freight moved",
+        "Railways, goods transported (million ton-km)"
+      ],
+      "hot": [],
+      "warm": [],
+      "detail": "Railways, goods transported (million ton-km). Reported for 62 countries. Values are rounded to one decimal place.",
+      "source": "https://api.worldbank.org/v2/country/all/indicator/IS.RRS.GOOD.MT.K6?date=2020&format=json&per_page=400",
+      "sourceApi": "https://api.worldbank.org/v2/country/all/indicator/IS.RRS.GOOD.MT.K6?date=2020&format=json&per_page=400",
+      "attribution": "World Bank World Development Indicators",
+      "year": "2020",
+      "indicatorCode": "IS.RRS.GOOD.MT.K6",
+      "metricFamily": "getting-around",
+      "unitFormat": {
+        "prefix": "",
+        "suffix": " million ton-km",
+        "hideInQuestion": true
+      },
+      "rows": [
+        [
+          "🇷🇺",
+          "Russia",
+          "2,544,827.9",
+          1
+        ],
+        [
+          "🇺🇸",
+          "United States",
+          "2,102,084.0",
+          2
+        ],
+        [
+          "🇮🇳",
+          "India",
+          "707,665.0",
+          3
+        ],
+        [
+          "🇦🇺",
+          "Australia",
+          "447,434.7",
+          4
+        ],
+        [
+          "🇨🇦",
+          "Canada",
+          "444,032.0",
+          5
+        ],
+        [
+          "🇰🇿",
+          "Kazakhstan",
+          "302,156.1",
+          6
+        ],
+        [
+          "🇺🇦",
+          "Ukraine",
+          "175,587.2",
+          7
+        ],
+        [
+          "🇩🇪",
+          "Germany",
+          "108,406.0",
+          8
+        ],
+        [
+          "🇲🇽",
+          "Mexico",
+          "86,224.0",
+          9
+        ],
+        [
+          "🇵🇱",
+          "Poland",
+          "51,096.0",
+          10
+        ]
+      ],
+      "type": "free",
+      "questionNote": null,
+      "options": [
+        "Rail freight moved (million ton-km)"
+      ]
+    },
+    {
+      "level": "Expert",
+      "answer": "Length of railway lines",
+      "aliases": [
+        "Length of railway lines",
+        "Rail lines (total route-km)"
+      ],
+      "hot": [],
+      "warm": [],
+      "detail": "Rail lines (total route-km). Reported for 66 countries. Values are rounded to one decimal place.",
+      "source": "https://api.worldbank.org/v2/country/all/indicator/IS.RRS.TOTL.KM?date=2020&format=json&per_page=400",
+      "sourceApi": "https://api.worldbank.org/v2/country/all/indicator/IS.RRS.TOTL.KM?date=2020&format=json&per_page=400",
+      "attribution": "World Bank World Development Indicators",
+      "year": "2020",
+      "indicatorCode": "IS.RRS.TOTL.KM",
+      "metricFamily": "getting-around",
+      "unitFormat": {
+        "prefix": "",
+        "suffix": " km",
+        "hideInQuestion": true
+      },
+      "rows": [
+        [
+          "🇺🇸",
+          "United States",
+          "148,749.7",
+          1
+        ],
+        [
+          "🇨🇳",
+          "China",
+          "106,235.0",
+          2
+        ],
+        [
+          "🇷🇺",
+          "Russia",
+          "85,555.0",
+          3
+        ],
+        [
+          "🇮🇳",
+          "India",
+          "67,955.6",
+          4
+        ],
+        [
+          "🇨🇦",
+          "Canada",
+          "48,309.2",
+          5
+        ],
+        [
+          "🇩🇪",
+          "Germany",
+          "33,399.0",
+          6
+        ],
+        [
+          "🇫🇷",
+          "France",
+          "27,872.0",
+          7
+        ],
+        [
+          "🇺🇦",
+          "Ukraine",
+          "21,625.9",
+          8
+        ],
+        [
+          "🇿🇦",
+          "South Africa",
+          "20,953.0",
+          9
+        ],
+        [
+          "🇵🇱",
+          "Poland",
+          "18,611.0",
+          10
+        ]
+      ],
+      "type": "free",
+      "questionNote": null,
+      "options": [
+        "Length of railway lines"
+      ],
+      "boardLimit": 7,
+      "boardHintNote": "Figures are in km."
+    },
+    {
+      "level": "Medium",
+      "answer": "Rail passenger travel (million passenger-km)",
+      "aliases": [
+        "Rail passenger travel (million passenger-km)",
+        "Rail passenger travel",
+        "Railways, passengers carried (million passenger-km)"
+      ],
+      "hot": [],
+      "warm": [],
+      "detail": "Railways, passengers carried (million passenger-km). Reported for 68 countries. Values are rounded to one decimal place.",
+      "source": "https://api.worldbank.org/v2/country/all/indicator/IS.RRS.PASG.KM?date=2019&format=json&per_page=400",
+      "sourceApi": "https://api.worldbank.org/v2/country/all/indicator/IS.RRS.PASG.KM?date=2019&format=json&per_page=400",
+      "attribution": "World Bank World Development Indicators",
+      "year": "2019",
+      "indicatorCode": "IS.RRS.PASG.KM",
+      "metricFamily": "getting-around",
+      "unitFormat": {
+        "prefix": "",
+        "suffix": " million passenger-km",
+        "hideInQuestion": true
+      },
+      "rows": [
+        [
+          "🇨🇳",
+          "China",
+          "1,438,606.0",
+          1
+        ],
+        [
+          "🇪🇸",
+          "Spain",
+          "28,835.0",
+          12
+        ],
+        [
+          "🇨🇦",
+          "Canada",
+          "1,731.0",
+          40
+        ],
+        [
+          "🇨🇩",
+          "DR Congo (Congo-Kinshasa)",
+          "27.4",
+          67
+        ]
+      ],
+      "type": "ranking",
+      "questionNote": "2019 · million passenger-km",
+      "options": [
+        "Rail passenger travel (million passenger-km)"
+      ],
+      "rankingTitle": "Rail passenger travel (million passenger-km)",
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ]
+    }
+  ],
+  "countryGames": {
+    "oddOneOut": {
+      "level": "Easy",
+      "answer": "Rail freight moved (million ton-km)",
+      "aliases": [
+        "Rail freight moved (million ton-km)",
+        "Rail freight moved",
+        "Railways, goods transported (million ton-km)"
+      ],
+      "hot": [],
+      "warm": [],
+      "detail": "Railways, goods transported (million ton-km). Reported for 62 countries. Values are rounded to one decimal place.",
+      "source": "https://api.worldbank.org/v2/country/all/indicator/IS.RRS.GOOD.MT.K6?date=2020&format=json&per_page=400",
+      "sourceApi": "https://api.worldbank.org/v2/country/all/indicator/IS.RRS.GOOD.MT.K6?date=2020&format=json&per_page=400",
+      "attribution": "World Bank World Development Indicators",
+      "year": "2020",
+      "indicatorCode": "IS.RRS.GOOD.MT.K6",
+      "metricFamily": "getting-around",
+      "unitFormat": {
+        "prefix": "",
+        "suffix": " million ton-km",
+        "hideInQuestion": true
+      },
+      "rows": [
+        [
+          "🇷🇺",
+          "Russia",
+          "2,544,827.9",
+          1
+        ],
+        [
+          "🇺🇸",
+          "United States",
+          "2,102,084.0",
+          2
+        ],
+        [
+          "🇮🇳",
+          "India",
+          "707,665.0",
+          3
+        ],
+        [
+          "🇦🇺",
+          "Australia",
+          "447,434.7",
+          4
+        ],
+        [
+          "🇨🇦",
+          "Canada",
+          "444,032.0",
+          5
+        ]
+      ],
+      "type": "odd-one-out",
+      "questionNote": null,
+      "options": [
+        "Rail freight moved (million ton-km)"
+      ],
+      "oddOut": {
+        "flag": "🇨🇲",
+        "country": "Cameroon",
+        "value": "955.5",
+        "rank": 48
+      }
+    }
+  }
+}

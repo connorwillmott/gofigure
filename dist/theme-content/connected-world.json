@@ -1,1 +1,513 @@
-��+������{�%�w�߯�z���.��^��b�y趗��+my�ۊ�jǺ���z�讉➛�
+{
+  "schemaVersion": 1,
+  "id": "THEME-connected-world",
+  "themeId": "connected-world",
+  "theme": "Connected World",
+  "status": "playable-review-draft",
+  "sourceDatasets": [
+    "connected-world-r1",
+    "connected-world-r2",
+    "connected-world-r3",
+    "connected-world-r4",
+    "connected-world-r5"
+  ],
+  "questions": [
+    {
+      "level": "Easy",
+      "answer": "Internet use (% of population)",
+      "aliases": [
+        "Internet use (% of population)",
+        "People using the internet",
+        "Individuals using the Internet (% of population)"
+      ],
+      "hot": [],
+      "warm": [],
+      "detail": "Individuals using the Internet (% of population). Reported for 179 countries. Values are rounded to one decimal place.",
+      "source": "https://api.worldbank.org/v2/country/all/indicator/IT.NET.USER.ZS?date=2023&format=json&per_page=400",
+      "sourceApi": "https://api.worldbank.org/v2/country/all/indicator/IT.NET.USER.ZS?date=2023&format=json&per_page=400",
+      "attribution": "World Bank World Development Indicators",
+      "year": "2023",
+      "indicatorCode": "IT.NET.USER.ZS",
+      "metricFamily": "connected-world",
+      "unitFormat": {
+        "prefix": "",
+        "suffix": "%",
+        "hideInQuestion": true
+      },
+      "rows": [
+        [
+          "🇦🇪",
+          "United Arab Emirates",
+          "100.0",
+          1
+        ],
+        [
+          "🇧🇭",
+          "Bahrain",
+          "100.0",
+          2
+        ],
+        [
+          "🇰🇼",
+          "Kuwait",
+          "99.7",
+          4
+        ],
+        [
+          "🇲🇨",
+          "Monaco",
+          "98.9",
+          8
+        ],
+        [
+          "🇨🇭",
+          "Switzerland",
+          "97.3",
+          15
+        ],
+        [
+          "🇴🇲",
+          "Oman",
+          "95.3",
+          25
+        ],
+        [
+          "🇱🇻",
+          "Latvia",
+          "92.2",
+          40
+        ],
+        [
+          "🇲🇰",
+          "North Macedonia",
+          "88.5",
+          60
+        ],
+        [
+          "🇲🇳",
+          "Mongolia",
+          "83.7",
+          80
+        ],
+        [
+          "🇧🇴",
+          "Bolivia",
+          "77.3",
+          105
+        ]
+      ],
+      "type": "choice",
+      "questionNote": null,
+      "options": [
+        "Internet use (% of population)",
+        "Mobile phone subscriptions per 100 people",
+        "Fixed broadband subscriptions per 100 people",
+        "Fixed telephone subscriptions per 100 people"
+      ]
+    },
+    {
+      "level": "Moderate",
+      "answer": "Mobile phone subscriptions per 100 people",
+      "aliases": [
+        "Mobile phone subscriptions per 100 people",
+        "Mobile phone subscriptions",
+        "Mobile cellular subscriptions (per 100 people)"
+      ],
+      "hot": [],
+      "warm": [],
+      "detail": "Mobile cellular subscriptions (per 100 people). Reported for 166 countries. Values are rounded to one decimal place.",
+      "source": "https://api.worldbank.org/v2/country/all/indicator/IT.CEL.SETS.P2?date=2023&format=json&per_page=400",
+      "sourceApi": "https://api.worldbank.org/v2/country/all/indicator/IT.CEL.SETS.P2?date=2023&format=json&per_page=400",
+      "attribution": "World Bank World Development Indicators",
+      "year": "2023",
+      "indicatorCode": "IT.CEL.SETS.P2",
+      "metricFamily": "connected-world",
+      "unitFormat": {
+        "prefix": "",
+        "suffix": " per 100 people",
+        "hideInQuestion": true
+      },
+      "rows": [
+        [
+          "🇫🇯",
+          "Fiji",
+          "361.0",
+          1
+        ],
+        [
+          "🇲🇪",
+          "Montenegro",
+          "207.2",
+          3
+        ],
+        [
+          "🇦🇪",
+          "United Arab Emirates",
+          "199.4",
+          4
+        ],
+        [
+          "🇧🇼",
+          "Botswana",
+          "179.0",
+          8
+        ],
+        [
+          "🇨🇴",
+          "Colombia",
+          "167.0",
+          15
+        ],
+        [
+          "🇧🇭",
+          "Bahrain",
+          "153.9",
+          25
+        ],
+        [
+          "🇱🇹",
+          "Lithuania",
+          "137.2",
+          40
+        ],
+        [
+          "🇪🇸",
+          "Spain",
+          "127.7",
+          60
+        ],
+        [
+          "🇮🇸",
+          "Iceland",
+          "121.5",
+          80
+        ],
+        [
+          "🇧🇩",
+          "Bangladesh",
+          "111.3",
+          105
+        ]
+      ],
+      "type": "choice",
+      "questionNote": null,
+      "options": [
+        "Mobile phone subscriptions per 100 people",
+        "Internet use (% of population)",
+        "Fixed broadband subscriptions per 100 people",
+        "Fixed telephone subscriptions per 100 people"
+      ]
+    },
+    {
+      "level": "Easy",
+      "answer": "Fixed broadband subscriptions per 100 people",
+      "aliases": [
+        "Fixed broadband subscriptions per 100 people",
+        "Fixed broadband subscriptions",
+        "Fixed broadband subscriptions (per 100 people)"
+      ],
+      "hot": [],
+      "warm": [],
+      "detail": "Fixed broadband subscriptions (per 100 people). Reported for 163 countries. Values are rounded to one decimal place.",
+      "source": "https://api.worldbank.org/v2/country/all/indicator/IT.NET.BBND.P2?date=2023&format=json&per_page=400",
+      "sourceApi": "https://api.worldbank.org/v2/country/all/indicator/IT.NET.BBND.P2?date=2023&format=json&per_page=400",
+      "attribution": "World Bank World Development Indicators",
+      "year": "2023",
+      "indicatorCode": "IT.NET.BBND.P2",
+      "metricFamily": "connected-world",
+      "unitFormat": {
+        "prefix": "",
+        "suffix": " per 100 people",
+        "hideInQuestion": true
+      },
+      "rows": [
+        [
+          "🇲🇨",
+          "Monaco",
+          "55.9",
+          1
+        ],
+        [
+          "🇦🇩",
+          "Andorra",
+          "51.7",
+          2
+        ],
+        [
+          "🇱🇮",
+          "Liechtenstein",
+          "49.4",
+          3
+        ],
+        [
+          "🇫🇷",
+          "France",
+          "48.7",
+          4
+        ],
+        [
+          "🇨🇭",
+          "Switzerland",
+          "46.8",
+          5
+        ],
+        [
+          "🇰🇷",
+          "South Korea",
+          "46.6",
+          6
+        ],
+        [
+          "🇳🇴",
+          "Norway",
+          "45.4",
+          7
+        ],
+        [
+          "🇩🇪",
+          "Germany",
+          "45.4",
+          8
+        ],
+        [
+          "🇨🇳",
+          "China",
+          "44.7",
+          9
+        ],
+        [
+          "🇲🇹",
+          "Malta",
+          "44.3",
+          10
+        ]
+      ],
+      "type": "free",
+      "questionNote": null,
+      "options": [
+        "Fixed broadband subscriptions per 100 people"
+      ]
+    },
+    {
+      "level": "Expert",
+      "answer": "Adults with a bank or mobile money account (% of adults)",
+      "aliases": [
+        "Adults with a bank or mobile money account (% of adults)",
+        "Adults with a bank or mobile-money account",
+        "Account ownership at a financial institution or with a mobile-money-service provider (% of population ages 15+)"
+      ],
+      "hot": [],
+      "warm": [],
+      "detail": "Share of people age 15+ with an account at a bank or other financial institution, or with a mobile-money provider. Reported for 120 countries. Values are rounded to one decimal place.",
+      "source": "https://api.worldbank.org/v2/country/all/indicator/FX.OWN.TOTL.ZS?date=2021&format=json&per_page=400",
+      "sourceApi": "https://api.worldbank.org/v2/country/all/indicator/FX.OWN.TOTL.ZS?date=2021&format=json&per_page=400",
+      "attribution": "World Bank World Development Indicators",
+      "year": "2021",
+      "indicatorCode": "FX.OWN.TOTL.ZS",
+      "metricFamily": "connected-world",
+      "unitFormat": {
+        "prefix": "",
+        "suffix": "%",
+        "hideInQuestion": true
+      },
+      "rows": [
+        [
+          "🇩🇰",
+          "Denmark",
+          "100.0",
+          1
+        ],
+        [
+          "🇮🇸",
+          "Iceland",
+          "100.0",
+          2
+        ],
+        [
+          "🇩🇪",
+          "Germany",
+          "100.0",
+          3
+        ],
+        [
+          "🇦🇹",
+          "Austria",
+          "100.0",
+          4
+        ],
+        [
+          "🇬🇧",
+          "United Kingdom",
+          "99.8",
+          5
+        ],
+        [
+          "🇳🇱",
+          "Netherlands",
+          "99.7",
+          6
+        ],
+        [
+          "🇸🇪",
+          "Sweden",
+          "99.7",
+          7
+        ],
+        [
+          "🇮🇪",
+          "Ireland",
+          "99.7",
+          8
+        ],
+        [
+          "🇨🇦",
+          "Canada",
+          "99.6",
+          9
+        ],
+        [
+          "🇫🇮",
+          "Finland",
+          "99.5",
+          10
+        ]
+      ],
+      "type": "free",
+      "questionNote": null,
+      "options": [
+        "Adults with a bank or mobile money account (% of adults)"
+      ],
+      "boardLimit": 7,
+      "boardHintNote": "Share of adults age 15+ with an account at a bank, other financial institution, or mobile-money service."
+    },
+    {
+      "level": "Medium",
+      "answer": "Fixed telephone subscriptions per 100 people",
+      "aliases": [
+        "Fixed telephone subscriptions per 100 people",
+        "Fixed telephone subscriptions",
+        "Fixed telephone subscriptions (per 100 people)"
+      ],
+      "hot": [],
+      "warm": [],
+      "detail": "Fixed telephone subscriptions (per 100 people). Reported for 141 countries. Values are rounded to one decimal place.",
+      "source": "https://api.worldbank.org/v2/country/all/indicator/IT.MLT.MAIN.P2?date=2024&format=json&per_page=400",
+      "sourceApi": "https://api.worldbank.org/v2/country/all/indicator/IT.MLT.MAIN.P2?date=2024&format=json&per_page=400",
+      "attribution": "World Bank World Development Indicators",
+      "year": "2024",
+      "indicatorCode": "IT.MLT.MAIN.P2",
+      "metricFamily": "connected-world",
+      "unitFormat": {
+        "prefix": "",
+        "suffix": " per 100 people",
+        "hideInQuestion": true
+      },
+      "rows": [
+        [
+          "🇲🇨",
+          "Monaco",
+          "95.5",
+          1
+        ],
+        [
+          "🇰🇷",
+          "South Korea",
+          "41.2",
+          11
+        ],
+        [
+          "🇲🇽",
+          "Mexico",
+          "22.6",
+          36
+        ],
+        [
+          "🇪🇬",
+          "Egypt",
+          "11.4",
+          69
+        ]
+      ],
+      "type": "ranking",
+      "questionNote": "2024 · per 100 people",
+      "options": [
+        "Fixed telephone subscriptions per 100 people"
+      ],
+      "rankingTitle": "Fixed telephone subscriptions per 100 people",
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ]
+    }
+  ],
+  "countryGames": {
+    "oddOneOut": {
+      "level": "Easy",
+      "answer": "Fixed broadband subscriptions per 100 people",
+      "aliases": [
+        "Fixed broadband subscriptions per 100 people",
+        "Fixed broadband subscriptions",
+        "Fixed broadband subscriptions (per 100 people)"
+      ],
+      "hot": [],
+      "warm": [],
+      "detail": "Fixed broadband subscriptions (per 100 people). Reported for 163 countries. Values are rounded to one decimal place.",
+      "source": "https://api.worldbank.org/v2/country/all/indicator/IT.NET.BBND.P2?date=2023&format=json&per_page=400",
+      "sourceApi": "https://api.worldbank.org/v2/country/all/indicator/IT.NET.BBND.P2?date=2023&format=json&per_page=400",
+      "attribution": "World Bank World Development Indicators",
+      "year": "2023",
+      "indicatorCode": "IT.NET.BBND.P2",
+      "metricFamily": "connected-world",
+      "unitFormat": {
+        "prefix": "",
+        "suffix": " per 100 people",
+        "hideInQuestion": true
+      },
+      "rows": [
+        [
+          "🇲🇨",
+          "Monaco",
+          "55.9",
+          1
+        ],
+        [
+          "🇦🇩",
+          "Andorra",
+          "51.7",
+          2
+        ],
+        [
+          "🇱🇮",
+          "Liechtenstein",
+          "49.4",
+          3
+        ],
+        [
+          "🇫🇷",
+          "France",
+          "48.7",
+          4
+        ],
+        [
+          "🇨🇭",
+          "Switzerland",
+          "46.8",
+          5
+        ]
+      ],
+      "type": "odd-one-out",
+      "questionNote": null,
+      "options": [
+        "Fixed broadband subscriptions per 100 people"
+      ],
+      "oddOut": {
+        "flag": "🇸🇰",
+        "country": "Slovakia",
+        "value": "33.2",
+        "rank": 38
+      }
+    }
+  }
+}
