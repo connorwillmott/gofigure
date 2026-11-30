@@ -14,9 +14,9 @@
   "questions": [
     {
       "level": "Easy",
-      "answer": "Primary school enrollment (% of school-age population)",
+      "answer": "Primary school enrollment per 100 children of primary-school age",
       "aliases": [
-        "Primary school enrollment (% of school-age population)",
+        "Primary school enrollment per 100 children of primary-school age",
         "Gross primary school enrollment",
         "School enrollment, primary (% gross)"
       ],
@@ -99,10 +99,10 @@
       "type": "choice",
       "questionNote": "This is gross enrollment: it counts enrolled students of any age over the official school-age population, so it can exceed 100%.",
       "options": [
-        "Primary school enrollment (% of school-age population)",
-        "Government education spending (% of GDP)",
-        "Years of schooling required by law",
-        "Students finishing the school stage after primary (% of age group)"
+        "Primary school enrollment per 100 children of primary-school age",
+        "Secondary school enrollment per 100 children of secondary-school age",
+        "University enrollment per 100 people of university age",
+        "Preschool enrollment per 100 children of preschool age"
       ]
     },
     {
@@ -193,16 +193,16 @@
       "questionNote": null,
       "options": [
         "Government education spending (% of GDP)",
-        "Primary-age children not in school (% of that age group)",
-        "Years of schooling required by law",
-        "Students finishing the school stage after primary (% of age group)"
+        "Government health spending (% of GDP)",
+        "Military spending (% of GDP)",
+        "Spending on research (% of GDP)"
       ]
     },
     {
       "level": "Easy",
-      "answer": "Primary-age children not in school (% of that age group)",
+      "answer": "Primary-age children out of school (%)",
       "aliases": [
-        "Primary-age children not in school (% of that age group)",
+        "Primary-age children out of school (%)",
         "Primary-age children out of school",
         "Children out of school (% of primary school age)"
       ],
@@ -285,20 +285,20 @@
       "type": "free",
       "questionNote": null,
       "options": [
-        "Primary-age children not in school (% of that age group)"
+        "Primary-age children out of school (%)"
       ]
     },
     {
       "level": "Expert",
-      "answer": "Students finishing the school stage after primary (% of age group)",
+      "answer": "Students entering the last year of lower secondary (per 100 children of that age)",
       "aliases": [
-        "Students finishing the school stage after primary (% of age group)",
+        "Students entering the last year of lower secondary (per 100 children of that age)",
         "Lower-secondary school completion",
         "Lower secondary completion rate, total (% of relevant age group)"
       ],
       "hot": [],
       "warm": [],
-      "detail": "Lower secondary is the stage after primary school and before upper secondary school. Reported for 102 countries. Values are rounded to one decimal place. This is a gross intake ratio to the last grade; new entrants are counted regardless of age, so it can exceed 100%.",
+      "detail": "New students entering the last year of lower secondary school, per 100 children of the expected age. Students of other ages count too, so this can exceed 100. This measures entry to the final year, not graduation. Reported for 102 countries. Values are rounded to one decimal place. This is a gross intake ratio to the last grade; new entrants are counted regardless of age, so it can exceed 100%.",
       "source": "https://api.worldbank.org/v2/country/all/indicator/SE.SEC.CMPT.LO.ZS?date=2024&format=json&per_page=400",
       "sourceApi": "https://api.worldbank.org/v2/country/all/indicator/SE.SEC.CMPT.LO.ZS?date=2024&format=json&per_page=400",
       "attribution": "World Bank World Development Indicators",
@@ -375,10 +375,10 @@
       "type": "free",
       "questionNote": "This is a gross intake ratio to the last grade; new entrants are counted regardless of age, so it can exceed 100%.",
       "options": [
-        "Students finishing the school stage after primary (% of age group)"
+        "Students entering the last year of lower secondary (per 100 children of that age)"
       ],
       "boardLimit": 7,
-      "boardHintNote": "Share of girls in the age group expected to finish primary school who do so. This is a gross intake ratio to the last grade; new entrants are counted regardless of age, so it can exceed 100%."
+      "boardHintNote": "New students entering the last year of lower secondary school, per 100 children of the expected age. Students of other ages count too, so this can exceed 100. This measures entry to the final year, not graduation. This is a gross intake ratio to the last grade; new entrants are counted regardless of age, so it can exceed 100%."
     },
     {
       "level": "Medium",
@@ -445,9 +445,9 @@
   "countryGames": {
     "oddOneOut": {
       "level": "Easy",
-      "answer": "Primary-age children not in school (% of that age group)",
+      "answer": "Primary-age children out of school (%)",
       "aliases": [
-        "Primary-age children not in school (% of that age group)",
+        "Primary-age children out of school (%)",
         "Primary-age children out of school",
         "Children out of school (% of primary school age)"
       ],
@@ -500,7 +500,7 @@
       "type": "odd-one-out",
       "questionNote": null,
       "options": [
-        "Primary-age children not in school (% of that age group)"
+        "Primary-age children out of school (%)"
       ],
       "oddOut": {
         "flag": "🇧🇴",

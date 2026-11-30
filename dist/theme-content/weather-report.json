@@ -5,288 +5,110 @@
   "theme": "Weather Report",
   "status": "playable-review-draft",
   "sourceDatasets": [
+    "weather-report-r4",
+    "weather-report-r5",
     "weather-report-r1",
     "weather-report-r2",
-    "weather-report-r3",
-    "weather-report-r4",
-    "weather-report-r5"
+    "weather-report-r3"
   ],
   "questions": [
     {
       "level": "Easy",
-      "answer": "Average annual temperature",
+      "answer": "Rain and snow per year (mm)",
       "aliases": [
-        "Average annual temperature"
+        "Rain and snow per year (mm)",
+        "Annual precipitation"
       ],
       "hot": [],
       "warm": [],
-      "detail": "Mean annual temperature, averaged over the 1991–2020 climate normal. Reported for 194 countries. Values are rounded to one decimal place. Country-level observed CRU climatology for the 1991–2020 climate normal.",
-      "source": "https://cckpapi.worldbank.org/cckp/v1/cru-x0.5_climatology_tas_climatology_annual_1991-2020_mean_historical_cru_ts4.08_mean/all_countries?_format=json",
-      "sourceApi": "https://cckpapi.worldbank.org/cckp/v1/cru-x0.5_climatology_tas_climatology_annual_1991-2020_mean_historical_cru_ts4.08_mean/all_countries?_format=json",
+      "detail": "Total annual precipitation, including rain and snow, averaged over 1991–2020. Reported for 194 countries. Values are rounded to one decimal place. Country-level observed CRU climatology for the 1991–2020 climate normal.",
+      "source": "https://cckpapi.worldbank.org/cckp/v1/cru-x0.5_climatology_pr_climatology_annual_1991-2020_mean_historical_cru_ts4.08_mean/all_countries?_format=json",
+      "sourceApi": "https://cckpapi.worldbank.org/cckp/v1/cru-x0.5_climatology_pr_climatology_annual_1991-2020_mean_historical_cru_ts4.08_mean/all_countries?_format=json",
       "attribution": "World Bank Climate Change Knowledge Portal · observed CRU TS4.08",
       "year": "1991–2020",
-      "indicatorCode": "CCKP:tas:annual",
+      "indicatorCode": "CCKP:pr:annual",
       "metricFamily": "weather-report",
       "unitFormat": {
         "prefix": "",
-        "suffix": "°C",
+        "suffix": " mm/year",
         "hideInQuestion": true
       },
       "rows": [
         [
-          "🇧🇫",
-          "Burkina Faso",
-          "29.3",
+          "🇫🇲",
+          "Micronesia",
+          "3,929.9",
           1
         ],
         [
-          "🇲🇱",
-          "Mali",
-          "29.2",
+          "🇵🇼",
+          "Palau",
+          "3,410.7",
           2
         ],
         [
-          "🇸🇳",
-          "Senegal",
-          "28.9",
+          "🇸🇧",
+          "Solomon Islands",
+          "3,178.8",
           4
         ],
         [
-          "🇬🇲",
-          "The Gambia",
-          "28.4",
+          "🇲🇾",
+          "Malaysia",
+          "2,996.4",
           8
         ],
         [
-          "🇸🇸",
-          "South Sudan",
-          "28.0",
+          "🇻🇺",
+          "Vanuatu",
+          "2,600.1",
           15
         ],
         [
-          "🇰🇮",
-          "Kiribati",
-          "27.8",
+          "🇬🇾",
+          "Guyana",
+          "2,408.6",
           24
         ],
         [
-          "🇱🇰",
-          "Sri Lanka",
-          "27.2",
+          "🇹🇹",
+          "Trinidad and Tobago",
+          "1,982.9",
           40
         ],
         [
-          "🇻🇨",
-          "St. Vincent and the Grenadines",
-          "26.3",
-          59
+          "🇨🇬",
+          "Republic of the Congo (Congo-Brazzaville)",
+          "1,635.2",
+          60
         ],
         [
-          "🇬🇦",
-          "Gabon",
-          "25.2",
-          79
+          "🇰🇷",
+          "South Korea",
+          "1,369.8",
+          80
         ],
         [
-          "🇬🇹",
-          "Guatemala",
-          "23.6",
+          "🇧🇦",
+          "Bosnia and Herzegovina",
+          "1,103.7",
           105
         ]
       ],
       "type": "choice",
       "questionNote": "Observed CRU TS4.08 data; 1991–2020 is the climate normal.",
       "options": [
-        "Average annual temperature",
-        "Average daily high temperature",
-        "Rain and snow per year",
-        "Temperature difference between warmest and coolest seasons"
+        "Rain and snow per year (mm)",
+        "Sunshine per year (hours)",
+        "Average elevation (meters)",
+        "Snowfall per year (cm)"
       ]
     },
     {
       "level": "Moderate",
-      "answer": "Average daily high temperature",
+      "answer": "Warmest-to-coolest season difference (°C)",
       "aliases": [
-        "Average daily high temperature"
-      ],
-      "hot": [],
-      "warm": [],
-      "detail": "Mean daily maximum temperature, averaged over the 1991–2020 climate normal. Reported for 194 countries. Values are rounded to one decimal place. Country-level observed CRU climatology for the 1991–2020 climate normal.",
-      "source": "https://cckpapi.worldbank.org/cckp/v1/cru-x0.5_climatology_tasmax_climatology_annual_1991-2020_mean_historical_cru_ts4.08_mean/all_countries?_format=json",
-      "sourceApi": "https://cckpapi.worldbank.org/cckp/v1/cru-x0.5_climatology_tasmax_climatology_annual_1991-2020_mean_historical_cru_ts4.08_mean/all_countries?_format=json",
-      "attribution": "World Bank Climate Change Knowledge Portal · observed CRU TS4.08",
-      "year": "1991–2020",
-      "indicatorCode": "CCKP:tasmax:annual",
-      "metricFamily": "weather-report",
-      "unitFormat": {
-        "prefix": "",
-        "suffix": "°C",
-        "hideInQuestion": true
-      },
-      "rows": [
-        [
-          "🇲🇱",
-          "Mali",
-          "36.3",
-          1
-        ],
-        [
-          "🇸🇳",
-          "Senegal",
-          "36.2",
-          2
-        ],
-        [
-          "🇬🇲",
-          "The Gambia",
-          "35.6",
-          4
-        ],
-        [
-          "🇹🇩",
-          "Chad",
-          "35.3",
-          8
-        ],
-        [
-          "🇰🇼",
-          "Kuwait",
-          "33.3",
-          15
-        ],
-        [
-          "🇹🇭",
-          "Thailand",
-          "32.1",
-          25
-        ],
-        [
-          "🇳🇷",
-          "Nauru",
-          "31.0",
-          40
-        ],
-        [
-          "🇮🇩",
-          "Indonesia",
-          "30.6",
-          60
-        ],
-        [
-          "🇨🇩",
-          "DR Congo (Congo-Kinshasa)",
-          "30.0",
-          81
-        ],
-        [
-          "🇵🇦",
-          "Panama",
-          "28.9",
-          105
-        ]
-      ],
-      "type": "choice",
-      "questionNote": "Observed CRU TS4.08 data; 1991–2020 is the climate normal.",
-      "options": [
-        "Average daily high temperature",
-        "Average annual temperature",
-        "Rain and snow per year",
-        "Temperature difference between warmest and coolest seasons"
-      ]
-    },
-    {
-      "level": "Easy",
-      "answer": "Average daily low temperature",
-      "aliases": [
-        "Average daily low temperature"
-      ],
-      "hot": [],
-      "warm": [],
-      "detail": "Mean daily minimum temperature, averaged over the 1991–2020 climate normal. Reported for 194 countries. Values are rounded to one decimal place. Country-level observed CRU climatology for the 1991–2020 climate normal.",
-      "source": "https://cckpapi.worldbank.org/cckp/v1/cru-x0.5_climatology_tasmin_climatology_annual_1991-2020_mean_historical_cru_ts4.08_mean/all_countries?_format=json",
-      "sourceApi": "https://cckpapi.worldbank.org/cckp/v1/cru-x0.5_climatology_tasmin_climatology_annual_1991-2020_mean_historical_cru_ts4.08_mean/all_countries?_format=json",
-      "attribution": "World Bank Climate Change Knowledge Portal · observed CRU TS4.08",
-      "year": "1991–2020",
-      "indicatorCode": "CCKP:tasmin:annual",
-      "metricFamily": "weather-report",
-      "unitFormat": {
-        "prefix": "",
-        "suffix": "°C",
-        "hideInQuestion": true
-      },
-      "rows": [
-        [
-          "🇦🇼",
-          "Aruba",
-          "25.8",
-          1
-        ],
-        [
-          "🇨🇼",
-          "Curacao",
-          "25.6",
-          2
-        ],
-        [
-          "🇲🇭",
-          "Marshall Islands",
-          "25.6",
-          3
-        ],
-        [
-          "🇹🇻",
-          "Tuvalu",
-          "25.5",
-          4
-        ],
-        [
-          "🇲🇻",
-          "Maldives",
-          "25.3",
-          5
-        ],
-        [
-          "🇲🇫",
-          "St. Martin (French part)",
-          "25.0",
-          6
-        ],
-        [
-          "🇸🇽",
-          "Sint Maarten (Dutch part)",
-          "25.0",
-          7
-        ],
-        [
-          "🇼🇸",
-          "Samoa",
-          "24.9",
-          8
-        ],
-        [
-          "🇰🇾",
-          "Cayman Islands",
-          "24.8",
-          9
-        ],
-        [
-          "🇦🇸",
-          "American Samoa",
-          "24.8",
-          10
-        ]
-      ],
-      "type": "free",
-      "questionNote": "Observed CRU TS4.08 data; 1991–2020 is the climate normal.",
-      "options": [
-        "Average daily low temperature"
-      ]
-    },
-    {
-      "level": "Expert",
-      "answer": "Temperature difference between warmest and coolest seasons",
-      "aliases": [
-        "Temperature difference between warmest and coolest seasons",
+        "Warmest-to-coolest season difference (°C)",
         "Seasonal average temperature range"
       ],
       "hot": [],
@@ -317,34 +139,10 @@
           2
         ],
         [
-          "🇰🇿",
-          "Kazakhstan",
-          "32.1",
-          3
-        ],
-        [
           "🇨🇦",
           "Canada",
           "31.1",
           4
-        ],
-        [
-          "🇰🇵",
-          "North Korea",
-          "28.3",
-          5
-        ],
-        [
-          "🇺🇿",
-          "Uzbekistan",
-          "27.4",
-          6
-        ],
-        [
-          "🇰🇬",
-          "Kyrgyzstan",
-          "25.8",
-          7
         ],
         [
           "🇹🇲",
@@ -353,92 +151,145 @@
           8
         ],
         [
-          "🇦🇲",
-          "Armenia",
-          "24.6",
+          "🇫🇮",
+          "Finland",
+          "22.9",
+          15
+        ],
+        [
+          "🇸🇾",
+          "Syria",
+          "20.9",
+          25
+        ],
+        [
+          "🇭🇷",
+          "Croatia",
+          "18.6",
+          40
+        ],
+        [
+          "🇦🇪",
+          "United Arab Emirates",
+          "15.9",
+          60
+        ],
+        [
+          "🇵🇹",
+          "Portugal",
+          "12.2",
+          80
+        ],
+        [
+          "🇵🇾",
+          "Paraguay",
+          "8.1",
+          105
+        ]
+      ],
+      "type": "choice",
+      "questionNote": "Observed CRU TS4.08 data; 1991–2020 is the climate normal.",
+      "options": [
+        "Warmest-to-coolest season difference (°C)",
+        "Average temperature (°C)",
+        "Average daily high (°C)",
+        "Average daily low (°C)"
+      ]
+    },
+    {
+      "level": "Easy",
+      "answer": "Average temperature (°C)",
+      "aliases": [
+        "Average temperature (°C)",
+        "Average annual temperature"
+      ],
+      "hot": [],
+      "warm": [],
+      "detail": "Mean annual temperature, averaged over the 1991–2020 climate normal. Reported for 194 countries. Values are rounded to one decimal place. Country-level observed CRU climatology for the 1991–2020 climate normal.",
+      "source": "https://cckpapi.worldbank.org/cckp/v1/cru-x0.5_climatology_tas_climatology_annual_1991-2020_mean_historical_cru_ts4.08_mean/all_countries?_format=json",
+      "sourceApi": "https://cckpapi.worldbank.org/cckp/v1/cru-x0.5_climatology_tas_climatology_annual_1991-2020_mean_historical_cru_ts4.08_mean/all_countries?_format=json",
+      "attribution": "World Bank Climate Change Knowledge Portal · observed CRU TS4.08",
+      "year": "1991–2020",
+      "indicatorCode": "CCKP:tas:annual",
+      "metricFamily": "weather-report",
+      "unitFormat": {
+        "prefix": "",
+        "suffix": "°C",
+        "hideInQuestion": true
+      },
+      "rows": [
+        [
+          "🇧🇫",
+          "Burkina Faso",
+          "29.3",
+          1
+        ],
+        [
+          "🇲🇱",
+          "Mali",
+          "29.2",
+          2
+        ],
+        [
+          "🇦🇼",
+          "Aruba",
+          "29.1",
+          3
+        ],
+        [
+          "🇸🇳",
+          "Senegal",
+          "28.9",
+          4
+        ],
+        [
+          "🇲🇷",
+          "Mauritania",
+          "28.8",
+          5
+        ],
+        [
+          "🇹🇻",
+          "Tuvalu",
+          "28.6",
+          6
+        ],
+        [
+          "🇩🇯",
+          "Djibouti",
+          "28.4",
+          7
+        ],
+        [
+          "🇬🇲",
+          "The Gambia",
+          "28.4",
+          8
+        ],
+        [
+          "🇦🇪",
+          "United Arab Emirates",
+          "28.3",
           9
         ],
         [
-          "🇨🇳",
-          "China",
-          "24.5",
+          "🇨🇼",
+          "Curacao",
+          "28.3",
           10
         ]
       ],
       "type": "free",
       "questionNote": "Observed CRU TS4.08 data; 1991–2020 is the climate normal.",
       "options": [
-        "Temperature difference between warmest and coolest seasons"
-      ],
-      "boardLimit": 7,
-      "boardHintNote": "These are observed country averages for the 1991–2020 climate normal."
+        "Average temperature (°C)"
+      ]
     },
     {
-      "level": "Medium",
-      "answer": "Rain and snow per year",
+      "level": "Expert",
+      "answer": "Average daily low (°C)",
       "aliases": [
-        "Rain and snow per year",
-        "Annual precipitation"
-      ],
-      "hot": [],
-      "warm": [],
-      "detail": "Total annual precipitation, including rain and snow, averaged over 1991–2020. Reported for 194 countries. Values are rounded to one decimal place. Country-level observed CRU climatology for the 1991–2020 climate normal.",
-      "source": "https://cckpapi.worldbank.org/cckp/v1/cru-x0.5_climatology_pr_climatology_annual_1991-2020_mean_historical_cru_ts4.08_mean/all_countries?_format=json",
-      "sourceApi": "https://cckpapi.worldbank.org/cckp/v1/cru-x0.5_climatology_pr_climatology_annual_1991-2020_mean_historical_cru_ts4.08_mean/all_countries?_format=json",
-      "attribution": "World Bank Climate Change Knowledge Portal · observed CRU TS4.08",
-      "year": "1991–2020",
-      "indicatorCode": "CCKP:pr:annual",
-      "metricFamily": "weather-report",
-      "unitFormat": {
-        "prefix": "",
-        "suffix": " mm/year",
-        "hideInQuestion": true
-      },
-      "rows": [
-        [
-          "🇫🇲",
-          "Micronesia",
-          "3,929.9",
-          1
-        ],
-        [
-          "🇸🇱",
-          "Sierra Leone",
-          "2,650.0",
-          13
-        ],
-        [
-          "🇧🇿",
-          "Belize",
-          "2,088.1",
-          36
-        ],
-        [
-          "🇸🇮",
-          "Slovenia",
-          "1,419.6",
-          77
-        ]
-      ],
-      "type": "ranking",
-      "questionNote": "1991–2020 climate normal · mm per year",
-      "options": [
-        "Rain and snow per year"
-      ],
-      "rankingTitle": "Rain and snow per year",
-      "order": [
-        0,
-        1,
-        2,
-        3
-      ]
-    }
-  ],
-  "countryGames": {
-    "oddOneOut": {
-      "level": "Easy",
-      "answer": "Average daily low temperature",
-      "aliases": [
+        "Average daily low (°C)",
         "Average daily low temperature"
       ],
       "hot": [],
@@ -485,18 +336,171 @@
           "Nauru",
           "24.7",
           12
+        ],
+        [
+          "🇰🇳",
+          "St. Kitts and Nevis",
+          "24.7",
+          13
+        ],
+        [
+          "🇵🇼",
+          "Palau",
+          "24.6",
+          14
+        ],
+        [
+          "🇰🇮",
+          "Kiribati",
+          "24.6",
+          15
+        ],
+        [
+          "🇦🇬",
+          "Antigua and Barbuda",
+          "24.4",
+          17
+        ],
+        [
+          "🇸🇨",
+          "Seychelles",
+          "24.4",
+          18
+        ]
+      ],
+      "type": "free",
+      "questionNote": "Observed CRU TS4.08 data; 1991–2020 is the climate normal.",
+      "options": [
+        "Average daily low (°C)"
+      ],
+      "boardLimit": 7,
+      "boardHintNote": "These are observed country averages for the 1991–2020 climate normal."
+    },
+    {
+      "level": "Medium",
+      "answer": "Average daily high (°C)",
+      "aliases": [
+        "Average daily high (°C)",
+        "Average daily high temperature"
+      ],
+      "hot": [],
+      "warm": [],
+      "detail": "Mean daily maximum temperature, averaged over the 1991–2020 climate normal. Reported for 194 countries. Values are rounded to one decimal place. Country-level observed CRU climatology for the 1991–2020 climate normal.",
+      "source": "https://cckpapi.worldbank.org/cckp/v1/cru-x0.5_climatology_tasmax_climatology_annual_1991-2020_mean_historical_cru_ts4.08_mean/all_countries?_format=json",
+      "sourceApi": "https://cckpapi.worldbank.org/cckp/v1/cru-x0.5_climatology_tasmax_climatology_annual_1991-2020_mean_historical_cru_ts4.08_mean/all_countries?_format=json",
+      "attribution": "World Bank Climate Change Knowledge Portal · observed CRU TS4.08",
+      "year": "1991–2020",
+      "indicatorCode": "CCKP:tasmax:annual",
+      "metricFamily": "weather-report",
+      "unitFormat": {
+        "prefix": "",
+        "suffix": "°C",
+        "hideInQuestion": true
+      },
+      "rows": [
+        [
+          "🇲🇱",
+          "Mali",
+          "36.3",
+          1
+        ],
+        [
+          "🇴🇲",
+          "Oman",
+          "33.7",
+          13
+        ],
+        [
+          "🇧🇳",
+          "Brunei",
+          "31.2",
+          35
+        ],
+        [
+          "🇧🇿",
+          "Belize",
+          "30.1",
+          75
+        ]
+      ],
+      "type": "ranking",
+      "questionNote": "1991–2020 climate normal · °C",
+      "options": [
+        "Average daily high (°C)"
+      ],
+      "rankingTitle": "Average daily high (°C)",
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ]
+    }
+  ],
+  "countryGames": {
+    "oddOneOut": {
+      "level": "Easy",
+      "answer": "Average temperature (°C)",
+      "aliases": [
+        "Average temperature (°C)",
+        "Average annual temperature"
+      ],
+      "hot": [],
+      "warm": [],
+      "detail": "Mean annual temperature, averaged over the 1991–2020 climate normal. Reported for 194 countries. Values are rounded to one decimal place. Country-level observed CRU climatology for the 1991–2020 climate normal.",
+      "source": "https://cckpapi.worldbank.org/cckp/v1/cru-x0.5_climatology_tas_climatology_annual_1991-2020_mean_historical_cru_ts4.08_mean/all_countries?_format=json",
+      "sourceApi": "https://cckpapi.worldbank.org/cckp/v1/cru-x0.5_climatology_tas_climatology_annual_1991-2020_mean_historical_cru_ts4.08_mean/all_countries?_format=json",
+      "attribution": "World Bank Climate Change Knowledge Portal · observed CRU TS4.08",
+      "year": "1991–2020",
+      "indicatorCode": "CCKP:tas:annual",
+      "metricFamily": "weather-report",
+      "unitFormat": {
+        "prefix": "",
+        "suffix": "°C",
+        "hideInQuestion": true
+      },
+      "rows": [
+        [
+          "🇧🇫",
+          "Burkina Faso",
+          "29.3",
+          1
+        ],
+        [
+          "🇲🇱",
+          "Mali",
+          "29.2",
+          2
+        ],
+        [
+          "🇸🇳",
+          "Senegal",
+          "28.9",
+          4
+        ],
+        [
+          "🇲🇷",
+          "Mauritania",
+          "28.8",
+          5
+        ],
+        [
+          "🇹🇻",
+          "Tuvalu",
+          "28.6",
+          6
         ]
       ],
       "type": "odd-one-out",
       "questionNote": "Observed CRU TS4.08 data; 1991–2020 is the climate normal.",
       "options": [
-        "Average daily low temperature"
+        "Average temperature (°C)"
       ],
       "oddOut": {
-        "flag": "🇹🇬",
-        "country": "Togo",
-        "value": "21.9",
-        "rank": 50
+        "flag": "🇹🇹",
+        "country": "Trinidad and Tobago",
+        "value": "26.8",
+        "rank": 49
       }
     }
   }

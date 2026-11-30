@@ -5,104 +5,104 @@
   "theme": "City Life",
   "status": "playable-review-draft",
   "sourceDatasets": [
-    "city-life-r1",
-    "city-life-r2",
     "city-life-r3",
+    "city-life-r2",
+    "city-life-r1",
     "city-life-r4",
     "city-life-r5"
   ],
   "questions": [
     {
       "level": "Easy",
-      "answer": "Population density (people per km²)",
+      "answer": "People in cities of 1 million+ (%)",
       "aliases": [
-        "Population density (people per km²)",
-        "Population density",
-        "Population density (people per sq. km of land area)"
+        "People in cities of 1 million+ (%)",
+        "Share of people living in cities over one million",
+        "Population in urban agglomerations of more than 1 million (% of total population)"
       ],
       "hot": [],
       "warm": [],
-      "detail": "Number of people per square kilometer of land area. Reported for 194 countries. Values are rounded to one decimal place.",
-      "source": "https://api.worldbank.org/v2/country/all/indicator/EN.POP.DNST?date=2023&format=json&per_page=400",
-      "sourceApi": "https://api.worldbank.org/v2/country/all/indicator/EN.POP.DNST?date=2023&format=json&per_page=400",
+      "detail": "Share of the population living in cities with more than one million people. Reported for 119 countries. Values are rounded to one decimal place.",
+      "source": "https://api.worldbank.org/v2/country/all/indicator/EN.URB.MCTY.TL.ZS?date=2024&format=json&per_page=400",
+      "sourceApi": "https://api.worldbank.org/v2/country/all/indicator/EN.URB.MCTY.TL.ZS?date=2024&format=json&per_page=400",
       "attribution": "World Bank World Development Indicators",
-      "year": "2023",
-      "indicatorCode": "EN.POP.DNST",
+      "year": "2024",
+      "indicatorCode": "EN.URB.MCTY.TL.ZS",
       "metricFamily": "city-life",
       "unitFormat": {
         "prefix": "",
-        "suffix": " people/km²",
+        "suffix": "%",
         "hideInQuestion": true
       },
       "rows": [
         [
-          "🇲🇨",
-          "Monaco",
-          "18,692.9",
+          "🇸🇬",
+          "Singapore",
+          "100.0",
           2
         ],
         [
-          "🇸🇬",
-          "Singapore",
-          "8,178.1",
-          3
+          "🇰🇼",
+          "Kuwait",
+          "68.5",
+          4
         ],
         [
-          "🇧🇭",
-          "Bahrain",
-          "1,971.3",
-          6
+          "🇯🇵",
+          "Japan",
+          "65.4",
+          5
         ],
         [
-          "🇲🇹",
-          "Malta",
-          "1,753.9",
+          "🇦🇪",
+          "United Arab Emirates",
+          "59.3",
           8
         ],
         [
-          "🇲🇺",
-          "Mauritius",
-          "624.3",
-          14
+          "🇺🇸",
+          "United States",
+          "46.9",
+          15
         ],
         [
-          "🇰🇲",
-          "Comoros",
-          "457.0",
+          "🇹🇷",
+          "Turkey (Türkiye)",
+          "38.9",
           25
         ],
         [
-          "🇸🇻",
-          "El Salvador",
-          "304.5",
-          39
+          "🇪🇨",
+          "Ecuador",
+          "28.6",
+          40
         ],
         [
-          "🇨🇭",
-          "Switzerland",
-          "225.0",
+          "🇧🇾",
+          "Belarus",
+          "22.6",
           60
         ],
         [
-          "🇹🇴",
-          "Tonga",
-          "145.3",
+          "🇧🇩",
+          "Bangladesh",
+          "17.0",
           80
         ],
         [
-          "🇰🇭",
-          "Cambodia",
-          "98.7",
+          "🇰🇵",
+          "North Korea",
+          "12.0",
           105
         ]
       ],
       "type": "choice",
       "questionNote": null,
       "options": [
-        "Population density (people per km²)",
-        "People living in cities",
-        "City population growth (% per year)",
-        "City residents in the biggest city (% of city population)"
+        "People in cities of 1 million+ (%)",
+        "People born abroad (%)",
+        "People living in the largest city (%)",
+        "People living in slums (% of city residents)"
       ]
     },
     {
@@ -192,106 +192,106 @@
       "questionNote": null,
       "options": [
         "People living in cities",
-        "Population density (people per km²)",
-        "People in urban areas of 1 million or more (% of population)",
-        "City population growth (% per year)"
+        "People with paid jobs",
+        "People under 15",
+        "People living in the largest city"
       ]
     },
     {
       "level": "Easy",
-      "answer": "People in urban areas of 1 million or more (% of population)",
+      "answer": "People per km²",
       "aliases": [
-        "People in urban areas of 1 million or more (% of population)",
-        "Share of people living in cities over one million",
-        "Population in urban agglomerations of more than 1 million (% of total population)"
+        "People per km²",
+        "Population density",
+        "Population density (people per sq. km of land area)"
       ],
       "hot": [],
       "warm": [],
-      "detail": "Share of the population living in cities with more than one million people. Reported for 119 countries. Values are rounded to one decimal place.",
-      "source": "https://api.worldbank.org/v2/country/all/indicator/EN.URB.MCTY.TL.ZS?date=2024&format=json&per_page=400",
-      "sourceApi": "https://api.worldbank.org/v2/country/all/indicator/EN.URB.MCTY.TL.ZS?date=2024&format=json&per_page=400",
+      "detail": "Number of people per square kilometer of land area. Reported for 194 countries. Values are rounded to one decimal place.",
+      "source": "https://api.worldbank.org/v2/country/all/indicator/EN.POP.DNST?date=2023&format=json&per_page=400",
+      "sourceApi": "https://api.worldbank.org/v2/country/all/indicator/EN.POP.DNST?date=2023&format=json&per_page=400",
       "attribution": "World Bank World Development Indicators",
-      "year": "2024",
-      "indicatorCode": "EN.URB.MCTY.TL.ZS",
+      "year": "2023",
+      "indicatorCode": "EN.POP.DNST",
       "metricFamily": "city-life",
       "unitFormat": {
         "prefix": "",
-        "suffix": "%",
+        "suffix": " people/km²",
         "hideInQuestion": true
       },
       "rows": [
         [
-          "🇭🇰",
-          "Hong Kong",
-          "100.0",
+          "🇲🇴",
+          "Macao",
+          "20,384.4",
           1
+        ],
+        [
+          "🇲🇨",
+          "Monaco",
+          "18,692.9",
+          2
         ],
         [
           "🇸🇬",
           "Singapore",
-          "100.0",
-          2
-        ],
-        [
-          "🇵🇷",
-          "Puerto Rico (US)",
-          "76.1",
+          "8,178.1",
           3
         ],
         [
-          "🇰🇼",
-          "Kuwait",
-          "68.5",
+          "🇭🇰",
+          "Hong Kong",
+          "7,177.2",
           4
         ],
         [
-          "🇯🇵",
-          "Japan",
-          "65.4",
+          "🇬🇮",
+          "Gibraltar",
+          "3,847.1",
           5
         ],
         [
-          "🇨🇬",
-          "Republic of the Congo (Congo-Brazzaville)",
-          "64.8",
+          "🇧🇭",
+          "Bahrain",
+          "1,971.3",
           6
         ],
         [
-          "🇦🇺",
-          "Australia",
-          "60.9",
+          "🇲🇻",
+          "Maldives",
+          "1,765.1",
           7
         ],
         [
-          "🇦🇪",
-          "United Arab Emirates",
-          "59.3",
+          "🇲🇹",
+          "Malta",
+          "1,753.9",
           8
         ],
         [
-          "🇮🇱",
-          "Israel",
-          "56.8",
+          "🇧🇩",
+          "Bangladesh",
+          "1,317.3",
           9
         ],
         [
-          "🇺🇾",
-          "Uruguay",
-          "52.6",
+          "🇸🇽",
+          "Sint Maarten (Dutch part)",
+          "1,257.3",
           10
         ]
       ],
       "type": "free",
       "questionNote": null,
       "options": [
-        "People in urban areas of 1 million or more (% of population)"
+        "People per km²"
       ]
     },
     {
       "level": "Expert",
-      "answer": "City residents in the biggest city (% of city population)",
+      "answer": "City residents in the largest city (%)",
       "aliases": [
-        "City residents in the biggest city (% of city population)",
+        "City residents in the largest city (%)",
         "Urban residents in the largest city",
         "Population in the largest city (% of urban population)"
       ],
@@ -374,7 +374,7 @@
       "type": "free",
       "questionNote": null,
       "options": [
-        "City residents in the biggest city (% of city population)"
+        "City residents in the largest city (%)"
       ],
       "boardLimit": 7,
       "boardHintNote": "Figures are percentages: urban population is the base."
@@ -444,67 +444,67 @@
   "countryGames": {
     "oddOneOut": {
       "level": "Easy",
-      "answer": "People in urban areas of 1 million or more (% of population)",
+      "answer": "People per km²",
       "aliases": [
-        "People in urban areas of 1 million or more (% of population)",
-        "Share of people living in cities over one million",
-        "Population in urban agglomerations of more than 1 million (% of total population)"
+        "People per km²",
+        "Population density",
+        "Population density (people per sq. km of land area)"
       ],
       "hot": [],
       "warm": [],
-      "detail": "Share of the population living in cities with more than one million people. Reported for 119 countries. Values are rounded to one decimal place.",
-      "source": "https://api.worldbank.org/v2/country/all/indicator/EN.URB.MCTY.TL.ZS?date=2024&format=json&per_page=400",
-      "sourceApi": "https://api.worldbank.org/v2/country/all/indicator/EN.URB.MCTY.TL.ZS?date=2024&format=json&per_page=400",
+      "detail": "Number of people per square kilometer of land area. Reported for 194 countries. Values are rounded to one decimal place.",
+      "source": "https://api.worldbank.org/v2/country/all/indicator/EN.POP.DNST?date=2023&format=json&per_page=400",
+      "sourceApi": "https://api.worldbank.org/v2/country/all/indicator/EN.POP.DNST?date=2023&format=json&per_page=400",
       "attribution": "World Bank World Development Indicators",
-      "year": "2024",
-      "indicatorCode": "EN.URB.MCTY.TL.ZS",
+      "year": "2023",
+      "indicatorCode": "EN.POP.DNST",
       "metricFamily": "city-life",
       "unitFormat": {
         "prefix": "",
-        "suffix": "%",
+        "suffix": " people/km²",
         "hideInQuestion": true
       },
       "rows": [
         [
-          "🇸🇬",
-          "Singapore",
-          "100.0",
+          "🇲🇨",
+          "Monaco",
+          "18,692.9",
           2
         ],
         [
-          "🇰🇼",
-          "Kuwait",
-          "68.5",
-          4
+          "🇸🇬",
+          "Singapore",
+          "8,178.1",
+          3
         ],
         [
-          "🇯🇵",
-          "Japan",
-          "65.4",
-          5
-        ],
-        [
-          "🇨🇬",
-          "Republic of the Congo (Congo-Brazzaville)",
-          "64.8",
+          "🇧🇭",
+          "Bahrain",
+          "1,971.3",
           6
         ],
         [
-          "🇦🇺",
-          "Australia",
-          "60.9",
+          "🇲🇻",
+          "Maldives",
+          "1,765.1",
           7
+        ],
+        [
+          "🇲🇹",
+          "Malta",
+          "1,753.9",
+          8
         ]
       ],
       "type": "odd-one-out",
       "questionNote": null,
       "options": [
-        "People in urban areas of 1 million or more (% of population)"
+        "People per km²"
       ],
       "oddOut": {
-        "flag": "🇹🇷",
-        "country": "Turkey (Türkiye)",
-        "value": "38.9",
+        "flag": "🇰🇲",
+        "country": "Comoros",
+        "value": "457.0",
         "rank": 25
       }
     }

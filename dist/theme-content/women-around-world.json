@@ -14,9 +14,9 @@
   "questions": [
     {
       "level": "Easy",
-      "answer": "Women in parliament (% of seats)",
+      "answer": "Parliament seats held by women (%)",
       "aliases": [
-        "Women in parliament (% of seats)",
+        "Parliament seats held by women (%)",
         "Seats in parliament held by women",
         "Proportion of seats held by women in national parliaments (%)"
       ],
@@ -99,17 +99,17 @@
       "type": "choice",
       "questionNote": null,
       "options": [
-        "Women in parliament (% of seats)",
-        "Women working or looking for work (% of women age 15+)",
-        "Women who can read and write (% of women age 15+)",
-        "Girls finishing primary school (% of age group)"
+        "Parliament seats held by women (%)",
+        "Women in the workforce (%)",
+        "Women among university students (%)",
+        "Women among business owners (%)"
       ]
     },
     {
       "level": "Moderate",
-      "answer": "Women working or looking for work (% of women age 15+)",
+      "answer": "Women working or seeking work (% of women 15+)",
       "aliases": [
-        "Women working or looking for work (% of women age 15+)",
+        "Women working or seeking work (% of women 15+)",
         "Women participating in the labor force",
         "Labor force participation rate, female (% of female population ages 15+) (modeled ILO estimate)"
       ],
@@ -192,10 +192,10 @@
       "type": "choice",
       "questionNote": null,
       "options": [
-        "Women working or looking for work (% of women age 15+)",
-        "Women in parliament (% of seats)",
-        "Women who can read and write (% of women age 15+)",
-        "Girls finishing primary school (% of age group)"
+        "Women working or seeking work (% of women 15+)",
+        "Women who can read and write (%)",
+        "Women with a bank account (%)",
+        "Women using the internet (%)"
       ]
     },
     {
@@ -290,15 +290,15 @@
     },
     {
       "level": "Expert",
-      "answer": "Girls finishing primary school (% of age group)",
+      "answer": "Girls entering the last year of primary school (per 100 girls of that age)",
       "aliases": [
-        "Girls finishing primary school (% of age group)",
+        "Girls entering the last year of primary school (per 100 girls of that age)",
         "Girls completing primary school",
         "Primary completion rate, female (% of relevant age group)"
       ],
       "hot": [],
       "warm": [],
-      "detail": "Share of girls in the relevant age group who finish primary school. Reported for 103 countries. Values are rounded to one decimal place. This is a gross intake ratio to the last grade; new entrants are counted regardless of age, so it can exceed 100%.",
+      "detail": "Girls entering the last year of primary school, per 100 girls of the expected age. Girls of other ages count too, so this can exceed 100. This measures entry to the final year, not graduation. Reported for 103 countries. Values are rounded to one decimal place. This is a gross intake ratio to the last grade; new entrants are counted regardless of age, so it can exceed 100%.",
       "source": "https://api.worldbank.org/v2/country/all/indicator/SE.PRM.CMPT.FE.ZS?date=2024&format=json&per_page=400",
       "sourceApi": "https://api.worldbank.org/v2/country/all/indicator/SE.PRM.CMPT.FE.ZS?date=2024&format=json&per_page=400",
       "attribution": "World Bank World Development Indicators",
@@ -375,7 +375,7 @@
       "type": "free",
       "questionNote": "This is a gross intake ratio to the last grade; new entrants are counted regardless of age, so it can exceed 100%.",
       "options": [
-        "Girls finishing primary school (% of age group)"
+        "Girls entering the last year of primary school (per 100 girls of that age)"
       ],
       "boardLimit": 7,
       "boardHintNote": "Figures are percentages: relevant age group is the base. This is a gross intake ratio to the last grade; new entrants are counted regardless of age, so it can exceed 100%."
