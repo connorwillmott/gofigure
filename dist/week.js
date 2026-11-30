@@ -1,7 +1,5 @@
 // Load the daily catalog index, then fetch only the selected game's content.
 window.GoFigureCatalog = (async () => {
-  const game = document.querySelector("#game");
-  game.textContent = "Loading today’s puzzle…";
   const getJSON = async url => {
     const response = await fetch(url, { cache: "no-cache" });
     if (!response.ok) throw new Error(`Could not load ${url} (${response.status})`);

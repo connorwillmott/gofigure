@@ -3,9 +3,6 @@
     <clipPath id="globe">
       <ellipse cx="360" cy="144" rx="331" ry="121"/>
     </clipPath>
-    <path id="route-line" pathLength="100"
-      d="M157 112 C203 98 230 166 264 185 S344 132 385 101
-         S490 75 546 125 C570 146 577 172 590 189"/>
   </defs>
 
   <rect width="720" height="288" fill="#2339bd"/>
@@ -284,32 +281,4 @@
     298.7 59.8 303.5 59.1 308.1 59.2 309.9 58.7Z
   "/>
 
-  <g class="route" fill="none" stroke-linecap="round" stroke-linejoin="round">
-    <use href="#route-line" stroke="#2339bd" stroke-width="9"/>
-    <use href="#route-line" stroke="#ffd34b" stroke-width="4.5"/>
-  </g>
-  <g class="stops">
-    <g transform="translate(157 112)"><circle r="17"/><text y="7.7">1</text></g>
-    <g transform="translate(264 185)"><circle r="17"/><text y="7.7">2</text></g>
-    <g transform="translate(385 101)"><circle r="17"/><text y="7.7">3</text></g>
-    <g transform="translate(546 125)"><circle r="17"/><text y="7.7">4</text></g>
-    <g transform="translate(590 189)"><circle r="17"/><text y="7.7">5</text></g>
-  </g>
-
-  <style>
-    .route { stroke-dasharray: 100; }
-    .stops circle { fill: #ffd34b; stroke: #2339bd; stroke-width: 3; }
-    .stops text {
-      fill: #2339bd;
-      font: 800 22px "Avenir Next", "Helvetica Neue", Arial, sans-serif;
-      text-anchor: middle;
-    }
-    @media (prefers-reduced-motion: no-preference) {
-      .route { animation: draw-route 1.35s cubic-bezier(.25,.2,.35,1) both; }
-    }
-    @keyframes draw-route {
-      from { stroke-dashoffset: 100; }
-      to { stroke-dashoffset: 0; }
-    }
-  </style>
 </svg>

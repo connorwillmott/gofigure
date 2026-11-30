@@ -268,7 +268,9 @@ test('daily edition loader selects Pacific-date games, scheduled editions, and e
 test('entry page removes public query strings before loading app scripts', () => {
   const html = fs.readFileSync(path.join(root, 'dist/index.html'), 'utf8');
   const bootstrap = fs.readFileSync(path.join(root, 'dist/url-context.js'), 'utf8');
-  assert.ok(html.indexOf('src="./url-context.js"') < html.indexOf('src="./week.js"'), 'URL cleanup loads before the daily game loader');
+  const cleanupScript = html.search(/src="\.\/url-context\.js(?:\?[^"]*)?"/);
+  const dailyLoader = html.search(/src="\.\/week\.js(?:\?[^"]*)?"/);
+  assert.ok(cleanupScript >= 0 && dailyLoader > cleanupScript, 'URL cleanup loads before the daily game loader');
 
   function run(search, hostname) {
     const replacedUrls = [];

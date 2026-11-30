@@ -106,6 +106,9 @@ function countryCodeFromFlag(flag) {
   if(points.length!==2 || points.some(point=>point<127462 || point>127487)) return null;
   return String.fromCharCode(...points.map(point=>point-127397));
 }
+function countryHitFeedback(puzzle, index, hits) {
+  return `${displayCountryName(puzzle.rows[index][1])} is #${index + 1} · ${hits} found.`;
+}
 function reconcileCountryBoardGuesses() {
   const round=state?.rounds?.[4];
   if(!round || !Array.isArray(round.guesses)) return;
@@ -135,7 +138,7 @@ function reconcileCountryBoardGuesses() {
       if(round.outcome!=="Gave up") round.outcome=round.solved?"Five hits":round.score?"Partial credit":"Incorrect";
       round.pairReport=`You found ${round.score} of ${puzzles[4].boardLimit} countries on the board.`;
     }
-    if(restoredHit>=0 && round.score===null) round.boardFeedback=`On the board: #${restoredHit+1}. ${hits.size} found.`;
+    if(restoredHit>=0 && round.score===null) round.boardFeedback=countryHitFeedback(puzzles[4],restoredHit,hits.size);
     save();
   }
 }
@@ -169,9 +172,9 @@ function countryBoardRows(puzzle, round, finished, revealUnfound = false) {
       <span class="value">${known ? formatFigure(puzzle, value, true) : ""}</span></li>`;
   });
 }
-function countryBoardView(puzzle, round, finished, revealUnfound) {
+function countryBoardView(puzzle, round, finished, revealUnfound, guessControls) {
   const context = finished ? "" : `<section class="question-context"><p class="context-lead">Top ${puzzle.boardLimit} by</p><h3>${puzzle.answer}</h3></section>`;
-  return context + expandableCountryList(countryBoardRows(puzzle, round, finished, revealUnfound), {
+  return context + guessControls + expandableCountryList(countryBoardRows(puzzle, round, finished, revealUnfound), {
     limit: puzzle.boardLimit, expanded: round.boardExpanded, label: `Top ${puzzle.boardLimit} countries`,
     boardClass: "country-board", id: "expand-board"
   });
@@ -328,11 +331,81 @@ function placeCountrySuggestions() {
   list.classList.toggle("opens-up", opensUp);
   list.style.setProperty("--suggestion-space", `${Math.max(0, Math.floor(opensUp ? above : below))}px`);
 }
-(window.visualViewport || window).addEventListener("resize", placeCountrySuggestions);
+function keepCountryGuessVisible() {
+  const input = game.querySelector("#country-guess-form input");
+  const firstRow = game.querySelector(".country-board .country-answer");
+  if (!input || document.activeElement !== input || !firstRow) return;
+  const viewport = visibleViewport();
+  // Keep the field visible while bringing the first board slot below it into view.
+  const headroom = input.getBoundingClientRect().top - viewport.top - 8;
+  const obscured = firstRow.getBoundingClientRect().bottom - viewport.bottom + 8;
+  const shift = Math.min(headroom, obscured);
+  if (shift > 0) window.scrollBy(0, shift);
+}
+(window.visualViewport || window).addEventListener("resize", () => {
+  keepCountryGuessVisible();
+  placeCountrySuggestions();
+});
 window.visualViewport?.addEventListener("scroll", placeCountrySuggestions);
 window.addEventListener("scroll", placeCountrySuggestions, {passive: true});
 function countryGuessHelp(remaining) {
   return `${remaining} ${remaining === 1 ? "guess" : "guesses"} left · one point per country found.`;
+}
+function countryGuessView(status, remaining) {
+  return `<form id="country-guess-form" autocomplete="off">
+    <div class="country-autocomplete">
+      <input aria-label="Guess a country" aria-describedby="guess-help" aria-autocomplete="list"
+        aria-controls="country-suggestions" aria-expanded="false" role="combobox" name="guess"
+        placeholder="Guess a country" maxlength="80" autocomplete="off" autocorrect="off"
+        spellcheck="false" enterkeyhint="go" required>
+      <ul id="country-suggestions" class="country-suggestions" role="listbox" aria-label="Country suggestions" hidden></ul>
+    </div>
+    <button class="primary" type="submit">Guess</button>
+  </form>
+  <p class="message guess-status" role="status">${status}</p>
+  <p class="message" id="guess-help">${countryGuessHelp(remaining)}</p>`;
+}
+const ATLAS_PATH = "M157 112 C203 98 230 166 264 185 S344 132 385 101 S490 75 546 125 C570 146 577 172 590 189";
+function welcomeAtlas() {
+  return `<div class="atlas-route" aria-hidden="true">
+    <img src="./atlas-route.svg?v=5" width="720" height="288" alt="">
+    <svg class="atlas-overlay" viewBox="0 0 720 288" focusable="false">
+      <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+        <path class="atlas-line" d="${ATLAS_PATH}" stroke="var(--ink)" stroke-width="9"/>
+        <path class="atlas-line" d="${ATLAS_PATH}" stroke="var(--accent)" stroke-width="4.5"/>
+      </g>
+      <g class="atlas-stops">
+        <g transform="translate(157 112)"><circle r="17"/><text y="7.7">1</text></g>
+        <g transform="translate(264 185)"><circle r="17"/><text y="7.7">2</text></g>
+        <g transform="translate(385 101)"><circle r="17"/><text y="7.7">3</text></g>
+        <g transform="translate(546 125)"><circle r="17"/><text y="7.7">4</text></g>
+        <g transform="translate(590 189)"><circle r="17"/><text y="7.7">5</text></g>
+      </g>
+    </svg>
+  </div>`;
+}
+function showAtlasWhenReady(atlas) {
+  const image = atlas.querySelector("img");
+  async function ready() {
+    if (image.naturalWidth === 0) {
+      atlas.hidden = true;
+      return;
+    }
+    // Keep the map and overlay hidden until Safari can paint the artwork.
+    try { await image.decode?.(); } catch {}
+    if (!atlas.isConnected) return;
+    const length = Math.ceil(atlas.querySelector(".atlas-line").getTotalLength?.() || 0);
+    if (length > 0) {
+      atlas.style.setProperty("--atlas-path-length", length);
+      atlas.classList.add("draw-route");
+    }
+    atlas.classList.add("is-ready");
+  }
+  if (image.complete) ready();
+  else {
+    image.addEventListener("load", ready, {once: true});
+    image.addEventListener("error", ready, {once: true});
+  }
 }
 function show(focus, answerHaptic) {
   game.classList.remove("country-miss-flash");
@@ -343,9 +416,7 @@ function show(focus, answerHaptic) {
     game.innerHTML = `
       <section class="welcome">
         <h2 tabindex="-1">How to play</h2>
-        <div class="atlas-route" aria-hidden="true">
-          <img src="./atlas-route.svg?v=4" width="720" height="288" alt="" />
-        </div>
+        ${welcomeAtlas()}
         <p>Five quick rounds · up to ${MAX_GAME_POINTS} points.</p>
         <ol><li><strong>Rounds 1–2 · Choose the statistic</strong></li>
         <li><strong>Round 3 · Odd one out</strong></li>
@@ -354,6 +425,7 @@ function show(focus, answerHaptic) {
         <button class="primary" id="start">Start puzzle</button>
       </section>`;
     game.querySelector("#start").onclick = startDailyGame;
+    showAtlasWhenReady(game.querySelector(".atlas-route"));
     if (focus) focusScreenStart("h2");
     return;
   }
@@ -472,7 +544,9 @@ function show(focus, answerHaptic) {
   const questionTitle = ranking ? "Rank the countries" : countryBoard ? "Find countries" : oddOneOut ? "Pick the odd one out" : "Guess the metric";
   const questionContent = ranking
     ? finished ? rankingComparison(puzzle, round, focus === "reveal" && round.outcome !== "Gave up") : rankingView(puzzle,round)
-    : countryBoard ? countryBoardView(puzzle, round, finished, focus === "reveal" && !window.matchMedia("(prefers-reduced-motion: reduce)").matches)
+    : countryBoard ? countryBoardView(puzzle, round, finished,
+      focus === "reveal" && !window.matchMedia("(prefers-reduced-motion: reduce)").matches,
+      finished ? "" : countryGuessView(guessStatus, remaining))
     : oddOneOut ? oddOneOutView(puzzle,round,finished)
     : expandableCountryList(puzzle.rows.map(([flag, country, value, rank], i) =>
       `<li class="row"><span class="rank">${rank ?? i + 1}</span><span class="country">${flag ? `<span class="flag" aria-hidden="true">${flag}</span> ` : ""}${displayCountryName(country)}</span><span class="value">${formatFigure(puzzle, value, finished, showUnits)}</span></li>`
@@ -496,7 +570,7 @@ function show(focus, answerHaptic) {
       <p>${rankingPartial ? "" : round.pairReport || ""}</p><p>${puzzle.year} · ${puzzle.detail.replace(/^2022 · /,"")}</p><a href="${puzzle.source}" target="_blank" rel="noopener noreferrer">${puzzle.attribution}</a></section>
       <div class="controls"><button class="primary" id="next">${index === puzzles.length - 1 ? "See score" : "Next round"}</button></div>`
     : `
-      ${ranking ? "" : countryBoard ? `<form id="country-guess-form"><div class="country-autocomplete"><input aria-label="Guess a country" aria-describedby="guess-help" aria-autocomplete="list" aria-controls="country-suggestions" aria-expanded="false" role="combobox" name="country" placeholder="Guess a country" maxlength="80" autocomplete="off" required><ul id="country-suggestions" class="country-suggestions" role="listbox" aria-label="Country suggestions" hidden></ul></div><button class="primary" type="submit">Guess</button></form><p class="message guess-status" role="status">${guessStatus}</p><p class="message" id="guess-help">${countryGuessHelp(remaining)}</p>` : oddOneOut ? "" : choice ? `${round.converted ? `<p class="message">Choice mode · up to ${Math.min(2,maxPoints)} ${Math.min(2,maxPoints)===1?"point":"points"} for this question.</p>` : ""}${choiceView(round)}` : `<form><input aria-label="Your guess" aria-describedby="guess-help" name="guess" placeholder="Type your guess" maxlength="120" autocomplete="off" required><button class="primary">Guess</button></form>
+      ${ranking || countryBoard || oddOneOut ? "" : choice ? `${round.converted ? `<p class="message">Choice mode · up to ${Math.min(2,maxPoints)} ${Math.min(2,maxPoints)===1?"point":"points"} for this question.</p>` : ""}${choiceView(round)}` : `<form><input aria-label="Your guess" aria-describedby="guess-help" name="guess" placeholder="Type your guess" maxlength="120" autocomplete="off" required><button class="primary">Guess</button></form>
       <p class="message guess-status${feedback ? " is-wrong" : ""}" role="status">${guessStatus}</p>
       <p class="message" id="guess-help">${feedback ? "Try another way to describe it." : remaining ? `${remaining} scoring ${remaining === 1 ? "guess" : "guesses"} left` : "Keep guessing for a zero-point solve"}.</p>`}
       ${puzzle.type==="free" && !choice ? `<button class="text-button" id="convert" type="button">Switch to choices · max ${Math.min(2,maxPoints)} ${Math.min(2,maxPoints)===1?"point":"points"}</button>` : ""}
@@ -538,7 +612,7 @@ function show(focus, answerHaptic) {
     game.querySelector("#give-up").onclick = giveUp;
     const countryGuessForm = game.querySelector("#country-guess-form");
     if (countryGuessForm) {
-      const input = countryGuessForm.elements.country;
+      const input = countryGuessForm.elements.guess;
       const list = countryGuessForm.querySelector("#country-suggestions");
       const status = game.querySelector(".guess-status");
       const help = game.querySelector("#guess-help");
@@ -566,12 +640,7 @@ function show(focus, answerHaptic) {
         delete input.dataset.countryCode;
         input.focus({preventScroll: true});
 
-        // Show new feedback when there is room to keep the field in view too.
-        const viewport = visibleViewport();
-        const available = input.getBoundingClientRect().top - viewport.top - 8;
-        const obscured = help.getBoundingClientRect().bottom - viewport.bottom + 8;
-        const shift = Math.min(available, obscured);
-        if (shift > 0) window.scrollBy(0, shift);
+        keepCountryGuessVisible();
       }
 
       countryGuessForm.onsubmit = event => {
@@ -593,7 +662,7 @@ function show(focus, answerHaptic) {
         if (onBoard) {
           round.hits ||= [];
           round.hits.push(hitIndex);
-          round.boardFeedback = `On the board: #${hitIndex + 1}. ${round.hits.length} found.`;
+          round.boardFeedback = countryHitFeedback(puzzle, hitIndex, round.hits.length);
         } else {
           round.boardFeedback = hitIndex >= puzzle.boardLimit ? `Just outside the top ${puzzle.boardLimit}.` : "Not on the board.";
         }
@@ -611,6 +680,7 @@ function show(focus, answerHaptic) {
       countryGuessForm.querySelector('button[type="submit"]').addEventListener("mousedown", event => {
         if (document.activeElement === input) event.preventDefault();
       });
+      input.addEventListener("focus", () => requestAnimationFrame(keepCountryGuessVisible));
       input.addEventListener("input", () => {
         delete input.dataset.countryCode;
         const matches = countrySuggestions(input.value, countryCatalog);

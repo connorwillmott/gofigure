@@ -15,10 +15,12 @@
 - Instrumented anonymous funnel events for app/game opens, question starts/completions, free-form result categories, choice conversion, give-up, score sharing and restart. Raw guesses, autocapture, pageviews and session recordings are disabled.
 - First-time visitors land directly on the instructions page; the practice-question intro and demo flow have been removed.
 - Illustrated the instructions page with a striped globe inspired by classic airline graphics. Continuous Natural Earth land outlines keep coastlines sharp without seams at country borders. Five numbered stops trace a route that respects reduced-motion settings.
+- The welcome card stays cream while the globe loads, then starts the route draw once the map is ready.
 - Polished the five-round Arcade layout and score screen. Results appear above the tables, ranking comparisons align on phones with room for both columns, and the country finder shows one guess count.
 - Made the phone scroll flow more predictable. Answers appear with their results, expanded lists keep their toggle in place, and the country picker fits the visible viewport and keeps the same input between guesses.
 - Round 4 shows how many placements were correct beside the points earned. Placement marks reveal in order, and a perfect ranking gets a gold sweep across both lists. The scorecard shows the total and the round breakdown.
 - Round 5 reveals unfound countries in rank order after the fifth guess or when the player gives up. Found countries stay visible throughout.
+- The Round 5 guess field sits above the board to keep the first slot in view with a phone keyboard open. A hit names the country and its rank beside the input.
 - Browsers with vibration support get short cues for answer submissions and individual ranking and country reveals.
 - Added a custom SVG Go Figure favicon in the Arcade palette.
 - Show source units for typed guesses and answer reveals. Hide units while multiple-choice options are active so they cannot rule out options by themselves; hide the fertility-rate unit during its question because it gives away the answer. Keep displayed precision consistent within each metric, including trailing `.0` where needed.

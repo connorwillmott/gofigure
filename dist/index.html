@@ -40,12 +40,13 @@
 }
 </script>
 <link rel="stylesheet" href="./game.css?v=ranking-credit">
-<link rel="stylesheet" href="./arcade.css?v=board-reveal-2">
+<link rel="stylesheet" href="./arcade.css?v=welcome-picker">
+<link rel="preload" as="image" href="./atlas-route.svg?v=5">
 </head>
 <body>
 <header class="shell mast"><h1 class="brand">Go Figure</h1><div class="mast-actions"><span class="progress" id="progress"></span><button class="text-button" type="button" id="restart" hidden>Start over</button></div></header>
 <div class="shell round-track" id="round-track" aria-hidden="true" hidden><span></span><span></span><span></span><span></span><span></span></div>
-<main class="shell" id="game"></main>
+<main class="shell" id="game"><p role="status">Loading today’s puzzle…</p></main>
 <footer class="shell site-about">
   <h2>Five quick rounds. A world of country facts.</h2>
   <p>Go Figure is a free daily country puzzle. Guess what two sets of country figures measure, find the odd country out, rank countries, then name countries on a hidden top answers board. Earn up to 15 points.</p>
@@ -63,12 +64,12 @@
 <script src="./url-context.js" defer></script>
 <script src="./analytics-config.js" defer></script>
 <script src="./analytics.js" defer></script>
-<script src="./week.js" defer></script>
+<script src="./week.js?v=welcome-picker" defer></script>
 <script src="./text.js" defer></script>
 <script src="./judge.js" defer></script>
 <script src="./formats.js?v=mobile-scroll" defer></script>
 <script src="./scoring.js" defer></script>
 <script src="./state.js" defer></script>
-<script src="./game.js?v=board-reveal-2" defer></script>
+<script src="./game.js?v=welcome-picker" defer></script>
 </body>
 </html>

@@ -183,6 +183,8 @@ test.describe('short phone viewport', () => {
     await expect(input).toBeFocused();
     expect(await originalInput.evaluate(field => field === document.activeElement)).toBe(true);
     await expect(page.locator('#guess-help')).toContainText('4 guesses left');
+    await expect(page.getByRole('status')).toHaveText('China is #1 · 1 found.');
+    await expect(page.locator('.country-board .country-answer').first()).toBeInViewport({ratio: 1});
 
     await page.getByRole('button', {name: 'Give up'}).tap();
     await expect(page.locator('#answer')).toBeInViewport({ratio: 1});
