@@ -1,5 +1,6 @@
 {
   "schemaVersion": 1,
+  "revision": 2,
   "id": "THEME-people-at-work",
   "themeId": "people-at-work",
   "theme": "People at Work",
@@ -45,25 +46,25 @@
           "🇪🇸",
           "Spain",
           "11.4",
-          29
+          27
         ],
         [
           "🇫🇷",
           "France",
           "7.4",
-          54
+          51
         ],
         [
           "🇺🇸",
           "United States",
           "4.0",
-          113
+          107
         ],
         [
           "🇯🇵",
           "Japan",
           "2.5",
-          159
+          152
         ],
         [
           "🇸🇿",
@@ -84,15 +85,15 @@
           25
         ],
         [
-          "🇱🇹",
-          "Lithuania",
-          "6.9",
+          "🇲🇿",
+          "Mozambique",
+          "6.7",
           60
         ],
         [
-          "🇨🇩",
-          "DR Congo (Congo-Kinshasa)",
-          "4.4",
+          "🇧🇬",
+          "Bulgaria",
+          "4.2",
           105
         ]
       ],
@@ -103,7 +104,8 @@
         "Workers in farming (%)",
         "Workers in industry (%)",
         "Workers who are self-employed (%)"
-      ]
+      ],
+      "clueSample": true
     },
     {
       "level": "Moderate",
@@ -183,9 +185,9 @@
           60
         ],
         [
-          "🇳🇿",
-          "New Zealand",
-          "3.1M",
+          "🇸🇻",
+          "El Salvador",
+          "3.0M",
           105
         ]
       ],
@@ -195,8 +197,9 @@
         "People working or looking for work",
         "People living in cities",
         "People under 15",
-        "People with paid jobs"
-      ]
+        "People who have retired"
+      ],
+      "clueSample": true
     },
     {
       "level": "Easy",
@@ -377,8 +380,10 @@
       "options": [
         "Service jobs (% of employed people)"
       ],
-      "boardLimit": 7,
-      "boardHintNote": "Figures are percentages: employment is the base. Ranked among countries with reported data; territories excluded.",
+      "boardLimit": 9,
+      "clueSample": false,
+      "boardHintNote": "",
+      "boardScopeNote": "Countries with reported data; territories excluded.",
       "rankingScope": "countries-with-data"
     },
     {
@@ -426,15 +431,16 @@
           "🇧🇷",
           "Brazil",
           "20.3",
-          75
+          74
         ]
       ],
       "type": "ranking",
-      "questionNote": "2024 · % of employment",
+      "questionNote": "",
       "options": [
         "Industry jobs (% of employed people)"
       ],
       "rankingTitle": "Industry jobs (% of employed people)",
+      "contextPeriod": "2024",
       "order": [
         0,
         1,

@@ -1,5 +1,6 @@
 {
   "schemaVersion": 1,
+  "revision": 2,
   "id": "THEME-age-mix",
   "themeId": "age-mix",
   "theme": "The Age Mix",
@@ -45,25 +46,25 @@
           "🇮🇹",
           "Italy",
           "24.6",
-          4
+          3
         ],
         [
           "🇺🇸",
           "United States",
           "17.9",
-          45
+          38
         ],
         [
           "🇮🇳",
           "India",
           "7.1",
-          121
+          98
         ],
         [
           "🇳🇪",
           "Niger",
           "2.6",
-          205
+          182
         ],
         [
           "🇲🇨",
@@ -72,28 +73,28 @@
           1
         ],
         [
-          "🇩🇪",
-          "Germany",
+          "🇭🇷",
+          "Croatia",
           "23.2",
           8
         ],
         [
-          "🇨🇿",
-          "Czech Republic (Czechia)",
-          "20.8",
+          "🇳🇱",
+          "Netherlands",
+          "20.5",
           25
         ],
         [
-          "🇦🇩",
-          "Andorra",
-          "15.9",
+          "🇲🇺",
+          "Mauritius",
+          "13.5",
           60
         ],
         [
-          "🇻🇳",
-          "Vietnam",
-          "9.0",
-          104
+          "🇩🇿",
+          "Algeria",
+          "6.6",
+          105
         ]
       ],
       "type": "choice",
@@ -103,7 +104,8 @@
         "People under 15 (%)",
         "People living alone (%)",
         "People born abroad (%)"
-      ]
+      ],
+      "clueSample": true
     },
     {
       "level": "Moderate",
@@ -144,19 +146,19 @@
           "🇮🇳",
           "India",
           "24.6",
-          100
+          98
         ],
         [
           "🇺🇸",
           "United States",
           "17.3",
-          152
+          142
         ],
         [
           "🇯🇵",
           "Japan",
           "11.4",
-          215
+          193
         ],
         [
           "🇨🇫",
@@ -183,9 +185,9 @@
           60
         ],
         [
-          "🇹🇳",
-          "Tunisia",
-          "24.0",
+          "🇸🇦",
+          "Saudi Arabia",
+          "23.8",
           105
         ]
       ],
@@ -196,7 +198,8 @@
         "People aged 65+ (%)",
         "People born abroad (%)",
         "People living alone (%)"
-      ]
+      ],
+      "clueSample": true
     },
     {
       "level": "Easy",
@@ -290,8 +293,9 @@
     },
     {
       "level": "Expert",
-      "answer": "Life expectancy at birth",
+      "answer": "Life expectancy at birth (years)",
       "aliases": [
+        "Life expectancy at birth (years)",
         "Life expectancy at birth",
         "Life expectancy at birth, total (years)"
       ],
@@ -374,10 +378,12 @@
       "type": "free",
       "questionNote": null,
       "options": [
-        "Life expectancy at birth"
+        "Life expectancy at birth (years)"
       ],
-      "boardLimit": 7,
-      "boardHintNote": "Figures are in years. Ranked among countries with reported data; territories excluded.",
+      "boardLimit": 10,
+      "clueSample": false,
+      "boardHintNote": "",
+      "boardScopeNote": "Countries with reported data; territories excluded.",
       "rankingScope": "countries-with-data"
     },
     {
@@ -422,18 +428,19 @@
           33
         ],
         [
-          "🇭🇹",
-          "Haiti",
-          "2.7",
-          73
+          "🇧🇴",
+          "Bolivia",
+          "2.5",
+          75
         ]
       ],
       "type": "ranking",
-      "questionNote": "2023 · births per woman",
+      "questionNote": "",
       "options": [
         "Average births per woman"
       ],
       "rankingTitle": "Average births per woman",
+      "contextPeriod": "2023",
       "order": [
         0,
         1,
@@ -494,7 +501,7 @@
           "🇲🇻",
           "Maldives",
           "75.8",
-          6
+          5
         ]
       ],
       "type": "odd-one-out",
@@ -503,9 +510,9 @@
         "People aged 15–64 (%)"
       ],
       "oddOut": {
-        "flag": "🇧🇿",
-        "country": "Belize",
-        "value": "68.4",
+        "flag": "🇻🇳",
+        "country": "Vietnam",
+        "value": "67.7",
         "rank": 42
       }
     }

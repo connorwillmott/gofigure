@@ -1,5 +1,6 @@
 {
   "schemaVersion": 1,
+  "revision": 2,
   "id": "THEME-island-nations",
   "themeId": "island-nations",
   "theme": "Island Nations",
@@ -100,10 +101,11 @@
       "questionNote": "Island and archipelagic countries only.",
       "options": [
         "International tourist visits",
-        "Air passenger trips",
+        "Airline passenger trips",
         "People living in cities",
         "Registered cars"
-      ]
+      ],
+      "clueSample": true
     },
     {
       "level": "Moderate",
@@ -195,7 +197,8 @@
         "Forest area (km²)",
         "Farmland (km²)",
         "Protected sea area (km²)"
-      ]
+      ],
+      "clueSample": true
     },
     {
       "level": "Easy",
@@ -376,8 +379,10 @@
       "options": [
         "Renewable freshwater per person per year"
       ],
-      "boardLimit": 7,
-      "boardHintNote": "Figures are m³ per person per year. Ranked among countries with reported data; territories excluded. Island and archipelagic countries only.",
+      "boardLimit": 10,
+      "clueSample": false,
+      "boardHintNote": " Island countries only.",
+      "boardScopeNote": "Countries with reported data; territories excluded.",
       "rankingScope": "island-countries-with-data"
     },
     {
@@ -429,11 +434,12 @@
         ]
       ],
       "type": "ranking",
-      "questionNote": "2015 · % of population",
+      "questionNote": "",
       "options": [
         "People living less than 5 meters above sea level (% of population)"
       ],
       "rankingTitle": "People living less than 5 meters above sea level (% of population)",
+      "contextPeriod": "2015",
       "order": [
         0,
         1,

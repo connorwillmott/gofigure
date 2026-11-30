@@ -16,10 +16,10 @@ const puzzles = football ? basePuzzles : [
   basePuzzles[4],
   {...basePuzzles[3],type:"country-board",boardLimit:Math.min(basePuzzles[3].rows.length, Math.max(1, Math.trunc(Number(basePuzzles[3].boardLimit) || 7)))}
 ];
-const storageKey = (football ? `go-figure-football-v${payload.revision || 1}-` : "go-figure-country-v5-") + edition;
+const storageKey = (football ? `go-figure-football-v${payload.revision || 1}-` : "go-figure-country-v5-") + edition + (!football && payload.revision ? `-r${payload.revision}` : "");
 const previousCountryStorageKeys = ["go-figure-country-v4-","go-figure-country-v3-","go-figure-country-v2-","go-figure-country-v1-"].map(prefix=>prefix+edition);
 const {POINTS_BY_ROUND,MAX_GAME_POINTS,maxPointsForRound,roundPoints,scoreFreeForm,scoreChoice,scoreCountryBoard} = window.GoFigureScoring;
-const statPrompt = football ? "Guess the stat" : "Choose what the numbers measure";
+const statPrompt = football ? "Guess the stat" : "What do the numbers show?";
 const roundThreePrompt = puzzles[2].oddThreshold ? "Who had the fewest?" : "Pick the country outside the top five";
 const rankingPrompt = "Rank from highest to lowest";
 // Country boards use absolute totals for these measures. Keep per-person,
@@ -59,7 +59,7 @@ function countryBoardContextTitle(puzzle) {
   }
   const unit = puzzle.unitFormat?.suffix;
   if (unit?.startsWith("%") && !metric.includes("%")) metric += ` (${unit})`;
-  return `Top ${puzzle.boardLimit} countries for ${metric}`;
+  return `Top ${puzzle.boardLimit} · ${metric}`;
 }
 const footballPositions = {
   quarterbacks: "QBs",
@@ -498,7 +498,7 @@ function howToPlayContent() {
       : "Four countries are in the metric’s top five. Choose the one outside that group.";
   const items = [
     [
-      `Rounds 1–2 · ${football ? "Guess the stat" : "Choose what the numbers measure"}`,
+      `Rounds 1–2 · ${football ? "Guess the stat" : "What do the numbers show?"}`,
       football
         ? "Compare the player figures and choose which NFL stat each set shows."
         : "Compare the country figures and choose which statistic each set shows."
@@ -748,26 +748,26 @@ function show(focus, answerHaptic, questionTransition = false) {
     : oddOneOut ? roundThreePrompt
     : choice ? statPrompt
     : (football ? "Guess the stat" : "Guess the metric");
-  const contextTitle = fewestStat || (countryBoard ? countryBoardContextTitle(puzzle) : oddOneOut ? puzzle.answer : questionNote);
-  const contextNote = countryBoard ? puzzle.boardHintNote : oddOneOut && !fewestRound ? questionNote : "";
-  const questionPeriod = !football && puzzle.year ? `${puzzle.year} data` : "";
+  const contextTitle = fewestStat || (countryBoard ? countryBoardContextTitle(puzzle) : oddOneOut ? puzzle.answer : football ? questionNote : "");
+  const contextNote = countryBoard ? puzzle.boardHintNote : oddOneOut && !fewestRound ? questionNote : !football ? questionNote : "";
+  const questionPeriod = !football && puzzle.year ? `${puzzle.year}${String(puzzle.year).includes("–") ? " average" : puzzle.clueSample ? "" : " data"}${puzzle.clueSample ? " · Country examples" : ""}` : "";
   const questionContext = !finished && !ranking && (contextTitle || questionPeriod)
     ? `<section class="question-context">
         ${contextTitle ? `<h3>${contextTitle}</h3>` : ""}
         ${questionPeriod ? `<p class="message question-period">${questionPeriod}</p>` : ""}
-        ${contextNote ? `<p class="message">${contextNote}</p>` : ""}
+        ${contextNote ? `<p class="message context-note">${contextNote}</p>` : ""}
       </section>`
     : "";
   const questionContent = ranking
-    ? finished ? rankingComparison(puzzle, round, focus === "reveal" && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) : rankingView(puzzle, round, questionNote || questionPeriod)
+    ? finished ? rankingComparison(puzzle, round, focus === "reveal" && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) : rankingView(puzzle, round, questionNote || (puzzle.contextPeriod ? "" : questionPeriod))
     : countryBoard ? countryBoardView(puzzle, round, finished,
       focus === "reveal" && !window.matchMedia("(prefers-reduced-motion: reduce)").matches,
       finished ? "" : countryGuessView(guessStatus, remaining))
     : oddOneOut ? oddOneOutView(puzzle,round,finished)
     : expandableCountryList(puzzle.rows.map(([flag, country, value, rank], i) =>
-      `<li class="row">${football && choice ? "" : `<span class="rank">${rank ?? i + 1}</span>`}<span class="country">${entryMark(puzzle, country, flag)}${displayCountryName(country)}</span><span class="value">${formatFigure(puzzle, value, finished, showUnits)}</span></li>`
-    ), {limit: 5, expanded: round.expanded, label: football ? "Figures" : "Ranked countries",
-      boardClass: football && choice ? "football-choice-figures" : ""});
+      `<li class="row">${(football || puzzle.clueSample) && choice ? "" : `<span class="rank">${rank ?? i + 1}</span>`}<span class="country">${entryMark(puzzle, country, flag)}${displayCountryName(country)}</span><span class="value">${formatFigure(puzzle, value, finished, showUnits)}</span></li>`
+    ), {limit: 5, expanded: round.expanded, label: football ? "Figures" : puzzle.clueSample ? "Country examples" : "Ranked countries",
+      boardClass: (football || puzzle.clueSample) && choice ? "football-choice-figures" : ""});
   const pointUnit = maxPoints === 1 ? "point" : "points";
   const compactResultTitle = ranking || oddOneOut || countryBoard;
   const resultSummary = finished ? `
@@ -786,8 +786,8 @@ function show(focus, answerHaptic, questionTransition = false) {
     ${finished ? `
       <section class="reveal" aria-labelledby="answer">
       ${!rankingPartial && round.pairReport ? `<p>${round.pairReport}</p>` : ""}
-      ${countryBoard ? `${puzzle.year} · ` : `<p>${puzzle.year} · ${puzzle.detail.replace(/^2022 · /,"")}</p>`}
-      <a href="${puzzle.source}" target="_blank" rel="noopener noreferrer">${puzzle.attribution}</a>${(puzzle.additionalSources || []).map(source => ` · <a href="${source.url}" target="_blank" rel="noopener noreferrer">${source.label}</a>`).join("")}</section>
+      <p class="source-line">${puzzle.year} · <a href="${puzzle.source}" target="_blank" rel="noopener noreferrer">${puzzle.attribution}</a>${(puzzle.additionalSources || []).map(source => ` · <a href="${source.url}" target="_blank" rel="noopener noreferrer">${source.label}</a>`).join("")}</p>
+      <details class="measure-details"><summary>About this measure</summary><p>${puzzle.detail.replace(/^2022 · /,"")}</p></details></section>
       <div class="controls"><button class="primary" id="next">${index === puzzles.length - 1 ? "See score" : "Next round"}</button></div>`
     : `
       ${ranking || countryBoard || oddOneOut ? "" : choice ? `${round.converted ? `<p class="message">Choice mode · up to ${Math.min(2,maxPoints)} ${Math.min(2,maxPoints)===1?"point":"points"} for this question.</p>` : ""}${choiceView(round)}` : `<form><input aria-label="Your guess" aria-describedby="guess-help" name="guess" placeholder="Type your guess" maxlength="120" autocomplete="off" required><button class="primary">Guess</button></form>

@@ -1,5 +1,6 @@
 {
   "schemaVersion": 1,
+  "revision": 2,
   "id": "THEME-what-we-eat",
   "themeId": "what-we-eat",
   "theme": "What We Eat",
@@ -78,21 +79,21 @@
           8
         ],
         [
-          "🇨🇦",
-          "Canada",
-          "725.2K",
+          "🇧🇷",
+          "Brazil",
+          "718.1K",
           25
         ],
         [
-          "🇰🇵",
-          "North Korea",
-          "208.1K",
+          "🇧🇿",
+          "Belize",
+          "197.7K",
           60
         ],
         [
-          "🇺🇿",
-          "Uzbekistan",
-          "50.7K",
+          "🇹🇻",
+          "Tuvalu",
+          "49.0K",
           105
         ]
       ],
@@ -103,7 +104,8 @@
         "Meat produced",
         "Grain harvested",
         "Milk produced"
-      ]
+      ],
+      "clueSample": true
     },
     {
       "level": "Moderate",
@@ -177,15 +179,15 @@
           25
         ],
         [
-          "🇵🇹",
-          "Portugal",
-          "24.3K",
+          "🇵🇾",
+          "Paraguay",
+          "22.3K",
           60
         ],
         [
-          "🇱🇹",
-          "Lithuania",
-          "4.4K",
+          "🇩🇴",
+          "Dominican Republic",
+          "4.2K",
           105
         ]
       ],
@@ -196,7 +198,8 @@
         "Vegetables harvested",
         "Meat produced",
         "Milk produced"
-      ]
+      ],
+      "clueSample": true
     },
     {
       "level": "Easy",
@@ -376,21 +379,22 @@
       "options": [
         "People who don't get enough to eat (% of population)"
       ],
-      "boardLimit": 7,
-      "boardHintNote": "Share of people whose usual food intake is below minimum daily energy needs. Ranked among countries with reported data; territories excluded.",
+      "boardLimit": 10,
+      "clueSample": false,
+      "boardHintNote": "",
+      "boardScopeNote": "Countries with reported data; territories excluded.",
       "rankingScope": "countries-with-data"
     },
     {
       "level": "Medium",
-      "answer": "Grain harvested per hectare of farmland",
+      "answer": "Grain harvested per hectare",
       "aliases": [
-        "Grain harvested per hectare of farmland",
         "Grain harvested per hectare",
         "Cereal yield (kg per hectare)"
       ],
       "hot": [],
       "warm": [],
-      "detail": "Grain harvested from each hectare of land used to grow crops. Reported for 176 countries. Values are rounded to one decimal place.",
+      "detail": "Grain harvested per hectare of land harvested for grain. Reported for 176 countries. Values are rounded to one decimal place.",
       "source": "https://api.worldbank.org/v2/country/all/indicator/AG.YLD.CREL.KG?date=2023&format=json&per_page=400",
       "sourceApi": "https://api.worldbank.org/v2/country/all/indicator/AG.YLD.CREL.KG?date=2023&format=json&per_page=400",
       "attribution": "World Bank World Development Indicators",
@@ -410,30 +414,31 @@
           1
         ],
         [
-          "🇺🇸",
-          "United States",
-          "8,330.0",
-          10
+          "🇫🇷",
+          "France",
+          "7,274.0",
+          13
         ],
         [
-          "🇿🇦",
-          "South Africa",
-          "5,703.0",
-          32
+          "🇮🇩",
+          "Indonesia",
+          "5,418.2",
+          37
         ],
         [
-          "🇹🇷",
-          "Turkey (Türkiye)",
-          "3,659.1",
-          74
+          "🇮🇳",
+          "India",
+          "3,602.0",
+          75
         ]
       ],
       "type": "ranking",
-      "questionNote": "2023 · kg per hectare",
+      "questionNote": "",
       "options": [
-        "Grain harvested per hectare of farmland"
+        "Grain harvested per hectare"
       ],
-      "rankingTitle": "Grain harvested per hectare of farmland",
+      "rankingTitle": "Grain harvested per hectare",
+      "contextPeriod": "2023",
       "order": [
         0,
         1,

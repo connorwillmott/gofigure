@@ -1,5 +1,6 @@
 {
   "schemaVersion": 1,
+  "revision": 2,
   "id": "THEME-nature-counts",
   "themeId": "nature-counts",
   "theme": "Nature Counts",
@@ -45,25 +46,25 @@
           "🇧🇷",
           "Brazil",
           "58.9",
-          34
+          32
         ],
         [
           "🇨🇦",
           "Canada",
           "42.0",
-          75
+          66
         ],
         [
           "🇬🇧",
           "United Kingdom",
           "13.4",
-          149
+          138
         ],
         [
           "🇪🇬",
           "Egypt",
           "0.0",
-          209
+          192
         ],
         [
           "🇫🇲",
@@ -72,27 +73,27 @@
           1
         ],
         [
-          "🇬🇶",
-          "Equatorial Guinea",
-          "86.4",
-          7
+          "🇩🇲",
+          "Dominica",
+          "76.5",
+          8
         ],
         [
-          "🇨🇬",
-          "Republic of the Congo (Congo-Brazzaville)",
-          "63.9",
+          "🇸🇮",
+          "Slovenia",
+          "61.8",
           25
         ],
         [
-          "🇹🇿",
-          "Tanzania",
-          "50.2",
+          "🇹🇹",
+          "Trinidad and Tobago",
+          "44.2",
           60
         ],
         [
-          "🇸🇻",
-          "El Salvador",
-          "33.0",
+          "🇧🇯",
+          "Benin",
+          "28.5",
           105
         ]
       ],
@@ -103,7 +104,8 @@
         "Protected land (%)",
         "Land used for farming (%)",
         "Land covered by desert (%)"
-      ]
+      ],
+      "clueSample": true
     },
     {
       "level": "Moderate",
@@ -138,54 +140,54 @@
           "🇩🇪",
           "Germany",
           "39.3",
-          17
+          13
         ],
         [
           "🇧🇷",
           "Brazil",
           "30.6",
-          34
+          30
         ],
         [
           "🇺🇸",
           "United States",
           "12.9",
-          140
+          131
         ],
         [
           "🇮🇳",
           "India",
           "7.7",
-          169
+          157
         ],
         [
           "🇻🇪",
           "Venezuela",
           "56.8",
-          3
+          2
         ],
         [
-          "🇧🇬",
-          "Bulgaria",
-          "44.3",
-          6
+          "🇹🇿",
+          "Tanzania",
+          "40.0",
+          8
         ],
         [
-          "🇨🇬",
-          "Republic of the Congo (Congo-Brazzaville)",
-          "36.8",
+          "🇳🇿",
+          "New Zealand",
+          "33.4",
           25
         ],
         [
-          "🇭🇳",
-          "Honduras",
-          "23.4",
+          "🇨🇮",
+          "Ivory Coast (Côte d’Ivoire)",
+          "22.8",
           60
         ],
         [
-          "🇨🇴",
-          "Colombia",
-          "17.0",
+          "🇧🇫",
+          "Burkina Faso",
+          "16.5",
           105
         ]
       ],
@@ -196,7 +198,8 @@
         "Forest cover (%)",
         "Land used for farming (%)",
         "Coastal waters protected (%)"
-      ]
+      ],
+      "clueSample": true
     },
     {
       "level": "Easy",
@@ -290,9 +293,8 @@
     },
     {
       "level": "Expert",
-      "answer": "Fertilizer used per hectare of cropland",
+      "answer": "Fertilizer used per hectare of arable land",
       "aliases": [
-        "Fertilizer used per hectare of cropland",
         "Fertilizer used per hectare of arable land",
         "Fertilizer consumption (kilograms per hectare of arable land)"
       ],
@@ -375,10 +377,12 @@
       "type": "free",
       "questionNote": null,
       "options": [
-        "Fertilizer used per hectare of cropland"
+        "Fertilizer used per hectare of arable land"
       ],
-      "boardLimit": 7,
-      "boardHintNote": "Figures are kg per hectare. Ranked among countries with reported data; territories excluded.",
+      "boardLimit": 10,
+      "clueSample": false,
+      "boardHintNote": "Kilograms per hectare of land for temporary crops, including land left fallow.",
+      "boardScopeNote": "Countries with reported data; territories excluded.",
       "rankingScope": "countries-with-data"
     },
     {
@@ -430,11 +434,12 @@
         ]
       ],
       "type": "ranking",
-      "questionNote": "2022 · µg/m³",
+      "questionNote": "",
       "options": [
         "Air pollution from tiny particles (PM2.5)"
       ],
       "rankingTitle": "Air pollution from tiny particles (PM2.5)",
+      "contextPeriod": "2022",
       "order": [
         0,
         1,

@@ -1,5 +1,6 @@
 {
   "schemaVersion": 1,
+  "revision": 2,
   "id": "THEME-school-days",
   "themeId": "school-days",
   "theme": "School Days",
@@ -8,21 +9,21 @@
     "school-days-r1",
     "school-days-r2",
     "school-days-r3",
-    "school-days-r4",
-    "school-days-r5"
+    "school-days-r5",
+    "school-days-r4"
   ],
   "questions": [
     {
       "level": "Easy",
-      "answer": "Primary school enrollment per 100 children of primary-school age",
+      "answer": "Primary school enrollment",
       "aliases": [
-        "Primary school enrollment per 100 children of primary-school age",
+        "Primary school enrollment",
         "Gross primary school enrollment",
         "School enrollment, primary (% gross)"
       ],
       "hot": [],
       "warm": [],
-      "detail": "Gross enrollment includes students of any age, so it can exceed 100% of the official school-age population. Reported for 157 countries. Values are rounded to one decimal place. This is gross enrollment: it counts enrolled students of any age over the official school-age population, so it can exceed 100%.",
+      "detail": "Gross enrollment includes students of any age, so it can exceed 100% of the official school-age population. Reported for 157 countries. Values are rounded to one decimal place. Students per 100 people of the usual age for that stage. Older and younger students count too, so it can exceed 100.",
       "source": "https://api.worldbank.org/v2/country/all/indicator/SE.PRM.ENRR?date=2023&format=json&per_page=400",
       "sourceApi": "https://api.worldbank.org/v2/country/all/indicator/SE.PRM.ENRR?date=2023&format=json&per_page=400",
       "attribution": "World Bank World Development Indicators",
@@ -51,19 +52,19 @@
           "🇮🇳",
           "India",
           "112.0",
-          22
+          20
         ],
         [
           "🇬🇧",
           "United Kingdom",
           "102.2",
-          60
+          56
         ],
         [
           "🇯🇵",
           "Japan",
           "101.1",
-          75
+          70
         ],
         [
           "🇲🇼",
@@ -72,38 +73,39 @@
           3
         ],
         [
-          "🇰🇳",
-          "St. Kitts and Nevis",
-          "121.1",
+          "🇹🇱",
+          "Timor-Leste",
+          "119.7",
           8
         ],
         [
-          "🇻🇪",
-          "Venezuela",
-          "111.1",
+          "🇲🇺",
+          "Mauritius",
+          "110.9",
           25
         ],
         [
-          "🇩🇪",
-          "Germany",
-          "102.2",
-          59
+          "🇦🇿",
+          "Azerbaijan",
+          "102.0",
+          60
         ],
         [
-          "🇦🇲",
-          "Armenia",
-          "98.1",
+          "🇰🇮",
+          "Kiribati",
+          "97.4",
           105
         ]
       ],
       "type": "choice",
-      "questionNote": "This is gross enrollment: it counts enrolled students of any age over the official school-age population, so it can exceed 100%.",
+      "questionNote": "Students per 100 people of the usual age for that stage. Older and younger students count too, so it can exceed 100.",
       "options": [
-        "Primary school enrollment per 100 children of primary-school age",
-        "Secondary school enrollment per 100 children of secondary-school age",
-        "University enrollment per 100 people of university age",
-        "Preschool enrollment per 100 children of preschool age"
-      ]
+        "Primary school enrollment",
+        "Secondary school enrollment",
+        "University enrollment",
+        "Preschool enrollment"
+      ],
+      "clueSample": true
     },
     {
       "level": "Moderate",
@@ -144,19 +146,19 @@
           "🇳🇿",
           "New Zealand",
           "5.2",
-          25
+          24
         ],
         [
           "🇨🇳",
           "China",
           "3.9",
-          55
+          52
         ],
         [
           "🇸🇬",
           "Singapore",
           "2.1",
-          104
+          97
         ],
         [
           "🇹🇻",
@@ -171,21 +173,21 @@
           8
         ],
         [
-          "🇹🇱",
-          "Timor-Leste",
+          "🇲🇻",
+          "Maldives",
           "5.2",
-          24
+          25
         ],
         [
-          "🇬🇪",
-          "Georgia",
-          "3.7",
+          "🇯🇴",
+          "Jordan",
+          "3.5",
           60
         ],
         [
-          "🇵🇰",
-          "Pakistan",
-          "1.9",
+          "🇱🇧",
+          "Lebanon",
+          "1.5",
           105
         ]
       ],
@@ -196,7 +198,8 @@
         "Government health spending (% of GDP)",
         "Military spending (% of GDP)",
         "Spending on research (% of GDP)"
-      ]
+      ],
+      "clueSample": true
     },
     {
       "level": "Easy",
@@ -290,99 +293,6 @@
     },
     {
       "level": "Expert",
-      "answer": "Students entering the last year of lower secondary (per 100 children of that age)",
-      "aliases": [
-        "Students entering the last year of lower secondary (per 100 children of that age)",
-        "Lower-secondary school completion",
-        "Lower secondary completion rate, total (% of relevant age group)"
-      ],
-      "hot": [],
-      "warm": [],
-      "detail": "New students entering the last year of lower secondary school, per 100 children of the expected age. Students of other ages count too, so this can exceed 100. This measures entry to the final year, not graduation. Reported for 102 countries. Values are rounded to one decimal place. This is a gross intake ratio to the last grade; new entrants are counted regardless of age, so it can exceed 100%. Board ranks cover countries with reported data, excluding territories.",
-      "source": "https://api.worldbank.org/v2/country/all/indicator/SE.SEC.CMPT.LO.ZS?date=2024&format=json&per_page=400",
-      "sourceApi": "https://api.worldbank.org/v2/country/all/indicator/SE.SEC.CMPT.LO.ZS?date=2024&format=json&per_page=400",
-      "attribution": "World Bank World Development Indicators",
-      "year": "2024",
-      "indicatorCode": "SE.SEC.CMPT.LO.ZS",
-      "metricFamily": "school-days",
-      "unitFormat": {
-        "prefix": "",
-        "suffix": "%",
-        "hideInQuestion": true
-      },
-      "rows": [
-        [
-          "🇲🇨",
-          "Monaco",
-          "148.1",
-          1
-        ],
-        [
-          "🇲🇭",
-          "Marshall Islands",
-          "114.1",
-          2
-        ],
-        [
-          "🇻🇨",
-          "St. Vincent and the Grenadines",
-          "109.9",
-          3
-        ],
-        [
-          "🇧🇳",
-          "Brunei",
-          "105.0",
-          4
-        ],
-        [
-          "🇦🇱",
-          "Albania",
-          "104.2",
-          5
-        ],
-        [
-          "🇲🇩",
-          "Moldova",
-          "104.1",
-          6
-        ],
-        [
-          "🇸🇦",
-          "Saudi Arabia",
-          "103.5",
-          7
-        ],
-        [
-          "🇹🇭",
-          "Thailand",
-          "102.8",
-          8
-        ],
-        [
-          "🇹🇻",
-          "Tuvalu",
-          "102.8",
-          9
-        ],
-        [
-          "🇨🇱",
-          "Chile",
-          "102.3",
-          10
-        ]
-      ],
-      "type": "free",
-      "questionNote": "This is a gross intake ratio to the last grade; new entrants are counted regardless of age, so it can exceed 100%.",
-      "options": [
-        "Students entering the last year of lower secondary (per 100 children of that age)"
-      ],
-      "boardLimit": 7,
-      "boardHintNote": "New students entering the last year of lower secondary school, per 100 children of the expected age. Students of other ages count too, so this can exceed 100. This measures entry to the final year, not graduation. Ranked among countries with reported data; territories excluded. This is a gross intake ratio to the last grade; new entrants are counted regardless of age, so it can exceed 100%.",
-      "rankingScope": "countries-with-data"
-    },
-    {
-      "level": "Medium",
       "answer": "Years of schooling required by law",
       "aliases": [
         "Years of schooling required by law",
@@ -391,7 +301,7 @@
       ],
       "hot": [],
       "warm": [],
-      "detail": "Number of years of education children are legally required to attend. Reported for 182 countries. Values are rounded to one decimal place.",
+      "detail": "Number of years of education children are legally required to attend. Reported for 182 countries. Values are rounded to one decimal place. Board ranks cover countries with reported data, excluding territories.",
       "source": "https://api.worldbank.org/v2/country/all/indicator/SE.COM.DURS?date=2024&format=json&per_page=400",
       "sourceApi": "https://api.worldbank.org/v2/country/all/indicator/SE.COM.DURS?date=2024&format=json&per_page=400",
       "attribution": "World Bank World Development Indicators",
@@ -411,30 +321,126 @@
           1
         ],
         [
-          "🇳🇷",
-          "Nauru",
+          "🇬🇹",
+          "Guatemala",
+          "16.0",
+          2
+        ],
+        [
+          "🇩🇴",
+          "Dominican Republic",
+          "15.0",
+          3
+        ],
+        [
+          "🇪🇨",
+          "Ecuador",
+          "15.0",
+          4
+        ],
+        [
+          "🇮🇱",
+          "Israel",
+          "15.0",
+          5
+        ],
+        [
+          "🇸🇻",
+          "El Salvador",
+          "15.0",
+          6
+        ],
+        [
+          "🇹🇴",
+          "Tonga",
+          "15.0",
+          7
+        ],
+        [
+          "🇦🇷",
+          "Argentina",
           "14.0",
-          13
+          8
         ],
         [
-          "🇧🇬",
-          "Bulgaria",
-          "12.0",
-          35
+          "🇧🇴",
+          "Bolivia",
+          "14.0",
+          9
         ],
         [
-          "🇸🇳",
-          "Senegal",
-          "11.0",
-          76
+          "🇧🇷",
+          "Brazil",
+          "14.0",
+          10
         ]
       ],
-      "type": "ranking",
-      "questionNote": "2024 · years",
+      "type": "free",
+      "questionNote": null,
       "options": [
         "Years of schooling required by law"
       ],
-      "rankingTitle": "Years of schooling required by law",
+      "boardLimit": 7,
+      "clueSample": false,
+      "boardHintNote": "",
+      "boardScopeNote": "Countries with reported data; territories excluded.",
+      "rankingScope": "countries-with-data"
+    },
+    {
+      "level": "Medium",
+      "answer": "Students starting the final year of middle school",
+      "aliases": [
+        "Students starting the final year of middle school",
+        "Lower-secondary school completion",
+        "Lower secondary completion rate, total (% of relevant age group)"
+      ],
+      "hot": [],
+      "warm": [],
+      "detail": "New students entering the last year of lower secondary school, per 100 children of the expected age. Students of other ages count too, so this can exceed 100. This measures entry to the final year, not graduation. Reported for 102 countries. Values are rounded to one decimal place. This is a gross intake ratio to the last grade; new entrants are counted regardless of age, so it can exceed 100%.",
+      "source": "https://api.worldbank.org/v2/country/all/indicator/SE.SEC.CMPT.LO.ZS?date=2024&format=json&per_page=400",
+      "sourceApi": "https://api.worldbank.org/v2/country/all/indicator/SE.SEC.CMPT.LO.ZS?date=2024&format=json&per_page=400",
+      "attribution": "World Bank World Development Indicators",
+      "year": "2024",
+      "indicatorCode": "SE.SEC.CMPT.LO.ZS",
+      "metricFamily": "school-days",
+      "unitFormat": {
+        "prefix": "",
+        "suffix": "%",
+        "hideInQuestion": true
+      },
+      "rows": [
+        [
+          "🇲🇨",
+          "Monaco",
+          "148.1",
+          1
+        ],
+        [
+          "🇮🇩",
+          "Indonesia",
+          "101.7",
+          11
+        ],
+        [
+          "🇴🇲",
+          "Oman",
+          "95.3",
+          37
+        ],
+        [
+          "🇵🇾",
+          "Paraguay",
+          "75.5",
+          74
+        ]
+      ],
+      "type": "ranking",
+      "questionNote": "Per 100 children of the expected age; older and younger students count too, so figures can exceed 100.",
+      "options": [
+        "Students starting the final year of middle school"
+      ],
+      "rankingTitle": "Students starting the final year of middle school",
+      "contextPeriod": "2024",
       "order": [
         0,
         1,
@@ -504,9 +510,9 @@
         "Primary-age children out of school (%)"
       ],
       "oddOut": {
-        "flag": "🇧🇴",
-        "country": "Bolivia",
-        "value": "9.3",
+        "flag": "🇬🇹",
+        "country": "Guatemala",
+        "value": "8.4",
         "rank": 34
       }
     }

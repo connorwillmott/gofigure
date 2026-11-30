@@ -1,15 +1,16 @@
 {
   "schemaVersion": 1,
+  "revision": 2,
   "id": "THEME-money-across-borders",
   "themeId": "money-across-borders",
   "theme": "Money Across Borders",
   "status": "playable-review-draft",
   "sourceDatasets": [
     "money-across-borders-r1",
-    "money-across-borders-r2",
+    "money-across-borders-r5",
     "money-across-borders-r3",
     "money-across-borders-r4",
-    "money-across-borders-r5"
+    "money-across-borders-r2"
   ],
   "questions": [
     {
@@ -78,21 +79,21 @@
           7
         ],
         [
-          "🇹🇭",
-          "Thailand",
-          "368.8B",
+          "🇸🇦",
+          "Saudi Arabia",
+          "368.6B",
           25
         ],
         [
-          "🇺🇦",
-          "Ukraine",
-          "56.6B",
+          "🇧🇾",
+          "Belarus",
+          "49.6B",
           60
         ],
         [
-          "🇲🇺",
-          "Mauritius",
-          "10.0B",
+          "🇺🇬",
+          "Uganda",
+          "9.0B",
           105
         ]
       ],
@@ -103,24 +104,25 @@
         "Imports (US$)",
         "Household spending (US$)",
         "Government spending (US$)"
-      ]
+      ],
+      "clueSample": true
     },
     {
       "level": "Moderate",
-      "answer": "Imports (US$)",
+      "answer": "Money received from people abroad (US$)",
       "aliases": [
-        "Imports (US$)",
-        "Imports of goods and services",
-        "Imports of goods and services (current US$)"
+        "Money received from people abroad (US$)",
+        "Money sent home by workers abroad",
+        "Personal transfers, receipts (BoP, current US$)"
       ],
       "hot": [],
       "warm": [],
-      "detail": "Value of goods and services bought from other countries, in current US dollars. Reported for 162 countries. Values are rounded to one decimal place.",
-      "source": "https://api.worldbank.org/v2/country/all/indicator/NE.IMP.GNFS.CD?date=2024&format=json&per_page=400",
-      "sourceApi": "https://api.worldbank.org/v2/country/all/indicator/NE.IMP.GNFS.CD?date=2024&format=json&per_page=400",
+      "detail": "Personal transfers received from abroad, converted to current US dollars. Reported for 137 countries. Values are rounded to one decimal place.",
+      "source": "https://api.worldbank.org/v2/country/all/indicator/BX.TRF.PWKR.CD?date=2024&format=json&per_page=400",
+      "sourceApi": "https://api.worldbank.org/v2/country/all/indicator/BX.TRF.PWKR.CD?date=2024&format=json&per_page=400",
       "attribution": "World Bank World Development Indicators",
       "year": "2024",
-      "indicatorCode": "NE.IMP.GNFS.CD",
+      "indicatorCode": "BX.TRF.PWKR.CD",
       "metricFamily": "money-across-borders",
       "unitFormat": {
         "prefix": "$",
@@ -129,74 +131,75 @@
       },
       "rows": [
         [
-          "🇺🇸",
-          "United States",
-          "4.1T",
+          "🇮🇳",
+          "India",
+          "129.4B",
           1
         ],
         [
-          "🇨🇳",
-          "China",
-          "3.3T",
+          "🇲🇽",
+          "Mexico",
+          "65.0B",
           2
         ],
         [
-          "🇩🇪",
-          "Germany",
-          "1.8T",
+          "🇵🇰",
+          "Pakistan",
+          "34.7B",
           3
         ],
         [
-          "🇬🇧",
-          "United Kingdom",
-          "1.2T",
+          "🇵🇭",
+          "Philippines",
+          "30.8B",
           4
         ],
         [
-          "🇮🇳",
-          "India",
-          "897.1B",
-          7
-        ],
-        [
-          "🇫🇷",
-          "France",
-          "1.1T",
+          "🇪🇬",
+          "Egypt",
+          "29.6B",
           5
         ],
         [
-          "🇳🇱",
-          "Netherlands",
-          "867.5B",
+          "🇧🇩",
+          "Bangladesh",
+          "27.4B",
+          6
+        ],
+        [
+          "🇬🇹",
+          "Guatemala",
+          "21.5B",
           8
         ],
         [
-          "🇹🇭",
-          "Thailand",
-          "349.7B",
+          "🇳🇮",
+          "Nicaragua",
+          "5.2B",
           25
         ],
         [
-          "🇩🇿",
-          "Algeria",
-          "54.6B",
+          "🇲🇩",
+          "Moldova",
+          "1.0B",
           60
         ],
         [
-          "🇺🇬",
-          "Uganda",
-          "14.0B",
+          "🇸🇷",
+          "Suriname",
+          "160.3M",
           105
         ]
       ],
       "type": "choice",
       "questionNote": null,
       "options": [
-        "Imports (US$)",
-        "Exports (US$)",
-        "Household spending (US$)",
-        "Government spending (US$)"
-      ]
+        "Money received from people abroad (US$)",
+        "Spending by foreign tourists (US$)",
+        "Foreign investment (US$)",
+        "Aid received (US$)"
+      ],
+      "clueSample": true
     },
     {
       "level": "Easy",
@@ -208,7 +211,7 @@
       ],
       "hot": [],
       "warm": [],
-      "detail": "Exports plus imports of goods and services, compared with the country's economic output. Reported for 163 countries. Values are rounded to one decimal place. Trade is exports plus imports of goods and services as a share of GDP; an open economy can exceed 100%.",
+      "detail": "Exports plus imports of goods and services, compared with the country's economic output. Reported for 163 countries. Values are rounded to one decimal place. This compares two amounts, so it can exceed 100%.",
       "source": "https://api.worldbank.org/v2/country/all/indicator/NE.TRD.GNFS.ZS?date=2024&format=json&per_page=400",
       "sourceApi": "https://api.worldbank.org/v2/country/all/indicator/NE.TRD.GNFS.ZS?date=2024&format=json&per_page=400",
       "attribution": "World Bank World Development Indicators",
@@ -283,27 +286,27 @@
         ]
       ],
       "type": "free",
-      "questionNote": "Trade is exports plus imports of goods and services as a share of GDP; an open economy can exceed 100%.",
+      "questionNote": "This compares two amounts, so it can exceed 100%.",
       "options": [
         "Exports and imports compared with the economy (% of GDP)"
       ]
     },
     {
       "level": "Expert",
-      "answer": "Money received from abroad by people in the country",
+      "answer": "Imports (US$)",
       "aliases": [
-        "Money received from abroad by people in the country",
-        "Money sent home by workers abroad",
-        "Personal transfers, receipts (BoP, current US$)"
+        "Imports (US$)",
+        "Imports of goods and services",
+        "Imports of goods and services (current US$)"
       ],
       "hot": [],
       "warm": [],
-      "detail": "Personal transfers received from abroad, converted to current US dollars. Reported for 137 countries. Values are rounded to one decimal place. Board ranks cover countries with reported data, excluding territories.",
-      "source": "https://api.worldbank.org/v2/country/all/indicator/BX.TRF.PWKR.CD?date=2024&format=json&per_page=400",
-      "sourceApi": "https://api.worldbank.org/v2/country/all/indicator/BX.TRF.PWKR.CD?date=2024&format=json&per_page=400",
+      "detail": "Value of goods and services bought from other countries, in current US dollars. Reported for 162 countries. Values are rounded to one decimal place. Board ranks cover countries with reported data, excluding territories.",
+      "source": "https://api.worldbank.org/v2/country/all/indicator/NE.IMP.GNFS.CD?date=2024&format=json&per_page=400",
+      "sourceApi": "https://api.worldbank.org/v2/country/all/indicator/NE.IMP.GNFS.CD?date=2024&format=json&per_page=400",
       "attribution": "World Bank World Development Indicators",
       "year": "2024",
-      "indicatorCode": "BX.TRF.PWKR.CD",
+      "indicatorCode": "NE.IMP.GNFS.CD",
       "metricFamily": "money-across-borders",
       "unitFormat": {
         "prefix": "$",
@@ -312,73 +315,75 @@
       },
       "rows": [
         [
-          "🇮🇳",
-          "India",
-          "129.4B",
+          "🇺🇸",
+          "United States",
+          "4.1T",
           1
         ],
         [
-          "🇲🇽",
-          "Mexico",
-          "65.0B",
+          "🇨🇳",
+          "China",
+          "3.3T",
           2
         ],
         [
-          "🇵🇰",
-          "Pakistan",
-          "34.7B",
+          "🇩🇪",
+          "Germany",
+          "1.8T",
           3
         ],
         [
-          "🇵🇭",
-          "Philippines",
-          "30.8B",
+          "🇬🇧",
+          "United Kingdom",
+          "1.2T",
           4
         ],
         [
-          "🇪🇬",
-          "Egypt",
-          "29.6B",
+          "🇫🇷",
+          "France",
+          "1.1T",
           5
         ],
         [
-          "🇧🇩",
-          "Bangladesh",
-          "27.4B",
+          "🇯🇵",
+          "Japan",
+          "958.4B",
           6
         ],
         [
-          "🇳🇬",
-          "Nigeria",
-          "21.8B",
+          "🇮🇳",
+          "India",
+          "897.1B",
           7
         ],
         [
-          "🇬🇹",
-          "Guatemala",
-          "21.5B",
+          "🇳🇱",
+          "Netherlands",
+          "867.5B",
           8
         ],
         [
-          "🇮🇩",
-          "Indonesia",
-          "15.7B",
+          "🇸🇬",
+          "Singapore",
+          "794.3B",
           9
         ],
         [
-          "🇲🇦",
-          "Morocco",
-          "12.5B",
+          "🇰🇷",
+          "South Korea",
+          "755.5B",
           10
         ]
       ],
       "type": "free",
       "questionNote": null,
       "options": [
-        "Money received from abroad by people in the country"
+        "Imports (US$)"
       ],
-      "boardLimit": 7,
-      "boardHintNote": "Figures are total current US dollars, not per person. Ranked among countries with reported data; territories excluded.",
+      "boardLimit": 10,
+      "clueSample": false,
+      "boardHintNote": "Total US dollars; not per person.",
+      "boardScopeNote": "Countries with reported data; territories excluded.",
       "rankingScope": "countries-with-data"
     },
     {
@@ -391,7 +396,7 @@
       ],
       "hot": [],
       "warm": [],
-      "detail": "Net foreign direct investment entering the country, compared with its economic output. Reported for 183 countries. Values are rounded to one decimal place. Net foreign investment inflows are divided by GDP; this ratio can exceed 100% or be negative.",
+      "detail": "Net foreign direct investment entering the country, compared with its economic output. Reported for 183 countries. Values are rounded to one decimal place. This compares two amounts, so it can exceed 100%.",
       "source": "https://api.worldbank.org/v2/country/all/indicator/BX.KLT.DINV.WD.GD.ZS?date=2024&format=json&per_page=400",
       "sourceApi": "https://api.worldbank.org/v2/country/all/indicator/BX.KLT.DINV.WD.GD.ZS?date=2024&format=json&per_page=400",
       "attribution": "World Bank World Development Indicators",
@@ -411,30 +416,31 @@
           1
         ],
         [
-          "🇬🇩",
-          "Grenada",
-          "12.1",
+          "🇻🇨",
+          "St. Vincent and the Grenadines",
+          "12.0",
           12
         ],
         [
-          "🇦🇩",
-          "Andorra",
-          "6.6",
+          "🇲🇰",
+          "North Macedonia",
+          "6.2",
           35
         ],
         [
           "🇦🇺",
           "Australia",
           "3.1",
-          78
+          72
         ]
       ],
       "type": "ranking",
-      "questionNote": "2024 · % of GDP. Net foreign investment inflows are divided by GDP; this ratio can exceed 100% or be negative.",
+      "questionNote": "This compares two amounts, so it can exceed 100%.",
       "options": [
         "Foreign investment into the country (% of GDP)"
       ],
       "rankingTitle": "Foreign investment into the country (% of GDP)",
+      "contextPeriod": "2024",
       "order": [
         0,
         1,
@@ -454,7 +460,7 @@
       ],
       "hot": [],
       "warm": [],
-      "detail": "Exports plus imports of goods and services, compared with the country's economic output. Reported for 163 countries. Values are rounded to one decimal place. Trade is exports plus imports of goods and services as a share of GDP; an open economy can exceed 100%.",
+      "detail": "Exports plus imports of goods and services, compared with the country's economic output. Reported for 163 countries. Values are rounded to one decimal place. This compares two amounts, so it can exceed 100%.",
       "source": "https://api.worldbank.org/v2/country/all/indicator/NE.TRD.GNFS.ZS?date=2024&format=json&per_page=400",
       "sourceApi": "https://api.worldbank.org/v2/country/all/indicator/NE.TRD.GNFS.ZS?date=2024&format=json&per_page=400",
       "attribution": "World Bank World Development Indicators",
@@ -471,42 +477,42 @@
           "🇱🇺",
           "Luxembourg",
           "351.3",
-          2
+          1
         ],
         [
           "🇸🇬",
           "Singapore",
           "313.3",
-          3
+          2
         ],
         [
           "🇮🇪",
           "Ireland",
           "246.2",
-          4
+          3
         ],
         [
           "🇩🇯",
           "Djibouti",
           "241.2",
-          5
+          4
         ],
         [
           "🇲🇹",
           "Malta",
           "217.7",
-          6
+          5
         ]
       ],
       "type": "odd-one-out",
-      "questionNote": "Trade is exports plus imports of goods and services as a share of GDP; an open economy can exceed 100%.",
+      "questionNote": "This compares two amounts, so it can exceed 100%.",
       "options": [
         "Exports and imports compared with the economy (% of GDP)"
       ],
       "oddOut": {
-        "flag": "🇸🇧",
-        "country": "Solomon Islands",
-        "value": "111.4",
+        "flag": "🇦🇹",
+        "country": "Austria",
+        "value": "108.8",
         "rank": 45
       }
     }

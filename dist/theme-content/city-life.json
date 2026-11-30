@@ -1,5 +1,6 @@
 {
   "schemaVersion": 1,
+  "revision": 2,
   "id": "THEME-city-life",
   "themeId": "city-life",
   "theme": "City Life",
@@ -39,61 +40,61 @@
           "🇸🇬",
           "Singapore",
           "100.0",
-          2
+          1
         ],
         [
           "🇯🇵",
           "Japan",
           "65.4",
-          5
+          3
         ],
         [
           "🇺🇸",
           "United States",
           "46.9",
-          15
+          13
         ],
         [
           "🇧🇷",
           "Brazil",
           "44.1",
-          18
+          16
         ],
         [
           "🇩🇪",
           "Germany",
           "9.7",
-          107
+          105
         ],
         [
           "🇰🇼",
           "Kuwait",
           "68.5",
-          4
+          2
         ],
         [
-          "🇦🇪",
-          "United Arab Emirates",
-          "59.3",
+          "🇺🇾",
+          "Uruguay",
+          "52.6",
           8
         ],
         [
-          "🇹🇷",
-          "Turkey (Türkiye)",
-          "38.9",
+          "🇿🇦",
+          "South Africa",
+          "35.9",
           25
         ],
         [
-          "🇧🇾",
-          "Belarus",
-          "22.6",
+          "🇦🇹",
+          "Austria",
+          "21.7",
           60
         ],
         [
-          "🇰🇵",
-          "North Korea",
-          "12.0",
-          105
+          "🇦🇫",
+          "Afghanistan",
+          "11.1",
+          104
         ]
       ],
       "type": "choice",
@@ -103,7 +104,8 @@
         "People born abroad (%)",
         "People living in the largest city (%)",
         "People living in slums (% of city residents)"
-      ]
+      ],
+      "clueSample": true
     },
     {
       "level": "Moderate",
@@ -182,9 +184,9 @@
           60
         ],
         [
-          "🇳🇿",
-          "New Zealand",
-          "4.4M",
+          "🇷🇼",
+          "Rwanda",
+          "4.3M",
           105
         ]
       ],
@@ -195,7 +197,8 @@
         "People with paid jobs",
         "People under 15",
         "People living in the largest city"
-      ]
+      ],
+      "clueSample": true
     },
     {
       "level": "Easy",
@@ -376,8 +379,10 @@
       "options": [
         "City residents in the largest city (%)"
       ],
-      "boardLimit": 7,
-      "boardHintNote": "Figures are percentages: urban population is the base. Ranked among countries with reported data; territories excluded.",
+      "boardLimit": 10,
+      "clueSample": false,
+      "boardHintNote": "",
+      "boardScopeNote": "Countries with reported data; territories excluded.",
       "rankingScope": "countries-with-data"
     },
     {
@@ -425,15 +430,16 @@
           "🇮🇩",
           "Indonesia",
           "1.9",
-          78
+          75
         ]
       ],
       "type": "ranking",
-      "questionNote": "2024 · % per year",
+      "questionNote": "",
       "options": [
         "City population growth (% per year)"
       ],
       "rankingTitle": "City population growth (% per year)",
+      "contextPeriod": "2024",
       "order": [
         0,
         1,
@@ -470,31 +476,31 @@
           "🇲🇨",
           "Monaco",
           "18,692.9",
-          2
+          1
         ],
         [
           "🇸🇬",
           "Singapore",
           "8,178.1",
-          3
+          2
         ],
         [
           "🇧🇭",
           "Bahrain",
           "1,971.3",
-          6
+          3
         ],
         [
           "🇲🇻",
           "Maldives",
           "1,765.1",
-          7
+          4
         ],
         [
           "🇲🇹",
           "Malta",
           "1,753.9",
-          8
+          5
         ]
       ],
       "type": "odd-one-out",
@@ -503,9 +509,9 @@
         "People per km²"
       ],
       "oddOut": {
-        "flag": "🇰🇲",
-        "country": "Comoros",
-        "value": "457.0",
+        "flag": "🇯🇵",
+        "country": "Japan",
+        "value": "341.6",
         "rank": 25
       }
     }

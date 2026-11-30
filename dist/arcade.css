@@ -260,3 +260,17 @@
   [data-look="arcade"] .choices button:nth-child(2) { border-top: 0; }
   [data-look="arcade"] .choices button:nth-child(even) { border-left: 1px solid var(--rule); }
 }
+
+/* Keep explanations available without burying the game controls. */
+[data-look="arcade"] .question-context { margin-block: .5rem .65rem; }
+[data-look="arcade"] .question-context .context-note { margin-top: .3rem; font-size: .85rem; line-height: 1.4; }
+[data-look="arcade"] .question-period { font-weight: 500; font-size: .82rem; }
+[data-look="arcade"] .source-line { font-size: .8rem; line-height: 1.4; }
+[data-look="arcade"] .source-line a { margin: 0; }
+[data-look="arcade"] .measure-details { margin-top: .45rem; font-size: .85rem; line-height: 1.4; }
+[data-look="arcade"] .measure-details summary { cursor: pointer; padding-block: .35rem; text-underline-offset: .2em; }
+[data-look="arcade"] .measure-details[open] p { margin-top: .3rem; }
+[data-look="arcade"] .choices button { font-weight: 600; }
+[data-look="arcade"] .round h2 { text-wrap: pretty; }
+
+[data-look="arcade"] .football-choice-figures .row { grid-template-columns: minmax(0, 1fr) auto; }

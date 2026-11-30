@@ -204,7 +204,8 @@ function rankingView(puzzle, round, questionNote = puzzle.questionNote) {
   }).join("");
   return `<section class="question-context">
     <h3>${puzzle.rankingTitle || puzzle.answer}</h3>
-    ${questionNote ? `<p class="message">${questionNote}</p>` : ""}
+    ${puzzle.contextPeriod ? `<p class="message question-period">${puzzle.contextPeriod} ${String(puzzle.contextPeriod).includes("–") ? "average" : "data"}</p>` : ""}
+    ${questionNote ? `<p class="message context-note">${questionNote}</p>` : ""}
     <p class="message" id="ranking-help">Drag the handles or use the arrows.</p></section>
     <ol class="board sort-list" aria-describedby="ranking-help">${rows}</ol>
     <div class="controls"><button type="button" class="primary" id="commit">Submit ranking</button>

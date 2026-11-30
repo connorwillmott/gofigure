@@ -1,15 +1,16 @@
 {
   "schemaVersion": 1,
+  "revision": 2,
   "id": "THEME-healthy-lives",
   "themeId": "healthy-lives",
   "theme": "Healthy Lives",
   "status": "playable-review-draft",
   "sourceDatasets": [
     "healthy-lives-r1",
-    "healthy-lives-r2",
-    "healthy-lives-r3",
     "healthy-lives-r4",
-    "healthy-lives-r5"
+    "healthy-lives-r3",
+    "healthy-lives-r5",
+    "healthy-lives-r2"
   ],
   "questions": [
     {
@@ -63,7 +64,7 @@
           "🇯🇵",
           "Japan",
           "2.4",
-          190
+          187
         ],
         [
           "🇳🇪",
@@ -100,103 +101,105 @@
       "questionNote": null,
       "options": [
         "Deaths before age 5 (per 1,000 births)",
-        "Teen births per 1,000 girls aged 15–19",
+        "Teen births per 1,000 girls (15–19)",
         "Road deaths per million people",
         "Doctors per 100,000 people"
-      ]
+      ],
+      "clueSample": true
     },
     {
       "level": "Moderate",
-      "answer": "Doctors per 1,000 people",
+      "answer": "Health spending (% of GDP)",
       "aliases": [
-        "Doctors per 1,000 people",
-        "Doctors",
-        "Physicians (per 1,000 people)"
+        "Health spending (% of GDP)",
+        "Health spending",
+        "Current health expenditure (% of GDP)"
       ],
       "hot": [],
       "warm": [],
-      "detail": "Number of practicing physicians for every 1,000 people. Reported for 125 countries. Values are rounded to one decimal place.",
-      "source": "https://api.worldbank.org/v2/country/all/indicator/SH.MED.PHYS.ZS?date=2022&format=json&per_page=400",
-      "sourceApi": "https://api.worldbank.org/v2/country/all/indicator/SH.MED.PHYS.ZS?date=2022&format=json&per_page=400",
+      "detail": "Current spending on health care by governments, businesses, and people, compared with the size of the economy. Reported for 192 countries. Values are rounded to one decimal place.",
+      "source": "https://api.worldbank.org/v2/country/all/indicator/SH.XPD.CHEX.GD.ZS?date=2022&format=json&per_page=400",
+      "sourceApi": "https://api.worldbank.org/v2/country/all/indicator/SH.XPD.CHEX.GD.ZS?date=2022&format=json&per_page=400",
       "attribution": "World Bank World Development Indicators",
       "year": "2022",
-      "indicatorCode": "SH.MED.PHYS.ZS",
+      "indicatorCode": "SH.XPD.CHEX.GD.ZS",
       "metricFamily": "healthy-lives",
       "unitFormat": {
         "prefix": "",
-        "suffix": " per 1,000 people",
+        "suffix": "%",
         "hideInQuestion": true
       },
       "rows": [
         [
-          "🇬🇷",
-          "Greece",
-          "6.6",
-          2
-        ],
-        [
-          "🇩🇪",
-          "Germany",
-          "4.5",
-          13
-        ],
-        [
           "🇺🇸",
           "United States",
-          "3.7",
-          31
+          "16.5",
+          4
         ],
         [
-          "🇯🇵",
-          "Japan",
-          "2.6",
-          58
+          "🇫🇷",
+          "France",
+          "11.8",
+          12
         ],
         [
-          "🇳🇬",
-          "Nigeria",
-          "0.4",
-          86
+          "🇧🇷",
+          "Brazil",
+          "9.4",
+          37
         ],
         [
-          "🇸🇨",
-          "Seychelles",
-          "6.6",
+          "🇨🇳",
+          "China",
+          "5.9",
+          105
+        ],
+        [
+          "🇮🇳",
+          "India",
+          "3.4",
+          169
+        ],
+        [
+          "🇦🇫",
+          "Afghanistan",
+          "23.1",
           1
         ],
         [
-          "🇷🇺",
-          "Russia",
-          "5.1",
+          "🇱🇸",
+          "Lesotho",
+          "12.9",
           8
         ],
         [
-          "🇭🇷",
-          "Croatia",
-          "3.9",
+          "🇳🇱",
+          "Netherlands",
+          "10.0",
           25
         ],
         [
-          "🇲🇽",
-          "Mexico",
-          "2.6",
+          "🇱🇻",
+          "Latvia",
+          "8.1",
           60
         ],
         [
-          "🇾🇪",
-          "Yemen",
-          "0.2",
-          105
+          "🇷🇼",
+          "Rwanda",
+          "5.9",
+          104
         ]
       ],
       "type": "choice",
       "questionNote": null,
       "options": [
-        "Doctors per 1,000 people",
-        "Hospital beds per 1,000 people",
-        "Nurses per 1,000 people",
-        "Dentists per 1,000 people"
-      ]
+        "Health spending (% of GDP)",
+        "Government education spending (% of GDP)",
+        "Military spending (% of GDP)",
+        "Spending on research (% of GDP)"
+      ],
+      "clueSample": true
     },
     {
       "level": "Easy",
@@ -290,6 +293,101 @@
     },
     {
       "level": "Expert",
+      "answer": "Doctors per 1,000 people",
+      "aliases": [
+        "Doctors per 1,000 people",
+        "Doctors",
+        "Physicians (per 1,000 people)"
+      ],
+      "hot": [],
+      "warm": [],
+      "detail": "Number of medical doctors, including generalists and specialists, for every 1,000 people. Reported for 125 countries. Values are rounded to one decimal place. Board ranks cover countries with reported data, excluding territories.",
+      "source": "https://api.worldbank.org/v2/country/all/indicator/SH.MED.PHYS.ZS?date=2022&format=json&per_page=400",
+      "sourceApi": "https://api.worldbank.org/v2/country/all/indicator/SH.MED.PHYS.ZS?date=2022&format=json&per_page=400",
+      "attribution": "World Bank World Development Indicators",
+      "year": "2022",
+      "indicatorCode": "SH.MED.PHYS.ZS",
+      "metricFamily": "healthy-lives",
+      "unitFormat": {
+        "prefix": "",
+        "suffix": " per 1,000 people",
+        "hideInQuestion": true
+      },
+      "rows": [
+        [
+          "🇸🇨",
+          "Seychelles",
+          "6.6",
+          1
+        ],
+        [
+          "🇬🇷",
+          "Greece",
+          "6.6",
+          2
+        ],
+        [
+          "🇵🇹",
+          "Portugal",
+          "5.9",
+          3
+        ],
+        [
+          "🇬🇪",
+          "Georgia",
+          "5.5",
+          4
+        ],
+        [
+          "🇦🇷",
+          "Argentina",
+          "5.4",
+          5
+        ],
+        [
+          "🇦🇹",
+          "Austria",
+          "5.4",
+          6
+        ],
+        [
+          "🇦🇩",
+          "Andorra",
+          "5.2",
+          7
+        ],
+        [
+          "🇷🇺",
+          "Russia",
+          "5.1",
+          8
+        ],
+        [
+          "🇳🇴",
+          "Norway",
+          "4.9",
+          9
+        ],
+        [
+          "🇺🇾",
+          "Uruguay",
+          "4.7",
+          10
+        ]
+      ],
+      "type": "free",
+      "questionNote": null,
+      "options": [
+        "Doctors per 1,000 people"
+      ],
+      "boardLimit": 9,
+      "clueSample": false,
+      "boardHintNote": "",
+      "boardScopeNote": "Countries with reported data; territories excluded.",
+      "rankingScope": "countries-with-data"
+    },
+    {
+      "level": "Medium",
       "answer": "Births attended by trained health workers (% of births)",
       "aliases": [
         "Births attended by trained health workers (% of births)",
@@ -298,7 +396,7 @@
       ],
       "hot": [],
       "warm": [],
-      "detail": "Share of births attended by trained health workers. Reported for 86 countries. Values are rounded to one decimal place. Board ranks cover countries with reported data, excluding territories.",
+      "detail": "Share of births attended by trained health workers. Reported for 86 countries. Values are rounded to one decimal place.",
       "source": "https://api.worldbank.org/v2/country/all/indicator/SH.STA.BRTC.ZS?date=2019&format=json&per_page=400",
       "sourceApi": "https://api.worldbank.org/v2/country/all/indicator/SH.STA.BRTC.ZS?date=2019&format=json&per_page=400",
       "attribution": "World Bank World Development Indicators",
@@ -318,123 +416,31 @@
           1
         ],
         [
-          "🇩🇲",
-          "Dominica",
-          "100.0",
-          2
+          "🇪🇸",
+          "Spain",
+          "99.9",
+          15
         ],
         [
-          "🇰🇳",
-          "St. Kitts and Nevis",
-          "100.0",
-          3
+          "🇸🇬",
+          "Singapore",
+          "99.6",
+          34
         ],
         [
-          "🇱🇨",
-          "St. Lucia",
-          "100.0",
-          4
-        ],
-        [
-          "🇱🇹",
-          "Lithuania",
-          "100.0",
-          5
-        ],
-        [
-          "🇲🇰",
-          "North Macedonia",
-          "100.0",
-          6
-        ],
-        [
-          "🇵🇼",
-          "Palau",
-          "100.0",
-          7
-        ],
-        [
-          "🇶🇦",
-          "Qatar",
-          "100.0",
-          8
-        ],
-        [
-          "🇹🇲",
-          "Turkmenistan",
-          "100.0",
-          9
-        ],
-        [
-          "🇺🇾",
-          "Uruguay",
-          "100.0",
-          10
-        ]
-      ],
-      "type": "free",
-      "questionNote": null,
-      "options": [
-        "Births attended by trained health workers (% of births)"
-      ],
-      "boardLimit": 7,
-      "boardHintNote": "Figures are percentages: births is the base. Ranked among countries with reported data; territories excluded.",
-      "rankingScope": "countries-with-data"
-    },
-    {
-      "level": "Medium",
-      "answer": "Health spending (% of GDP)",
-      "aliases": [
-        "Health spending (% of GDP)",
-        "Health spending",
-        "Current health expenditure (% of GDP)"
-      ],
-      "hot": [],
-      "warm": [],
-      "detail": "Current spending on health care by governments, businesses, and people, compared with the size of the economy. Reported for 192 countries. Values are rounded to one decimal place.",
-      "source": "https://api.worldbank.org/v2/country/all/indicator/SH.XPD.CHEX.GD.ZS?date=2022&format=json&per_page=400",
-      "sourceApi": "https://api.worldbank.org/v2/country/all/indicator/SH.XPD.CHEX.GD.ZS?date=2022&format=json&per_page=400",
-      "attribution": "World Bank World Development Indicators",
-      "year": "2022",
-      "indicatorCode": "SH.XPD.CHEX.GD.ZS",
-      "metricFamily": "healthy-lives",
-      "unitFormat": {
-        "prefix": "",
-        "suffix": "%",
-        "hideInQuestion": true
-      },
-      "rows": [
-        [
-          "🇺🇸",
-          "United States",
-          "16.5",
-          4
-        ],
-        [
-          "🇫🇷",
-          "France",
-          "11.8",
-          12
-        ],
-        [
-          "🇧🇷",
-          "Brazil",
-          "9.4",
-          37
-        ],
-        [
-          "🇹🇱",
-          "Timor-Leste",
-          "7.5",
-          74
+          "🇿🇼",
+          "Zimbabwe",
+          "86.0",
+          75
         ]
       ],
       "type": "ranking",
-      "questionNote": "2022 · % of GDP",
+      "questionNote": "",
       "options": [
-        "Health spending (% of GDP)"
+        "Births attended by trained health workers (% of births)"
       ],
-      "rankingTitle": "Health spending (% of GDP)",
+      "rankingTitle": "Births attended by trained health workers (% of births)",
+      "contextPeriod": "2019",
       "order": [
         0,
         1,

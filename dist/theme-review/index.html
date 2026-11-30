@@ -9,14 +9,15 @@
 <link rel="stylesheet" href="../game.css">
 <link rel="stylesheet" href="../arcade.css">
 <style>
-.theme-review-picker { display:flex; align-items:center; gap:.65rem; padding-block:.25rem .8rem; color:var(--paper); }
-.theme-review-picker label { font-size:.9rem; font-weight:700; }
-.theme-review-picker select { min-height:2.6rem; max-width:15rem; padding:.35rem .7rem; border:1px solid var(--paper); border-radius:0; background:var(--paper); color:var(--ink); font:inherit; }
-.theme-review-title { margin:.1rem auto .8rem; padding:.6rem .8rem; background:var(--accent); color:var(--ink); }
-.theme-review-title p { margin:0 0 .15rem; font-size:.7rem; font-weight:800; letter-spacing:.09em; text-transform:uppercase; }
-.theme-review-title h2 { margin:0; font-size:1.25rem; }
-.theme-review-error { padding:1rem; background:var(--paper); color:var(--ink); }
-@media(max-width:32rem) { .theme-review-picker { gap:.35rem; flex-wrap:wrap; } .theme-review-picker select { flex:1; } }
+/* Review controls stay out of the puzzle's instruction hierarchy. */
+.theme-review-tools { margin-block: 1rem 2rem; color: var(--paper); border-top: 1px solid currentColor; padding-top: .5rem; }
+.theme-review-tools summary { cursor: pointer; font-size: .85rem; padding-block: .5rem; }
+.theme-review-picker { display: flex; align-items: center; gap: .65rem; padding-block: .5rem; }
+.theme-review-picker label { font-size: .85rem; }
+.theme-review-picker select { flex: 1; min-width: 0; padding: .35rem .5rem; border: 1px solid var(--paper); background: var(--paper); color: var(--ink); font: inherit; }
+.theme-review-title { margin-block: .25rem .65rem; color: var(--paper); }
+.theme-review-title h2 { margin: 0; font: 600 1rem/1.3 var(--body); }
+.theme-review-error { padding: 1rem; background: var(--paper); color: var(--ink); }
 </style>
 </head>
 <body>
@@ -24,10 +25,12 @@
   <h1 class="brand">Go Figure</h1>
   <div class="mast-actions"><span class="progress" id="progress"></span><button class="help-button" type="button" id="how-to-play-open" aria-label="How to play" aria-haspopup="dialog" aria-controls="how-to-play-dialog"><span aria-hidden="true">i</span></button><button class="text-button" type="button" id="restart" hidden>Start over</button></div>
 </header>
-<section class="shell theme-review-picker"><label for="theme-select">Review theme</label><select id="theme-select" aria-label="Choose a country theme"></select></section>
-<section class="shell theme-review-title"><p>Country theme · local review</p><h2 id="theme-title">Loading theme…</h2></section>
+<section class="shell theme-review-title"><h2 id="theme-title">Loading theme…</h2></section>
 <div class="shell round-track" id="round-track" aria-hidden="true" hidden><span></span><span></span><span></span><span></span><span></span></div>
 <main class="shell" id="game"><p role="status">Loading playable draft…</p></main>
+<details class="shell theme-review-tools"><summary>Review preview · Change theme</summary>
+  <div class="theme-review-picker"><label for="theme-select">Theme</label><select id="theme-select" aria-label="Choose a country theme"></select></div>
+</details>
 <dialog class="restart" id="restart-dialog" aria-labelledby="restart-title">
   <h2 id="restart-title">Start over?</h2><p>This clears your current guesses and score.</p>
   <form method="dialog"><button value="cancel" autofocus>Cancel</button><button class="primary" value="restart">Start over</button></form>

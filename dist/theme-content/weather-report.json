@@ -1,5 +1,6 @@
 {
   "schemaVersion": 1,
+  "revision": 2,
   "id": "THEME-weather-report",
   "themeId": "weather-report",
   "theme": "Weather Report",
@@ -38,31 +39,31 @@
           "🇮🇩",
           "Indonesia",
           "2,767.1",
-          11
+          10
         ],
         [
           "🇧🇷",
           "Brazil",
           "1,777.3",
-          52
+          46
         ],
         [
           "🇬🇧",
           "United Kingdom",
           "1,184.9",
-          99
+          85
         ],
         [
           "🇦🇺",
           "Australia",
           "483.4",
-          173
+          154
         ],
         [
           "🇪🇬",
           "Egypt",
           "20.6",
-          215
+          194
         ],
         [
           "🇫🇲",
@@ -71,38 +72,39 @@
           1
         ],
         [
-          "🇲🇾",
-          "Malaysia",
-          "2,996.4",
+          "🇨🇷",
+          "Costa Rica",
+          "2,964.2",
           8
         ],
         [
-          "🇬🇾",
-          "Guyana",
-          "2,408.6",
-          24
+          "🇸🇷",
+          "Suriname",
+          "2,276.7",
+          25
         ],
         [
-          "🇨🇬",
-          "Republic of the Congo (Congo-Brazzaville)",
-          "1,635.2",
+          "🇧🇧",
+          "Barbados",
+          "1,535.5",
           60
         ],
         [
-          "🇧🇦",
-          "Bosnia and Herzegovina",
-          "1,103.7",
+          "🇿🇲",
+          "Zambia",
+          "983.4",
           105
         ]
       ],
       "type": "choice",
-      "questionNote": "Observed CRU TS4.08 data; 1991–2020 is the climate normal.",
+      "questionNote": "",
       "options": [
         "Rain and snow per year (mm)",
         "Sunshine per year (hours)",
         "Average elevation (meters)",
         "Snowfall per year (cm)"
-      ]
+      ],
+      "clueSample": true
     },
     {
       "level": "Moderate",
@@ -142,19 +144,19 @@
           "🇺🇸",
           "United States",
           "22.2",
-          19
+          18
         ],
         [
           "🇬🇧",
           "United Kingdom",
           "10.4",
-          91
+          87
         ],
         [
           "🇸🇬",
           "Singapore",
           "1.1",
-          197
+          177
         ],
         [
           "🇲🇳",
@@ -169,32 +171,33 @@
           8
         ],
         [
-          "🇸🇾",
-          "Syria",
+          "🇬🇪",
+          "Georgia",
           "20.9",
           25
         ],
         [
-          "🇦🇪",
-          "United Arab Emirates",
-          "15.9",
+          "🇱🇧",
+          "Lebanon",
+          "15.7",
           60
         ],
         [
-          "🇵🇾",
-          "Paraguay",
-          "8.1",
+          "🇻🇳",
+          "Vietnam",
+          "6.5",
           105
         ]
       ],
       "type": "choice",
-      "questionNote": "Observed CRU TS4.08 data; 1991–2020 is the climate normal.",
+      "questionNote": "",
       "options": [
         "Warmest-to-coolest season difference (°C)",
         "Average temperature (°C)",
         "Average daily high (°C)",
         "Average daily low (°C)"
-      ]
+      ],
+      "clueSample": true
     },
     {
       "level": "Easy",
@@ -280,7 +283,7 @@
         ]
       ],
       "type": "free",
-      "questionNote": "Observed CRU TS4.08 data; 1991–2020 is the climate normal.",
+      "questionNote": "",
       "options": [
         "Average temperature (°C)"
       ]
@@ -369,12 +372,14 @@
         ]
       ],
       "type": "free",
-      "questionNote": "Observed CRU TS4.08 data; 1991–2020 is the climate normal.",
+      "questionNote": "",
       "options": [
         "Average daily low (°C)"
       ],
-      "boardLimit": 7,
-      "boardHintNote": "These are observed country averages for the 1991–2020 climate normal. Ranked among countries with reported data; territories excluded.",
+      "boardLimit": 10,
+      "clueSample": false,
+      "boardHintNote": "",
+      "boardScopeNote": "Countries with reported data; territories excluded.",
       "rankingScope": "countries-with-data"
     },
     {
@@ -412,24 +417,25 @@
           13
         ],
         [
-          "🇧🇳",
-          "Brunei",
+          "🇸🇷",
+          "Suriname",
           "31.2",
           35
         ],
         [
-          "🇧🇿",
-          "Belize",
-          "30.1",
-          75
+          "🇵🇬",
+          "Papua New Guinea",
+          "30.0",
+          73
         ]
       ],
       "type": "ranking",
-      "questionNote": "1991–2020 climate normal · °C",
+      "questionNote": "",
       "options": [
         "Average daily high (°C)"
       ],
       "rankingTitle": "Average daily high (°C)",
+      "contextPeriod": "1991–2020",
       "order": [
         0,
         1,
@@ -477,31 +483,31 @@
           "🇸🇳",
           "Senegal",
           "28.9",
-          4
+          3
         ],
         [
           "🇲🇷",
           "Mauritania",
           "28.8",
-          5
+          4
         ],
         [
           "🇹🇻",
           "Tuvalu",
           "28.6",
-          6
+          5
         ]
       ],
       "type": "odd-one-out",
-      "questionNote": "Observed CRU TS4.08 data; 1991–2020 is the climate normal.",
+      "questionNote": "",
       "options": [
         "Average temperature (°C)"
       ],
       "oddOut": {
-        "flag": "🇹🇹",
-        "country": "Trinidad and Tobago",
-        "value": "26.8",
-        "rank": 49
+        "flag": "🇬🇾",
+        "country": "Guyana",
+        "value": "26.1",
+        "rank": 50
       }
     }
   }

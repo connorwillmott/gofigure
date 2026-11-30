@@ -21,6 +21,10 @@ ODD_DECOY_TARGETS = [38, 32, 42, 18, 46, 25, 34, 40, 14, 48, 29, 7, 45, 21, 50]
 # Distractors are candidate interpretations, not asserted country observations.
 # All four options share a numerical scale; the country pattern should decide.
 MC_DISTRACTORS = {
+    "women-around-world-r4": ["Women with a bank account (%)", "Women using the internet (%)", "Women working or seeking work (%)"],
+    "healthy-lives-r4": ["Government education spending (% of GDP)", "Military spending (% of GDP)", "Spending on research (% of GDP)"],
+    "water-we-use-r5": ["Farmland with irrigation (%)", "Electricity from hydropower (%)", "Water used for farming (% of water taken)"],
+    "money-across-borders-r5": ["Spending by foreign tourists (US$)", "Foreign investment (US$)", "Aid received (US$)"],
     "connected-world-r1": ["People with electricity (%)", "Adults with a bank account (%)", "People living in cities (%)"],
     "connected-world-r2": ["Bank accounts per 100 people", "Tourist visits per 100 people per year", "Parcels delivered per 100 people per year"],
     "what-we-eat-r1": ["Meat produced", "Grain harvested", "Milk produced"],
@@ -28,22 +32,22 @@ MC_DISTRACTORS = {
     "age-mix-r1": ["People under 15 (%)", "People living alone (%)", "People born abroad (%)"],
     "age-mix-r2": ["People aged 65+ (%)", "People born abroad (%)", "People living alone (%)"],
     "people-at-work-r1": ["Workers in farming (%)", "Workers in industry (%)", "Workers who are self-employed (%)"],
-    "people-at-work-r2": ["People living in cities", "People under 15", "People with paid jobs"],
+    "people-at-work-r2": ["People living in cities", "People under 15", "People who have retired"],
     "water-we-use-r1": ["Freshwater used each year", "Water stored in reservoirs", "Rainfall over land each year"],
     "water-we-use-r2": ["People with basic drinking water (%)", "Farmland with irrigation (%)", "Electricity from hydropower (%)"],
     "city-life-r3": ["People born abroad (%)", "People living in the largest city (%)", "People living in slums (% of city residents)"],
     "city-life-r2": ["People with paid jobs", "People under 15", "People living in the largest city"],
-    "school-days-r1": ["Secondary school enrollment per 100 children of secondary-school age", "University enrollment per 100 people of university age", "Preschool enrollment per 100 children of preschool age"],
+    "school-days-r1": ["Secondary school enrollment", "University enrollment", "Preschool enrollment"],
     "school-days-r2": ["Government health spending (% of GDP)", "Military spending (% of GDP)", "Spending on research (% of GDP)"],
-    "healthy-lives-r1": ["Teen births per 1,000 girls aged 15–19", "Road deaths per million people", "Doctors per 100,000 people"],
+    "healthy-lives-r1": ["Teen births per 1,000 girls (15–19)", "Road deaths per million people", "Doctors per 100,000 people"],
     "healthy-lives-r2": ["Hospital beds per 1,000 people", "Nurses per 1,000 people", "Dentists per 1,000 people"],
     "nature-counts-r1": ["Protected land (%)", "Land used for farming (%)", "Land covered by desert (%)"],
     "nature-counts-r2": ["Forest cover (%)", "Land used for farming (%)", "Coastal waters protected (%)"],
     "getting-around-r1": ["Train passenger trips", "International tourist visits", "Registered cars"],
-    "getting-around-r2": ["Goods moved by rail (million ton-km)", "Rail passenger travel (million passenger-km)", "Road freight (million ton-km)"],
+    "getting-around-r2": ["Rail cargo carried", "Rail passenger travel", "Road cargo carried"],
     "power-and-fuel-r1": ["People with clean cooking fuels (%)", "People with basic drinking water (%)", "People using the internet (%)"],
     "power-and-fuel-r2": ["Electricity from hydropower (%)", "Electricity from natural gas (%)", "Electricity from nuclear power (%)"],
-    "island-nations-r1": ["Air passenger trips", "People living in cities", "Registered cars"],
+    "island-nations-r1": ["Airline passenger trips", "People living in cities", "Registered cars"],
     "island-nations-r2": ["Forest area (km²)", "Farmland (km²)", "Protected sea area (km²)"],
     "money-across-borders-r1": ["Imports (US$)", "Household spending (US$)", "Government spending (US$)"],
     "money-across-borders-r2": ["Exports (US$)", "Household spending (US$)", "Government spending (US$)"],
@@ -62,13 +66,13 @@ ANSWER_OVERRIDES = {
     "what-we-eat-r1": "Wild fish caught",
     "what-we-eat-r2": "Farmed fish and seafood",
     "what-we-eat-r3": "Grain production",
-    "what-we-eat-r4": "Grain harvested per hectare of farmland",
+    "what-we-eat-r4": "Grain harvested per hectare",
     "what-we-eat-r5": "People who don't get enough to eat (% of population)",
     "age-mix-r1": "People aged 65+ (%)",
     "age-mix-r2": "People under 15 (%)",
     "age-mix-r3": "People aged 15–64 (%)",
     "age-mix-r4": "Average births per woman",
-    "age-mix-r5": "Life expectancy at birth",
+    "age-mix-r5": "Life expectancy at birth (years)",
     "people-at-work-r1": "Unemployment (%)",
     "people-at-work-r2": "People working or looking for work",
     "people-at-work-r3": "Farming jobs (% of employed people)",
@@ -84,11 +88,11 @@ ANSWER_OVERRIDES = {
     "city-life-r3": "People in cities of 1 million+ (%)",
     "city-life-r4": "City population growth (% per year)",
     "city-life-r5": "City residents in the largest city (%)",
-    "school-days-r1": "Primary school enrollment per 100 children of primary-school age",
+    "school-days-r1": "Primary school enrollment",
     "school-days-r2": "Government education spending (% of GDP)",
     "school-days-r3": "Primary-age children out of school (%)",
     "school-days-r4": "Years of schooling required by law",
-    "school-days-r5": "Students entering the last year of lower secondary (per 100 children of that age)",
+    "school-days-r5": "Students starting the final year of middle school",
     "healthy-lives-r1": "Deaths before age 5 (per 1,000 births)",
     "healthy-lives-r2": "Doctors per 1,000 people",
     "healthy-lives-r3": "Hospital beds per 1,000 people",
@@ -98,9 +102,9 @@ ANSWER_OVERRIDES = {
     "nature-counts-r2": "Land protected for nature (% of land area)",
     "nature-counts-r3": "Mammal species at risk of extinction",
     "nature-counts-r4": "Air pollution from tiny particles (PM2.5)",
-    "nature-counts-r5": "Fertilizer used per hectare of cropland",
-    "getting-around-r1": "Air passenger trips",
-    "getting-around-r2": "Air cargo (million ton-km)",
+    "nature-counts-r5": "Fertilizer used per hectare of arable land",
+    "getting-around-r1": "Airline passenger trips",
+    "getting-around-r2": "Air cargo carried",
     "getting-around-r3": "Goods moved by rail (weight × distance)",
     "getting-around-r4": "Passenger travel by rail (passengers × distance)",
     "getting-around-r5": "Length of the railway network",
@@ -118,12 +122,12 @@ ANSWER_OVERRIDES = {
     "money-across-borders-r2": "Imports (US$)",
     "money-across-borders-r3": "Exports and imports compared with the economy (% of GDP)",
     "money-across-borders-r4": "Foreign investment into the country (% of GDP)",
-    "money-across-borders-r5": "Money received from abroad by people in the country",
+    "money-across-borders-r5": "Money received from people abroad (US$)",
     "women-around-world-r1": "Parliament seats held by women (%)",
     "women-around-world-r2": "Women working or seeking work (% of women 15+)",
-    "women-around-world-r3": "Women without jobs who are looking (% of women in the workforce)",
+    "women-around-world-r3": "Unemployment among women (%)",
     "women-around-world-r4": "Women who can read and write (% of women age 15+)",
-    "women-around-world-r5": "Girls entering the last year of primary school (per 100 girls of that age)",
+    "women-around-world-r5": "Girls starting the final year of primary school",
     "weather-report-r1": "Average temperature (°C)",
     "weather-report-r2": "Average daily high (°C)",
     "weather-report-r3": "Average daily low (°C)",
@@ -142,7 +146,7 @@ PLAIN_DETAILS = {
     "what-we-eat-r1": "Fish caught in the wild, not raised on farms.",
     "what-we-eat-r2": "Fish and seafood raised on farms; this is production by weight, not exports.",
     "what-we-eat-r3": "Total harvest of cereals such as wheat, maize, rice, and other grains.",
-    "what-we-eat-r4": "Grain harvested from each hectare of land used to grow crops.",
+    "what-we-eat-r4": "Grain harvested per hectare of land harvested for grain.",
     "what-we-eat-r5": "Estimated share of people whose food does not provide the minimum daily energy needed.",
     "age-mix-r3": "Share of the population ages 15 through 64.",
     "age-mix-r1": "Share of the population age 65 or older.",
@@ -157,7 +161,7 @@ PLAIN_DETAILS = {
     "water-we-use-r1": "Amount of freshwater naturally renewed within the country each year.",
     "water-we-use-r2": "Share of all freshwater taken from rivers, lakes, and groundwater that is used by farms.",
     "water-we-use-r3": "Total freshwater taken from rivers, lakes, and groundwater each year; not all of it is consumed.",
-    "water-we-use-r4": "Freshwater taken each year compared with renewable freshwater available.",
+    "water-we-use-r4": "Freshwater taken each year compared with renewable freshwater available after reserving water for environmental needs.",
     "water-we-use-r5": "People using an improved drinking-water source with a round trip of 30 minutes or less.",
     "city-life-r3": "Share of the population living in cities with more than one million people.",
     "city-life-r2": "Total number of people living in urban areas, based on each country's national definition.",
@@ -170,7 +174,7 @@ PLAIN_DETAILS = {
     "school-days-r4": "Number of years of education children are legally required to attend.",
     "school-days-r5": "New students entering the last year of lower secondary school, per 100 children of the expected age. Students of other ages count too, so this can exceed 100. This measures entry to the final year, not graduation.",
     "healthy-lives-r1": "Estimated number of children who die before age 5 for every 1,000 live births.",
-    "healthy-lives-r2": "Number of practicing physicians for every 1,000 people.",
+    "healthy-lives-r2": "Number of medical doctors, including generalists and specialists, for every 1,000 people.",
     "healthy-lives-r3": "Number of hospital beds for every 1,000 people.",
     "healthy-lives-r4": "Current spending on health care by governments, businesses, and people, compared with the size of the economy.",
     "healthy-lives-r5": "Share of births attended by trained health workers.",
@@ -179,14 +183,14 @@ PLAIN_DETAILS = {
     "nature-counts-r2": "Share of land designated as protected for conservation.",
     "nature-counts-r4": "Annual average of tiny airborne particles (PM2.5), measured by weight in a cubic meter of air.",
     "nature-counts-r5": "Amount of fertilizer used for each hectare of arable land (land suitable for growing crops).",
-    "getting-around-r1": "Counts passenger trips, not unique travelers.",
+    "getting-around-r1": "Counts passenger trips on airlines registered in each country, including trips abroad. These are not airport arrivals or unique travelers.",
     "getting-around-r2": "Measures cargo weight multiplied by the distance flown (ton-kilometers).",
     "getting-around-r3": "Measures goods weight multiplied by the distance carried by rail (ton-kilometers).",
     "getting-around-r4": "Measures passengers multiplied by the distance traveled by rail (passenger-kilometers).",
     "getting-around-r5": "Total route length of the country's railway lines.",
     "power-and-fuel-r2": "Share of all electricity generated that comes from coal.",
     "power-and-fuel-r1": "Share of people who have access to electricity.",
-    "power-and-fuel-r3": "Share of final energy used that comes from renewable sources such as wind, solar, hydropower, and geothermal power.",
+    "power-and-fuel-r3": "Share of final energy used that comes from renewable sources including wood and other biomass, wind, solar, hydropower, and geothermal power.",
     "power-and-fuel-r4": "Average electricity use per person in a year.",
     "power-and-fuel-r5": "People who can cook with electricity or cleaner fuels rather than wood, charcoal, or coal.",
     "island-nations-r1": "Counts visits by international tourists, not unique travelers.",
@@ -243,8 +247,8 @@ UNIT_SUFFIX = {
     "µg/m³": " µg/m³",
     "kg per hectare": " kg/ha",
     "passengers": " passengers",
-    "million ton-km": " million ton-km",
-    "million passenger-km": " million passenger-km",
+    "million ton-km": " ton-km",
+    "million passenger-km": " passenger-km",
     "km": " km",
     "% of electricity output": "%",
     "% of final energy use": "%",
@@ -275,7 +279,9 @@ def country_name(row):
 def format_value(dataset, row):
     number = float(row["value"])
     unit = dataset["unit"]
-    if unit in COMPACT_UNITS and abs(number) >= 1000:
+    if unit in {"million ton-km", "million passenger-km"}:
+        number *= 1e6
+    if (unit in COMPACT_UNITS or unit in {"million ton-km", "million passenger-km"}) and abs(number) >= 1000:
         for scale, suffix in ((1e12, "T"), (1e9, "B"), (1e6, "M"), (1e3, "K")):
             if abs(number) >= scale:
                 return f"{number / scale:,.1f}{suffix}"
@@ -290,10 +296,9 @@ def playable_rows(dataset):
     rows = [row for row in dataset["rows"] if row["supportedByCountryPicker"]]
     if dataset["themeId"] == "island-nations":
         rows = [row for row in rows if row.get("isIslandCountry")]
-    # For the island-only edition, ranks describe the scoped island-country
-    # leaderboard; all other editions retain the source's global rank.
-    if dataset["themeId"] == "island-nations":
-        rows = [dict(row, gameRank=index + 1) for index, row in enumerate(rows)]
+    # Game ranks cover eligible countries, not the broader source table of
+    # countries and territories. Original ranks remain in the source snapshot.
+    rows = [dict(row, gameRank=index + 1) for index, row in enumerate(rows)]
     return rows
 
 
@@ -304,6 +309,10 @@ def game_rank(row):
 # Five opening clues chosen for recognizable contrasts, not just leaders.
 # Extra entries remain sourced and retain their actual global ranks.
 MC_CLUE_COUNTRIES = {
+    "women-around-world-r4": "ITA BRA IND PAK TCD",
+    "healthy-lives-r4": "USA FRA BRA CHN IND",
+    "water-we-use-r5": "USA BRA IND NGA TCD",
+    "money-across-borders-r5": "IND MEX PAK PHL EGY",
     "connected-world-r1": "ARE KOR USA IND ETH",
     "connected-world-r2": "FJI ARE USA CHN IND",
     "what-we-eat-r1": "CHN IDN PER NOR USA",
@@ -369,6 +378,14 @@ def metric_puzzle(dataset, label, slot, rows, options=None):
     key = dataset["id"]
     unit = dataset["unit"]
     question_note = dataset.get("interpretationNote")
+    if dataset["id"] == "power-and-fuel-r3":
+        question_note = "Includes wood and other biomass, as well as wind, solar and hydropower."
+    if dataset["id"] == "women-around-world-r5":
+        question_note = "Per 100 girls of the expected age; includes other ages, so it can exceed 100."
+    if dataset["id"] == "school-days-r1":
+        question_note = "Students per 100 people of the usual age for that stage. Older and younger students count too, so it can exceed 100."
+    if dataset["id"] in ("water-we-use-r4", "money-across-borders-r3", "money-across-borders-r4"):
+        question_note = "This compares two amounts, so it can exceed 100%."
     official_name = dataset.get("officialIndicatorName", dataset["title"])
     coverage = dataset.get("coverage", {}).get("islandCountryRows" if dataset["themeId"] == "island-nations" else "gamePickerCountries", dataset.get("coverage", {}).get("countryRows", len(dataset["rows"])))
     plain_description = PLAIN_DETAILS.get(dataset["id"], official_name)
@@ -395,7 +412,7 @@ def metric_puzzle(dataset, label, slot, rows, options=None):
         "questionNote": question_note,
     }
     if dataset["themeId"] == "weather-report":
-        puzzle["questionNote"] = "Observed CRU TS4.08 data; 1991–2020 is the climate normal."
+        puzzle["questionNote"] = ""
     if dataset["themeId"] == "island-nations":
         puzzle["questionNote"] = "Island and archipelagic countries only."
     puzzle["options"] = options or [label]
@@ -422,23 +439,24 @@ def odd_dataset_payload(dataset, target_rank):
 
 def board_hint(dataset, label):
     unit = dataset["unit"]
-    if dataset["id"] == "connected-world-r5":
-        return "Share of adults age 15+ with an account at a bank, other financial institution, or mobile-money service."
-    if dataset["id"] == "what-we-eat-r5":
-        return "Share of people whose usual food intake is below minimum daily energy needs."
-    if dataset["id"] == "school-days-r5":
-        return PLAIN_DETAILS[dataset["id"]]
+    special = {
+        "connected-world-r5": "Adults age 15+ with a bank or mobile-money account.",
+        "what-we-eat-r5": "",
+        "women-around-world-r5": "Per 100 girls of the expected age; includes other ages, so it can exceed 100.",
+        "school-days-r4": "",
+        "nature-counts-r5": "Kilograms per hectare of land for temporary crops, including land left fallow.",
+    }
+    if dataset["id"] in special:
+        return special[dataset["id"]]
+    if "%" in label or "per " in label or "(years)" in label:
+        return ""
     if unit.startswith("% of "):
-        return f"Figures are percentages: {unit[5:]} is the base."
-    if "per person" in unit or "per 1,000" in unit or "per hectare" in unit or "per 100 people" in unit:
-        return f"Figures are {unit}."
+        return f"Share of {unit[5:]} (%)."
     if unit == "current US$":
-        return "Figures are total current US dollars, not per person."
-    if unit == "km²":
-        return "Figures are total land area in square kilometers."
+        return "Total US dollars; not per person."
     if dataset["themeId"] == "weather-report":
-        return "These are observed country averages for the 1991–2020 climate normal."
-    return f"Figures are totals in {unit}." if unit in {"people", "metric tons", "passengers", "arrivals"} else f"Figures are in {unit}."
+        return ""
+    return f"Measured in {unit}."
 
 
 def build_theme(theme_id, datasets, decoy_rank, label_catalog):
@@ -448,6 +466,18 @@ def build_theme(theme_id, datasets, decoy_rank, label_catalog):
         ordered[0], ordered[2] = ordered[2], ordered[0]
     if theme_id == "weather-report":
         ordered = [datasets[4], datasets[5], datasets[1], datasets[2], datasets[3]]
+    if theme_id == "healthy-lives":
+        ordered = [datasets[1], datasets[4], datasets[3], datasets[5], datasets[2]]
+    if theme_id == "power-and-fuel":
+        ordered = [datasets[1], datasets[2], datasets[3], datasets[5], datasets[4]]
+    if theme_id == "water-we-use":
+        ordered = [datasets[5], datasets[2], datasets[3], datasets[4], datasets[1]]
+    if theme_id == "school-days":
+        ordered = [datasets[1], datasets[2], datasets[3], datasets[5], datasets[4]]
+    if theme_id == "money-across-borders":
+        ordered = [datasets[1], datasets[5], datasets[3], datasets[4], datasets[2]]
+    if theme_id == "women-around-world":
+        ordered = [datasets[2], datasets[4], datasets[5], datasets[3], datasets[1]]
     labels = [ANSWER_OVERRIDES.get(d["id"], d["title"]) for d in ordered]
     questions = []
 
@@ -456,7 +486,9 @@ def build_theme(theme_id, datasets, decoy_rank, label_catalog):
         dataset = ordered[slot - 1]
         distractors = MC_DISTRACTORS[dataset["id"]]
         options = [labels[slot - 1], *distractors]
-        questions.append(metric_puzzle(dataset, labels[slot - 1], slot, choose_mc_rows(dataset), options))
+        puzzle = metric_puzzle(dataset, labels[slot - 1], slot, choose_mc_rows(dataset), options)
+        puzzle["clueSample"] = True
+        questions.append(puzzle)
 
     # This legacy slot is not displayed by the current country-game runtime;
     # round 3 is sourced from countryGames.oddOneOut below.
@@ -493,23 +525,33 @@ def build_theme(theme_id, datasets, decoy_rank, label_catalog):
                   for index, row in enumerate(playable_rows(board_source))]
     board = metric_puzzle(board_source, labels[4], 5, board_rows[:10])
     board["type"] = "free"
-    board["boardLimit"] = 7
+    # Never choose an alphabetical subset of countries tied at the cutoff.
+    safe_limits = [n for n in range(7, 11)
+                   if len(board_rows) >= n and
+                   (len(board_rows) == n or
+                    format_value(board_source, board_rows[n - 1]) != format_value(board_source, board_rows[n]))]
+    if not safe_limits:
+        raise ValueError(f"{theme_id}: no fair top 7–10 cutoff; choose another board metric")
+    board["boardLimit"] = safe_limits[-1]
+    board["clueSample"] = False
     board["boardHintNote"] = board_hint(board_source, labels[4])
-    board["boardHintNote"] += " Ranked among countries with reported data; territories excluded."
+    board["boardScopeNote"] = "Countries with reported data; territories excluded."
     board["detail"] += " Board ranks cover countries with reported data, excluding territories."
     board["rankingScope"] = "island-countries-with-data" if theme_id == "island-nations" else "countries-with-data"
     if theme_id == "island-nations":
-        board["boardHintNote"] += " Island and archipelagic countries only."
-    if board_source.get("interpretationNote"):
-        board["boardHintNote"] += " " + board_source["interpretationNote"]
+        board["boardHintNote"] += " Island countries only."
+
     questions.append(board)
 
     ranking = metric_puzzle(ranking_source, labels[3], 4, chosen)
     ranking["type"] = "ranking"
     ranking["rankingTitle"] = labels[3]
-    ranking["questionNote"] = f"{ranking_source['referencePeriod']} · {ranking_source['unit']}"
-    if ranking_source.get("interpretationNote"):
-        ranking["questionNote"] += f". {ranking_source['interpretationNote']}"
+    ranking["questionNote"] = ""
+    if ranking_source["id"] == "school-days-r5":
+        ranking["questionNote"] = "Per 100 children of the expected age; older and younger students count too, so figures can exceed 100."
+    ranking["contextPeriod"] = ranking["year"]
+    if ranking_source.get("interpretationNote") and ranking_source["id"] != "school-days-r5":
+        ranking["questionNote"] = "This compares two amounts, so it can exceed 100%."
     ranking["order"] = [0, 1, 2, 3]
     questions.append(ranking)
 
@@ -525,6 +567,7 @@ def build_theme(theme_id, datasets, decoy_rank, label_catalog):
     odd = odd_dataset_payload(ordered[2], decoy_rank)
     return {
         "schemaVersion": 1,
+        "revision": 2,
         "id": f"THEME-{theme_id}",
         "themeId": theme_id,
         "theme": ordered[0]["theme"],
