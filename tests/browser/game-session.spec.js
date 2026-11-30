@@ -149,6 +149,7 @@ test.describe('short phone viewport', () => {
       await touch.send('Input.dispatchTouchEvent', {type: 'touchMove', touchPoints: [{x, y}]});
     }
     await touch.send('Input.dispatchTouchEvent', {type: 'touchEnd', touchPoints: []});
+    await touch.detach();
     await expect(page.locator('.sort-row').last()).toHaveAttribute('data-item', firstCountry);
     await expect(page.locator('.is-dragging')).toHaveCount(0);
     const [firstPlace, secondPlace, thirdPlace, fourthPlace] = correctRankingOrder(edition.questions[4].rows);
