@@ -36,7 +36,7 @@ test('a player can complete all five rounds, earn a scorecard, and resume after 
   await page.goto('/?game=RF-001&review=1');
   await expect(page.getByRole('heading', {name: 'How to play'})).toBeVisible();
   await expect(page.getByText('Five quick rounds · up to 15 points.')).toBeVisible();
-  await expect(page.getByText('Rounds 1–2 · Choose the statistic')).toBeVisible();
+  await expect(page.getByText('Rounds 1–2 · Choose what the numbers measure')).toBeVisible();
   await expect(page.getByText('Round 5 · Find countries')).toBeVisible();
   await page.getByRole('button', {name: 'Start puzzle'}).click();
 
@@ -45,14 +45,14 @@ test('a player can complete all five rounds, earn a scorecard, and resume after 
   await expect(page.getByText('Round 2 of 5')).toBeVisible();
   await chooseAnswer(page, edition.questions[1].answer);
 
-  await expect(page.getByRole('heading', {name: 'Pick the odd one out'})).toBeVisible();
+  await expect(page.getByRole('heading', {name: 'Pick the country outside the top five'})).toBeVisible();
   const oddAnswer = edition.countryGames.oddOneOut.oddOut.country;
   await page.locator('[data-odd-choice]').filter({hasText: oddAnswer}).click();
   await expect(page.getByRole('status')).toContainText('Correct');
   await expect(page.locator('.odd-order')).toBeVisible();
   await page.getByRole('button', {name: 'Next round'}).click();
 
-  await expect(page.getByRole('heading', {name: 'Rank the countries'})).toBeVisible();
+  await expect(page.getByRole('heading', {name: 'Rank from highest to lowest'})).toBeVisible();
   await expect(page.locator('.sort-row')).toHaveCount(4);
   await arrangeRanking(page, correctRankingOrder(edition.questions[4].rows));
   await page.getByRole('button', {name: 'Submit ranking'}).click();
@@ -61,7 +61,7 @@ test('a player can complete all five rounds, earn a scorecard, and resume after 
   await expect(page.locator('.reveal')).toBeVisible();
   await page.getByRole('button', {name: 'Next round'}).click();
 
-  await expect(page.getByRole('heading', {name: 'Find countries'})).toBeVisible();
+  await expect(page.getByRole('heading', {name: 'Find up to 5 of 7 countries'})).toBeVisible();
   const boardRows = edition.questions[3].rows.slice(0, 5);
   for (const [flag, name] of boardRows) {
     const input = page.getByRole('combobox', {name: 'Guess a country'});

@@ -2,10 +2,10 @@
 
 ## Shipped
 - The production game is fixed to Arcade and Country games. Its five rounds are two multiple-choice questions, odd one out, country ranking, and a five-guess Top 5–7 country board. The board uses spelling-tolerant typeahead suggestions from a full country list without revealing answers; odd-one-out choices use a single aligned list on desktop and mobile.
-- Arcade question banners state the action for every round; category context and supporting instructions sit directly below for odd-one-out, country-board and ranking rounds.
+- Country and Football use the yellow banner for the round’s action, the next line for the category or season when available, and short help where players need it. Round 5 names the target and board size, with the remaining guesses beside the input.
 - Choice order and editable ranking order persist locally per edition. The mixed-format release uses a new save namespace.
 - Country games scores increase with each round: 1, 2, 3, 4, and 5 points, for a daily maximum of 15. The ranking round awards one point for each country in the correct position; the country board awards one point per country found. Saved progress migrates to the new scoring rules.
-- Free-form rounds can be converted to four options, with a clear three-point penalty that caps the question at two points. Daily results include a spoiler-free share link.
+- Free-form rounds can be converted to four options, with a clear three-point penalty that caps the question at two points. Daily results include a spoiler-free share link; score shares use green squares for solved rounds, yellow squares for partial credit, and red Xs for missed rounds.
 - Four-country ranking supports pointer-based dragging on touch screens and desktop, move buttons and one point per country in the correct position. After submission, the player's order is compared side by side with the correct order, including values and clear placement feedback.
 - Answer reveals clearly label correct, incorrect, partial-credit and give-up outcomes, count earned points up, and use brief, motion-safe paper-color cues. Free-form misses show the point cost and scoring guesses remaining.
 - Added Open Graph metadata and a branded preview image so shared Go Figure links render a rich card in Messages and other link previews. Added a descriptive search title and summary, canonical homepage URL, visible search-friendly description, SoftwareApplication structured data, a sitemap, and crawler rules that allow OAI-SearchBot while disallowing GPTBot.
@@ -50,7 +50,7 @@
 
 - Single-season Football stats show team logos based on regular-season appearances. Draft Night covers every draft from 2016 through 2026, with the drafting team shown at each pick. The Hall of Fame, Super Bowl MVP and single-season player boards also show team clues. The player board accepts unambiguous surnames and can submit a highlighted suggestion with Enter.
 
-- Football multiple-choice rounds use handpicked player samples, with alternatives checked against their stat lines. Sample rows omit rank numbers. The odd-one-out prompt asks “Who had the fewest?” across Football editions, with the metric named directly below it; answer reveals use the same plain wording.
+- Football multiple-choice rounds use handpicked player samples, with alternatives checked against their stat lines. Sample rows omit rank numbers. Round 3 asks “Who had the fewest?” in the yellow banner and puts the stat and season directly below. Football context uses short position labels, and the Draft Night theme sets the rookie context. Reveal headings for rounds 3–5 retain the compact context-label size so the metric does not jump in size after submission.
 - The Football instructions page features a compact playbook diagram in the game palette, with two receivers tracing their routes, a defender reacting, and a pass arriving at the end. The play runs once per visit to the instructions and respects reduced-motion settings.
 - Both games have separate 1200×630 share cards with the five-round tracker and a “Play now!” button. The country card shows flags, and the Football card shows 2018 wide receivers and their teams under “Guess the stat.”
 

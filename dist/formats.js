@@ -190,7 +190,7 @@ function entryMark(puzzle, name, flag) {
   return teamMarks(puzzle.teamsByPlayer?.[name]) ||
     (flag ? `<span class="flag" aria-hidden="true">${flag}</span> ` : "");
 }
-function rankingView(puzzle, round, entityPlural = "countries") {
+function rankingView(puzzle, round, questionNote = puzzle.questionNote) {
   const rows = round.order.map((rowIndex, position) => {
     const [flag, name] = puzzle.rows[rowIndex];
     const country = displayCountryName(name);
@@ -202,8 +202,10 @@ function rankingView(puzzle, round, entityPlural = "countries") {
       <button type="button" aria-label="Move ${country} down" data-step="1" ${position === round.order.length - 1 ? "disabled" : ""}>↓</button>
     </li>`;
   }).join("");
-  return `<section class="question-context"><p class="context-lead">Put these ${entityPlural} in order by</p>
-    <h3>${puzzle.rankingTitle || puzzle.answer}</h3><p class="message" id="ranking-help">Highest to lowest. Drag the handle or use the arrows.</p></section>
+  return `<section class="question-context">
+    <h3>${puzzle.rankingTitle || puzzle.answer}</h3>
+    ${questionNote ? `<p class="message">${questionNote}</p>` : ""}
+    <p class="message" id="ranking-help">Drag the handles or use the arrows.</p></section>
     <ol class="board sort-list" aria-describedby="ranking-help">${rows}</ol>
     <div class="controls"><button type="button" class="primary" id="commit">Submit ranking</button>
       <button type="button" class="text-button" id="give-up">Give up</button></div>`;
