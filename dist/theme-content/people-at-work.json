@@ -1,0 +1,507 @@
+{
+  "schemaVersion": 1,
+  "id": "THEME-people-at-work",
+  "themeId": "people-at-work",
+  "theme": "People at Work",
+  "status": "playable-review-draft",
+  "sourceDatasets": [
+    "people-at-work-r1",
+    "people-at-work-r2",
+    "people-at-work-r3",
+    "people-at-work-r4",
+    "people-at-work-r5"
+  ],
+  "questions": [
+    {
+      "level": "Easy",
+      "answer": "Unemployment rate",
+      "aliases": [
+        "Unemployment rate",
+        "Unemployment, total (% of total labor force) (modeled ILO estimate)"
+      ],
+      "hot": [],
+      "warm": [],
+      "detail": "Unemployment, total (% of total labor force) (modeled ILO estimate). Reported for 174 countries. Values are rounded to one decimal place.",
+      "source": "https://api.worldbank.org/v2/country/all/indicator/SL.UEM.TOTL.ZS?date=2024&format=json&per_page=400",
+      "sourceApi": "https://api.worldbank.org/v2/country/all/indicator/SL.UEM.TOTL.ZS?date=2024&format=json&per_page=400",
+      "attribution": "World Bank World Development Indicators",
+      "year": "2024",
+      "indicatorCode": "SL.UEM.TOTL.ZS",
+      "metricFamily": "people-at-work",
+      "unitFormat": {
+        "prefix": "",
+        "suffix": "%",
+        "hideInQuestion": true
+      },
+      "rows": [
+        [
+          "🇸🇿",
+          "Eswatini",
+          "34.6",
+          1
+        ],
+        [
+          "🇿🇦",
+          "South Africa",
+          "32.3",
+          2
+        ],
+        [
+          "🇧🇼",
+          "Botswana",
+          "23.8",
+          4
+        ],
+        [
+          "🇱🇾",
+          "Libya",
+          "19.1",
+          8
+        ],
+        [
+          "🇮🇶",
+          "Iraq",
+          "15.3",
+          15
+        ],
+        [
+          "🇩🇿",
+          "Algeria",
+          "11.7",
+          25
+        ],
+        [
+          "🇲🇦",
+          "Morocco",
+          "9.1",
+          40
+        ],
+        [
+          "🇱🇹",
+          "Lithuania",
+          "6.9",
+          60
+        ],
+        [
+          "🇰🇪",
+          "Kenya",
+          "5.5",
+          80
+        ],
+        [
+          "🇨🇩",
+          "DR Congo (Congo-Kinshasa)",
+          "4.4",
+          105
+        ]
+      ],
+      "type": "choice",
+      "questionNote": null,
+      "options": [
+        "Unemployment rate",
+        "Life expectancy at birth",
+        "Population density",
+        "People using the internet"
+      ]
+    },
+    {
+      "level": "Moderate",
+      "answer": "People in the labor force",
+      "aliases": [
+        "People in the labor force",
+        "Labor force, total"
+      ],
+      "hot": [],
+      "warm": [],
+      "detail": "Labor force, total. Reported for 174 countries. Values are rounded to one decimal place.",
+      "source": "https://api.worldbank.org/v2/country/all/indicator/SL.TLF.TOTL.IN?date=2024&format=json&per_page=400",
+      "sourceApi": "https://api.worldbank.org/v2/country/all/indicator/SL.TLF.TOTL.IN?date=2024&format=json&per_page=400",
+      "attribution": "World Bank World Development Indicators",
+      "year": "2024",
+      "indicatorCode": "SL.TLF.TOTL.IN",
+      "metricFamily": "people-at-work",
+      "unitFormat": {
+        "prefix": "",
+        "suffix": " people",
+        "hideInQuestion": true
+      },
+      "rows": [
+        [
+          "🇨🇳",
+          "China",
+          "768.2M",
+          1
+        ],
+        [
+          "🇮🇳",
+          "India",
+          "608.5M",
+          2
+        ],
+        [
+          "🇮🇩",
+          "Indonesia",
+          "145.2M",
+          4
+        ],
+        [
+          "🇧🇩",
+          "Bangladesh",
+          "73.6M",
+          8
+        ],
+        [
+          "🇩🇪",
+          "Germany",
+          "43.8M",
+          15
+        ],
+        [
+          "🇨🇴",
+          "Colombia",
+          "26.8M",
+          25
+        ],
+        [
+          "🇦🇴",
+          "Angola",
+          "15.8M",
+          40
+        ],
+        [
+          "🇳🇵",
+          "Nepal",
+          "8.3M",
+          60
+        ],
+        [
+          "🇩🇴",
+          "Dominican Republic",
+          "5.4M",
+          80
+        ],
+        [
+          "🇳🇿",
+          "New Zealand",
+          "3.1M",
+          105
+        ]
+      ],
+      "type": "choice",
+      "questionNote": null,
+      "options": [
+        "People in the labor force",
+        "Grain harvested per hectare",
+        "Births per woman",
+        "Land covered by forests"
+      ]
+    },
+    {
+      "level": "Easy",
+      "answer": "Workers in farming",
+      "aliases": [
+        "Workers in farming",
+        "Employment in agriculture (% of total employment) (modeled ILO estimate)"
+      ],
+      "hot": [],
+      "warm": [],
+      "detail": "Employment in agriculture (% of total employment) (modeled ILO estimate). Reported for 174 countries. Values are rounded to one decimal place.",
+      "source": "https://api.worldbank.org/v2/country/all/indicator/SL.AGR.EMPL.ZS?date=2024&format=json&per_page=400",
+      "sourceApi": "https://api.worldbank.org/v2/country/all/indicator/SL.AGR.EMPL.ZS?date=2024&format=json&per_page=400",
+      "attribution": "World Bank World Development Indicators",
+      "year": "2024",
+      "indicatorCode": "SL.AGR.EMPL.ZS",
+      "metricFamily": "people-at-work",
+      "unitFormat": {
+        "prefix": "",
+        "suffix": "%",
+        "hideInQuestion": true
+      },
+      "rows": [
+        [
+          "🇧🇮",
+          "Burundi",
+          "85.4",
+          1
+        ],
+        [
+          "🇳🇪",
+          "Niger",
+          "73.5",
+          2
+        ],
+        [
+          "🇲🇿",
+          "Mozambique",
+          "73.1",
+          3
+        ],
+        [
+          "🇹🇩",
+          "Chad",
+          "71.9",
+          4
+        ],
+        [
+          "🇲🇬",
+          "Madagascar",
+          "69.5",
+          5
+        ],
+        [
+          "🇱🇦",
+          "Laos",
+          "68.9",
+          6
+        ],
+        [
+          "🇨🇫",
+          "Central African Republic",
+          "66.1",
+          7
+        ],
+        [
+          "🇺🇬",
+          "Uganda",
+          "65.4",
+          8
+        ],
+        [
+          "🇲🇼",
+          "Malawi",
+          "65.2",
+          9
+        ],
+        [
+          "🇹🇿",
+          "Tanzania",
+          "65.1",
+          10
+        ]
+      ],
+      "type": "free",
+      "questionNote": null,
+      "options": [
+        "Workers in farming"
+      ]
+    },
+    {
+      "level": "Expert",
+      "answer": "Workers in services",
+      "aliases": [
+        "Workers in services",
+        "Employment in services (% of total employment) (modeled ILO estimate)"
+      ],
+      "hot": [],
+      "warm": [],
+      "detail": "Employment in services (% of total employment) (modeled ILO estimate). Reported for 174 countries. Values are rounded to one decimal place.",
+      "source": "https://api.worldbank.org/v2/country/all/indicator/SL.SRV.EMPL.ZS?date=2024&format=json&per_page=400",
+      "sourceApi": "https://api.worldbank.org/v2/country/all/indicator/SL.SRV.EMPL.ZS?date=2024&format=json&per_page=400",
+      "attribution": "World Bank World Development Indicators",
+      "year": "2024",
+      "indicatorCode": "SL.SRV.EMPL.ZS",
+      "metricFamily": "people-at-work",
+      "unitFormat": {
+        "prefix": "",
+        "suffix": "%",
+        "hideInQuestion": true
+      },
+      "rows": [
+        [
+          "🇩🇯",
+          "Djibouti",
+          "92.3",
+          1
+        ],
+        [
+          "🇱🇺",
+          "Luxembourg",
+          "91.3",
+          2
+        ],
+        [
+          "🇸🇬",
+          "Singapore",
+          "85.7",
+          4
+        ],
+        [
+          "🇧🇸",
+          "Bahamas",
+          "84.4",
+          7
+        ],
+        [
+          "🇳🇱",
+          "Netherlands",
+          "84.2",
+          8
+        ],
+        [
+          "🇮🇱",
+          "Israel",
+          "83.9",
+          9
+        ],
+        [
+          "🇬🇧",
+          "United Kingdom",
+          "83.0",
+          12
+        ],
+        [
+          "🇧🇧",
+          "Barbados",
+          "82.5",
+          13
+        ],
+        [
+          "🇨🇾",
+          "Cyprus",
+          "81.5",
+          15
+        ],
+        [
+          "🇸🇪",
+          "Sweden",
+          "81.2",
+          16
+        ]
+      ],
+      "type": "free",
+      "questionNote": null,
+      "options": [
+        "Workers in services"
+      ],
+      "boardLimit": 7,
+      "boardHintNote": "Figures are percentages: employment is the base."
+    },
+    {
+      "level": "Medium",
+      "answer": "Workers in industry",
+      "aliases": [
+        "Workers in industry",
+        "Employment in industry (% of total employment) (modeled ILO estimate)"
+      ],
+      "hot": [],
+      "warm": [],
+      "detail": "Employment in industry (% of total employment) (modeled ILO estimate). Reported for 174 countries. Values are rounded to one decimal place.",
+      "source": "https://api.worldbank.org/v2/country/all/indicator/SL.IND.EMPL.ZS?date=2024&format=json&per_page=400",
+      "sourceApi": "https://api.worldbank.org/v2/country/all/indicator/SL.IND.EMPL.ZS?date=2024&format=json&per_page=400",
+      "attribution": "World Bank World Development Indicators",
+      "year": "2024",
+      "indicatorCode": "SL.IND.EMPL.ZS",
+      "metricFamily": "people-at-work",
+      "unitFormat": {
+        "prefix": "",
+        "suffix": "%",
+        "hideInQuestion": true
+      },
+      "rows": [
+        [
+          "🇴🇲",
+          "Oman",
+          "39.5",
+          1
+        ],
+        [
+          "🇨🇳",
+          "China",
+          "31.6",
+          13
+        ],
+        [
+          "🇩🇪",
+          "Germany",
+          "26.3",
+          33
+        ],
+        [
+          "🇧🇷",
+          "Brazil",
+          "20.3",
+          75
+        ]
+      ],
+      "type": "ranking",
+      "questionNote": "2024 · % of employment",
+      "options": [
+        "Workers in industry"
+      ],
+      "rankingTitle": "Workers in industry",
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ]
+    }
+  ],
+  "countryGames": {
+    "oddOneOut": {
+      "level": "Easy",
+      "answer": "Workers in farming",
+      "aliases": [
+        "Workers in farming",
+        "Employment in agriculture (% of total employment) (modeled ILO estimate)"
+      ],
+      "hot": [],
+      "warm": [],
+      "detail": "Employment in agriculture (% of total employment) (modeled ILO estimate). Reported for 174 countries. Values are rounded to one decimal place.",
+      "source": "https://api.worldbank.org/v2/country/all/indicator/SL.AGR.EMPL.ZS?date=2024&format=json&per_page=400",
+      "sourceApi": "https://api.worldbank.org/v2/country/all/indicator/SL.AGR.EMPL.ZS?date=2024&format=json&per_page=400",
+      "attribution": "World Bank World Development Indicators",
+      "year": "2024",
+      "indicatorCode": "SL.AGR.EMPL.ZS",
+      "metricFamily": "people-at-work",
+      "unitFormat": {
+        "prefix": "",
+        "suffix": "%",
+        "hideInQuestion": true
+      },
+      "rows": [
+        [
+          "🇧🇮",
+          "Burundi",
+          "85.4",
+          1
+        ],
+        [
+          "🇳🇪",
+          "Niger",
+          "73.5",
+          2
+        ],
+        [
+          "🇲🇿",
+          "Mozambique",
+          "73.1",
+          3
+        ],
+        [
+          "🇹🇩",
+          "Chad",
+          "71.9",
+          4
+        ],
+        [
+          "🇲🇬",
+          "Madagascar",
+          "69.5",
+          5
+        ]
+      ],
+      "type": "odd-one-out",
+      "questionNote": null,
+      "options": [
+        "Workers in farming"
+      ],
+      "oddOut": {
+        "flag": "🇬🇶",
+        "country": "Equatorial Guinea",
+        "value": "55.1",
+        "rank": 18
+      }
+    }
+  }
+}

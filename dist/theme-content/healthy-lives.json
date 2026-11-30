@@ -1,0 +1,513 @@
+{
+  "schemaVersion": 1,
+  "id": "THEME-healthy-lives",
+  "themeId": "healthy-lives",
+  "theme": "Healthy Lives",
+  "status": "playable-review-draft",
+  "sourceDatasets": [
+    "healthy-lives-r1",
+    "healthy-lives-r2",
+    "healthy-lives-r3",
+    "healthy-lives-r4",
+    "healthy-lives-r5"
+  ],
+  "questions": [
+    {
+      "level": "Easy",
+      "answer": "Deaths before age five per 1,000 live births",
+      "aliases": [
+        "Deaths before age five per 1,000 live births",
+        "Deaths before age five",
+        "Mortality rate, under-5 (per 1,000 live births)"
+      ],
+      "hot": [],
+      "warm": [],
+      "detail": "Mortality rate, under-5 (per 1,000 live births). Reported for 193 countries. Values are rounded to one decimal place.",
+      "source": "https://api.worldbank.org/v2/country/all/indicator/SH.DYN.MORT?date=2023&format=json&per_page=400",
+      "sourceApi": "https://api.worldbank.org/v2/country/all/indicator/SH.DYN.MORT?date=2023&format=json&per_page=400",
+      "attribution": "World Bank World Development Indicators",
+      "year": "2023",
+      "indicatorCode": "SH.DYN.MORT",
+      "metricFamily": "healthy-lives",
+      "unitFormat": {
+        "prefix": "",
+        "suffix": " per 1,000 births",
+        "hideInQuestion": true
+      },
+      "rows": [
+        [
+          "🇳🇬",
+          "Nigeria",
+          "116.8",
+          1
+        ],
+        [
+          "🇳🇪",
+          "Niger",
+          "113.5",
+          2
+        ],
+        [
+          "🇹🇩",
+          "Chad",
+          "100.6",
+          4
+        ],
+        [
+          "🇨🇫",
+          "Central African Republic",
+          "92.6",
+          8
+        ],
+        [
+          "🇬🇼",
+          "Guinea-Bissau",
+          "69.7",
+          15
+        ],
+        [
+          "🇦🇫",
+          "Afghanistan",
+          "54.9",
+          25
+        ],
+        [
+          "🇵🇬",
+          "Papua New Guinea",
+          "40.6",
+          40
+        ],
+        [
+          "🇱🇦",
+          "Laos",
+          "30.5",
+          60
+        ],
+        [
+          "🇦🇿",
+          "Azerbaijan",
+          "18.7",
+          80
+        ],
+        [
+          "🇹🇷",
+          "Turkey (Türkiye)",
+          "13.8",
+          105
+        ]
+      ],
+      "type": "choice",
+      "questionNote": null,
+      "options": [
+        "Deaths before age five per 1,000 live births",
+        "People using the internet",
+        "Land covered by forests",
+        "Grain production"
+      ]
+    },
+    {
+      "level": "Moderate",
+      "answer": "Doctors per 1,000 people",
+      "aliases": [
+        "Doctors per 1,000 people",
+        "Doctors",
+        "Physicians (per 1,000 people)"
+      ],
+      "hot": [],
+      "warm": [],
+      "detail": "Physicians (per 1,000 people). Reported for 125 countries. Values are rounded to one decimal place.",
+      "source": "https://api.worldbank.org/v2/country/all/indicator/SH.MED.PHYS.ZS?date=2022&format=json&per_page=400",
+      "sourceApi": "https://api.worldbank.org/v2/country/all/indicator/SH.MED.PHYS.ZS?date=2022&format=json&per_page=400",
+      "attribution": "World Bank World Development Indicators",
+      "year": "2022",
+      "indicatorCode": "SH.MED.PHYS.ZS",
+      "metricFamily": "healthy-lives",
+      "unitFormat": {
+        "prefix": "",
+        "suffix": " per 1,000 people",
+        "hideInQuestion": true
+      },
+      "rows": [
+        [
+          "🇸🇨",
+          "Seychelles",
+          "6.6",
+          1
+        ],
+        [
+          "🇬🇷",
+          "Greece",
+          "6.6",
+          2
+        ],
+        [
+          "🇬🇪",
+          "Georgia",
+          "5.5",
+          4
+        ],
+        [
+          "🇷🇺",
+          "Russia",
+          "5.1",
+          8
+        ],
+        [
+          "🇨🇭",
+          "Switzerland",
+          "4.5",
+          15
+        ],
+        [
+          "🇭🇷",
+          "Croatia",
+          "3.9",
+          25
+        ],
+        [
+          "🇱🇻",
+          "Latvia",
+          "3.4",
+          40
+        ],
+        [
+          "🇲🇽",
+          "Mexico",
+          "2.6",
+          60
+        ],
+        [
+          "🇧🇹",
+          "Bhutan",
+          "0.6",
+          80
+        ],
+        [
+          "🇾🇪",
+          "Yemen",
+          "0.2",
+          105
+        ]
+      ],
+      "type": "choice",
+      "questionNote": null,
+      "options": [
+        "Doctors per 1,000 people",
+        "Population density",
+        "Births per woman",
+        "Unemployment rate"
+      ]
+    },
+    {
+      "level": "Easy",
+      "answer": "Hospital beds per 1,000 people",
+      "aliases": [
+        "Hospital beds per 1,000 people",
+        "Hospital beds",
+        "Hospital beds (per 1,000 people)"
+      ],
+      "hot": [],
+      "warm": [],
+      "detail": "Hospital beds (per 1,000 people). Reported for 111 countries. Values are rounded to one decimal place.",
+      "source": "https://api.worldbank.org/v2/country/all/indicator/SH.MED.BEDS.ZS?date=2022&format=json&per_page=400",
+      "sourceApi": "https://api.worldbank.org/v2/country/all/indicator/SH.MED.BEDS.ZS?date=2022&format=json&per_page=400",
+      "attribution": "World Bank World Development Indicators",
+      "year": "2022",
+      "indicatorCode": "SH.MED.BEDS.ZS",
+      "metricFamily": "healthy-lives",
+      "unitFormat": {
+        "prefix": "",
+        "suffix": " per 1,000 people",
+        "hideInQuestion": true
+      },
+      "rows": [
+        [
+          "🇰🇷",
+          "South Korea",
+          "12.8",
+          1
+        ],
+        [
+          "🇯🇵",
+          "Japan",
+          "12.6",
+          2
+        ],
+        [
+          "🇧🇾",
+          "Belarus",
+          "9.9",
+          3
+        ],
+        [
+          "🇲🇳",
+          "Mongolia",
+          "8.8",
+          4
+        ],
+        [
+          "🇧🇬",
+          "Bulgaria",
+          "8.0",
+          5
+        ],
+        [
+          "🇩🇪",
+          "Germany",
+          "7.6",
+          6
+        ],
+        [
+          "🇷🇴",
+          "Romania",
+          "7.2",
+          7
+        ],
+        [
+          "🇷🇺",
+          "Russia",
+          "6.8",
+          8
+        ],
+        [
+          "🇦🇹",
+          "Austria",
+          "6.7",
+          9
+        ],
+        [
+          "🇭🇺",
+          "Hungary",
+          "6.6",
+          10
+        ]
+      ],
+      "type": "free",
+      "questionNote": null,
+      "options": [
+        "Hospital beds per 1,000 people"
+      ]
+    },
+    {
+      "level": "Expert",
+      "answer": "Births attended by trained health workers (%)",
+      "aliases": [
+        "Births attended by trained health workers (%)",
+        "Births attended by trained health workers",
+        "Births attended by skilled health staff (% of total)"
+      ],
+      "hot": [],
+      "warm": [],
+      "detail": "Births attended by skilled health staff (% of total). Reported for 86 countries. Values are rounded to one decimal place.",
+      "source": "https://api.worldbank.org/v2/country/all/indicator/SH.STA.BRTC.ZS?date=2019&format=json&per_page=400",
+      "sourceApi": "https://api.worldbank.org/v2/country/all/indicator/SH.STA.BRTC.ZS?date=2019&format=json&per_page=400",
+      "attribution": "World Bank World Development Indicators",
+      "year": "2019",
+      "indicatorCode": "SH.STA.BRTC.ZS",
+      "metricFamily": "healthy-lives",
+      "unitFormat": {
+        "prefix": "",
+        "suffix": "%",
+        "hideInQuestion": true
+      },
+      "rows": [
+        [
+          "🇨🇺",
+          "Cuba",
+          "100.0",
+          1
+        ],
+        [
+          "🇩🇲",
+          "Dominica",
+          "100.0",
+          2
+        ],
+        [
+          "🇰🇳",
+          "St. Kitts and Nevis",
+          "100.0",
+          3
+        ],
+        [
+          "🇱🇨",
+          "St. Lucia",
+          "100.0",
+          4
+        ],
+        [
+          "🇱🇹",
+          "Lithuania",
+          "100.0",
+          5
+        ],
+        [
+          "🇲🇰",
+          "North Macedonia",
+          "100.0",
+          6
+        ],
+        [
+          "🇵🇼",
+          "Palau",
+          "100.0",
+          7
+        ],
+        [
+          "🇶🇦",
+          "Qatar",
+          "100.0",
+          8
+        ],
+        [
+          "🇹🇲",
+          "Turkmenistan",
+          "100.0",
+          9
+        ],
+        [
+          "🇺🇾",
+          "Uruguay",
+          "100.0",
+          10
+        ]
+      ],
+      "type": "free",
+      "questionNote": null,
+      "options": [
+        "Births attended by trained health workers (%)"
+      ],
+      "boardLimit": 7,
+      "boardHintNote": "Figures are percentages: births is the base."
+    },
+    {
+      "level": "Medium",
+      "answer": "Health spending (% of GDP)",
+      "aliases": [
+        "Health spending (% of GDP)",
+        "Health spending",
+        "Current health expenditure (% of GDP)"
+      ],
+      "hot": [],
+      "warm": [],
+      "detail": "Current health expenditure (% of GDP). Reported for 192 countries. Values are rounded to one decimal place.",
+      "source": "https://api.worldbank.org/v2/country/all/indicator/SH.XPD.CHEX.GD.ZS?date=2022&format=json&per_page=400",
+      "sourceApi": "https://api.worldbank.org/v2/country/all/indicator/SH.XPD.CHEX.GD.ZS?date=2022&format=json&per_page=400",
+      "attribution": "World Bank World Development Indicators",
+      "year": "2022",
+      "indicatorCode": "SH.XPD.CHEX.GD.ZS",
+      "metricFamily": "healthy-lives",
+      "unitFormat": {
+        "prefix": "",
+        "suffix": "%",
+        "hideInQuestion": true
+      },
+      "rows": [
+        [
+          "🇺🇸",
+          "United States",
+          "16.5",
+          4
+        ],
+        [
+          "🇫🇷",
+          "France",
+          "11.8",
+          12
+        ],
+        [
+          "🇧🇷",
+          "Brazil",
+          "9.4",
+          37
+        ],
+        [
+          "🇹🇱",
+          "Timor-Leste",
+          "7.5",
+          74
+        ]
+      ],
+      "type": "ranking",
+      "questionNote": "2022 · % of GDP",
+      "options": [
+        "Health spending (% of GDP)"
+      ],
+      "rankingTitle": "Health spending (% of GDP)",
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ]
+    }
+  ],
+  "countryGames": {
+    "oddOneOut": {
+      "level": "Easy",
+      "answer": "Hospital beds per 1,000 people",
+      "aliases": [
+        "Hospital beds per 1,000 people",
+        "Hospital beds",
+        "Hospital beds (per 1,000 people)"
+      ],
+      "hot": [],
+      "warm": [],
+      "detail": "Hospital beds (per 1,000 people). Reported for 111 countries. Values are rounded to one decimal place.",
+      "source": "https://api.worldbank.org/v2/country/all/indicator/SH.MED.BEDS.ZS?date=2022&format=json&per_page=400",
+      "sourceApi": "https://api.worldbank.org/v2/country/all/indicator/SH.MED.BEDS.ZS?date=2022&format=json&per_page=400",
+      "attribution": "World Bank World Development Indicators",
+      "year": "2022",
+      "indicatorCode": "SH.MED.BEDS.ZS",
+      "metricFamily": "healthy-lives",
+      "unitFormat": {
+        "prefix": "",
+        "suffix": " per 1,000 people",
+        "hideInQuestion": true
+      },
+      "rows": [
+        [
+          "🇰🇷",
+          "South Korea",
+          "12.8",
+          1
+        ],
+        [
+          "🇯🇵",
+          "Japan",
+          "12.6",
+          2
+        ],
+        [
+          "🇧🇾",
+          "Belarus",
+          "9.9",
+          3
+        ],
+        [
+          "🇲🇳",
+          "Mongolia",
+          "8.8",
+          4
+        ],
+        [
+          "🇧🇬",
+          "Bulgaria",
+          "8.0",
+          5
+        ]
+      ],
+      "type": "odd-one-out",
+      "questionNote": null,
+      "options": [
+        "Hospital beds per 1,000 people"
+      ],
+      "oddOut": {
+        "flag": "🇰🇬",
+        "country": "Kyrgyzstan",
+        "value": "3.9",
+        "rank": 40
+      }
+    }
+  }
+}
