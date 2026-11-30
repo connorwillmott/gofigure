@@ -14,14 +14,15 @@
   "questions": [
     {
       "level": "Easy",
-      "answer": "Unemployment rate",
+      "answer": "Unemployment rate (% of workforce)",
       "aliases": [
+        "Unemployment rate (% of workforce)",
         "Unemployment rate",
         "Unemployment, total (% of total labor force) (modeled ILO estimate)"
       ],
       "hot": [],
       "warm": [],
-      "detail": "Unemployment, total (% of total labor force) (modeled ILO estimate). Reported for 174 countries. Values are rounded to one decimal place.",
+      "detail": "Share of people working or actively looking for work who do not have a job. Reported for 174 countries. Values are rounded to one decimal place.",
       "source": "https://api.worldbank.org/v2/country/all/indicator/SL.UEM.TOTL.ZS?date=2024&format=json&per_page=400",
       "sourceApi": "https://api.worldbank.org/v2/country/all/indicator/SL.UEM.TOTL.ZS?date=2024&format=json&per_page=400",
       "attribution": "World Bank World Development Indicators",
@@ -98,22 +99,23 @@
       "type": "choice",
       "questionNote": null,
       "options": [
-        "Unemployment rate",
-        "People in the labor force",
-        "Workers in farming",
-        "Workers in services"
+        "Unemployment rate (% of workforce)",
+        "People working or looking for work",
+        "Farming jobs (% of employed people)",
+        "Service jobs (% of employed people)"
       ]
     },
     {
       "level": "Moderate",
-      "answer": "People in the labor force",
+      "answer": "People working or looking for work",
       "aliases": [
+        "People working or looking for work",
         "People in the labor force",
         "Labor force, total"
       ],
       "hot": [],
       "warm": [],
-      "detail": "Labor force, total. Reported for 174 countries. Values are rounded to one decimal place.",
+      "detail": "Counts people who are working or actively looking for a job. Reported for 174 countries. Values are rounded to one decimal place.",
       "source": "https://api.worldbank.org/v2/country/all/indicator/SL.TLF.TOTL.IN?date=2024&format=json&per_page=400",
       "sourceApi": "https://api.worldbank.org/v2/country/all/indicator/SL.TLF.TOTL.IN?date=2024&format=json&per_page=400",
       "attribution": "World Bank World Development Indicators",
@@ -190,22 +192,23 @@
       "type": "choice",
       "questionNote": null,
       "options": [
-        "People in the labor force",
-        "Unemployment rate",
-        "Workers in farming",
-        "Workers in industry"
+        "People working or looking for work",
+        "Unemployment rate (% of workforce)",
+        "Farming jobs (% of employed people)",
+        "Industry jobs (% of employed people)"
       ]
     },
     {
       "level": "Easy",
-      "answer": "Workers in farming",
+      "answer": "Farming jobs (% of employed people)",
       "aliases": [
+        "Farming jobs (% of employed people)",
         "Workers in farming",
         "Employment in agriculture (% of total employment) (modeled ILO estimate)"
       ],
       "hot": [],
       "warm": [],
-      "detail": "Employment in agriculture (% of total employment) (modeled ILO estimate). Reported for 174 countries. Values are rounded to one decimal place.",
+      "detail": "Share of employed people whose jobs are in farming. Reported for 174 countries. Values are rounded to one decimal place.",
       "source": "https://api.worldbank.org/v2/country/all/indicator/SL.AGR.EMPL.ZS?date=2024&format=json&per_page=400",
       "sourceApi": "https://api.worldbank.org/v2/country/all/indicator/SL.AGR.EMPL.ZS?date=2024&format=json&per_page=400",
       "attribution": "World Bank World Development Indicators",
@@ -282,19 +285,20 @@
       "type": "free",
       "questionNote": null,
       "options": [
-        "Workers in farming"
+        "Farming jobs (% of employed people)"
       ]
     },
     {
       "level": "Expert",
-      "answer": "Workers in services",
+      "answer": "Service jobs (% of employed people)",
       "aliases": [
+        "Service jobs (% of employed people)",
         "Workers in services",
         "Employment in services (% of total employment) (modeled ILO estimate)"
       ],
       "hot": [],
       "warm": [],
-      "detail": "Employment in services (% of total employment) (modeled ILO estimate). Reported for 174 countries. Values are rounded to one decimal place.",
+      "detail": "Share of employed people whose jobs are in services, such as retail, health, or education. Reported for 174 countries. Values are rounded to one decimal place.",
       "source": "https://api.worldbank.org/v2/country/all/indicator/SL.SRV.EMPL.ZS?date=2024&format=json&per_page=400",
       "sourceApi": "https://api.worldbank.org/v2/country/all/indicator/SL.SRV.EMPL.ZS?date=2024&format=json&per_page=400",
       "attribution": "World Bank World Development Indicators",
@@ -371,21 +375,22 @@
       "type": "free",
       "questionNote": null,
       "options": [
-        "Workers in services"
+        "Service jobs (% of employed people)"
       ],
       "boardLimit": 7,
       "boardHintNote": "Figures are percentages: employment is the base."
     },
     {
       "level": "Medium",
-      "answer": "Workers in industry",
+      "answer": "Industry jobs (% of employed people)",
       "aliases": [
+        "Industry jobs (% of employed people)",
         "Workers in industry",
         "Employment in industry (% of total employment) (modeled ILO estimate)"
       ],
       "hot": [],
       "warm": [],
-      "detail": "Employment in industry (% of total employment) (modeled ILO estimate). Reported for 174 countries. Values are rounded to one decimal place.",
+      "detail": "Share of employed people whose jobs are in industry, such as manufacturing or construction. Reported for 174 countries. Values are rounded to one decimal place.",
       "source": "https://api.worldbank.org/v2/country/all/indicator/SL.IND.EMPL.ZS?date=2024&format=json&per_page=400",
       "sourceApi": "https://api.worldbank.org/v2/country/all/indicator/SL.IND.EMPL.ZS?date=2024&format=json&per_page=400",
       "attribution": "World Bank World Development Indicators",
@@ -426,9 +431,9 @@
       "type": "ranking",
       "questionNote": "2024 · % of employment",
       "options": [
-        "Workers in industry"
+        "Industry jobs (% of employed people)"
       ],
-      "rankingTitle": "Workers in industry",
+      "rankingTitle": "Industry jobs (% of employed people)",
       "order": [
         0,
         1,
@@ -440,14 +445,15 @@
   "countryGames": {
     "oddOneOut": {
       "level": "Easy",
-      "answer": "Workers in farming",
+      "answer": "Farming jobs (% of employed people)",
       "aliases": [
+        "Farming jobs (% of employed people)",
         "Workers in farming",
         "Employment in agriculture (% of total employment) (modeled ILO estimate)"
       ],
       "hot": [],
       "warm": [],
-      "detail": "Employment in agriculture (% of total employment) (modeled ILO estimate). Reported for 174 countries. Values are rounded to one decimal place.",
+      "detail": "Share of employed people whose jobs are in farming. Reported for 174 countries. Values are rounded to one decimal place.",
       "source": "https://api.worldbank.org/v2/country/all/indicator/SL.AGR.EMPL.ZS?date=2024&format=json&per_page=400",
       "sourceApi": "https://api.worldbank.org/v2/country/all/indicator/SL.AGR.EMPL.ZS?date=2024&format=json&per_page=400",
       "attribution": "World Bank World Development Indicators",
@@ -494,7 +500,7 @@
       "type": "odd-one-out",
       "questionNote": null,
       "options": [
-        "Workers in farming"
+        "Farming jobs (% of employed people)"
       ],
       "oddOut": {
         "flag": "🇬🇶",

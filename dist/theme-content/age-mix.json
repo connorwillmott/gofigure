@@ -14,14 +14,15 @@
   "questions": [
     {
       "level": "Easy",
-      "answer": "People aged 65 or older",
+      "answer": "People aged 65 or older (% of population)",
       "aliases": [
+        "People aged 65 or older (% of population)",
         "People aged 65 or older",
         "Population ages 65 and above (% of total population)"
       ],
       "hot": [],
       "warm": [],
-      "detail": "Population ages 65 and above (% of total population). Reported for 194 countries. Values are rounded to one decimal place.",
+      "detail": "Share of the population age 65 or older. Reported for 194 countries. Values are rounded to one decimal place.",
       "source": "https://api.worldbank.org/v2/country/all/indicator/SP.POP.65UP.TO.ZS?date=2024&format=json&per_page=400",
       "sourceApi": "https://api.worldbank.org/v2/country/all/indicator/SP.POP.65UP.TO.ZS?date=2024&format=json&per_page=400",
       "attribution": "World Bank World Development Indicators",
@@ -98,22 +99,23 @@
       "type": "choice",
       "questionNote": null,
       "options": [
-        "People aged 65 or older",
-        "People under 15",
-        "Births per woman",
+        "People aged 65 or older (% of population)",
+        "People under 15 (% of population)",
+        "Average births per woman",
         "Life expectancy at birth"
       ]
     },
     {
       "level": "Moderate",
-      "answer": "People under 15",
+      "answer": "People under 15 (% of population)",
       "aliases": [
+        "People under 15 (% of population)",
         "People under 15",
         "Population ages 0-14 (% of total population)"
       ],
       "hot": [],
       "warm": [],
-      "detail": "Population ages 0-14 (% of total population). Reported for 194 countries. Values are rounded to one decimal place.",
+      "detail": "Share of the population younger than 15. Reported for 194 countries. Values are rounded to one decimal place.",
       "source": "https://api.worldbank.org/v2/country/all/indicator/SP.POP.0014.TO.ZS?date=2024&format=json&per_page=400",
       "sourceApi": "https://api.worldbank.org/v2/country/all/indicator/SP.POP.0014.TO.ZS?date=2024&format=json&per_page=400",
       "attribution": "World Bank World Development Indicators",
@@ -190,22 +192,23 @@
       "type": "choice",
       "questionNote": null,
       "options": [
-        "People under 15",
-        "People aged 65 or older",
-        "People aged 15 to 64",
+        "People under 15 (% of population)",
+        "People aged 65 or older (% of population)",
+        "People aged 15–64 (% of population)",
         "Life expectancy at birth"
       ]
     },
     {
       "level": "Easy",
-      "answer": "People aged 15 to 64",
+      "answer": "People aged 15–64 (% of population)",
       "aliases": [
+        "People aged 15–64 (% of population)",
         "People aged 15 to 64",
         "Population ages 15-64 (% of total population)"
       ],
       "hot": [],
       "warm": [],
-      "detail": "Population ages 15-64 (% of total population). Reported for 194 countries. Values are rounded to one decimal place.",
+      "detail": "Share of the population ages 15 through 64. Reported for 194 countries. Values are rounded to one decimal place.",
       "source": "https://api.worldbank.org/v2/country/all/indicator/SP.POP.1564.TO.ZS?date=2024&format=json&per_page=400",
       "sourceApi": "https://api.worldbank.org/v2/country/all/indicator/SP.POP.1564.TO.ZS?date=2024&format=json&per_page=400",
       "attribution": "World Bank World Development Indicators",
@@ -282,7 +285,7 @@
       "type": "free",
       "questionNote": null,
       "options": [
-        "People aged 15 to 64"
+        "People aged 15–64 (% of population)"
       ]
     },
     {
@@ -294,7 +297,7 @@
       ],
       "hot": [],
       "warm": [],
-      "detail": "Life expectancy at birth, total (years). Reported for 194 countries. Values are rounded to one decimal place.",
+      "detail": "Average years a newborn would live if current death rates continued throughout their life. Reported for 194 countries. Values are rounded to one decimal place.",
       "source": "https://api.worldbank.org/v2/country/all/indicator/SP.DYN.LE00.IN?date=2023&format=json&per_page=400",
       "sourceApi": "https://api.worldbank.org/v2/country/all/indicator/SP.DYN.LE00.IN?date=2023&format=json&per_page=400",
       "attribution": "World Bank World Development Indicators",
@@ -378,14 +381,15 @@
     },
     {
       "level": "Medium",
-      "answer": "Births per woman",
+      "answer": "Average births per woman",
       "aliases": [
+        "Average births per woman",
         "Births per woman",
         "Fertility rate, total (births per woman)"
       ],
       "hot": [],
       "warm": [],
-      "detail": "Fertility rate, total (births per woman). Reported for 194 countries. Values are rounded to one decimal place.",
+      "detail": "Average number of births per woman over her lifetime, based on current birth rates. Reported for 194 countries. Values are rounded to one decimal place.",
       "source": "https://api.worldbank.org/v2/country/all/indicator/SP.DYN.TFRT.IN?date=2023&format=json&per_page=400",
       "sourceApi": "https://api.worldbank.org/v2/country/all/indicator/SP.DYN.TFRT.IN?date=2023&format=json&per_page=400",
       "attribution": "World Bank World Development Indicators",
@@ -426,9 +430,9 @@
       "type": "ranking",
       "questionNote": "2023 · births per woman",
       "options": [
-        "Births per woman"
+        "Average births per woman"
       ],
-      "rankingTitle": "Births per woman",
+      "rankingTitle": "Average births per woman",
       "order": [
         0,
         1,
@@ -440,14 +444,15 @@
   "countryGames": {
     "oddOneOut": {
       "level": "Easy",
-      "answer": "People aged 15 to 64",
+      "answer": "People aged 15–64 (% of population)",
       "aliases": [
+        "People aged 15–64 (% of population)",
         "People aged 15 to 64",
         "Population ages 15-64 (% of total population)"
       ],
       "hot": [],
       "warm": [],
-      "detail": "Population ages 15-64 (% of total population). Reported for 194 countries. Values are rounded to one decimal place.",
+      "detail": "Share of the population ages 15 through 64. Reported for 194 countries. Values are rounded to one decimal place.",
       "source": "https://api.worldbank.org/v2/country/all/indicator/SP.POP.1564.TO.ZS?date=2024&format=json&per_page=400",
       "sourceApi": "https://api.worldbank.org/v2/country/all/indicator/SP.POP.1564.TO.ZS?date=2024&format=json&per_page=400",
       "attribution": "World Bank World Development Indicators",
@@ -494,7 +499,7 @@
       "type": "odd-one-out",
       "questionNote": null,
       "options": [
-        "People aged 15 to 64"
+        "People aged 15–64 (% of population)"
       ],
       "oddOut": {
         "flag": "🇧🇿",

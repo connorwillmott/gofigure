@@ -22,7 +22,7 @@
       ],
       "hot": [],
       "warm": [],
-      "detail": "Access to electricity (% of population). Reported for 194 countries. Values are rounded to one decimal place.",
+      "detail": "Share of people who have access to electricity. Reported for 194 countries. Values are rounded to one decimal place.",
       "source": "https://api.worldbank.org/v2/country/all/indicator/EG.ELC.ACCS.ZS?date=2023&format=json&per_page=400",
       "sourceApi": "https://api.worldbank.org/v2/country/all/indicator/EG.ELC.ACCS.ZS?date=2023&format=json&per_page=400",
       "attribution": "World Bank World Development Indicators",
@@ -100,22 +100,22 @@
       "questionNote": null,
       "options": [
         "People with access to electricity (% of population)",
-        "Energy from renewable sources (% of final energy use)",
-        "Electricity use per person (kWh)",
-        "People with access to clean cooking fuels (%)"
+        "Energy from renewable sources (% of energy used)",
+        "Electricity used per person (kWh)",
+        "People able to cook with clean fuels (% of population)"
       ]
     },
     {
       "level": "Moderate",
-      "answer": "Electricity generated from coal (% of output)",
+      "answer": "Electricity made from coal (% of electricity generated)",
       "aliases": [
-        "Electricity generated from coal (% of output)",
+        "Electricity made from coal (% of electricity generated)",
         "Electricity generated from coal",
         "Electricity production from coal sources (% of total)"
       ],
       "hot": [],
       "warm": [],
-      "detail": "Electricity production from coal sources (% of total). Reported for 86 countries. Values are rounded to one decimal place.",
+      "detail": "Share of all electricity generated that comes from coal. Reported for 86 countries. Values are rounded to one decimal place.",
       "source": "https://api.worldbank.org/v2/country/all/indicator/EG.ELC.COAL.ZS?date=2023&format=json&per_page=400",
       "sourceApi": "https://api.worldbank.org/v2/country/all/indicator/EG.ELC.COAL.ZS?date=2023&format=json&per_page=400",
       "attribution": "World Bank World Development Indicators",
@@ -192,23 +192,23 @@
       "type": "choice",
       "questionNote": null,
       "options": [
-        "Electricity generated from coal (% of output)",
+        "Electricity made from coal (% of electricity generated)",
         "People with access to electricity (% of population)",
-        "Electricity use per person (kWh)",
-        "People with access to clean cooking fuels (%)"
+        "Electricity used per person (kWh)",
+        "People able to cook with clean fuels (% of population)"
       ]
     },
     {
       "level": "Easy",
-      "answer": "Energy from renewable sources (% of final energy use)",
+      "answer": "Energy from renewable sources (% of energy used)",
       "aliases": [
-        "Energy from renewable sources (% of final energy use)",
+        "Energy from renewable sources (% of energy used)",
         "Energy from renewable sources",
         "Renewable energy consumption (% of total final energy consumption)"
       ],
       "hot": [],
       "warm": [],
-      "detail": "Renewable energy consumption (% of total final energy consumption). Reported for 192 countries. Values are rounded to one decimal place.",
+      "detail": "Share of final energy used that comes from renewable sources such as wind, solar, hydropower, and geothermal power. Reported for 192 countries. Values are rounded to one decimal place.",
       "source": "https://api.worldbank.org/v2/country/all/indicator/EG.FEC.RNEW.ZS?date=2021&format=json&per_page=400",
       "sourceApi": "https://api.worldbank.org/v2/country/all/indicator/EG.FEC.RNEW.ZS?date=2021&format=json&per_page=400",
       "attribution": "World Bank World Development Indicators",
@@ -285,20 +285,20 @@
       "type": "free",
       "questionNote": null,
       "options": [
-        "Energy from renewable sources (% of final energy use)"
+        "Energy from renewable sources (% of energy used)"
       ]
     },
     {
       "level": "Expert",
-      "answer": "People with access to clean cooking fuels (%)",
+      "answer": "People able to cook with clean fuels (% of population)",
       "aliases": [
-        "People with access to clean cooking fuels (%)",
+        "People able to cook with clean fuels (% of population)",
         "People with access to clean cooking fuels",
         "Access to clean fuels and technologies for cooking (% of population)"
       ],
       "hot": [],
       "warm": [],
-      "detail": "Access to clean fuels and technologies for cooking (% of population). Reported for 192 countries. Values are rounded to one decimal place.",
+      "detail": "People who can cook with electricity or cleaner fuels rather than wood, charcoal, or coal. Reported for 192 countries. Values are rounded to one decimal place.",
       "source": "https://api.worldbank.org/v2/country/all/indicator/EG.CFT.ACCS.ZS?date=2023&format=json&per_page=400",
       "sourceApi": "https://api.worldbank.org/v2/country/all/indicator/EG.CFT.ACCS.ZS?date=2023&format=json&per_page=400",
       "attribution": "World Bank World Development Indicators",
@@ -375,22 +375,22 @@
       "type": "free",
       "questionNote": null,
       "options": [
-        "People with access to clean cooking fuels (%)"
+        "People able to cook with clean fuels (% of population)"
       ],
       "boardLimit": 7,
       "boardHintNote": "Figures are percentages: population is the base."
     },
     {
       "level": "Medium",
-      "answer": "Electricity use per person (kWh)",
+      "answer": "Electricity used per person (kWh)",
       "aliases": [
-        "Electricity use per person (kWh)",
+        "Electricity used per person (kWh)",
         "Electricity use per person",
         "Electric power consumption (kWh per capita)"
       ],
       "hot": [],
       "warm": [],
-      "detail": "Electric power consumption (kWh per capita). Reported for 146 countries. Values are rounded to one decimal place.",
+      "detail": "Average electricity use per person in a year. Reported for 146 countries. Values are rounded to one decimal place.",
       "source": "https://api.worldbank.org/v2/country/all/indicator/EG.USE.ELEC.KH.PC?date=2023&format=json&per_page=400",
       "sourceApi": "https://api.worldbank.org/v2/country/all/indicator/EG.USE.ELEC.KH.PC?date=2023&format=json&per_page=400",
       "attribution": "World Bank World Development Indicators",
@@ -431,9 +431,9 @@
       "type": "ranking",
       "questionNote": "2023 · kWh per person",
       "options": [
-        "Electricity use per person (kWh)"
+        "Electricity used per person (kWh)"
       ],
-      "rankingTitle": "Electricity use per person (kWh)",
+      "rankingTitle": "Electricity used per person (kWh)",
       "order": [
         0,
         1,
@@ -445,15 +445,15 @@
   "countryGames": {
     "oddOneOut": {
       "level": "Easy",
-      "answer": "Energy from renewable sources (% of final energy use)",
+      "answer": "Energy from renewable sources (% of energy used)",
       "aliases": [
-        "Energy from renewable sources (% of final energy use)",
+        "Energy from renewable sources (% of energy used)",
         "Energy from renewable sources",
         "Renewable energy consumption (% of total final energy consumption)"
       ],
       "hot": [],
       "warm": [],
-      "detail": "Renewable energy consumption (% of total final energy consumption). Reported for 192 countries. Values are rounded to one decimal place.",
+      "detail": "Share of final energy used that comes from renewable sources such as wind, solar, hydropower, and geothermal power. Reported for 192 countries. Values are rounded to one decimal place.",
       "source": "https://api.worldbank.org/v2/country/all/indicator/EG.FEC.RNEW.ZS?date=2021&format=json&per_page=400",
       "sourceApi": "https://api.worldbank.org/v2/country/all/indicator/EG.FEC.RNEW.ZS?date=2021&format=json&per_page=400",
       "attribution": "World Bank World Development Indicators",
@@ -500,7 +500,7 @@
       "type": "odd-one-out",
       "questionNote": null,
       "options": [
-        "Energy from renewable sources (% of final energy use)"
+        "Energy from renewable sources (% of energy used)"
       ],
       "oddOut": {
         "flag": "🇸🇱",

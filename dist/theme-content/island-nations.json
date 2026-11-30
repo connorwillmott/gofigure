@@ -14,14 +14,15 @@
   "questions": [
     {
       "level": "Easy",
-      "answer": "International tourist arrivals",
+      "answer": "International tourist visits",
       "aliases": [
+        "International tourist visits",
         "International tourist arrivals",
         "International tourism, number of arrivals"
       ],
       "hot": [],
       "warm": [],
-      "detail": "International tourism, number of arrivals. Reported for 44 countries. Values are rounded to one decimal place.",
+      "detail": "Counts visits by international tourists, not unique travelers. Reported for 44 countries. Values are rounded to one decimal place.",
       "source": "https://api.worldbank.org/v2/country/all/indicator/ST.INT.ARVL?date=2019&format=json&per_page=400",
       "sourceApi": "https://api.worldbank.org/v2/country/all/indicator/ST.INT.ARVL?date=2019&format=json&per_page=400",
       "attribution": "World Bank World Development Indicators",
@@ -98,10 +99,10 @@
       "type": "choice",
       "questionNote": "Island and archipelagic countries only.",
       "options": [
-        "International tourist arrivals",
+        "International tourist visits",
         "Land area",
-        "People living under 5 meters elevation (% of population)",
-        "Renewable freshwater per person (m³ per year)"
+        "People living less than 5 meters above sea level (% of population)",
+        "Renewable freshwater per person per year"
       ]
     },
     {
@@ -113,7 +114,7 @@
       ],
       "hot": [],
       "warm": [],
-      "detail": "Land area (sq. km). Reported for 46 countries. Values are rounded to one decimal place.",
+      "detail": "Total land area; inland water is not included. Reported for 46 countries. Values are rounded to one decimal place.",
       "source": "https://api.worldbank.org/v2/country/all/indicator/AG.LND.TOTL.K2?date=2023&format=json&per_page=400",
       "sourceApi": "https://api.worldbank.org/v2/country/all/indicator/AG.LND.TOTL.K2?date=2023&format=json&per_page=400",
       "attribution": "World Bank World Development Indicators",
@@ -191,22 +192,22 @@
       "questionNote": "Island and archipelagic countries only.",
       "options": [
         "Land area",
-        "International tourist arrivals",
-        "Territorial waters protected for nature (%)",
-        "People living under 5 meters elevation (% of population)"
+        "International tourist visits",
+        "Sea waters protected for nature (% of territorial waters)",
+        "People living less than 5 meters above sea level (% of population)"
       ]
     },
     {
       "level": "Easy",
-      "answer": "Territorial waters protected for nature (%)",
+      "answer": "Sea waters protected for nature (% of territorial waters)",
       "aliases": [
-        "Territorial waters protected for nature (%)",
+        "Sea waters protected for nature (% of territorial waters)",
         "Territorial waters protected for nature",
         "Marine protected areas (% of territorial waters)"
       ],
       "hot": [],
       "warm": [],
-      "detail": "Marine protected areas (% of territorial waters). Reported for 46 countries. Values are rounded to one decimal place.",
+      "detail": "Share of a country's territorial sea that is designated as a protected area. Reported for 46 countries. Values are rounded to one decimal place.",
       "source": "https://api.worldbank.org/v2/country/all/indicator/ER.MRN.PTMR.ZS?date=2024&format=json&per_page=400",
       "sourceApi": "https://api.worldbank.org/v2/country/all/indicator/ER.MRN.PTMR.ZS?date=2024&format=json&per_page=400",
       "attribution": "World Bank World Development Indicators",
@@ -283,20 +284,20 @@
       "type": "free",
       "questionNote": "Island and archipelagic countries only.",
       "options": [
-        "Territorial waters protected for nature (%)"
+        "Sea waters protected for nature (% of territorial waters)"
       ]
     },
     {
       "level": "Expert",
-      "answer": "Renewable freshwater per person (m³ per year)",
+      "answer": "Renewable freshwater per person per year",
       "aliases": [
-        "Renewable freshwater per person (m³ per year)",
+        "Renewable freshwater per person per year",
         "Renewable freshwater per person",
         "Renewable internal freshwater resources per capita (cubic meters)"
       ],
       "hot": [],
       "warm": [],
-      "detail": "Renewable internal freshwater resources per capita (cubic meters). Reported for 38 countries. Values are rounded to one decimal place.",
+      "detail": "Renewable freshwater generated within the country, divided by its population. Reported for 38 countries. Values are rounded to one decimal place.",
       "source": "https://api.worldbank.org/v2/country/all/indicator/ER.H2O.INTR.PC?date=2021&format=json&per_page=400",
       "sourceApi": "https://api.worldbank.org/v2/country/all/indicator/ER.H2O.INTR.PC?date=2021&format=json&per_page=400",
       "attribution": "World Bank World Development Indicators",
@@ -373,22 +374,22 @@
       "type": "free",
       "questionNote": "Island and archipelagic countries only.",
       "options": [
-        "Renewable freshwater per person (m³ per year)"
+        "Renewable freshwater per person per year"
       ],
       "boardLimit": 7,
       "boardHintNote": "Figures are m³ per person per year. Island and archipelagic countries only."
     },
     {
       "level": "Medium",
-      "answer": "People living under 5 meters elevation (% of population)",
+      "answer": "People living less than 5 meters above sea level (% of population)",
       "aliases": [
-        "People living under 5 meters elevation (% of population)",
+        "People living less than 5 meters above sea level (% of population)",
         "Population living under 5 meters elevation",
         "Population living in areas where elevation is below 5 meters (% of total population)"
       ],
       "hot": [],
       "warm": [],
-      "detail": "Population living in areas where elevation is below 5 meters (% of total population). Reported for 46 countries. Values are rounded to one decimal place.",
+      "detail": "Share of people living in places less than 5 meters above sea level. Reported for 46 countries. Values are rounded to one decimal place.",
       "source": "https://api.worldbank.org/v2/country/all/indicator/EN.POP.EL5M.ZS?date=2015&format=json&per_page=400",
       "sourceApi": "https://api.worldbank.org/v2/country/all/indicator/EN.POP.EL5M.ZS?date=2015&format=json&per_page=400",
       "attribution": "World Bank World Development Indicators",
@@ -429,9 +430,9 @@
       "type": "ranking",
       "questionNote": "2015 · % of population",
       "options": [
-        "People living under 5 meters elevation (% of population)"
+        "People living less than 5 meters above sea level (% of population)"
       ],
-      "rankingTitle": "People living under 5 meters elevation (% of population)",
+      "rankingTitle": "People living less than 5 meters above sea level (% of population)",
       "order": [
         0,
         1,
@@ -443,15 +444,15 @@
   "countryGames": {
     "oddOneOut": {
       "level": "Easy",
-      "answer": "Territorial waters protected for nature (%)",
+      "answer": "Sea waters protected for nature (% of territorial waters)",
       "aliases": [
-        "Territorial waters protected for nature (%)",
+        "Sea waters protected for nature (% of territorial waters)",
         "Territorial waters protected for nature",
         "Marine protected areas (% of territorial waters)"
       ],
       "hot": [],
       "warm": [],
-      "detail": "Marine protected areas (% of territorial waters). Reported for 46 countries. Values are rounded to one decimal place.",
+      "detail": "Share of a country's territorial sea that is designated as a protected area. Reported for 46 countries. Values are rounded to one decimal place.",
       "source": "https://api.worldbank.org/v2/country/all/indicator/ER.MRN.PTMR.ZS?date=2024&format=json&per_page=400",
       "sourceApi": "https://api.worldbank.org/v2/country/all/indicator/ER.MRN.PTMR.ZS?date=2024&format=json&per_page=400",
       "attribution": "World Bank World Development Indicators",
@@ -498,7 +499,7 @@
       "type": "odd-one-out",
       "questionNote": "Island and archipelagic countries only.",
       "options": [
-        "Territorial waters protected for nature (%)"
+        "Sea waters protected for nature (% of territorial waters)"
       ],
       "oddOut": {
         "flag": "🇩🇴",

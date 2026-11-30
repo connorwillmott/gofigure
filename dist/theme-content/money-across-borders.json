@@ -21,7 +21,7 @@
       ],
       "hot": [],
       "warm": [],
-      "detail": "Exports of goods and services (current US$). Reported for 162 countries. Values are rounded to one decimal place.",
+      "detail": "Value of goods and services sold to other countries, in current US dollars. Reported for 162 countries. Values are rounded to one decimal place.",
       "source": "https://api.worldbank.org/v2/country/all/indicator/NE.EXP.GNFS.CD?date=2024&format=json&per_page=400",
       "sourceApi": "https://api.worldbank.org/v2/country/all/indicator/NE.EXP.GNFS.CD?date=2024&format=json&per_page=400",
       "attribution": "World Bank World Development Indicators",
@@ -100,8 +100,8 @@
       "options": [
         "Exports of goods and services",
         "Imports of goods and services",
-        "Foreign investment compared with the economy (% of GDP)",
-        "Money sent home by workers abroad"
+        "Foreign investment into the country (% of GDP)",
+        "Money received from abroad by people in the country"
       ]
     },
     {
@@ -113,7 +113,7 @@
       ],
       "hot": [],
       "warm": [],
-      "detail": "Imports of goods and services (current US$). Reported for 162 countries. Values are rounded to one decimal place.",
+      "detail": "Value of goods and services bought from other countries, in current US dollars. Reported for 162 countries. Values are rounded to one decimal place.",
       "source": "https://api.worldbank.org/v2/country/all/indicator/NE.IMP.GNFS.CD?date=2024&format=json&per_page=400",
       "sourceApi": "https://api.worldbank.org/v2/country/all/indicator/NE.IMP.GNFS.CD?date=2024&format=json&per_page=400",
       "attribution": "World Bank World Development Indicators",
@@ -192,21 +192,21 @@
       "options": [
         "Imports of goods and services",
         "Exports of goods and services",
-        "Foreign investment compared with the economy (% of GDP)",
-        "Money sent home by workers abroad"
+        "Foreign investment into the country (% of GDP)",
+        "Money received from abroad by people in the country"
       ]
     },
     {
       "level": "Easy",
-      "answer": "Trade compared with the economy (% of GDP)",
+      "answer": "Exports and imports compared with the economy (% of GDP)",
       "aliases": [
-        "Trade compared with the economy (% of GDP)",
+        "Exports and imports compared with the economy (% of GDP)",
         "Trade compared with the economy",
         "Trade (% of GDP)"
       ],
       "hot": [],
       "warm": [],
-      "detail": "Trade (% of GDP). Reported for 163 countries. Values are rounded to one decimal place. Trade is exports plus imports of goods and services as a share of GDP; an open economy can exceed 100%.",
+      "detail": "Exports plus imports of goods and services, compared with the country's economic output. Reported for 163 countries. Values are rounded to one decimal place. Trade is exports plus imports of goods and services as a share of GDP; an open economy can exceed 100%.",
       "source": "https://api.worldbank.org/v2/country/all/indicator/NE.TRD.GNFS.ZS?date=2024&format=json&per_page=400",
       "sourceApi": "https://api.worldbank.org/v2/country/all/indicator/NE.TRD.GNFS.ZS?date=2024&format=json&per_page=400",
       "attribution": "World Bank World Development Indicators",
@@ -283,19 +283,20 @@
       "type": "free",
       "questionNote": "Trade is exports plus imports of goods and services as a share of GDP; an open economy can exceed 100%.",
       "options": [
-        "Trade compared with the economy (% of GDP)"
+        "Exports and imports compared with the economy (% of GDP)"
       ]
     },
     {
       "level": "Expert",
-      "answer": "Money sent home by workers abroad",
+      "answer": "Money received from abroad by people in the country",
       "aliases": [
+        "Money received from abroad by people in the country",
         "Money sent home by workers abroad",
         "Personal transfers, receipts (BoP, current US$)"
       ],
       "hot": [],
       "warm": [],
-      "detail": "Personal transfers, receipts (BoP, current US$). Reported for 137 countries. Values are rounded to one decimal place.",
+      "detail": "Personal transfers received from abroad, converted to current US dollars. Reported for 137 countries. Values are rounded to one decimal place.",
       "source": "https://api.worldbank.org/v2/country/all/indicator/BX.TRF.PWKR.CD?date=2024&format=json&per_page=400",
       "sourceApi": "https://api.worldbank.org/v2/country/all/indicator/BX.TRF.PWKR.CD?date=2024&format=json&per_page=400",
       "attribution": "World Bank World Development Indicators",
@@ -372,22 +373,22 @@
       "type": "free",
       "questionNote": null,
       "options": [
-        "Money sent home by workers abroad"
+        "Money received from abroad by people in the country"
       ],
       "boardLimit": 7,
       "boardHintNote": "Figures are total current US dollars, not per person."
     },
     {
       "level": "Medium",
-      "answer": "Foreign investment compared with the economy (% of GDP)",
+      "answer": "Foreign investment into the country (% of GDP)",
       "aliases": [
-        "Foreign investment compared with the economy (% of GDP)",
+        "Foreign investment into the country (% of GDP)",
         "Foreign investment compared with the economy",
         "Foreign direct investment, net inflows (% of GDP)"
       ],
       "hot": [],
       "warm": [],
-      "detail": "Foreign direct investment, net inflows (% of GDP). Reported for 183 countries. Values are rounded to one decimal place. Net foreign investment inflows are divided by GDP; this ratio can exceed 100% or be negative.",
+      "detail": "Net foreign direct investment entering the country, compared with its economic output. Reported for 183 countries. Values are rounded to one decimal place. Net foreign investment inflows are divided by GDP; this ratio can exceed 100% or be negative.",
       "source": "https://api.worldbank.org/v2/country/all/indicator/BX.KLT.DINV.WD.GD.ZS?date=2024&format=json&per_page=400",
       "sourceApi": "https://api.worldbank.org/v2/country/all/indicator/BX.KLT.DINV.WD.GD.ZS?date=2024&format=json&per_page=400",
       "attribution": "World Bank World Development Indicators",
@@ -428,9 +429,9 @@
       "type": "ranking",
       "questionNote": "2024 · % of GDP. Net foreign investment inflows are divided by GDP; this ratio can exceed 100% or be negative.",
       "options": [
-        "Foreign investment compared with the economy (% of GDP)"
+        "Foreign investment into the country (% of GDP)"
       ],
-      "rankingTitle": "Foreign investment compared with the economy (% of GDP)",
+      "rankingTitle": "Foreign investment into the country (% of GDP)",
       "order": [
         0,
         1,
@@ -442,15 +443,15 @@
   "countryGames": {
     "oddOneOut": {
       "level": "Easy",
-      "answer": "Trade compared with the economy (% of GDP)",
+      "answer": "Exports and imports compared with the economy (% of GDP)",
       "aliases": [
-        "Trade compared with the economy (% of GDP)",
+        "Exports and imports compared with the economy (% of GDP)",
         "Trade compared with the economy",
         "Trade (% of GDP)"
       ],
       "hot": [],
       "warm": [],
-      "detail": "Trade (% of GDP). Reported for 163 countries. Values are rounded to one decimal place. Trade is exports plus imports of goods and services as a share of GDP; an open economy can exceed 100%.",
+      "detail": "Exports plus imports of goods and services, compared with the country's economic output. Reported for 163 countries. Values are rounded to one decimal place. Trade is exports plus imports of goods and services as a share of GDP; an open economy can exceed 100%.",
       "source": "https://api.worldbank.org/v2/country/all/indicator/NE.TRD.GNFS.ZS?date=2024&format=json&per_page=400",
       "sourceApi": "https://api.worldbank.org/v2/country/all/indicator/NE.TRD.GNFS.ZS?date=2024&format=json&per_page=400",
       "attribution": "World Bank World Development Indicators",
@@ -497,7 +498,7 @@
       "type": "odd-one-out",
       "questionNote": "Trade is exports plus imports of goods and services as a share of GDP; an open economy can exceed 100%.",
       "options": [
-        "Trade compared with the economy (% of GDP)"
+        "Exports and imports compared with the economy (% of GDP)"
       ],
       "oddOut": {
         "flag": "🇸🇧",

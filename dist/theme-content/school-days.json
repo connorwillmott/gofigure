@@ -14,15 +14,15 @@
   "questions": [
     {
       "level": "Easy",
-      "answer": "Gross primary school enrollment (% of school-age population)",
+      "answer": "Primary school enrollment (% of school-age population)",
       "aliases": [
-        "Gross primary school enrollment (% of school-age population)",
+        "Primary school enrollment (% of school-age population)",
         "Gross primary school enrollment",
         "School enrollment, primary (% gross)"
       ],
       "hot": [],
       "warm": [],
-      "detail": "School enrollment, primary (% gross). Reported for 157 countries. Values are rounded to one decimal place. This is gross enrollment: it counts enrolled students of any age over the official school-age population, so it can exceed 100%.",
+      "detail": "Gross enrollment includes students of any age, so it can exceed 100% of the official school-age population. Reported for 157 countries. Values are rounded to one decimal place. This is gross enrollment: it counts enrolled students of any age over the official school-age population, so it can exceed 100%.",
       "source": "https://api.worldbank.org/v2/country/all/indicator/SE.PRM.ENRR?date=2023&format=json&per_page=400",
       "sourceApi": "https://api.worldbank.org/v2/country/all/indicator/SE.PRM.ENRR?date=2023&format=json&per_page=400",
       "attribution": "World Bank World Development Indicators",
@@ -99,10 +99,10 @@
       "type": "choice",
       "questionNote": "This is gross enrollment: it counts enrolled students of any age over the official school-age population, so it can exceed 100%.",
       "options": [
-        "Gross primary school enrollment (% of school-age population)",
+        "Primary school enrollment (% of school-age population)",
         "Government education spending (% of GDP)",
-        "Years of required schooling",
-        "Lower-secondary school completion (% of relevant age group)"
+        "Years of schooling required by law",
+        "Students finishing the school stage after primary (% of age group)"
       ]
     },
     {
@@ -115,7 +115,7 @@
       ],
       "hot": [],
       "warm": [],
-      "detail": "Government expenditure on education, total (% of GDP). Reported for 112 countries. Values are rounded to one decimal place.",
+      "detail": "Government spending on schools and education, compared with the size of the economy. Reported for 112 countries. Values are rounded to one decimal place.",
       "source": "https://api.worldbank.org/v2/country/all/indicator/SE.XPD.TOTL.GD.ZS?date=2023&format=json&per_page=400",
       "sourceApi": "https://api.worldbank.org/v2/country/all/indicator/SE.XPD.TOTL.GD.ZS?date=2023&format=json&per_page=400",
       "attribution": "World Bank World Development Indicators",
@@ -193,22 +193,22 @@
       "questionNote": null,
       "options": [
         "Government education spending (% of GDP)",
-        "Primary-age children out of school (% of that age group)",
-        "Years of required schooling",
-        "Lower-secondary school completion (% of relevant age group)"
+        "Primary-age children not in school (% of that age group)",
+        "Years of schooling required by law",
+        "Students finishing the school stage after primary (% of age group)"
       ]
     },
     {
       "level": "Easy",
-      "answer": "Primary-age children out of school (% of that age group)",
+      "answer": "Primary-age children not in school (% of that age group)",
       "aliases": [
-        "Primary-age children out of school (% of that age group)",
+        "Primary-age children not in school (% of that age group)",
         "Primary-age children out of school",
         "Children out of school (% of primary school age)"
       ],
       "hot": [],
       "warm": [],
-      "detail": "Children out of school (% of primary school age). Reported for 112 countries. Values are rounded to one decimal place.",
+      "detail": "Share of children of primary-school age who are not enrolled in school. Reported for 112 countries. Values are rounded to one decimal place.",
       "source": "https://api.worldbank.org/v2/country/all/indicator/SE.PRM.UNER.ZS?date=2024&format=json&per_page=400",
       "sourceApi": "https://api.worldbank.org/v2/country/all/indicator/SE.PRM.UNER.ZS?date=2024&format=json&per_page=400",
       "attribution": "World Bank World Development Indicators",
@@ -285,20 +285,20 @@
       "type": "free",
       "questionNote": null,
       "options": [
-        "Primary-age children out of school (% of that age group)"
+        "Primary-age children not in school (% of that age group)"
       ]
     },
     {
       "level": "Expert",
-      "answer": "Lower-secondary school completion (% of relevant age group)",
+      "answer": "Students finishing the school stage after primary (% of age group)",
       "aliases": [
-        "Lower-secondary school completion (% of relevant age group)",
+        "Students finishing the school stage after primary (% of age group)",
         "Lower-secondary school completion",
         "Lower secondary completion rate, total (% of relevant age group)"
       ],
       "hot": [],
       "warm": [],
-      "detail": "Lower secondary completion rate, total (% of relevant age group). Reported for 102 countries. Values are rounded to one decimal place. This is a gross intake ratio to the last grade; new entrants are counted regardless of age, so it can exceed 100%.",
+      "detail": "Lower secondary is the stage after primary school and before upper secondary school. Reported for 102 countries. Values are rounded to one decimal place. This is a gross intake ratio to the last grade; new entrants are counted regardless of age, so it can exceed 100%.",
       "source": "https://api.worldbank.org/v2/country/all/indicator/SE.SEC.CMPT.LO.ZS?date=2024&format=json&per_page=400",
       "sourceApi": "https://api.worldbank.org/v2/country/all/indicator/SE.SEC.CMPT.LO.ZS?date=2024&format=json&per_page=400",
       "attribution": "World Bank World Development Indicators",
@@ -375,21 +375,22 @@
       "type": "free",
       "questionNote": "This is a gross intake ratio to the last grade; new entrants are counted regardless of age, so it can exceed 100%.",
       "options": [
-        "Lower-secondary school completion (% of relevant age group)"
+        "Students finishing the school stage after primary (% of age group)"
       ],
       "boardLimit": 7,
-      "boardHintNote": "Figures are percentages: relevant age group is the base. This is a gross intake ratio to the last grade; new entrants are counted regardless of age, so it can exceed 100%."
+      "boardHintNote": "Share of girls in the age group expected to finish primary school who do so. This is a gross intake ratio to the last grade; new entrants are counted regardless of age, so it can exceed 100%."
     },
     {
       "level": "Medium",
-      "answer": "Years of required schooling",
+      "answer": "Years of schooling required by law",
       "aliases": [
+        "Years of schooling required by law",
         "Years of required schooling",
         "Compulsory education, duration (years)"
       ],
       "hot": [],
       "warm": [],
-      "detail": "Compulsory education, duration (years). Reported for 182 countries. Values are rounded to one decimal place.",
+      "detail": "Number of years of education children are legally required to attend. Reported for 182 countries. Values are rounded to one decimal place.",
       "source": "https://api.worldbank.org/v2/country/all/indicator/SE.COM.DURS?date=2024&format=json&per_page=400",
       "sourceApi": "https://api.worldbank.org/v2/country/all/indicator/SE.COM.DURS?date=2024&format=json&per_page=400",
       "attribution": "World Bank World Development Indicators",
@@ -430,9 +431,9 @@
       "type": "ranking",
       "questionNote": "2024 · years",
       "options": [
-        "Years of required schooling"
+        "Years of schooling required by law"
       ],
-      "rankingTitle": "Years of required schooling",
+      "rankingTitle": "Years of schooling required by law",
       "order": [
         0,
         1,
@@ -444,15 +445,15 @@
   "countryGames": {
     "oddOneOut": {
       "level": "Easy",
-      "answer": "Primary-age children out of school (% of that age group)",
+      "answer": "Primary-age children not in school (% of that age group)",
       "aliases": [
-        "Primary-age children out of school (% of that age group)",
+        "Primary-age children not in school (% of that age group)",
         "Primary-age children out of school",
         "Children out of school (% of primary school age)"
       ],
       "hot": [],
       "warm": [],
-      "detail": "Children out of school (% of primary school age). Reported for 112 countries. Values are rounded to one decimal place.",
+      "detail": "Share of children of primary-school age who are not enrolled in school. Reported for 112 countries. Values are rounded to one decimal place.",
       "source": "https://api.worldbank.org/v2/country/all/indicator/SE.PRM.UNER.ZS?date=2024&format=json&per_page=400",
       "sourceApi": "https://api.worldbank.org/v2/country/all/indicator/SE.PRM.UNER.ZS?date=2024&format=json&per_page=400",
       "attribution": "World Bank World Development Indicators",
@@ -499,7 +500,7 @@
       "type": "odd-one-out",
       "questionNote": null,
       "options": [
-        "Primary-age children out of school (% of that age group)"
+        "Primary-age children not in school (% of that age group)"
       ],
       "oddOut": {
         "flag": "🇧🇴",

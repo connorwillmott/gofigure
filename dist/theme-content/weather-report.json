@@ -20,7 +20,7 @@
       ],
       "hot": [],
       "warm": [],
-      "detail": "Average annual temperature. Reported for 194 countries. Values are rounded to one decimal place. Country-level observed CRU climatology for the 1991–2020 climate normal.",
+      "detail": "Mean annual temperature, averaged over the 1991–2020 climate normal. Reported for 194 countries. Values are rounded to one decimal place. Country-level observed CRU climatology for the 1991–2020 climate normal.",
       "source": "https://cckpapi.worldbank.org/cckp/v1/cru-x0.5_climatology_tas_climatology_annual_1991-2020_mean_historical_cru_ts4.08_mean/all_countries?_format=json",
       "sourceApi": "https://cckpapi.worldbank.org/cckp/v1/cru-x0.5_climatology_tas_climatology_annual_1991-2020_mean_historical_cru_ts4.08_mean/all_countries?_format=json",
       "attribution": "World Bank Climate Change Knowledge Portal · observed CRU TS4.08",
@@ -99,8 +99,8 @@
       "options": [
         "Average annual temperature",
         "Average daily high temperature",
-        "Annual precipitation",
-        "Seasonal average temperature range"
+        "Rain and snow per year",
+        "Temperature difference between warmest and coolest seasons"
       ]
     },
     {
@@ -111,7 +111,7 @@
       ],
       "hot": [],
       "warm": [],
-      "detail": "Average daily high temperature. Reported for 194 countries. Values are rounded to one decimal place. Country-level observed CRU climatology for the 1991–2020 climate normal.",
+      "detail": "Mean daily maximum temperature, averaged over the 1991–2020 climate normal. Reported for 194 countries. Values are rounded to one decimal place. Country-level observed CRU climatology for the 1991–2020 climate normal.",
       "source": "https://cckpapi.worldbank.org/cckp/v1/cru-x0.5_climatology_tasmax_climatology_annual_1991-2020_mean_historical_cru_ts4.08_mean/all_countries?_format=json",
       "sourceApi": "https://cckpapi.worldbank.org/cckp/v1/cru-x0.5_climatology_tasmax_climatology_annual_1991-2020_mean_historical_cru_ts4.08_mean/all_countries?_format=json",
       "attribution": "World Bank Climate Change Knowledge Portal · observed CRU TS4.08",
@@ -190,8 +190,8 @@
       "options": [
         "Average daily high temperature",
         "Average annual temperature",
-        "Annual precipitation",
-        "Seasonal average temperature range"
+        "Rain and snow per year",
+        "Temperature difference between warmest and coolest seasons"
       ]
     },
     {
@@ -202,7 +202,7 @@
       ],
       "hot": [],
       "warm": [],
-      "detail": "Average daily low temperature. Reported for 194 countries. Values are rounded to one decimal place. Country-level observed CRU climatology for the 1991–2020 climate normal.",
+      "detail": "Mean daily minimum temperature, averaged over the 1991–2020 climate normal. Reported for 194 countries. Values are rounded to one decimal place. Country-level observed CRU climatology for the 1991–2020 climate normal.",
       "source": "https://cckpapi.worldbank.org/cckp/v1/cru-x0.5_climatology_tasmin_climatology_annual_1991-2020_mean_historical_cru_ts4.08_mean/all_countries?_format=json",
       "sourceApi": "https://cckpapi.worldbank.org/cckp/v1/cru-x0.5_climatology_tasmin_climatology_annual_1991-2020_mean_historical_cru_ts4.08_mean/all_countries?_format=json",
       "attribution": "World Bank Climate Change Knowledge Portal · observed CRU TS4.08",
@@ -284,13 +284,14 @@
     },
     {
       "level": "Expert",
-      "answer": "Seasonal average temperature range",
+      "answer": "Temperature difference between warmest and coolest seasons",
       "aliases": [
+        "Temperature difference between warmest and coolest seasons",
         "Seasonal average temperature range"
       ],
       "hot": [],
       "warm": [],
-      "detail": "Seasonal average temperature range. Reported for 194 countries. Values are rounded to one decimal place. Difference between the highest and lowest of the four CCKP seasonal mean-temperature values (Dec–Feb, Mar–May, Jun–Aug, Sep–Nov).",
+      "detail": "Difference between the warmest and coolest seasonal mean temperatures, averaged over 1991–2020. Reported for 194 countries. Values are rounded to one decimal place. Difference between the highest and lowest of the four CCKP seasonal mean-temperature values (Dec–Feb, Mar–May, Jun–Aug, Sep–Nov).",
       "source": "https://cckpapi.worldbank.org/cckp/v1/cru-x0.5_climatology_tas_climatology_seasonal_1991-2020_mean_historical_cru_ts4.08_mean/all_countries?_format=json",
       "sourceApi": "https://cckpapi.worldbank.org/cckp/v1/cru-x0.5_climatology_tas_climatology_seasonal_1991-2020_mean_historical_cru_ts4.08_mean/all_countries?_format=json",
       "attribution": "World Bank Climate Change Knowledge Portal · observed CRU TS4.08",
@@ -367,20 +368,21 @@
       "type": "free",
       "questionNote": "Observed CRU TS4.08 data; 1991–2020 is the climate normal.",
       "options": [
-        "Seasonal average temperature range"
+        "Temperature difference between warmest and coolest seasons"
       ],
       "boardLimit": 7,
       "boardHintNote": "These are observed country averages for the 1991–2020 climate normal."
     },
     {
       "level": "Medium",
-      "answer": "Annual precipitation",
+      "answer": "Rain and snow per year",
       "aliases": [
+        "Rain and snow per year",
         "Annual precipitation"
       ],
       "hot": [],
       "warm": [],
-      "detail": "Annual precipitation. Reported for 194 countries. Values are rounded to one decimal place. Country-level observed CRU climatology for the 1991–2020 climate normal.",
+      "detail": "Total annual precipitation, including rain and snow, averaged over 1991–2020. Reported for 194 countries. Values are rounded to one decimal place. Country-level observed CRU climatology for the 1991–2020 climate normal.",
       "source": "https://cckpapi.worldbank.org/cckp/v1/cru-x0.5_climatology_pr_climatology_annual_1991-2020_mean_historical_cru_ts4.08_mean/all_countries?_format=json",
       "sourceApi": "https://cckpapi.worldbank.org/cckp/v1/cru-x0.5_climatology_pr_climatology_annual_1991-2020_mean_historical_cru_ts4.08_mean/all_countries?_format=json",
       "attribution": "World Bank Climate Change Knowledge Portal · observed CRU TS4.08",
@@ -421,9 +423,9 @@
       "type": "ranking",
       "questionNote": "1991–2020 climate normal · mm per year",
       "options": [
-        "Annual precipitation"
+        "Rain and snow per year"
       ],
-      "rankingTitle": "Annual precipitation",
+      "rankingTitle": "Rain and snow per year",
       "order": [
         0,
         1,
@@ -441,7 +443,7 @@
       ],
       "hot": [],
       "warm": [],
-      "detail": "Average daily low temperature. Reported for 194 countries. Values are rounded to one decimal place. Country-level observed CRU climatology for the 1991–2020 climate normal.",
+      "detail": "Mean daily minimum temperature, averaged over the 1991–2020 climate normal. Reported for 194 countries. Values are rounded to one decimal place. Country-level observed CRU climatology for the 1991–2020 climate normal.",
       "source": "https://cckpapi.worldbank.org/cckp/v1/cru-x0.5_climatology_tasmin_climatology_annual_1991-2020_mean_historical_cru_ts4.08_mean/all_countries?_format=json",
       "sourceApi": "https://cckpapi.worldbank.org/cckp/v1/cru-x0.5_climatology_tasmin_climatology_annual_1991-2020_mean_historical_cru_ts4.08_mean/all_countries?_format=json",
       "attribution": "World Bank Climate Change Knowledge Portal · observed CRU TS4.08",

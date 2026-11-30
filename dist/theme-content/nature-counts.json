@@ -22,7 +22,7 @@
       ],
       "hot": [],
       "warm": [],
-      "detail": "Forest area (% of land area). Reported for 194 countries. Values are rounded to one decimal place.",
+      "detail": "Share of land area covered by forest. Reported for 194 countries. Values are rounded to one decimal place.",
       "source": "https://api.worldbank.org/v2/country/all/indicator/AG.LND.FRST.ZS?date=2023&format=json&per_page=400",
       "sourceApi": "https://api.worldbank.org/v2/country/all/indicator/AG.LND.FRST.ZS?date=2023&format=json&per_page=400",
       "attribution": "World Bank World Development Indicators",
@@ -101,8 +101,8 @@
       "options": [
         "Land covered by forests (% of land area)",
         "Land protected for nature (% of land area)",
-        "Threatened mammal species",
-        "Air pollution from fine particles (µg/m³)"
+        "Mammal species at risk of extinction",
+        "Air pollution from tiny particles (PM2.5)"
       ]
     },
     {
@@ -115,7 +115,7 @@
       ],
       "hot": [],
       "warm": [],
-      "detail": "Terrestrial protected areas (% of total land area). Reported for 193 countries. Values are rounded to one decimal place.",
+      "detail": "Share of land designated as protected for conservation. Reported for 193 countries. Values are rounded to one decimal place.",
       "source": "https://api.worldbank.org/v2/country/all/indicator/ER.LND.PTLD.ZS?date=2024&format=json&per_page=400",
       "sourceApi": "https://api.worldbank.org/v2/country/all/indicator/ER.LND.PTLD.ZS?date=2024&format=json&per_page=400",
       "attribution": "World Bank World Development Indicators",
@@ -193,21 +193,22 @@
       "questionNote": null,
       "options": [
         "Land protected for nature (% of land area)",
-        "Threatened mammal species",
-        "Air pollution from fine particles (µg/m³)",
-        "Fertilizer used per hectare of arable land"
+        "Mammal species at risk of extinction",
+        "Air pollution from tiny particles (PM2.5)",
+        "Fertilizer used per hectare of cropland"
       ]
     },
     {
       "level": "Easy",
-      "answer": "Threatened mammal species",
+      "answer": "Mammal species at risk of extinction",
       "aliases": [
+        "Mammal species at risk of extinction",
         "Threatened mammal species",
         "Mammal species, threatened"
       ],
       "hot": [],
       "warm": [],
-      "detail": "Mammal species, threatened. Reported for 194 countries. Values are rounded to one decimal place.",
+      "detail": "Counts vulnerable, endangered, and critically endangered mammal species. Reported for 194 countries. Values are rounded to one decimal place.",
       "source": "https://api.worldbank.org/v2/country/all/indicator/EN.MAM.THRD.NO?date=2022&format=json&per_page=400",
       "sourceApi": "https://api.worldbank.org/v2/country/all/indicator/EN.MAM.THRD.NO?date=2022&format=json&per_page=400",
       "attribution": "World Bank World Development Indicators",
@@ -284,19 +285,20 @@
       "type": "free",
       "questionNote": null,
       "options": [
-        "Threatened mammal species"
+        "Mammal species at risk of extinction"
       ]
     },
     {
       "level": "Expert",
-      "answer": "Fertilizer used per hectare of arable land",
+      "answer": "Fertilizer used per hectare of cropland",
       "aliases": [
+        "Fertilizer used per hectare of cropland",
         "Fertilizer used per hectare of arable land",
         "Fertilizer consumption (kilograms per hectare of arable land)"
       ],
       "hot": [],
       "warm": [],
-      "detail": "Fertilizer consumption (kilograms per hectare of arable land). Reported for 184 countries. Values are rounded to one decimal place.",
+      "detail": "Amount of fertilizer used for each hectare of arable land (land suitable for growing crops). Reported for 184 countries. Values are rounded to one decimal place.",
       "source": "https://api.worldbank.org/v2/country/all/indicator/AG.CON.FERT.ZS?date=2023&format=json&per_page=400",
       "sourceApi": "https://api.worldbank.org/v2/country/all/indicator/AG.CON.FERT.ZS?date=2023&format=json&per_page=400",
       "attribution": "World Bank World Development Indicators",
@@ -373,22 +375,22 @@
       "type": "free",
       "questionNote": null,
       "options": [
-        "Fertilizer used per hectare of arable land"
+        "Fertilizer used per hectare of cropland"
       ],
       "boardLimit": 7,
       "boardHintNote": "Figures are kg per hectare."
     },
     {
       "level": "Medium",
-      "answer": "Air pollution from fine particles (µg/m³)",
+      "answer": "Air pollution from tiny particles (PM2.5)",
       "aliases": [
-        "Air pollution from fine particles (µg/m³)",
+        "Air pollution from tiny particles (PM2.5)",
         "Air pollution from fine particles",
         "PM2.5 air pollution, mean annual exposure (micrograms per cubic meter)"
       ],
       "hot": [],
       "warm": [],
-      "detail": "PM2.5 air pollution, mean annual exposure (micrograms per cubic meter). Reported for 193 countries. Values are rounded to one decimal place.",
+      "detail": "Annual average of tiny airborne particles (PM2.5), measured by weight in a cubic meter of air. Reported for 193 countries. Values are rounded to one decimal place.",
       "source": "https://api.worldbank.org/v2/country/all/indicator/EN.ATM.PM25.MC.M3?date=2022&format=json&per_page=400",
       "sourceApi": "https://api.worldbank.org/v2/country/all/indicator/EN.ATM.PM25.MC.M3?date=2022&format=json&per_page=400",
       "attribution": "World Bank World Development Indicators",
@@ -429,9 +431,9 @@
       "type": "ranking",
       "questionNote": "2022 · µg/m³",
       "options": [
-        "Air pollution from fine particles (µg/m³)"
+        "Air pollution from tiny particles (PM2.5)"
       ],
-      "rankingTitle": "Air pollution from fine particles (µg/m³)",
+      "rankingTitle": "Air pollution from tiny particles (PM2.5)",
       "order": [
         0,
         1,
@@ -443,14 +445,15 @@
   "countryGames": {
     "oddOneOut": {
       "level": "Easy",
-      "answer": "Threatened mammal species",
+      "answer": "Mammal species at risk of extinction",
       "aliases": [
+        "Mammal species at risk of extinction",
         "Threatened mammal species",
         "Mammal species, threatened"
       ],
       "hot": [],
       "warm": [],
-      "detail": "Mammal species, threatened. Reported for 194 countries. Values are rounded to one decimal place.",
+      "detail": "Counts vulnerable, endangered, and critically endangered mammal species. Reported for 194 countries. Values are rounded to one decimal place.",
       "source": "https://api.worldbank.org/v2/country/all/indicator/EN.MAM.THRD.NO?date=2022&format=json&per_page=400",
       "sourceApi": "https://api.worldbank.org/v2/country/all/indicator/EN.MAM.THRD.NO?date=2022&format=json&per_page=400",
       "attribution": "World Bank World Development Indicators",
@@ -497,7 +500,7 @@
       "type": "odd-one-out",
       "questionNote": null,
       "options": [
-        "Threatened mammal species"
+        "Mammal species at risk of extinction"
       ],
       "oddOut": {
         "flag": "🇵🇬",

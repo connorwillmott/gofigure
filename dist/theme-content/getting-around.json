@@ -14,14 +14,15 @@
   "questions": [
     {
       "level": "Easy",
-      "answer": "Air passengers carried",
+      "answer": "Air passenger trips",
       "aliases": [
+        "Air passenger trips",
         "Air passengers carried",
         "Air transport, passengers carried"
       ],
       "hot": [],
       "warm": [],
-      "detail": "Air transport, passengers carried. Reported for 149 countries. Values are rounded to one decimal place.",
+      "detail": "Counts passenger trips, not unique travelers. Reported for 149 countries. Values are rounded to one decimal place.",
       "source": "https://api.worldbank.org/v2/country/all/indicator/IS.AIR.PSGR?date=2022&format=json&per_page=400",
       "sourceApi": "https://api.worldbank.org/v2/country/all/indicator/IS.AIR.PSGR?date=2022&format=json&per_page=400",
       "attribution": "World Bank World Development Indicators",
@@ -98,23 +99,23 @@
       "type": "choice",
       "questionNote": null,
       "options": [
-        "Air passengers carried",
-        "Air freight carried (million ton-km)",
-        "Rail freight moved (million ton-km)",
-        "Length of railway lines"
+        "Air passenger trips",
+        "Air cargo moved (weight × distance)",
+        "Goods moved by rail (weight × distance)",
+        "Length of the railway network"
       ]
     },
     {
       "level": "Moderate",
-      "answer": "Air freight carried (million ton-km)",
+      "answer": "Air cargo moved (weight × distance)",
       "aliases": [
-        "Air freight carried (million ton-km)",
+        "Air cargo moved (weight × distance)",
         "Air freight carried",
         "Air transport, freight (million ton-km)"
       ],
       "hot": [],
       "warm": [],
-      "detail": "Air transport, freight (million ton-km). Reported for 159 countries. Values are rounded to one decimal place.",
+      "detail": "Measures cargo weight multiplied by the distance flown (ton-kilometers). Reported for 159 countries. Values are rounded to one decimal place.",
       "source": "https://api.worldbank.org/v2/country/all/indicator/IS.AIR.GOOD.MT.K1?date=2022&format=json&per_page=400",
       "sourceApi": "https://api.worldbank.org/v2/country/all/indicator/IS.AIR.GOOD.MT.K1?date=2022&format=json&per_page=400",
       "attribution": "World Bank World Development Indicators",
@@ -191,23 +192,23 @@
       "type": "choice",
       "questionNote": null,
       "options": [
-        "Air freight carried (million ton-km)",
-        "Air passengers carried",
-        "Rail freight moved (million ton-km)",
-        "Length of railway lines"
+        "Air cargo moved (weight × distance)",
+        "Air passenger trips",
+        "Goods moved by rail (weight × distance)",
+        "Length of the railway network"
       ]
     },
     {
       "level": "Easy",
-      "answer": "Rail freight moved (million ton-km)",
+      "answer": "Goods moved by rail (weight × distance)",
       "aliases": [
-        "Rail freight moved (million ton-km)",
+        "Goods moved by rail (weight × distance)",
         "Rail freight moved",
         "Railways, goods transported (million ton-km)"
       ],
       "hot": [],
       "warm": [],
-      "detail": "Railways, goods transported (million ton-km). Reported for 62 countries. Values are rounded to one decimal place.",
+      "detail": "Measures goods weight multiplied by the distance carried by rail (ton-kilometers). Reported for 62 countries. Values are rounded to one decimal place.",
       "source": "https://api.worldbank.org/v2/country/all/indicator/IS.RRS.GOOD.MT.K6?date=2020&format=json&per_page=400",
       "sourceApi": "https://api.worldbank.org/v2/country/all/indicator/IS.RRS.GOOD.MT.K6?date=2020&format=json&per_page=400",
       "attribution": "World Bank World Development Indicators",
@@ -284,19 +285,20 @@
       "type": "free",
       "questionNote": null,
       "options": [
-        "Rail freight moved (million ton-km)"
+        "Goods moved by rail (weight × distance)"
       ]
     },
     {
       "level": "Expert",
-      "answer": "Length of railway lines",
+      "answer": "Length of the railway network",
       "aliases": [
+        "Length of the railway network",
         "Length of railway lines",
         "Rail lines (total route-km)"
       ],
       "hot": [],
       "warm": [],
-      "detail": "Rail lines (total route-km). Reported for 66 countries. Values are rounded to one decimal place.",
+      "detail": "Total route length of the country's railway lines. Reported for 66 countries. Values are rounded to one decimal place.",
       "source": "https://api.worldbank.org/v2/country/all/indicator/IS.RRS.TOTL.KM?date=2020&format=json&per_page=400",
       "sourceApi": "https://api.worldbank.org/v2/country/all/indicator/IS.RRS.TOTL.KM?date=2020&format=json&per_page=400",
       "attribution": "World Bank World Development Indicators",
@@ -373,22 +375,22 @@
       "type": "free",
       "questionNote": null,
       "options": [
-        "Length of railway lines"
+        "Length of the railway network"
       ],
       "boardLimit": 7,
       "boardHintNote": "Figures are in km."
     },
     {
       "level": "Medium",
-      "answer": "Rail passenger travel (million passenger-km)",
+      "answer": "Passenger travel by rail (passengers × distance)",
       "aliases": [
-        "Rail passenger travel (million passenger-km)",
+        "Passenger travel by rail (passengers × distance)",
         "Rail passenger travel",
         "Railways, passengers carried (million passenger-km)"
       ],
       "hot": [],
       "warm": [],
-      "detail": "Railways, passengers carried (million passenger-km). Reported for 68 countries. Values are rounded to one decimal place.",
+      "detail": "Measures passengers multiplied by the distance traveled by rail (passenger-kilometers). Reported for 68 countries. Values are rounded to one decimal place.",
       "source": "https://api.worldbank.org/v2/country/all/indicator/IS.RRS.PASG.KM?date=2019&format=json&per_page=400",
       "sourceApi": "https://api.worldbank.org/v2/country/all/indicator/IS.RRS.PASG.KM?date=2019&format=json&per_page=400",
       "attribution": "World Bank World Development Indicators",
@@ -429,9 +431,9 @@
       "type": "ranking",
       "questionNote": "2019 · million passenger-km",
       "options": [
-        "Rail passenger travel (million passenger-km)"
+        "Passenger travel by rail (passengers × distance)"
       ],
-      "rankingTitle": "Rail passenger travel (million passenger-km)",
+      "rankingTitle": "Passenger travel by rail (passengers × distance)",
       "order": [
         0,
         1,
@@ -443,15 +445,15 @@
   "countryGames": {
     "oddOneOut": {
       "level": "Easy",
-      "answer": "Rail freight moved (million ton-km)",
+      "answer": "Goods moved by rail (weight × distance)",
       "aliases": [
-        "Rail freight moved (million ton-km)",
+        "Goods moved by rail (weight × distance)",
         "Rail freight moved",
         "Railways, goods transported (million ton-km)"
       ],
       "hot": [],
       "warm": [],
-      "detail": "Railways, goods transported (million ton-km). Reported for 62 countries. Values are rounded to one decimal place.",
+      "detail": "Measures goods weight multiplied by the distance carried by rail (ton-kilometers). Reported for 62 countries. Values are rounded to one decimal place.",
       "source": "https://api.worldbank.org/v2/country/all/indicator/IS.RRS.GOOD.MT.K6?date=2020&format=json&per_page=400",
       "sourceApi": "https://api.worldbank.org/v2/country/all/indicator/IS.RRS.GOOD.MT.K6?date=2020&format=json&per_page=400",
       "attribution": "World Bank World Development Indicators",
@@ -498,7 +500,7 @@
       "type": "odd-one-out",
       "questionNote": null,
       "options": [
-        "Rail freight moved (million ton-km)"
+        "Goods moved by rail (weight × distance)"
       ],
       "oddOut": {
         "flag": "🇨🇲",
