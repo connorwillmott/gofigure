@@ -163,7 +163,7 @@ test.describe('short phone viewport', () => {
     await expect(page.getByText('1 point for each country in the right spot.')).toBeInViewport({ratio: 1});
     await expect(page.locator('.ranking-result.right')).toHaveCount(2);
     await expect(page.locator('#answer')).toBeInViewport({ratio: 1});
-    await page.getByRole('button', {name: 'Next round'}).tap();
+    await page.getByRole('button', {name: 'Next round'}).click();
 
     const input = page.getByRole('combobox', {name: 'Guess a country'});
     const menu = page.getByRole('listbox', {name: 'Country suggestions'});
@@ -180,18 +180,18 @@ test.describe('short phone viewport', () => {
     expect(await page.evaluate(() => scrollY)).toBe(pageTop);
 
     await input.fill('China');
-    await menu.getByRole('option', {name: 'China', exact: true}).tap();
+    await menu.getByRole('option', {name: 'China', exact: true}).click();
     const originalInput = await input.elementHandle();
-    await page.getByRole('button', {name: 'Guess', exact: true}).tap();
+    await page.getByRole('button', {name: 'Guess', exact: true}).click();
     await expect(input).toBeFocused();
     expect(await originalInput.evaluate(field => field === document.activeElement)).toBe(true);
     await expect(page.locator('#guess-help')).toContainText('4 guesses left');
     await expect(page.getByRole('status')).toHaveText('China is #1 · 1 found.');
     await expect(page.locator('.country-board .country-answer').first()).toBeInViewport({ratio: 1});
 
-    await page.getByRole('button', {name: 'Give up'}).tap();
+    await page.getByRole('button', {name: 'Give up'}).click();
     await expect(page.locator('#answer')).toBeInViewport({ratio: 1});
-    await page.getByRole('button', {name: 'See score'}).tap();
+    await page.getByRole('button', {name: 'See score'}).click();
     await expect(page.getByRole('heading', {name: /\/ 15/})).toBeInViewport({ratio: 1});
     await expect(page.locator('.result-row').filter({hasText: edition.questions[4].answer})).toContainText('2 of 4 correct');
     await expect(page.getByRole('button', {name: 'Share score'})).toBeVisible();
