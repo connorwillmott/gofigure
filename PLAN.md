@@ -43,6 +43,11 @@
 - PostHog is active on the Vercel deployment. Verified `app_opened`, `game_started` and `game_completed` events, then saved the "Go Figure daily game completion" funnel with a 24-hour window and a filter excluding the `playtest` edition.
 - Public custom domain `playgofigure.com` is connected to Vercel production. `www.playgofigure.com` serves the game over HTTPS, and the apex domain redirects to `www`.
 
+## Football pilot
+- The Football pilot lives at `/nfl/` with ten individually selectable editions and separate saved progress. Each has two guess-the-stat rounds, an odd one out, a ranking and a five-guess board.
+- The pilot uses nflverse player stats and credits NFL, Packers and Pro Football Hall of Fame records for historical boards. The live-season figures are frozen through Week 11 of 2026. Sports Reference permission for a direct feed is pending.
+- Rebuild the pilot from nflverse CSV snapshots with `python3 scripts/build_football_pilot.py PATH_TO_SNAPSHOTS`. Use `stats_player_reg_YEAR.csv` for 1999, 2004, 2016, 2018, 2020, 2021, 2023 and 2024 and `stats_player_week_2026.csv` for 2026. Save each file as `YEAR.csv` in that directory.
+
 ## Next
 - Verify the site in Google Search Console and Bing Webmaster Tools, submit the sitemap, and inspect crawler/indexing reports after publication.
 - After launch, approve a seven-game batch each Monday to keep the schedule replenished.

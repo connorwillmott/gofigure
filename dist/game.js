@@ -1,18 +1,22 @@
 (async function startGoFigure() {
 const catalog = await window.GoFigureCatalog;
 const {manifest,edition,gameDate,payload,shareReferral} = catalog;
-const reviewMode = new URLSearchParams(location.search).get("review") === "1";
+const reviewMode = !!window.GoFigureUrlContext?.reviewMode;
 if (!payload) return;
-const questionStyle = "country-games";
+const football = catalog.sport === "football";
+const questionStyle = football ? "football" : "country-games";
+const theme = football ? payload.theme : "";
+const entity = football ? payload.entity : "country";
+const entities = football ? (entity === "team" ? "teams" : "players") : "countries";
 const basePuzzles = payload.questions;
-const puzzles = [
+const puzzles = football ? basePuzzles : [
   basePuzzles[0],
   basePuzzles[1],
   {...payload.countryGames.oddOneOut,type:"odd-one-out"},
   basePuzzles[4],
   {...basePuzzles[3],type:"country-board",boardLimit:Math.min(7,basePuzzles[3].rows.length)}
 ];
-const storageKey = "go-figure-country-v5-" + edition;
+const storageKey = (football ? "go-figure-football-v1-" : "go-figure-country-v5-") + edition;
 const previousCountryStorageKeys = ["go-figure-country-v4-","go-figure-country-v3-","go-figure-country-v2-","go-figure-country-v1-"].map(prefix=>prefix+edition);
 const {POINTS_BY_ROUND,MAX_GAME_POINTS,maxPointsForRound,roundPoints,scoreFreeForm,scoreChoice,scoreCountryBoard} = window.GoFigureScoring;
 const game = document.querySelector("#game");
@@ -52,7 +56,7 @@ function restore() {
   return restoreSavedState({
     storage: localStorage,
     storageKey,
-    previousKeys: previousCountryStorageKeys,
+    previousKeys: football ? [] : previousCountryStorageKeys,
     edition,
     puzzles,
     startRound,
@@ -107,7 +111,7 @@ function countryCodeFromFlag(flag) {
   return String.fromCharCode(...points.map(point=>point-127397));
 }
 function countryHitFeedback(puzzle, index, hits) {
-  return `${displayCountryName(puzzle.rows[index][1])} is #${index + 1} · ${hits} found.`;
+  return `${displayCountryName(puzzle.rows[index][1])} ${puzzle.unrankedBoard ? "is on the board" : `is #${puzzle.rows[index][3] ?? index + 1}`} · ${hits} found.`;
 }
 function reconcileCountryBoardGuesses() {
   const round=state?.rounds?.[4];
@@ -142,40 +146,42 @@ function reconcileCountryBoardGuesses() {
     save();
   }
 }
-reconcileCountryBoardGuesses();
+if (!football) reconcileCountryBoardGuesses();
 function expandableCountryList(rows, {limit, expanded, label, boardClass = "", id = "expand"}) {
   const more = rows.length - limit;
   return `<ol class="board ${boardClass}" aria-label="${label}">${rows.slice(0, limit).join("")}</ol>
     ${more > 0 ? `<button type="button" class="text-button" id="${id}" aria-expanded="${!!expanded}"
       aria-controls="extra-countries" data-extra-count="${more}">${expandLabel(more, expanded)}</button>
-      <ol class="board extra-countries" id="extra-countries" aria-label="More ranked countries" start="${limit + 1}" ${expanded ? "" : "hidden"}>${rows.slice(limit).join("")}</ol>` : ""}`;
+      <ol class="board extra-countries" id="extra-countries" aria-label="More ranked entries" start="${limit + 1}" ${expanded ? "" : "hidden"}>${rows.slice(limit).join("")}</ol>` : ""}`;
 }
 function expandLabel(count, expanded) {
-  return expanded ? "Show fewer countries" : `Show ${count} more ${Number(count) === 1 ? "country" : "countries"}`;
+  return expanded ? `Show fewer ${entities}` : `Show ${count} more ${Number(count) === 1 ? entity : entities}`;
 }
 const ROW_REVEAL_STEP_MS = 260;
 function countryBoardRows(puzzle, round, finished, revealUnfound = false) {
   const hits = new Set(round.hits || []);
   const entries = finished ? puzzle.rows : puzzle.rows.slice(0, puzzle.boardLimit);
-  return entries.map(([flag, country, value], index) => {
+  return entries.map(([flag, country, value, rank], index) => {
     const found = hits.has(index);
     const known = finished || found;
     const reveal = finished && revealUnfound && !found && index < puzzle.boardLimit;
     const countryLabel = known
       ? `${flag ? `<span class="flag" aria-hidden="true">${flag}</span> ` : ""}${displayCountryName(country)}`
-      : '<span class="country-slot" aria-hidden="true">········</span><span class="sr-only">Hidden country</span>';
+      : '<span class="country-slot" aria-hidden="true">········</span><span class="sr-only">Hidden ' + entity + '</span>';
     const countryContent = reveal
       ? `<span class="country-slot country-reveal-placeholder" aria-hidden="true">········</span><span class="country-reveal-name">${countryLabel}</span>`
       : countryLabel;
     return `<li class="row country-answer${found ? " is-hit" : ""}${reveal ? " reveal-country" : ""}">
-      <span class="rank">${index + 1}</span><span class="country">${countryContent}</span>
-      <span class="value">${known ? formatFigure(puzzle, value, true) : ""}</span></li>`;
+      <span class="rank">${puzzle.unrankedBoard ? "•" : rank ?? index + 1}</span><span class="country">${countryContent}</span>
+      <span class="value">${known ? (puzzle.hideBoardValues ? "" : formatFigure(puzzle, value, true)) : ""}</span></li>`;
   });
 }
 function countryBoardView(puzzle, round, finished, revealUnfound, guessControls) {
-  const context = finished ? "" : `<section class="question-context"><p class="context-lead">Top ${puzzle.boardLimit} by</p><h3>${puzzle.answer}</h3></section>`;
+  const context = finished ? "" : `<section class="question-context">
+    ${puzzle.prompt ? `<h3>${puzzle.prompt}</h3>` : `<p class="context-lead">Top ${puzzle.boardLimit} by</p><h3>${puzzle.answer}</h3>`}
+    </section>`;
   return context + guessControls + expandableCountryList(countryBoardRows(puzzle, round, finished, revealUnfound), {
-    limit: puzzle.boardLimit, expanded: round.boardExpanded, label: `Top ${puzzle.boardLimit} countries`,
+    limit: puzzle.boardLimit, expanded: round.boardExpanded, label: `Top ${puzzle.boardLimit} ${entities}`,
     boardClass: "country-board", id: "expand-board"
   });
 }
@@ -202,9 +208,9 @@ function oddOneOutView(puzzle, round, finished) {
         <span class="odd-choice-country">${displayCountryName(country)}</span>
       </button></li>`;
     }).join("");
-    return `<section class="question-context"><p class="context-lead">Four countries rank in the top five for</p>
-      <h3>${puzzle.answer}</h3><p class="message">Choose the one outside that group.</p></section>
-      <ol class="odd-choices" aria-label="Choose the country outside the top five">${choices}</ol>`;
+    return `<section class="question-context"><p class="context-lead">${puzzle.oddThreshold ? "Four players reached the cutoff for" : "Four countries rank in the top five for"}</p>
+      <h3>${puzzle.answer}</h3><p class="message">${puzzle.oddThreshold ? `Who finished below ${puzzle.oddThreshold}?` : "Choose the one outside that group."}</p></section>
+      <ol class="odd-choices" aria-label="Pick the odd one out">${choices}</ol>`;
   }
 
   const pickedRow = puzzle.rows[round.selected];
@@ -221,13 +227,13 @@ function oddOneOutView(puzzle, round, finished) {
       <span class="value">${formatFigure(puzzle, value, true)}</span></li>`;
   }).join("");
   return `<section class="odd-order"><h3>Actual order</h3><p class="message">Highest to lowest</p>
-    <ol class="board" aria-label="Actual country order">${rows}</ol></section>`;
+    <ol class="board" aria-label="Actual order">${rows}</ol></section>`;
 }
 function finishCountryBoard(puzzle,round,outcome,lastGuessHit) {
   round.score=scoreCountryBoard(4,(round.hits || []).length);
   round.solved=round.score===5;
   round.outcome=round.solved?"Five hits":outcome==="Gave up"?"Gave up":round.score?"Partial credit":"Incorrect";
-  round.pairReport=`You found ${round.score} of ${puzzle.boardLimit} countries on the board.`;
+  round.pairReport=`You found ${round.score} of ${puzzle.boardLimit} ${entities} on the board.`;
   trackQuestionCompleted(puzzle,round);
   const haptic = outcome === "Gave up" ? "revealed" : lastGuessHit ? "correct" : "wrong";
   save();
@@ -348,17 +354,22 @@ function keepCountryGuessVisible() {
 });
 window.visualViewport?.addEventListener("scroll", placeCountrySuggestions);
 window.addEventListener("scroll", placeCountrySuggestions, {passive: true});
+const footballGuessCatalog = football ? payload.guessNames.map(name => ({name, code: "", flag: ""})) : [];
+function footballGuessKey(value) {
+  const key = normalize(value);
+  return payload.aliases?.[key] || key;
+}
 function countryGuessHelp(remaining) {
-  return `${remaining} ${remaining === 1 ? "guess" : "guesses"} left · one point per country found.`;
+  return `${remaining} ${remaining === 1 ? "guess" : "guesses"} left · one point per ${entity} found.`;
 }
 function countryGuessView(status, remaining) {
   return `<form id="country-guess-form" autocomplete="off">
     <div class="country-autocomplete">
-      <input aria-label="Guess a country" aria-describedby="guess-help" aria-autocomplete="list"
+      <input aria-label="Guess a ${entity}" aria-describedby="guess-help" aria-autocomplete="list"
         aria-controls="country-suggestions" aria-expanded="false" role="combobox" name="guess"
-        placeholder="Guess a country" maxlength="80" autocomplete="off" autocorrect="off"
+        placeholder="Guess a ${entity}" maxlength="80" autocomplete="off" autocorrect="off"
         spellcheck="false" enterkeyhint="go" required>
-      <ul id="country-suggestions" class="country-suggestions" role="listbox" aria-label="Country suggestions" hidden></ul>
+      <ul id="country-suggestions" class="country-suggestions" role="listbox" aria-label="${football ? (entity === "team" ? "Team" : "Player") : "Country"} suggestions" hidden></ul>
     </div>
     <button class="primary" type="submit">Guess</button>
   </form>
@@ -416,16 +427,16 @@ function show(focus, answerHaptic, questionTransition = false) {
     game.innerHTML = `
       <section class="welcome">
         <h2 tabindex="-1">How to play</h2>
-        ${welcomeAtlas()}
+        ${football ? `<p class="football-theme"><strong>${theme}</strong></p>` : welcomeAtlas()}
         <p>Five quick rounds · up to ${MAX_GAME_POINTS} points.</p>
         <ol><li><strong>Rounds 1–2 · Choose the statistic</strong></li>
         <li><strong>Round 3 · Odd one out</strong></li>
-        <li><strong>Round 4 · Rank the countries</strong></li>
-        <li><strong>Round 5 · Find countries</strong></li></ol>
+        <li><strong>Round 4 · ${football ? "Put them in order" : "Rank the countries"}</strong></li>
+        <li><strong>Round 5 · Find ${entities}</strong></li></ol>
         <button class="primary" id="start">Start puzzle</button>
       </section>`;
     game.querySelector("#start").onclick = startDailyGame;
-    showAtlasWhenReady(game.querySelector(".atlas-route"));
+    if (!football) showAtlasWhenReady(game.querySelector(".atlas-route"));
     if (focus) focusScreenStart("h2");
     return;
   }
@@ -470,12 +481,16 @@ function show(focus, answerHaptic, questionTransition = false) {
       <p class="message" role="status" id="copy-status"></p><textarea class="share" id="share-text" aria-label="Score text" readonly hidden></textarea></section>`;
     game.querySelector("#copy").onclick = async () => {
       const shareUrl = new URL("https://playgofigure.com/");
+      if (football) {
+        shareUrl.pathname = "/nfl/";
+        shareUrl.searchParams.set("day", catalog.pilotDay);
+      };
       const scheduledDate = manifest.releaseSchedule?.find(item => item.edition === edition)?.date;
-      const scorecardDate = edition === "playtest" ? null : gameDate || scheduledDate;
+      const scorecardDate = football || edition === "playtest" ? null : gameDate || scheduledDate;
       const gameLabel = scorecardDate
         ? new Intl.DateTimeFormat(undefined, { timeZone: "UTC", year: "numeric", month: "short", day: "numeric" }).format(new Date(`${scorecardDate}T00:00:00Z`))
-        : edition;
-      const shareText = `Go Figure · ${gameLabel}\nI scored ${total}/${MAX_GAME_POINTS}. Can you beat me?\n${squares}`;
+        : football ? theme : edition;
+      const shareText = `${football ? "Go Figure: Football" : "Go Figure"} · ${gameLabel}\nI scored ${total}/${MAX_GAME_POINTS}. Can you beat me?\n${squares}`;
       const share = `${shareText}\n${shareUrl}`;
       analytics.track("scorecard_share_clicked", { edition, total_points: total });
       let copyPromise;
@@ -539,9 +554,9 @@ function show(focus, answerHaptic, questionTransition = false) {
   const animateScore = focus === "reveal" && !rankingPartial;
   const resultLabel = rankingPartial ? rankingCreditLabel(round, maxPoints)
     : ranking && round.solved ? "Perfect order"
-    : round.solved ? (countryBoard ? "Five hits" : "Correct") : round.score > 0 ? "Partial credit" : round.outcome === "Gave up" ? "Answer revealed" : countryBoard ? "No countries found" : "Not quite";
+    : round.solved ? (countryBoard ? "Five hits" : "Correct") : round.score > 0 ? "Partial credit" : round.outcome === "Gave up" ? "Answer revealed" : countryBoard ? `No ${entities} found` : "Not quite";
   const questionNote = puzzle.questionNote ? `<p class="message question-note">${puzzle.questionNote}</p>` : "";
-  const questionTitle = ranking ? "Rank the countries" : countryBoard ? "Find countries" : oddOneOut ? "Pick the odd one out" : "Guess the metric";
+  const questionTitle = ranking ? (football ? "Put them in order" : "Rank the countries") : countryBoard ? `Find ${entities}` : oddOneOut ? "Pick the odd one out" : "Guess the metric";
   const questionContent = ranking
     ? finished ? rankingComparison(puzzle, round, focus === "reveal" && round.outcome !== "Gave up") : rankingView(puzzle,round)
     : countryBoard ? countryBoardView(puzzle, round, finished,
@@ -550,7 +565,7 @@ function show(focus, answerHaptic, questionTransition = false) {
     : oddOneOut ? oddOneOutView(puzzle,round,finished)
     : expandableCountryList(puzzle.rows.map(([flag, country, value, rank], i) =>
       `<li class="row"><span class="rank">${rank ?? i + 1}</span><span class="country">${flag ? `<span class="flag" aria-hidden="true">${flag}</span> ` : ""}${displayCountryName(country)}</span><span class="value">${formatFigure(puzzle, value, finished, showUnits)}</span></li>`
-    ), {limit: 5, expanded: round.expanded, label: "Ranked countries"});
+    ), {limit: 5, expanded: round.expanded, label: football ? "Figures" : "Ranked countries"});
   const pointUnit = maxPoints === 1 ? "point" : "points";
   const resultSummary = finished ? `
     <div class="result-heading is-${resultKind}${rankingPartial ? " ranking-partial" : ""}${focus === "reveal" ? " is-fresh" : ""}" tabindex="-1"
@@ -558,7 +573,7 @@ function show(focus, answerHaptic, questionTransition = false) {
       <p class="outcome" role="status">${resultLabel}</p>
       <p class="points-earned"><span aria-hidden="true">${round.score ? "+" : ""}<span data-score-counter>${round.score && animateScore ? "0" : round.score}</span> / ${maxPoints} ${pointUnit}</span><span class="sr-only">${round.score} of ${maxPoints} ${pointUnit} earned</span></p>
       <h2 id="answer" class="answer-title">${puzzle.answer}</h2>
-      ${rankingPartial ? '<p class="message ranking-credit-rule">1 point for each country in the right spot.</p>' : ""}
+      ${rankingPartial ? '<p class="message ranking-credit-rule">1 point for each ' + (football ? "entry" : "country") + ' in the right spot.</p>' : ""}
     </div>` : "";
   game.innerHTML = `
     <div class="round"><h2 tabindex="-1">${questionTitle}</h2></div>
@@ -567,7 +582,7 @@ function show(focus, answerHaptic, questionTransition = false) {
     ${questionContent}
     ${finished ? `
       <section class="reveal" aria-labelledby="answer">
-      <p>${rankingPartial ? "" : round.pairReport || ""}</p><p>${puzzle.year} · ${puzzle.detail.replace(/^2022 · /,"")}</p><a href="${puzzle.source}" target="_blank" rel="noopener noreferrer">${puzzle.attribution}</a></section>
+      <p>${rankingPartial ? "" : round.pairReport || ""}</p><p>${puzzle.year} · ${puzzle.detail.replace(/^2022 · /,"")}</p><a href="${puzzle.source}" target="_blank" rel="noopener noreferrer">${puzzle.attribution}</a>${(puzzle.additionalSources || []).map(source => ` · <a href="${source.url}" target="_blank" rel="noopener noreferrer">${source.label}</a>`).join("")}</section>
       <div class="controls"><button class="primary" id="next">${index === puzzles.length - 1 ? "See score" : "Next round"}</button></div>`
     : `
       ${ranking || countryBoard || oddOneOut ? "" : choice ? `${round.converted ? `<p class="message">Choice mode · up to ${Math.min(2,maxPoints)} ${Math.min(2,maxPoints)===1?"point":"points"} for this question.</p>` : ""}${choiceView(round)}` : `<form><input aria-label="Your guess" aria-describedby="guess-help" name="guess" placeholder="Type your guess" maxlength="120" autocomplete="off" required><button class="primary">Guess</button></form>
@@ -660,17 +675,17 @@ function show(focus, answerHaptic, questionTransition = false) {
       countryGuessForm.onsubmit = event => {
         event.preventDefault();
         const value = input.value;
-        const code = input.dataset.countryCode || countryCodeForName(value);
-        const canonicalGuess = canonicalCountry(value);
+        const code = football ? null : input.dataset.countryCode || countryCodeForName(value);
+        const canonicalGuess = football ? footballGuessKey(value) : canonicalCountry(value);
         const guess = code ? `iso:${code}` : canonicalGuess;
         if (!guess) return;
         if (round.guesses.includes(guess)) {
-          round.boardFeedback = "You already tried that country. It didn’t use a guess.";
+          round.boardFeedback = `You already tried that ${entity}. It didn’t use a guess.`;
           refreshCountryGuess();
           return;
         }
         round.guesses.push(guess);
-        const matchesRow = row => (code && countryCodeFromFlag(row[0]) === code) || canonicalCountry(row[1]) === canonicalGuess;
+        const matchesRow = row => (code && countryCodeFromFlag(row[0]) === code) || (football ? footballGuessKey(row[1]) : canonicalCountry(row[1])) === canonicalGuess;
         const hitIndex = puzzle.rows.findIndex(matchesRow);
         const onBoard = hitIndex >= 0 && hitIndex < puzzle.boardLimit;
         if (onBoard) {
@@ -697,7 +712,7 @@ function show(focus, answerHaptic, questionTransition = false) {
       input.addEventListener("focus", () => requestAnimationFrame(keepCountryGuessVisible));
       input.addEventListener("input", () => {
         delete input.dataset.countryCode;
-        const matches = countrySuggestions(input.value, countryCatalog);
+        const matches = countrySuggestions(input.value, football ? footballGuessCatalog : countryCatalog);
         list.innerHTML = matches.map((country, index) => `<li id="country-suggestion-${index}" role="option" aria-selected="false" data-country-suggestion="${index}" data-country-code="${country.code}" data-country-name="${encodeURIComponent(country.name)}"><span aria-hidden="true">${country.flag}</span> ${country.name}</li>`).join("");
         list.hidden = matches.length === 0;
         input.setAttribute("aria-expanded", String(matches.length > 0));
@@ -743,7 +758,7 @@ function show(focus, answerHaptic, questionTransition = false) {
       round.solved=selected==="odd-out";
       round.score=scoreChoice(state.index,round.solved);
       round.outcome=round.solved?"Correct":"Incorrect";
-      round.pairReport=round.solved
+      round.pairReport=puzzle.oddThreshold ? `${puzzle.oddOut.country} finished below ${puzzle.oddThreshold}.` : round.solved
         ? `${puzzle.oddOut.country} is outside the top five for this category.`
         : `${puzzle.oddOut.country} is the only choice outside the top five for this category.`;
       trackQuestionCompleted(puzzle,round);
@@ -760,7 +775,7 @@ function show(focus, answerHaptic, questionTransition = false) {
       const result=rankingScore(round.order,rankingIndices(puzzle));
       round.score=result.points;round.solved=result.right===result.positions;
       round.outcome=round.solved ? "Correct" : result.right ? "Partial credit" : "Incorrect";
-      round.pairReport=`${result.right} of ${result.positions} countries in the right position.`;
+      round.pairReport=`${result.right} of ${result.positions} ${football ? "entries" : "countries"} in the right position.`;
       round.submittedOrder=[...round.order];
       round.correctOrder=rankingIndices(puzzle);
       round.expanded=true;

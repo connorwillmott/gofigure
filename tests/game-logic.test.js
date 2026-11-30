@@ -426,6 +426,6 @@ test('scorecard links stay on the plain homepage with no game or referral query 
   assert.match(game, /navigator\.share\(shareData\)/);
   assert.match(game, /textContent = "Score copied\."/);
   assert.doesNotMatch(game, /solved · .*partial · .*missed/i);
-  assert.doesNotMatch(game, /shareUrl\.searchParams/);
+  assert.match(game, /if \(football\) \{\s+shareUrl\.pathname = "\/nfl\/";\s+shareUrl\.searchParams\.set\("day", catalog\.pilotDay\);/);
   assert.doesNotMatch(game, /history\.replaceState/);
 });

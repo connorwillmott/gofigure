@@ -155,6 +155,7 @@ function shuffled(items) {
   return copy;
 }
 function rankingIndices(puzzle) {
+  if (puzzle.order) return puzzle.order;
   const distinct = puzzle.rows.map((row,i)=>i).filter((i,_,all)=>!all.slice(0,i).some(j=>puzzle.rows[j][2]===puzzle.rows[i][2]));
   return [distinct[0],distinct[1],distinct[Math.floor(distinct.length/2)],distinct.at(-1)].filter((v,i,a)=>a.indexOf(v)===i);
 }
