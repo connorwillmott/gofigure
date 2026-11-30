@@ -37,8 +37,8 @@ MC_DISTRACTORS = {
     "water-we-use-r2": ["People with basic drinking water (%)", "Farmland with irrigation (%)", "Electricity from hydropower (%)"],
     "city-life-r3": ["People born abroad (%)", "People living in the largest city (%)", "People living in slums (% of city residents)"],
     "city-life-r2": ["People with paid jobs", "People under 15", "People living in the largest city"],
-    "school-days-r1": ["Secondary school enrollment", "University enrollment", "Preschool enrollment"],
-    "school-days-r2": ["Government health spending (% of GDP)", "Military spending (% of GDP)", "Spending on research (% of GDP)"],
+    "school-days-r1": ["Adults who finished secondary school (%)", "Young adults in university (%)", "Children enrolled in primary school (%)"],
+    "school-days-r2": ["Students in private schools (%)", "Children not in school (%)", "Adults who cannot read and write (%)"],
     "healthy-lives-r1": ["Teen births per 1,000 girls (15–19)", "Road deaths per million people", "Doctors per 100,000 people"],
     "healthy-lives-r2": ["Hospital beds per 1,000 people", "Nurses per 1,000 people", "Dentists per 1,000 people"],
     "nature-counts-r1": ["Protected land (%)", "Land used for farming (%)", "Land covered by desert (%)"],
@@ -88,11 +88,11 @@ ANSWER_OVERRIDES = {
     "city-life-r3": "People in cities of 1 million+ (%)",
     "city-life-r4": "City population growth (% per year)",
     "city-life-r5": "City residents in the largest city (%)",
-    "school-days-r1": "Primary school enrollment",
-    "school-days-r2": "Government education spending (% of GDP)",
+    "school-days-r1": "Adults who can read and write (%)",
+    "school-days-r2": "Government education spending (% of economy)",
     "school-days-r3": "Primary-age children out of school (%)",
     "school-days-r4": "Years of schooling required by law",
-    "school-days-r5": "Students starting the final year of middle school",
+    "school-days-r5": "Primary school students (total)",
     "healthy-lives-r1": "Deaths before age 5 (per 1,000 births)",
     "healthy-lives-r2": "Doctors per 1,000 people",
     "healthy-lives-r3": "Hospital beds per 1,000 people",
@@ -168,11 +168,11 @@ PLAIN_DETAILS = {
     "city-life-r1": "Number of people per square kilometer of land area.",
     "city-life-r4": "Yearly change in the number of people living in cities.",
     "city-life-r5": "Share of city residents who live in the country's most populous city.",
-    "school-days-r1": "Gross enrollment includes students of any age, so it can exceed 100% of the official school-age population.",
+    "school-days-r1": "Share of adults age 15+ who can read and write a short, simple statement about everyday life.",
     "school-days-r2": "Government spending on schools and education, compared with the size of the economy.",
     "school-days-r3": "Share of children of primary-school age who are not enrolled in school.",
     "school-days-r4": "Number of years of education children are legally required to attend.",
-    "school-days-r5": "New students entering the last year of lower secondary school, per 100 children of the expected age. Students of other ages count too, so this can exceed 100. This measures entry to the final year, not graduation.",
+    "school-days-r5": "Total students enrolled in primary (elementary) school, in public and private schools. Counts students, not a percentage or a figure per person.",
     "healthy-lives-r1": "Estimated number of children who die before age 5 for every 1,000 live births.",
     "healthy-lives-r2": "Number of medical doctors, including generalists and specialists, for every 1,000 people.",
     "healthy-lives-r3": "Number of hospital beds for every 1,000 people.",
@@ -325,7 +325,7 @@ MC_CLUE_COUNTRIES = {
     "water-we-use-r2": "PAK IND EGY USA DEU",
     "city-life-r3": "SGP JPN USA BRA DEU",
     "city-life-r2": "CHN IND BRA USA GBR",
-    "school-days-r1": "SLE RWA IND GBR JPN",
+    "school-days-r1": "SAU BRA IND NGA MLI",
     "school-days-r2": "KIR ZAF NZL CHN SGP",
     "healthy-lives-r1": "NGA PAK IND BRA JPN",
     "healthy-lives-r2": "GRC DEU USA JPN NGA",
@@ -382,8 +382,7 @@ def metric_puzzle(dataset, label, slot, rows, options=None):
         question_note = "Includes wood and other biomass, as well as wind, solar and hydropower."
     if dataset["id"] == "women-around-world-r5":
         question_note = "Per 100 girls of the expected age; includes other ages, so it can exceed 100."
-    if dataset["id"] == "school-days-r1":
-        question_note = "Students per 100 people of the usual age for that stage. Older and younger students count too, so it can exceed 100."
+
     if dataset["id"] in ("water-we-use-r4", "money-across-borders-r3", "money-across-borders-r4"):
         question_note = "This compares two amounts, so it can exceed 100%."
     official_name = dataset.get("officialIndicatorName", dataset["title"])
@@ -444,6 +443,7 @@ def board_hint(dataset, label):
         "what-we-eat-r5": "",
         "women-around-world-r5": "Per 100 girls of the expected age; includes other ages, so it can exceed 100.",
         "school-days-r4": "",
+        "school-days-r5": "Total pupils in primary (elementary) school; not per person.",
         "nature-counts-r5": "Kilograms per hectare of land for temporary crops, including land left fallow.",
     }
     if dataset["id"] in special:
@@ -473,7 +473,7 @@ def build_theme(theme_id, datasets, decoy_rank, label_catalog):
     if theme_id == "water-we-use":
         ordered = [datasets[5], datasets[2], datasets[3], datasets[4], datasets[1]]
     if theme_id == "school-days":
-        ordered = [datasets[1], datasets[2], datasets[3], datasets[5], datasets[4]]
+        ordered = [datasets[1], datasets[2], datasets[3], datasets[4], datasets[5]]
     if theme_id == "money-across-borders":
         ordered = [datasets[1], datasets[5], datasets[3], datasets[4], datasets[2]]
     if theme_id == "women-around-world":
@@ -517,6 +517,10 @@ def build_theme(theme_id, datasets, decoy_rank, label_catalog):
         selected_values.add(format_value(ranking_source, row))
         if row.get("region"):
             used_regions.add(row["region"])
+    if theme_id == "school-days":
+        # Recognizable countries and four genuinely different legal durations.
+        lookup = {row["iso3"]: row for row in ranking_rows}
+        chosen = [lookup[code] for code in ("BRA", "FRA", "JPN", "IND")]
     chosen.sort(key=game_rank)
     board_source = ordered[4]
     # Board positions rank the complete eligible country list, not a sample of
@@ -547,10 +551,8 @@ def build_theme(theme_id, datasets, decoy_rank, label_catalog):
     ranking["type"] = "ranking"
     ranking["rankingTitle"] = labels[3]
     ranking["questionNote"] = ""
-    if ranking_source["id"] == "school-days-r5":
-        ranking["questionNote"] = "Per 100 children of the expected age; older and younger students count too, so figures can exceed 100."
     ranking["contextPeriod"] = ranking["year"]
-    if ranking_source.get("interpretationNote") and ranking_source["id"] != "school-days-r5":
+    if ranking_source.get("interpretationNote"):
         ranking["questionNote"] = "This compares two amounts, so it can exceed 100%."
     ranking["order"] = [0, 1, 2, 3]
     questions.append(ranking)
@@ -567,7 +569,7 @@ def build_theme(theme_id, datasets, decoy_rank, label_catalog):
     odd = odd_dataset_payload(ordered[2], decoy_rank)
     return {
         "schemaVersion": 1,
-        "revision": 2,
+        "revision": 3 if theme_id == "school-days" else 2,
         "id": f"THEME-{theme_id}",
         "themeId": theme_id,
         "theme": ordered[0]["theme"],
@@ -578,8 +580,26 @@ def build_theme(theme_id, datasets, decoy_rank, label_catalog):
     }
 
 
-def main():
+def load_source_data():
     source = json.loads(DATA_PATH.read_text(encoding="utf-8"))
+    overrides = {d["id"]: d for p in (ROOT / "content/theme-source-overrides").glob("*.json")
+                 for d in [json.loads(p.read_text(encoding="utf-8"))]}
+    known_ids = {d["id"] for d in source["datasets"]}
+    if overrides.keys() - known_ids:
+        raise ValueError("A source override does not match an existing dataset ID")
+    source["datasets"] = [overrides.get(d["id"], d) for d in source["datasets"]]
+    config = json.loads((ROOT / "content/country-theme-batch-indicators.json").read_text())
+    expected = {f"{theme['id']}-r{slot}": metric["code"]
+                for theme in config["themes"] if theme["id"] != "weather-report"
+                for slot, metric in enumerate(theme["rounds"], 1)}
+    for dataset in source["datasets"]:
+        if dataset["id"] in expected and dataset["indicatorCode"] != expected[dataset["id"]]:
+            raise ValueError(f"{dataset['id']}: source does not match the configured metric; refresh its snapshot")
+    return source
+
+
+def main():
+    source = load_source_data()
     grouped = by_theme(source["datasets"])
     label_catalog = {dataset["id"]: ANSWER_OVERRIDES.get(dataset["id"], dataset["title"]) for dataset in source["datasets"]}
     if source.get("themeCount") != 15 or source.get("datasetCount") != 75 or len(grouped) != 15:

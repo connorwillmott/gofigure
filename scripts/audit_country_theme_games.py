@@ -2,18 +2,18 @@
 """Check themed question payloads against the saved official source tables."""
 import json
 from pathlib import Path
-from build_country_theme_games import ROOT, DATA_PATH, OUTPUT_DIR, playable_rows, country_name, format_value, visible_rows
+from build_country_theme_games import ROOT, DATA_PATH, OUTPUT_DIR, playable_rows, country_name, format_value, visible_rows, load_source_data
 
 
 def audit():
-    sources = {d['id']: d for d in json.loads(DATA_PATH.read_text())['datasets']}
+    sources = {d['id']: d for d in load_source_data()['datasets']}
     themes = json.loads((OUTPUT_DIR / 'manifest.json').read_text())['themes']
     notes = {
         'connected-world': 'Kept the connections-versus-people definition; account board stops before the displayed cutoff tie.',
         'healthy-lives': 'Moved doctors to the board; births attended by health workers is now a four-country ranking, not an arbitrary subset of 100% ties.',
         'power-and-fuel': 'Electricity use per person is the board; clean cooking is a ranking. Renewable energy explicitly includes biomass.',
         'water-we-use': 'Renewable freshwater is the board; basic drinking-water access is MC. The board no longer cuts through 100% ties.',
-        'school-days': 'Enrollment choices share one visible definition. Compulsory school years replaces the obscure intake board and includes the full tie at 15 years.',
+        'school-days': 'Replaced gross enrollment and final-year intake with adult reading/writing and total primary pupils. The final board uses one common year with India, China, the US, Brazil, Indonesia, Pakistan and Nigeria all reporting. School-law years is a ranking, not a blind country board.',
         'women-around-world': 'Parliament seats replaces the final-year school intake board. Final-year intake remains the most technical odd-one-out question; watch player feedback before scheduling.',
         'money-across-borders': 'Personal transfers replaces the second exports/imports MC set; imports moves to the board.',
         'getting-around': 'Air passengers are counted by registered airline, including overseas trips. Large distance-weighted values are compacted without changing their amounts.',
@@ -73,7 +73,7 @@ def audit():
                 lines += [f"   Complete top {q['boardLimit']}: " + ', '.join(r[1] for r in q['rows'][:q['boardLimit']]) + '.', '']
     assert len(seen) == 75
     lines += ['## Remaining editorial judgment', '',
-              'Passing checks confirms consistency with the stored source observations and playable behavior. It does not measure human difficulty. School intake, water stress, and distance-weighted transport are still the most technical subjects; keep these drafts in review and use player feedback before scheduling them.', '']
+              'Passing checks confirms consistency with the stored source observations and playable behavior. It does not measure human difficulty. Water stress, the Women Around the World intake question, and distance-weighted transport are still the most technical subjects; keep these drafts in review and use player feedback before scheduling them.', '']
     (ROOT / 'content/country-theme-player-review.md').write_text('\n'.join(lines))
     print(f'PASS: {len(themes)} themes, 75 source mappings, all values/years/scopes, 30 MC answer keys, 15 odd-one-out groups, 15 rankings, and 15 complete boards with fair cutoffs.')
 

@@ -158,27 +158,27 @@ Kept the measures and checked the clue mix, source period, denominators, and rou
 
 ### School Days
 
-Enrollment choices share one visible definition. Compulsory school years replaces the obscure intake board and includes the full tie at 15 years.
+Replaced gross enrollment and final-year intake with adult reading/writing and total primary pupils. The final board uses one common year with India, China, the US, Brazil, Indonesia, Pakistan and Nigeria all reporting. School-law years is a ranking, not a blind country board.
 
-1. **Primary school enrollment** — 2023
+1. **Adults who can read and write (%)** — 2024
 
-   Opening clues: Sierra Leone 159.4; Rwanda 151.9; India 112.0; United Kingdom 102.2; Japan 101.1.
+   Opening clues: Saudi Arabia 97.9; Brazil 94.7; India 78.2; Nigeria 70.4; Mali 35.6.
 
-   Choices: Primary school enrollment; Secondary school enrollment; University enrollment; Preschool enrollment.
+   Choices: Adults who can read and write (%); Adults who finished secondary school (%); Young adults in university (%); Children enrolled in primary school (%).
 
-2. **Government education spending (% of GDP)** — 2023
+2. **Government education spending (% of economy)** — 2023
 
    Opening clues: Kiribati 16.4; South Africa 6.1; New Zealand 5.2; China 3.9; Singapore 2.1.
 
-   Choices: Government education spending (% of GDP); Government health spending (% of GDP); Military spending (% of GDP); Spending on research (% of GDP).
+   Choices: Government education spending (% of economy); Students in private schools (%); Children not in school (%); Adults who cannot read and write (%).
 
 3. **Primary-age children out of school (%)** — 2024
 
-4. **Students starting the final year of middle school** — 2024
+4. **Years of schooling required by law** — 2024
 
-5. **Years of schooling required by law** — 2024
+5. **Primary school students (total)** — 2023
 
-   Complete top 7: Venezuela, Guatemala, Dominican Republic, Ecuador, Israel, El Salvador, Tonga.
+   Complete top 9: India, China, Nigeria, Indonesia, Pakistan, United States, DR Congo (Congo-Kinshasa), Bangladesh, Ethiopia.
 
 ### Healthy Lives
 
@@ -374,4 +374,4 @@ The climate period is visible once. Rainfall and seasonal range provide differen
 
 ## Remaining editorial judgment
 
-Passing checks confirms consistency with the stored source observations and playable behavior. It does not measure human difficulty. School intake, water stress, and distance-weighted transport are still the most technical subjects; keep these drafts in review and use player feedback before scheduling them.
+Passing checks confirms consistency with the stored source observations and playable behavior. It does not measure human difficulty. Water stress, the Women Around the World intake question, and distance-weighted transport are still the most technical subjects; keep these drafts in review and use player feedback before scheduling them.
