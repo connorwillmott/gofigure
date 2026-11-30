@@ -5,6 +5,10 @@
 })(typeof globalThis === "undefined" ? this : globalThis, function() {
 const normalize = value => value.toLowerCase().normalize("NFKD").replace(/[\u0300-\u036f]/g, "").replace(/[’']/g, "").replace(/[^a-z0-9]+/g, " ").trim().replace(/^(the |most )/, "");
 const countryAliases = {
+  "trinidad and tobago":"trinidad tobago", "antigua and barbuda":"antigua barbuda",
+  "bosnia and herzegovina":"bosnia herzegovina", "sao tome and principe":"sao tome principe",
+  "st kitts and nevis":"st kitts nevis", "saint kitts and nevis":"st kitts nevis",
+  "st vincent and the grenadines":"st vincent grenadines", "saint vincent and the grenadines":"st vincent grenadines",
   us:"united states",usa:"united states",america:"united states", "united states of america":"united states",
   uk:"united kingdom",britain:"united kingdom", "great britain":"united kingdom",
   "china mainland":"china","mainland china":"china","peoples republic of china":"china","people republic of china":"china",
