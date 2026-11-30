@@ -1,129 +1,220 @@
 {
-  "theme": "Brady’s Super Bowls",
-  "entity": "team",
+  "revision": 4,
+  "theme": "Draft Night · 2017",
+  "entity": "player",
   "questions": [
     {
       "type": "choice",
-      "answer": "Receiving yards",
+      "answer": "Rushing touchdowns",
       "rows": [
         [
           "",
-          "Julian Edelman",
-          "1,106"
+          "Aaron Jones",
+          "4"
         ],
         [
           "",
-          "Chris Hogan",
-          "680"
+          "Marlon Mack",
+          "3"
         ],
         [
           "",
-          "Rob Gronkowski",
-          "540"
+          "Christian McCaffrey",
+          "2"
         ],
         [
           "",
-          "Malcolm Mitchell",
-          "401"
+          "Samaje Perine",
+          "1"
         ]
       ],
-      "year": 2016,
+      "year": 2017,
       "source": "https://github.com/nflverse/nflverse-data/releases/tag/stats_player",
       "attribution": "nflverse",
-      "detail": "New England Patriots · 2016 regular season",
+      "detail": "Rookie running backs · 2017 regular season",
       "options": [
-        "Receiving yards",
-        "Rushing yards",
-        "Kickoff return yards",
-        "Passing yards"
+        "Rushing touchdowns",
+        "Games with 10+ carries",
+        "Receiving touchdowns",
+        "Games with 50+ rushing yards"
       ],
-      "questionNote": "New England Patriots · 2016 regular season"
+      "questionNote": "Rookie running backs · 2017 regular season",
+      "teamsByPlayer": {
+        "Aaron Jones": [
+          {
+            "name": "Green Bay Packers",
+            "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/gb.png"
+          }
+        ],
+        "Christian McCaffrey": [
+          {
+            "name": "Carolina Panthers",
+            "logo": "https://a.espncdn.com/i/teamlogos/nfl/500-dark/car.png"
+          }
+        ],
+        "Marlon Mack": [
+          {
+            "name": "Indianapolis Colts",
+            "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/ind.png"
+          }
+        ],
+        "Samaje Perine": [
+          {
+            "name": "Washington Commanders",
+            "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/wsh.png"
+          }
+        ]
+      }
     },
     {
       "type": "choice",
-      "answer": "Passing touchdowns",
+      "answer": "Catches of 20+ yards",
       "rows": [
         [
           "",
-          "Aaron Rodgers",
-          "40"
+          "Kenny Golladay",
+          "8"
         ],
         [
           "",
-          "Drew Brees",
-          "37"
-        ],
-        [
-          "",
-          "Andrew Luck",
-          "31"
-        ],
-        [
-          "",
-          "Derek Carr",
-          "28"
-        ]
-      ],
-      "year": 2016,
-      "source": "https://github.com/nflverse/nflverse-data/releases/tag/stats_player",
-      "attribution": "nflverse",
-      "detail": "Quarterbacks · 2016 regular season",
-      "options": [
-        "Passing touchdowns",
-        "Times sacked",
-        "Rushing touchdowns",
-        "Passing interceptions"
-      ],
-      "questionNote": "Quarterbacks · 2016 regular season"
-    },
-    {
-      "type": "odd-one-out",
-      "answer": "Receptions",
-      "rows": [
-        [
-          "",
-          "Mike Evans",
-          "70",
-          1
+          "Corey Davis",
+          "4"
         ],
         [
           "",
           "Chris Godwin Jr.",
-          "65",
+          "4"
+        ],
+        [
+          "",
+          "Trent Taylor",
+          "2"
+        ]
+      ],
+      "year": 2017,
+      "source": "https://github.com/nflverse/nflverse-data/releases/tag/stats_player",
+      "attribution": "nflverse",
+      "detail": "Rookie wide receivers · 2017 regular season",
+      "options": [
+        "Catches of 20+ yards",
+        "Receiving touchdowns",
+        "Games played",
+        "Games with 3+ catches"
+      ],
+      "questionNote": "Rookie wide receivers · 2017 regular season",
+      "teamsByPlayer": {
+        "Chris Godwin Jr.": [
+          {
+            "name": "Tampa Bay Buccaneers",
+            "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/tb.png"
+          }
+        ],
+        "Corey Davis": [
+          {
+            "name": "Tennessee Titans",
+            "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/ten.png"
+          }
+        ],
+        "Kenny Golladay": [
+          {
+            "name": "Detroit Lions",
+            "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/det.png"
+          }
+        ],
+        "Trent Taylor": [
+          {
+            "name": "San Francisco 49ers",
+            "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/sf.png"
+          }
+        ]
+      }
+    },
+    {
+      "type": "odd-one-out",
+      "answer": "Interceptions",
+      "rows": [
+        [
+          "",
+          "Marshon Lattimore",
+          "5",
+          1
+        ],
+        [
+          "",
+          "Marcus Williams",
+          "4",
           2
         ],
         [
           "",
-          "Antonio Brown",
-          "45",
-          3
+          "Tre'Davious White",
+          "4",
+          2
         ],
         [
           "",
-          "Rob Gronkowski",
-          "45",
-          3
+          "Justin Evans",
+          "3",
+          4
         ],
         [
           "",
-          "Leonard Fournette",
-          "36",
-          5
+          "Malik Hooker",
+          "3",
+          4
         ]
       ],
-      "year": 2020,
+      "year": 2017,
       "source": "https://github.com/nflverse/nflverse-data/releases/tag/stats_player",
       "attribution": "nflverse",
-      "detail": "Tampa Bay Buccaneers · 2020 regular season",
+      "detail": "Rookies · 2017 regular season",
       "options": [],
-      "questionNote": "Tampa Bay Buccaneers · 2020 regular season",
+      "questionNote": "Rookies · 2017 regular season",
       "entityPlural": "players",
-      "oddThreshold": "36",
+      "oddThreshold": "3",
       "oddOut": {
-        "country": "Ronald Jones",
+        "country": "Eddie Jackson",
         "flag": "",
-        "value": "28",
-        "rank": 7
+        "value": "2",
+        "rank": 6
+      },
+      "teamsByPlayer": {
+        "Eddie Jackson": [
+          {
+            "name": "Chicago Bears",
+            "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/chi.png"
+          }
+        ],
+        "Justin Evans": [
+          {
+            "name": "Tampa Bay Buccaneers",
+            "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/tb.png"
+          }
+        ],
+        "Malik Hooker": [
+          {
+            "name": "Indianapolis Colts",
+            "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/ind.png"
+          }
+        ],
+        "Marcus Williams": [
+          {
+            "name": "New Orleans Saints",
+            "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/no.png"
+          }
+        ],
+        "Marshon Lattimore": [
+          {
+            "name": "New Orleans Saints",
+            "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/no.png"
+          }
+        ],
+        "Tre'Davious White": [
+          {
+            "name": "Buffalo Bills",
+            "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/buf.png"
+          }
+        ]
       }
     },
     {
@@ -132,119 +223,176 @@
       "rows": [
         [
           "",
-          "Mike Evans",
-          "1,006"
+          "Evan Engram",
+          "722"
         ],
         [
           "",
-          "Chris Godwin Jr.",
-          "840"
+          "George Kittle",
+          "515"
         ],
         [
           "",
-          "Antonio Brown",
-          "483"
+          "Gerald Everett",
+          "244"
         ],
         [
           "",
-          "Cameron Brate",
-          "282"
+          "Ricky Seals-Jones",
+          "201"
         ]
       ],
-      "year": 2020,
+      "year": 2017,
       "source": "https://github.com/nflverse/nflverse-data/releases/tag/stats_player",
       "attribution": "nflverse",
-      "detail": "Tampa Bay Buccaneers · 2020 regular season",
+      "detail": "Rookie tight ends · 2017 regular season",
       "options": [],
-      "questionNote": "Tampa Bay Buccaneers · 2020 regular season",
+      "questionNote": "Rookie tight ends",
+      "rankingTitle": "Receiving yards · 2017 regular season",
       "order": [
         0,
         1,
         2,
         3
-      ]
+      ],
+      "teamsByPlayer": {
+        "Evan Engram": [
+          {
+            "name": "New York Giants",
+            "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/nyg.png"
+          }
+        ],
+        "George Kittle": [
+          {
+            "name": "San Francisco 49ers",
+            "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/sf.png"
+          }
+        ],
+        "Gerald Everett": [
+          {
+            "name": "Los Angeles Rams",
+            "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/lar.png"
+          }
+        ],
+        "Ricky Seals-Jones": [
+          {
+            "name": "Arizona Cardinals",
+            "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/ari.png"
+          }
+        ]
+      }
     },
     {
       "type": "country-board",
-      "answer": "Tom Brady’s Super Bowl wins",
+      "answer": "First seven picks in the 2017 draft",
       "rows": [
         [
           "",
-          "Rams",
+          "Myles Garrett",
           "1"
         ],
         [
           "",
-          "Panthers",
+          "Mitchell Trubisky",
           "2"
         ],
         [
           "",
-          "Eagles",
+          "Solomon Thomas",
           "3"
         ],
         [
           "",
-          "Seahawks",
+          "Leonard Fournette",
           "4"
         ],
         [
           "",
-          "Falcons",
+          "Corey Davis",
           "5"
         ],
         [
           "",
-          "Chiefs",
+          "Jamal Adams",
           "6"
+        ],
+        [
+          "",
+          "Mike Williams",
+          "7"
         ]
       ],
-      "year": 2020,
-      "source": "https://static.clubs.nfl.com/image/upload/patriots/fvc6qgwyqlztq1muztpi.pdf",
-      "attribution": "NFL Record & Fact Book",
-      "detail": "The board accepts answers in any order.",
+      "year": 2017,
+      "source": "https://www.nfl.com/draft/tracker/2017/rounds/1",
+      "attribution": "NFL draft tracker",
+      "detail": "The logos show the teams that made each selection. The board accepts answers in any order.",
       "options": [],
-      "prompt": "Name the six franchises Tom Brady beat in a Super Bowl.",
-      "boardLimit": 6,
+      "prompt": "Name the first seven players picked in the 2017 NFL Draft.",
+      "boardLimit": 7,
       "hideBoardValues": true,
-      "unrankedBoard": true
+      "boardTeamHints": [
+        [
+          {
+            "name": "Cleveland Browns",
+            "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/cle.png"
+          }
+        ],
+        [
+          {
+            "name": "Chicago Bears",
+            "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/chi.png"
+          }
+        ],
+        [
+          {
+            "name": "San Francisco 49ers",
+            "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/sf.png"
+          }
+        ],
+        [
+          {
+            "name": "Jacksonville Jaguars",
+            "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/jax.png"
+          }
+        ],
+        [
+          {
+            "name": "Tennessee Titans",
+            "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/ten.png"
+          }
+        ],
+        [
+          {
+            "name": "New York Jets",
+            "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/nyj.png"
+          }
+        ],
+        [
+          {
+            "name": "Los Angeles Chargers",
+            "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/lac.png"
+          }
+        ]
+      ],
+      "additionalSources": [
+        {
+          "label": "nflverse draft results",
+          "url": "https://github.com/nflverse/nflverse-data/releases/tag/draft_picks"
+        }
+      ]
     }
   ],
   "aliases": {
-    "san francisco 49ers": "49ers",
-    "chicago bears": "bears",
-    "cincinnati bengals": "bengals",
-    "buffalo bills": "bills",
-    "denver broncos": "broncos",
-    "cleveland browns": "browns",
-    "tampa bay buccaneers": "buccaneers",
-    "arizona cardinals": "cardinals",
-    "los angeles chargers": "chargers",
-    "kansas city chiefs": "chiefs",
-    "indianapolis colts": "colts",
-    "washington commanders": "commanders",
-    "dallas cowboys": "cowboys",
-    "miami dolphins": "dolphins",
-    "philadelphia eagles": "eagles",
-    "atlanta falcons": "falcons",
-    "new york giants": "giants",
-    "jacksonville jaguars": "jaguars",
-    "new york jets": "jets",
-    "detroit lions": "lions",
-    "green bay packers": "packers",
-    "carolina panthers": "panthers",
-    "new england patriots": "patriots",
-    "las vegas raiders": "raiders",
-    "los angeles rams": "rams",
-    "baltimore ravens": "ravens",
-    "new orleans saints": "saints",
-    "seattle seahawks": "seahawks",
-    "pittsburgh steelers": "steelers",
-    "houston texans": "texans",
-    "tennessee titans": "titans",
-    "minnesota vikings": "vikings",
-    "st louis rams": "rams",
-    "tampa bay": "buccaneers",
-    "bucs": "buccaneers"
+    "big ben": "ben roethlisberger",
+    "terrell davis td": "terrell davis",
+    "aj brown": "a j brown",
+    "dj moore": "dj moore",
+    "jsn": "jaxon smith njigba",
+    "will anderson": "will anderson jr",
+    "paris johnson": "paris johnson jr",
+    "j c latham": "jc latham",
+    "derek stingley": "derek stingley jr",
+    "marvin harrison": "marvin harrison jr",
+    "mitch trubisky": "mitchell trubisky"
   }
 }

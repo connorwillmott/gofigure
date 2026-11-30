@@ -6,20 +6,70 @@
   text-transform: uppercase;
   color: var(--accent);
 }
-.football-picker {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: .35rem .65rem;
-  color: var(--paper);
-  margin-bottom: .55rem;
-}
-.football-picker select { max-width: 100%; padding-inline: .45rem; }
-.football-footer { padding-bottom: 1rem; }
-.football-footer a { color: var(--paper); text-underline-offset: .2em; }
 .football-theme {
   margin-block: .55rem;
   padding: .45rem .55rem;
   background: var(--accent);
   font-size: 1.16rem;
 }
+.football-play-diagram {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-block: .55rem .7rem;
+  overflow: visible;
+}
+.football-field-border { fill: none; stroke: var(--ink); stroke-width: 2.5; }
+.football-yard-lines { fill: none; stroke: var(--ink); stroke-width: 1.5; opacity: .19; }
+.football-hash-marks { fill: none; stroke: var(--ink); stroke-width: 2; opacity: .35; }
+.football-line-of-scrimmage { fill: none; stroke: var(--accent); stroke-width: 4; stroke-dasharray: 5 6; }
+.football-play-route {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.football-play-route-secondary { stroke: var(--ink); stroke-width: 2; opacity: .45; }
+.football-x-players, .football-o-players, .football-running-x {
+  font: 800 25px/1 "Avenir Next", "Helvetica Neue", Arial, sans-serif;
+  text-anchor: middle;
+  dominant-baseline: central;
+}
+.football-x-players { fill: var(--ink); }
+.football-o-players { fill: var(--ink); font-weight: 600; }
+.football-running-x { fill: var(--accent); stroke: var(--ink); stroke-width: 2; paint-order: stroke; }
+.football-play-ball { fill: var(--accent); stroke: var(--ink); stroke-width: 2.5; }
+
+.team-marks {
+  display: inline-flex;
+  align-items: center;
+  gap: .12em;
+  margin-inline-end: .28em;
+  vertical-align: middle;
+}
+.team-marks img {
+  width: 1.25em;
+  height: 1.25em;
+  object-fit: contain;
+}
+[data-look="arcade"] .odd-choices button {
+  grid-template-columns: 2rem minmax(1.25rem, max-content) minmax(0, 1fr);
+}
+.odd-choice-mark .team-marks { margin-inline-end: 0; }
+
+.board-with-team-hints .row { grid-template-columns: 3.25rem minmax(0, 1fr) minmax(0, auto); }
+[data-look="arcade"] .board-with-team-hints .rank {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.board-with-team-hints .team-marks {
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  margin-inline-end: 0;
+}
+.board-with-team-hints .rank { gap: .25rem; }
+
+.football-choice-figures .row { grid-template-columns: minmax(0, 1fr) minmax(0, auto); }

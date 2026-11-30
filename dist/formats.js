@@ -180,20 +180,30 @@ function rankingScore(order, correctOrder) {
 function choiceView(round) {
   return '<div class="choices">'+round.options.map((o,i)=>`<button type="button" data-choice="${i}">${o}</button>`).join('')+'</div>';
 }
-function rankingView(puzzle, round) {
+function teamMarks(teams) {
+  if (!teams?.length) return "";
+  return `<span class="team-marks">${teams.map(({name, logo}) =>
+    `<img src="${logo}" alt="${name}" title="${name}" width="24" height="24" referrerpolicy="no-referrer">`
+  ).join("")}</span>`;
+}
+function entryMark(puzzle, name, flag) {
+  return teamMarks(puzzle.teamsByPlayer?.[name]) ||
+    (flag ? `<span class="flag" aria-hidden="true">${flag}</span> ` : "");
+}
+function rankingView(puzzle, round, entityPlural = "countries") {
   const rows = round.order.map((rowIndex, position) => {
     const [flag, name] = puzzle.rows[rowIndex];
     const country = displayCountryName(name);
     return `<li class="sort-row" data-pos="${position}" data-item="${rowIndex}">
       <span class="drag-handle" aria-hidden="true">⠿</span>
       <span class="rank">${position + 1}</span>
-      <span class="country">${flag ? `<span class="flag" aria-hidden="true">${flag}</span> ` : ""}${country}</span>
+      <span class="country">${entryMark(puzzle, name, flag)}${country}</span>
       <button type="button" aria-label="Move ${country} up" data-step="-1" ${position === 0 ? "disabled" : ""}>↑</button>
       <button type="button" aria-label="Move ${country} down" data-step="1" ${position === round.order.length - 1 ? "disabled" : ""}>↓</button>
     </li>`;
   }).join("");
-  return `<section class="question-context"><p class="context-lead">Put these countries in order by</p>
-    <h3>${puzzle.answer}</h3><p class="message" id="ranking-help">Highest to lowest. Drag the handle or use the arrows.</p></section>
+  return `<section class="question-context"><p class="context-lead">Put these ${entityPlural} in order by</p>
+    <h3>${puzzle.rankingTitle || puzzle.answer}</h3><p class="message" id="ranking-help">Highest to lowest. Drag the handle or use the arrows.</p></section>
     <ol class="board sort-list" aria-describedby="ranking-help">${rows}</ol>
     <div class="controls"><button type="button" class="primary" id="commit">Submit ranking</button>
       <button type="button" class="text-button" id="give-up">Give up</button></div>`;

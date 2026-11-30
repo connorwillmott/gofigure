@@ -1,129 +1,220 @@
 {
-  "theme": "2026 Season Watch",
+  "revision": 4,
+  "theme": "Draft Night · 2022",
   "entity": "player",
   "questions": [
     {
       "type": "choice",
-      "answer": "Passing yards",
+      "answer": "Passing interceptions",
       "rows": [
         [
           "",
-          "Joe Burrow",
-          "3,095"
+          "Kenny Pickett",
+          "9"
         ],
         [
           "",
-          "Jordan Love",
-          "2,838"
+          "Brock Purdy",
+          "4"
         ],
         [
           "",
-          "Jared Goff",
-          "2,716"
+          "Malik Willis",
+          "3"
         ],
         [
           "",
-          "C.J. Stroud",
-          "2,656"
+          "Sam Howell",
+          "1"
         ]
       ],
-      "year": 2026,
+      "year": 2022,
       "source": "https://github.com/nflverse/nflverse-data/releases/tag/stats_player",
       "attribution": "nflverse",
-      "detail": "Quarterbacks · 2026 regular season through Week 11",
+      "detail": "Rookie quarterbacks · 2022 regular season",
       "options": [
-        "Passing yards",
-        "Rushing yards",
-        "Receiving yards",
-        "Punt yards"
+        "Passing interceptions",
+        "Completions of 40+ yards",
+        "Passing touchdowns",
+        "Runs of 10+ yards"
       ],
-      "questionNote": "Quarterbacks · 2026 regular season through Week 11"
+      "questionNote": "Rookie quarterbacks · 2022 regular season",
+      "teamsByPlayer": {
+        "Brock Purdy": [
+          {
+            "name": "San Francisco 49ers",
+            "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/sf.png"
+          }
+        ],
+        "Kenny Pickett": [
+          {
+            "name": "Pittsburgh Steelers",
+            "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/pit.png"
+          }
+        ],
+        "Malik Willis": [
+          {
+            "name": "Tennessee Titans",
+            "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/ten.png"
+          }
+        ],
+        "Sam Howell": [
+          {
+            "name": "Washington Commanders",
+            "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/wsh.png"
+          }
+        ]
+      }
     },
     {
       "type": "choice",
-      "answer": "Rushing touchdowns",
+      "answer": "Receiving touchdowns",
       "rows": [
         [
           "",
-          "Jahmyr Gibbs",
-          "13"
+          "Christian Watson",
+          "7"
         ],
         [
           "",
-          "Derrick Henry",
-          "11"
+          "Chris Olave",
+          "4"
         ],
         [
           "",
-          "James Cook",
-          "10"
+          "George Pickens",
+          "4"
         ],
         [
           "",
-          "Chuba Hubbard",
-          "9"
+          "Rashid Shaheed",
+          "2"
         ]
       ],
-      "year": 2026,
+      "year": 2022,
       "source": "https://github.com/nflverse/nflverse-data/releases/tag/stats_player",
       "attribution": "nflverse",
-      "detail": "Running backs · 2026 regular season through Week 11",
+      "detail": "Rookie wide receivers · 2022 regular season",
       "options": [
-        "Rushing touchdowns",
         "Receiving touchdowns",
-        "Games played",
-        "Runs of 20+ yards"
+        "Games with 50+ receiving yards",
+        "Catches of 40+ yards",
+        "Kickoff returns"
       ],
-      "questionNote": "Running backs · 2026 regular season through Week 11"
+      "questionNote": "Rookie wide receivers · 2022 regular season",
+      "teamsByPlayer": {
+        "Chris Olave": [
+          {
+            "name": "New Orleans Saints",
+            "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/no.png"
+          }
+        ],
+        "Christian Watson": [
+          {
+            "name": "Green Bay Packers",
+            "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/gb.png"
+          }
+        ],
+        "George Pickens": [
+          {
+            "name": "Pittsburgh Steelers",
+            "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/pit.png"
+          }
+        ],
+        "Rashid Shaheed": [
+          {
+            "name": "New Orleans Saints",
+            "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/no.png"
+          }
+        ]
+      }
     },
     {
       "type": "odd-one-out",
-      "answer": "Interceptions",
+      "answer": "Rushing yards",
       "rows": [
         [
           "",
-          "Xavier McKinney",
-          "6",
+          "Kenneth Walker III",
+          "1,050",
           1
         ],
         [
           "",
-          "Amani Hooker",
-          "5",
+          "Tyler Allgeier",
+          "1,035",
           2
         ],
         [
           "",
-          "Alex Anzalone",
-          "4",
+          "Dameon Pierce",
+          "939",
           3
         ],
         [
           "",
-          "Byron Murphy",
-          "4",
-          3
+          "Isiah Pacheco",
+          "830",
+          4
         ],
         [
           "",
-          "Jevon Holland",
-          "4",
-          3
+          "Brian Robinson",
+          "797",
+          5
         ]
       ],
-      "year": 2026,
+      "year": 2022,
       "source": "https://github.com/nflverse/nflverse-data/releases/tag/stats_player",
       "attribution": "nflverse",
-      "detail": "All NFL players · 2026 regular season through Week 11",
+      "detail": "Rookie running backs · 2022 regular season",
       "options": [],
-      "questionNote": "All NFL players · 2026 regular season through Week 11",
+      "questionNote": "Rookie running backs · 2022 regular season",
       "entityPlural": "players",
-      "oddThreshold": "4",
+      "oddThreshold": "797",
       "oddOut": {
-        "country": "Evan Williams",
+        "country": "Breece Hall",
         "flag": "",
-        "value": "3",
+        "value": "463",
         "rank": 8
+      },
+      "teamsByPlayer": {
+        "Breece Hall": [
+          {
+            "name": "New York Jets",
+            "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/nyj.png"
+          }
+        ],
+        "Brian Robinson": [
+          {
+            "name": "Washington Commanders",
+            "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/wsh.png"
+          }
+        ],
+        "Dameon Pierce": [
+          {
+            "name": "Houston Texans",
+            "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/hou.png"
+          }
+        ],
+        "Isiah Pacheco": [
+          {
+            "name": "Kansas City Chiefs",
+            "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/kc.png"
+          }
+        ],
+        "Kenneth Walker III": [
+          {
+            "name": "Seattle Seahawks",
+            "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/sea.png"
+          }
+        ],
+        "Tyler Allgeier": [
+          {
+            "name": "Atlanta Falcons",
+            "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/atl.png"
+          }
+        ]
       }
     },
     {
@@ -132,92 +223,163 @@
       "rows": [
         [
           "",
-          "Trey McBride",
-          "689"
+          "Chig Okonkwo",
+          "450"
         ],
         [
           "",
-          "Brock Bowers",
-          "676"
+          "Greg Dulcich",
+          "411"
         ],
         [
           "",
-          "Travis Kelce",
-          "586"
+          "Jelani Woods",
+          "312"
         ],
         [
           "",
-          "Harold Fannin Jr.",
-          "544"
+          "Daniel Bellinger",
+          "268"
         ]
       ],
-      "year": 2026,
+      "year": 2022,
       "source": "https://github.com/nflverse/nflverse-data/releases/tag/stats_player",
       "attribution": "nflverse",
-      "detail": "Tight ends · 2026 regular season through Week 11",
+      "detail": "Rookie tight ends · 2022 regular season",
       "options": [],
-      "questionNote": "Tight ends · 2026 regular season through Week 11",
+      "questionNote": "Rookie tight ends",
+      "rankingTitle": "Receiving yards · 2022 regular season",
       "order": [
         0,
         1,
         2,
         3
-      ]
+      ],
+      "teamsByPlayer": {
+        "Chig Okonkwo": [
+          {
+            "name": "Tennessee Titans",
+            "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/ten.png"
+          }
+        ],
+        "Daniel Bellinger": [
+          {
+            "name": "New York Giants",
+            "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/nyg.png"
+          }
+        ],
+        "Greg Dulcich": [
+          {
+            "name": "Denver Broncos",
+            "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/den.png"
+          }
+        ],
+        "Jelani Woods": [
+          {
+            "name": "Indianapolis Colts",
+            "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/ind.png"
+          }
+        ]
+      }
     },
     {
       "type": "country-board",
-      "answer": "2026 regular season through week 11 receptions leaders",
+      "answer": "First seven picks in the 2022 draft",
       "rows": [
         [
           "",
-          "CeeDee Lamb",
-          "88",
-          1
+          "Travon Walker",
+          "1"
         ],
         [
           "",
-          "Trey McBride",
-          "87",
-          2
+          "Aidan Hutchinson",
+          "2"
         ],
         [
           "",
-          "Jaxon Smith-Njigba",
-          "79",
-          3
+          "Derek Stingley Jr.",
+          "3"
         ],
         [
           "",
-          "Amon-Ra St. Brown",
-          "70",
-          4
+          "Sauce Gardner",
+          "4"
         ],
         [
           "",
-          "Puka Nacua",
-          "70",
-          4
+          "Kayvon Thibodeaux",
+          "5"
         ],
         [
           "",
-          "Ja'Marr Chase",
-          "69",
-          6
+          "Ikem Ekwonu",
+          "6"
         ],
         [
           "",
-          "Chris Olave",
-          "68",
-          7
+          "Evan Neal",
+          "7"
         ]
       ],
-      "year": 2026,
-      "source": "https://github.com/nflverse/nflverse-data/releases/tag/stats_player",
-      "attribution": "nflverse",
-      "detail": "All NFL players · 2026 regular season through Week 11",
+      "year": 2022,
+      "source": "https://www.nfl.com/draft/tracker/2022/rounds/1",
+      "attribution": "NFL draft tracker",
+      "detail": "The logos show the teams that made each selection. The board accepts answers in any order.",
       "options": [],
-      "prompt": "Name the seven players with the most receptions through Week 11 of the 2026 regular season.",
-      "boardLimit": 7
+      "prompt": "Name the first seven players picked in the 2022 NFL Draft.",
+      "boardLimit": 7,
+      "hideBoardValues": true,
+      "boardTeamHints": [
+        [
+          {
+            "name": "Jacksonville Jaguars",
+            "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/jax.png"
+          }
+        ],
+        [
+          {
+            "name": "Detroit Lions",
+            "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/det.png"
+          }
+        ],
+        [
+          {
+            "name": "Houston Texans",
+            "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/hou.png"
+          }
+        ],
+        [
+          {
+            "name": "New York Jets",
+            "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/nyj.png"
+          }
+        ],
+        [
+          {
+            "name": "New York Giants",
+            "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/nyg.png"
+          }
+        ],
+        [
+          {
+            "name": "Carolina Panthers",
+            "logo": "https://a.espncdn.com/i/teamlogos/nfl/500-dark/car.png"
+          }
+        ],
+        [
+          {
+            "name": "New York Giants",
+            "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/nyg.png"
+          }
+        ]
+      ],
+      "additionalSources": [
+        {
+          "label": "nflverse draft results",
+          "url": "https://github.com/nflverse/nflverse-data/releases/tag/draft_picks"
+        }
+      ]
     }
   ],
   "aliases": {
@@ -225,6 +387,11 @@
     "terrell davis td": "terrell davis",
     "aj brown": "a j brown",
     "dj moore": "dj moore",
-    "jsn": "jaxon smith njigba"
+    "jsn": "jaxon smith njigba",
+    "will anderson": "will anderson jr",
+    "paris johnson": "paris johnson jr",
+    "j c latham": "jc latham",
+    "derek stingley": "derek stingley jr",
+    "marvin harrison": "marvin harrison jr"
   }
 }

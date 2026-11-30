@@ -3,26 +3,34 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Go Figure: Football — NFL Trivia Game</title>
-<meta name="description" content="Play five rounds of NFL trivia in the Go Figure Football pilot. Guess the stat, spot the odd one out, rank players and find the hidden answers.">
+<title>Go Figure Football — Daily NFL Stats Game</title>
+<meta name="description" content="Play five daily rounds of NFL stats trivia. Guess the stat, spot the odd one out, rank players and find the hidden answers.">
 <link rel="canonical" href="https://www.playgofigure.com/nfl/">
 <meta property="og:title" content="Go Figure: Football">
 <meta property="og:description" content="Five rounds of NFL trivia. Can you beat my score?">
 <meta property="og:url" content="https://www.playgofigure.com/nfl/">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://www.playgofigure.com/share-preview-football.svg">
+<meta property="og:image:type" content="image/svg+xml">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Go Figure Football, a five-round daily NFL stats puzzle">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Go Figure: Football">
+<meta name="twitter:description" content="Five rounds of NFL trivia. Can you beat my score?">
+<meta name="twitter:image" content="https://www.playgofigure.com/share-preview-football.svg">
 <link rel="icon" href="/favicon.svg?v=arcade">
 <link rel="stylesheet" href="/game.css?v=ranking-credit">
 <link rel="stylesheet" href="/arcade.css?v=ios-hover-fix">
-<link rel="stylesheet" href="/nfl/pilot.css">
+<link rel="stylesheet" href="/nfl/pilot.css?v=football-daily-calendar">
 </head>
 <body>
 <header class="shell mast">
   <h1 class="brand">Go Figure<span class="football-brand">Football</span></h1>
   <div class="mast-actions"><span class="progress" id="progress"></span><button class="text-button" type="button" id="restart" hidden>Start over</button></div>
 </header>
-<div class="shell football-picker"><label for="football-day">Pilot edition</label><select id="football-day" disabled></select></div>
 <div class="shell round-track" id="round-track" aria-hidden="true" hidden><span></span><span></span><span></span><span></span><span></span></div>
 <main class="shell" id="game"><p role="status">Loading the Football pilot…</p></main>
-<footer class="shell football-footer"><a href="/">Play the original Go Figure</a></footer>
 <dialog class="restart" id="restart-dialog" aria-labelledby="restart-title">
   <h2 id="restart-title">Start over?</h2>
   <p>This clears your current guesses and score.</p>
@@ -31,14 +39,15 @@
     <button class="primary" value="restart">Start over</button>
   </form>
 </dialog>
-<script src="/nfl/catalog.js" defer></script>
+<script src="/url-context.js?v=football-calendar" defer></script>
+<script src="/nfl/catalog.js?v=separate-football-calendar" defer></script>
 <script src="/analytics-config.js" defer></script>
 <script src="/analytics.js" defer></script>
 <script src="/text.js" defer></script>
 <script src="/judge.js" defer></script>
-<script src="/formats.js?v=football-pilot" defer></script>
+<script src="/formats.js?v=football-draft-series" defer></script>
 <script src="/scoring.js" defer></script>
 <script src="/state.js" defer></script>
-<script src="/game.js?v=football-pilot" defer></script>
+<script src="/game.js?v=football-daily-calendar" defer></script>
 </body>
 </html>

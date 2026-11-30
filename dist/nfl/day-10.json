@@ -1,218 +1,385 @@
 {
-  "theme": "’90s Football",
+  "revision": 4,
+  "theme": "Draft Night · 2020",
   "entity": "player",
   "questions": [
     {
       "type": "choice",
-      "answer": "Passing yards",
+      "answer": "Runs of 20+ yards",
       "rows": [
         [
           "",
-          "Steve Beuerlein",
-          "4,436"
+          "Cam Akers",
+          "4"
         ],
         [
           "",
-          "Brett Favre",
-          "4,091"
+          "Clyde Edwards-Helaire",
+          "3"
         ],
         [
           "",
-          "Brad Johnson",
-          "4,005"
+          "AJ Dillon",
+          "2"
         ],
         [
           "",
-          "Rich Gannon",
-          "3,840"
+          "D'Andre Swift",
+          "1"
         ]
       ],
-      "year": 1999,
+      "year": 2020,
       "source": "https://github.com/nflverse/nflverse-data/releases/tag/stats_player",
       "attribution": "nflverse",
-      "detail": "Quarterbacks · 1999 regular season",
+      "detail": "Rookie running backs · 2020 regular season",
       "options": [
-        "Passing yards",
-        "Rushing yards",
-        "Receiving yards",
-        "Punt yards"
+        "Runs of 20+ yards",
+        "Games with 50+ rushing yards",
+        "Games with 3+ catches",
+        "Rushing touchdowns"
       ],
-      "questionNote": "Quarterbacks · 1999 regular season"
+      "questionNote": "Rookie running backs · 2020 regular season",
+      "teamsByPlayer": {
+        "AJ Dillon": [
+          {
+            "name": "Green Bay Packers",
+            "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/gb.png"
+          }
+        ],
+        "Cam Akers": [
+          {
+            "name": "Los Angeles Rams",
+            "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/lar.png"
+          }
+        ],
+        "Clyde Edwards-Helaire": [
+          {
+            "name": "Kansas City Chiefs",
+            "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/kc.png"
+          }
+        ],
+        "D'Andre Swift": [
+          {
+            "name": "Detroit Lions",
+            "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/det.png"
+          }
+        ]
+      }
     },
     {
       "type": "choice",
-      "answer": "Receiving yards",
+      "answer": "Receiving touchdowns",
       "rows": [
         [
           "",
-          "Marvin Harrison",
-          "1,663"
+          "Laviska Shenault Jr.",
+          "5"
         ],
         [
           "",
-          "Randy Moss",
-          "1,413"
+          "CeeDee Lamb",
+          "5"
         ],
         [
           "",
-          "Tim Brown",
-          "1,344"
+          "Jerry Jeudy",
+          "3"
         ],
         [
           "",
-          "Muhsin Muhammad",
-          "1,253"
+          "Donovan Peoples-Jones",
+          "2"
         ]
       ],
-      "year": 1999,
+      "year": 2020,
       "source": "https://github.com/nflverse/nflverse-data/releases/tag/stats_player",
       "attribution": "nflverse",
-      "detail": "Wide receivers · 1999 regular season",
+      "detail": "Rookie wide receivers · 2020 regular season",
       "options": [
-        "Receiving yards",
-        "Rushing yards",
-        "Kickoff return yards",
-        "Passing yards"
+        "Receiving touchdowns",
+        "Games with 50+ receiving yards",
+        "Catches of 40+ yards",
+        "Kickoff returns"
       ],
-      "questionNote": "Wide receivers · 1999 regular season"
+      "questionNote": "Rookie wide receivers · 2020 regular season",
+      "teamsByPlayer": {
+        "CeeDee Lamb": [
+          {
+            "name": "Dallas Cowboys",
+            "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/dal.png"
+          }
+        ],
+        "Donovan Peoples-Jones": [
+          {
+            "name": "Cleveland Browns",
+            "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/cle.png"
+          }
+        ],
+        "Jerry Jeudy": [
+          {
+            "name": "Denver Broncos",
+            "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/den.png"
+          }
+        ],
+        "Laviska Shenault Jr.": [
+          {
+            "name": "Jacksonville Jaguars",
+            "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/jax.png"
+          }
+        ]
+      }
     },
     {
       "type": "odd-one-out",
-      "answer": "Rushing yards",
+      "answer": "Sacks",
       "rows": [
         [
           "",
-          "Edgerrin James",
-          "1,553",
+          "Chase Young",
+          "7.5",
           1
         ],
         [
           "",
-          "Curtis Martin",
-          "1,464",
+          "Alton Robinson",
+          "4",
           2
         ],
         [
           "",
-          "Stephen Davis",
-          "1,405",
+          "Antoine Winfield Jr.",
+          "3",
           3
         ],
         [
           "",
-          "Emmitt Smith",
-          "1,397",
-          4
+          "DJ Wonnum",
+          "3",
+          3
         ],
         [
           "",
-          "Marshall Faulk",
-          "1,327",
-          5
+          "Patrick Queen",
+          "3",
+          3
         ]
       ],
-      "year": 1999,
+      "year": 2020,
       "source": "https://github.com/nflverse/nflverse-data/releases/tag/stats_player",
       "attribution": "nflverse",
-      "detail": "Running backs · 1999 regular season",
+      "detail": "Rookies · 2020 regular season",
       "options": [],
-      "questionNote": "Running backs · 1999 regular season",
+      "questionNote": "Rookies · 2020 regular season",
       "entityPlural": "players",
-      "oddThreshold": "1,327",
+      "oddThreshold": "3",
       "oddOut": {
-        "country": "Charlie Garner",
+        "country": "Alex Highsmith",
         "flag": "",
-        "value": "1,229",
+        "value": "2",
         "rank": 8
+      },
+      "teamsByPlayer": {
+        "Alex Highsmith": [
+          {
+            "name": "Pittsburgh Steelers",
+            "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/pit.png"
+          }
+        ],
+        "Alton Robinson": [
+          {
+            "name": "Seattle Seahawks",
+            "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/sea.png"
+          }
+        ],
+        "Antoine Winfield Jr.": [
+          {
+            "name": "Tampa Bay Buccaneers",
+            "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/tb.png"
+          }
+        ],
+        "Chase Young": [
+          {
+            "name": "Washington Commanders",
+            "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/wsh.png"
+          }
+        ],
+        "DJ Wonnum": [
+          {
+            "name": "Minnesota Vikings",
+            "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/min.png"
+          }
+        ],
+        "Patrick Queen": [
+          {
+            "name": "Baltimore Ravens",
+            "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/bal.png"
+          }
+        ]
       }
     },
     {
       "type": "ranking",
-      "answer": "Passing touchdowns",
+      "answer": "Passing yards",
       "rows": [
         [
           "",
-          "Kurt Warner",
-          "38"
+          "Justin Herbert",
+          "4,336"
         ],
         [
           "",
-          "Steve Beuerlein",
-          "36"
+          "Joe Burrow",
+          "2,688"
         ],
         [
           "",
-          "Jeff George",
-          "23"
+          "Jake Luton",
+          "624"
         ],
         [
           "",
-          "Brett Favre",
-          "22"
+          "Ben DiNucci",
+          "219"
         ]
       ],
-      "year": 1999,
+      "year": 2020,
       "source": "https://github.com/nflverse/nflverse-data/releases/tag/stats_player",
       "attribution": "nflverse",
-      "detail": "Quarterbacks · 1999 regular season",
+      "detail": "Rookie quarterbacks · 2020 regular season",
       "options": [],
-      "questionNote": "Quarterbacks · 1999 regular season",
+      "questionNote": "Rookie quarterbacks",
+      "rankingTitle": "Passing yards · 2020 regular season",
       "order": [
         0,
         1,
         2,
         3
-      ]
+      ],
+      "teamsByPlayer": {
+        "Ben DiNucci": [
+          {
+            "name": "Dallas Cowboys",
+            "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/dal.png"
+          }
+        ],
+        "Jake Luton": [
+          {
+            "name": "Jacksonville Jaguars",
+            "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/jax.png"
+          }
+        ],
+        "Joe Burrow": [
+          {
+            "name": "Cincinnati Bengals",
+            "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/cin.png"
+          }
+        ],
+        "Justin Herbert": [
+          {
+            "name": "Los Angeles Chargers",
+            "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/lac.png"
+          }
+        ]
+      }
     },
     {
       "type": "country-board",
-      "answer": "Super Bowl MVPs of the 1991–1997 seasons",
+      "answer": "First seven picks in the 2020 draft",
       "rows": [
         [
           "",
-          "Mark Rypien",
+          "Joe Burrow",
           "1"
         ],
         [
           "",
-          "Troy Aikman",
+          "Chase Young",
           "2"
         ],
         [
           "",
-          "Emmitt Smith",
+          "Jeff Okudah",
           "3"
         ],
         [
           "",
-          "Steve Young",
+          "Andrew Thomas",
           "4"
         ],
         [
           "",
-          "Larry Brown",
+          "Tua Tagovailoa",
           "5"
         ],
         [
           "",
-          "Desmond Howard",
+          "Justin Herbert",
           "6"
         ],
         [
           "",
-          "Terrell Davis",
+          "Derrick Brown",
           "7"
         ]
       ],
-      "year": 1997,
-      "source": "https://static.clubs.nfl.com/image/upload/patriots/fvc6qgwyqlztq1muztpi.pdf",
-      "attribution": "NFL Record & Fact Book",
-      "detail": "The board accepts answers in any order.",
+      "year": 2020,
+      "source": "https://www.nfl.com/draft/tracker/2020/rounds/1",
+      "attribution": "NFL draft tracker",
+      "detail": "The logos show the teams that made each selection. The board accepts answers in any order.",
       "options": [],
-      "prompt": "Name the seven Super Bowl MVPs for the 1991 through 1997 NFL seasons.",
+      "prompt": "Name the first seven players picked in the 2020 NFL Draft.",
       "boardLimit": 7,
       "hideBoardValues": true,
-      "unrankedBoard": false
+      "boardTeamHints": [
+        [
+          {
+            "name": "Cincinnati Bengals",
+            "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/cin.png"
+          }
+        ],
+        [
+          {
+            "name": "Washington",
+            "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/wsh.png"
+          }
+        ],
+        [
+          {
+            "name": "Detroit Lions",
+            "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/det.png"
+          }
+        ],
+        [
+          {
+            "name": "New York Giants",
+            "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/nyg.png"
+          }
+        ],
+        [
+          {
+            "name": "Miami Dolphins",
+            "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/mia.png"
+          }
+        ],
+        [
+          {
+            "name": "Los Angeles Chargers",
+            "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/lac.png"
+          }
+        ],
+        [
+          {
+            "name": "Carolina Panthers",
+            "logo": "https://a.espncdn.com/i/teamlogos/nfl/500-dark/car.png"
+          }
+        ]
+      ],
+      "additionalSources": [
+        {
+          "label": "nflverse draft results",
+          "url": "https://github.com/nflverse/nflverse-data/releases/tag/draft_picks"
+        }
+      ]
     }
   ],
   "aliases": {
@@ -220,6 +387,11 @@
     "terrell davis td": "terrell davis",
     "aj brown": "a j brown",
     "dj moore": "dj moore",
-    "jsn": "jaxon smith njigba"
+    "jsn": "jaxon smith njigba",
+    "will anderson": "will anderson jr",
+    "paris johnson": "paris johnson jr",
+    "j c latham": "jc latham",
+    "derek stingley": "derek stingley jr",
+    "marvin harrison": "marvin harrison jr"
   }
 }

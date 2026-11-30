@@ -1,43 +1,70 @@
 {
-  "theme": "Super Bowl Champions",
-  "entity": "team",
+  "revision": 4,
+  "theme": "Throwback to 2018",
+  "entity": "player",
   "questions": [
     {
       "type": "choice",
-      "answer": "Receptions",
+      "answer": "Passing touchdowns",
       "rows": [
         [
           "",
-          "Cooper Kupp",
-          "145"
-        ],
-        [
-          "",
-          "Van Jefferson",
-          "50"
-        ],
-        [
-          "",
-          "Odell Beckham Jr.",
-          "44"
-        ],
-        [
-          "",
-          "Sony Michel",
+          "Andy Dalton",
           "21"
+        ],
+        [
+          "",
+          "Ryan Fitzpatrick",
+          "17"
+        ],
+        [
+          "",
+          "Marcus Mariota",
+          "11"
+        ],
+        [
+          "",
+          "Alex Smith",
+          "10"
         ]
       ],
-      "year": 2021,
+      "year": 2018,
       "source": "https://github.com/nflverse/nflverse-data/releases/tag/stats_player",
       "attribution": "nflverse",
-      "detail": "Los Angeles Rams · 2021 regular season",
+      "detail": "Quarterbacks · 2018 regular season",
       "options": [
-        "Receptions",
-        "Receiving targets",
-        "Carries",
-        "Completed passes"
+        "Passing touchdowns",
+        "Completions of 40+ yards",
+        "Runs of 10+ yards",
+        "Times sacked"
       ],
-      "questionNote": "Los Angeles Rams · 2021 regular season"
+      "questionNote": "Quarterbacks · 2018 regular season",
+      "teamsByPlayer": {
+        "Alex Smith": [
+          {
+            "name": "Washington Commanders",
+            "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/wsh.png"
+          }
+        ],
+        "Andy Dalton": [
+          {
+            "name": "Cincinnati Bengals",
+            "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/cin.png"
+          }
+        ],
+        "Marcus Mariota": [
+          {
+            "name": "Tennessee Titans",
+            "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/ten.png"
+          }
+        ],
+        "Ryan Fitzpatrick": [
+          {
+            "name": "Tampa Bay Buccaneers",
+            "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/tb.png"
+          }
+        ]
+      }
     },
     {
       "type": "choice",
@@ -45,85 +72,149 @@
       "rows": [
         [
           "",
-          "Mike Evans",
-          "13"
+          "Tyler Lockett",
+          "10"
         ],
         [
           "",
-          "Rob Gronkowski",
-          "7"
+          "Calvin Ridley",
+          "10"
         ],
         [
           "",
-          "Scott Miller",
-          "3"
+          "Julio Jones",
+          "8"
         ],
         [
           "",
-          "O.J. Howard",
-          "2"
+          "Odell Beckham Jr.",
+          "6"
         ]
       ],
-      "year": 2020,
+      "year": 2018,
       "source": "https://github.com/nflverse/nflverse-data/releases/tag/stats_player",
       "attribution": "nflverse",
-      "detail": "Tampa Bay Buccaneers · 2020 regular season",
+      "detail": "Wide receivers · 2018 regular season",
       "options": [
         "Receiving touchdowns",
-        "Rushing touchdowns",
-        "Games played",
-        "Catches of 40+ yards"
+        "Games with 3+ catches",
+        "Catches of 20+ yards",
+        "Games with 50+ receiving yards"
       ],
-      "questionNote": "Tampa Bay Buccaneers · 2020 regular season"
+      "questionNote": "Wide receivers · 2018 regular season",
+      "teamsByPlayer": {
+        "Calvin Ridley": [
+          {
+            "name": "Atlanta Falcons",
+            "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/atl.png"
+          }
+        ],
+        "Julio Jones": [
+          {
+            "name": "Atlanta Falcons",
+            "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/atl.png"
+          }
+        ],
+        "Odell Beckham Jr.": [
+          {
+            "name": "New York Giants",
+            "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/nyg.png"
+          }
+        ],
+        "Tyler Lockett": [
+          {
+            "name": "Seattle Seahawks",
+            "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/sea.png"
+          }
+        ]
+      }
     },
     {
       "type": "odd-one-out",
-      "answer": "Receiving yards",
+      "answer": "Rushing yards",
       "rows": [
         [
           "",
-          "Travis Kelce",
-          "1,416",
+          "Ezekiel Elliott",
+          "1,434",
           1
         ],
         [
           "",
-          "Tyreek Hill",
-          "1,276",
+          "Saquon Barkley",
+          "1,307",
           2
         ],
         [
           "",
-          "Mecole Hardman",
-          "560",
+          "Todd Gurley",
+          "1,251",
           3
         ],
         [
           "",
-          "Demarcus Robinson",
-          "466",
+          "Joe Mixon",
+          "1,168",
           4
         ],
         [
           "",
-          "Sammy Watkins",
-          "421",
+          "Chris Carson",
+          "1,151",
           5
         ]
       ],
-      "year": 2020,
+      "year": 2018,
       "source": "https://github.com/nflverse/nflverse-data/releases/tag/stats_player",
       "attribution": "nflverse",
-      "detail": "Kansas City Chiefs · 2020 regular season",
+      "detail": "Running backs · 2018 regular season",
       "options": [],
-      "questionNote": "Kansas City Chiefs · 2020 regular season",
+      "questionNote": "Running backs · 2018 regular season",
       "entityPlural": "players",
-      "oddThreshold": "421",
+      "oddThreshold": "1,151",
       "oddOut": {
-        "country": "Le'Veon Bell",
+        "country": "Adrian Peterson",
         "flag": "",
-        "value": "138",
+        "value": "1,042",
         "rank": 8
+      },
+      "teamsByPlayer": {
+        "Adrian Peterson": [
+          {
+            "name": "Washington Commanders",
+            "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/wsh.png"
+          }
+        ],
+        "Chris Carson": [
+          {
+            "name": "Seattle Seahawks",
+            "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/sea.png"
+          }
+        ],
+        "Ezekiel Elliott": [
+          {
+            "name": "Dallas Cowboys",
+            "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/dal.png"
+          }
+        ],
+        "Joe Mixon": [
+          {
+            "name": "Cincinnati Bengals",
+            "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/cin.png"
+          }
+        ],
+        "Saquon Barkley": [
+          {
+            "name": "New York Giants",
+            "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/nyg.png"
+          }
+        ],
+        "Todd Gurley": [
+          {
+            "name": "Los Angeles Rams",
+            "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/lar.png"
+          }
+        ]
       }
     },
     {
@@ -132,119 +223,215 @@
       "rows": [
         [
           "",
-          "Julian Edelman",
-          "1,106"
+          "George Kittle",
+          "1,377"
         ],
         [
           "",
-          "Martellus Bennett",
-          "701"
+          "Travis Kelce",
+          "1,336"
+        ],
+        [
+          "",
+          "Eric Ebron",
+          "750"
         ],
         [
           "",
           "Rob Gronkowski",
-          "540"
-        ],
-        [
-          "",
-          "Michael Floyd",
-          "488"
+          "682"
         ]
       ],
-      "year": 2016,
+      "year": 2018,
       "source": "https://github.com/nflverse/nflverse-data/releases/tag/stats_player",
       "attribution": "nflverse",
-      "detail": "New England Patriots · 2016 regular season",
+      "detail": "Tight ends · 2018 regular season",
       "options": [],
-      "questionNote": "New England Patriots · 2016 regular season",
+      "questionNote": "Tight ends",
+      "rankingTitle": "Receiving yards · 2018 regular season",
       "order": [
         0,
         1,
         2,
         3
-      ]
+      ],
+      "teamsByPlayer": {
+        "Eric Ebron": [
+          {
+            "name": "Indianapolis Colts",
+            "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/ind.png"
+          }
+        ],
+        "George Kittle": [
+          {
+            "name": "San Francisco 49ers",
+            "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/sf.png"
+          }
+        ],
+        "Rob Gronkowski": [
+          {
+            "name": "New England Patriots",
+            "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/ne.png"
+          }
+        ],
+        "Travis Kelce": [
+          {
+            "name": "Kansas City Chiefs",
+            "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/kc.png"
+          }
+        ]
+      }
     },
     {
       "type": "country-board",
-      "answer": "Super Bowl champions, 2014–2021",
+      "answer": "2018 regular season passing yards leaders",
       "rows": [
         [
           "",
-          "Patriots",
-          "1"
+          "Ben Roethlisberger",
+          "5,129",
+          1
         ],
         [
           "",
-          "Broncos",
-          "2"
+          "Patrick Mahomes",
+          "5,097",
+          2
         ],
         [
           "",
-          "Eagles",
-          "3"
+          "Matt Ryan",
+          "4,924",
+          3
         ],
         [
           "",
-          "Chiefs",
-          "4"
+          "Jared Goff",
+          "4,688",
+          4
         ],
         [
           "",
-          "Buccaneers",
-          "5"
+          "Andrew Luck",
+          "4,593",
+          5
         ],
         [
           "",
-          "Rams",
-          "6"
+          "Aaron Rodgers",
+          "4,442",
+          6
+        ],
+        [
+          "",
+          "Tom Brady",
+          "4,355",
+          7
         ]
       ],
-      "year": 2021,
-      "source": "https://static.clubs.nfl.com/image/upload/patriots/fvc6qgwyqlztq1muztpi.pdf",
-      "attribution": "NFL Record & Fact Book",
-      "detail": "The board accepts answers in any order.",
+      "year": 2018,
+      "source": "https://github.com/nflverse/nflverse-data/releases/tag/stats_player",
+      "attribution": "nflverse",
+      "detail": "All NFL players · 2018 regular season",
       "options": [],
-      "prompt": "Name the six franchises that won a Super Bowl from the 2014 through 2021 NFL seasons.",
-      "boardLimit": 6,
-      "hideBoardValues": true,
-      "unrankedBoard": true
+      "prompt": "Name the seven players with the most passing yards in the 2018 regular season.",
+      "boardLimit": 7,
+      "teamsByPlayer": {
+        "Aaron Rodgers": [
+          {
+            "name": "Green Bay Packers",
+            "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/gb.png"
+          }
+        ],
+        "Andrew Luck": [
+          {
+            "name": "Indianapolis Colts",
+            "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/ind.png"
+          }
+        ],
+        "Ben Roethlisberger": [
+          {
+            "name": "Pittsburgh Steelers",
+            "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/pit.png"
+          }
+        ],
+        "Jared Goff": [
+          {
+            "name": "Los Angeles Rams",
+            "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/lar.png"
+          }
+        ],
+        "Matt Ryan": [
+          {
+            "name": "Atlanta Falcons",
+            "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/atl.png"
+          }
+        ],
+        "Patrick Mahomes": [
+          {
+            "name": "Kansas City Chiefs",
+            "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/kc.png"
+          }
+        ],
+        "Tom Brady": [
+          {
+            "name": "New England Patriots",
+            "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/ne.png"
+          }
+        ]
+      },
+      "boardTeamHints": [
+        [
+          {
+            "name": "Pittsburgh Steelers",
+            "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/pit.png"
+          }
+        ],
+        [
+          {
+            "name": "Kansas City Chiefs",
+            "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/kc.png"
+          }
+        ],
+        [
+          {
+            "name": "Atlanta Falcons",
+            "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/atl.png"
+          }
+        ],
+        [
+          {
+            "name": "Los Angeles Rams",
+            "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/lar.png"
+          }
+        ],
+        [
+          {
+            "name": "Indianapolis Colts",
+            "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/ind.png"
+          }
+        ],
+        [
+          {
+            "name": "Green Bay Packers",
+            "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/gb.png"
+          }
+        ],
+        [
+          {
+            "name": "New England Patriots",
+            "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/ne.png"
+          }
+        ]
+      ],
+      "boardHintNote": "Logos show the teams each player played for that season."
     }
   ],
   "aliases": {
-    "san francisco 49ers": "49ers",
-    "chicago bears": "bears",
-    "cincinnati bengals": "bengals",
-    "buffalo bills": "bills",
-    "denver broncos": "broncos",
-    "cleveland browns": "browns",
-    "tampa bay buccaneers": "buccaneers",
-    "arizona cardinals": "cardinals",
-    "los angeles chargers": "chargers",
-    "kansas city chiefs": "chiefs",
-    "indianapolis colts": "colts",
-    "washington commanders": "commanders",
-    "dallas cowboys": "cowboys",
-    "miami dolphins": "dolphins",
-    "philadelphia eagles": "eagles",
-    "atlanta falcons": "falcons",
-    "new york giants": "giants",
-    "jacksonville jaguars": "jaguars",
-    "new york jets": "jets",
-    "detroit lions": "lions",
-    "green bay packers": "packers",
-    "carolina panthers": "panthers",
-    "new england patriots": "patriots",
-    "las vegas raiders": "raiders",
-    "los angeles rams": "rams",
-    "baltimore ravens": "ravens",
-    "new orleans saints": "saints",
-    "seattle seahawks": "seahawks",
-    "pittsburgh steelers": "steelers",
-    "houston texans": "texans",
-    "tennessee titans": "titans",
-    "minnesota vikings": "vikings",
-    "st louis rams": "rams",
-    "tampa bay": "buccaneers",
-    "bucs": "buccaneers"
+    "big ben": "ben roethlisberger",
+    "terrell davis td": "terrell davis",
+    "aj brown": "a j brown",
+    "dj moore": "dj moore",
+    "jsn": "jaxon smith njigba"
   }
 }

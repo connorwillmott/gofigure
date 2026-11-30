@@ -1,223 +1,385 @@
 {
-  "theme": "Throwback to 2018",
+  "revision": 4,
+  "theme": "Draft Night · 2016",
   "entity": "player",
   "questions": [
     {
       "type": "choice",
-      "answer": "Passing touchdowns",
+      "answer": "Runs of 20+ yards",
       "rows": [
         [
           "",
-          "Patrick Mahomes",
-          "50"
+          "DeAndre Washington",
+          "7"
         ],
         [
           "",
-          "Matt Ryan",
-          "35"
+          "Jalen Richard",
+          "5"
         ],
         [
           "",
-          "Ben Roethlisberger",
-          "34"
+          "Derrick Henry",
+          "1"
         ],
         [
           "",
-          "Jared Goff",
-          "32"
+          "Kenneth Dixon",
+          "1"
         ]
       ],
-      "year": 2018,
+      "year": 2016,
       "source": "https://github.com/nflverse/nflverse-data/releases/tag/stats_player",
       "attribution": "nflverse",
-      "detail": "Quarterbacks · 2018 regular season",
+      "detail": "Rookie running backs · 2016 regular season",
       "options": [
-        "Passing touchdowns",
-        "Times sacked",
+        "Runs of 20+ yards",
+        "Games with 50+ rushing yards",
         "Rushing touchdowns",
-        "Passing interceptions"
+        "Games with 10+ carries"
       ],
-      "questionNote": "Quarterbacks · 2018 regular season"
+      "questionNote": "Rookie running backs · 2016 regular season",
+      "teamsByPlayer": {
+        "DeAndre Washington": [
+          {
+            "name": "Las Vegas Raiders",
+            "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/lv.png"
+          }
+        ],
+        "Derrick Henry": [
+          {
+            "name": "Tennessee Titans",
+            "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/ten.png"
+          }
+        ],
+        "Jalen Richard": [
+          {
+            "name": "Las Vegas Raiders",
+            "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/lv.png"
+          }
+        ],
+        "Kenneth Dixon": [
+          {
+            "name": "Baltimore Ravens",
+            "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/bal.png"
+          }
+        ]
+      }
     },
     {
       "type": "choice",
-      "answer": "Receptions",
+      "answer": "Receiving touchdowns",
       "rows": [
         [
           "",
           "Michael Thomas",
-          "125"
+          "9"
         ],
         [
           "",
-          "Adam Thielen",
-          "113"
+          "Tyreek Hill",
+          "6"
         ],
         [
           "",
-          "Davante Adams",
-          "111"
+          "Malcolm Mitchell",
+          "4"
         ],
         [
           "",
-          "Antonio Brown",
-          "104"
+          "Will Fuller",
+          "2"
         ]
       ],
-      "year": 2018,
+      "year": 2016,
       "source": "https://github.com/nflverse/nflverse-data/releases/tag/stats_player",
       "attribution": "nflverse",
-      "detail": "Wide receivers · 2018 regular season",
+      "detail": "Rookie wide receivers · 2016 regular season",
       "options": [
-        "Receptions",
-        "Receiving targets",
-        "Carries",
-        "Completed passes"
+        "Receiving touchdowns",
+        "Games played",
+        "Catches of 20+ yards",
+        "Kickoff returns"
       ],
-      "questionNote": "Wide receivers · 2018 regular season"
+      "questionNote": "Rookie wide receivers · 2016 regular season",
+      "teamsByPlayer": {
+        "Malcolm Mitchell": [
+          {
+            "name": "New England Patriots",
+            "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/ne.png"
+          }
+        ],
+        "Michael Thomas": [
+          {
+            "name": "New Orleans Saints",
+            "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/no.png"
+          }
+        ],
+        "Tyreek Hill": [
+          {
+            "name": "Kansas City Chiefs",
+            "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/kc.png"
+          }
+        ],
+        "Will Fuller": [
+          {
+            "name": "Houston Texans",
+            "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/hou.png"
+          }
+        ]
+      }
     },
     {
       "type": "odd-one-out",
-      "answer": "Rushing yards",
+      "answer": "Solo tackles",
       "rows": [
         [
           "",
-          "Ezekiel Elliott",
-          "1,434",
+          "Deion Jones",
+          "70",
           1
         ],
         [
           "",
-          "Saquon Barkley",
-          "1,307",
+          "Vernon Hargreaves III",
+          "66",
           2
         ],
         [
           "",
-          "Todd Gurley",
-          "1,251",
+          "Keanu Neal",
+          "65",
           3
         ],
         [
           "",
-          "Joe Mixon",
-          "1,168",
+          "Daryl Worley",
+          "59",
           4
         ],
         [
           "",
-          "Chris Carson",
-          "1,151",
+          "Vonn Bell",
+          "55",
           5
         ]
       ],
-      "year": 2018,
+      "year": 2016,
       "source": "https://github.com/nflverse/nflverse-data/releases/tag/stats_player",
       "attribution": "nflverse",
-      "detail": "Running backs · 2018 regular season",
+      "detail": "Rookies · 2016 regular season",
       "options": [],
-      "questionNote": "Running backs · 2018 regular season",
+      "questionNote": "Rookies · 2016 regular season",
       "entityPlural": "players",
-      "oddThreshold": "1,151",
+      "oddThreshold": "55",
       "oddOut": {
-        "country": "Adrian Peterson",
+        "country": "Jalen Mills",
         "flag": "",
-        "value": "1,042",
+        "value": "49",
         "rank": 8
+      },
+      "teamsByPlayer": {
+        "Daryl Worley": [
+          {
+            "name": "Carolina Panthers",
+            "logo": "https://a.espncdn.com/i/teamlogos/nfl/500-dark/car.png"
+          }
+        ],
+        "Deion Jones": [
+          {
+            "name": "Atlanta Falcons",
+            "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/atl.png"
+          }
+        ],
+        "Jalen Mills": [
+          {
+            "name": "Philadelphia Eagles",
+            "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/phi.png"
+          }
+        ],
+        "Keanu Neal": [
+          {
+            "name": "Atlanta Falcons",
+            "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/atl.png"
+          }
+        ],
+        "Vernon Hargreaves III": [
+          {
+            "name": "Tampa Bay Buccaneers",
+            "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/tb.png"
+          }
+        ],
+        "Vonn Bell": [
+          {
+            "name": "New Orleans Saints",
+            "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/no.png"
+          }
+        ]
       }
     },
     {
       "type": "ranking",
-      "answer": "Receiving yards",
+      "answer": "Passing yards",
       "rows": [
         [
           "",
-          "George Kittle",
-          "1,377"
+          "Carson Wentz",
+          "3,782"
         ],
         [
           "",
-          "Travis Kelce",
-          "1,336"
+          "Dak Prescott",
+          "3,667"
         ],
         [
           "",
-          "Eric Ebron",
-          "750"
+          "Paxton Lynch",
+          "497"
         ],
         [
           "",
-          "Rob Gronkowski",
-          "682"
+          "Jacoby Brissett",
+          "400"
         ]
       ],
-      "year": 2018,
+      "year": 2016,
       "source": "https://github.com/nflverse/nflverse-data/releases/tag/stats_player",
       "attribution": "nflverse",
-      "detail": "Tight ends · 2018 regular season",
+      "detail": "Rookie quarterbacks · 2016 regular season",
       "options": [],
-      "questionNote": "Tight ends · 2018 regular season",
+      "questionNote": "Rookie quarterbacks",
+      "rankingTitle": "Passing yards · 2016 regular season",
       "order": [
         0,
         1,
         2,
         3
-      ]
+      ],
+      "teamsByPlayer": {
+        "Carson Wentz": [
+          {
+            "name": "Philadelphia Eagles",
+            "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/phi.png"
+          }
+        ],
+        "Dak Prescott": [
+          {
+            "name": "Dallas Cowboys",
+            "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/dal.png"
+          }
+        ],
+        "Jacoby Brissett": [
+          {
+            "name": "New England Patriots",
+            "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/ne.png"
+          }
+        ],
+        "Paxton Lynch": [
+          {
+            "name": "Denver Broncos",
+            "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/den.png"
+          }
+        ]
+      }
     },
     {
       "type": "country-board",
-      "answer": "2018 regular season passing yards leaders",
+      "answer": "First seven picks in the 2016 draft",
       "rows": [
         [
           "",
-          "Ben Roethlisberger",
-          "5,129",
-          1
-        ],
-        [
-          "",
-          "Patrick Mahomes",
-          "5,097",
-          2
-        ],
-        [
-          "",
-          "Matt Ryan",
-          "4,924",
-          3
-        ],
-        [
-          "",
           "Jared Goff",
-          "4,688",
-          4
+          "1"
         ],
         [
           "",
-          "Andrew Luck",
-          "4,593",
-          5
+          "Carson Wentz",
+          "2"
         ],
         [
           "",
-          "Aaron Rodgers",
-          "4,442",
-          6
+          "Joey Bosa",
+          "3"
         ],
         [
           "",
-          "Tom Brady",
-          "4,355",
-          7
+          "Ezekiel Elliott",
+          "4"
+        ],
+        [
+          "",
+          "Jalen Ramsey",
+          "5"
+        ],
+        [
+          "",
+          "Ronnie Stanley",
+          "6"
+        ],
+        [
+          "",
+          "DeForest Buckner",
+          "7"
         ]
       ],
-      "year": 2018,
-      "source": "https://github.com/nflverse/nflverse-data/releases/tag/stats_player",
-      "attribution": "nflverse",
-      "detail": "All NFL players · 2018 regular season",
+      "year": 2016,
+      "source": "https://www.nfl.com/draft/tracker/2016/rounds/1",
+      "attribution": "NFL draft tracker",
+      "detail": "The logos show the teams that made each selection. The board accepts answers in any order.",
       "options": [],
-      "prompt": "Name the seven players with the most passing yards in the 2018 regular season.",
-      "boardLimit": 7
+      "prompt": "Name the first seven players picked in the 2016 NFL Draft.",
+      "boardLimit": 7,
+      "hideBoardValues": true,
+      "boardTeamHints": [
+        [
+          {
+            "name": "Los Angeles Rams",
+            "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/lar.png"
+          }
+        ],
+        [
+          {
+            "name": "Philadelphia Eagles",
+            "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/phi.png"
+          }
+        ],
+        [
+          {
+            "name": "San Diego Chargers",
+            "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/lac.png"
+          }
+        ],
+        [
+          {
+            "name": "Dallas Cowboys",
+            "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/dal.png"
+          }
+        ],
+        [
+          {
+            "name": "Jacksonville Jaguars",
+            "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/jax.png"
+          }
+        ],
+        [
+          {
+            "name": "Baltimore Ravens",
+            "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/bal.png"
+          }
+        ],
+        [
+          {
+            "name": "San Francisco 49ers",
+            "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/sf.png"
+          }
+        ]
+      ],
+      "additionalSources": [
+        {
+          "label": "nflverse draft results",
+          "url": "https://github.com/nflverse/nflverse-data/releases/tag/draft_picks"
+        }
+      ]
     }
   ],
   "aliases": {
@@ -225,6 +387,11 @@
     "terrell davis td": "terrell davis",
     "aj brown": "a j brown",
     "dj moore": "dj moore",
-    "jsn": "jaxon smith njigba"
+    "jsn": "jaxon smith njigba",
+    "will anderson": "will anderson jr",
+    "paris johnson": "paris johnson jr",
+    "j c latham": "jc latham",
+    "derek stingley": "derek stingley jr",
+    "marvin harrison": "marvin harrison jr"
   }
 }

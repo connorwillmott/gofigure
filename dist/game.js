@@ -16,7 +16,7 @@ const puzzles = football ? basePuzzles : [
   basePuzzles[4],
   {...basePuzzles[3],type:"country-board",boardLimit:Math.min(7,basePuzzles[3].rows.length)}
 ];
-const storageKey = (football ? "go-figure-football-v1-" : "go-figure-country-v5-") + edition;
+const storageKey = (football ? `go-figure-football-v${payload.revision || 1}-` : "go-figure-country-v5-") + edition;
 const previousCountryStorageKeys = ["go-figure-country-v4-","go-figure-country-v3-","go-figure-country-v2-","go-figure-country-v1-"].map(prefix=>prefix+edition);
 const {POINTS_BY_ROUND,MAX_GAME_POINTS,maxPointsForRound,roundPoints,scoreFreeForm,scoreChoice,scoreCountryBoard} = window.GoFigureScoring;
 const game = document.querySelector("#game");
@@ -165,24 +165,26 @@ function countryBoardRows(puzzle, round, finished, revealUnfound = false) {
     const found = hits.has(index);
     const known = finished || found;
     const reveal = finished && revealUnfound && !found && index < puzzle.boardLimit;
+    const hintTeams = puzzle.boardTeamHints?.[index];
     const countryLabel = known
-      ? `${flag ? `<span class="flag" aria-hidden="true">${flag}</span> ` : ""}${displayCountryName(country)}`
+      ? `${hintTeams?.length ? "" : entryMark(puzzle, country, flag)}${displayCountryName(country)}`
       : '<span class="country-slot" aria-hidden="true">········</span><span class="sr-only">Hidden ' + entity + '</span>';
     const countryContent = reveal
       ? `<span class="country-slot country-reveal-placeholder" aria-hidden="true">········</span><span class="country-reveal-name">${countryLabel}</span>`
       : countryLabel;
     return `<li class="row country-answer${found ? " is-hit" : ""}${reveal ? " reveal-country" : ""}">
-      <span class="rank">${puzzle.unrankedBoard ? "•" : rank ?? index + 1}</span><span class="country">${countryContent}</span>
+      <span class="rank">${puzzle.unrankedBoard ? "•" : rank ?? index + 1}${teamMarks(hintTeams)}</span><span class="country">${countryContent}</span>
       <span class="value">${known ? (puzzle.hideBoardValues ? "" : formatFigure(puzzle, value, true)) : ""}</span></li>`;
   });
 }
 function countryBoardView(puzzle, round, finished, revealUnfound, guessControls) {
   const context = finished ? "" : `<section class="question-context">
     ${puzzle.prompt ? `<h3>${puzzle.prompt}</h3>` : `<p class="context-lead">Top ${puzzle.boardLimit} by</p><h3>${puzzle.answer}</h3>`}
+    ${puzzle.boardHintNote ? `<p class="message">${puzzle.boardHintNote}</p>` : ""}
     </section>`;
   return context + guessControls + expandableCountryList(countryBoardRows(puzzle, round, finished, revealUnfound), {
     limit: puzzle.boardLimit, expanded: round.boardExpanded, label: `Top ${puzzle.boardLimit} ${entities}`,
-    boardClass: "country-board", id: "expand-board"
+    boardClass: puzzle.boardTeamHints ? "country-board board-with-team-hints" : "country-board", id: "expand-board"
   });
 }
 function revealCountryBoard() {
@@ -204,12 +206,12 @@ function oddOneOutView(puzzle, round, finished) {
       const [flag, country] = option === "odd-out" ? oddRow : puzzle.rows[option];
       return `<li><button type="button" data-odd-choice="${index}" class="odd-choice">
         <span class="odd-choice-letter" aria-hidden="true">${String.fromCharCode(65 + index)}</span>
-        <span class="flag" aria-hidden="true">${flag || ""}</span>
+        <span class="odd-choice-mark">${entryMark(puzzle, country, flag)}</span>
         <span class="odd-choice-country">${displayCountryName(country)}</span>
       </button></li>`;
     }).join("");
-    return `<section class="question-context"><p class="context-lead">${puzzle.oddThreshold ? "Four players reached the cutoff for" : "Four countries rank in the top five for"}</p>
-      <h3>${puzzle.answer}</h3><p class="message">${puzzle.oddThreshold ? `Who finished below ${puzzle.oddThreshold}?` : "Choose the one outside that group."}</p></section>
+    return `<section class="question-context"><p class="context-lead">${puzzle.oddThreshold ? "Who had the fewest?" : "Four countries rank in the top five for"}</p>
+      <h3>${puzzle.answer}</h3>${puzzle.oddThreshold ? "" : '<p class="message">Choose the one outside that group.</p>'}</section>
       <ol class="odd-choices" aria-label="Pick the odd one out">${choices}</ol>`;
   }
 
@@ -222,7 +224,7 @@ function oddOneOutView(puzzle, round, finished) {
     const isOdd = row === oddRow;
     const note = isOdd ? "Odd one out" : row === pickedRow ? "Your pick" : "";
     return `<li class="row${isOdd ? " odd-answer" : ""}"><span class="rank">${rank}</span>
-      <span class="country">${flag ? `<span class="flag" aria-hidden="true">${flag}</span> ` : ""}${displayCountryName(country)}
+      <span class="country">${entryMark(puzzle, country, flag)}${displayCountryName(country)}
       ${note ? `<span class="odd-result-note">${note}</span>` : ""}</span>
       <span class="value">${formatFigure(puzzle, value, true)}</span></li>`;
   }).join("");
@@ -247,7 +249,7 @@ function rankingComparison(puzzle, round, revealPlacements) {
     const correctPosition = correct.indexOf(rowIndex);
     const isRight = correctPosition === position;
     const result = comparison ? (isRight ? "Right position" : `Belongs at ${correctPosition + 1}`) : "";
-    return `<li class="ranking-result ${comparison ? (isRight ? "right" : "moved") : ""}" style="--position-delay: ${position * ROW_REVEAL_STEP_MS}ms"><span class="rank">${position + 1}</span><span class="country">${flag ? `<span class="flag" aria-hidden="true">${flag}</span> ` : ""}${displayCountryName(country)}</span><span class="value">${formatFigure(puzzle, value, true)}</span>${result ? `<span class="position-result"><span class="position-mark" aria-hidden="true">${isRight ? "✓" : "×"}</span> ${result}</span>` : ""}</li>`;
+    return `<li class="ranking-result ${comparison ? (isRight ? "right" : "moved") : ""}" style="--position-delay: ${position * ROW_REVEAL_STEP_MS}ms"><span class="rank">${position + 1}</span><span class="country">${entryMark(puzzle, country, flag)}${displayCountryName(country)}</span><span class="value">${formatFigure(puzzle, value, true)}</span>${result ? `<span class="position-result"><span class="position-mark" aria-hidden="true">${isRight ? "✓" : "×"}</span> ${result}</span>` : ""}</li>`;
   }).join("")}</ol></section>`;
   return `<div class="ranking-comparison${revealPlacements ? " reveal-placements" : ""}${round.solved ? " perfect-ranking" : ""}" style="--positions: ${correct.length}" aria-label="Your submitted ranking compared with the correct ranking">${column("Your order", submitted, true)}${column("Correct order", correct, false)}</div>`;
 }
@@ -355,9 +357,25 @@ function keepCountryGuessVisible() {
 window.visualViewport?.addEventListener("scroll", placeCountrySuggestions);
 window.addEventListener("scroll", placeCountrySuggestions, {passive: true});
 const footballGuessCatalog = football ? payload.guessNames.map(name => ({name, code: "", flag: ""})) : [];
+const footballNames = new Set(footballGuessCatalog.map(({name}) => normalize(name)));
+const footballSurnames = new Map();
+if (entity === "player") {
+  for (const name of footballNames) {
+    const surname = name.replace(/ (jr|sr|ii|iii|iv|v)$/, "").split(" ").at(-1);
+    const matches = footballSurnames.get(surname) || [];
+    matches.push(name);
+    footballSurnames.set(surname, matches);
+  }
+}
 function footballGuessKey(value) {
   const key = normalize(value);
-  return payload.aliases?.[key] || key;
+  return Object.hasOwn(payload.aliases || {}, key) ? payload.aliases[key] : key;
+}
+function footballGuess(value) {
+  const key = footballGuessKey(value);
+  if (footballNames.has(key) || key !== normalize(value)) return key;
+  const matches = footballSurnames.get(key) || [];
+  return matches.length > 1 ? null : matches[0] || key;
 }
 function countryGuessHelp(remaining) {
   return `${remaining} ${remaining === 1 ? "guess" : "guesses"} left · one point per ${entity} found.`;
@@ -395,6 +413,81 @@ function welcomeAtlas() {
     </svg>
   </div>`;
 }
+function welcomeFootballPlay() {
+  return `<svg class="football-play-diagram" viewBox="0 0 720 220" role="img" aria-label="Football play diagram showing X players and O defenders running routes.">
+    <rect class="football-field-border" x="24" y="10" width="672" height="200"/>
+    <path class="football-yard-lines" d="M108 10v200 M192 10v200 M276 10v200 M360 10v200 M444 10v200 M528 10v200 M612 10v200"/>
+    <path class="football-hash-marks" d="M104 66h8 M104 74h8 M104 146h8 M104 154h8 M188 66h8 M188 74h8 M188 146h8 M188 154h8 M272 66h8 M272 74h8 M272 146h8 M272 154h8 M356 66h8 M356 74h8 M356 146h8 M356 154h8 M440 66h8 M440 74h8 M440 146h8 M440 154h8 M524 66h8 M524 74h8 M524 146h8 M524 154h8 M608 66h8 M608 74h8 M608 146h8 M608 154h8"/>
+    <path class="football-line-of-scrimmage" d="M360 13v194"/>
+    <path class="football-play-route" data-play-path="receiver" d="M205 84 C238 84 270 82 303 80 Q316 79 325 68 L363 38 Q374 29 388 29 H518"/>
+    <path class="football-play-route football-play-route-secondary" data-play-path="slot" d="M245 164 H319 Q336 164 346 150 L382 113 Q392 103 407 103 H455"/>
+    <path fill="none" stroke="none" data-play-path="defender" d="M423 78 Q402 78 389 65 Q410 44 443 47 L499 48"/>
+    <path fill="none" stroke="none" data-play-path="pass" d="M181 120 Q346 19 518 29"/>
+    <g class="football-x-players" aria-hidden="true">
+      <text x="173" y="126">X</text><text x="263" y="117">X</text><text x="280" y="190">X</text>
+      <text x="245" y="164" data-play-player="slot">X</text>
+    </g>
+    <g class="football-o-players" aria-hidden="true">
+      <text x="423" y="78" data-play-player="defender">O</text>
+      <text x="463" y="125">O</text><text x="426" y="169">O</text><text x="529" y="91">O</text><text x="550" y="190">O</text>
+    </g>
+    <text class="football-running-x" x="205" y="84" data-play-player="receiver" aria-hidden="true">X</text>
+    <circle class="football-play-ball" r="6" opacity="0" aria-hidden="true"/>
+  </svg>`;
+}
+function animateFootballPlay(diagram) {
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  if (reducedMotion.matches) return;
+
+  const routes = [
+    {name: "receiver", start: 380, end: 2050, trail: true},
+    {name: "slot", start: 440, end: 1910, trail: true},
+    {name: "defender", start: 650, end: 2140}
+  ].map(route => {
+    const path = diagram.querySelector(`[data-play-path="${route.name}"]`);
+    const player = diagram.querySelector(`[data-play-player="${route.name}"]`);
+    const length = path.getTotalLength();
+    if (route.trail) {
+      path.style.strokeDasharray = `${length} ${length}`;
+      path.style.strokeDashoffset = length;
+      path.style.visibility = "hidden";
+    }
+    return {...route, path, player, length};
+  });
+  const pass = diagram.querySelector('[data-play-path="pass"]');
+  const passLength = pass.getTotalLength();
+  const ball = diagram.querySelector(".football-play-ball");
+  const started = performance.now();
+  const progressBetween = (time, start, end) => Math.max(0, Math.min(1, (time - start) / (end - start)));
+
+  function drawFrame(now) {
+    if (!diagram.isConnected) return;
+    const elapsed = now - started;
+    const time = reducedMotion.matches ? 2140 : elapsed;
+    for (const {start, end, trail, path, player, length} of routes) {
+      const progress = progressBetween(time, start, end);
+      const eased = progress * progress * (3 - 2 * progress);
+      const distance = length * eased;
+      const point = path.getPointAtLength(distance);
+      player.setAttribute("x", point.x);
+      player.setAttribute("y", point.y);
+      if (trail) {
+        path.style.visibility = progress > 0 ? "" : "hidden";
+        path.style.strokeDashoffset = length - distance;
+      }
+    }
+    if (time >= 1490 && time < 2050) {
+      const point = pass.getPointAtLength(passLength * progressBetween(time, 1490, 2050));
+      ball.setAttribute("cx", point.x);
+      ball.setAttribute("cy", point.y);
+      ball.setAttribute("opacity", "1");
+    } else {
+      ball.setAttribute("opacity", "0");
+    }
+    if (time < 2140) requestAnimationFrame(drawFrame);
+  }
+  requestAnimationFrame(drawFrame);
+}
 function showAtlasWhenReady(atlas) {
   const image = atlas.querySelector("img");
   async function ready() {
@@ -427,7 +520,7 @@ function show(focus, answerHaptic, questionTransition = false) {
     game.innerHTML = `
       <section class="welcome">
         <h2 tabindex="-1">How to play</h2>
-        ${football ? `<p class="football-theme"><strong>${theme}</strong></p>` : welcomeAtlas()}
+        ${football ? `<p class="football-theme"><strong>${theme}</strong></p>${welcomeFootballPlay()}` : welcomeAtlas()}
         <p>Five quick rounds · up to ${MAX_GAME_POINTS} points.</p>
         <ol><li><strong>Rounds 1–2 · Choose the statistic</strong></li>
         <li><strong>Round 3 · Odd one out</strong></li>
@@ -436,7 +529,8 @@ function show(focus, answerHaptic, questionTransition = false) {
         <button class="primary" id="start">Start puzzle</button>
       </section>`;
     game.querySelector("#start").onclick = startDailyGame;
-    if (!football) showAtlasWhenReady(game.querySelector(".atlas-route"));
+    if (football) animateFootballPlay(game.querySelector(".football-play-diagram"));
+    else showAtlasWhenReady(game.querySelector(".atlas-route"));
     if (focus) focusScreenStart("h2");
     return;
   }
@@ -483,7 +577,6 @@ function show(focus, answerHaptic, questionTransition = false) {
       const shareUrl = new URL("https://playgofigure.com/");
       if (football) {
         shareUrl.pathname = "/nfl/";
-        shareUrl.searchParams.set("day", catalog.pilotDay);
       };
       const scheduledDate = manifest.releaseSchedule?.find(item => item.edition === edition)?.date;
       const scorecardDate = football || edition === "playtest" ? null : gameDate || scheduledDate;
@@ -558,21 +651,22 @@ function show(focus, answerHaptic, questionTransition = false) {
   const questionNote = puzzle.questionNote ? `<p class="message question-note">${puzzle.questionNote}</p>` : "";
   const questionTitle = ranking ? (football ? "Put them in order" : "Rank the countries") : countryBoard ? `Find ${entities}` : oddOneOut ? "Pick the odd one out" : "Guess the metric";
   const questionContent = ranking
-    ? finished ? rankingComparison(puzzle, round, focus === "reveal" && round.outcome !== "Gave up") : rankingView(puzzle,round)
+    ? finished ? rankingComparison(puzzle, round, focus === "reveal" && round.outcome !== "Gave up") : rankingView(puzzle, round, football ? "players" : "countries")
     : countryBoard ? countryBoardView(puzzle, round, finished,
       focus === "reveal" && !window.matchMedia("(prefers-reduced-motion: reduce)").matches,
       finished ? "" : countryGuessView(guessStatus, remaining))
     : oddOneOut ? oddOneOutView(puzzle,round,finished)
     : expandableCountryList(puzzle.rows.map(([flag, country, value, rank], i) =>
-      `<li class="row"><span class="rank">${rank ?? i + 1}</span><span class="country">${flag ? `<span class="flag" aria-hidden="true">${flag}</span> ` : ""}${displayCountryName(country)}</span><span class="value">${formatFigure(puzzle, value, finished, showUnits)}</span></li>`
-    ), {limit: 5, expanded: round.expanded, label: football ? "Figures" : "Ranked countries"});
+      `<li class="row">${football && choice ? "" : `<span class="rank">${rank ?? i + 1}</span>`}<span class="country">${entryMark(puzzle, country, flag)}${displayCountryName(country)}</span><span class="value">${formatFigure(puzzle, value, finished, showUnits)}</span></li>`
+    ), {limit: 5, expanded: round.expanded, label: football ? "Figures" : "Ranked countries",
+      boardClass: football && choice ? "football-choice-figures" : ""});
   const pointUnit = maxPoints === 1 ? "point" : "points";
   const resultSummary = finished ? `
     <div class="result-heading is-${resultKind}${rankingPartial ? " ranking-partial" : ""}${focus === "reveal" ? " is-fresh" : ""}" tabindex="-1"
       role="group" aria-label="${resultLabel}. ${round.score} of ${maxPoints} ${pointUnit} earned.">
       <p class="outcome" role="status">${resultLabel}</p>
       <p class="points-earned"><span aria-hidden="true">${round.score ? "+" : ""}<span data-score-counter>${round.score && animateScore ? "0" : round.score}</span> / ${maxPoints} ${pointUnit}</span><span class="sr-only">${round.score} of ${maxPoints} ${pointUnit} earned</span></p>
-      <h2 id="answer" class="answer-title">${puzzle.answer}</h2>
+      <h2 id="answer" class="answer-title">${puzzle.rankingTitle || puzzle.answer}</h2>
       ${rankingPartial ? '<p class="message ranking-credit-rule">1 point for each ' + (football ? "entry" : "country") + ' in the right spot.</p>' : ""}
     </div>` : "";
   game.innerHTML = `
@@ -676,7 +770,12 @@ function show(focus, answerHaptic, questionTransition = false) {
         event.preventDefault();
         const value = input.value;
         const code = football ? null : input.dataset.countryCode || countryCodeForName(value);
-        const canonicalGuess = football ? footballGuessKey(value) : canonicalCountry(value);
+        const canonicalGuess = football ? footballGuess(value) : canonicalCountry(value);
+        if (canonicalGuess === null) {
+          status.textContent = "More than one player has that last name. Choose a full name.";
+          input.focus({preventScroll: true});
+          return;
+        }
         const guess = code ? `iso:${code}` : canonicalGuess;
         if (!guess) return;
         if (round.guesses.includes(guess)) {
@@ -742,6 +841,7 @@ function show(focus, answerHaptic, questionTransition = false) {
         } else if (event.key === "Enter" && active >= 0) {
           event.preventDefault();
           selectSuggestion(options[active]);
+          if (football) countryGuessForm.requestSubmit();
         }
       });
       // Keep focus on the field for taps while letting a swipe scroll the list.
@@ -758,7 +858,7 @@ function show(focus, answerHaptic, questionTransition = false) {
       round.solved=selected==="odd-out";
       round.score=scoreChoice(state.index,round.solved);
       round.outcome=round.solved?"Correct":"Incorrect";
-      round.pairReport=puzzle.oddThreshold ? `${puzzle.oddOut.country} finished below ${puzzle.oddThreshold}.` : round.solved
+      round.pairReport=puzzle.oddThreshold ? `${puzzle.oddOut.country} had the fewest ${puzzle.answer.toLowerCase()}.` : round.solved
         ? `${puzzle.oddOut.country} is outside the top five for this category.`
         : `${puzzle.oddOut.country} is the only choice outside the top five for this category.`;
       trackQuestionCompleted(puzzle,round);
