@@ -5,43 +5,26 @@ const path = require('node:path');
 const api = require('../dist/board-assists.js');
 const fresh = () => ({score:null, hits:[], guesses:[]});
 
-test('one shortlist unlock costs one point for the entire round and cannot charge again', () => {
-  const round = fresh();
-  assert.equal(api.use(round, 'shortlist'), true);
-  assert.equal(api.cost(round), 1);
-  for (let i=0;i<5;i++) {
-    assert.equal(api.use(round, 'shortlist'), false);
-    round.guesses.push(`guess-${i}`);
-    assert.equal(api.cost(round),1);
-  }
-  assert.equal(api.use(fresh(),'continents'),false);
-  assert.equal(api.use(fresh(),'reveal'),false);
-  assert.equal(api.use({...fresh(),score:0},'shortlist'),false);
-});
-test('default continent descriptions are free and only a shortlist unlock changes the score', () => {
-  for (let hits=0;hits<=5;hits++) for (const paid of [false,true]) {
-    const round={...fresh(),hits:Array.from({length:hits},(_,i)=>i),assistUsed:{shortlist:paid}};
-    assert.equal(api.score(round),Math.max(0,hits-(paid?1:0)));
-  }
-  assert.equal(api.score({...fresh(),hits:[0,0,1]}),2);
-  assert.equal(api.score({...fresh(),hits:[0,1,2,3,4,5,6]}),5);
-});
 test('miss feedback gives a real source rank and never invents one for missing data', () => {
   const data={countries:{BR:{name:'Brazil',rank:10}}};
   assert.match(api.missFeedback(data,'BR',9), /Brazil is #10/);
   assert.equal(api.missFeedback(data,'XX',9),'Not on the board.');
 });
-test('all prototype shortlists include every valid answer plus plausible source-backed decoys', () => {
+test('continent metadata matches every board position without offering a shortlist', () => {
   const root=path.resolve(__dirname,'../dist');
   const manifest=JSON.parse(fs.readFileSync(path.join(root,'theme-content/manifest.json')));
-  for (const theme of manifest.themes) {
+  for(const theme of manifest.themes) {
     const data=JSON.parse(fs.readFileSync(path.join(root,'assist-content',theme.file)));
     const board=JSON.parse(fs.readFileSync(path.join(root,'theme-content',theme.file))).questions[3];
-    assert.ok(data.shortlist.length>=15 && data.shortlist.length<=18);
-    assert.equal(new Set(data.shortlist).size,data.shortlist.length);
-    assert.equal(data.shortlist.filter(code=>data.countries[code].rank<=board.boardLimit).length,board.boardLimit);
-    assert.ok(data.shortlist.every(code=>data.countries[code]?.continent));
+    assert.equal(Object.hasOwn(data,'shortlist'),false);
+    for(const row of board.rows.slice(0,board.boardLimit)) {
+      const code=[...row[0]].map(c=>String.fromCharCode(c.codePointAt(0)-127397)).join('');
+      assert.equal(data.countries[code].rank,row[3]);
+      assert.ok(data.countries[code].continent);
+    }
   }
+  assert.equal(api.use,undefined);
+  assert.equal(api.cost,undefined);
 });
 
 test('source country names with and match the browser country names with ampersands', () => {

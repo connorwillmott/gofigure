@@ -3,7 +3,7 @@
 import json
 from html.parser import HTMLParser
 from pathlib import Path
-from build_country_theme_games import ROOT, load_source_data, playable_rows, country_name, FAMILIAR_COUNTRIES
+from build_country_theme_games import ROOT, load_source_data, playable_rows, country_name
 
 class TableParser(HTMLParser):
     def __init__(self):
@@ -40,15 +40,8 @@ def main():
     for theme in manifest['themes']:
         payload=json.loads((ROOT/'content/theme-editions'/theme['file']).read_text());board=payload['questions'][3]
         rows=playable_rows(sources[payload['sourceDatasets'][4]]);n=board['boardLimit']
-        # Three nearby outsiders and five familiar contenders make plausible decoys.
-        decoys=rows[n:n+3]
-        available=[r for r in rows[n+3:] if r not in decoys]
-        available.sort(key=lambda r:(r['iso3'] not in FAMILIAR_COUNTRIES,r['gameRank']))
-        decoys+=available[:5]
-        shortlist=[r['iso2'] for r in rows[:n]+decoys]
         ranks={r['iso2']:{'name':country_name(r),'rank':i+1,'continent':geo['continents'][r['iso2']]} for i,r in enumerate(rows)}
-        assert len(set(shortlist))==len(shortlist) and n+5<=len(shortlist)<=18
-        data={'source':board['source'],'year':board['year'],'geographySource':geo['source'],'shortlist':shortlist,'countries':ranks}
+        data={'source':board['source'],'year':board['year'],'geographySource':geo['source'],'countries':ranks}
         (out/theme['file']).write_text(json.dumps(data,ensure_ascii=False,indent=2)+'\n')
     page=(ROOT/'tools/assist-review/index.html').read_text().replace('../../dist/','../').replace('../../content/theme-editions/','../theme-content/')
     (ROOT/'dist/assist-review').mkdir(exist_ok=True)

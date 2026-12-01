@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#2339bd">
 <meta name="robots" content="noindex,nofollow">
-<title>Go Figure — Round 5 assist prototype</title>
+<title>Go Figure — Round 5 continent prototype</title>
 <link rel="stylesheet" href="../../dist/game.css">
 <link rel="stylesheet" href="../../dist/arcade.css">
 <link rel="stylesheet" href="../../dist/board-assists.css">
@@ -31,7 +31,7 @@
 <main class="shell" id="game"><p role="status">Loading playable draft…</p></main>
 <details class="shell theme-review-tools" open><summary>Round 5 prototype · Review controls</summary>
   <div class="prototype-controls"><button type="button" id="try-board" disabled>Jump to round 5</button><a id="original-version" href="https://gofigure-git-preview-country-theme-review-go-figure2.vercel.app/theme-review/">Original version</a></div>
-  <p class="message">Continents are free. Unlock the shortlist once for 1 point and reuse it for every guess.</p>
+  <label class="rank-feedback-control"><input type="checkbox" id="prototype-rank-feedback" checked> Show ranks after missed guesses</label>
   <div class="theme-review-picker"><label for="theme-select">Theme</label><select id="theme-select" aria-label="Choose a country theme"></select></div>
 </details>
 <dialog class="restart" id="restart-dialog" aria-labelledby="restart-title">
@@ -67,7 +67,13 @@
   document.querySelector("#theme-title").textContent = entry.title;
   const date = new Intl.DateTimeFormat("en-CA", {timeZone:"America/Los_Angeles",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date());
   payload.questions[3].assistData = await getJSON(`../../dist/assist-content/${entry.file}`);
-  window.GoFigureBoardAssistConfig = {enabled:true};
+  window.GoFigureBoardAssistConfig = {enabled:true, rankFeedback:localStorage.getItem("gofigure-prototype-rank-feedback") !== "off"};
+  const feedback = document.querySelector("#prototype-rank-feedback");
+  feedback.checked = window.GoFigureBoardAssistConfig.rankFeedback;
+  feedback.onchange = () => {
+    window.GoFigureBoardAssistConfig.rankFeedback = feedback.checked;
+    localStorage.setItem("gofigure-prototype-rank-feedback", feedback.checked ? "on" : "off");
+  };
   document.querySelector("#original-version").href += `?theme=${encodeURIComponent(themeId)}`;
   window.GoFigureUrlContext = {reviewMode:true, requested:payload.id, shareReferral:false};
   window.GoFigureCatalog = Promise.resolve({
