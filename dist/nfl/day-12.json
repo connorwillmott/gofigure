@@ -1,31 +1,31 @@
 {
-  "revision": 4,
+  "revision": 7,
   "theme": "Brady’s Super Bowls",
   "entity": "team",
   "questions": [
     {
       "type": "choice",
-      "answer": "Receiving touchdowns",
+      "answer": "Games played",
       "rows": [
         [
           "",
-          "Martellus Bennett",
-          "7"
-        ],
-        [
-          "",
-          "James White",
-          "5"
-        ],
-        [
-          "",
-          "Chris Hogan",
-          "4"
-        ],
-        [
-          "",
           "Julian Edelman",
-          "3"
+          "16"
+        ],
+        [
+          "",
+          "Malcolm Mitchell",
+          "12"
+        ],
+        [
+          "",
+          "Danny Amendola",
+          "12"
+        ],
+        [
+          "",
+          "Rob Gronkowski",
+          "8"
         ]
       ],
       "year": 2016,
@@ -33,20 +33,14 @@
       "attribution": "nflverse",
       "detail": "New England Patriots · 2016 regular season",
       "options": [
+        "Games played",
         "Receiving touchdowns",
-        "Kickoff returns",
         "Catches of 20+ yards",
-        "Games with 50+ receiving yards"
+        "Games with 3+ catches"
       ],
       "questionNote": "New England Patriots · 2016 regular season",
       "teamsByPlayer": {
-        "Chris Hogan": [
-          {
-            "name": "New England Patriots",
-            "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/ne.png"
-          }
-        ],
-        "James White": [
+        "Danny Amendola": [
           {
             "name": "New England Patriots",
             "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/ne.png"
@@ -58,7 +52,13 @@
             "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/ne.png"
           }
         ],
-        "Martellus Bennett": [
+        "Malcolm Mitchell": [
+          {
+            "name": "New England Patriots",
+            "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/ne.png"
+          }
+        ],
+        "Rob Gronkowski": [
           {
             "name": "New England Patriots",
             "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/ne.png"
@@ -68,60 +68,60 @@
     },
     {
       "type": "choice",
-      "answer": "Times sacked",
+      "answer": "Receiving yards",
       "rows": [
         [
           "",
-          "Ryan Fitzpatrick",
-          "19"
+          "Chris Hogan",
+          "680"
         ],
         [
           "",
-          "Ben Roethlisberger",
-          "17"
+          "James White",
+          "551"
         ],
         [
           "",
-          "Derek Carr",
-          "16"
+          "Malcolm Mitchell",
+          "401"
         ],
         [
           "",
-          "Tom Brady",
-          "15"
+          "Dion Lewis",
+          "94"
         ]
       ],
       "year": 2016,
       "source": "https://github.com/nflverse/nflverse-data/releases/tag/stats_player",
       "attribution": "nflverse",
-      "detail": "Quarterbacks · 2016 regular season",
+      "detail": "New England Patriots · 2016 regular season",
       "options": [
-        "Times sacked",
-        "Passing touchdowns",
-        "Passing interceptions",
-        "Completions of 40+ yards"
+        "Receiving yards",
+        "Rushing yards",
+        "Yards after the catch",
+        "Yards from scrimmage"
       ],
-      "questionNote": "Quarterbacks · 2016 regular season",
+      "questionNote": "New England Patriots · 2016 regular season",
       "teamsByPlayer": {
-        "Ben Roethlisberger": [
+        "Chris Hogan": [
           {
-            "name": "Pittsburgh Steelers",
-            "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/pit.png"
+            "name": "New England Patriots",
+            "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/ne.png"
           }
         ],
-        "Derek Carr": [
+        "Dion Lewis": [
           {
-            "name": "Las Vegas Raiders",
-            "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/lv.png"
+            "name": "New England Patriots",
+            "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/ne.png"
           }
         ],
-        "Ryan Fitzpatrick": [
+        "James White": [
           {
-            "name": "New York Jets",
-            "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/nyj.png"
+            "name": "New England Patriots",
+            "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/ne.png"
           }
         ],
-        "Tom Brady": [
+        "Malcolm Mitchell": [
           {
             "name": "New England Patriots",
             "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/ne.png"
@@ -322,10 +322,11 @@
       "attribution": "NFL Record & Fact Book",
       "detail": "The board accepts answers in any order.",
       "options": [],
-      "prompt": "Name the six franchises Tom Brady beat in a Super Bowl.",
+      "prompt": "Name the seven franchises Tom Brady beat in a Super Bowl.",
       "boardLimit": 6,
       "hideBoardValues": true,
-      "unrankedBoard": true
+      "unrankedBoard": true,
+      "boardTitle": "Teams Brady beat in a Super Bowl"
     }
   ],
   "aliases": {

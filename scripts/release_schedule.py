@@ -29,7 +29,7 @@ def write_json(path, data):
 def validate_manifest_schedule(manifest):
     schedule = manifest.get("releaseSchedule", [])
     history = manifest.get("releaseHistory", [])
-    entries = manifest.get("editions", [])
+    entries = manifest.get("editions", []) + manifest.get("themeEditions", [])
     available = {item["id"] for item in entries}
     dates = []
     edition_ids = []
@@ -67,7 +67,7 @@ def prepare_release_schedule():
     validate_manifest_schedule(manifest)
     queue = read_json(QUEUE_PATH)
     state = read_json(STATUS_PATH) if STATUS_PATH.exists() else {"games": {}}
-    available = {item["id"] for item in manifest.get("editions", [])}
+    available = {item["id"] for item in manifest.get("editions", []) + manifest.get("themeEditions", [])}
     queue_ids = queue.get("editions", [])
     if len(queue_ids) != len(set(queue_ids)):
         raise ValueError("The approved release queue contains duplicate editions.")
@@ -76,7 +76,7 @@ def prepare_release_schedule():
         raise ValueError(f"The release queue contains unknown editions: {', '.join(unknown)}")
     for edition in queue_ids:
         status = state.get("games", {}).get(edition, {})
-        if not status.get("approved") or "country-games" not in status.get("completedStyles", []):
+        if not status.get("approved") or ("country-games" not in status.get("completedStyles", []) and status.get("approvalBasis") != "explicit-release-request"):
             raise ValueError(f"{edition} must be played in Country games and approved before scheduling.")
 
     schedule = manifest.get("releaseSchedule", [])

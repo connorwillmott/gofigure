@@ -1,0 +1,1152 @@
+{
+  "schemaVersion": 1,
+  "revision": 2,
+  "id": "THEME-healthy-lives",
+  "themeId": "healthy-lives",
+  "theme": "Healthy Lives",
+  "status": "approved",
+  "sourceDatasets": [
+    "healthy-lives-r1",
+    "healthy-lives-r4",
+    "healthy-lives-r3",
+    "healthy-lives-r5",
+    "healthy-lives-r2"
+  ],
+  "questions": [
+    {
+      "level": "Easy",
+      "answer": "Deaths before age 5 (per 1,000 births)",
+      "aliases": [
+        "Deaths before age 5 (per 1,000 births)",
+        "Deaths before age five",
+        "Mortality rate, under-5 (per 1,000 live births)"
+      ],
+      "hot": [],
+      "warm": [],
+      "detail": "Estimated number of children who die before age 5 for every 1,000 live births. Reported for 193 countries. Values are rounded to one decimal place.",
+      "source": "https://api.worldbank.org/v2/country/all/indicator/SH.DYN.MORT?date=2023&format=json&per_page=400",
+      "sourceApi": "https://api.worldbank.org/v2/country/all/indicator/SH.DYN.MORT?date=2023&format=json&per_page=400",
+      "attribution": "World Bank World Development Indicators",
+      "year": "2023",
+      "indicatorCode": "SH.DYN.MORT",
+      "metricFamily": "healthy-lives",
+      "unitFormat": {
+        "prefix": "",
+        "suffix": " per 1,000 births",
+        "hideInQuestion": true
+      },
+      "rows": [
+        [
+          "🇳🇬",
+          "Nigeria",
+          "116.8",
+          1
+        ],
+        [
+          "🇵🇰",
+          "Pakistan",
+          "57.8",
+          24
+        ],
+        [
+          "🇮🇳",
+          "India",
+          "28.0",
+          63
+        ],
+        [
+          "🇧🇷",
+          "Brazil",
+          "14.4",
+          101
+        ],
+        [
+          "🇯🇵",
+          "Japan",
+          "2.4",
+          187
+        ],
+        [
+          "🇳🇪",
+          "Niger",
+          "113.5",
+          2
+        ],
+        [
+          "🇨🇫",
+          "Central African Republic",
+          "92.6",
+          8
+        ],
+        [
+          "🇦🇫",
+          "Afghanistan",
+          "54.9",
+          25
+        ],
+        [
+          "🇱🇦",
+          "Laos",
+          "30.5",
+          60
+        ],
+        [
+          "🇹🇷",
+          "Turkey (Türkiye)",
+          "13.8",
+          105
+        ]
+      ],
+      "type": "choice",
+      "questionNote": null,
+      "options": [
+        "Deaths before age 5 (per 1,000 births)",
+        "Teen births per 1,000 girls (15–19)",
+        "Road deaths per million people",
+        "Doctors per 100,000 people"
+      ],
+      "clueSample": true
+    },
+    {
+      "level": "Moderate",
+      "answer": "Health spending (% of GDP)",
+      "aliases": [
+        "Health spending (% of GDP)",
+        "Health spending",
+        "Current health expenditure (% of GDP)"
+      ],
+      "hot": [],
+      "warm": [],
+      "detail": "Current spending on health care by governments, businesses, and people, compared with the size of the economy. Reported for 192 countries. Values are rounded to one decimal place.",
+      "source": "https://api.worldbank.org/v2/country/all/indicator/SH.XPD.CHEX.GD.ZS?date=2022&format=json&per_page=400",
+      "sourceApi": "https://api.worldbank.org/v2/country/all/indicator/SH.XPD.CHEX.GD.ZS?date=2022&format=json&per_page=400",
+      "attribution": "World Bank World Development Indicators",
+      "year": "2022",
+      "indicatorCode": "SH.XPD.CHEX.GD.ZS",
+      "metricFamily": "healthy-lives",
+      "unitFormat": {
+        "prefix": "",
+        "suffix": "%",
+        "hideInQuestion": true
+      },
+      "rows": [
+        [
+          "🇺🇸",
+          "United States",
+          "16.5",
+          4
+        ],
+        [
+          "🇫🇷",
+          "France",
+          "11.8",
+          12
+        ],
+        [
+          "🇧🇷",
+          "Brazil",
+          "9.4",
+          37
+        ],
+        [
+          "🇨🇳",
+          "China",
+          "5.9",
+          105
+        ],
+        [
+          "🇮🇳",
+          "India",
+          "3.4",
+          169
+        ],
+        [
+          "🇦🇫",
+          "Afghanistan",
+          "23.1",
+          1
+        ],
+        [
+          "🇱🇸",
+          "Lesotho",
+          "12.9",
+          8
+        ],
+        [
+          "🇳🇱",
+          "Netherlands",
+          "10.0",
+          25
+        ],
+        [
+          "🇱🇻",
+          "Latvia",
+          "8.1",
+          60
+        ],
+        [
+          "🇷🇼",
+          "Rwanda",
+          "5.9",
+          104
+        ]
+      ],
+      "type": "choice",
+      "questionNote": null,
+      "options": [
+        "Health spending (% of GDP)",
+        "Government education spending (% of GDP)",
+        "Military spending (% of GDP)",
+        "Spending on research (% of GDP)"
+      ],
+      "clueSample": true
+    },
+    {
+      "level": "Easy",
+      "answer": "Hospital beds per 1,000 people",
+      "aliases": [
+        "Hospital beds per 1,000 people",
+        "Hospital beds",
+        "Hospital beds (per 1,000 people)"
+      ],
+      "hot": [],
+      "warm": [],
+      "detail": "Number of hospital beds for every 1,000 people. Reported for 111 countries. Values are rounded to one decimal place.",
+      "source": "https://api.worldbank.org/v2/country/all/indicator/SH.MED.BEDS.ZS?date=2022&format=json&per_page=400",
+      "sourceApi": "https://api.worldbank.org/v2/country/all/indicator/SH.MED.BEDS.ZS?date=2022&format=json&per_page=400",
+      "attribution": "World Bank World Development Indicators",
+      "year": "2022",
+      "indicatorCode": "SH.MED.BEDS.ZS",
+      "metricFamily": "healthy-lives",
+      "unitFormat": {
+        "prefix": "",
+        "suffix": " per 1,000 people",
+        "hideInQuestion": true
+      },
+      "rows": [
+        [
+          "🇰🇷",
+          "South Korea",
+          "12.8",
+          1
+        ],
+        [
+          "🇯🇵",
+          "Japan",
+          "12.6",
+          2
+        ],
+        [
+          "🇧🇾",
+          "Belarus",
+          "9.9",
+          3
+        ],
+        [
+          "🇲🇳",
+          "Mongolia",
+          "8.8",
+          4
+        ],
+        [
+          "🇧🇬",
+          "Bulgaria",
+          "8.0",
+          5
+        ],
+        [
+          "🇩🇪",
+          "Germany",
+          "7.6",
+          6
+        ],
+        [
+          "🇷🇴",
+          "Romania",
+          "7.2",
+          7
+        ],
+        [
+          "🇷🇺",
+          "Russia",
+          "6.8",
+          8
+        ],
+        [
+          "🇦🇹",
+          "Austria",
+          "6.7",
+          9
+        ],
+        [
+          "🇭🇺",
+          "Hungary",
+          "6.6",
+          10
+        ]
+      ],
+      "type": "free",
+      "questionNote": null,
+      "options": [
+        "Hospital beds per 1,000 people"
+      ]
+    },
+    {
+      "level": "Expert",
+      "answer": "Doctors per 1,000 people",
+      "aliases": [
+        "Doctors per 1,000 people",
+        "Doctors",
+        "Physicians (per 1,000 people)"
+      ],
+      "hot": [],
+      "warm": [],
+      "detail": "Number of medical doctors, including generalists and specialists, for every 1,000 people. Reported for 125 countries. Values are rounded to one decimal place. Board ranks cover countries with reported data, excluding territories.",
+      "source": "https://api.worldbank.org/v2/country/all/indicator/SH.MED.PHYS.ZS?date=2022&format=json&per_page=400",
+      "sourceApi": "https://api.worldbank.org/v2/country/all/indicator/SH.MED.PHYS.ZS?date=2022&format=json&per_page=400",
+      "attribution": "World Bank World Development Indicators",
+      "year": "2022",
+      "indicatorCode": "SH.MED.PHYS.ZS",
+      "metricFamily": "healthy-lives",
+      "unitFormat": {
+        "prefix": "",
+        "suffix": " per 1,000 people",
+        "hideInQuestion": true
+      },
+      "rows": [
+        [
+          "🇸🇨",
+          "Seychelles",
+          "6.6",
+          1
+        ],
+        [
+          "🇬🇷",
+          "Greece",
+          "6.6",
+          2
+        ],
+        [
+          "🇵🇹",
+          "Portugal",
+          "5.9",
+          3
+        ],
+        [
+          "🇬🇪",
+          "Georgia",
+          "5.5",
+          4
+        ],
+        [
+          "🇦🇷",
+          "Argentina",
+          "5.4",
+          5
+        ],
+        [
+          "🇦🇹",
+          "Austria",
+          "5.4",
+          6
+        ],
+        [
+          "🇦🇩",
+          "Andorra",
+          "5.2",
+          7
+        ],
+        [
+          "🇷🇺",
+          "Russia",
+          "5.1",
+          8
+        ],
+        [
+          "🇳🇴",
+          "Norway",
+          "4.9",
+          9
+        ],
+        [
+          "🇺🇾",
+          "Uruguay",
+          "4.7",
+          10
+        ]
+      ],
+      "type": "free",
+      "questionNote": null,
+      "options": [
+        "Doctors per 1,000 people"
+      ],
+      "boardLimit": 9,
+      "clueSample": false,
+      "boardHintNote": "",
+      "boardScopeNote": "Countries with reported data; territories excluded.",
+      "rankingScope": "countries-with-data",
+      "assistData": {
+        "source": "https://api.worldbank.org/v2/country/all/indicator/SH.MED.PHYS.ZS?date=2022&format=json&per_page=400",
+        "year": "2022",
+        "geographySource": "https://unstats.un.org/unsd/methodology/m49/overview/",
+        "countries": {
+          "SC": {
+            "name": "Seychelles",
+            "rank": 1,
+            "continent": "Africa"
+          },
+          "GR": {
+            "name": "Greece",
+            "rank": 2,
+            "continent": "Europe"
+          },
+          "PT": {
+            "name": "Portugal",
+            "rank": 3,
+            "continent": "Europe"
+          },
+          "GE": {
+            "name": "Georgia",
+            "rank": 4,
+            "continent": "Asia"
+          },
+          "AR": {
+            "name": "Argentina",
+            "rank": 5,
+            "continent": "South America"
+          },
+          "AT": {
+            "name": "Austria",
+            "rank": 6,
+            "continent": "Europe"
+          },
+          "AD": {
+            "name": "Andorra",
+            "rank": 7,
+            "continent": "Europe"
+          },
+          "RU": {
+            "name": "Russia",
+            "rank": 8,
+            "continent": "Europe"
+          },
+          "NO": {
+            "name": "Norway",
+            "rank": 9,
+            "continent": "Europe"
+          },
+          "UY": {
+            "name": "Uruguay",
+            "rank": 10,
+            "continent": "South America"
+          },
+          "BY": {
+            "name": "Belarus",
+            "rank": 11,
+            "continent": "Europe"
+          },
+          "SM": {
+            "name": "San Marino",
+            "rank": 12,
+            "continent": "Europe"
+          },
+          "DE": {
+            "name": "Germany",
+            "rank": 13,
+            "continent": "Europe"
+          },
+          "MT": {
+            "name": "Malta",
+            "rank": 14,
+            "continent": "Europe"
+          },
+          "CH": {
+            "name": "Switzerland",
+            "rank": 15,
+            "continent": "Europe"
+          },
+          "LT": {
+            "name": "Lithuania",
+            "rank": 16,
+            "continent": "Europe"
+          },
+          "IS": {
+            "name": "Iceland",
+            "rank": 17,
+            "continent": "Europe"
+          },
+          "CZ": {
+            "name": "Czech Republic (Czechia)",
+            "rank": 18,
+            "continent": "Europe"
+          },
+          "BG": {
+            "name": "Bulgaria",
+            "rank": 19,
+            "continent": "Europe"
+          },
+          "ES": {
+            "name": "Spain",
+            "rank": 20,
+            "continent": "Europe"
+          },
+          "IT": {
+            "name": "Italy",
+            "rank": 21,
+            "continent": "Europe"
+          },
+          "MD": {
+            "name": "Moldova",
+            "rank": 22,
+            "continent": "Europe"
+          },
+          "MN": {
+            "name": "Mongolia",
+            "rank": 23,
+            "continent": "Asia"
+          },
+          "AU": {
+            "name": "Australia",
+            "rank": 24,
+            "continent": "Oceania"
+          },
+          "HR": {
+            "name": "Croatia",
+            "rank": 25,
+            "continent": "Europe"
+          },
+          "PY": {
+            "name": "Paraguay",
+            "rank": 26,
+            "continent": "South America"
+          },
+          "NL": {
+            "name": "Netherlands",
+            "rank": 27,
+            "continent": "Europe"
+          },
+          "KZ": {
+            "name": "Kazakhstan",
+            "rank": 28,
+            "continent": "Asia"
+          },
+          "SK": {
+            "name": "Slovakia",
+            "rank": 29,
+            "continent": "Europe"
+          },
+          "IL": {
+            "name": "Israel",
+            "rank": 30,
+            "continent": "Asia"
+          },
+          "US": {
+            "name": "United States",
+            "rank": 31,
+            "continent": "North America"
+          },
+          "RO": {
+            "name": "Romania",
+            "rank": 32,
+            "continent": "Europe"
+          },
+          "NZ": {
+            "name": "New Zealand",
+            "rank": 33,
+            "continent": "Oceania"
+          },
+          "BE": {
+            "name": "Belgium",
+            "rank": 34,
+            "continent": "Europe"
+          },
+          "CY": {
+            "name": "Cyprus",
+            "rank": 35,
+            "continent": "Asia"
+          },
+          "SA": {
+            "name": "Saudi Arabia",
+            "rank": 36,
+            "continent": "Asia"
+          },
+          "EE": {
+            "name": "Estonia",
+            "rank": 37,
+            "continent": "Europe"
+          },
+          "HU": {
+            "name": "Hungary",
+            "rank": 38,
+            "continent": "Europe"
+          },
+          "PL": {
+            "name": "Poland",
+            "rank": 39,
+            "continent": "Europe"
+          },
+          "LV": {
+            "name": "Latvia",
+            "rank": 40,
+            "continent": "Europe"
+          },
+          "SI": {
+            "name": "Slovenia",
+            "rank": 41,
+            "continent": "Europe"
+          },
+          "IE": {
+            "name": "Ireland",
+            "rank": 42,
+            "continent": "Europe"
+          },
+          "AM": {
+            "name": "Armenia",
+            "rank": 43,
+            "continent": "Asia"
+          },
+          "FR": {
+            "name": "France",
+            "rank": 44,
+            "continent": "Europe"
+          },
+          "AZ": {
+            "name": "Azerbaijan",
+            "rank": 45,
+            "continent": "Asia"
+          },
+          "CL": {
+            "name": "Chile",
+            "rank": 46,
+            "continent": "South America"
+          },
+          "GB": {
+            "name": "United Kingdom",
+            "rank": 47,
+            "continent": "Europe"
+          },
+          "CN": {
+            "name": "China",
+            "rank": 48,
+            "continent": "Asia"
+          },
+          "RS": {
+            "name": "Serbia",
+            "rank": 49,
+            "continent": "Europe"
+          },
+          "BB": {
+            "name": "Barbados",
+            "rank": 50,
+            "continent": "North America"
+          },
+          "MK": {
+            "name": "North Macedonia",
+            "rank": 51,
+            "continent": "Europe"
+          },
+          "AE": {
+            "name": "United Arab Emirates",
+            "rank": 52,
+            "continent": "Asia"
+          },
+          "JO": {
+            "name": "Jordan",
+            "rank": 53,
+            "continent": "Asia"
+          },
+          "SG": {
+            "name": "Singapore",
+            "rank": 54,
+            "continent": "Asia"
+          },
+          "CA": {
+            "name": "Canada",
+            "rank": 55,
+            "continent": "North America"
+          },
+          "ME": {
+            "name": "Montenegro",
+            "rank": 56,
+            "continent": "Europe"
+          },
+          "CR": {
+            "name": "Costa Rica",
+            "rank": 57,
+            "continent": "North America"
+          },
+          "JP": {
+            "name": "Japan",
+            "rank": 58,
+            "continent": "Asia"
+          },
+          "KR": {
+            "name": "South Korea",
+            "rank": 59,
+            "continent": "Asia"
+          },
+          "MX": {
+            "name": "Mexico",
+            "rank": 60,
+            "continent": "North America"
+          },
+          "PW": {
+            "name": "Palau",
+            "rank": 61,
+            "continent": "Oceania"
+          },
+          "MY": {
+            "name": "Malaysia",
+            "rank": 62,
+            "continent": "Asia"
+          },
+          "TR": {
+            "name": "Turkey (Türkiye)",
+            "rank": 63,
+            "continent": "Asia"
+          },
+          "DO": {
+            "name": "Dominican Republic",
+            "rank": 64,
+            "continent": "North America"
+          },
+          "OM": {
+            "name": "Oman",
+            "rank": 65,
+            "continent": "Asia"
+          },
+          "TJ": {
+            "name": "Tajikistan",
+            "rank": 66,
+            "continent": "Asia"
+          },
+          "TM": {
+            "name": "Turkmenistan",
+            "rank": 67,
+            "continent": "Asia"
+          },
+          "DZ": {
+            "name": "Algeria",
+            "rank": 68,
+            "continent": "Africa"
+          },
+          "PE": {
+            "name": "Peru",
+            "rank": 69,
+            "continent": "South America"
+          },
+          "PA": {
+            "name": "Panama",
+            "rank": 70,
+            "continent": "North America"
+          },
+          "KG": {
+            "name": "Kyrgyzstan",
+            "rank": 71,
+            "continent": "Asia"
+          },
+          "SV": {
+            "name": "El Salvador",
+            "rank": 72,
+            "continent": "North America"
+          },
+          "MU": {
+            "name": "Mauritius",
+            "rank": 73,
+            "continent": "Africa"
+          },
+          "IQ": {
+            "name": "Iraq",
+            "rank": 74,
+            "continent": "Asia"
+          },
+          "ZA": {
+            "name": "South Africa",
+            "rank": 75,
+            "continent": "Africa"
+          },
+          "CV": {
+            "name": "Cape Verde (Cabo Verde)",
+            "rank": 76,
+            "continent": "Africa"
+          },
+          "BD": {
+            "name": "Bangladesh",
+            "rank": 77,
+            "continent": "Asia"
+          },
+          "ID": {
+            "name": "Indonesia",
+            "rank": 78,
+            "continent": "Asia"
+          },
+          "SZ": {
+            "name": "Eswatini",
+            "rank": 79,
+            "continent": "Africa"
+          },
+          "BT": {
+            "name": "Bhutan",
+            "rank": 80,
+            "continent": "Asia"
+          },
+          "NA": {
+            "name": "Namibia",
+            "rank": 81,
+            "continent": "Africa"
+          },
+          "GA": {
+            "name": "Gabon",
+            "rank": 82,
+            "continent": "Africa"
+          },
+          "ST": {
+            "name": "Sao Tome and Principe",
+            "rank": 83,
+            "continent": "Africa"
+          },
+          "KM": {
+            "name": "Comoros",
+            "rank": 84,
+            "continent": "Africa"
+          },
+          "BW": {
+            "name": "Botswana",
+            "rank": 85,
+            "continent": "Africa"
+          },
+          "NG": {
+            "name": "Nigeria",
+            "rank": 86,
+            "continent": "Africa"
+          },
+          "LA": {
+            "name": "Laos",
+            "rank": 87,
+            "continent": "Asia"
+          },
+          "ZM": {
+            "name": "Zambia",
+            "rank": 88,
+            "continent": "Africa"
+          },
+          "HT": {
+            "name": "Haiti",
+            "rank": 89,
+            "continent": "North America"
+          },
+          "MR": {
+            "name": "Mauritania",
+            "rank": 90,
+            "continent": "Africa"
+          },
+          "GW": {
+            "name": "Guinea-Bissau",
+            "rank": 91,
+            "continent": "Africa"
+          },
+          "AO": {
+            "name": "Angola",
+            "rank": 92,
+            "continent": "Africa"
+          },
+          "KE": {
+            "name": "Kenya",
+            "rank": 93,
+            "continent": "Africa"
+          },
+          "LS": {
+            "name": "Lesotho",
+            "rank": 94,
+            "continent": "Africa"
+          },
+          "DJ": {
+            "name": "Djibouti",
+            "rank": 95,
+            "continent": "Africa"
+          },
+          "GN": {
+            "name": "Guinea",
+            "rank": 96,
+            "continent": "Africa"
+          },
+          "CD": {
+            "name": "DR Congo (Congo-Kinshasa)",
+            "rank": 97,
+            "continent": "Africa"
+          },
+          "ML": {
+            "name": "Mali",
+            "rank": 98,
+            "continent": "Africa"
+          },
+          "UG": {
+            "name": "Uganda",
+            "rank": 99,
+            "continent": "Africa"
+          },
+          "BJ": {
+            "name": "Benin",
+            "rank": 100,
+            "continent": "Africa"
+          },
+          "LR": {
+            "name": "Liberia",
+            "rank": 101,
+            "continent": "Africa"
+          },
+          "MZ": {
+            "name": "Mozambique",
+            "rank": 102,
+            "continent": "Africa"
+          },
+          "CG": {
+            "name": "Republic of the Congo (Congo-Brazzaville)",
+            "rank": 103,
+            "continent": "Africa"
+          },
+          "MG": {
+            "name": "Madagascar",
+            "rank": 104,
+            "continent": "Africa"
+          },
+          "YE": {
+            "name": "Yemen",
+            "rank": 105,
+            "continent": "Asia"
+          },
+          "CI": {
+            "name": "Ivory Coast (Côte d’Ivoire)",
+            "rank": 106,
+            "continent": "Africa"
+          },
+          "GQ": {
+            "name": "Equatorial Guinea",
+            "rank": 107,
+            "continent": "Africa"
+          },
+          "BF": {
+            "name": "Burkina Faso",
+            "rank": 108,
+            "continent": "Africa"
+          },
+          "GH": {
+            "name": "Ghana",
+            "rank": 109,
+            "continent": "Africa"
+          },
+          "CM": {
+            "name": "Cameroon",
+            "rank": 110,
+            "continent": "Africa"
+          },
+          "SL": {
+            "name": "Sierra Leone",
+            "rank": 111,
+            "continent": "Africa"
+          },
+          "TZ": {
+            "name": "Tanzania",
+            "rank": 112,
+            "continent": "Africa"
+          },
+          "ZW": {
+            "name": "Zimbabwe",
+            "rank": 113,
+            "continent": "Africa"
+          },
+          "SN": {
+            "name": "Senegal",
+            "rank": 114,
+            "continent": "Africa"
+          },
+          "ET": {
+            "name": "Ethiopia",
+            "rank": 115,
+            "continent": "Africa"
+          },
+          "GM": {
+            "name": "The Gambia",
+            "rank": 116,
+            "continent": "Africa"
+          },
+          "RW": {
+            "name": "Rwanda",
+            "rank": 117,
+            "continent": "Africa"
+          },
+          "ER": {
+            "name": "Eritrea",
+            "rank": 118,
+            "continent": "Africa"
+          },
+          "TD": {
+            "name": "Chad",
+            "rank": 119,
+            "continent": "Africa"
+          },
+          "TG": {
+            "name": "Togo",
+            "rank": 120,
+            "continent": "Africa"
+          },
+          "BI": {
+            "name": "Burundi",
+            "rank": 121,
+            "continent": "Africa"
+          },
+          "MW": {
+            "name": "Malawi",
+            "rank": 122,
+            "continent": "Africa"
+          },
+          "SS": {
+            "name": "South Sudan",
+            "rank": 123,
+            "continent": "Africa"
+          },
+          "CF": {
+            "name": "Central African Republic",
+            "rank": 124,
+            "continent": "Africa"
+          },
+          "NE": {
+            "name": "Niger",
+            "rank": 125,
+            "continent": "Africa"
+          }
+        }
+      }
+    },
+    {
+      "level": "Medium",
+      "answer": "Births attended by trained health workers (% of births)",
+      "aliases": [
+        "Births attended by trained health workers (% of births)",
+        "Births attended by trained health workers",
+        "Births attended by skilled health staff (% of total)"
+      ],
+      "hot": [],
+      "warm": [],
+      "detail": "Share of births attended by trained health workers. Reported for 86 countries. Values are rounded to one decimal place.",
+      "source": "https://api.worldbank.org/v2/country/all/indicator/SH.STA.BRTC.ZS?date=2019&format=json&per_page=400",
+      "sourceApi": "https://api.worldbank.org/v2/country/all/indicator/SH.STA.BRTC.ZS?date=2019&format=json&per_page=400",
+      "attribution": "World Bank World Development Indicators",
+      "year": "2019",
+      "indicatorCode": "SH.STA.BRTC.ZS",
+      "metricFamily": "healthy-lives",
+      "unitFormat": {
+        "prefix": "",
+        "suffix": "%",
+        "hideInQuestion": true
+      },
+      "rows": [
+        [
+          "🇨🇺",
+          "Cuba",
+          "100.0",
+          1
+        ],
+        [
+          "🇪🇸",
+          "Spain",
+          "99.9",
+          15
+        ],
+        [
+          "🇸🇬",
+          "Singapore",
+          "99.6",
+          34
+        ],
+        [
+          "🇿🇼",
+          "Zimbabwe",
+          "86.0",
+          75
+        ]
+      ],
+      "type": "ranking",
+      "questionNote": "",
+      "options": [
+        "Births attended by trained health workers (% of births)"
+      ],
+      "rankingTitle": "Births attended by trained health workers (% of births)",
+      "contextPeriod": "2019",
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ]
+    }
+  ],
+  "countryGames": {
+    "oddOneOut": {
+      "level": "Easy",
+      "answer": "Hospital beds per 1,000 people",
+      "aliases": [
+        "Hospital beds per 1,000 people",
+        "Hospital beds",
+        "Hospital beds (per 1,000 people)"
+      ],
+      "hot": [],
+      "warm": [],
+      "detail": "Number of hospital beds for every 1,000 people. Reported for 111 countries. Values are rounded to one decimal place.",
+      "source": "https://api.worldbank.org/v2/country/all/indicator/SH.MED.BEDS.ZS?date=2022&format=json&per_page=400",
+      "sourceApi": "https://api.worldbank.org/v2/country/all/indicator/SH.MED.BEDS.ZS?date=2022&format=json&per_page=400",
+      "attribution": "World Bank World Development Indicators",
+      "year": "2022",
+      "indicatorCode": "SH.MED.BEDS.ZS",
+      "metricFamily": "healthy-lives",
+      "unitFormat": {
+        "prefix": "",
+        "suffix": " per 1,000 people",
+        "hideInQuestion": true
+      },
+      "rows": [
+        [
+          "🇰🇷",
+          "South Korea",
+          "12.8",
+          1
+        ],
+        [
+          "🇯🇵",
+          "Japan",
+          "12.6",
+          2
+        ],
+        [
+          "🇧🇾",
+          "Belarus",
+          "9.9",
+          3
+        ],
+        [
+          "🇲🇳",
+          "Mongolia",
+          "8.8",
+          4
+        ],
+        [
+          "🇧🇬",
+          "Bulgaria",
+          "8.0",
+          5
+        ]
+      ],
+      "type": "odd-one-out",
+      "questionNote": null,
+      "options": [
+        "Hospital beds per 1,000 people"
+      ],
+      "oddOut": {
+        "flag": "🇰🇬",
+        "country": "Kyrgyzstan",
+        "value": "3.9",
+        "rank": 40
+      }
+    }
+  }
+}

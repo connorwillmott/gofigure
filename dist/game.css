@@ -141,6 +141,17 @@ select { padding: .25rem; max-width: 100%; }
 .welcome p, .welcome ol, dialog p { margin-block: .55rem .75rem; }
 .welcome ol { list-style: decimal; padding-left: 1.35rem; }
 .welcome li + li { margin-top: .4rem; }
+.how-to-play-dialog { width: min(100% - 2rem, 32rem); padding: clamp(1rem, 4vw, 1.35rem); }
+.instructions-heading { display: flex; align-items: center; justify-content: space-between; gap: .75rem; margin-bottom: .6rem; }
+.instructions-heading h2 { margin: 0; }
+.instructions-heading form { margin: 0; }
+.instructions-close { min-width: 2.25rem; min-height: 2.25rem; padding: 0; font: 1.55rem/1 var(--body); text-decoration: none; }
+#how-to-play-content .instructions-summary { margin: 0 0 .65rem; font-weight: 700; }
+.instructions-list { list-style: decimal; padding-left: 1.3rem; }
+.instructions-list li + li { margin-top: .55rem; }
+.instructions-list strong { display: block; }
+.instructions-list p { margin: .1rem 0 0; font-size: .94rem; line-height: 1.35; }
+.instructions-actions { justify-content: flex-end; margin: .85rem 0 0; }
 dialog {
   width: min(100% - 2rem, 27rem);
   max-width: none;
@@ -184,6 +195,7 @@ dialog::backdrop { background: var(--ink); opacity: .56; }
 .context-lead { font-size: .82rem; }
 .question-context h3 { margin: .08rem 0 .14rem; font: 700 1.3rem/1.15 var(--display); }
 .question-context .message, #ranking-help { margin: 0; }
+.question-context .question-period { margin-top: .16rem; font-size: .9rem; font-weight: 700; }
 .odd-order { margin-top: .8rem; }
 .odd-order h3 { margin-bottom: .15rem; font: 700 1.05rem/1.2 var(--display); }
 .odd-order .message { margin-bottom: .3rem; }
@@ -273,3 +285,20 @@ dialog::backdrop { background: var(--ink); opacity: .56; }
 }
 .site-about p + p { margin-top: .4rem; }
 #game:has(> :is(.round, .results)) ~ .site-about { display: none; }
+
+/* Daily theme is shared by country and NFL landing pages. */
+.daily-theme {
+  margin: 0;
+  padding: .45rem .55rem;
+  background: var(--accent);
+}
+.daily-theme-label {
+  display: block;
+  font: 700 .8rem/1.2 var(--body);
+  text-transform: uppercase;
+}
+.daily-theme h2 {
+  margin-top: .12rem;
+}
+
+[data-look="arcade"] .country-answer > .value.continent-clue { font: 400 .82rem/1.35 var(--body); color: #686b69; }

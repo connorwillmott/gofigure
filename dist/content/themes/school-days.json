@@ -1,0 +1,1342 @@
+{
+  "schemaVersion": 1,
+  "revision": 3,
+  "id": "THEME-school-days",
+  "themeId": "school-days",
+  "theme": "School Days",
+  "status": "approved",
+  "sourceDatasets": [
+    "school-days-r1",
+    "school-days-r2",
+    "school-days-r3",
+    "school-days-r4",
+    "school-days-r5"
+  ],
+  "questions": [
+    {
+      "level": "Easy",
+      "answer": "Adults who can read and write (%)",
+      "aliases": [
+        "Adults who can read and write (%)",
+        "Adults who can read and write",
+        "Literacy rate, adult total (% of people ages 15 and above)"
+      ],
+      "hot": [],
+      "warm": [],
+      "detail": "Share of adults age 15+ who can read and write a short, simple statement about everyday life. Reported for 29 countries. Values are rounded to one decimal place.",
+      "source": "https://api.worldbank.org/v2/country/all/indicator/SE.ADT.LITR.ZS?date=2024&format=json&per_page=400",
+      "sourceApi": "https://api.worldbank.org/v2/country/all/indicator/SE.ADT.LITR.ZS?date=2024&format=json&per_page=400",
+      "attribution": "World Bank World Development Indicators",
+      "year": "2024",
+      "indicatorCode": "SE.ADT.LITR.ZS",
+      "metricFamily": "school-days",
+      "unitFormat": {
+        "prefix": "",
+        "suffix": "%",
+        "hideInQuestion": true
+      },
+      "rows": [
+        [
+          "🇸🇦",
+          "Saudi Arabia",
+          "97.9",
+          6
+        ],
+        [
+          "🇧🇷",
+          "Brazil",
+          "94.7",
+          13
+        ],
+        [
+          "🇮🇳",
+          "India",
+          "78.2",
+          25
+        ],
+        [
+          "🇳🇬",
+          "Nigeria",
+          "70.4",
+          28
+        ],
+        [
+          "🇲🇱",
+          "Mali",
+          "35.6",
+          29
+        ],
+        [
+          "🇬🇪",
+          "Georgia",
+          "99.7",
+          1
+        ],
+        [
+          "🇧🇴",
+          "Bolivia",
+          "96.7",
+          8
+        ],
+        [
+          "🇬🇹",
+          "Guatemala",
+          "82.1",
+          24
+        ],
+        [
+          "🇺🇬",
+          "Uganda",
+          "77.0",
+          26
+        ],
+        [
+          "🇿🇲",
+          "Zambia",
+          "71.8",
+          27
+        ]
+      ],
+      "type": "choice",
+      "questionNote": null,
+      "options": [
+        "Adults who can read and write (%)",
+        "Adults who finished secondary school (%)",
+        "Young adults in university (%)",
+        "Children enrolled in primary school (%)"
+      ],
+      "clueSample": true
+    },
+    {
+      "level": "Moderate",
+      "answer": "Government education spending (% of economy)",
+      "aliases": [
+        "Government education spending (% of economy)",
+        "Government spending on education",
+        "Government expenditure on education, total (% of GDP)"
+      ],
+      "hot": [],
+      "warm": [],
+      "detail": "Government spending on schools and education, compared with the size of the economy. Reported for 112 countries. Values are rounded to one decimal place.",
+      "source": "https://api.worldbank.org/v2/country/all/indicator/SE.XPD.TOTL.GD.ZS?date=2023&format=json&per_page=400",
+      "sourceApi": "https://api.worldbank.org/v2/country/all/indicator/SE.XPD.TOTL.GD.ZS?date=2023&format=json&per_page=400",
+      "attribution": "World Bank World Development Indicators",
+      "year": "2023",
+      "indicatorCode": "SE.XPD.TOTL.GD.ZS",
+      "metricFamily": "school-days",
+      "unitFormat": {
+        "prefix": "",
+        "suffix": "%",
+        "hideInQuestion": true
+      },
+      "rows": [
+        [
+          "🇰🇮",
+          "Kiribati",
+          "16.4",
+          1
+        ],
+        [
+          "🇿🇦",
+          "South Africa",
+          "6.1",
+          12
+        ],
+        [
+          "🇳🇿",
+          "New Zealand",
+          "5.2",
+          24
+        ],
+        [
+          "🇨🇳",
+          "China",
+          "3.9",
+          52
+        ],
+        [
+          "🇸🇬",
+          "Singapore",
+          "2.1",
+          97
+        ],
+        [
+          "🇹🇻",
+          "Tuvalu",
+          "12.8",
+          2
+        ],
+        [
+          "🇹🇳",
+          "Tunisia",
+          "6.7",
+          8
+        ],
+        [
+          "🇲🇻",
+          "Maldives",
+          "5.2",
+          25
+        ],
+        [
+          "🇯🇴",
+          "Jordan",
+          "3.5",
+          60
+        ],
+        [
+          "🇱🇧",
+          "Lebanon",
+          "1.5",
+          105
+        ]
+      ],
+      "type": "choice",
+      "questionNote": null,
+      "options": [
+        "Government education spending (% of economy)",
+        "Students in private schools (%)",
+        "Children not in school (%)",
+        "Adults who cannot read and write (%)"
+      ],
+      "clueSample": true
+    },
+    {
+      "level": "Easy",
+      "answer": "Primary-age children out of school (%)",
+      "aliases": [
+        "Primary-age children out of school (%)",
+        "Primary-age children out of school",
+        "Children out of school (% of primary school age)"
+      ],
+      "hot": [],
+      "warm": [],
+      "detail": "Share of children of primary-school age who are not enrolled in school. Reported for 112 countries. Values are rounded to one decimal place.",
+      "source": "https://api.worldbank.org/v2/country/all/indicator/SE.PRM.UNER.ZS?date=2024&format=json&per_page=400",
+      "sourceApi": "https://api.worldbank.org/v2/country/all/indicator/SE.PRM.UNER.ZS?date=2024&format=json&per_page=400",
+      "attribution": "World Bank World Development Indicators",
+      "year": "2024",
+      "indicatorCode": "SE.PRM.UNER.ZS",
+      "metricFamily": "school-days",
+      "unitFormat": {
+        "prefix": "",
+        "suffix": "%",
+        "hideInQuestion": true
+      },
+      "rows": [
+        [
+          "🇸🇸",
+          "South Sudan",
+          "64.7",
+          1
+        ],
+        [
+          "🇳🇪",
+          "Niger",
+          "40.4",
+          2
+        ],
+        [
+          "🇧🇫",
+          "Burkina Faso",
+          "34.3",
+          3
+        ],
+        [
+          "🇱🇸",
+          "Lesotho",
+          "32.2",
+          4
+        ],
+        [
+          "🇸🇧",
+          "Solomon Islands",
+          "30.1",
+          5
+        ],
+        [
+          "🇨🇼",
+          "Curacao",
+          "27.9",
+          6
+        ],
+        [
+          "🇻🇬",
+          "British Virgin Islands",
+          "27.0",
+          7
+        ],
+        [
+          "🇭🇳",
+          "Honduras",
+          "26.6",
+          8
+        ],
+        [
+          "🇹🇩",
+          "Chad",
+          "24.8",
+          9
+        ],
+        [
+          "🇸🇳",
+          "Senegal",
+          "24.5",
+          10
+        ]
+      ],
+      "type": "free",
+      "questionNote": null,
+      "options": [
+        "Primary-age children out of school (%)"
+      ]
+    },
+    {
+      "level": "Expert",
+      "answer": "Primary school students (total)",
+      "aliases": [
+        "Primary school students (total)",
+        "Primary school students",
+        "Primary education, pupils"
+      ],
+      "hot": [],
+      "warm": [],
+      "detail": "Total students enrolled in primary (elementary) school, in public and private schools. Counts students, not a percentage or a figure per person. Reported for 163 countries. Values are rounded to one decimal place. Board ranks cover countries with reported data, excluding territories.",
+      "source": "https://api.worldbank.org/v2/country/all/indicator/SE.PRM.ENRL?date=2023&format=json&per_page=400",
+      "sourceApi": "https://api.worldbank.org/v2/country/all/indicator/SE.PRM.ENRL?date=2023&format=json&per_page=400",
+      "attribution": "World Bank World Development Indicators",
+      "year": "2023",
+      "indicatorCode": "SE.PRM.ENRL",
+      "metricFamily": "school-days",
+      "unitFormat": {
+        "prefix": "",
+        "suffix": " people",
+        "hideInQuestion": true
+      },
+      "rows": [
+        [
+          "🇮🇳",
+          "India",
+          "131.3M",
+          1
+        ],
+        [
+          "🇨🇳",
+          "China",
+          "107.5M",
+          2
+        ],
+        [
+          "🇳🇬",
+          "Nigeria",
+          "33.4M",
+          3
+        ],
+        [
+          "🇮🇩",
+          "Indonesia",
+          "28.6M",
+          4
+        ],
+        [
+          "🇵🇰",
+          "Pakistan",
+          "24.6M",
+          5
+        ],
+        [
+          "🇺🇸",
+          "United States",
+          "23.8M",
+          6
+        ],
+        [
+          "🇨🇩",
+          "DR Congo (Congo-Kinshasa)",
+          "21.1M",
+          7
+        ],
+        [
+          "🇧🇩",
+          "Bangladesh",
+          "16.3M",
+          8
+        ],
+        [
+          "🇪🇹",
+          "Ethiopia",
+          "15.5M",
+          9
+        ],
+        [
+          "🇧🇷",
+          "Brazil",
+          "15.1M",
+          10
+        ]
+      ],
+      "type": "free",
+      "questionNote": null,
+      "options": [
+        "Primary school students (total)"
+      ],
+      "boardLimit": 9,
+      "clueSample": false,
+      "boardHintNote": "Total pupils in primary (elementary) school; not per person.",
+      "boardScopeNote": "Countries with reported data; territories excluded.",
+      "rankingScope": "countries-with-data",
+      "assistData": {
+        "source": "https://api.worldbank.org/v2/country/all/indicator/SE.PRM.ENRL?date=2023&format=json&per_page=400",
+        "year": "2023",
+        "geographySource": "https://unstats.un.org/unsd/methodology/m49/overview/",
+        "countries": {
+          "IN": {
+            "name": "India",
+            "rank": 1,
+            "continent": "Asia"
+          },
+          "CN": {
+            "name": "China",
+            "rank": 2,
+            "continent": "Asia"
+          },
+          "NG": {
+            "name": "Nigeria",
+            "rank": 3,
+            "continent": "Africa"
+          },
+          "ID": {
+            "name": "Indonesia",
+            "rank": 4,
+            "continent": "Asia"
+          },
+          "PK": {
+            "name": "Pakistan",
+            "rank": 5,
+            "continent": "Asia"
+          },
+          "US": {
+            "name": "United States",
+            "rank": 6,
+            "continent": "North America"
+          },
+          "CD": {
+            "name": "DR Congo (Congo-Kinshasa)",
+            "rank": 7,
+            "continent": "Africa"
+          },
+          "BD": {
+            "name": "Bangladesh",
+            "rank": 8,
+            "continent": "Asia"
+          },
+          "ET": {
+            "name": "Ethiopia",
+            "rank": 9,
+            "continent": "Africa"
+          },
+          "BR": {
+            "name": "Brazil",
+            "rank": 10,
+            "continent": "South America"
+          },
+          "EG": {
+            "name": "Egypt",
+            "rank": 11,
+            "continent": "Africa"
+          },
+          "MX": {
+            "name": "Mexico",
+            "rank": 12,
+            "continent": "North America"
+          },
+          "PH": {
+            "name": "Philippines",
+            "rank": 13,
+            "continent": "Asia"
+          },
+          "TZ": {
+            "name": "Tanzania",
+            "rank": 14,
+            "continent": "Africa"
+          },
+          "VN": {
+            "name": "Vietnam",
+            "rank": 15,
+            "continent": "Asia"
+          },
+          "IR": {
+            "name": "Iran",
+            "rank": 16,
+            "continent": "Asia"
+          },
+          "KE": {
+            "name": "Kenya",
+            "rank": 17,
+            "continent": "Africa"
+          },
+          "RU": {
+            "name": "Russia",
+            "rank": 18,
+            "continent": "Europe"
+          },
+          "ZA": {
+            "name": "South Africa",
+            "rank": 19,
+            "continent": "Africa"
+          },
+          "AF": {
+            "name": "Afghanistan",
+            "rank": 20,
+            "continent": "Asia"
+          },
+          "JP": {
+            "name": "Japan",
+            "rank": 21,
+            "continent": "Asia"
+          },
+          "TR": {
+            "name": "Turkey (Türkiye)",
+            "rank": 22,
+            "continent": "Asia"
+          },
+          "AO": {
+            "name": "Angola",
+            "rank": 23,
+            "continent": "Africa"
+          },
+          "DZ": {
+            "name": "Algeria",
+            "rank": 24,
+            "continent": "Africa"
+          },
+          "CM": {
+            "name": "Cameroon",
+            "rank": 25,
+            "continent": "Africa"
+          },
+          "MG": {
+            "name": "Madagascar",
+            "rank": 26,
+            "continent": "Africa"
+          },
+          "GB": {
+            "name": "United Kingdom",
+            "rank": 27,
+            "continent": "Europe"
+          },
+          "MA": {
+            "name": "Morocco",
+            "rank": 28,
+            "continent": "Africa"
+          },
+          "CI": {
+            "name": "Ivory Coast (Côte d’Ivoire)",
+            "rank": 29,
+            "continent": "Africa"
+          },
+          "MW": {
+            "name": "Malawi",
+            "rank": 30,
+            "continent": "Africa"
+          },
+          "TH": {
+            "name": "Thailand",
+            "rank": 31,
+            "continent": "Asia"
+          },
+          "AR": {
+            "name": "Argentina",
+            "rank": 32,
+            "continent": "South America"
+          },
+          "FR": {
+            "name": "France",
+            "rank": 33,
+            "continent": "Europe"
+          },
+          "PE": {
+            "name": "Peru",
+            "rank": 34,
+            "continent": "South America"
+          },
+          "NP": {
+            "name": "Nepal",
+            "rank": 35,
+            "continent": "Asia"
+          },
+          "VE": {
+            "name": "Venezuela",
+            "rank": 36,
+            "continent": "South America"
+          },
+          "DE": {
+            "name": "Germany",
+            "rank": 37,
+            "continent": "Europe"
+          },
+          "MY": {
+            "name": "Malaysia",
+            "rank": 38,
+            "continent": "Asia"
+          },
+          "NE": {
+            "name": "Niger",
+            "rank": 39,
+            "continent": "Africa"
+          },
+          "ML": {
+            "name": "Mali",
+            "rank": 40,
+            "continent": "Africa"
+          },
+          "TD": {
+            "name": "Chad",
+            "rank": 41,
+            "continent": "Africa"
+          },
+          "ZW": {
+            "name": "Zimbabwe",
+            "rank": 42,
+            "continent": "Africa"
+          },
+          "ES": {
+            "name": "Spain",
+            "rank": 43,
+            "continent": "Europe"
+          },
+          "RW": {
+            "name": "Rwanda",
+            "rank": 44,
+            "continent": "Africa"
+          },
+          "BF": {
+            "name": "Burkina Faso",
+            "rank": 45,
+            "continent": "Africa"
+          },
+          "IT": {
+            "name": "Italy",
+            "rank": 46,
+            "continent": "Europe"
+          },
+          "KR": {
+            "name": "South Korea",
+            "rank": 47,
+            "continent": "Asia"
+          },
+          "UZ": {
+            "name": "Uzbekistan",
+            "rank": 48,
+            "continent": "Asia"
+          },
+          "CA": {
+            "name": "Canada",
+            "rank": 49,
+            "continent": "North America"
+          },
+          "GT": {
+            "name": "Guatemala",
+            "rank": 50,
+            "continent": "North America"
+          },
+          "SN": {
+            "name": "Senegal",
+            "rank": 51,
+            "continent": "Africa"
+          },
+          "AU": {
+            "name": "Australia",
+            "rank": 52,
+            "continent": "Oceania"
+          },
+          "KH": {
+            "name": "Cambodia",
+            "rank": 53,
+            "continent": "Asia"
+          },
+          "SY": {
+            "name": "Syria",
+            "rank": 54,
+            "continent": "Asia"
+          },
+          "SL": {
+            "name": "Sierra Leone",
+            "rank": 55,
+            "continent": "Africa"
+          },
+          "EC": {
+            "name": "Ecuador",
+            "rank": 56,
+            "continent": "South America"
+          },
+          "TG": {
+            "name": "Togo",
+            "rank": 57,
+            "continent": "Africa"
+          },
+          "PG": {
+            "name": "Papua New Guinea",
+            "rank": 58,
+            "continent": "Oceania"
+          },
+          "PL": {
+            "name": "Poland",
+            "rank": 59,
+            "continent": "Europe"
+          },
+          "LK": {
+            "name": "Sri Lanka",
+            "rank": 60,
+            "continent": "Asia"
+          },
+          "KZ": {
+            "name": "Kazakhstan",
+            "rank": 61,
+            "continent": "Asia"
+          },
+          "CL": {
+            "name": "Chile",
+            "rank": 62,
+            "continent": "South America"
+          },
+          "UA": {
+            "name": "Ukraine",
+            "rank": 63,
+            "continent": "Europe"
+          },
+          "BO": {
+            "name": "Bolivia",
+            "rank": 64,
+            "continent": "South America"
+          },
+          "TN": {
+            "name": "Tunisia",
+            "rank": 65,
+            "continent": "Africa"
+          },
+          "DO": {
+            "name": "Dominican Republic",
+            "rank": 66,
+            "continent": "North America"
+          },
+          "NL": {
+            "name": "Netherlands",
+            "rank": 67,
+            "continent": "Europe"
+          },
+          "JO": {
+            "name": "Jordan",
+            "rank": 68,
+            "continent": "Asia"
+          },
+          "HN": {
+            "name": "Honduras",
+            "rank": 69,
+            "continent": "North America"
+          },
+          "IL": {
+            "name": "Israel",
+            "rank": 70,
+            "continent": "Asia"
+          },
+          "TJ": {
+            "name": "Tajikistan",
+            "rank": 71,
+            "continent": "Asia"
+          },
+          "CG": {
+            "name": "Republic of the Congo (Congo-Brazzaville)",
+            "rank": 72,
+            "continent": "Africa"
+          },
+          "NI": {
+            "name": "Nicaragua",
+            "rank": 73,
+            "continent": "North America"
+          },
+          "RO": {
+            "name": "Romania",
+            "rank": 74,
+            "continent": "Europe"
+          },
+          "SE": {
+            "name": "Sweden",
+            "rank": 75,
+            "continent": "Europe"
+          },
+          "MR": {
+            "name": "Mauritania",
+            "rank": 76,
+            "continent": "Africa"
+          },
+          "BE": {
+            "name": "Belgium",
+            "rank": 77,
+            "continent": "Europe"
+          },
+          "LA": {
+            "name": "Laos",
+            "rank": 78,
+            "continent": "Asia"
+          },
+          "CU": {
+            "name": "Cuba",
+            "rank": 79,
+            "continent": "North America"
+          },
+          "PY": {
+            "name": "Paraguay",
+            "rank": 80,
+            "continent": "South America"
+          },
+          "TM": {
+            "name": "Turkmenistan",
+            "rank": 81,
+            "continent": "Asia"
+          },
+          "AZ": {
+            "name": "Azerbaijan",
+            "rank": 82,
+            "continent": "Asia"
+          },
+          "SV": {
+            "name": "El Salvador",
+            "rank": 83,
+            "continent": "North America"
+          },
+          "KG": {
+            "name": "Kyrgyzstan",
+            "rank": 84,
+            "continent": "Asia"
+          },
+          "PT": {
+            "name": "Portugal",
+            "rank": 85,
+            "continent": "Europe"
+          },
+          "CZ": {
+            "name": "Czech Republic (Czechia)",
+            "rank": 86,
+            "continent": "Europe"
+          },
+          "GR": {
+            "name": "Greece",
+            "rank": 87,
+            "continent": "Europe"
+          },
+          "NA": {
+            "name": "Namibia",
+            "rank": 88,
+            "continent": "Africa"
+          },
+          "AE": {
+            "name": "United Arab Emirates",
+            "rank": 89,
+            "continent": "Asia"
+          },
+          "CH": {
+            "name": "Switzerland",
+            "rank": 90,
+            "continent": "Europe"
+          },
+          "LB": {
+            "name": "Lebanon",
+            "rank": 91,
+            "continent": "Asia"
+          },
+          "PS": {
+            "name": "Palestine",
+            "rank": 92,
+            "continent": "Asia"
+          },
+          "CR": {
+            "name": "Costa Rica",
+            "rank": 93,
+            "continent": "North America"
+          },
+          "SO": {
+            "name": "Somalia",
+            "rank": 94,
+            "continent": "Africa"
+          },
+          "BY": {
+            "name": "Belarus",
+            "rank": 95,
+            "continent": "Europe"
+          },
+          "PA": {
+            "name": "Panama",
+            "rank": 96,
+            "continent": "North America"
+          },
+          "NO": {
+            "name": "Norway",
+            "rank": 97,
+            "continent": "Europe"
+          },
+          "DK": {
+            "name": "Denmark",
+            "rank": 98,
+            "continent": "Europe"
+          },
+          "GM": {
+            "name": "The Gambia",
+            "rank": 99,
+            "continent": "Africa"
+          },
+          "MN": {
+            "name": "Mongolia",
+            "rank": 100,
+            "continent": "Asia"
+          },
+          "HU": {
+            "name": "Hungary",
+            "rank": 101,
+            "continent": "Europe"
+          },
+          "NZ": {
+            "name": "New Zealand",
+            "rank": 102,
+            "continent": "Oceania"
+          },
+          "FI": {
+            "name": "Finland",
+            "rank": 103,
+            "continent": "Europe"
+          },
+          "AT": {
+            "name": "Austria",
+            "rank": 104,
+            "continent": "Europe"
+          },
+          "OM": {
+            "name": "Oman",
+            "rank": 105,
+            "continent": "Asia"
+          },
+          "GE": {
+            "name": "Georgia",
+            "rank": 106,
+            "continent": "Asia"
+          },
+          "LS": {
+            "name": "Lesotho",
+            "rank": 107,
+            "continent": "Africa"
+          },
+          "UY": {
+            "name": "Uruguay",
+            "rank": 108,
+            "continent": "South America"
+          },
+          "SK": {
+            "name": "Slovakia",
+            "rank": 109,
+            "continent": "Europe"
+          },
+          "SG": {
+            "name": "Singapore",
+            "rank": 110,
+            "continent": "Asia"
+          },
+          "BG": {
+            "name": "Bulgaria",
+            "rank": 111,
+            "continent": "Europe"
+          },
+          "TL": {
+            "name": "Timor-Leste",
+            "rank": 112,
+            "continent": "Asia"
+          },
+          "SZ": {
+            "name": "Eswatini",
+            "rank": 113,
+            "continent": "Africa"
+          },
+          "JM": {
+            "name": "Jamaica",
+            "rank": 114,
+            "continent": "North America"
+          },
+          "QA": {
+            "name": "Qatar",
+            "rank": 115,
+            "continent": "Asia"
+          },
+          "AM": {
+            "name": "Armenia",
+            "rank": 116,
+            "continent": "Asia"
+          },
+          "HR": {
+            "name": "Croatia",
+            "rank": 117,
+            "continent": "Europe"
+          },
+          "AL": {
+            "name": "Albania",
+            "rank": 118,
+            "continent": "Europe"
+          },
+          "BA": {
+            "name": "Bosnia and Herzegovina",
+            "rank": 119,
+            "continent": "Europe"
+          },
+          "MD": {
+            "name": "Moldova",
+            "rank": 120,
+            "continent": "Europe"
+          },
+          "SI": {
+            "name": "Slovenia",
+            "rank": 121,
+            "continent": "Europe"
+          },
+          "TT": {
+            "name": "Trinidad and Tobago",
+            "rank": 122,
+            "continent": "North America"
+          },
+          "LV": {
+            "name": "Latvia",
+            "rank": 123,
+            "continent": "Europe"
+          },
+          "LT": {
+            "name": "Lithuania",
+            "rank": 124,
+            "continent": "Europe"
+          },
+          "BH": {
+            "name": "Bahrain",
+            "rank": 125,
+            "continent": "Asia"
+          },
+          "FJ": {
+            "name": "Fiji",
+            "rank": 126,
+            "continent": "Oceania"
+          },
+          "MK": {
+            "name": "North Macedonia",
+            "rank": 127,
+            "continent": "Europe"
+          },
+          "SB": {
+            "name": "Solomon Islands",
+            "rank": 128,
+            "continent": "Oceania"
+          },
+          "GY": {
+            "name": "Guyana",
+            "rank": 129,
+            "continent": "South America"
+          },
+          "EE": {
+            "name": "Estonia",
+            "rank": 130,
+            "continent": "Europe"
+          },
+          "MU": {
+            "name": "Mauritius",
+            "rank": 131,
+            "continent": "Africa"
+          },
+          "BT": {
+            "name": "Bhutan",
+            "rank": 132,
+            "continent": "Asia"
+          },
+          "DJ": {
+            "name": "Djibouti",
+            "rank": 133,
+            "continent": "Africa"
+          },
+          "CY": {
+            "name": "Cyprus",
+            "rank": 134,
+            "continent": "Asia"
+          },
+          "VU": {
+            "name": "Vanuatu",
+            "rank": 135,
+            "continent": "Oceania"
+          },
+          "SR": {
+            "name": "Suriname",
+            "rank": 136,
+            "continent": "South America"
+          },
+          "MV": {
+            "name": "Maldives",
+            "rank": 137,
+            "continent": "Asia"
+          },
+          "BZ": {
+            "name": "Belize",
+            "rank": 138,
+            "continent": "North America"
+          },
+          "LU": {
+            "name": "Luxembourg",
+            "rank": 139,
+            "continent": "Europe"
+          },
+          "ME": {
+            "name": "Montenegro",
+            "rank": 140,
+            "continent": "Europe"
+          },
+          "BN": {
+            "name": "Brunei",
+            "rank": 141,
+            "continent": "Asia"
+          },
+          "WS": {
+            "name": "Samoa",
+            "rank": 142,
+            "continent": "Oceania"
+          },
+          "IS": {
+            "name": "Iceland",
+            "rank": 143,
+            "continent": "Europe"
+          },
+          "MT": {
+            "name": "Malta",
+            "rank": 144,
+            "continent": "Europe"
+          },
+          "BS": {
+            "name": "Bahamas",
+            "rank": 145,
+            "continent": "North America"
+          },
+          "KI": {
+            "name": "Kiribati",
+            "rank": 146,
+            "continent": "Oceania"
+          },
+          "BB": {
+            "name": "Barbados",
+            "rank": 147,
+            "continent": "North America"
+          },
+          "TO": {
+            "name": "Tonga",
+            "rank": 148,
+            "continent": "Oceania"
+          },
+          "LC": {
+            "name": "St. Lucia",
+            "rank": 149,
+            "continent": "North America"
+          },
+          "VC": {
+            "name": "St. Vincent and the Grenadines",
+            "rank": 150,
+            "continent": "North America"
+          },
+          "FM": {
+            "name": "Micronesia",
+            "rank": 151,
+            "continent": "Oceania"
+          },
+          "SC": {
+            "name": "Seychelles",
+            "rank": 152,
+            "continent": "Africa"
+          },
+          "GD": {
+            "name": "Grenada",
+            "rank": 153,
+            "continent": "North America"
+          },
+          "AG": {
+            "name": "Antigua and Barbuda",
+            "rank": 154,
+            "continent": "North America"
+          },
+          "MH": {
+            "name": "Marshall Islands",
+            "rank": 155,
+            "continent": "Oceania"
+          },
+          "DM": {
+            "name": "Dominica",
+            "rank": 156,
+            "continent": "North America"
+          },
+          "KN": {
+            "name": "St. Kitts and Nevis",
+            "rank": 157,
+            "continent": "North America"
+          },
+          "AD": {
+            "name": "Andorra",
+            "rank": 158,
+            "continent": "Europe"
+          },
+          "NR": {
+            "name": "Nauru",
+            "rank": 159,
+            "continent": "Oceania"
+          },
+          "MC": {
+            "name": "Monaco",
+            "rank": 160,
+            "continent": "Europe"
+          },
+          "SM": {
+            "name": "San Marino",
+            "rank": 161,
+            "continent": "Europe"
+          },
+          "TV": {
+            "name": "Tuvalu",
+            "rank": 162,
+            "continent": "Oceania"
+          },
+          "PW": {
+            "name": "Palau",
+            "rank": 163,
+            "continent": "Oceania"
+          }
+        }
+      }
+    },
+    {
+      "level": "Medium",
+      "answer": "Years of schooling required by law",
+      "aliases": [
+        "Years of schooling required by law",
+        "Years of required schooling",
+        "Compulsory education, duration (years)"
+      ],
+      "hot": [],
+      "warm": [],
+      "detail": "Number of years of education children are legally required to attend. Reported for 182 countries. Values are rounded to one decimal place.",
+      "source": "https://api.worldbank.org/v2/country/all/indicator/SE.COM.DURS?date=2024&format=json&per_page=400",
+      "sourceApi": "https://api.worldbank.org/v2/country/all/indicator/SE.COM.DURS?date=2024&format=json&per_page=400",
+      "attribution": "World Bank World Development Indicators",
+      "year": "2024",
+      "indicatorCode": "SE.COM.DURS",
+      "metricFamily": "school-days",
+      "unitFormat": {
+        "prefix": "",
+        "suffix": " years",
+        "hideInQuestion": true
+      },
+      "rows": [
+        [
+          "🇧🇷",
+          "Brazil",
+          "14.0",
+          10
+        ],
+        [
+          "🇫🇷",
+          "France",
+          "13.0",
+          19
+        ],
+        [
+          "🇯🇵",
+          "Japan",
+          "9.0",
+          118
+        ],
+        [
+          "🇮🇳",
+          "India",
+          "8.0",
+          148
+        ]
+      ],
+      "type": "ranking",
+      "questionNote": "",
+      "options": [
+        "Years of schooling required by law"
+      ],
+      "rankingTitle": "Years of schooling required by law",
+      "contextPeriod": "2024",
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ]
+    }
+  ],
+  "countryGames": {
+    "oddOneOut": {
+      "level": "Easy",
+      "answer": "Primary-age children out of school (%)",
+      "aliases": [
+        "Primary-age children out of school (%)",
+        "Primary-age children out of school",
+        "Children out of school (% of primary school age)"
+      ],
+      "hot": [],
+      "warm": [],
+      "detail": "Share of children of primary-school age who are not enrolled in school. Reported for 112 countries. Values are rounded to one decimal place.",
+      "source": "https://api.worldbank.org/v2/country/all/indicator/SE.PRM.UNER.ZS?date=2024&format=json&per_page=400",
+      "sourceApi": "https://api.worldbank.org/v2/country/all/indicator/SE.PRM.UNER.ZS?date=2024&format=json&per_page=400",
+      "attribution": "World Bank World Development Indicators",
+      "year": "2024",
+      "indicatorCode": "SE.PRM.UNER.ZS",
+      "metricFamily": "school-days",
+      "unitFormat": {
+        "prefix": "",
+        "suffix": "%",
+        "hideInQuestion": true
+      },
+      "rows": [
+        [
+          "🇸🇸",
+          "South Sudan",
+          "64.7",
+          1
+        ],
+        [
+          "🇳🇪",
+          "Niger",
+          "40.4",
+          2
+        ],
+        [
+          "🇧🇫",
+          "Burkina Faso",
+          "34.3",
+          3
+        ],
+        [
+          "🇱🇸",
+          "Lesotho",
+          "32.2",
+          4
+        ],
+        [
+          "🇸🇧",
+          "Solomon Islands",
+          "30.1",
+          5
+        ]
+      ],
+      "type": "odd-one-out",
+      "questionNote": null,
+      "options": [
+        "Primary-age children out of school (%)"
+      ],
+      "oddOut": {
+        "flag": "🇬🇹",
+        "country": "Guatemala",
+        "value": "8.4",
+        "rank": 34
+      }
+    }
+  }
+}

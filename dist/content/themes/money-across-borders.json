@@ -1,0 +1,1337 @@
+{
+  "schemaVersion": 1,
+  "revision": 2,
+  "id": "THEME-money-across-borders",
+  "themeId": "money-across-borders",
+  "theme": "Money Across Borders",
+  "status": "approved",
+  "sourceDatasets": [
+    "money-across-borders-r1",
+    "money-across-borders-r5",
+    "money-across-borders-r3",
+    "money-across-borders-r4",
+    "money-across-borders-r2"
+  ],
+  "questions": [
+    {
+      "level": "Easy",
+      "answer": "Exports (US$)",
+      "aliases": [
+        "Exports (US$)",
+        "Exports of goods and services",
+        "Exports of goods and services (current US$)"
+      ],
+      "hot": [],
+      "warm": [],
+      "detail": "Value of goods and services sold to other countries, in current US dollars. Reported for 162 countries. Values are rounded to one decimal place.",
+      "source": "https://api.worldbank.org/v2/country/all/indicator/NE.EXP.GNFS.CD?date=2024&format=json&per_page=400",
+      "sourceApi": "https://api.worldbank.org/v2/country/all/indicator/NE.EXP.GNFS.CD?date=2024&format=json&per_page=400",
+      "attribution": "World Bank World Development Indicators",
+      "year": "2024",
+      "indicatorCode": "NE.EXP.GNFS.CD",
+      "metricFamily": "money-across-borders",
+      "unitFormat": {
+        "prefix": "$",
+        "suffix": "",
+        "hideInQuestion": true
+      },
+      "rows": [
+        [
+          "🇨🇳",
+          "China",
+          "3.8T",
+          1
+        ],
+        [
+          "🇺🇸",
+          "United States",
+          "3.2T",
+          2
+        ],
+        [
+          "🇩🇪",
+          "Germany",
+          "1.9T",
+          3
+        ],
+        [
+          "🇯🇵",
+          "Japan",
+          "921.0B",
+          8
+        ],
+        [
+          "🇮🇳",
+          "India",
+          "829.8B",
+          11
+        ],
+        [
+          "🇬🇧",
+          "United Kingdom",
+          "1.1T",
+          4
+        ],
+        [
+          "🇸🇬",
+          "Singapore",
+          "1.0T",
+          7
+        ],
+        [
+          "🇸🇦",
+          "Saudi Arabia",
+          "368.6B",
+          25
+        ],
+        [
+          "🇧🇾",
+          "Belarus",
+          "49.6B",
+          60
+        ],
+        [
+          "🇺🇬",
+          "Uganda",
+          "9.0B",
+          105
+        ]
+      ],
+      "type": "choice",
+      "questionNote": null,
+      "options": [
+        "Exports (US$)",
+        "Imports (US$)",
+        "Household spending (US$)",
+        "Government spending (US$)"
+      ],
+      "clueSample": true
+    },
+    {
+      "level": "Moderate",
+      "answer": "Money received from people abroad (US$)",
+      "aliases": [
+        "Money received from people abroad (US$)",
+        "Money sent home by workers abroad",
+        "Personal transfers, receipts (BoP, current US$)"
+      ],
+      "hot": [],
+      "warm": [],
+      "detail": "Personal transfers received from abroad, converted to current US dollars. Reported for 137 countries. Values are rounded to one decimal place.",
+      "source": "https://api.worldbank.org/v2/country/all/indicator/BX.TRF.PWKR.CD?date=2024&format=json&per_page=400",
+      "sourceApi": "https://api.worldbank.org/v2/country/all/indicator/BX.TRF.PWKR.CD?date=2024&format=json&per_page=400",
+      "attribution": "World Bank World Development Indicators",
+      "year": "2024",
+      "indicatorCode": "BX.TRF.PWKR.CD",
+      "metricFamily": "money-across-borders",
+      "unitFormat": {
+        "prefix": "$",
+        "suffix": "",
+        "hideInQuestion": true
+      },
+      "rows": [
+        [
+          "🇮🇳",
+          "India",
+          "129.4B",
+          1
+        ],
+        [
+          "🇲🇽",
+          "Mexico",
+          "65.0B",
+          2
+        ],
+        [
+          "🇵🇰",
+          "Pakistan",
+          "34.7B",
+          3
+        ],
+        [
+          "🇵🇭",
+          "Philippines",
+          "30.8B",
+          4
+        ],
+        [
+          "🇪🇬",
+          "Egypt",
+          "29.6B",
+          5
+        ],
+        [
+          "🇧🇩",
+          "Bangladesh",
+          "27.4B",
+          6
+        ],
+        [
+          "🇬🇹",
+          "Guatemala",
+          "21.5B",
+          8
+        ],
+        [
+          "🇳🇮",
+          "Nicaragua",
+          "5.2B",
+          25
+        ],
+        [
+          "🇲🇩",
+          "Moldova",
+          "1.0B",
+          60
+        ],
+        [
+          "🇸🇷",
+          "Suriname",
+          "160.3M",
+          105
+        ]
+      ],
+      "type": "choice",
+      "questionNote": null,
+      "options": [
+        "Money received from people abroad (US$)",
+        "Spending by foreign tourists (US$)",
+        "Foreign investment (US$)",
+        "Aid received (US$)"
+      ],
+      "clueSample": true
+    },
+    {
+      "level": "Easy",
+      "answer": "Exports and imports compared with the economy (% of GDP)",
+      "aliases": [
+        "Exports and imports compared with the economy (% of GDP)",
+        "Trade compared with the economy",
+        "Trade (% of GDP)"
+      ],
+      "hot": [],
+      "warm": [],
+      "detail": "Exports plus imports of goods and services, compared with the country's economic output. Reported for 163 countries. Values are rounded to one decimal place. This compares two amounts, so it can exceed 100%.",
+      "source": "https://api.worldbank.org/v2/country/all/indicator/NE.TRD.GNFS.ZS?date=2024&format=json&per_page=400",
+      "sourceApi": "https://api.worldbank.org/v2/country/all/indicator/NE.TRD.GNFS.ZS?date=2024&format=json&per_page=400",
+      "attribution": "World Bank World Development Indicators",
+      "year": "2024",
+      "indicatorCode": "NE.TRD.GNFS.ZS",
+      "metricFamily": "money-across-borders",
+      "unitFormat": {
+        "prefix": "",
+        "suffix": "%",
+        "hideInQuestion": true
+      },
+      "rows": [
+        [
+          "🇭🇰",
+          "Hong Kong",
+          "359.4",
+          1
+        ],
+        [
+          "🇱🇺",
+          "Luxembourg",
+          "351.3",
+          2
+        ],
+        [
+          "🇸🇬",
+          "Singapore",
+          "313.3",
+          3
+        ],
+        [
+          "🇮🇪",
+          "Ireland",
+          "246.2",
+          4
+        ],
+        [
+          "🇩🇯",
+          "Djibouti",
+          "241.2",
+          5
+        ],
+        [
+          "🇲🇹",
+          "Malta",
+          "217.7",
+          6
+        ],
+        [
+          "🇨🇾",
+          "Cyprus",
+          "190.4",
+          7
+        ],
+        [
+          "🇸🇨",
+          "Seychelles",
+          "175.9",
+          8
+        ],
+        [
+          "🇻🇳",
+          "Vietnam",
+          "173.9",
+          9
+        ],
+        [
+          "🇸🇰",
+          "Slovakia",
+          "171.2",
+          10
+        ]
+      ],
+      "type": "free",
+      "questionNote": "This compares two amounts, so it can exceed 100%.",
+      "options": [
+        "Exports and imports compared with the economy (% of GDP)"
+      ]
+    },
+    {
+      "level": "Expert",
+      "answer": "Imports (US$)",
+      "aliases": [
+        "Imports (US$)",
+        "Imports of goods and services",
+        "Imports of goods and services (current US$)"
+      ],
+      "hot": [],
+      "warm": [],
+      "detail": "Value of goods and services bought from other countries, in current US dollars. Reported for 162 countries. Values are rounded to one decimal place. Board ranks cover countries with reported data, excluding territories.",
+      "source": "https://api.worldbank.org/v2/country/all/indicator/NE.IMP.GNFS.CD?date=2024&format=json&per_page=400",
+      "sourceApi": "https://api.worldbank.org/v2/country/all/indicator/NE.IMP.GNFS.CD?date=2024&format=json&per_page=400",
+      "attribution": "World Bank World Development Indicators",
+      "year": "2024",
+      "indicatorCode": "NE.IMP.GNFS.CD",
+      "metricFamily": "money-across-borders",
+      "unitFormat": {
+        "prefix": "$",
+        "suffix": "",
+        "hideInQuestion": true
+      },
+      "rows": [
+        [
+          "🇺🇸",
+          "United States",
+          "4.1T",
+          1
+        ],
+        [
+          "🇨🇳",
+          "China",
+          "3.3T",
+          2
+        ],
+        [
+          "🇩🇪",
+          "Germany",
+          "1.8T",
+          3
+        ],
+        [
+          "🇬🇧",
+          "United Kingdom",
+          "1.2T",
+          4
+        ],
+        [
+          "🇫🇷",
+          "France",
+          "1.1T",
+          5
+        ],
+        [
+          "🇯🇵",
+          "Japan",
+          "958.4B",
+          6
+        ],
+        [
+          "🇮🇳",
+          "India",
+          "897.1B",
+          7
+        ],
+        [
+          "🇳🇱",
+          "Netherlands",
+          "867.5B",
+          8
+        ],
+        [
+          "🇸🇬",
+          "Singapore",
+          "794.3B",
+          9
+        ],
+        [
+          "🇰🇷",
+          "South Korea",
+          "755.5B",
+          10
+        ]
+      ],
+      "type": "free",
+      "questionNote": null,
+      "options": [
+        "Imports (US$)"
+      ],
+      "boardLimit": 10,
+      "clueSample": false,
+      "boardHintNote": "Total US dollars; not per person.",
+      "boardScopeNote": "Countries with reported data; territories excluded.",
+      "rankingScope": "countries-with-data",
+      "assistData": {
+        "source": "https://api.worldbank.org/v2/country/all/indicator/NE.IMP.GNFS.CD?date=2024&format=json&per_page=400",
+        "year": "2024",
+        "geographySource": "https://unstats.un.org/unsd/methodology/m49/overview/",
+        "countries": {
+          "US": {
+            "name": "United States",
+            "rank": 1,
+            "continent": "North America"
+          },
+          "CN": {
+            "name": "China",
+            "rank": 2,
+            "continent": "Asia"
+          },
+          "DE": {
+            "name": "Germany",
+            "rank": 3,
+            "continent": "Europe"
+          },
+          "GB": {
+            "name": "United Kingdom",
+            "rank": 4,
+            "continent": "Europe"
+          },
+          "FR": {
+            "name": "France",
+            "rank": 5,
+            "continent": "Europe"
+          },
+          "JP": {
+            "name": "Japan",
+            "rank": 6,
+            "continent": "Asia"
+          },
+          "IN": {
+            "name": "India",
+            "rank": 7,
+            "continent": "Asia"
+          },
+          "NL": {
+            "name": "Netherlands",
+            "rank": 8,
+            "continent": "Europe"
+          },
+          "SG": {
+            "name": "Singapore",
+            "rank": 9,
+            "continent": "Asia"
+          },
+          "KR": {
+            "name": "South Korea",
+            "rank": 10,
+            "continent": "Asia"
+          },
+          "CA": {
+            "name": "Canada",
+            "rank": 11,
+            "continent": "North America"
+          },
+          "IT": {
+            "name": "Italy",
+            "rank": 12,
+            "continent": "Europe"
+          },
+          "MX": {
+            "name": "Mexico",
+            "rank": 13,
+            "continent": "North America"
+          },
+          "IE": {
+            "name": "Ireland",
+            "rank": 14,
+            "continent": "Europe"
+          },
+          "CH": {
+            "name": "Switzerland",
+            "rank": 15,
+            "continent": "Europe"
+          },
+          "ES": {
+            "name": "Spain",
+            "rank": 16,
+            "continent": "Europe"
+          },
+          "BE": {
+            "name": "Belgium",
+            "rank": 17,
+            "continent": "Europe"
+          },
+          "PL": {
+            "name": "Poland",
+            "rank": 18,
+            "continent": "Europe"
+          },
+          "VN": {
+            "name": "Vietnam",
+            "rank": 19,
+            "continent": "Asia"
+          },
+          "AU": {
+            "name": "Australia",
+            "rank": 20,
+            "continent": "Oceania"
+          },
+          "BR": {
+            "name": "Brazil",
+            "rank": 21,
+            "continent": "South America"
+          },
+          "RU": {
+            "name": "Russia",
+            "rank": 22,
+            "continent": "Europe"
+          },
+          "TR": {
+            "name": "Turkey (Türkiye)",
+            "rank": 23,
+            "continent": "Asia"
+          },
+          "TH": {
+            "name": "Thailand",
+            "rank": 24,
+            "continent": "Asia"
+          },
+          "SA": {
+            "name": "Saudi Arabia",
+            "rank": 25,
+            "continent": "Asia"
+          },
+          "SE": {
+            "name": "Sweden",
+            "rank": 26,
+            "continent": "Europe"
+          },
+          "ID": {
+            "name": "Indonesia",
+            "rank": 27,
+            "continent": "Asia"
+          },
+          "AT": {
+            "name": "Austria",
+            "rank": 28,
+            "continent": "Europe"
+          },
+          "MY": {
+            "name": "Malaysia",
+            "rank": 29,
+            "continent": "Asia"
+          },
+          "DK": {
+            "name": "Denmark",
+            "rank": 30,
+            "continent": "Europe"
+          },
+          "CZ": {
+            "name": "Czech Republic (Czechia)",
+            "rank": 31,
+            "continent": "Europe"
+          },
+          "PH": {
+            "name": "Philippines",
+            "rank": 32,
+            "continent": "Asia"
+          },
+          "NO": {
+            "name": "Norway",
+            "rank": 33,
+            "continent": "Europe"
+          },
+          "HU": {
+            "name": "Hungary",
+            "rank": 34,
+            "continent": "Europe"
+          },
+          "RO": {
+            "name": "Romania",
+            "rank": 35,
+            "continent": "Europe"
+          },
+          "LU": {
+            "name": "Luxembourg",
+            "rank": 36,
+            "continent": "Europe"
+          },
+          "IL": {
+            "name": "Israel",
+            "rank": 37,
+            "continent": "Asia"
+          },
+          "PT": {
+            "name": "Portugal",
+            "rank": 38,
+            "continent": "Europe"
+          },
+          "IR": {
+            "name": "Iran",
+            "rank": 39,
+            "continent": "Asia"
+          },
+          "FI": {
+            "name": "Finland",
+            "rank": 40,
+            "continent": "Europe"
+          },
+          "GR": {
+            "name": "Greece",
+            "rank": 41,
+            "continent": "Europe"
+          },
+          "SK": {
+            "name": "Slovakia",
+            "rank": 42,
+            "continent": "Europe"
+          },
+          "ZA": {
+            "name": "South Africa",
+            "rank": 43,
+            "continent": "Africa"
+          },
+          "IQ": {
+            "name": "Iraq",
+            "rank": 44,
+            "continent": "Asia"
+          },
+          "CL": {
+            "name": "Chile",
+            "rank": 45,
+            "continent": "South America"
+          },
+          "UA": {
+            "name": "Ukraine",
+            "rank": 46,
+            "continent": "Europe"
+          },
+          "EG": {
+            "name": "Egypt",
+            "rank": 47,
+            "continent": "Africa"
+          },
+          "CO": {
+            "name": "Colombia",
+            "rank": 48,
+            "continent": "South America"
+          },
+          "AR": {
+            "name": "Argentina",
+            "rank": 49,
+            "continent": "South America"
+          },
+          "MA": {
+            "name": "Morocco",
+            "rank": 50,
+            "continent": "Africa"
+          },
+          "KZ": {
+            "name": "Kazakhstan",
+            "rank": 51,
+            "continent": "Asia"
+          },
+          "BD": {
+            "name": "Bangladesh",
+            "rank": 52,
+            "continent": "Asia"
+          },
+          "NZ": {
+            "name": "New Zealand",
+            "rank": 53,
+            "continent": "Oceania"
+          },
+          "PE": {
+            "name": "Peru",
+            "rank": 54,
+            "continent": "South America"
+          },
+          "PK": {
+            "name": "Pakistan",
+            "rank": 55,
+            "continent": "Asia"
+          },
+          "KW": {
+            "name": "Kuwait",
+            "rank": 56,
+            "continent": "Asia"
+          },
+          "BG": {
+            "name": "Bulgaria",
+            "rank": 57,
+            "continent": "Europe"
+          },
+          "LT": {
+            "name": "Lithuania",
+            "rank": 58,
+            "continent": "Europe"
+          },
+          "DZ": {
+            "name": "Algeria",
+            "rank": 59,
+            "continent": "Africa"
+          },
+          "SI": {
+            "name": "Slovenia",
+            "rank": 60,
+            "continent": "Europe"
+          },
+          "RS": {
+            "name": "Serbia",
+            "rank": 61,
+            "continent": "Europe"
+          },
+          "OM": {
+            "name": "Oman",
+            "rank": 62,
+            "continent": "Asia"
+          },
+          "BY": {
+            "name": "Belarus",
+            "rank": 63,
+            "continent": "Europe"
+          },
+          "HR": {
+            "name": "Croatia",
+            "rank": 64,
+            "continent": "Europe"
+          },
+          "UZ": {
+            "name": "Uzbekistan",
+            "rank": 65,
+            "continent": "Asia"
+          },
+          "CD": {
+            "name": "DR Congo (Congo-Kinshasa)",
+            "rank": 66,
+            "continent": "Africa"
+          },
+          "DO": {
+            "name": "Dominican Republic",
+            "rank": 67,
+            "continent": "North America"
+          },
+          "GT": {
+            "name": "Guatemala",
+            "rank": 68,
+            "continent": "North America"
+          },
+          "CY": {
+            "name": "Cyprus",
+            "rank": 69,
+            "continent": "Asia"
+          },
+          "PA": {
+            "name": "Panama",
+            "rank": 70,
+            "continent": "North America"
+          },
+          "KH": {
+            "name": "Cambodia",
+            "rank": 71,
+            "continent": "Asia"
+          },
+          "EC": {
+            "name": "Ecuador",
+            "rank": 72,
+            "continent": "South America"
+          },
+          "BH": {
+            "name": "Bahrain",
+            "rank": 73,
+            "continent": "Asia"
+          },
+          "EE": {
+            "name": "Estonia",
+            "rank": 74,
+            "continent": "Europe"
+          },
+          "LY": {
+            "name": "Libya",
+            "rank": 75,
+            "continent": "Africa"
+          },
+          "CR": {
+            "name": "Costa Rica",
+            "rank": 76,
+            "continent": "North America"
+          },
+          "LV": {
+            "name": "Latvia",
+            "rank": 77,
+            "continent": "Europe"
+          },
+          "TN": {
+            "name": "Tunisia",
+            "rank": 78,
+            "continent": "Africa"
+          },
+          "GH": {
+            "name": "Ghana",
+            "rank": 79,
+            "continent": "Africa"
+          },
+          "KE": {
+            "name": "Kenya",
+            "rank": 80,
+            "continent": "Africa"
+          },
+          "AZ": {
+            "name": "Azerbaijan",
+            "rank": 81,
+            "continent": "Asia"
+          },
+          "MT": {
+            "name": "Malta",
+            "rank": 82,
+            "continent": "Europe"
+          },
+          "LK": {
+            "name": "Sri Lanka",
+            "rank": 83,
+            "continent": "Asia"
+          },
+          "CI": {
+            "name": "Ivory Coast (Côte d’Ivoire)",
+            "rank": 84,
+            "continent": "Africa"
+          },
+          "HN": {
+            "name": "Honduras",
+            "rank": 85,
+            "continent": "North America"
+          },
+          "AM": {
+            "name": "Armenia",
+            "rank": 86,
+            "continent": "Asia"
+          },
+          "AO": {
+            "name": "Angola",
+            "rank": 87,
+            "continent": "Africa"
+          },
+          "UY": {
+            "name": "Uruguay",
+            "rank": 88,
+            "continent": "South America"
+          },
+          "GE": {
+            "name": "Georgia",
+            "rank": 89,
+            "continent": "Asia"
+          },
+          "SV": {
+            "name": "El Salvador",
+            "rank": 90,
+            "continent": "North America"
+          },
+          "ET": {
+            "name": "Ethiopia",
+            "rank": 91,
+            "continent": "Africa"
+          },
+          "PY": {
+            "name": "Paraguay",
+            "rank": 92,
+            "continent": "South America"
+          },
+          "TZ": {
+            "name": "Tanzania",
+            "rank": 93,
+            "continent": "Africa"
+          },
+          "MN": {
+            "name": "Mongolia",
+            "rank": 94,
+            "continent": "Asia"
+          },
+          "BA": {
+            "name": "Bosnia and Herzegovina",
+            "rank": 95,
+            "continent": "Europe"
+          },
+          "LB": {
+            "name": "Lebanon",
+            "rank": 96,
+            "continent": "Asia"
+          },
+          "KG": {
+            "name": "Kyrgyzstan",
+            "rank": 97,
+            "continent": "Asia"
+          },
+          "IS": {
+            "name": "Iceland",
+            "rank": 98,
+            "continent": "Europe"
+          },
+          "NP": {
+            "name": "Nepal",
+            "rank": 99,
+            "continent": "Asia"
+          },
+          "GN": {
+            "name": "Guinea",
+            "rank": 100,
+            "continent": "Africa"
+          },
+          "BO": {
+            "name": "Bolivia",
+            "rank": 101,
+            "continent": "South America"
+          },
+          "UG": {
+            "name": "Uganda",
+            "rank": 102,
+            "continent": "Africa"
+          },
+          "SN": {
+            "name": "Senegal",
+            "rank": 103,
+            "continent": "Africa"
+          },
+          "MK": {
+            "name": "North Macedonia",
+            "rank": 104,
+            "continent": "Europe"
+          },
+          "AF": {
+            "name": "Afghanistan",
+            "rank": 105,
+            "continent": "Asia"
+          },
+          "MZ": {
+            "name": "Mozambique",
+            "rank": 106,
+            "continent": "Africa"
+          },
+          "SO": {
+            "name": "Somalia",
+            "rank": 107,
+            "continent": "Africa"
+          },
+          "MU": {
+            "name": "Mauritius",
+            "rank": 108,
+            "continent": "Africa"
+          },
+          "AL": {
+            "name": "Albania",
+            "rank": 109,
+            "continent": "Europe"
+          },
+          "VE": {
+            "name": "Venezuela",
+            "rank": 110,
+            "continent": "South America"
+          },
+          "NI": {
+            "name": "Nicaragua",
+            "rank": 111,
+            "continent": "North America"
+          },
+          "MD": {
+            "name": "Moldova",
+            "rank": 112,
+            "continent": "Europe"
+          },
+          "CM": {
+            "name": "Cameroon",
+            "rank": 113,
+            "continent": "Africa"
+          },
+          "ZW": {
+            "name": "Zimbabwe",
+            "rank": 114,
+            "continent": "Africa"
+          },
+          "NA": {
+            "name": "Namibia",
+            "rank": 115,
+            "continent": "Africa"
+          },
+          "BN": {
+            "name": "Brunei",
+            "rank": 116,
+            "continent": "Asia"
+          },
+          "PS": {
+            "name": "Palestine",
+            "rank": 117,
+            "continent": "Asia"
+          },
+          "BW": {
+            "name": "Botswana",
+            "rank": 118,
+            "continent": "Africa"
+          },
+          "BF": {
+            "name": "Burkina Faso",
+            "rank": 119,
+            "continent": "Africa"
+          },
+          "ML": {
+            "name": "Mali",
+            "rank": 120,
+            "continent": "Africa"
+          },
+          "ZM": {
+            "name": "Zambia",
+            "rank": 121,
+            "continent": "Africa"
+          },
+          "TJ": {
+            "name": "Tajikistan",
+            "rank": 122,
+            "continent": "Asia"
+          },
+          "BS": {
+            "name": "Bahamas",
+            "rank": 123,
+            "continent": "North America"
+          },
+          "RW": {
+            "name": "Rwanda",
+            "rank": 124,
+            "continent": "Africa"
+          },
+          "CG": {
+            "name": "Republic of the Congo (Congo-Brazzaville)",
+            "rank": 125,
+            "continent": "Africa"
+          },
+          "MG": {
+            "name": "Madagascar",
+            "rank": 126,
+            "continent": "Africa"
+          },
+          "GA": {
+            "name": "Gabon",
+            "rank": 127,
+            "continent": "Africa"
+          },
+          "MR": {
+            "name": "Mauritania",
+            "rank": 128,
+            "continent": "Africa"
+          },
+          "MV": {
+            "name": "Maldives",
+            "rank": 129,
+            "continent": "Asia"
+          },
+          "ME": {
+            "name": "Montenegro",
+            "rank": 130,
+            "continent": "Europe"
+          },
+          "TM": {
+            "name": "Turkmenistan",
+            "rank": 131,
+            "continent": "Asia"
+          },
+          "DJ": {
+            "name": "Djibouti",
+            "rank": 132,
+            "continent": "Africa"
+          },
+          "BJ": {
+            "name": "Benin",
+            "rank": 133,
+            "continent": "Africa"
+          },
+          "HT": {
+            "name": "Haiti",
+            "rank": 134,
+            "continent": "North America"
+          },
+          "GQ": {
+            "name": "Equatorial Guinea",
+            "rank": 135,
+            "continent": "Africa"
+          },
+          "FJ": {
+            "name": "Fiji",
+            "rank": 136,
+            "continent": "Oceania"
+          },
+          "MW": {
+            "name": "Malawi",
+            "rank": 137,
+            "continent": "Africa"
+          },
+          "TD": {
+            "name": "Chad",
+            "rank": 138,
+            "continent": "Africa"
+          },
+          "NE": {
+            "name": "Niger",
+            "rank": 139,
+            "continent": "Africa"
+          },
+          "SZ": {
+            "name": "Eswatini",
+            "rank": 140,
+            "continent": "Africa"
+          },
+          "LS": {
+            "name": "Lesotho",
+            "rank": 141,
+            "continent": "Africa"
+          },
+          "SC": {
+            "name": "Seychelles",
+            "rank": 142,
+            "continent": "Africa"
+          },
+          "BZ": {
+            "name": "Belize",
+            "rank": 143,
+            "continent": "North America"
+          },
+          "SL": {
+            "name": "Sierra Leone",
+            "rank": 144,
+            "continent": "Africa"
+          },
+          "BT": {
+            "name": "Bhutan",
+            "rank": 145,
+            "continent": "Asia"
+          },
+          "TL": {
+            "name": "Timor-Leste",
+            "rank": 146,
+            "continent": "Asia"
+          },
+          "CV": {
+            "name": "Cape Verde (Cabo Verde)",
+            "rank": 147,
+            "continent": "Africa"
+          },
+          "SB": {
+            "name": "Solomon Islands",
+            "rank": 148,
+            "continent": "Oceania"
+          },
+          "CF": {
+            "name": "Central African Republic",
+            "rank": 149,
+            "continent": "Africa"
+          },
+          "GM": {
+            "name": "The Gambia",
+            "rank": 150,
+            "continent": "Africa"
+          },
+          "SD": {
+            "name": "Sudan",
+            "rank": 151,
+            "continent": "Africa"
+          },
+          "VU": {
+            "name": "Vanuatu",
+            "rank": 152,
+            "continent": "Oceania"
+          },
+          "GW": {
+            "name": "Guinea-Bissau",
+            "rank": 153,
+            "continent": "Africa"
+          },
+          "WS": {
+            "name": "Samoa",
+            "rank": 154,
+            "continent": "Oceania"
+          },
+          "KM": {
+            "name": "Comoros",
+            "rank": 155,
+            "continent": "Africa"
+          },
+          "TO": {
+            "name": "Tonga",
+            "rank": 156,
+            "continent": "Oceania"
+          },
+          "FM": {
+            "name": "Micronesia",
+            "rank": 157,
+            "continent": "Oceania"
+          },
+          "KI": {
+            "name": "Kiribati",
+            "rank": 158,
+            "continent": "Oceania"
+          },
+          "ST": {
+            "name": "Sao Tome and Principe",
+            "rank": 159,
+            "continent": "Africa"
+          },
+          "PW": {
+            "name": "Palau",
+            "rank": 160,
+            "continent": "Oceania"
+          },
+          "MH": {
+            "name": "Marshall Islands",
+            "rank": 161,
+            "continent": "Oceania"
+          },
+          "NR": {
+            "name": "Nauru",
+            "rank": 162,
+            "continent": "Oceania"
+          }
+        }
+      }
+    },
+    {
+      "level": "Medium",
+      "answer": "Foreign investment into the country (% of GDP)",
+      "aliases": [
+        "Foreign investment into the country (% of GDP)",
+        "Foreign investment compared with the economy",
+        "Foreign direct investment, net inflows (% of GDP)"
+      ],
+      "hot": [],
+      "warm": [],
+      "detail": "Net foreign direct investment entering the country, compared with its economic output. Reported for 183 countries. Values are rounded to one decimal place. This compares two amounts, so it can exceed 100%.",
+      "source": "https://api.worldbank.org/v2/country/all/indicator/BX.KLT.DINV.WD.GD.ZS?date=2024&format=json&per_page=400",
+      "sourceApi": "https://api.worldbank.org/v2/country/all/indicator/BX.KLT.DINV.WD.GD.ZS?date=2024&format=json&per_page=400",
+      "attribution": "World Bank World Development Indicators",
+      "year": "2024",
+      "indicatorCode": "BX.KLT.DINV.WD.GD.ZS",
+      "metricFamily": "money-across-borders",
+      "unitFormat": {
+        "prefix": "",
+        "suffix": "%",
+        "hideInQuestion": true
+      },
+      "rows": [
+        [
+          "🇲🇹",
+          "Malta",
+          "170.1",
+          1
+        ],
+        [
+          "🇻🇨",
+          "St. Vincent and the Grenadines",
+          "12.0",
+          12
+        ],
+        [
+          "🇲🇰",
+          "North Macedonia",
+          "6.2",
+          35
+        ],
+        [
+          "🇦🇺",
+          "Australia",
+          "3.1",
+          72
+        ]
+      ],
+      "type": "ranking",
+      "questionNote": "This compares two amounts, so it can exceed 100%.",
+      "options": [
+        "Foreign investment into the country (% of GDP)"
+      ],
+      "rankingTitle": "Foreign investment into the country (% of GDP)",
+      "contextPeriod": "2024",
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ]
+    }
+  ],
+  "countryGames": {
+    "oddOneOut": {
+      "level": "Easy",
+      "answer": "Exports and imports compared with the economy (% of GDP)",
+      "aliases": [
+        "Exports and imports compared with the economy (% of GDP)",
+        "Trade compared with the economy",
+        "Trade (% of GDP)"
+      ],
+      "hot": [],
+      "warm": [],
+      "detail": "Exports plus imports of goods and services, compared with the country's economic output. Reported for 163 countries. Values are rounded to one decimal place. This compares two amounts, so it can exceed 100%.",
+      "source": "https://api.worldbank.org/v2/country/all/indicator/NE.TRD.GNFS.ZS?date=2024&format=json&per_page=400",
+      "sourceApi": "https://api.worldbank.org/v2/country/all/indicator/NE.TRD.GNFS.ZS?date=2024&format=json&per_page=400",
+      "attribution": "World Bank World Development Indicators",
+      "year": "2024",
+      "indicatorCode": "NE.TRD.GNFS.ZS",
+      "metricFamily": "money-across-borders",
+      "unitFormat": {
+        "prefix": "",
+        "suffix": "%",
+        "hideInQuestion": true
+      },
+      "rows": [
+        [
+          "🇱🇺",
+          "Luxembourg",
+          "351.3",
+          1
+        ],
+        [
+          "🇸🇬",
+          "Singapore",
+          "313.3",
+          2
+        ],
+        [
+          "🇮🇪",
+          "Ireland",
+          "246.2",
+          3
+        ],
+        [
+          "🇩🇯",
+          "Djibouti",
+          "241.2",
+          4
+        ],
+        [
+          "🇲🇹",
+          "Malta",
+          "217.7",
+          5
+        ]
+      ],
+      "type": "odd-one-out",
+      "questionNote": "This compares two amounts, so it can exceed 100%.",
+      "options": [
+        "Exports and imports compared with the economy (% of GDP)"
+      ],
+      "oddOut": {
+        "flag": "🇦🇹",
+        "country": "Austria",
+        "value": "108.8",
+        "rank": 45
+      }
+    }
+  }
+}

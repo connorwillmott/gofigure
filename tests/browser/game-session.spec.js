@@ -8,6 +8,11 @@ async function chooseAnswer(page, answer) {
   await page.getByRole('button', {name: 'Next round'}).click();
 }
 
+async function dismissInstructions(page) {
+  const dialog = page.locator('#how-to-play-dialog');
+  if (await dialog.isVisible()) await page.getByRole('button', {name: 'Got it'}).click();
+}
+
 function correctRankingOrder(rows) {
   const distinct = rows.map((row, index) => index)
     .filter((index, _, all) => !all.slice(0, index).some(previous => rows[previous][2] === rows[index][2]));
@@ -34,10 +39,14 @@ test('a player can complete all five rounds, earn a scorecard, and resume after 
     Object.defineProperty(navigator, 'clipboard', {configurable: true, value: {writeText: async text => {window.__copiedScorecard = text;}}});
   });
   await page.goto('/?game=RF-001&review=1');
-  await expect(page.getByRole('heading', {name: 'How to play'})).toBeVisible();
-  await expect(page.getByText('Five quick rounds · up to 15 points.')).toBeVisible();
-  await expect(page.getByText('Rounds 1–2 · Choose what the numbers measure')).toBeVisible();
-  await expect(page.getByText('Round 5 · Find countries')).toBeVisible();
+  const instructions = page.locator('#how-to-play-dialog');
+  await expect(instructions).toBeVisible();
+  await expect(page.locator('#how-to-play-content')).toContainText('Compare the country figures');
+  await page.getByRole('button', {name: 'Got it'}).click();
+  await page.getByRole('button', {name: 'How to play'}).click();
+  await expect(instructions).toBeVisible();
+  await page.getByRole('button', {name: 'Got it'}).click();
+  await expect(page.getByRole('button', {name: 'Start puzzle'})).toBeVisible();
   await page.getByRole('button', {name: 'Start puzzle'}).click();
 
   await expect(page.getByText('Round 1 of 5')).toBeVisible();
@@ -77,7 +86,6 @@ test('a player can complete all five rounds, earn a scorecard, and resume after 
     }
     expect(match, `country picker should offer ${name}`).toBeTruthy();
     await match.click();
-    await page.getByRole('button', {name: 'Guess', exact: true}).click();
   }
   await expect(page.getByRole('status')).toContainText('Five hits');
   await expect(page.locator('.points-earned')).toContainText('5 / 5 points');
@@ -98,16 +106,37 @@ test('a player can complete all five rounds, earn a scorecard, and resume after 
   expect(sharedData.shares[0]).not.toHaveProperty('url');
 });
 
+test('Football leads with the daily theme and keeps instructions in the first-visit modal', async ({page}) => {
+  await page.goto('/nfl/?review=1&day=1');
+  const instructions = page.locator('#how-to-play-dialog');
+  await expect(instructions).toBeVisible();
+  await expect(page.locator('#how-to-play-content')).toContainText('Compare the player figures');
+  await page.getByRole('button', {name: 'Got it'}).click();
+
+  await expect(page.locator('.football-theme')).toContainText('Draft Night · 2025');
+  await expect(page.locator('.football-play-diagram')).toBeVisible();
+  await expect(page.getByRole('heading', {name: 'How to play'})).toHaveCount(0);
+  await expect(page.getByRole('button', {name: 'Start puzzle'})).toBeVisible();
+
+  await page.getByRole('button', {name: 'How to play'}).click();
+  await expect(instructions).toBeVisible();
+  await page.getByRole('button', {name: 'Got it'}).click();
+  await page.getByRole('button', {name: 'Start puzzle'}).click();
+  await expect(page.getByText('Round 1 of 5')).toBeVisible();
+});
+
 test('start-over returns to the instructions at a phone width', async ({page}) => {
   await page.setViewportSize({width: 390, height: 844});
   await page.goto('/?game=RF-001&review=1');
+  await dismissInstructions(page);
   await page.getByRole('button', {name: 'Start puzzle'}).click();
   await chooseAnswer(page, edition.questions[0].answer);
   await expect(page.locator('#restart')).toBeVisible();
   await page.getByRole('button', {name: 'Start over'}).click();
   await expect(page.getByRole('dialog', {name: 'Start over?'})).toBeVisible();
   await page.getByRole('button', {name: 'Start over', exact: true}).last().click();
-  await expect(page.getByRole('heading', {name: 'How to play'})).toBeVisible();
+  await expect(page.locator('#how-to-play-dialog')).toBeHidden();
+  await expect(page.getByRole('button', {name: 'How to play'})).toBeVisible();
 });
 
 test.describe('short phone viewport', () => {
@@ -115,6 +144,7 @@ test.describe('short phone viewport', () => {
 
   test('expanding, dragging and entering guesses keep scrolling predictable', async ({page, context}) => {
     await page.goto('/?game=RF-001&review=1');
+    await dismissInstructions(page);
     await page.getByRole('button', {name: 'Start puzzle'}).tap();
 
     const more = page.locator('#expand');
@@ -157,10 +187,10 @@ test.describe('short phone viewport', () => {
     // The drag above used raw CDP touch events. Use a normal activation here so
     // Playwright doesn't stack a second synthetic touch sequence on that session.
     await page.getByRole('button', {name: 'Submit ranking'}).click();
-    expect(await page.locator('[data-score-counter]').textContent()).toBe('2');
-    await expect(page.getByRole('status')).toHaveText('2 of 4 correct');
-    await expect(page.locator('.points-earned')).toContainText('2 / 4 points');
-    await expect(page.getByText('1 point for each country in the right spot.')).toBeInViewport({ratio: 1});
+    expect(await page.locator('[data-score-counter]').textContent()).toBe('3');
+    await expect(page.getByRole('status')).toHaveText('5 of 6 pairs in the right order.');
+    await expect(page.locator('.points-earned')).toContainText('3 / 4 points');
+    await expect(page.getByText('Partial credit for each pair in the right order.')).toBeInViewport({ratio: 1});
     await expect(page.locator('.ranking-result.right')).toHaveCount(2);
     await expect(page.locator('#answer')).toBeInViewport({ratio: 1});
     await page.getByRole('button', {name: 'Next round'}).click();
@@ -180,9 +210,8 @@ test.describe('short phone viewport', () => {
     expect(await page.evaluate(() => scrollY)).toBe(pageTop);
 
     await input.fill('China');
-    await menu.getByRole('option', {name: 'China', exact: true}).click();
     const originalInput = await input.elementHandle();
-    await page.getByRole('button', {name: 'Guess', exact: true}).click();
+    await menu.getByRole('option', {name: 'China', exact: true}).click();
     await expect(input).toBeFocused();
     expect(await originalInput.evaluate(field => field === document.activeElement)).toBe(true);
     await expect(page.locator('#guess-help')).toContainText('4 guesses left');
@@ -193,8 +222,33 @@ test.describe('short phone viewport', () => {
     await expect(page.locator('#answer')).toBeInViewport({ratio: 1});
     await page.getByRole('button', {name: 'See score'}).click();
     await expect(page.getByRole('heading', {name: /\/ 15/})).toBeInViewport({ratio: 1});
-    await expect(page.locator('.result-row').filter({hasText: edition.questions[4].answer})).toContainText('2 of 4 correct');
+    await expect(page.locator('.result-row').filter({hasText: edition.questions[4].answer})).toContainText('5 of 6 pairs in the right order.');
     await expect(page.getByRole('button', {name: 'Share score'})).toBeVisible();
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320);
   });
 });
+
+for (const size of [9, 10]) {
+  test(`country board preserves all ${size} answers before and after give-up`, async ({page}) => {
+    const payload = structuredClone(edition);
+    payload.questions[3].boardLimit = size;
+    await page.route('**/content/editions/RF-001.json', route => route.fulfill({json: payload}));
+    await page.setViewportSize({width: 390, height: 844});
+    await page.goto('/?game=RF-001&review=1');
+    await dismissInstructions(page);
+    await page.getByRole('button', {name: 'Start puzzle'}).click();
+    for (let round = 0; round < 4; round++) {
+      await page.getByRole('button', {name: 'Give up', exact: true}).click();
+      await page.getByRole('button', {name: 'Next round'}).click();
+    }
+    await expect(page.getByRole('heading', {name: `Find up to 5 of ${size} countries`})).toBeVisible();
+    await expect(page.locator('.country-board > li')).toHaveCount(size);
+    await page.getByRole('button', {name: 'Give up', exact: true}).click();
+    await expect(page.locator('.country-board > li')).toHaveCount(size);
+    await expect(page.locator('.country-board .country-slot')).toHaveCount(0, {timeout: 6000});
+    const help = page.getByRole('button', {name: 'How to play'});
+    expect(await help.evaluate(el => getComputedStyle(el).position)).toBe('static');
+    await help.click();
+    await expect(page.locator('#how-to-play-dialog')).toBeVisible();
+  });
+}

@@ -5,9 +5,9 @@ window.GoFigureCatalog = (async () => {
     if (!response.ok) throw new Error(`Couldn't load ${file} (${response.status})`);
     return response.json();
   };
-  const schedule = await read("schedule.json");
   const query = new URLSearchParams(location.search);
   const localReview = ["localhost", "127.0.0.1"].includes(location.hostname) && query.get("review") === "1";
+  const schedule = await read(localReview ? "review-schedule.json" : "schedule.json");
   const requestedDay = localReview && /^\d+$/.test(query.get("day") || "") ? Number(query.get("day")) : null;
   const today = new Intl.DateTimeFormat("en-CA", {
     timeZone: schedule.timeZone,
@@ -21,7 +21,7 @@ window.GoFigureCatalog = (async () => {
     return {manifest: {releaseSchedule: schedule.releases}, sport: "football", edition: null, gameDate: today, payload: null};
   }
   const payload = await read(release.file);
-  payload.guessNames = await read(payload.entity === "team" ? "teams.json" : "players.json");
+  payload.guessNames = await read(payload.entity === "team" ? "teams.json" : payload.playerCatalog || "players.json");
   return {
     manifest: {releaseSchedule: schedule.releases.map(({id, date}) => ({edition: id, date}))},
     sport: "football",

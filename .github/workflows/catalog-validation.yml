@@ -20,6 +20,12 @@ jobs:
         run: |
           python3 -m py_compile scripts/*.py
           for file in dist/*.js tools/review/*.js; do node --check "$file"; done
+      - name: Prepare local review fixtures and validate approved themes
+        run: |
+          python3 scripts/build_country_theme_games.py
+          python3 scripts/build_board_assist_data.py
+          python3 scripts/audit_country_theme_games.py
+          python3 scripts/publish_daily_lineups.py --check
       - name: Run unit tests
         run: node --test tests/*.test.js
       - name: Install browser-test dependency

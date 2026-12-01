@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en" data-look="arcade">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#2339bd">
+<meta name="robots" content="noindex,nofollow">
+<title>Go Figure — Round 5 continent prototype</title>
+<link rel="stylesheet" href="../../dist/game.css">
+<link rel="stylesheet" href="../../dist/arcade.css">
+<link rel="stylesheet" href="../../dist/board-assists.css">
+<style>
+/* Review controls stay out of the puzzle's instruction hierarchy. */
+.theme-review-tools { margin-block: 1rem 2rem; color: var(--paper); border-top: 1px solid currentColor; padding-top: .5rem; }
+.theme-review-tools summary { cursor: pointer; font-size: .85rem; padding-block: .5rem; }
+.theme-review-picker { display: flex; align-items: center; gap: .65rem; padding-block: .5rem; }
+.theme-review-picker label { font-size: .85rem; }
+.theme-review-picker select { flex: 1; min-width: 0; padding: .35rem .5rem; border: 1px solid var(--paper); background: var(--paper); color: var(--ink); font: inherit; }
+.theme-review-error { padding: 1rem; background: var(--paper); color: var(--ink); }
+</style>
+</head>
+<body>
+<header class="shell mast">
+  <h1 class="brand">Go Figure</h1>
+  <div class="mast-actions"><span class="progress" id="progress"></span><button class="help-button" type="button" id="how-to-play-open" aria-label="How to play" aria-haspopup="dialog" aria-controls="how-to-play-dialog"><span aria-hidden="true">i</span></button><button class="text-button" type="button" id="restart" hidden>Start over</button></div>
+</header>
+<div class="shell round-track" id="round-track" aria-hidden="true" hidden><span></span><span></span><span></span><span></span><span></span></div>
+<main class="shell" id="game"><p role="status">Loading playable draft…</p></main>
+<details class="shell theme-review-tools" open><summary>Round 5 prototype · Review controls</summary>
+  <div class="prototype-controls"><button type="button" id="try-board" disabled>Jump to round 5</button><a id="original-version" href="https://gofigure-git-preview-country-theme-review-go-figure2.vercel.app/theme-review/">Original version</a></div>
+  <label class="rank-feedback-control"><input type="checkbox" id="prototype-rank-feedback" checked> Show ranks after missed guesses</label>
+  <div class="theme-review-picker"><label for="theme-select">Theme</label><select id="theme-select" aria-label="Choose a country theme"></select></div>
+</details>
+<dialog class="restart" id="restart-dialog" aria-labelledby="restart-title">
+  <h2 id="restart-title">Start over?</h2><p>This clears your current guesses and score.</p>
+  <form method="dialog"><button value="cancel" autofocus>Cancel</button><button class="primary" value="restart">Start over</button></form>
+</dialog>
+<dialog class="how-to-play-dialog" id="how-to-play-dialog" aria-labelledby="how-to-play-title">
+  <div class="instructions-heading"><h2 id="how-to-play-title">How to play</h2><form method="dialog"><button class="text-button instructions-close" aria-label="Close instructions">×</button></form></div>
+  <div id="how-to-play-content"></div><form class="instructions-actions" method="dialog"><button class="primary" autofocus>Got it</button></form>
+</dialog>
+<script>
+(async () => {
+  const game = document.querySelector("#game");
+  const getJSON = async path => {
+    const response = await fetch(path, {cache:"no-store"});
+    if (!response.ok) throw new Error(`Could not load ${path} (${response.status})`);
+    return response.json();
+  };
+  const manifest = await getJSON("../../content/theme-editions/manifest.json");
+  const params = new URLSearchParams(location.search);
+  const select = document.querySelector("#theme-select");
+  for (const item of manifest.themes) {
+    const option = document.createElement("option");
+    option.value = item.themeId;
+    option.textContent = item.title;
+    select.append(option);
+  }
+  const themeId = manifest.themes.some(item => item.themeId === params.get("theme")) ? params.get("theme") : manifest.themes[0].themeId;
+  select.value = themeId;
+  select.addEventListener("change", () => { location.search = `?theme=${encodeURIComponent(select.value)}`; });
+  const entry = manifest.themes.find(item => item.themeId === themeId);
+  const payload = await getJSON(`../../content/theme-editions/${entry.file}`);
+  const date = new Intl.DateTimeFormat("en-CA", {timeZone:"America/Los_Angeles",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date());
+  payload.questions[3].assistData = await getJSON(`../../dist/assist-content/${entry.file}`);
+  window.GoFigureBoardAssistConfig = {enabled:true, rankFeedback:localStorage.getItem("gofigure-prototype-rank-feedback") !== "off"};
+  const feedback = document.querySelector("#prototype-rank-feedback");
+  feedback.checked = window.GoFigureBoardAssistConfig.rankFeedback;
+  feedback.onchange = () => {
+    window.GoFigureBoardAssistConfig.rankFeedback = feedback.checked;
+    localStorage.setItem("gofigure-prototype-rank-feedback", feedback.checked ? "on" : "off");
+  };
+  document.querySelector("#original-version").href += `?theme=${encodeURIComponent(themeId)}`;
+  window.GoFigureUrlContext = {reviewMode:true, requested:payload.id, shareReferral:false};
+  window.GoFigureCatalog = Promise.resolve({
+    manifest:{schemaVersion:1,cycleStartDate:date,timeZone:"America/Los_Angeles"},
+    edition:payload.id,gameDate:date,payload,shareReferral:false
+  });
+  for (const file of ["text.js","judge.js","formats.js","scoring.js","state.js","board-assists.js","game.js"]) {
+    await new Promise((resolve,reject) => {
+      const script = document.createElement("script");
+      script.src = `../../dist/${file}?v=theme-context-picker-1`;
+      script.onload = resolve;
+      script.onerror = () => reject(new Error(`Could not load ${file}`));
+      document.body.append(script);
+    });
+  }
+  const jump = document.querySelector("#try-board");
+  jump.disabled = false;
+  jump.onclick = () => window.GoFigureJumpToBoard();
+})().catch(error => {
+  console.error(error);
+  document.querySelector("#game").innerHTML = `<p class="theme-review-error" role="alert">Could not load the theme review: ${error.message}</p>`;
+});
+</script>
+</body>
+</html>

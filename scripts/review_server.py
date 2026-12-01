@@ -54,7 +54,7 @@ class ReviewHandler(SimpleHTTPRequestHandler):
             queue = load_json(QUEUE_PATH, {"schemaVersion": 1, "editions": []})
             schedule_entries = manifest.get("releaseHistory", []) + manifest.get("releaseSchedule", [])
             schedule = {item["edition"]: item["date"] for item in schedule_entries}
-            edition_ids = [item["id"] for item in manifest.get("editions", [])]
+            edition_ids = [item["id"] for item in manifest.get("editions", []) + manifest.get("themeEditions", [])]
             queue_ids = queue.get("editions", [])
             games = []
             for edition in edition_ids:
@@ -172,7 +172,7 @@ class ReviewHandler(SimpleHTTPRequestHandler):
         if not isinstance(edition, str) or not re.fullmatch(r"RF-\d{3}", edition):
             return False
         manifest = load_json(MANIFEST_PATH, {})
-        return any(item["id"] == edition for item in manifest.get("editions", []))
+        return any(item["id"] == edition for item in manifest.get("editions", []) + manifest.get("themeEditions", []))
 
 
 def main():

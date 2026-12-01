@@ -1,0 +1,1397 @@
+{
+  "schemaVersion": 1,
+  "revision": 2,
+  "id": "THEME-people-at-work",
+  "themeId": "people-at-work",
+  "theme": "People at Work",
+  "status": "approved",
+  "sourceDatasets": [
+    "people-at-work-r1",
+    "people-at-work-r2",
+    "people-at-work-r3",
+    "people-at-work-r4",
+    "people-at-work-r5"
+  ],
+  "questions": [
+    {
+      "level": "Easy",
+      "answer": "Unemployment (%)",
+      "aliases": [
+        "Unemployment (%)",
+        "Unemployment rate",
+        "Unemployment, total (% of total labor force) (modeled ILO estimate)"
+      ],
+      "hot": [],
+      "warm": [],
+      "detail": "Share of people working or actively looking for work who do not have a job. Reported for 174 countries. Values are rounded to one decimal place.",
+      "source": "https://api.worldbank.org/v2/country/all/indicator/SL.UEM.TOTL.ZS?date=2024&format=json&per_page=400",
+      "sourceApi": "https://api.worldbank.org/v2/country/all/indicator/SL.UEM.TOTL.ZS?date=2024&format=json&per_page=400",
+      "attribution": "World Bank World Development Indicators",
+      "year": "2024",
+      "indicatorCode": "SL.UEM.TOTL.ZS",
+      "metricFamily": "people-at-work",
+      "unitFormat": {
+        "prefix": "",
+        "suffix": "%",
+        "hideInQuestion": true
+      },
+      "rows": [
+        [
+          "🇿🇦",
+          "South Africa",
+          "32.3",
+          2
+        ],
+        [
+          "🇪🇸",
+          "Spain",
+          "11.4",
+          27
+        ],
+        [
+          "🇫🇷",
+          "France",
+          "7.4",
+          51
+        ],
+        [
+          "🇺🇸",
+          "United States",
+          "4.0",
+          107
+        ],
+        [
+          "🇯🇵",
+          "Japan",
+          "2.5",
+          152
+        ],
+        [
+          "🇸🇿",
+          "Eswatini",
+          "34.6",
+          1
+        ],
+        [
+          "🇱🇾",
+          "Libya",
+          "19.1",
+          8
+        ],
+        [
+          "🇩🇿",
+          "Algeria",
+          "11.7",
+          25
+        ],
+        [
+          "🇲🇿",
+          "Mozambique",
+          "6.7",
+          60
+        ],
+        [
+          "🇧🇬",
+          "Bulgaria",
+          "4.2",
+          105
+        ]
+      ],
+      "type": "choice",
+      "questionNote": null,
+      "options": [
+        "Unemployment (%)",
+        "Workers in farming (%)",
+        "Workers in industry (%)",
+        "Workers who are self-employed (%)"
+      ],
+      "clueSample": true
+    },
+    {
+      "level": "Moderate",
+      "answer": "People working or looking for work",
+      "aliases": [
+        "People working or looking for work",
+        "People in the labor force",
+        "Labor force, total"
+      ],
+      "hot": [],
+      "warm": [],
+      "detail": "Counts people who are working or actively looking for a job. Reported for 174 countries. Values are rounded to one decimal place.",
+      "source": "https://api.worldbank.org/v2/country/all/indicator/SL.TLF.TOTL.IN?date=2024&format=json&per_page=400",
+      "sourceApi": "https://api.worldbank.org/v2/country/all/indicator/SL.TLF.TOTL.IN?date=2024&format=json&per_page=400",
+      "attribution": "World Bank World Development Indicators",
+      "year": "2024",
+      "indicatorCode": "SL.TLF.TOTL.IN",
+      "metricFamily": "people-at-work",
+      "unitFormat": {
+        "prefix": "",
+        "suffix": " people",
+        "hideInQuestion": true
+      },
+      "rows": [
+        [
+          "🇨🇳",
+          "China",
+          "768.2M",
+          1
+        ],
+        [
+          "🇮🇳",
+          "India",
+          "608.5M",
+          2
+        ],
+        [
+          "🇺🇸",
+          "United States",
+          "174.2M",
+          3
+        ],
+        [
+          "🇧🇷",
+          "Brazil",
+          "107.9M",
+          6
+        ],
+        [
+          "🇯🇵",
+          "Japan",
+          "69.5M",
+          10
+        ],
+        [
+          "🇮🇩",
+          "Indonesia",
+          "145.2M",
+          4
+        ],
+        [
+          "🇧🇩",
+          "Bangladesh",
+          "73.6M",
+          8
+        ],
+        [
+          "🇨🇴",
+          "Colombia",
+          "26.8M",
+          25
+        ],
+        [
+          "🇳🇵",
+          "Nepal",
+          "8.3M",
+          60
+        ],
+        [
+          "🇸🇻",
+          "El Salvador",
+          "3.0M",
+          105
+        ]
+      ],
+      "type": "choice",
+      "questionNote": null,
+      "options": [
+        "People working or looking for work",
+        "People living in cities",
+        "People under 15",
+        "People who have retired"
+      ],
+      "clueSample": true
+    },
+    {
+      "level": "Easy",
+      "answer": "Farming jobs (% of employed people)",
+      "aliases": [
+        "Farming jobs (% of employed people)",
+        "Workers in farming",
+        "Employment in agriculture (% of total employment) (modeled ILO estimate)"
+      ],
+      "hot": [],
+      "warm": [],
+      "detail": "Share of employed people whose jobs are in farming. Reported for 174 countries. Values are rounded to one decimal place.",
+      "source": "https://api.worldbank.org/v2/country/all/indicator/SL.AGR.EMPL.ZS?date=2024&format=json&per_page=400",
+      "sourceApi": "https://api.worldbank.org/v2/country/all/indicator/SL.AGR.EMPL.ZS?date=2024&format=json&per_page=400",
+      "attribution": "World Bank World Development Indicators",
+      "year": "2024",
+      "indicatorCode": "SL.AGR.EMPL.ZS",
+      "metricFamily": "people-at-work",
+      "unitFormat": {
+        "prefix": "",
+        "suffix": "%",
+        "hideInQuestion": true
+      },
+      "rows": [
+        [
+          "🇧🇮",
+          "Burundi",
+          "85.4",
+          1
+        ],
+        [
+          "🇳🇪",
+          "Niger",
+          "73.5",
+          2
+        ],
+        [
+          "🇲🇿",
+          "Mozambique",
+          "73.1",
+          3
+        ],
+        [
+          "🇹🇩",
+          "Chad",
+          "71.9",
+          4
+        ],
+        [
+          "🇲🇬",
+          "Madagascar",
+          "69.5",
+          5
+        ],
+        [
+          "🇱🇦",
+          "Laos",
+          "68.9",
+          6
+        ],
+        [
+          "🇨🇫",
+          "Central African Republic",
+          "66.1",
+          7
+        ],
+        [
+          "🇺🇬",
+          "Uganda",
+          "65.4",
+          8
+        ],
+        [
+          "🇲🇼",
+          "Malawi",
+          "65.2",
+          9
+        ],
+        [
+          "🇹🇿",
+          "Tanzania",
+          "65.1",
+          10
+        ]
+      ],
+      "type": "free",
+      "questionNote": null,
+      "options": [
+        "Farming jobs (% of employed people)"
+      ]
+    },
+    {
+      "level": "Expert",
+      "answer": "Service jobs (% of employed people)",
+      "aliases": [
+        "Service jobs (% of employed people)",
+        "Workers in services",
+        "Employment in services (% of total employment) (modeled ILO estimate)"
+      ],
+      "hot": [],
+      "warm": [],
+      "detail": "Share of employed people whose jobs are in services, such as retail, health, or education. Reported for 174 countries. Values are rounded to one decimal place. Board ranks cover countries with reported data, excluding territories.",
+      "source": "https://api.worldbank.org/v2/country/all/indicator/SL.SRV.EMPL.ZS?date=2024&format=json&per_page=400",
+      "sourceApi": "https://api.worldbank.org/v2/country/all/indicator/SL.SRV.EMPL.ZS?date=2024&format=json&per_page=400",
+      "attribution": "World Bank World Development Indicators",
+      "year": "2024",
+      "indicatorCode": "SL.SRV.EMPL.ZS",
+      "metricFamily": "people-at-work",
+      "unitFormat": {
+        "prefix": "",
+        "suffix": "%",
+        "hideInQuestion": true
+      },
+      "rows": [
+        [
+          "🇩🇯",
+          "Djibouti",
+          "92.3",
+          1
+        ],
+        [
+          "🇱🇺",
+          "Luxembourg",
+          "91.3",
+          2
+        ],
+        [
+          "🇸🇬",
+          "Singapore",
+          "85.7",
+          3
+        ],
+        [
+          "🇧🇸",
+          "Bahamas",
+          "84.4",
+          4
+        ],
+        [
+          "🇳🇱",
+          "Netherlands",
+          "84.2",
+          5
+        ],
+        [
+          "🇮🇱",
+          "Israel",
+          "83.9",
+          6
+        ],
+        [
+          "🇬🇧",
+          "United Kingdom",
+          "83.0",
+          7
+        ],
+        [
+          "🇧🇧",
+          "Barbados",
+          "82.5",
+          8
+        ],
+        [
+          "🇨🇾",
+          "Cyprus",
+          "81.5",
+          9
+        ],
+        [
+          "🇸🇪",
+          "Sweden",
+          "81.2",
+          10
+        ]
+      ],
+      "type": "free",
+      "questionNote": null,
+      "options": [
+        "Service jobs (% of employed people)"
+      ],
+      "boardLimit": 9,
+      "clueSample": false,
+      "boardHintNote": "",
+      "boardScopeNote": "Countries with reported data; territories excluded.",
+      "rankingScope": "countries-with-data",
+      "assistData": {
+        "source": "https://api.worldbank.org/v2/country/all/indicator/SL.SRV.EMPL.ZS?date=2024&format=json&per_page=400",
+        "year": "2024",
+        "geographySource": "https://unstats.un.org/unsd/methodology/m49/overview/",
+        "countries": {
+          "DJ": {
+            "name": "Djibouti",
+            "rank": 1,
+            "continent": "Africa"
+          },
+          "LU": {
+            "name": "Luxembourg",
+            "rank": 2,
+            "continent": "Europe"
+          },
+          "SG": {
+            "name": "Singapore",
+            "rank": 3,
+            "continent": "Asia"
+          },
+          "BS": {
+            "name": "Bahamas",
+            "rank": 4,
+            "continent": "North America"
+          },
+          "NL": {
+            "name": "Netherlands",
+            "rank": 5,
+            "continent": "Europe"
+          },
+          "IL": {
+            "name": "Israel",
+            "rank": 6,
+            "continent": "Asia"
+          },
+          "GB": {
+            "name": "United Kingdom",
+            "rank": 7,
+            "continent": "Europe"
+          },
+          "BB": {
+            "name": "Barbados",
+            "rank": 8,
+            "continent": "North America"
+          },
+          "CY": {
+            "name": "Cyprus",
+            "rank": 9,
+            "continent": "Asia"
+          },
+          "SE": {
+            "name": "Sweden",
+            "rank": 10,
+            "continent": "Europe"
+          },
+          "MT": {
+            "name": "Malta",
+            "rank": 11,
+            "continent": "Europe"
+          },
+          "JO": {
+            "name": "Jordan",
+            "rank": 12,
+            "continent": "Asia"
+          },
+          "CA": {
+            "name": "Canada",
+            "rank": 13,
+            "continent": "North America"
+          },
+          "BE": {
+            "name": "Belgium",
+            "rank": 14,
+            "continent": "Europe"
+          },
+          "US": {
+            "name": "United States",
+            "rank": 15,
+            "continent": "North America"
+          },
+          "NO": {
+            "name": "Norway",
+            "rank": 16,
+            "continent": "Europe"
+          },
+          "DK": {
+            "name": "Denmark",
+            "rank": 17,
+            "continent": "Europe"
+          },
+          "AU": {
+            "name": "Australia",
+            "rank": 18,
+            "continent": "Oceania"
+          },
+          "BN": {
+            "name": "Brunei",
+            "rank": 19,
+            "continent": "Asia"
+          },
+          "FR": {
+            "name": "France",
+            "rank": 20,
+            "continent": "Europe"
+          },
+          "IS": {
+            "name": "Iceland",
+            "rank": 21,
+            "continent": "Europe"
+          },
+          "CH": {
+            "name": "Switzerland",
+            "rank": 22,
+            "continent": "Europe"
+          },
+          "IE": {
+            "name": "Ireland",
+            "rank": 23,
+            "continent": "Europe"
+          },
+          "ME": {
+            "name": "Montenegro",
+            "rank": 24,
+            "continent": "Europe"
+          },
+          "ES": {
+            "name": "Spain",
+            "rank": 25,
+            "continent": "Europe"
+          },
+          "LC": {
+            "name": "St. Lucia",
+            "rank": 26,
+            "continent": "North America"
+          },
+          "FI": {
+            "name": "Finland",
+            "rank": 27,
+            "continent": "Europe"
+          },
+          "NZ": {
+            "name": "New Zealand",
+            "rank": 28,
+            "continent": "Oceania"
+          },
+          "SA": {
+            "name": "Saudi Arabia",
+            "rank": 29,
+            "continent": "Asia"
+          },
+          "MU": {
+            "name": "Mauritius",
+            "rank": 30,
+            "continent": "Africa"
+          },
+          "VE": {
+            "name": "Venezuela",
+            "rank": 31,
+            "continent": "South America"
+          },
+          "JP": {
+            "name": "Japan",
+            "rank": 32,
+            "continent": "Asia"
+          },
+          "ZA": {
+            "name": "South Africa",
+            "rank": 33,
+            "continent": "Africa"
+          },
+          "DO": {
+            "name": "Dominican Republic",
+            "rank": 34,
+            "continent": "North America"
+          },
+          "KW": {
+            "name": "Kuwait",
+            "rank": 35,
+            "continent": "Asia"
+          },
+          "UY": {
+            "name": "Uruguay",
+            "rank": 36,
+            "continent": "South America"
+          },
+          "GR": {
+            "name": "Greece",
+            "rank": 37,
+            "continent": "Europe"
+          },
+          "DE": {
+            "name": "Germany",
+            "rank": 38,
+            "continent": "Europe"
+          },
+          "PT": {
+            "name": "Portugal",
+            "rank": 39,
+            "continent": "Europe"
+          },
+          "AT": {
+            "name": "Austria",
+            "rank": 40,
+            "continent": "Europe"
+          },
+          "CL": {
+            "name": "Chile",
+            "rank": 41,
+            "continent": "South America"
+          },
+          "BR": {
+            "name": "Brazil",
+            "rank": 42,
+            "continent": "South America"
+          },
+          "AR": {
+            "name": "Argentina",
+            "rank": 43,
+            "continent": "South America"
+          },
+          "MV": {
+            "name": "Maldives",
+            "rank": 44,
+            "continent": "Asia"
+          },
+          "LY": {
+            "name": "Libya",
+            "rank": 45,
+            "continent": "Africa"
+          },
+          "KR": {
+            "name": "South Korea",
+            "rank": 46,
+            "continent": "Asia"
+          },
+          "TT": {
+            "name": "Trinidad and Tobago",
+            "rank": 47,
+            "continent": "North America"
+          },
+          "LV": {
+            "name": "Latvia",
+            "rank": 48,
+            "continent": "Europe"
+          },
+          "EE": {
+            "name": "Estonia",
+            "rank": 49,
+            "continent": "Europe"
+          },
+          "IT": {
+            "name": "Italy",
+            "rank": 50,
+            "continent": "Europe"
+          },
+          "CR": {
+            "name": "Costa Rica",
+            "rank": 51,
+            "continent": "North America"
+          },
+          "VC": {
+            "name": "St. Vincent and the Grenadines",
+            "rank": 52,
+            "continent": "North America"
+          },
+          "LT": {
+            "name": "Lithuania",
+            "rank": 53,
+            "continent": "Europe"
+          },
+          "HR": {
+            "name": "Croatia",
+            "rank": 54,
+            "continent": "Europe"
+          },
+          "RU": {
+            "name": "Russia",
+            "rank": 55,
+            "continent": "Europe"
+          },
+          "JM": {
+            "name": "Jamaica",
+            "rank": 56,
+            "continent": "North America"
+          },
+          "KZ": {
+            "name": "Kazakhstan",
+            "rank": 57,
+            "continent": "Asia"
+          },
+          "BZ": {
+            "name": "Belize",
+            "rank": 58,
+            "continent": "North America"
+          },
+          "AE": {
+            "name": "United Arab Emirates",
+            "rank": 59,
+            "continent": "Asia"
+          },
+          "CV": {
+            "name": "Cape Verde (Cabo Verde)",
+            "rank": 60,
+            "continent": "Africa"
+          },
+          "CU": {
+            "name": "Cuba",
+            "rank": 61,
+            "continent": "North America"
+          },
+          "BG": {
+            "name": "Bulgaria",
+            "rank": 62,
+            "continent": "Europe"
+          },
+          "SR": {
+            "name": "Suriname",
+            "rank": 63,
+            "continent": "South America"
+          },
+          "PA": {
+            "name": "Panama",
+            "rank": 64,
+            "continent": "North America"
+          },
+          "BW": {
+            "name": "Botswana",
+            "rank": 65,
+            "continent": "Africa"
+          },
+          "CO": {
+            "name": "Colombia",
+            "rank": 66,
+            "continent": "South America"
+          },
+          "ST": {
+            "name": "Sao Tome and Principe",
+            "rank": 67,
+            "continent": "Africa"
+          },
+          "IQ": {
+            "name": "Iraq",
+            "rank": 68,
+            "continent": "Asia"
+          },
+          "HU": {
+            "name": "Hungary",
+            "rank": 69,
+            "continent": "Europe"
+          },
+          "PY": {
+            "name": "Paraguay",
+            "rank": 70,
+            "continent": "South America"
+          },
+          "MY": {
+            "name": "Malaysia",
+            "rank": 71,
+            "continent": "Asia"
+          },
+          "SI": {
+            "name": "Slovenia",
+            "rank": 72,
+            "continent": "Europe"
+          },
+          "BH": {
+            "name": "Bahrain",
+            "rank": 73,
+            "continent": "Asia"
+          },
+          "MX": {
+            "name": "Mexico",
+            "rank": 74,
+            "continent": "North America"
+          },
+          "PL": {
+            "name": "Poland",
+            "rank": 75,
+            "continent": "Europe"
+          },
+          "SK": {
+            "name": "Slovakia",
+            "rank": 76,
+            "continent": "Europe"
+          },
+          "SV": {
+            "name": "El Salvador",
+            "rank": 77,
+            "continent": "North America"
+          },
+          "CZ": {
+            "name": "Czech Republic (Czechia)",
+            "rank": 78,
+            "continent": "Europe"
+          },
+          "NA": {
+            "name": "Namibia",
+            "rank": 79,
+            "continent": "Africa"
+          },
+          "MK": {
+            "name": "North Macedonia",
+            "rank": 80,
+            "continent": "Europe"
+          },
+          "QA": {
+            "name": "Qatar",
+            "rank": 81,
+            "continent": "Asia"
+          },
+          "PE": {
+            "name": "Peru",
+            "rank": 82,
+            "continent": "South America"
+          },
+          "PH": {
+            "name": "Philippines",
+            "rank": 83,
+            "continent": "Asia"
+          },
+          "BY": {
+            "name": "Belarus",
+            "rank": 84,
+            "continent": "Europe"
+          },
+          "SZ": {
+            "name": "Eswatini",
+            "rank": 85,
+            "continent": "Africa"
+          },
+          "DZ": {
+            "name": "Algeria",
+            "rank": 86,
+            "continent": "Africa"
+          },
+          "SY": {
+            "name": "Syria",
+            "rank": 87,
+            "continent": "Asia"
+          },
+          "TR": {
+            "name": "Turkey (Türkiye)",
+            "rank": 88,
+            "continent": "Asia"
+          },
+          "KG": {
+            "name": "Kyrgyzstan",
+            "rank": 89,
+            "continent": "Asia"
+          },
+          "GY": {
+            "name": "Guyana",
+            "rank": 90,
+            "continent": "South America"
+          },
+          "WS": {
+            "name": "Samoa",
+            "rank": 91,
+            "continent": "Oceania"
+          },
+          "YE": {
+            "name": "Yemen",
+            "rank": 92,
+            "continent": "Asia"
+          },
+          "RO": {
+            "name": "Romania",
+            "rank": 93,
+            "continent": "Europe"
+          },
+          "HN": {
+            "name": "Honduras",
+            "rank": 94,
+            "continent": "North America"
+          },
+          "BO": {
+            "name": "Bolivia",
+            "rank": 95,
+            "continent": "South America"
+          },
+          "PG": {
+            "name": "Papua New Guinea",
+            "rank": 96,
+            "continent": "Oceania"
+          },
+          "OM": {
+            "name": "Oman",
+            "rank": 97,
+            "continent": "Asia"
+          },
+          "RS": {
+            "name": "Serbia",
+            "rank": 98,
+            "continent": "Europe"
+          },
+          "TN": {
+            "name": "Tunisia",
+            "rank": 99,
+            "continent": "Africa"
+          },
+          "GM": {
+            "name": "The Gambia",
+            "rank": 100,
+            "continent": "Africa"
+          },
+          "EG": {
+            "name": "Egypt",
+            "rank": 101,
+            "continent": "Africa"
+          },
+          "TO": {
+            "name": "Tonga",
+            "rank": 102,
+            "continent": "Oceania"
+          },
+          "NI": {
+            "name": "Nicaragua",
+            "rank": 103,
+            "continent": "North America"
+          },
+          "MR": {
+            "name": "Mauritania",
+            "rank": 104,
+            "continent": "Africa"
+          },
+          "BA": {
+            "name": "Bosnia and Herzegovina",
+            "rank": 105,
+            "continent": "Europe"
+          },
+          "GA": {
+            "name": "Gabon",
+            "rank": 106,
+            "continent": "Africa"
+          },
+          "SO": {
+            "name": "Somalia",
+            "rank": 107,
+            "continent": "Africa"
+          },
+          "AM": {
+            "name": "Armenia",
+            "rank": 108,
+            "continent": "Asia"
+          },
+          "IR": {
+            "name": "Iran",
+            "rank": 109,
+            "continent": "Asia"
+          },
+          "FJ": {
+            "name": "Fiji",
+            "rank": 110,
+            "continent": "Oceania"
+          },
+          "KM": {
+            "name": "Comoros",
+            "rank": 111,
+            "continent": "Africa"
+          },
+          "EC": {
+            "name": "Ecuador",
+            "rank": 112,
+            "continent": "South America"
+          },
+          "UZ": {
+            "name": "Uzbekistan",
+            "rank": 113,
+            "continent": "Asia"
+          },
+          "AZ": {
+            "name": "Azerbaijan",
+            "rank": 114,
+            "continent": "Asia"
+          },
+          "LR": {
+            "name": "Liberia",
+            "rank": 115,
+            "continent": "Africa"
+          },
+          "TL": {
+            "name": "Timor-Leste",
+            "rank": 116,
+            "continent": "Asia"
+          },
+          "MN": {
+            "name": "Mongolia",
+            "rank": 117,
+            "continent": "Asia"
+          },
+          "ID": {
+            "name": "Indonesia",
+            "rank": 118,
+            "continent": "Asia"
+          },
+          "SB": {
+            "name": "Solomon Islands",
+            "rank": 119,
+            "continent": "Oceania"
+          },
+          "TM": {
+            "name": "Turkmenistan",
+            "rank": 120,
+            "continent": "Asia"
+          },
+          "NG": {
+            "name": "Nigeria",
+            "rank": 121,
+            "continent": "Africa"
+          },
+          "GE": {
+            "name": "Georgia",
+            "rank": 122,
+            "continent": "Asia"
+          },
+          "TH": {
+            "name": "Thailand",
+            "rank": 123,
+            "continent": "Asia"
+          },
+          "MA": {
+            "name": "Morocco",
+            "rank": 124,
+            "continent": "Africa"
+          },
+          "GT": {
+            "name": "Guatemala",
+            "rank": 125,
+            "continent": "North America"
+          },
+          "LK": {
+            "name": "Sri Lanka",
+            "rank": 126,
+            "continent": "Asia"
+          },
+          "SN": {
+            "name": "Senegal",
+            "rank": 127,
+            "continent": "Africa"
+          },
+          "GH": {
+            "name": "Ghana",
+            "rank": 128,
+            "continent": "Africa"
+          },
+          "AL": {
+            "name": "Albania",
+            "rank": 129,
+            "continent": "Europe"
+          },
+          "CN": {
+            "name": "China",
+            "rank": 130,
+            "continent": "Asia"
+          },
+          "NP": {
+            "name": "Nepal",
+            "rank": 131,
+            "continent": "Asia"
+          },
+          "RW": {
+            "name": "Rwanda",
+            "rank": 132,
+            "continent": "Africa"
+          },
+          "VU": {
+            "name": "Vanuatu",
+            "rank": 133,
+            "continent": "Oceania"
+          },
+          "HT": {
+            "name": "Haiti",
+            "rank": 134,
+            "continent": "North America"
+          },
+          "CG": {
+            "name": "Republic of the Congo (Congo-Brazzaville)",
+            "rank": 135,
+            "continent": "Africa"
+          },
+          "TG": {
+            "name": "Togo",
+            "rank": 136,
+            "continent": "Africa"
+          },
+          "SL": {
+            "name": "Sierra Leone",
+            "rank": 137,
+            "continent": "Africa"
+          },
+          "CM": {
+            "name": "Cameroon",
+            "rank": 138,
+            "continent": "Africa"
+          },
+          "BT": {
+            "name": "Bhutan",
+            "rank": 139,
+            "continent": "Asia"
+          },
+          "KE": {
+            "name": "Kenya",
+            "rank": 140,
+            "continent": "Africa"
+          },
+          "AO": {
+            "name": "Angola",
+            "rank": 141,
+            "continent": "Africa"
+          },
+          "BJ": {
+            "name": "Benin",
+            "rank": 142,
+            "continent": "Africa"
+          },
+          "VN": {
+            "name": "Vietnam",
+            "rank": 143,
+            "continent": "Asia"
+          },
+          "CI": {
+            "name": "Ivory Coast (Côte d’Ivoire)",
+            "rank": 144,
+            "continent": "Africa"
+          },
+          "TJ": {
+            "name": "Tajikistan",
+            "rank": 145,
+            "continent": "Asia"
+          },
+          "PK": {
+            "name": "Pakistan",
+            "rank": 146,
+            "continent": "Asia"
+          },
+          "GN": {
+            "name": "Guinea",
+            "rank": 147,
+            "continent": "Africa"
+          },
+          "KH": {
+            "name": "Cambodia",
+            "rank": 148,
+            "continent": "Asia"
+          },
+          "BD": {
+            "name": "Bangladesh",
+            "rank": 149,
+            "continent": "Asia"
+          },
+          "MD": {
+            "name": "Moldova",
+            "rank": 150,
+            "continent": "Europe"
+          },
+          "MM": {
+            "name": "Myanmar",
+            "rank": 151,
+            "continent": "Asia"
+          },
+          "LS": {
+            "name": "Lesotho",
+            "rank": 152,
+            "continent": "Africa"
+          },
+          "GQ": {
+            "name": "Equatorial Guinea",
+            "rank": 153,
+            "continent": "Africa"
+          },
+          "ZM": {
+            "name": "Zambia",
+            "rank": 154,
+            "continent": "Africa"
+          },
+          "ZW": {
+            "name": "Zimbabwe",
+            "rank": 155,
+            "continent": "Africa"
+          },
+          "CD": {
+            "name": "DR Congo (Congo-Kinshasa)",
+            "rank": 156,
+            "continent": "Africa"
+          },
+          "ET": {
+            "name": "Ethiopia",
+            "rank": 157,
+            "continent": "Africa"
+          },
+          "IN": {
+            "name": "India",
+            "rank": 158,
+            "continent": "Asia"
+          },
+          "ER": {
+            "name": "Eritrea",
+            "rank": 159,
+            "continent": "Africa"
+          },
+          "BF": {
+            "name": "Burkina Faso",
+            "rank": 160,
+            "continent": "Africa"
+          },
+          "AF": {
+            "name": "Afghanistan",
+            "rank": 161,
+            "continent": "Asia"
+          },
+          "GW": {
+            "name": "Guinea-Bissau",
+            "rank": 162,
+            "continent": "Africa"
+          },
+          "ML": {
+            "name": "Mali",
+            "rank": 163,
+            "continent": "Africa"
+          },
+          "MW": {
+            "name": "Malawi",
+            "rank": 164,
+            "continent": "Africa"
+          },
+          "UG": {
+            "name": "Uganda",
+            "rank": 165,
+            "continent": "Africa"
+          },
+          "TZ": {
+            "name": "Tanzania",
+            "rank": 166,
+            "continent": "Africa"
+          },
+          "LA": {
+            "name": "Laos",
+            "rank": 167,
+            "continent": "Asia"
+          },
+          "KP": {
+            "name": "North Korea",
+            "rank": 168,
+            "continent": "Asia"
+          },
+          "MG": {
+            "name": "Madagascar",
+            "rank": 169,
+            "continent": "Africa"
+          },
+          "CF": {
+            "name": "Central African Republic",
+            "rank": 170,
+            "continent": "Africa"
+          },
+          "MZ": {
+            "name": "Mozambique",
+            "rank": 171,
+            "continent": "Africa"
+          },
+          "TD": {
+            "name": "Chad",
+            "rank": 172,
+            "continent": "Africa"
+          },
+          "NE": {
+            "name": "Niger",
+            "rank": 173,
+            "continent": "Africa"
+          },
+          "BI": {
+            "name": "Burundi",
+            "rank": 174,
+            "continent": "Africa"
+          }
+        }
+      }
+    },
+    {
+      "level": "Medium",
+      "answer": "Industry jobs (% of employed people)",
+      "aliases": [
+        "Industry jobs (% of employed people)",
+        "Workers in industry",
+        "Employment in industry (% of total employment) (modeled ILO estimate)"
+      ],
+      "hot": [],
+      "warm": [],
+      "detail": "Share of employed people whose jobs are in industry, such as manufacturing or construction. Reported for 174 countries. Values are rounded to one decimal place.",
+      "source": "https://api.worldbank.org/v2/country/all/indicator/SL.IND.EMPL.ZS?date=2024&format=json&per_page=400",
+      "sourceApi": "https://api.worldbank.org/v2/country/all/indicator/SL.IND.EMPL.ZS?date=2024&format=json&per_page=400",
+      "attribution": "World Bank World Development Indicators",
+      "year": "2024",
+      "indicatorCode": "SL.IND.EMPL.ZS",
+      "metricFamily": "people-at-work",
+      "unitFormat": {
+        "prefix": "",
+        "suffix": "%",
+        "hideInQuestion": true
+      },
+      "rows": [
+        [
+          "🇴🇲",
+          "Oman",
+          "39.5",
+          1
+        ],
+        [
+          "🇨🇳",
+          "China",
+          "31.6",
+          13
+        ],
+        [
+          "🇩🇪",
+          "Germany",
+          "26.3",
+          33
+        ],
+        [
+          "🇧🇷",
+          "Brazil",
+          "20.3",
+          74
+        ]
+      ],
+      "type": "ranking",
+      "questionNote": "",
+      "options": [
+        "Industry jobs (% of employed people)"
+      ],
+      "rankingTitle": "Industry jobs (% of employed people)",
+      "contextPeriod": "2024",
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ]
+    }
+  ],
+  "countryGames": {
+    "oddOneOut": {
+      "level": "Easy",
+      "answer": "Farming jobs (% of employed people)",
+      "aliases": [
+        "Farming jobs (% of employed people)",
+        "Workers in farming",
+        "Employment in agriculture (% of total employment) (modeled ILO estimate)"
+      ],
+      "hot": [],
+      "warm": [],
+      "detail": "Share of employed people whose jobs are in farming. Reported for 174 countries. Values are rounded to one decimal place.",
+      "source": "https://api.worldbank.org/v2/country/all/indicator/SL.AGR.EMPL.ZS?date=2024&format=json&per_page=400",
+      "sourceApi": "https://api.worldbank.org/v2/country/all/indicator/SL.AGR.EMPL.ZS?date=2024&format=json&per_page=400",
+      "attribution": "World Bank World Development Indicators",
+      "year": "2024",
+      "indicatorCode": "SL.AGR.EMPL.ZS",
+      "metricFamily": "people-at-work",
+      "unitFormat": {
+        "prefix": "",
+        "suffix": "%",
+        "hideInQuestion": true
+      },
+      "rows": [
+        [
+          "🇧🇮",
+          "Burundi",
+          "85.4",
+          1
+        ],
+        [
+          "🇳🇪",
+          "Niger",
+          "73.5",
+          2
+        ],
+        [
+          "🇲🇿",
+          "Mozambique",
+          "73.1",
+          3
+        ],
+        [
+          "🇹🇩",
+          "Chad",
+          "71.9",
+          4
+        ],
+        [
+          "🇲🇬",
+          "Madagascar",
+          "69.5",
+          5
+        ]
+      ],
+      "type": "odd-one-out",
+      "questionNote": null,
+      "options": [
+        "Farming jobs (% of employed people)"
+      ],
+      "oddOut": {
+        "flag": "🇬🇶",
+        "country": "Equatorial Guinea",
+        "value": "55.1",
+        "rank": 18
+      }
+    }
+  }
+}

@@ -1,0 +1,447 @@
+{
+  "revision": 1,
+  "theme": "Workhorses",
+  "entity": "player",
+  "questions": [
+    {
+      "type": "choice",
+      "answer": "First downs on runs",
+      "rows": [
+        [
+          "",
+          "Derrick Henry",
+          "94"
+        ],
+        [
+          "",
+          "Alvin Kamara",
+          "52"
+        ],
+        [
+          "",
+          "Najee Harris",
+          "50"
+        ],
+        [
+          "",
+          "James Cook",
+          "48"
+        ]
+      ],
+      "year": 2024,
+      "source": "https://github.com/nflverse/nflverse-data/releases/tag/stats_player",
+      "attribution": "nflverse",
+      "detail": "Running backs · 2024 regular season",
+      "options": [
+        "First downs on runs",
+        "Carries",
+        "Receptions",
+        "Receiving targets"
+      ],
+      "questionNote": "Running backs · 2024 regular season",
+      "teamsByPlayer": {
+        "Alvin Kamara": [
+          {
+            "name": "New Orleans Saints",
+            "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/no.png"
+          }
+        ],
+        "Derrick Henry": [
+          {
+            "name": "Baltimore Ravens",
+            "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/bal.png"
+          }
+        ],
+        "James Cook": [
+          {
+            "name": "Buffalo Bills",
+            "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/buf.png"
+          }
+        ],
+        "Najee Harris": [
+          {
+            "name": "Pittsburgh Steelers",
+            "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/pit.png"
+          }
+        ]
+      },
+      "sourceMetric": "rushing_first_downs",
+      "sourceScope": "RB"
+    },
+    {
+      "type": "choice",
+      "answer": "Receiving targets",
+      "rows": [
+        [
+          "",
+          "Michael Thomas",
+          "185"
+        ],
+        [
+          "",
+          "Julio Jones",
+          "157"
+        ],
+        [
+          "",
+          "Tyler Lockett",
+          "110"
+        ],
+        [
+          "",
+          "Mike Williams",
+          "90"
+        ]
+      ],
+      "year": 2019,
+      "source": "https://github.com/nflverse/nflverse-data/releases/tag/stats_player",
+      "attribution": "nflverse",
+      "detail": "Wide receivers · 2019 regular season. Passes thrown to the player, whether caught or not.",
+      "options": [
+        "Receiving targets",
+        "Receptions",
+        "Catches for a first down",
+        "Receiving yards per game (rounded)"
+      ],
+      "questionNote": "Wide receivers · 2019 regular season",
+      "teamsByPlayer": {
+        "Julio Jones": [
+          {
+            "name": "Atlanta Falcons",
+            "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/atl.png"
+          }
+        ],
+        "Michael Thomas": [
+          {
+            "name": "New Orleans Saints",
+            "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/no.png"
+          }
+        ],
+        "Mike Williams": [
+          {
+            "name": "Los Angeles Chargers",
+            "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/lac.png"
+          }
+        ],
+        "Tyler Lockett": [
+          {
+            "name": "Seattle Seahawks",
+            "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/sea.png"
+          }
+        ]
+      },
+      "sourceMetric": "targets",
+      "sourceScope": "WR"
+    },
+    {
+      "type": "odd-one-out",
+      "answer": "Rushing yards",
+      "rows": [
+        [
+          "",
+          "Kareem Hunt",
+          "1,327",
+          1
+        ],
+        [
+          "",
+          "Todd Gurley",
+          "1,305",
+          2
+        ],
+        [
+          "",
+          "Le'Veon Bell",
+          "1,291",
+          3
+        ],
+        [
+          "",
+          "LeSean McCoy",
+          "1,138",
+          4
+        ],
+        [
+          "",
+          "Mark Ingram",
+          "1,124",
+          5
+        ]
+      ],
+      "year": 2017,
+      "source": "https://github.com/nflverse/nflverse-data/releases/tag/stats_player",
+      "attribution": "nflverse",
+      "detail": "Running backs · 2017 regular season",
+      "options": [],
+      "questionNote": "Running backs · 2017 regular season",
+      "entityPlural": "players",
+      "oddThreshold": "1,124",
+      "oddOut": {
+        "country": "Leonard Fournette",
+        "flag": "",
+        "value": "1,040",
+        "rank": 8
+      },
+      "teamsByPlayer": {
+        "Kareem Hunt": [
+          {
+            "name": "Kansas City Chiefs",
+            "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/kc.png"
+          }
+        ],
+        "Le'Veon Bell": [
+          {
+            "name": "Pittsburgh Steelers",
+            "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/pit.png"
+          }
+        ],
+        "LeSean McCoy": [
+          {
+            "name": "Buffalo Bills",
+            "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/buf.png"
+          }
+        ],
+        "Leonard Fournette": [
+          {
+            "name": "Jacksonville Jaguars",
+            "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/jax.png"
+          }
+        ],
+        "Mark Ingram": [
+          {
+            "name": "New Orleans Saints",
+            "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/no.png"
+          }
+        ],
+        "Todd Gurley": [
+          {
+            "name": "Los Angeles Rams",
+            "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/lar.png"
+          }
+        ]
+      },
+      "sourceMetric": "rushing_yards",
+      "sourceScope": "RB"
+    },
+    {
+      "type": "ranking",
+      "answer": "Yards from scrimmage",
+      "rows": [
+        [
+          "",
+          "Jonathan Taylor",
+          "2,171"
+        ],
+        [
+          "",
+          "Najee Harris",
+          "1,667"
+        ],
+        [
+          "",
+          "Nick Chubb",
+          "1,433"
+        ],
+        [
+          "",
+          "Dalvin Cook",
+          "1,383"
+        ]
+      ],
+      "year": 2021,
+      "source": "https://github.com/nflverse/nflverse-data/releases/tag/stats_player",
+      "attribution": "nflverse",
+      "detail": "Running backs · 2021 regular season. Rushing yards plus receiving yards. Passing yards and return yards do not count.",
+      "options": [],
+      "questionNote": "Running backs · Rushing yards plus receiving yards. Passing yards and return yards do not count.",
+      "rankingTitle": "Yards from scrimmage · 2021 regular season",
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "teamsByPlayer": {
+        "Dalvin Cook": [
+          {
+            "name": "Minnesota Vikings",
+            "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/min.png"
+          }
+        ],
+        "Jonathan Taylor": [
+          {
+            "name": "Indianapolis Colts",
+            "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/ind.png"
+          }
+        ],
+        "Najee Harris": [
+          {
+            "name": "Pittsburgh Steelers",
+            "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/pit.png"
+          }
+        ],
+        "Nick Chubb": [
+          {
+            "name": "Cleveland Browns",
+            "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/cle.png"
+          }
+        ]
+      },
+      "sourceMetric": "scrimmage_yards",
+      "sourceScope": "RB"
+    },
+    {
+      "type": "country-board",
+      "answer": "2024 regular season yards from scrimmage leaders",
+      "rows": [
+        [
+          "",
+          "Saquon Barkley",
+          "2,283",
+          1
+        ],
+        [
+          "",
+          "Derrick Henry",
+          "2,114",
+          2
+        ],
+        [
+          "",
+          "Jahmyr Gibbs",
+          "1,929",
+          3
+        ],
+        [
+          "",
+          "Bijan Robinson",
+          "1,887",
+          4
+        ],
+        [
+          "",
+          "Ja'Marr Chase",
+          "1,740",
+          5
+        ],
+        [
+          "",
+          "Josh Jacobs",
+          "1,671",
+          6
+        ],
+        [
+          "",
+          "Jonathan Taylor",
+          "1,567",
+          7
+        ]
+      ],
+      "year": 2024,
+      "source": "https://github.com/nflverse/nflverse-data/releases/tag/stats_player",
+      "attribution": "nflverse",
+      "detail": "All NFL players · 2024 regular season. Rushing yards plus receiving yards. Passing yards and return yards do not count.",
+      "options": [],
+      "prompt": "Name the seven players with the most yards from scrimmage in the 2024 regular season.",
+      "boardLimit": 7,
+      "teamsByPlayer": {
+        "Bijan Robinson": [
+          {
+            "name": "Atlanta Falcons",
+            "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/atl.png"
+          }
+        ],
+        "Derrick Henry": [
+          {
+            "name": "Baltimore Ravens",
+            "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/bal.png"
+          }
+        ],
+        "Ja'Marr Chase": [
+          {
+            "name": "Cincinnati Bengals",
+            "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/cin.png"
+          }
+        ],
+        "Jahmyr Gibbs": [
+          {
+            "name": "Detroit Lions",
+            "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/det.png"
+          }
+        ],
+        "Jonathan Taylor": [
+          {
+            "name": "Indianapolis Colts",
+            "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/ind.png"
+          }
+        ],
+        "Josh Jacobs": [
+          {
+            "name": "Green Bay Packers",
+            "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/gb.png"
+          }
+        ],
+        "Saquon Barkley": [
+          {
+            "name": "Philadelphia Eagles",
+            "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/phi.png"
+          }
+        ]
+      },
+      "sourceMetric": "scrimmage_yards",
+      "sourceScope": null,
+      "boardHintNote": "Rushing yards plus receiving yards. Passing yards and return yards do not count.",
+      "boardTeamHints": [
+        [
+          {
+            "name": "Philadelphia Eagles",
+            "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/phi.png"
+          }
+        ],
+        [
+          {
+            "name": "Baltimore Ravens",
+            "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/bal.png"
+          }
+        ],
+        [
+          {
+            "name": "Detroit Lions",
+            "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/det.png"
+          }
+        ],
+        [
+          {
+            "name": "Atlanta Falcons",
+            "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/atl.png"
+          }
+        ],
+        [
+          {
+            "name": "Cincinnati Bengals",
+            "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/cin.png"
+          }
+        ],
+        [
+          {
+            "name": "Green Bay Packers",
+            "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/gb.png"
+          }
+        ],
+        [
+          {
+            "name": "Indianapolis Colts",
+            "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/ind.png"
+          }
+        ]
+      ],
+      "boardTitle": "Top 7 players · Yards from scrimmage · 2024 regular season"
+    }
+  ],
+  "aliases": {
+    "big ben": "ben roethlisberger",
+    "jsn": "jaxon smith njigba",
+    "michael vick": "mike vick"
+  },
+  "playerCatalog": "players-expansion.json"
+}

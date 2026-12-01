@@ -18,7 +18,7 @@ window.GoFigureCatalog = (async () => {
   })();
   const {reviewMode, requested, shareReferral} = urlContext;
   const manifest = await getJSON("./content/manifest.json");
-  const editions = manifest.editions || [];
+  const editions = [...(manifest.editions || []), ...(manifest.themeEditions || [])];
   if (!editions.length) throw new Error("The daily game catalog is empty.");
   const pacificDate = new Intl.DateTimeFormat("en-CA", {
     timeZone: manifest.timeZone || "America/Los_Angeles",

@@ -1,31 +1,94 @@
 {
-  "revision": 4,
+  "revision": 7,
   "theme": "Super Bowl Champions",
   "entity": "team",
   "questions": [
     {
       "type": "choice",
-      "answer": "Catches for a first down",
+      "answer": "Receptions",
       "rows": [
         [
           "",
-          "Darrell Henderson",
-          "8"
+          "Zach Ertz",
+          "74"
         ],
         [
           "",
-          "Ben Skowronek",
-          "7"
+          "Nelson Agholor",
+          "62"
+        ],
+        [
+          "",
+          "Alshon Jeffery",
+          "57"
+        ],
+        [
+          "",
+          "Torrey Smith",
+          "36"
+        ]
+      ],
+      "year": 2017,
+      "source": "https://github.com/nflverse/nflverse-data/releases/tag/stats_player",
+      "attribution": "nflverse",
+      "detail": "Philadelphia Eagles · 2017 regular season",
+      "options": [
+        "Receptions",
+        "Receiving targets",
+        "Catches for a first down",
+        "Receiving yards per game (rounded)"
+      ],
+      "questionNote": "Philadelphia Eagles · 2017 regular season",
+      "teamsByPlayer": {
+        "Alshon Jeffery": [
+          {
+            "name": "Philadelphia Eagles",
+            "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/phi.png"
+          }
+        ],
+        "Nelson Agholor": [
+          {
+            "name": "Philadelphia Eagles",
+            "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/phi.png"
+          }
+        ],
+        "Torrey Smith": [
+          {
+            "name": "Philadelphia Eagles",
+            "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/phi.png"
+          }
+        ],
+        "Zach Ertz": [
+          {
+            "name": "Philadelphia Eagles",
+            "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/phi.png"
+          }
+        ]
+      }
+    },
+    {
+      "type": "choice",
+      "answer": "Yards from scrimmage",
+      "rows": [
+        [
+          "",
+          "Cooper Kupp",
+          "1,965"
         ],
         [
           "",
           "Sony Michel",
-          "6"
+          "973"
         ],
         [
           "",
-          "DeSean Jackson",
-          "4"
+          "Darrell Henderson",
+          "864"
+        ],
+        [
+          "",
+          "Robert Woods",
+          "602"
         ]
       ],
       "year": 2021,
@@ -33,14 +96,14 @@
       "attribution": "nflverse",
       "detail": "Los Angeles Rams · 2021 regular season",
       "options": [
-        "Catches for a first down",
-        "Games played",
-        "Catches of 20+ yards",
-        "Receiving yards per game (rounded)"
+        "Yards from scrimmage",
+        "Receiving yards",
+        "Rushing yards",
+        "Yards after the catch"
       ],
       "questionNote": "Los Angeles Rams · 2021 regular season",
       "teamsByPlayer": {
-        "Ben Skowronek": [
+        "Cooper Kupp": [
           {
             "name": "Los Angeles Rams",
             "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/lar.png"
@@ -52,7 +115,7 @@
             "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/lar.png"
           }
         ],
-        "DeSean Jackson": [
+        "Robert Woods": [
           {
             "name": "Los Angeles Rams",
             "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/lar.png"
@@ -67,41 +130,54 @@
       }
     },
     {
-      "type": "choice",
-      "answer": "Catches of 20+ yards",
+      "type": "odd-one-out",
+      "answer": "Receiving touchdowns",
       "rows": [
         [
           "",
-          "Rob Gronkowski",
-          "10"
+          "Mike Evans",
+          "13",
+          1
         ],
         [
           "",
-          "Scott Miller",
-          "7"
+          "Chris Godwin Jr.",
+          "7",
+          2
+        ],
+        [
+          "",
+          "Rob Gronkowski",
+          "7",
+          2
         ],
         [
           "",
           "Antonio Brown",
-          "6"
+          "4",
+          4
         ],
         [
           "",
-          "Leonard Fournette",
-          "1"
+          "Scott Miller",
+          "3",
+          5
         ]
       ],
       "year": 2020,
       "source": "https://github.com/nflverse/nflverse-data/releases/tag/stats_player",
       "attribution": "nflverse",
       "detail": "Tampa Bay Buccaneers · 2020 regular season",
-      "options": [
-        "Catches of 20+ yards",
-        "Receiving touchdowns",
-        "Games with 3+ catches",
-        "Games played"
-      ],
+      "options": [],
       "questionNote": "Tampa Bay Buccaneers · 2020 regular season",
+      "entityPlural": "players",
+      "oddThreshold": "3",
+      "oddOut": {
+        "country": "Tyler Johnson",
+        "flag": "",
+        "value": "2",
+        "rank": 6
+      },
       "teamsByPlayer": {
         "Antonio Brown": [
           {
@@ -109,7 +185,13 @@
             "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/tb.png"
           }
         ],
-        "Leonard Fournette": [
+        "Chris Godwin Jr.": [
+          {
+            "name": "Tampa Bay Buccaneers",
+            "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/tb.png"
+          }
+        ],
+        "Mike Evans": [
           {
             "name": "Tampa Bay Buccaneers",
             "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/tb.png"
@@ -126,129 +208,47 @@
             "name": "Tampa Bay Buccaneers",
             "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/tb.png"
           }
-        ]
-      }
-    },
-    {
-      "type": "odd-one-out",
-      "answer": "Receiving yards",
-      "rows": [
-        [
-          "",
-          "Travis Kelce",
-          "1,416",
-          1
         ],
-        [
-          "",
-          "Tyreek Hill",
-          "1,276",
-          2
-        ],
-        [
-          "",
-          "Mecole Hardman",
-          "560",
-          3
-        ],
-        [
-          "",
-          "Demarcus Robinson",
-          "466",
-          4
-        ],
-        [
-          "",
-          "Sammy Watkins",
-          "421",
-          5
-        ]
-      ],
-      "year": 2020,
-      "source": "https://github.com/nflverse/nflverse-data/releases/tag/stats_player",
-      "attribution": "nflverse",
-      "detail": "Kansas City Chiefs · 2020 regular season",
-      "options": [],
-      "questionNote": "Kansas City Chiefs · 2020 regular season",
-      "entityPlural": "players",
-      "oddThreshold": "421",
-      "oddOut": {
-        "country": "Darrel Williams",
-        "flag": "",
-        "value": "116",
-        "rank": 8
-      },
-      "teamsByPlayer": {
-        "Darrel Williams": [
+        "Tyler Johnson": [
           {
-            "name": "Kansas City Chiefs",
-            "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/kc.png"
-          }
-        ],
-        "Demarcus Robinson": [
-          {
-            "name": "Kansas City Chiefs",
-            "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/kc.png"
-          }
-        ],
-        "Mecole Hardman": [
-          {
-            "name": "Kansas City Chiefs",
-            "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/kc.png"
-          }
-        ],
-        "Sammy Watkins": [
-          {
-            "name": "Kansas City Chiefs",
-            "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/kc.png"
-          }
-        ],
-        "Travis Kelce": [
-          {
-            "name": "Kansas City Chiefs",
-            "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/kc.png"
-          }
-        ],
-        "Tyreek Hill": [
-          {
-            "name": "Kansas City Chiefs",
-            "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/kc.png"
+            "name": "Tampa Bay Buccaneers",
+            "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/tb.png"
           }
         ]
       }
     },
     {
       "type": "ranking",
-      "answer": "Receiving yards",
+      "answer": "Rushing yards",
       "rows": [
         [
           "",
-          "Julian Edelman",
-          "1,106"
+          "Marshawn Lynch",
+          "1,257"
         ],
         [
           "",
-          "Martellus Bennett",
-          "701"
+          "Russell Wilson",
+          "539"
         ],
         [
           "",
-          "Rob Gronkowski",
-          "540"
+          "Robert Turbin",
+          "264"
         ],
         [
           "",
-          "Malcolm Mitchell",
-          "401"
+          "Christine Michael",
+          "79"
         ]
       ],
-      "year": 2016,
+      "year": 2013,
       "source": "https://github.com/nflverse/nflverse-data/releases/tag/stats_player",
       "attribution": "nflverse",
-      "detail": "New England Patriots · 2016 regular season",
+      "detail": "Seattle Seahawks · 2013 regular season",
       "options": [],
-      "questionNote": "New England Patriots",
-      "rankingTitle": "Receiving yards · 2016 regular season",
+      "questionNote": "Seattle Seahawks",
+      "rankingTitle": "Rushing yards · 2013 regular season",
       "order": [
         0,
         1,
@@ -256,65 +256,70 @@
         3
       ],
       "teamsByPlayer": {
-        "Julian Edelman": [
+        "Christine Michael": [
           {
-            "name": "New England Patriots",
-            "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/ne.png"
+            "name": "Seattle Seahawks",
+            "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/sea.png"
           }
         ],
-        "Malcolm Mitchell": [
+        "Marshawn Lynch": [
           {
-            "name": "New England Patriots",
-            "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/ne.png"
+            "name": "Seattle Seahawks",
+            "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/sea.png"
           }
         ],
-        "Martellus Bennett": [
+        "Robert Turbin": [
           {
-            "name": "New England Patriots",
-            "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/ne.png"
+            "name": "Seattle Seahawks",
+            "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/sea.png"
           }
         ],
-        "Rob Gronkowski": [
+        "Russell Wilson": [
           {
-            "name": "New England Patriots",
-            "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/ne.png"
+            "name": "Seattle Seahawks",
+            "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/sea.png"
           }
         ]
       }
     },
     {
       "type": "country-board",
-      "answer": "Super Bowl champions, 2014–2021",
+      "answer": "Super Bowl champions, 2013–2021",
       "rows": [
         [
           "",
-          "Patriots",
+          "Seahawks",
           "1"
         ],
         [
           "",
-          "Broncos",
+          "Patriots",
           "2"
         ],
         [
           "",
-          "Eagles",
+          "Broncos",
           "3"
         ],
         [
           "",
-          "Chiefs",
+          "Eagles",
           "4"
         ],
         [
           "",
-          "Buccaneers",
+          "Chiefs",
           "5"
         ],
         [
           "",
-          "Rams",
+          "Buccaneers",
           "6"
+        ],
+        [
+          "",
+          "Rams",
+          "7"
         ]
       ],
       "year": 2021,
@@ -322,10 +327,11 @@
       "attribution": "NFL Record & Fact Book",
       "detail": "The board accepts answers in any order.",
       "options": [],
-      "prompt": "Name the six franchises that won a Super Bowl from the 2014 through 2021 NFL seasons.",
-      "boardLimit": 6,
+      "prompt": "Name the seven franchises that won a Super Bowl from the 2013 through 2021 NFL seasons.",
+      "boardLimit": 7,
       "hideBoardValues": true,
-      "unrankedBoard": true
+      "unrankedBoard": true,
+      "boardTitle": "Super Bowl winners · 2013–2021 seasons"
     }
   ],
   "aliases": {

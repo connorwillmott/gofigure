@@ -2,6 +2,7 @@
 import argparse
 import csv
 import json
+import hashlib
 import re
 import unicodedata
 from collections import Counter, defaultdict
@@ -16,8 +17,17 @@ DRAFT_SOURCE = "https://www.nfl.com/draft/tracker/{year}/rounds/1"
 DRAFT_DATA = "https://github.com/nflverse/nflverse-data/releases/tag/draft_picks"
 HALL = "https://www.profootballhof.com/news/pro-football-hall-of-fame-to-enshrine-seven-in-class-of-2024"
 WEEK = 11
+TEAM_SCOPES = {
+    "GB": "Green Bay Packers", "NE": "New England Patriots", "TB": "Tampa Bay Buccaneers",
+    "KC": "Kansas City Chiefs", "LA": "Los Angeles Rams", "PHI": "Philadelphia Eagles",
+    "DET": "Detroit Lions", "DAL": "Dallas Cowboys", "BAL": "Baltimore Ravens",
+    "LAC": "Los Angeles Chargers", "MIA": "Miami Dolphins", "SF": "San Francisco 49ers",
+    "BUF": "Buffalo Bills", "SEA": "Seattle Seahawks",
+}
 
 METRICS = {
+    "games": "Games played",
+    "passing_first_downs": "Passing first downs",
     "passing_interceptions": "Passing interceptions",
     "sacks_suffered": "Times sacked",
     "receiving_20": "Catches of 20+ yards",
@@ -40,6 +50,14 @@ METRICS = {
     "def_sacks": "Sacks",
     "def_interceptions": "Interceptions",
     "punt_return_yards": "Punt return yards",
+    "targets": "Receiving targets",
+    "receiving_yards_after_catch": "Yards after the catch",
+    "scrimmage_yards": "Yards from scrimmage",
+    "touchdowns_scored": "Total touchdowns",
+    "def_pass_defended": "Passes defended",
+    "def_fumbles_forced": "Forced fumbles",
+    "kickoff_return_yards": "Kickoff return yards",
+    "rushing_first_downs": "First downs on runs",
 }
 
 # Each multiple-choice round uses a handpicked set. Alternatives should fit
@@ -97,7 +115,7 @@ CHOICE_CURATIONS = {
     # The Kicking Game
     (2023, 'pat_made', 'K'): (
         ["Daniel Carlson", "Dustin Hopkins", "Matt Prater", "Greg Zuerlein"],
-        ["Field goals made", "Field goals made from 40–49 yards", "Kickoffs returned by opponents"]),
+        ["Field goals made", "Field goals made from 40–49 yards", "Field goals attempted"]),
     (2023, 'fg_made_40_49', 'K'): (
         ["Evan McPherson", "Brett Maher", "Jason Sanders", "Brandon Aubrey"],
         ["Field goals missed", "Field goals made from 50+ yards", "Games with 3+ field goals made"]),
@@ -197,7 +215,7 @@ EDITIONS = [
     ("Hall of Famers", [(2004,"receiving_tds","WR"), (2016,"def_sacks",None), (2016,"punt_return_yards",None), (2004,"receiving_yards","WR")], "hall"),
     ("Run the Ball", [(2020,"carries","RB"), (2020,"rushing_20","RB"), (2024,"rushing_tds","QB"), (2024,"rushing_yards","QB")], (2020,"rushing_yards",None)),
     ("The Kicking Game", [(2023,"pat_made","K"), (2023,"fg_made_40_49","K"), (2024,"fg_made","K"), (2024,"pat_made","K")], (2023,"fg_made",None)),
-    ("Super Bowl Champions", [(2021,"receiving_first_downs","LA"), (2020,"receiving_20","TB"), (2020,"receiving_yards","KC"), (2016,"receiving_yards","NE")], "champions"),
+    ("Super Bowl Champions", [(2021,"receiving_first_downs","LA"), (2020,"receiving_20","TB"), (2019,"receiving_yards","KC"), (2016,"receiving_yards","NE")], "champions"),
     ("’90s Football", [(1999,"passing_tds","QB"), (1999,"receptions","WR"), (1999,"rushing_yards","RB"), (1999,"passing_tds","QB")], "mvp"),
 ]
 
@@ -263,6 +281,25 @@ EDITION_ORDER = [
 editions_by_theme = {theme: edition for edition in EDITIONS for theme in [edition[0]]}
 EDITIONS = [editions_by_theme[theme] for theme in EDITION_ORDER]
 
+# Editorial changes are explicit data, shared by the builder and source audit.
+REVISION_FILE = ROOT / "content/nfl-original-revisions.json"
+REVISIONS = json.loads(REVISION_FILE.read_text()) if REVISION_FILE.exists() else {}
+RANKING_CURATIONS = {}
+EDITION_REVISIONS = {item['day']: item for item in REVISIONS.get('editions', [])}
+for item in EDITION_REVISIONS.values():
+    theme, specs, board = EDITIONS[item['day'] - 1]
+    if theme != item['theme']:
+        raise ValueError(f"Revision theme mismatch for day {item['day']}")
+    specs = list(specs)
+    for update in item['rounds']:
+        spec = (update['season'], update['metric'], update['scope'])
+        specs[update['round'] - 1] = spec
+        if update['round'] <= 2:
+            CHOICE_CURATIONS[spec] = (update['players'], update['alternatives'])
+        if update['round'] == 4 and update.get('players'):
+            RANKING_CURATIONS[spec] = update['players']
+    EDITIONS[item['day'] - 1] = (item.get('newTheme', theme), specs, board)
+
 TEAMS = "49ers,Bears,Bengals,Bills,Broncos,Browns,Buccaneers,Cardinals,Chargers,Chiefs,Colts,Commanders,Cowboys,Dolphins,Eagles,Falcons,Giants,Jaguars,Jets,Lions,Packers,Panthers,Patriots,Raiders,Rams,Ravens,Saints,Seahawks,Steelers,Texans,Titans,Vikings".split(",")
 TEAM_CITIES = "San Francisco,Chicago,Cincinnati,Buffalo,Denver,Cleveland,Tampa Bay,Arizona,Los Angeles,Kansas City,Indianapolis,Washington,Dallas,Miami,Philadelphia,Atlanta,New York,Jacksonville,New York,Detroit,Green Bay,Carolina,New England,Las Vegas,Los Angeles,Baltimore,New Orleans,Seattle,Pittsburgh,Houston,Tennessee,Minnesota".split(",")
 
@@ -274,8 +311,14 @@ def read_csv(path):
     with path.open(encoding="utf-8", newline="") as handle:
         return list(csv.DictReader(handle))
 
+def augment_stats(rows):
+    for row in rows:
+        row['scrimmage_yards'] = str(number(row['rushing_yards']) + number(row['receiving_yards']))
+        row['touchdowns_scored'] = str(number(row['rushing_tds']) + number(row['receiving_tds']))
+    return rows
+
 def load(directory, season):
-    rows = read_csv(directory / f"{season}.csv")
+    rows = augment_stats(read_csv(directory / f"{season}.csv"))
     if season == 2026:
         rows = [row for row in rows if row["season_type"] == "REG" and int(row["week"]) <= WEEK]
     if not rows:
@@ -325,7 +368,7 @@ def counts(data, metric, group=None):
         if group and group not in (row["position"], row.get("team")):
             continue
         names[player_id] = name
-        totals[player_id] += number(row.get(metric))
+        totals[player_id] += (1 if metric == "games" and "games" not in row else number(row.get(metric)))
     players = (PlayerTotal(names[player_id], value, player_id)
                for player_id, value in totals.items() if value > 0)
     return sorted(players, key=lambda player: (-player.value, player.name, player.player_id))
@@ -342,17 +385,30 @@ def question(kind, answer, values, year, source, attribution, detail, **extra):
     return dict(type=kind, answer=answer, rows=rows(values), year=year, source=source, attribution=attribution,
                 detail=detail, options=[], **extra)
 
-def stat(data, weekly_data, player_teams, rookies, spec, kind):
+def stat(data, weekly_data, player_teams, rookies, spec, kind, board_limit=7, ranking_names=None):
     season, metric, group = spec
-    team_scope = group if group in {"GB", "NE", "TB", "KC", "LA"} else None
+    team_scope = group if group in TEAM_SCOPES else None
     position = group.removeprefix("rookie_") if group and group.startswith("rookie_") else None
     if group == "rookies" or position:
         eligible = [row for row in data[season] if row["player_id"] in rookies[season]]
         values = counts(eligible, metric, position)
+    elif group in {'hall', 'hall_WR'}:
+        eligible_ids = {player['playerId'] for player in REVISIONS['hallEligibility']['players']}
+        eligible = [row for row in data[season] if row['player_id'] in eligible_ids]
+        values = counts(eligible, metric, 'WR' if group == 'hall_WR' else None)
     elif team_scope:
         values = counts(weekly_data[season], metric, group)
     else:
         values = counts(data[season], metric, group)
+    corrections = [item for item in REVISIONS.get('officialCorrections', [])
+                   if item['season'] == season and item['metric'] == metric]
+    for correction in corrections:
+        matches = [player for player in values if player.player_id == correction['playerId']]
+        if matches:
+            if matches[0].value != correction['snapshotValue']:
+                raise ValueError(f'Official correction needs review: {correction}')
+            values = [player._replace(value=float(correction['officialValue'])) if player.player_id == correction['playerId'] else player for player in values]
+    values.sort(key=lambda player: (-player.value, player.name, player.player_id))
     metric_name = METRICS[metric]
     group_name = {"QB": "Quarterbacks", "RB": "Running backs", "WR": "Wide receivers", "TE": "Tight ends",
                   "K": "Kickers", "GB":"Green Bay Packers", "NE":"New England Patriots",
@@ -360,7 +416,11 @@ def stat(data, weekly_data, player_teams, rookies, spec, kind):
     if position:
         group_name = {"QB": "Rookie quarterbacks", "WR": "Rookie wide receivers", "RB": "Rookie running backs",
                       "TE": "Rookie tight ends"}[position]
-    span = f"{season} regular season" + (f" through Week {WEEK}" if season == 2026 else "")
+    if team_scope:
+        group_name = "St. Louis Rams" if team_scope == "LA" and season == 1999 else TEAM_SCOPES[team_scope]
+    if group in {'hall', 'hall_WR'}:
+        group_name = 'Hall of Fame WRs' if group == 'hall_WR' else 'Hall of Famers'
+    span = f"{season} regular season{'s' if isinstance(season, str) and '–' in season else ''}" + (f" through Week {WEEK}" if season == 2026 else "")
     note = f"{group_name} · {span}"
     if kind == "choice":
         names, wrong = CHOICE_CURATIONS[spec]
@@ -385,6 +445,7 @@ def stat(data, weekly_data, player_teams, rookies, spec, kind):
         for row, player in zip(q["rows"], leaders):
             row.append(1 + sum(other.value > player.value for other in values))
     elif kind == "ranking":
+        ranking_names = ranking_names or RANKING_CURATIONS.get(spec)
         shortlist = []
         for entry in values:
             if all(other.value != entry.value for other in shortlist):
@@ -394,20 +455,32 @@ def stat(data, weekly_data, player_teams, rookies, spec, kind):
         if len(shortlist) < 4:
             raise ValueError(f"Not enough distinct ranking values: {spec}")
         selected = shortlist[:2] + shortlist[-2:]
+        if ranking_names:
+            matches = {name: [player for player in values if player.name == name] for name in ranking_names}
+            if len(matches) != 4 or any(len(players) != 1 for players in matches.values()):
+                raise ValueError(f'Missing or ambiguous curated ranking players: {spec}')
+            selected = sorted((players[0] for players in matches.values()), key=lambda player: -player.value)
+            if len({player.value for player in selected}) != 4:
+                raise ValueError(f'Tied curated ranking: {spec}')
         q = question(kind, metric_name, player_figures(selected), season, ARCHIVE, "nflverse", note,
                      questionNote=group_name, rankingTitle=f"{metric_name} · {span}", order=[0,1,2,3])
     else:
-        board = selected = values[:7]
-        if values[6].value == values[7].value:
+        limit = board_limit or next((size for size in range(7, min(10, len(values)) + 1)
+                                    if size == len(values) or values[size - 1].value > values[size].value), None)
+        if not limit or len(values) < limit:
+            raise ValueError(f"No fair top 7–10 board cutoff: {spec}")
+        board = selected = values[:limit]
+        if len(values) > limit and values[limit - 1].value == values[limit].value:
             raise ValueError(f"Tie at board cutoff: {spec} {values[:9]}")
+        count_word = {7: "seven", 8: "eight", 9: "nine", 10: "ten"}[limit]
         if metric == "fg_made":
-            prompt = f"Seven kickers made at least {int(board[-1].value)} field goals in the {span}. Name them."
+            prompt = f"{count_word.capitalize()} kickers made at least {int(board[-1].value)} field goals in the {span}. Name them."
         elif season == 2026:
-            prompt = f"Name the seven players with the most {metric_name.lower()} through Week {WEEK} of the 2026 regular season."
+            prompt = f"Name the {count_word} players with the most {metric_name.lower()} through Week {WEEK} of the 2026 regular season."
         else:
-            prompt = f"Name the seven players with the most {metric_name.lower()} in the {span}."
+            prompt = f"Name the {count_word} players with the most {metric_name.lower()} in the {span}."
         q = question(kind, f"{span.capitalize()} {metric_name.lower()} leaders", player_figures(board), season, ARCHIVE,
-                     "nflverse", note, prompt=prompt, boardLimit=7)
+                     "nflverse", note, prompt=prompt, boardLimit=limit)
         for row, player in zip(q["rows"], board):
             row.append(1 + sum(other.value > player.value for other in board))
     if len({player.name for player in selected}) != len(selected):
@@ -421,6 +494,15 @@ def stat(data, weekly_data, player_teams, rookies, spec, kind):
         if not marks:
             raise ValueError(f"No team logo for {player.name} ({player.player_id}) in {season}")
         q["teamsByPlayer"][player.name] = list(marks.values())
+    if group in {'hall', 'hall_WR'}:
+        q['eligibilityPlayerIds'] = sorted(eligible_ids)
+        q['additionalSources'] = [{'label': 'Hall of Fame inductees', 'url': REVISIONS['hallEligibility']['source']}]
+    used_corrections = [item for item in corrections if item['playerId'] in {player.player_id for player in selected}]
+    if used_corrections:
+        q['source'] = used_corrections[0]['source']
+        q['attribution'] = 'NFL'
+        q['officialCorrections'] = used_corrections
+        q['additionalSources'] = [{'label': 'nflverse team data', 'url': ARCHIVE}]
     return q
 
 def manual_board(which, data):
@@ -433,9 +515,9 @@ def manual_board(which, data):
                         prompt=f"Name Green Bay’s seven career passing-yard leaders through Week {WEEK} of 2026.", boardLimit=7,
                         additionalSources=[{"label":"Packers 2025 passing stats","url":"https://www.packers.com/team/stats/2025/reg"},{"label":"nflverse 2026 stats","url":ARCHIVE}])
     label, prompt, year, source, attribution, names = {
-        "brady": ("Tom Brady’s Super Bowl wins", "Name the six franchises Tom Brady beat in a Super Bowl.", 2020, RECORDS, "NFL Record & Fact Book", "Rams,Panthers,Eagles,Seahawks,Falcons,Chiefs"),
+        "brady": ("Tom Brady’s Super Bowl wins", "Name the seven franchises Tom Brady beat in a Super Bowl.", 2020, RECORDS, "NFL Record & Fact Book", "Rams,Panthers,Eagles,Seahawks,Falcons,Chiefs"),
         "hall": ("Pro Football Hall of Fame class of 2024", "Name the seven players in the Pro Football Hall of Fame’s Class of 2024.", 2024, HALL, "Pro Football Hall of Fame", "Dwight Freeney,Randy Gradishar,Devin Hester,Andre Johnson,Steve McMichael,Julius Peppers,Patrick Willis"),
-        "champions": ("Super Bowl champions, 2014–2021", "Name the six franchises that won a Super Bowl from the 2014 through 2021 NFL seasons.", 2021, RECORDS, "NFL Record & Fact Book", "Patriots,Broncos,Eagles,Chiefs,Buccaneers,Rams"),
+        "champions": ("Super Bowl champions, 2013–2021", "Name the seven franchises that won a Super Bowl from the 2013 through 2021 NFL seasons.", 2021, RECORDS, "NFL Record & Fact Book", "Seahawks,Patriots,Broncos,Eagles,Chiefs,Buccaneers,Rams"),
         "mvp": ("Super Bowl MVPs of the 1991–1997 seasons", "Name the seven Super Bowl MVPs for the 1991 through 1997 NFL seasons.", 1997, RECORDS, "NFL Record & Fact Book", "Mark Rypien,Troy Aikman,Emmitt Smith,Steve Young,Larry Brown,Desmond Howard,Terrell Davis")
     }[which]
     names = names.split(",")
@@ -484,17 +566,41 @@ def add_player_board_hints(board, logos):
         board["boardHintNote"] = "Logos show the teams each player played for that season."
 
 
+def board_context(board, spec):
+    """Describe the actual set: draft order, an unordered set, or stat leaders."""
+    if isinstance(spec, tuple) and spec[0] == "draft":
+        return f"First 7 draft picks · {spec[1]}"
+    if isinstance(spec, tuple):
+        season, metric, _ = spec
+        period = f"{season} regular season" + (f" through Week {WEEK}" if season == 2026 else "")
+        return f"Top {board['boardLimit']} · {METRICS[metric]} · {period}"
+    return {
+        "brady": "Teams Brady beat in a Super Bowl",
+        "champions": "Super Bowl winners · 2013–2021 seasons",
+        "hall": "Hall of Fame · Class of 2024",
+        "mvp": "Super Bowl MVPs · 1991–1997 seasons",
+        "packers": f"Packers career passing yards · Through Week {WEEK}, 2026",
+    }[spec]
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("snapshots", type=Path, help="Directory with nflverse player-stat CSVs named by season")
     args = parser.parse_args()
     data = {season:load(args.snapshots,season) for season in {item[0] for _, specs, _ in EDITIONS for item in specs}}
     weekly_data = {
-        season: rows if season == 2026 else [
+        season: rows if season == 2026 else augment_stats([
             row for row in read_csv(args.snapshots / f"week-{season}.csv") if row["season_type"] == "REG"
-        ]
+        ])
         for season, rows in data.items()
     }
+    if 2013 in weekly_data:
+        season_rows = weekly_data[2013]
+        team_games = defaultdict(set)
+        for row in season_rows:
+            team_games[row['team']].add(row['game_id'])
+        if len({row['game_id'] for row in season_rows}) != 256 or len(team_games) != 32 or any(len(games) != 16 for games in team_games.values()):
+            raise ValueError('Incomplete 2013 source coverage')
     logos = load_team_logos(args.snapshots)
     player_teams = load_player_teams(weekly_data, logos)
     rookies = defaultdict(set)
@@ -511,7 +617,7 @@ def main():
     all_players.update(row[1] for board in manual if board["rows"][0][1] not in TEAMS for row in board["rows"])
     output = ROOT / "dist" / "nfl"
     output.mkdir(parents=True,exist_ok=True)
-    (output / "pilot.json").write_text(json.dumps([theme for theme,_,_ in EDITIONS],ensure_ascii=False)+"\n")
+    pending = {output / "pilot.json": json.dumps([theme for theme,_,_ in EDITIONS],ensure_ascii=False)+"\n"}
     for day,(theme,specs,board) in enumerate(EDITIONS,1):
         questions = [stat(data,weekly_data,player_teams,rookies,spec,kind) for spec,kind in zip(specs,["choice","choice","odd-one-out","ranking"])]
         if board[0] == "draft":
@@ -519,8 +625,9 @@ def main():
         elif isinstance(board, str):
             final = manual_board(board, data)
         else:
-            final = stat(data, weekly_data, player_teams, rookies, board, "country-board")
+            final = stat(data, weekly_data, player_teams, rookies, board, "country-board", board_limit=EDITION_REVISIONS.get(day, {}).get('boardLimit', 7))
         add_player_board_hints(final, logos)
+        final["boardTitle"] = board_context(final, board)
         questions.append(final)
         if final["rows"][0][1] not in TEAMS:
             all_players.update(row[1] for row in final["rows"])
@@ -536,11 +643,17 @@ def main():
                 aliases["josh allen"] = "josh hines allen"
             if board[1] == 2017:
                 aliases["mitch trubisky"] = "mitchell trubisky"
-        payload = dict(revision=4, theme=theme, entity="team" if teams else "player", questions=questions,
+        revision = EDITION_REVISIONS.get(day, {}).get('revision', 5 if theme in {"Super Bowl Champions", "The Kicking Game"} else 4)
+        payload = dict(revision=revision, theme=theme, entity="team" if teams else "player", questions=questions,
                        aliases=aliases)
-        (output / f"day-{day}.json").write_text(json.dumps(payload,ensure_ascii=False,indent=2)+"\n")
-    (output/"players.json").write_text(json.dumps(sorted(all_players),ensure_ascii=False)+"\n")
-    (output/"teams.json").write_text(json.dumps(TEAMS,ensure_ascii=False)+"\n")
+        pending[output / f"day-{day}.json"] = json.dumps(payload,ensure_ascii=False,indent=2)+"\n"
+    pending[output / "players.json"] = json.dumps(sorted(all_players),ensure_ascii=False)+"\n"
+    pending[output / "teams.json"] = json.dumps(TEAMS,ensure_ascii=False)+"\n"
+    for name, expected in REVISIONS.get('preservedEditions', {}).items():
+        if hashlib.sha256(pending[output / name].encode()).hexdigest() != expected:
+            raise ValueError(f'Refusing to change published edition {name}')
+    for path, content in pending.items():
+        path.write_text(content)
 
 if __name__ == "__main__":
     main()

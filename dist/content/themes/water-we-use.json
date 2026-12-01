@@ -1,0 +1,1437 @@
+{
+  "schemaVersion": 1,
+  "revision": 2,
+  "id": "THEME-water-we-use",
+  "themeId": "water-we-use",
+  "theme": "Water We Use",
+  "status": "approved",
+  "sourceDatasets": [
+    "water-we-use-r5",
+    "water-we-use-r2",
+    "water-we-use-r3",
+    "water-we-use-r4",
+    "water-we-use-r1"
+  ],
+  "questions": [
+    {
+      "level": "Easy",
+      "answer": "People with basic drinking water (%)",
+      "aliases": [
+        "People with basic drinking water (%)",
+        "People using at least basic drinking water",
+        "People using at least basic drinking water services (% of population)"
+      ],
+      "hot": [],
+      "warm": [],
+      "detail": "People using an improved drinking-water source with a round trip of 30 minutes or less. Reported for 184 countries. Values are rounded to one decimal place.",
+      "source": "https://api.worldbank.org/v2/country/all/indicator/SH.H2O.BASW.ZS?date=2023&format=json&per_page=400",
+      "sourceApi": "https://api.worldbank.org/v2/country/all/indicator/SH.H2O.BASW.ZS?date=2023&format=json&per_page=400",
+      "attribution": "World Bank World Development Indicators",
+      "year": "2023",
+      "indicatorCode": "SH.H2O.BASW.ZS",
+      "metricFamily": "water-we-use",
+      "unitFormat": {
+        "prefix": "",
+        "suffix": "%",
+        "hideInQuestion": true
+      },
+      "rows": [
+        [
+          "🇺🇸",
+          "United States",
+          "100.0",
+          30
+        ],
+        [
+          "🇧🇷",
+          "Brazil",
+          "99.9",
+          41
+        ],
+        [
+          "🇮🇳",
+          "India",
+          "95.1",
+          102
+        ],
+        [
+          "🇳🇬",
+          "Nigeria",
+          "81.1",
+          145
+        ],
+        [
+          "🇹🇩",
+          "Chad",
+          "52.1",
+          180
+        ],
+        [
+          "🇦🇩",
+          "Andorra",
+          "100.0",
+          1
+        ],
+        [
+          "🇭🇺",
+          "Hungary",
+          "100.0",
+          8
+        ],
+        [
+          "🇦🇪",
+          "United Arab Emirates",
+          "100.0",
+          25
+        ],
+        [
+          "🇹🇹",
+          "Trinidad and Tobago",
+          "99.1",
+          60
+        ],
+        [
+          "🇨🇺",
+          "Cuba",
+          "95.0",
+          105
+        ]
+      ],
+      "type": "choice",
+      "questionNote": null,
+      "options": [
+        "People with basic drinking water (%)",
+        "Farmland with irrigation (%)",
+        "Electricity from hydropower (%)",
+        "Water used for farming (% of water taken)"
+      ],
+      "clueSample": true
+    },
+    {
+      "level": "Moderate",
+      "answer": "Water used for farming (% of water taken)",
+      "aliases": [
+        "Water used for farming (% of water taken)",
+        "Freshwater withdrawals used for agriculture",
+        "Annual freshwater withdrawals, agriculture (% of total freshwater withdrawal)"
+      ],
+      "hot": [],
+      "warm": [],
+      "detail": "Share of all freshwater taken from rivers, lakes, and groundwater that is used by farms. Reported for 177 countries. Values are rounded to one decimal place.",
+      "source": "https://api.worldbank.org/v2/country/all/indicator/ER.H2O.FWAG.ZS?date=2022&format=json&per_page=400",
+      "sourceApi": "https://api.worldbank.org/v2/country/all/indicator/ER.H2O.FWAG.ZS?date=2022&format=json&per_page=400",
+      "attribution": "World Bank World Development Indicators",
+      "year": "2022",
+      "indicatorCode": "ER.H2O.FWAG.ZS",
+      "metricFamily": "water-we-use",
+      "unitFormat": {
+        "prefix": "",
+        "suffix": "%",
+        "hideInQuestion": true
+      },
+      "rows": [
+        [
+          "🇵🇰",
+          "Pakistan",
+          "94.0",
+          14
+        ],
+        [
+          "🇮🇳",
+          "India",
+          "90.4",
+          27
+        ],
+        [
+          "🇪🇬",
+          "Egypt",
+          "79.2",
+          52
+        ],
+        [
+          "🇺🇸",
+          "United States",
+          "39.7",
+          110
+        ],
+        [
+          "🇩🇪",
+          "Germany",
+          "4.2",
+          162
+        ],
+        [
+          "🇸🇴",
+          "Somalia",
+          "99.5",
+          1
+        ],
+        [
+          "🇻🇳",
+          "Vietnam",
+          "94.8",
+          8
+        ],
+        [
+          "🇾🇪",
+          "Yemen",
+          "90.7",
+          25
+        ],
+        [
+          "🇹🇳",
+          "Tunisia",
+          "75.5",
+          60
+        ],
+        [
+          "🇲🇺",
+          "Mauritius",
+          "47.9",
+          105
+        ]
+      ],
+      "type": "choice",
+      "questionNote": null,
+      "options": [
+        "Water used for farming (% of water taken)",
+        "People with basic drinking water (%)",
+        "Farmland with irrigation (%)",
+        "Electricity from hydropower (%)"
+      ],
+      "clueSample": true
+    },
+    {
+      "level": "Easy",
+      "answer": "Freshwater taken each year",
+      "aliases": [
+        "Freshwater taken each year",
+        "Freshwater withdrawn each year",
+        "Annual freshwater withdrawals, total (billion cubic meters)"
+      ],
+      "hot": [],
+      "warm": [],
+      "detail": "Total freshwater taken from rivers, lakes, and groundwater each year; not all of it is consumed. Reported for 180 countries. Values are rounded to one decimal place.",
+      "source": "https://api.worldbank.org/v2/country/all/indicator/ER.H2O.FWTL.K3?date=2021&format=json&per_page=400",
+      "sourceApi": "https://api.worldbank.org/v2/country/all/indicator/ER.H2O.FWTL.K3?date=2021&format=json&per_page=400",
+      "attribution": "World Bank World Development Indicators",
+      "year": "2021",
+      "indicatorCode": "ER.H2O.FWTL.K3",
+      "metricFamily": "water-we-use",
+      "unitFormat": {
+        "prefix": "",
+        "suffix": " billion m³ per year",
+        "hideInQuestion": true
+      },
+      "rows": [
+        [
+          "🇮🇳",
+          "India",
+          "647.5",
+          1
+        ],
+        [
+          "🇨🇳",
+          "China",
+          "568.5",
+          2
+        ],
+        [
+          "🇺🇸",
+          "United States",
+          "444.3",
+          3
+        ],
+        [
+          "🇮🇩",
+          "Indonesia",
+          "222.6",
+          4
+        ],
+        [
+          "🇵🇰",
+          "Pakistan",
+          "184.2",
+          5
+        ],
+        [
+          "🇮🇷",
+          "Iran",
+          "93.0",
+          6
+        ],
+        [
+          "🇲🇽",
+          "Mexico",
+          "89.9",
+          7
+        ],
+        [
+          "🇵🇭",
+          "Philippines",
+          "89.0",
+          8
+        ],
+        [
+          "🇻🇳",
+          "Vietnam",
+          "81.9",
+          9
+        ],
+        [
+          "🇯🇵",
+          "Japan",
+          "79.7",
+          10
+        ]
+      ],
+      "type": "free",
+      "questionNote": null,
+      "options": [
+        "Freshwater taken each year"
+      ]
+    },
+    {
+      "level": "Expert",
+      "answer": "Freshwater renewed each year",
+      "aliases": [
+        "Freshwater renewed each year",
+        "Renewable freshwater resources",
+        "Renewable internal freshwater resources, total (billion cubic meters)"
+      ],
+      "hot": [],
+      "warm": [],
+      "detail": "Amount of freshwater naturally renewed within the country each year. Reported for 182 countries. Values are rounded to one decimal place. Board ranks cover countries with reported data, excluding territories.",
+      "source": "https://api.worldbank.org/v2/country/all/indicator/ER.H2O.INTR.K3?date=2021&format=json&per_page=400",
+      "sourceApi": "https://api.worldbank.org/v2/country/all/indicator/ER.H2O.INTR.K3?date=2021&format=json&per_page=400",
+      "attribution": "World Bank World Development Indicators",
+      "year": "2021",
+      "indicatorCode": "ER.H2O.INTR.K3",
+      "metricFamily": "water-we-use",
+      "unitFormat": {
+        "prefix": "",
+        "suffix": " billion m³ per year",
+        "hideInQuestion": true
+      },
+      "rows": [
+        [
+          "🇧🇷",
+          "Brazil",
+          "5,661.0",
+          1
+        ],
+        [
+          "🇷🇺",
+          "Russia",
+          "4,312.0",
+          2
+        ],
+        [
+          "🇨🇦",
+          "Canada",
+          "2,850.0",
+          3
+        ],
+        [
+          "🇺🇸",
+          "United States",
+          "2,818.0",
+          4
+        ],
+        [
+          "🇨🇳",
+          "China",
+          "2,812.9",
+          5
+        ],
+        [
+          "🇨🇴",
+          "Colombia",
+          "2,145.0",
+          6
+        ],
+        [
+          "🇮🇩",
+          "Indonesia",
+          "2,018.7",
+          7
+        ],
+        [
+          "🇵🇪",
+          "Peru",
+          "1,641.0",
+          8
+        ],
+        [
+          "🇮🇳",
+          "India",
+          "1,446.0",
+          9
+        ],
+        [
+          "🇲🇲",
+          "Myanmar",
+          "1,002.8",
+          10
+        ]
+      ],
+      "type": "free",
+      "questionNote": null,
+      "options": [
+        "Freshwater renewed each year"
+      ],
+      "boardLimit": 10,
+      "clueSample": false,
+      "boardHintNote": "Measured in billion m³ per year.",
+      "boardScopeNote": "Countries with reported data; territories excluded.",
+      "rankingScope": "countries-with-data",
+      "assistData": {
+        "source": "https://api.worldbank.org/v2/country/all/indicator/ER.H2O.INTR.K3?date=2021&format=json&per_page=400",
+        "year": "2021",
+        "geographySource": "https://unstats.un.org/unsd/methodology/m49/overview/",
+        "countries": {
+          "BR": {
+            "name": "Brazil",
+            "rank": 1,
+            "continent": "South America"
+          },
+          "RU": {
+            "name": "Russia",
+            "rank": 2,
+            "continent": "Europe"
+          },
+          "CA": {
+            "name": "Canada",
+            "rank": 3,
+            "continent": "North America"
+          },
+          "US": {
+            "name": "United States",
+            "rank": 4,
+            "continent": "North America"
+          },
+          "CN": {
+            "name": "China",
+            "rank": 5,
+            "continent": "Asia"
+          },
+          "CO": {
+            "name": "Colombia",
+            "rank": 6,
+            "continent": "South America"
+          },
+          "ID": {
+            "name": "Indonesia",
+            "rank": 7,
+            "continent": "Asia"
+          },
+          "PE": {
+            "name": "Peru",
+            "rank": 8,
+            "continent": "South America"
+          },
+          "IN": {
+            "name": "India",
+            "rank": 9,
+            "continent": "Asia"
+          },
+          "MM": {
+            "name": "Myanmar",
+            "rank": 10,
+            "continent": "Asia"
+          },
+          "CD": {
+            "name": "DR Congo (Congo-Kinshasa)",
+            "rank": 11,
+            "continent": "Africa"
+          },
+          "CL": {
+            "name": "Chile",
+            "rank": 12,
+            "continent": "South America"
+          },
+          "VE": {
+            "name": "Venezuela",
+            "rank": 13,
+            "continent": "South America"
+          },
+          "PG": {
+            "name": "Papua New Guinea",
+            "rank": 14,
+            "continent": "Oceania"
+          },
+          "MY": {
+            "name": "Malaysia",
+            "rank": 15,
+            "continent": "Asia"
+          },
+          "AU": {
+            "name": "Australia",
+            "rank": 16,
+            "continent": "Oceania"
+          },
+          "PH": {
+            "name": "Philippines",
+            "rank": 17,
+            "continent": "Asia"
+          },
+          "EC": {
+            "name": "Ecuador",
+            "rank": 18,
+            "continent": "South America"
+          },
+          "JP": {
+            "name": "Japan",
+            "rank": 19,
+            "continent": "Asia"
+          },
+          "MX": {
+            "name": "Mexico",
+            "rank": 20,
+            "continent": "North America"
+          },
+          "NO": {
+            "name": "Norway",
+            "rank": 21,
+            "continent": "Europe"
+          },
+          "VN": {
+            "name": "Vietnam",
+            "rank": 22,
+            "continent": "Asia"
+          },
+          "MG": {
+            "name": "Madagascar",
+            "rank": 23,
+            "continent": "Africa"
+          },
+          "NZ": {
+            "name": "New Zealand",
+            "rank": 24,
+            "continent": "Oceania"
+          },
+          "BO": {
+            "name": "Bolivia",
+            "rank": 25,
+            "continent": "South America"
+          },
+          "AR": {
+            "name": "Argentina",
+            "rank": 26,
+            "continent": "South America"
+          },
+          "CM": {
+            "name": "Cameroon",
+            "rank": 27,
+            "continent": "Africa"
+          },
+          "GY": {
+            "name": "Guyana",
+            "rank": 28,
+            "continent": "South America"
+          },
+          "TR": {
+            "name": "Turkey (Türkiye)",
+            "rank": 29,
+            "continent": "Asia"
+          },
+          "GN": {
+            "name": "Guinea",
+            "rank": 30,
+            "continent": "Africa"
+          },
+          "TH": {
+            "name": "Thailand",
+            "rank": 31,
+            "continent": "Asia"
+          },
+          "CG": {
+            "name": "Republic of the Congo (Congo-Brazzaville)",
+            "rank": 32,
+            "continent": "Africa"
+          },
+          "NG": {
+            "name": "Nigeria",
+            "rank": 33,
+            "continent": "Africa"
+          },
+          "FR": {
+            "name": "France",
+            "rank": 34,
+            "continent": "Europe"
+          },
+          "LR": {
+            "name": "Liberia",
+            "rank": 35,
+            "continent": "Africa"
+          },
+          "NP": {
+            "name": "Nepal",
+            "rank": 36,
+            "continent": "Asia"
+          },
+          "LA": {
+            "name": "Laos",
+            "rank": 37,
+            "continent": "Asia"
+          },
+          "IT": {
+            "name": "Italy",
+            "rank": 38,
+            "continent": "Europe"
+          },
+          "SE": {
+            "name": "Sweden",
+            "rank": 39,
+            "continent": "Europe"
+          },
+          "IS": {
+            "name": "Iceland",
+            "rank": 40,
+            "continent": "Europe"
+          },
+          "GA": {
+            "name": "Gabon",
+            "rank": 41,
+            "continent": "Africa"
+          },
+          "SL": {
+            "name": "Sierra Leone",
+            "rank": 42,
+            "continent": "Africa"
+          },
+          "NI": {
+            "name": "Nicaragua",
+            "rank": 43,
+            "continent": "North America"
+          },
+          "AO": {
+            "name": "Angola",
+            "rank": 44,
+            "continent": "Africa"
+          },
+          "GB": {
+            "name": "United Kingdom",
+            "rank": 45,
+            "continent": "Europe"
+          },
+          "CF": {
+            "name": "Central African Republic",
+            "rank": 46,
+            "continent": "Africa"
+          },
+          "PA": {
+            "name": "Panama",
+            "rank": 47,
+            "continent": "North America"
+          },
+          "IR": {
+            "name": "Iran",
+            "rank": 48,
+            "continent": "Asia"
+          },
+          "ET": {
+            "name": "Ethiopia",
+            "rank": 49,
+            "continent": "Africa"
+          },
+          "KH": {
+            "name": "Cambodia",
+            "rank": 50,
+            "continent": "Asia"
+          },
+          "PY": {
+            "name": "Paraguay",
+            "rank": 51,
+            "continent": "South America"
+          },
+          "CR": {
+            "name": "Costa Rica",
+            "rank": 52,
+            "continent": "North America"
+          },
+          "ES": {
+            "name": "Spain",
+            "rank": 53,
+            "continent": "Europe"
+          },
+          "GT": {
+            "name": "Guatemala",
+            "rank": 54,
+            "continent": "North America"
+          },
+          "DE": {
+            "name": "Germany",
+            "rank": 55,
+            "continent": "Europe"
+          },
+          "FI": {
+            "name": "Finland",
+            "rank": 56,
+            "continent": "Europe"
+          },
+          "BD": {
+            "name": "Bangladesh",
+            "rank": 57,
+            "continent": "Asia"
+          },
+          "MZ": {
+            "name": "Mozambique",
+            "rank": 58,
+            "continent": "Africa"
+          },
+          "SR": {
+            "name": "Suriname",
+            "rank": 59,
+            "continent": "South America"
+          },
+          "UY": {
+            "name": "Uruguay",
+            "rank": 60,
+            "continent": "South America"
+          },
+          "HN": {
+            "name": "Honduras",
+            "rank": 61,
+            "continent": "North America"
+          },
+          "TZ": {
+            "name": "Tanzania",
+            "rank": 62,
+            "continent": "Africa"
+          },
+          "ZM": {
+            "name": "Zambia",
+            "rank": 63,
+            "continent": "Africa"
+          },
+          "BT": {
+            "name": "Bhutan",
+            "rank": 64,
+            "continent": "Asia"
+          },
+          "CI": {
+            "name": "Ivory Coast (Côte d’Ivoire)",
+            "rank": 65,
+            "continent": "Africa"
+          },
+          "KP": {
+            "name": "North Korea",
+            "rank": 66,
+            "continent": "Asia"
+          },
+          "KR": {
+            "name": "South Korea",
+            "rank": 67,
+            "continent": "Asia"
+          },
+          "KZ": {
+            "name": "Kazakhstan",
+            "rank": 68,
+            "continent": "Asia"
+          },
+          "TJ": {
+            "name": "Tajikistan",
+            "rank": 69,
+            "continent": "Asia"
+          },
+          "ML": {
+            "name": "Mali",
+            "rank": 70,
+            "continent": "Africa"
+          },
+          "GE": {
+            "name": "Georgia",
+            "rank": 71,
+            "continent": "Asia"
+          },
+          "GR": {
+            "name": "Greece",
+            "rank": 72,
+            "continent": "Europe"
+          },
+          "UA": {
+            "name": "Ukraine",
+            "rank": 73,
+            "continent": "Europe"
+          },
+          "AT": {
+            "name": "Austria",
+            "rank": 74,
+            "continent": "Europe"
+          },
+          "PK": {
+            "name": "Pakistan",
+            "rank": 75,
+            "continent": "Asia"
+          },
+          "PL": {
+            "name": "Poland",
+            "rank": 76,
+            "continent": "Europe"
+          },
+          "LK": {
+            "name": "Sri Lanka",
+            "rank": 77,
+            "continent": "Asia"
+          },
+          "IE": {
+            "name": "Ireland",
+            "rank": 78,
+            "continent": "Europe"
+          },
+          "KG": {
+            "name": "Kyrgyzstan",
+            "rank": 79,
+            "continent": "Asia"
+          },
+          "AF": {
+            "name": "Afghanistan",
+            "rank": 80,
+            "continent": "Asia"
+          },
+          "ZA": {
+            "name": "South Africa",
+            "rank": 81,
+            "continent": "Africa"
+          },
+          "SB": {
+            "name": "Solomon Islands",
+            "rank": 82,
+            "continent": "Oceania"
+          },
+          "RO": {
+            "name": "Romania",
+            "rank": 83,
+            "continent": "Europe"
+          },
+          "CH": {
+            "name": "Switzerland",
+            "rank": 84,
+            "continent": "Europe"
+          },
+          "UG": {
+            "name": "Uganda",
+            "rank": 85,
+            "continent": "Africa"
+          },
+          "CU": {
+            "name": "Cuba",
+            "rank": 86,
+            "continent": "North America"
+          },
+          "PT": {
+            "name": "Portugal",
+            "rank": 87,
+            "continent": "Europe"
+          },
+          "HR": {
+            "name": "Croatia",
+            "rank": 88,
+            "continent": "Europe"
+          },
+          "BA": {
+            "name": "Bosnia and Herzegovina",
+            "rank": 89,
+            "continent": "Europe"
+          },
+          "IQ": {
+            "name": "Iraq",
+            "rank": 90,
+            "continent": "Asia"
+          },
+          "MN": {
+            "name": "Mongolia",
+            "rank": 91,
+            "continent": "Asia"
+          },
+          "BY": {
+            "name": "Belarus",
+            "rank": 92,
+            "continent": "Europe"
+          },
+          "GH": {
+            "name": "Ghana",
+            "rank": 93,
+            "continent": "Africa"
+          },
+          "MA": {
+            "name": "Morocco",
+            "rank": 94,
+            "continent": "Africa"
+          },
+          "FJ": {
+            "name": "Fiji",
+            "rank": 95,
+            "continent": "Oceania"
+          },
+          "AL": {
+            "name": "Albania",
+            "rank": 96,
+            "continent": "Europe"
+          },
+          "GQ": {
+            "name": "Equatorial Guinea",
+            "rank": 97,
+            "continent": "Africa"
+          },
+          "SS": {
+            "name": "South Sudan",
+            "rank": 98,
+            "continent": "Africa"
+          },
+          "SN": {
+            "name": "Senegal",
+            "rank": 99,
+            "continent": "Africa"
+          },
+          "DO": {
+            "name": "Dominican Republic",
+            "rank": 100,
+            "continent": "North America"
+          },
+          "BG": {
+            "name": "Bulgaria",
+            "rank": 101,
+            "continent": "Europe"
+          },
+          "KE": {
+            "name": "Kenya",
+            "rank": 102,
+            "continent": "Africa"
+          },
+          "SI": {
+            "name": "Slovenia",
+            "rank": 103,
+            "continent": "Europe"
+          },
+          "LV": {
+            "name": "Latvia",
+            "rank": 104,
+            "continent": "Europe"
+          },
+          "UZ": {
+            "name": "Uzbekistan",
+            "rank": 105,
+            "continent": "Asia"
+          },
+          "MW": {
+            "name": "Malawi",
+            "rank": 106,
+            "continent": "Africa"
+          },
+          "GW": {
+            "name": "Guinea-Bissau",
+            "rank": 107,
+            "continent": "Africa"
+          },
+          "SV": {
+            "name": "El Salvador",
+            "rank": 108,
+            "continent": "North America"
+          },
+          "LT": {
+            "name": "Lithuania",
+            "rank": 109,
+            "continent": "Europe"
+          },
+          "BZ": {
+            "name": "Belize",
+            "rank": 110,
+            "continent": "North America"
+          },
+          "TD": {
+            "name": "Chad",
+            "rank": 111,
+            "continent": "Africa"
+          },
+          "CZ": {
+            "name": "Czech Republic (Czechia)",
+            "rank": 112,
+            "continent": "Europe"
+          },
+          "HT": {
+            "name": "Haiti",
+            "rank": 113,
+            "continent": "North America"
+          },
+          "EE": {
+            "name": "Estonia",
+            "rank": 114,
+            "continent": "Europe"
+          },
+          "SK": {
+            "name": "Slovakia",
+            "rank": 115,
+            "continent": "Europe"
+          },
+          "BF": {
+            "name": "Burkina Faso",
+            "rank": 116,
+            "continent": "Africa"
+          },
+          "ZW": {
+            "name": "Zimbabwe",
+            "rank": 117,
+            "continent": "Africa"
+          },
+          "BE": {
+            "name": "Belgium",
+            "rank": 118,
+            "continent": "Europe"
+          },
+          "TG": {
+            "name": "Togo",
+            "rank": 119,
+            "continent": "Africa"
+          },
+          "DZ": {
+            "name": "Algeria",
+            "rank": 120,
+            "continent": "Africa"
+          },
+          "NL": {
+            "name": "Netherlands",
+            "rank": 121,
+            "continent": "Europe"
+          },
+          "JM": {
+            "name": "Jamaica",
+            "rank": 122,
+            "continent": "North America"
+          },
+          "BJ": {
+            "name": "Benin",
+            "rank": 123,
+            "continent": "Africa"
+          },
+          "BI": {
+            "name": "Burundi",
+            "rank": 124,
+            "continent": "Africa"
+          },
+          "VU": {
+            "name": "Vanuatu",
+            "rank": 125,
+            "continent": "Oceania"
+          },
+          "RW": {
+            "name": "Rwanda",
+            "rank": 126,
+            "continent": "Africa"
+          },
+          "BN": {
+            "name": "Brunei",
+            "rank": 127,
+            "continent": "Asia"
+          },
+          "RS": {
+            "name": "Serbia",
+            "rank": 128,
+            "continent": "Europe"
+          },
+          "TL": {
+            "name": "Timor-Leste",
+            "rank": 129,
+            "continent": "Asia"
+          },
+          "AZ": {
+            "name": "Azerbaijan",
+            "rank": 130,
+            "continent": "Asia"
+          },
+          "SY": {
+            "name": "Syria",
+            "rank": 131,
+            "continent": "Asia"
+          },
+          "AM": {
+            "name": "Armenia",
+            "rank": 132,
+            "continent": "Asia"
+          },
+          "NA": {
+            "name": "Namibia",
+            "rank": 133,
+            "continent": "Africa"
+          },
+          "DK": {
+            "name": "Denmark",
+            "rank": 134,
+            "continent": "Europe"
+          },
+          "HU": {
+            "name": "Hungary",
+            "rank": 135,
+            "continent": "Europe"
+          },
+          "SO": {
+            "name": "Somalia",
+            "rank": 136,
+            "continent": "Africa"
+          },
+          "MK": {
+            "name": "North Macedonia",
+            "rank": 137,
+            "continent": "Europe"
+          },
+          "LS": {
+            "name": "Lesotho",
+            "rank": 138,
+            "continent": "Africa"
+          },
+          "LB": {
+            "name": "Lebanon",
+            "rank": 139,
+            "continent": "Asia"
+          },
+          "TN": {
+            "name": "Tunisia",
+            "rank": 140,
+            "continent": "Africa"
+          },
+          "SD": {
+            "name": "Sudan",
+            "rank": 141,
+            "continent": "Africa"
+          },
+          "TT": {
+            "name": "Trinidad and Tobago",
+            "rank": 142,
+            "continent": "North America"
+          },
+          "NE": {
+            "name": "Niger",
+            "rank": 143,
+            "continent": "Africa"
+          },
+          "GM": {
+            "name": "The Gambia",
+            "rank": 144,
+            "continent": "Africa"
+          },
+          "ER": {
+            "name": "Eritrea",
+            "rank": 145,
+            "continent": "Africa"
+          },
+          "MU": {
+            "name": "Mauritius",
+            "rank": 146,
+            "continent": "Africa"
+          },
+          "SZ": {
+            "name": "Eswatini",
+            "rank": 147,
+            "continent": "Africa"
+          },
+          "BW": {
+            "name": "Botswana",
+            "rank": 148,
+            "continent": "Africa"
+          },
+          "SA": {
+            "name": "Saudi Arabia",
+            "rank": 149,
+            "continent": "Asia"
+          },
+          "ST": {
+            "name": "Sao Tome and Principe",
+            "rank": 150,
+            "continent": "Africa"
+          },
+          "YE": {
+            "name": "Yemen",
+            "rank": 151,
+            "continent": "Asia"
+          },
+          "MD": {
+            "name": "Moldova",
+            "rank": 152,
+            "continent": "Europe"
+          },
+          "TM": {
+            "name": "Turkmenistan",
+            "rank": 153,
+            "continent": "Asia"
+          },
+          "OM": {
+            "name": "Oman",
+            "rank": 154,
+            "continent": "Asia"
+          },
+          "KM": {
+            "name": "Comoros",
+            "rank": 155,
+            "continent": "Africa"
+          },
+          "EG": {
+            "name": "Egypt",
+            "rank": 156,
+            "continent": "Africa"
+          },
+          "LU": {
+            "name": "Luxembourg",
+            "rank": 157,
+            "continent": "Europe"
+          },
+          "PS": {
+            "name": "Palestine",
+            "rank": 158,
+            "continent": "Asia"
+          },
+          "CY": {
+            "name": "Cyprus",
+            "rank": 159,
+            "continent": "Asia"
+          },
+          "IL": {
+            "name": "Israel",
+            "rank": 160,
+            "continent": "Asia"
+          },
+          "BS": {
+            "name": "Bahamas",
+            "rank": 161,
+            "continent": "North America"
+          },
+          "LY": {
+            "name": "Libya",
+            "rank": 162,
+            "continent": "Africa"
+          },
+          "JO": {
+            "name": "Jordan",
+            "rank": 163,
+            "continent": "Asia"
+          },
+          "SG": {
+            "name": "Singapore",
+            "rank": 164,
+            "continent": "Asia"
+          },
+          "MR": {
+            "name": "Mauritania",
+            "rank": 165,
+            "continent": "Africa"
+          },
+          "AD": {
+            "name": "Andorra",
+            "rank": 166,
+            "continent": "Europe"
+          },
+          "CV": {
+            "name": "Cape Verde (Cabo Verde)",
+            "rank": 167,
+            "continent": "Africa"
+          },
+          "DJ": {
+            "name": "Djibouti",
+            "rank": 168,
+            "continent": "Africa"
+          },
+          "LC": {
+            "name": "St. Lucia",
+            "rank": 169,
+            "continent": "North America"
+          },
+          "DM": {
+            "name": "Dominica",
+            "rank": 170,
+            "continent": "North America"
+          },
+          "GD": {
+            "name": "Grenada",
+            "rank": 171,
+            "continent": "North America"
+          },
+          "AE": {
+            "name": "United Arab Emirates",
+            "rank": 172,
+            "continent": "Asia"
+          },
+          "VC": {
+            "name": "St. Vincent and the Grenadines",
+            "rank": 173,
+            "continent": "North America"
+          },
+          "BB": {
+            "name": "Barbados",
+            "rank": 174,
+            "continent": "North America"
+          },
+          "QA": {
+            "name": "Qatar",
+            "rank": 175,
+            "continent": "Asia"
+          },
+          "AG": {
+            "name": "Antigua and Barbuda",
+            "rank": 176,
+            "continent": "North America"
+          },
+          "MT": {
+            "name": "Malta",
+            "rank": 177,
+            "continent": "Europe"
+          },
+          "MV": {
+            "name": "Maldives",
+            "rank": 178,
+            "continent": "Asia"
+          },
+          "KN": {
+            "name": "St. Kitts and Nevis",
+            "rank": 179,
+            "continent": "North America"
+          },
+          "NR": {
+            "name": "Nauru",
+            "rank": 180,
+            "continent": "Oceania"
+          },
+          "BH": {
+            "name": "Bahrain",
+            "rank": 181,
+            "continent": "Asia"
+          },
+          "KW": {
+            "name": "Kuwait",
+            "rank": 182,
+            "continent": "Asia"
+          }
+        }
+      }
+    },
+    {
+      "level": "Medium",
+      "answer": "Water used compared with available freshwater (%)",
+      "aliases": [
+        "Water used compared with available freshwater (%)",
+        "Freshwater withdrawals compared with available resources",
+        "Level of water stress: freshwater withdrawal as a proportion of available freshwater resources"
+      ],
+      "hot": [],
+      "warm": [],
+      "detail": "Freshwater taken each year compared with renewable freshwater available after reserving water for environmental needs. Reported for 177 countries. Values are rounded to one decimal place. This compares two amounts, so it can exceed 100%.",
+      "source": "https://api.worldbank.org/v2/country/all/indicator/ER.H2O.FWST.ZS?date=2021&format=json&per_page=400",
+      "sourceApi": "https://api.worldbank.org/v2/country/all/indicator/ER.H2O.FWST.ZS?date=2021&format=json&per_page=400",
+      "attribution": "World Bank World Development Indicators",
+      "year": "2021",
+      "indicatorCode": "ER.H2O.FWST.ZS",
+      "metricFamily": "water-we-use",
+      "unitFormat": {
+        "prefix": "",
+        "suffix": "%",
+        "hideInQuestion": true
+      },
+      "rows": [
+        [
+          "🇸🇦",
+          "Saudi Arabia",
+          "974.2",
+          3
+        ],
+        [
+          "🇺🇿",
+          "Uzbekistan",
+          "121.9",
+          13
+        ],
+        [
+          "🇰🇳",
+          "St. Kitts and Nevis",
+          "50.8",
+          36
+        ],
+        [
+          "🇲🇻",
+          "Maldives",
+          "15.7",
+          75
+        ]
+      ],
+      "type": "ranking",
+      "questionNote": "This compares two amounts, so it can exceed 100%.",
+      "options": [
+        "Water used compared with available freshwater (%)"
+      ],
+      "rankingTitle": "Water used compared with available freshwater (%)",
+      "contextPeriod": "2021",
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ]
+    }
+  ],
+  "countryGames": {
+    "oddOneOut": {
+      "level": "Easy",
+      "answer": "Freshwater taken each year",
+      "aliases": [
+        "Freshwater taken each year",
+        "Freshwater withdrawn each year",
+        "Annual freshwater withdrawals, total (billion cubic meters)"
+      ],
+      "hot": [],
+      "warm": [],
+      "detail": "Total freshwater taken from rivers, lakes, and groundwater each year; not all of it is consumed. Reported for 180 countries. Values are rounded to one decimal place.",
+      "source": "https://api.worldbank.org/v2/country/all/indicator/ER.H2O.FWTL.K3?date=2021&format=json&per_page=400",
+      "sourceApi": "https://api.worldbank.org/v2/country/all/indicator/ER.H2O.FWTL.K3?date=2021&format=json&per_page=400",
+      "attribution": "World Bank World Development Indicators",
+      "year": "2021",
+      "indicatorCode": "ER.H2O.FWTL.K3",
+      "metricFamily": "water-we-use",
+      "unitFormat": {
+        "prefix": "",
+        "suffix": " billion m³ per year",
+        "hideInQuestion": true
+      },
+      "rows": [
+        [
+          "🇮🇳",
+          "India",
+          "647.5",
+          1
+        ],
+        [
+          "🇨🇳",
+          "China",
+          "568.5",
+          2
+        ],
+        [
+          "🇺🇸",
+          "United States",
+          "444.3",
+          3
+        ],
+        [
+          "🇮🇩",
+          "Indonesia",
+          "222.6",
+          4
+        ],
+        [
+          "🇵🇰",
+          "Pakistan",
+          "184.2",
+          5
+        ]
+      ],
+      "type": "odd-one-out",
+      "questionNote": null,
+      "options": [
+        "Freshwater taken each year"
+      ],
+      "oddOut": {
+        "flag": "🇬🇷",
+        "country": "Greece",
+        "value": "10.1",
+        "rank": 46
+      }
+    }
+  }
+}

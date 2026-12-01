@@ -174,8 +174,15 @@ function startRound(puzzle) {
   return round;
 }
 function rankingScore(order, correctOrder) {
-  const right=order.reduce((count,rowIndex,position)=>count+(rowIndex===correctOrder[position]?1:0),0);
-  return {points:right,right,positions:correctOrder.length};
+  const ranks=new Map(correctOrder.map((row,index)=>[row,index]));
+  let right=0;
+  for(let i=0;i<order.length;i++) {
+    for(let j=i+1;j<order.length;j++) {
+      if(ranks.get(order[i])<ranks.get(order[j])) right++;
+    }
+  }
+  const pairs=correctOrder.length*(correctOrder.length-1)/2;
+  return {points:pairs ? Math.round(4*right/pairs) : 0,right,pairs};
 }
 function choiceView(round) {
   return '<div class="choices">'+round.options.map((o,i)=>`<button type="button" data-choice="${i}">${o}</button>`).join('')+'</div>';
@@ -185,6 +192,18 @@ function teamMarks(teams) {
   return `<span class="team-marks">${teams.map(({name, logo}) =>
     `<img src="${logo}" alt="${name}" title="${name}" width="24" height="24" referrerpolicy="no-referrer">`
   ).join("")}</span>`;
+}
+function footballBoardUsesTeamHints(edition, theme) {
+  // Edition IDs stay fixed when the release queue moves. Most boards should
+  // test the stat, rather than identify a team's starter from its logo.
+  const specialistBoards = {
+    'NFL-007': 'Field-goal leaders',
+    'NFL-017': 'Hall of Fame class',
+    'NFL-018': 'Historical Super Bowl MVPs',
+    'NFL-027': 'Interception leaders',
+    'NFL-031': 'Kick-return leaders'
+  };
+  return theme.startsWith('Draft Night') || Object.hasOwn(specialistBoards, edition);
 }
 function entryMark(puzzle, name, flag) {
   return teamMarks(puzzle.teamsByPlayer?.[name]) ||
@@ -204,7 +223,8 @@ function rankingView(puzzle, round, questionNote = puzzle.questionNote) {
   }).join("");
   return `<section class="question-context">
     <h3>${puzzle.rankingTitle || puzzle.answer}</h3>
-    ${questionNote ? `<p class="message">${questionNote}</p>` : ""}
+    ${puzzle.contextPeriod ? `<p class="message question-period">${puzzle.contextPeriod} ${String(puzzle.contextPeriod).includes("–") ? "average" : "data"}</p>` : ""}
+    ${questionNote ? `<p class="message context-note">${questionNote}</p>` : ""}
     <p class="message" id="ranking-help">Drag the handles or use the arrows.</p></section>
     <ol class="board sort-list" aria-describedby="ranking-help">${rows}</ol>
     <div class="controls"><button type="button" class="primary" id="commit">Submit ranking</button>

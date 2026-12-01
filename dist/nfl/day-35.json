@@ -1,0 +1,465 @@
+{
+  "revision": 2,
+  "theme": "Touchdown Machines",
+  "entity": "player",
+  "questions": [
+    {
+      "type": "choice",
+      "answer": "Total touchdowns",
+      "rows": [
+        [
+          "",
+          "Alvin Kamara",
+          "21"
+        ],
+        [
+          "",
+          "Derrick Henry",
+          "17"
+        ],
+        [
+          "",
+          "Aaron Jones",
+          "11"
+        ],
+        [
+          "",
+          "Austin Ekeler",
+          "3"
+        ]
+      ],
+      "year": 2020,
+      "source": "https://github.com/nflverse/nflverse-data/releases/tag/stats_player",
+      "attribution": "nflverse",
+      "detail": "Running backs · 2020 regular season. Rushing touchdowns plus receiving touchdowns. Touchdown passes thrown do not count.",
+      "options": [
+        "Total touchdowns",
+        "Rushing touchdowns",
+        "Receiving touchdowns",
+        "Games played"
+      ],
+      "questionNote": "Running backs · 2020 regular season",
+      "teamsByPlayer": {
+        "Aaron Jones": [
+          {
+            "name": "Green Bay Packers",
+            "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/gb.png"
+          }
+        ],
+        "Alvin Kamara": [
+          {
+            "name": "New Orleans Saints",
+            "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/no.png"
+          }
+        ],
+        "Austin Ekeler": [
+          {
+            "name": "Los Angeles Chargers",
+            "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/lac.png"
+          }
+        ],
+        "Derrick Henry": [
+          {
+            "name": "Tennessee Titans",
+            "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/ten.png"
+          }
+        ]
+      },
+      "sourceMetric": "touchdowns_scored",
+      "sourceScope": "RB"
+    },
+    {
+      "type": "choice",
+      "answer": "Receiving yards",
+      "rows": [
+        [
+          "",
+          "Cordarrelle Patterson",
+          "548"
+        ],
+        [
+          "",
+          "Alvin Kamara",
+          "439"
+        ],
+        [
+          "",
+          "James Conner",
+          "375"
+        ],
+        [
+          "",
+          "Ezekiel Elliott",
+          "287"
+        ]
+      ],
+      "year": 2021,
+      "source": "https://github.com/nflverse/nflverse-data/releases/tag/stats_player",
+      "attribution": "nflverse",
+      "detail": "Running backs · 2021 regular season",
+      "options": [
+        "Receiving yards",
+        "Rushing yards",
+        "Yards after the catch",
+        "Yards from scrimmage"
+      ],
+      "questionNote": "Running backs · 2021 regular season",
+      "teamsByPlayer": {
+        "Alvin Kamara": [
+          {
+            "name": "New Orleans Saints",
+            "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/no.png"
+          }
+        ],
+        "Cordarrelle Patterson": [
+          {
+            "name": "Atlanta Falcons",
+            "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/atl.png"
+          }
+        ],
+        "Ezekiel Elliott": [
+          {
+            "name": "Dallas Cowboys",
+            "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/dal.png"
+          }
+        ],
+        "James Conner": [
+          {
+            "name": "Arizona Cardinals",
+            "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/ari.png"
+          }
+        ]
+      },
+      "sourceMetric": "receiving_yards",
+      "sourceScope": "RB"
+    },
+    {
+      "type": "odd-one-out",
+      "answer": "Rushing touchdowns",
+      "rows": [
+        [
+          "",
+          "Raheem Mostert",
+          "18",
+          1
+        ],
+        [
+          "",
+          "Christian McCaffrey",
+          "14",
+          2
+        ],
+        [
+          "",
+          "David Montgomery",
+          "13",
+          3
+        ],
+        [
+          "",
+          "Gus Edwards",
+          "13",
+          3
+        ],
+        [
+          "",
+          "Derrick Henry",
+          "12",
+          5
+        ]
+      ],
+      "year": 2023,
+      "source": "https://github.com/nflverse/nflverse-data/releases/tag/stats_player",
+      "attribution": "nflverse",
+      "detail": "Running backs · 2023 regular season",
+      "options": [],
+      "questionNote": "Running backs · 2023 regular season",
+      "entityPlural": "players",
+      "oddThreshold": "12",
+      "oddOut": {
+        "country": "Joe Mixon",
+        "flag": "",
+        "value": "9",
+        "rank": 9
+      },
+      "teamsByPlayer": {
+        "Christian McCaffrey": [
+          {
+            "name": "San Francisco 49ers",
+            "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/sf.png"
+          }
+        ],
+        "David Montgomery": [
+          {
+            "name": "Detroit Lions",
+            "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/det.png"
+          }
+        ],
+        "Derrick Henry": [
+          {
+            "name": "Tennessee Titans",
+            "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/ten.png"
+          }
+        ],
+        "Gus Edwards": [
+          {
+            "name": "Baltimore Ravens",
+            "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/bal.png"
+          }
+        ],
+        "Joe Mixon": [
+          {
+            "name": "Cincinnati Bengals",
+            "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/cin.png"
+          }
+        ],
+        "Raheem Mostert": [
+          {
+            "name": "Miami Dolphins",
+            "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/mia.png"
+          }
+        ]
+      },
+      "sourceMetric": "rushing_tds",
+      "sourceScope": "RB"
+    },
+    {
+      "type": "ranking",
+      "answer": "Receiving touchdowns",
+      "rows": [
+        [
+          "",
+          "Ja'Marr Chase",
+          "17"
+        ],
+        [
+          "",
+          "Terry McLaurin",
+          "13"
+        ],
+        [
+          "",
+          "Amon-Ra St. Brown",
+          "12"
+        ],
+        [
+          "",
+          "Mike Evans",
+          "11"
+        ]
+      ],
+      "year": 2024,
+      "source": "https://github.com/nflverse/nflverse-data/releases/tag/stats_player",
+      "attribution": "nflverse",
+      "detail": "Wide receivers · 2024 regular season",
+      "options": [],
+      "questionNote": "Wide receivers",
+      "rankingTitle": "Receiving touchdowns · 2024 regular season",
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "teamsByPlayer": {
+        "Amon-Ra St. Brown": [
+          {
+            "name": "Detroit Lions",
+            "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/det.png"
+          }
+        ],
+        "Ja'Marr Chase": [
+          {
+            "name": "Cincinnati Bengals",
+            "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/cin.png"
+          }
+        ],
+        "Mike Evans": [
+          {
+            "name": "Tampa Bay Buccaneers",
+            "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/tb.png"
+          }
+        ],
+        "Terry McLaurin": [
+          {
+            "name": "Washington Commanders",
+            "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/wsh.png"
+          }
+        ]
+      },
+      "sourceMetric": "receiving_tds",
+      "sourceScope": "WR"
+    },
+    {
+      "type": "country-board",
+      "answer": "2024 regular season total touchdowns leaders",
+      "rows": [
+        [
+          "",
+          "Jahmyr Gibbs",
+          "20",
+          1
+        ],
+        [
+          "",
+          "Derrick Henry",
+          "18",
+          2
+        ],
+        [
+          "",
+          "James Cook",
+          "18",
+          2
+        ],
+        [
+          "",
+          "Ja'Marr Chase",
+          "17",
+          4
+        ],
+        [
+          "",
+          "Josh Jacobs",
+          "16",
+          5
+        ],
+        [
+          "",
+          "Kyren Williams",
+          "16",
+          5
+        ],
+        [
+          "",
+          "Bijan Robinson",
+          "15",
+          7
+        ],
+        [
+          "",
+          "Saquon Barkley",
+          "15",
+          7
+        ]
+      ],
+      "year": 2024,
+      "source": "https://github.com/nflverse/nflverse-data/releases/tag/stats_player",
+      "attribution": "nflverse",
+      "detail": "All NFL players · 2024 regular season. Rushing touchdowns plus receiving touchdowns. Touchdown passes thrown do not count.",
+      "options": [],
+      "prompt": "Name the eight players with the most total touchdowns in the 2024 regular season.",
+      "boardLimit": 8,
+      "teamsByPlayer": {
+        "Bijan Robinson": [
+          {
+            "name": "Atlanta Falcons",
+            "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/atl.png"
+          }
+        ],
+        "Derrick Henry": [
+          {
+            "name": "Baltimore Ravens",
+            "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/bal.png"
+          }
+        ],
+        "Ja'Marr Chase": [
+          {
+            "name": "Cincinnati Bengals",
+            "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/cin.png"
+          }
+        ],
+        "Jahmyr Gibbs": [
+          {
+            "name": "Detroit Lions",
+            "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/det.png"
+          }
+        ],
+        "James Cook": [
+          {
+            "name": "Buffalo Bills",
+            "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/buf.png"
+          }
+        ],
+        "Josh Jacobs": [
+          {
+            "name": "Green Bay Packers",
+            "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/gb.png"
+          }
+        ],
+        "Kyren Williams": [
+          {
+            "name": "Los Angeles Rams",
+            "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/lar.png"
+          }
+        ],
+        "Saquon Barkley": [
+          {
+            "name": "Philadelphia Eagles",
+            "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/phi.png"
+          }
+        ]
+      },
+      "sourceMetric": "touchdowns_scored",
+      "sourceScope": null,
+      "boardHintNote": "Rushing touchdowns plus receiving touchdowns. Touchdown passes thrown do not count.",
+      "boardTeamHints": [
+        [
+          {
+            "name": "Detroit Lions",
+            "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/det.png"
+          }
+        ],
+        [
+          {
+            "name": "Baltimore Ravens",
+            "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/bal.png"
+          }
+        ],
+        [
+          {
+            "name": "Buffalo Bills",
+            "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/buf.png"
+          }
+        ],
+        [
+          {
+            "name": "Cincinnati Bengals",
+            "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/cin.png"
+          }
+        ],
+        [
+          {
+            "name": "Green Bay Packers",
+            "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/gb.png"
+          }
+        ],
+        [
+          {
+            "name": "Los Angeles Rams",
+            "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/lar.png"
+          }
+        ],
+        [
+          {
+            "name": "Atlanta Falcons",
+            "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/atl.png"
+          }
+        ],
+        [
+          {
+            "name": "Philadelphia Eagles",
+            "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/phi.png"
+          }
+        ]
+      ],
+      "boardTitle": "Top 8 players · Total touchdowns · 2024 regular season"
+    }
+  ],
+  "aliases": {
+    "big ben": "ben roethlisberger",
+    "jsn": "jaxon smith njigba",
+    "michael vick": "mike vick"
+  },
+  "playerCatalog": "players-expansion.json"
+}

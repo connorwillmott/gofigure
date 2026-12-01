@@ -1,6 +1,6 @@
 {
-  "revision": 4,
-  "theme": "The Kicking Game",
+  "revision": 6,
+  "theme": "Special Teams",
   "entity": "player",
   "questions": [
     {
@@ -36,7 +36,7 @@
         "Extra points made",
         "Field goals made",
         "Field goals made from 40–49 yards",
-        "Kickoffs returned by opponents"
+        "Field goals attempted"
       ],
       "questionNote": "Kickers · 2023 regular season",
       "teamsByPlayer": {
@@ -68,63 +68,63 @@
     },
     {
       "type": "choice",
-      "answer": "Field goals made from 40–49 yards",
+      "answer": "Punt return yards",
       "rows": [
         [
           "",
-          "Evan McPherson",
-          "8"
+          "Tarik Cohen",
+          "411"
         ],
         [
           "",
-          "Brett Maher",
-          "7"
+          "Desmond King",
+          "318"
         ],
         [
           "",
-          "Jason Sanders",
-          "6"
+          "Tyreek Hill",
+          "213"
         ],
         [
           "",
-          "Brandon Aubrey",
-          "4"
+          "Julian Edelman",
+          "154"
         ]
       ],
-      "year": 2023,
+      "year": 2018,
       "source": "https://github.com/nflverse/nflverse-data/releases/tag/stats_player",
       "attribution": "nflverse",
-      "detail": "Kickers · 2023 regular season",
+      "detail": "All NFL players · 2018 regular season",
       "options": [
-        "Field goals made from 40–49 yards",
-        "Field goals missed",
-        "Field goals made from 50+ yards",
-        "Games with 3+ field goals made"
+        "Punt return yards",
+        "Kickoff return yards",
+        "Receiving yards",
+        "Rushing yards"
       ],
-      "questionNote": "Kickers · 2023 regular season",
+      "questionNote": "All NFL players · 2018 regular season",
       "teamsByPlayer": {
-        "Brandon Aubrey": [
+        "Desmond King": [
           {
-            "name": "Dallas Cowboys",
-            "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/dal.png"
+            "name": "Los Angeles Chargers",
+            "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/lac.png"
           }
         ],
-        "Brett Maher": [
+        "Julian Edelman": [
           {
-            "name": "Los Angeles Rams",
-            "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/lar.png"
+            "name": "New England Patriots",
+            "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/ne.png"
           }
         ],
-        "Evan McPherson": [
+        "Tarik Cohen": [
           {
-            "name": "Cincinnati Bengals",
-            "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/cin.png"
+            "name": "Chicago Bears",
+            "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/chi.png"
           }
         ],
-        "Jason Sanders": [
+        "Tyreek Hill": [
           {
-            "name": "Miami Dolphins",
-            "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/mia.png"
+            "name": "Kansas City Chiefs",
+            "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/kc.png"
           }
         ]
       }
@@ -327,6 +327,24 @@
           "Matt Gay",
           "33",
           5
+        ],
+        [
+          "",
+          "Justin Tucker",
+          "32",
+          8
+        ],
+        [
+          "",
+          "Younghoe Koo",
+          "32",
+          8
+        ],
+        [
+          "",
+          "Cameron Dicker",
+          "31",
+          10
         ]
       ],
       "year": 2023,
@@ -334,8 +352,8 @@
       "attribution": "nflverse",
       "detail": "All NFL players · 2023 regular season",
       "options": [],
-      "prompt": "Seven kickers made at least 33 field goals in the 2023 regular season. Name them.",
-      "boardLimit": 7,
+      "prompt": "Ten kickers made at least 31 field goals in the 2023 regular season. Name them.",
+      "boardLimit": 10,
       "teamsByPlayer": {
         "Brandon Aubrey": [
           {
@@ -347,6 +365,12 @@
           {
             "name": "Chicago Bears",
             "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/chi.png"
+          }
+        ],
+        "Cameron Dicker": [
+          {
+            "name": "Los Angeles Chargers",
+            "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/lac.png"
           }
         ],
         "Dustin Hopkins": [
@@ -373,10 +397,22 @@
             "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/sea.png"
           }
         ],
+        "Justin Tucker": [
+          {
+            "name": "Baltimore Ravens",
+            "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/bal.png"
+          }
+        ],
         "Matt Gay": [
           {
             "name": "Indianapolis Colts",
             "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/ind.png"
+          }
+        ],
+        "Younghoe Koo": [
+          {
+            "name": "Atlanta Falcons",
+            "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/atl.png"
           }
         ]
       },
@@ -422,9 +458,28 @@
             "name": "Indianapolis Colts",
             "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/ind.png"
           }
+        ],
+        [
+          {
+            "name": "Baltimore Ravens",
+            "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/bal.png"
+          }
+        ],
+        [
+          {
+            "name": "Atlanta Falcons",
+            "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/atl.png"
+          }
+        ],
+        [
+          {
+            "name": "Los Angeles Chargers",
+            "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/lac.png"
+          }
         ]
       ],
-      "boardHintNote": "Logos show the teams each player played for that season."
+      "boardHintNote": "Logos show the teams each player played for that season.",
+      "boardTitle": "Top 10 · Field goals made · 2023 regular season"
     }
   ],
   "aliases": {

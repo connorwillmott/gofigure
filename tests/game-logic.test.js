@@ -25,11 +25,22 @@ const deterministicMath = Object.create(Math);
 deterministicMath.random = () => 0;
 const formats = loadBrowserFile('dist/formats.js', [
   'displayCountryName', 'countryFlag', 'formatFigure', 'curate', 'shuffled',
-  'rankingIndices', 'startRound', 'rankingScore', 'choiceView', 'rankingView'
+  'rankingIndices', 'startRound', 'rankingScore', 'choiceView', 'rankingView', 'footballBoardUsesTeamHints'
 ], {Math: deterministicMath});
 const judgeApi = loadBrowserFile('dist/judge.js', [
   'normalizeGuess', 'terms', 'sameWord', 'isOlderPopulationShare', 'judge'
 ]);
+
+test('NFL board logo hints default off outside drafts and explicit specialist exceptions', () => {
+  assert.equal(formats.footballBoardUsesTeamHints('NFL-009', 'Throwback to 2018'), false);
+  assert.equal(formats.footballBoardUsesTeamHints('NFL-021', 'Dual-Threat QBs'), false);
+  assert.equal(formats.footballBoardUsesTeamHints('NFL-022', 'Eagles'), false);
+  assert.equal(formats.footballBoardUsesTeamHints('NFL-999', 'A future theme'), false);
+  assert.equal(formats.footballBoardUsesTeamHints('NFL-016', 'Draft Night · 2024'), true);
+  for (const edition of ['NFL-007', 'NFL-017', 'NFL-018', 'NFL-027', 'NFL-031']) {
+    assert.equal(formats.footballBoardUsesTeamHints(edition, 'Specialist board'), true);
+  }
+});
 
 function country(name) {
   return {name, key: text.canonicalCountry(name), code: name.slice(0, 2).toUpperCase(), flag: ''};
@@ -126,15 +137,25 @@ test('scoring follows the 1–5 round weights, caps, misses, and scorecard rules
   assert.equal(scoring.roundPoints({score: 4}), 4);
 });
 
-test('ranking selects four distinct value slots and awards one point per correct position', () => {
+test('ranking awards partial credit for relative order, including shifted entries', () => {
   const puzzle = {rows: [
     ['', 'A', '100'], ['', 'B', '90'], ['', 'C', '90'],
     ['', 'D', '80'], ['', 'E', '70'], ['', 'F', '60']
   ]};
   assert.deepEqual([...formats.rankingIndices(puzzle)], [0, 1, 3, 5]);
-  assert.deepEqual({...formats.rankingScore([0, 1, 3, 5], [0, 1, 3, 5])}, {points: 4, right: 4, positions: 4});
-  assert.deepEqual({...formats.rankingScore([1, 0, 3, 5], [0, 1, 3, 5])}, {points: 2, right: 2, positions: 4});
-  assert.deepEqual({...formats.rankingScore([5, 3, 1, 0], [0, 1, 3, 5])}, {points: 0, right: 0, positions: 4});
+  assert.deepEqual({...formats.rankingScore([0, 1, 3, 5], [0, 1, 3, 5])}, {points: 4, right: 6, pairs: 6});
+  assert.deepEqual({...formats.rankingScore([1, 0, 3, 5], [0, 1, 3, 5])}, {points: 3, right: 5, pairs: 6});
+  assert.deepEqual({...formats.rankingScore([5, 3, 1, 0], [0, 1, 3, 5])}, {points: 0, right: 0, pairs: 6});
+  assert.deepEqual({...formats.rankingScore([5, 0, 1, 3], [0, 1, 3, 5])}, {points: 2, right: 3, pairs: 6}, 'three correctly ordered entries survive a misplaced leader');
+  const permutations = xs => xs.length ? xs.flatMap((x,i) => permutations(xs.filter((_,j)=>j!==i)).map(tail=>[x,...tail])) : [[]];
+  const distribution = Array(7).fill(0);
+  for(const order of permutations([0,1,2,3])) {
+    const result = formats.rankingScore(order,[0,1,2,3]);
+    distribution[result.right]++;
+    assert.equal(result.points, [0,1,1,2,3,3,4][result.right]);
+    assert.equal(result.points===4, order.every((v,i)=>v===i));
+  }
+  assert.deepEqual(distribution,[1,3,5,6,5,3,1]);
 });
 
 test('round initialization preserves the correct state shape for each round type', () => {

@@ -1,0 +1,488 @@
+{
+  "schemaVersion": 1,
+  "status": "draft-source-data",
+  "themes": [
+    {
+      "id": "connected-world",
+      "title": "Connected World",
+      "rounds": [
+        {
+          "code": "IT.NET.USER.ZS",
+          "label": "People using the internet",
+          "unit": "% of population"
+        },
+        {
+          "code": "IT.CEL.SETS.P2",
+          "label": "Mobile phone subscriptions",
+          "unit": "per 100 people"
+        },
+        {
+          "code": "IT.NET.BBND.P2",
+          "label": "Fixed broadband subscriptions",
+          "unit": "per 100 people"
+        },
+        {
+          "code": "IT.MLT.MAIN.P2",
+          "label": "Fixed telephone subscriptions",
+          "unit": "per 100 people"
+        },
+        {
+          "code": "FX.OWN.TOTL.ZS",
+          "label": "Adults with a bank or mobile-money account",
+          "unit": "% of adults"
+        }
+      ]
+    },
+    {
+      "id": "what-we-eat",
+      "title": "What We Eat",
+      "rounds": [
+        {
+          "code": "ER.FSH.CAPT.MT",
+          "label": "Wild fish catch",
+          "unit": "metric tons"
+        },
+        {
+          "code": "ER.FSH.AQUA.MT",
+          "label": "Farmed fish and seafood production",
+          "unit": "metric tons"
+        },
+        {
+          "code": "AG.PRD.CREL.MT",
+          "label": "Grain production",
+          "unit": "metric tons"
+        },
+        {
+          "code": "AG.YLD.CREL.KG",
+          "label": "Grain harvested per hectare",
+          "unit": "kg per hectare"
+        },
+        {
+          "code": "SN.ITK.DEFC.ZS",
+          "label": "People without enough food energy",
+          "unit": "% of population"
+        }
+      ]
+    },
+    {
+      "id": "age-mix",
+      "title": "The Age Mix",
+      "rounds": [
+        {
+          "code": "SP.POP.65UP.TO.ZS",
+          "label": "People aged 65 or older",
+          "unit": "% of population"
+        },
+        {
+          "code": "SP.POP.0014.TO.ZS",
+          "label": "People under 15",
+          "unit": "% of population"
+        },
+        {
+          "code": "SP.POP.1564.TO.ZS",
+          "label": "People aged 15 to 64",
+          "unit": "% of population"
+        },
+        {
+          "code": "SP.DYN.TFRT.IN",
+          "label": "Births per woman",
+          "unit": "births per woman"
+        },
+        {
+          "code": "SP.DYN.LE00.IN",
+          "label": "Life expectancy at birth",
+          "unit": "years"
+        }
+      ]
+    },
+    {
+      "id": "people-at-work",
+      "title": "People at Work",
+      "rounds": [
+        {
+          "code": "SL.UEM.TOTL.ZS",
+          "label": "Unemployment rate",
+          "unit": "% of labor force"
+        },
+        {
+          "code": "SL.TLF.TOTL.IN",
+          "label": "People in the labor force",
+          "unit": "people"
+        },
+        {
+          "code": "SL.AGR.EMPL.ZS",
+          "label": "Workers in farming",
+          "unit": "% of employment"
+        },
+        {
+          "code": "SL.IND.EMPL.ZS",
+          "label": "Workers in industry",
+          "unit": "% of employment"
+        },
+        {
+          "code": "SL.SRV.EMPL.ZS",
+          "label": "Workers in services",
+          "unit": "% of employment"
+        }
+      ]
+    },
+    {
+      "id": "water-we-use",
+      "title": "Water We Use",
+      "rounds": [
+        {
+          "code": "ER.H2O.INTR.K3",
+          "label": "Renewable freshwater resources",
+          "unit": "billion m³ per year"
+        },
+        {
+          "code": "ER.H2O.FWAG.ZS",
+          "label": "Freshwater withdrawals used for agriculture",
+          "unit": "% of total withdrawals"
+        },
+        {
+          "code": "ER.H2O.FWTL.K3",
+          "label": "Freshwater withdrawn each year",
+          "unit": "billion m³ per year"
+        },
+        {
+          "code": "ER.H2O.FWST.ZS",
+          "label": "Freshwater withdrawals compared with available resources",
+          "unit": "% of available freshwater resources"
+        },
+        {
+          "code": "SH.H2O.BASW.ZS",
+          "label": "People using at least basic drinking water",
+          "unit": "% of population"
+        }
+      ]
+    },
+    {
+      "id": "weather-report",
+      "title": "Weather Report",
+      "source": "World Bank Climate Change Knowledge Portal · observed CRU TS4.08 climate normal, 1991–2020",
+      "rounds": [
+        {
+          "climateVariable": "tas",
+          "aggregation": "annual",
+          "label": "Average annual temperature",
+          "unit": "°C"
+        },
+        {
+          "climateVariable": "tasmax",
+          "aggregation": "annual",
+          "label": "Average daily high temperature",
+          "unit": "°C"
+        },
+        {
+          "climateVariable": "tasmin",
+          "aggregation": "annual",
+          "label": "Average daily low temperature",
+          "unit": "°C"
+        },
+        {
+          "climateVariable": "pr",
+          "aggregation": "annual",
+          "label": "Annual precipitation",
+          "unit": "mm per year"
+        },
+        {
+          "climateVariable": "tas",
+          "aggregation": "seasonal-range",
+          "label": "Temperature change across the seasons",
+          "unit": "°C difference"
+        }
+      ]
+    },
+    {
+      "id": "city-life",
+      "title": "City Life",
+      "rounds": [
+        {
+          "code": "EN.POP.DNST",
+          "label": "Population density",
+          "unit": "people per km²"
+        },
+        {
+          "code": "SP.URB.TOTL",
+          "label": "People living in cities",
+          "unit": "people"
+        },
+        {
+          "code": "EN.URB.MCTY.TL.ZS",
+          "label": "Share of people living in cities over one million",
+          "unit": "% of population"
+        },
+        {
+          "code": "SP.URB.GROW",
+          "label": "City population growth",
+          "unit": "% per year"
+        },
+        {
+          "code": "EN.URB.LCTY.UR.ZS",
+          "label": "Urban residents in the largest city",
+          "unit": "% of urban population"
+        }
+      ]
+    },
+    {
+      "id": "school-days",
+      "title": "School Days",
+      "rounds": [
+        {
+          "code": "SE.ADT.LITR.ZS",
+          "label": "Adults who can read and write",
+          "unit": "% of adults",
+          "minimumCountries": 25
+        },
+        {
+          "code": "SE.XPD.TOTL.GD.ZS",
+          "label": "Government spending on education",
+          "unit": "% of GDP"
+        },
+        {
+          "code": "SE.PRM.UNER.ZS",
+          "label": "Primary-age children out of school",
+          "unit": "% of primary school-age children"
+        },
+        {
+          "code": "SE.COM.DURS",
+          "label": "Years of required schooling",
+          "unit": "years"
+        },
+        {
+          "code": "SE.PRM.ENRL",
+          "label": "Primary school students",
+          "unit": "people",
+          "requiredCountries": [
+            "IND",
+            "CHN",
+            "USA",
+            "BRA",
+            "IDN",
+            "PAK",
+            "NGA"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "healthy-lives",
+      "title": "Healthy Lives",
+      "rounds": [
+        {
+          "code": "SH.DYN.MORT",
+          "label": "Deaths before age five",
+          "unit": "per 1,000 live births"
+        },
+        {
+          "code": "SH.MED.PHYS.ZS",
+          "label": "Doctors",
+          "unit": "per 1,000 people"
+        },
+        {
+          "code": "SH.MED.BEDS.ZS",
+          "label": "Hospital beds",
+          "unit": "per 1,000 people"
+        },
+        {
+          "code": "SH.XPD.CHEX.GD.ZS",
+          "label": "Health spending",
+          "unit": "% of GDP"
+        },
+        {
+          "code": "SH.STA.BRTC.ZS",
+          "label": "Births attended by trained health workers",
+          "unit": "% of births"
+        }
+      ]
+    },
+    {
+      "id": "nature-counts",
+      "title": "Nature Counts",
+      "rounds": [
+        {
+          "code": "AG.LND.FRST.ZS",
+          "label": "Land covered by forests",
+          "unit": "% of land area"
+        },
+        {
+          "code": "ER.LND.PTLD.ZS",
+          "label": "Land protected for nature",
+          "unit": "% of land area"
+        },
+        {
+          "code": "EN.MAM.THRD.NO",
+          "label": "Threatened mammal species",
+          "unit": "species"
+        },
+        {
+          "code": "EN.ATM.PM25.MC.M3",
+          "label": "Air pollution from fine particles",
+          "unit": "µg/m³"
+        },
+        {
+          "code": "AG.CON.FERT.ZS",
+          "label": "Fertilizer used per hectare of arable land",
+          "unit": "kg per hectare"
+        }
+      ]
+    },
+    {
+      "id": "getting-around",
+      "title": "Getting Around",
+      "rounds": [
+        {
+          "code": "IS.AIR.PSGR",
+          "label": "Air passengers carried",
+          "unit": "passengers"
+        },
+        {
+          "code": "IS.AIR.GOOD.MT.K1",
+          "label": "Air freight carried",
+          "unit": "million ton-km"
+        },
+        {
+          "code": "IS.RRS.GOOD.MT.K6",
+          "label": "Rail freight moved",
+          "unit": "million ton-km"
+        },
+        {
+          "code": "IS.RRS.PASG.KM",
+          "label": "Rail passenger travel",
+          "unit": "million passenger-km"
+        },
+        {
+          "code": "IS.RRS.TOTL.KM",
+          "label": "Length of railway lines",
+          "unit": "km"
+        }
+      ]
+    },
+    {
+      "id": "power-and-fuel",
+      "title": "Power and Fuel",
+      "rounds": [
+        {
+          "code": "EG.ELC.ACCS.ZS",
+          "label": "People with access to electricity",
+          "unit": "% of population"
+        },
+        {
+          "code": "EG.ELC.COAL.ZS",
+          "label": "Electricity generated from coal",
+          "unit": "% of electricity output"
+        },
+        {
+          "code": "EG.FEC.RNEW.ZS",
+          "label": "Energy from renewable sources",
+          "unit": "% of final energy use"
+        },
+        {
+          "code": "EG.USE.ELEC.KH.PC",
+          "label": "Electricity use per person",
+          "unit": "kWh per person"
+        },
+        {
+          "code": "EG.CFT.ACCS.ZS",
+          "label": "People with access to clean cooking fuels",
+          "unit": "% of population"
+        }
+      ]
+    },
+    {
+      "id": "island-nations",
+      "title": "Island Nations",
+      "countryScope": "Sovereign island and archipelagic countries only; exclude non-sovereign territories and countries with continental mainland territory.",
+      "rounds": [
+        {
+          "code": "ST.INT.ARVL",
+          "label": "International tourist arrivals",
+          "unit": "arrivals"
+        },
+        {
+          "code": "AG.LND.TOTL.K2",
+          "label": "Land area",
+          "unit": "km²"
+        },
+        {
+          "code": "ER.MRN.PTMR.ZS",
+          "label": "Territorial waters protected for nature",
+          "unit": "% of territorial waters"
+        },
+        {
+          "code": "EN.POP.EL5M.ZS",
+          "label": "Population living under 5 meters elevation",
+          "unit": "% of population"
+        },
+        {
+          "code": "ER.H2O.INTR.PC",
+          "label": "Renewable freshwater per person",
+          "unit": "m³ per person per year"
+        }
+      ]
+    },
+    {
+      "id": "money-across-borders",
+      "title": "Money Across Borders",
+      "rounds": [
+        {
+          "code": "NE.EXP.GNFS.CD",
+          "label": "Exports of goods and services",
+          "unit": "current US$"
+        },
+        {
+          "code": "NE.IMP.GNFS.CD",
+          "label": "Imports of goods and services",
+          "unit": "current US$"
+        },
+        {
+          "code": "NE.TRD.GNFS.ZS",
+          "label": "Trade compared with the economy",
+          "unit": "% of GDP"
+        },
+        {
+          "code": "BX.KLT.DINV.WD.GD.ZS",
+          "label": "Foreign investment compared with the economy",
+          "unit": "% of GDP"
+        },
+        {
+          "code": "BX.TRF.PWKR.CD",
+          "label": "Money sent home by workers abroad",
+          "unit": "current US$"
+        }
+      ]
+    },
+    {
+      "id": "women-around-world",
+      "title": "Women Around the World",
+      "rounds": [
+        {
+          "code": "SG.GEN.PARL.ZS",
+          "label": "Seats in parliament held by women",
+          "unit": "% of total seats"
+        },
+        {
+          "code": "SL.TLF.CACT.FE.ZS",
+          "label": "Women participating in the labor force",
+          "unit": "% of women ages 15+"
+        },
+        {
+          "code": "SL.UEM.TOTL.FE.ZS",
+          "label": "Women in the labor force who are unemployed",
+          "unit": "% of female labor force"
+        },
+        {
+          "code": "SE.ADT.LITR.FE.ZS",
+          "label": "Women who can read and write",
+          "unit": "% of women ages 15+"
+        },
+        {
+          "code": "SE.PRM.CMPT.FE.ZS",
+          "label": "Girls completing primary school",
+          "unit": "% of relevant age group"
+        }
+      ]
+    }
+  ]
+}

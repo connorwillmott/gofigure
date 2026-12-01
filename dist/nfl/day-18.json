@@ -1,5 +1,5 @@
 {
-  "revision": 4,
+  "revision": 6,
   "theme": "’90s Football",
   "entity": "player",
   "questions": [
@@ -160,18 +160,18 @@
         [
           "",
           "Marshall Faulk",
-          "1,327",
+          "1,381",
           5
         ]
       ],
       "year": 1999,
-      "source": "https://github.com/nflverse/nflverse-data/releases/tag/stats_player",
-      "attribution": "nflverse",
+      "source": "https://www.nfl.com/stats/player-stats/category/rushing/1999/reg/all/rushingyards/desc",
+      "attribution": "NFL",
       "detail": "Running backs · 1999 regular season",
       "options": [],
       "questionNote": "Running backs · 1999 regular season",
       "entityPlural": "players",
-      "oddThreshold": "1,327",
+      "oddThreshold": "1,381",
       "oddOut": {
         "country": "Charlie Garner",
         "flag": "",
@@ -215,7 +215,24 @@
             "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/wsh.png"
           }
         ]
-      }
+      },
+      "officialCorrections": [
+        {
+          "season": 1999,
+          "metric": "rushing_yards",
+          "player": "Marshall Faulk",
+          "playerId": "00-0005092",
+          "snapshotValue": 1327,
+          "officialValue": 1381,
+          "source": "https://www.nfl.com/stats/player-stats/category/rushing/1999/reg/all/rushingyards/desc"
+        }
+      ],
+      "additionalSources": [
+        {
+          "label": "nflverse team data",
+          "url": "https://github.com/nflverse/nflverse-data/releases/tag/stats_player"
+        }
+      ]
     },
     {
       "type": "ranking",
@@ -224,7 +241,7 @@
         [
           "",
           "Kurt Warner",
-          "38"
+          "41"
         ],
         [
           "",
@@ -233,8 +250,8 @@
         ],
         [
           "",
-          "Jeff George",
-          "23"
+          "Peyton Manning",
+          "26"
         ],
         [
           "",
@@ -243,8 +260,8 @@
         ]
       ],
       "year": 1999,
-      "source": "https://github.com/nflverse/nflverse-data/releases/tag/stats_player",
-      "attribution": "nflverse",
+      "source": "https://www.nfl.com/stats/player-stats/category/passing/1999/reg/all/passingtouchdowns/desc",
+      "attribution": "NFL",
       "detail": "Quarterbacks · 1999 regular season",
       "options": [],
       "questionNote": "Quarterbacks",
@@ -262,16 +279,16 @@
             "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/gb.png"
           }
         ],
-        "Jeff George": [
-          {
-            "name": "Minnesota Vikings",
-            "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/min.png"
-          }
-        ],
         "Kurt Warner": [
           {
             "name": "Los Angeles Rams",
             "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/lar.png"
+          }
+        ],
+        "Peyton Manning": [
+          {
+            "name": "Indianapolis Colts",
+            "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/ind.png"
           }
         ],
         "Steve Beuerlein": [
@@ -280,7 +297,24 @@
             "logo": "https://a.espncdn.com/i/teamlogos/nfl/500-dark/car.png"
           }
         ]
-      }
+      },
+      "officialCorrections": [
+        {
+          "season": 1999,
+          "metric": "passing_tds",
+          "player": "Kurt Warner",
+          "playerId": "00-0017200",
+          "snapshotValue": 38,
+          "officialValue": 41,
+          "source": "https://www.nfl.com/stats/player-stats/category/passing/1999/reg/all/passingtouchdowns/desc"
+        }
+      ],
+      "additionalSources": [
+        {
+          "label": "nflverse team data",
+          "url": "https://github.com/nflverse/nflverse-data/releases/tag/stats_player"
+        }
+      ]
     },
     {
       "type": "country-board",
@@ -375,7 +409,8 @@
           }
         ]
       ],
-      "boardHintNote": "Logos show the teams the MVPs played for in those Super Bowls."
+      "boardHintNote": "Logos show the teams the MVPs played for in those Super Bowls.",
+      "boardTitle": "Super Bowl MVPs · 1991–1997 seasons"
     }
   ],
   "aliases": {

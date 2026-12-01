@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>NFL draft review · Go Figure</title>
+<link rel="stylesheet" href="/game.css"><link rel="stylesheet" href="/arcade.css">
+<style>body{padding:1.5rem}main{max-width:42rem;margin:auto}h1{font:800 2rem/1.1 var(--body)}p{margin:1rem 0}ol{padding:0;list-style:none}li{border-top:1px solid currentColor}a{display:block;padding:.8rem 0;color:inherit}small{display:block;margin-top:.2rem}a:focus-visible{outline:2px solid currentColor;outline-offset:3px}</style></head>
+<body data-look="arcade"><main><h1>Planned NFL order</h1><p>The next 15 prioritize familiar players and clearer clues. Related themes are spaced apart. These dates are now approved for the public daily calendar.</p><details id="published-group"><summary>2 published games · unchanged</summary><ol id="published"></ol></details><section id="originals-group"><h2>Upcoming games</h2><ol id="release-order"></ol></section></main>
+<script>
+(async()=>{
+ if(!['localhost','127.0.0.1'].includes(location.hostname)){document.querySelector('main').textContent='This review desk is available on the local development server.';return;}
+ const schedule=await fetch('/nfl/review-schedule.json').then(r=>r.json());
+ for(const release of schedule.releases){
+  const game=await fetch('/nfl/'+release.file).then(r=>r.json());
+  const item=document.createElement('li');const link=document.createElement('a');
+  link.href='/nfl/?review=1&day='+release.day;link.textContent=release.queuePosition+' · '+game.theme+(release.tier==='lead'?' · Opening selection':'');
+  const note=document.createElement('small');note.textContent=release.date+' · '+game.questions[4].boardTitle;
+  link.append(note);item.append(link);document.querySelector(release.tier==='published'?'#published':'#release-order').append(item);
+ }
+})().catch(()=>{document.querySelector('#release-order').textContent='Could not load the review list. Reload to try again.';});
+</script></body></html>

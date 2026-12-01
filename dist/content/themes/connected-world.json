@@ -1,0 +1,1127 @@
+{
+  "schemaVersion": 1,
+  "revision": 2,
+  "id": "THEME-connected-world",
+  "themeId": "connected-world",
+  "theme": "Connected World",
+  "status": "approved",
+  "sourceDatasets": [
+    "connected-world-r1",
+    "connected-world-r2",
+    "connected-world-r3",
+    "connected-world-r4",
+    "connected-world-r5"
+  ],
+  "questions": [
+    {
+      "level": "Easy",
+      "answer": "People using the internet (%)",
+      "aliases": [
+        "People using the internet (%)",
+        "People using the internet",
+        "Individuals using the Internet (% of population)"
+      ],
+      "hot": [],
+      "warm": [],
+      "detail": "Share of people who used the internet, from any device or location. Reported for 179 countries. Values are rounded to one decimal place.",
+      "source": "https://api.worldbank.org/v2/country/all/indicator/IT.NET.USER.ZS?date=2023&format=json&per_page=400",
+      "sourceApi": "https://api.worldbank.org/v2/country/all/indicator/IT.NET.USER.ZS?date=2023&format=json&per_page=400",
+      "attribution": "World Bank World Development Indicators",
+      "year": "2023",
+      "indicatorCode": "IT.NET.USER.ZS",
+      "metricFamily": "connected-world",
+      "unitFormat": {
+        "prefix": "",
+        "suffix": "%",
+        "hideInQuestion": true
+      },
+      "rows": [
+        [
+          "🇦🇪",
+          "United Arab Emirates",
+          "100.0",
+          1
+        ],
+        [
+          "🇰🇷",
+          "South Korea",
+          "97.4",
+          14
+        ],
+        [
+          "🇺🇸",
+          "United States",
+          "93.5",
+          30
+        ],
+        [
+          "🇮🇳",
+          "India",
+          "60.3",
+          133
+        ],
+        [
+          "🇪🇹",
+          "Ethiopia",
+          "20.3",
+          167
+        ],
+        [
+          "🇧🇭",
+          "Bahrain",
+          "100.0",
+          2
+        ],
+        [
+          "🇲🇨",
+          "Monaco",
+          "98.9",
+          8
+        ],
+        [
+          "🇧🇪",
+          "Belgium",
+          "94.6",
+          25
+        ],
+        [
+          "🇸🇷",
+          "Suriname",
+          "87.4",
+          60
+        ],
+        [
+          "🇲🇩",
+          "Moldova",
+          "76.5",
+          105
+        ]
+      ],
+      "type": "choice",
+      "questionNote": null,
+      "options": [
+        "People using the internet (%)",
+        "People with electricity (%)",
+        "Adults with a bank account (%)",
+        "People living in cities (%)"
+      ],
+      "clueSample": true
+    },
+    {
+      "level": "Moderate",
+      "answer": "Mobile phone connections per 100 people",
+      "aliases": [
+        "Mobile phone connections per 100 people",
+        "Mobile phone subscriptions",
+        "Mobile cellular subscriptions (per 100 people)"
+      ],
+      "hot": [],
+      "warm": [],
+      "detail": "Counts active mobile connections, not unique people. One person can have more than one connection. Reported for 166 countries. Values are rounded to one decimal place.",
+      "source": "https://api.worldbank.org/v2/country/all/indicator/IT.CEL.SETS.P2?date=2023&format=json&per_page=400",
+      "sourceApi": "https://api.worldbank.org/v2/country/all/indicator/IT.CEL.SETS.P2?date=2023&format=json&per_page=400",
+      "attribution": "World Bank World Development Indicators",
+      "year": "2023",
+      "indicatorCode": "IT.CEL.SETS.P2",
+      "metricFamily": "connected-world",
+      "unitFormat": {
+        "prefix": "",
+        "suffix": " per 100 people",
+        "hideInQuestion": true
+      },
+      "rows": [
+        [
+          "🇫🇯",
+          "Fiji",
+          "361.0",
+          1
+        ],
+        [
+          "🇦🇪",
+          "United Arab Emirates",
+          "199.4",
+          3
+        ],
+        [
+          "🇨🇳",
+          "China",
+          "128.2",
+          56
+        ],
+        [
+          "🇺🇸",
+          "United States",
+          "112.4",
+          98
+        ],
+        [
+          "🇮🇳",
+          "India",
+          "80.6",
+          137
+        ],
+        [
+          "🇲🇪",
+          "Montenegro",
+          "207.2",
+          2
+        ],
+        [
+          "🇸🇬",
+          "Singapore",
+          "173.2",
+          8
+        ],
+        [
+          "🇪🇪",
+          "Estonia",
+          "150.2",
+          25
+        ],
+        [
+          "🇰🇿",
+          "Kazakhstan",
+          "127.1",
+          60
+        ],
+        [
+          "🇳🇴",
+          "Norway",
+          "109.7",
+          105
+        ]
+      ],
+      "type": "choice",
+      "questionNote": null,
+      "options": [
+        "Mobile phone connections per 100 people",
+        "Bank accounts per 100 people",
+        "Tourist visits per 100 people per year",
+        "Parcels delivered per 100 people per year"
+      ],
+      "clueSample": true
+    },
+    {
+      "level": "Easy",
+      "answer": "Home/business internet connections per 100 people",
+      "aliases": [
+        "Home/business internet connections per 100 people",
+        "Fixed broadband subscriptions",
+        "Fixed broadband subscriptions (per 100 people)"
+      ],
+      "hot": [],
+      "warm": [],
+      "detail": "Counts high-speed home and business internet connections on fixed networks, such as cable or fiber. It does not count people online or mobile data. Reported for 163 countries. Values are rounded to one decimal place.",
+      "source": "https://api.worldbank.org/v2/country/all/indicator/IT.NET.BBND.P2?date=2023&format=json&per_page=400",
+      "sourceApi": "https://api.worldbank.org/v2/country/all/indicator/IT.NET.BBND.P2?date=2023&format=json&per_page=400",
+      "attribution": "World Bank World Development Indicators",
+      "year": "2023",
+      "indicatorCode": "IT.NET.BBND.P2",
+      "metricFamily": "connected-world",
+      "unitFormat": {
+        "prefix": "",
+        "suffix": " per 100 people",
+        "hideInQuestion": true
+      },
+      "rows": [
+        [
+          "🇲🇨",
+          "Monaco",
+          "55.9",
+          1
+        ],
+        [
+          "🇦🇩",
+          "Andorra",
+          "51.7",
+          2
+        ],
+        [
+          "🇱🇮",
+          "Liechtenstein",
+          "49.4",
+          3
+        ],
+        [
+          "🇫🇷",
+          "France",
+          "48.7",
+          4
+        ],
+        [
+          "🇨🇭",
+          "Switzerland",
+          "46.8",
+          5
+        ],
+        [
+          "🇰🇷",
+          "South Korea",
+          "46.6",
+          6
+        ],
+        [
+          "🇳🇴",
+          "Norway",
+          "45.4",
+          7
+        ],
+        [
+          "🇩🇪",
+          "Germany",
+          "45.4",
+          8
+        ],
+        [
+          "🇨🇳",
+          "China",
+          "44.7",
+          9
+        ],
+        [
+          "🇲🇹",
+          "Malta",
+          "44.3",
+          10
+        ]
+      ],
+      "type": "free",
+      "questionNote": null,
+      "options": [
+        "Home/business internet connections per 100 people"
+      ]
+    },
+    {
+      "level": "Expert",
+      "answer": "Adults with a bank or mobile money account (%)",
+      "aliases": [
+        "Adults with a bank or mobile money account (%)",
+        "Adults with a bank or mobile-money account",
+        "Account ownership at a financial institution or with a mobile-money-service provider (% of population ages 15+)"
+      ],
+      "hot": [],
+      "warm": [],
+      "detail": "Share of people age 15+ with an account at a bank or other financial institution, or with a mobile-money provider. Reported for 120 countries. Values are rounded to one decimal place. Board ranks cover countries with reported data, excluding territories.",
+      "source": "https://api.worldbank.org/v2/country/all/indicator/FX.OWN.TOTL.ZS?date=2021&format=json&per_page=400",
+      "sourceApi": "https://api.worldbank.org/v2/country/all/indicator/FX.OWN.TOTL.ZS?date=2021&format=json&per_page=400",
+      "attribution": "World Bank World Development Indicators",
+      "year": "2021",
+      "indicatorCode": "FX.OWN.TOTL.ZS",
+      "metricFamily": "connected-world",
+      "unitFormat": {
+        "prefix": "",
+        "suffix": "%",
+        "hideInQuestion": true
+      },
+      "rows": [
+        [
+          "🇩🇰",
+          "Denmark",
+          "100.0",
+          1
+        ],
+        [
+          "🇮🇸",
+          "Iceland",
+          "100.0",
+          2
+        ],
+        [
+          "🇩🇪",
+          "Germany",
+          "100.0",
+          3
+        ],
+        [
+          "🇦🇹",
+          "Austria",
+          "100.0",
+          4
+        ],
+        [
+          "🇬🇧",
+          "United Kingdom",
+          "99.8",
+          5
+        ],
+        [
+          "🇳🇱",
+          "Netherlands",
+          "99.7",
+          6
+        ],
+        [
+          "🇸🇪",
+          "Sweden",
+          "99.7",
+          7
+        ],
+        [
+          "🇮🇪",
+          "Ireland",
+          "99.7",
+          8
+        ],
+        [
+          "🇨🇦",
+          "Canada",
+          "99.6",
+          9
+        ],
+        [
+          "🇫🇮",
+          "Finland",
+          "99.5",
+          10
+        ]
+      ],
+      "type": "free",
+      "questionNote": null,
+      "options": [
+        "Adults with a bank or mobile money account (%)"
+      ],
+      "boardLimit": 9,
+      "clueSample": false,
+      "boardHintNote": "Adults age 15+ with a bank or mobile-money account.",
+      "boardScopeNote": "Countries with reported data; territories excluded.",
+      "rankingScope": "countries-with-data",
+      "assistData": {
+        "source": "https://api.worldbank.org/v2/country/all/indicator/FX.OWN.TOTL.ZS?date=2021&format=json&per_page=400",
+        "year": "2021",
+        "geographySource": "https://unstats.un.org/unsd/methodology/m49/overview/",
+        "countries": {
+          "DK": {
+            "name": "Denmark",
+            "rank": 1,
+            "continent": "Europe"
+          },
+          "IS": {
+            "name": "Iceland",
+            "rank": 2,
+            "continent": "Europe"
+          },
+          "DE": {
+            "name": "Germany",
+            "rank": 3,
+            "continent": "Europe"
+          },
+          "AT": {
+            "name": "Austria",
+            "rank": 4,
+            "continent": "Europe"
+          },
+          "GB": {
+            "name": "United Kingdom",
+            "rank": 5,
+            "continent": "Europe"
+          },
+          "NL": {
+            "name": "Netherlands",
+            "rank": 6,
+            "continent": "Europe"
+          },
+          "SE": {
+            "name": "Sweden",
+            "rank": 7,
+            "continent": "Europe"
+          },
+          "IE": {
+            "name": "Ireland",
+            "rank": 8,
+            "continent": "Europe"
+          },
+          "CA": {
+            "name": "Canada",
+            "rank": 9,
+            "continent": "North America"
+          },
+          "FI": {
+            "name": "Finland",
+            "rank": 10,
+            "continent": "Europe"
+          },
+          "CH": {
+            "name": "Switzerland",
+            "rank": 11,
+            "continent": "Europe"
+          },
+          "NO": {
+            "name": "Norway",
+            "rank": 12,
+            "continent": "Europe"
+          },
+          "EE": {
+            "name": "Estonia",
+            "rank": 13,
+            "continent": "Europe"
+          },
+          "AU": {
+            "name": "Australia",
+            "rank": 14,
+            "continent": "Oceania"
+          },
+          "FR": {
+            "name": "France",
+            "rank": 15,
+            "continent": "Europe"
+          },
+          "SI": {
+            "name": "Slovenia",
+            "rank": 16,
+            "continent": "Europe"
+          },
+          "BE": {
+            "name": "Belgium",
+            "rank": 17,
+            "continent": "Europe"
+          },
+          "NZ": {
+            "name": "New Zealand",
+            "rank": 18,
+            "continent": "Oceania"
+          },
+          "KR": {
+            "name": "South Korea",
+            "rank": 19,
+            "continent": "Asia"
+          },
+          "JP": {
+            "name": "Japan",
+            "rank": 20,
+            "continent": "Asia"
+          },
+          "MN": {
+            "name": "Mongolia",
+            "rank": 21,
+            "continent": "Asia"
+          },
+          "ES": {
+            "name": "Spain",
+            "rank": 22,
+            "continent": "Europe"
+          },
+          "SG": {
+            "name": "Singapore",
+            "rank": 23,
+            "continent": "Asia"
+          },
+          "IT": {
+            "name": "Italy",
+            "rank": 24,
+            "continent": "Europe"
+          },
+          "LV": {
+            "name": "Latvia",
+            "rank": 25,
+            "continent": "Europe"
+          },
+          "MT": {
+            "name": "Malta",
+            "rank": 26,
+            "continent": "Europe"
+          },
+          "PL": {
+            "name": "Poland",
+            "rank": 27,
+            "continent": "Europe"
+          },
+          "SK": {
+            "name": "Slovakia",
+            "rank": 28,
+            "continent": "Europe"
+          },
+          "TH": {
+            "name": "Thailand",
+            "rank": 29,
+            "continent": "Asia"
+          },
+          "US": {
+            "name": "United States",
+            "rank": 30,
+            "continent": "North America"
+          },
+          "CZ": {
+            "name": "Czech Republic (Czechia)",
+            "rank": 31,
+            "continent": "Europe"
+          },
+          "GR": {
+            "name": "Greece",
+            "rank": 32,
+            "continent": "Europe"
+          },
+          "LT": {
+            "name": "Lithuania",
+            "rank": 33,
+            "continent": "Europe"
+          },
+          "CY": {
+            "name": "Cyprus",
+            "rank": 34,
+            "continent": "Asia"
+          },
+          "IL": {
+            "name": "Israel",
+            "rank": 35,
+            "continent": "Asia"
+          },
+          "PT": {
+            "name": "Portugal",
+            "rank": 36,
+            "continent": "Europe"
+          },
+          "HR": {
+            "name": "Croatia",
+            "rank": 37,
+            "continent": "Europe"
+          },
+          "MU": {
+            "name": "Mauritius",
+            "rank": 38,
+            "continent": "Africa"
+          },
+          "IR": {
+            "name": "Iran",
+            "rank": 39,
+            "continent": "Asia"
+          },
+          "RU": {
+            "name": "Russia",
+            "rank": 40,
+            "continent": "Europe"
+          },
+          "RS": {
+            "name": "Serbia",
+            "rank": 41,
+            "continent": "Europe"
+          },
+          "LK": {
+            "name": "Sri Lanka",
+            "rank": 42,
+            "continent": "Asia"
+          },
+          "CN": {
+            "name": "China",
+            "rank": 43,
+            "continent": "Asia"
+          },
+          "MY": {
+            "name": "Malaysia",
+            "rank": 44,
+            "continent": "Asia"
+          },
+          "HU": {
+            "name": "Hungary",
+            "rank": 45,
+            "continent": "Europe"
+          },
+          "CL": {
+            "name": "Chile",
+            "rank": 46,
+            "continent": "South America"
+          },
+          "AE": {
+            "name": "United Arab Emirates",
+            "rank": 47,
+            "continent": "Asia"
+          },
+          "ZA": {
+            "name": "South Africa",
+            "rank": 48,
+            "continent": "Africa"
+          },
+          "MK": {
+            "name": "North Macedonia",
+            "rank": 49,
+            "continent": "Europe"
+          },
+          "VE": {
+            "name": "Venezuela",
+            "rank": 50,
+            "continent": "South America"
+          },
+          "BR": {
+            "name": "Brazil",
+            "rank": 51,
+            "continent": "South America"
+          },
+          "BG": {
+            "name": "Bulgaria",
+            "rank": 52,
+            "continent": "Europe"
+          },
+          "UA": {
+            "name": "Ukraine",
+            "rank": 53,
+            "continent": "Europe"
+          },
+          "KZ": {
+            "name": "Kazakhstan",
+            "rank": 54,
+            "continent": "Asia"
+          },
+          "BA": {
+            "name": "Bosnia and Herzegovina",
+            "rank": 55,
+            "continent": "Europe"
+          },
+          "KE": {
+            "name": "Kenya",
+            "rank": 56,
+            "continent": "Africa"
+          },
+          "IN": {
+            "name": "India",
+            "rank": 57,
+            "continent": "Asia"
+          },
+          "SA": {
+            "name": "Saudi Arabia",
+            "rank": 58,
+            "continent": "Asia"
+          },
+          "UY": {
+            "name": "Uruguay",
+            "rank": 59,
+            "continent": "South America"
+          },
+          "TR": {
+            "name": "Turkey (Türkiye)",
+            "rank": 60,
+            "continent": "Asia"
+          },
+          "JM": {
+            "name": "Jamaica",
+            "rank": 61,
+            "continent": "North America"
+          },
+          "AR": {
+            "name": "Argentina",
+            "rank": 62,
+            "continent": "South America"
+          },
+          "NA": {
+            "name": "Namibia",
+            "rank": 63,
+            "continent": "Africa"
+          },
+          "GE": {
+            "name": "Georgia",
+            "rank": 64,
+            "continent": "Asia"
+          },
+          "RO": {
+            "name": "Romania",
+            "rank": 65,
+            "continent": "Europe"
+          },
+          "BO": {
+            "name": "Bolivia",
+            "rank": 66,
+            "continent": "South America"
+          },
+          "CR": {
+            "name": "Costa Rica",
+            "rank": 67,
+            "continent": "North America"
+          },
+          "GH": {
+            "name": "Ghana",
+            "rank": 68,
+            "continent": "Africa"
+          },
+          "GA": {
+            "name": "Gabon",
+            "rank": 69,
+            "continent": "Africa"
+          },
+          "UG": {
+            "name": "Uganda",
+            "rank": 70,
+            "continent": "Africa"
+          },
+          "MD": {
+            "name": "Moldova",
+            "rank": 71,
+            "continent": "Europe"
+          },
+          "EC": {
+            "name": "Ecuador",
+            "rank": 72,
+            "continent": "South America"
+          },
+          "ZW": {
+            "name": "Zimbabwe",
+            "rank": 73,
+            "continent": "Africa"
+          },
+          "CO": {
+            "name": "Colombia",
+            "rank": 74,
+            "continent": "South America"
+          },
+          "PE": {
+            "name": "Peru",
+            "rank": 75,
+            "continent": "South America"
+          },
+          "SN": {
+            "name": "Senegal",
+            "rank": 76,
+            "continent": "Africa"
+          },
+          "AM": {
+            "name": "Armenia",
+            "rank": 77,
+            "continent": "Asia"
+          },
+          "PY": {
+            "name": "Paraguay",
+            "rank": 78,
+            "continent": "South America"
+          },
+          "NP": {
+            "name": "Nepal",
+            "rank": 79,
+            "continent": "Asia"
+          },
+          "BD": {
+            "name": "Bangladesh",
+            "rank": 80,
+            "continent": "Asia"
+          },
+          "TZ": {
+            "name": "Tanzania",
+            "rank": 81,
+            "continent": "Africa"
+          },
+          "ID": {
+            "name": "Indonesia",
+            "rank": 82,
+            "continent": "Asia"
+          },
+          "CM": {
+            "name": "Cameroon",
+            "rank": 83,
+            "continent": "Africa"
+          },
+          "LR": {
+            "name": "Liberia",
+            "rank": 84,
+            "continent": "Africa"
+          },
+          "PH": {
+            "name": "Philippines",
+            "rank": 85,
+            "continent": "Asia"
+          },
+          "DO": {
+            "name": "Dominican Republic",
+            "rank": 86,
+            "continent": "North America"
+          },
+          "CI": {
+            "name": "Ivory Coast (Côte d’Ivoire)",
+            "rank": 87,
+            "continent": "Africa"
+          },
+          "TG": {
+            "name": "Togo",
+            "rank": 88,
+            "continent": "Africa"
+          },
+          "MZ": {
+            "name": "Mozambique",
+            "rank": 89,
+            "continent": "Africa"
+          },
+          "BJ": {
+            "name": "Benin",
+            "rank": 90,
+            "continent": "Africa"
+          },
+          "ZM": {
+            "name": "Zambia",
+            "rank": 91,
+            "continent": "Africa"
+          },
+          "MM": {
+            "name": "Myanmar",
+            "rank": 92,
+            "continent": "Asia"
+          },
+          "CG": {
+            "name": "Republic of the Congo (Congo-Brazzaville)",
+            "rank": 93,
+            "continent": "Africa"
+          },
+          "JO": {
+            "name": "Jordan",
+            "rank": 94,
+            "continent": "Asia"
+          },
+          "NG": {
+            "name": "Nigeria",
+            "rank": 95,
+            "continent": "Africa"
+          },
+          "KG": {
+            "name": "Kyrgyzstan",
+            "rank": 96,
+            "continent": "Asia"
+          },
+          "PA": {
+            "name": "Panama",
+            "rank": 97,
+            "continent": "North America"
+          },
+          "MA": {
+            "name": "Morocco",
+            "rank": 98,
+            "continent": "Africa"
+          },
+          "AL": {
+            "name": "Albania",
+            "rank": 99,
+            "continent": "Europe"
+          },
+          "UZ": {
+            "name": "Uzbekistan",
+            "rank": 100,
+            "continent": "Asia"
+          },
+          "DZ": {
+            "name": "Algeria",
+            "rank": 101,
+            "continent": "Africa"
+          },
+          "ML": {
+            "name": "Mali",
+            "rank": 102,
+            "continent": "Africa"
+          },
+          "MW": {
+            "name": "Malawi",
+            "rank": 103,
+            "continent": "Africa"
+          },
+          "TJ": {
+            "name": "Tajikistan",
+            "rank": 104,
+            "continent": "Asia"
+          },
+          "HN": {
+            "name": "Honduras",
+            "rank": 105,
+            "continent": "North America"
+          },
+          "LA": {
+            "name": "Laos",
+            "rank": 106,
+            "continent": "Asia"
+          },
+          "TN": {
+            "name": "Tunisia",
+            "rank": 107,
+            "continent": "Africa"
+          },
+          "BF": {
+            "name": "Burkina Faso",
+            "rank": 108,
+            "continent": "Africa"
+          },
+          "SV": {
+            "name": "El Salvador",
+            "rank": 109,
+            "continent": "North America"
+          },
+          "PS": {
+            "name": "Palestine",
+            "rank": 110,
+            "continent": "Asia"
+          },
+          "KH": {
+            "name": "Cambodia",
+            "rank": 111,
+            "continent": "Asia"
+          },
+          "GN": {
+            "name": "Guinea",
+            "rank": 112,
+            "continent": "Africa"
+          },
+          "SL": {
+            "name": "Sierra Leone",
+            "rank": 113,
+            "continent": "Africa"
+          },
+          "EG": {
+            "name": "Egypt",
+            "rank": 114,
+            "continent": "Africa"
+          },
+          "NI": {
+            "name": "Nicaragua",
+            "rank": 115,
+            "continent": "North America"
+          },
+          "PK": {
+            "name": "Pakistan",
+            "rank": 116,
+            "continent": "Asia"
+          },
+          "LB": {
+            "name": "Lebanon",
+            "rank": 117,
+            "continent": "Asia"
+          },
+          "IQ": {
+            "name": "Iraq",
+            "rank": 118,
+            "continent": "Asia"
+          },
+          "AF": {
+            "name": "Afghanistan",
+            "rank": 119,
+            "continent": "Asia"
+          },
+          "SS": {
+            "name": "South Sudan",
+            "rank": 120,
+            "continent": "Africa"
+          }
+        }
+      }
+    },
+    {
+      "level": "Medium",
+      "answer": "Landlines per 100 people",
+      "aliases": [
+        "Landlines per 100 people",
+        "Fixed telephone subscriptions",
+        "Fixed telephone subscriptions (per 100 people)"
+      ],
+      "hot": [],
+      "warm": [],
+      "detail": "Counts landline phone connections in homes and businesses, not mobile phones. Reported for 141 countries. Values are rounded to one decimal place.",
+      "source": "https://api.worldbank.org/v2/country/all/indicator/IT.MLT.MAIN.P2?date=2024&format=json&per_page=400",
+      "sourceApi": "https://api.worldbank.org/v2/country/all/indicator/IT.MLT.MAIN.P2?date=2024&format=json&per_page=400",
+      "attribution": "World Bank World Development Indicators",
+      "year": "2024",
+      "indicatorCode": "IT.MLT.MAIN.P2",
+      "metricFamily": "connected-world",
+      "unitFormat": {
+        "prefix": "",
+        "suffix": " per 100 people",
+        "hideInQuestion": true
+      },
+      "rows": [
+        [
+          "🇲🇨",
+          "Monaco",
+          "95.5",
+          1
+        ],
+        [
+          "🇰🇷",
+          "South Korea",
+          "41.2",
+          8
+        ],
+        [
+          "🇲🇽",
+          "Mexico",
+          "22.6",
+          32
+        ],
+        [
+          "🇴🇲",
+          "Oman",
+          "8.3",
+          79
+        ]
+      ],
+      "type": "ranking",
+      "questionNote": "",
+      "options": [
+        "Landlines per 100 people"
+      ],
+      "rankingTitle": "Landlines per 100 people",
+      "contextPeriod": "2024",
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ]
+    }
+  ],
+  "countryGames": {
+    "oddOneOut": {
+      "level": "Easy",
+      "answer": "Home/business internet connections per 100 people",
+      "aliases": [
+        "Home/business internet connections per 100 people",
+        "Fixed broadband subscriptions",
+        "Fixed broadband subscriptions (per 100 people)"
+      ],
+      "hot": [],
+      "warm": [],
+      "detail": "Counts high-speed home and business internet connections on fixed networks, such as cable or fiber. It does not count people online or mobile data. Reported for 163 countries. Values are rounded to one decimal place.",
+      "source": "https://api.worldbank.org/v2/country/all/indicator/IT.NET.BBND.P2?date=2023&format=json&per_page=400",
+      "sourceApi": "https://api.worldbank.org/v2/country/all/indicator/IT.NET.BBND.P2?date=2023&format=json&per_page=400",
+      "attribution": "World Bank World Development Indicators",
+      "year": "2023",
+      "indicatorCode": "IT.NET.BBND.P2",
+      "metricFamily": "connected-world",
+      "unitFormat": {
+        "prefix": "",
+        "suffix": " per 100 people",
+        "hideInQuestion": true
+      },
+      "rows": [
+        [
+          "🇲🇨",
+          "Monaco",
+          "55.9",
+          1
+        ],
+        [
+          "🇦🇩",
+          "Andorra",
+          "51.7",
+          2
+        ],
+        [
+          "🇱🇮",
+          "Liechtenstein",
+          "49.4",
+          3
+        ],
+        [
+          "🇫🇷",
+          "France",
+          "48.7",
+          4
+        ],
+        [
+          "🇨🇭",
+          "Switzerland",
+          "46.8",
+          5
+        ]
+      ],
+      "type": "odd-one-out",
+      "questionNote": null,
+      "options": [
+        "Home/business internet connections per 100 people"
+      ],
+      "oddOut": {
+        "flag": "🇲🇪",
+        "country": "Montenegro",
+        "value": "32.0",
+        "rank": 38
+      }
+    }
+  }
+}

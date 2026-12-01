@@ -1,0 +1,1257 @@
+{
+  "schemaVersion": 1,
+  "revision": 2,
+  "id": "THEME-power-and-fuel",
+  "themeId": "power-and-fuel",
+  "theme": "Power and Fuel",
+  "status": "playable-review-draft",
+  "sourceDatasets": [
+    "power-and-fuel-r1",
+    "power-and-fuel-r2",
+    "power-and-fuel-r3",
+    "power-and-fuel-r5",
+    "power-and-fuel-r4"
+  ],
+  "questions": [
+    {
+      "level": "Easy",
+      "answer": "People with electricity (%)",
+      "aliases": [
+        "People with electricity (%)",
+        "People with access to electricity",
+        "Access to electricity (% of population)"
+      ],
+      "hot": [],
+      "warm": [],
+      "detail": "Share of people who have access to electricity. Reported for 194 countries. Values are rounded to one decimal place.",
+      "source": "https://api.worldbank.org/v2/country/all/indicator/EG.ELC.ACCS.ZS?date=2023&format=json&per_page=400",
+      "sourceApi": "https://api.worldbank.org/v2/country/all/indicator/EG.ELC.ACCS.ZS?date=2023&format=json&per_page=400",
+      "attribution": "World Bank World Development Indicators",
+      "year": "2023",
+      "indicatorCode": "EG.ELC.ACCS.ZS",
+      "metricFamily": "power-and-fuel",
+      "unitFormat": {
+        "prefix": "",
+        "suffix": "%",
+        "hideInQuestion": true
+      },
+      "rows": [
+        [
+          "🇺🇸",
+          "United States",
+          "100.0",
+          103
+        ],
+        [
+          "🇧🇷",
+          "Brazil",
+          "99.8",
+          109
+        ],
+        [
+          "🇮🇳",
+          "India",
+          "99.5",
+          117
+        ],
+        [
+          "🇳🇬",
+          "Nigeria",
+          "61.2",
+          163
+        ],
+        [
+          "🇹🇩",
+          "Chad",
+          "12.0",
+          192
+        ],
+        [
+          "🇦🇱",
+          "Albania",
+          "100.0",
+          1
+        ],
+        [
+          "🇦🇹",
+          "Austria",
+          "100.0",
+          8
+        ],
+        [
+          "🇨🇾",
+          "Cyprus",
+          "100.0",
+          25
+        ],
+        [
+          "🇱🇺",
+          "Luxembourg",
+          "100.0",
+          60
+        ],
+        [
+          "🇻🇨",
+          "St. Vincent and the Grenadines",
+          "100.0",
+          105
+        ]
+      ],
+      "type": "choice",
+      "questionNote": null,
+      "options": [
+        "People with electricity (%)",
+        "People with clean cooking fuels (%)",
+        "People with basic drinking water (%)",
+        "People using the internet (%)"
+      ],
+      "clueSample": true
+    },
+    {
+      "level": "Moderate",
+      "answer": "Electricity from coal (%)",
+      "aliases": [
+        "Electricity from coal (%)",
+        "Electricity generated from coal",
+        "Electricity production from coal sources (% of total)"
+      ],
+      "hot": [],
+      "warm": [],
+      "detail": "Share of all electricity generated that comes from coal. Reported for 86 countries. Values are rounded to one decimal place.",
+      "source": "https://api.worldbank.org/v2/country/all/indicator/EG.ELC.COAL.ZS?date=2023&format=json&per_page=400",
+      "sourceApi": "https://api.worldbank.org/v2/country/all/indicator/EG.ELC.COAL.ZS?date=2023&format=json&per_page=400",
+      "attribution": "World Bank World Development Indicators",
+      "year": "2023",
+      "indicatorCode": "EG.ELC.COAL.ZS",
+      "metricFamily": "power-and-fuel",
+      "unitFormat": {
+        "prefix": "",
+        "suffix": "%",
+        "hideInQuestion": true
+      },
+      "rows": [
+        [
+          "🇿🇦",
+          "South Africa",
+          "81.6",
+          3
+        ],
+        [
+          "🇮🇳",
+          "India",
+          "73.7",
+          4
+        ],
+        [
+          "🇨🇳",
+          "China",
+          "61.6",
+          8
+        ],
+        [
+          "🇺🇸",
+          "United States",
+          "16.7",
+          40
+        ],
+        [
+          "🇫🇷",
+          "France",
+          "0.5",
+          78
+        ],
+        [
+          "🇧🇼",
+          "Botswana",
+          "96.9",
+          1
+        ],
+        [
+          "🇲🇦",
+          "Morocco",
+          "62.1",
+          7
+        ],
+        [
+          "🇲🇺",
+          "Mauritius",
+          "33.5",
+          25
+        ],
+        [
+          "🇸🇰",
+          "Slovakia",
+          "5.6",
+          60
+        ],
+        [
+          "🇲🇩",
+          "Moldova",
+          "0.0",
+          86
+        ]
+      ],
+      "type": "choice",
+      "questionNote": null,
+      "options": [
+        "Electricity from coal (%)",
+        "Electricity from hydropower (%)",
+        "Electricity from natural gas (%)",
+        "Electricity from nuclear power (%)"
+      ],
+      "clueSample": true
+    },
+    {
+      "level": "Easy",
+      "answer": "Renewable energy (% of energy used)",
+      "aliases": [
+        "Renewable energy (% of energy used)",
+        "Energy from renewable sources",
+        "Renewable energy consumption (% of total final energy consumption)"
+      ],
+      "hot": [],
+      "warm": [],
+      "detail": "Share of final energy used that comes from renewable sources including wood and other biomass, wind, solar, hydropower, and geothermal power. Reported for 192 countries. Values are rounded to one decimal place. Includes wood and other biomass, as well as wind, solar and hydropower.",
+      "source": "https://api.worldbank.org/v2/country/all/indicator/EG.FEC.RNEW.ZS?date=2021&format=json&per_page=400",
+      "sourceApi": "https://api.worldbank.org/v2/country/all/indicator/EG.FEC.RNEW.ZS?date=2021&format=json&per_page=400",
+      "attribution": "World Bank World Development Indicators",
+      "year": "2021",
+      "indicatorCode": "EG.FEC.RNEW.ZS",
+      "metricFamily": "power-and-fuel",
+      "unitFormat": {
+        "prefix": "",
+        "suffix": "%",
+        "hideInQuestion": true
+      },
+      "rows": [
+        [
+          "🇨🇩",
+          "DR Congo (Congo-Kinshasa)",
+          "96.3",
+          1
+        ],
+        [
+          "🇸🇴",
+          "Somalia",
+          "95.4",
+          2
+        ],
+        [
+          "🇱🇷",
+          "Liberia",
+          "93.2",
+          3
+        ],
+        [
+          "🇬🇦",
+          "Gabon",
+          "91.3",
+          4
+        ],
+        [
+          "🇺🇬",
+          "Uganda",
+          "91.0",
+          5
+        ],
+        [
+          "🇨🇫",
+          "Central African Republic",
+          "90.9",
+          6
+        ],
+        [
+          "🇪🇹",
+          "Ethiopia",
+          "90.6",
+          7
+        ],
+        [
+          "🇬🇼",
+          "Guinea-Bissau",
+          "87.4",
+          8
+        ],
+        [
+          "🇲🇬",
+          "Madagascar",
+          "83.6",
+          9
+        ],
+        [
+          "🇧🇮",
+          "Burundi",
+          "83.1",
+          10
+        ]
+      ],
+      "type": "free",
+      "questionNote": "Includes wood and other biomass, as well as wind, solar and hydropower.",
+      "options": [
+        "Renewable energy (% of energy used)"
+      ]
+    },
+    {
+      "level": "Expert",
+      "answer": "Electricity used per person (kWh)",
+      "aliases": [
+        "Electricity used per person (kWh)",
+        "Electricity use per person",
+        "Electric power consumption (kWh per capita)"
+      ],
+      "hot": [],
+      "warm": [],
+      "detail": "Average electricity use per person in a year. Reported for 146 countries. Values are rounded to one decimal place. Board ranks cover countries with reported data, excluding territories.",
+      "source": "https://api.worldbank.org/v2/country/all/indicator/EG.USE.ELEC.KH.PC?date=2023&format=json&per_page=400",
+      "sourceApi": "https://api.worldbank.org/v2/country/all/indicator/EG.USE.ELEC.KH.PC?date=2023&format=json&per_page=400",
+      "attribution": "World Bank World Development Indicators",
+      "year": "2023",
+      "indicatorCode": "EG.USE.ELEC.KH.PC",
+      "metricFamily": "power-and-fuel",
+      "unitFormat": {
+        "prefix": "",
+        "suffix": " kWh/person",
+        "hideInQuestion": true
+      },
+      "rows": [
+        [
+          "🇮🇸",
+          "Iceland",
+          "50,951.2",
+          1
+        ],
+        [
+          "🇳🇴",
+          "Norway",
+          "23,520.2",
+          2
+        ],
+        [
+          "🇧🇭",
+          "Bahrain",
+          "23,372.0",
+          3
+        ],
+        [
+          "🇶🇦",
+          "Qatar",
+          "19,973.8",
+          4
+        ],
+        [
+          "🇰🇼",
+          "Kuwait",
+          "16,496.2",
+          5
+        ],
+        [
+          "🇦🇪",
+          "United Arab Emirates",
+          "15,284.7",
+          6
+        ],
+        [
+          "🇨🇦",
+          "Canada",
+          "14,507.8",
+          7
+        ],
+        [
+          "🇫🇮",
+          "Finland",
+          "14,392.8",
+          8
+        ],
+        [
+          "🇺🇸",
+          "United States",
+          "12,710.8",
+          9
+        ],
+        [
+          "🇸🇪",
+          "Sweden",
+          "12,149.5",
+          10
+        ]
+      ],
+      "type": "free",
+      "questionNote": null,
+      "options": [
+        "Electricity used per person (kWh)"
+      ],
+      "boardLimit": 10,
+      "clueSample": false,
+      "boardHintNote": "",
+      "boardScopeNote": "Countries with reported data; territories excluded.",
+      "rankingScope": "countries-with-data",
+      "assistData": {
+        "source": "https://api.worldbank.org/v2/country/all/indicator/EG.USE.ELEC.KH.PC?date=2023&format=json&per_page=400",
+        "year": "2023",
+        "geographySource": "https://unstats.un.org/unsd/methodology/m49/overview/",
+        "countries": {
+          "IS": {
+            "name": "Iceland",
+            "rank": 1,
+            "continent": "Europe"
+          },
+          "NO": {
+            "name": "Norway",
+            "rank": 2,
+            "continent": "Europe"
+          },
+          "BH": {
+            "name": "Bahrain",
+            "rank": 3,
+            "continent": "Asia"
+          },
+          "QA": {
+            "name": "Qatar",
+            "rank": 4,
+            "continent": "Asia"
+          },
+          "KW": {
+            "name": "Kuwait",
+            "rank": 5,
+            "continent": "Asia"
+          },
+          "AE": {
+            "name": "United Arab Emirates",
+            "rank": 6,
+            "continent": "Asia"
+          },
+          "CA": {
+            "name": "Canada",
+            "rank": 7,
+            "continent": "North America"
+          },
+          "FI": {
+            "name": "Finland",
+            "rank": 8,
+            "continent": "Europe"
+          },
+          "US": {
+            "name": "United States",
+            "rank": 9,
+            "continent": "North America"
+          },
+          "SE": {
+            "name": "Sweden",
+            "rank": 10,
+            "continent": "Europe"
+          },
+          "SA": {
+            "name": "Saudi Arabia",
+            "rank": 11,
+            "continent": "Asia"
+          },
+          "KR": {
+            "name": "South Korea",
+            "rank": 12,
+            "continent": "Asia"
+          },
+          "LU": {
+            "name": "Luxembourg",
+            "rank": 13,
+            "continent": "Europe"
+          },
+          "BN": {
+            "name": "Brunei",
+            "rank": 14,
+            "continent": "Asia"
+          },
+          "AU": {
+            "name": "Australia",
+            "rank": 15,
+            "continent": "Oceania"
+          },
+          "SG": {
+            "name": "Singapore",
+            "rank": 16,
+            "continent": "Asia"
+          },
+          "OM": {
+            "name": "Oman",
+            "rank": 17,
+            "continent": "Asia"
+          },
+          "NZ": {
+            "name": "New Zealand",
+            "rank": 18,
+            "continent": "Oceania"
+          },
+          "AT": {
+            "name": "Austria",
+            "rank": 19,
+            "continent": "Europe"
+          },
+          "JP": {
+            "name": "Japan",
+            "rank": 20,
+            "continent": "Asia"
+          },
+          "RU": {
+            "name": "Russia",
+            "rank": 21,
+            "continent": "Europe"
+          },
+          "CH": {
+            "name": "Switzerland",
+            "rank": 22,
+            "continent": "Europe"
+          },
+          "BE": {
+            "name": "Belgium",
+            "rank": 23,
+            "continent": "Europe"
+          },
+          "IL": {
+            "name": "Israel",
+            "rank": 24,
+            "continent": "Asia"
+          },
+          "TT": {
+            "name": "Trinidad and Tobago",
+            "rank": 25,
+            "continent": "North America"
+          },
+          "CN": {
+            "name": "China",
+            "rank": 26,
+            "continent": "Asia"
+          },
+          "SI": {
+            "name": "Slovenia",
+            "rank": 27,
+            "continent": "Europe"
+          },
+          "FR": {
+            "name": "France",
+            "rank": 28,
+            "continent": "Europe"
+          },
+          "NL": {
+            "name": "Netherlands",
+            "rank": 29,
+            "continent": "Europe"
+          },
+          "IE": {
+            "name": "Ireland",
+            "rank": 30,
+            "continent": "Europe"
+          },
+          "DE": {
+            "name": "Germany",
+            "rank": 31,
+            "continent": "Europe"
+          },
+          "CZ": {
+            "name": "Czech Republic (Czechia)",
+            "rank": 32,
+            "continent": "Europe"
+          },
+          "DK": {
+            "name": "Denmark",
+            "rank": 33,
+            "continent": "Europe"
+          },
+          "EE": {
+            "name": "Estonia",
+            "rank": 34,
+            "continent": "Europe"
+          },
+          "BG": {
+            "name": "Bulgaria",
+            "rank": 35,
+            "continent": "Europe"
+          },
+          "MY": {
+            "name": "Malaysia",
+            "rank": 36,
+            "continent": "Asia"
+          },
+          "PT": {
+            "name": "Portugal",
+            "rank": 37,
+            "continent": "Europe"
+          },
+          "KZ": {
+            "name": "Kazakhstan",
+            "rank": 38,
+            "continent": "Asia"
+          },
+          "ES": {
+            "name": "Spain",
+            "rank": 39,
+            "continent": "Europe"
+          },
+          "RS": {
+            "name": "Serbia",
+            "rank": 40,
+            "continent": "Europe"
+          },
+          "IT": {
+            "name": "Italy",
+            "rank": 41,
+            "continent": "Europe"
+          },
+          "MT": {
+            "name": "Malta",
+            "rank": 42,
+            "continent": "Europe"
+          },
+          "LY": {
+            "name": "Libya",
+            "rank": 43,
+            "continent": "Africa"
+          },
+          "GR": {
+            "name": "Greece",
+            "rank": 44,
+            "continent": "Europe"
+          },
+          "SK": {
+            "name": "Slovakia",
+            "rank": 45,
+            "continent": "Europe"
+          },
+          "HU": {
+            "name": "Hungary",
+            "rank": 46,
+            "continent": "Europe"
+          },
+          "ME": {
+            "name": "Montenegro",
+            "rank": 47,
+            "continent": "Europe"
+          },
+          "HR": {
+            "name": "Croatia",
+            "rank": 48,
+            "continent": "Europe"
+          },
+          "PL": {
+            "name": "Poland",
+            "rank": 49,
+            "continent": "Europe"
+          },
+          "CL": {
+            "name": "Chile",
+            "rank": 50,
+            "continent": "South America"
+          },
+          "GB": {
+            "name": "United Kingdom",
+            "rank": 51,
+            "continent": "Europe"
+          },
+          "LT": {
+            "name": "Lithuania",
+            "rank": 52,
+            "continent": "Europe"
+          },
+          "BY": {
+            "name": "Belarus",
+            "rank": 53,
+            "continent": "Europe"
+          },
+          "CY": {
+            "name": "Cyprus",
+            "rank": 54,
+            "continent": "Asia"
+          },
+          "IR": {
+            "name": "Iran",
+            "rank": 55,
+            "continent": "Asia"
+          },
+          "UY": {
+            "name": "Uruguay",
+            "rank": 56,
+            "continent": "South America"
+          },
+          "BA": {
+            "name": "Bosnia and Herzegovina",
+            "rank": 57,
+            "continent": "Europe"
+          },
+          "LV": {
+            "name": "Latvia",
+            "rank": 58,
+            "continent": "Europe"
+          },
+          "TR": {
+            "name": "Turkey (Türkiye)",
+            "rank": 59,
+            "continent": "Asia"
+          },
+          "GE": {
+            "name": "Georgia",
+            "rank": 60,
+            "continent": "Asia"
+          },
+          "MK": {
+            "name": "North Macedonia",
+            "rank": 61,
+            "continent": "Europe"
+          },
+          "ZA": {
+            "name": "South Africa",
+            "rank": 62,
+            "continent": "Africa"
+          },
+          "PA": {
+            "name": "Panama",
+            "rank": 63,
+            "continent": "North America"
+          },
+          "TH": {
+            "name": "Thailand",
+            "rank": 64,
+            "continent": "Asia"
+          },
+          "BR": {
+            "name": "Brazil",
+            "rank": 65,
+            "continent": "South America"
+          },
+          "SR": {
+            "name": "Suriname",
+            "rank": 66,
+            "continent": "South America"
+          },
+          "AL": {
+            "name": "Albania",
+            "rank": 67,
+            "continent": "Europe"
+          },
+          "AR": {
+            "name": "Argentina",
+            "rank": 68,
+            "continent": "South America"
+          },
+          "TM": {
+            "name": "Turkmenistan",
+            "rank": 69,
+            "continent": "Asia"
+          },
+          "MN": {
+            "name": "Mongolia",
+            "rank": 70,
+            "continent": "Asia"
+          },
+          "MX": {
+            "name": "Mexico",
+            "rank": 71,
+            "continent": "North America"
+          },
+          "RO": {
+            "name": "Romania",
+            "rank": 72,
+            "continent": "Europe"
+          },
+          "VN": {
+            "name": "Vietnam",
+            "rank": 73,
+            "continent": "Asia"
+          },
+          "UA": {
+            "name": "Ukraine",
+            "rank": 74,
+            "continent": "Europe"
+          },
+          "MU": {
+            "name": "Mauritius",
+            "rank": 75,
+            "continent": "Africa"
+          },
+          "MD": {
+            "name": "Moldova",
+            "rank": 76,
+            "continent": "Europe"
+          },
+          "PY": {
+            "name": "Paraguay",
+            "rank": 77,
+            "continent": "South America"
+          },
+          "AM": {
+            "name": "Armenia",
+            "rank": 78,
+            "continent": "Asia"
+          },
+          "AZ": {
+            "name": "Azerbaijan",
+            "rank": 79,
+            "continent": "Asia"
+          },
+          "CR": {
+            "name": "Costa Rica",
+            "rank": 80,
+            "continent": "North America"
+          },
+          "KG": {
+            "name": "Kyrgyzstan",
+            "rank": 81,
+            "continent": "Asia"
+          },
+          "UZ": {
+            "name": "Uzbekistan",
+            "rank": 82,
+            "continent": "Asia"
+          },
+          "VE": {
+            "name": "Venezuela",
+            "rank": 83,
+            "continent": "South America"
+          },
+          "DO": {
+            "name": "Dominican Republic",
+            "rank": 84,
+            "continent": "North America"
+          },
+          "JO": {
+            "name": "Jordan",
+            "rank": 85,
+            "continent": "Asia"
+          },
+          "DZ": {
+            "name": "Algeria",
+            "rank": 86,
+            "continent": "Africa"
+          },
+          "BW": {
+            "name": "Botswana",
+            "rank": 87,
+            "continent": "Africa"
+          },
+          "EC": {
+            "name": "Ecuador",
+            "rank": 88,
+            "continent": "South America"
+          },
+          "TN": {
+            "name": "Tunisia",
+            "rank": 89,
+            "continent": "Africa"
+          },
+          "PE": {
+            "name": "Peru",
+            "rank": 90,
+            "continent": "South America"
+          },
+          "EG": {
+            "name": "Egypt",
+            "rank": 91,
+            "continent": "Africa"
+          },
+          "CO": {
+            "name": "Colombia",
+            "rank": 92,
+            "continent": "South America"
+          },
+          "TJ": {
+            "name": "Tajikistan",
+            "rank": 93,
+            "continent": "Asia"
+          },
+          "ID": {
+            "name": "Indonesia",
+            "rank": 94,
+            "continent": "Asia"
+          },
+          "CU": {
+            "name": "Cuba",
+            "rank": 95,
+            "continent": "North America"
+          },
+          "LA": {
+            "name": "Laos",
+            "rank": 96,
+            "continent": "Asia"
+          },
+          "IQ": {
+            "name": "Iraq",
+            "rank": 97,
+            "continent": "Asia"
+          },
+          "NA": {
+            "name": "Namibia",
+            "rank": 98,
+            "continent": "Africa"
+          },
+          "JM": {
+            "name": "Jamaica",
+            "rank": 99,
+            "continent": "North America"
+          },
+          "SZ": {
+            "name": "Eswatini",
+            "rank": 100,
+            "continent": "Africa"
+          },
+          "IN": {
+            "name": "India",
+            "rank": 101,
+            "continent": "Asia"
+          },
+          "SV": {
+            "name": "El Salvador",
+            "rank": 102,
+            "continent": "North America"
+          },
+          "MA": {
+            "name": "Morocco",
+            "rank": 103,
+            "continent": "Africa"
+          },
+          "GA": {
+            "name": "Gabon",
+            "rank": 104,
+            "continent": "Africa"
+          },
+          "LB": {
+            "name": "Lebanon",
+            "rank": 105,
+            "continent": "Asia"
+          },
+          "KH": {
+            "name": "Cambodia",
+            "rank": 106,
+            "continent": "Asia"
+          },
+          "PH": {
+            "name": "Philippines",
+            "rank": 107,
+            "continent": "Asia"
+          },
+          "BO": {
+            "name": "Bolivia",
+            "rank": 108,
+            "continent": "South America"
+          },
+          "GQ": {
+            "name": "Equatorial Guinea",
+            "rank": 109,
+            "continent": "Africa"
+          },
+          "KP": {
+            "name": "North Korea",
+            "rank": 110,
+            "continent": "Asia"
+          },
+          "HN": {
+            "name": "Honduras",
+            "rank": 111,
+            "continent": "North America"
+          },
+          "GT": {
+            "name": "Guatemala",
+            "rank": 112,
+            "continent": "North America"
+          },
+          "ZM": {
+            "name": "Zambia",
+            "rank": 113,
+            "continent": "Africa"
+          },
+          "SY": {
+            "name": "Syria",
+            "rank": 114,
+            "continent": "Asia"
+          },
+          "NI": {
+            "name": "Nicaragua",
+            "rank": 115,
+            "continent": "North America"
+          },
+          "LK": {
+            "name": "Sri Lanka",
+            "rank": 116,
+            "continent": "Asia"
+          },
+          "BD": {
+            "name": "Bangladesh",
+            "rank": 117,
+            "continent": "Asia"
+          },
+          "GH": {
+            "name": "Ghana",
+            "rank": 118,
+            "continent": "Africa"
+          },
+          "ZW": {
+            "name": "Zimbabwe",
+            "rank": 119,
+            "continent": "Africa"
+          },
+          "PK": {
+            "name": "Pakistan",
+            "rank": 120,
+            "continent": "Asia"
+          },
+          "MZ": {
+            "name": "Mozambique",
+            "rank": 121,
+            "continent": "Africa"
+          },
+          "SN": {
+            "name": "Senegal",
+            "rank": 122,
+            "continent": "Africa"
+          },
+          "AO": {
+            "name": "Angola",
+            "rank": 123,
+            "continent": "Africa"
+          },
+          "MM": {
+            "name": "Myanmar",
+            "rank": 124,
+            "continent": "Asia"
+          },
+          "CI": {
+            "name": "Ivory Coast (Côte d’Ivoire)",
+            "rank": 125,
+            "continent": "Africa"
+          },
+          "NP": {
+            "name": "Nepal",
+            "rank": 126,
+            "continent": "Asia"
+          },
+          "CG": {
+            "name": "Republic of the Congo (Congo-Brazzaville)",
+            "rank": 127,
+            "continent": "Africa"
+          },
+          "SD": {
+            "name": "Sudan",
+            "rank": 128,
+            "continent": "Africa"
+          },
+          "TG": {
+            "name": "Togo",
+            "rank": 129,
+            "continent": "Africa"
+          },
+          "CM": {
+            "name": "Cameroon",
+            "rank": 130,
+            "continent": "Africa"
+          },
+          "KE": {
+            "name": "Kenya",
+            "rank": 131,
+            "continent": "Africa"
+          },
+          "NG": {
+            "name": "Nigeria",
+            "rank": 132,
+            "continent": "Africa"
+          },
+          "BF": {
+            "name": "Burkina Faso",
+            "rank": 133,
+            "continent": "Africa"
+          },
+          "TZ": {
+            "name": "Tanzania",
+            "rank": 134,
+            "continent": "Africa"
+          },
+          "CD": {
+            "name": "DR Congo (Congo-Kinshasa)",
+            "rank": 135,
+            "continent": "Africa"
+          },
+          "ER": {
+            "name": "Eritrea",
+            "rank": 136,
+            "continent": "Africa"
+          },
+          "BJ": {
+            "name": "Benin",
+            "rank": 137,
+            "continent": "Africa"
+          },
+          "ET": {
+            "name": "Ethiopia",
+            "rank": 138,
+            "continent": "Africa"
+          },
+          "YE": {
+            "name": "Yemen",
+            "rank": 139,
+            "continent": "Asia"
+          },
+          "UG": {
+            "name": "Uganda",
+            "rank": 140,
+            "continent": "Africa"
+          },
+          "MG": {
+            "name": "Madagascar",
+            "rank": 141,
+            "continent": "Africa"
+          },
+          "RW": {
+            "name": "Rwanda",
+            "rank": 142,
+            "continent": "Africa"
+          },
+          "NE": {
+            "name": "Niger",
+            "rank": 143,
+            "continent": "Africa"
+          },
+          "HT": {
+            "name": "Haiti",
+            "rank": 144,
+            "continent": "North America"
+          },
+          "SS": {
+            "name": "South Sudan",
+            "rank": 145,
+            "continent": "Africa"
+          },
+          "TD": {
+            "name": "Chad",
+            "rank": 146,
+            "continent": "Africa"
+          }
+        }
+      }
+    },
+    {
+      "level": "Medium",
+      "answer": "People able to cook with clean fuels (% of population)",
+      "aliases": [
+        "People able to cook with clean fuels (% of population)",
+        "People with access to clean cooking fuels",
+        "Access to clean fuels and technologies for cooking (% of population)"
+      ],
+      "hot": [],
+      "warm": [],
+      "detail": "People who can cook with electricity or cleaner fuels rather than wood, charcoal, or coal. Reported for 192 countries. Values are rounded to one decimal place.",
+      "source": "https://api.worldbank.org/v2/country/all/indicator/EG.CFT.ACCS.ZS?date=2023&format=json&per_page=400",
+      "sourceApi": "https://api.worldbank.org/v2/country/all/indicator/EG.CFT.ACCS.ZS?date=2023&format=json&per_page=400",
+      "attribution": "World Bank World Development Indicators",
+      "year": "2023",
+      "indicatorCode": "EG.CFT.ACCS.ZS",
+      "metricFamily": "power-and-fuel",
+      "unitFormat": {
+        "prefix": "",
+        "suffix": "%",
+        "hideInQuestion": true
+      },
+      "rows": [
+        [
+          "🇦🇺",
+          "Australia",
+          "100.0",
+          3
+        ],
+        [
+          "🇦🇪",
+          "United Arab Emirates",
+          "99.0",
+          45
+        ],
+        [
+          "🇧🇬",
+          "Bulgaria",
+          "98.0",
+          63
+        ],
+        [
+          "🇨🇺",
+          "Cuba",
+          "96.0",
+          75
+        ]
+      ],
+      "type": "ranking",
+      "questionNote": "",
+      "options": [
+        "People able to cook with clean fuels (% of population)"
+      ],
+      "rankingTitle": "People able to cook with clean fuels (% of population)",
+      "contextPeriod": "2023",
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ]
+    }
+  ],
+  "countryGames": {
+    "oddOneOut": {
+      "level": "Easy",
+      "answer": "Renewable energy (% of energy used)",
+      "aliases": [
+        "Renewable energy (% of energy used)",
+        "Energy from renewable sources",
+        "Renewable energy consumption (% of total final energy consumption)"
+      ],
+      "hot": [],
+      "warm": [],
+      "detail": "Share of final energy used that comes from renewable sources including wood and other biomass, wind, solar, hydropower, and geothermal power. Reported for 192 countries. Values are rounded to one decimal place. Includes wood and other biomass, as well as wind, solar and hydropower.",
+      "source": "https://api.worldbank.org/v2/country/all/indicator/EG.FEC.RNEW.ZS?date=2021&format=json&per_page=400",
+      "sourceApi": "https://api.worldbank.org/v2/country/all/indicator/EG.FEC.RNEW.ZS?date=2021&format=json&per_page=400",
+      "attribution": "World Bank World Development Indicators",
+      "year": "2021",
+      "indicatorCode": "EG.FEC.RNEW.ZS",
+      "metricFamily": "power-and-fuel",
+      "unitFormat": {
+        "prefix": "",
+        "suffix": "%",
+        "hideInQuestion": true
+      },
+      "rows": [
+        [
+          "🇨🇩",
+          "DR Congo (Congo-Kinshasa)",
+          "96.3",
+          1
+        ],
+        [
+          "🇸🇴",
+          "Somalia",
+          "95.4",
+          2
+        ],
+        [
+          "🇱🇷",
+          "Liberia",
+          "93.2",
+          3
+        ],
+        [
+          "🇬🇦",
+          "Gabon",
+          "91.3",
+          4
+        ],
+        [
+          "🇺🇬",
+          "Uganda",
+          "91.0",
+          5
+        ]
+      ],
+      "type": "odd-one-out",
+      "questionNote": "Includes wood and other biomass, as well as wind, solar and hydropower.",
+      "options": [
+        "Renewable energy (% of energy used)"
+      ],
+      "oddOut": {
+        "flag": "🇸🇱",
+        "country": "Sierra Leone",
+        "value": "71.1",
+        "rank": 29
+      }
+    }
+  }
+}
