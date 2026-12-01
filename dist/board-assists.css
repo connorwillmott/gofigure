@@ -9,12 +9,10 @@
 .assist-actions button:disabled { opacity: .65; }
 .rank-feedback-control { display: flex; align-items: center; gap: .45rem; min-height: 44px; margin-block: .3rem; font-size: .85rem; }
 .rank-feedback-control input { flex: 0 0 18px; width: 18px; height: 18px; min-height: 18px; accent-color: var(--ink); }
-.assist-shortlist { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); border-top: 1px solid var(--ink); }
-.assist-shortlist button { border: 0; border-bottom: 1px solid var(--rule); font-size: .85rem; font-weight: 600; text-align: left; overflow-wrap: anywhere; }
-.assist-shortlist button:disabled { opacity: .45; }
-.continent-clue { font-weight: 500; font-size: .9rem; }
-.hint-reveal-note { display: block; font-size: .75rem; font-weight: 500; }
-.is-hint-reveal { background: color-mix(in srgb, var(--accent) 20%, var(--paper)); }
+.assist-shortlist { margin-block: .55rem .75rem; }
+.assist-shortlist label { display: block; margin-bottom: .3rem; font-size: .82rem; font-weight: 600; }
+.assist-shortlist select { width: 100%; min-width: 0; min-height: 44px; padding: .45rem .5rem; font-size: .95rem; }
+[data-look="arcade"] .country-answer > .value.continent-clue { font: 400 .82rem/1.35 var(--body); color: #686b69; }
 .prototype-controls { display: flex; align-items: center; flex-wrap: wrap; gap: .75rem; margin-block: .5rem; }
 .prototype-controls button { background: var(--paper); color: var(--ink); border-color: var(--paper); }
 .prototype-controls a { color: inherit; font-size: .85rem; }

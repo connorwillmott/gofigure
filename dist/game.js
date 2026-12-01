@@ -18,7 +18,7 @@ const puzzles = football ? basePuzzles : [
   basePuzzles[4],
   {...basePuzzles[3],type:"country-board",boardLimit:Math.min(basePuzzles[3].rows.length, Math.max(1, Math.trunc(Number(basePuzzles[3].boardLimit) || 7)))}
 ];
-const storageKey = (boardAssistsEnabled ? "go-figure-assist-prototype-v1-" : "") + (football ? `go-figure-football-v${payload.revision || 1}-` : "go-figure-country-v5-") + edition + (!football && payload.revision ? `-r${payload.revision}` : "");
+const storageKey = (boardAssistsEnabled ? "go-figure-assist-prototype-v2-" : "") + (football ? `go-figure-football-v${payload.revision || 1}-` : "go-figure-country-v5-") + edition + (!football && payload.revision ? `-r${payload.revision}` : "");
 const previousCountryStorageKeys = ["go-figure-country-v4-","go-figure-country-v3-","go-figure-country-v2-","go-figure-country-v1-"].map(prefix=>prefix+edition);
 const {POINTS_BY_ROUND,MAX_GAME_POINTS,maxPointsForRound,roundPoints,scoreFreeForm,scoreChoice,scoreCountryBoard} = window.GoFigureScoring;
 const statPrompt = football ? "Guess the stat" : "What do the numbers show?";
@@ -229,26 +229,23 @@ const ROW_REVEAL_STEP_MS = 260;
 const RANKING_REVEAL_STEP_MS = 420;
 function countryBoardRows(puzzle, round, finished, revealUnfound = false) {
   const hits = new Set(round.hits || []);
-  const revealed = new Set(boardAssistsEnabled ? round.revealed || [] : []);
   const entries = finished ? puzzle.rows : puzzle.rows.slice(0, puzzle.boardLimit);
   return entries.map(([flag, country, value, rank], index) => {
     const found = hits.has(index);
-    const shownByHint = revealed.has(index);
-    const known = finished || found || shownByHint;
-    const reveal = finished && revealUnfound && !found && !shownByHint && index < puzzle.boardLimit;
-    const continent = boardAssistsEnabled && round.assistUsed?.continents
+    const known = finished || found;
+    const reveal = finished && revealUnfound && !found && index < puzzle.boardLimit;
+    const continent = boardAssistsEnabled && !known
       ? puzzle.assistData?.countries?.[countryCodeFromFlag(flag)]?.continent : "";
     const hintTeams = puzzle.boardTeamHints?.[index];
     const countryLabel = known
       ? `${hintTeams?.length ? "" : entryMark(puzzle, country, flag)}${displayCountryName(country)}`
-      : continent ? `<span class="continent-clue">${continent}</span><span class="sr-only"> — hidden country</span>`
       : '<span class="country-slot" aria-hidden="true">········</span><span class="sr-only">Hidden ' + entity + '</span>';
     const countryContent = reveal
       ? `<span class="country-slot country-reveal-placeholder" aria-hidden="true">········</span><span class="country-reveal-name">${countryLabel}</span>`
       : countryLabel;
-    return `<li class="row country-answer${found ? " is-hit" : ""}${shownByHint ? " is-hint-reveal" : ""}${reveal ? " reveal-country" : ""}">
-      <span class="rank">${puzzle.unrankedBoard ? "•" : rank ?? index + 1}${teamMarks(hintTeams)}</span><span class="country">${countryContent}${shownByHint ? '<small class="hint-reveal-note">Shown by hint · 0 points</small>' : ""}</span>
-      <span class="value">${known ? (puzzle.hideBoardValues ? "" : formatFigure(puzzle, value, true)) : ""}</span></li>`;
+    return `<li class="row country-answer${found ? " is-hit" : ""}${reveal ? " reveal-country" : ""}">
+      <span class="rank">${puzzle.unrankedBoard ? "•" : rank ?? index + 1}${teamMarks(hintTeams)}</span><span class="country">${countryContent}</span>
+      <span class="value${continent ? " continent-clue" : ""}">${known ? (puzzle.hideBoardValues ? "" : formatFigure(puzzle, value, true)) : continent || ""}</span></li>`;
   });
 }
 function countryBoardView(puzzle, round, finished, revealUnfound, guessControls) {
@@ -457,20 +454,23 @@ function boardReport(puzzle, round) {
   return `You found ${(round.hits || []).length} of ${puzzle.boardLimit} ${entities} on the board.${cost ? ` ${cost} hint ${cost === 1 ? "point" : "points"} deducted.` : ""}${boardAssistsEnabled && round.lastMissFeedback ? ` Last guess: ${round.lastMissFeedback}` : ""}`;
 }
 function boardAssistView(puzzle, round) {
-  const names = {shortlist:"Show country shortlist", continents:"Show continents", reveal:"Reveal one country"};
-  const actions = Object.entries(names).map(([type, label]) => `<button type="button" data-board-assist="${type}" ${round.assistUsed?.[type] ? "disabled" : ""}>${round.assistUsed?.[type] ? "✓ " : ""}${label} · −1 point</button>`).join("");
-  const list = round.assistUsed?.shortlist ? `<div class="assist-shortlist" aria-label="Country shortlist">${round.shortlistOrder.map(code => {
-    const country = countryCatalog.find(c => c.code === code);
-    const used = round.guesses.includes(`iso:${code}`) || (round.revealed || []).some(i => countryCodeFromFlag(puzzle.rows[i][0]) === code);
-    return `<button type="button" data-shortlist-code="${code}" ${used ? "disabled" : ""}>${country.flag} ${country.name}</button>`;
-  }).join("")}</div><p class="message">Choose a name, then press Guess.</p>` : "";
-  return `<details class="board-assists" ${round.assistsOpen ? "open" : ""}><summary>Need a clue?</summary>
-    <p class="message">Hints cost 1 point each without using a guess. Scores cannot go below zero.</p>
-    <div class="assist-actions">${actions}</div>
+  const unlocked = round.assistUsed?.shortlist;
+  const list = unlocked ? `<div class="assist-shortlist">
+    <label for="board-shortlist">Country shortlist · all remaining guesses</label>
+    <select id="board-shortlist" aria-label="Choose from country shortlist">
+      <option value="">Choose a country</option>
+      ${round.shortlistOrder.map(code => {
+        const country = countryCatalog.find(c => c.code === code);
+        return `<option value="${code}" data-shortlist-code="${code}" ${round.guesses.includes(`iso:${code}`) ? "disabled" : ""}>${country.flag} ${country.name}</option>`;
+      }).join("")}
+    </select>
+  </div>` : "";
+  return `<details class="board-assists" ${round.assistsOpen ? "open" : ""}><summary>Need a shortlist?</summary>
+    <p class="message">Unlock once for 1 point. Reuse it for every remaining guess. Continents and miss feedback are free.</p>
+    <div class="assist-actions"><button type="button" data-board-assist="shortlist" ${unlocked ? "disabled" : ""}>${unlocked ? "✓ Shortlist unlocked" : "Unlock country shortlist"} · −1 point once</button></div>
     <label class="rank-feedback-control"><input type="checkbox" id="assist-rank-feedback" ${round.rankFeedback !== false ? "checked" : ""}> Show the rank after a miss · free</label>
-    ${list}
-    ${round.assistUsed?.continents ? `<p class="message geography-note">Continent clues follow <a href="${puzzle.assistData.geographySource}" target="_blank" rel="noopener noreferrer">UN regions</a>.</p>` : ""}
-  </details>`;
+    <p class="message geography-note">Continent descriptions follow <a href="${puzzle.assistData.geographySource}" target="_blank" rel="noopener noreferrer">UN regions</a>.</p>
+  </details>${list}`;
 }
 function countryGuessView(status, remaining) {
   return `<form id="country-guess-form" autocomplete="off">
@@ -890,22 +890,21 @@ function show(focus, answerHaptic, questionTransition = false) {
       game.querySelector("#assist-rank-feedback").onchange = event => { round.rankFeedback = event.target.checked; save(); };
       for (const button of game.querySelectorAll("[data-board-assist]")) button.onclick = () => {
         const type = button.dataset.boardAssist;
-        if (!boardAssists.use(round, type, puzzle.boardLimit)) return;
-        if (type === "shortlist") round.shortlistOrder = shuffled(puzzle.assistData.shortlist);
-        round.assistsOpen = type === "shortlist";
+        if (!boardAssists.use(round, type)) return;
+        round.shortlistOrder = [...puzzle.assistData.shortlist].sort((a, b) =>
+          countryCatalog.find(c => c.code === a).name.localeCompare(countryCatalog.find(c => c.code === b).name));
+        round.assistsOpen = false;
         save();
         show();
       };
-      for (const button of game.querySelectorAll("[data-shortlist-code]")) button.onclick = () => {
-        const country = countryCatalog.find(c => c.code === button.dataset.shortlistCode);
+      const select = game.querySelector("#board-shortlist");
+      if (select) select.onchange = () => {
+        const country = countryCatalog.find(c => c.code === select.value);
+        if (!country) return;
         const input = game.querySelector("#country-guess-form input");
         input.value = country.name;
         input.dataset.countryCode = country.code;
-        round.assistsOpen = false;
-        panel.open = false;
-        save();
-        input.focus({preventScroll:true});
-        keepCountryGuessVisible();
+        input.dataset.fromShortlist = "true";
       };
     }
     const countryGuessForm = game.querySelector("#country-guess-form");
@@ -930,19 +929,24 @@ function show(focus, answerHaptic, questionTransition = false) {
         input.focus({preventScroll: true});
       }
       function refreshCountryGuess() {
+        const usedShortlist = input.dataset.fromShortlist === "true";
         game.querySelector(".country-board").innerHTML = countryBoardRows(puzzle, round, false).join("");
         status.textContent = round.boardFeedback;
         help.textContent = countryGuessHelp(maxPoints - round.guesses.length);
         if (boardAssistsEnabled) for (const button of game.querySelectorAll("[data-shortlist-code]")) {
           const code = button.dataset.shortlistCode;
-          button.disabled = round.guesses.includes(`iso:${code}`) || (round.revealed || []).some(i => countryCodeFromFlag(puzzle.rows[i][0]) === code);
+          button.disabled = round.guesses.includes(`iso:${code}`);
         }
+        const shortlist = game.querySelector("#board-shortlist");
+        if (shortlist) shortlist.value = "";
         closeSuggestions();
         countryGuessForm.reset();
         delete input.dataset.countryCode;
-        input.focus({preventScroll: true});
-
-        keepCountryGuessVisible();
+        delete input.dataset.fromShortlist;
+        if (!usedShortlist) {
+          input.focus({preventScroll: true});
+          keepCountryGuessVisible();
+        }
       }
 
       countryGuessForm.onsubmit = event => {
@@ -965,11 +969,6 @@ function show(focus, answerHaptic, questionTransition = false) {
         const matchesRow = row => (code && countryCodeFromFlag(row[0]) === code) || (football ? footballGuessKey(row[1]) : canonicalCountry(row[1])) === canonicalGuess;
         const hitIndex = puzzle.rows.findIndex(matchesRow);
         const onBoard = hitIndex >= 0 && hitIndex < puzzle.boardLimit;
-        if (boardAssistsEnabled && (round.revealed || []).includes(hitIndex)) {
-          round.boardFeedback = "That answer was revealed by a hint. No guess used.";
-          refreshCountryGuess();
-          return;
-        }
         round.guesses.push(guess);
         if (onBoard) {
           round.hits ||= [];
@@ -1005,6 +1004,7 @@ function show(focus, answerHaptic, questionTransition = false) {
       });
       input.addEventListener("input", () => {
         delete input.dataset.countryCode;
+        delete input.dataset.fromShortlist;
         const matches = countrySuggestions(input.value, football ? footballGuessCatalog : countryCatalog);
         list.innerHTML = matches.map((country, index) => `<li id="country-suggestion-${index}" role="option" aria-selected="false" data-country-suggestion="${index}" data-country-code="${country.code}" data-country-name="${encodeURIComponent(country.name)}"><span aria-hidden="true">${country.flag}</span> ${country.name}</li>`).join("");
         list.hidden = matches.length === 0;

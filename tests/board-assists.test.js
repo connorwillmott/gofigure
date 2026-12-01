@@ -5,33 +5,26 @@ const path = require('node:path');
 const api = require('../dist/board-assists.js');
 const fresh = () => ({score:null, hits:[], guesses:[]});
 
-test('each distinct paid hint costs exactly one point and cannot be purchased twice', () => {
+test('one shortlist unlock costs one point for the entire round and cannot charge again', () => {
   const round = fresh();
-  assert.equal(api.use(round, 'shortlist', 9), true);
-  assert.equal(api.use(round, 'shortlist', 9), false);
+  assert.equal(api.use(round, 'shortlist'), true);
   assert.equal(api.cost(round), 1);
-  assert.equal(api.use(round, 'continents', 9), true);
-  assert.equal(api.cost(round), 2);
-  assert.equal(api.use(round, 'unknown', 9), false);
-  round.score = 0;
-  assert.equal(api.use(round, 'reveal', 9), false);
+  for (let i=0;i<5;i++) {
+    assert.equal(api.use(round, 'shortlist'), false);
+    round.guesses.push(`guess-${i}`);
+    assert.equal(api.cost(round),1);
+  }
+  assert.equal(api.use(fresh(),'continents'),false);
+  assert.equal(api.use(fresh(),'reveal'),false);
+  assert.equal(api.use({...fresh(),score:0},'shortlist'),false);
 });
-test('round scores deduct actual hint costs, stay at zero or above, and cap at five', () => {
-  for (let hits = 0; hits <= 5; hits++) for (let hints = 0; hints <= 3; hints++) {
-    const round = {...fresh(), hits:Array.from({length:hits}, (_,i)=>i), assistUsed:Object.fromEntries(api.TYPES.slice(0,hints).map(t=>[t,true]))};
-    assert.equal(api.score(round), Math.max(0, hits-hints));
+test('default continent descriptions are free and only a shortlist unlock changes the score', () => {
+  for (let hits=0;hits<=5;hits++) for (const paid of [false,true]) {
+    const round={...fresh(),hits:Array.from({length:hits},(_,i)=>i),assistUsed:{shortlist:paid}};
+    assert.equal(api.score(round),Math.max(0,hits-(paid?1:0)));
   }
   assert.equal(api.score({...fresh(),hits:[0,0,1]}),2);
   assert.equal(api.score({...fresh(),hits:[0,1,2,3,4,5,6]}),5);
-});
-test('an answer reveal skips hits, adds no credited answer, and spends no guess', () => {
-  const round = {...fresh(),hits:[0,1],guesses:['iso:IN','iso:CN']};
-  assert.equal(api.use(round, 'reveal', 9),true);
-  assert.deepEqual(round.revealed,[2]);
-  assert.deepEqual(round.hits,[0,1]);
-  assert.equal(round.guesses.length,2);
-  assert.equal(api.score(round),1);
-  assert.equal(api.use({...fresh(),hits:[0,1]},'reveal',2),false);
 });
 test('miss feedback gives a real source rank and never invents one for missing data', () => {
   const data={countries:{BR:{name:'Brazil',rank:10}}};
