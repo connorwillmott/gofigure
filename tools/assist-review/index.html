@@ -22,7 +22,7 @@
 <body>
 <header class="shell mast">
   <h1 class="brand">Go Figure</h1>
-  <div class="mast-actions"><span class="progress" id="progress"></span><button class="help-button" type="button" id="how-to-play-open" aria-label="How to play" aria-haspopup="dialog" aria-controls="how-to-play-dialog"><span aria-hidden="true">i</span></button><button class="text-button" type="button" id="restart" hidden>Start over</button></div>
+  <div class="mast-actions"><span class="progress" id="progress"></span><button class="help-button" type="button" id="how-to-play-open" aria-label="How to play" aria-haspopup="dialog" aria-controls="how-to-play-dialog"><span aria-hidden="true">i</span></button></div>
 </header>
 <div class="shell round-track" id="round-track" aria-hidden="true" hidden><span></span><span></span><span></span><span></span><span></span></div>
 <main class="shell" id="game"><p role="status">Loading playable draft…</p></main>
@@ -31,10 +31,6 @@
   <label class="rank-feedback-control"><input type="checkbox" id="prototype-rank-feedback" checked> Show ranks after missed guesses</label>
   <div class="theme-review-picker"><label for="theme-select">Theme</label><select id="theme-select" aria-label="Choose a country theme"></select></div>
 </details>
-<dialog class="restart" id="restart-dialog" aria-labelledby="restart-title">
-  <h2 id="restart-title">Start over?</h2><p>This clears your current guesses and score.</p>
-  <form method="dialog"><button value="cancel" autofocus>Cancel</button><button class="primary" value="restart">Start over</button></form>
-</dialog>
 <dialog class="how-to-play-dialog" id="how-to-play-dialog" aria-labelledby="how-to-play-title">
   <div class="instructions-heading"><h2 id="how-to-play-title">How to play</h2><form method="dialog"><button class="text-button instructions-close" aria-label="Close instructions">×</button></form></div>
   <div id="how-to-play-content"></div><form class="instructions-actions" method="dialog"><button class="primary" autofocus>Got it</button></form>

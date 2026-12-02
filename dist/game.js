@@ -85,12 +85,10 @@ function footballQuestionNote(note = "") {
 const game = document.querySelector("#game");
 const progress = document.querySelector("#progress");
 const roundTrack = document.querySelector("#round-track");
-const restart = document.querySelector("#restart");
-const restartDialog = document.querySelector("#restart-dialog");
 const analytics = reviewMode ? {track() {}} : (window.GoFigureAnalytics || {track() {}});
 const questionProperties = (puzzle, round) => ({
   edition,
-  question_number: state.index + 1,
+  question_number: puzzles.indexOf(puzzle) + 1,
   question_type: puzzle.type,
   difficulty: puzzle.level,
   answer_mode: round.converted ? "converted_choice" : puzzle.type === "choice" ? "multiple_choice" : puzzle.type === "ranking" ? "ranking" : puzzle.type === "country-board" ? "country_board" : puzzle.type === "odd-one-out" ? "odd_one_out" : "free_form",
@@ -129,6 +127,7 @@ function restore() {
   });
 }
 let state = restore();
+let reviewIndex = null;
 if (boardAssistsEnabled) window.GoFigureJumpToBoard = () => {
   state = fresh();
   state.index = 4;
@@ -149,15 +148,6 @@ function startDailyGame() {
   save();
   show("heading");
 }
-restart.onclick = () => { restartDialog.returnValue = ""; restartDialog.showModal(); };
-restartDialog.addEventListener("close", () => {
-  if (restartDialog.returnValue !== "restart") return;
-  analytics.track("game_restarted", { edition, question_style: questionStyle, question_reached: state ? Math.min(state.index + 1, puzzles.length) : 0 });
-  state = null;
-  feedback = "";
-  save();
-  show("heading");
-});
 const {normalize, canonicalCountry, countrySuggestions} = window.GoFigureText;
 const countryRegionNames = new Intl.DisplayNames(["en"],{type:"region"});
 const countryNameOverrides = {
@@ -620,7 +610,6 @@ function dailyThemeBanner() {
 }
 function show(focus, answerHaptic, questionTransition = false) {
   game.classList.remove("country-miss-flash");
-  restart.hidden = state === null;
   roundTrack.hidden = state === null;
   if (state === null) {
     progress.textContent = "";
@@ -642,13 +631,24 @@ function show(focus, answerHaptic, questionTransition = false) {
     if (focus) focusScreenStart(theme ? "#daily-theme-title" : "#start");
     return;
   }
-  const { index, rounds } = state;
+  const {rounds} = state;
+  const index = reviewIndex ?? state.index;
   const puzzle = puzzles[index];
-  for (const [step, segment] of [...roundTrack.children].entries()) {
-    segment.classList.toggle("played", step < index || rounds[step]?.score != null);
-    segment.classList.toggle("current", step === index);
-  }
-  progress.textContent = puzzle ? `Round ${index + 1} of ${puzzles.length}` : "Puzzle complete";
+  roundTrack.removeAttribute("aria-hidden");
+  roundTrack.setAttribute("role", "navigation");
+  roundTrack.setAttribute("aria-label", "Review answered questions");
+  roundTrack.innerHTML = rounds.map((round, step) => {
+    const answered = round.score !== null;
+    const reachable = answered || step === state.index;
+    return `<button type="button" class="${answered ? "played " : ""}${step === index ? "current" : ""}" data-review-round="${step}" aria-label="${answered ? "Review" : "Go to"} round ${step + 1}" ${step === index ? 'aria-current="step"' : ""} ${reachable ? "" : "disabled"}>${String(step+1).padStart(2,"0")}</button>`;
+  }).join("");
+  for(const button of roundTrack.querySelectorAll("[data-review-round]")) button.onclick = () => {
+    const selected = Number(button.dataset.reviewRound);
+    reviewIndex = selected === state.index ? null : selected;
+    feedback = "";
+    show("heading");
+  };
+  progress.textContent = puzzle ? `${reviewIndex !== null ? "Reviewing round" : "Round"} ${index + 1} of ${puzzles.length}` : "Puzzle complete";
   if (!puzzle) {
     const total = rounds.reduce((sum, round) => sum + roundPoints(round), 0);
     if (!state.analyticsCompleted) {
@@ -677,10 +677,15 @@ function show(focus, answerHaptic, questionTransition = false) {
         let outcome = item.type === "ranking" && round.outcome === "Partial credit"
           ? rankingCreditLabel(round, maxPoints)
           : round.outcome || (round.solved ? "Solved" : "Gave up");
-        return `<li class="result-row"><div><strong>${item.answer}</strong><div class="result-note">${outcome}</div></div><span class="result-points">${roundPoints(round)}/${maxPoints}</span></li>`;
+        return `<li class="result-row"><button type="button" class="review-answer" data-review-answer="${i}" aria-label="Review round ${i+1}: ${item.answer}"><strong>${item.answer}</strong><span class="result-note">${outcome}</span></button><span class="result-points">${roundPoints(round)}/${maxPoints}</span></li>`;
       }).join("")}</ol>
-      <div class="controls"><button type="button" class="primary" id="copy">Share score</button></div>
+      <div class="controls"><button type="button" class="primary" id="copy">Share score</button><button type="button" class="text-button" id="review-answers">Review answers</button></div>
       <p class="message" role="status" id="copy-status"></p><textarea class="share" id="share-text" aria-label="Score text" readonly hidden></textarea></section>`;
+    game.querySelector("#review-answers").onclick = () => { reviewIndex = 0; show("heading"); };
+    for(const button of game.querySelectorAll("[data-review-answer]")) button.onclick = () => {
+      reviewIndex = Number(button.dataset.reviewAnswer);
+      show("heading");
+    };
     game.querySelector("#copy").onclick = async () => {
       const shareUrl = boardAssistsEnabled ? new URL("./", location.href) : new URL("https://playgofigure.com/");
       if (boardAssistsEnabled) shareUrl.searchParams.set("theme", payload.themeId);
@@ -726,7 +731,7 @@ function show(focus, answerHaptic, questionTransition = false) {
     return;
   }
   const round = rounds[index];
-  if (!round.analyticsStartedAt) {
+  if (!round.analyticsStartedAt && reviewIndex === null) {
     round.analyticsStartedAt = Date.now();
     save();
     analytics.track("question_started", questionProperties(puzzle, round));
@@ -812,7 +817,7 @@ function show(focus, answerHaptic, questionTransition = false) {
       ${!rankingPartial && round.pairReport ? `<p>${round.pairReport}</p>` : ""}
       <p class="source-line">${puzzle.year} · <a href="${puzzle.source}" target="_blank" rel="noopener noreferrer">${puzzle.attribution}</a>${(puzzle.additionalSources || []).map(source => ` · <a href="${source.url}" target="_blank" rel="noopener noreferrer">${source.label}</a>`).join("")}</p>
       <details class="measure-details"><summary>About this measure</summary><p>${puzzle.detail.replace(/^2022 · /,"")}</p></details></section>
-      <div class="controls"><button class="primary" id="next">${index === puzzles.length - 1 ? "See score" : "Next round"}</button></div>`
+      <div class="controls"><button class="primary" id="next">${reviewIndex !== null ? (state.index >= puzzles.length ? "Back to score" : "Back to current round") : index === puzzles.length - 1 ? "See score" : "Next round"}</button></div>`
     : `
       ${ranking || countryBoard || oddOneOut ? "" : choice ? `${round.converted ? `<p class="message">Choice mode · up to ${Math.min(2,maxPoints)} ${Math.min(2,maxPoints)===1?"point":"points"} for this question.</p>` : ""}${choiceView(round)}` : `<form><input aria-label="Your guess" aria-describedby="guess-help" name="guess" placeholder="Type your guess" maxlength="120" autocomplete="off" required><button class="primary">Guess</button></form>
       <p class="message guess-status${feedback ? " is-wrong" : ""}" role="status">${guessStatus}</p>
@@ -841,6 +846,11 @@ function show(focus, answerHaptic, questionTransition = false) {
   };
   if (finished) {
     game.querySelector("#next").onclick = () => {
+      if(reviewIndex !== null) {
+        reviewIndex = null;
+        show("heading");
+        return;
+      }
       state.index++;
       feedback = "";
       save();
@@ -1009,7 +1019,8 @@ function show(focus, answerHaptic, questionTransition = false) {
       save();show("reveal");
     };
     for(const button of game.querySelectorAll("[data-choice]")) button.onclick=()=>{
-      round.solved=round.options[Number(button.dataset.choice)]===puzzle.answer;
+      round.selectedAnswer=round.options[Number(button.dataset.choice)];
+      round.solved=round.selectedAnswer===puzzle.answer;
       round.score=scoreChoice(state.index,round.solved,round.converted,round.guesses.length);
       round.outcome=round.solved ? (round.converted ? "Correct with choices" : "Correct") : "Incorrect";
       trackQuestionCompleted(puzzle, round);

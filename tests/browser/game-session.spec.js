@@ -104,6 +104,14 @@ test('a player can complete all five rounds, earn a scorecard, and resume after 
   expect(sharedData.copied).toContain('https://playgofigure.com/');
   expect(sharedData.shares[0].text).toBe(sharedData.copied);
   expect(sharedData.shares[0]).not.toHaveProperty('url');
+  for(let i=0;i<5;i++) {
+    await page.locator(`[data-review-answer="${i}"]`).click();
+    await expect(page.locator('.reveal')).toBeVisible();
+    await expect(page.locator('[data-choice],#country-guess-form,#commit')).toHaveCount(0);
+    await page.getByRole('button',{name:'Back to score',exact:true}).click();
+    await expect(page.getByRole('heading',{name:/\/ 15/})).toBeVisible();
+  }
+
 });
 
 test('Football leads with the daily theme and keeps instructions in the first-visit modal', async ({page}) => {
@@ -125,18 +133,49 @@ test('Football leads with the daily theme and keeps instructions in the first-vi
   await expect(page.getByText('Round 1 of 5')).toBeVisible();
 });
 
-test('start-over returns to the instructions at a phone width', async ({page}) => {
-  await page.setViewportSize({width: 390, height: 844});
+test('submitted answers can be reviewed without restarting or changing progress', async ({page}) => {
+  await page.setViewportSize({width:390,height:844});
   await page.goto('/?game=RF-001&review=1');
   await dismissInstructions(page);
-  await page.getByRole('button', {name: 'Start puzzle'}).click();
-  await chooseAnswer(page, edition.questions[0].answer);
-  await expect(page.locator('#restart')).toBeVisible();
-  await page.getByRole('button', {name: 'Start over'}).click();
-  await expect(page.getByRole('dialog', {name: 'Start over?'})).toBeVisible();
-  await page.getByRole('button', {name: 'Start over', exact: true}).last().click();
-  await expect(page.locator('#how-to-play-dialog')).toBeHidden();
-  await expect(page.getByRole('button', {name: 'How to play'})).toBeVisible();
+  await page.getByRole('button',{name:'Start puzzle',exact:true}).click();
+  await expect(page.getByRole('button',{name:'Start over',exact:true})).toHaveCount(0);
+  await expect(page.getByRole('button',{name:'Go to round 3',exact:true})).toBeDisabled();
+  await chooseAnswer(page,edition.questions[0].answer);
+  await page.getByRole('button',{name:'Review round 1',exact:true}).click();
+  await expect(page.locator('.outcome')).toContainText('Correct');
+  await expect(page.locator('[data-choice]')).toHaveCount(0);
+  await expect(page.locator('#progress')).toContainText('Reviewing round 1');
+  await page.getByRole('button',{name:'Back to current round',exact:true}).click();
+  await expect(page.locator('#progress')).toHaveText('Round 2 of 5');
+  await page.reload();
+  await expect(page.locator('#progress')).toHaveText('Round 2 of 5');
+});
+
+test('Football answer review preserves given-up scores and the completed game', async ({page}) => {
+  await page.setViewportSize({width:375,height:667});
+  await page.goto('/nfl/?review=1&day=1');
+  await dismissInstructions(page);
+  await page.getByRole('button',{name:'Start puzzle',exact:true}).click();
+  for(let i=0;i<5;i++) {
+    await page.getByRole('button',{name:'Give up',exact:true}).click();
+    await expect(page.locator('.points-earned')).toContainText(`0 / ${i+1}`);
+    await page.getByRole('button',{name:i===4?'See score':'Next round',exact:true}).click();
+  }
+  await expect(page.getByRole('heading',{name:'0 / 15',exact:true})).toBeVisible();
+  const scores = await page.locator('.result-points').allTextContents();
+  await page.getByRole('button',{name:'Review answers',exact:true}).click();
+  for(let i=0;i<5;i++) {
+    await page.getByRole('button',{name:`Review round ${i+1}`,exact:true}).click();
+    await expect(page.locator('#progress')).toHaveText(`Reviewing round ${i+1} of 5`);
+    await expect(page.locator('.reveal')).toBeVisible();
+    await expect(page.locator('[data-choice], #country-guess-form, #commit')).toHaveCount(0);
+    await expect(page.getByRole('button',{name:'Give up',exact:true})).toHaveCount(0);
+  }
+  await page.getByRole('button',{name:'Back to score',exact:true}).click();
+  expect(await page.locator('.result-points').allTextContents()).toEqual(scores);
+  await page.reload();
+  await expect(page.getByRole('heading',{name:'0 / 15',exact:true})).toBeVisible();
+  await expect(page.getByRole('button',{name:'Start over',exact:true})).toHaveCount(0);
 });
 
 test.describe('short phone viewport', () => {
