@@ -56,14 +56,16 @@ const totalCountryBoardMetrics = new Set([
 ]);
 function countryBoardContextTitle(puzzle) {
   let metric = puzzle.answer;
-  if (totalCountryBoardMetrics.has(metric) && !/^(?:total|gross)\b/i.test(metric)) {
+  if ((puzzle.totalMeasure || totalCountryBoardMetrics.has(metric)) && !/\b(?:total|gross)\b/i.test(metric)) {
     metric = `total ${metric[0].toLowerCase()}${metric.slice(1)}`;
   } else {
     metric = `${metric[0].toLowerCase()}${metric.slice(1)}`;
   }
   const unit = puzzle.unitFormat?.suffix;
   if (unit?.startsWith("%") && !metric.includes("%")) metric += ` (${unit})`;
-  return `Top ${puzzle.boardLimit} · ${metric}`;
+  const scopePhrases = {Islands: ' island countries', Americas: ' in the Americas', Mediterranean: ' Mediterranean countries', 'East Asia & Pacific': ' in East Asia and the Pacific'};
+  const scope = puzzle.sourceScope && puzzle.sourceScope !== 'world' ? scopePhrases[puzzle.sourceScope] || ` in ${puzzle.sourceScope}` : '';
+  return `Top ${puzzle.boardLimit}${scope} · ${metric}`;
 }
 const footballPositions = {
   quarterbacks: "QBs",
@@ -804,7 +806,7 @@ function show(focus, answerHaptic, questionTransition = false) {
       role="group" aria-label="${resultLabel}. ${round.score} of ${maxPoints} ${pointUnit} earned.">
       <p class="outcome" role="status">${resultLabel}</p>
       <p class="points-earned"><span aria-hidden="true">${round.score ? "+" : ""}<span data-score-counter>${round.score && animateScore ? "0" : round.score}</span> / ${maxPoints} ${pointUnit}</span><span class="sr-only">${round.score} of ${maxPoints} ${pointUnit} earned</span></p>
-      <h2 id="answer" class="answer-title${compactResultTitle ? " answer-context-title" : ""}">${fewestStat || puzzle.rankingTitle || puzzle.answer}</h2>
+      <h2 id="answer" class="answer-title${compactResultTitle ? " answer-context-title" : ""}">${countryBoard && !football ? contextTitle : fewestStat || puzzle.rankingTitle || puzzle.answer}</h2>
       ${rankingPartial ? '<p class="message ranking-credit-rule">' + (round.rankingScoring === "pairs" ? "Partial credit for each pair in the right order." : '1 point for each ' + (football ? "entry" : "country") + ' in the right spot.') + '</p>' : ""}
     </div>` : "";
   game.innerHTML = `

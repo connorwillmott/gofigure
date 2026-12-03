@@ -31,9 +31,12 @@ test('all fifteen approved country themes have consecutive dates, complete conte
   for(const [i,themeId] of approval.countryThemes.entries()){
     const day=new Date(Date.UTC(2026,11,1+i)).toISOString().slice(0,10);
     const {game}=await load(day+'T20:00:00Z');
-    assert.equal(game.payload.themeId,themeId);
+    const override=approval.countryDateOverrides?.[day];
+    const original=override
+      ? JSON.parse(fs.readFileSync(path.join(root,override.payload)))
+      : JSON.parse(fs.readFileSync(path.join(root,'content/theme-editions',source.themes.find(t=>t.themeId===themeId).file)));
+    assert.equal(game.payload.themeId,original.themeId);
     assert.equal(game.payload.status,'approved');
-    const original=JSON.parse(fs.readFileSync(path.join(root,'content/theme-editions',source.themes.find(t=>t.themeId===themeId).file)));
     const serialized=JSON.parse(JSON.stringify(game.payload));
     assert.deepEqual(serialized,{...original,status:'approved'});
     const board=game.payload.questions[3];
@@ -41,4 +44,14 @@ test('all fifteen approved country themes have consecutive dates, complete conte
   }
   const after=await load('2026-12-16T20:00:00Z');
   assert.equal(after.game.payload,null,'no repeats after the approved runway');
+});
+
+test('December 3 replacement switches at Pacific midnight and leaves adjacent games intact',async()=>{
+  assert.equal((await load('2026-12-03T07:59:59.999Z')).game.edition,'THEME-what-we-eat');
+  const atMidnight=(await load('2026-12-03T08:00:00.000Z')).game;
+  assert.equal(atMidnight.edition,'THEME-big-and-small');
+  assert.equal(atMidnight.gameDate,'2026-12-03');
+  assert.equal(atMidnight.payload.theme,'Big and Small');
+  assert.deepEqual(Array.from(atMidnight.payload.questions.slice(0,2),q=>q.answer),['Population','Land area']);
+  assert.equal((await load('2026-12-04T08:00:00Z')).game.edition,'THEME-breakfast-table');
 });

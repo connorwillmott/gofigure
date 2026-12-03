@@ -32,6 +32,23 @@ def outputs():
         pending['dist/content/' + relative] = payload
         scheduled.append(dict(date=(start + timedelta(days=index)).isoformat(), edition=entry['id']))
     assert len(entries) == len({r['id'] for r in entries}) == 15
+    # Explicit single-date replacements do not rebuild or promote other drafts.
+    approval_dates = {}
+    for day, override in approval.get('countryDateOverrides', {}).items():
+        assert override['approvedDate'] <= day, 'An override must be approved before its release date'
+        slot = next((r for r in scheduled if r['date'] == day), None)
+        assert slot is not None, f'Override date is outside the approved lineup: {day}'
+        name = override['payload']
+        assert name.startswith('content/approved-country-editions/') and name.endswith('.json')
+        payload = read(name)
+        assert payload['status'] == 'approved'
+        approval_dates[payload['id']] = override['approvedDate']
+        position = next(i for i, entry in enumerate(entries) if entry['id'] == slot['edition'])
+        relative = 'themes/' + Path(name).name
+        entries[position] = dict(id=payload['id'], index=entries[position]['index'], file=relative, theme=payload['theme'])
+        slot['edition'] = payload['id']
+        pending['dist/content/' + relative] = payload
+    assert len(entries) == len({r['id'] for r in entries}) == 15
     manifest['themeEditions'] = entries
     manifest['releaseSchedule'] = scheduled
     pending['dist/content/manifest.json'] = manifest
@@ -39,7 +56,7 @@ def outputs():
     pending['content/release-queue.json'] = queue
     status = read('content/review-status.json')
     for entry in entries:
-        status['games'][entry['id']] = dict(approved=True, approvalBasis='explicit-release-request', approvedAt=approval['approvedDate'], automatedValidation=True)
+        status['games'][entry['id']] = dict(approved=True, approvalBasis='explicit-release-request', approvedAt=approval_dates.get(entry['id'], approval['approvedDate']), automatedValidation=True)
     pending['content/review-status.json'] = status
     review = read('dist/nfl/review-schedule.json')
     old = read('dist/nfl/schedule.json')

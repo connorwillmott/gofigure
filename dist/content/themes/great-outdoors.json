@@ -1,0 +1,1427 @@
+{
+  "schemaVersion": 1,
+  "revision": 3,
+  "id": "THEME-great-outdoors",
+  "themeId": "great-outdoors",
+  "theme": "The Great Outdoors",
+  "status": "approved",
+  "questions": [
+    {
+      "totalMeasure": false,
+      "type": "choice",
+      "answer": "Land covered by forests (%)",
+      "rows": [
+        [
+          "🇧🇷",
+          "Brazil",
+          "58.5",
+          31
+        ],
+        [
+          "🇨🇦",
+          "Canada",
+          "42.0",
+          65
+        ],
+        [
+          "🇮🇳",
+          "India",
+          "24.4",
+          111
+        ],
+        [
+          "🇬🇧",
+          "United Kingdom",
+          "13.5",
+          137
+        ],
+        [
+          "🇪🇬",
+          "Egypt",
+          "0.0",
+          191
+        ],
+        [
+          "🇵🇬",
+          "Papua New Guinea",
+          "75.2",
+          9
+        ],
+        [
+          "🇯🇵",
+          "Japan",
+          "68.3",
+          19
+        ],
+        [
+          "🇵🇪",
+          "Peru",
+          "52.7",
+          46
+        ],
+        [
+          "🇱🇰",
+          "Sri Lanka",
+          "34.4",
+          89
+        ],
+        [
+          "🇧🇩",
+          "Bangladesh",
+          "14.4",
+          135
+        ]
+      ],
+      "year": "2024",
+      "source": "https://api.worldbank.org/v2/country/all/indicator/AG.LND.FRST.ZS?date=2024&format=json&per_page=400",
+      "attribution": "World Bank",
+      "detail": "Land covered by forests (%).  Ranked among 191 countries reporting the same source year; territories are excluded. All values use one decimal place.",
+      "indicatorCode": "AG.LND.FRST.ZS",
+      "options": [
+        "Land covered by forests (%)",
+        "Land used for farming (%)",
+        "Land protected for nature (%)",
+        "Land covered by desert (%)"
+      ],
+      "questionNote": "",
+      "unitFormat": {
+        "prefix": "",
+        "suffix": "%",
+        "hideInQuestion": true
+      },
+      "metricFamily": "land",
+      "sourceScope": "world",
+      "sourceMetric": "forest",
+      "clueSample": true
+    },
+    {
+      "totalMeasure": false,
+      "type": "choice",
+      "answer": "World Heritage Sites",
+      "rows": [
+        [
+          "🇮🇹",
+          "Italy",
+          "62.0",
+          1
+        ],
+        [
+          "🇨🇳",
+          "China",
+          "61.0",
+          2
+        ],
+        [
+          "🇺🇸",
+          "United States",
+          "27.0",
+          12
+        ],
+        [
+          "🇬🇷",
+          "Greece",
+          "21.0",
+          17
+        ],
+        [
+          "🇪🇬",
+          "Egypt",
+          "7.0",
+          56
+        ],
+        [
+          "🇫🇷",
+          "France",
+          "56.0",
+          3
+        ],
+        [
+          "🇰🇷",
+          "South Korea",
+          "17.0",
+          20
+        ],
+        [
+          "🇳🇴",
+          "Norway",
+          "8.0",
+          48
+        ],
+        [
+          "🇧🇩",
+          "Bangladesh",
+          "3.0",
+          97
+        ],
+        [
+          "🇳🇬",
+          "Nigeria",
+          "2.0",
+          132
+        ]
+      ],
+      "year": "2026",
+      "source": "https://whc.unesco.org/en/list/stat",
+      "attribution": "UNESCO World Heritage Centre",
+      "detail": "Historic and natural places on UNESCO’s World Heritage List. Each shared site counts once for every country listed by UNESCO. Counts use the 2026 list; a site is not the same as an individual building or a national park.",
+      "indicatorCode": "UNESCO:WHL:properties",
+      "options": [
+        "World Heritage Sites",
+        "National parks",
+        "Active volcanoes",
+        "International airports"
+      ],
+      "questionNote": "",
+      "unitFormat": {
+        "prefix": "",
+        "suffix": " sites",
+        "hideInQuestion": true
+      },
+      "metricFamily": "culture",
+      "sourceScope": "world",
+      "sourceMetric": "heritage",
+      "clueSample": true,
+      "sourceApi": "https://data.unesco.org/api/explore/v2.1/catalog/datasets/whc001/exports/json?lang=en&timezone=UTC"
+    },
+    {
+      "totalMeasure": true,
+      "type": "free",
+      "answer": "Forest area",
+      "rows": [
+        [
+          "🇷🇺",
+          "Russia",
+          "8.3M",
+          1
+        ],
+        [
+          "🇧🇷",
+          "Brazil",
+          "4.9M",
+          2
+        ],
+        [
+          "🇨🇦",
+          "Canada",
+          "3.7M",
+          3
+        ],
+        [
+          "🇺🇸",
+          "United States",
+          "3.1M",
+          4
+        ],
+        [
+          "🇨🇳",
+          "China",
+          "2.3M",
+          5
+        ]
+      ],
+      "year": "2024",
+      "source": "https://api.worldbank.org/v2/country/all/indicator/AG.LND.FRST.K2?date=2024&format=json&per_page=400",
+      "attribution": "World Bank",
+      "detail": "Forest area.  Ranked among 191 countries reporting the same source year; territories are excluded. All values use one decimal place.",
+      "indicatorCode": "AG.LND.FRST.K2",
+      "options": [
+        "Forest area"
+      ],
+      "questionNote": "",
+      "unitFormat": {
+        "prefix": "",
+        "suffix": " km²",
+        "hideInQuestion": true
+      },
+      "metricFamily": "land",
+      "sourceScope": "world",
+      "sourceMetric": "forest_area",
+      "oddOut": {
+        "flag": "🇪🇬",
+        "country": "Egypt",
+        "value": "41.0",
+        "rank": 183
+      }
+    },
+    {
+      "totalMeasure": true,
+      "type": "free",
+      "answer": "Land protected for nature, total (estimated)",
+      "rows": [
+        [
+          "🇧🇷",
+          "Brazil",
+          "2.6M",
+          1
+        ],
+        [
+          "🇷🇺",
+          "Russia",
+          "1.9M",
+          2
+        ],
+        [
+          "🇦🇺",
+          "Australia",
+          "1.7M",
+          3
+        ],
+        [
+          "🇨🇳",
+          "China",
+          "1.5M",
+          4
+        ],
+        [
+          "🇺🇸",
+          "United States",
+          "1.2M",
+          5
+        ],
+        [
+          "🇨🇦",
+          "Canada",
+          "1.1M",
+          6
+        ],
+        [
+          "🇻🇪",
+          "Venezuela",
+          "501.0K",
+          7
+        ],
+        [
+          "🇸🇦",
+          "Saudi Arabia",
+          "397.7K",
+          8
+        ],
+        [
+          "🇹🇿",
+          "Tanzania",
+          "353.6K",
+          9
+        ],
+        [
+          "🇨🇩",
+          "DR Congo (Congo-Kinshasa)",
+          "337.8K",
+          10
+        ]
+      ],
+      "year": "2024",
+      "source": "https://api.worldbank.org/v2/country/all/indicator/ER.LND.PTLD.ZS?date=2024&format=json&per_page=400",
+      "attribution": "Calculated from World Bank data",
+      "detail": "Protected land area (estimated).  Ranked among 192 countries reporting the same source year; territories are excluded. All values use one decimal place. The protected-land percentage multiplied by total land area in the same year.",
+      "indicatorCode": "DERIVED:protected_area",
+      "options": [
+        "Land protected for nature, total (estimated)"
+      ],
+      "questionNote": "",
+      "unitFormat": {
+        "prefix": "",
+        "suffix": " km²",
+        "hideInQuestion": true
+      },
+      "metricFamily": "environment",
+      "sourceScope": "world",
+      "sourceMetric": "DERIVED:protected_area",
+      "additionalSources": [
+        {
+          "label": "ER.LND.PTLD.ZS",
+          "url": "https://api.worldbank.org/v2/country/all/indicator/ER.LND.PTLD.ZS?date=2024&format=json&per_page=400"
+        },
+        {
+          "label": "AG.LND.TOTL.K2",
+          "url": "https://api.worldbank.org/v2/country/all/indicator/AG.LND.TOTL.K2?date=2024&format=json&per_page=400"
+        }
+      ],
+      "boardLimit": 10,
+      "assistData": {
+        "source": "https://api.worldbank.org/v2/country/all/indicator/ER.LND.PTLD.ZS?date=2024&format=json&per_page=400",
+        "year": "2024",
+        "geographySource": "https://unstats.un.org/unsd/methodology/m49/overview/",
+        "countries": {
+          "BR": {
+            "name": "Brazil",
+            "rank": 1,
+            "continent": "South America"
+          },
+          "RU": {
+            "name": "Russia",
+            "rank": 2,
+            "continent": "Europe"
+          },
+          "AU": {
+            "name": "Australia",
+            "rank": 3,
+            "continent": "Oceania"
+          },
+          "CN": {
+            "name": "China",
+            "rank": 4,
+            "continent": "Asia"
+          },
+          "US": {
+            "name": "United States",
+            "rank": 5,
+            "continent": "North America"
+          },
+          "CA": {
+            "name": "Canada",
+            "rank": 6,
+            "continent": "North America"
+          },
+          "VE": {
+            "name": "Venezuela",
+            "rank": 7,
+            "continent": "South America"
+          },
+          "SA": {
+            "name": "Saudi Arabia",
+            "rank": 8,
+            "continent": "Asia"
+          },
+          "TZ": {
+            "name": "Tanzania",
+            "rank": 9,
+            "continent": "Africa"
+          },
+          "CD": {
+            "name": "DR Congo (Congo-Kinshasa)",
+            "rank": 10,
+            "continent": "Africa"
+          },
+          "BO": {
+            "name": "Bolivia",
+            "rank": 11,
+            "continent": "South America"
+          },
+          "NA": {
+            "name": "Namibia",
+            "rank": 12,
+            "continent": "Africa"
+          },
+          "MN": {
+            "name": "Mongolia",
+            "rank": 13,
+            "continent": "Asia"
+          },
+          "ZM": {
+            "name": "Zambia",
+            "rank": 14,
+            "continent": "Africa"
+          },
+          "MX": {
+            "name": "Mexico",
+            "rank": 15,
+            "continent": "North America"
+          },
+          "PE": {
+            "name": "Peru",
+            "rank": 16,
+            "continent": "South America"
+          },
+          "KZ": {
+            "name": "Kazakhstan",
+            "rank": 17,
+            "continent": "Asia"
+          },
+          "TD": {
+            "name": "Chad",
+            "rank": 18,
+            "continent": "Africa"
+          },
+          "AR": {
+            "name": "Argentina",
+            "rank": 19,
+            "continent": "South America"
+          },
+          "MZ": {
+            "name": "Mozambique",
+            "rank": 20,
+            "continent": "Africa"
+          },
+          "NE": {
+            "name": "Niger",
+            "rank": 21,
+            "continent": "Africa"
+          },
+          "IN": {
+            "name": "India",
+            "rank": 22,
+            "continent": "Asia"
+          },
+          "ID": {
+            "name": "Indonesia",
+            "rank": 23,
+            "continent": "Asia"
+          },
+          "ET": {
+            "name": "Ethiopia",
+            "rank": 24,
+            "continent": "Africa"
+          },
+          "CO": {
+            "name": "Colombia",
+            "rank": 25,
+            "continent": "South America"
+          },
+          "BW": {
+            "name": "Botswana",
+            "rank": 26,
+            "continent": "Africa"
+          },
+          "CL": {
+            "name": "Chile",
+            "rank": 27,
+            "continent": "South America"
+          },
+          "FR": {
+            "name": "France",
+            "rank": 28,
+            "continent": "Europe"
+          },
+          "PK": {
+            "name": "Pakistan",
+            "rank": 29,
+            "continent": "Asia"
+          },
+          "ES": {
+            "name": "Spain",
+            "rank": 30,
+            "continent": "Europe"
+          },
+          "IR": {
+            "name": "Iran",
+            "rank": 31,
+            "continent": "Asia"
+          },
+          "DE": {
+            "name": "Germany",
+            "rank": 32,
+            "continent": "Europe"
+          },
+          "AO": {
+            "name": "Angola",
+            "rank": 33,
+            "continent": "Africa"
+          },
+          "EG": {
+            "name": "Egypt",
+            "rank": 34,
+            "continent": "Africa"
+          },
+          "NG": {
+            "name": "Nigeria",
+            "rank": 35,
+            "continent": "Africa"
+          },
+          "CG": {
+            "name": "Republic of the Congo (Congo-Brazzaville)",
+            "rank": 36,
+            "continent": "Africa"
+          },
+          "PL": {
+            "name": "Poland",
+            "rank": 37,
+            "continent": "Europe"
+          },
+          "ZA": {
+            "name": "South Africa",
+            "rank": 38,
+            "continent": "Africa"
+          },
+          "DZ": {
+            "name": "Algeria",
+            "rank": 39,
+            "continent": "Africa"
+          },
+          "ZW": {
+            "name": "Zimbabwe",
+            "rank": 40,
+            "continent": "Africa"
+          },
+          "JP": {
+            "name": "Japan",
+            "rank": 41,
+            "continent": "Asia"
+          },
+          "UA": {
+            "name": "Ukraine",
+            "rank": 42,
+            "continent": "Europe"
+          },
+          "SS": {
+            "name": "South Sudan",
+            "rank": 43,
+            "continent": "Africa"
+          },
+          "TH": {
+            "name": "Thailand",
+            "rank": 44,
+            "continent": "Asia"
+          },
+          "GN": {
+            "name": "Guinea",
+            "rank": 45,
+            "continent": "Africa"
+          },
+          "CF": {
+            "name": "Central African Republic",
+            "rank": 46,
+            "continent": "Africa"
+          },
+          "ML": {
+            "name": "Mali",
+            "rank": 47,
+            "continent": "Africa"
+          },
+          "NZ": {
+            "name": "New Zealand",
+            "rank": 48,
+            "continent": "Oceania"
+          },
+          "KE": {
+            "name": "Kenya",
+            "rank": 49,
+            "continent": "Africa"
+          },
+          "MG": {
+            "name": "Madagascar",
+            "rank": 50,
+            "continent": "Africa"
+          },
+          "CI": {
+            "name": "Ivory Coast (Côte d’Ivoire)",
+            "rank": 51,
+            "continent": "Africa"
+          },
+          "KH": {
+            "name": "Cambodia",
+            "rank": 52,
+            "continent": "Asia"
+          },
+          "GB": {
+            "name": "United Kingdom",
+            "rank": 53,
+            "continent": "Europe"
+          },
+          "OM": {
+            "name": "Oman",
+            "rank": 54,
+            "continent": "Asia"
+          },
+          "NO": {
+            "name": "Norway",
+            "rank": 55,
+            "continent": "Europe"
+          },
+          "IT": {
+            "name": "Italy",
+            "rank": 56,
+            "continent": "Europe"
+          },
+          "SE": {
+            "name": "Sweden",
+            "rank": 57,
+            "continent": "Europe"
+          },
+          "PY": {
+            "name": "Paraguay",
+            "rank": 58,
+            "continent": "South America"
+          },
+          "EC": {
+            "name": "Ecuador",
+            "rank": 59,
+            "continent": "South America"
+          },
+          "GA": {
+            "name": "Gabon",
+            "rank": 60,
+            "continent": "Africa"
+          },
+          "RO": {
+            "name": "Romania",
+            "rank": 61,
+            "continent": "Europe"
+          },
+          "TR": {
+            "name": "Turkey (Türkiye)",
+            "rank": 62,
+            "continent": "Asia"
+          },
+          "CM": {
+            "name": "Cameroon",
+            "rank": 63,
+            "continent": "Africa"
+          },
+          "SN": {
+            "name": "Senegal",
+            "rank": 64,
+            "continent": "Africa"
+          },
+          "BG": {
+            "name": "Bulgaria",
+            "rank": 65,
+            "continent": "Europe"
+          },
+          "PH": {
+            "name": "Philippines",
+            "rank": 66,
+            "continent": "Asia"
+          },
+          "BF": {
+            "name": "Burkina Faso",
+            "rank": 67,
+            "continent": "Africa"
+          },
+          "GR": {
+            "name": "Greece",
+            "rank": 68,
+            "continent": "Europe"
+          },
+          "MY": {
+            "name": "Malaysia",
+            "rank": 69,
+            "continent": "Asia"
+          },
+          "LA": {
+            "name": "Laos",
+            "rank": 70,
+            "continent": "Asia"
+          },
+          "MM": {
+            "name": "Myanmar",
+            "rank": 71,
+            "continent": "Asia"
+          },
+          "SD": {
+            "name": "Sudan",
+            "rank": 72,
+            "continent": "Africa"
+          },
+          "UZ": {
+            "name": "Uzbekistan",
+            "rank": 73,
+            "continent": "Asia"
+          },
+          "FI": {
+            "name": "Finland",
+            "rank": 74,
+            "continent": "Europe"
+          },
+          "NP": {
+            "name": "Nepal",
+            "rank": 75,
+            "continent": "Asia"
+          },
+          "GH": {
+            "name": "Ghana",
+            "rank": 76,
+            "continent": "Africa"
+          },
+          "BJ": {
+            "name": "Benin",
+            "rank": 77,
+            "continent": "Africa"
+          },
+          "UG": {
+            "name": "Uganda",
+            "rank": 78,
+            "continent": "Africa"
+          },
+          "TJ": {
+            "name": "Tajikistan",
+            "rank": 79,
+            "continent": "Asia"
+          },
+          "HN": {
+            "name": "Honduras",
+            "rank": 80,
+            "continent": "North America"
+          },
+          "AT": {
+            "name": "Austria",
+            "rank": 81,
+            "continent": "Europe"
+          },
+          "VN": {
+            "name": "Vietnam",
+            "rank": 82,
+            "continent": "Asia"
+          },
+          "SR": {
+            "name": "Suriname",
+            "rank": 83,
+            "continent": "South America"
+          },
+          "AF": {
+            "name": "Afghanistan",
+            "rank": 84,
+            "continent": "Asia"
+          },
+          "PA": {
+            "name": "Panama",
+            "rank": 85,
+            "continent": "North America"
+          },
+          "MW": {
+            "name": "Malawi",
+            "rank": 86,
+            "continent": "Africa"
+          },
+          "GT": {
+            "name": "Guatemala",
+            "rank": 87,
+            "continent": "North America"
+          },
+          "HR": {
+            "name": "Croatia",
+            "rank": 88,
+            "continent": "Europe"
+          },
+          "IS": {
+            "name": "Iceland",
+            "rank": 89,
+            "continent": "Europe"
+          },
+          "PT": {
+            "name": "Portugal",
+            "rank": 90,
+            "continent": "Europe"
+          },
+          "HU": {
+            "name": "Hungary",
+            "rank": 91,
+            "continent": "Europe"
+          },
+          "TM": {
+            "name": "Turkmenistan",
+            "rank": 92,
+            "continent": "Asia"
+          },
+          "BT": {
+            "name": "Bhutan",
+            "rank": 93,
+            "continent": "Asia"
+          },
+          "BY": {
+            "name": "Belarus",
+            "rank": 94,
+            "continent": "Europe"
+          },
+          "LK": {
+            "name": "Sri Lanka",
+            "rank": 95,
+            "continent": "Asia"
+          },
+          "AZ": {
+            "name": "Azerbaijan",
+            "rank": 96,
+            "continent": "Asia"
+          },
+          "SK": {
+            "name": "Slovakia",
+            "rank": 97,
+            "continent": "Europe"
+          },
+          "GY": {
+            "name": "Guyana",
+            "rank": 98,
+            "continent": "South America"
+          },
+          "KR": {
+            "name": "South Korea",
+            "rank": 99,
+            "continent": "Asia"
+          },
+          "CZ": {
+            "name": "Czech Republic (Czechia)",
+            "rank": 100,
+            "continent": "Europe"
+          },
+          "PG": {
+            "name": "Papua New Guinea",
+            "rank": 101,
+            "continent": "Oceania"
+          },
+          "CU": {
+            "name": "Cuba",
+            "rank": 102,
+            "continent": "North America"
+          },
+          "GE": {
+            "name": "Georgia",
+            "rank": 103,
+            "continent": "Asia"
+          },
+          "TG": {
+            "name": "Togo",
+            "rank": 104,
+            "continent": "Africa"
+          },
+          "AE": {
+            "name": "United Arab Emirates",
+            "rank": 105,
+            "continent": "Asia"
+          },
+          "CR": {
+            "name": "Costa Rica",
+            "rank": 106,
+            "continent": "North America"
+          },
+          "KG": {
+            "name": "Kyrgyzstan",
+            "rank": 107,
+            "continent": "Asia"
+          },
+          "DO": {
+            "name": "Dominican Republic",
+            "rank": 108,
+            "continent": "North America"
+          },
+          "TN": {
+            "name": "Tunisia",
+            "rank": 109,
+            "continent": "Africa"
+          },
+          "RS": {
+            "name": "Serbia",
+            "rank": 110,
+            "continent": "Europe"
+          },
+          "LV": {
+            "name": "Latvia",
+            "rank": 111,
+            "continent": "Europe"
+          },
+          "LT": {
+            "name": "Lithuania",
+            "rank": 112,
+            "continent": "Europe"
+          },
+          "AM": {
+            "name": "Armenia",
+            "rank": 113,
+            "continent": "Asia"
+          },
+          "IE": {
+            "name": "Ireland",
+            "rank": 114,
+            "continent": "Europe"
+          },
+          "EE": {
+            "name": "Estonia",
+            "rank": 115,
+            "continent": "Europe"
+          },
+          "MA": {
+            "name": "Morocco",
+            "rank": 116,
+            "continent": "Africa"
+          },
+          "SL": {
+            "name": "Sierra Leone",
+            "rank": 117,
+            "continent": "Africa"
+          },
+          "BZ": {
+            "name": "Belize",
+            "rank": 118,
+            "continent": "North America"
+          },
+          "SI": {
+            "name": "Slovenia",
+            "rank": 119,
+            "continent": "Europe"
+          },
+          "NL": {
+            "name": "Netherlands",
+            "rank": 120,
+            "continent": "Europe"
+          },
+          "GW": {
+            "name": "Guinea-Bissau",
+            "rank": 121,
+            "continent": "Africa"
+          },
+          "MK": {
+            "name": "North Macedonia",
+            "rank": 122,
+            "continent": "Europe"
+          },
+          "LS": {
+            "name": "Lesotho",
+            "rank": 123,
+            "continent": "Africa"
+          },
+          "IQ": {
+            "name": "Iraq",
+            "rank": 124,
+            "continent": "Asia"
+          },
+          "AL": {
+            "name": "Albania",
+            "rank": 125,
+            "continent": "Europe"
+          },
+          "DK": {
+            "name": "Denmark",
+            "rank": 126,
+            "continent": "Europe"
+          },
+          "MR": {
+            "name": "Mauritania",
+            "rank": 127,
+            "continent": "Africa"
+          },
+          "IL": {
+            "name": "Israel",
+            "rank": 128,
+            "continent": "Asia"
+          },
+          "YE": {
+            "name": "Yemen",
+            "rank": 129,
+            "continent": "Asia"
+          },
+          "BD": {
+            "name": "Bangladesh",
+            "rank": 130,
+            "continent": "Asia"
+          },
+          "UY": {
+            "name": "Uruguay",
+            "rank": 131,
+            "continent": "South America"
+          },
+          "GQ": {
+            "name": "Equatorial Guinea",
+            "rank": 132,
+            "continent": "Africa"
+          },
+          "BE": {
+            "name": "Belgium",
+            "rank": 133,
+            "continent": "Europe"
+          },
+          "CH": {
+            "name": "Switzerland",
+            "rank": 134,
+            "continent": "Europe"
+          },
+          "BA": {
+            "name": "Bosnia and Herzegovina",
+            "rank": 135,
+            "continent": "Europe"
+          },
+          "JO": {
+            "name": "Jordan",
+            "rank": 136,
+            "continent": "Asia"
+          },
+          "LR": {
+            "name": "Liberia",
+            "rank": 137,
+            "continent": "Africa"
+          },
+          "MD": {
+            "name": "Moldova",
+            "rank": 138,
+            "continent": "Europe"
+          },
+          "CY": {
+            "name": "Cyprus",
+            "rank": 139,
+            "continent": "Asia"
+          },
+          "BS": {
+            "name": "Bahamas",
+            "rank": 140,
+            "continent": "North America"
+          },
+          "KW": {
+            "name": "Kuwait",
+            "rank": 141,
+            "continent": "Asia"
+          },
+          "ME": {
+            "name": "Montenegro",
+            "rank": 142,
+            "continent": "Europe"
+          },
+          "KP": {
+            "name": "North Korea",
+            "rank": 143,
+            "continent": "Asia"
+          },
+          "TL": {
+            "name": "Timor-Leste",
+            "rank": 144,
+            "continent": "Asia"
+          },
+          "HT": {
+            "name": "Haiti",
+            "rank": 145,
+            "continent": "North America"
+          },
+          "RW": {
+            "name": "Rwanda",
+            "rank": 146,
+            "continent": "Africa"
+          },
+          "JM": {
+            "name": "Jamaica",
+            "rank": 147,
+            "continent": "North America"
+          },
+          "BN": {
+            "name": "Brunei",
+            "rank": 148,
+            "continent": "Asia"
+          },
+          "BI": {
+            "name": "Burundi",
+            "rank": 149,
+            "continent": "Africa"
+          },
+          "QA": {
+            "name": "Qatar",
+            "rank": 150,
+            "continent": "Asia"
+          },
+          "LY": {
+            "name": "Libya",
+            "rank": 151,
+            "continent": "Africa"
+          },
+          "SV": {
+            "name": "El Salvador",
+            "rank": 152,
+            "continent": "North America"
+          },
+          "TT": {
+            "name": "Trinidad and Tobago",
+            "rank": 153,
+            "continent": "North America"
+          },
+          "SY": {
+            "name": "Syria",
+            "rank": 154,
+            "continent": "Asia"
+          },
+          "LU": {
+            "name": "Luxembourg",
+            "rank": 155,
+            "continent": "Europe"
+          },
+          "LB": {
+            "name": "Lebanon",
+            "rank": 156,
+            "continent": "Asia"
+          },
+          "GM": {
+            "name": "The Gambia",
+            "rank": 157,
+            "continent": "Africa"
+          },
+          "SZ": {
+            "name": "Eswatini",
+            "rank": 158,
+            "continent": "Africa"
+          },
+          "FJ": {
+            "name": "Fiji",
+            "rank": 159,
+            "continent": "Oceania"
+          },
+          "CV": {
+            "name": "Cape Verde (Cabo Verde)",
+            "rank": 160,
+            "continent": "Africa"
+          },
+          "SB": {
+            "name": "Solomon Islands",
+            "rank": 161,
+            "continent": "Oceania"
+          },
+          "KM": {
+            "name": "Comoros",
+            "rank": 162,
+            "continent": "Africa"
+          },
+          "PS": {
+            "name": "Palestine",
+            "rank": 163,
+            "continent": "Asia"
+          },
+          "VU": {
+            "name": "Vanuatu",
+            "rank": 164,
+            "continent": "Oceania"
+          },
+          "DJ": {
+            "name": "Djibouti",
+            "rank": 165,
+            "continent": "Africa"
+          },
+          "SC": {
+            "name": "Seychelles",
+            "rank": 166,
+            "continent": "Africa"
+          },
+          "ST": {
+            "name": "Sao Tome and Principe",
+            "rank": 167,
+            "continent": "Africa"
+          },
+          "WS": {
+            "name": "Samoa",
+            "rank": 168,
+            "continent": "Oceania"
+          },
+          "KI": {
+            "name": "Kiribati",
+            "rank": 169,
+            "continent": "Oceania"
+          },
+          "DM": {
+            "name": "Dominica",
+            "rank": 170,
+            "continent": "North America"
+          },
+          "PW": {
+            "name": "Palau",
+            "rank": 171,
+            "continent": "Oceania"
+          },
+          "AD": {
+            "name": "Andorra",
+            "rank": 172,
+            "continent": "Europe"
+          },
+          "LC": {
+            "name": "St. Lucia",
+            "rank": 173,
+            "continent": "North America"
+          },
+          "MU": {
+            "name": "Mauritius",
+            "rank": 174,
+            "continent": "Africa"
+          },
+          "TO": {
+            "name": "Tonga",
+            "rank": 175,
+            "continent": "Oceania"
+          },
+          "BH": {
+            "name": "Bahrain",
+            "rank": 176,
+            "continent": "Asia"
+          },
+          "MT": {
+            "name": "Malta",
+            "rank": 177,
+            "continent": "Europe"
+          },
+          "VC": {
+            "name": "St. Vincent and the Grenadines",
+            "rank": 178,
+            "continent": "North America"
+          },
+          "AG": {
+            "name": "Antigua and Barbuda",
+            "rank": 179,
+            "continent": "North America"
+          },
+          "LI": {
+            "name": "Liechtenstein",
+            "rank": 180,
+            "continent": "Europe"
+          },
+          "KN": {
+            "name": "St. Kitts and Nevis",
+            "rank": 181,
+            "continent": "North America"
+          },
+          "SG": {
+            "name": "Singapore",
+            "rank": 182,
+            "continent": "Asia"
+          },
+          "GD": {
+            "name": "Grenada",
+            "rank": 183,
+            "continent": "North America"
+          },
+          "MH": {
+            "name": "Marshall Islands",
+            "rank": 184,
+            "continent": "Oceania"
+          },
+          "MV": {
+            "name": "Maldives",
+            "rank": 185,
+            "continent": "Asia"
+          },
+          "TV": {
+            "name": "Tuvalu",
+            "rank": 186,
+            "continent": "Oceania"
+          },
+          "BB": {
+            "name": "Barbados",
+            "rank": 187,
+            "continent": "North America"
+          },
+          "MC": {
+            "name": "Monaco",
+            "rank": 188,
+            "continent": "Europe"
+          },
+          "ER": {
+            "name": "Eritrea",
+            "rank": 189,
+            "continent": "Africa"
+          },
+          "FM": {
+            "name": "Micronesia",
+            "rank": 190,
+            "continent": "Oceania"
+          },
+          "NR": {
+            "name": "Nauru",
+            "rank": 191,
+            "continent": "Oceania"
+          },
+          "SO": {
+            "name": "Somalia",
+            "rank": 192,
+            "continent": "Africa"
+          }
+        }
+      }
+    },
+    {
+      "totalMeasure": false,
+      "type": "ranking",
+      "answer": "Land used for farming (%)",
+      "rows": [
+        [
+          "🇮🇳",
+          "India",
+          "59.9",
+          39
+        ],
+        [
+          "🇺🇸",
+          "United States",
+          "46.1",
+          72
+        ],
+        [
+          "🇧🇷",
+          "Brazil",
+          "28.4",
+          124
+        ],
+        [
+          "🇨🇦",
+          "Canada",
+          "6.5",
+          178
+        ]
+      ],
+      "year": "2024",
+      "source": "https://api.worldbank.org/v2/country/all/indicator/AG.LND.AGRI.ZS?date=2024&format=json&per_page=400",
+      "attribution": "World Bank",
+      "detail": "Land used for farming (%).  Ranked among 192 countries reporting the same source year; territories are excluded. All values use one decimal place. Includes grazing land as well as fields and orchards.",
+      "indicatorCode": "AG.LND.AGRI.ZS",
+      "options": [
+        "Land used for farming (%)"
+      ],
+      "questionNote": "",
+      "unitFormat": {
+        "prefix": "",
+        "suffix": "%",
+        "hideInQuestion": true
+      },
+      "metricFamily": "land",
+      "sourceScope": "world",
+      "sourceMetric": "farm_pct",
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "contextPeriod": "2024",
+      "rankingTitle": "Land used for farming (%)"
+    }
+  ],
+  "countryGames": {
+    "oddOneOut": {
+      "totalMeasure": true,
+      "type": "odd-one-out",
+      "answer": "Forest area",
+      "rows": [
+        [
+          "🇷🇺",
+          "Russia",
+          "8.3M",
+          1
+        ],
+        [
+          "🇧🇷",
+          "Brazil",
+          "4.9M",
+          2
+        ],
+        [
+          "🇨🇦",
+          "Canada",
+          "3.7M",
+          3
+        ],
+        [
+          "🇺🇸",
+          "United States",
+          "3.1M",
+          4
+        ],
+        [
+          "🇨🇳",
+          "China",
+          "2.3M",
+          5
+        ]
+      ],
+      "year": "2024",
+      "source": "https://api.worldbank.org/v2/country/all/indicator/AG.LND.FRST.K2?date=2024&format=json&per_page=400",
+      "attribution": "World Bank",
+      "detail": "Forest area.  Ranked among 191 countries reporting the same source year; territories are excluded. All values use one decimal place.",
+      "indicatorCode": "AG.LND.FRST.K2",
+      "options": [
+        "Forest area"
+      ],
+      "questionNote": "",
+      "unitFormat": {
+        "prefix": "",
+        "suffix": " km²",
+        "hideInQuestion": true
+      },
+      "metricFamily": "land",
+      "sourceScope": "world",
+      "sourceMetric": "forest_area",
+      "oddOut": {
+        "flag": "🇪🇬",
+        "country": "Egypt",
+        "value": "41.0",
+        "rank": 183
+      }
+    }
+  }
+}

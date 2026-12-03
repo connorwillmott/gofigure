@@ -1,0 +1,687 @@
+{
+  "schemaVersion": 1,
+  "revision": 3,
+  "id": "THEME-island-hopping",
+  "themeId": "island-hopping",
+  "theme": "Island Hopping",
+  "status": "approved",
+  "questions": [
+    {
+      "totalMeasure": false,
+      "type": "choice",
+      "answer": "Land covered by forests (%)",
+      "rows": [
+        [
+          "🇵🇬",
+          "Papua New Guinea",
+          "75.2",
+          5
+        ],
+        [
+          "🇯🇵",
+          "Japan",
+          "68.3",
+          10
+        ],
+        [
+          "🇮🇩",
+          "Indonesia",
+          "50.7",
+          20
+        ],
+        [
+          "🇵🇭",
+          "Philippines",
+          "24.8",
+          28
+        ],
+        [
+          "🇮🇸",
+          "Iceland",
+          "0.6",
+          45
+        ],
+        [
+          "🇫🇯",
+          "Fiji",
+          "61.7",
+          11
+        ],
+        [
+          "🇳🇿",
+          "New Zealand",
+          "38.9",
+          25
+        ],
+        [
+          "🇨🇺",
+          "Cuba",
+          "34.9",
+          26
+        ],
+        [
+          "🇱🇰",
+          "Sri Lanka",
+          "34.4",
+          27
+        ],
+        [
+          "🇸🇬",
+          "Singapore",
+          "21.8",
+          29
+        ]
+      ],
+      "year": "2024",
+      "source": "https://api.worldbank.org/v2/country/all/indicator/AG.LND.FRST.ZS?date=2024&format=json&per_page=400",
+      "attribution": "World Bank",
+      "detail": "Land covered by forests (%). Island and archipelagic countries only; Australia is treated as a continent. Ranked among 45 countries reporting the same source year; territories are excluded. All values use one decimal place.",
+      "indicatorCode": "AG.LND.FRST.ZS",
+      "options": [
+        "Land covered by forests (%)",
+        "Land used for farming (%)",
+        "People living in cities (%)",
+        "Land protected for nature (%)"
+      ],
+      "questionNote": "Island countries only; Australia is excluded as a continent.",
+      "unitFormat": {
+        "prefix": "",
+        "suffix": "%",
+        "hideInQuestion": true
+      },
+      "metricFamily": "land",
+      "sourceScope": "Islands",
+      "sourceMetric": "forest",
+      "clueSample": true
+    },
+    {
+      "totalMeasure": true,
+      "type": "choice",
+      "answer": "Land area",
+      "rows": [
+        [
+          "🇮🇩",
+          "Indonesia",
+          "1.9M",
+          1
+        ],
+        [
+          "🇯🇵",
+          "Japan",
+          "364.5K",
+          4
+        ],
+        [
+          "🇬🇧",
+          "United Kingdom",
+          "241.9K",
+          7
+        ],
+        [
+          "🇮🇸",
+          "Iceland",
+          "100.8K",
+          9
+        ],
+        [
+          "🇲🇻",
+          "Maldives",
+          "298.0",
+          42
+        ],
+        [
+          "🇵🇬",
+          "Papua New Guinea",
+          "452.9K",
+          3
+        ],
+        [
+          "🇵🇭",
+          "Philippines",
+          "298.2K",
+          5
+        ],
+        [
+          "🇱🇰",
+          "Sri Lanka",
+          "61.9K",
+          11
+        ],
+        [
+          "🇫🇯",
+          "Fiji",
+          "18.3K",
+          15
+        ],
+        [
+          "🇸🇬",
+          "Singapore",
+          "724.8",
+          31
+        ]
+      ],
+      "year": "2024",
+      "source": "https://api.worldbank.org/v2/country/all/indicator/AG.LND.TOTL.K2?date=2024&format=json&per_page=400",
+      "attribution": "World Bank",
+      "detail": "Land area. Island and archipelagic countries only; Australia is treated as a continent. Ranked among 46 countries reporting the same source year; territories are excluded. All values use one decimal place.",
+      "indicatorCode": "AG.LND.TOTL.K2",
+      "options": [
+        "Land area",
+        "Forest area",
+        "Farmland area",
+        "Area of lakes and rivers"
+      ],
+      "questionNote": "Island countries only; Australia is excluded as a continent.",
+      "unitFormat": {
+        "prefix": "",
+        "suffix": " km²",
+        "hideInQuestion": true
+      },
+      "metricFamily": "land",
+      "sourceScope": "Islands",
+      "sourceMetric": "land",
+      "clueSample": true
+    },
+    {
+      "totalMeasure": true,
+      "type": "free",
+      "answer": "Farmland area",
+      "rows": [
+        [
+          "🇮🇩",
+          "Indonesia",
+          "547.5K",
+          1
+        ],
+        [
+          "🇲🇬",
+          "Madagascar",
+          "409.3K",
+          2
+        ],
+        [
+          "🇬🇧",
+          "United Kingdom",
+          "167.4K",
+          3
+        ],
+        [
+          "🇵🇭",
+          "Philippines",
+          "127.5K",
+          4
+        ],
+        [
+          "🇳🇿",
+          "New Zealand",
+          "96.9K",
+          5
+        ]
+      ],
+      "year": "2024",
+      "source": "https://api.worldbank.org/v2/country/all/indicator/AG.LND.AGRI.K2?date=2024&format=json&per_page=400",
+      "attribution": "World Bank",
+      "detail": "Land used for farming. Island and archipelagic countries only; Australia is treated as a continent. Ranked among 46 countries reporting the same source year; territories are excluded. All values use one decimal place. Includes grazing land as well as fields and orchards.",
+      "indicatorCode": "AG.LND.AGRI.K2",
+      "options": [
+        "Farmland area"
+      ],
+      "questionNote": "Island countries only; Australia is excluded as a continent.",
+      "unitFormat": {
+        "prefix": "",
+        "suffix": " km²",
+        "hideInQuestion": true
+      },
+      "metricFamily": "land",
+      "sourceScope": "Islands",
+      "sourceMetric": "farm_area",
+      "oddOut": {
+        "flag": "🇲🇻",
+        "country": "Maldives",
+        "value": "59.0",
+        "rank": 40
+      }
+    },
+    {
+      "totalMeasure": true,
+      "type": "free",
+      "answer": "Population",
+      "rows": [
+        [
+          "🇮🇩",
+          "Indonesia",
+          "283.5M",
+          1
+        ],
+        [
+          "🇯🇵",
+          "Japan",
+          "124.0M",
+          2
+        ],
+        [
+          "🇵🇭",
+          "Philippines",
+          "115.8M",
+          3
+        ],
+        [
+          "🇬🇧",
+          "United Kingdom",
+          "69.3M",
+          4
+        ],
+        [
+          "🇲🇬",
+          "Madagascar",
+          "32.0M",
+          5
+        ],
+        [
+          "🇱🇰",
+          "Sri Lanka",
+          "21.9M",
+          6
+        ],
+        [
+          "🇭🇹",
+          "Haiti",
+          "11.8M",
+          7
+        ],
+        [
+          "🇩🇴",
+          "Dominican Republic",
+          "11.4M",
+          8
+        ],
+        [
+          "🇨🇺",
+          "Cuba",
+          "11.0M",
+          9
+        ],
+        [
+          "🇵🇬",
+          "Papua New Guinea",
+          "10.6M",
+          10
+        ]
+      ],
+      "year": "2024",
+      "source": "https://api.worldbank.org/v2/country/all/indicator/SP.POP.TOTL?date=2024&format=json&per_page=400",
+      "attribution": "World Bank",
+      "detail": "Population, total. Island and archipelagic countries only; Australia is treated as a continent. Ranked among 46 countries reporting the same source year; territories are excluded. All values use one decimal place.",
+      "indicatorCode": "SP.POP.TOTL",
+      "options": [
+        "Population"
+      ],
+      "questionNote": "Island countries only; Australia is excluded as a continent.",
+      "unitFormat": {
+        "prefix": "",
+        "suffix": " people",
+        "hideInQuestion": true
+      },
+      "metricFamily": "people",
+      "sourceScope": "Islands",
+      "sourceMetric": "population",
+      "boardLimit": 10,
+      "assistData": {
+        "source": "https://api.worldbank.org/v2/country/all/indicator/SP.POP.TOTL?date=2024&format=json&per_page=400",
+        "year": "2024",
+        "geographySource": "https://unstats.un.org/unsd/methodology/m49/overview/",
+        "countries": {
+          "ID": {
+            "name": "Indonesia",
+            "rank": 1,
+            "continent": "Asia"
+          },
+          "JP": {
+            "name": "Japan",
+            "rank": 2,
+            "continent": "Asia"
+          },
+          "PH": {
+            "name": "Philippines",
+            "rank": 3,
+            "continent": "Asia"
+          },
+          "GB": {
+            "name": "United Kingdom",
+            "rank": 4,
+            "continent": "Europe"
+          },
+          "MG": {
+            "name": "Madagascar",
+            "rank": 5,
+            "continent": "Africa"
+          },
+          "LK": {
+            "name": "Sri Lanka",
+            "rank": 6,
+            "continent": "Asia"
+          },
+          "HT": {
+            "name": "Haiti",
+            "rank": 7,
+            "continent": "North America"
+          },
+          "DO": {
+            "name": "Dominican Republic",
+            "rank": 8,
+            "continent": "North America"
+          },
+          "CU": {
+            "name": "Cuba",
+            "rank": 9,
+            "continent": "North America"
+          },
+          "PG": {
+            "name": "Papua New Guinea",
+            "rank": 10,
+            "continent": "Oceania"
+          },
+          "SG": {
+            "name": "Singapore",
+            "rank": 11,
+            "continent": "Asia"
+          },
+          "IE": {
+            "name": "Ireland",
+            "rank": 12,
+            "continent": "Europe"
+          },
+          "NZ": {
+            "name": "New Zealand",
+            "rank": 13,
+            "continent": "Oceania"
+          },
+          "JM": {
+            "name": "Jamaica",
+            "rank": 14,
+            "continent": "North America"
+          },
+          "BH": {
+            "name": "Bahrain",
+            "rank": 15,
+            "continent": "Asia"
+          },
+          "TL": {
+            "name": "Timor-Leste",
+            "rank": 16,
+            "continent": "Asia"
+          },
+          "TT": {
+            "name": "Trinidad and Tobago",
+            "rank": 17,
+            "continent": "North America"
+          },
+          "CY": {
+            "name": "Cyprus",
+            "rank": 18,
+            "continent": "Asia"
+          },
+          "MU": {
+            "name": "Mauritius",
+            "rank": 19,
+            "continent": "Africa"
+          },
+          "FJ": {
+            "name": "Fiji",
+            "rank": 20,
+            "continent": "Oceania"
+          },
+          "KM": {
+            "name": "Comoros",
+            "rank": 21,
+            "continent": "Africa"
+          },
+          "SB": {
+            "name": "Solomon Islands",
+            "rank": 22,
+            "continent": "Oceania"
+          },
+          "MT": {
+            "name": "Malta",
+            "rank": 23,
+            "continent": "Europe"
+          },
+          "MV": {
+            "name": "Maldives",
+            "rank": 24,
+            "continent": "Asia"
+          },
+          "CV": {
+            "name": "Cape Verde (Cabo Verde)",
+            "rank": 25,
+            "continent": "Africa"
+          },
+          "BN": {
+            "name": "Brunei",
+            "rank": 26,
+            "continent": "Asia"
+          },
+          "BS": {
+            "name": "Bahamas",
+            "rank": 27,
+            "continent": "North America"
+          },
+          "IS": {
+            "name": "Iceland",
+            "rank": 28,
+            "continent": "Europe"
+          },
+          "VU": {
+            "name": "Vanuatu",
+            "rank": 29,
+            "continent": "Oceania"
+          },
+          "BB": {
+            "name": "Barbados",
+            "rank": 30,
+            "continent": "North America"
+          },
+          "ST": {
+            "name": "Sao Tome and Principe",
+            "rank": 31,
+            "continent": "Africa"
+          },
+          "WS": {
+            "name": "Samoa",
+            "rank": 32,
+            "continent": "Oceania"
+          },
+          "LC": {
+            "name": "St. Lucia",
+            "rank": 33,
+            "continent": "North America"
+          },
+          "KI": {
+            "name": "Kiribati",
+            "rank": 34,
+            "continent": "Oceania"
+          },
+          "SC": {
+            "name": "Seychelles",
+            "rank": 35,
+            "continent": "Africa"
+          },
+          "GD": {
+            "name": "Grenada",
+            "rank": 36,
+            "continent": "North America"
+          },
+          "FM": {
+            "name": "Micronesia",
+            "rank": 37,
+            "continent": "Oceania"
+          },
+          "TO": {
+            "name": "Tonga",
+            "rank": 38,
+            "continent": "Oceania"
+          },
+          "VC": {
+            "name": "St. Vincent and the Grenadines",
+            "rank": 39,
+            "continent": "North America"
+          },
+          "AG": {
+            "name": "Antigua and Barbuda",
+            "rank": 40,
+            "continent": "North America"
+          },
+          "DM": {
+            "name": "Dominica",
+            "rank": 41,
+            "continent": "North America"
+          },
+          "KN": {
+            "name": "St. Kitts and Nevis",
+            "rank": 42,
+            "continent": "North America"
+          },
+          "MH": {
+            "name": "Marshall Islands",
+            "rank": 43,
+            "continent": "Oceania"
+          },
+          "PW": {
+            "name": "Palau",
+            "rank": 44,
+            "continent": "Oceania"
+          },
+          "NR": {
+            "name": "Nauru",
+            "rank": 45,
+            "continent": "Oceania"
+          },
+          "TV": {
+            "name": "Tuvalu",
+            "rank": 46,
+            "continent": "Oceania"
+          }
+        }
+      },
+      "boardHintNote": "Island countries only; Australia is excluded as a continent."
+    },
+    {
+      "totalMeasure": false,
+      "type": "ranking",
+      "answer": "People per km²",
+      "rows": [
+        [
+          "🇯🇵",
+          "Japan",
+          "340.1",
+          14
+        ],
+        [
+          "🇬🇧",
+          "United Kingdom",
+          "286.4",
+          16
+        ],
+        [
+          "🇮🇩",
+          "Indonesia",
+          "149.8",
+          28
+        ],
+        [
+          "🇮🇸",
+          "Iceland",
+          "3.8",
+          46
+        ]
+      ],
+      "year": "2024",
+      "source": "https://api.worldbank.org/v2/country/all/indicator/EN.POP.DNST?date=2024&format=json&per_page=400",
+      "attribution": "World Bank",
+      "detail": "Population density. Island and archipelagic countries only; Australia is treated as a continent. Ranked among 46 countries reporting the same source year; territories are excluded. All values use one decimal place.",
+      "indicatorCode": "EN.POP.DNST",
+      "options": [
+        "People per km²"
+      ],
+      "questionNote": "Island countries only; Australia is excluded as a continent.",
+      "unitFormat": {
+        "prefix": "",
+        "suffix": " people/km²",
+        "hideInQuestion": true
+      },
+      "metricFamily": "land",
+      "sourceScope": "Islands",
+      "sourceMetric": "density",
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "contextPeriod": "2024",
+      "rankingTitle": "People per km²"
+    }
+  ],
+  "countryGames": {
+    "oddOneOut": {
+      "totalMeasure": true,
+      "type": "odd-one-out",
+      "answer": "Farmland area",
+      "rows": [
+        [
+          "🇮🇩",
+          "Indonesia",
+          "547.5K",
+          1
+        ],
+        [
+          "🇲🇬",
+          "Madagascar",
+          "409.3K",
+          2
+        ],
+        [
+          "🇬🇧",
+          "United Kingdom",
+          "167.4K",
+          3
+        ],
+        [
+          "🇵🇭",
+          "Philippines",
+          "127.5K",
+          4
+        ],
+        [
+          "🇳🇿",
+          "New Zealand",
+          "96.9K",
+          5
+        ]
+      ],
+      "year": "2024",
+      "source": "https://api.worldbank.org/v2/country/all/indicator/AG.LND.AGRI.K2?date=2024&format=json&per_page=400",
+      "attribution": "World Bank",
+      "detail": "Land used for farming. Island and archipelagic countries only; Australia is treated as a continent. Ranked among 46 countries reporting the same source year; territories are excluded. All values use one decimal place. Includes grazing land as well as fields and orchards.",
+      "indicatorCode": "AG.LND.AGRI.K2",
+      "options": [
+        "Farmland area"
+      ],
+      "questionNote": "Island countries only; Australia is excluded as a continent.",
+      "unitFormat": {
+        "prefix": "",
+        "suffix": " km²",
+        "hideInQuestion": true
+      },
+      "metricFamily": "land",
+      "sourceScope": "Islands",
+      "sourceMetric": "farm_area",
+      "oddOut": {
+        "flag": "🇲🇻",
+        "country": "Maldives",
+        "value": "59.0",
+        "rank": 40
+      }
+    }
+  }
+}

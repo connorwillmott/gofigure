@@ -1,0 +1,627 @@
+{
+  "schemaVersion": 1,
+  "revision": 3,
+  "id": "THEME-rain-or-shine",
+  "themeId": "rain-or-shine",
+  "theme": "Rain or Shine",
+  "status": "approved",
+  "questions": [
+    {
+      "level": "Easy",
+      "answer": "Rain and snow per year (mm)",
+      "aliases": [
+        "Rain and snow per year (mm)",
+        "Annual precipitation"
+      ],
+      "hot": [],
+      "warm": [],
+      "detail": "Total annual precipitation, including rain and snow, averaged over 1991–2020. Reported for 194 countries. Values are rounded to one decimal place. Country-level observed CRU climatology for the 1991–2020 climate normal.",
+      "source": "https://cckpapi.worldbank.org/cckp/v1/cru-x0.5_climatology_pr_climatology_annual_1991-2020_mean_historical_cru_ts4.08_mean/all_countries?_format=json",
+      "sourceApi": "https://cckpapi.worldbank.org/cckp/v1/cru-x0.5_climatology_pr_climatology_annual_1991-2020_mean_historical_cru_ts4.08_mean/all_countries?_format=json",
+      "attribution": "World Bank Climate Change Knowledge Portal · observed CRU TS4.08",
+      "year": "1991–2020",
+      "indicatorCode": "CCKP:pr:annual",
+      "metricFamily": "weather",
+      "unitFormat": {
+        "prefix": "",
+        "suffix": " mm/year",
+        "hideInQuestion": true
+      },
+      "rows": [
+        [
+          "🇮🇩",
+          "Indonesia",
+          "2,767.1",
+          10
+        ],
+        [
+          "🇧🇷",
+          "Brazil",
+          "1,777.3",
+          46
+        ],
+        [
+          "🇬🇧",
+          "United Kingdom",
+          "1,184.9",
+          85
+        ],
+        [
+          "🇦🇺",
+          "Australia",
+          "483.4",
+          154
+        ],
+        [
+          "🇪🇬",
+          "Egypt",
+          "20.6",
+          194
+        ],
+        [
+          "🇵🇬",
+          "Papua New Guinea",
+          "3,074.8",
+          6
+        ],
+        [
+          "🇸🇬",
+          "Singapore",
+          "2,441.7",
+          19
+        ],
+        [
+          "🇱🇰",
+          "Sri Lanka",
+          "1,743.4",
+          48
+        ],
+        [
+          "🇮🇳",
+          "India",
+          "1,110.7",
+          90
+        ],
+        [
+          "🇸🇪",
+          "Sweden",
+          "653.3",
+          139
+        ]
+      ],
+      "type": "choice",
+      "questionNote": "",
+      "options": [
+        "Rain and snow per year (mm)",
+        "Sunshine per year (hours)",
+        "Average elevation (meters)",
+        "Snowfall per year (cm)"
+      ],
+      "sourceScope": "world",
+      "clueSample": true
+    },
+    {
+      "level": "Moderate",
+      "answer": "Seasonal temperature change (°C)",
+      "aliases": [
+        "Seasonal temperature change (°C)",
+        "Seasonal average temperature range"
+      ],
+      "hot": [],
+      "warm": [],
+      "detail": "Difference between the warmest and coolest seasonal mean temperatures, averaged over 1991–2020. Reported for 194 countries. Values are rounded to one decimal place. Difference between the highest and lowest of the four CCKP seasonal mean-temperature values (Dec–Feb, Mar–May, Jun–Aug, Sep–Nov).",
+      "source": "https://cckpapi.worldbank.org/cckp/v1/cru-x0.5_climatology_tas_climatology_seasonal_1991-2020_mean_historical_cru_ts4.08_mean/all_countries?_format=json",
+      "sourceApi": "https://cckpapi.worldbank.org/cckp/v1/cru-x0.5_climatology_tas_climatology_seasonal_1991-2020_mean_historical_cru_ts4.08_mean/all_countries?_format=json",
+      "attribution": "World Bank Climate Change Knowledge Portal · observed CRU TS4.08",
+      "year": "1991–2020",
+      "indicatorCode": "CCKP:tas-seasonal:seasonal-range",
+      "metricFamily": "weather",
+      "unitFormat": {
+        "prefix": "",
+        "suffix": "°C",
+        "hideInQuestion": true
+      },
+      "rows": [
+        [
+          "🇷🇺",
+          "Russia",
+          "36.0",
+          1
+        ],
+        [
+          "🇨🇦",
+          "Canada",
+          "31.1",
+          4
+        ],
+        [
+          "🇺🇸",
+          "United States",
+          "22.2",
+          18
+        ],
+        [
+          "🇬🇧",
+          "United Kingdom",
+          "10.4",
+          87
+        ],
+        [
+          "🇸🇬",
+          "Singapore",
+          "1.1",
+          177
+        ],
+        [
+          "🇨🇳",
+          "China",
+          "24.5",
+          10
+        ],
+        [
+          "🇮🇷",
+          "Iran",
+          "21.7",
+          22
+        ],
+        [
+          "🇬🇷",
+          "Greece",
+          "17.4",
+          47
+        ],
+        [
+          "🇳🇿",
+          "New Zealand",
+          "9.1",
+          92
+        ],
+        [
+          "🇫🇯",
+          "Fiji",
+          "3.0",
+          135
+        ]
+      ],
+      "type": "choice",
+      "questionNote": "",
+      "options": [
+        "Seasonal temperature change (°C)",
+        "Average yearly temperature (°C)",
+        "Rainy days per year",
+        "Snowy days per year"
+      ],
+      "sourceScope": "world",
+      "clueSample": true
+    },
+    {
+      "level": "Easy",
+      "answer": "Average daily highs in the Americas (°C)",
+      "aliases": [
+        "Average daily highs in the Americas (°C)",
+        "Average daily high temperature"
+      ],
+      "hot": [],
+      "warm": [],
+      "detail": "Mean daily maximum temperature, averaged over the 1991–2020 climate normal. Reported for 194 countries. Values are rounded to one decimal place. Country-level observed CRU climatology for the 1991–2020 climate normal. The ranking is limited to countries in Americas; figures cover each whole country.",
+      "source": "https://cckpapi.worldbank.org/cckp/v1/cru-x0.5_climatology_tasmax_climatology_annual_1991-2020_mean_historical_cru_ts4.08_mean/all_countries?_format=json",
+      "sourceApi": "https://cckpapi.worldbank.org/cckp/v1/cru-x0.5_climatology_tasmax_climatology_annual_1991-2020_mean_historical_cru_ts4.08_mean/all_countries?_format=json",
+      "attribution": "World Bank Climate Change Knowledge Portal · observed CRU TS4.08",
+      "year": "1991–2020",
+      "indicatorCode": "CCKP:tasmax:annual",
+      "metricFamily": "weather",
+      "unitFormat": {
+        "prefix": "",
+        "suffix": "°C",
+        "hideInQuestion": true
+      },
+      "rows": [
+        [
+          "🇸🇻",
+          "El Salvador",
+          "31.5",
+          1
+        ],
+        [
+          "🇸🇷",
+          "Suriname",
+          "31.2",
+          2
+        ],
+        [
+          "🇹🇹",
+          "Trinidad and Tobago",
+          "31.1",
+          3
+        ],
+        [
+          "🇧🇷",
+          "Brazil",
+          "30.8",
+          4
+        ],
+        [
+          "🇩🇲",
+          "Dominica",
+          "30.8",
+          5
+        ]
+      ],
+      "type": "free",
+      "questionNote": "Countries in the Americas only. Figures cover the whole country.",
+      "options": [
+        "Average daily highs in the Americas (°C)"
+      ],
+      "sourceScope": "Americas",
+      "oddOut": {
+        "flag": "🇨🇦",
+        "country": "Canada",
+        "value": "0.7",
+        "rank": 35
+      }
+    },
+    {
+      "level": "Medium",
+      "answer": "Average yearly temperature (°C)",
+      "aliases": [
+        "Average yearly temperature (°C)",
+        "Average annual temperature"
+      ],
+      "hot": [],
+      "warm": [],
+      "detail": "Mean annual temperature, averaged over the 1991–2020 climate normal. Reported for 194 countries. Values are rounded to one decimal place. Country-level observed CRU climatology for the 1991–2020 climate normal. The ranking is limited to countries in European Union; figures cover each whole country.",
+      "source": "https://cckpapi.worldbank.org/cckp/v1/cru-x0.5_climatology_tas_climatology_annual_1991-2020_mean_historical_cru_ts4.08_mean/all_countries?_format=json",
+      "sourceApi": "https://cckpapi.worldbank.org/cckp/v1/cru-x0.5_climatology_tas_climatology_annual_1991-2020_mean_historical_cru_ts4.08_mean/all_countries?_format=json",
+      "attribution": "World Bank Climate Change Knowledge Portal · observed CRU TS4.08",
+      "year": "1991–2020",
+      "indicatorCode": "CCKP:tas:annual",
+      "metricFamily": "weather",
+      "unitFormat": {
+        "prefix": "",
+        "suffix": "°C",
+        "hideInQuestion": true
+      },
+      "rows": [
+        [
+          "🇲🇹",
+          "Malta",
+          "19.6",
+          1
+        ],
+        [
+          "🇨🇾",
+          "Cyprus",
+          "18.8",
+          2
+        ],
+        [
+          "🇵🇹",
+          "Portugal",
+          "15.9",
+          3
+        ],
+        [
+          "🇬🇷",
+          "Greece",
+          "14.3",
+          4
+        ],
+        [
+          "🇪🇸",
+          "Spain",
+          "14.0",
+          5
+        ],
+        [
+          "🇮🇹",
+          "Italy",
+          "13.3",
+          6
+        ],
+        [
+          "🇭🇷",
+          "Croatia",
+          "12.0",
+          7
+        ],
+        [
+          "🇫🇷",
+          "France",
+          "11.7",
+          8
+        ],
+        [
+          "🇭🇺",
+          "Hungary",
+          "11.5",
+          9
+        ],
+        [
+          "🇧🇬",
+          "Bulgaria",
+          "11.4",
+          10
+        ]
+      ],
+      "type": "free",
+      "questionNote": "European Union members only.",
+      "options": [
+        "Average yearly temperature (°C)"
+      ],
+      "sourceScope": "the European Union",
+      "boardLimit": 10,
+      "assistData": {
+        "source": "https://cckpapi.worldbank.org/cckp/v1/cru-x0.5_climatology_tas_climatology_annual_1991-2020_mean_historical_cru_ts4.08_mean/all_countries?_format=json",
+        "year": "1991–2020",
+        "geographySource": "https://unstats.un.org/unsd/methodology/m49/overview/",
+        "countries": {
+          "MT": {
+            "name": "Malta",
+            "rank": 1,
+            "continent": "Europe"
+          },
+          "CY": {
+            "name": "Cyprus",
+            "rank": 2,
+            "continent": "Asia"
+          },
+          "PT": {
+            "name": "Portugal",
+            "rank": 3,
+            "continent": "Europe"
+          },
+          "GR": {
+            "name": "Greece",
+            "rank": 4,
+            "continent": "Europe"
+          },
+          "ES": {
+            "name": "Spain",
+            "rank": 5,
+            "continent": "Europe"
+          },
+          "IT": {
+            "name": "Italy",
+            "rank": 6,
+            "continent": "Europe"
+          },
+          "HR": {
+            "name": "Croatia",
+            "rank": 7,
+            "continent": "Europe"
+          },
+          "FR": {
+            "name": "France",
+            "rank": 8,
+            "continent": "Europe"
+          },
+          "HU": {
+            "name": "Hungary",
+            "rank": 9,
+            "continent": "Europe"
+          },
+          "BG": {
+            "name": "Bulgaria",
+            "rank": 10,
+            "continent": "Europe"
+          },
+          "BE": {
+            "name": "Belgium",
+            "rank": 11,
+            "continent": "Europe"
+          },
+          "NL": {
+            "name": "Netherlands",
+            "rank": 12,
+            "continent": "Europe"
+          },
+          "RO": {
+            "name": "Romania",
+            "rank": 13,
+            "continent": "Europe"
+          },
+          "LU": {
+            "name": "Luxembourg",
+            "rank": 14,
+            "continent": "Europe"
+          },
+          "SI": {
+            "name": "Slovenia",
+            "rank": 15,
+            "continent": "Europe"
+          },
+          "IE": {
+            "name": "Ireland",
+            "rank": 16,
+            "continent": "Europe"
+          },
+          "DE": {
+            "name": "Germany",
+            "rank": 17,
+            "continent": "Europe"
+          },
+          "SK": {
+            "name": "Slovakia",
+            "rank": 18,
+            "continent": "Europe"
+          },
+          "DK": {
+            "name": "Denmark",
+            "rank": 19,
+            "continent": "Europe"
+          },
+          "PL": {
+            "name": "Poland",
+            "rank": 20,
+            "continent": "Europe"
+          },
+          "CZ": {
+            "name": "Czech Republic (Czechia)",
+            "rank": 21,
+            "continent": "Europe"
+          },
+          "AT": {
+            "name": "Austria",
+            "rank": 22,
+            "continent": "Europe"
+          },
+          "LT": {
+            "name": "Lithuania",
+            "rank": 23,
+            "continent": "Europe"
+          },
+          "LV": {
+            "name": "Latvia",
+            "rank": 24,
+            "continent": "Europe"
+          },
+          "EE": {
+            "name": "Estonia",
+            "rank": 25,
+            "continent": "Europe"
+          },
+          "SE": {
+            "name": "Sweden",
+            "rank": 26,
+            "continent": "Europe"
+          },
+          "FI": {
+            "name": "Finland",
+            "rank": 27,
+            "continent": "Europe"
+          }
+        }
+      }
+    },
+    {
+      "level": "Expert",
+      "answer": "Average daily low (°C)",
+      "aliases": [
+        "Average daily low (°C)",
+        "Average daily low temperature"
+      ],
+      "hot": [],
+      "warm": [],
+      "detail": "Mean daily minimum temperature, averaged over the 1991–2020 climate normal. Reported for 194 countries. Values are rounded to one decimal place. Country-level observed CRU climatology for the 1991–2020 climate normal.",
+      "source": "https://cckpapi.worldbank.org/cckp/v1/cru-x0.5_climatology_tasmin_climatology_annual_1991-2020_mean_historical_cru_ts4.08_mean/all_countries?_format=json",
+      "sourceApi": "https://cckpapi.worldbank.org/cckp/v1/cru-x0.5_climatology_tasmin_climatology_annual_1991-2020_mean_historical_cru_ts4.08_mean/all_countries?_format=json",
+      "attribution": "World Bank Climate Change Knowledge Portal · observed CRU TS4.08",
+      "year": "1991–2020",
+      "indicatorCode": "CCKP:tasmin:annual",
+      "metricFamily": "weather",
+      "unitFormat": {
+        "prefix": "",
+        "suffix": "°C",
+        "hideInQuestion": true
+      },
+      "rows": [
+        [
+          "🇧🇷",
+          "Brazil",
+          "20.2",
+          71
+        ],
+        [
+          "🇪🇬",
+          "Egypt",
+          "15.7",
+          104
+        ],
+        [
+          "🇬🇧",
+          "United Kingdom",
+          "5.8",
+          155
+        ],
+        [
+          "🇨🇦",
+          "Canada",
+          "-8.9",
+          194
+        ]
+      ],
+      "type": "ranking",
+      "questionNote": "",
+      "options": [
+        "Average daily low (°C)"
+      ],
+      "sourceScope": "world",
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "contextPeriod": "1991–2020",
+      "rankingTitle": "Average daily low (°C)"
+    }
+  ],
+  "countryGames": {
+    "oddOneOut": {
+      "level": "Easy",
+      "answer": "Average daily highs in the Americas (°C)",
+      "aliases": [
+        "Average daily highs in the Americas (°C)",
+        "Average daily high temperature"
+      ],
+      "hot": [],
+      "warm": [],
+      "detail": "Mean daily maximum temperature, averaged over the 1991–2020 climate normal. Reported for 194 countries. Values are rounded to one decimal place. Country-level observed CRU climatology for the 1991–2020 climate normal. The ranking is limited to countries in Americas; figures cover each whole country.",
+      "source": "https://cckpapi.worldbank.org/cckp/v1/cru-x0.5_climatology_tasmax_climatology_annual_1991-2020_mean_historical_cru_ts4.08_mean/all_countries?_format=json",
+      "sourceApi": "https://cckpapi.worldbank.org/cckp/v1/cru-x0.5_climatology_tasmax_climatology_annual_1991-2020_mean_historical_cru_ts4.08_mean/all_countries?_format=json",
+      "attribution": "World Bank Climate Change Knowledge Portal · observed CRU TS4.08",
+      "year": "1991–2020",
+      "indicatorCode": "CCKP:tasmax:annual",
+      "metricFamily": "weather",
+      "unitFormat": {
+        "prefix": "",
+        "suffix": "°C",
+        "hideInQuestion": true
+      },
+      "rows": [
+        [
+          "🇸🇻",
+          "El Salvador",
+          "31.5",
+          1
+        ],
+        [
+          "🇸🇷",
+          "Suriname",
+          "31.2",
+          2
+        ],
+        [
+          "🇹🇹",
+          "Trinidad and Tobago",
+          "31.1",
+          3
+        ],
+        [
+          "🇧🇷",
+          "Brazil",
+          "30.8",
+          4
+        ],
+        [
+          "🇩🇲",
+          "Dominica",
+          "30.8",
+          5
+        ]
+      ],
+      "type": "odd-one-out",
+      "questionNote": "Countries in the Americas only. Figures cover the whole country.",
+      "options": [
+        "Average daily highs in the Americas (°C)"
+      ],
+      "sourceScope": "Americas",
+      "oddOut": {
+        "flag": "🇨🇦",
+        "country": "Canada",
+        "value": "0.7",
+        "rank": 35
+      }
+    }
+  }
+}

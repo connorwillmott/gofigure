@@ -1,0 +1,927 @@
+{
+  "schemaVersion": 1,
+  "revision": 3,
+  "id": "THEME-out-of-office",
+  "themeId": "out-of-office",
+  "theme": "Out of Office",
+  "status": "approved",
+  "questions": [
+    {
+      "totalMeasure": true,
+      "type": "choice",
+      "answer": "Income from international tourism (US$)",
+      "rows": [
+        [
+          "🇺🇸",
+          "United States",
+          "239.4B",
+          1
+        ],
+        [
+          "🇫🇷",
+          "France",
+          "70.8B",
+          2
+        ],
+        [
+          "🇹🇭",
+          "Thailand",
+          "64.4B",
+          3
+        ],
+        [
+          "🇯🇵",
+          "Japan",
+          "49.2B",
+          6
+        ],
+        [
+          "🇮🇳",
+          "India",
+          "31.7B",
+          10
+        ],
+        [
+          "🇩🇪",
+          "Germany",
+          "58.4B",
+          4
+        ],
+        [
+          "🇵🇹",
+          "Portugal",
+          "24.6B",
+          14
+        ],
+        [
+          "🇿🇦",
+          "South Africa",
+          "9.1B",
+          32
+        ],
+        [
+          "🇨🇺",
+          "Cuba",
+          "2.6B",
+          63
+        ],
+        [
+          "🇧🇴",
+          "Bolivia",
+          "977.0M",
+          90
+        ]
+      ],
+      "year": "2019",
+      "source": "https://api.worldbank.org/v2/country/all/indicator/ST.INT.RCPT.CD?date=2019&format=json&per_page=400",
+      "attribution": "World Bank",
+      "detail": "International tourism income, total.  Ranked among 132 countries reporting the same source year; territories are excluded. All values use one decimal place. Includes international passenger transport receipts where reported; not only hotel or restaurant spending.",
+      "indicatorCode": "ST.INT.RCPT.CD",
+      "options": [
+        "Income from international tourism (US$)",
+        "Spending on trips abroad (US$)",
+        "Airline ticket sales (US$)",
+        "Hotel revenue (US$)"
+      ],
+      "questionNote": "",
+      "unitFormat": {
+        "prefix": "US$",
+        "suffix": "",
+        "hideInQuestion": true
+      },
+      "metricFamily": "travel",
+      "sourceScope": "world",
+      "sourceMetric": "tourism_income",
+      "clueSample": true
+    },
+    {
+      "totalMeasure": true,
+      "type": "choice",
+      "answer": "Railway length",
+      "rows": [
+        [
+          "🇺🇸",
+          "United States",
+          "148.6K",
+          1
+        ],
+        [
+          "🇨🇳",
+          "China",
+          "109.8K",
+          2
+        ],
+        [
+          "🇮🇳",
+          "India",
+          "68.1K",
+          4
+        ],
+        [
+          "🇩🇪",
+          "Germany",
+          "33.4K",
+          6
+        ],
+        [
+          "🇬🇧",
+          "United Kingdom",
+          "16.2K",
+          11
+        ],
+        [
+          "🇷🇺",
+          "Russia",
+          "85.5K",
+          3
+        ],
+        [
+          "🇫🇷",
+          "France",
+          "27.7K",
+          7
+        ],
+        [
+          "🇹🇷",
+          "Turkey (Türkiye)",
+          "10.5K",
+          15
+        ],
+        [
+          "🇨🇩",
+          "DR Congo (Congo-Kinshasa)",
+          "3.6K",
+          29
+        ],
+        [
+          "🇮🇱",
+          "Israel",
+          "1.7K",
+          45
+        ]
+      ],
+      "year": "2021",
+      "source": "https://api.worldbank.org/v2/country/all/indicator/IS.RRS.TOTL.KM?date=2021&format=json&per_page=400",
+      "attribution": "World Bank",
+      "detail": "Railway length.  Ranked among 64 countries reporting the same source year; territories are excluded. All values use one decimal place.",
+      "indicatorCode": "IS.RRS.TOTL.KM",
+      "options": [
+        "Railway length",
+        "Coastline length",
+        "Highway length",
+        "River length"
+      ],
+      "questionNote": "",
+      "unitFormat": {
+        "prefix": "",
+        "suffix": " km",
+        "hideInQuestion": true
+      },
+      "metricFamily": "travel",
+      "sourceScope": "world",
+      "sourceMetric": "rail",
+      "clueSample": true
+    },
+    {
+      "totalMeasure": false,
+      "type": "free",
+      "answer": "Land protected for nature (%)",
+      "rows": [
+        [
+          "🇸🇨",
+          "Seychelles",
+          "68.1",
+          1
+        ],
+        [
+          "🇻🇪",
+          "Venezuela",
+          "56.8",
+          2
+        ],
+        [
+          "🇧🇹",
+          "Bhutan",
+          "51.6",
+          3
+        ],
+        [
+          "🇱🇮",
+          "Liechtenstein",
+          "44.8",
+          4
+        ],
+        [
+          "🇧🇬",
+          "Bulgaria",
+          "44.3",
+          5
+        ]
+      ],
+      "year": "2024",
+      "source": "https://api.worldbank.org/v2/country/all/indicator/ER.LND.PTLD.ZS?date=2024&format=json&per_page=400",
+      "attribution": "World Bank",
+      "detail": "Protected land (%).  Ranked among 193 countries reporting the same source year; territories are excluded. All values use one decimal place. Nationally designated terrestrial protected areas; marine protected areas are excluded.",
+      "indicatorCode": "ER.LND.PTLD.ZS",
+      "options": [
+        "Land protected for nature (%)"
+      ],
+      "questionNote": "",
+      "unitFormat": {
+        "prefix": "",
+        "suffix": "%",
+        "hideInQuestion": true
+      },
+      "metricFamily": "environment",
+      "sourceScope": "world",
+      "sourceMetric": "protected",
+      "oddOut": {
+        "flag": "🇸🇬",
+        "country": "Singapore",
+        "value": "4.6",
+        "rank": 168
+      }
+    },
+    {
+      "totalMeasure": true,
+      "type": "free",
+      "answer": "Trips abroad by residents, total",
+      "rows": [
+        [
+          "🇺🇸",
+          "United States",
+          "170.9M",
+          1
+        ],
+        [
+          "🇨🇳",
+          "China",
+          "154.6M",
+          2
+        ],
+        [
+          "🇩🇪",
+          "Germany",
+          "99.5M",
+          3
+        ],
+        [
+          "🇬🇧",
+          "United Kingdom",
+          "93.1M",
+          4
+        ],
+        [
+          "🇲🇽",
+          "Mexico",
+          "82.8M",
+          5
+        ],
+        [
+          "🇮🇹",
+          "Italy",
+          "62.2M",
+          6
+        ],
+        [
+          "🇵🇱",
+          "Poland",
+          "50.6M",
+          7
+        ],
+        [
+          "🇫🇷",
+          "France",
+          "49.3M",
+          8
+        ],
+        [
+          "🇷🇺",
+          "Russia",
+          "45.3M",
+          9
+        ],
+        [
+          "🇨🇦",
+          "Canada",
+          "37.8M",
+          10
+        ]
+      ],
+      "year": "2019",
+      "source": "https://api.worldbank.org/v2/country/all/indicator/ST.INT.DPRT?date=2019&format=json&per_page=400",
+      "attribution": "World Bank",
+      "detail": "International tourist departures.  Ranked among 92 countries reporting the same source year; territories are excluded. All values use one decimal place. Counts repeated trips, not unique people, using reported national figures.",
+      "indicatorCode": "ST.INT.DPRT",
+      "options": [
+        "Trips abroad by residents, total"
+      ],
+      "questionNote": "",
+      "unitFormat": {
+        "prefix": "",
+        "suffix": " departures",
+        "hideInQuestion": true
+      },
+      "metricFamily": "travel",
+      "sourceScope": "world",
+      "sourceMetric": "outbound",
+      "boardLimit": 10,
+      "assistData": {
+        "source": "https://api.worldbank.org/v2/country/all/indicator/ST.INT.DPRT?date=2019&format=json&per_page=400",
+        "year": "2019",
+        "geographySource": "https://unstats.un.org/unsd/methodology/m49/overview/",
+        "countries": {
+          "US": {
+            "name": "United States",
+            "rank": 1,
+            "continent": "North America"
+          },
+          "CN": {
+            "name": "China",
+            "rank": 2,
+            "continent": "Asia"
+          },
+          "DE": {
+            "name": "Germany",
+            "rank": 3,
+            "continent": "Europe"
+          },
+          "GB": {
+            "name": "United Kingdom",
+            "rank": 4,
+            "continent": "Europe"
+          },
+          "MX": {
+            "name": "Mexico",
+            "rank": 5,
+            "continent": "North America"
+          },
+          "IT": {
+            "name": "Italy",
+            "rank": 6,
+            "continent": "Europe"
+          },
+          "PL": {
+            "name": "Poland",
+            "rank": 7,
+            "continent": "Europe"
+          },
+          "FR": {
+            "name": "France",
+            "rank": 8,
+            "continent": "Europe"
+          },
+          "RU": {
+            "name": "Russia",
+            "rank": 9,
+            "continent": "Europe"
+          },
+          "CA": {
+            "name": "Canada",
+            "rank": 10,
+            "continent": "North America"
+          },
+          "UA": {
+            "name": "Ukraine",
+            "rank": 11,
+            "continent": "Europe"
+          },
+          "KR": {
+            "name": "South Korea",
+            "rank": 12,
+            "continent": "Asia"
+          },
+          "SA": {
+            "name": "Saudi Arabia",
+            "rank": 13,
+            "continent": "Asia"
+          },
+          "IN": {
+            "name": "India",
+            "rank": 14,
+            "continent": "Asia"
+          },
+          "HU": {
+            "name": "Hungary",
+            "rank": 15,
+            "continent": "Europe"
+          },
+          "RO": {
+            "name": "Romania",
+            "rank": 16,
+            "continent": "Europe"
+          },
+          "ES": {
+            "name": "Spain",
+            "rank": 17,
+            "continent": "Europe"
+          },
+          "NL": {
+            "name": "Netherlands",
+            "rank": 18,
+            "continent": "Europe"
+          },
+          "JP": {
+            "name": "Japan",
+            "rank": 19,
+            "continent": "Asia"
+          },
+          "CH": {
+            "name": "Switzerland",
+            "rank": 20,
+            "continent": "Europe"
+          },
+          "SE": {
+            "name": "Sweden",
+            "rank": 21,
+            "continent": "Europe"
+          },
+          "AE": {
+            "name": "United Arab Emirates",
+            "rank": 22,
+            "continent": "Asia"
+          },
+          "AR": {
+            "name": "Argentina",
+            "rank": 23,
+            "continent": "South America"
+          },
+          "BE": {
+            "name": "Belgium",
+            "rank": 24,
+            "continent": "Europe"
+          },
+          "AT": {
+            "name": "Austria",
+            "rank": 25,
+            "continent": "Europe"
+          },
+          "ID": {
+            "name": "Indonesia",
+            "rank": 26,
+            "continent": "Asia"
+          },
+          "AU": {
+            "name": "Australia",
+            "rank": 27,
+            "continent": "Oceania"
+          },
+          "SG": {
+            "name": "Singapore",
+            "rank": 28,
+            "continent": "Asia"
+          },
+          "KZ": {
+            "name": "Kazakhstan",
+            "rank": 29,
+            "continent": "Asia"
+          },
+          "TH": {
+            "name": "Thailand",
+            "rank": 30,
+            "continent": "Asia"
+          },
+          "FI": {
+            "name": "Finland",
+            "rank": 31,
+            "continent": "Europe"
+          },
+          "TR": {
+            "name": "Turkey (Türkiye)",
+            "rank": 32,
+            "continent": "Asia"
+          },
+          "IE": {
+            "name": "Ireland",
+            "rank": 33,
+            "continent": "Europe"
+          },
+          "BY": {
+            "name": "Belarus",
+            "rank": 34,
+            "continent": "Europe"
+          },
+          "IL": {
+            "name": "Israel",
+            "rank": 35,
+            "continent": "Asia"
+          },
+          "DK": {
+            "name": "Denmark",
+            "rank": 36,
+            "continent": "Europe"
+          },
+          "NO": {
+            "name": "Norway",
+            "rank": 37,
+            "continent": "Europe"
+          },
+          "UZ": {
+            "name": "Uzbekistan",
+            "rank": 38,
+            "continent": "Asia"
+          },
+          "GR": {
+            "name": "Greece",
+            "rank": 39,
+            "continent": "Europe"
+          },
+          "CZ": {
+            "name": "Czech Republic (Czechia)",
+            "rank": 40,
+            "continent": "Europe"
+          },
+          "BG": {
+            "name": "Bulgaria",
+            "rank": 41,
+            "continent": "Europe"
+          },
+          "OM": {
+            "name": "Oman",
+            "rank": 42,
+            "continent": "Asia"
+          },
+          "SI": {
+            "name": "Slovenia",
+            "rank": 43,
+            "continent": "Europe"
+          },
+          "AL": {
+            "name": "Albania",
+            "rank": 44,
+            "continent": "Europe"
+          },
+          "DZ": {
+            "name": "Algeria",
+            "rank": 45,
+            "continent": "Africa"
+          },
+          "AZ": {
+            "name": "Azerbaijan",
+            "rank": 46,
+            "continent": "Asia"
+          },
+          "KG": {
+            "name": "Kyrgyzstan",
+            "rank": 47,
+            "continent": "Asia"
+          },
+          "SK": {
+            "name": "Slovakia",
+            "rank": 48,
+            "continent": "Europe"
+          },
+          "LT": {
+            "name": "Lithuania",
+            "rank": 49,
+            "continent": "Europe"
+          },
+          "CO": {
+            "name": "Colombia",
+            "rank": 50,
+            "continent": "South America"
+          },
+          "CL": {
+            "name": "Chile",
+            "rank": 51,
+            "continent": "South America"
+          },
+          "GE": {
+            "name": "Georgia",
+            "rank": 52,
+            "continent": "Asia"
+          },
+          "HR": {
+            "name": "Croatia",
+            "rank": 53,
+            "continent": "Europe"
+          },
+          "PE": {
+            "name": "Peru",
+            "rank": 54,
+            "continent": "South America"
+          },
+          "ZW": {
+            "name": "Zimbabwe",
+            "rank": 55,
+            "continent": "Africa"
+          },
+          "NZ": {
+            "name": "New Zealand",
+            "rank": 56,
+            "continent": "Oceania"
+          },
+          "PT": {
+            "name": "Portugal",
+            "rank": 57,
+            "continent": "Europe"
+          },
+          "BH": {
+            "name": "Bahrain",
+            "rank": 58,
+            "continent": "Asia"
+          },
+          "TN": {
+            "name": "Tunisia",
+            "rank": 59,
+            "continent": "Africa"
+          },
+          "LA": {
+            "name": "Laos",
+            "rank": 60,
+            "continent": "Asia"
+          },
+          "LU": {
+            "name": "Luxembourg",
+            "rank": 61,
+            "continent": "Europe"
+          },
+          "LV": {
+            "name": "Latvia",
+            "rank": 62,
+            "continent": "Europe"
+          },
+          "UY": {
+            "name": "Uruguay",
+            "rank": 63,
+            "continent": "South America"
+          },
+          "KH": {
+            "name": "Cambodia",
+            "rank": 64,
+            "continent": "Asia"
+          },
+          "MA": {
+            "name": "Morocco",
+            "rank": 65,
+            "continent": "Africa"
+          },
+          "SV": {
+            "name": "El Salvador",
+            "rank": 66,
+            "continent": "North America"
+          },
+          "AM": {
+            "name": "Armenia",
+            "rank": 67,
+            "continent": "Asia"
+          },
+          "SZ": {
+            "name": "Eswatini",
+            "rank": 68,
+            "continent": "Africa"
+          },
+          "GT": {
+            "name": "Guatemala",
+            "rank": 69,
+            "continent": "North America"
+          },
+          "EE": {
+            "name": "Estonia",
+            "rank": 70,
+            "continent": "Europe"
+          },
+          "CY": {
+            "name": "Cyprus",
+            "rank": 71,
+            "continent": "Asia"
+          },
+          "JO": {
+            "name": "Jordan",
+            "rank": 72,
+            "continent": "Asia"
+          },
+          "EC": {
+            "name": "Ecuador",
+            "rank": 73,
+            "continent": "South America"
+          },
+          "LK": {
+            "name": "Sri Lanka",
+            "rank": 74,
+            "continent": "Asia"
+          },
+          "PA": {
+            "name": "Panama",
+            "rank": 75,
+            "continent": "North America"
+          },
+          "PY": {
+            "name": "Paraguay",
+            "rank": 76,
+            "continent": "South America"
+          },
+          "BO": {
+            "name": "Bolivia",
+            "rank": 77,
+            "continent": "South America"
+          },
+          "CR": {
+            "name": "Costa Rica",
+            "rank": 78,
+            "continent": "North America"
+          },
+          "NI": {
+            "name": "Nicaragua",
+            "rank": 79,
+            "continent": "North America"
+          },
+          "MT": {
+            "name": "Malta",
+            "rank": 80,
+            "continent": "Europe"
+          },
+          "CU": {
+            "name": "Cuba",
+            "rank": 81,
+            "continent": "North America"
+          },
+          "IS": {
+            "name": "Iceland",
+            "rank": 82,
+            "continent": "Europe"
+          },
+          "DO": {
+            "name": "Dominican Republic",
+            "rank": 83,
+            "continent": "North America"
+          },
+          "MU": {
+            "name": "Mauritius",
+            "rank": 84,
+            "continent": "Africa"
+          },
+          "MD": {
+            "name": "Moldova",
+            "rank": 85,
+            "continent": "Europe"
+          },
+          "TG": {
+            "name": "Togo",
+            "rank": 86,
+            "continent": "Africa"
+          },
+          "FJ": {
+            "name": "Fiji",
+            "rank": 87,
+            "continent": "Oceania"
+          },
+          "SL": {
+            "name": "Sierra Leone",
+            "rank": 88,
+            "continent": "Africa"
+          },
+          "SC": {
+            "name": "Seychelles",
+            "rank": 89,
+            "continent": "Africa"
+          },
+          "BT": {
+            "name": "Bhutan",
+            "rank": 90,
+            "continent": "Asia"
+          },
+          "WS": {
+            "name": "Samoa",
+            "rank": 91,
+            "continent": "Oceania"
+          },
+          "VU": {
+            "name": "Vanuatu",
+            "rank": 92,
+            "continent": "Oceania"
+          }
+        }
+      },
+      "boardHintNote": "Trips by residents; repeat trips count."
+    },
+    {
+      "totalMeasure": false,
+      "type": "ranking",
+      "answer": "Travel spending abroad per person (US$)",
+      "rows": [
+        [
+          "🇩🇪",
+          "Germany",
+          "1.2K",
+          20
+        ],
+        [
+          "🇺🇸",
+          "United States",
+          "563.5",
+          34
+        ],
+        [
+          "🇯🇵",
+          "Japan",
+          "230.2",
+          59
+        ],
+        [
+          "🇮🇳",
+          "India",
+          "20.6",
+          125
+        ]
+      ],
+      "year": "2019",
+      "source": "https://api.worldbank.org/v2/country/all/indicator/ST.INT.XPND.CD?date=2019&format=json&per_page=400",
+      "attribution": "Calculated from World Bank data",
+      "detail": "Travel spending abroad per person (US$).  Ranked among 145 countries reporting the same source year; territories are excluded. All values use one decimal place. International travel spending divided by the same-year population; not spending per traveler.",
+      "indicatorCode": "DERIVED:travel_spend_person",
+      "options": [
+        "Travel spending abroad per person (US$)"
+      ],
+      "questionNote": "Total travel spending divided by the population; not per traveler.",
+      "unitFormat": {
+        "prefix": "",
+        "suffix": " US$/person",
+        "hideInQuestion": true
+      },
+      "metricFamily": "travel",
+      "sourceScope": "world",
+      "sourceMetric": "DERIVED:travel_spend_person",
+      "additionalSources": [
+        {
+          "label": "ST.INT.XPND.CD",
+          "url": "https://api.worldbank.org/v2/country/all/indicator/ST.INT.XPND.CD?date=2019&format=json&per_page=400"
+        },
+        {
+          "label": "SP.POP.TOTL",
+          "url": "https://api.worldbank.org/v2/country/all/indicator/SP.POP.TOTL?date=2019&format=json&per_page=400"
+        }
+      ],
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "contextPeriod": "2019",
+      "rankingTitle": "Travel spending abroad per person (US$)"
+    }
+  ],
+  "countryGames": {
+    "oddOneOut": {
+      "totalMeasure": false,
+      "type": "odd-one-out",
+      "answer": "Land protected for nature (%)",
+      "rows": [
+        [
+          "🇸🇨",
+          "Seychelles",
+          "68.1",
+          1
+        ],
+        [
+          "🇻🇪",
+          "Venezuela",
+          "56.8",
+          2
+        ],
+        [
+          "🇧🇹",
+          "Bhutan",
+          "51.6",
+          3
+        ],
+        [
+          "🇱🇮",
+          "Liechtenstein",
+          "44.8",
+          4
+        ],
+        [
+          "🇧🇬",
+          "Bulgaria",
+          "44.3",
+          5
+        ]
+      ],
+      "year": "2024",
+      "source": "https://api.worldbank.org/v2/country/all/indicator/ER.LND.PTLD.ZS?date=2024&format=json&per_page=400",
+      "attribution": "World Bank",
+      "detail": "Protected land (%).  Ranked among 193 countries reporting the same source year; territories are excluded. All values use one decimal place. Nationally designated terrestrial protected areas; marine protected areas are excluded.",
+      "indicatorCode": "ER.LND.PTLD.ZS",
+      "options": [
+        "Land protected for nature (%)"
+      ],
+      "questionNote": "",
+      "unitFormat": {
+        "prefix": "",
+        "suffix": "%",
+        "hideInQuestion": true
+      },
+      "metricFamily": "environment",
+      "sourceScope": "world",
+      "sourceMetric": "protected",
+      "oddOut": {
+        "flag": "🇸🇬",
+        "country": "Singapore",
+        "value": "4.6",
+        "rank": 168
+      }
+    }
+  }
+}

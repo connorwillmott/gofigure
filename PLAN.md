@@ -112,3 +112,10 @@
 ## Answer review release
 - Removed Start over from both games. Answered round numbers and scorecard rows reopen submitted results; Review answers starts at round 1. Unanswered rounds remain locked. Back to current round / Back to score preserves saved guesses, points and progress. Other draft content and prototypes are excluded from this release.
 - Release validation: 43 unit tests, source catalog and release schedule checks passed. All 101 browser scenarios passed across the full run and a serial recheck of 25 scenarios (three initial loading/style failures cleared on the serial run).
+
+## December 3–15 Country revisions
+- Explicitly approved December 2: all 13 revised Country games replace the upcoming December 3–15 lineup, beginning with Big and Small at Pacific midnight on December 3. Today's game and all NFL content/dates remain unchanged.
+- Approved single-date overrides are recorded in `content/daily-lineups.json`; self-contained payloads and source observations live in `content/approved-country-editions/`. No other local datasets, explanations, prototypes or review pages are deployed.
+- Country boards retain explicit total/region context before and after submission. Ranking source periods appear before submission even when a scope or measure note is present. Existing shared gameplay, points, picker and answer review are retained.
+- Source replay covers all 65 rounds, including regional eligibility, formulas, rounding, complete boards and continent clues. The five Big and Small datasets were also rechecked against fresh official World Bank responses.
+- Release checks: all 44 unit tests and 127 browser scenarios passed, including full playthroughs of all 13 revised dates at phone/desktop sizes and all existing NFL sessions. Current/past Country payloads and every tracked NFL file were verified byte-for-byte unchanged.
