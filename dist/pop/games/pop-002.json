@@ -1,0 +1,303 @@
+{
+  "id": "POP-002",
+  "revision": 2,
+  "theme": "Pixar · Big-Screen Stories",
+  "area": "Movies",
+  "hook": "Familiar films, a studio exception and an award-winners board.",
+  "entity": "answer",
+  "entities": "answers",
+  "questions": [
+    {
+      "type": "choice",
+      "answer": "Runtime in minutes",
+      "year": "Checked December 2026",
+      "source": "https://d23.com/a-to-z/toy-story-film/",
+      "attribution": "Original-film record · Toy Story",
+      "additionalSources": [
+        {
+          "url": "https://d23.com/a-to-z/monsters-inc/",
+          "label": "Original-film record · Monsters Inc"
+        },
+        {
+          "url": "https://d23.com/a-to-z/finding-nemo-film/finding-nemo/",
+          "label": "Original-film record · Finding Nemo"
+        },
+        {
+          "url": "https://catalog.afi.com/Catalog/moviedetails/54376",
+          "label": "Original-film record · The Incredibles"
+        }
+      ],
+      "sourceKeys": [
+        "runtime-toy-story",
+        "runtime-monsters-inc",
+        "runtime-finding-nemo",
+        "runtime-the-incredibles"
+      ],
+      "detail": "Original theatrical running times in the cited D23/AFI records: 81, 92, 100 and 115 minutes. Current streaming-page metadata can differ, so it is not mixed into this set.",
+      "rows": [
+        [
+          "",
+          "Toy Story",
+          "81"
+        ],
+        [
+          "",
+          "Monsters, Inc.",
+          "92"
+        ],
+        [
+          "",
+          "Finding Nemo",
+          "100"
+        ],
+        [
+          "",
+          "The Incredibles",
+          "115"
+        ]
+      ],
+      "options": [
+        "Runtime in minutes",
+        "Production budget in millions of dollars",
+        "Worldwide box office in millions of dollars",
+        "Days in the opening theatrical run"
+      ],
+      "prompt": "What do the numbers show?",
+      "questionNote": "Original theatrical versions",
+      "hideRows": false
+    },
+    {
+      "type": "choice",
+      "answer": "Ratatouille",
+      "year": "Checked December 2026",
+      "source": "https://www.pixar.com/ratatouille",
+      "attribution": "Pixar · Ratatouille",
+      "additionalSources": [],
+      "sourceKeys": [
+        "ratatouille"
+      ],
+      "detail": "Ratatouille follows Remy, a rat who dreams of cooking in a Paris restaurant.",
+      "rows": [],
+      "options": [
+        "Ratatouille",
+        "A Bug’s Life",
+        "Monsters, Inc.",
+        "The Incredibles"
+      ],
+      "prompt": "Which Pixar film is set mainly in Paris?",
+      "questionNote": "",
+      "hideRows": true
+    },
+    {
+      "type": "odd-one-out",
+      "answer": "Shrek",
+      "year": "Checked December 2026",
+      "source": "https://www.pixar.com/feature-films/",
+      "attribution": "Pixar · feature-film catalog",
+      "additionalSources": [
+        {
+          "url": "https://www.dreamworks.com/movies/shrek",
+          "label": "DreamWorks · Shrek"
+        }
+      ],
+      "sourceKeys": [
+        "pixar",
+        "shrek"
+      ],
+      "detail": "Shrek was made by DreamWorks Animation. The other four were made by Pixar.",
+      "rows": [
+        [
+          "",
+          "Cars",
+          "Pixar"
+        ],
+        [
+          "",
+          "Finding Nemo",
+          "Pixar"
+        ],
+        [
+          "",
+          "Monsters, Inc.",
+          "Pixar"
+        ],
+        [
+          "",
+          "Ratatouille",
+          "Pixar"
+        ]
+      ],
+      "options": [],
+      "prompt": "Which wasn’t made by Pixar?",
+      "questionNote": "",
+      "oddRule": true,
+      "oddOut": {
+        "flag": "",
+        "country": "Shrek",
+        "value": "DreamWorks"
+      }
+    },
+    {
+      "type": "ranking",
+      "answer": "First release · 1998–2009",
+      "year": "Checked December 2026",
+      "source": "https://www.pixar.com/feature-films/",
+      "attribution": "Pixar · feature-film catalog",
+      "additionalSources": [
+        {
+          "url": "https://www.pixar.com/our-story",
+          "label": "Pixar · studio history"
+        }
+      ],
+      "sourceKeys": [
+        "pixar",
+        "pixar-story"
+      ],
+      "detail": "First theatrical release years, not sequel dates or streaming arrival dates.",
+      "rows": [
+        [
+          "",
+          "A Bug’s Life",
+          "1998"
+        ],
+        [
+          "",
+          "The Incredibles",
+          "2004"
+        ],
+        [
+          "",
+          "WALL-E",
+          "2008"
+        ],
+        [
+          "",
+          "Up",
+          "2009"
+        ]
+      ],
+      "options": [],
+      "prompt": "Rank from oldest to newest",
+      "rankingTitle": "First release · 1998–2009",
+      "questionNote": "",
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "rankingDirection": "ascending"
+    },
+    {
+      "type": "country-board",
+      "answer": "Pixar’s first ten Animated Feature Oscar winners",
+      "year": "Checked December 2026",
+      "source": "https://d23.com/a-to-z/academy-awards/",
+      "attribution": "Disney D23 · Academy Awards",
+      "additionalSources": [
+        {
+          "url": "https://thewaltdisneycompany.com/news/toy-story-4-is-best-animated-feature-at-92nd-oscars/",
+          "label": "Disney · Toy Story 4 Oscar"
+        }
+      ],
+      "sourceKeys": [
+        "pixar-oscars",
+        "toy4-oscar"
+      ],
+      "detail": "The complete first ten Pixar winners of the Best Animated Feature Oscar, from Finding Nemo to Toy Story 4. The films were released in 2003–2019; the last award was presented in 2020. Toy Story’s Special Achievement Oscar is a different award and does not qualify.",
+      "rows": [
+        [
+          "",
+          "Finding Nemo",
+          ""
+        ],
+        [
+          "",
+          "The Incredibles",
+          ""
+        ],
+        [
+          "",
+          "Ratatouille",
+          ""
+        ],
+        [
+          "",
+          "WALL-E",
+          ""
+        ],
+        [
+          "",
+          "Up",
+          ""
+        ],
+        [
+          "",
+          "Toy Story 3",
+          ""
+        ],
+        [
+          "",
+          "Brave",
+          ""
+        ],
+        [
+          "",
+          "Inside Out",
+          ""
+        ],
+        [
+          "",
+          "Coco",
+          ""
+        ],
+        [
+          "",
+          "Toy Story 4",
+          ""
+        ]
+      ],
+      "options": [],
+      "boardTitle": "Pixar’s first ten Animated Feature Oscar winners",
+      "boardLimit": 10,
+      "unrankedBoard": true,
+      "hideBoardValues": true,
+      "boardClues": [],
+      "boardHintNote": "Films released through 2019 · feature films, not shorts"
+    }
+  ],
+  "guessNames": [
+    "A Bug’s Life",
+    "Brave",
+    "Cars",
+    "Cars 2",
+    "Cars 3",
+    "Coco",
+    "Elemental",
+    "Finding Dory",
+    "Finding Nemo",
+    "Inside Out",
+    "Luca",
+    "Monsters, Inc.",
+    "Onward",
+    "Ratatouille",
+    "Shrek",
+    "Soul",
+    "The Good Dinosaur",
+    "The Incredibles",
+    "Toy Story",
+    "Toy Story 2",
+    "Toy Story 3",
+    "Toy Story 4",
+    "Toy Story 5",
+    "Up",
+    "WALL-E"
+  ],
+  "aliases": {
+    "bugs life": "a bugs life",
+    "monsters inc": "monsters inc",
+    "wall e": "wall e",
+    "incredibles": "incredibles"
+  },
+  "editorialNotes": ""
+}

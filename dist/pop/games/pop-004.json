@@ -1,0 +1,312 @@
+{
+  "id": "POP-004",
+  "revision": 2,
+  "theme": "Star Wars · The Skywalker Saga",
+  "area": "Movies",
+  "hook": "Episodes, droids and the nine-film saga. No disputed power rankings.",
+  "entity": "answer",
+  "entities": "answers",
+  "questions": [
+    {
+      "type": "choice",
+      "answer": "Episode number",
+      "year": "Checked December 2026",
+      "source": "https://www.starwars.com/news/star-wars-movies-and-series-guide",
+      "attribution": "Lucasfilm · film viewing guide",
+      "additionalSources": [],
+      "sourceKeys": [
+        "star-wars-films"
+      ],
+      "detail": "These are the Roman-numeral episode numbers converted to ordinary numbers. First release order differs from story order.",
+      "rows": [
+        [
+          "",
+          "The Phantom Menace",
+          "1"
+        ],
+        [
+          "",
+          "A New Hope",
+          "4"
+        ],
+        [
+          "",
+          "The Empire Strikes Back",
+          "5"
+        ],
+        [
+          "",
+          "The Force Awakens",
+          "7"
+        ]
+      ],
+      "options": [
+        "Episode number",
+        "Oscar wins",
+        "Years between filming and release",
+        "Planets visited in the film"
+      ],
+      "prompt": "What do the numbers show?",
+      "questionNote": "Skywalker Saga films",
+      "hideRows": false
+    },
+    {
+      "type": "choice",
+      "answer": "Dagobah",
+      "year": "Checked December 2026",
+      "source": "https://www.starwars.com/databank/dagobah",
+      "attribution": "Lucasfilm · Dagobah",
+      "additionalSources": [],
+      "sourceKeys": [
+        "dagobah"
+      ],
+      "detail": "Luke travels to Dagobah to find Yoda in The Empire Strikes Back. Each alternative is also a familiar Star Wars world.",
+      "rows": [],
+      "options": [
+        "Dagobah",
+        "Hoth",
+        "Tatooine",
+        "Endor"
+      ],
+      "prompt": "Where does Luke train with Yoda?",
+      "questionNote": "",
+      "hideRows": true
+    },
+    {
+      "type": "odd-one-out",
+      "answer": "Emperor Palpatine",
+      "year": "Checked December 2026",
+      "source": "https://www.starwars.com/databank/luke-skywalker",
+      "attribution": "Lucasfilm · Luke Skywalker",
+      "additionalSources": [
+        {
+          "url": "https://www.starwars.com/databank/obi-wan-kenobi",
+          "label": "Lucasfilm · Obi Wan Kenobi"
+        },
+        {
+          "url": "https://www.starwars.com/databank/yoda",
+          "label": "Lucasfilm · Yoda"
+        },
+        {
+          "url": "https://www.starwars.com/databank/mace-windu",
+          "label": "Lucasfilm · Mace Windu"
+        },
+        {
+          "url": "https://www.starwars.com/databank/emperor-palpatine-darth-sidious",
+          "label": "Lucasfilm · Emperor Palpatine Darth Sidious"
+        }
+      ],
+      "sourceKeys": [
+        "jedi-luke-skywalker",
+        "jedi-obi-wan-kenobi",
+        "jedi-yoda",
+        "jedi-mace-windu",
+        "jedi-emperor-palpatine-darth-sidious"
+      ],
+      "detail": "Palpatine is the Sith Lord Darth Sidious. Luke, Obi-Wan, Yoda and Mace Windu all become or serve as Jedi.",
+      "rows": [
+        [
+          "",
+          "Luke Skywalker",
+          "Jedi"
+        ],
+        [
+          "",
+          "Obi-Wan Kenobi",
+          "Jedi"
+        ],
+        [
+          "",
+          "Yoda",
+          "Jedi"
+        ],
+        [
+          "",
+          "Mace Windu",
+          "Jedi"
+        ]
+      ],
+      "options": [],
+      "prompt": "Who isn’t a Jedi?",
+      "questionNote": "Skywalker Saga · character affiliations",
+      "oddRule": true,
+      "oddOut": {
+        "flag": "",
+        "country": "Emperor Palpatine",
+        "value": "Sith"
+      }
+    },
+    {
+      "type": "ranking",
+      "answer": "Spacecraft length · metres",
+      "year": "Checked December 2026",
+      "source": "https://www.starwars.com/databank/imperial-star-destroyer",
+      "attribution": "Lucasfilm · Imperial Star Destroyer",
+      "additionalSources": [
+        {
+          "url": "https://www.starwars.com/databank/Millennium-Falcon",
+          "label": "Lucasfilm · Millennium Falcon"
+        },
+        {
+          "url": "https://www.starwars.com/databank/x-wing-Starfighter",
+          "label": "Lucasfilm · X-wing Starfighter"
+        },
+        {
+          "url": "https://www.starwars.com/databank/tie-fighter",
+          "label": "Lucasfilm · TIE Fighter"
+        }
+      ],
+      "sourceKeys": [
+        "ship-destroyer",
+        "ship-falcon",
+        "ship-xwing",
+        "ship-tie"
+      ],
+      "detail": "Current official Databank lengths in metres, rounded to one decimal. The X-wing profile is 13.4 m; old game references and other X-wing variants have different figures.",
+      "rows": [
+        [
+          "",
+          "Imperial Star Destroyer",
+          "1,600.0"
+        ],
+        [
+          "",
+          "Millennium Falcon",
+          "34.8"
+        ],
+        [
+          "",
+          "X-wing Starfighter",
+          "13.4"
+        ],
+        [
+          "",
+          "TIE Fighter",
+          "9.0"
+        ]
+      ],
+      "options": [],
+      "prompt": "Rank from longest to shortest",
+      "rankingTitle": "Spacecraft length · metres",
+      "questionNote": "",
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "rankingDirection": "descending"
+    },
+    {
+      "type": "country-board",
+      "answer": "The nine Skywalker Saga film titles",
+      "year": "Checked December 2026",
+      "source": "https://www.starwars.com/news/star-wars-movies-and-series-guide",
+      "attribution": "Lucasfilm · film viewing guide",
+      "additionalSources": [],
+      "sourceKeys": [
+        "star-wars-films"
+      ],
+      "detail": "All numbered Episodes I–IX. Rogue One and Solo are standalone films and are not part of this nine-title set.",
+      "rows": [
+        [
+          "",
+          "The Phantom Menace",
+          ""
+        ],
+        [
+          "",
+          "Attack of the Clones",
+          ""
+        ],
+        [
+          "",
+          "Revenge of the Sith",
+          ""
+        ],
+        [
+          "",
+          "A New Hope",
+          ""
+        ],
+        [
+          "",
+          "The Empire Strikes Back",
+          ""
+        ],
+        [
+          "",
+          "Return of the Jedi",
+          ""
+        ],
+        [
+          "",
+          "The Force Awakens",
+          ""
+        ],
+        [
+          "",
+          "The Last Jedi",
+          ""
+        ],
+        [
+          "",
+          "The Rise of Skywalker",
+          ""
+        ]
+      ],
+      "options": [],
+      "boardTitle": "The nine Skywalker Saga film titles",
+      "boardLimit": 9,
+      "unrankedBoard": true,
+      "hideBoardValues": true,
+      "boardClues": []
+    }
+  ],
+  "guessNames": [
+    "A New Hope",
+    "Andor",
+    "Attack of the Clones",
+    "Return of the Jedi",
+    "Revenge of the Sith",
+    "Rogue One",
+    "Solo",
+    "The Clone Wars",
+    "The Empire Strikes Back",
+    "The Force Awakens",
+    "The Last Jedi",
+    "The Mandalorian",
+    "The Phantom Menace",
+    "The Rise of Skywalker"
+  ],
+  "aliases": {
+    "star wars": "a new hope",
+    "episode 1": "phantom menace",
+    "episode i": "phantom menace",
+    "episode 2": "attack of the clones",
+    "episode ii": "attack of the clones",
+    "episode 3": "revenge of the sith",
+    "episode iii": "revenge of the sith",
+    "episode 4": "a new hope",
+    "episode iv": "a new hope",
+    "episode 5": "empire strikes back",
+    "episode v": "empire strikes back",
+    "episode 6": "return of the jedi",
+    "episode vi": "return of the jedi",
+    "episode 7": "force awakens",
+    "episode vii": "force awakens",
+    "episode 8": "last jedi",
+    "episode viii": "last jedi",
+    "episode 9": "rise of skywalker",
+    "episode ix": "rise of skywalker",
+    "empire strikes back": "empire strikes back",
+    "rise of skywalker": "rise of skywalker",
+    "anh": "a new hope",
+    "esb": "empire strikes back",
+    "rotj": "return of the jedi",
+    "tfa": "force awakens",
+    "tlj": "last jedi",
+    "tros": "rise of skywalker"
+  },
+  "editorialNotes": ""
+}

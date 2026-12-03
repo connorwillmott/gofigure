@@ -1,0 +1,3 @@
+// Development-only asset rendering; uses the existing Playwright dependency.
+const {chromium}=require('playwright');const path=require('path');
+(async()=>{const root=path.resolve(__dirname,'..');const browser=await chromium.launch({headless:true,...(process.env.CHROME_PATH?{executablePath:process.env.CHROME_PATH}:{})});const page=await browser.newPage({viewport:{width:1200,height:630},deviceScaleFactor:1});await page.goto('file://'+path.join(root,'content/pop-culture/share-preview.html'));await page.evaluate(()=>document.fonts.ready);await page.screenshot({path:path.join(root,'dist/pop/share-preview.png')});await browser.close();})();

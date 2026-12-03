@@ -48,7 +48,7 @@ function countrySuggestions(query,countryCatalog) {
   const aliases=Object.entries(countryAliases);
   return countryCatalog.map(country=>{
     const key=canonicalCountry(country.name);
-    const terms=[normalize(country.name),...aliases.filter(([,target])=>target===key).map(([alias])=>alias)];
+    const terms=[normalize(country.name),...(Array.isArray(country.aliases)?country.aliases:[]).map(normalize),...aliases.filter(([,target])=>target===key).map(([alias])=>alias)];
     let score=Infinity;
     for(const term of terms) {
       if(term.startsWith(q)) score=Math.min(score,0);

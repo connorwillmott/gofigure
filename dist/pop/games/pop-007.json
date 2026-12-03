@@ -1,0 +1,296 @@
+{
+  "id": "POP-007",
+  "revision": 2,
+  "theme": "Taylor Swift · Album Eras",
+  "area": "Music",
+  "hook": "Album counts with an explicit edition, plus a folklore exception.",
+  "entity": "answer",
+  "entities": "answers",
+  "questions": [
+    {
+      "type": "choice",
+      "answer": "Album track number",
+      "year": "Checked December 2026",
+      "source": "https://music.apple.com/us/album/lover/1468058165",
+      "attribution": "Apple Music · Lover",
+      "additionalSources": [
+        {
+          "url": "https://music.apple.com/us/album/folklore/1524801260",
+          "label": "Apple Music · folklore"
+        },
+        {
+          "url": "https://music.apple.com/us/album/reputation/1440933849",
+          "label": "Apple Music · reputation"
+        },
+        {
+          "url": "https://music.apple.com/us/album/midnights/1645937249",
+          "label": "Apple Music · Midnights"
+        }
+      ],
+      "sourceKeys": [
+        "swift-lover",
+        "swift-folklore",
+        "swift-reputation",
+        "swift-midnights"
+      ],
+      "detail": "Positions in the original standard albums: Cruel Summer is track 2 on Lover; cardigan is track 2 on folklore; Delicate is track 5 on reputation; Anti-Hero is track 3 on Midnights. Bonus tracks and re-recordings are excluded.",
+      "rows": [
+        [
+          "",
+          "Cruel Summer",
+          "2"
+        ],
+        [
+          "",
+          "cardigan",
+          "2"
+        ],
+        [
+          "",
+          "Delicate",
+          "5"
+        ],
+        [
+          "",
+          "Anti-Hero",
+          "3"
+        ]
+      ],
+      "options": [
+        "Album track number",
+        "Song length in minutes (rounded)",
+        "Highest US chart position",
+        "Credited songwriters"
+      ],
+      "prompt": "What do the numbers show?",
+      "questionNote": "Original standard album versions",
+      "hideRows": false
+    },
+    {
+      "type": "choice",
+      "answer": "Red",
+      "year": "Checked December 2026",
+      "source": "https://music.apple.com/us/album/red/1440935340",
+      "attribution": "Apple Music · Red",
+      "additionalSources": [],
+      "sourceKeys": [
+        "swift-red"
+      ],
+      "detail": "All Too Well was on the original Red in 2012, before the ten-minute re-recording appeared in 2021.",
+      "rows": [],
+      "options": [
+        "Red",
+        "Fearless",
+        "Speak Now",
+        "folklore"
+      ],
+      "prompt": "Which album first included “All Too Well”?",
+      "questionNote": "",
+      "hideRows": true
+    },
+    {
+      "type": "odd-one-out",
+      "answer": "willow",
+      "year": "Checked December 2026",
+      "source": "https://music.apple.com/us/album/folklore/1524801260",
+      "attribution": "Apple Music · folklore",
+      "additionalSources": [
+        {
+          "url": "https://music.apple.com/us/album/evermore/1544268281",
+          "label": "Apple Music · evermore"
+        }
+      ],
+      "sourceKeys": [
+        "swift-folklore",
+        "swift-evermore"
+      ],
+      "detail": "willow opens evermore. The other four songs appear on folklore’s original standard tracklist.",
+      "rows": [
+        [
+          "",
+          "cardigan",
+          "folklore"
+        ],
+        [
+          "",
+          "august",
+          "folklore"
+        ],
+        [
+          "",
+          "betty",
+          "folklore"
+        ],
+        [
+          "",
+          "exile",
+          "folklore"
+        ]
+      ],
+      "options": [],
+      "prompt": "Which song isn’t on folklore?",
+      "questionNote": "",
+      "oddRule": true,
+      "oddOut": {
+        "flag": "",
+        "country": "willow",
+        "value": "evermore"
+      }
+    },
+    {
+      "type": "ranking",
+      "answer": "Original albums · first release",
+      "year": "Checked December 2026",
+      "source": "https://music.apple.com/us/artist/taylor-swift/159260351",
+      "attribution": "Apple Music · Taylor Swift catalog",
+      "additionalSources": [
+        {
+          "url": "https://music.apple.com/us/album/red/1440935340",
+          "label": "Apple Music · Red"
+        },
+        {
+          "url": "https://music.apple.com/us/album/reputation/1440933849",
+          "label": "Apple Music · reputation"
+        },
+        {
+          "url": "https://music.apple.com/us/album/midnights/1645937249",
+          "label": "Apple Music · Midnights"
+        }
+      ],
+      "sourceKeys": [
+        "swift-catalog",
+        "swift-red",
+        "swift-reputation",
+        "swift-midnights"
+      ],
+      "detail": "First release of each original album, not the later Taylor’s Version re-recordings.",
+      "rows": [
+        [
+          "",
+          "Fearless",
+          "2008"
+        ],
+        [
+          "",
+          "Red",
+          "2012"
+        ],
+        [
+          "",
+          "reputation",
+          "2017"
+        ],
+        [
+          "",
+          "Midnights",
+          "2022"
+        ]
+      ],
+      "options": [],
+      "prompt": "Rank from oldest to newest",
+      "rankingTitle": "Original albums · first release",
+      "questionNote": "",
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "rankingDirection": "ascending"
+    },
+    {
+      "type": "country-board",
+      "answer": "Nine original studio albums · through 2020",
+      "year": "Checked December 2026",
+      "source": "https://music.apple.com/us/artist/taylor-swift/159260351",
+      "attribution": "Apple Music · Taylor Swift catalog",
+      "additionalSources": [
+        {
+          "url": "https://music.apple.com/us/album/evermore/1544268281",
+          "label": "Apple Music · evermore"
+        }
+      ],
+      "sourceKeys": [
+        "swift-catalog",
+        "swift-evermore"
+      ],
+      "detail": "All nine original studio albums released by the end of 2020. Taylor’s Version releases, live albums and later albums are excluded.",
+      "rows": [
+        [
+          "",
+          "Taylor Swift",
+          ""
+        ],
+        [
+          "",
+          "Fearless",
+          ""
+        ],
+        [
+          "",
+          "Speak Now",
+          ""
+        ],
+        [
+          "",
+          "Red",
+          ""
+        ],
+        [
+          "",
+          "1989",
+          ""
+        ],
+        [
+          "",
+          "reputation",
+          ""
+        ],
+        [
+          "",
+          "Lover",
+          ""
+        ],
+        [
+          "",
+          "folklore",
+          ""
+        ],
+        [
+          "",
+          "evermore",
+          ""
+        ]
+      ],
+      "options": [],
+      "boardTitle": "Nine original studio albums · through 2020",
+      "boardLimit": 9,
+      "unrankedBoard": true,
+      "hideBoardValues": true,
+      "boardClues": []
+    }
+  ],
+  "guessNames": [
+    "1989",
+    "Beautiful Eyes",
+    "Fearless",
+    "Fearless (Taylor’s Version)",
+    "Lover",
+    "Midnights",
+    "Red",
+    "Red (Taylor’s Version)",
+    "Sounds of the Season",
+    "Speak Now",
+    "Taylor Swift",
+    "The Life of a Showgirl",
+    "The Tortured Poets Department",
+    "evermore",
+    "folklore",
+    "reputation"
+  ],
+  "aliases": {
+    "debut": "taylor swift",
+    "self titled": "taylor swift"
+  },
+  "editorialNotes": "Do not silently replace standard-album counts with streaming deluxe counts."
+}

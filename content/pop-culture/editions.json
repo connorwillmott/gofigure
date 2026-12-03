@@ -1,0 +1,4098 @@
+[
+  {
+    "id": "POP-001",
+    "revision": 2,
+    "theme": "Pokémon · Familiar Faces",
+    "area": "Games",
+    "hook": "Big creatures, familiar faces and a type-based exception.",
+    "entity": "answer",
+    "entities": "answers",
+    "questions": [
+      {
+        "type": "choice",
+        "answer": "Health (base HP)",
+        "year": "Checked December 2026",
+        "source": "https://pokeapi.co/api/v2/pokemon/143/",
+        "attribution": "PokéAPI · standard-form records",
+        "additionalSources": [],
+        "sourceKeys": [
+          "pokeapi"
+        ],
+        "detail": "These are the standard forms’ base HP stats: Snorlax 160, Bulbasaur 45, Pikachu 35 and Onix 35. Actual battle HP also depends on level and training. Onix is physically huge, but has a low base HP stat.",
+        "rows": [
+          [
+            "",
+            "Snorlax",
+            "160"
+          ],
+          [
+            "",
+            "Bulbasaur",
+            "45"
+          ],
+          [
+            "",
+            "Pikachu",
+            "35"
+          ],
+          [
+            "",
+            "Onix",
+            "35"
+          ]
+        ],
+        "options": [
+          "Health (base HP)",
+          "Speed (base stat)",
+          "Weight in kilograms",
+          "National Pokédex number"
+        ],
+        "prompt": "What do the numbers show?",
+        "questionNote": "Video games · standard forms",
+        "hideRows": false
+      },
+      {
+        "type": "choice",
+        "answer": "Thunder Stone",
+        "year": "Checked December 2026",
+        "source": "https://bulbapedia.bulbagarden.net/wiki/Pikachu_(Pok%C3%A9mon)",
+        "attribution": "Bulbapedia · Pikachu",
+        "additionalSources": [],
+        "sourceKeys": [
+          "pikachu-stone"
+        ],
+        "detail": "In the main-series games, ordinary Pikachu evolves when a Thunder Stone is used. Partner Pikachu is not included.",
+        "rows": [],
+        "options": [
+          "Thunder Stone",
+          "Fire Stone",
+          "Moon Stone",
+          "Leaf Stone"
+        ],
+        "prompt": "What evolves Pikachu into Raichu?",
+        "questionNote": "Main-series games · ordinary Pikachu",
+        "hideRows": true
+      },
+      {
+        "type": "odd-one-out",
+        "answer": "Dratini",
+        "year": "Checked December 2026",
+        "source": "https://www.pokemon.com/us/pokedex/0143",
+        "attribution": "The Pokémon Company · Pokédex",
+        "additionalSources": [
+          {
+            "url": "https://pokeapi.co/api/v2/pokemon/143/",
+            "label": "PokéAPI · standard-form records"
+          }
+        ],
+        "sourceKeys": [
+          "pokedex",
+          "pokeapi"
+        ],
+        "detail": "Dratini is a Dragon-type Pokémon. Lapras is both Water and Ice; having a second type does not disqualify it. These are standard-form video-game types.",
+        "rows": [
+          [
+            "",
+            "Squirtle",
+            "Water"
+          ],
+          [
+            "",
+            "Psyduck",
+            "Water"
+          ],
+          [
+            "",
+            "Magikarp",
+            "Water"
+          ],
+          [
+            "",
+            "Lapras",
+            "Water / Ice"
+          ]
+        ],
+        "options": [],
+        "prompt": "Which isn’t a Water-type?",
+        "questionNote": "Standard forms · video-game types",
+        "oddRule": true,
+        "oddOut": {
+          "flag": "",
+          "country": "Dratini",
+          "value": "Dragon"
+        }
+      },
+      {
+        "type": "ranking",
+        "answer": "Pokédex height · metres",
+        "year": "Checked December 2026",
+        "source": "https://www.pokemon.com/us/pokedex/0143",
+        "attribution": "The Pokémon Company · Pokédex",
+        "additionalSources": [
+          {
+            "url": "https://pokeapi.co/api/v2/pokemon/143/",
+            "label": "PokéAPI · standard-form records"
+          }
+        ],
+        "sourceKeys": [
+          "pokedex",
+          "pokeapi"
+        ],
+        "detail": "Standard-form Pokédex heights in metres. These are the listed Pokédex figures, rather than sizes inferred from artwork.",
+        "rows": [
+          [
+            "",
+            "Onix",
+            "8.8"
+          ],
+          [
+            "",
+            "Charizard",
+            "1.7"
+          ],
+          [
+            "",
+            "Bulbasaur",
+            "0.7"
+          ],
+          [
+            "",
+            "Pikachu",
+            "0.4"
+          ]
+        ],
+        "options": [],
+        "prompt": "Rank from tallest to shortest",
+        "rankingTitle": "Pokédex height · metres",
+        "questionNote": "",
+        "order": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "rankingDirection": "descending"
+      },
+      {
+        "type": "country-board",
+        "answer": "Eevee’s eight evolutions",
+        "year": "Checked December 2026",
+        "source": "https://www.pokemon.com/uk/pokemon-news/which-eevee-evolution-from-the-eevee-collection-should-you-bring-home",
+        "attribution": "The Pokémon Company · Eevee evolutions",
+        "additionalSources": [],
+        "sourceKeys": [
+          "eevee"
+        ],
+        "detail": "All eight named evolutions as confirmed by The Pokémon Company in January 2026. Eevee is the starting Pokémon, so it is not one of its own evolutions.",
+        "rows": [
+          [
+            "",
+            "Vaporeon",
+            ""
+          ],
+          [
+            "",
+            "Jolteon",
+            ""
+          ],
+          [
+            "",
+            "Flareon",
+            ""
+          ],
+          [
+            "",
+            "Espeon",
+            ""
+          ],
+          [
+            "",
+            "Umbreon",
+            ""
+          ],
+          [
+            "",
+            "Leafeon",
+            ""
+          ],
+          [
+            "",
+            "Glaceon",
+            ""
+          ],
+          [
+            "",
+            "Sylveon",
+            ""
+          ]
+        ],
+        "options": [],
+        "boardTitle": "Eevee’s eight evolutions",
+        "boardLimit": 8,
+        "unrankedBoard": true,
+        "hideBoardValues": true,
+        "boardClues": []
+      }
+    ],
+    "guessNames": [
+      "Abomasnow",
+      "Abra",
+      "Absol",
+      "Accelgor",
+      "Aegislash",
+      "Aerodactyl",
+      "Aggron",
+      "Aipom",
+      "Alakazam",
+      "Alcremie",
+      "Alomomola",
+      "Altaria",
+      "Amaura",
+      "Ambipom",
+      "Amoonguss",
+      "Ampharos",
+      "Annihilape",
+      "Anorith",
+      "Appletun",
+      "Applin",
+      "Araquanid",
+      "Arbok",
+      "Arboliva",
+      "Arcanine",
+      "Arceus",
+      "Archaludon",
+      "Archen",
+      "Archeops",
+      "Arctibax",
+      "Arctovish",
+      "Arctozolt",
+      "Ariados",
+      "Armaldo",
+      "Armarouge",
+      "Aromatisse",
+      "Aron",
+      "Arrokuda",
+      "Articuno",
+      "Audino",
+      "Aurorus",
+      "Avalugg",
+      "Axew",
+      "Azelf",
+      "Azumarill",
+      "Azurill",
+      "Bagon",
+      "Baltoy",
+      "Banette",
+      "Barbaracle",
+      "Barboach",
+      "Barraskewda",
+      "Basculegion",
+      "Basculin",
+      "Bastiodon",
+      "Baxcalibur",
+      "Bayleef",
+      "Beartic",
+      "Beautifly",
+      "Beedrill",
+      "Beheeyem",
+      "Beldum",
+      "Bellibolt",
+      "Bellossom",
+      "Bellsprout",
+      "Bergmite",
+      "Bewear",
+      "Bibarel",
+      "Bidoof",
+      "Binacle",
+      "Bisharp",
+      "Blacephalon",
+      "Blastoise",
+      "Blaziken",
+      "Blipbug",
+      "Blissey",
+      "Blitzle",
+      "Boldore",
+      "Boltund",
+      "Bombirdier",
+      "Bonsly",
+      "Bouffalant",
+      "Bounsweet",
+      "Braixen",
+      "Brambleghast",
+      "Bramblin",
+      "Braviary",
+      "Breloom",
+      "Brionne",
+      "Bronzong",
+      "Bronzor",
+      "Brute Bonnet",
+      "Bruxish",
+      "Budew",
+      "Buizel",
+      "Bulbasaur",
+      "Buneary",
+      "Bunnelby",
+      "Burmy",
+      "Butterfree",
+      "Buzzwole",
+      "Cacnea",
+      "Cacturne",
+      "Calyrex",
+      "Camerupt",
+      "Capsakid",
+      "Carbink",
+      "Carkol",
+      "Carnivine",
+      "Carracosta",
+      "Carvanha",
+      "Cascoon",
+      "Castform",
+      "Caterpie",
+      "Celebi",
+      "Celesteela",
+      "Centiskorch",
+      "Ceruledge",
+      "Cetitan",
+      "Cetoddle",
+      "Chandelure",
+      "Chansey",
+      "Charcadet",
+      "Charizard",
+      "Charjabug",
+      "Charmander",
+      "Charmeleon",
+      "Chatot",
+      "Cherrim",
+      "Cherubi",
+      "Chesnaught",
+      "Chespin",
+      "Chewtle",
+      "Chi Yu",
+      "Chien Pao",
+      "Chikorita",
+      "Chimchar",
+      "Chimecho",
+      "Chinchou",
+      "Chingling",
+      "Cinccino",
+      "Cinderace",
+      "Clamperl",
+      "Clauncher",
+      "Clawitzer",
+      "Claydol",
+      "Clefable",
+      "Clefairy",
+      "Cleffa",
+      "Clobbopus",
+      "Clodsire",
+      "Cloyster",
+      "Coalossal",
+      "Cobalion",
+      "Cofagrigus",
+      "Combee",
+      "Combusken",
+      "Comfey",
+      "Conkeldurr",
+      "Copperajah",
+      "Corphish",
+      "Corsola",
+      "Corviknight",
+      "Corvisquire",
+      "Cosmoem",
+      "Cosmog",
+      "Cottonee",
+      "Crabominable",
+      "Crabrawler",
+      "Cradily",
+      "Cramorant",
+      "Cranidos",
+      "Crawdaunt",
+      "Cresselia",
+      "Croagunk",
+      "Crobat",
+      "Crocalor",
+      "Croconaw",
+      "Crustle",
+      "Cryogonal",
+      "Cubchoo",
+      "Cubone",
+      "Cufant",
+      "Cursola",
+      "Cutiefly",
+      "Cyclizar",
+      "Cyndaquil",
+      "Dachsbun",
+      "Darkrai",
+      "Darmanitan",
+      "Dartrix",
+      "Darumaka",
+      "Decidueye",
+      "Dedenne",
+      "Deerling",
+      "Deino",
+      "Delcatty",
+      "Delibird",
+      "Delphox",
+      "Deoxys",
+      "Dewgong",
+      "Dewott",
+      "Dewpider",
+      "Dhelmise",
+      "Dialga",
+      "Diancie",
+      "Diggersby",
+      "Diglett",
+      "Dipplin",
+      "Ditto",
+      "Dodrio",
+      "Doduo",
+      "Dolliv",
+      "Dondozo",
+      "Donphan",
+      "Dottler",
+      "Doublade",
+      "Dracovish",
+      "Dracozolt",
+      "Dragalge",
+      "Dragapult",
+      "Dragonair",
+      "Dragonite",
+      "Drakloak",
+      "Drampa",
+      "Drapion",
+      "Dratini",
+      "Drednaw",
+      "Dreepy",
+      "Drifblim",
+      "Drifloon",
+      "Drilbur",
+      "Drizzile",
+      "Drowzee",
+      "Druddigon",
+      "Dubwool",
+      "Ducklett",
+      "Dudunsparce",
+      "Dugtrio",
+      "Dunsparce",
+      "Duosion",
+      "Duraludon",
+      "Durant",
+      "Dusclops",
+      "Dusknoir",
+      "Duskull",
+      "Dustox",
+      "Dwebble",
+      "Eelektrik",
+      "Eelektross",
+      "Eevee",
+      "Eiscue",
+      "Ekans",
+      "Eldegoss",
+      "Electabuzz",
+      "Electivire",
+      "Electrike",
+      "Electrode",
+      "Elekid",
+      "Elgyem",
+      "Emboar",
+      "Emolga",
+      "Empoleon",
+      "Enamorus",
+      "Entei",
+      "Escavalier",
+      "Espathra",
+      "Espeon",
+      "Espurr",
+      "Eternatus",
+      "Excadrill",
+      "Exeggcute",
+      "Exeggutor",
+      "Exploud",
+      "Falinks",
+      "Farfetchd",
+      "Farigiraf",
+      "Fearow",
+      "Feebas",
+      "Fennekin",
+      "Feraligatr",
+      "Ferroseed",
+      "Ferrothorn",
+      "Fezandipiti",
+      "Fidough",
+      "Finizen",
+      "Finneon",
+      "Flaaffy",
+      "Flabebe",
+      "Flamigo",
+      "Flapple",
+      "Flareon",
+      "Fletchinder",
+      "Fletchling",
+      "Flittle",
+      "Floatzel",
+      "Floette",
+      "Floragato",
+      "Florges",
+      "Flutter Mane",
+      "Flygon",
+      "Fomantis",
+      "Foongus",
+      "Forretress",
+      "Fraxure",
+      "Frigibax",
+      "Frillish",
+      "Froakie",
+      "Frogadier",
+      "Froslass",
+      "Frosmoth",
+      "Fuecoco",
+      "Furfrou",
+      "Furret",
+      "Gabite",
+      "Gallade",
+      "Galvantula",
+      "Garbodor",
+      "Garchomp",
+      "Gardevoir",
+      "Garganacl",
+      "Gastly",
+      "Gastrodon",
+      "Genesect",
+      "Gengar",
+      "Geodude",
+      "Gholdengo",
+      "Gible",
+      "Gigalith",
+      "Gimmighoul",
+      "Girafarig",
+      "Giratina",
+      "Glaceon",
+      "Glalie",
+      "Glameow",
+      "Glastrier",
+      "Gligar",
+      "Glimmet",
+      "Glimmora",
+      "Gliscor",
+      "Gloom",
+      "Gogoat",
+      "Golbat",
+      "Goldeen",
+      "Golduck",
+      "Golem",
+      "Golett",
+      "Golisopod",
+      "Golurk",
+      "Goodra",
+      "Goomy",
+      "Gorebyss",
+      "Gossifleur",
+      "Gothita",
+      "Gothitelle",
+      "Gothorita",
+      "Gouging Fire",
+      "Gourgeist",
+      "Grafaiai",
+      "Granbull",
+      "Grapploct",
+      "Graveler",
+      "Great Tusk",
+      "Greavard",
+      "Greedent",
+      "Greninja",
+      "Grimer",
+      "Grimmsnarl",
+      "Grookey",
+      "Grotle",
+      "Groudon",
+      "Grovyle",
+      "Growlithe",
+      "Grubbin",
+      "Grumpig",
+      "Gulpin",
+      "Gumshoos",
+      "Gurdurr",
+      "Guzzlord",
+      "Gyarados",
+      "Hakamo O",
+      "Happiny",
+      "Hariyama",
+      "Hatenna",
+      "Hatterene",
+      "Hattrem",
+      "Haunter",
+      "Hawlucha",
+      "Haxorus",
+      "Heatmor",
+      "Heatran",
+      "Heliolisk",
+      "Helioptile",
+      "Heracross",
+      "Herdier",
+      "Hippopotas",
+      "Hippowdon",
+      "Hitmonchan",
+      "Hitmonlee",
+      "Hitmontop",
+      "Ho Oh",
+      "Honchkrow",
+      "Honedge",
+      "Hoopa",
+      "Hoothoot",
+      "Hoppip",
+      "Horsea",
+      "Houndoom",
+      "Houndour",
+      "Houndstone",
+      "Huntail",
+      "Hydrapple",
+      "Hydreigon",
+      "Hypno",
+      "Igglybuff",
+      "Illumise",
+      "Impidimp",
+      "Incineroar",
+      "Indeedee",
+      "Infernape",
+      "Inkay",
+      "Inteleon",
+      "Iron Boulder",
+      "Iron Bundle",
+      "Iron Crown",
+      "Iron Hands",
+      "Iron Jugulis",
+      "Iron Leaves",
+      "Iron Moth",
+      "Iron Thorns",
+      "Iron Treads",
+      "Iron Valiant",
+      "Ivysaur",
+      "Jangmo O",
+      "Jellicent",
+      "Jigglypuff",
+      "Jirachi",
+      "Jolteon",
+      "Joltik",
+      "Jumpluff",
+      "Jynx",
+      "Kabuto",
+      "Kabutops",
+      "Kadabra",
+      "Kakuna",
+      "Kangaskhan",
+      "Karrablast",
+      "Kartana",
+      "Kecleon",
+      "Keldeo",
+      "Kilowattrel",
+      "Kingambit",
+      "Kingdra",
+      "Kingler",
+      "Kirlia",
+      "Klang",
+      "Klawf",
+      "Kleavor",
+      "Klefki",
+      "Klink",
+      "Klinklang",
+      "Koffing",
+      "Komala",
+      "Kommo O",
+      "Koraidon",
+      "Krabby",
+      "Kricketot",
+      "Kricketune",
+      "Krokorok",
+      "Krookodile",
+      "Kubfu",
+      "Kyogre",
+      "Kyurem",
+      "Lairon",
+      "Lampent",
+      "Landorus",
+      "Lanturn",
+      "Lapras",
+      "Larvesta",
+      "Larvitar",
+      "Latias",
+      "Latios",
+      "Leafeon",
+      "Leavanny",
+      "Lechonk",
+      "Ledian",
+      "Ledyba",
+      "Lickilicky",
+      "Lickitung",
+      "Liepard",
+      "Lileep",
+      "Lilligant",
+      "Lillipup",
+      "Linoone",
+      "Litleo",
+      "Litten",
+      "Litwick",
+      "Lokix",
+      "Lombre",
+      "Lopunny",
+      "Lotad",
+      "Loudred",
+      "Lucario",
+      "Ludicolo",
+      "Lugia",
+      "Lumineon",
+      "Lunala",
+      "Lunatone",
+      "Lurantis",
+      "Luvdisc",
+      "Luxio",
+      "Luxray",
+      "Lycanroc",
+      "Mabosstiff",
+      "Machamp",
+      "Machoke",
+      "Machop",
+      "Magby",
+      "Magcargo",
+      "Magearna",
+      "Magikarp",
+      "Magmar",
+      "Magmortar",
+      "Magnemite",
+      "Magneton",
+      "Magnezone",
+      "Makuhita",
+      "Malamar",
+      "Mamoswine",
+      "Manaphy",
+      "Mandibuzz",
+      "Manectric",
+      "Mankey",
+      "Mantine",
+      "Mantyke",
+      "Maractus",
+      "Mareanie",
+      "Mareep",
+      "Marill",
+      "Marowak",
+      "Marshadow",
+      "Marshtomp",
+      "Maschiff",
+      "Masquerain",
+      "Maushold",
+      "Mawile",
+      "Medicham",
+      "Meditite",
+      "Meganium",
+      "Melmetal",
+      "Meloetta",
+      "Meltan",
+      "Meowscarada",
+      "Meowstic",
+      "Meowth",
+      "Mesprit",
+      "Metagross",
+      "Metang",
+      "Metapod",
+      "Mew",
+      "Mewtwo",
+      "Mienfoo",
+      "Mienshao",
+      "Mightyena",
+      "Milcery",
+      "Milotic",
+      "Miltank",
+      "Mime Jr",
+      "Mimikyu",
+      "Minccino",
+      "Minior",
+      "Minun",
+      "Miraidon",
+      "Misdreavus",
+      "Mismagius",
+      "Moltres",
+      "Monferno",
+      "Morelull",
+      "Morgrem",
+      "Morpeko",
+      "Mothim",
+      "Mr Mime",
+      "Mr Rime",
+      "Mudbray",
+      "Mudkip",
+      "Mudsdale",
+      "Muk",
+      "Munchlax",
+      "Munkidori",
+      "Munna",
+      "Murkrow",
+      "Musharna",
+      "Nacli",
+      "Naclstack",
+      "Naganadel",
+      "Natu",
+      "Necrozma",
+      "Nickit",
+      "Nidoking",
+      "Nidoqueen",
+      "Nidoran F",
+      "Nidoran M",
+      "Nidorina",
+      "Nidorino",
+      "Nihilego",
+      "Nincada",
+      "Ninetales",
+      "Ninjask",
+      "Noctowl",
+      "Noibat",
+      "Noivern",
+      "Nosepass",
+      "Numel",
+      "Nuzleaf",
+      "Nymble",
+      "Obstagoon",
+      "Octillery",
+      "Oddish",
+      "Ogerpon",
+      "Oinkologne",
+      "Okidogi",
+      "Omanyte",
+      "Omastar",
+      "Onix",
+      "Oranguru",
+      "Orbeetle",
+      "Oricorio",
+      "Orthworm",
+      "Oshawott",
+      "Overqwil",
+      "Pachirisu",
+      "Palafin",
+      "Palkia",
+      "Palossand",
+      "Palpitoad",
+      "Pancham",
+      "Pangoro",
+      "Panpour",
+      "Pansage",
+      "Pansear",
+      "Paras",
+      "Parasect",
+      "Passimian",
+      "Patrat",
+      "Pawmi",
+      "Pawmo",
+      "Pawmot",
+      "Pawniard",
+      "Pecharunt",
+      "Pelipper",
+      "Perrserker",
+      "Persian",
+      "Petilil",
+      "Phanpy",
+      "Phantump",
+      "Pheromosa",
+      "Phione",
+      "Pichu",
+      "Pidgeot",
+      "Pidgeotto",
+      "Pidgey",
+      "Pidove",
+      "Pignite",
+      "Pikachu",
+      "Pikipek",
+      "Piloswine",
+      "Pincurchin",
+      "Pineco",
+      "Pinsir",
+      "Piplup",
+      "Plusle",
+      "Poipole",
+      "Politoed",
+      "Poliwag",
+      "Poliwhirl",
+      "Poliwrath",
+      "Poltchageist",
+      "Polteageist",
+      "Ponyta",
+      "Poochyena",
+      "Popplio",
+      "Porygon",
+      "Porygon Z",
+      "Porygon2",
+      "Primarina",
+      "Primeape",
+      "Prinplup",
+      "Probopass",
+      "Psyduck",
+      "Pumpkaboo",
+      "Pupitar",
+      "Purrloin",
+      "Purugly",
+      "Pyroar",
+      "Pyukumuku",
+      "Quagsire",
+      "Quaquaval",
+      "Quaxly",
+      "Quaxwell",
+      "Quilava",
+      "Quilladin",
+      "Qwilfish",
+      "Raboot",
+      "Rabsca",
+      "Raging Bolt",
+      "Raichu",
+      "Raikou",
+      "Ralts",
+      "Rampardos",
+      "Rapidash",
+      "Raticate",
+      "Rattata",
+      "Rayquaza",
+      "Regice",
+      "Regidrago",
+      "Regieleki",
+      "Regigigas",
+      "Regirock",
+      "Registeel",
+      "Relicanth",
+      "Rellor",
+      "Remoraid",
+      "Reshiram",
+      "Reuniclus",
+      "Revavroom",
+      "Rhydon",
+      "Rhyhorn",
+      "Rhyperior",
+      "Ribombee",
+      "Rillaboom",
+      "Riolu",
+      "Roaring Moon",
+      "Rockruff",
+      "Roggenrola",
+      "Rolycoly",
+      "Rookidee",
+      "Roselia",
+      "Roserade",
+      "Rotom",
+      "Rowlet",
+      "Rufflet",
+      "Runerigus",
+      "Sableye",
+      "Salamence",
+      "Salandit",
+      "Salazzle",
+      "Samurott",
+      "Sandaconda",
+      "Sandile",
+      "Sandshrew",
+      "Sandslash",
+      "Sandy Shocks",
+      "Sandygast",
+      "Sawk",
+      "Sawsbuck",
+      "Scatterbug",
+      "Sceptile",
+      "Scizor",
+      "Scolipede",
+      "Scorbunny",
+      "Scovillain",
+      "Scrafty",
+      "Scraggy",
+      "Scream Tail",
+      "Scyther",
+      "Seadra",
+      "Seaking",
+      "Sealeo",
+      "Seedot",
+      "Seel",
+      "Seismitoad",
+      "Sentret",
+      "Serperior",
+      "Servine",
+      "Seviper",
+      "Sewaddle",
+      "Sharpedo",
+      "Shaymin",
+      "Shedinja",
+      "Shelgon",
+      "Shellder",
+      "Shellos",
+      "Shelmet",
+      "Shieldon",
+      "Shiftry",
+      "Shiinotic",
+      "Shinx",
+      "Shroodle",
+      "Shroomish",
+      "Shuckle",
+      "Shuppet",
+      "Sigilyph",
+      "Silcoon",
+      "Silicobra",
+      "Silvally",
+      "Simipour",
+      "Simisage",
+      "Simisear",
+      "Sinistcha",
+      "Sinistea",
+      "Sirfetchd",
+      "Sizzlipede",
+      "Skarmory",
+      "Skeledirge",
+      "Skiddo",
+      "Skiploom",
+      "Skitty",
+      "Skorupi",
+      "Skrelp",
+      "Skuntank",
+      "Skwovet",
+      "Slaking",
+      "Slakoth",
+      "Sliggoo",
+      "Slither Wing",
+      "Slowbro",
+      "Slowking",
+      "Slowpoke",
+      "Slugma",
+      "Slurpuff",
+      "Smeargle",
+      "Smoliv",
+      "Smoochum",
+      "Sneasel",
+      "Sneasler",
+      "Snivy",
+      "Snom",
+      "Snorlax",
+      "Snorunt",
+      "Snover",
+      "Snubbull",
+      "Sobble",
+      "Solgaleo",
+      "Solosis",
+      "Solrock",
+      "Spearow",
+      "Spectrier",
+      "Spewpa",
+      "Spheal",
+      "Spidops",
+      "Spinarak",
+      "Spinda",
+      "Spiritomb",
+      "Spoink",
+      "Sprigatito",
+      "Spritzee",
+      "Squawkabilly",
+      "Squirtle",
+      "Stakataka",
+      "Stantler",
+      "Staraptor",
+      "Staravia",
+      "Starly",
+      "Starmie",
+      "Staryu",
+      "Steelix",
+      "Steenee",
+      "Stonjourner",
+      "Stoutland",
+      "Stufful",
+      "Stunfisk",
+      "Stunky",
+      "Sudowoodo",
+      "Suicune",
+      "Sunflora",
+      "Sunkern",
+      "Surskit",
+      "Swablu",
+      "Swadloon",
+      "Swalot",
+      "Swampert",
+      "Swanna",
+      "Swellow",
+      "Swinub",
+      "Swirlix",
+      "Swoobat",
+      "Sylveon",
+      "Tadbulb",
+      "Taillow",
+      "Talonflame",
+      "Tandemaus",
+      "Tangela",
+      "Tangrowth",
+      "Tapu Bulu",
+      "Tapu Fini",
+      "Tapu Koko",
+      "Tapu Lele",
+      "Tarountula",
+      "Tatsugiri",
+      "Tauros",
+      "Teddiursa",
+      "Tentacool",
+      "Tentacruel",
+      "Tepig",
+      "Terapagos",
+      "Terrakion",
+      "Thievul",
+      "Throh",
+      "Thundurus",
+      "Thwackey",
+      "Timburr",
+      "Ting Lu",
+      "Tinkatink",
+      "Tinkaton",
+      "Tinkatuff",
+      "Tirtouga",
+      "Toedscool",
+      "Toedscruel",
+      "Togedemaru",
+      "Togekiss",
+      "Togepi",
+      "Togetic",
+      "Torchic",
+      "Torkoal",
+      "Tornadus",
+      "Torracat",
+      "Torterra",
+      "Totodile",
+      "Toucannon",
+      "Toxapex",
+      "Toxel",
+      "Toxicroak",
+      "Toxtricity",
+      "Tranquill",
+      "Trapinch",
+      "Treecko",
+      "Trevenant",
+      "Tropius",
+      "Trubbish",
+      "Trumbeak",
+      "Tsareena",
+      "Turtonator",
+      "Turtwig",
+      "Tympole",
+      "Tynamo",
+      "Type Null",
+      "Typhlosion",
+      "Tyranitar",
+      "Tyrantrum",
+      "Tyrogue",
+      "Tyrunt",
+      "Umbreon",
+      "Unfezant",
+      "Unown",
+      "Ursaluna",
+      "Ursaring",
+      "Urshifu",
+      "Uxie",
+      "Vanillish",
+      "Vanillite",
+      "Vanilluxe",
+      "Vaporeon",
+      "Varoom",
+      "Veluza",
+      "Venipede",
+      "Venomoth",
+      "Venonat",
+      "Venusaur",
+      "Vespiquen",
+      "Vibrava",
+      "Victini",
+      "Victreebel",
+      "Vigoroth",
+      "Vikavolt",
+      "Vileplume",
+      "Virizion",
+      "Vivillon",
+      "Volbeat",
+      "Volcanion",
+      "Volcarona",
+      "Voltorb",
+      "Vullaby",
+      "Vulpix",
+      "Wailmer",
+      "Wailord",
+      "Walking Wake",
+      "Walrein",
+      "Wartortle",
+      "Watchog",
+      "Wattrel",
+      "Weavile",
+      "Weedle",
+      "Weepinbell",
+      "Weezing",
+      "Whimsicott",
+      "Whirlipede",
+      "Whiscash",
+      "Whismur",
+      "Wigglytuff",
+      "Wiglett",
+      "Wimpod",
+      "Wingull",
+      "Wishiwashi",
+      "Wo Chien",
+      "Wobbuffet",
+      "Woobat",
+      "Wooloo",
+      "Wooper",
+      "Wormadam",
+      "Wugtrio",
+      "Wurmple",
+      "Wynaut",
+      "Wyrdeer",
+      "Xatu",
+      "Xerneas",
+      "Xurkitree",
+      "Yamask",
+      "Yamper",
+      "Yanma",
+      "Yanmega",
+      "Yungoos",
+      "Yveltal",
+      "Zacian",
+      "Zamazenta",
+      "Zangoose",
+      "Zapdos",
+      "Zarude",
+      "Zebstrika",
+      "Zekrom",
+      "Zeraora",
+      "Zigzagoon",
+      "Zoroark",
+      "Zorua",
+      "Zubat",
+      "Zweilous",
+      "Zygarde"
+    ],
+    "aliases": {},
+    "editorialNotes": "Strong opener. Standard forms are explicit; do not use card-game types. The picker will be expanded with the full species catalog."
+  },
+  {
+    "id": "POP-002",
+    "revision": 2,
+    "theme": "Pixar · Big-Screen Stories",
+    "area": "Movies",
+    "hook": "Familiar films, a studio exception and an award-winners board.",
+    "entity": "answer",
+    "entities": "answers",
+    "questions": [
+      {
+        "type": "choice",
+        "answer": "Runtime in minutes",
+        "year": "Checked December 2026",
+        "source": "https://d23.com/a-to-z/toy-story-film/",
+        "attribution": "Original-film record · Toy Story",
+        "additionalSources": [
+          {
+            "url": "https://d23.com/a-to-z/monsters-inc/",
+            "label": "Original-film record · Monsters Inc"
+          },
+          {
+            "url": "https://d23.com/a-to-z/finding-nemo-film/finding-nemo/",
+            "label": "Original-film record · Finding Nemo"
+          },
+          {
+            "url": "https://catalog.afi.com/Catalog/moviedetails/54376",
+            "label": "Original-film record · The Incredibles"
+          }
+        ],
+        "sourceKeys": [
+          "runtime-toy-story",
+          "runtime-monsters-inc",
+          "runtime-finding-nemo",
+          "runtime-the-incredibles"
+        ],
+        "detail": "Original theatrical running times in the cited D23/AFI records: 81, 92, 100 and 115 minutes. Current streaming-page metadata can differ, so it is not mixed into this set.",
+        "rows": [
+          [
+            "",
+            "Toy Story",
+            "81"
+          ],
+          [
+            "",
+            "Monsters, Inc.",
+            "92"
+          ],
+          [
+            "",
+            "Finding Nemo",
+            "100"
+          ],
+          [
+            "",
+            "The Incredibles",
+            "115"
+          ]
+        ],
+        "options": [
+          "Runtime in minutes",
+          "Production budget in millions of dollars",
+          "Worldwide box office in millions of dollars",
+          "Days in the opening theatrical run"
+        ],
+        "prompt": "What do the numbers show?",
+        "questionNote": "Original theatrical versions",
+        "hideRows": false
+      },
+      {
+        "type": "choice",
+        "answer": "Ratatouille",
+        "year": "Checked December 2026",
+        "source": "https://www.pixar.com/ratatouille",
+        "attribution": "Pixar · Ratatouille",
+        "additionalSources": [],
+        "sourceKeys": [
+          "ratatouille"
+        ],
+        "detail": "Ratatouille follows Remy, a rat who dreams of cooking in a Paris restaurant.",
+        "rows": [],
+        "options": [
+          "Ratatouille",
+          "A Bug’s Life",
+          "Monsters, Inc.",
+          "The Incredibles"
+        ],
+        "prompt": "Which Pixar film is set mainly in Paris?",
+        "questionNote": "",
+        "hideRows": true
+      },
+      {
+        "type": "odd-one-out",
+        "answer": "Shrek",
+        "year": "Checked December 2026",
+        "source": "https://www.pixar.com/feature-films/",
+        "attribution": "Pixar · feature-film catalog",
+        "additionalSources": [
+          {
+            "url": "https://www.dreamworks.com/movies/shrek",
+            "label": "DreamWorks · Shrek"
+          }
+        ],
+        "sourceKeys": [
+          "pixar",
+          "shrek"
+        ],
+        "detail": "Shrek was made by DreamWorks Animation. The other four were made by Pixar.",
+        "rows": [
+          [
+            "",
+            "Cars",
+            "Pixar"
+          ],
+          [
+            "",
+            "Finding Nemo",
+            "Pixar"
+          ],
+          [
+            "",
+            "Monsters, Inc.",
+            "Pixar"
+          ],
+          [
+            "",
+            "Ratatouille",
+            "Pixar"
+          ]
+        ],
+        "options": [],
+        "prompt": "Which wasn’t made by Pixar?",
+        "questionNote": "",
+        "oddRule": true,
+        "oddOut": {
+          "flag": "",
+          "country": "Shrek",
+          "value": "DreamWorks"
+        }
+      },
+      {
+        "type": "ranking",
+        "answer": "First release · 1998–2009",
+        "year": "Checked December 2026",
+        "source": "https://www.pixar.com/feature-films/",
+        "attribution": "Pixar · feature-film catalog",
+        "additionalSources": [
+          {
+            "url": "https://www.pixar.com/our-story",
+            "label": "Pixar · studio history"
+          }
+        ],
+        "sourceKeys": [
+          "pixar",
+          "pixar-story"
+        ],
+        "detail": "First theatrical release years, not sequel dates or streaming arrival dates.",
+        "rows": [
+          [
+            "",
+            "A Bug’s Life",
+            "1998"
+          ],
+          [
+            "",
+            "The Incredibles",
+            "2004"
+          ],
+          [
+            "",
+            "WALL-E",
+            "2008"
+          ],
+          [
+            "",
+            "Up",
+            "2009"
+          ]
+        ],
+        "options": [],
+        "prompt": "Rank from oldest to newest",
+        "rankingTitle": "First release · 1998–2009",
+        "questionNote": "",
+        "order": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "rankingDirection": "ascending"
+      },
+      {
+        "type": "country-board",
+        "answer": "Pixar’s first ten Animated Feature Oscar winners",
+        "year": "Checked December 2026",
+        "source": "https://d23.com/a-to-z/academy-awards/",
+        "attribution": "Disney D23 · Academy Awards",
+        "additionalSources": [
+          {
+            "url": "https://thewaltdisneycompany.com/news/toy-story-4-is-best-animated-feature-at-92nd-oscars/",
+            "label": "Disney · Toy Story 4 Oscar"
+          }
+        ],
+        "sourceKeys": [
+          "pixar-oscars",
+          "toy4-oscar"
+        ],
+        "detail": "The complete first ten Pixar winners of the Best Animated Feature Oscar, from Finding Nemo to Toy Story 4. The films were released in 2003–2019; the last award was presented in 2020. Toy Story’s Special Achievement Oscar is a different award and does not qualify.",
+        "rows": [
+          [
+            "",
+            "Finding Nemo",
+            ""
+          ],
+          [
+            "",
+            "The Incredibles",
+            ""
+          ],
+          [
+            "",
+            "Ratatouille",
+            ""
+          ],
+          [
+            "",
+            "WALL-E",
+            ""
+          ],
+          [
+            "",
+            "Up",
+            ""
+          ],
+          [
+            "",
+            "Toy Story 3",
+            ""
+          ],
+          [
+            "",
+            "Brave",
+            ""
+          ],
+          [
+            "",
+            "Inside Out",
+            ""
+          ],
+          [
+            "",
+            "Coco",
+            ""
+          ],
+          [
+            "",
+            "Toy Story 4",
+            ""
+          ]
+        ],
+        "options": [],
+        "boardTitle": "Pixar’s first ten Animated Feature Oscar winners",
+        "boardLimit": 10,
+        "unrankedBoard": true,
+        "hideBoardValues": true,
+        "boardClues": [],
+        "boardHintNote": "Films released through 2019 · feature films, not shorts"
+      }
+    ],
+    "guessNames": [
+      "A Bug’s Life",
+      "Brave",
+      "Cars",
+      "Cars 2",
+      "Cars 3",
+      "Coco",
+      "Elemental",
+      "Finding Dory",
+      "Finding Nemo",
+      "Inside Out",
+      "Luca",
+      "Monsters, Inc.",
+      "Onward",
+      "Ratatouille",
+      "Shrek",
+      "Soul",
+      "The Good Dinosaur",
+      "The Incredibles",
+      "Toy Story",
+      "Toy Story 2",
+      "Toy Story 3",
+      "Toy Story 4",
+      "Toy Story 5",
+      "Up",
+      "WALL-E"
+    ],
+    "aliases": {
+      "bugs life": "a bugs life",
+      "monsters inc": "monsters inc",
+      "wall e": "wall e",
+      "incredibles": "incredibles"
+    },
+    "editorialNotes": ""
+  },
+  {
+    "id": "POP-003",
+    "revision": 2,
+    "theme": "Disney · Animated Classics",
+    "area": "Movies",
+    "hook": "Songs, familiar eras and the Disney Princess lineup.",
+    "entity": "answer",
+    "entities": "answers",
+    "questions": [
+      {
+        "type": "choice",
+        "answer": "Jasmine",
+        "year": "Checked December 2026",
+        "source": "https://movies.disney.com/aladdin",
+        "attribution": "Disney · Aladdin",
+        "additionalSources": [],
+        "sourceKeys": [
+          "aladdin"
+        ],
+        "detail": "Jasmine joins Aladdin on the magic-carpet ride in the 1992 animated film.",
+        "rows": [],
+        "options": [
+          "Jasmine",
+          "Belle",
+          "Ariel",
+          "Pocahontas"
+        ],
+        "prompt": "Who sings “A Whole New World” with Aladdin?",
+        "questionNote": "",
+        "hideRows": true
+      },
+      {
+        "type": "choice",
+        "answer": "Hercules",
+        "year": "Checked December 2026",
+        "source": "https://movies.disney.com/hercules",
+        "attribution": "Disney · Hercules",
+        "additionalSources": [],
+        "sourceKeys": [
+          "hercules"
+        ],
+        "detail": "Go the Distance is Hercules’s song. All four choices belong to this same Disney era.",
+        "rows": [],
+        "options": [
+          "Hercules",
+          "Tarzan",
+          "Mulan",
+          "The Hunchback of Notre Dame"
+        ],
+        "prompt": "Which film features “Go the Distance”?",
+        "questionNote": "",
+        "hideRows": true
+      },
+      {
+        "type": "odd-one-out",
+        "answer": "Tangled",
+        "year": "Checked December 2026",
+        "source": "https://www.disneyplus.com/explore/articles/disney-animated-movies",
+        "attribution": "Disney+ · animated film release order",
+        "additionalSources": [],
+        "sourceKeys": [
+          "disney-renaissance"
+        ],
+        "detail": "Tangled arrived in 2010; the other four had already opened by 1998. These are the animated originals, not the later remakes.",
+        "rows": [
+          [
+            "",
+            "The Little Mermaid",
+            "1989"
+          ],
+          [
+            "",
+            "Aladdin",
+            "1992"
+          ],
+          [
+            "",
+            "The Lion King",
+            "1994"
+          ],
+          [
+            "",
+            "Mulan",
+            "1998"
+          ]
+        ],
+        "options": [],
+        "prompt": "Which came out after the 1990s?",
+        "questionNote": "",
+        "oddRule": true,
+        "oddOut": {
+          "flag": "",
+          "country": "Tangled",
+          "value": "2010"
+        }
+      },
+      {
+        "type": "ranking",
+        "answer": "Animated originals · first release",
+        "year": "Checked December 2026",
+        "source": "https://www.disneyplus.com/explore/articles/disney-animated-movies",
+        "attribution": "Disney+ · animated film release order",
+        "additionalSources": [],
+        "sourceKeys": [
+          "disney-renaissance"
+        ],
+        "detail": "First theatrical release years of the animated originals, not their live-action remakes.",
+        "rows": [
+          [
+            "",
+            "The Little Mermaid",
+            "1989"
+          ],
+          [
+            "",
+            "Aladdin",
+            "1992"
+          ],
+          [
+            "",
+            "Hercules",
+            "1997"
+          ],
+          [
+            "",
+            "Tarzan",
+            "1999"
+          ]
+        ],
+        "options": [],
+        "prompt": "Rank from oldest to newest",
+        "rankingTitle": "Animated originals · first release",
+        "questionNote": "",
+        "order": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "rankingDirection": "ascending"
+      },
+      {
+        "type": "country-board",
+        "answer": "Eight Disney Princesses · films before 2000",
+        "year": "Checked December 2026",
+        "source": "https://www.disneyplus.com/explore/articles/disney-princess-movies",
+        "attribution": "Disney+ · official Princess lineup",
+        "additionalSources": [],
+        "sourceKeys": [
+          "princess-lineup"
+        ],
+        "detail": "The eight characters in Disney’s official Princess lineup whose first animated films opened before 2000. Mulan and Pocahontas count as official lineup members; later debuts such as Tiana and Rapunzel are outside the stated period.",
+        "rows": [
+          [
+            "",
+            "Snow White",
+            ""
+          ],
+          [
+            "",
+            "Cinderella",
+            ""
+          ],
+          [
+            "",
+            "Aurora",
+            ""
+          ],
+          [
+            "",
+            "Ariel",
+            ""
+          ],
+          [
+            "",
+            "Belle",
+            ""
+          ],
+          [
+            "",
+            "Jasmine",
+            ""
+          ],
+          [
+            "",
+            "Pocahontas",
+            ""
+          ],
+          [
+            "",
+            "Mulan",
+            ""
+          ]
+        ],
+        "options": [],
+        "boardTitle": "Eight Disney Princesses · films before 2000",
+        "boardLimit": 8,
+        "unrankedBoard": true,
+        "hideBoardValues": true,
+        "boardClues": []
+      }
+    ],
+    "guessNames": [
+      "Snow White",
+      "Cinderella",
+      "Aurora",
+      "Ariel",
+      "Belle",
+      "Jasmine",
+      "Pocahontas",
+      "Mulan",
+      "Tiana",
+      "Rapunzel",
+      "Merida",
+      "Moana",
+      "Raya",
+      "Anna",
+      "Elsa",
+      "Megara",
+      "Esmeralda",
+      "Jane Porter",
+      "Alice",
+      "Wendy Darling"
+    ],
+    "aliases": {
+      "sleeping beauty": "aurora",
+      "briar rose": "aurora",
+      "fa mulan": "mulan"
+    },
+    "editorialNotes": ""
+  },
+  {
+    "id": "POP-004",
+    "revision": 2,
+    "theme": "Star Wars · The Skywalker Saga",
+    "area": "Movies",
+    "hook": "Episodes, droids and the nine-film saga. No disputed power rankings.",
+    "entity": "answer",
+    "entities": "answers",
+    "questions": [
+      {
+        "type": "choice",
+        "answer": "Episode number",
+        "year": "Checked December 2026",
+        "source": "https://www.starwars.com/news/star-wars-movies-and-series-guide",
+        "attribution": "Lucasfilm · film viewing guide",
+        "additionalSources": [],
+        "sourceKeys": [
+          "star-wars-films"
+        ],
+        "detail": "These are the Roman-numeral episode numbers converted to ordinary numbers. First release order differs from story order.",
+        "rows": [
+          [
+            "",
+            "The Phantom Menace",
+            "1"
+          ],
+          [
+            "",
+            "A New Hope",
+            "4"
+          ],
+          [
+            "",
+            "The Empire Strikes Back",
+            "5"
+          ],
+          [
+            "",
+            "The Force Awakens",
+            "7"
+          ]
+        ],
+        "options": [
+          "Episode number",
+          "Oscar wins",
+          "Years between filming and release",
+          "Planets visited in the film"
+        ],
+        "prompt": "What do the numbers show?",
+        "questionNote": "Skywalker Saga films",
+        "hideRows": false
+      },
+      {
+        "type": "choice",
+        "answer": "Dagobah",
+        "year": "Checked December 2026",
+        "source": "https://www.starwars.com/databank/dagobah",
+        "attribution": "Lucasfilm · Dagobah",
+        "additionalSources": [],
+        "sourceKeys": [
+          "dagobah"
+        ],
+        "detail": "Luke travels to Dagobah to find Yoda in The Empire Strikes Back. Each alternative is also a familiar Star Wars world.",
+        "rows": [],
+        "options": [
+          "Dagobah",
+          "Hoth",
+          "Tatooine",
+          "Endor"
+        ],
+        "prompt": "Where does Luke train with Yoda?",
+        "questionNote": "",
+        "hideRows": true
+      },
+      {
+        "type": "odd-one-out",
+        "answer": "Emperor Palpatine",
+        "year": "Checked December 2026",
+        "source": "https://www.starwars.com/databank/luke-skywalker",
+        "attribution": "Lucasfilm · Luke Skywalker",
+        "additionalSources": [
+          {
+            "url": "https://www.starwars.com/databank/obi-wan-kenobi",
+            "label": "Lucasfilm · Obi Wan Kenobi"
+          },
+          {
+            "url": "https://www.starwars.com/databank/yoda",
+            "label": "Lucasfilm · Yoda"
+          },
+          {
+            "url": "https://www.starwars.com/databank/mace-windu",
+            "label": "Lucasfilm · Mace Windu"
+          },
+          {
+            "url": "https://www.starwars.com/databank/emperor-palpatine-darth-sidious",
+            "label": "Lucasfilm · Emperor Palpatine Darth Sidious"
+          }
+        ],
+        "sourceKeys": [
+          "jedi-luke-skywalker",
+          "jedi-obi-wan-kenobi",
+          "jedi-yoda",
+          "jedi-mace-windu",
+          "jedi-emperor-palpatine-darth-sidious"
+        ],
+        "detail": "Palpatine is the Sith Lord Darth Sidious. Luke, Obi-Wan, Yoda and Mace Windu all become or serve as Jedi.",
+        "rows": [
+          [
+            "",
+            "Luke Skywalker",
+            "Jedi"
+          ],
+          [
+            "",
+            "Obi-Wan Kenobi",
+            "Jedi"
+          ],
+          [
+            "",
+            "Yoda",
+            "Jedi"
+          ],
+          [
+            "",
+            "Mace Windu",
+            "Jedi"
+          ]
+        ],
+        "options": [],
+        "prompt": "Who isn’t a Jedi?",
+        "questionNote": "Skywalker Saga · character affiliations",
+        "oddRule": true,
+        "oddOut": {
+          "flag": "",
+          "country": "Emperor Palpatine",
+          "value": "Sith"
+        }
+      },
+      {
+        "type": "ranking",
+        "answer": "Spacecraft length · metres",
+        "year": "Checked December 2026",
+        "source": "https://www.starwars.com/databank/imperial-star-destroyer",
+        "attribution": "Lucasfilm · Imperial Star Destroyer",
+        "additionalSources": [
+          {
+            "url": "https://www.starwars.com/databank/Millennium-Falcon",
+            "label": "Lucasfilm · Millennium Falcon"
+          },
+          {
+            "url": "https://www.starwars.com/databank/x-wing-Starfighter",
+            "label": "Lucasfilm · X-wing Starfighter"
+          },
+          {
+            "url": "https://www.starwars.com/databank/tie-fighter",
+            "label": "Lucasfilm · TIE Fighter"
+          }
+        ],
+        "sourceKeys": [
+          "ship-destroyer",
+          "ship-falcon",
+          "ship-xwing",
+          "ship-tie"
+        ],
+        "detail": "Current official Databank lengths in metres, rounded to one decimal. The X-wing profile is 13.4 m; old game references and other X-wing variants have different figures.",
+        "rows": [
+          [
+            "",
+            "Imperial Star Destroyer",
+            "1,600.0"
+          ],
+          [
+            "",
+            "Millennium Falcon",
+            "34.8"
+          ],
+          [
+            "",
+            "X-wing Starfighter",
+            "13.4"
+          ],
+          [
+            "",
+            "TIE Fighter",
+            "9.0"
+          ]
+        ],
+        "options": [],
+        "prompt": "Rank from longest to shortest",
+        "rankingTitle": "Spacecraft length · metres",
+        "questionNote": "",
+        "order": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "rankingDirection": "descending"
+      },
+      {
+        "type": "country-board",
+        "answer": "The nine Skywalker Saga film titles",
+        "year": "Checked December 2026",
+        "source": "https://www.starwars.com/news/star-wars-movies-and-series-guide",
+        "attribution": "Lucasfilm · film viewing guide",
+        "additionalSources": [],
+        "sourceKeys": [
+          "star-wars-films"
+        ],
+        "detail": "All numbered Episodes I–IX. Rogue One and Solo are standalone films and are not part of this nine-title set.",
+        "rows": [
+          [
+            "",
+            "The Phantom Menace",
+            ""
+          ],
+          [
+            "",
+            "Attack of the Clones",
+            ""
+          ],
+          [
+            "",
+            "Revenge of the Sith",
+            ""
+          ],
+          [
+            "",
+            "A New Hope",
+            ""
+          ],
+          [
+            "",
+            "The Empire Strikes Back",
+            ""
+          ],
+          [
+            "",
+            "Return of the Jedi",
+            ""
+          ],
+          [
+            "",
+            "The Force Awakens",
+            ""
+          ],
+          [
+            "",
+            "The Last Jedi",
+            ""
+          ],
+          [
+            "",
+            "The Rise of Skywalker",
+            ""
+          ]
+        ],
+        "options": [],
+        "boardTitle": "The nine Skywalker Saga film titles",
+        "boardLimit": 9,
+        "unrankedBoard": true,
+        "hideBoardValues": true,
+        "boardClues": []
+      }
+    ],
+    "guessNames": [
+      "A New Hope",
+      "Andor",
+      "Attack of the Clones",
+      "Return of the Jedi",
+      "Revenge of the Sith",
+      "Rogue One",
+      "Solo",
+      "The Clone Wars",
+      "The Empire Strikes Back",
+      "The Force Awakens",
+      "The Last Jedi",
+      "The Mandalorian",
+      "The Phantom Menace",
+      "The Rise of Skywalker"
+    ],
+    "aliases": {
+      "star wars": "a new hope",
+      "episode 1": "phantom menace",
+      "episode i": "phantom menace",
+      "episode 2": "attack of the clones",
+      "episode ii": "attack of the clones",
+      "episode 3": "revenge of the sith",
+      "episode iii": "revenge of the sith",
+      "episode 4": "a new hope",
+      "episode iv": "a new hope",
+      "episode 5": "empire strikes back",
+      "episode v": "empire strikes back",
+      "episode 6": "return of the jedi",
+      "episode vi": "return of the jedi",
+      "episode 7": "force awakens",
+      "episode vii": "force awakens",
+      "episode 8": "last jedi",
+      "episode viii": "last jedi",
+      "episode 9": "rise of skywalker",
+      "episode ix": "rise of skywalker",
+      "empire strikes back": "empire strikes back",
+      "rise of skywalker": "rise of skywalker",
+      "anh": "a new hope",
+      "esb": "empire strikes back",
+      "rotj": "return of the jedi",
+      "tfa": "force awakens",
+      "tlj": "last jedi",
+      "tros": "rise of skywalker"
+    },
+    "editorialNotes": ""
+  },
+  {
+    "id": "POP-005",
+    "revision": 2,
+    "theme": "Marvel · Avengers Assemble",
+    "area": "Movies",
+    "hook": "The films leading to the first Avengers team.",
+    "entity": "answer",
+    "entities": "answers",
+    "questions": [
+      {
+        "type": "choice",
+        "answer": "Loki",
+        "year": "Checked December 2026",
+        "source": "https://d23.com/a-to-z/avengers-marvels-the-film/",
+        "attribution": "Disney D23 · The Avengers",
+        "additionalSources": [],
+        "sourceKeys": [
+          "avengers"
+        ],
+        "detail": "Loki leads the threat in The Avengers (2012). Ultron and Thanos headline later team films.",
+        "rows": [],
+        "options": [
+          "Loki",
+          "Ultron",
+          "Thanos",
+          "Red Skull"
+        ],
+        "prompt": "Who is the villain in The Avengers?",
+        "questionNote": "2012 film",
+        "hideRows": true
+      },
+      {
+        "type": "choice",
+        "answer": "Space Stone",
+        "year": "Checked December 2026",
+        "source": "https://consumercare.hasbro.com/en-us/product/marvel-legends-tesseract-electronic-role-play-accessory-with-light-fx-marvel-studios-loki-roleplay-item-and-figure/0D42F678-702E-4874-857A-DA7D3D7F30E9",
+        "attribution": "Hasbro · licensed Marvel Tesseract",
+        "additionalSources": [],
+        "sourceKeys": [
+          "space-stone"
+        ],
+        "detail": "The blue cube contains the Space Stone. The Mind Stone is associated with Loki’s scepter, not the cube.",
+        "rows": [],
+        "options": [
+          "Space Stone",
+          "Mind Stone",
+          "Time Stone",
+          "Power Stone"
+        ],
+        "prompt": "Which Infinity Stone is inside the Tesseract?",
+        "questionNote": "",
+        "hideRows": true
+      },
+      {
+        "type": "odd-one-out",
+        "answer": "Guardians of the Galaxy",
+        "year": "Checked December 2026",
+        "source": "https://www.disneyplus.com/explore/articles/marvel-movies-in-order",
+        "attribution": "Disney+ · MCU release order",
+        "additionalSources": [],
+        "sourceKeys": [
+          "marvel-order"
+        ],
+        "detail": "Guardians of the Galaxy opened in 2014 during Phase Two. Phase One ends with The Avengers in 2012.",
+        "rows": [
+          [
+            "",
+            "Iron Man",
+            "Phase One"
+          ],
+          [
+            "",
+            "The Incredible Hulk",
+            "Phase One"
+          ],
+          [
+            "",
+            "Thor",
+            "Phase One"
+          ],
+          [
+            "",
+            "Captain America: The First Avenger",
+            "Phase One"
+          ]
+        ],
+        "options": [],
+        "prompt": "Which film isn’t in MCU Phase One?",
+        "questionNote": "",
+        "oddRule": true,
+        "oddOut": {
+          "flag": "",
+          "country": "Guardians of the Galaxy",
+          "value": "Phase Two"
+        }
+      },
+      {
+        "type": "ranking",
+        "answer": "Original theatrical cuts · minutes",
+        "year": "Checked December 2026",
+        "source": "https://d23.com/a-to-z/avengers-endgame-film/",
+        "attribution": "Disney D23 · Avengers: Endgame",
+        "additionalSources": [
+          {
+            "url": "https://d23.com/a-to-z/avengers-marvels-the-film/",
+            "label": "Disney D23 · The Avengers"
+          },
+          {
+            "url": "https://catalog.afi.com/Film/55497-IRON-MAN",
+            "label": "AFI · Iron Man"
+          },
+          {
+            "url": "https://catalog.afi.com/Catalog/moviedetails/64673",
+            "label": "AFI · The Incredible Hulk"
+          }
+        ],
+        "sourceKeys": [
+          "endgame-runtime",
+          "avengers",
+          "iron-man-runtime",
+          "hulk-runtime"
+        ],
+        "detail": "Endgame runs 181 minutes in its original 2019 theatrical cut, followed by The Avengers at 143, Iron Man at 126 and The Incredible Hulk at 112. Later rereleases and bonus features are excluded.",
+        "rows": [
+          [
+            "",
+            "Avengers: Endgame",
+            "181"
+          ],
+          [
+            "",
+            "The Avengers",
+            "143"
+          ],
+          [
+            "",
+            "Iron Man",
+            "126"
+          ],
+          [
+            "",
+            "The Incredible Hulk",
+            "112"
+          ]
+        ],
+        "options": [],
+        "prompt": "Rank from longest to shortest",
+        "rankingTitle": "Original theatrical cuts · minutes",
+        "questionNote": "",
+        "order": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "rankingDirection": "descending"
+      },
+      {
+        "type": "country-board",
+        "answer": "The six Avengers in the 2012 film",
+        "year": "Checked December 2026",
+        "source": "https://d23.com/a-to-z/avengers-marvels-the-film/",
+        "attribution": "Disney D23 · The Avengers",
+        "additionalSources": [],
+        "sourceKeys": [
+          "avengers"
+        ],
+        "detail": "The six heroes assembled in The Avengers (2012), not the original comic-book founders. Civilian names are also accepted.",
+        "rows": [
+          [
+            "",
+            "Iron Man",
+            ""
+          ],
+          [
+            "",
+            "Captain America",
+            ""
+          ],
+          [
+            "",
+            "Thor",
+            ""
+          ],
+          [
+            "",
+            "Hulk",
+            ""
+          ],
+          [
+            "",
+            "Black Widow",
+            ""
+          ],
+          [
+            "",
+            "Hawkeye",
+            ""
+          ]
+        ],
+        "options": [],
+        "boardTitle": "The six Avengers in the 2012 film",
+        "boardLimit": 6,
+        "unrankedBoard": true,
+        "hideBoardValues": true,
+        "boardClues": []
+      }
+    ],
+    "guessNames": [
+      "Ant-Man",
+      "Black Panther",
+      "Black Widow",
+      "Captain America",
+      "Captain Marvel",
+      "Doctor Strange",
+      "Hawkeye",
+      "Hulk",
+      "Iron Man",
+      "Loki",
+      "Nick Fury",
+      "Scarlet Witch",
+      "Spider-Man",
+      "Thor",
+      "Vision",
+      "Wasp"
+    ],
+    "aliases": {
+      "tony stark": "iron man",
+      "steve rogers": "captain america",
+      "bruce banner": "hulk",
+      "hulk": "hulk",
+      "natasha romanoff": "black widow",
+      "natasha romanova": "black widow",
+      "clint barton": "hawkeye",
+      "ironman": "iron man",
+      "blackwidow": "black widow",
+      "cap": "captain america"
+    },
+    "editorialNotes": ""
+  },
+  {
+    "id": "POP-006",
+    "revision": 2,
+    "theme": "Harry Potter · The Seven Books",
+    "area": "Books",
+    "hook": "A book edition with no disputed page counts or film-only details.",
+    "entity": "answer",
+    "entities": "answers",
+    "questions": [
+      {
+        "type": "choice",
+        "answer": "9¾",
+        "year": "Checked December 2026",
+        "source": "https://www.harrypotter.com/writing-by-jk-rowling/platform-nine-and-three-quarters",
+        "attribution": "J.K. Rowling · Platform Nine and Three-Quarters",
+        "additionalSources": [],
+        "sourceKeys": [
+          "platform"
+        ],
+        "detail": "The Hogwarts Express departs from Platform Nine and Three-Quarters at King’s Cross.",
+        "rows": [],
+        "options": [
+          "9¾",
+          "7½",
+          "10½",
+          "13⅓"
+        ],
+        "prompt": "Which platform does the Hogwarts Express leave from?",
+        "questionNote": "",
+        "hideRows": true
+      },
+      {
+        "type": "choice",
+        "answer": "Fluffy",
+        "year": "Checked December 2026",
+        "source": "https://www.harrypotter.com/fact-file/characters-and-pets/fluffy-fact-file",
+        "attribution": "Wizarding World · Fluffy",
+        "additionalSources": [],
+        "sourceKeys": [
+          "fluffy"
+        ],
+        "detail": "Fluffy is the three-headed dog. Fang is Hagrid’s boarhound, Norbert is a dragon and Aragog is an Acromantula.",
+        "rows": [],
+        "options": [
+          "Fluffy",
+          "Fang",
+          "Norbert",
+          "Aragog"
+        ],
+        "prompt": "What is the name of Hagrid’s three-headed dog?",
+        "questionNote": "",
+        "hideRows": true
+      },
+      {
+        "type": "odd-one-out",
+        "answer": "Luna Lovegood",
+        "year": "Checked December 2026",
+        "source": "https://www.harrypotter.com/fact-file/magical-miscellany/gryffindor",
+        "attribution": "Wizarding World · Gryffindor",
+        "additionalSources": [
+          {
+            "url": "https://www.harrypotter.com/fact-file/characters-and-pets/luna-lovegood",
+            "label": "Wizarding World · Luna Lovegood"
+          }
+        ],
+        "sourceKeys": [
+          "gryffindor-members",
+          "luna-house"
+        ],
+        "detail": "Luna is a Ravenclaw. She supports her Gryffindor friends, but friendship and membership in Dumbledore’s Army do not change her house.",
+        "rows": [
+          [
+            "",
+            "Harry Potter",
+            "Gryffindor"
+          ],
+          [
+            "",
+            "Ron Weasley",
+            "Gryffindor"
+          ],
+          [
+            "",
+            "Hermione Granger",
+            "Gryffindor"
+          ],
+          [
+            "",
+            "Neville Longbottom",
+            "Gryffindor"
+          ]
+        ],
+        "options": [],
+        "prompt": "Who isn’t in Gryffindor?",
+        "questionNote": "",
+        "oddRule": true,
+        "oddOut": {
+          "flag": "",
+          "country": "Luna Lovegood",
+          "value": "Ravenclaw"
+        }
+      },
+      {
+        "type": "ranking",
+        "answer": "Harry’s story · school year",
+        "year": "Checked December 2026",
+        "source": "https://www.hp-lexicon.org/timeline/master-timeline/the-history-of-the-wizarding-world/",
+        "attribution": "Harry Potter Lexicon · book timeline",
+        "additionalSources": [
+          {
+            "url": "https://www.harrypotter.com/features/everything-you-need-to-know-about-yule-ball",
+            "label": "Wizarding World · Yule Ball"
+          }
+        ],
+        "sourceKeys": [
+          "potter-story-order",
+          "yule-ball"
+        ],
+        "detail": "These moments occur in Harry’s first, third, fourth and seventh school years. The ranking follows events experienced by Harry, not the order of flashbacks or film release dates.",
+        "rows": [
+          [
+            "",
+            "Harry’s first Quidditch match",
+            "1"
+          ],
+          [
+            "",
+            "Sirius escapes on Buckbeak",
+            "3"
+          ],
+          [
+            "",
+            "The Yule Ball",
+            "4"
+          ],
+          [
+            "",
+            "The Battle of Hogwarts",
+            "7"
+          ]
+        ],
+        "options": [],
+        "prompt": "Put these moments in story order",
+        "rankingTitle": "Harry’s story · school year",
+        "questionNote": "",
+        "order": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "unitFormat": {
+          "prefix": "Year "
+        },
+        "rankingDirection": "ascending"
+      },
+      {
+        "type": "country-board",
+        "answer": "The seven original Harry Potter novels",
+        "year": "Checked December 2026",
+        "source": "https://www.harrypotter.com/discover/books",
+        "attribution": "Wizarding World · books",
+        "additionalSources": [],
+        "sourceKeys": [
+          "potter-books"
+        ],
+        "detail": "The original seven novels. The Cursed Child is a playscript; Fantastic Beasts and the companion books are outside this set. Both regional first-book titles and titles with Harry Potter and the… are accepted.",
+        "rows": [
+          [
+            "",
+            "Philosopher’s Stone",
+            ""
+          ],
+          [
+            "",
+            "Chamber of Secrets",
+            ""
+          ],
+          [
+            "",
+            "Prisoner of Azkaban",
+            ""
+          ],
+          [
+            "",
+            "Goblet of Fire",
+            ""
+          ],
+          [
+            "",
+            "Order of the Phoenix",
+            ""
+          ],
+          [
+            "",
+            "Half-Blood Prince",
+            ""
+          ],
+          [
+            "",
+            "Deathly Hallows",
+            ""
+          ]
+        ],
+        "options": [],
+        "boardTitle": "The seven original Harry Potter novels",
+        "boardLimit": 7,
+        "unrankedBoard": true,
+        "hideBoardValues": true,
+        "boardClues": []
+      }
+    ],
+    "guessNames": [
+      "Chamber of Secrets",
+      "Deathly Hallows",
+      "Fantastic Beasts and Where to Find Them",
+      "Goblet of Fire",
+      "Half-Blood Prince",
+      "Order of the Phoenix",
+      "Philosopher’s Stone",
+      "Prisoner of Azkaban",
+      "Quidditch Through the Ages",
+      "The Cursed Child",
+      "The Tales of Beedle the Bard"
+    ],
+    "aliases": {
+      "sorcerer s stone": "philosophers stone",
+      "philosopher s stone": "philosophers stone",
+      "harry potter and the philosopher s stone": "philosophers stone",
+      "harry potter and the chamber of secrets": "chamber of secrets",
+      "harry potter and the prisoner of azkaban": "prisoner of azkaban",
+      "harry potter and the goblet of fire": "goblet of fire",
+      "harry potter and the order of the phoenix": "order of the phoenix",
+      "harry potter and the half blood prince": "half blood prince",
+      "harry potter and the deathly hallows": "deathly hallows",
+      "harry potter and the sorcerer s stone": "philosophers stone",
+      "harry potter and the philosophers stone": "philosophers stone",
+      "sorcerers stone": "philosophers stone",
+      "harry potter and the sorcerers stone": "philosophers stone"
+    },
+    "editorialNotes": ""
+  },
+  {
+    "id": "POP-007",
+    "revision": 2,
+    "theme": "Taylor Swift · Album Eras",
+    "area": "Music",
+    "hook": "Album counts with an explicit edition, plus a folklore exception.",
+    "entity": "answer",
+    "entities": "answers",
+    "questions": [
+      {
+        "type": "choice",
+        "answer": "Album track number",
+        "year": "Checked December 2026",
+        "source": "https://music.apple.com/us/album/lover/1468058165",
+        "attribution": "Apple Music · Lover",
+        "additionalSources": [
+          {
+            "url": "https://music.apple.com/us/album/folklore/1524801260",
+            "label": "Apple Music · folklore"
+          },
+          {
+            "url": "https://music.apple.com/us/album/reputation/1440933849",
+            "label": "Apple Music · reputation"
+          },
+          {
+            "url": "https://music.apple.com/us/album/midnights/1645937249",
+            "label": "Apple Music · Midnights"
+          }
+        ],
+        "sourceKeys": [
+          "swift-lover",
+          "swift-folklore",
+          "swift-reputation",
+          "swift-midnights"
+        ],
+        "detail": "Positions in the original standard albums: Cruel Summer is track 2 on Lover; cardigan is track 2 on folklore; Delicate is track 5 on reputation; Anti-Hero is track 3 on Midnights. Bonus tracks and re-recordings are excluded.",
+        "rows": [
+          [
+            "",
+            "Cruel Summer",
+            "2"
+          ],
+          [
+            "",
+            "cardigan",
+            "2"
+          ],
+          [
+            "",
+            "Delicate",
+            "5"
+          ],
+          [
+            "",
+            "Anti-Hero",
+            "3"
+          ]
+        ],
+        "options": [
+          "Album track number",
+          "Song length in minutes (rounded)",
+          "Highest US chart position",
+          "Credited songwriters"
+        ],
+        "prompt": "What do the numbers show?",
+        "questionNote": "Original standard album versions",
+        "hideRows": false
+      },
+      {
+        "type": "choice",
+        "answer": "Red",
+        "year": "Checked December 2026",
+        "source": "https://music.apple.com/us/album/red/1440935340",
+        "attribution": "Apple Music · Red",
+        "additionalSources": [],
+        "sourceKeys": [
+          "swift-red"
+        ],
+        "detail": "All Too Well was on the original Red in 2012, before the ten-minute re-recording appeared in 2021.",
+        "rows": [],
+        "options": [
+          "Red",
+          "Fearless",
+          "Speak Now",
+          "folklore"
+        ],
+        "prompt": "Which album first included “All Too Well”?",
+        "questionNote": "",
+        "hideRows": true
+      },
+      {
+        "type": "odd-one-out",
+        "answer": "willow",
+        "year": "Checked December 2026",
+        "source": "https://music.apple.com/us/album/folklore/1524801260",
+        "attribution": "Apple Music · folklore",
+        "additionalSources": [
+          {
+            "url": "https://music.apple.com/us/album/evermore/1544268281",
+            "label": "Apple Music · evermore"
+          }
+        ],
+        "sourceKeys": [
+          "swift-folklore",
+          "swift-evermore"
+        ],
+        "detail": "willow opens evermore. The other four songs appear on folklore’s original standard tracklist.",
+        "rows": [
+          [
+            "",
+            "cardigan",
+            "folklore"
+          ],
+          [
+            "",
+            "august",
+            "folklore"
+          ],
+          [
+            "",
+            "betty",
+            "folklore"
+          ],
+          [
+            "",
+            "exile",
+            "folklore"
+          ]
+        ],
+        "options": [],
+        "prompt": "Which song isn’t on folklore?",
+        "questionNote": "",
+        "oddRule": true,
+        "oddOut": {
+          "flag": "",
+          "country": "willow",
+          "value": "evermore"
+        }
+      },
+      {
+        "type": "ranking",
+        "answer": "Original albums · first release",
+        "year": "Checked December 2026",
+        "source": "https://music.apple.com/us/artist/taylor-swift/159260351",
+        "attribution": "Apple Music · Taylor Swift catalog",
+        "additionalSources": [
+          {
+            "url": "https://music.apple.com/us/album/red/1440935340",
+            "label": "Apple Music · Red"
+          },
+          {
+            "url": "https://music.apple.com/us/album/reputation/1440933849",
+            "label": "Apple Music · reputation"
+          },
+          {
+            "url": "https://music.apple.com/us/album/midnights/1645937249",
+            "label": "Apple Music · Midnights"
+          }
+        ],
+        "sourceKeys": [
+          "swift-catalog",
+          "swift-red",
+          "swift-reputation",
+          "swift-midnights"
+        ],
+        "detail": "First release of each original album, not the later Taylor’s Version re-recordings.",
+        "rows": [
+          [
+            "",
+            "Fearless",
+            "2008"
+          ],
+          [
+            "",
+            "Red",
+            "2012"
+          ],
+          [
+            "",
+            "reputation",
+            "2017"
+          ],
+          [
+            "",
+            "Midnights",
+            "2022"
+          ]
+        ],
+        "options": [],
+        "prompt": "Rank from oldest to newest",
+        "rankingTitle": "Original albums · first release",
+        "questionNote": "",
+        "order": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "rankingDirection": "ascending"
+      },
+      {
+        "type": "country-board",
+        "answer": "Nine original studio albums · through 2020",
+        "year": "Checked December 2026",
+        "source": "https://music.apple.com/us/artist/taylor-swift/159260351",
+        "attribution": "Apple Music · Taylor Swift catalog",
+        "additionalSources": [
+          {
+            "url": "https://music.apple.com/us/album/evermore/1544268281",
+            "label": "Apple Music · evermore"
+          }
+        ],
+        "sourceKeys": [
+          "swift-catalog",
+          "swift-evermore"
+        ],
+        "detail": "All nine original studio albums released by the end of 2020. Taylor’s Version releases, live albums and later albums are excluded.",
+        "rows": [
+          [
+            "",
+            "Taylor Swift",
+            ""
+          ],
+          [
+            "",
+            "Fearless",
+            ""
+          ],
+          [
+            "",
+            "Speak Now",
+            ""
+          ],
+          [
+            "",
+            "Red",
+            ""
+          ],
+          [
+            "",
+            "1989",
+            ""
+          ],
+          [
+            "",
+            "reputation",
+            ""
+          ],
+          [
+            "",
+            "Lover",
+            ""
+          ],
+          [
+            "",
+            "folklore",
+            ""
+          ],
+          [
+            "",
+            "evermore",
+            ""
+          ]
+        ],
+        "options": [],
+        "boardTitle": "Nine original studio albums · through 2020",
+        "boardLimit": 9,
+        "unrankedBoard": true,
+        "hideBoardValues": true,
+        "boardClues": []
+      }
+    ],
+    "guessNames": [
+      "1989",
+      "Beautiful Eyes",
+      "Fearless",
+      "Fearless (Taylor’s Version)",
+      "Lover",
+      "Midnights",
+      "Red",
+      "Red (Taylor’s Version)",
+      "Sounds of the Season",
+      "Speak Now",
+      "Taylor Swift",
+      "The Life of a Showgirl",
+      "The Tortured Poets Department",
+      "evermore",
+      "folklore",
+      "reputation"
+    ],
+    "aliases": {
+      "debut": "taylor swift",
+      "self titled": "taylor swift"
+    },
+    "editorialNotes": "Do not silently replace standard-album counts with streaming deluxe counts."
+  },
+  {
+    "id": "POP-008",
+    "revision": 2,
+    "theme": "Beyoncé · Album Eras",
+    "area": "Music",
+    "hook": "Collaborations, album membership and the arc from debut to Renaissance.",
+    "entity": "answer",
+    "entities": "answers",
+    "questions": [
+      {
+        "type": "choice",
+        "answer": "Lemonade",
+        "year": "Checked December 2026",
+        "source": "https://music.apple.com/us/song/1460432163",
+        "attribution": "Apple Music · Formation",
+        "additionalSources": [],
+        "sourceKeys": [
+          "formation"
+        ],
+        "detail": "Formation is on Lemonade (2016). All four choices are Beyoncé solo studio albums.",
+        "rows": [],
+        "options": [
+          "Lemonade",
+          "Renaissance",
+          "Beyoncé",
+          "4"
+        ],
+        "prompt": "Which album includes “Formation”?",
+        "questionNote": "",
+        "hideRows": true
+      },
+      {
+        "type": "choice",
+        "answer": "Everything Is Love",
+        "year": "Checked December 2026",
+        "source": "https://music.apple.com/us/album/everything-is-love/1400124394",
+        "attribution": "Apple Music · THE CARTERS",
+        "additionalSources": [],
+        "sourceKeys": [
+          "carters"
+        ],
+        "detail": "Everything Is Love is their joint 2018 album. Watch the Throne is JAY-Z and Kanye West; 4:44 is a JAY-Z solo album.",
+        "rows": [],
+        "options": [
+          "Everything Is Love",
+          "Watch the Throne",
+          "Dangerously in Love",
+          "4:44"
+        ],
+        "prompt": "Which album did Beyoncé and JAY-Z release as THE CARTERS?",
+        "questionNote": "",
+        "hideRows": true
+      },
+      {
+        "type": "odd-one-out",
+        "answer": "Hold Up",
+        "year": "Checked December 2026",
+        "source": "https://music.apple.com/us/album/renaissance/1630005298",
+        "attribution": "Apple Music · RENAISSANCE",
+        "additionalSources": [
+          {
+            "url": "https://music.apple.com/us/album/lemonade/1460430561",
+            "label": "Apple Music · Lemonade"
+          }
+        ],
+        "sourceKeys": [
+          "renaissance",
+          "lemonade-tracks"
+        ],
+        "detail": "Hold Up appears on Lemonade (2016). Break My Soul, Cuff It, Alien Superstar and Heated are on Renaissance (2022).",
+        "rows": [
+          [
+            "",
+            "Break My Soul",
+            "Renaissance"
+          ],
+          [
+            "",
+            "Cuff It",
+            "Renaissance"
+          ],
+          [
+            "",
+            "Alien Superstar",
+            "Renaissance"
+          ],
+          [
+            "",
+            "Heated",
+            "Renaissance"
+          ]
+        ],
+        "options": [],
+        "prompt": "Which song isn’t on Renaissance?",
+        "questionNote": "",
+        "oddRule": true,
+        "oddOut": {
+          "flag": "",
+          "country": "Hold Up",
+          "value": "Lemonade"
+        }
+      },
+      {
+        "type": "ranking",
+        "answer": "Original albums · first release",
+        "year": "Checked December 2026",
+        "source": "https://music.apple.com/us/artist/beyonc%C3%A9/1419227",
+        "attribution": "Apple Music · Beyoncé catalog",
+        "additionalSources": [],
+        "sourceKeys": [
+          "beyonce-catalog"
+        ],
+        "detail": "Original solo-studio-album releases, not anniversary or expanded editions.",
+        "rows": [
+          [
+            "",
+            "Dangerously in Love",
+            "2003"
+          ],
+          [
+            "",
+            "B’Day",
+            "2006"
+          ],
+          [
+            "",
+            "Lemonade",
+            "2016"
+          ],
+          [
+            "",
+            "Renaissance",
+            "2022"
+          ]
+        ],
+        "options": [],
+        "prompt": "Rank from oldest to newest",
+        "rankingTitle": "Original albums · first release",
+        "questionNote": "",
+        "order": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "rankingDirection": "ascending"
+      },
+      {
+        "type": "country-board",
+        "answer": "Seven solo studio albums · through 2022",
+        "year": "Checked December 2026",
+        "source": "https://music.apple.com/us/artist/beyonc%C3%A9/1419227",
+        "attribution": "Apple Music · Beyoncé catalog",
+        "additionalSources": [
+          {
+            "url": "https://music.apple.com/us/album/renaissance/1630005298",
+            "label": "Apple Music · RENAISSANCE"
+          }
+        ],
+        "sourceKeys": [
+          "beyonce-catalog",
+          "renaissance"
+        ],
+        "detail": "All seven original solo studio albums through Renaissance in 2022. Excludes Destiny’s Child, THE CARTERS, live albums and soundtracks such as The Gift.",
+        "rows": [
+          [
+            "",
+            "Dangerously in Love",
+            ""
+          ],
+          [
+            "",
+            "B’Day",
+            ""
+          ],
+          [
+            "",
+            "I Am… Sasha Fierce",
+            ""
+          ],
+          [
+            "",
+            "4",
+            ""
+          ],
+          [
+            "",
+            "Beyoncé",
+            ""
+          ],
+          [
+            "",
+            "Lemonade",
+            ""
+          ],
+          [
+            "",
+            "Renaissance",
+            ""
+          ]
+        ],
+        "options": [],
+        "boardTitle": "Seven solo studio albums · through 2022",
+        "boardLimit": 7,
+        "unrankedBoard": true,
+        "hideBoardValues": true,
+        "boardClues": []
+      }
+    ],
+    "guessNames": [
+      "4",
+      "4:44",
+      "Beyoncé",
+      "B’Day",
+      "Cowboy Carter",
+      "Dangerously in Love",
+      "Destiny Fulfilled",
+      "Everything Is Love",
+      "Homecoming",
+      "I Am… Sasha Fierce",
+      "Lemonade",
+      "Renaissance",
+      "Survivor",
+      "The Gift",
+      "Watch the Throne"
+    ],
+    "aliases": {
+      "b day": "bday",
+      "bday": "bday",
+      "i am sasha fierce": "i am sasha fierce",
+      "self titled": "beyonce"
+    },
+    "editorialNotes": "All audio stays off the page; only factual titles and dates are used."
+  },
+  {
+    "id": "POP-009",
+    "revision": 2,
+    "theme": "The Beatles · Studio Years",
+    "area": "Music",
+    "hook": "Familiar members and album milestones, with no chart-territory trick.",
+    "entity": "answer",
+    "entities": "answers",
+    "questions": [
+      {
+        "type": "choice",
+        "answer": "Ringo Starr",
+        "year": "Checked December 2026",
+        "source": "https://www.thebeatles.com/yellow-submarine-0",
+        "attribution": "The Beatles · Yellow Submarine",
+        "additionalSources": [],
+        "sourceKeys": [
+          "yellow-song"
+        ],
+        "detail": "Ringo Starr sings lead on the original Beatles recording of Yellow Submarine.",
+        "rows": [],
+        "options": [
+          "Ringo Starr",
+          "John Lennon",
+          "Paul McCartney",
+          "George Harrison"
+        ],
+        "prompt": "Who sings lead on “Yellow Submarine”?",
+        "questionNote": "",
+        "hideRows": true
+      },
+      {
+        "type": "choice",
+        "answer": "George Harrison",
+        "year": "Checked December 2026",
+        "source": "https://www.thebeatles.com/here-comes-sun",
+        "attribution": "The Beatles · Here Comes the Sun",
+        "additionalSources": [],
+        "sourceKeys": [
+          "here-comes-sun"
+        ],
+        "detail": "George Harrison wrote Here Comes the Sun. It is one of his best-known contributions to the Beatles catalog.",
+        "rows": [],
+        "options": [
+          "George Harrison",
+          "John Lennon",
+          "Paul McCartney",
+          "Ringo Starr"
+        ],
+        "prompt": "Who wrote “Here Comes the Sun”?",
+        "questionNote": "",
+        "hideRows": true
+      },
+      {
+        "type": "odd-one-out",
+        "answer": "Hey Jude",
+        "year": "Checked December 2026",
+        "source": "https://www.thebeatles.com/abbey-road",
+        "attribution": "The Beatles · Abbey Road",
+        "additionalSources": [
+          {
+            "url": "https://www.thebeatles.com/hey-jude",
+            "label": "The Beatles · Hey Jude"
+          }
+        ],
+        "sourceKeys": [
+          "abbey",
+          "hey-jude"
+        ],
+        "detail": "Hey Jude was a 1968 single. The other four are tracks on the original Abbey Road album. Greatest-hits compilations and deluxe bonus discs do not redefine the original album.",
+        "rows": [
+          [
+            "",
+            "Come Together",
+            "Abbey Road"
+          ],
+          [
+            "",
+            "Something",
+            "Abbey Road"
+          ],
+          [
+            "",
+            "Oh! Darling",
+            "Abbey Road"
+          ],
+          [
+            "",
+            "Octopus’s Garden",
+            "Abbey Road"
+          ]
+        ],
+        "options": [],
+        "prompt": "Which song isn’t on Abbey Road?",
+        "questionNote": "Original album · no bonus tracks",
+        "oddRule": true,
+        "oddOut": {
+          "flag": "",
+          "country": "Hey Jude",
+          "value": "1968 single"
+        }
+      },
+      {
+        "type": "ranking",
+        "answer": "Original albums · first release",
+        "year": "Checked December 2026",
+        "source": "https://www.thebeatles.com/albums",
+        "attribution": "The Beatles · official album catalog",
+        "additionalSources": [],
+        "sourceKeys": [
+          "beatles-catalog"
+        ],
+        "detail": "Please Please Me opened the Beatles’ album catalog in 1963; Rubber Soul followed in 1965, Sgt. Pepper in 1967 and Abbey Road in 1969.",
+        "rows": [
+          [
+            "",
+            "Please Please Me",
+            "1963"
+          ],
+          [
+            "",
+            "Rubber Soul",
+            "1965"
+          ],
+          [
+            "",
+            "Sgt. Pepper’s Lonely Hearts Club Band",
+            "1967"
+          ],
+          [
+            "",
+            "Abbey Road",
+            "1969"
+          ]
+        ],
+        "options": [],
+        "prompt": "Rank from oldest to newest",
+        "rankingTitle": "Original albums · first release",
+        "questionNote": "",
+        "order": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "rankingDirection": "ascending"
+      },
+      {
+        "type": "country-board",
+        "answer": "Seven studio albums · 1966–1970",
+        "year": "Checked December 2026",
+        "source": "https://www.thebeatles.com/albums",
+        "attribution": "The Beatles · official album catalog",
+        "additionalSources": [],
+        "sourceKeys": [
+          "beatles-catalog"
+        ],
+        "detail": "The complete 1966–1970 studio-album set in the band’s standardized official catalog, including the 1967 Magical Mystery Tour album. Yellow Submarine Songtrack (1999) is a different release.",
+        "rows": [
+          [
+            "",
+            "Revolver",
+            ""
+          ],
+          [
+            "",
+            "Sgt. Pepper’s Lonely Hearts Club Band",
+            ""
+          ],
+          [
+            "",
+            "Magical Mystery Tour",
+            ""
+          ],
+          [
+            "",
+            "The Beatles",
+            ""
+          ],
+          [
+            "",
+            "Yellow Submarine",
+            ""
+          ],
+          [
+            "",
+            "Abbey Road",
+            ""
+          ],
+          [
+            "",
+            "Let It Be",
+            ""
+          ]
+        ],
+        "options": [],
+        "boardTitle": "Seven studio albums · 1966–1970",
+        "boardLimit": 7,
+        "unrankedBoard": true,
+        "hideBoardValues": true,
+        "boardClues": []
+      }
+    ],
+    "guessNames": [
+      "1",
+      "A Hard Day’s Night",
+      "Abbey Road",
+      "Beatles for Sale",
+      "Help!",
+      "Let It Be",
+      "Love",
+      "Magical Mystery Tour",
+      "Past Masters",
+      "Please Please Me",
+      "Revolver",
+      "Rubber Soul",
+      "Sgt. Pepper’s Lonely Hearts Club Band",
+      "The Beatles",
+      "With the Beatles",
+      "Yellow Submarine",
+      "Yellow Submarine Songtrack"
+    ],
+    "aliases": {
+      "white album": "beatles",
+      "sgt pepper": "sgt peppers lonely hearts club band",
+      "sergeant pepper": "sgt peppers lonely hearts club band",
+      "sgt peppers": "sgt peppers lonely hearts club band"
+    },
+    "editorialNotes": "Use the official worldwide catalog; do not call this a UK-only LP list."
+  },
+  {
+    "id": "POP-010",
+    "revision": 2,
+    "theme": "Friends · Central Perk",
+    "area": "TV",
+    "hook": "A welcoming comfort-TV day, with story order instead of celebrity birthdays.",
+    "entity": "answer",
+    "entities": "answers",
+    "questions": [
+      {
+        "type": "choice",
+        "answer": "Guitar",
+        "year": "Checked December 2026",
+        "source": "https://www.youtube.com/watch?v=xLNJfAYgvkw",
+        "attribution": "TBS · Phoebe teaches Joey guitar",
+        "additionalSources": [],
+        "sourceKeys": [
+          "phoebe-guitar"
+        ],
+        "detail": "Phoebe sings and plays acoustic guitar, including when she teaches Joey in Season 5.",
+        "rows": [],
+        "options": [
+          "Guitar",
+          "Piano",
+          "Violin",
+          "Drums"
+        ],
+        "prompt": "Which instrument does Phoebe play?",
+        "questionNote": "",
+        "hideRows": true
+      },
+      {
+        "type": "choice",
+        "answer": "Muriel",
+        "year": "Checked December 2026",
+        "source": "https://www.youtube.com/watch?v=XwFy5CUePwU",
+        "attribution": "TBS · Friends middle names",
+        "additionalSources": [],
+        "sourceKeys": [
+          "muriel"
+        ],
+        "detail": "Muriel is explicitly revealed in the show. Matthew is the actor’s first name; Marcel is Ross’s monkey.",
+        "rows": [],
+        "options": [
+          "Muriel",
+          "Michael",
+          "Marcel",
+          "Matthew"
+        ],
+        "prompt": "What is Chandler’s middle name?",
+        "questionNote": "",
+        "hideRows": true
+      },
+      {
+        "type": "odd-one-out",
+        "answer": "Gunther",
+        "year": "Checked December 2026",
+        "source": "https://dejavu.tbs.com/shows/friends",
+        "attribution": "TBS · Friends",
+        "additionalSources": [],
+        "sourceKeys": [
+          "friends"
+        ],
+        "detail": "Gunther is a recurring Central Perk character. The central six are Rachel, Monica, Phoebe, Joey, Chandler and Ross.",
+        "rows": [
+          [
+            "",
+            "Rachel Green",
+            "Main friend"
+          ],
+          [
+            "",
+            "Monica Geller",
+            "Main friend"
+          ],
+          [
+            "",
+            "Phoebe Buffay",
+            "Main friend"
+          ],
+          [
+            "",
+            "Joey Tribbiani",
+            "Main friend"
+          ]
+        ],
+        "options": [],
+        "prompt": "Which isn’t one of the six main friends?",
+        "questionNote": "",
+        "oddRule": true,
+        "oddOut": {
+          "flag": "",
+          "country": "Gunther",
+          "value": "Central Perk manager"
+        }
+      },
+      {
+        "type": "ranking",
+        "answer": "Friends · original story order",
+        "year": "Checked December 2026",
+        "source": "https://www.tvmaze.com/shows/431/friends/episodeguide",
+        "attribution": "TVmaze · Friends episode guide",
+        "additionalSources": [
+          {
+            "url": "https://www.directv.com/guide/EPISODE/Friends-The-One-With-Phoebes-Wedding-124bb4e7-a779-4d3b-1a2d-65ac895d60a0",
+            "label": "DIRECTV / TBS · Phoebe’s Wedding"
+          }
+        ],
+        "sourceKeys": [
+          "friends-episodes",
+          "phoebe-wedding"
+        ],
+        "detail": "Rachel arrives in Season 1. Ross and Rachel kiss at Central Perk in Season 2. Monica and Chandler get engaged in Season 6, and Phoebe marries Mike in Season 10.",
+        "rows": [
+          [
+            "",
+            "Rachel arrives in her wedding dress",
+            "1"
+          ],
+          [
+            "",
+            "Ross and Rachel kiss at Central Perk",
+            "2"
+          ],
+          [
+            "",
+            "Monica and Chandler get engaged",
+            "6"
+          ],
+          [
+            "",
+            "Phoebe and Mike get married",
+            "10"
+          ]
+        ],
+        "options": [],
+        "prompt": "Put these moments in story order",
+        "rankingTitle": "Friends · original story order",
+        "questionNote": "",
+        "order": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "unitFormat": {
+          "prefix": "Season "
+        },
+        "rankingDirection": "ascending"
+      },
+      {
+        "type": "country-board",
+        "answer": "The six main Friends characters",
+        "year": "Checked December 2026",
+        "source": "https://dejavu.tbs.com/shows/friends",
+        "attribution": "TBS · Friends",
+        "additionalSources": [],
+        "sourceKeys": [
+          "friends"
+        ],
+        "detail": "The six central characters listed by the licensed broadcaster. First names are accepted; the actors’ names are not required.",
+        "rows": [
+          [
+            "",
+            "Rachel Green",
+            ""
+          ],
+          [
+            "",
+            "Monica Geller",
+            ""
+          ],
+          [
+            "",
+            "Phoebe Buffay",
+            ""
+          ],
+          [
+            "",
+            "Joey Tribbiani",
+            ""
+          ],
+          [
+            "",
+            "Chandler Bing",
+            ""
+          ],
+          [
+            "",
+            "Ross Geller",
+            ""
+          ]
+        ],
+        "options": [],
+        "boardTitle": "The six main Friends characters",
+        "boardLimit": 6,
+        "unrankedBoard": true,
+        "hideBoardValues": true,
+        "boardClues": []
+      }
+    ],
+    "guessNames": [
+      "Carol Willick",
+      "Chandler Bing",
+      "Emily Waltham",
+      "Gunther",
+      "Janice",
+      "Joey Tribbiani",
+      "Marcel",
+      "Mike Hannigan",
+      "Monica Geller",
+      "Phoebe Buffay",
+      "Rachel Green",
+      "Richard Burke",
+      "Ross Geller",
+      "Susan Bunch"
+    ],
+    "aliases": {
+      "rachel": "rachel green",
+      "monica": "monica geller",
+      "phoebe": "phoebe buffay",
+      "joey": "joey tribbiani",
+      "chandler": "chandler bing",
+      "ross": "ross geller"
+    },
+    "editorialNotes": "Deliberately lighter final board for casual viewers. A perfect score still requires the middle-name answer and the full story order. Do not use it as the expert-difficulty benchmark."
+  },
+  {
+    "id": "POP-011",
+    "revision": 2,
+    "theme": "The Office · Scranton",
+    "area": "TV",
+    "hook": "Familiar office roles, big story moments and an eight-person sales-call board.",
+    "entity": "answer",
+    "entities": "answers",
+    "questions": [
+      {
+        "type": "choice",
+        "answer": "Beets",
+        "year": "Checked December 2026",
+        "source": "https://officeladies.com/transcript-ep-009-office-olympics",
+        "attribution": "Office Ladies · Office Olympics",
+        "additionalSources": [],
+        "sourceKeys": [
+          "beets"
+        ],
+        "detail": "Schrute Farms is a working beet farm. The source is the cast’s firsthand rewatch commentary.",
+        "rows": [],
+        "options": [
+          "Beets",
+          "Carrots",
+          "Potatoes",
+          "Corn"
+        ],
+        "prompt": "What does Dwight grow on his farm?",
+        "questionNote": "",
+        "hideRows": true
+      },
+      {
+        "type": "choice",
+        "answer": "Sabre",
+        "year": "Checked December 2026",
+        "source": "https://officeladies.com/transcript-ep-121-the-manager-and-the-salesman",
+        "attribution": "Office Ladies · The Manager and the Salesman",
+        "additionalSources": [],
+        "sourceKeys": [
+          "sabre"
+        ],
+        "detail": "Sabre purchases Dunder Mifflin during Season 6. All alternatives are companies referenced in the show.",
+        "rows": [],
+        "options": [
+          "Sabre",
+          "Staples",
+          "Prince Family Paper",
+          "Michael Scott Paper Company"
+        ],
+        "prompt": "Which company buys Dunder Mifflin in Season 6?",
+        "questionNote": "",
+        "hideRows": true
+      },
+      {
+        "type": "odd-one-out",
+        "answer": "David Wallace",
+        "year": "Checked December 2026",
+        "source": "https://www.peacocktv.com/stream-tv/the-office/characters",
+        "attribution": "Peacock · The Office characters",
+        "additionalSources": [
+          {
+            "url": "https://www.advisorengine.com/action-magazine/articles/15-questions-with-actor-andy-buckley",
+            "label": "Andy Buckley interview"
+          }
+        ],
+        "sourceKeys": [
+          "office",
+          "wallace"
+        ],
+        "detail": "David Wallace is the corporate CFO when introduced. The other four work at the Scranton branch. This is not a claim about every character’s job throughout all nine seasons.",
+        "rows": [
+          [
+            "",
+            "Michael Scott",
+            "Scranton branch"
+          ],
+          [
+            "",
+            "Dwight Schrute",
+            "Scranton branch"
+          ],
+          [
+            "",
+            "Jim Halpert",
+            "Scranton branch"
+          ],
+          [
+            "",
+            "Pam Beesly",
+            "Scranton branch"
+          ]
+        ],
+        "options": [],
+        "prompt": "Who works at corporate, not the Scranton branch?",
+        "questionNote": "Roles when introduced · US series",
+        "oddRule": true,
+        "oddOut": {
+          "flag": "",
+          "country": "David Wallace",
+          "value": "Corporate CFO"
+        }
+      },
+      {
+        "type": "ranking",
+        "answer": "The Office US · original story order",
+        "year": "Checked December 2026",
+        "source": "https://www.peacocktv.com/blog/your-guide-to-the-office-superfan-episodes",
+        "attribution": "Peacock · The Office episode guide",
+        "additionalSources": [
+          {
+            "url": "https://www.youtube.com/watch?v=Zsqr-K9Kats",
+            "label": "The Office US · Casino Night clip"
+          }
+        ],
+        "sourceKeys": [
+          "office-story-order",
+          "office-casino"
+        ],
+        "detail": "Seasons 1, 2, 6 and 7 of the original US series. Episode numbers differ between some split/extended listings, so the reveal uses stable season numbers.",
+        "rows": [
+          [
+            "",
+            "Dwight’s stapler is put in Jell-O",
+            "1"
+          ],
+          [
+            "",
+            "Jim kisses Pam on Casino Night",
+            "2"
+          ],
+          [
+            "",
+            "Jim and Pam get married",
+            "6"
+          ],
+          [
+            "",
+            "Michael leaves for Colorado",
+            "7"
+          ]
+        ],
+        "options": [],
+        "prompt": "Put these moments in story order",
+        "rankingTitle": "The Office US · original story order",
+        "questionNote": "",
+        "order": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "unitFormat": {
+          "prefix": "Season "
+        },
+        "rankingDirection": "ascending"
+      },
+      {
+        "type": "country-board",
+        "answer": "Sales-call partners · “Traveling Salesmen”",
+        "year": "Checked December 2026",
+        "source": "https://officeladies.com/transcript-ep-41-traveling-salesmen",
+        "attribution": "Office Ladies · Traveling Salesmen",
+        "additionalSources": [],
+        "sourceKeys": [
+          "traveling-salesmen"
+        ],
+        "detail": "In Traveling Salesmen, four pairs go out: Michael and Andy, Jim and Dwight, Phyllis and Karen, Stanley and Ryan. Everyone in those four pairs counts, including manager Michael. Phyllis is known as Phyllis Lapin at this point; either surname is accepted.",
+        "rows": [
+          [
+            "",
+            "Michael Scott",
+            ""
+          ],
+          [
+            "",
+            "Andy Bernard",
+            ""
+          ],
+          [
+            "",
+            "Jim Halpert",
+            ""
+          ],
+          [
+            "",
+            "Dwight Schrute",
+            ""
+          ],
+          [
+            "",
+            "Phyllis Vance",
+            ""
+          ],
+          [
+            "",
+            "Karen Filippelli",
+            ""
+          ],
+          [
+            "",
+            "Stanley Hudson",
+            ""
+          ],
+          [
+            "",
+            "Ryan Howard",
+            ""
+          ]
+        ],
+        "options": [],
+        "boardTitle": "Sales-call partners · “Traveling Salesmen”",
+        "boardLimit": 8,
+        "unrankedBoard": true,
+        "hideBoardValues": true,
+        "boardClues": [],
+        "boardHintNote": "“Traveling Salesmen” · US series"
+      }
+    ],
+    "guessNames": [
+      "Andy Bernard",
+      "Angela Martin",
+      "Creed Bratton",
+      "Darryl Philbin",
+      "David Wallace",
+      "Dwight Schrute",
+      "Erin Hannon",
+      "Jan Levinson",
+      "Jim Halpert",
+      "Karen Filippelli",
+      "Kelly Kapoor",
+      "Kevin Malone",
+      "Meredith Palmer",
+      "Michael Scott",
+      "Oscar Martinez",
+      "Pam Beesly",
+      "Phyllis Vance",
+      "Ryan Howard",
+      "Stanley Hudson",
+      "Toby Flenderson"
+    ],
+    "aliases": {
+      "michael": "michael scott",
+      "dwight": "dwight schrute",
+      "jim": "jim halpert",
+      "pam": "pam beesly",
+      "stanley": "stanley hudson",
+      "angela": "angela martin",
+      "kevin": "kevin malone",
+      "pam beasley": "pam beesly",
+      "pam halpert": "pam beesly",
+      "andy": "andy bernard",
+      "karen": "karen filippelli",
+      "ryan": "ryan howard",
+      "phyllis": "phyllis vance",
+      "phyllis lapin": "phyllis vance"
+    },
+    "editorialNotes": "No separate character-clue matching round. The final board is a complete set of people in four documented pairs; the episode scope is visible before guessing."
+  },
+  {
+    "id": "POP-012",
+    "revision": 2,
+    "theme": "Mario Kart · On the Starting Grid",
+    "area": "Games",
+    "hook": "A precise Mario Kart 8 Deluxe edition; no DLC unlock-count trap.",
+    "entity": "answer",
+    "entities": "answers",
+    "questions": [
+      {
+        "type": "choice",
+        "answer": "Super Horn",
+        "year": "Checked December 2026",
+        "source": "https://www.nintendo.com/jp/ichikara/aabpa/02_en.html",
+        "attribution": "Nintendo · Mario Kart 8 Deluxe basics",
+        "additionalSources": [],
+        "sourceKeys": [
+          "kart-items"
+        ],
+        "detail": "The Super Horn’s blast can destroy an incoming blue Spiny Shell in Mario Kart 8 Deluxe. The other listed attack items cannot do this.",
+        "rows": [],
+        "options": [
+          "Super Horn",
+          "Green Shell",
+          "Red Shell",
+          "Fire Flower"
+        ],
+        "prompt": "Which item can blast away a blue Spiny Shell?",
+        "questionNote": "",
+        "hideRows": true
+      },
+      {
+        "type": "choice",
+        "answer": "Boo",
+        "year": "Checked December 2026",
+        "source": "https://www.nintendo.com/ph/switch/aabp/sp/item/index.html",
+        "attribution": "Nintendo · Mario Kart 8 Deluxe items",
+        "additionalSources": [],
+        "sourceKeys": [
+          "kart-boo"
+        ],
+        "detail": "Boo steals an item from a rival racer and temporarily makes you transparent. This asks about the Boo item, not the playable character King Boo.",
+        "rows": [],
+        "options": [
+          "Boo",
+          "Coin",
+          "Golden Mushroom",
+          "Super Horn"
+        ],
+        "prompt": "Which item steals from another racer?",
+        "questionNote": "Mario Kart 8 Deluxe",
+        "hideRows": true
+      },
+      {
+        "type": "odd-one-out",
+        "answer": "Sweet Sweet Canyon",
+        "year": "Checked December 2026",
+        "source": "https://www.nintendo.com/ph/switch/aabp/course/index.html",
+        "attribution": "Nintendo · Mario Kart 8 Deluxe courses",
+        "additionalSources": [],
+        "sourceKeys": [
+          "kart-courses"
+        ],
+        "detail": "Sweet Sweet Canyon is in the Mushroom Cup. The other four make up the entire Star Cup.",
+        "rows": [
+          [
+            "",
+            "Sunshine Airport",
+            "Star Cup"
+          ],
+          [
+            "",
+            "Dolphin Shoals",
+            "Star Cup"
+          ],
+          [
+            "",
+            "Electrodrome",
+            "Star Cup"
+          ],
+          [
+            "",
+            "Mount Wario",
+            "Star Cup"
+          ]
+        ],
+        "options": [],
+        "prompt": "Which course isn’t in the Star Cup?",
+        "questionNote": "Mario Kart 8 Deluxe · base game",
+        "oddRule": true,
+        "oddOut": {
+          "flag": "",
+          "country": "Sweet Sweet Canyon",
+          "value": "Mushroom Cup"
+        }
+      },
+      {
+        "type": "ranking",
+        "answer": "Games · first release",
+        "year": "Checked December 2026",
+        "source": "https://www.nintendo.co.jp/clvs/manuals/common/pdf/CLV-P-SAAFE.pdf",
+        "attribution": "Nintendo · Super Mario Kart manual",
+        "additionalSources": [
+          {
+            "url": "https://www.nintendo.com/jp/character/mario/en/history/kart_double_dash/index.html",
+            "label": "Nintendo · Double Dash history"
+          },
+          {
+            "url": "https://www.nintendo.com/en-gb/Games/Wii/Mario-Kart-Wii-281848.html",
+            "label": "Nintendo · Mario Kart Wii"
+          },
+          {
+            "url": "https://www.nintendo.com/jp/character/mario/en/history/kart8_dx/index.html",
+            "label": "Nintendo · Mario Kart 8 Deluxe history"
+          }
+        ],
+        "sourceKeys": [
+          "kart-original",
+          "kart-double-dash",
+          "kart-wii",
+          "kart-deluxe"
+        ],
+        "detail": "First release years. The original Wii U Mario Kart 8 (2014) is not the Switch Deluxe release (2017).",
+        "rows": [
+          [
+            "",
+            "Super Mario Kart",
+            "1992"
+          ],
+          [
+            "",
+            "Mario Kart: Double Dash!!",
+            "2003"
+          ],
+          [
+            "",
+            "Mario Kart Wii",
+            "2008"
+          ],
+          [
+            "",
+            "Mario Kart 8 Deluxe",
+            "2017"
+          ]
+        ],
+        "options": [],
+        "prompt": "Rank from oldest to newest",
+        "rankingTitle": "Games · first release",
+        "questionNote": "",
+        "order": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "rankingDirection": "ascending"
+      },
+      {
+        "type": "country-board",
+        "answer": "Eight courses · Mushroom and Flower Cups",
+        "year": "Checked December 2026",
+        "source": "https://www.nintendo.com/ph/switch/aabp/course/index.html",
+        "attribution": "Nintendo · Mario Kart 8 Deluxe courses",
+        "additionalSources": [],
+        "sourceKeys": [
+          "kart-courses"
+        ],
+        "detail": "The complete eight-course set from these two base-game cups. Retro Mario Circuit variants from other cups are distinct courses and do not count.",
+        "rows": [
+          [
+            "",
+            "Mario Kart Stadium",
+            ""
+          ],
+          [
+            "",
+            "Water Park",
+            ""
+          ],
+          [
+            "",
+            "Sweet Sweet Canyon",
+            ""
+          ],
+          [
+            "",
+            "Thwomp Ruins",
+            ""
+          ],
+          [
+            "",
+            "Mario Circuit",
+            ""
+          ],
+          [
+            "",
+            "Toad Harbor",
+            ""
+          ],
+          [
+            "",
+            "Twisted Mansion",
+            ""
+          ],
+          [
+            "",
+            "Shy Guy Falls",
+            ""
+          ]
+        ],
+        "options": [],
+        "boardTitle": "Eight courses · Mushroom and Flower Cups",
+        "boardLimit": 8,
+        "unrankedBoard": true,
+        "hideBoardValues": true,
+        "boardClues": [
+          "Mushroom Cup",
+          "Mushroom Cup",
+          "Mushroom Cup",
+          "Mushroom Cup",
+          "Flower Cup",
+          "Flower Cup",
+          "Flower Cup",
+          "Flower Cup"
+        ]
+      }
+    ],
+    "guessNames": [
+      "Big Blue",
+      "Bone-Dry Dunes",
+      "Bowser’s Castle",
+      "Cloudtop Cruise",
+      "Dolphin Shoals",
+      "Electrodrome",
+      "Excitebike Arena",
+      "GCN Baby Park",
+      "Mario Circuit",
+      "Mario Kart Stadium",
+      "Moo Moo Meadows",
+      "Mount Wario",
+      "Mute City",
+      "N64 Rainbow Road",
+      "Rainbow Road",
+      "Shy Guy Falls",
+      "Sunshine Airport",
+      "Sweet Sweet Canyon",
+      "Thwomp Ruins",
+      "Toad Harbor",
+      "Toad’s Turnpike",
+      "Twisted Mansion",
+      "Water Park",
+      "Yoshi Valley"
+    ],
+    "aliases": {
+      "toad harbour": "toad harbor"
+    },
+    "editorialNotes": "No character-count question: that number changed with Booster Course Pass content."
+  }
+]

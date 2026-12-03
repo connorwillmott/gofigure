@@ -1,0 +1,16 @@
+.pop-culture .brand .football-brand{font-size:.3em;letter-spacing:0;text-transform:none}
+.pop-review-nav{display:flex;align-items:center;justify-content:space-between;gap:.75rem;padding-block:.7rem;font:600 .75rem/1.35 var(--body);color:var(--paper)}
+.pop-review-nav a,.pop-review-nav button{color:inherit;font:inherit}
+.pop-review-nav span{opacity:.8}
+.pop-intro .daily-theme{margin-bottom:0}
+.pop-intro-art{display:block;width:100%;height:auto;max-height:220px;color:var(--ink);margin:1.6rem 0 2rem}
+.pop-needle{fill:var(--accent,#ffd94a);transform-origin:95px 90px;animation:record-orbit 4.5s ease-in-out 1 both}
+@keyframes record-orbit{0%{transform:rotate(0) translateX(24px)}100%{transform:rotate(340deg) translateX(24px)}}
+@media(prefers-reduced-motion:reduce){.pop-needle{animation:none;transform:translateX(24px)}}
+.pop-rule-results .value{font-size:.85em;white-space:normal;max-width:15ch;text-align:right}
+.pop-culture .continent-clue{font-size:.72em;line-height:1.25;white-space:normal;max-width:20ch}
+.pop-culture .country-answer:has(.continent-clue){grid-template-columns:2rem minmax(4rem,1fr) minmax(0,1fr)}
+.pop-culture .country-board .country{min-width:0;overflow-wrap:normal}
+.pop-culture .ranking-result .country{overflow-wrap:normal}
+.pop-culture .result-row strong{overflow-wrap:anywhere}
+@media(max-width:480px){.pop-review-nav{font-size:.68rem}.pop-culture .country-answer:has(.continent-clue){grid-template-columns:1.5rem minmax(3rem,1fr) minmax(0,1.3fr)}.pop-rule-results .row{grid-template-columns:1.3rem minmax(0,1fr) minmax(4rem,.65fr)}}

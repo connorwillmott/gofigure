@@ -27,6 +27,7 @@ jobs:
           python3 scripts/audit_country_theme_games.py
           python3 scripts/publish_daily_lineups.py --check
           python3 scripts/audit_approved_country_editions.py
+          python3 scripts/publish_pop_culture.py --check
       - name: Run unit tests
         run: node --test tests/*.test.js
       - name: Install browser-test dependency

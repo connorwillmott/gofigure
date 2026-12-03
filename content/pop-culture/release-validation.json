@@ -1,0 +1,14 @@
+{
+  "checked": "2026-12-03T21:11:40.689025+00:00",
+  "status": "pass",
+  "unitTests": 50,
+  "popBrowserScenarios": 31,
+  "existingCountryNFLBrowserScenarios": 127,
+  "distinctBrowserScenarios": 158,
+  "completePopPhoneDesktopSessions": 24,
+  "existingCountryNFLDataAssetsUnchanged": 180,
+  "schedule": "2026-12-03 through 2026-12-14",
+  "timeZone": "America/Los_Angeles",
+  "route": "/pop/",
+  "notes": "Initial run exposed a first-visit dialog timing race in the new tests; the corrected 31-case Pop suite passed independently. A concurrent test-server shutdown and an incorrectly initialized analytics mock were test harness faults, corrected before release. All 127 existing regression scenarios passed in the full run. Physical-device Safari is not covered."
+}

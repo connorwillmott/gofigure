@@ -1,0 +1,58 @@
+{
+  "checked": "2026-12-03T20:19:18.089517+00:00",
+  "status": "pass",
+  "editions": 12,
+  "rounds": 60,
+  "unitTests": 59,
+  "popBrowserScenarios": 34,
+  "sharedCountryNFLBrowserScenarios": 7,
+  "browserTotal": 41,
+  "completePopPhoneDesktopSessions": 24,
+  "productionFilesUnchanged": 179,
+  "productionDeployment": false,
+  "preview": "http://localhost:4173/pop/review/",
+  "sourceLinkRecords": 102,
+  "sourceLinksDirectlyRetrieved": 96,
+  "sourceAccessExceptions": [
+    {
+      "key": "runtime-the-incredibles",
+      "url": "https://catalog.afi.com/Catalog/moviedetails/54376",
+      "error": "HTTP Error 403: Forbidden",
+      "support": "Access exception retained separately from source-backed editorial checks; not a direct HTTP pass."
+    },
+    {
+      "key": "friends",
+      "url": "https://dejavu.tbs.com/shows/friends",
+      "error": "HTTP Error 403: Forbidden",
+      "support": "Access exception retained separately from source-backed editorial checks; not a direct HTTP pass."
+    },
+    {
+      "key": "iron-man-runtime",
+      "url": "https://catalog.afi.com/Film/55497-IRON-MAN",
+      "error": "HTTP Error 403: Forbidden",
+      "support": "Access exception retained separately from source-backed editorial checks; not a direct HTTP pass."
+    },
+    {
+      "key": "hulk-runtime",
+      "url": "https://catalog.afi.com/Catalog/moviedetails/64673",
+      "error": "HTTP Error 403: Forbidden",
+      "support": "Access exception retained separately from source-backed editorial checks; not a direct HTTP pass."
+    },
+    {
+      "key": "let-it-be-tracks",
+      "url": "https://usastore.thebeatles.com/products/let-it-be-cd",
+      "error": "HTTP Error 429: Too Many Requests",
+      "support": "Access exception retained separately from source-backed editorial checks; not a direct HTTP pass."
+    },
+    {
+      "key": "phoebe-wedding",
+      "url": "https://www.directv.com/guide/EPISODE/Friends-The-One-With-Phoebes-Wedding-124bb4e7-a779-4d3b-1a2d-65ac895d60a0",
+      "error": "HTTP Error 403: Forbidden",
+      "support": "Access exception retained separately from source-backed editorial checks; not a direct HTTP pass."
+    }
+  ],
+  "notes": "Revision-two run: 59 unit tests, 34 Pop browser scenarios and 7 shared Country/NFL scenarios. The earlier 50 NFL-only scenarios were not rerun because this editorial pass changes only private Pop content/tests/docs. Browser sessions use phone-sized Chromium, not physical iOS Safari. Human enjoyment/difficulty remains unmeasured.",
+  "revision": 2,
+  "editorialRoundsReviewed": 60,
+  "priorNFLRegressionScenarios": 50
+}
