@@ -445,14 +445,11 @@ test('site metadata, structured data, crawler rules, and sitemap stay aligned', 
   assert.match(footballHtml, /<meta name="twitter:image" content="https:\/\/www\.playgofigure\.com\/share-preview-football\.png">/);
 });
 
-test('scorecard links stay on the game route with no game or referral query string', () => {
+test('scorecard links use the canonical game route without edition selection', () => {
   const game = fs.readFileSync(path.join(root, 'dist/game.js'), 'utf8');
   assert.match(game, /new URL\("https:\/\/playgofigure\.com\/country\/"\)/);
   assert.ok(game.includes('I scored ${total}/${MAX_GAME_POINTS}. Can you beat me?\\n${squares}'));
-  assert.match(game, /navigator\.clipboard\.writeText\(share\)/);
-  assert.match(game, /const shareData = \{text: share\}/);
-  assert.match(game, /navigator\.share\(shareData\)/);
-  assert.match(game, /textContent = "Score copied\."/);
+  assert.match(game, /window\.GoFigureShare\.shareText/);
   assert.doesNotMatch(game, /solved · .*partial · .*missed/i);
   assert.match(game, /if \(football\) \{\s+shareUrl\.pathname = "\/nfl\/";/);
   assert.doesNotMatch(game, /shareUrl\.searchParams\.set\("day"/);

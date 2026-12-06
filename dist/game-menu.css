@@ -6,3 +6,15 @@
 /* Reserve the collection’s height while today’s metadata loads. */
 .game-hub #daily-games { min-height: calc(var(--game-count, 3) * 155px + (var(--game-count, 3) - 1) * 13px); }
 @media(max-width:650px){.game-hub #daily-games{min-height:calc(var(--game-count, 3) * 167px + (var(--game-count, 3) - 1) * 12px)}}
+
+.daily-total { display:flex; align-items:center; justify-content:space-between; gap:16px; margin:0 0 20px; min-height:46px; }
+.daily-total p { margin:0; display:flex; align-items:baseline; gap:12px; font-size:16px; }
+.daily-total strong { font-size:30px; line-height:1.1; font-weight:800; letter-spacing:-.6px; font-variant-numeric:tabular-nums; white-space:nowrap; }
+.daily-total button { padding:10px 17px; min-height:44px; border:1px solid var(--paper); background:var(--accent); color:var(--ink); font:800 16px/1.35 "Avenir Next","Helvetica Neue",Arial,sans-serif; cursor:pointer; }
+@media(hover:hover) and (pointer:fine){.daily-total button:enabled:hover { background:var(--paper); }}
+.daily-total button:disabled { opacity:.5; cursor:default; }
+.daily-total button:focus-visible { outline:2px solid var(--paper); outline-offset:4px; }
+.daily-share-status { font-size:14px; margin:0; }
+.daily-share-status:not(:empty) { margin:-8px 0 16px; }
+.daily-share-text { width:100%; min-height:180px; margin-bottom:16px; padding:12px; border:1px solid var(--paper); border-radius:0; background:var(--paper); color:var(--ink); font:inherit; }
+@media(max-width:650px){.daily-total{gap:10px}.daily-total p{display:block;font-size:13px}.daily-total strong{display:block;margin-top:3px;font-size:28px}.daily-total button{font-size:14px;padding:9px 12px}}

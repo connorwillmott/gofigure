@@ -60,7 +60,7 @@
     manifest:{schemaVersion:1,cycleStartDate:date,timeZone:"America/Los_Angeles"},
     edition:payload.id,gameDate:date,payload,shareReferral:false
   });
-  for (const file of ["text.js","judge.js","formats.js","scoring.js","state.js","board-assists.js","game.js"]) {
+  for (const file of ["text.js","judge.js","formats.js","scoring.js","state.js","board-assists.js","share.js","game.js"]) {
     await new Promise((resolve,reject) => {
       const script = document.createElement("script");
       script.src = `../../dist/${file}?v=theme-context-picker-1`;

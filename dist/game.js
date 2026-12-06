@@ -752,34 +752,11 @@ function show(focus, answerHaptic, questionTransition = false) {
         ? new Intl.DateTimeFormat(undefined, { timeZone: "UTC", year: "numeric", month: "short", day: "numeric" }).format(new Date(`${scorecardDate}T00:00:00Z`))
         : entityGame ? theme : edition;
       const shareText = `${boardAssistsEnabled ? "Go Figure · Continent prototype" : popCulture ? "Go Figure: Pop Culture" : football ? "Go Figure: Football" : "Go Figure"} · ${gameLabel}\nI scored ${total}/${MAX_GAME_POINTS}. Can you beat me?\n${squares}`;
+      shareUrl.searchParams.set("ref", "scorecard");
       const share = `${shareText}\n${shareUrl}`;
       analytics.track("scorecard_share_clicked", { edition, total_points: total });
-      let copyPromise;
-      try {
-        copyPromise = navigator.clipboard.writeText(share);
-      } catch {
-        copyPromise = Promise.reject();
-      }
-      let nativeShareOpened = false;
-      try {
-        const shareData = {text: share};
-        if (typeof navigator.share === "function" && (!navigator.canShare || navigator.canShare(shareData))) {
-          nativeShareOpened = true;
-          navigator.share(shareData).catch(error => {
-            if (error.name !== "AbortError") game.querySelector("#copy-status").textContent = "Score copied. You can share it from your clipboard.";
-          });
-        }
-      } catch {}
-      try {
-        await copyPromise;
-        game.querySelector("#copy-status").textContent = "Score copied.";
-      } catch {
-        const field = game.querySelector("#share-text");
-        field.hidden = false;
-        field.value = share;
-        field.select();
-        game.querySelector("#copy-status").textContent = nativeShareOpened ? "Choose an app to share your score." : "Score ready to copy.";
-      }
+      await window.GoFigureShare.shareText({text: share,
+        status: game.querySelector("#copy-status"), field: game.querySelector("#share-text")});
     };
     if (focus) focusScreenStart("h2");
     return;
