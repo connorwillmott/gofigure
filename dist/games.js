@@ -43,7 +43,7 @@
     const incomplete=items.some(g=>g.status==='error'||g.status==='loading');
     const available=items.filter(g=>['new','started','played'].includes(g.status));
     return {games:available,points:available.reduce((sum,g)=>sum+(g.score||0),0),possible:available.length*15,
-      incomplete,hasActivity:available.some(g=>g.status==='started'||g.status==='played')};
+      incomplete,allComplete:!incomplete&&available.length>0&&available.every(g=>g.status==='played'),hasActivity:available.some(g=>g.status==='started'||g.status==='played')};
   }
   function dailyShareText(summary,date=pacificDate()) {
     if(summary.incomplete||!summary.games.length)return '';
@@ -52,7 +52,53 @@
     return [`Go Figure · ${label}`,...lines,`Total: ${summary.points}/${summary.possible}`,'Can you beat me?','https://playgofigure.com/?ref=scorecard'].join('\n');
   }
   function bindTracking(container,from){if(container.dataset.gameLinksBound)return;container.dataset.gameLinksBound='true';container.addEventListener('click',e=>{const link=e.target.closest('[data-game-id]');if(link)window.GoFigureAnalytics?.track('game_selected',{game:link.dataset.gameId,edition:link.dataset.edition,from,status:link.dataset.progress});});}
-  async function mountRecommendations(container,exclude){if(!container)return;container.dataset.exclude=exclude;const games=await loadDailyGames();if(!document.querySelector('#game .results'))return;container.innerHTML='<h2>Play another game</h2><div class="game-menu">'+cards(games,{exclude,prioritize:true})+'</div>';container.hidden=false;bindTracking(container,'scorecard');}
-  if(typeof window!=='undefined'&&window.addEventListener){const refresh=()=>{const c=document.querySelector('#other-games');if(c&&!c.hidden&&document.querySelector('#game .results'))mountRecommendations(c,c.dataset.exclude);};window.addEventListener('storage',refresh);window.addEventListener('pageshow',refresh);window.addEventListener('focus',refresh);document.addEventListener('visibilitychange',()=>{if(!document.hidden)refresh();});}
-  return {definitions,pacificDate,storageKey,progress,releaseFor,loadDailyGames,cards,dailySummary,dailyShareText,bindTracking,mountRecommendations};
+  function shareDailyScores(games,date,{status,field,from='home',requireComplete=false}={}) {
+    const summary=dailySummary(games);
+    if(date!==pacificDate()||summary.incomplete||!summary.hasActivity||requireComplete&&!summary.allComplete)return false;
+    window.GoFigureAnalytics?.track('scorecard_share_clicked',{
+      share_scope:'day',edition:'daily-summary',from,date,total_points:summary.points,
+      points_possible:summary.possible,games_available:summary.games.length
+    });
+    // Stay inside the click gesture for iOS/Android native sharing.
+    window.GoFigureShare.shareText({text:dailyShareText(summary,date),status,field,label:'Scores'});
+    return true;
+  }
+  async function mountRecommendations(container,exclude) {
+    if(!container)return;
+    container.dataset.exclude=exclude;
+    const results=document.querySelector('#game .results');
+    if(!results)return;
+    const date=pacificDate(),games=await loadDailyGames();
+    if(document.querySelector('#game .results')!==results)return;
+    if(date!==pacificDate())return mountRecommendations(container,exclude);
+    container.dataset.date=date;
+    const summary=dailySummary(games),complete=summary.allComplete;
+    let bar=results.querySelector('.day-finish-share');
+    if(complete&&!bar){
+      results.querySelector('.scorecard-top').insertAdjacentHTML('afterend',
+        '<section class="day-finish-share" aria-label="Daily scores"><div><span class="day-finish-label">All games played</span><strong class="day-finish-points"><span data-day-points></span> <small>today</small></strong></div><button type="button" class="primary" id="share-all-scores">Share all scores</button></section>');
+      bar=results.querySelector('.day-finish-share');
+    }
+    if(bar){
+      bar.hidden=!complete;
+      bar.querySelector('[data-day-points]').textContent=`${summary.points} / ${summary.possible}`;
+      bar.querySelector('button').onclick=()=>{
+        if(!shareDailyScores(games,date,{status:results.querySelector('#copy-status'),field:results.querySelector('#share-text'),from:'scorecard',requireComplete:true})){
+          results.querySelector('#copy-status').textContent='Daily scores have changed. Updating…';
+          mountRecommendations(container,exclude);
+        }
+      };
+    }
+    const copy=results.querySelector('#copy');
+    copy.className=complete?'text-button':'primary';
+    copy.textContent=complete?'Share this game':'Share score';
+    copy.closest('.controls').classList.toggle('has-daily-share',complete);
+    container.hidden=complete;
+    document.body.classList.toggle('has-other-games',!complete);
+    if(complete)return;
+    container.innerHTML='<h2>Play another game</h2><div class="game-menu">'+cards(games,{exclude,prioritize:true})+'</div>';
+    bindTracking(container,'scorecard');
+  }
+  if(typeof window!=='undefined'&&window.addEventListener){const refresh=()=>{const c=document.querySelector('#other-games');if(c&&c.dataset.exclude&&document.querySelector('#game .results'))mountRecommendations(c,c.dataset.exclude);};window.addEventListener('storage',refresh);window.addEventListener('pageshow',refresh);window.addEventListener('focus',refresh);document.addEventListener('visibilitychange',()=>{if(!document.hidden)refresh();});setInterval(()=>{const c=document.querySelector('#other-games');if(!document.hidden&&c?.dataset.date&&c.dataset.date!==pacificDate())refresh();},60000);}
+  return {definitions,pacificDate,storageKey,progress,releaseFor,loadDailyGames,cards,dailySummary,dailyShareText,shareDailyScores,bindTracking,mountRecommendations};
 });

@@ -18,3 +18,14 @@
 .daily-share-status:not(:empty) { margin:-8px 0 16px; }
 .daily-share-text { width:100%; min-height:180px; margin-bottom:16px; padding:12px; border:1px solid var(--paper); border-radius:0; background:var(--paper); color:var(--ink); font:inherit; }
 @media(max-width:650px){.daily-total{gap:10px}.daily-total p{display:block;font-size:13px}.daily-total strong{display:block;margin-top:3px;font-size:28px}.daily-total button{font-size:14px;padding:9px 12px}}
+
+/* A shared daily share action, shown only after every available game is played. */
+.day-finish-share{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:16px 0 18px}
+.day-finish-share[hidden]{display:none}
+.day-finish-label{display:block;font-size:13px;line-height:1.3;margin-bottom:4px}
+.day-finish-points{font-size:23px;line-height:1.2;font-weight:800;white-space:nowrap}
+.day-finish-points small{font-size:14px;font-weight:500;margin-left:4px}
+.day-finish-share .primary{font-size:15px;padding:11px 14px;min-height:46px;white-space:nowrap}
+.results>.controls.has-daily-share{justify-content:space-between}
+.results>.controls.has-daily-share #copy,.results>.controls.has-daily-share #review-answers{font-size:14px}
+@media(max-width:360px){.day-finish-share{flex-wrap:wrap}.day-finish-share .primary{width:100%}}

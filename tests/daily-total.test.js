@@ -35,3 +35,10 @@ test('only current edition keys contribute, preserving yesterday and malformed s
  const summary=api.dailySummary(games,{storage:storage({'yesterday-country':state([2,2,2,4,5]),'today-nfl':{broken:true}})});
  assert.equal(summary.points,0);assert.equal(summary.possible,45);assert.equal(summary.hasActivity,false);
 });
+test('a completed day requires every available game, including zero scores, and trustworthy metadata',()=>{
+ const done=Object.fromEntries(games.map(g=>[g.storageKey,state([0,0,0,0,0])]));assert.equal(api.dailySummary(games,{storage:storage(done)}).allComplete,true);
+ for(const replacement of [null,state([2,null,null,null,null],1),{broken:true}]){assert.equal(api.dailySummary(games,{storage:storage({...done,'today-nfl':replacement})}).allComplete,false);}
+ assert.equal(api.dailySummary(games.map(g=>g.id==='nfl'?{...g,status:'error'}:g),{storage:storage(done)}).allComplete,false);
+ assert.equal(api.dailySummary([],{storage:storage(done)}).allComplete,false);
+ assert.equal(api.dailySummary([...games,{id:'mlb',status:'unavailable'}],{storage:storage(done)}).allComplete,true);
+});

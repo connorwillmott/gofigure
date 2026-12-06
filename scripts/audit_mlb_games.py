@@ -63,6 +63,6 @@ def audit():
   for q in load(file)['questions']:prior.append((q.get('answer'),json.dumps(q.get('rows'),sort_keys=True)))
  for release in schedule['releases']:
   for q in load(ROOT/'dist/mlb'/release['file'])['questions']:assert(q['answer'],json.dumps(q['rows'],sort_keys=True))not in prior
- print(json.dumps({'games':30,'rounds':150,'frozenOfficialQueries':len(bank),'observations':sum(len(q['records'])for q in bank.values()),'displayAndDistractorValuesReplayed':source_values,'distinctCorrectMCStats':len(mc),'correctMCStats':mc,'oddOneOutStats':odd_stats,'exactRepeatedDatasets':0,'maxEarlierBoardAnswers':max(len(r['earlierBoardAnswers'])for r in review),'firstDate':dates[0],'lastDate':dates[-1]},indent=2))
+ print(json.dumps({'games':30,'rounds':150,'verifiedTeamAssignments':len(load(ROOT/'content/mlb/player-teams.json')),'seasonTeamLogos':len(load(ROOT/'content/mlb/team-logo-sources.json')),'frozenOfficialQueries':len(bank),'observations':sum(len(q['records'])for q in bank.values()),'displayAndDistractorValuesReplayed':source_values,'distinctCorrectMCStats':len(mc),'correctMCStats':mc,'oddOneOutStats':odd_stats,'exactRepeatedDatasets':0,'maxEarlierBoardAnswers':max(len(r['earlierBoardAnswers'])for r in review),'firstDate':dates[0],'lastDate':dates[-1]},indent=2))
  return review
 if __name__=='__main__':audit()

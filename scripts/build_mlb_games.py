@@ -163,6 +163,7 @@ def select_ordered(bank,year,metric,seed,excluded,count):
 
 def build(bank):
  games=[];review=[];team_index=0
+ team_records=json.loads((SOURCE/'player-teams.json').read_text());team_logos=json.loads((SOURCE/'team-logo-sources.json').read_text())
  for key,q in bank['queries'].items():
   group=key.split('-')[0]
   for r in q['records']:
@@ -240,6 +241,12 @@ def build(bank):
   existing_name_keys={text_key(n)for n in all_names}
   for alias,targets in alias_candidates.items():
    if len(targets)==1 and alias not in existing_name_keys:g['aliases'][alias]=next(iter(targets))
+  for question in g['questions']:
+   question['teamsByPlayer']={}
+   ids=question['playerIds']+([question['oddPlayerId']]if question.get('oddPlayerId')else [])
+   for pid in ids:
+    proof=team_records[f'{question["sourceQuery"]}:{pid}'];assert proof['year']==year
+    question['teamsByPlayer'][proof['name']]=[{'name':t['name'],'logo':team_logos[f'{year}:{t["id"]}']['file']}for t in proof['teams']]
   exposed={row[1]for q in g['questions'][:4]for row in q['rows']}|{q3['oddOut']['country']}
   leakage=sorted(exposed&board_names);assert len(leakage)<=3,(theme,leakage)
   assert len({q['sourceQuery']+':'+q['statKey']for q in g['questions']})==5,(theme,'repeated stat')

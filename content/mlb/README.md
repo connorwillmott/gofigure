@@ -40,3 +40,7 @@ Build/check: `python3 scripts/build_mlb_games.py [--check]`. Independent replay:
 - 2027-01-02: MLB-028 — White Sox, 2005
 - 2027-01-03: MLB-029 — The 2017 season
 - 2027-01-04: MLB-030 — Back to 1986
+
+## Season-specific team logos
+
+`player-teams.json` links each shown player to their regular-season club(s) by MLB ID, year and stat group. Multi-club seasons are checked against official year-by-year splits; club-scoped questions retain only the selected club. `team-logo-sources.json` records the official historical/current asset URLs and hashes; repeated SVGs are deduplicated. Refresh explicitly with `scripts/fetch_mlb_player_teams.py` and then `scripts/fetch_mlb_team_logos.py`. Hidden board slots have no logos; found and revealed names do.

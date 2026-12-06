@@ -45,12 +45,7 @@
     const summary = api.dailySummary(shownGames);
     showTotal(summary);
     if (share.disabled) return;
-    window.GoFigureAnalytics?.track('scorecard_share_clicked', {
-      share_scope: 'day', edition: 'daily-summary', date: shownDate, total_points: summary.points,
-      points_possible: summary.possible, games_available: summary.games.length
-    });
-    window.GoFigureShare.shareText({text: api.dailyShareText(summary, shownDate), status,
-      field: document.querySelector('#daily-share-text'), label: 'Scores'});
+    api.shareDailyScores(shownGames, shownDate, {status, field:document.querySelector('#daily-share-text'), from:'home'});
   };
   container.style.setProperty('--game-count', api.definitions.length);
   container.innerHTML = api.cards(api.definitions.map(game => ({...game, status: 'loading'})));

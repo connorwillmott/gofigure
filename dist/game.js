@@ -736,9 +736,7 @@ function show(focus, answerHaptic, questionTransition = false) {
     }
     game.querySelector("#review-answers").onclick = () => { reviewIndex = 0; show("heading"); };
     if (!reviewMode && otherGames && window.GoFigureGames) {
-      document.body.classList.add("has-other-games");
-      otherGames.innerHTML = '<h2>Play another game</h2><p role="status">Loading games…</p>';
-      otherGames.hidden = false;
+      otherGames.hidden = true;
       window.GoFigureGames.mountRecommendations(otherGames, baseball ? "mlb" : popCulture ? "pop" : football ? "nfl" : "country");
     }
     for(const button of game.querySelectorAll("[data-review-answer]")) button.onclick = () => {
