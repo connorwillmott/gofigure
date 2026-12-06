@@ -1,0 +1,301 @@
+{
+  "status": "local review only — not deployed",
+  "baselineCommit": "f47199ac1bfc6d48d6f250bd10a44063d5eaa474",
+  "checked": "2026-12-06T01:35:55.492798+00:00",
+  "representativeEditions": [
+    "Country: Out of Office",
+    "NFL: Draft Night 2024",
+    "Pop Culture: Taylor Swift"
+  ],
+  "fullWalkthroughsBefore": 18,
+  "fullWalkthroughsAfter": 18,
+  "browserRegressionScenarios": 182,
+  "unitTests": 56,
+  "finalHomeRecheckScenarios": 12,
+  "browsers": [
+    {
+      "engine": "chromium",
+      "version": "158.0.8127.108",
+      "vibrationAvailable": true,
+      "reducedMotion": false,
+      "waapi": true
+    },
+    {
+      "engine": "webkit",
+      "version": "18.4",
+      "vibrationAvailable": false,
+      "reducedMotion": false,
+      "waapi": true
+    }
+  ],
+  "loadingShift": [
+    {
+      "phase": "before",
+      "width": 390,
+      "footerBefore": 241.515625,
+      "footerAfter": 712.125,
+      "shift": 470.609375
+    },
+    {
+      "phase": "after",
+      "width": 390,
+      "footerBefore": 712.125,
+      "footerAfter": 712.125,
+      "shift": 0
+    },
+    {
+      "phase": "before",
+      "width": 1280,
+      "footerBefore": 258.0625,
+      "footerAfter": 694.671875,
+      "shift": 436.609375
+    },
+    {
+      "phase": "after",
+      "width": 1280,
+      "footerBefore": 694.671875,
+      "footerAfter": 694.671875,
+      "shift": 0
+    }
+  ],
+  "inventory": [
+    {
+      "area": "Home",
+      "moment": "Loading today’s games",
+      "currentTiming": "Network-dependent",
+      "decision": "Local fix",
+      "review": "One line became three full rows. Reserve the collection’s height and show quiet loading rows. In the delayed-data check, footer displacement fell from 470.6 px to 0 on mobile and 436.6 px to 0 on desktop. This is element displacement, not a CLS score."
+    },
+    {
+      "area": "Home",
+      "moment": "Play / Continue / Review press",
+      "currentTiming": "Instant, 1 px",
+      "decision": "Local fix",
+      "review": "Keep the tactile press and color inversion. Remove the 1 px movement under reduced motion."
+    },
+    {
+      "area": "Home",
+      "moment": "Game list and saved-score refresh",
+      "currentTiming": "Instant",
+      "decision": "Keep",
+      "review": "Keep these still and readable. Scores can update without the whole collection bouncing or replaying its entrance."
+    },
+    {
+      "area": "Home",
+      "moment": "Moving between game URLs",
+      "currentTiming": "Native page load",
+      "decision": "Keep",
+      "review": "Keep navigation fast. A cross-page wipe would delay reaching the game and could obscure which page opened."
+    },
+    {
+      "area": "Landing",
+      "moment": "First-visit instructions",
+      "currentTiming": "Instant native dialog",
+      "decision": "Keep",
+      "review": "A readable, stable dialog is appropriate. Do not add a dramatic entrance or make dismissal wait for an animation."
+    },
+    {
+      "area": "Landing",
+      "moment": "Country map route",
+      "currentTiming": "1.35 s + 120 ms lead-in",
+      "decision": "Local fix",
+      "review": "The route previously finished behind the instructions during a 2.5-second read. Prepare the map normally, then start the route after Got it or closing the dialog."
+    },
+    {
+      "area": "Landing",
+      "moment": "NFL play diagram",
+      "currentTiming": "2.14 s",
+      "decision": "Local fix",
+      "review": "The receiver had already reached the end before the instructions closed. Start the play after dismissal so new players actually see it."
+    },
+    {
+      "area": "Landing",
+      "moment": "Pop Culture record marker",
+      "currentTiming": "4.5 s, once",
+      "decision": "Local fix",
+      "review": "The marker previously spent its first half behind the modal. It now starts after dismissal. Keep play available immediately; the art never gates Start."
+    },
+    {
+      "area": "Landing",
+      "moment": "Pop Culture illustration readability",
+      "currentTiming": "4.5 s marker orbit",
+      "decision": "Next",
+      "review": "Consider a shorter, recognizable record movement instead of a small orbiting dot. Test the drawing itself before choosing a duration; a fixed duration across different artwork is unnecessary."
+    },
+    {
+      "area": "Rounds",
+      "moment": "Start puzzle → round 1",
+      "currentTiming": "Previously instant",
+      "decision": "Local fix",
+      "review": "Use the existing 210 ms content entrance here, matching Next round. Keep the paper panel mounted so the page does not flash blue."
+    },
+    {
+      "area": "Rounds",
+      "moment": "Next round → next question",
+      "currentTiming": "210 ms; 8 px travel",
+      "decision": "Keep",
+      "review": "This is already restrained and quick. Preserve the common entrance and immediate, predictable top-of-question scroll."
+    },
+    {
+      "area": "Rounds",
+      "moment": "Correct-answer feedback",
+      "currentTiming": "560 ms warm paper wash",
+      "decision": "Keep",
+      "review": "The observed panel color is #ffdf79. The ✓ and Correct label make the result clear without depending on color alone."
+    },
+    {
+      "area": "Rounds",
+      "moment": "Incorrect-answer feedback",
+      "currentTiming": "560 ms pale-red wash",
+      "decision": "Keep",
+      "review": "The observed panel color is #ffc8c3, distinct from correct feedback. Keep the quiet flash and explicit × / Not quite outcome."
+    },
+    {
+      "area": "Rounds",
+      "moment": "Earned-points counter",
+      "currentTiming": "620 ms, ease-out",
+      "decision": "Keep",
+      "review": "It reads cleanly for short answers. Reduced motion shows the final number immediately; the screen-reader label already carries the final score."
+    },
+    {
+      "area": "Rounds",
+      "moment": "Detached score-counter work",
+      "currentTiming": "Up to 620 ms",
+      "decision": "Local fix",
+      "review": "Stop updating a counter after its screen is removed. If reduced motion is enabled during the count, show the final score immediately."
+    },
+    {
+      "area": "Rounds",
+      "moment": "Old full-page wash hook",
+      "currentTiming": "No matching CSS keyframes",
+      "decision": "Local fix",
+      "review": "Removed an unused body-level animation hook. It left result classes and animation-end listeners behind; the actual paper-panel feedback remains intact."
+    },
+    {
+      "area": "Odd one out",
+      "moment": "Choice → exception / actual order",
+      "currentTiming": "Instant list, result wash",
+      "decision": "Keep",
+      "review": "The rule and the selected answer are the important information. A long extra stagger would slow learning here."
+    },
+    {
+      "area": "Ranking",
+      "moment": "Touch drag",
+      "currentTiming": "Direct DOM reordering",
+      "decision": "Next",
+      "review": "The order updates correctly, but neighboring rows jump. Try a short 120–160 ms movement for neighbors while keeping the dragged row directly under the finger. No bounce or float."
+    },
+    {
+      "area": "Ranking",
+      "moment": "Arrow reorder",
+      "currentTiming": "Instant replacement; focus follows",
+      "decision": "Next",
+      "review": "Prototype the same short row movement for arrow presses so the moved entry is easier to follow. Check focus and scrolling with long names before shipping."
+    },
+    {
+      "area": "Ranking",
+      "moment": "Submitted and correct-order reveal",
+      "currentTiming": "200 ms lead-in; 420 ms between positions; 340 ms reveal",
+      "decision": "Keep",
+      "review": "Four positions finish appearing at about 1.8 seconds. The columns stay aligned and the slower pace is useful. Keep this pace rather than accelerating it."
+    },
+    {
+      "area": "Ranking",
+      "moment": "Right-position / perfect-order highlight",
+      "currentTiming": "520 ms at each row’s reveal",
+      "decision": "Keep",
+      "review": "Keep the local highlight and right/moved labels. A perfect ranking already gets a sequence of positive row highlights."
+    },
+    {
+      "area": "Ranking",
+      "moment": "Points versus row reveal",
+      "currentTiming": "Score ready before the final row",
+      "decision": "Next",
+      "review": "Let the rows reveal, then give the earned-points badge one quiet emphasis. Keep points and Next available immediately. Do not count one point per row: this round scores relative-order pairs."
+    },
+    {
+      "area": "Board",
+      "moment": "Correct guess before the final guess",
+      "currentTiming": "Previously instant",
+      "decision": "Local fix",
+      "review": "A newly found answer now gets a 380 ms warm highlight. The guess field keeps focus and the page does not chase an off-screen answer."
+    },
+    {
+      "area": "Board",
+      "moment": "Wrong guess before / on the final guess",
+      "currentTiming": "480 ms pale-red panel flash",
+      "decision": "Keep",
+      "review": "The miss is already perceptible. Keep it subtle; avoid shakes that move the input or imply the whole game failed."
+    },
+    {
+      "area": "Board",
+      "moment": "Duplicate guess",
+      "currentTiming": "Instant message, no guess charged",
+      "decision": "Keep",
+      "review": "A neutral explanation is right. Do not play the wrong-answer animation for a repeated identity."
+    },
+    {
+      "area": "Board",
+      "moment": "Remaining answers after finish / give up",
+      "currentTiming": "150 ms lead-in; 260 ms between hidden answers; 260 ms reveal",
+      "decision": "Keep",
+      "review": "A fully hidden ten-answer board finishes in about 2.75 seconds; found answers are skipped. Preserve the one-by-one reveal and the ability to continue without waiting."
+    },
+    {
+      "area": "Board",
+      "moment": "Placeholders and interrupted reveals",
+      "currentTiming": "Immediate cleanup / safe skip",
+      "decision": "Keep",
+      "review": "The dots are removed before the answer fades in. Leaving the screen during the reveal does not let old timers alter the next screen."
+    },
+    {
+      "area": "Board",
+      "moment": "Keyboard, suggestions and answer placement",
+      "currentTiming": "Instant viewport correction",
+      "decision": "Keep",
+      "review": "Typing and suggestion selection should stay crisp. In the 380 px WebKit viewport, the field and first answer row remained visible for all three games. Do not add an automatic scroll down to a found answer."
+    },
+    {
+      "area": "Reading",
+      "moment": "Show more / fewer and source disclosure",
+      "currentTiming": "Instant expansion",
+      "decision": "Keep",
+      "review": "The button remains anchored. Avoid a slow expanding-height animation that makes a reader chase moving text or controls."
+    },
+    {
+      "area": "Finish",
+      "moment": "See score → scorecard",
+      "currentTiming": "Previously instant",
+      "decision": "Local fix",
+      "review": "Use the same 210 ms content entrance as the questions. A restored scorecard and answer review stay still."
+    },
+    {
+      "area": "Finish",
+      "moment": "Other-game suggestions",
+      "currentTiming": "Appear when data is ready",
+      "decision": "Keep",
+      "review": "Keep the player’s score as the main event. Avoid a competing celebration or carousel on the suggested games."
+    },
+    {
+      "area": "Accessibility",
+      "moment": "Reduced-motion mode",
+      "currentTiming": "Static final states",
+      "decision": "Keep",
+      "review": "Normal and reduced-motion walkthroughs passed in both engines. Outcomes, score totals, rows and controls remain available without animation."
+    },
+    {
+      "area": "Haptics",
+      "moment": "Submit / outcome / revealed rows",
+      "currentTiming": "8–58 ms requested patterns",
+      "decision": "Keep",
+      "review": "Treat vibration as an optional enhancement. The local Chromium exposes the API, while the available WebKit does not. Call patterns were checked with a stub; hardware vibration was not felt or measured."
+    }
+  ],
+  "limits": [
+    "Normal/reduced motion at 390×700 Chromium and WebKit; Chromium also 1280×900.",
+    "The browser matrix uses the December 5 editions; the broader browser suite covers the other scheduled data variants.",
+    "A 380 px viewport simulates keyboard-constrained space; this is not a physical iPhone toolbar or keyboard session.",
+    "WebKit 18.4 is the available local build; this is not certification against the latest iOS Safari.",
+    "No measured human enjoyment, real-device haptic sensation, low-end-device frame-rate benchmark or complete WCAG conformance claim."
+  ]
+}

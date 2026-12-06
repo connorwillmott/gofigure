@@ -284,3 +284,26 @@
 [data-look="arcade"] .round-track button:focus-visible { outline: 2px solid var(--ink); outline-offset: -4px; }
 [data-look="arcade"] .review-answer { display: block; width: 100%; padding: 0; border: 0; color: inherit; background: transparent; box-shadow: none; text-align: left; font: inherit; }
 .review-answer .result-note { display: block; }
+
+/* Highlight only a newly found answer; keep typing and the viewport stable. */
+@media (prefers-reduced-motion: no-preference) {
+  [data-look="arcade"] .country-hit-flash { animation: arcade-country-hit .38s ease-out; }
+}
+@keyframes arcade-country-hit {
+  20%, 45% { background-color: #ffdf79; }
+}
+
+/* Finishing gets one quiet reward; restored scores and answer review stay still. */
+[data-look="arcade"] .scorecard-top { display: flex; align-items: center; justify-content: space-between; gap: .75rem; }
+[data-look="arcade"] .scorecard-total { white-space: nowrap; font-variant-numeric: tabular-nums; }
+[data-look="arcade"] .scorecard-heading { margin: 0; font: 750 1.05rem/1.25 var(--body); text-align: right; }
+[data-look="arcade"] .scorecard-number { position: relative; display: inline-block; isolation: isolate; }
+[data-look="arcade"] [data-final-score] { display: inline-block; min-width: 2ch; text-align: right; }
+[data-look="arcade"] .scorecard-number::before { content: ""; position: absolute; z-index: -1; inset: .05em -.1em; background: var(--accent); opacity: 0; }
+@media (prefers-reduced-motion: no-preference) {
+  [data-look="arcade"] .is-celebrating .scorecard-heading { opacity: 0; }
+  [data-look="arcade"] .is-celebrating.scorecard-counted .scorecard-heading { animation: scorecard-heading-in .18s ease-out both; }
+  [data-look="arcade"] .is-celebrating.scorecard-counted .scorecard-number.has-points::before { animation: scorecard-score-highlight .5s ease-out both; }
+}
+@keyframes scorecard-heading-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes scorecard-score-highlight { 20%, 48% { opacity: 1; } }

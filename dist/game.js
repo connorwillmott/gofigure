@@ -88,6 +88,29 @@ function footballQuestionNote(note = "") {
   return [label, season].filter(Boolean).join(" · ");
 }
 const game = document.querySelector("#game");
+function animateQuestionEntry() {
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  for (const element of game.children) {
+    element.animate?.([{opacity: .35, transform: "translateY(8px)"}, {opacity: 1, transform: "translateY(0)"}], {duration: 210, easing: "cubic-bezier(.2,.7,.3,1)"});
+  }
+}
+function scorecardHeadline(points) {
+  return points === MAX_GAME_POINTS ? "Perfect score" : points >= 11 ? "Well played" : points >= 6 ? "Nice work" : "Puzzle complete";
+}
+function startWelcomeMotion() {
+  const welcome = game.querySelector('.welcome');
+  if (!welcome || welcome.dataset.motionStarted || document.querySelector('#how-to-play-dialog')?.open) return;
+  welcome.dataset.motionStarted = 'true';
+  if (popCulture) welcome.querySelector('.pop-intro-art')?.classList.add('is-playing');
+  else if (football) animateFootballPlay(welcome.querySelector('.football-play-diagram'));
+  else {
+    const atlas = welcome.querySelector('.atlas-route');
+    if (!atlas) return;
+    atlas.dataset.playMotion = 'true';
+    if (atlas.classList.contains('is-ready')) atlas.classList.add('draw-route');
+  }
+}
+
 const otherGames = document.querySelector("#other-games");
 const progress = document.querySelector("#progress");
 const roundTrack = document.querySelector("#round-track");
@@ -152,7 +175,7 @@ function startDailyGame() {
   state.referralSource = shareReferral ? "scorecard" : null;
   analytics.track("game_started", { edition, question_count: puzzles.length, question_style: questionStyle, referral_source: state.referralSource });
   save();
-  show("heading");
+  show("heading", undefined, true);
 }
 const {normalize, canonicalCountry, countrySuggestions} = window.GoFigureText;
 const countryRegionNames = new Intl.DisplayNames(["en"],{type:"region"});
@@ -344,36 +367,24 @@ game.addEventListener("animationstart", event => {
     playHaptic("row");
   }
 });
-function animatePoints(counter, points) {
+function animatePoints(counter, points, {duration = 620, finishOnLastFrame = false, onComplete} = {}) {
   const reducedMotion = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
   if (!counter || !points || reducedMotion) {
     if (counter) counter.textContent = String(points);
+    onComplete?.();
     return;
   }
   const started = performance.now();
-  const duration = 620;
   function tick(now) {
+    if (!counter.isConnected) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) { counter.textContent = String(points); onComplete?.(); return; }
     const progress = Math.min(1, (now - started) / duration);
     const eased = 1 - Math.pow(1 - progress, 3);
-    counter.textContent = String(Math.round(points * eased));
+    counter.textContent = String(finishOnLastFrame && progress < 1 ? Math.floor(points * eased) : Math.round(points * eased));
     if (progress < 1) requestAnimationFrame(tick);
+    else onComplete?.();
   }
   requestAnimationFrame(tick);
-}
-function playResultWash(kind) {
-  if (window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) return;
-  const body = document.body;
-  for (const tone of ["correct", "wrong", "partial"]) body.classList.remove(`result-wash-${tone}`);
-  void body.offsetWidth;
-  const className = `result-wash-${kind}`;
-  const animationName = `paper-wash-${kind}`;
-  const clear = event => {
-    if (event.target !== body || event.animationName !== animationName) return;
-    body.classList.remove(className);
-    body.removeEventListener("animationend", clear);
-  };
-  body.addEventListener("animationend", clear);
-  body.classList.add(className);
 }
 function flashCountryMiss() {
   if (window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) return;
@@ -610,7 +621,7 @@ function showAtlasWhenReady(atlas) {
     const length = Math.ceil(atlas.querySelector(".atlas-line").getTotalLength?.() || 0);
     if (length > 0) {
       atlas.style.setProperty("--atlas-path-length", length);
-      atlas.classList.add("draw-route");
+      if (atlas.dataset.playMotion) atlas.classList.add("draw-route");
     }
     atlas.classList.add("is-ready");
   }
@@ -647,9 +658,8 @@ function show(focus, answerHaptic, questionTransition = false) {
         </section>`}
       </section>`;
     game.querySelector("#start").onclick = startDailyGame;
-    if (popCulture) { /* The intro uses motion-safe CSS. */ }
-    else if (football) animateFootballPlay(game.querySelector(".football-play-diagram"));
-    else showAtlasWhenReady(game.querySelector(".atlas-route"));
+    if (!entityGame) showAtlasWhenReady(game.querySelector(".atlas-route"));
+    startWelcomeMotion();
     if (focus) focusScreenStart(theme ? "#daily-theme-title" : "#start");
     return;
   }
@@ -690,9 +700,11 @@ function show(focus, answerHaptic, questionTransition = false) {
     if (reviewMode && window.parent !== window) {
       window.parent.postMessage({ type: "gofigure:review-complete", edition, questionStyle }, location.origin);
     }
+    const celebrate = questionTransition && !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const squares = rounds.map(round => round.solved ? "🟩" : round.score ? "🟨" : "❌").join(" ");
     game.innerHTML = `
-      <section class="results"><h2 tabindex="-1">${total} / ${MAX_GAME_POINTS}</h2>
+      <section class="results${celebrate ? " is-celebrating" : ""}">
+      <div class="scorecard-top"><h2 class="scorecard-total" tabindex="-1" aria-label="${total} / ${MAX_GAME_POINTS}"><span aria-hidden="true"><span class="scorecard-number${total ? " has-points" : ""}"><span data-final-score>${celebrate && total ? 0 : total}</span></span> / ${MAX_GAME_POINTS}</span></h2><p class="scorecard-heading">${scorecardHeadline(total)}</p></div>
       <ol>${puzzles.map((item, i) => {
         const round = rounds[i];
         const maxPoints = maxPointsForRound(i);
@@ -703,6 +715,12 @@ function show(focus, answerHaptic, questionTransition = false) {
       }).join("")}</ol>
       <div class="controls"><button type="button" class="primary" id="copy">Share score</button><button type="button" class="text-button" id="review-answers">Review answers</button></div>
       <p class="message" role="status" id="copy-status"></p><textarea class="share" id="share-text" aria-label="Score text" readonly hidden></textarea></section>`;
+    if (questionTransition) animateQuestionEntry();
+    if (celebrate) {
+      const results = game.querySelector('.results');
+      const onComplete = () => { if (results.isConnected) results.classList.add('scorecard-counted'); };
+      animatePoints(game.querySelector('[data-final-score]'), total, {duration: 700, finishOnLastFrame: true, onComplete});
+    }
     game.querySelector("#review-answers").onclick = () => { reviewIndex = 0; show("heading"); };
     if (!reviewMode && otherGames && window.GoFigureGames) {
       document.body.classList.add("has-other-games");
@@ -855,15 +873,7 @@ function show(focus, answerHaptic, questionTransition = false) {
       ${puzzle.type==="free" && !choice ? `<button class="text-button" id="convert" type="button">Switch to choices · max ${Math.min(2,maxPoints)} ${Math.min(2,maxPoints)===1?"point":"points"}</button>` : ""}
       ${ranking ? "" : '<button class="text-button" id="give-up" type="button">Give up</button>'}`
     }`;
-  if (questionTransition && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-    for (const element of game.children) {
-      if (typeof element.animate !== "function") continue;
-      element.animate(
-        [{opacity: 0.35, transform: "translateY(8px)"}, {opacity: 1, transform: "translateY(0)"}],
-        {duration: 210, easing: "cubic-bezier(.2,.7,.3,1)"}
-      );
-    }
-  }
+  if (questionTransition) animateQuestionEntry();
   const expand = game.querySelector("#expand, #expand-board");
   if (expand) expand.onclick = () => {
     const key = countryBoard ? "boardExpanded" : "expanded";
@@ -884,7 +894,7 @@ function show(focus, answerHaptic, questionTransition = false) {
       state.index++;
       feedback = "";
       save();
-      show("heading", undefined, state.index < puzzles.length);
+      show("heading", undefined, true);
     };
   } else {
     const form = game.querySelector("form");
@@ -982,7 +992,10 @@ function show(focus, answerHaptic, questionTransition = false) {
           refreshCountryGuess();
           playHaptic(onBoard ? "correct" : "wrong");
         }
-        if (onBoard) game.classList.remove("country-miss-flash");
+        if (onBoard) {
+          game.classList.remove("country-miss-flash");
+          game.querySelectorAll(".country-board > li")[hitIndex]?.classList.add("country-hit-flash");
+        }
         else flashCountryMiss();
       };
 
@@ -1107,7 +1120,6 @@ function show(focus, answerHaptic, questionTransition = false) {
     playHaptic(answerHaptic || resultKind);
     if (countryBoard) revealCountryBoard();
     if (animateScore) animatePoints(game.querySelector("[data-score-counter]"), round.score);
-    if (resultKind !== "revealed") playResultWash(resultKind);
   }
   if (focus === "heading") focusScreenStart("h2");
   if (focus === "input") game.querySelector("input").focus();
@@ -1115,9 +1127,9 @@ function show(focus, answerHaptic, questionTransition = false) {
   if (focus === "reveal") focusScreenStart(".result-heading");
 }
 analytics.track("app_opened", { edition, saved_game: state !== null, referral_source: shareReferral ? "scorecard" : null });
-show();
 const instructionsDialog = document.querySelector("#how-to-play-dialog");
 const instructionsButton = document.querySelector("#how-to-play-open");
+instructionsDialog.addEventListener("close", startWelcomeMotion);
 document.querySelector("#how-to-play-content").innerHTML = howToPlayContent();
 instructionsButton.addEventListener("click", () => {
   if (!instructionsDialog.open) instructionsDialog.showModal();
@@ -1131,5 +1143,7 @@ if (firstVisit) {
     localStorage.setItem(instructionsSeenKey, "seen");
   } catch {}
 }
+
+show();
 
 })().catch(error => console.error("Go Figure could not start:", error));

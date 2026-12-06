@@ -4,7 +4,8 @@
 .pop-review-nav span{opacity:.8}
 .pop-intro .daily-theme{margin-bottom:0}
 .pop-intro-art{display:block;width:100%;height:auto;max-height:220px;color:var(--ink);margin:1.6rem 0 2rem}
-.pop-needle{fill:var(--accent,#ffd94a);transform-origin:95px 90px;animation:record-orbit 4.5s ease-in-out 1 both}
+.pop-needle{fill:var(--accent,#ffd94a);transform-origin:95px 90px;transform:translateX(24px)}
+@media(prefers-reduced-motion:no-preference){.pop-intro-art.is-playing .pop-needle{animation:record-orbit 4.5s ease-in-out 1 both}}
 @keyframes record-orbit{0%{transform:rotate(0) translateX(24px)}100%{transform:rotate(340deg) translateX(24px)}}
 @media(prefers-reduced-motion:reduce){.pop-needle{animation:none;transform:translateX(24px)}}
 .pop-rule-results .value{font-size:.85em;white-space:normal;max-width:15ch;text-align:right}
