@@ -4,7 +4,7 @@
   if (root) root.GoFigureState = api;
 })(typeof globalThis === "undefined" ? this : globalThis, function() {
   function createFreshState(puzzles, startRound) {
-    return {version: 5, index: 0, rounds: puzzles.map(startRound)};
+    return {version: 5, scoringVersion: 2, index: 0, rounds: puzzles.map(startRound)};
   }
 
   function restoreSavedState({storage, storageKey, previousKeys, edition, puzzles, startRound, rankingIndices, maxPointsForRound, scoreCountryBoard}) {
@@ -19,6 +19,8 @@
       if (!(saved && Number.isInteger(saved.index) && saved.index >= 0 && saved.index <= puzzles.length && Array.isArray(saved.rounds) && saved.rounds.length === puzzles.length && saved.rounds.every(round => Array.isArray(round.guesses) && [null, 0, 1, 2, 3, 4, 5].includes(round.score)))) return null;
 
       const needsScoringMigration = saved.version !== 5;
+      // Games already started keep their original rules and earned scores.
+      saved.scoringVersion = saved.scoringVersion === 2 ? 2 : 1;
       if (!saved.version) {
         for (const round of saved.rounds) {
           round.solved = round.score > 0;
@@ -44,19 +46,19 @@
           if (round.score === null) continue;
           const wasGivenUp = round.outcome === "Gave up";
           if (index < 3) {
-            round.score = round.solved ? maxPointsForRound(index) : 0;
+            round.score = round.solved ? maxPointsForRound(index, saved.scoringVersion) : 0;
             if (!wasGivenUp) round.outcome = round.solved ? "Correct" : "Incorrect";
           } else if (index === 3) {
             const submitted = round.submittedOrder || round.order;
             const correct = rankingIndices(puzzles[3]);
             const right = Array.isArray(submitted) ? submitted.reduce((count, rowIndex, position) => count + (rowIndex === correct[position] ? 1 : 0), 0) : 0;
             round.score = wasGivenUp ? 0 : right;
-            round.solved = round.score === maxPointsForRound(index);
+            round.solved = round.score === maxPointsForRound(index, saved.scoringVersion);
             if (!wasGivenUp) round.outcome = round.solved ? "Correct" : round.score ? "Partial credit" : "Incorrect";
             round.pairReport = `${round.score} of ${correct.length} countries in the right position.`;
           } else {
             round.score = scoreCountryBoard(index, Array.isArray(round.hits) ? round.hits.length : round.score);
-            round.solved = round.score === maxPointsForRound(index);
+            round.solved = round.score === maxPointsForRound(index, saved.scoringVersion);
             if (!wasGivenUp) round.outcome = round.solved ? "Five hits" : round.score ? "Partial credit" : "Incorrect";
             round.pairReport = `You found ${round.score} of ${puzzles[index].boardLimit} countries on the board.`;
           }

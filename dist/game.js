@@ -25,7 +25,11 @@ const boardContextEnabled = !entityGame && !!puzzles[4]?.assistData && !!boardAs
 const existingStorageKey = (popCulture ? `go-figure-pop-v${payload.revision || 1}-` : football ? `go-figure-football-v${payload.revision || 1}-` : "go-figure-country-v5-") + edition + (!entityGame && payload.revision ? `-r${payload.revision}` : "");
 const storageKey = (boardAssistsEnabled ? "go-figure-assist-prototype-v3-" : "") + (window.GoFigureGames?.storageKey(popCulture ? "pop" : football ? "nfl" : "country",edition,payload) || existingStorageKey);
 const previousCountryStorageKeys = ["go-figure-country-v4-","go-figure-country-v3-","go-figure-country-v2-","go-figure-country-v1-"].map(prefix=>prefix+edition);
-const {POINTS_BY_ROUND,MAX_GAME_POINTS,maxPointsForRound,roundPoints,scoreFreeForm,scoreChoice,scoreCountryBoard} = window.GoFigureScoring;
+const scoring = window.GoFigureScoring;
+const {MAX_GAME_POINTS,roundPoints,scoreCountryBoard} = scoring;
+const scoringVersion = () => state ? state.scoringVersion || 1 : 2;
+const maxPointsForRound = index => scoring.maxPointsForRound(index, scoringVersion());
+const scoreFreeForm = (index, converted, wrongGuesses) => scoring.scoreFreeForm(index, converted, wrongGuesses, scoringVersion());
 const statPrompt = football ? "Guess the stat" : "What do the numbers show?";
 const roundThreePrompt = popCulture ? "Find the odd one out" : puzzles[2].oddThreshold ? "Who had the fewest?" : "Pick the country outside the top five";
 const rankingPrompt = "Rank from highest to lowest";
@@ -125,11 +129,11 @@ const questionProperties = (puzzle, round) => ({
   referral_source: state?.referralSource || (shareReferral ? "scorecard" : null)
 });
 function trackQuestionCompleted(puzzle, round) {
-  const attempts = puzzle.type === "country-board" ? round.guesses.length
+  const attempts = round.choiceAttempts?.length ?? (puzzle.type === "country-board" ? round.guesses.length
     : puzzle.type === "odd-one-out" ? (round.selected === undefined ? 0 : 1)
     : puzzle.type === "free" && !round.converted
       ? round.guesses.length + (round.solved ? 1 : 0)
-      : round.solved || puzzle.type === "choice" || round.converted || puzzle.type === "ranking" ? 1 : round.guesses.length;
+      : round.solved || puzzle.type === "choice" || round.converted || puzzle.type === "ranking" ? 1 : round.guesses.length);
   analytics.track("question_completed", {
     ...questionProperties(puzzle, round),
     outcome: round.solved ? "correct" : round.outcome === "Partial credit" ? "partial_credit" : round.outcome === "Gave up" ? "gave_up" : "incorrect",
@@ -151,7 +155,7 @@ function restore() {
     puzzles,
     startRound,
     rankingIndices,
-    maxPointsForRound,
+    maxPointsForRound: scoring.maxPointsForRound,
     scoreCountryBoard
   });
 }
@@ -296,7 +300,7 @@ function oddOneOutView(puzzle, round, finished) {
   if (!finished) {
     const choices = round.options.map((option, index) => {
       const [flag, country] = option === "odd-out" ? oddRow : puzzle.rows[option];
-      return `<li><button type="button" data-odd-choice="${index}" class="odd-choice">
+      return `<li><button type="button" data-odd-choice="${index}" class="odd-choice${round.choiceAttempts?.includes(option) ? " is-eliminated" : ""}"${round.choiceAttempts?.includes(option) ? " disabled" : ""}>
         <span class="odd-choice-letter" aria-hidden="true">${String.fromCharCode(65 + index)}</span>
         <span class="odd-choice-mark">${entryMark(puzzle, country, flag)}</span>
         <span class="odd-choice-country">${displayCountryName(country)}</span>
@@ -525,7 +529,8 @@ function welcomeFootballPlay() {
   </svg>`;
 }
 function howToPlayContent() {
-  if (popCulture) return `<p class="instructions-summary">Five rounds · up to 15 points.</p><ol class="instructions-list"><li><strong>Rounds 1–2 · Pick an answer</strong><p>Choose one of four answers. Some questions show numbers; others test the day’s topic. Worth 1 and 2 points.</p></li><li><strong>Round 3 · Find the odd one out</strong><p>Read the rule in yellow, then choose its one exception. Worth 3 points.</p></li><li><strong>Round 4 · Put four in order</strong><p>Follow the direction shown. Drag the handles or use the arrows. Earn up to 4 points, including partial credit for pairs in the right order.</p></li><li><strong>Round 5 · Find five answers</strong><p>The category tells you what belongs on the board. You get five guesses and one point per hit. Tap a suggestion or press Enter to submit; repeats don’t use a guess.</p></li></ol>`;
+  const choiceRule = scoringVersion() === 2 ? '<p class="instructions-summary">Rounds 1–3: two tries. Earn 2 points first try or 1 on your second.</p>' : '';
+  if (popCulture) return `<p class="instructions-summary">Five rounds · up to 15 points.</p>${choiceRule}<ol class="instructions-list"><li><strong>Rounds 1–2 · Pick an answer</strong><p>Choose one of four answers. Some questions show numbers; others test the day’s topic.</p></li><li><strong>Round 3 · Find the odd one out</strong><p>Read the rule in yellow, then choose its one exception.</p></li><li><strong>Round 4 · Put four in order</strong><p>Follow the direction shown. Drag the handles or use the arrows. Earn up to 4 points, including partial credit for pairs in the right order.</p></li><li><strong>Round 5 · Find five answers</strong><p>The category tells you what belongs on the board. You get five guesses and one point per hit. Tap a suggestion or press Enter to submit; repeats don’t use a guess.</p></li></ol>`;
   const entityName = football ? "player" : "country";
   const thirdRound = puzzles[2].oddThreshold
     ? `Choose the ${entityName} with the lowest figure.`
@@ -552,7 +557,7 @@ function howToPlayContent() {
       `Name as many ${entities} on the board as you can. You have five guesses, and each correct answer earns one point.`
     ]
   ];
-  return `<p class="instructions-summary">Five rounds · up to ${MAX_GAME_POINTS} points.</p>
+  return `<p class="instructions-summary">Five rounds · up to ${MAX_GAME_POINTS} points.</p>${choiceRule}
     <ol class="instructions-list">${items.map(([title,description]) => `<li><strong>${title}</strong><p>${description}</p></li>`).join("")}</ol>`;
 }
 function animateFootballPlay(diagram) {
@@ -639,6 +644,7 @@ function dailyThemeBanner() {
   return `<div class="daily-theme${football ? " football-theme" : ""}"><span class="daily-theme-label">Today's theme</span><h2 id="daily-theme-title">${theme}</h2></div>`;
 }
 function show(focus, answerHaptic, questionTransition = false) {
+  game.classList.remove("country-miss-flash");
   if (otherGames) otherGames.hidden = true;
   document.body.classList.remove("has-other-games");
   game.classList.remove("country-miss-flash");
@@ -791,6 +797,9 @@ function show(focus, answerHaptic, questionTransition = false) {
   const countryBoard = puzzle.type === "country-board";
   const oddOneOut = puzzle.type === "odd-one-out";
   const choice = puzzle.type === "choice" || round.converted === true;
+  const secondChance = scoringVersion() === 2 && index < 3 && (choice || oddOneOut);
+  const retrying = secondChance && round.choiceAttempts?.length === 1;
+  const choiceStatus = secondChance && !finished ? `<p class="message choice-status${retrying ? ' is-wrong' : ''}" role="status" tabindex="-1">${retrying ? 'Not quite. One more try · 1 point available.' : '2 points first try · 1 point second try.'}</p>` : '';
   const showUnits = finished || !choice;
   const order = ranking ? rankingIndices(puzzle) : [];
   const lastGuess = round.guesses.at(-1);
@@ -809,7 +818,7 @@ function show(focus, answerHaptic, questionTransition = false) {
   const animateScore = focus === "reveal" && !rankingPartial;
   const resultLabel = rankingPartial ? rankingCreditLabel(round, maxPoints)
     : ranking && round.solved ? "Perfect order"
-    : round.solved ? (countryBoard ? "Five hits" : "Correct") : round.score > 0 ? "Partial credit" : round.outcome === "Gave up" ? "Answer revealed" : countryBoard ? `No ${entities} found` : "Not quite";
+    : round.solved ? (countryBoard ? "Five hits" : secondChance && round.choiceAttempts?.length === 2 ? "Correct · second try" : "Correct") : round.score > 0 ? "Partial credit" : round.outcome === "Gave up" ? "Answer revealed" : countryBoard ? `No ${entities} found` : "Not quite";
   const boardTitle = puzzle.boardLimit > maxPoints
     ? `Find up to ${maxPoints} of ${puzzle.boardLimit} ${entities}`
     : `Find all ${puzzle.boardLimit} ${entities}`;
@@ -840,7 +849,7 @@ function show(focus, answerHaptic, questionTransition = false) {
     : countryBoard ? countryBoardView(puzzle, round, finished,
       focus === "reveal" && !window.matchMedia("(prefers-reduced-motion: reduce)").matches,
       finished ? "" : countryGuessView(guessStatus, remaining))
-    : oddOneOut ? oddOneOutView(puzzle,round,finished)
+    : oddOneOut ? choiceStatus + oddOneOutView(puzzle,round,finished)
     : puzzle.hideRows ? "" : expandableCountryList(puzzle.rows.map(([flag, country, value, rank], i) =>
       `<li class="row">${(entityGame || puzzle.clueSample) && choice ? "" : `<span class="rank">${rank ?? i + 1}</span>`}<span class="country">${entryMark(puzzle, country, flag)}${displayCountryName(country)}</span><span class="value">${formatFigure(puzzle, value, finished, showUnits)}</span></li>`
     ), {limit: 5, expanded: round.expanded, label: entityGame ? "Figures" : puzzle.clueSample ? "Country examples" : "Ranked countries",
@@ -867,7 +876,7 @@ function show(focus, answerHaptic, questionTransition = false) {
       <details class="measure-details"><summary>${popCulture ? "About this answer" : "About this measure"}</summary><p>${puzzle.detail.replace(/^2022 · /,"")}</p></details></section>
       <div class="controls"><button class="primary" id="next">${reviewIndex !== null ? (state.index >= puzzles.length ? "Back to score" : "Back to current round") : index === puzzles.length - 1 ? "See score" : "Next round"}</button></div>`
     : `
-      ${ranking || countryBoard || oddOneOut ? "" : choice ? `${round.converted ? `<p class="message">Choice mode · up to ${Math.min(2,maxPoints)} ${Math.min(2,maxPoints)===1?"point":"points"} for this question.</p>` : ""}${choiceView(round)}` : `<form><input aria-label="Your guess" aria-describedby="guess-help" name="guess" placeholder="Type your guess" maxlength="120" autocomplete="off" required><button class="primary">Guess</button></form>
+      ${ranking || countryBoard || oddOneOut ? "" : choice ? `${round.converted ? `<p class="message">Choice mode · up to ${Math.min(2,maxPoints)} ${Math.min(2,maxPoints)===1?"point":"points"} for this question.</p>` : ""}${choiceStatus}${choiceView(round)}` : `<form><input aria-label="Your guess" aria-describedby="guess-help" name="guess" placeholder="Type your guess" maxlength="120" autocomplete="off" required><button class="primary">Guess</button></form>
       <p class="message guess-status${feedback ? " is-wrong" : ""}" role="status">${guessStatus}</p>
       <p class="message" id="guess-help">${feedback ? "Try another way to describe it." : remaining ? `${remaining} scoring ${remaining === 1 ? "guess" : "guesses"} left` : "Keep guessing for a zero-point solve"}.</p>`}
       ${puzzle.type==="free" && !choice ? `<button class="text-button" id="convert" type="button">Switch to choices · max ${Math.min(2,maxPoints)} ${Math.min(2,maxPoints)===1?"point":"points"}</button>` : ""}
@@ -1049,26 +1058,26 @@ function show(focus, answerHaptic, questionTransition = false) {
       });
       input.addEventListener("blur", closeSuggestions);
     }
-    for(const button of game.querySelectorAll("[data-odd-choice]")) button.onclick=()=>{
-      const selected=round.options[Number(button.dataset.oddChoice)];
-      round.selected=selected;
-      round.solved=selected==="odd-out";
-      round.score=scoreChoice(state.index,round.solved);
-      round.outcome=round.solved?"Correct":"Incorrect";
-      round.pairReport=puzzle.oddRule ? `${puzzle.oddOut.country} is the exception: ${puzzle.oddOut.value}.` : puzzle.oddThreshold ? `${puzzle.oddOut.country} had the fewest ${puzzle.answer.toLowerCase()}.` : round.solved
+    function answerChoice(selection, answer, odd = false) {
+      if (!scoring.submitChoice({round, roundIndex: state.index, selection, answer, scoringVersion: scoringVersion()})) return;
+      if (odd) round.selected = selection;
+      else round.selectedAnswer = selection;
+      if (round.score === null) {
+        save();
+        show("retry");
+        return;
+      }
+      if (odd) round.pairReport = puzzle.oddRule ? `${puzzle.oddOut.country} is the exception: ${puzzle.oddOut.value}.` : puzzle.oddThreshold ? `${puzzle.oddOut.country} had the fewest ${puzzle.answer.toLowerCase()}.` : round.solved
         ? `${puzzle.oddOut.country} is outside the top five for this category.`
         : `${puzzle.oddOut.country} is the only choice outside the top five for this category.`;
-      trackQuestionCompleted(puzzle,round);
-      save();show("reveal");
-    };
-    for(const button of game.querySelectorAll("[data-choice]")) button.onclick=()=>{
-      round.selectedAnswer=round.options[Number(button.dataset.choice)];
-      round.solved=round.selectedAnswer===puzzle.answer;
-      round.score=scoreChoice(state.index,round.solved,round.converted,round.guesses.length);
-      round.outcome=round.solved ? (round.converted ? "Correct with choices" : "Correct") : "Incorrect";
       trackQuestionCompleted(puzzle, round);
-      save();show("reveal");
-    };
+      save();
+      show("reveal");
+    }
+    for (const button of game.querySelectorAll("[data-odd-choice]")) button.onclick = () =>
+      answerChoice(round.options[Number(button.dataset.oddChoice)], "odd-out", true);
+    for (const button of game.querySelectorAll("[data-choice]")) button.onclick = () =>
+      answerChoice(round.options[Number(button.dataset.choice)], puzzle.answer);
     if(ranking) bindRanking(game,round,()=>{save();show();},()=>{
       const result=rankingScore(round.order,rankingIndices(puzzle));
       round.score=result.points;round.solved=result.right===result.pairs;
@@ -1124,6 +1133,11 @@ function show(focus, answerHaptic, questionTransition = false) {
   if (focus === "heading") focusScreenStart("h2");
   if (focus === "input") game.querySelector("input").focus();
   if (focus === "choices") game.querySelector("[data-choice]")?.focus();
+  if (focus === "retry") {
+    game.querySelector('.choice-status')?.focus({preventScroll: true});
+    flashCountryMiss();
+    playHaptic("wrong");
+  }
   if (focus === "reveal") focusScreenStart(".result-heading");
 }
 analytics.track("app_opened", { edition, saved_game: state !== null, referral_source: shareReferral ? "scorecard" : null });

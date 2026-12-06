@@ -46,6 +46,9 @@ for (const width of [375, 1280]) {
         } else {
           const wrong = payload.questions[round].options.find(option => option !== correct);
           await page.getByRole('button', {name: wrong, exact: true}).click();
+          await expect(page.locator('.choice-status')).toContainText('One more try');
+          const secondWrong = payload.questions[round].options.find(option => option !== correct && option !== wrong);
+          await page.getByRole('button', {name: secondWrong, exact: true}).click();
           await expect(page.getByRole('status')).toHaveText('Not quite');
         }
         await page.getByRole('button', {name: 'Show 5 more countries', exact: true}).click();

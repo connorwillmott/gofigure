@@ -82,7 +82,7 @@ for (const width of [320, 1280]) {
     await page.getByRole('button', {name: 'Start puzzle', exact: true}).click();
     for (let round = 0; round < 4; round++) {
       await page.getByRole('button', {name: 'Give up', exact: true}).click();
-      await expect(page.locator('.points-earned')).toContainText(`0 / ${round + 1}`);
+      await expect(page.locator('.points-earned')).toContainText(`0 / ${[2,2,2,4,5][round]}`);
       await page.getByRole('button', {name: 'Next round', exact: true}).click();
     }
     await expect(page.locator('.question-context h3')).toHaveText('Teams Brady beat in a Super Bowl');

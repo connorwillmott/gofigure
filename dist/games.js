@@ -4,12 +4,12 @@
     {id:'nfl',name:'NFL',href:'/nfl/',icon:'/game-icons/nfl.svg',calendar:'/nfl/schedule.json'},
     {id:'pop',name:'Pop Culture',href:'/pop/',icon:'/game-icons/pop.svg',calendar:'/pop/schedule.json'}
   ];
-  const caps=[1,2,3,4,5];let cachedDate,cachedGames;
+  const caps=[1,2,3,4,5],secondChanceCaps=[2,2,2,4,5];let cachedDate,cachedGames;
   function pacificDate(now=new Date()){return new Intl.DateTimeFormat('en-CA',{timeZone:'America/Los_Angeles',year:'numeric',month:'2-digit',day:'2-digit'}).format(now);}
   function storageKey(id,edition,payload){return id==='country'?`go-figure-country-v5-${edition}${payload.revision?`-r${payload.revision}`:''}`:id==='nfl'?`go-figure-football-v${payload.revision||1}-${edition}`:`go-figure-pop-v${payload.revision||1}-${edition}`;}
   function progress(raw){
     try{const s=typeof raw==='string'?JSON.parse(raw):raw;if(!s||!Number.isInteger(s.index)||s.index<0||s.index>5||!Array.isArray(s.rounds)||s.rounds.length!==5)return {status:'new'};
-      if(!s.rounds.every((r,i)=>r&&Array.isArray(r.guesses)&&(r.score===null||Number.isInteger(r.score)&&r.score>=0&&r.score<=caps[i])))return {status:'new'};
+      if(!s.rounds.every((r,i)=>r&&Array.isArray(r.guesses)&&(r.score===null||Number.isInteger(r.score)&&r.score>=0&&r.score<=(s.scoringVersion===2?secondChanceCaps:caps)[i])))return {status:'new'};
       if(s.index===5&&s.rounds.every(r=>r.score!==null))return {status:'played',score:s.rounds.reduce((n,r)=>n+r.score,0)};
       if(s.index===5)return {status:'new'};
       return {status:'started',round:s.index+1};

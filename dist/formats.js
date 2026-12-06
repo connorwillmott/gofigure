@@ -186,7 +186,7 @@ function rankingScore(order, correctOrder) {
   return {points:pairs ? Math.round(4*right/pairs) : 0,right,pairs};
 }
 function choiceView(round) {
-  return '<div class="choices">'+round.options.map((o,i)=>`<button type="button" data-choice="${i}">${o}</button>`).join('')+'</div>';
+  return '<div class="choices">'+round.options.map((o,i)=>`<button type="button" data-choice="${i}"${round.choiceAttempts?.includes(o) ? ' disabled class="is-eliminated"' : ''}>${o}</button>`).join('')+'</div>';
 }
 function teamMarks(teams) {
   if (!teams?.length) return "";

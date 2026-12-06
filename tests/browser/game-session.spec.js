@@ -158,7 +158,7 @@ test('Football answer review preserves given-up scores and the completed game', 
   await page.getByRole('button',{name:'Start puzzle',exact:true}).click();
   for(let i=0;i<5;i++) {
     await page.getByRole('button',{name:'Give up',exact:true}).click();
-    await expect(page.locator('.points-earned')).toContainText(`0 / ${i+1}`);
+    await expect(page.locator('.points-earned')).toContainText(`0 / ${[2,2,2,4,5][i]}`);
     await page.getByRole('button',{name:i===4?'See score':'Next round',exact:true}).click();
   }
   await expect(page.getByRole('heading',{name:'0 / 15',exact:true})).toBeVisible();

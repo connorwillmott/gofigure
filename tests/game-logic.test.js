@@ -117,16 +117,16 @@ test('curation maps a source dataset to the expected daily round type and choice
   assert.ok(curated.options.includes(curated.answer));
 });
 
-test('scoring follows the 1–5 round weights, caps, misses, and scorecard rules', () => {
-  assert.deepEqual([...scoring.POINTS_BY_ROUND], [1, 2, 3, 4, 5]);
+test('scoring uses equal opening rounds, caps, misses, and scorecard rules', () => {
+  assert.deepEqual([...scoring.POINTS_BY_ROUND], [2, 2, 2, 4, 5]);
   assert.equal(scoring.MAX_GAME_POINTS, 15);
   assert.equal(scoring.maxPointsForRound(-1), 0);
   assert.equal(scoring.maxPointsForRound(5), 0);
 
-  assert.equal(scoring.scoreChoice(0, true), 1);
+  assert.equal(scoring.scoreChoice(0, true), 2);
   assert.equal(scoring.scoreChoice(1, true), 2);
   assert.equal(scoring.scoreChoice(1, false), 0);
-  assert.equal(scoring.scoreFreeForm(2, false), 3);
+  assert.equal(scoring.scoreFreeForm(2, false), 2);
   assert.equal(scoring.scoreFreeForm(3, false, 2), 2);
   assert.equal(scoring.scoreFreeForm(3, true), 2, 'choice conversion caps a four-point question at two');
   assert.equal(scoring.scoreFreeForm(3, true, 3), 1, 'prior misses reduce converted-round points');

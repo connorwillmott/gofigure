@@ -307,3 +307,8 @@
 }
 @keyframes scorecard-heading-in { from { opacity: 0; } to { opacity: 1; } }
 @keyframes scorecard-score-highlight { 20%, 48% { opacity: 1; } }
+
+/* An eliminated answer stays in place so the remaining choices never move. */
+[data-look="arcade"] button.is-eliminated { opacity: .48; text-decoration: line-through; pointer-events: none; }
+[data-look="arcade"] button.is-eliminated:hover { background: transparent; color: var(--ink); }
+[data-look="arcade"] .choice-status { margin-block: .65rem .4rem; font-size: .85rem; }

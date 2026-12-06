@@ -6,18 +6,18 @@ async function next(page){await page.getByRole('button',{name:'Next round',exact
 test.beforeEach(async({page})=>{await page.route(/posthog\.com/,r=>r.abort());});
 for(const width of [390,1280])for(const g of games)test(`${g.id} ${g.theme} · ${width}px perfect game`,async({page})=>{
  const errors=[];page.on('pageerror',e=>errors.push(e.message));await page.setViewportSize({width,height:width===390?700:900});await page.emulateMedia({reducedMotion:'reduce'});await start(page,g);
- for(let i=0;i<2;i++){await expect(page.locator('.round h2')).toHaveText(g.questions[i].prompt);await page.getByRole('button',{name:g.questions[i].answer,exact:true}).click();await expect(page.locator('.points-earned')).toContainText(`${i+1} / ${i+1}`);await next(page);}
+ for(let i=0;i<2;i++){await expect(page.locator('.round h2')).toHaveText(g.questions[i].prompt);await page.getByRole('button',{name:g.questions[i].answer,exact:true}).click();await expect(page.locator('.points-earned')).toContainText('2 / 2');await next(page);}
  await expect(page.locator('.round h2')).toHaveText(g.questions[2].prompt);await expect(page.locator('.odd-choices button')).toHaveCount(5);
  // The correct answer belongs only in its choice, never a leaked context heading.
  expect((await page.locator('.question-context').allTextContents()).join(' ')).not.toContain(g.questions[2].answer);
- await page.locator('[data-odd-choice]').filter({hasText:g.questions[2].answer}).click();await expect(page.locator('.points-earned')).toContainText('3 / 3');await expect(page.locator('.pop-rule-results li')).toHaveCount(5);await expect(page.locator('.odd-order')).not.toContainText('Actual order');await next(page);
+ await page.locator('[data-odd-choice]').filter({hasText:g.questions[2].answer}).click();await expect(page.locator('.points-earned')).toContainText('2 / 2');await expect(page.locator('.pop-rule-results li')).toHaveCount(5);await expect(page.locator('.odd-order')).not.toContainText('Actual order');await next(page);
  await expect(page.locator('.round h2')).toHaveText(g.questions[3].prompt);
  for(let pos=0;pos<4;pos++){let i=await page.locator('.sort-row').evaluateAll((r,p)=>r.map(x=>Number(x.dataset.item)).indexOf(p),pos);while(i>pos){await page.locator(`.sort-row[data-pos="${i}"] [data-step="-1"]`).click();i--;}}
  await page.getByRole('button',{name:'Submit ranking',exact:true}).click();await expect(page.locator('.points-earned')).toContainText('4 / 4');await next(page);
  const q=g.questions[4],input=page.getByRole('combobox',{name:'Guess an answer',exact:true});await expect(page.locator('.country-board>li')).toHaveCount(q.boardLimit);
  for(const row of q.rows.slice(0,5)){await input.fill(row[1]);await page.getByRole('option',{name:row[1],exact:true}).click();}
  await expect(page.locator('.points-earned')).toContainText('5 / 5');await expect(page.locator('.country-board>li')).toHaveCount(q.boardLimit);await page.getByRole('button',{name:'See score',exact:true}).click();await expect(page.getByRole('heading',{name:'15 / 15',exact:true})).toBeVisible();
- await page.reload();await page.evaluate(()=>window.GoFigureCatalog);await expect(page.getByRole('heading',{name:'15 / 15',exact:true})).toBeVisible();await page.getByRole('button',{name:'Review answers',exact:true}).click();await expect(page.locator('.points-earned')).toContainText('1 / 1');expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBe(width);expect(errors).toEqual([]);
+ await page.reload();await page.evaluate(()=>window.GoFigureCatalog);await expect(page.getByRole('heading',{name:'15 / 15',exact:true})).toBeVisible();await page.getByRole('button',{name:'Review answers',exact:true}).click();await expect(page.locator('.points-earned')).toContainText('2 / 2');expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBe(width);expect(errors).toEqual([]);
 });
 
 for(const [instant,expected] of [['2026-12-03T07:59:59Z',null],['2026-12-03T08:00:00Z','POP-001'],['2026-12-04T07:59:59Z','POP-001'],['2026-12-04T08:00:00Z','POP-002'],['2026-12-15T08:00:00Z',null]])test('Pacific release boundary '+instant,async({page})=>{
