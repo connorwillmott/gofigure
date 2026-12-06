@@ -24,7 +24,7 @@ function selectedGame() {
 }
 
 function iframeUrl() {
-  return `../../dist/index.html?game=${encodeURIComponent(picker.value)}&review=1`;
+  return `../../dist/country/index.html?game=${encodeURIComponent(picker.value)}&review=1`;
 }
 
 function render() {

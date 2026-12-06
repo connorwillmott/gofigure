@@ -22,7 +22,8 @@ const puzzles = entityGame ? basePuzzles : [
   {...basePuzzles[3],type:"country-board",boardLimit:Math.min(basePuzzles[3].rows.length, Math.max(1, Math.trunc(Number(basePuzzles[3].boardLimit) || 7)))}
 ];
 const boardContextEnabled = !entityGame && !!puzzles[4]?.assistData && !!boardAssists;
-const storageKey = (boardAssistsEnabled ? "go-figure-assist-prototype-v3-" : "") + (popCulture ? `go-figure-pop-v${payload.revision || 1}-` : football ? `go-figure-football-v${payload.revision || 1}-` : "go-figure-country-v5-") + edition + (!entityGame && payload.revision ? `-r${payload.revision}` : "");
+const existingStorageKey = (popCulture ? `go-figure-pop-v${payload.revision || 1}-` : football ? `go-figure-football-v${payload.revision || 1}-` : "go-figure-country-v5-") + edition + (!entityGame && payload.revision ? `-r${payload.revision}` : "");
+const storageKey = (boardAssistsEnabled ? "go-figure-assist-prototype-v3-" : "") + (window.GoFigureGames?.storageKey(popCulture ? "pop" : football ? "nfl" : "country",edition,payload) || existingStorageKey);
 const previousCountryStorageKeys = ["go-figure-country-v4-","go-figure-country-v3-","go-figure-country-v2-","go-figure-country-v1-"].map(prefix=>prefix+edition);
 const {POINTS_BY_ROUND,MAX_GAME_POINTS,maxPointsForRound,roundPoints,scoreFreeForm,scoreChoice,scoreCountryBoard} = window.GoFigureScoring;
 const statPrompt = football ? "Guess the stat" : "What do the numbers show?";
@@ -87,6 +88,7 @@ function footballQuestionNote(note = "") {
   return [label, season].filter(Boolean).join(" · ");
 }
 const game = document.querySelector("#game");
+const otherGames = document.querySelector("#other-games");
 const progress = document.querySelector("#progress");
 const roundTrack = document.querySelector("#round-track");
 const analytics = reviewMode ? {track() {}} : (window.GoFigureAnalytics || {track() {}});
@@ -473,7 +475,7 @@ function countryGuessView(status, remaining) {
 const ATLAS_PATH = "M157 112 C203 98 230 166 264 185 S344 132 385 101 S490 75 546 125 C570 146 577 172 590 189";
 function welcomeAtlas() {
   return `<div class="atlas-route" aria-hidden="true">
-    <img src="./atlas-route.svg?v=5" width="720" height="288" alt="">
+    <img src="/atlas-route.svg?v=5" width="720" height="288" alt="">
     <svg class="atlas-overlay" viewBox="0 0 720 288" focusable="false">
       <g fill="none" stroke-linecap="round" stroke-linejoin="round">
         <path class="atlas-line" d="${ATLAS_PATH}" stroke="var(--ink)" stroke-width="9"/>
@@ -626,6 +628,8 @@ function dailyThemeBanner() {
   return `<div class="daily-theme${football ? " football-theme" : ""}"><span class="daily-theme-label">Today's theme</span><h2 id="daily-theme-title">${theme}</h2></div>`;
 }
 function show(focus, answerHaptic, questionTransition = false) {
+  if (otherGames) otherGames.hidden = true;
+  document.body.classList.remove("has-other-games");
   game.classList.remove("country-miss-flash");
   roundTrack.hidden = state === null;
   if (state === null) {
@@ -700,12 +704,18 @@ function show(focus, answerHaptic, questionTransition = false) {
       <div class="controls"><button type="button" class="primary" id="copy">Share score</button><button type="button" class="text-button" id="review-answers">Review answers</button></div>
       <p class="message" role="status" id="copy-status"></p><textarea class="share" id="share-text" aria-label="Score text" readonly hidden></textarea></section>`;
     game.querySelector("#review-answers").onclick = () => { reviewIndex = 0; show("heading"); };
+    if (!reviewMode && otherGames && window.GoFigureGames) {
+      document.body.classList.add("has-other-games");
+      otherGames.innerHTML = '<h2>Play another game</h2><p role="status">Loading games…</p>';
+      otherGames.hidden = false;
+      window.GoFigureGames.mountRecommendations(otherGames, popCulture ? "pop" : football ? "nfl" : "country");
+    }
     for(const button of game.querySelectorAll("[data-review-answer]")) button.onclick = () => {
       reviewIndex = Number(button.dataset.reviewAnswer);
       show("heading");
     };
     game.querySelector("#copy").onclick = async () => {
-      const shareUrl = boardAssistsEnabled ? new URL("./", location.href) : new URL("https://playgofigure.com/");
+      const shareUrl = boardAssistsEnabled ? new URL("./", location.href) : new URL("https://playgofigure.com/country/");
       if (boardAssistsEnabled) shareUrl.searchParams.set("theme", payload.themeId);
       if (football) {
         shareUrl.pathname = "/nfl/";

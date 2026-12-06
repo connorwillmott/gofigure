@@ -11,11 +11,11 @@ async function load(instant,search='') {
   class Clock extends Date {constructor(...args){super(...(args.length?args:[instant]));}}
   const files=[];
   const context=vm.createContext({window:{},document:{querySelector:()=>({innerHTML:''})},location:{hostname:'playgofigure.com',pathname:'/',hash:'',search},history:{replaceState(){}},Date:Clock,Intl,URLSearchParams,console,
-    fetch:async url=>{files.push(url);return {ok:true,json:async()=>read(url.replace('./content/',''))};}});
+    fetch:async url=>{files.push(url);return {ok:true,json:async()=>read(url.replace(/^\.?\/content\//,''))};}});
   vm.runInContext(fs.readFileSync(path.join(root,'dist/week.js'),'utf8'),context);
   return {game:await context.window.GoFigureCatalog,files};
 }
-test('approved country themes are served at the homepage starting at Pacific midnight',async()=>{
+test('approved country themes are served at the Country route starting at Pacific midnight',async()=>{
   const before=await load('2026-12-01T07:59:59.999Z');
   assert.equal(before.game.edition,'RF-002');
   const after=await load('2026-12-01T08:00:00.000Z','?game=RF-001&review=1');

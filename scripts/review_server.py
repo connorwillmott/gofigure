@@ -9,7 +9,7 @@ import webbrowser
 from datetime import datetime, timezone
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
-from urllib.parse import urlparse
+from urllib.parse import unquote, urlparse
 
 ROOT = Path(__file__).resolve().parents[1]
 CONTENT = ROOT / "content"
@@ -37,6 +37,14 @@ def utc_now():
 class ReviewHandler(SimpleHTTPRequestHandler):
     def __init__(self, *args, **kwargs):
         super().__init__(*args, directory=str(ROOT), **kwargs)
+
+    def translate_path(self, path):
+        # Public assets keep their root URLs while editorial tools stay under /tools/.
+        dist = (ROOT / "dist").resolve()
+        candidate = (dist / unquote(urlparse(path).path).lstrip("/")).resolve()
+        if candidate.is_relative_to(dist) and candidate.exists():
+            return str(candidate)
+        return super().translate_path(path)
 
     def send_json(self, status, payload):
         encoded = json.dumps(payload, ensure_ascii=False).encode("utf-8")

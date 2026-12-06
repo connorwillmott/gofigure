@@ -17,7 +17,7 @@ window.GoFigureCatalog = (async () => {
     };
   })();
   const {reviewMode, requested, shareReferral} = urlContext;
-  const manifest = await getJSON("./content/manifest.json");
+  const manifest = await getJSON("/content/manifest.json");
   const editions = [...(manifest.editions || []), ...(manifest.themeEditions || [])];
   if (!editions.length) throw new Error("The daily game catalog is empty.");
   const pacificDate = new Intl.DateTimeFormat("en-CA", {
@@ -42,7 +42,7 @@ window.GoFigureCatalog = (async () => {
     document.querySelector("#game").innerHTML = '<section class="welcome"><h2>Today’s game is not scheduled yet</h2><p>We’re lining up the next approved edition. Please check back soon.</p></section>';
     return { manifest, edition: null, gameDate: pacificDate, payload: null, editionIds: editions.map(item => item.id), shareReferral: false };
   }
-  const payload = await getJSON(`./content/${file}`);
+  const payload = await getJSON(`/content/${file}`);
   return {
     manifest,
     edition,

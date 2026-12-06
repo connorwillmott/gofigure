@@ -38,7 +38,7 @@ test('a player can complete all five rounds, earn a scorecard, and resume after 
     Object.defineProperty(navigator, 'canShare', {configurable: true, value: () => true});
     Object.defineProperty(navigator, 'clipboard', {configurable: true, value: {writeText: async text => {window.__copiedScorecard = text;}}});
   });
-  await page.goto('/?game=RF-001&review=1');
+  await page.goto('/country/?game=RF-001&review=1');
   const instructions = page.locator('#how-to-play-dialog');
   await expect(instructions).toBeVisible();
   await expect(page.locator('#how-to-play-content')).toContainText('Compare the country figures');
@@ -101,7 +101,7 @@ test('a player can complete all five rounds, earn a scorecard, and resume after 
   expect(sharedData.shares).toHaveLength(1);
   expect(sharedData.shares[0].text).toContain('Can you beat me?');
   expect(sharedData.copied).toContain('Can you beat me?');
-  expect(sharedData.copied).toContain('https://playgofigure.com/');
+  expect(sharedData.copied).toContain('https://playgofigure.com/country/');
   expect(sharedData.shares[0].text).toBe(sharedData.copied);
   expect(sharedData.shares[0]).not.toHaveProperty('url');
   for(let i=0;i<5;i++) {
@@ -135,7 +135,7 @@ test('Football leads with the daily theme and keeps instructions in the first-vi
 
 test('submitted answers can be reviewed without restarting or changing progress', async ({page}) => {
   await page.setViewportSize({width:390,height:844});
-  await page.goto('/?game=RF-001&review=1');
+  await page.goto('/country/?game=RF-001&review=1');
   await dismissInstructions(page);
   await page.getByRole('button',{name:'Start puzzle',exact:true}).click();
   await expect(page.getByRole('button',{name:'Start over',exact:true})).toHaveCount(0);
@@ -182,7 +182,7 @@ test.describe('short phone viewport', () => {
   test.use({viewport: {width: 375, height: 500}, isMobile: true, hasTouch: true});
 
   test('expanding, dragging and entering guesses keep scrolling predictable', async ({page, context}) => {
-    await page.goto('/?game=RF-001&review=1');
+    await page.goto('/country/?game=RF-001&review=1');
     await dismissInstructions(page);
     await page.getByRole('button', {name: 'Start puzzle'}).tap();
 
@@ -273,7 +273,7 @@ for (const size of [9, 10]) {
     payload.questions[3].boardLimit = size;
     await page.route('**/content/editions/RF-001.json', route => route.fulfill({json: payload}));
     await page.setViewportSize({width: 390, height: 844});
-    await page.goto('/?game=RF-001&review=1');
+    await page.goto('/country/?game=RF-001&review=1');
     await dismissInstructions(page);
     await page.getByRole('button', {name: 'Start puzzle'}).click();
     for (let round = 0; round < 4; round++) {

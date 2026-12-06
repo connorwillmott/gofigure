@@ -1,0 +1,42 @@
+(function(root,factory){const api=factory();if(typeof module==='object'&&module.exports)module.exports=api;if(root)root.GoFigureGames=api;})(typeof globalThis==='undefined'?this:globalThis,function(){
+  const definitions=[
+    {id:'country',name:'Country',href:'/country/',icon:'/game-icons/country.svg',calendar:'/content/manifest.json'},
+    {id:'nfl',name:'NFL',href:'/nfl/',icon:'/game-icons/nfl.svg',calendar:'/nfl/schedule.json'},
+    {id:'pop',name:'Pop Culture',href:'/pop/',icon:'/game-icons/pop.svg',calendar:'/pop/schedule.json'}
+  ];
+  const caps=[1,2,3,4,5];let cachedDate,cachedGames;
+  function pacificDate(now=new Date()){return new Intl.DateTimeFormat('en-CA',{timeZone:'America/Los_Angeles',year:'numeric',month:'2-digit',day:'2-digit'}).format(now);}
+  function storageKey(id,edition,payload){return id==='country'?`go-figure-country-v5-${edition}${payload.revision?`-r${payload.revision}`:''}`:id==='nfl'?`go-figure-football-v${payload.revision||1}-${edition}`:`go-figure-pop-v${payload.revision||1}-${edition}`;}
+  function progress(raw){
+    try{const s=typeof raw==='string'?JSON.parse(raw):raw;if(!s||!Number.isInteger(s.index)||s.index<0||s.index>5||!Array.isArray(s.rounds)||s.rounds.length!==5)return {status:'new'};
+      if(!s.rounds.every((r,i)=>r&&Array.isArray(r.guesses)&&(r.score===null||Number.isInteger(r.score)&&r.score>=0&&r.score<=caps[i])))return {status:'new'};
+      if(s.index===5&&s.rounds.every(r=>r.score!==null))return {status:'played',score:s.rounds.reduce((n,r)=>n+r.score,0)};
+      if(s.index===5)return {status:'new'};
+      return {status:'started',round:s.index+1};
+    }catch{return {status:'new'};}
+  }
+  function releaseFor(id,calendar,date){
+    if(id==='country'){const r=calendar.releaseSchedule?.find(r=>r.date===date);const entry=[...(calendar.editions||[]),...(calendar.themeEditions||[])].find(e=>e.id===r?.edition);return entry?{edition:entry.id,file:'/content/'+entry.file}:null;}
+    const r=calendar.releases?.find(r=>r.date===date);return r?{edition:r.edition||r.id,file:(id==='nfl'?'/nfl/':'/pop/')+r.file}:null;
+  }
+  async function loadDailyGames(now=new Date()){
+    const date=pacificDate(now);if(date===cachedDate&&cachedGames)return cachedGames;
+    const read=async url=>{const r=await fetch(url,{cache:'no-cache'});if(!r.ok)throw Error('Could not load '+url);return r.json();};
+    cachedDate=date;cachedGames=Promise.all(definitions.map(async game=>{try{const calendar=await read(game.calendar),release=releaseFor(game.id,calendar,date);if(!release)return {...game,date,status:'unavailable'};const payload=await read(release.file);return {...game,date,edition:release.edition,theme:payload.theme||'',storageKey:storageKey(game.id,release.edition,payload),status:'available'};}catch{return {...game,date,status:'error'};}}));return cachedGames;
+  }
+  function withProgress(game,storage){if(game.status!=='available')return game;try{return {...game,...progress(storage.getItem(game.storageKey))};}catch{return {...game,status:'new'};}}
+  const escape=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  function cards(games,{exclude,storage,prioritize=false}={}){
+    if(storage===undefined)try{storage=localStorage;}catch{storage=null;}
+    let items=games.filter(g=>g.id!==exclude).map(g=>withProgress(g,storage));
+    if(prioritize){const priority={started:0,new:1,played:2,unavailable:3,error:4};items.sort((a,b)=>priority[a.status]-priority[b.status]);}
+    return items.map(g=>{const played=g.status==='played',started=g.status==='started',available=played||started||g.status==='new';const label=played?'Review':started?'Continue':g.status==='error'?'Open':'Play';
+      const status=played?`<span>Played</span><strong class="game-score">${g.score}/15</strong>`:started?`<span>Round ${g.round} of 5</span>`:g.status==='unavailable'?'<span>Not scheduled</span>':g.status==='error'?'<span>Couldn’t load</span>':'<span>Not played</span>';
+      return `<article class="game-tile ${played?'is-played':available?'is-available':'is-unavailable'}" data-game="${g.id}"><img class="game-icon" src="${g.icon}" alt="" width="154" height="97"><div class="game-identity"><h2>${g.name}</h2><p>${escape(g.theme|| (g.status==='error'?'Try opening the game':'Check back soon'))}</p></div><div class="game-status">${status}</div>${g.status==='unavailable'?'':`<a class="game-action" href="${g.href}" data-game-id="${g.id}" data-edition="${escape(g.edition||'')}" data-progress="${g.status}" aria-label="${label} ${g.name}">${label}<span aria-hidden="true">→</span></a>`}</article>`;
+    }).join('');
+  }
+  function bindTracking(container,from){if(container.dataset.gameLinksBound)return;container.dataset.gameLinksBound='true';container.addEventListener('click',e=>{const link=e.target.closest('[data-game-id]');if(link)window.GoFigureAnalytics?.track('game_selected',{game:link.dataset.gameId,edition:link.dataset.edition,from,status:link.dataset.progress});});}
+  async function mountRecommendations(container,exclude){if(!container)return;container.dataset.exclude=exclude;const games=await loadDailyGames();if(!document.querySelector('#game .results'))return;container.innerHTML='<h2>Play another game</h2><div class="game-menu">'+cards(games,{exclude,prioritize:true})+'</div>';container.hidden=false;bindTracking(container,'scorecard');}
+  if(typeof window!=='undefined'&&window.addEventListener){const refresh=()=>{const c=document.querySelector('#other-games');if(c&&!c.hidden&&document.querySelector('#game .results'))mountRecommendations(c,c.dataset.exclude);};window.addEventListener('storage',refresh);window.addEventListener('pageshow',refresh);window.addEventListener('focus',refresh);document.addEventListener('visibilitychange',()=>{if(!document.hidden)refresh();});}
+  return {definitions,pacificDate,storageKey,progress,releaseFor,loadDailyGames,cards,bindTracking,mountRecommendations};
+});

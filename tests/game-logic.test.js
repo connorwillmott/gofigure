@@ -287,10 +287,10 @@ test('daily edition loader selects Pacific-date games, scheduled editions, and e
 });
 
 test('entry page removes public query strings before loading app scripts', () => {
-  const html = fs.readFileSync(path.join(root, 'dist/index.html'), 'utf8');
+  const html = fs.readFileSync(path.join(root, 'dist/country/index.html'), 'utf8');
   const bootstrap = fs.readFileSync(path.join(root, 'dist/url-context.js'), 'utf8');
-  const cleanupScript = html.search(/src="\.\/url-context\.js(?:\?[^"]*)?"/);
-  const dailyLoader = html.search(/src="\.\/week\.js(?:\?[^"]*)?"/);
+  const cleanupScript = html.search(/src="\/url-context\.js(?:\?[^"]*)?"/);
+  const dailyLoader = html.search(/src="\/week\.js(?:\?[^"]*)?"/);
   assert.ok(cleanupScript >= 0 && dailyLoader > cleanupScript, 'URL cleanup loads before the daily game loader');
 
   function run(search, hostname) {
@@ -417,9 +417,9 @@ test('v1 and v2 saves preserve the first two rounds and restart at round three',
 });
 
 test('site metadata, structured data, crawler rules, and sitemap stay aligned', () => {
-  const html = fs.readFileSync(path.join(root, 'dist/index.html'), 'utf8');
+  const html = fs.readFileSync(path.join(root, 'dist/country/index.html'), 'utf8');
   assert.match(html, /<title>Go Figure — Daily Country Trivia Game<\/title>/);
-  assert.match(html, /<link rel="canonical" href="https:\/\/www\.playgofigure\.com\/">/);
+  assert.match(html, /<link rel="canonical" href="https:\/\/www\.playgofigure\.com\/country\/">/);
   assert.match(html, /Play a free daily country puzzle/);
   const jsonLdText = html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)?.[1];
   assert.ok(jsonLdText, 'structured data block exists');
@@ -445,9 +445,9 @@ test('site metadata, structured data, crawler rules, and sitemap stay aligned', 
   assert.match(footballHtml, /<meta name="twitter:image" content="https:\/\/www\.playgofigure\.com\/share-preview-football\.png">/);
 });
 
-test('scorecard links stay on the plain homepage with no game or referral query string', () => {
+test('scorecard links stay on the game route with no game or referral query string', () => {
   const game = fs.readFileSync(path.join(root, 'dist/game.js'), 'utf8');
-  assert.match(game, /new URL\("https:\/\/playgofigure\.com\/"\)/);
+  assert.match(game, /new URL\("https:\/\/playgofigure\.com\/country\/"\)/);
   assert.ok(game.includes('I scored ${total}/${MAX_GAME_POINTS}. Can you beat me?\\n${squares}'));
   assert.match(game, /navigator\.clipboard\.writeText\(share\)/);
   assert.match(game, /const shareData = \{text: share\}/);
