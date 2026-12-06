@@ -1,53 +1,53 @@
 {
   "id": "POP-008",
-  "revision": 2,
+  "revision": 3,
   "theme": "Beyoncé · Album Eras",
   "area": "Music",
-  "hook": "Collaborations, album membership and the arc from debut to Renaissance.",
+  "hook": "R&B roots, familiar screen roles and seven album eras.",
   "entity": "answer",
   "entities": "answers",
   "questions": [
     {
       "type": "choice",
-      "answer": "Lemonade",
+      "answer": "Destiny’s Child",
       "year": "Checked December 2026",
-      "source": "https://music.apple.com/us/song/1460432163",
-      "attribution": "Apple Music · Formation",
+      "source": "https://www.sonymusic.co.uk/artist/destinys-child/",
+      "attribution": "Sony Music · Destiny’s Child",
       "additionalSources": [],
       "sourceKeys": [
-        "formation"
+        "beyonce-group"
       ],
-      "detail": "Formation is on Lemonade (2016). All four choices are Beyoncé solo studio albums.",
+      "detail": "Beyoncé, Kelly Rowland and Michelle Williams formed the best-known trio lineup of Destiny’s Child. The other choices are different R&B groups.",
       "rows": [],
       "options": [
-        "Lemonade",
-        "Renaissance",
-        "Beyoncé",
-        "4"
+        "Destiny’s Child",
+        "TLC",
+        "En Vogue",
+        "SWV"
       ],
-      "prompt": "Which album includes “Formation”?",
+      "prompt": "Which group featured Beyoncé, Kelly Rowland and Michelle Williams?",
       "questionNote": "",
       "hideRows": true
     },
     {
       "type": "choice",
-      "answer": "Everything Is Love",
+      "answer": "Houston",
       "year": "Checked December 2026",
-      "source": "https://music.apple.com/us/album/everything-is-love/1400124394",
-      "attribution": "Apple Music · THE CARTERS",
+      "source": "https://www.houstonfirst.com/news/houston-first-celebrates-the-centennial-anniversary-of-womens-right-to-vote-moguls",
+      "attribution": "Houston First · Beyoncé hometown profile",
       "additionalSources": [],
       "sourceKeys": [
-        "carters"
+        "beyonce-hometown"
       ],
-      "detail": "Everything Is Love is their joint 2018 album. Watch the Throne is JAY-Z and Kanye West; 4:44 is a JAY-Z solo album.",
+      "detail": "Beyoncé was born in Houston, Texas. Her hometown’s official tourism organization identifies her as a Houston native.",
       "rows": [],
       "options": [
-        "Everything Is Love",
-        "Watch the Throne",
-        "Dangerously in Love",
-        "4:44"
+        "Houston",
+        "Dallas",
+        "Austin",
+        "San Antonio"
       ],
-      "prompt": "Which album did Beyoncé and JAY-Z release as THE CARTERS?",
+      "prompt": "In which Texas city was Beyoncé born?",
       "questionNote": "",
       "hideRows": true
     },
@@ -102,41 +102,57 @@
     },
     {
       "type": "ranking",
-      "answer": "Original albums · first release",
+      "answer": "Beyoncé’s films · first release",
       "year": "Checked December 2026",
-      "source": "https://music.apple.com/us/artist/beyonc%C3%A9/1419227",
-      "attribution": "Apple Music · Beyoncé catalog",
-      "additionalSources": [],
-      "sourceKeys": [
-        "beyonce-catalog"
+      "source": "https://www.paramount.com/movies/the-fighting-temptations",
+      "attribution": "Paramount · The Fighting Temptations",
+      "additionalSources": [
+        {
+          "url": "https://amblin.com/movie/dreamgirls/",
+          "label": "Amblin · Dreamgirls"
+        },
+        {
+          "url": "https://www.sonypictures.com/movies/obsessed",
+          "label": "Sony Pictures · Obsessed"
+        },
+        {
+          "url": "https://movies.disney.com/the-lion-king-2019",
+          "label": "Disney · The Lion King (2019)"
+        }
       ],
-      "detail": "Original solo-studio-album releases, not anniversary or expanded editions.",
+      "sourceKeys": [
+        "beyonce-fighting",
+        "beyonce-dreamgirls",
+        "beyonce-obsessed",
+        "beyonce-lion-king"
+      ],
+      "detail": "First theatrical releases of these four Beyoncé films: 2003, 2006, 2009 and 2019. The Lion King is the 2019 film in which she voices Nala, not the 1994 original.",
       "rows": [
         [
           "",
-          "Dangerously in Love",
+          "The Fighting Temptations",
           "2003"
         ],
         [
           "",
-          "B’Day",
+          "Dreamgirls",
           "2006"
         ],
         [
           "",
-          "Lemonade",
-          "2016"
+          "Obsessed",
+          "2009"
         ],
         [
           "",
-          "Renaissance",
-          "2022"
+          "The Lion King",
+          "2019"
         ]
       ],
       "options": [],
       "prompt": "Rank from oldest to newest",
-      "rankingTitle": "Original albums · first release",
-      "questionNote": "",
+      "rankingTitle": "Beyoncé’s films · first release",
+      "questionNote": "The Lion King · 2019 version",
       "order": [
         0,
         1,
@@ -230,5 +246,5 @@
     "i am sasha fierce": "i am sasha fierce",
     "self titled": "beyonce"
   },
-  "editorialNotes": "All audio stays off the page; only factual titles and dates are used."
+  "editorialNotes": "Only two final-board albums are named earlier, in the Renaissance odd-one-out question. Group identity, hometown and film chronology replace album trivia that previously exposed six of seven board answers."
 }

@@ -12,7 +12,7 @@ def num(s):
   m,se=s.split(':');return int(m)*60+int(se)
  return float(s.replace(',',''))
 def audit(protected_path=None):
- games=read(BASE/'editions.json');sources=read(BASE/'sources.json');facts=read(BASE/'structured-facts.json');assert len(games)==12;shapes=[]
+ games=read(BASE/'editions.json');sources=read(BASE/'sources.json');facts=read(BASE/'structured-facts.json');assert len(games)==13;shapes=[]
  for g in games:
   assert len(g['questions'])==5;assert [q['type'] for q in g['questions']]==['choice','choice','odd-one-out','ranking','country-board'];catalog={key(n) for n in g['guessNames']}
   for alias,target in g['aliases'].items():assert target in catalog,(g['id'],alias,target)
@@ -40,15 +40,15 @@ def audit(protected_path=None):
  folklore={key(t['name']).split(' feat ')[0] for t in albums['swift-folklore']['tracks']};assert all(key(r[1]) in folklore for r in games[6]['questions'][2]['rows']);assert 'willow' not in folklore and 'willow' in {key(t['name']) for t in albums['swift-evermore']['tracks']}
  renaissance={key(t['name']):t for t in albums['renaissance']['tracks']};assert all(key(r[1]) in renaissance for r in games[7]['questions'][2]['rows']);assert key('Hold Up') not in renaissance and key('Hold Up') in {key(t['name']) for t in albums['lemonade-tracks']['tracks']}
  # Independent curated source-year records, not derived from the displayed order.
- expected_beyonce={'Dangerously in Love':2003,'B’Day':2006,'Lemonade':2016,'Renaissance':2022}
+ expected_beyonce={name:record['year'] for name,record in read(BASE/'upcoming-source-facts.json')['beyonceFilmReleases'].items()}
  for r in games[7]['questions'][3]['rows']:assert expected_beyonce[r[1]]==num(r[2])
  assert not games[10]['questions'][4]['boardClues']
- assert {r[1] for r in games[10]['questions'][4]['rows']}=={'Michael Scott','Andy Bernard','Jim Halpert','Dwight Schrute','Phyllis Vance','Karen Filippelli','Stanley Hudson','Ryan Howard'}
+ assert {r[1] for r in games[10]['questions'][4]['rows']}=={'Jim Halpert','Dwight Schrute','Stanley Hudson','Phyllis Vance','Angela Martin','Oscar Martinez','Kevin Malone','Pam Beesly'}
  assert {r[1] for r in games[2]['questions'][4]['rows']}=={'Snow White','Cinderella','Aurora','Ariel','Belle','Jasmine','Pocahontas','Mulan'}
  # Scheduled content and entry-page bytes captured before this work remain identical.
  protected=read(Path(protected_path)) if protected_path else {}
  for file,digest in protected.items():assert hashlib.sha256((ROOT/file).read_bytes()).hexdigest()==digest,file
- result=dict(status='pass',editions=12,rounds=60,sourceRecords=len(sources),structuredPokemonRecords=len(facts['pokemon']),pickerSpecies=facts['pokemonCatalogSize'],licensedAlbums=len(albums),protectedFilesChecked=len(protected),checks=shapes,limits='Structure and source-record replay are automated. Literary/story facts and non-API source comparisons are documented editorial checks; link reachability alone is not fact verification. No human-player difficulty claim.')
+ result=dict(status='pass',editions=len(games),rounds=sum(len(g['questions']) for g in games),sourceRecords=len(sources),structuredPokemonRecords=len(facts['pokemon']),pickerSpecies=facts['pokemonCatalogSize'],licensedAlbums=len(albums),protectedFilesChecked=len(protected),checks=shapes,limits='Structure and source-record replay are automated. Literary/story facts and non-API source comparisons are documented editorial checks; link reachability alone is not fact verification. No human-player difficulty claim.')
  (BASE/'audit-results.json').write_text(json.dumps(result,ensure_ascii=False,indent=2)+'\n');print({k:v for k,v in result.items() if k!='checks'})
 if __name__=='__main__':
  parser=argparse.ArgumentParser();parser.add_argument('--protected-hashes');args=parser.parse_args();audit(args.protected_hashes)

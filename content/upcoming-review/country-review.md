@@ -1,0 +1,85 @@
+# Country upcoming review — December5,2026
+
+All50 questions for December6–15 reviewed. Decisions below are editorial judgments, supported by source replay; automated playthroughs do not measure human enjoyment.
+
+Past comparison: all seven published Country games were included. The world-forest-leader cohort was replaced with an EU cohort; the island forest-percent opener was replaced with a fresh2024 internet-use sample. Other uses of population/land/economy data have distinct periods, scope or country sets, documented below. No exact upcoming cross-day dataset repeats remain.
+
+## 2026-12-06 — Cities and Countryside
+
+- **Q1 · People living in cities (%) · 2024** — Revised: open with the familiar share living in cities. Four percentage choices remain numerically possible; Singapore and India provide useful contrasts. The old million-plus-city distinction is no longer an unlabeled metric-guess hurdle. [Source](https://api.worldbank.org/v2/country/all/indicator/SP.URB.TOTL.IN.ZS?date=2024&format=json&per_page=400).
+- **Q2 · People living in cities, total · 2024** — Retained: urban headcounts use large and middle-sized recognizable countries. All four choices are people counts, so units do not reveal the answer. [Source](https://api.worldbank.org/v2/country/all/indicator/SP.URB.TOTL?date=2024&format=json&per_page=400).
+- **Q3 · Farmland area · 2024** — Retained: Japan is a fair, recognizable outsider among the five largest farmland totals. The reveal uses its real source rank rather than pretending it is sixth. [Source](https://api.worldbank.org/v2/country/all/indicator/AG.LND.AGRI.K2?date=2024&format=json&per_page=400).
+- **Q4 · People in cities of 1 million+ (%) · 2024** — Revised: explicitly named million-plus-city measure becomes a four-country ordering task. Singapore/Japan/US/Germany give distinct values and familiar geographic anchors; partial relative-order credit remains. [Source](https://api.worldbank.org/v2/country/all/indicator/EN.URB.MCTY.TL.ZS?date=2024&format=json&per_page=400).
+- **Q5 · People living in the countryside, total · 2024** — Retained: complete top ten rural populations. India, China, Pakistan, Indonesia and Bangladesh offer attainable choices; US/Egypt/Vietnam add interesting alternatives. Total population basis is explicit. [Source](https://api.worldbank.org/v2/country/all/indicator/SP.RUR.TOTL?date=2024&format=json&per_page=400).
+
+## 2026-12-07 — The World in 1990
+
+- **Q1 · Life expectancy (years) · 1990** — Retained: historical life expectancy uses one conspicuous year, and familiar Japan/US/China/India/Nigeria contrasts. Other choices stay below100 and need geographic reasoning rather than an impossible-unit shortcut. [Source](https://api.worldbank.org/v2/country/all/indicator/SP.DYN.LE00.IN?date=1990&format=json&per_page=400).
+- **Q2 · People under 15 (%) · 1990** — Retained: the share of children uses a clear age cutoff and historical year. Niger/India/Japan create a strong young-versus-old clue without asking players to name an obscure ratio. [Source](https://api.worldbank.org/v2/country/all/indicator/SP.POP.0014.TO.ZS?date=1990&format=json&per_page=400).
+- **Q3 · Population · 1990** — Retained: 1990 population and an Australian outsider are dated clearly. Current-country labels follow the official historical series; this is not a replay of the 2024 population question. [Source](https://api.worldbank.org/v2/country/all/indicator/SP.POP.TOTL?date=1990&format=json&per_page=400).
+- **Q4 · Average births per woman · 1990** — Retained: births per woman is named before ranking and uses widely separated historical values. India/Brazil versus US/Japan gives partial-credit footholds. [Source](https://api.worldbank.org/v2/country/all/indicator/SP.DYN.TFRT.IN?date=1990&format=json&per_page=400).
+- **Q5 · Landline phone connections, total · 1990** — Retained: complete top ten landline connections in1990, explicitly excluding a modern mobile-phone interpretation. Wealthy, populous countries provide several reasonable guesses. [Source](https://api.worldbank.org/v2/country/all/indicator/IT.MLT.MAIN?date=1990&format=json&per_page=400).
+
+## 2026-12-08 — Fruit Bowl
+
+- **Q1 · Grapes harvested · 2024** — Retained: grapes use China plus familiar wine-country clues in Italy/Spain/France/US. The alternatives are different fruits rather than near-identical coffee/cocoa-style crops. [Source](https://www.fao.org/faostat/en/#data/QCL).
+- **Q2 · Bananas harvested · 2024** — Revised: remove potatoes from a fruit-theme answer list. Bananas, mangoes, oranges and apples all fit the theme and production-by-weight scale; Ecuador supplies a useful banana clue. [Source](https://www.fao.org/faostat/en/#data/QCL).
+- **Q3 · Pineapples harvested · 2024** — Retained: pineapple leaders are a tropical group and Japan is a clear outsider with its true rank55. This gives casual players an achievable round. [Source](https://www.fao.org/faostat/en/#data/QCL).
+- **Q4 · Oranges harvested · 2024** — Retained: oranges have clearly separated Brazil, Spain, US and Japan values. FAO oranges are a specific crop, not all citrus combined; quantities remain tonnes rather than acres/bushels. [Source](https://www.fao.org/faostat/en/#data/QCL).
+- **Q5 · Apples harvested · 2024** — Retained: complete top ten apple producers, not a sampled set. China/US/Turkey/Poland/India/Italy/France offer a broad set of familiar guesses; the displayed cutoff does not split a rounded tie. [Source](https://www.fao.org/faostat/en/#data/QCL).
+
+## 2026-12-09 — The Great Outdoors
+
+- **Q1 · Land covered by forests (%) · 2024** — Retained: forest share has Brazil/Canada and a contrasting Egypt clue. The four land-use choices have compatible percentage scales. [Source](https://api.worldbank.org/v2/country/all/indicator/AG.LND.FRST.ZS?date=2024&format=json&per_page=400).
+- **Q2 · World Heritage Sites · 2026** — Retained: World Heritage Site counts use Italy/China/Greece as recognizable cultural anchors. The2026 UNESCO snapshot is explicit; UNESCO’s current official Italy list confirms62. [Source](https://whc.unesco.org/en/list/stat).
+- **Q3 · Forest area · 2024** — Revised: the world forest leaders already appeared on November29. Replace that cohort with the actual top five EU forest areas and the Netherlands as a real ranked outsider. EU-only scope is visible before answering. [Source](https://api.worldbank.org/v2/country/all/indicator/AG.LND.FRST.K2?date=2024&format=json&per_page=400).
+- **Q4 · Land used for farming (%) · 2024** — Retained: farmland share is a different measure from forest area, with familiar India/US/Brazil/Canada contrasts and meaningful spacing. [Source](https://api.worldbank.org/v2/country/all/indicator/AG.LND.AGRI.ZS?date=2024&format=json&per_page=400).
+- **Q5 · Land protected for nature, total (estimated) · 2024** — Retained: complete top ten protected-land area estimates. Large-country guesses yield footholds. The estimate is labeled and the source retains both same-year inputs; it is not presented as a direct survey of park areas. [Source](https://api.worldbank.org/v2/country/all/indicator/ER.LND.PTLD.ZS?date=2024&format=json&per_page=400).
+
+## 2026-12-10 — The European Union
+
+- **Q1 · Population · 2024** — Retained: Germany/France/Italy/Spain/Poland make a friendly EU-specific population clue. This is a different sample and scope from the earlier global population opener. [Source](https://api.worldbank.org/v2/country/all/indicator/SP.POP.TOTL?date=2024&format=json&per_page=400).
+- **Q2 · People aged 65+ (%) · 2024** — Retained: the over65 percentage is plainly named, uses all percentages, and includes younger Ireland to contrast with Italy/Finland. [Source](https://api.worldbank.org/v2/country/all/indicator/SP.POP.65UP.TO.ZS?date=2024&format=json&per_page=400).
+- **Q3 · Land area · 2024** — Retained: EU land area is scoped before selection. Ireland is a fair outsider among familiar continental countries; real source rank15 is shown afterward. [Source](https://api.worldbank.org/v2/country/all/indicator/AG.LND.TOTL.K2?date=2024&format=json&per_page=400).
+- **Q4 · Life expectancy (years) · 2024** — Retained: named life expectancy ranking uses familiar Spain/Germany/Poland/Bulgaria and four distinct values. It is2024, not a recycled1990 question. [Source](https://api.worldbank.org/v2/country/all/indicator/SP.DYN.LE00.IN?date=2024&format=json&per_page=400).
+- **Q5 · Size of the economy, total (GDP) · 2024** — Retained: complete top ten EU economies. The EU boundary excludes the UK, visibly; five familiar large members provide an approachable route to points. [Source](https://api.worldbank.org/v2/country/all/indicator/NY.GDP.MKTP.CD?date=2024&format=json&per_page=400).
+
+## 2026-12-11 — Dinner Time
+
+- **Q1 · Chicken meat produced · 2024** — Retained: chicken output contrasts US/China/Brazil with India. Rice, milk and potatoes are distinct common foods with production-by-weight units. [Source](https://www.fao.org/faostat/en/#data/QCL).
+- **Q2 · Potatoes harvested · 2024** — Retained: potatoes have strong Ukraine/Russia/Ireland clues. Tomato/orange/rice alternatives are common, distinct crops; no obscure agronomic vocabulary is needed. [Source](https://www.fao.org/faostat/en/#data/QCL).
+- **Q3 · Tomatoes harvested · 2024** — Retained: tomato production leaders plus Japan give a recognizable warm-climate agricultural outsider, with its true rank37. [Source](https://www.fao.org/faostat/en/#data/QCL).
+- **Q4 · Soybeans harvested · 2024** — Retained: soybeans use familiar Brazil/US endpoints and China/India. The middle pair is the challenge; relative-order partial credit prevents one swap wiping out the round. [Source](https://www.fao.org/faostat/en/#data/QCL).
+- **Q5 · Rice harvested · 2024** — Retained: complete top ten rice harvests. India/China and familiar South/Southeast Asian countries give plentiful plausible guesses. The category is harvested production, not exports or cooked-food weight. [Source](https://www.fao.org/faostat/en/#data/QCL).
+
+## 2026-12-12 — Island Hopping
+
+- **Q1 · People using the internet (%) · 2024** — Revised: remove the forest-share repeat three days after Great Outdoors. A newly verified2024 internet-use dataset uses Iceland/UK/Japan/Indonesia/PNG; four percentages remain plausible, with clear island-only scope. [Source](https://api.worldbank.org/v2/country/all/indicator/IT.NET.USER.ZS?date=2024&format=json&per_page=400).
+- **Q2 · Land area · 2024** — Retained: island land area has familiar Indonesia/Japan/UK/Iceland/Maldives contrasts. Competing physical-area choices use the same units and can be distinguished through geography. [Source](https://api.worldbank.org/v2/country/all/indicator/AG.LND.TOTL.K2?date=2024&format=json&per_page=400).
+- **Q3 · Farmland area · 2024** — Retained: farmland totals use a distinct island-country cohort, not the world leaders from December6. The Maldives is a fair outsider; land-area clues help reasoning without revealing a different metric directly. [Source](https://api.worldbank.org/v2/country/all/indicator/AG.LND.AGRI.K2?date=2024&format=json&per_page=400).
+- **Q4 · People per km² · 2024** — Retained: density is named and compared across Japan/UK/Indonesia/Iceland. This uses different countries from the earlier global density ranking. [Source](https://api.worldbank.org/v2/country/all/indicator/EN.POP.DNST?date=2024&format=json&per_page=400).
+- **Q5 · Population · 2024** — Retained: complete top ten island-country populations. Indonesia/Japan/Philippines/UK/Madagascar/SriLanka are accessible guesses; Australia’s exclusion is explicit. [Source](https://api.worldbank.org/v2/country/all/indicator/SP.POP.TOTL?date=2024&format=json&per_page=400).
+
+## 2026-12-13 — Money Talks
+
+- **Q1 · Size of the economy (GDP) · 2024** — Retained: the size of the economy is in familiar dollar amounts, all options are money totals, and no impossible population distractor is present. Its global sample differs from the EU board. [Source](https://api.worldbank.org/v2/country/all/indicator/NY.GDP.MKTP.CD?date=2024&format=json&per_page=400).
+- **Q2 · Goods sold abroad (US$) · 2024** — Retained: goods sold abroad uses trade-heavy Netherlands/Singapore alongside China/Japan/Brazil, offering clues beyond a generic biggest-country list. [Source](https://api.worldbank.org/v2/country/all/indicator/TX.VAL.MRCH.CD.WT?date=2024&format=json&per_page=400).
+- **Q3 · Goods bought from abroad (US$) · 2024** — Retained: imported goods is a distinct, clearly named money total. NewZealand’s real rank58 makes a fair outsider; no near-identical exports option is used here. [Source](https://api.worldbank.org/v2/country/all/indicator/TM.VAL.MRCH.CD.WT?date=2024&format=json&per_page=400).
+- **Q4 · GDP per person (US$) · 2024** — Retained: GDP per person is explicitly distinguished from pay. Familiar US/Germany/China/India contrasts offer partial-credit entry points. [Source](https://api.worldbank.org/v2/country/all/indicator/NY.GDP.PCAP.CD?date=2024&format=json&per_page=400).
+- **Q5 · Household spending, total (US$) · 2024** — Retained: complete top nine household-spending totals. Nine avoids a rounded tie at the tenth-place boundary; the title and final reveal honor that count. [Source](https://api.worldbank.org/v2/country/all/indicator/NE.CON.PRVT.CD?date=2024&format=json&per_page=400).
+
+## 2026-12-14 — Powering the World
+
+- **Q1 · Electricity from coal (%) · 2023** — Retained: coal share uses recognizable SouthAfrica/India/China versus France. All four answers are electricity-source shares rather than incompatible units. [Source](https://api.worldbank.org/v2/country/all/indicator/EG.ELC.COAL.ZS?date=2023&format=json&per_page=400).
+- **Q2 · Electricity from water power (%) · 2023** — Retained: water power has strong Norway/Paraguay/Brazil/Canada clues. Alternatives are familiar power sources, not technical energy-intensity ratios. [Source](https://api.worldbank.org/v2/country/all/indicator/EG.ELC.HYRO.ZS?date=2023&format=json&per_page=400).
+- **Q3 · Electricity from nuclear power (%) · 2023** — Retained: nuclear share and a Brazilian outsider use a clearly named percentage. This can be answered from broad knowledge of France rather than exact memorization. [Source](https://api.worldbank.org/v2/country/all/indicator/EG.ELC.NUCL.ZS?date=2023&format=json&per_page=400).
+- **Q4 · Electricity used per person · 2023** — Retained: electricity per person is named, with Canada/US versus China/India giving intuitive contrasts. Homes, businesses and industry are included explicitly. [Source](https://api.worldbank.org/v2/country/all/indicator/EG.USE.ELEC.KH.PC?date=2023&format=json&per_page=400).
+- **Q5 · Electricity used, total (estimated) · 2023** — Retained: complete top ten total electricity-use estimates, clearly distinguished from per-person usage. China/US/India/Japan/Russia offer approachable guesses; source inputs are retained. [Source](https://api.worldbank.org/v2/country/all/indicator/EG.USE.ELEC.KH.PC?date=2023&format=json&per_page=400).
+
+## 2026-12-15 — Rain or Shine
+
+- **Q1 · Rain and snow per year (mm) · 1991–2020** — Retained: rain and snow use a standard30-year climate average and familiar Indonesia/UK/Australia/Egypt contrasts. The historical period is visible, not passed off as today’s weather. [Source](https://cckpapi.worldbank.org/cckp/v1/cru-x0.5_climatology_pr_climatology_annual_1991-2020_mean_historical_cru_ts4.08_mean/all_countries?_format=json).
+- **Q2 · Summer–winter temperature difference (°C) · 1991–2020** — Revised: replace vague seasonal temperature change with summer–winter temperature difference. Russia/Canada versus Singapore explains the concept; the reveal distinguishes seasonal variation from global warming. [Source](https://cckpapi.worldbank.org/cckp/v1/cru-x0.5_climatology_tas_climatology_seasonal_1991-2020_mean_historical_cru_ts4.08_mean/all_countries?_format=json).
+- **Q3 · Average daily highs in the Americas (°C) · 1991–2020** — Retained: warmest average daily highs are scoped to the Americas. Canada is an intuitive outsider; actual source ranks and rounded ties remain honest. [Source](https://cckpapi.worldbank.org/cckp/v1/cru-x0.5_climatology_tasmax_climatology_annual_1991-2020_mean_historical_cru_ts4.08_mean/all_countries?_format=json).
+- **Q4 · Average daily low (°C) · 1991–2020** — Retained: average daily lows are named before ranking and span positive/negative values across Brazil/Egypt/UK/Canada. It tests climate intuition, not obscure units. [Source](https://cckpapi.worldbank.org/cckp/v1/cru-x0.5_climatology_tasmin_climatology_annual_1991-2020_mean_historical_cru_ts4.08_mean/all_countries?_format=json).
+- **Q5 · Average yearly temperature (°C) · 1991–2020** — Retained: complete top ten warmest EU climates in1991–2020. Malta/Cyprus/Portugal/Greece/Spain/Italy offer several familiar guesses, with scope visible before typing. [Source](https://cckpapi.worldbank.org/cckp/v1/cru-x0.5_climatology_tas_climatology_annual_1991-2020_mean_historical_cru_ts4.08_mean/all_countries?_format=json).

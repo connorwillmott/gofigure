@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "revision": 3,
+  "revision": 4,
   "id": "THEME-rain-or-shine",
   "themeId": "rain-or-shine",
   "theme": "Rain or Shine",
@@ -102,14 +102,14 @@
     },
     {
       "level": "Moderate",
-      "answer": "Seasonal temperature change (°C)",
+      "answer": "Summer–winter temperature difference (°C)",
       "aliases": [
         "Seasonal temperature change (°C)",
         "Seasonal average temperature range"
       ],
       "hot": [],
       "warm": [],
-      "detail": "Difference between the warmest and coolest seasonal mean temperatures, averaged over 1991–2020. Reported for 194 countries. Values are rounded to one decimal place. Difference between the highest and lowest of the four CCKP seasonal mean-temperature values (Dec–Feb, Mar–May, Jun–Aug, Sep–Nov).",
+      "detail": "Difference between the warmest and coldest three-month seasons, using 1991–2020 averages. This is the seasonal temperature range, not a change caused by global warming and not a single day’s high and low. Country-wide averages; territories are excluded. Values use one decimal place.",
       "source": "https://cckpapi.worldbank.org/cckp/v1/cru-x0.5_climatology_tas_climatology_seasonal_1991-2020_mean_historical_cru_ts4.08_mean/all_countries?_format=json",
       "sourceApi": "https://cckpapi.worldbank.org/cckp/v1/cru-x0.5_climatology_tas_climatology_seasonal_1991-2020_mean_historical_cru_ts4.08_mean/all_countries?_format=json",
       "attribution": "World Bank Climate Change Knowledge Portal · observed CRU TS4.08",
@@ -186,7 +186,7 @@
       "type": "choice",
       "questionNote": "",
       "options": [
-        "Seasonal temperature change (°C)",
+        "Summer–winter temperature difference (°C)",
         "Average yearly temperature (°C)",
         "Rainy days per year",
         "Snowy days per year"

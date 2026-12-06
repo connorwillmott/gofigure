@@ -20,7 +20,7 @@ for(const width of [390,1280])for(const g of games)test(`${g.id} ${g.theme} · $
  await page.reload();await page.evaluate(()=>window.GoFigureCatalog);await expect(page.getByRole('heading',{name:'15 / 15',exact:true})).toBeVisible();await page.getByRole('button',{name:'Review answers',exact:true}).click();await expect(page.locator('.points-earned')).toContainText('2 / 2');expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBe(width);expect(errors).toEqual([]);
 });
 
-for(const [instant,expected] of [['2026-12-03T07:59:59Z',null],['2026-12-03T08:00:00Z','POP-001'],['2026-12-04T07:59:59Z','POP-001'],['2026-12-04T08:00:00Z','POP-002'],['2026-12-15T08:00:00Z',null]])test('Pacific release boundary '+instant,async({page})=>{
+for(const [instant,expected] of [['2026-12-03T07:59:59Z',null],['2026-12-03T08:00:00Z','POP-001'],['2026-12-04T07:59:59Z','POP-001'],['2026-12-04T08:00:00Z','POP-002'],['2026-12-15T08:00:00Z','POP-013'],['2026-12-16T08:00:00Z',null]])test('Pacific release boundary '+instant,async({page})=>{
  await setDay(page,instant);await page.goto('/pop/?game=POP-012&day=12');const c=await page.evaluate(()=>window.GoFigureCatalog);expect(c.edition).toBe(expected);await expect(page).toHaveURL(/\/pop\/$/);await expect(page.locator('.pop-review-nav')).toHaveCount(0);if(!expected)await expect(page.locator('#game')).toContainText('not scheduled yet');
 });
 test('public score share and analytics use the separate Pop namespace',async({page,context})=>{

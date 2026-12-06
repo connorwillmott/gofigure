@@ -1,0 +1,80 @@
+"""December 5 review corrections and the next approved day. Replayed by curate.py."""
+def revise(games,sources,src,choice,odd,rank,board):
+ original_keys=set(sources)
+ byid={g['id']:g for g in games}
+ hp=src('potter-official-journey','https://broadway.harrypottertheplay.com/resources/journey-to-the-eighth-story/','Harry Potter and the Cursed Child · official story recap','Official year-by-year recap: Harry boards the train in Year One; Buckbeak and Sirius escape in Year Three; Yule Ball Year Four; Battle of Hogwarts Year Seven.')
+ g=byid['POP-006'];q=g['questions'][3];q['rows'][0]=['','Harry boards the Hogwarts Express','1'];q['sourceKeys']=[hp];q['detail']='Harry boards the Hogwarts Express in Year 1, Sirius escapes on Buckbeak in Year 3, the Yule Ball takes place in Year 4, and the Battle of Hogwarts in Year 7.'
+ # The show itself, distributed by its licensed broadcaster, is a primary source.
+ joey=src('joey-greeting','https://www.youtube.com/watch?v=j4GqaLOnFBA','TBS · Joey’s funniest moments','Official licensed Friends compilation and description identify Joey’s signature greeting: How you doin? The description also names all six main friends.')
+ sources['friends']=dict(sources[joey]);sources['friends']['verification']='Official licensed broadcaster’s description names Ross and Monica Geller, Chandler Bing, Phoebe Buffay, Joey Tribbiani and Rachel Green.'
+ g=byid['POP-010'];g['questions'][1]=choice('Which greeting is Joey’s catchphrase?','How you doin’?', ['We were on a break!','Oh. My. God!','I know!'],joey,'Joey’s signature greeting is “How you doin’?” The other choices are familiar lines associated with Ross, Janice and Monica.')
+ g['editorialNotes']='An intentionally welcoming comfort-TV day. The final board is the natural complete six-person cast, with five guesses; it is not padded with arbitrary recurring characters.'
+ guide=src('friends-licensed-guide','https://www.directv.com/insider/the-20-best-friends-episodes-to-watch-on-hbo-max/','DIRECTV · Friends episode guide','Licensed distributor’s guide identifies the pilot 1×01, Ross Finds Out 2×07, Proposal 6×24/25 and Phoebe’s Wedding 10×12, with plot summaries. Cross-check against official licensed show clips; replaces fan-maintained TVmaze citation.')
+ kiss=src('friends-central-perk-kiss','https://www.youtube.com/watch?v=D7iXH6MQZv0','TBS · Ross and Rachel’s first kiss','Official licensed TBS clip of Ross and Rachel’s Central Perk kiss from The One Where Ross Finds Out.')
+ wedding=src('friends-wedding-clip','https://www.youtube.com/watch?v=HFTa1djnP58','Comedy Central UK · Phoebe and Mike’s wedding','Official licensed broadcaster’s clip of the Season 10 wedding; licensed distributor listing corroborates season 10 episode 12.')
+ g['questions'][3]['sourceKeys']=[guide,kiss,wedding,'phoebe-wedding']
+ g['questions'][3]['questionNote']='Original series · seasons 1–10'
+ # Pin the corporate exception to a season before later ownership and role changes.
+ g=byid['POP-011'];g['questions'][2]['questionNote']='US series · Season 2';g['questions'][2]['prompt']='Who isn’t a Scranton branch employee?';g['questions'][2]['detail']='In Season 2, David Wallace is Dunder Mifflin’s corporate CFO in New York. Michael, Dwight, Jim and Pam work at the Scranton branch.'
+ pilot=src('office-pilot-roles','https://officeladies.com/transcript-ep-001-the-pilot','Office Ladies · The Pilot','Firsthand cast rewatch of Season 1 introduces the branch and its roles; Pam is receptionist, Jim and Dwight are sales representatives. Season 1 office-based sales roster also includes Stanley and Phyllis.')
+ accountants=src('office-accountants','https://www.youtube.com/watch?v=ggqQ-H-qhxA','The Office · The Accountants','Official licensed clip and description identify the complete three-person accounting department: Angela, Oscar and Kevin.')
+ phyllis=src('office-phyllis-role','https://officeladies.com/transcript-ep-260-all-about-phyllis-lapin','Office Ladies · Phyllis Lapin','Cast’s show-bible discussion identifies Phyllis as a sales representative.')
+ stanley=src('office-stanley-role','https://officeladies.com/transcript-ep-243-all-about-stanley-hudson','Office Ladies · Stanley Hudson','Cast’s show-bible discussion identifies Stanley as a sales representative.')
+ names=['Jim Halpert','Dwight Schrute','Stanley Hudson','Phyllis Vance','Angela Martin','Oscar Martinez','Kevin Malone','Pam Beesly']
+ g['questions'][4]=board('Scranton’s sales, accounting & reception staff',names,[pilot,accountants,phyllis,stanley],'Season 1: four office-based salespeople (Jim, Dwight, Stanley and Phyllis), three accountants (Angela, Oscar and Kevin), and receptionist Pam. Managers, traveling salesman Todd Packer, HR, temporary staff and other departments are excluded. Phyllis Lapin is accepted.')
+ g['questions'][4]['boardHintNote']='Season 1 · office-based staff in these three roles'
+ g['guessNames']=sorted(set(g['guessNames']+names));g['aliases'].update({'phyllis lapin':'phyllis vance','kevin':'kevin malone','angela':'angela martin','oscar':'oscar martinez','pam':'pam beesly','pam halpert':'pam beesly'})
+ g['hook']='Beets, branch life, big story moments and familiar desk staff.';g['editorialNotes']='The final board is a complete role-based Season 1 cohort, replacing a single-episode sales-call memory test. Four salespeople, three accountants and one receptionist; office-based staff only.'
+ # Membership is correct, but “studio albums” is debatable for the film soundtrack
+ # and the US LP assembled from an EP and singles. The official core catalog is clear.
+ g=byid['POP-009'];q=g['questions'][4];q['answer']=q['boardTitle']='Seven core-catalog albums · 1966–1970';q['boardHintNote']='Original core catalog · no compilations or later reissues';q['detail']='The seven 1966–1970 albums in the Beatles’ original core catalog: Revolver through Let It Be. Includes Magical Mystery Tour and the original Yellow Submarine soundtrack; excludes later compilations and Yellow Submarine Songtrack.'
+ g=byid['POP-003'];g['questions'][2]['prompt']='Which film was released after 1999?';g['questions'][2]['questionNote']='Animated originals · first theatrical release'
+ g=byid['POP-012'];g['questions'][0]['questionNote']='Mario Kart 8 Deluxe';g['questions'][2]['questionNote']='Mario Kart 8 Deluxe · base-game cups';g['questions'][4]['boardHintNote']='Mario Kart 8 Deluxe · base-game cups'
+ # New day: a complete published song program, with no selection of toy factions.
+ frozen=src('frozen-film','https://movies.disney.com/frozen/','Disney · Frozen (2013)','Official film synopsis names Anna, Elsa, Kristoff, Sven and Olaf, identifies Arendelle, and credits Josh Gad as Olaf in its image captions. Release November 27, 2013.')
+ songs=src('frozen-songs','https://www.disneymusicemporium.com/product/XVLP359/frozen-the-songs-vinyl','Walt Disney Records · Frozen: The Songs','Official ten-track song album: eight distinct songs, plus For the First Time in Forever (Reprise) and Demi Lovato’s Let It Go (Single Version). This closed song program excludes the separate score program, demos and sequels.')
+ tangled=src('tangled-film','https://movies.disney.com/tangled','Disney · Tangled','Official original animated film record: November 24, 2010; Rapunzel is its heroine.')
+ ralph=src('ralph-film','https://movies.disney.com/wreck-it-ralph','Disney · Wreck-It Ralph','Official original animated film record: November 2, 2012.')
+ moana=src('moana-film','https://movies.disney.com/moana','Disney · Moana','Official original animated film record: November 23, 2016.')
+ encanto=src('encanto-film','https://movies.disney.com/encanto','Disney · Encanto','Official original animated film record: November 24, 2021.')
+ names=['Frozen Heart','Do You Want to Build a Snowman?','For the First Time in Forever','Love Is an Open Door','Let It Go','Reindeer(s) Are Better Than People','In Summer','Fixer Upper']
+ g=dict(id='POP-013',revision=2,theme='Frozen · A Little Snow Magic',area='Movies',hook='Arendelle, familiar voices and songs you can almost hear.',entity='answer',entities='answers',questions=[
+ choice('Who voices Olaf in Frozen?','Josh Gad',['Jonathan Groff','Idina Menzel','Kristen Bell'],frozen,'Josh Gad voices Olaf. Jonathan Groff plays Kristoff, Idina Menzel plays Elsa and Kristen Bell plays Anna.',context='2013 film · English-language cast'),
+ choice('What is Anna and Elsa’s kingdom called?','Arendelle',['Agrabah','Corona','DunBroch'],frozen,'Anna and Elsa live in Arendelle. The other choices are kingdoms from Aladdin, Tangled and Brave.',context='Frozen · 2013 film'),
+ odd('Who isn’t a Frozen lead character?',[(n,'Frozen') for n in ['Anna','Elsa','Kristoff','Sven']],('Rapunzel','Tangled'),[frozen,tangled],'Rapunzel is the heroine of Tangled. Anna, Elsa, Kristoff and Sven are Frozen characters. Rapunzel’s brief background cameo does not make her a Frozen lead.'),
+ rank('Rank from oldest to newest',[('Wreck-It Ralph',2012),('Frozen',2013),('Moana',2016),('Encanto',2021)],[ralph,frozen,moana,encanto],'First theatrical releases of the original animated films: 2012, 2013, 2016 and 2021. Remakes, sequels and streaming dates are excluded.','Animated originals · first release'),
+ board('Eight songs · Frozen: The Songs',names,songs,'The eight distinct songs on the official Frozen: The Songs album. The reprise and Demi Lovato’s end-credit version repeat existing song titles. Score tracks, demos and Frozen II songs are outside this album’s song set.')],guessNames=names+['For the First Time in Forever (Reprise)','Into the Unknown','Show Yourself','Lost in the Woods','Some Things Never Change','When I Am Older','All Is Found','Vuelie','Heimr Àrnadalr','Making Today a Perfect Day','Let It Go (Single Version)'],aliases={'reindeers are better than people':'reindeer s are better than people','reindeer are better than people':'reindeer s are better than people','do you wanna build a snowman':'do you want to build a snowman','snowman':'do you want to build a snowman','first time in forever':'for the first time in forever'},editorialNotes='The board uses the complete distinct-song set on a named official song album, with the reprise, cover and score exclusions visible. No soundtrack-order question supplies board answers earlier in the day.')
+ g['questions'][3]['rankingDirection']='ascending';g['questions'][4]['boardHintNote']='2013 film · no reprises, end-credit cover or score tracks'
+ games.append(g)
+ for key in set(sources)-original_keys:sources[key]['checked']='2026-12-05'
+ sources['friends']['checked']='2026-12-05'
+ # Second end-user pass: earlier rounds must not supply five final-board answers.
+ cast=src('friends-main-cast','https://www.youtube.com/watch?v=j4GqaLOnFBA','TBS · Friends original main cast','Licensed broadcaster’s full cast description pairs Rachel/Jennifer Aniston, Monica/Courteney Cox, Phoebe/Lisa Kudrow, Joey/Matt LeBlanc, Chandler/Matthew Perry, Ross/David Schwimmer.')
+ g=byid['POP-010'];actors=['Jennifer Aniston','Courteney Cox','Lisa Kudrow','Matt LeBlanc','Matthew Perry','David Schwimmer']
+ g['questions'][4]=board('The six actors who play the main Friends',actors,cast,'Jennifer Aniston plays Rachel, Courteney Cox plays Monica, Lisa Kudrow plays Phoebe, Matt LeBlanc plays Joey, Matthew Perry plays Chandler and David Schwimmer plays Ross. Character names do not count on this actors board.')
+ g['questions'][4]['boardHintNote']='Original series · actors’ names, not character names'
+ g['guessNames']=actors+['Paul Rudd','Tom Selleck','Maggie Wheeler','James Michael Tyler','Christina Applegate','Reese Witherspoon','Hank Azaria','Giovanni Ribisi']
+ g['aliases']={'aniston':'jennifer aniston','cox':'courteney cox','courtney cox':'courteney cox','kudrow':'lisa kudrow','leblanc':'matt leblanc','le blanc':'matt leblanc','matt le blanc':'matt leblanc','perry':'matthew perry','schwimmer':'david schwimmer','jen aniston':'jennifer aniston'}
+ g['editorialNotes']='Welcoming character trivia leads to an actors board. All six character names appear earlier, so asking for the six actors preserves recall rather than letting players copy five revealed answers.'
+ group=src('beyonce-group','https://www.sonymusic.co.uk/artist/destinys-child/','Sony Music · Destiny’s Child','Record label’s artist biography identifies Beyoncé Knowles, Kelly Rowland and Michelle Williams as Destiny’s Child.')
+ hometown=src('beyonce-hometown','https://www.houstonfirst.com/news/houston-first-celebrates-the-centennial-anniversary-of-womens-right-to-vote-moguls','Houston First · Beyoncé hometown profile','Houston’s official destination-marketing organization identifies Beyoncé as born in Houston and a Houston native.')
+ fighting=src('beyonce-fighting','https://www.paramount.com/movies/the-fighting-temptations','Paramount · The Fighting Temptations','Studio record gives 2003 and credits Beyoncé Knowles as Lilly.')
+ dream=src('beyonce-dreamgirls','https://amblin.com/movie/dreamgirls/','Amblin · Dreamgirls','Producing studio’s film record gives 2006 and credits Beyoncé Knowles as Deena Jones.')
+ obsessed=src('beyonce-obsessed','https://www.sonypictures.com/movies/obsessed','Sony Pictures · Obsessed','Studio’s film record gives 2009 and names Beyoncé Knowles as Sharon.')
+ lion=src('beyonce-lion-king','https://movies.disney.com/the-lion-king-2019','Disney · The Lion King (2019)','Studio’s film record gives July 19, 2019 and credits Beyoncé Knowles-Carter in the cast; she voices Nala. This is the 2019 film, not the 1994 animated original.')
+ g=byid['POP-008'];g['questions'][0]=choice('Which group featured Beyoncé, Kelly Rowland and Michelle Williams?', 'Destiny’s Child',['TLC','En Vogue','SWV'],group,'Beyoncé, Kelly Rowland and Michelle Williams formed the best-known trio lineup of Destiny’s Child. The other choices are different R&B groups.')
+ g['questions'][1]=choice('In which Texas city was Beyoncé born?','Houston',['Dallas','Austin','San Antonio'],hometown,'Beyoncé was born in Houston, Texas. Her hometown’s official tourism organization identifies her as a Houston native.')
+ g['questions'][3]=rank('Rank from oldest to newest',[('The Fighting Temptations',2003),('Dreamgirls',2006),('Obsessed',2009),('The Lion King',2019)],[fighting,dream,obsessed,lion],'First theatrical releases of these four Beyoncé films: 2003, 2006, 2009 and 2019. The Lion King is the 2019 film in which she voices Nala, not the 1994 original.','Beyoncé’s films · first release')
+ g['questions'][3]['rankingDirection']='ascending';g['questions'][3]['questionNote']='The Lion King · 2019 version'
+ g['hook']='R&B roots, familiar screen roles and seven album eras.'
+ g['editorialNotes']='Only two final-board albums are named earlier, in the Renaissance odd-one-out question. Group identity, hometown and film chronology replace album trivia that previously exposed six of seven board answers.'
+ ursula=src('ursula-song','https://www.disneyplus.com/explore/articles/disney-villains','Disney+ · Disney villains','Official studio feature identifies Ursula from The Little Mermaid and her signature song Poor Unfortunate Souls.')
+ g=byid['POP-003'];g['questions'][0]=choice('Who sings “Poor Unfortunate Souls”?','Ursula',['Jafar','Scar','Hades'],ursula,'Ursula sings “Poor Unfortunate Souls” in the animated The Little Mermaid. The other choices are villains from Aladdin, The Lion King and Hercules.',context='Original animated Disney films')
+ # Naming four princesses as MC options previously supplied most of the board.
+ # Likewise the MCU phase question need not list four members of its hero board.
+ g=byid['POP-005'];g['questions'][2]['rows']=[['',n,'Phase One'] for n in ['Iron Man','Iron Man 2','Thor','The Avengers']]
+ g['questions'][2]['detail']='Iron Man, Iron Man 2, Thor and The Avengers are Phase One films. Guardians of the Galaxy opened in 2014 during Phase Two.'
+ for key in set(sources)-original_keys:sources[key]['checked']='2026-12-05'
+ # Only future content changes revision; already-played saves and bytes stay fixed.
+ for g in games:
+  if g['id'] not in ['POP-001','POP-002','POP-007','POP-013']:g['revision']=3

@@ -653,6 +653,9 @@ def main():
         if hashlib.sha256(pending[output / name].encode()).hexdigest() != expected:
             raise ValueError(f'Refusing to change published edition {name}')
     for path, content in pending.items():
+        # Preserve published bytes when only JSON key order differs on rebuild.
+        if path.exists() and json.loads(path.read_text()) == json.loads(content):
+            continue
         path.write_text(content)
 
 if __name__ == "__main__":

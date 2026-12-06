@@ -223,6 +223,8 @@ chili=src('office-chili','https://officeladies.com/transcript-ep-102-casual-frid
 GAMES[10]['questions'][4]['sourceKeys'].append(chili)
 from editorial_pass import revise
 revise(GAMES,SOURCES,src,choice,odd,rank,board)
+from upcoming_pass import revise as revise_upcoming
+revise_upcoming(GAMES,SOURCES,src,choice,odd,rank,board)
 # Keep citations consistent after URL repairs.
 for g in GAMES:
  for q in g['questions']:

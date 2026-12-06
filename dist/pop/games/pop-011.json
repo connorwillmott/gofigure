@@ -1,9 +1,9 @@
 {
   "id": "POP-011",
-  "revision": 2,
+  "revision": 3,
   "theme": "The Office · Scranton",
   "area": "TV",
-  "hook": "Familiar office roles, big story moments and an eight-person sales-call board.",
+  "hook": "Beets, branch life, big story moments and familiar desk staff.",
   "entity": "answer",
   "entities": "answers",
   "questions": [
@@ -67,7 +67,7 @@
         "office",
         "wallace"
       ],
-      "detail": "David Wallace is the corporate CFO when introduced. The other four work at the Scranton branch. This is not a claim about every character’s job throughout all nine seasons.",
+      "detail": "In Season 2, David Wallace is Dunder Mifflin’s corporate CFO in New York. Michael, Dwight, Jim and Pam work at the Scranton branch.",
       "rows": [
         [
           "",
@@ -91,8 +91,8 @@
         ]
       ],
       "options": [],
-      "prompt": "Who works at corporate, not the Scranton branch?",
-      "questionNote": "Roles when introduced · US series",
+      "prompt": "Who isn’t a Scranton branch employee?",
+      "questionNote": "US series · Season 2",
       "oddRule": true,
       "oddOut": {
         "flag": "",
@@ -156,26 +156,32 @@
     },
     {
       "type": "country-board",
-      "answer": "Sales-call partners · “Traveling Salesmen”",
+      "answer": "Scranton’s sales, accounting & reception staff",
       "year": "Checked December 2026",
-      "source": "https://officeladies.com/transcript-ep-41-traveling-salesmen",
-      "attribution": "Office Ladies · Traveling Salesmen",
-      "additionalSources": [],
-      "sourceKeys": [
-        "traveling-salesmen"
+      "source": "https://officeladies.com/transcript-ep-001-the-pilot",
+      "attribution": "Office Ladies · The Pilot",
+      "additionalSources": [
+        {
+          "url": "https://www.youtube.com/watch?v=ggqQ-H-qhxA",
+          "label": "The Office · The Accountants"
+        },
+        {
+          "url": "https://officeladies.com/transcript-ep-260-all-about-phyllis-lapin",
+          "label": "Office Ladies · Phyllis Lapin"
+        },
+        {
+          "url": "https://officeladies.com/transcript-ep-243-all-about-stanley-hudson",
+          "label": "Office Ladies · Stanley Hudson"
+        }
       ],
-      "detail": "In Traveling Salesmen, four pairs go out: Michael and Andy, Jim and Dwight, Phyllis and Karen, Stanley and Ryan. Everyone in those four pairs counts, including manager Michael. Phyllis is known as Phyllis Lapin at this point; either surname is accepted.",
+      "sourceKeys": [
+        "office-pilot-roles",
+        "office-accountants",
+        "office-phyllis-role",
+        "office-stanley-role"
+      ],
+      "detail": "Season 1: four office-based salespeople (Jim, Dwight, Stanley and Phyllis), three accountants (Angela, Oscar and Kevin), and receptionist Pam. Managers, traveling salesman Todd Packer, HR, temporary staff and other departments are excluded. Phyllis Lapin is accepted.",
       "rows": [
-        [
-          "",
-          "Michael Scott",
-          ""
-        ],
-        [
-          "",
-          "Andy Bernard",
-          ""
-        ],
         [
           "",
           "Jim Halpert",
@@ -188,32 +194,42 @@
         ],
         [
           "",
-          "Phyllis Vance",
-          ""
-        ],
-        [
-          "",
-          "Karen Filippelli",
-          ""
-        ],
-        [
-          "",
           "Stanley Hudson",
           ""
         ],
         [
           "",
-          "Ryan Howard",
+          "Phyllis Vance",
+          ""
+        ],
+        [
+          "",
+          "Angela Martin",
+          ""
+        ],
+        [
+          "",
+          "Oscar Martinez",
+          ""
+        ],
+        [
+          "",
+          "Kevin Malone",
+          ""
+        ],
+        [
+          "",
+          "Pam Beesly",
           ""
         ]
       ],
       "options": [],
-      "boardTitle": "Sales-call partners · “Traveling Salesmen”",
+      "boardTitle": "Scranton’s sales, accounting & reception staff",
       "boardLimit": 8,
       "unrankedBoard": true,
       "hideBoardValues": true,
       "boardClues": [],
-      "boardHintNote": "“Traveling Salesmen” · US series"
+      "boardHintNote": "Season 1 · office-based staff in these three roles"
     }
   ],
   "guessNames": [
@@ -252,7 +268,8 @@
     "karen": "karen filippelli",
     "ryan": "ryan howard",
     "phyllis": "phyllis vance",
-    "phyllis lapin": "phyllis vance"
+    "phyllis lapin": "phyllis vance",
+    "oscar": "oscar martinez"
   },
-  "editorialNotes": "No separate character-clue matching round. The final board is a complete set of people in four documented pairs; the episode scope is visible before guessing."
+  "editorialNotes": "The final board is a complete role-based Season 1 cohort, replacing a single-episode sales-call memory test. Four salespeople, three accountants and one receptionist; office-based staff only."
 }

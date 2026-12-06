@@ -155,6 +155,9 @@ def build(directory):
     pending[ROOT / 'content/nfl-expansion-sources.json'] = json.dumps(dict(provenance='Frozen local nflverse snapshots with explicitly cited official NFL corrections; source replay is not a fresh data download.', inputSha256=fingerprints, correctionsSha256=hashlib.sha256(CORRECTIONS.read_bytes()).hexdigest(), tables=sources), ensure_ascii=False) + '\n'
     # Finish constructing the entire batch before replacing any review files.
     for path, content in pending.items():
+        # Preserve published bytes when only JSON key order differs on rebuild.
+        if path.exists() and json.loads(path.read_text()) == json.loads(content):
+            continue
         path.write_text(content)
     print('Built 20 review-only NFL editions / 100 rounds. Public schedule and original days untouched.')
 

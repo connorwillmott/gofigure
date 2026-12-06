@@ -7,7 +7,7 @@ ROOT=Path(__file__).resolve().parents[1];BASE=ROOT/'content/pop-culture';OUT=ROO
 def outputs():
  games=json.loads((BASE/'editions.json').read_text());schedule=json.loads((BASE/'release-schedule.json').read_text());byid={g['id']:g for g in games};releases=schedule['releases']
  assert schedule['status']=='approved' and schedule['timeZone']=='America/Los_Angeles'
- assert len(releases)==len(games)==12 and len({r['edition'] for r in releases})==12
+ assert len(releases)==len(games)>=13 and len({r['edition'] for r in releases})==len(games)
  assert [r['date'] for r in releases]==[(date.fromisoformat(schedule['startDate'])+timedelta(days=i)).isoformat() for i in range(len(releases))]
  result={'share-preview.png':(BASE/'share-preview.png').read_bytes(),'index.html':(BASE/'public-index.html').read_bytes(),'catalog.js':(BASE/'public-catalog.js').read_bytes(),'pop.css':(BASE/'pop.css').read_bytes(),'schedule.json':(BASE/'release-schedule.json').read_bytes()}
  for i,r in enumerate(releases,1):
@@ -21,4 +21,4 @@ if __name__=='__main__':
   path=OUT/file
   if args.check:assert path.read_bytes()==data,f'Stale published Pop file: {file}'
   else:path.parent.mkdir(parents=True,exist_ok=True);path.write_bytes(data)
- print('Pop Culture: 12 approved daily editions, December 3–14, Pacific midnight; '+('verified.' if args.check else 'built.'))
+ schedule=json.loads((BASE/'release-schedule.json').read_text());print(f"Pop Culture: {len(schedule['releases'])} approved editions, {schedule['startDate']}–{schedule['releases'][-1]['date']}, Pacific midnight; "+('verified.' if args.check else 'built.'))

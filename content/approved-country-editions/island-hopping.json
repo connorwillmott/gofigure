@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "revision": 3,
+  "revision": 4,
   "id": "THEME-island-hopping",
   "themeId": "island-hopping",
   "theme": "Island Hopping",
@@ -9,79 +9,79 @@
     {
       "totalMeasure": false,
       "type": "choice",
-      "answer": "Land covered by forests (%)",
+      "answer": "People using the internet (%)",
       "rows": [
         [
-          "🇵🇬",
-          "Papua New Guinea",
-          "75.2",
+          "🇮🇸",
+          "Iceland",
+          "98.2",
+          2
+        ],
+        [
+          "🇬🇧",
+          "United Kingdom",
+          "95.5",
           5
         ],
         [
           "🇯🇵",
           "Japan",
-          "68.3",
-          10
+          "85.5",
+          15
         ],
         [
           "🇮🇩",
           "Indonesia",
-          "50.7",
-          20
+          "72.8",
+          25
         ],
         [
-          "🇵🇭",
-          "Philippines",
-          "24.8",
-          28
-        ],
-        [
-          "🇮🇸",
-          "Iceland",
-          "0.6",
-          45
-        ],
-        [
-          "🇫🇯",
-          "Fiji",
-          "61.7",
-          11
+          "🇵🇬",
+          "Papua New Guinea",
+          "18.8",
+          40
         ],
         [
           "🇳🇿",
           "New Zealand",
-          "38.9",
-          25
+          "93.5",
+          8
         ],
         [
-          "🇨🇺",
-          "Cuba",
-          "34.9",
-          26
-        ],
-        [
-          "🇱🇰",
-          "Sri Lanka",
-          "34.4",
-          27
+          "🇫🇯",
+          "Fiji",
+          "74.7",
+          23
         ],
         [
           "🇸🇬",
           "Singapore",
-          "21.8",
-          29
+          "94.4",
+          6
+        ],
+        [
+          "🇵🇭",
+          "Philippines",
+          "67.3",
+          32
+        ],
+        [
+          "🇱🇰",
+          "Sri Lanka",
+          "54.6",
+          35
         ]
       ],
       "year": "2024",
-      "source": "https://api.worldbank.org/v2/country/all/indicator/AG.LND.FRST.ZS?date=2024&format=json&per_page=400",
-      "attribution": "World Bank",
-      "detail": "Land covered by forests (%). Island and archipelagic countries only; Australia is treated as a continent. Ranked among 45 countries reporting the same source year; territories are excluded. All values use one decimal place.",
-      "indicatorCode": "AG.LND.FRST.ZS",
+      "source": "https://api.worldbank.org/v2/country/all/indicator/IT.NET.USER.ZS?date=2024&format=json&per_page=400",
+      "attribution": "World Bank / ITU",
+      "detail": "People who used the internet in the past three months, as a share of the whole population. Includes phone and computer use; this counts people, not internet contracts. Island countries with a 2024 observation only; Australia is excluded as a continent. All figures use one decimal place.",
+      "indicatorCode": "IT.NET.USER.ZS",
       "options": [
-        "Land covered by forests (%)",
-        "Land used for farming (%)",
+        "People using the internet (%)",
         "People living in cities (%)",
-        "Land protected for nature (%)"
+        "Homes with electricity (%)",
+        "Land covered by forests (%)"
       ],
       "questionNote": "Island countries only; Australia is excluded as a continent.",
       "unitFormat": {
@@ -89,9 +89,9 @@
         "suffix": "%",
         "hideInQuestion": true
       },
-      "metricFamily": "land",
+      "metricFamily": "everyday-life",
       "sourceScope": "Islands",
-      "sourceMetric": "forest",
+      "sourceMetric": "IT.NET.USER.ZS",
       "clueSample": true
     },
     {

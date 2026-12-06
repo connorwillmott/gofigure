@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "revision": 3,
+  "revision": 4,
   "id": "THEME-cities-and-countryside",
   "themeId": "cities-and-countryside",
   "theme": "Cities and Countryside",
@@ -9,79 +9,79 @@
     {
       "totalMeasure": false,
       "type": "choice",
-      "answer": "People in cities of 1 million+ (%)",
+      "answer": "People living in cities (%)",
       "rows": [
         [
           "🇸🇬",
           "Singapore",
           "100.0",
-          1
-        ],
-        [
-          "🇯🇵",
-          "Japan",
-          "65.4",
-          3
-        ],
-        [
-          "🇺🇸",
-          "United States",
-          "46.9",
-          13
+          5
         ],
         [
           "🇧🇷",
           "Brazil",
-          "44.1",
-          16
+          "87.9",
+          25
         ],
         [
-          "🇩🇪",
-          "Germany",
-          "9.7",
-          105
+          "🇯🇵",
+          "Japan",
+          "92.2",
+          15
         ],
         [
-          "🇦🇺",
-          "Australia",
-          "60.9",
-          5
+          "🇺🇸",
+          "United States",
+          "80.1",
+          42
         ],
         [
-          "🇸🇦",
-          "Saudi Arabia",
-          "50.7",
-          11
+          "🇮🇳",
+          "India",
+          "35.4",
+          160
+        ],
+        [
+          "🇬🇧",
+          "United Kingdom",
+          "83.2",
+          36
         ],
         [
           "🇨🇳",
           "China",
-          "32.0",
-          29
+          "65.9",
+          86
         ],
         [
-          "🇮🇪",
-          "Ireland",
-          "23.8",
-          55
+          "🇩🇪",
+          "Germany",
+          "82.0",
+          38
         ],
         [
-          "🇨🇭",
-          "Switzerland",
-          "16.0",
-          83
+          "🇿🇦",
+          "South Africa",
+          "63.7",
+          95
+        ],
+        [
+          "🇪🇬",
+          "Egypt",
+          "42.8",
+          145
         ]
       ],
       "year": "2024",
-      "source": "https://api.worldbank.org/v2/country/all/indicator/EN.URB.MCTY.TL.ZS?date=2024&format=json&per_page=400",
+      "source": "https://api.worldbank.org/v2/country/all/indicator/SP.URB.TOTL.IN.ZS?date=2024&format=json&per_page=400",
       "attribution": "World Bank",
-      "detail": "People living in cities of over a million (%).  Ranked among 119 countries reporting the same source year; territories are excluded. All values use one decimal place.",
-      "indicatorCode": "EN.URB.MCTY.TL.ZS",
+      "detail": "People living in cities (%).  Ranked among 194 countries reporting the same source year; territories are excluded. All values use one decimal place.",
+      "indicatorCode": "SP.URB.TOTL.IN.ZS",
       "options": [
-        "People in cities of 1 million+ (%)",
         "People living in cities (%)",
-        "People born abroad (%)",
-        "People aged 65+ (%)"
+        "People using the internet (%)",
+        "Homes with electricity (%)",
+        "Land covered by forests (%)"
       ],
       "questionNote": "",
       "unitFormat": {
@@ -91,7 +91,8 @@
       },
       "metricFamily": "people",
       "sourceScope": "world",
-      "sourceMetric": "million_cities",
+      "sourceMetric": "urban",
+      "rankingTitle": "People living in cities (%)",
       "clueSample": true
     },
     {
@@ -1307,42 +1308,39 @@
     {
       "totalMeasure": false,
       "type": "ranking",
-      "answer": "People living in cities (%)",
+      "answer": "People in cities of 1 million+ (%)",
       "rows": [
         [
           "🇸🇬",
           "Singapore",
           "100.0",
-          5
+          1
         ],
         [
-          "🇧🇷",
-          "Brazil",
-          "87.9",
-          25
+          "🇯🇵",
+          "Japan",
+          "65.4",
+          3
         ],
         [
-          "🇨🇳",
-          "China",
-          "65.9",
-          86
+          "🇺🇸",
+          "United States",
+          "46.9",
+          13
         ],
         [
-          "🇮🇳",
-          "India",
-          "35.4",
-          160
+          "🇩🇪",
+          "Germany",
+          "9.7",
+          105
         ]
       ],
       "year": "2024",
-      "source": "https://api.worldbank.org/v2/country/all/indicator/SP.URB.TOTL.IN.ZS?date=2024&format=json&per_page=400",
+      "source": "https://api.worldbank.org/v2/country/all/indicator/EN.URB.MCTY.TL.ZS?date=2024&format=json&per_page=400",
       "attribution": "World Bank",
-      "detail": "People living in cities (%).  Ranked among 194 countries reporting the same source year; territories are excluded. All values use one decimal place.",
-      "indicatorCode": "SP.URB.TOTL.IN.ZS",
-      "options": [
-        "People living in cities (%)"
-      ],
-      "questionNote": "",
+      "detail": "People living in cities of over a million (%).  Ranked among 119 countries reporting the same source year; territories are excluded. All values use one decimal place.",
+      "indicatorCode": "EN.URB.MCTY.TL.ZS",
+      "questionNote": "Share of people living in urban areas with at least one million residents.",
       "unitFormat": {
         "prefix": "",
         "suffix": "%",
@@ -1350,15 +1348,18 @@
       },
       "metricFamily": "people",
       "sourceScope": "world",
-      "sourceMetric": "urban",
+      "sourceMetric": "million_cities",
+      "clueSample": false,
+      "contextPeriod": "2024",
       "order": [
         0,
         1,
         2,
         3
       ],
-      "contextPeriod": "2024",
-      "rankingTitle": "People living in cities (%)"
+      "options": [
+        "People in cities of 1 million+ (%)"
+      ]
     }
   ],
   "countryGames": {

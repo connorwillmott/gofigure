@@ -1,6 +1,6 @@
 {
   "id": "POP-010",
-  "revision": 2,
+  "revision": 3,
   "theme": "Friends · Central Perk",
   "area": "TV",
   "hook": "A welcoming comfort-TV day, with story order instead of celebrity birthdays.",
@@ -31,23 +31,23 @@
     },
     {
       "type": "choice",
-      "answer": "Muriel",
+      "answer": "How you doin’?",
       "year": "Checked December 2026",
-      "source": "https://www.youtube.com/watch?v=XwFy5CUePwU",
-      "attribution": "TBS · Friends middle names",
+      "source": "https://www.youtube.com/watch?v=j4GqaLOnFBA",
+      "attribution": "TBS · Joey’s funniest moments",
       "additionalSources": [],
       "sourceKeys": [
-        "muriel"
+        "joey-greeting"
       ],
-      "detail": "Muriel is explicitly revealed in the show. Matthew is the actor’s first name; Marcel is Ross’s monkey.",
+      "detail": "Joey’s signature greeting is “How you doin’?” The other choices are familiar lines associated with Ross, Janice and Monica.",
       "rows": [],
       "options": [
-        "Muriel",
-        "Michael",
-        "Marcel",
-        "Matthew"
+        "How you doin’?",
+        "We were on a break!",
+        "Oh. My. God!",
+        "I know!"
       ],
-      "prompt": "What is Chandler’s middle name?",
+      "prompt": "Which greeting is Joey’s catchphrase?",
       "questionNote": "",
       "hideRows": true
     },
@@ -55,8 +55,8 @@
       "type": "odd-one-out",
       "answer": "Gunther",
       "year": "Checked December 2026",
-      "source": "https://dejavu.tbs.com/shows/friends",
-      "attribution": "TBS · Friends",
+      "source": "https://www.youtube.com/watch?v=j4GqaLOnFBA",
+      "attribution": "TBS · Joey’s funniest moments",
       "additionalSources": [],
       "sourceKeys": [
         "friends"
@@ -98,16 +98,26 @@
       "type": "ranking",
       "answer": "Friends · original story order",
       "year": "Checked December 2026",
-      "source": "https://www.tvmaze.com/shows/431/friends/episodeguide",
-      "attribution": "TVmaze · Friends episode guide",
+      "source": "https://www.directv.com/insider/the-20-best-friends-episodes-to-watch-on-hbo-max/",
+      "attribution": "DIRECTV · Friends episode guide",
       "additionalSources": [
+        {
+          "url": "https://www.youtube.com/watch?v=D7iXH6MQZv0",
+          "label": "TBS · Ross and Rachel’s first kiss"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=HFTa1djnP58",
+          "label": "Comedy Central UK · Phoebe and Mike’s wedding"
+        },
         {
           "url": "https://www.directv.com/guide/EPISODE/Friends-The-One-With-Phoebes-Wedding-124bb4e7-a779-4d3b-1a2d-65ac895d60a0",
           "label": "DIRECTV / TBS · Phoebe’s Wedding"
         }
       ],
       "sourceKeys": [
-        "friends-episodes",
+        "friends-licensed-guide",
+        "friends-central-perk-kiss",
+        "friends-wedding-clip",
         "phoebe-wedding"
       ],
       "detail": "Rachel arrives in Season 1. Ross and Rachel kiss at Central Perk in Season 2. Monica and Chandler get engaged in Season 6, and Phoebe marries Mike in Season 10.",
@@ -136,7 +146,7 @@
       "options": [],
       "prompt": "Put these moments in story order",
       "rankingTitle": "Friends · original story order",
-      "questionNote": "",
+      "questionNote": "Original series · seasons 1–10",
       "order": [
         0,
         1,
@@ -150,78 +160,83 @@
     },
     {
       "type": "country-board",
-      "answer": "The six main Friends characters",
+      "answer": "The six actors who play the main Friends",
       "year": "Checked December 2026",
-      "source": "https://dejavu.tbs.com/shows/friends",
-      "attribution": "TBS · Friends",
+      "source": "https://www.youtube.com/watch?v=j4GqaLOnFBA",
+      "attribution": "TBS · Friends original main cast",
       "additionalSources": [],
       "sourceKeys": [
-        "friends"
+        "friends-main-cast"
       ],
-      "detail": "The six central characters listed by the licensed broadcaster. First names are accepted; the actors’ names are not required.",
+      "detail": "Jennifer Aniston plays Rachel, Courteney Cox plays Monica, Lisa Kudrow plays Phoebe, Matt LeBlanc plays Joey, Matthew Perry plays Chandler and David Schwimmer plays Ross. Character names do not count on this actors board.",
       "rows": [
         [
           "",
-          "Rachel Green",
+          "Jennifer Aniston",
           ""
         ],
         [
           "",
-          "Monica Geller",
+          "Courteney Cox",
           ""
         ],
         [
           "",
-          "Phoebe Buffay",
+          "Lisa Kudrow",
           ""
         ],
         [
           "",
-          "Joey Tribbiani",
+          "Matt LeBlanc",
           ""
         ],
         [
           "",
-          "Chandler Bing",
+          "Matthew Perry",
           ""
         ],
         [
           "",
-          "Ross Geller",
+          "David Schwimmer",
           ""
         ]
       ],
       "options": [],
-      "boardTitle": "The six main Friends characters",
+      "boardTitle": "The six actors who play the main Friends",
       "boardLimit": 6,
       "unrankedBoard": true,
       "hideBoardValues": true,
-      "boardClues": []
+      "boardClues": [],
+      "boardHintNote": "Original series · actors’ names, not character names"
     }
   ],
   "guessNames": [
-    "Carol Willick",
-    "Chandler Bing",
-    "Emily Waltham",
-    "Gunther",
-    "Janice",
-    "Joey Tribbiani",
-    "Marcel",
-    "Mike Hannigan",
-    "Monica Geller",
-    "Phoebe Buffay",
-    "Rachel Green",
-    "Richard Burke",
-    "Ross Geller",
-    "Susan Bunch"
+    "Jennifer Aniston",
+    "Courteney Cox",
+    "Lisa Kudrow",
+    "Matt LeBlanc",
+    "Matthew Perry",
+    "David Schwimmer",
+    "Paul Rudd",
+    "Tom Selleck",
+    "Maggie Wheeler",
+    "James Michael Tyler",
+    "Christina Applegate",
+    "Reese Witherspoon",
+    "Hank Azaria",
+    "Giovanni Ribisi"
   ],
   "aliases": {
-    "rachel": "rachel green",
-    "monica": "monica geller",
-    "phoebe": "phoebe buffay",
-    "joey": "joey tribbiani",
-    "chandler": "chandler bing",
-    "ross": "ross geller"
+    "aniston": "jennifer aniston",
+    "cox": "courteney cox",
+    "courtney cox": "courteney cox",
+    "kudrow": "lisa kudrow",
+    "leblanc": "matt leblanc",
+    "le blanc": "matt leblanc",
+    "matt le blanc": "matt leblanc",
+    "perry": "matthew perry",
+    "schwimmer": "david schwimmer",
+    "jen aniston": "jennifer aniston"
   },
-  "editorialNotes": "Deliberately lighter final board for casual viewers. A perfect score still requires the middle-name answer and the full story order. Do not use it as the expert-difficulty benchmark."
+  "editorialNotes": "Welcoming character trivia leads to an actors board. All six character names appear earlier, so asking for the six actors preserves recall rather than letting players copy five revealed answers."
 }
