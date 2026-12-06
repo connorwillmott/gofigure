@@ -1,0 +1,402 @@
+{
+  "id": "MLB-011",
+  "revision": 1,
+  "theme": "Dodgers, 2020",
+  "entity": "player",
+  "playerCatalog": "players/2020.json",
+  "questions": [
+    {
+      "type": "choice",
+      "answer": "Stolen bases",
+      "rows": [
+        [
+          "",
+          "Mookie Betts",
+          "10"
+        ],
+        [
+          "",
+          "Cody Bellinger",
+          "6"
+        ],
+        [
+          "",
+          "Corey Seager",
+          "1"
+        ]
+      ],
+      "year": 2020,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=season&group=hitting&season=2020&sportIds=1&gameType=R&limit=2000&playerPool=ALL&teamId=119",
+      "attribution": "MLB Stats API",
+      "detail": "Dodgers · 2020 regular season · Stats with this club only; other teams are excluded.",
+      "questionNote": "Dodgers · 2020 regular season",
+      "options": [
+        "Stolen bases",
+        "Home runs",
+        "Doubles",
+        "Walks"
+      ],
+      "sourceQuery": "hitting-2020-team-119",
+      "statKey": "stolenBases",
+      "playerIds": [
+        605141,
+        641355,
+        608369
+      ],
+      "teamsByPlayer": {
+        "Mookie Betts": [
+          {
+            "name": "Dodgers",
+            "logo": "/mlb/logos/119.svg"
+          }
+        ],
+        "Cody Bellinger": [
+          {
+            "name": "Dodgers",
+            "logo": "/mlb/logos/119.svg"
+          }
+        ],
+        "Corey Seager": [
+          {
+            "name": "Dodgers",
+            "logo": "/mlb/logos/119.svg"
+          }
+        ]
+      },
+      "alternativeStats": {
+        "homeRuns": [
+          16,
+          12,
+          15
+        ],
+        "doubles": [
+          9,
+          10,
+          12
+        ],
+        "baseOnBalls": [
+          24,
+          30,
+          17
+        ]
+      }
+    },
+    {
+      "type": "choice",
+      "answer": "Starts",
+      "rows": [
+        [
+          "",
+          "Aaron Nola",
+          "12"
+        ],
+        [
+          "",
+          "Max Fried",
+          "11"
+        ],
+        [
+          "",
+          "Madison Bumgarner",
+          "9"
+        ],
+        [
+          "",
+          "Michael Wacha",
+          "7"
+        ]
+      ],
+      "year": 2020,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=season&group=pitching&season=2020&sportIds=1&gameType=R&limit=2000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "detail": "MLB · 2020 regular season",
+      "questionNote": "Pitchers · 2020 regular season",
+      "options": [
+        "Starts",
+        "Wins",
+        "Saves",
+        "Losses"
+      ],
+      "sourceQuery": "pitching-2020",
+      "statKey": "p_gamesStarted",
+      "playerIds": [
+        605400,
+        608331,
+        518516,
+        608379
+      ],
+      "alternativeStats": {
+        "p_wins": [
+          5,
+          7,
+          1,
+          1
+        ],
+        "p_saves": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "p_losses": [
+          5,
+          0,
+          4,
+          4
+        ]
+      }
+    },
+    {
+      "type": "odd-one-out",
+      "answer": "ERA",
+      "rows": [
+        [
+          "",
+          "Jon Lester",
+          "5.16"
+        ],
+        [
+          "",
+          "Zack Greinke",
+          "4.03"
+        ],
+        [
+          "",
+          "Kyle Hendricks",
+          "2.88"
+        ],
+        [
+          "",
+          "Jacob deGrom",
+          "2.38"
+        ],
+        [
+          "",
+          "Dallas Keuchel",
+          "1.99"
+        ]
+      ],
+      "year": 2020,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=season&group=pitching&season=2020&sportIds=1&gameType=R&limit=2000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "detail": "MLB · 2020 regular season · at least 60 innings · Earned runs allowed per nine innings; lower is better.",
+      "questionNote": "Pitchers · 2020 regular season",
+      "options": [],
+      "sourceQuery": "pitching-2020",
+      "statKey": "p_era",
+      "playerIds": [
+        452657,
+        425844,
+        543294,
+        594798,
+        572971
+      ],
+      "oddPrompt": "Who had the lowest?",
+      "oddThreshold": "1.99",
+      "oddOut": {
+        "country": "Shane Bieber",
+        "flag": "",
+        "value": "1.63",
+        "rank": 6
+      },
+      "oddPlayerId": 669456,
+      "entityPlural": "players"
+    },
+    {
+      "type": "ranking",
+      "answer": "Pitching appearances",
+      "rows": [
+        [
+          "",
+          "Kenley Jansen",
+          "27"
+        ],
+        [
+          "",
+          "Craig Kimbrel",
+          "18"
+        ],
+        [
+          "",
+          "José Berríos",
+          "12"
+        ],
+        [
+          "",
+          "Tarik Skubal",
+          "8"
+        ]
+      ],
+      "year": 2020,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=season&group=pitching&season=2020&sportIds=1&gameType=R&limit=2000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "detail": "MLB · 2020 regular season",
+      "questionNote": "Pitchers",
+      "options": [],
+      "sourceQuery": "pitching-2020",
+      "statKey": "p_gamesPlayed",
+      "playerIds": [
+        445276,
+        518886,
+        621244,
+        669373
+      ],
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "rankingTitle": "Pitching appearances · 2020 regular season"
+    },
+    {
+      "type": "country-board",
+      "answer": "Total bases",
+      "rows": [
+        [
+          "",
+          "Corey Seager",
+          "124",
+          1
+        ],
+        [
+          "",
+          "Mookie Betts",
+          "123",
+          2
+        ],
+        [
+          "",
+          "AJ Pollock",
+          "111",
+          3
+        ],
+        [
+          "",
+          "Cody Bellinger",
+          "97",
+          4
+        ],
+        [
+          "",
+          "Chris Taylor",
+          "88",
+          5
+        ],
+        [
+          "",
+          "Max Muncy",
+          "79",
+          6
+        ],
+        [
+          "",
+          "Justin Turner",
+          "69",
+          7
+        ]
+      ],
+      "year": 2020,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=season&group=hitting&season=2020&sportIds=1&gameType=R&limit=2000&playerPool=ALL&teamId=119",
+      "attribution": "MLB Stats API",
+      "detail": "Dodgers · 2020 regular season · A single counts one base, a double two, a triple three and a home run four. · Stats with this club only; other teams are excluded.",
+      "questionNote": "Dodgers · 2020 regular season",
+      "options": [],
+      "sourceQuery": "hitting-2020-team-119",
+      "statKey": "totalBases",
+      "playerIds": [
+        608369,
+        605141,
+        572041,
+        641355,
+        621035,
+        571970,
+        457759
+      ],
+      "teamsByPlayer": {
+        "Corey Seager": [
+          {
+            "name": "Dodgers",
+            "logo": "/mlb/logos/119.svg"
+          }
+        ],
+        "Mookie Betts": [
+          {
+            "name": "Dodgers",
+            "logo": "/mlb/logos/119.svg"
+          }
+        ],
+        "AJ Pollock": [
+          {
+            "name": "Dodgers",
+            "logo": "/mlb/logos/119.svg"
+          }
+        ],
+        "Cody Bellinger": [
+          {
+            "name": "Dodgers",
+            "logo": "/mlb/logos/119.svg"
+          }
+        ],
+        "Chris Taylor": [
+          {
+            "name": "Dodgers",
+            "logo": "/mlb/logos/119.svg"
+          }
+        ],
+        "Max Muncy": [
+          {
+            "name": "Dodgers",
+            "logo": "/mlb/logos/119.svg"
+          }
+        ],
+        "Justin Turner": [
+          {
+            "name": "Dodgers",
+            "logo": "/mlb/logos/119.svg"
+          }
+        ]
+      },
+      "boardTitle": "Top 7 Dodgers hitters · total bases · 2020 regular season",
+      "boardLimit": 7
+    }
+  ],
+  "aliases": {
+    "boomstick": "nelson cruz",
+    "aj cole": "a j cole",
+    "aj minter": "a j minter",
+    "a j pollock": "aj pollock",
+    "a j ramos": "aj ramos",
+    "albert almora": "albert almora jr",
+    "bernardo flores": "bernardo flores jr",
+    "cj cron": "c j cron",
+    "carl edwards": "carl edwards jr",
+    "d j lemahieu": "dj lemahieu",
+    "d j stewart": "dj stewart",
+    "duane underwood": "duane underwood jr",
+    "dwight smith": "dwight smith jr",
+    "fernando tatis": "fernando tatis jr",
+    "ja happ": "j a happ",
+    "jb wendelken": "j b wendelken",
+    "jd davis": "j d davis",
+    "jd martinez": "j d martinez",
+    "jp crawford": "j p crawford",
+    "jp feyereisen": "j p feyereisen",
+    "jt realmuto": "j t realmuto",
+    "j t brubaker": "jt brubaker",
+    "j t riddle": "jt riddle",
+    "jackie bradley": "jackie bradley jr",
+    "jazz chisholm": "jazz chisholm jr",
+    "lamonte wade": "lamonte wade jr",
+    "lance mccullers": "lance mccullers jr",
+    "lou trivino": "lou trivino iii",
+    "lourdes gurriel": "lourdes gurriel jr",
+    "luis robert": "luis robert jr",
+    "ronald acuna": "ronald acuna jr",
+    "shed long": "shed long jr",
+    "steven souza": "steven souza jr",
+    "tj mcfarland": "t j mcfarland",
+    "tj zeuch": "t j zeuch",
+    "vladimir guerrero": "vladimir guerrero jr"
+  }
+}

@@ -1,0 +1,329 @@
+{
+  "id": "MLB-018",
+  "revision": 1,
+  "theme": "Back to 1993",
+  "entity": "player",
+  "playerCatalog": "players/1993.json",
+  "questions": [
+    {
+      "type": "choice",
+      "answer": "Stolen bases",
+      "rows": [
+        [
+          "",
+          "Roberto Alomar",
+          "55"
+        ],
+        [
+          "",
+          "Devon White",
+          "34"
+        ],
+        [
+          "",
+          "Larry Walker",
+          "29"
+        ],
+        [
+          "",
+          "Cal Ripken Jr.",
+          "1"
+        ]
+      ],
+      "year": 1993,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=season&group=hitting&season=1993&sportIds=1&gameType=R&limit=2000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "detail": "MLB · 1993 regular season",
+      "questionNote": "Hitters · 1993 regular season",
+      "options": [
+        "Stolen bases",
+        "Home runs",
+        "Doubles",
+        "Walks"
+      ],
+      "sourceQuery": "hitting-1993",
+      "statKey": "stolenBases",
+      "playerIds": [
+        110183,
+        124164,
+        123833,
+        121222
+      ],
+      "alternativeStats": {
+        "homeRuns": [
+          17,
+          15,
+          22,
+          24
+        ],
+        "doubles": [
+          35,
+          42,
+          24,
+          26
+        ],
+        "baseOnBalls": [
+          80,
+          57,
+          80,
+          65
+        ]
+      }
+    },
+    {
+      "type": "choice",
+      "answer": "RBIs",
+      "rows": [
+        [
+          "",
+          "Mike Piazza",
+          "112"
+        ],
+        [
+          "",
+          "Darren Daulton",
+          "105"
+        ],
+        [
+          "",
+          "Rickey Henderson",
+          "59"
+        ],
+        [
+          "",
+          "Tony Gwynn",
+          "59"
+        ]
+      ],
+      "year": 1993,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=season&group=hitting&season=1993&sportIds=1&gameType=R&limit=2000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "detail": "MLB · 1993 regular season · Runs a hitter brings home, usually with a hit, walk or sacrifice.",
+      "questionNote": "Hitters · 1993 regular season",
+      "options": [
+        "RBIs",
+        "Hits",
+        "Runs scored",
+        "Strikeouts"
+      ],
+      "sourceQuery": "hitting-1993",
+      "statKey": "rbi",
+      "playerIds": [
+        120536,
+        113074,
+        115749,
+        115270
+      ],
+      "alternativeStats": {
+        "hits": [
+          174,
+          131,
+          139,
+          175
+        ],
+        "runs": [
+          81,
+          90,
+          114,
+          70
+        ],
+        "strikeOuts": [
+          86,
+          111,
+          65,
+          19
+        ]
+      }
+    },
+    {
+      "type": "odd-one-out",
+      "answer": "Strikeouts",
+      "rows": [
+        [
+          "",
+          "Randy Johnson",
+          "308"
+        ],
+        [
+          "",
+          "John Smoltz",
+          "208"
+        ],
+        [
+          "",
+          "Kevin Brown",
+          "142"
+        ],
+        [
+          "",
+          "Jack Morris",
+          "103"
+        ],
+        [
+          "",
+          "Bob Welch",
+          "63"
+        ]
+      ],
+      "year": 1993,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=season&group=pitching&season=1993&sportIds=1&gameType=R&limit=2000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "detail": "MLB · 1993 regular season",
+      "questionNote": "Pitchers · 1993 regular season",
+      "options": [],
+      "sourceQuery": "pitching-1993",
+      "statKey": "p_strikeOuts",
+      "playerIds": [
+        116615,
+        122477,
+        111554,
+        119399,
+        124064
+      ],
+      "oddThreshold": "63",
+      "oddOut": {
+        "country": "Bob Ojeda",
+        "flag": "",
+        "value": "27",
+        "rank": 6
+      },
+      "oddPlayerId": 119964,
+      "entityPlural": "players"
+    },
+    {
+      "type": "ranking",
+      "answer": "Batting average",
+      "rows": [
+        [
+          "",
+          "Barry Bonds",
+          ".336"
+        ],
+        [
+          "",
+          "Kirby Puckett",
+          ".296"
+        ],
+        [
+          "",
+          "Chris Sabo",
+          ".259"
+        ],
+        [
+          "",
+          "Benito Santiago",
+          ".230"
+        ]
+      ],
+      "year": 1993,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=season&group=hitting&season=1993&sportIds=1&gameType=R&limit=2000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "detail": "MLB · 1993 regular season · at least 502 plate appearances",
+      "questionNote": "Hitters",
+      "options": [],
+      "sourceQuery": "hitting-1993",
+      "statKey": "avg",
+      "playerIds": [
+        111188,
+        120790,
+        121606,
+        121693
+      ],
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "rankingTitle": "Batting average · 1993 regular season"
+    },
+    {
+      "type": "country-board",
+      "answer": "Hits",
+      "rows": [
+        [
+          "",
+          "Paul Molitor",
+          "211",
+          1
+        ],
+        [
+          "",
+          "Carlos Baerga",
+          "200",
+          2
+        ],
+        [
+          "",
+          "John Olerud",
+          "200",
+          2
+        ],
+        [
+          "",
+          "Lenny Dykstra",
+          "194",
+          4
+        ],
+        [
+          "",
+          "Mark Grace",
+          "193",
+          5
+        ],
+        [
+          "",
+          "Roberto Alomar",
+          "192",
+          6
+        ],
+        [
+          "",
+          "Marquis Grissom",
+          "188",
+          7
+        ]
+      ],
+      "year": 1993,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=season&group=hitting&season=1993&sportIds=1&gameType=R&limit=2000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "detail": "MLB · 1993 regular season · All ties at the cutoff are included; tied players are listed alphabetically.",
+      "questionNote": "Hitters · 1993 regular season",
+      "options": [],
+      "sourceQuery": "hitting-1993",
+      "statKey": "hits",
+      "playerIds": [
+        119236,
+        110427,
+        119976,
+        113686,
+        115007,
+        110183,
+        115174
+      ],
+      "boardTitle": "Top 7 MLB hitters · hits · 1993 regular season",
+      "boardHintNote": "Equal ranks mean a tie.",
+      "boardLimit": 7
+    }
+  ],
+  "aliases": {
+    "mr padre": "tony gwynn",
+    "big unit": "randy johnson",
+    "bj surhoff": "b j surhoff",
+    "cal ripken": "cal ripken jr",
+    "ed sprague": "ed sprague jr",
+    "eric young": "eric young sr",
+    "jr phillips": "j r phillips",
+    "jt bruett": "j t bruett",
+    "jt snow": "j t snow",
+    "ken griffey": "ken griffey jr",
+    "matias carrillo": "matias carrillo sr",
+    "nolan ryan": "nolan ryan jr",
+    "ruben amaro": "ruben amaro jr",
+    "sandy alomar": "sandy alomar jr",
+    "tim hulett": "tim hulett sr",
+    "tim raines": "tim raines sr",
+    "tony pena": "tony pena sr",
+    "tripp cromer": "tripp cromer iii"
+  }
+}

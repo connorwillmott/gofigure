@@ -1,0 +1,7 @@
+.baseball-diamond{display:block;width:100%;height:auto;max-height:250px;margin:.45rem 0 .65rem;color:var(--ink)}
+.baseball-ball{opacity:0}.baseball-runner{opacity:0}
+.baseball-diamond.is-playing .baseball-ball{animation:baseball-flight 2.8s cubic-bezier(.18,.5,.3,1) both}
+.baseball-diamond.is-playing .baseball-runner{animation:baseball-run 2.8s .3s linear both}
+@keyframes baseball-flight{0%,10%{opacity:0;transform:translate(0,0)}15%{opacity:1}70%,100%{opacity:1;transform:translate(105px,-146px)}}
+@keyframes baseball-run{0%,10%{opacity:0;transform:translate(0,0)}15%{opacity:1}48%{transform:translate(118px,-87px)}80%,100%{opacity:1;transform:translate(0,-174px)}}
+@media(prefers-reduced-motion:reduce){.baseball-diamond.is-playing .baseball-ball,.baseball-diamond.is-playing .baseball-runner{animation:none}.baseball-ball{opacity:1;transform:translate(105px,-146px)}}

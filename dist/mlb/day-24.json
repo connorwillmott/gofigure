@@ -1,0 +1,326 @@
+{
+  "id": "MLB-024",
+  "revision": 1,
+  "theme": "Back to 1984",
+  "entity": "player",
+  "playerCatalog": "players/1984.json",
+  "questions": [
+    {
+      "type": "choice",
+      "answer": "Walks",
+      "rows": [
+        [
+          "",
+          "Ozzie Smith",
+          "56"
+        ],
+        [
+          "",
+          "Kevin McReynolds",
+          "34"
+        ],
+        [
+          "",
+          "Cecil Cooper",
+          "27"
+        ],
+        [
+          "",
+          "Mookie Wilson",
+          "26"
+        ]
+      ],
+      "year": 1984,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=season&group=hitting&season=1984&sportIds=1&gameType=R&limit=2000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "detail": "MLB · 1984 regular season · Times a hitter reaches first base on four balls.",
+      "questionNote": "Hitters · 1984 regular season",
+      "options": [
+        "Walks",
+        "Home runs",
+        "Stolen bases",
+        "Doubles"
+      ],
+      "sourceQuery": "hitting-1984",
+      "statKey": "baseOnBalls",
+      "playerIds": [
+        122439,
+        118875,
+        112651,
+        124434
+      ],
+      "alternativeStats": {
+        "homeRuns": [
+          1,
+          20,
+          11,
+          10
+        ],
+        "stolenBases": [
+          35,
+          3,
+          8,
+          46
+        ],
+        "doubles": [
+          20,
+          26,
+          28,
+          28
+        ]
+      }
+    },
+    {
+      "type": "choice",
+      "answer": "Strikeouts",
+      "rows": [
+        [
+          "",
+          "Darryl Strawberry",
+          "131"
+        ],
+        [
+          "",
+          "Lance Parrish",
+          "120"
+        ],
+        [
+          "",
+          "Wally Backman",
+          "63"
+        ],
+        [
+          "",
+          "Gary Carter",
+          "57"
+        ]
+      ],
+      "year": 1984,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=season&group=hitting&season=1984&sportIds=1&gameType=R&limit=2000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "detail": "MLB · 1984 regular season",
+      "questionNote": "Hitters · 1984 regular season",
+      "options": [
+        "Strikeouts",
+        "Hits",
+        "RBIs",
+        "Runs scored"
+      ],
+      "sourceQuery": "hitting-1984",
+      "statKey": "strikeOuts",
+      "playerIds": [
+        122864,
+        120248,
+        110419,
+        112061
+      ],
+      "alternativeStats": {
+        "hits": [
+          131,
+          137,
+          122,
+          175
+        ],
+        "rbi": [
+          97,
+          98,
+          26,
+          106
+        ],
+        "runs": [
+          75,
+          75,
+          68,
+          75
+        ]
+      }
+    },
+    {
+      "type": "odd-one-out",
+      "answer": "Strikeouts",
+      "rows": [
+        [
+          "",
+          "Dwight Gooden",
+          "276"
+        ],
+        [
+          "",
+          "Dave Stieb",
+          "198"
+        ],
+        [
+          "",
+          "Dennis Eckersley",
+          "114"
+        ],
+        [
+          "",
+          "Jesse Orosco",
+          "85"
+        ],
+        [
+          "",
+          "Sid Fernandez",
+          "62"
+        ]
+      ],
+      "year": 1984,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=season&group=pitching&season=1984&sportIds=1&gameType=R&limit=2000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "detail": "MLB · 1984 regular season",
+      "questionNote": "Pitchers · 1984 regular season",
+      "options": [],
+      "sourceQuery": "pitching-1984",
+      "statKey": "p_strikeOuts",
+      "playerIds": [
+        114947,
+        122791,
+        113726,
+        120051,
+        114074
+      ],
+      "oddThreshold": "62",
+      "oddOut": {
+        "country": "Dan Quisenberry",
+        "flag": "",
+        "value": "41",
+        "rank": 6
+      },
+      "oddPlayerId": 120858,
+      "entityPlural": "players"
+    },
+    {
+      "type": "ranking",
+      "answer": "Batting average",
+      "rows": [
+        [
+          "",
+          "Alan Trammell",
+          ".314"
+        ],
+        [
+          "",
+          "Robin Yount",
+          ".298"
+        ],
+        [
+          "",
+          "Dave Parker",
+          ".285"
+        ],
+        [
+          "",
+          "Andre Dawson",
+          ".248"
+        ]
+      ],
+      "year": 1984,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=season&group=hitting&season=1984&sportIds=1&gameType=R&limit=2000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "detail": "MLB · 1984 regular season · at least 502 plate appearances",
+      "questionNote": "Hitters",
+      "options": [],
+      "sourceQuery": "hitting-1984",
+      "statKey": "avg",
+      "playerIds": [
+        123437,
+        124721,
+        120225,
+        113151
+      ],
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "rankingTitle": "Batting average · 1984 regular season"
+    },
+    {
+      "type": "country-board",
+      "answer": "Hits",
+      "rows": [
+        [
+          "",
+          "Tony Gwynn",
+          "213",
+          1
+        ],
+        [
+          "",
+          "Don Mattingly",
+          "207",
+          2
+        ],
+        [
+          "",
+          "Wade Boggs",
+          "203",
+          3
+        ],
+        [
+          "",
+          "Ryne Sandberg",
+          "200",
+          4
+        ],
+        [
+          "",
+          "Cal Ripken Jr.",
+          "195",
+          5
+        ],
+        [
+          "",
+          "Dave Winfield",
+          "193",
+          6
+        ],
+        [
+          "",
+          "Tim Raines Sr.",
+          "192",
+          7
+        ]
+      ],
+      "year": 1984,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=season&group=hitting&season=1984&sportIds=1&gameType=R&limit=2000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "detail": "MLB · 1984 regular season",
+      "questionNote": "Hitters · 1984 regular season",
+      "options": [],
+      "sourceQuery": "hitting-1984",
+      "statKey": "hits",
+      "playerIds": [
+        115270,
+        118443,
+        111153,
+        121665,
+        121222,
+        124448,
+        120891
+      ],
+      "boardTitle": "Top 7 MLB hitters · hits · 1984 regular season",
+      "boardLimit": 7
+    }
+  ],
+  "aliases": {
+    "mr padre": "tony gwynn",
+    "cal ripken": "cal ripken jr",
+    "dusty baker": "dusty baker jr",
+    "garry templeton": "garry templeton sr",
+    "gary matthews": "gary matthews sr",
+    "ivan de jesus": "ivan de jesus sr",
+    "jerry hairston": "jerry hairston sr",
+    "ken griffey": "ken griffey sr",
+    "ned yost": "ned yost iii",
+    "nolan ryan": "nolan ryan jr",
+    "ozzie virgil": "ozzie virgil jr",
+    "rj reynolds": "r j reynolds",
+    "roy smalley": "roy smalley iii",
+    "tim hulett": "tim hulett sr",
+    "tim raines": "tim raines sr",
+    "tony pena": "tony pena sr"
+  }
+}

@@ -2,7 +2,8 @@
   const definitions=[
     {id:'country',name:'Country',shareIcon:'🌍',href:'/country/',icon:'/game-icons/country.svg',calendar:'/content/manifest.json'},
     {id:'nfl',name:'NFL',shareIcon:'🏈',href:'/nfl/',icon:'/game-icons/nfl.svg',calendar:'/nfl/schedule.json'},
-    {id:'pop',name:'Pop Culture',shareIcon:'🎬',href:'/pop/',icon:'/game-icons/pop.svg',calendar:'/pop/schedule.json'}
+    {id:'pop',name:'Pop Culture',shareIcon:'🎬',href:'/pop/',icon:'/game-icons/pop.svg',calendar:'/pop/schedule.json'},
+    {id:'mlb',name:'MLB',shareIcon:'⚾',href:'/mlb/',icon:'/game-icons/mlb.svg',calendar:'/mlb/schedule.json'}
   ];
   const caps=[1,2,3,4,5],secondChanceCaps=[2,2,2,4,5];let cachedDate,cachedGames;
   function pacificDate(now=new Date()){return new Intl.DateTimeFormat('en-CA',{timeZone:'America/Los_Angeles',year:'numeric',month:'2-digit',day:'2-digit'}).format(now);}

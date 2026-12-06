@@ -1,0 +1,420 @@
+{
+  "id": "MLB-014",
+  "revision": 1,
+  "theme": "Braves, 2021",
+  "entity": "player",
+  "playerCatalog": "players/2021.json",
+  "questions": [
+    {
+      "type": "choice",
+      "answer": "Stolen bases",
+      "rows": [
+        [
+          "",
+          "Ozzie Albies",
+          "20"
+        ],
+        [
+          "",
+          "Ronald Acuña Jr.",
+          "17"
+        ],
+        [
+          "",
+          "Freddie Freeman",
+          "8"
+        ]
+      ],
+      "year": 2021,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=season&group=hitting&season=2021&sportIds=1&gameType=R&limit=2000&playerPool=ALL&teamId=144",
+      "attribution": "MLB Stats API",
+      "detail": "Braves · 2021 regular season · Stats with this club only; other teams are excluded.",
+      "questionNote": "Braves · 2021 regular season",
+      "options": [
+        "Stolen bases",
+        "Home runs",
+        "Doubles",
+        "Walks"
+      ],
+      "sourceQuery": "hitting-2021-team-144",
+      "statKey": "stolenBases",
+      "playerIds": [
+        645277,
+        660670,
+        518692
+      ],
+      "teamsByPlayer": {
+        "Ozzie Albies": [
+          {
+            "name": "Braves",
+            "logo": "/mlb/logos/144.svg"
+          }
+        ],
+        "Ronald Acuña Jr.": [
+          {
+            "name": "Braves",
+            "logo": "/mlb/logos/144.svg"
+          }
+        ],
+        "Freddie Freeman": [
+          {
+            "name": "Braves",
+            "logo": "/mlb/logos/144.svg"
+          }
+        ]
+      },
+      "alternativeStats": {
+        "homeRuns": [
+          30,
+          24,
+          31
+        ],
+        "doubles": [
+          40,
+          19,
+          25
+        ],
+        "baseOnBalls": [
+          47,
+          49,
+          85
+        ]
+      }
+    },
+    {
+      "type": "choice",
+      "answer": "Losses",
+      "rows": [
+        [
+          "",
+          "Jake Arrieta",
+          "14"
+        ],
+        [
+          "",
+          "Will Smith",
+          "7"
+        ],
+        [
+          "",
+          "Aroldis Chapman",
+          "4"
+        ],
+        [
+          "",
+          "David Price",
+          "2"
+        ]
+      ],
+      "year": 2021,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=season&group=pitching&season=2021&sportIds=1&gameType=R&limit=2000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "detail": "MLB · 2021 regular season",
+      "questionNote": "Pitchers · 2021 regular season",
+      "options": [
+        "Losses",
+        "Wins",
+        "Saves",
+        "Starts"
+      ],
+      "sourceQuery": "pitching-2021",
+      "statKey": "p_losses",
+      "playerIds": [
+        453562,
+        519293,
+        547973,
+        456034
+      ],
+      "alternativeStats": {
+        "p_wins": [
+          5,
+          3,
+          6,
+          5
+        ],
+        "p_saves": [
+          0,
+          37,
+          30,
+          1
+        ],
+        "p_gamesStarted": [
+          24,
+          0,
+          0,
+          11
+        ]
+      }
+    },
+    {
+      "type": "odd-one-out",
+      "answer": "ERA",
+      "rows": [
+        [
+          "",
+          "Dallas Keuchel",
+          "5.28"
+        ],
+        [
+          "",
+          "Aaron Nola",
+          "4.63"
+        ],
+        [
+          "",
+          "Luis Castillo",
+          "3.98"
+        ],
+        [
+          "",
+          "Charlie Morton",
+          "3.34"
+        ],
+        [
+          "",
+          "Zack Wheeler",
+          "2.78"
+        ]
+      ],
+      "year": 2021,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=season&group=pitching&season=2021&sportIds=1&gameType=R&limit=2000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "detail": "MLB · 2021 regular season · at least 162 innings · Earned runs allowed per nine innings; lower is better.",
+      "questionNote": "Pitchers · 2021 regular season",
+      "options": [],
+      "sourceQuery": "pitching-2021",
+      "statKey": "p_era",
+      "playerIds": [
+        572971,
+        605400,
+        622491,
+        450203,
+        554430
+      ],
+      "oddPrompt": "Who had the lowest?",
+      "oddThreshold": "2.78",
+      "oddOut": {
+        "country": "Corbin Burnes",
+        "flag": "",
+        "value": "2.43",
+        "rank": 6
+      },
+      "oddPlayerId": 669203,
+      "entityPlural": "players"
+    },
+    {
+      "type": "ranking",
+      "answer": "Strikeouts",
+      "rows": [
+        [
+          "",
+          "Dylan Cease",
+          "226"
+        ],
+        [
+          "",
+          "Jacob deGrom",
+          "146"
+        ],
+        [
+          "",
+          "Kenley Jansen",
+          "86"
+        ],
+        [
+          "",
+          "Chris Sale",
+          "52"
+        ]
+      ],
+      "year": 2021,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=season&group=pitching&season=2021&sportIds=1&gameType=R&limit=2000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "detail": "MLB · 2021 regular season",
+      "questionNote": "Pitchers",
+      "options": [],
+      "sourceQuery": "pitching-2021",
+      "statKey": "p_strikeOuts",
+      "playerIds": [
+        656302,
+        594798,
+        445276,
+        519242
+      ],
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "rankingTitle": "Strikeouts · 2021 regular season"
+    },
+    {
+      "type": "country-board",
+      "answer": "Home runs",
+      "rows": [
+        [
+          "",
+          "Austin Riley",
+          "33",
+          1
+        ],
+        [
+          "",
+          "Freddie Freeman",
+          "31",
+          2
+        ],
+        [
+          "",
+          "Ozzie Albies",
+          "30",
+          3
+        ],
+        [
+          "",
+          "Dansby Swanson",
+          "27",
+          4
+        ],
+        [
+          "",
+          "Ronald Acuña Jr.",
+          "24",
+          5
+        ],
+        [
+          "",
+          "Adam Duvall",
+          "16",
+          6
+        ],
+        [
+          "",
+          "Jorge Soler",
+          "14",
+          7
+        ]
+      ],
+      "year": 2021,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=season&group=hitting&season=2021&sportIds=1&gameType=R&limit=2000&playerPool=ALL&teamId=144",
+      "attribution": "MLB Stats API",
+      "detail": "Braves · 2021 regular season · Stats with this club only; other teams are excluded.",
+      "questionNote": "Braves · 2021 regular season",
+      "options": [],
+      "sourceQuery": "hitting-2021-team-144",
+      "statKey": "homeRuns",
+      "playerIds": [
+        663586,
+        518692,
+        645277,
+        621020,
+        660670,
+        594807,
+        624585
+      ],
+      "teamsByPlayer": {
+        "Austin Riley": [
+          {
+            "name": "Braves",
+            "logo": "/mlb/logos/144.svg"
+          }
+        ],
+        "Freddie Freeman": [
+          {
+            "name": "Braves",
+            "logo": "/mlb/logos/144.svg"
+          }
+        ],
+        "Ozzie Albies": [
+          {
+            "name": "Braves",
+            "logo": "/mlb/logos/144.svg"
+          }
+        ],
+        "Dansby Swanson": [
+          {
+            "name": "Braves",
+            "logo": "/mlb/logos/144.svg"
+          }
+        ],
+        "Ronald Acuña Jr.": [
+          {
+            "name": "Braves",
+            "logo": "/mlb/logos/144.svg"
+          }
+        ],
+        "Adam Duvall": [
+          {
+            "name": "Braves",
+            "logo": "/mlb/logos/144.svg"
+          }
+        ],
+        "Jorge Soler": [
+          {
+            "name": "Braves",
+            "logo": "/mlb/logos/144.svg"
+          }
+        ]
+      },
+      "boardTitle": "Top 7 Braves hitters · home runs · 2021 regular season",
+      "boardLimit": 7
+    }
+  ],
+  "aliases": {
+    "boomstick": "nelson cruz",
+    "aj alexy": "a j alexy",
+    "aj cole": "a j cole",
+    "aj minter": "a j minter",
+    "aj puk": "a j puk",
+    "a j pollock": "aj pollock",
+    "a j ramos": "aj ramos",
+    "albert almora": "albert almora jr",
+    "alfonso rivas": "alfonso rivas iii",
+    "bernardo flores": "bernardo flores jr",
+    "cj cron": "c j cron",
+    "carl edwards": "carl edwards jr",
+    "d j johnson": "dj johnson",
+    "d j lemahieu": "dj lemahieu",
+    "d j peters": "dj peters",
+    "d j stewart": "dj stewart",
+    "daniel lynch": "daniel lynch iv",
+    "duane underwood": "duane underwood jr",
+    "fernando tatis": "fernando tatis jr",
+    "glenn otto": "glenn otto jr",
+    "ja happ": "j a happ",
+    "jb bukauskas": "j b bukauskas",
+    "jb wendelken": "j b wendelken",
+    "jc mejia": "j c mejia",
+    "jd davis": "j d davis",
+    "jd martinez": "j d martinez",
+    "jp crawford": "j p crawford",
+    "jp feyereisen": "j p feyereisen",
+    "jt realmuto": "j t realmuto",
+    "j d hammer": "jd hammer",
+    "j t brubaker": "jt brubaker",
+    "j t chargois": "jt chargois",
+    "j t riddle": "jt riddle",
+    "jackie bradley": "jackie bradley jr",
+    "jazz chisholm": "jazz chisholm jr",
+    "lamonte wade": "lamonte wade jr",
+    "lance mccullers": "lance mccullers jr",
+    "lou trivino": "lou trivino iii",
+    "lourdes gurriel": "lourdes gurriel jr",
+    "luis robert": "luis robert jr",
+    "mike wright": "mike wright jr",
+    "pj higgins": "p j higgins",
+    "rj alaniz": "r j alaniz",
+    "ralph garza": "ralph garza jr",
+    "richie martin": "richie martin jr",
+    "ronald acuna": "ronald acuna jr",
+    "sean kazmar": "sean kazmar jr",
+    "shed long": "shed long jr",
+    "steven souza": "steven souza jr",
+    "tj mcfarland": "t j mcfarland",
+    "tj zeuch": "t j zeuch",
+    "t j friedl": "tj friedl",
+    "troy stokes": "troy stokes jr",
+    "vladimir guerrero": "vladimir guerrero jr"
+  }
+}

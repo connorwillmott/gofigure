@@ -1,0 +1,361 @@
+{
+  "id": "MLB-007",
+  "revision": 1,
+  "theme": "The 2022 season",
+  "entity": "player",
+  "playerCatalog": "players/2022.json",
+  "questions": [
+    {
+      "type": "choice",
+      "answer": "Doubles",
+      "rows": [
+        [
+          "",
+          "Yuli Gurriel",
+          "40"
+        ],
+        [
+          "",
+          "Kyle Tucker",
+          "28"
+        ],
+        [
+          "",
+          "Ronald Acuña Jr.",
+          "24"
+        ],
+        [
+          "",
+          "Kyle Schwarber",
+          "21"
+        ]
+      ],
+      "year": 2022,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=season&group=hitting&season=2022&sportIds=1&gameType=R&limit=2000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "detail": "MLB · 2022 regular season",
+      "questionNote": "Hitters · 2022 regular season",
+      "options": [
+        "Doubles",
+        "Home runs",
+        "Stolen bases",
+        "Walks"
+      ],
+      "sourceQuery": "hitting-2022",
+      "statKey": "doubles",
+      "playerIds": [
+        493329,
+        663656,
+        660670,
+        656941
+      ],
+      "alternativeStats": {
+        "homeRuns": [
+          8,
+          30,
+          15,
+          46
+        ],
+        "stolenBases": [
+          8,
+          25,
+          29,
+          10
+        ],
+        "baseOnBalls": [
+          30,
+          59,
+          53,
+          86
+        ]
+      }
+    },
+    {
+      "type": "choice",
+      "answer": "Runs scored",
+      "rows": [
+        [
+          "",
+          "Steven Kwan",
+          "89"
+        ],
+        [
+          "",
+          "Luis Arraez",
+          "88"
+        ],
+        [
+          "",
+          "Nelson Cruz",
+          "50"
+        ],
+        [
+          "",
+          "Salvador Perez",
+          "48"
+        ]
+      ],
+      "year": 2022,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=season&group=hitting&season=2022&sportIds=1&gameType=R&limit=2000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "detail": "MLB · 2022 regular season",
+      "questionNote": "Hitters · 2022 regular season",
+      "options": [
+        "Runs scored",
+        "Hits",
+        "RBIs",
+        "Strikeouts"
+      ],
+      "sourceQuery": "hitting-2022",
+      "statKey": "runs",
+      "playerIds": [
+        680757,
+        650333,
+        443558,
+        521692
+      ],
+      "alternativeStats": {
+        "hits": [
+          168,
+          173,
+          105,
+          113
+        ],
+        "rbi": [
+          52,
+          49,
+          64,
+          76
+        ],
+        "strikeOuts": [
+          60,
+          43,
+          119,
+          109
+        ]
+      }
+    },
+    {
+      "type": "odd-one-out",
+      "answer": "Innings pitched",
+      "rows": [
+        [
+          "",
+          "Logan Webb",
+          "192.1"
+        ],
+        [
+          "",
+          "Nathan Eovaldi",
+          "109.1"
+        ],
+        [
+          "",
+          "Emmanuel Clase",
+          "72.2"
+        ],
+        [
+          "",
+          "Craig Kimbrel",
+          "60.0"
+        ],
+        [
+          "",
+          "Robert Suarez",
+          "47.2"
+        ]
+      ],
+      "year": 2022,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=season&group=pitching&season=2022&sportIds=1&gameType=R&limit=2000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "detail": "MLB · 2022 regular season · .1 and .2 mean one and two outs",
+      "questionNote": "Pitchers · 2022 regular season",
+      "options": [],
+      "sourceQuery": "pitching-2022",
+      "statKey": "p_inningsPitched",
+      "playerIds": [
+        657277,
+        543135,
+        661403,
+        518886,
+        663158
+      ],
+      "oddThreshold": "47.2",
+      "oddOut": {
+        "country": "David Price",
+        "flag": "",
+        "value": "40.1",
+        "rank": 6
+      },
+      "oddPlayerId": 456034,
+      "entityPlural": "players"
+    },
+    {
+      "type": "ranking",
+      "answer": "Total bases",
+      "rows": [
+        [
+          "",
+          "Aaron Judge",
+          "391"
+        ],
+        [
+          "",
+          "Teoscar Hernández",
+          "245"
+        ],
+        [
+          "",
+          "Adley Rutschman",
+          "177"
+        ],
+        [
+          "",
+          "Enrique Hernández",
+          "122"
+        ]
+      ],
+      "year": 2022,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=season&group=hitting&season=2022&sportIds=1&gameType=R&limit=2000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "detail": "MLB · 2022 regular season · A single counts one base, a double two, a triple three and a home run four.",
+      "questionNote": "Hitters",
+      "options": [],
+      "sourceQuery": "hitting-2022",
+      "statKey": "totalBases",
+      "playerIds": [
+        592450,
+        606192,
+        668939,
+        571771
+      ],
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "rankingTitle": "Total bases · 2022 regular season"
+    },
+    {
+      "type": "country-board",
+      "answer": "Strikeouts",
+      "rows": [
+        [
+          "",
+          "Gerrit Cole",
+          "257",
+          1
+        ],
+        [
+          "",
+          "Corbin Burnes",
+          "243",
+          2
+        ],
+        [
+          "",
+          "Carlos Rodón",
+          "237",
+          3
+        ],
+        [
+          "",
+          "Aaron Nola",
+          "235",
+          4
+        ],
+        [
+          "",
+          "Dylan Cease",
+          "227",
+          5
+        ],
+        [
+          "",
+          "Shohei Ohtani",
+          "219",
+          6
+        ],
+        [
+          "",
+          "Robbie Ray",
+          "212",
+          7
+        ]
+      ],
+      "year": 2022,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=season&group=pitching&season=2022&sportIds=1&gameType=R&limit=2000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "detail": "MLB · 2022 regular season",
+      "questionNote": "Pitchers · 2022 regular season",
+      "options": [],
+      "sourceQuery": "pitching-2022",
+      "statKey": "p_strikeOuts",
+      "playerIds": [
+        543037,
+        669203,
+        607074,
+        605400,
+        656302,
+        660271,
+        592662
+      ],
+      "boardTitle": "Top 7 MLB pitchers · strikeouts · 2022 regular season",
+      "boardLimit": 7
+    }
+  ],
+  "aliases": {
+    "boomstick": "nelson cruz",
+    "aj alexy": "a j alexy",
+    "aj ladwig": "a j ladwig",
+    "aj minter": "a j minter",
+    "aj puk": "a j puk",
+    "a j pollock": "aj pollock",
+    "albert almora": "albert almora jr",
+    "alfonso rivas": "alfonso rivas iii",
+    "bobby witt": "bobby witt jr",
+    "cj cron": "c j cron",
+    "c j abrams": "cj abrams",
+    "carl edwards": "carl edwards jr",
+    "d j lemahieu": "dj lemahieu",
+    "d j stewart": "dj stewart",
+    "d l hall": "dl hall",
+    "daniel lynch": "daniel lynch iv",
+    "duane underwood": "duane underwood jr",
+    "glenn otto": "glenn otto jr",
+    "jb wendelken": "j b wendelken",
+    "jc mejia": "j c mejia",
+    "jd davis": "j d davis",
+    "jd martinez": "j d martinez",
+    "jj matijevic": "j j matijevic",
+    "jp crawford": "j p crawford",
+    "jp feyereisen": "j p feyereisen",
+    "jt realmuto": "j t realmuto",
+    "j j bleday": "jj bleday",
+    "j p sears": "jp sears",
+    "j t brubaker": "jt brubaker",
+    "j t chargois": "jt chargois",
+    "j t riddle": "jt riddle",
+    "jackie bradley": "jackie bradley jr",
+    "jazz chisholm": "jazz chisholm jr",
+    "lamonte wade": "lamonte wade jr",
+    "lance mccullers": "lance mccullers jr",
+    "lou trivino": "lou trivino iii",
+    "lourdes gurriel": "lourdes gurriel jr",
+    "luis robert": "luis robert jr",
+    "m j melendez": "mj melendez",
+    "mark leiter": "mark leiter jr",
+    "michael harris": "michael harris ii",
+    "pj higgins": "p j higgins",
+    "rj alvarez": "r j alvarez",
+    "ralph garza": "ralph garza jr",
+    "richie martin": "richie martin jr",
+    "ronald acuna": "ronald acuna jr",
+    "steven souza": "steven souza jr",
+    "tj mcfarland": "t j mcfarland",
+    "tj zeuch": "t j zeuch",
+    "t j friedl": "tj friedl",
+    "vladimir guerrero": "vladimir guerrero jr"
+  }
+}

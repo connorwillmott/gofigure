@@ -1,0 +1,353 @@
+{
+  "id": "MLB-010",
+  "revision": 1,
+  "theme": "The 2018 season",
+  "entity": "player",
+  "playerCatalog": "players/2018.json",
+  "questions": [
+    {
+      "type": "choice",
+      "answer": "Stolen bases",
+      "rows": [
+        [
+          "",
+          "Trea Turner",
+          "43"
+        ],
+        [
+          "",
+          "José Ramírez",
+          "34"
+        ],
+        [
+          "",
+          "Mookie Betts",
+          "30"
+        ],
+        [
+          "",
+          "Anthony Rizzo",
+          "6"
+        ]
+      ],
+      "year": 2018,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=season&group=hitting&season=2018&sportIds=1&gameType=R&limit=2000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "detail": "MLB · 2018 regular season",
+      "questionNote": "Hitters · 2018 regular season",
+      "options": [
+        "Stolen bases",
+        "Home runs",
+        "Doubles",
+        "Walks"
+      ],
+      "sourceQuery": "hitting-2018",
+      "statKey": "stolenBases",
+      "playerIds": [
+        607208,
+        608070,
+        605141,
+        519203
+      ],
+      "alternativeStats": {
+        "homeRuns": [
+          19,
+          39,
+          32,
+          25
+        ],
+        "doubles": [
+          27,
+          38,
+          47,
+          29
+        ],
+        "baseOnBalls": [
+          69,
+          106,
+          81,
+          70
+        ]
+      }
+    },
+    {
+      "type": "choice",
+      "answer": "RBIs",
+      "rows": [
+        [
+          "",
+          "Edwin Encarnación",
+          "107"
+        ],
+        [
+          "",
+          "Yuli Gurriel",
+          "85"
+        ],
+        [
+          "",
+          "Paul Goldschmidt",
+          "83"
+        ],
+        [
+          "",
+          "Lorenzo Cain",
+          "38"
+        ]
+      ],
+      "year": 2018,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=season&group=hitting&season=2018&sportIds=1&gameType=R&limit=2000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "detail": "MLB · 2018 regular season · Runs a hitter brings home, usually with a hit, walk or sacrifice.",
+      "questionNote": "Hitters · 2018 regular season",
+      "options": [
+        "RBIs",
+        "Hits",
+        "Runs scored",
+        "Strikeouts"
+      ],
+      "sourceQuery": "hitting-2018",
+      "statKey": "rbi",
+      "playerIds": [
+        429665,
+        493329,
+        502671,
+        456715
+      ],
+      "alternativeStats": {
+        "hits": [
+          123,
+          156,
+          172,
+          166
+        ],
+        "runs": [
+          74,
+          70,
+          95,
+          90
+        ],
+        "strikeOuts": [
+          132,
+          63,
+          173,
+          94
+        ]
+      }
+    },
+    {
+      "type": "odd-one-out",
+      "answer": "Innings pitched",
+      "rows": [
+        [
+          "",
+          "Justin Verlander",
+          "214.0"
+        ],
+        [
+          "",
+          "CC Sabathia",
+          "153.0"
+        ],
+        [
+          "",
+          "Nathan Eovaldi",
+          "111.0"
+        ],
+        [
+          "",
+          "Josh Hader",
+          "81.1"
+        ],
+        [
+          "",
+          "Brad Peacock",
+          "65.0"
+        ]
+      ],
+      "year": 2018,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=season&group=pitching&season=2018&sportIds=1&gameType=R&limit=2000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "detail": "MLB · 2018 regular season · .1 and .2 mean one and two outs",
+      "questionNote": "Pitchers · 2018 regular season",
+      "options": [],
+      "sourceQuery": "pitching-2018",
+      "statKey": "p_inningsPitched",
+      "playerIds": [
+        434378,
+        282332,
+        543135,
+        623352,
+        502748
+      ],
+      "oddThreshold": "65.0",
+      "oddOut": {
+        "country": "Aroldis Chapman",
+        "flag": "",
+        "value": "51.1",
+        "rank": 6
+      },
+      "oddPlayerId": 547973,
+      "entityPlural": "players"
+    },
+    {
+      "type": "ranking",
+      "answer": "Wins",
+      "rows": [
+        [
+          "",
+          "Zack Greinke",
+          "15"
+        ],
+        [
+          "",
+          "Madison Bumgarner",
+          "6"
+        ],
+        [
+          "",
+          "Raisel Iglesias",
+          "2"
+        ],
+        [
+          "",
+          "Kenley Jansen",
+          "1"
+        ]
+      ],
+      "year": 2018,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=season&group=pitching&season=2018&sportIds=1&gameType=R&limit=2000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "detail": "MLB · 2018 regular season",
+      "questionNote": "Pitchers",
+      "options": [],
+      "sourceQuery": "pitching-2018",
+      "statKey": "p_wins",
+      "playerIds": [
+        425844,
+        518516,
+        628452,
+        445276
+      ],
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "rankingTitle": "Wins · 2018 regular season"
+    },
+    {
+      "type": "country-board",
+      "answer": "Hits",
+      "rows": [
+        [
+          "",
+          "Whit Merrifield",
+          "192",
+          1
+        ],
+        [
+          "",
+          "Freddie Freeman",
+          "191",
+          2
+        ],
+        [
+          "",
+          "J.D. Martinez",
+          "188",
+          3
+        ],
+        [
+          "",
+          "Manny Machado",
+          "188",
+          3
+        ],
+        [
+          "",
+          "Christian Yelich",
+          "187",
+          5
+        ],
+        [
+          "",
+          "Nick Castellanos",
+          "185",
+          6
+        ],
+        [
+          "",
+          "Nick Markakis",
+          "185",
+          6
+        ]
+      ],
+      "year": 2018,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=season&group=hitting&season=2018&sportIds=1&gameType=R&limit=2000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "detail": "MLB · 2018 regular season · All ties at the cutoff are included; tied players are listed alphabetically.",
+      "questionNote": "Hitters · 2018 regular season",
+      "options": [],
+      "sourceQuery": "hitting-2018",
+      "statKey": "hits",
+      "playerIds": [
+        593160,
+        518692,
+        502110,
+        592518,
+        592885,
+        592206,
+        455976
+      ],
+      "boardTitle": "Top 7 MLB hitters · hits · 2018 regular season",
+      "boardHintNote": "Equal ranks mean a tie.",
+      "boardLimit": 7
+    }
+  ],
+  "aliases": {
+    "big sexy": "bartolo colon",
+    "king felix": "felix hernandez",
+    "boomstick": "nelson cruz",
+    "aj cole": "a j cole",
+    "aj ellis": "a j ellis",
+    "aj minter": "a j minter",
+    "a j pollock": "aj pollock",
+    "a j ramos": "aj ramos",
+    "a j reed": "aj reed",
+    "albert almora": "albert almora jr",
+    "cj cron": "c j cron",
+    "c c sabathia": "cc sabathia",
+    "c d pelham": "cd pelham",
+    "carl edwards": "carl edwards jr",
+    "dj snelten": "d j snelten",
+    "d j johnson": "dj johnson",
+    "d j lemahieu": "dj lemahieu",
+    "d j stewart": "dj stewart",
+    "duane underwood": "duane underwood jr",
+    "dwight smith": "dwight smith jr",
+    "eric young": "eric young jr",
+    "ja happ": "j a happ",
+    "jb wendelken": "j b wendelken",
+    "jd davis": "j d davis",
+    "jd martinez": "j d martinez",
+    "jj hoover": "j j hoover",
+    "jp crawford": "j p crawford",
+    "jt realmuto": "j t realmuto",
+    "j b shuck": "jb shuck",
+    "j c ramirez": "jc ramirez",
+    "j t chargois": "jt chargois",
+    "j t riddle": "jt riddle",
+    "jackie bradley": "jackie bradley jr",
+    "lance mccullers": "lance mccullers jr",
+    "lou trivino": "lou trivino iii",
+    "lourdes gurriel": "lourdes gurriel jr",
+    "mark leiter": "mark leiter jr",
+    "mike wright": "mike wright jr",
+    "pj conlon": "p j conlon",
+    "ronald acuna": "ronald acuna jr",
+    "steven souza": "steven souza jr",
+    "tj mcfarland": "t j mcfarland"
+  }
+}

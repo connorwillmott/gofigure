@@ -1,0 +1,411 @@
+{
+  "id": "MLB-005",
+  "revision": 1,
+  "theme": "Cubs, 2016",
+  "entity": "player",
+  "playerCatalog": "players/2016.json",
+  "questions": [
+    {
+      "type": "choice",
+      "answer": "Home runs",
+      "rows": [
+        [
+          "",
+          "Kris Bryant",
+          "39"
+        ],
+        [
+          "",
+          "Anthony Rizzo",
+          "32"
+        ],
+        [
+          "",
+          "Jason Heyward",
+          "7"
+        ]
+      ],
+      "year": 2016,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=season&group=hitting&season=2016&sportIds=1&gameType=R&limit=2000&playerPool=ALL&teamId=112",
+      "attribution": "MLB Stats API",
+      "detail": "Cubs · 2016 regular season · Stats with this club only; other teams are excluded.",
+      "questionNote": "Cubs · 2016 regular season",
+      "options": [
+        "Home runs",
+        "Stolen bases",
+        "Doubles",
+        "Walks"
+      ],
+      "sourceQuery": "hitting-2016-team-112",
+      "statKey": "homeRuns",
+      "playerIds": [
+        592178,
+        519203,
+        518792
+      ],
+      "teamsByPlayer": {
+        "Kris Bryant": [
+          {
+            "name": "Cubs",
+            "logo": "/mlb/logos/112.svg"
+          }
+        ],
+        "Anthony Rizzo": [
+          {
+            "name": "Cubs",
+            "logo": "/mlb/logos/112.svg"
+          }
+        ],
+        "Jason Heyward": [
+          {
+            "name": "Cubs",
+            "logo": "/mlb/logos/112.svg"
+          }
+        ]
+      },
+      "alternativeStats": {
+        "stolenBases": [
+          8,
+          3,
+          11
+        ],
+        "doubles": [
+          35,
+          43,
+          27
+        ],
+        "baseOnBalls": [
+          75,
+          74,
+          54
+        ]
+      }
+    },
+    {
+      "type": "choice",
+      "answer": "Wins",
+      "rows": [
+        [
+          "",
+          "Kyle Hendricks",
+          "16"
+        ],
+        [
+          "",
+          "Bartolo Colon",
+          "15"
+        ],
+        [
+          "",
+          "Kenley Jansen",
+          "3"
+        ],
+        [
+          "",
+          "Craig Kimbrel",
+          "2"
+        ]
+      ],
+      "year": 2016,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=season&group=pitching&season=2016&sportIds=1&gameType=R&limit=2000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "detail": "MLB · 2016 regular season",
+      "questionNote": "Pitchers · 2016 regular season",
+      "options": [
+        "Wins",
+        "Saves",
+        "Starts",
+        "Losses"
+      ],
+      "sourceQuery": "pitching-2016",
+      "statKey": "p_wins",
+      "playerIds": [
+        543294,
+        112526,
+        445276,
+        518886
+      ],
+      "alternativeStats": {
+        "p_saves": [
+          0,
+          0,
+          47,
+          31
+        ],
+        "p_gamesStarted": [
+          30,
+          33,
+          0,
+          0
+        ],
+        "p_losses": [
+          8,
+          8,
+          2,
+          6
+        ]
+      }
+    },
+    {
+      "type": "odd-one-out",
+      "answer": "ERA",
+      "rows": [
+        [
+          "",
+          "Dallas Keuchel",
+          "4.55"
+        ],
+        [
+          "",
+          "David Price",
+          "3.99"
+        ],
+        [
+          "",
+          "John Lackey",
+          "3.35"
+        ],
+        [
+          "",
+          "Justin Verlander",
+          "3.04"
+        ],
+        [
+          "",
+          "Madison Bumgarner",
+          "2.74"
+        ]
+      ],
+      "year": 2016,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=season&group=pitching&season=2016&sportIds=1&gameType=R&limit=2000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "detail": "MLB · 2016 regular season · at least 162 innings · Earned runs allowed per nine innings; lower is better.",
+      "questionNote": "Pitchers · 2016 regular season",
+      "options": [],
+      "sourceQuery": "pitching-2016",
+      "statKey": "p_era",
+      "playerIds": [
+        572971,
+        456034,
+        407793,
+        434378,
+        518516
+      ],
+      "oddPrompt": "Who had the lowest?",
+      "oddThreshold": "2.74",
+      "oddOut": {
+        "country": "Jon Lester",
+        "flag": "",
+        "value": "2.44",
+        "rank": 6
+      },
+      "oddPlayerId": 452657,
+      "entityPlural": "players"
+    },
+    {
+      "type": "ranking",
+      "answer": "Innings pitched",
+      "rows": [
+        [
+          "",
+          "Max Scherzer",
+          "228.1"
+        ],
+        [
+          "",
+          "Clayton Kershaw",
+          "149.0"
+        ],
+        [
+          "",
+          "Matt Cain",
+          "89.1"
+        ],
+        [
+          "",
+          "Edwin Díaz",
+          "51.2"
+        ]
+      ],
+      "year": 2016,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=season&group=pitching&season=2016&sportIds=1&gameType=R&limit=2000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "detail": "MLB · 2016 regular season · .1 and .2 mean one and two outs",
+      "questionNote": "Pitchers",
+      "options": [],
+      "sourceQuery": "pitching-2016",
+      "statKey": "p_inningsPitched",
+      "playerIds": [
+        453286,
+        477132,
+        430912,
+        621242
+      ],
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "rankingTitle": "Innings pitched · 2016 regular season"
+    },
+    {
+      "type": "country-board",
+      "answer": "RBIs",
+      "rows": [
+        [
+          "",
+          "Anthony Rizzo",
+          "109",
+          1
+        ],
+        [
+          "",
+          "Kris Bryant",
+          "102",
+          2
+        ],
+        [
+          "",
+          "Addison Russell",
+          "95",
+          3
+        ],
+        [
+          "",
+          "Ben Zobrist",
+          "76",
+          4
+        ],
+        [
+          "",
+          "Javier Báez",
+          "59",
+          5
+        ],
+        [
+          "",
+          "Jason Heyward",
+          "49",
+          6
+        ],
+        [
+          "",
+          "Dexter Fowler",
+          "48",
+          7
+        ]
+      ],
+      "year": 2016,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=season&group=hitting&season=2016&sportIds=1&gameType=R&limit=2000&playerPool=ALL&teamId=112",
+      "attribution": "MLB Stats API",
+      "detail": "Cubs · 2016 regular season · Runs a hitter brings home, usually with a hit, walk or sacrifice. · Stats with this club only; other teams are excluded.",
+      "questionNote": "Cubs · 2016 regular season",
+      "options": [],
+      "sourceQuery": "hitting-2016-team-112",
+      "statKey": "rbi",
+      "playerIds": [
+        519203,
+        592178,
+        608365,
+        450314,
+        595879,
+        518792,
+        451594
+      ],
+      "teamsByPlayer": {
+        "Anthony Rizzo": [
+          {
+            "name": "Cubs",
+            "logo": "/mlb/logos/112.svg"
+          }
+        ],
+        "Kris Bryant": [
+          {
+            "name": "Cubs",
+            "logo": "/mlb/logos/112.svg"
+          }
+        ],
+        "Addison Russell": [
+          {
+            "name": "Cubs",
+            "logo": "/mlb/logos/112.svg"
+          }
+        ],
+        "Ben Zobrist": [
+          {
+            "name": "Cubs",
+            "logo": "/mlb/logos/112.svg"
+          }
+        ],
+        "Javier Báez": [
+          {
+            "name": "Cubs",
+            "logo": "/mlb/logos/112.svg"
+          }
+        ],
+        "Jason Heyward": [
+          {
+            "name": "Cubs",
+            "logo": "/mlb/logos/112.svg"
+          }
+        ],
+        "Dexter Fowler": [
+          {
+            "name": "Cubs",
+            "logo": "/mlb/logos/112.svg"
+          }
+        ]
+      },
+      "boardTitle": "Top 7 Cubs hitters · rbis · 2016 regular season",
+      "boardLimit": 7
+    }
+  ],
+  "aliases": {
+    "big sexy": "bartolo colon",
+    "big papi": "david ortiz",
+    "king felix": "felix hernandez",
+    "boomstick": "nelson cruz",
+    "aj achter": "a j achter",
+    "aj cole": "a j cole",
+    "aj ellis": "a j ellis",
+    "aj griffin": "a j griffin",
+    "aj morris": "a j morris",
+    "aj pierzynski": "a j pierzynski",
+    "aj schugel": "a j schugel",
+    "a j pollock": "aj pollock",
+    "a j ramos": "aj ramos",
+    "a j reed": "aj reed",
+    "albert almora": "albert almora jr",
+    "bj upton": "b j upton",
+    "cj cron": "c j cron",
+    "c c sabathia": "cc sabathia",
+    "carl edwards": "carl edwards jr",
+    "d j lemahieu": "dj lemahieu",
+    "eric young": "eric young jr",
+    "fernando rodriguez": "fernando rodriguez jr",
+    "ivan de jesus": "ivan de jesus jr",
+    "ja happ": "j a happ",
+    "jb wendelken": "j b wendelken",
+    "jd martinez": "j d martinez",
+    "jj hardy": "j j hardy",
+    "jj hoover": "j j hoover",
+    "jp howell": "j p howell",
+    "jr graham": "j r graham",
+    "jt realmuto": "j t realmuto",
+    "j b shuck": "jb shuck",
+    "j c ramirez": "jc ramirez",
+    "j t chargois": "jt chargois",
+    "jackie bradley": "jackie bradley jr",
+    "lance mccullers": "lance mccullers jr",
+    "madison younginer": "madison younginer iv",
+    "mike wright": "mike wright jr",
+    "ra dickey": "r a dickey",
+    "rickie weeks": "rickie weeks jr",
+    "robbie ross": "robbie ross jr",
+    "steven souza": "steven souza jr",
+    "tj mcfarland": "t j mcfarland",
+    "tj rivera": "t j rivera",
+    "t j house": "tj house"
+  }
+}

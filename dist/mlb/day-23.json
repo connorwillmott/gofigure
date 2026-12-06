@@ -1,0 +1,404 @@
+{
+  "id": "MLB-023",
+  "revision": 1,
+  "theme": "Phillies, 2008",
+  "entity": "player",
+  "playerCatalog": "players/2008.json",
+  "questions": [
+    {
+      "type": "choice",
+      "answer": "Doubles",
+      "rows": [
+        [
+          "",
+          "Shane Victorino",
+          "30"
+        ],
+        [
+          "",
+          "Ryan Howard",
+          "26"
+        ],
+        [
+          "",
+          "Jayson Werth",
+          "16"
+        ]
+      ],
+      "year": 2008,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=season&group=hitting&season=2008&sportIds=1&gameType=R&limit=2000&playerPool=ALL&teamId=143",
+      "attribution": "MLB Stats API",
+      "detail": "Phillies · 2008 regular season · Stats with this club only; other teams are excluded.",
+      "questionNote": "Phillies · 2008 regular season",
+      "options": [
+        "Doubles",
+        "Home runs",
+        "Stolen bases",
+        "Walks"
+      ],
+      "sourceQuery": "hitting-2008-team-143",
+      "statKey": "doubles",
+      "playerIds": [
+        425664,
+        429667,
+        150029
+      ],
+      "teamsByPlayer": {
+        "Shane Victorino": [
+          {
+            "name": "Phillies",
+            "logo": "/mlb/logos/143.svg"
+          }
+        ],
+        "Ryan Howard": [
+          {
+            "name": "Phillies",
+            "logo": "/mlb/logos/143.svg"
+          }
+        ],
+        "Jayson Werth": [
+          {
+            "name": "Phillies",
+            "logo": "/mlb/logos/143.svg"
+          }
+        ]
+      },
+      "alternativeStats": {
+        "homeRuns": [
+          14,
+          48,
+          24
+        ],
+        "stolenBases": [
+          36,
+          1,
+          20
+        ],
+        "baseOnBalls": [
+          45,
+          81,
+          57
+        ]
+      }
+    },
+    {
+      "type": "choice",
+      "answer": "Saves",
+      "rows": [
+        [
+          "",
+          "Jonathan Papelbon",
+          "41"
+        ],
+        [
+          "",
+          "Joe Nathan",
+          "39"
+        ],
+        [
+          "",
+          "Mariano Rivera",
+          "39"
+        ],
+        [
+          "",
+          "Trevor Hoffman",
+          "30"
+        ]
+      ],
+      "year": 2008,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=season&group=pitching&season=2008&sportIds=1&gameType=R&limit=2000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "detail": "MLB · 2008 regular season · Games finished by protecting a lead in a qualifying relief appearance.",
+      "questionNote": "Pitchers · 2008 regular season",
+      "options": [
+        "Saves",
+        "Wins",
+        "Walks issued",
+        "Earned runs allowed"
+      ],
+      "sourceQuery": "pitching-2008",
+      "statKey": "p_saves",
+      "playerIds": [
+        449097,
+        150274,
+        121250,
+        116034
+      ],
+      "alternativeStats": {
+        "p_wins": [
+          5,
+          1,
+          6,
+          3
+        ],
+        "p_baseOnBalls": [
+          8,
+          18,
+          6,
+          9
+        ],
+        "p_earnedRuns": [
+          18,
+          10,
+          11,
+          19
+        ]
+      }
+    },
+    {
+      "type": "odd-one-out",
+      "answer": "ERA",
+      "rows": [
+        [
+          "",
+          "Barry Zito",
+          "5.15"
+        ],
+        [
+          "",
+          "Tim Wakefield",
+          "4.13"
+        ],
+        [
+          "",
+          "Matt Garza",
+          "3.70"
+        ],
+        [
+          "",
+          "Derek Lowe",
+          "3.24"
+        ],
+        [
+          "",
+          "Jake Peavy",
+          "2.85"
+        ]
+      ],
+      "year": 2008,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=season&group=pitching&season=2008&sportIds=1&gameType=R&limit=2000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "detail": "MLB · 2008 regular season · at least 162 innings · Earned runs allowed per nine innings; lower is better.",
+      "questionNote": "Pitchers · 2008 regular season",
+      "options": [],
+      "sourceQuery": "pitching-2008",
+      "statKey": "p_era",
+      "playerIds": [
+        217096,
+        123801,
+        490063,
+        117955,
+        408241
+      ],
+      "oddPrompt": "Who had the lowest?",
+      "oddThreshold": "2.85",
+      "oddOut": {
+        "country": "Johan Santana",
+        "flag": "",
+        "value": "2.53",
+        "rank": 6
+      },
+      "oddPlayerId": 276371,
+      "entityPlural": "players"
+    },
+    {
+      "type": "ranking",
+      "answer": "Strikeouts",
+      "rows": [
+        [
+          "",
+          "Tim Lincecum",
+          "265"
+        ],
+        [
+          "",
+          "Jon Lester",
+          "152"
+        ],
+        [
+          "",
+          "Tim Hudson",
+          "85"
+        ],
+        [
+          "",
+          "Tom Glavine",
+          "37"
+        ]
+      ],
+      "year": 2008,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=season&group=pitching&season=2008&sportIds=1&gameType=R&limit=2000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "detail": "MLB · 2008 regular season",
+      "questionNote": "Pitchers",
+      "options": [],
+      "sourceQuery": "pitching-2008",
+      "statKey": "p_strikeOuts",
+      "playerIds": [
+        453311,
+        452657,
+        218596,
+        114849
+      ],
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "rankingTitle": "Strikeouts · 2008 regular season"
+    },
+    {
+      "type": "country-board",
+      "answer": "Home runs",
+      "rows": [
+        [
+          "",
+          "Ryan Howard",
+          "48",
+          1
+        ],
+        [
+          "",
+          "Chase Utley",
+          "33",
+          2
+        ],
+        [
+          "",
+          "Pat Burrell",
+          "33",
+          2
+        ],
+        [
+          "",
+          "Jayson Werth",
+          "24",
+          4
+        ],
+        [
+          "",
+          "Pedro Feliz",
+          "14",
+          5
+        ],
+        [
+          "",
+          "Shane Victorino",
+          "14",
+          5
+        ],
+        [
+          "",
+          "Jimmy Rollins",
+          "11",
+          7
+        ]
+      ],
+      "year": 2008,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=season&group=hitting&season=2008&sportIds=1&gameType=R&limit=2000&playerPool=ALL&teamId=143",
+      "attribution": "MLB Stats API",
+      "detail": "Phillies · 2008 regular season · Stats with this club only; other teams are excluded. · All ties at the cutoff are included; tied players are listed alphabetically.",
+      "questionNote": "Phillies · 2008 regular season",
+      "options": [],
+      "sourceQuery": "hitting-2008-team-143",
+      "statKey": "homeRuns",
+      "playerIds": [
+        429667,
+        400284,
+        150100,
+        150029,
+        150268,
+        425664,
+        276519
+      ],
+      "teamsByPlayer": {
+        "Ryan Howard": [
+          {
+            "name": "Phillies",
+            "logo": "/mlb/logos/143.svg"
+          }
+        ],
+        "Chase Utley": [
+          {
+            "name": "Phillies",
+            "logo": "/mlb/logos/143.svg"
+          }
+        ],
+        "Pat Burrell": [
+          {
+            "name": "Phillies",
+            "logo": "/mlb/logos/143.svg"
+          }
+        ],
+        "Jayson Werth": [
+          {
+            "name": "Phillies",
+            "logo": "/mlb/logos/143.svg"
+          }
+        ],
+        "Pedro Feliz": [
+          {
+            "name": "Phillies",
+            "logo": "/mlb/logos/143.svg"
+          }
+        ],
+        "Shane Victorino": [
+          {
+            "name": "Phillies",
+            "logo": "/mlb/logos/143.svg"
+          }
+        ],
+        "Jimmy Rollins": [
+          {
+            "name": "Phillies",
+            "logo": "/mlb/logos/143.svg"
+          }
+        ]
+      },
+      "boardTitle": "Top 7 Phillies hitters · home runs · 2008 regular season",
+      "boardHintNote": "Equal ranks mean a tie.",
+      "boardLimit": 7
+    }
+  ],
+  "aliases": {
+    "big sexy": "bartolo colon",
+    "captain": "derek jeter",
+    "big unit": "randy johnson",
+    "big papi": "david ortiz",
+    "king felix": "felix hernandez",
+    "boomstick": "nelson cruz",
+    "aj burnett": "a j burnett",
+    "aj ellis": "a j ellis",
+    "aj murray": "a j murray",
+    "aj pierzynski": "a j pierzynski",
+    "bj ryan": "b j ryan",
+    "bj upton": "b j upton",
+    "cj wilson": "c j wilson",
+    "c c sabathia": "cc sabathia",
+    "dj carrasco": "d j carrasco",
+    "freddie bynum": "freddie bynum jr",
+    "gary matthews": "gary matthews jr",
+    "ja happ": "j a happ",
+    "jc romero": "j c romero",
+    "jd drew": "j d drew",
+    "jj hardy": "j j hardy",
+    "jj putz": "j j putz",
+    "jp howell": "j p howell",
+    "jr house": "j r house",
+    "jr towles": "j r towles",
+    "jt snow": "j t snow",
+    "jerry hairston": "jerry hairston jr",
+    "jose cruz": "jose cruz jr",
+    "ken griffey": "ken griffey jr",
+    "ra dickey": "r a dickey",
+    "rj swindle": "r j swindle",
+    "rickie weeks": "rickie weeks jr",
+    "sean kazmar": "sean kazmar jr",
+    "tj beam": "t j beam",
+    "tj bohn": "t j bohn",
+    "tony gwynn": "tony gwynn jr",
+    "tony pena": "tony pena jr"
+  }
+}

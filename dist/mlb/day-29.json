@@ -1,0 +1,353 @@
+{
+  "id": "MLB-029",
+  "revision": 1,
+  "theme": "The 2017 season",
+  "entity": "player",
+  "playerCatalog": "players/2017.json",
+  "questions": [
+    {
+      "type": "choice",
+      "answer": "Home runs",
+      "rows": [
+        [
+          "",
+          "Salvador Perez",
+          "27"
+        ],
+        [
+          "",
+          "Tim Anderson",
+          "17"
+        ],
+        [
+          "",
+          "Jason Heyward",
+          "11"
+        ],
+        [
+          "",
+          "Alcides Escobar",
+          "6"
+        ]
+      ],
+      "year": 2017,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=season&group=hitting&season=2017&sportIds=1&gameType=R&limit=2000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "detail": "MLB · 2017 regular season",
+      "questionNote": "Hitters · 2017 regular season",
+      "options": [
+        "Home runs",
+        "Stolen bases",
+        "Doubles",
+        "Walks"
+      ],
+      "sourceQuery": "hitting-2017",
+      "statKey": "homeRuns",
+      "playerIds": [
+        521692,
+        641313,
+        518792,
+        444876
+      ],
+      "alternativeStats": {
+        "stolenBases": [
+          1,
+          15,
+          4,
+          4
+        ],
+        "doubles": [
+          24,
+          26,
+          15,
+          36
+        ],
+        "baseOnBalls": [
+          17,
+          13,
+          41,
+          15
+        ]
+      }
+    },
+    {
+      "type": "choice",
+      "answer": "Hits",
+      "rows": [
+        [
+          "",
+          "Melky Cabrera",
+          "177"
+        ],
+        [
+          "",
+          "Nelson Cruz",
+          "160"
+        ],
+        [
+          "",
+          "Dansby Swanson",
+          "113"
+        ],
+        [
+          "",
+          "Kyle Schwarber",
+          "89"
+        ]
+      ],
+      "year": 2017,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=season&group=hitting&season=2017&sportIds=1&gameType=R&limit=2000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "detail": "MLB · 2017 regular season",
+      "questionNote": "Hitters · 2017 regular season",
+      "options": [
+        "Hits",
+        "RBIs",
+        "Runs scored",
+        "Strikeouts"
+      ],
+      "sourceQuery": "hitting-2017",
+      "statKey": "hits",
+      "playerIds": [
+        466320,
+        443558,
+        621020,
+        656941
+      ],
+      "alternativeStats": {
+        "rbi": [
+          85,
+          119,
+          51,
+          59
+        ],
+        "runs": [
+          78,
+          91,
+          59,
+          67
+        ],
+        "strikeOuts": [
+          74,
+          140,
+          120,
+          150
+        ]
+      }
+    },
+    {
+      "type": "odd-one-out",
+      "answer": "ERA",
+      "rows": [
+        [
+          "",
+          "John Lackey",
+          "4.59"
+        ],
+        [
+          "",
+          "Michael Wacha",
+          "4.13"
+        ],
+        [
+          "",
+          "Aaron Nola",
+          "3.54"
+        ],
+        [
+          "",
+          "Zack Greinke",
+          "3.20"
+        ],
+        [
+          "",
+          "Chris Sale",
+          "2.90"
+        ]
+      ],
+      "year": 2017,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=season&group=pitching&season=2017&sportIds=1&gameType=R&limit=2000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "detail": "MLB · 2017 regular season · at least 162 innings · Earned runs allowed per nine innings; lower is better.",
+      "questionNote": "Pitchers · 2017 regular season",
+      "options": [],
+      "sourceQuery": "pitching-2017",
+      "statKey": "p_era",
+      "playerIds": [
+        407793,
+        608379,
+        605400,
+        425844,
+        519242
+      ],
+      "oddPrompt": "Who had the lowest?",
+      "oddThreshold": "2.90",
+      "oddOut": {
+        "country": "Clayton Kershaw",
+        "flag": "",
+        "value": "2.31",
+        "rank": 6
+      },
+      "oddPlayerId": 477132,
+      "entityPlural": "players"
+    },
+    {
+      "type": "ranking",
+      "answer": "Total bases",
+      "rows": [
+        [
+          "",
+          "José Ramírez",
+          "341"
+        ],
+        [
+          "",
+          "J.T. Realmuto",
+          "240"
+        ],
+        [
+          "",
+          "Ryan Braun",
+          "185"
+        ],
+        [
+          "",
+          "Jacoby Ellsbury",
+          "143"
+        ]
+      ],
+      "year": 2017,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=season&group=hitting&season=2017&sportIds=1&gameType=R&limit=2000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "detail": "MLB · 2017 regular season · A single counts one base, a double two, a triple three and a home run four.",
+      "questionNote": "Hitters",
+      "options": [],
+      "sourceQuery": "hitting-2017",
+      "statKey": "totalBases",
+      "playerIds": [
+        608070,
+        592663,
+        460075,
+        453056
+      ],
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "rankingTitle": "Total bases · 2017 regular season"
+    },
+    {
+      "type": "country-board",
+      "answer": "Batting average",
+      "rows": [
+        [
+          "",
+          "Jose Altuve",
+          ".346",
+          1
+        ],
+        [
+          "",
+          "Charlie Blackmon",
+          ".331",
+          2
+        ],
+        [
+          "",
+          "Avisaíl García",
+          ".330",
+          3
+        ],
+        [
+          "",
+          "Daniel Murphy",
+          ".322",
+          4
+        ],
+        [
+          "",
+          "Justin Turner",
+          ".322",
+          4
+        ],
+        [
+          "",
+          "Buster Posey",
+          ".320",
+          6
+        ],
+        [
+          "",
+          "Joey Votto",
+          ".320",
+          6
+        ]
+      ],
+      "year": 2017,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=season&group=hitting&season=2017&sportIds=1&gameType=R&limit=2000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "detail": "MLB · 2017 regular season · at least 502 plate appearances · All ties at the cutoff are included; tied players are listed alphabetically.",
+      "questionNote": "Hitters · 2017 regular season",
+      "options": [],
+      "sourceQuery": "hitting-2017",
+      "statKey": "avg",
+      "playerIds": [
+        514888,
+        453568,
+        541645,
+        502517,
+        457759,
+        457763,
+        458015
+      ],
+      "boardTitle": "Top 7 MLB hitters · batting average · 2017 regular season · qualified hitters",
+      "boardHintNote": "Equal ranks mean a tie.",
+      "boardLimit": 7
+    }
+  ],
+  "aliases": {
+    "big sexy": "bartolo colon",
+    "king felix": "felix hernandez",
+    "boomstick": "nelson cruz",
+    "aj cole": "a j cole",
+    "aj ellis": "a j ellis",
+    "aj griffin": "a j griffin",
+    "aj jimenez": "a j jimenez",
+    "aj minter": "a j minter",
+    "aj schugel": "a j schugel",
+    "a j pollock": "aj pollock",
+    "a j ramos": "aj ramos",
+    "a j reed": "aj reed",
+    "albert almora": "albert almora jr",
+    "cj cron": "c j cron",
+    "c c sabathia": "cc sabathia",
+    "carl edwards": "carl edwards jr",
+    "d j lemahieu": "dj lemahieu",
+    "dwight smith": "dwight smith jr",
+    "eric young": "eric young jr",
+    "ja happ": "j a happ",
+    "jd davis": "j d davis",
+    "jd martinez": "j d martinez",
+    "jj hardy": "j j hardy",
+    "jj hoover": "j j hoover",
+    "jp crawford": "j p crawford",
+    "jp howell": "j p howell",
+    "jt realmuto": "j t realmuto",
+    "j c ramirez": "jc ramirez",
+    "j t riddle": "jt riddle",
+    "jackie bradley": "jackie bradley jr",
+    "lance mccullers": "lance mccullers jr",
+    "mark leiter": "mark leiter jr",
+    "mike wright": "mike wright jr",
+    "ra dickey": "r a dickey",
+    "rickie weeks": "rickie weeks jr",
+    "robbie ross": "robbie ross jr",
+    "steve lombardozzi": "steve lombardozzi jr",
+    "steven souza": "steven souza jr",
+    "tj mcfarland": "t j mcfarland",
+    "tj rivera": "t j rivera",
+    "t j house": "tj house"
+  }
+}

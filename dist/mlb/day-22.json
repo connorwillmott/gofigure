@@ -1,0 +1,351 @@
+{
+  "id": "MLB-022",
+  "revision": 1,
+  "theme": "The 2019 season",
+  "entity": "player",
+  "playerCatalog": "players/2019.json",
+  "questions": [
+    {
+      "type": "choice",
+      "answer": "Stolen bases",
+      "rows": [
+        [
+          "",
+          "Trea Turner",
+          "35"
+        ],
+        [
+          "",
+          "Francisco Lindor",
+          "22"
+        ],
+        [
+          "",
+          "Yasiel Puig",
+          "19"
+        ],
+        [
+          "",
+          "Nolan Arenado",
+          "3"
+        ]
+      ],
+      "year": 2019,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=season&group=hitting&season=2019&sportIds=1&gameType=R&limit=2000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "detail": "MLB · 2019 regular season",
+      "questionNote": "Hitters · 2019 regular season",
+      "options": [
+        "Stolen bases",
+        "Home runs",
+        "Doubles",
+        "Walks"
+      ],
+      "sourceQuery": "hitting-2019",
+      "statKey": "stolenBases",
+      "playerIds": [
+        607208,
+        596019,
+        624577,
+        571448
+      ],
+      "alternativeStats": {
+        "homeRuns": [
+          19,
+          32,
+          24,
+          41
+        ],
+        "doubles": [
+          37,
+          40,
+          30,
+          31
+        ],
+        "baseOnBalls": [
+          43,
+          46,
+          44,
+          62
+        ]
+      }
+    },
+    {
+      "type": "choice",
+      "answer": "RBIs",
+      "rows": [
+        [
+          "",
+          "Yuli Gurriel",
+          "104"
+        ],
+        [
+          "",
+          "Albert Pujols",
+          "93"
+        ],
+        [
+          "",
+          "Ketel Marte",
+          "92"
+        ],
+        [
+          "",
+          "Joey Votto",
+          "47"
+        ]
+      ],
+      "year": 2019,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=season&group=hitting&season=2019&sportIds=1&gameType=R&limit=2000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "detail": "MLB · 2019 regular season · Runs a hitter brings home, usually with a hit, walk or sacrifice.",
+      "questionNote": "Hitters · 2019 regular season",
+      "options": [
+        "RBIs",
+        "Hits",
+        "Runs scored",
+        "Strikeouts"
+      ],
+      "sourceQuery": "hitting-2019",
+      "statKey": "rbi",
+      "playerIds": [
+        493329,
+        405395,
+        606466,
+        458015
+      ],
+      "alternativeStats": {
+        "hits": [
+          168,
+          120,
+          187,
+          137
+        ],
+        "runs": [
+          85,
+          55,
+          97,
+          79
+        ],
+        "strikeOuts": [
+          65,
+          68,
+          86,
+          123
+        ]
+      }
+    },
+    {
+      "type": "odd-one-out",
+      "answer": "Innings pitched",
+      "rows": [
+        [
+          "",
+          "Shane Bieber",
+          "214.1"
+        ],
+        [
+          "",
+          "Joe Musgrove",
+          "170.1"
+        ],
+        [
+          "",
+          "Jake Arrieta",
+          "135.2"
+        ],
+        [
+          "",
+          "Blake Snell",
+          "107.0"
+        ],
+        [
+          "",
+          "Nathan Eovaldi",
+          "67.2"
+        ]
+      ],
+      "year": 2019,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=season&group=pitching&season=2019&sportIds=1&gameType=R&limit=2000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "detail": "MLB · 2019 regular season · .1 and .2 mean one and two outs",
+      "questionNote": "Pitchers · 2019 regular season",
+      "options": [],
+      "sourceQuery": "pitching-2019",
+      "statKey": "p_inningsPitched",
+      "playerIds": [
+        669456,
+        605397,
+        453562,
+        605483,
+        543135
+      ],
+      "oddThreshold": "67.2",
+      "oddOut": {
+        "country": "Corbin Burnes",
+        "flag": "",
+        "value": "49.0",
+        "rank": 6
+      },
+      "oddPlayerId": 669203,
+      "entityPlural": "players"
+    },
+    {
+      "type": "ranking",
+      "answer": "Wins",
+      "rows": [
+        [
+          "",
+          "Stephen Strasburg",
+          "18"
+        ],
+        [
+          "",
+          "Dallas Keuchel",
+          "8"
+        ],
+        [
+          "",
+          "Josh Hader",
+          "3"
+        ],
+        [
+          "",
+          "Félix Hernández",
+          "1"
+        ]
+      ],
+      "year": 2019,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=season&group=pitching&season=2019&sportIds=1&gameType=R&limit=2000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "detail": "MLB · 2019 regular season",
+      "questionNote": "Pitchers",
+      "options": [],
+      "sourceQuery": "pitching-2019",
+      "statKey": "p_wins",
+      "playerIds": [
+        544931,
+        572971,
+        623352,
+        433587
+      ],
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "rankingTitle": "Wins · 2019 regular season"
+    },
+    {
+      "type": "country-board",
+      "answer": "Runs scored",
+      "rows": [
+        [
+          "",
+          "Mookie Betts",
+          "135",
+          1
+        ],
+        [
+          "",
+          "Rafael Devers",
+          "129",
+          2
+        ],
+        [
+          "",
+          "Ronald Acuña Jr.",
+          "127",
+          3
+        ],
+        [
+          "",
+          "Marcus Semien",
+          "123",
+          4
+        ],
+        [
+          "",
+          "Alex Bregman",
+          "122",
+          5
+        ],
+        [
+          "",
+          "Cody Bellinger",
+          "121",
+          6
+        ],
+        [
+          "",
+          "Anthony Rendon",
+          "117",
+          7
+        ]
+      ],
+      "year": 2019,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=season&group=hitting&season=2019&sportIds=1&gameType=R&limit=2000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "detail": "MLB · 2019 regular season",
+      "questionNote": "Hitters · 2019 regular season",
+      "options": [],
+      "sourceQuery": "hitting-2019",
+      "statKey": "runs",
+      "playerIds": [
+        605141,
+        646240,
+        660670,
+        543760,
+        608324,
+        641355,
+        543685
+      ],
+      "boardTitle": "Top 7 MLB hitters · runs scored · 2019 regular season",
+      "boardLimit": 7
+    }
+  ],
+  "aliases": {
+    "king felix": "felix hernandez",
+    "boomstick": "nelson cruz",
+    "el nino": "ketel marte",
+    "aj cole": "a j cole",
+    "aj minter": "a j minter",
+    "aj puk": "a j puk",
+    "a j pollock": "aj pollock",
+    "a j reed": "aj reed",
+    "albert almora": "albert almora jr",
+    "cj cron": "c j cron",
+    "c c sabathia": "cc sabathia",
+    "carl edwards": "carl edwards jr",
+    "d j johnson": "dj johnson",
+    "d j lemahieu": "dj lemahieu",
+    "d j stewart": "dj stewart",
+    "duane underwood": "duane underwood jr",
+    "dwight smith": "dwight smith jr",
+    "fernando tatis": "fernando tatis jr",
+    "ja happ": "j a happ",
+    "jb wendelken": "j b wendelken",
+    "jd davis": "j d davis",
+    "jd martinez": "j d martinez",
+    "jp crawford": "j p crawford",
+    "jt realmuto": "j t realmuto",
+    "j b shuck": "jb shuck",
+    "j c ramirez": "jc ramirez",
+    "j d hammer": "jd hammer",
+    "j t chargois": "jt chargois",
+    "j t riddle": "jt riddle",
+    "jackie bradley": "jackie bradley jr",
+    "lamonte wade": "lamonte wade jr",
+    "lou trivino": "lou trivino iii",
+    "lourdes gurriel": "lourdes gurriel jr",
+    "mike wright": "mike wright jr",
+    "rj alaniz": "r j alaniz",
+    "richie martin": "richie martin jr",
+    "ronald acuna": "ronald acuna jr",
+    "shed long": "shed long jr",
+    "tj mcfarland": "t j mcfarland",
+    "tj zeuch": "t j zeuch",
+    "vladimir guerrero": "vladimir guerrero jr"
+  }
+}

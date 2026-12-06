@@ -29,7 +29,7 @@ for(const [id,url,, ,payload] of entries)test(`${id} logo returns home and prese
 test('midnight resets the daily total to the next editions without removing old scores',async({page})=>{
  await setup(page,demo);await page.goto('/');await expect(page.locator('#daily-points')).toHaveText('23 / 45');
  await page.evaluate(()=>{const R=Date;window.Date=class extends R{constructor(...a){super(...(a.length?a:['2026-12-06T20:00:00Z']));}};window.dispatchEvent(new Event('focus'));});
- await expect(page.locator('#daily-points')).toHaveText('0 / 45');await expect(page.locator('#share-day')).toBeDisabled();expect(await page.evaluate(key=>JSON.parse(localStorage.getItem(key)).rounds[0].score,keys.country)).toBe(2);
+ await expect(page.locator('#daily-points')).toHaveText('0 / 60');await expect(page.locator('#share-day')).toBeDisabled();expect(await page.evaluate(key=>JSON.parse(localStorage.getItem(key)).rounds[0].score,keys.country)).toBe(2);
 });
 test('zero completed scores still share and missing data does not invent a denominator',async({page})=>{
  await setup(page,{country:saved([0,0,0,0,0])});await page.goto('/');await expect(page.locator('#daily-points')).toHaveText('0 / 45');await expect(page.locator('#share-day')).toBeEnabled();

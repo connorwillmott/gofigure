@@ -1,0 +1,412 @@
+{
+  "id": "MLB-020",
+  "revision": 1,
+  "theme": "Royals, 2015",
+  "entity": "player",
+  "playerCatalog": "players/2015.json",
+  "questions": [
+    {
+      "type": "choice",
+      "answer": "Walks",
+      "rows": [
+        [
+          "",
+          "Eric Hosmer",
+          "61"
+        ],
+        [
+          "",
+          "Alcides Escobar",
+          "26"
+        ],
+        [
+          "",
+          "Salvador Perez",
+          "13"
+        ]
+      ],
+      "year": 2015,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=season&group=hitting&season=2015&sportIds=1&gameType=R&limit=2000&playerPool=ALL&teamId=118",
+      "attribution": "MLB Stats API",
+      "detail": "Royals · 2015 regular season · Times a hitter reaches first base on four balls. · Stats with this club only; other teams are excluded.",
+      "questionNote": "Royals · 2015 regular season",
+      "options": [
+        "Walks",
+        "Home runs",
+        "Stolen bases",
+        "Doubles"
+      ],
+      "sourceQuery": "hitting-2015-team-118",
+      "statKey": "baseOnBalls",
+      "playerIds": [
+        543333,
+        444876,
+        521692
+      ],
+      "teamsByPlayer": {
+        "Eric Hosmer": [
+          {
+            "name": "Royals",
+            "logo": "/mlb/logos/118.svg"
+          }
+        ],
+        "Alcides Escobar": [
+          {
+            "name": "Royals",
+            "logo": "/mlb/logos/118.svg"
+          }
+        ],
+        "Salvador Perez": [
+          {
+            "name": "Royals",
+            "logo": "/mlb/logos/118.svg"
+          }
+        ]
+      },
+      "alternativeStats": {
+        "homeRuns": [
+          18,
+          3,
+          21
+        ],
+        "stolenBases": [
+          7,
+          17,
+          1
+        ],
+        "doubles": [
+          33,
+          20,
+          25
+        ]
+      }
+    },
+    {
+      "type": "choice",
+      "answer": "Earned runs allowed",
+      "rows": [
+        [
+          "",
+          "Charlie Morton",
+          "69"
+        ],
+        [
+          "",
+          "Sonny Gray",
+          "63"
+        ],
+        [
+          "",
+          "Kenley Jansen",
+          "14"
+        ],
+        [
+          "",
+          "Aroldis Chapman",
+          "12"
+        ]
+      ],
+      "year": 2015,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=season&group=pitching&season=2015&sportIds=1&gameType=R&limit=2000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "detail": "MLB · 2015 regular season",
+      "questionNote": "Pitchers · 2015 regular season",
+      "options": [
+        "Earned runs allowed",
+        "Walks issued",
+        "Hits allowed",
+        "Strikeouts"
+      ],
+      "sourceQuery": "pitching-2015",
+      "statKey": "p_earnedRuns",
+      "playerIds": [
+        450203,
+        543243,
+        445276,
+        547973
+      ],
+      "alternativeStats": {
+        "p_baseOnBalls": [
+          41,
+          59,
+          8,
+          33
+        ],
+        "p_hits": [
+          137,
+          166,
+          33,
+          43
+        ],
+        "p_strikeOuts": [
+          96,
+          169,
+          80,
+          116
+        ]
+      }
+    },
+    {
+      "type": "odd-one-out",
+      "answer": "ERA",
+      "rows": [
+        [
+          "",
+          "Trevor Bauer",
+          "4.55"
+        ],
+        [
+          "",
+          "Kyle Hendricks",
+          "3.95"
+        ],
+        [
+          "",
+          "Michael Wacha",
+          "3.38"
+        ],
+        [
+          "",
+          "Madison Bumgarner",
+          "2.93"
+        ],
+        [
+          "",
+          "Jacob deGrom",
+          "2.54"
+        ]
+      ],
+      "year": 2015,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=season&group=pitching&season=2015&sportIds=1&gameType=R&limit=2000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "detail": "MLB · 2015 regular season · at least 162 innings · Earned runs allowed per nine innings; lower is better.",
+      "questionNote": "Pitchers · 2015 regular season",
+      "options": [],
+      "sourceQuery": "pitching-2015",
+      "statKey": "p_era",
+      "playerIds": [
+        545333,
+        543294,
+        608379,
+        518516,
+        594798
+      ],
+      "oddPrompt": "Who had the lowest?",
+      "oddThreshold": "2.54",
+      "oddOut": {
+        "country": "Zack Greinke",
+        "flag": "",
+        "value": "1.66",
+        "rank": 6
+      },
+      "oddPlayerId": 425844,
+      "entityPlural": "players"
+    },
+    {
+      "type": "ranking",
+      "answer": "Pitching appearances",
+      "rows": [
+        [
+          "",
+          "Craig Kimbrel",
+          "61"
+        ],
+        [
+          "",
+          "Félix Hernández",
+          "31"
+        ],
+        [
+          "",
+          "Justin Verlander",
+          "20"
+        ],
+        [
+          "",
+          "Aaron Nola",
+          "13"
+        ]
+      ],
+      "year": 2015,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=season&group=pitching&season=2015&sportIds=1&gameType=R&limit=2000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "detail": "MLB · 2015 regular season",
+      "questionNote": "Pitchers",
+      "options": [],
+      "sourceQuery": "pitching-2015",
+      "statKey": "p_gamesPlayed",
+      "playerIds": [
+        518886,
+        433587,
+        434378,
+        605400
+      ],
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "rankingTitle": "Pitching appearances · 2015 regular season"
+    },
+    {
+      "type": "country-board",
+      "answer": "Hits",
+      "rows": [
+        [
+          "",
+          "Eric Hosmer",
+          "178",
+          1
+        ],
+        [
+          "",
+          "Lorenzo Cain",
+          "169",
+          2
+        ],
+        [
+          "",
+          "Kendrys Morales",
+          "165",
+          3
+        ],
+        [
+          "",
+          "Alcides Escobar",
+          "157",
+          4
+        ],
+        [
+          "",
+          "Mike Moustakas",
+          "156",
+          5
+        ],
+        [
+          "",
+          "Salvador Perez",
+          "138",
+          6
+        ],
+        [
+          "",
+          "Alex Rios",
+          "98",
+          7
+        ]
+      ],
+      "year": 2015,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=season&group=hitting&season=2015&sportIds=1&gameType=R&limit=2000&playerPool=ALL&teamId=118",
+      "attribution": "MLB Stats API",
+      "detail": "Royals · 2015 regular season · Stats with this club only; other teams are excluded.",
+      "questionNote": "Royals · 2015 regular season",
+      "options": [],
+      "sourceQuery": "hitting-2015-team-118",
+      "statKey": "hits",
+      "playerIds": [
+        543333,
+        456715,
+        434778,
+        444876,
+        519058,
+        521692,
+        425567
+      ],
+      "teamsByPlayer": {
+        "Eric Hosmer": [
+          {
+            "name": "Royals",
+            "logo": "/mlb/logos/118.svg"
+          }
+        ],
+        "Lorenzo Cain": [
+          {
+            "name": "Royals",
+            "logo": "/mlb/logos/118.svg"
+          }
+        ],
+        "Kendrys Morales": [
+          {
+            "name": "Royals",
+            "logo": "/mlb/logos/118.svg"
+          }
+        ],
+        "Alcides Escobar": [
+          {
+            "name": "Royals",
+            "logo": "/mlb/logos/118.svg"
+          }
+        ],
+        "Mike Moustakas": [
+          {
+            "name": "Royals",
+            "logo": "/mlb/logos/118.svg"
+          }
+        ],
+        "Salvador Perez": [
+          {
+            "name": "Royals",
+            "logo": "/mlb/logos/118.svg"
+          }
+        ],
+        "Alex Rios": [
+          {
+            "name": "Royals",
+            "logo": "/mlb/logos/118.svg"
+          }
+        ]
+      },
+      "boardTitle": "Top 7 Royals hitters · hits · 2015 regular season",
+      "boardLimit": 7
+    }
+  ],
+  "aliases": {
+    "big sexy": "bartolo colon",
+    "big papi": "david ortiz",
+    "king felix": "felix hernandez",
+    "boomstick": "nelson cruz",
+    "aj achter": "a j achter",
+    "aj burnett": "a j burnett",
+    "aj cole": "a j cole",
+    "aj ellis": "a j ellis",
+    "aj pierzynski": "a j pierzynski",
+    "aj schugel": "a j schugel",
+    "a j pollock": "aj pollock",
+    "a j ramos": "aj ramos",
+    "bj upton": "b j upton",
+    "cc lee": "c c lee",
+    "cj cron": "c j cron",
+    "cj riefenhauser": "c j riefenhauser",
+    "cj wilson": "c j wilson",
+    "c c sabathia": "cc sabathia",
+    "carl edwards": "carl edwards jr",
+    "d j lemahieu": "dj lemahieu",
+    "eric young": "eric young jr",
+    "fernando rodriguez": "fernando rodriguez jr",
+    "ivan de jesus": "ivan de jesus jr",
+    "ja happ": "j a happ",
+    "jd martinez": "j d martinez",
+    "jj hardy": "j j hardy",
+    "jj hoover": "j j hoover",
+    "jp arencibia": "j p arencibia",
+    "jp howell": "j p howell",
+    "jr graham": "j r graham",
+    "jt realmuto": "j t realmuto",
+    "j b shuck": "jb shuck",
+    "j c ramirez": "jc ramirez",
+    "jackie bradley": "jackie bradley jr",
+    "john mayberry": "john mayberry jr",
+    "lj hoes": "l j hoes",
+    "lance mccullers": "lance mccullers jr",
+    "mike wright": "mike wright jr",
+    "ra dickey": "r a dickey",
+    "rj alvarez": "r j alvarez",
+    "rickie weeks": "rickie weeks jr",
+    "robbie ross": "robbie ross jr",
+    "steve lombardozzi": "steve lombardozzi jr",
+    "steven souza": "steven souza jr",
+    "tj mcfarland": "t j mcfarland",
+    "t j house": "tj house"
+  }
+}

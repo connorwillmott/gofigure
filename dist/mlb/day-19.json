@@ -1,0 +1,370 @@
+{
+  "id": "MLB-019",
+  "revision": 1,
+  "theme": "The 2016 season",
+  "entity": "player",
+  "playerCatalog": "players/2016.json",
+  "questions": [
+    {
+      "type": "choice",
+      "answer": "Walks",
+      "rows": [
+        [
+          "",
+          "Eric Hosmer",
+          "57"
+        ],
+        [
+          "",
+          "Ian Kinsler",
+          "45"
+        ],
+        [
+          "",
+          "Ketel Marte",
+          "18"
+        ],
+        [
+          "",
+          "Javier Báez",
+          "15"
+        ]
+      ],
+      "year": 2016,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=season&group=hitting&season=2016&sportIds=1&gameType=R&limit=2000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "detail": "MLB · 2016 regular season · Times a hitter reaches first base on four balls.",
+      "questionNote": "Hitters · 2016 regular season",
+      "options": [
+        "Walks",
+        "Home runs",
+        "Stolen bases",
+        "Doubles"
+      ],
+      "sourceQuery": "hitting-2016",
+      "statKey": "baseOnBalls",
+      "playerIds": [
+        543333,
+        435079,
+        606466,
+        595879
+      ],
+      "alternativeStats": {
+        "homeRuns": [
+          25,
+          28,
+          1,
+          14
+        ],
+        "stolenBases": [
+          5,
+          14,
+          11,
+          12
+        ],
+        "doubles": [
+          24,
+          29,
+          21,
+          19
+        ]
+      }
+    },
+    {
+      "type": "choice",
+      "answer": "Runs scored",
+      "rows": [
+        [
+          "",
+          "Robinson Canó",
+          "107"
+        ],
+        [
+          "",
+          "Dustin Pedroia",
+          "105"
+        ],
+        [
+          "",
+          "Brett Gardner",
+          "80"
+        ],
+        [
+          "",
+          "Albert Pujols",
+          "71"
+        ]
+      ],
+      "year": 2016,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=season&group=hitting&season=2016&sportIds=1&gameType=R&limit=2000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "detail": "MLB · 2016 regular season",
+      "questionNote": "Hitters · 2016 regular season",
+      "options": [
+        "Runs scored",
+        "Hits",
+        "RBIs",
+        "Strikeouts"
+      ],
+      "sourceQuery": "hitting-2016",
+      "statKey": "runs",
+      "playerIds": [
+        429664,
+        456030,
+        458731,
+        405395
+      ],
+      "alternativeStats": {
+        "hits": [
+          195,
+          201,
+          143,
+          159
+        ],
+        "rbi": [
+          103,
+          74,
+          41,
+          119
+        ],
+        "strikeOuts": [
+          100,
+          73,
+          106,
+          75
+        ]
+      }
+    },
+    {
+      "type": "odd-one-out",
+      "answer": "Innings pitched",
+      "rows": [
+        [
+          "",
+          "Max Scherzer",
+          "228.1"
+        ],
+        [
+          "",
+          "Trevor Bauer",
+          "190.0"
+        ],
+        [
+          "",
+          "Félix Hernández",
+          "153.1"
+        ],
+        [
+          "",
+          "Nathan Eovaldi",
+          "124.2"
+        ],
+        [
+          "",
+          "Blake Snell",
+          "89.0"
+        ]
+      ],
+      "year": 2016,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=season&group=pitching&season=2016&sportIds=1&gameType=R&limit=2000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "detail": "MLB · 2016 regular season · .1 and .2 mean one and two outs",
+      "questionNote": "Pitchers · 2016 regular season",
+      "options": [],
+      "sourceQuery": "pitching-2016",
+      "statKey": "p_inningsPitched",
+      "playerIds": [
+        453286,
+        545333,
+        433587,
+        543135,
+        605483
+      ],
+      "oddThreshold": "89.0",
+      "oddOut": {
+        "country": "Edwin Díaz",
+        "flag": "",
+        "value": "51.2",
+        "rank": 6
+      },
+      "oddPlayerId": 621242,
+      "entityPlural": "players"
+    },
+    {
+      "type": "ranking",
+      "answer": "Strikeouts",
+      "rows": [
+        [
+          "",
+          "Madison Bumgarner",
+          "251"
+        ],
+        [
+          "",
+          "Zack Greinke",
+          "134"
+        ],
+        [
+          "",
+          "Craig Kimbrel",
+          "83"
+        ],
+        [
+          "",
+          "José Berríos",
+          "49"
+        ]
+      ],
+      "year": 2016,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=season&group=pitching&season=2016&sportIds=1&gameType=R&limit=2000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "detail": "MLB · 2016 regular season",
+      "questionNote": "Pitchers",
+      "options": [],
+      "sourceQuery": "pitching-2016",
+      "statKey": "p_strikeOuts",
+      "playerIds": [
+        518516,
+        425844,
+        518886,
+        621244
+      ],
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "rankingTitle": "Strikeouts · 2016 regular season"
+    },
+    {
+      "type": "country-board",
+      "answer": "Doubles",
+      "rows": [
+        [
+          "",
+          "David Ortiz",
+          "48",
+          1
+        ],
+        [
+          "",
+          "Daniel Murphy",
+          "47",
+          2
+        ],
+        [
+          "",
+          "José Ramírez",
+          "46",
+          3
+        ],
+        [
+          "",
+          "Anthony Rizzo",
+          "43",
+          4
+        ],
+        [
+          "",
+          "Freddie Freeman",
+          "43",
+          4
+        ],
+        [
+          "",
+          "Carlos González",
+          "42",
+          6
+        ],
+        [
+          "",
+          "Jose Altuve",
+          "42",
+          6
+        ],
+        [
+          "",
+          "Melky Cabrera",
+          "42",
+          6
+        ],
+        [
+          "",
+          "Mookie Betts",
+          "42",
+          6
+        ]
+      ],
+      "year": 2016,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=season&group=hitting&season=2016&sportIds=1&gameType=R&limit=2000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "detail": "MLB · 2016 regular season · All ties at the cutoff are included; tied players are listed alphabetically.",
+      "questionNote": "Hitters · 2016 regular season",
+      "options": [],
+      "sourceQuery": "hitting-2016",
+      "statKey": "doubles",
+      "playerIds": [
+        120074,
+        502517,
+        608070,
+        519203,
+        518692,
+        471865,
+        514888,
+        466320,
+        605141
+      ],
+      "boardTitle": "Top 9 MLB hitters · doubles · 2016 regular season",
+      "boardHintNote": "Equal ranks mean a tie.",
+      "boardLimit": 9
+    }
+  ],
+  "aliases": {
+    "big sexy": "bartolo colon",
+    "big papi": "david ortiz",
+    "king felix": "felix hernandez",
+    "boomstick": "nelson cruz",
+    "aj achter": "a j achter",
+    "aj cole": "a j cole",
+    "aj ellis": "a j ellis",
+    "aj griffin": "a j griffin",
+    "aj morris": "a j morris",
+    "aj pierzynski": "a j pierzynski",
+    "aj schugel": "a j schugel",
+    "a j pollock": "aj pollock",
+    "a j ramos": "aj ramos",
+    "a j reed": "aj reed",
+    "albert almora": "albert almora jr",
+    "bj upton": "b j upton",
+    "cj cron": "c j cron",
+    "c c sabathia": "cc sabathia",
+    "carl edwards": "carl edwards jr",
+    "d j lemahieu": "dj lemahieu",
+    "eric young": "eric young jr",
+    "fernando rodriguez": "fernando rodriguez jr",
+    "ivan de jesus": "ivan de jesus jr",
+    "ja happ": "j a happ",
+    "jb wendelken": "j b wendelken",
+    "jd martinez": "j d martinez",
+    "jj hardy": "j j hardy",
+    "jj hoover": "j j hoover",
+    "jp howell": "j p howell",
+    "jr graham": "j r graham",
+    "jt realmuto": "j t realmuto",
+    "j b shuck": "jb shuck",
+    "j c ramirez": "jc ramirez",
+    "j t chargois": "jt chargois",
+    "jackie bradley": "jackie bradley jr",
+    "lance mccullers": "lance mccullers jr",
+    "madison younginer": "madison younginer iv",
+    "mike wright": "mike wright jr",
+    "ra dickey": "r a dickey",
+    "rickie weeks": "rickie weeks jr",
+    "robbie ross": "robbie ross jr",
+    "steven souza": "steven souza jr",
+    "tj mcfarland": "t j mcfarland",
+    "tj rivera": "t j rivera",
+    "t j house": "tj house"
+  }
+}

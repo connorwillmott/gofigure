@@ -1,0 +1,332 @@
+{
+  "id": "MLB-009",
+  "revision": 1,
+  "theme": "Back to 1995",
+  "entity": "player",
+  "playerCatalog": "players/1995.json",
+  "questions": [
+    {
+      "type": "choice",
+      "answer": "Home runs",
+      "rows": [
+        [
+          "",
+          "Sammy Sosa",
+          "36"
+        ],
+        [
+          "",
+          "Will Clark",
+          "16"
+        ],
+        [
+          "",
+          "Barry Larkin",
+          "15"
+        ],
+        [
+          "",
+          "Wade Boggs",
+          "5"
+        ]
+      ],
+      "year": 1995,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=season&group=hitting&season=1995&sportIds=1&gameType=R&limit=2000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "detail": "MLB · 1995 regular season",
+      "questionNote": "Hitters · 1995 regular season",
+      "options": [
+        "Home runs",
+        "Stolen bases",
+        "Doubles",
+        "Walks"
+      ],
+      "sourceQuery": "hitting-1995",
+      "statKey": "homeRuns",
+      "playerIds": [
+        122544,
+        112345,
+        117501,
+        111153
+      ],
+      "alternativeStats": {
+        "stolenBases": [
+          34,
+          0,
+          51,
+          1
+        ],
+        "doubles": [
+          17,
+          27,
+          29,
+          22
+        ],
+        "baseOnBalls": [
+          58,
+          68,
+          61,
+          74
+        ]
+      }
+    },
+    {
+      "type": "choice",
+      "answer": "Hits",
+      "rows": [
+        [
+          "",
+          "Kirby Puckett",
+          "169"
+        ],
+        [
+          "",
+          "Mo Vaughn",
+          "165"
+        ],
+        [
+          "",
+          "Don Mattingly",
+          "132"
+        ],
+        [
+          "",
+          "Mark McGwire",
+          "87"
+        ]
+      ],
+      "year": 1995,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=season&group=hitting&season=1995&sportIds=1&gameType=R&limit=2000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "detail": "MLB · 1995 regular season",
+      "questionNote": "Hitters · 1995 regular season",
+      "options": [
+        "Hits",
+        "RBIs",
+        "Runs scored",
+        "Strikeouts"
+      ],
+      "sourceQuery": "hitting-1995",
+      "statKey": "hits",
+      "playerIds": [
+        120790,
+        123678,
+        118443,
+        118743
+      ],
+      "alternativeStats": {
+        "rbi": [
+          99,
+          126,
+          49,
+          90
+        ],
+        "runs": [
+          83,
+          98,
+          59,
+          75
+        ],
+        "strikeOuts": [
+          89,
+          150,
+          35,
+          77
+        ]
+      }
+    },
+    {
+      "type": "odd-one-out",
+      "answer": "Strikeouts",
+      "rows": [
+        [
+          "",
+          "Randy Johnson",
+          "294"
+        ],
+        [
+          "",
+          "Chuck Finley",
+          "195"
+        ],
+        [
+          "",
+          "Mike Mussina",
+          "158"
+        ],
+        [
+          "",
+          "Bret Saberhagen",
+          "100"
+        ],
+        [
+          "",
+          "Ron Darling",
+          "69"
+        ]
+      ],
+      "year": 1995,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=season&group=pitching&season=1995&sportIds=1&gameType=R&limit=2000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "detail": "MLB · 1995 regular season",
+      "questionNote": "Pitchers · 1995 regular season",
+      "options": [],
+      "sourceQuery": "pitching-1995",
+      "statKey": "p_strikeOuts",
+      "playerIds": [
+        116615,
+        114133,
+        119608,
+        121604,
+        113054
+      ],
+      "oddThreshold": "69",
+      "oddOut": {
+        "country": "Dennis Eckersley",
+        "flag": "",
+        "value": "40",
+        "rank": 6
+      },
+      "oddPlayerId": 113726,
+      "entityPlural": "players"
+    },
+    {
+      "type": "ranking",
+      "answer": "Total bases",
+      "rows": [
+        [
+          "",
+          "Bobby Bonilla",
+          "319"
+        ],
+        [
+          "",
+          "Paul O'Neill",
+          "242"
+        ],
+        [
+          "",
+          "Shawn Green",
+          "193"
+        ],
+        [
+          "",
+          "Darren Daulton",
+          "137"
+        ]
+      ],
+      "year": 1995,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=season&group=hitting&season=1995&sportIds=1&gameType=R&limit=2000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "detail": "MLB · 1995 regular season · A single counts one base, a double two, a triple three and a home run four.",
+      "questionNote": "Hitters",
+      "options": [],
+      "sourceQuery": "hitting-1995",
+      "statKey": "totalBases",
+      "playerIds": [
+        111199,
+        120028,
+        115094,
+        113074
+      ],
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "rankingTitle": "Total bases · 1995 regular season"
+    },
+    {
+      "type": "country-board",
+      "answer": "Batting average",
+      "rows": [
+        [
+          "",
+          "Tony Gwynn",
+          ".368",
+          1
+        ],
+        [
+          "",
+          "Edgar Martinez",
+          ".356",
+          2
+        ],
+        [
+          "",
+          "Mike Piazza",
+          ".346",
+          3
+        ],
+        [
+          "",
+          "Dante Bichette",
+          ".340",
+          4
+        ],
+        [
+          "",
+          "Derek Bell",
+          ".334",
+          5
+        ],
+        [
+          "",
+          "Chuck Knoblauch",
+          ".333",
+          6
+        ],
+        [
+          "",
+          "Tim Salmon",
+          ".330",
+          7
+        ]
+      ],
+      "year": 1995,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=season&group=hitting&season=1995&sportIds=1&gameType=R&limit=2000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "detail": "MLB · 1995 regular season · at least 447 plate appearances",
+      "questionNote": "Hitters · 1995 regular season",
+      "options": [],
+      "sourceQuery": "hitting-1995",
+      "statKey": "avg",
+      "playerIds": [
+        115270,
+        118365,
+        120536,
+        110974,
+        110818,
+        117197,
+        121640
+      ],
+      "boardTitle": "Top 7 MLB hitters · batting average · 1995 regular season · qualified hitters",
+      "boardLimit": 7
+    }
+  ],
+  "aliases": {
+    "mr padre": "tony gwynn",
+    "captain": "derek jeter",
+    "big unit": "randy johnson",
+    "aj sager": "a j sager",
+    "bj surhoff": "b j surhoff",
+    "cj nitkowski": "c j nitkowski",
+    "cal ripken": "cal ripken jr",
+    "ed sprague": "ed sprague jr",
+    "eric young": "eric young sr",
+    "fp santangelo": "f p santangelo",
+    "herbert perry": "herbert perry jr",
+    "jr phillips": "j r phillips",
+    "jt snow": "j t snow",
+    "ken griffey": "ken griffey jr",
+    "matt lawton": "matt lawton iii",
+    "ruben amaro": "ruben amaro jr",
+    "sandy alomar": "sandy alomar jr",
+    "tj mathews": "t j mathews",
+    "tim hulett": "tim hulett sr",
+    "tim raines": "tim raines sr",
+    "tony pena": "tony pena sr",
+    "tripp cromer": "tripp cromer iii"
+  }
+}

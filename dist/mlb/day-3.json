@@ -1,0 +1,351 @@
+{
+  "id": "MLB-003",
+  "revision": 1,
+  "theme": "The summer of 2001",
+  "entity": "player",
+  "playerCatalog": "players/2001.json",
+  "questions": [
+    {
+      "type": "choice",
+      "answer": "Doubles",
+      "rows": [
+        [
+          "",
+          "Sammy Sosa",
+          "34"
+        ],
+        [
+          "",
+          "Ichiro Suzuki",
+          "34"
+        ],
+        [
+          "",
+          "Barry Bonds",
+          "32"
+        ],
+        [
+          "",
+          "Rickey Henderson",
+          "17"
+        ]
+      ],
+      "year": 2001,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=season&group=hitting&season=2001&sportIds=1&gameType=R&limit=2000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "detail": "MLB · 2001 regular season",
+      "questionNote": "Hitters · 2001 regular season",
+      "options": [
+        "Doubles",
+        "Home runs",
+        "Stolen bases",
+        "Walks"
+      ],
+      "sourceQuery": "hitting-2001",
+      "statKey": "doubles",
+      "playerIds": [
+        122544,
+        400085,
+        111188,
+        115749
+      ],
+      "alternativeStats": {
+        "homeRuns": [
+          64,
+          8,
+          73,
+          8
+        ],
+        "stolenBases": [
+          0,
+          56,
+          13,
+          25
+        ],
+        "baseOnBalls": [
+          116,
+          30,
+          177,
+          81
+        ]
+      }
+    },
+    {
+      "type": "choice",
+      "answer": "Runs scored",
+      "rows": [
+        [
+          "",
+          "Johnny Damon",
+          "108"
+        ],
+        [
+          "",
+          "Manny Ramirez",
+          "93"
+        ],
+        [
+          "",
+          "John Olerud",
+          "91"
+        ],
+        [
+          "",
+          "Garret Anderson",
+          "83"
+        ]
+      ],
+      "year": 2001,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=season&group=hitting&season=2001&sportIds=1&gameType=R&limit=2000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "detail": "MLB · 2001 regular season",
+      "questionNote": "Hitters · 2001 regular season",
+      "options": [
+        "Runs scored",
+        "Hits",
+        "RBIs",
+        "Strikeouts"
+      ],
+      "sourceQuery": "hitting-2001",
+      "statKey": "runs",
+      "playerIds": [
+        113028,
+        120903,
+        119976,
+        110236
+      ],
+      "alternativeStats": {
+        "hits": [
+          165,
+          162,
+          173,
+          194
+        ],
+        "rbi": [
+          49,
+          125,
+          95,
+          123
+        ],
+        "strikeOuts": [
+          70,
+          147,
+          70,
+          100
+        ]
+      }
+    },
+    {
+      "type": "odd-one-out",
+      "answer": "Strikeouts",
+      "rows": [
+        [
+          "",
+          "Randy Johnson",
+          "372"
+        ],
+        [
+          "",
+          "Tim Hudson",
+          "181"
+        ],
+        [
+          "",
+          "David Cone",
+          "115"
+        ],
+        [
+          "",
+          "Mariano Rivera",
+          "83"
+        ],
+        [
+          "",
+          "Bronson Arroyo",
+          "39"
+        ]
+      ],
+      "year": 2001,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=season&group=pitching&season=2001&sportIds=1&gameType=R&limit=2000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "detail": "MLB · 2001 regular season",
+      "questionNote": "Pitchers · 2001 regular season",
+      "options": [],
+      "sourceQuery": "pitching-2001",
+      "statKey": "p_strikeOuts",
+      "playerIds": [
+        116615,
+        218596,
+        112552,
+        121250,
+        276520
+      ],
+      "oddThreshold": "39",
+      "oddOut": {
+        "country": "Johan Santana",
+        "flag": "",
+        "value": "28",
+        "rank": 6
+      },
+      "oddPlayerId": 276371,
+      "entityPlural": "players"
+    },
+    {
+      "type": "ranking",
+      "answer": "Hits",
+      "rows": [
+        [
+          "",
+          "Alex Rodriguez",
+          "201"
+        ],
+        [
+          "",
+          "Darin Erstad",
+          "163"
+        ],
+        [
+          "",
+          "Jorge Posada",
+          "134"
+        ],
+        [
+          "",
+          "Michael Young",
+          "96"
+        ]
+      ],
+      "year": 2001,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=season&group=hitting&season=2001&sportIds=1&gameType=R&limit=2000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "detail": "MLB · 2001 regular season",
+      "questionNote": "Hitters",
+      "options": [],
+      "sourceQuery": "hitting-2001",
+      "statKey": "hits",
+      "playerIds": [
+        121347,
+        113889,
+        120691,
+        276545
+      ],
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "rankingTitle": "Hits · 2001 regular season"
+    },
+    {
+      "type": "country-board",
+      "answer": "Walks",
+      "rows": [
+        [
+          "",
+          "Barry Bonds",
+          "177",
+          1
+        ],
+        [
+          "",
+          "Jason Giambi",
+          "129",
+          2
+        ],
+        [
+          "",
+          "Sammy Sosa",
+          "116",
+          3
+        ],
+        [
+          "",
+          "Carlos Delgado",
+          "111",
+          4
+        ],
+        [
+          "",
+          "Jim Thome",
+          "111",
+          4
+        ],
+        [
+          "",
+          "Troy Glaus",
+          "107",
+          6
+        ],
+        [
+          "",
+          "Bobby Abreu",
+          "106",
+          7
+        ],
+        [
+          "",
+          "Jeff Bagwell",
+          "106",
+          7
+        ]
+      ],
+      "year": 2001,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=season&group=hitting&season=2001&sportIds=1&gameType=R&limit=2000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "detail": "MLB · 2001 regular season · Times a hitter reaches first base on four balls. · All ties at the cutoff are included; tied players are listed alphabetically.",
+      "questionNote": "Hitters · 2001 regular season",
+      "options": [],
+      "sourceQuery": "hitting-2001",
+      "statKey": "baseOnBalls",
+      "playerIds": [
+        111188,
+        114739,
+        122544,
+        113232,
+        123272,
+        136267,
+        110029,
+        110432
+      ],
+      "boardTitle": "Top 8 MLB hitters · walks · 2001 regular season",
+      "boardHintNote": "Equal ranks mean a tie.",
+      "boardLimit": 8
+    }
+  ],
+  "aliases": {
+    "big sexy": "bartolo colon",
+    "mr padre": "tony gwynn",
+    "captain": "derek jeter",
+    "big unit": "randy johnson",
+    "big papi": "david ortiz",
+    "aj burnett": "a j burnett",
+    "aj hinch": "a j hinch",
+    "aj pierzynski": "a j pierzynski",
+    "bj ryan": "b j ryan",
+    "bj surhoff": "b j surhoff",
+    "cj nitkowski": "c j nitkowski",
+    "c c sabathia": "cc sabathia",
+    "cal ripken": "cal ripken jr",
+    "dt cromer": "d t cromer",
+    "donzell mcdonald": "donzell mcdonald ii",
+    "ed sprague": "ed sprague jr",
+    "eric young": "eric young sr",
+    "fp santangelo": "f p santangelo",
+    "gary matthews": "gary matthews jr",
+    "herbert perry": "herbert perry jr",
+    "jb miadich": "j b miadich",
+    "jc romero": "j c romero",
+    "jd drew": "j d drew",
+    "jd smart": "j d smart",
+    "jt snow": "j t snow",
+    "jerry hairston": "jerry hairston jr",
+    "jose cruz": "jose cruz jr",
+    "ken griffey": "ken griffey jr",
+    "matt lawton": "matt lawton iii",
+    "pj forbes": "p j forbes",
+    "ra dickey": "r a dickey",
+    "sandy alomar": "sandy alomar jr",
+    "tj mathews": "t j mathews"
+  }
+}

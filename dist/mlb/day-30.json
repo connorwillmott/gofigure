@@ -1,0 +1,330 @@
+{
+  "id": "MLB-030",
+  "revision": 1,
+  "theme": "Back to 1986",
+  "entity": "player",
+  "playerCatalog": "players/1986.json",
+  "questions": [
+    {
+      "type": "choice",
+      "answer": "Stolen bases",
+      "rows": [
+        [
+          "",
+          "Billy Hatcher",
+          "38"
+        ],
+        [
+          "",
+          "Joe Carter",
+          "29"
+        ],
+        [
+          "",
+          "Dale Murphy",
+          "7"
+        ],
+        [
+          "",
+          "Chet Lemon",
+          "2"
+        ]
+      ],
+      "year": 1986,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=season&group=hitting&season=1986&sportIds=1&gameType=R&limit=2000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "detail": "MLB · 1986 regular season",
+      "questionNote": "Hitters · 1986 regular season",
+      "options": [
+        "Stolen bases",
+        "Home runs",
+        "Doubles",
+        "Walks"
+      ],
+      "sourceQuery": "hitting-1986",
+      "statKey": "stolenBases",
+      "playerIds": [
+        115602,
+        112064,
+        119545,
+        117669
+      ],
+      "alternativeStats": {
+        "homeRuns": [
+          6,
+          29,
+          29,
+          12
+        ],
+        "doubles": [
+          15,
+          36,
+          29,
+          21
+        ],
+        "baseOnBalls": [
+          22,
+          32,
+          75,
+          39
+        ]
+      }
+    },
+    {
+      "type": "choice",
+      "answer": "RBIs",
+      "rows": [
+        [
+          "",
+          "Gary Carter",
+          "105"
+        ],
+        [
+          "",
+          "Cecil Cooper",
+          "75"
+        ],
+        [
+          "",
+          "Wade Boggs",
+          "71"
+        ],
+        [
+          "",
+          "Willie McGee",
+          "48"
+        ]
+      ],
+      "year": 1986,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=season&group=hitting&season=1986&sportIds=1&gameType=R&limit=2000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "detail": "MLB · 1986 regular season · Runs a hitter brings home, usually with a hit, walk or sacrifice.",
+      "questionNote": "Hitters · 1986 regular season",
+      "options": [
+        "RBIs",
+        "Hits",
+        "Runs scored",
+        "Strikeouts"
+      ],
+      "sourceQuery": "hitting-1986",
+      "statKey": "rbi",
+      "playerIds": [
+        112061,
+        112651,
+        111153,
+        118694
+      ],
+      "alternativeStats": {
+        "hits": [
+          125,
+          140,
+          207,
+          127
+        ],
+        "runs": [
+          81,
+          46,
+          107,
+          65
+        ],
+        "strikeOuts": [
+          63,
+          87,
+          44,
+          82
+        ]
+      }
+    },
+    {
+      "type": "odd-one-out",
+      "answer": "Innings pitched",
+      "rows": [
+        [
+          "",
+          "Mike Moore",
+          "266.0"
+        ],
+        [
+          "",
+          "Dennis Eckersley",
+          "201.0"
+        ],
+        [
+          "",
+          "Bret Saberhagen",
+          "156.0"
+        ],
+        [
+          "",
+          "Dan Petry",
+          "116.0"
+        ],
+        [
+          "",
+          "Willie Hernandez",
+          "88.2"
+        ]
+      ],
+      "year": 1986,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=season&group=pitching&season=1986&sportIds=1&gameType=R&limit=2000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "detail": "MLB · 1986 regular season · .1 and .2 mean one and two outs",
+      "questionNote": "Pitchers · 1986 regular season",
+      "options": [],
+      "sourceQuery": "pitching-1986",
+      "statKey": "p_inningsPitched",
+      "playerIds": [
+        119313,
+        113726,
+        121604,
+        120476,
+        115822
+      ],
+      "oddThreshold": "88.2",
+      "oddOut": {
+        "country": "Chuck Finley",
+        "flag": "",
+        "value": "46.1",
+        "rank": 6
+      },
+      "oddPlayerId": 114133,
+      "entityPlural": "players"
+    },
+    {
+      "type": "ranking",
+      "answer": "Batting average",
+      "rows": [
+        [
+          "",
+          "Don Mattingly",
+          ".352"
+        ],
+        [
+          "",
+          "Robin Yount",
+          ".312"
+        ],
+        [
+          "",
+          "Dave Parker",
+          ".273"
+        ],
+        [
+          "",
+          "José Canseco",
+          ".240"
+        ]
+      ],
+      "year": 1986,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=season&group=hitting&season=1986&sportIds=1&gameType=R&limit=2000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "detail": "MLB · 1986 regular season · at least 502 plate appearances",
+      "questionNote": "Hitters",
+      "options": [],
+      "sourceQuery": "hitting-1986",
+      "statKey": "avg",
+      "playerIds": [
+        118443,
+        124721,
+        120225,
+        111962
+      ],
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "rankingTitle": "Batting average · 1986 regular season"
+    },
+    {
+      "type": "country-board",
+      "answer": "Strikeouts",
+      "rows": [
+        [
+          "",
+          "Mike Scott",
+          "306",
+          1
+        ],
+        [
+          "",
+          "Mark Langston",
+          "245",
+          2
+        ],
+        [
+          "",
+          "Fernando Valenzuela",
+          "242",
+          3
+        ],
+        [
+          "",
+          "Roger Clemens",
+          "238",
+          4
+        ],
+        [
+          "",
+          "Jack Morris",
+          "223",
+          5
+        ],
+        [
+          "",
+          "Bert Blyleven",
+          "215",
+          6
+        ],
+        [
+          "",
+          "Mike Witt",
+          "208",
+          7
+        ]
+      ],
+      "year": 1986,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=season&group=pitching&season=1986&sportIds=1&gameType=R&limit=2000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "detail": "MLB · 1986 regular season",
+      "questionNote": "Pitchers · 1986 regular season",
+      "options": [],
+      "sourceQuery": "pitching-1986",
+      "statKey": "p_strikeOuts",
+      "playerIds": [
+        121941,
+        117480,
+        123619,
+        112388,
+        119399,
+        111126,
+        124491
+      ],
+      "boardTitle": "Top 7 MLB pitchers · strikeouts · 1986 regular season",
+      "boardLimit": 7
+    }
+  ],
+  "aliases": {
+    "mr padre": "tony gwynn",
+    "cal ripken": "cal ripken jr",
+    "dusty baker": "dusty baker jr",
+    "garry templeton": "garry templeton sr",
+    "gary matthews": "gary matthews sr",
+    "ivan de jesus": "ivan de jesus sr",
+    "jerry hairston": "jerry hairston sr",
+    "ken griffey": "ken griffey sr",
+    "lance mccullers": "lance mccullers sr",
+    "mickey brantley": "mickey brantley sr",
+    "nolan ryan": "nolan ryan jr",
+    "ozzie virgil": "ozzie virgil jr",
+    "rj reynolds": "r j reynolds",
+    "robbie wine": "robbie wine jr",
+    "roy smalley": "roy smalley iii",
+    "steve lombardozzi": "steve lombardozzi sr",
+    "tr bryden": "t r bryden",
+    "tim hulett": "tim hulett sr",
+    "tim raines": "tim raines sr",
+    "tony pena": "tony pena sr"
+  }
+}

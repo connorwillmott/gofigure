@@ -1,0 +1,401 @@
+{
+  "id": "MLB-008",
+  "revision": 1,
+  "theme": "Yankees, 2009",
+  "entity": "player",
+  "playerCatalog": "players/2009.json",
+  "questions": [
+    {
+      "type": "choice",
+      "answer": "Home runs",
+      "rows": [
+        [
+          "",
+          "Mark Teixeira",
+          "39"
+        ],
+        [
+          "",
+          "Johnny Damon",
+          "24"
+        ],
+        [
+          "",
+          "Brett Gardner",
+          "3"
+        ]
+      ],
+      "year": 2009,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=season&group=hitting&season=2009&sportIds=1&gameType=R&limit=2000&playerPool=ALL&teamId=147",
+      "attribution": "MLB Stats API",
+      "detail": "Yankees · 2009 regular season · Stats with this club only; other teams are excluded.",
+      "questionNote": "Yankees · 2009 regular season",
+      "options": [
+        "Home runs",
+        "Stolen bases",
+        "Doubles",
+        "Walks"
+      ],
+      "sourceQuery": "hitting-2009-team-147",
+      "statKey": "homeRuns",
+      "playerIds": [
+        407893,
+        113028,
+        458731
+      ],
+      "teamsByPlayer": {
+        "Mark Teixeira": [
+          {
+            "name": "Yankees",
+            "logo": "/mlb/logos/147.svg"
+          }
+        ],
+        "Johnny Damon": [
+          {
+            "name": "Yankees",
+            "logo": "/mlb/logos/147.svg"
+          }
+        ],
+        "Brett Gardner": [
+          {
+            "name": "Yankees",
+            "logo": "/mlb/logos/147.svg"
+          }
+        ]
+      },
+      "alternativeStats": {
+        "stolenBases": [
+          2,
+          12,
+          26
+        ],
+        "doubles": [
+          43,
+          36,
+          6
+        ],
+        "baseOnBalls": [
+          81,
+          71,
+          26
+        ]
+      }
+    },
+    {
+      "type": "choice",
+      "answer": "Walks issued",
+      "rows": [
+        [
+          "",
+          "Clayton Kershaw",
+          "91"
+        ],
+        [
+          "",
+          "Tim Lincecum",
+          "68"
+        ],
+        [
+          "",
+          "Daisuke Matsuzaka",
+          "30"
+        ],
+        [
+          "",
+          "John Smoltz",
+          "18"
+        ]
+      ],
+      "year": 2009,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=season&group=pitching&season=2009&sportIds=1&gameType=R&limit=2000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "detail": "MLB · 2009 regular season · Batters sent to first base on four balls.",
+      "questionNote": "Pitchers · 2009 regular season",
+      "options": [
+        "Walks issued",
+        "Hits allowed",
+        "Strikeouts",
+        "Earned runs allowed"
+      ],
+      "sourceQuery": "pitching-2009",
+      "statKey": "p_baseOnBalls",
+      "playerIds": [
+        477132,
+        453311,
+        493137,
+        122477
+      ],
+      "alternativeStats": {
+        "p_hits": [
+          119,
+          168,
+          81,
+          95
+        ],
+        "p_strikeOuts": [
+          185,
+          261,
+          54,
+          73
+        ],
+        "p_earnedRuns": [
+          53,
+          62,
+          38,
+          55
+        ]
+      }
+    },
+    {
+      "type": "odd-one-out",
+      "answer": "ERA",
+      "rows": [
+        [
+          "",
+          "Derek Lowe",
+          "4.67"
+        ],
+        [
+          "",
+          "Matt Garza",
+          "3.95"
+        ],
+        [
+          "",
+          "CC Sabathia",
+          "3.37"
+        ],
+        [
+          "",
+          "Matt Cain",
+          "2.89"
+        ],
+        [
+          "",
+          "Félix Hernández",
+          "2.49"
+        ]
+      ],
+      "year": 2009,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=season&group=pitching&season=2009&sportIds=1&gameType=R&limit=2000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "detail": "MLB · 2009 regular season · at least 162 innings · Earned runs allowed per nine innings; lower is better.",
+      "questionNote": "Pitchers · 2009 regular season",
+      "options": [],
+      "sourceQuery": "pitching-2009",
+      "statKey": "p_era",
+      "playerIds": [
+        117955,
+        490063,
+        282332,
+        430912,
+        433587
+      ],
+      "oddPrompt": "Who had the lowest?",
+      "oddThreshold": "2.49",
+      "oddOut": {
+        "country": "Zack Greinke",
+        "flag": "",
+        "value": "2.16",
+        "rank": 6
+      },
+      "oddPlayerId": 425844,
+      "entityPlural": "players"
+    },
+    {
+      "type": "ranking",
+      "answer": "Wins",
+      "rows": [
+        [
+          "",
+          "Justin Verlander",
+          "19"
+        ],
+        [
+          "",
+          "Roy Oswalt",
+          "8"
+        ],
+        [
+          "",
+          "Francisco Rodríguez",
+          "3"
+        ],
+        [
+          "",
+          "Jonathan Papelbon",
+          "1"
+        ]
+      ],
+      "year": 2009,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=season&group=pitching&season=2009&sportIds=1&gameType=R&limit=2000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "detail": "MLB · 2009 regular season",
+      "questionNote": "Pitchers",
+      "options": [],
+      "sourceQuery": "pitching-2009",
+      "statKey": "p_wins",
+      "playerIds": [
+        434378,
+        400061,
+        408061,
+        449097
+      ],
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "rankingTitle": "Wins · 2009 regular season"
+    },
+    {
+      "type": "country-board",
+      "answer": "Runs scored",
+      "rows": [
+        [
+          "",
+          "Derek Jeter",
+          "107",
+          1
+        ],
+        [
+          "",
+          "Johnny Damon",
+          "107",
+          1
+        ],
+        [
+          "",
+          "Mark Teixeira",
+          "103",
+          3
+        ],
+        [
+          "",
+          "Robinson Canó",
+          "103",
+          3
+        ],
+        [
+          "",
+          "Nick Swisher",
+          "84",
+          5
+        ],
+        [
+          "",
+          "Alex Rodriguez",
+          "78",
+          6
+        ],
+        [
+          "",
+          "Melky Cabrera",
+          "66",
+          7
+        ]
+      ],
+      "year": 2009,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=season&group=hitting&season=2009&sportIds=1&gameType=R&limit=2000&playerPool=ALL&teamId=147",
+      "attribution": "MLB Stats API",
+      "detail": "Yankees · 2009 regular season · Stats with this club only; other teams are excluded. · All ties at the cutoff are included; tied players are listed alphabetically.",
+      "questionNote": "Yankees · 2009 regular season",
+      "options": [],
+      "sourceQuery": "hitting-2009-team-147",
+      "statKey": "runs",
+      "playerIds": [
+        116539,
+        113028,
+        407893,
+        429664,
+        430897,
+        121347,
+        466320
+      ],
+      "teamsByPlayer": {
+        "Derek Jeter": [
+          {
+            "name": "Yankees",
+            "logo": "/mlb/logos/147.svg"
+          }
+        ],
+        "Johnny Damon": [
+          {
+            "name": "Yankees",
+            "logo": "/mlb/logos/147.svg"
+          }
+        ],
+        "Mark Teixeira": [
+          {
+            "name": "Yankees",
+            "logo": "/mlb/logos/147.svg"
+          }
+        ],
+        "Robinson Canó": [
+          {
+            "name": "Yankees",
+            "logo": "/mlb/logos/147.svg"
+          }
+        ],
+        "Nick Swisher": [
+          {
+            "name": "Yankees",
+            "logo": "/mlb/logos/147.svg"
+          }
+        ],
+        "Alex Rodriguez": [
+          {
+            "name": "Yankees",
+            "logo": "/mlb/logos/147.svg"
+          }
+        ],
+        "Melky Cabrera": [
+          {
+            "name": "Yankees",
+            "logo": "/mlb/logos/147.svg"
+          }
+        ]
+      },
+      "boardTitle": "Top 7 Yankees hitters · runs scored · 2009 regular season",
+      "boardHintNote": "Equal ranks mean a tie.",
+      "boardLimit": 7
+    }
+  ],
+  "aliases": {
+    "big sexy": "bartolo colon",
+    "captain": "derek jeter",
+    "big unit": "randy johnson",
+    "big papi": "david ortiz",
+    "king felix": "felix hernandez",
+    "boomstick": "nelson cruz",
+    "aj burnett": "a j burnett",
+    "aj ellis": "a j ellis",
+    "aj pierzynski": "a j pierzynski",
+    "bj ryan": "b j ryan",
+    "bj upton": "b j upton",
+    "cj wilson": "c j wilson",
+    "c c sabathia": "cc sabathia",
+    "dj carrasco": "d j carrasco",
+    "eric young": "eric young jr",
+    "fernando rodriguez": "fernando rodriguez jr",
+    "gary matthews": "gary matthews jr",
+    "ja happ": "j a happ",
+    "jc romero": "j c romero",
+    "jd drew": "j d drew",
+    "jd martin": "j d martin",
+    "jj hardy": "j j hardy",
+    "jj putz": "j j putz",
+    "jp howell": "j p howell",
+    "jr towles": "j r towles",
+    "jerry hairston": "jerry hairston jr",
+    "john mayberry": "john mayberry jr",
+    "ken griffey": "ken griffey jr",
+    "pj walters": "p j walters",
+    "ra dickey": "r a dickey",
+    "rj swindle": "r j swindle",
+    "rickie weeks": "rickie weeks jr",
+    "tony gwynn": "tony gwynn jr",
+    "tony pena": "tony pena jr"
+  }
+}

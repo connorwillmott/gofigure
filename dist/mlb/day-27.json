@@ -1,0 +1,327 @@
+{
+  "id": "MLB-027",
+  "revision": 1,
+  "theme": "Back to 1989",
+  "entity": "player",
+  "playerCatalog": "players/1989.json",
+  "questions": [
+    {
+      "type": "choice",
+      "answer": "Doubles",
+      "rows": [
+        [
+          "",
+          "Kirby Puckett",
+          "45"
+        ],
+        [
+          "",
+          "Joe Carter",
+          "32"
+        ],
+        [
+          "",
+          "Mookie Wilson",
+          "19"
+        ],
+        [
+          "",
+          "Eric Davis",
+          "14"
+        ]
+      ],
+      "year": 1989,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=season&group=hitting&season=1989&sportIds=1&gameType=R&limit=2000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "detail": "MLB · 1989 regular season",
+      "questionNote": "Hitters · 1989 regular season",
+      "options": [
+        "Doubles",
+        "Home runs",
+        "Stolen bases",
+        "Walks"
+      ],
+      "sourceQuery": "hitting-1989",
+      "statKey": "doubles",
+      "playerIds": [
+        120790,
+        112064,
+        124434,
+        113102
+      ],
+      "alternativeStats": {
+        "homeRuns": [
+          9,
+          35,
+          5,
+          34
+        ],
+        "stolenBases": [
+          11,
+          13,
+          19,
+          21
+        ],
+        "baseOnBalls": [
+          41,
+          39,
+          13,
+          68
+        ]
+      }
+    },
+    {
+      "type": "choice",
+      "answer": "Runs scored",
+      "rows": [
+        [
+          "",
+          "Rickey Henderson",
+          "113"
+        ],
+        [
+          "",
+          "Don Mattingly",
+          "79"
+        ],
+        [
+          "",
+          "Andy Van Slyke",
+          "64"
+        ],
+        [
+          "",
+          "Paul O'Neill",
+          "49"
+        ]
+      ],
+      "year": 1989,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=season&group=hitting&season=1989&sportIds=1&gameType=R&limit=2000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "detail": "MLB · 1989 regular season",
+      "questionNote": "Hitters · 1989 regular season",
+      "options": [
+        "Runs scored",
+        "Hits",
+        "RBIs",
+        "Strikeouts"
+      ],
+      "sourceQuery": "hitting-1989",
+      "statKey": "runs",
+      "playerIds": [
+        115749,
+        118443,
+        123653,
+        120028
+      ],
+      "alternativeStats": {
+        "hits": [
+          148,
+          191,
+          113,
+          118
+        ],
+        "rbi": [
+          57,
+          113,
+          53,
+          74
+        ],
+        "strikeOuts": [
+          68,
+          30,
+          100,
+          64
+        ]
+      }
+    },
+    {
+      "type": "odd-one-out",
+      "answer": "Strikeouts",
+      "rows": [
+        [
+          "",
+          "Bret Saberhagen",
+          "193"
+        ],
+        [
+          "",
+          "Bob Welch",
+          "137"
+        ],
+        [
+          "",
+          "Kevin Brown",
+          "104"
+        ],
+        [
+          "",
+          "Roger McDowell",
+          "47"
+        ],
+        [
+          "",
+          "Dan Quisenberry",
+          "37"
+        ]
+      ],
+      "year": 1989,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=season&group=pitching&season=1989&sportIds=1&gameType=R&limit=2000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "detail": "MLB · 1989 regular season",
+      "questionNote": "Pitchers · 1989 regular season",
+      "options": [],
+      "sourceQuery": "pitching-1989",
+      "statKey": "p_strikeOuts",
+      "playerIds": [
+        121604,
+        124064,
+        111554,
+        118658,
+        120858
+      ],
+      "oddThreshold": "37",
+      "oddOut": {
+        "country": "Dan Petry",
+        "flag": "",
+        "value": "21",
+        "rank": 6
+      },
+      "oddPlayerId": 120476,
+      "entityPlural": "players"
+    },
+    {
+      "type": "ranking",
+      "answer": "Hits",
+      "rows": [
+        [
+          "",
+          "Paul Molitor",
+          "194"
+        ],
+        [
+          "",
+          "George Brett",
+          "129"
+        ],
+        [
+          "",
+          "Chet Lemon",
+          "98"
+        ],
+        [
+          "",
+          "Darren Daulton",
+          "74"
+        ]
+      ],
+      "year": 1989,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=season&group=hitting&season=1989&sportIds=1&gameType=R&limit=2000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "detail": "MLB · 1989 regular season",
+      "questionNote": "Hitters",
+      "options": [],
+      "sourceQuery": "hitting-1989",
+      "statKey": "hits",
+      "playerIds": [
+        119236,
+        111437,
+        117669,
+        113074
+      ],
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "rankingTitle": "Hits · 1989 regular season"
+    },
+    {
+      "type": "country-board",
+      "answer": "Home runs",
+      "rows": [
+        [
+          "",
+          "Kevin Mitchell",
+          "47",
+          1
+        ],
+        [
+          "",
+          "Fred McGriff",
+          "36",
+          2
+        ],
+        [
+          "",
+          "Howard Johnson",
+          "36",
+          2
+        ],
+        [
+          "",
+          "Joe Carter",
+          "35",
+          4
+        ],
+        [
+          "",
+          "Eric Davis",
+          "34",
+          5
+        ],
+        [
+          "",
+          "Glenn Davis",
+          "34",
+          5
+        ],
+        [
+          "",
+          "Mark McGwire",
+          "33",
+          7
+        ]
+      ],
+      "year": 1989,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=season&group=hitting&season=1989&sportIds=1&gameType=R&limit=2000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "detail": "MLB · 1989 regular season · All ties at the cutoff are included; tied players are listed alphabetically.",
+      "questionNote": "Hitters · 1989 regular season",
+      "options": [],
+      "sourceQuery": "hitting-1989",
+      "statKey": "homeRuns",
+      "playerIds": [
+        119195,
+        118730,
+        116593,
+        112064,
+        113102,
+        113109,
+        118743
+      ],
+      "boardTitle": "Top 7 MLB hitters · home runs · 1989 regular season",
+      "boardHintNote": "Equal ranks mean a tie.",
+      "boardLimit": 7
+    }
+  ],
+  "aliases": {
+    "mr padre": "tony gwynn",
+    "big unit": "randy johnson",
+    "bj surhoff": "b j surhoff",
+    "cal ripken": "cal ripken jr",
+    "garry templeton": "garry templeton sr",
+    "jerry hairston": "jerry hairston sr",
+    "lance mccullers": "lance mccullers sr",
+    "mickey brantley": "mickey brantley sr",
+    "nolan ryan": "nolan ryan jr",
+    "ozzie virgil": "ozzie virgil jr",
+    "rj reynolds": "r j reynolds",
+    "sandy alomar": "sandy alomar jr",
+    "steve lombardozzi": "steve lombardozzi sr",
+    "tim hulett": "tim hulett sr",
+    "tim raines": "tim raines sr",
+    "tony pena": "tony pena sr"
+  }
+}

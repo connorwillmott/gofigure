@@ -1,0 +1,365 @@
+{
+  "id": "MLB-025",
+  "revision": 1,
+  "theme": "The 2021 season",
+  "entity": "player",
+  "playerCatalog": "players/2021.json",
+  "questions": [
+    {
+      "type": "choice",
+      "answer": "Home runs",
+      "rows": [
+        [
+          "",
+          "Salvador Perez",
+          "48"
+        ],
+        [
+          "",
+          "Shohei Ohtani",
+          "46"
+        ],
+        [
+          "",
+          "Kris Bryant",
+          "25"
+        ],
+        [
+          "",
+          "Tommy Edman",
+          "11"
+        ]
+      ],
+      "year": 2021,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=season&group=hitting&season=2021&sportIds=1&gameType=R&limit=2000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "detail": "MLB · 2021 regular season",
+      "questionNote": "Hitters · 2021 regular season",
+      "options": [
+        "Home runs",
+        "Stolen bases",
+        "Doubles",
+        "Walks"
+      ],
+      "sourceQuery": "hitting-2021",
+      "statKey": "homeRuns",
+      "playerIds": [
+        521692,
+        660271,
+        592178,
+        669242
+      ],
+      "alternativeStats": {
+        "stolenBases": [
+          1,
+          26,
+          10,
+          30
+        ],
+        "doubles": [
+          24,
+          26,
+          32,
+          41
+        ],
+        "baseOnBalls": [
+          28,
+          96,
+          62,
+          38
+        ]
+      }
+    },
+    {
+      "type": "choice",
+      "answer": "Hits",
+      "rows": [
+        [
+          "",
+          "Michael Brantley",
+          "146"
+        ],
+        [
+          "",
+          "Miguel Cabrera",
+          "121"
+        ],
+        [
+          "",
+          "Andrew McCutchen",
+          "107"
+        ],
+        [
+          "",
+          "Kyle Schwarber",
+          "106"
+        ]
+      ],
+      "year": 2021,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=season&group=hitting&season=2021&sportIds=1&gameType=R&limit=2000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "detail": "MLB · 2021 regular season",
+      "questionNote": "Hitters · 2021 regular season",
+      "options": [
+        "Hits",
+        "RBIs",
+        "Runs scored",
+        "Strikeouts"
+      ],
+      "sourceQuery": "hitting-2021",
+      "statKey": "hits",
+      "playerIds": [
+        488726,
+        408234,
+        457705,
+        656941
+      ],
+      "alternativeStats": {
+        "rbi": [
+          47,
+          75,
+          80,
+          71
+        ],
+        "runs": [
+          68,
+          48,
+          78,
+          76
+        ],
+        "strikeOuts": [
+          53,
+          118,
+          132,
+          127
+        ]
+      }
+    },
+    {
+      "type": "odd-one-out",
+      "answer": "Innings pitched",
+      "rows": [
+        [
+          "",
+          "Aaron Nola",
+          "180.2"
+        ],
+        [
+          "",
+          "Tarik Skubal",
+          "149.1"
+        ],
+        [
+          "",
+          "Jacob deGrom",
+          "92.0"
+        ],
+        [
+          "",
+          "Kenley Jansen",
+          "69.0"
+        ],
+        [
+          "",
+          "Garrett Crochet",
+          "54.1"
+        ]
+      ],
+      "year": 2021,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=season&group=pitching&season=2021&sportIds=1&gameType=R&limit=2000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "detail": "MLB · 2021 regular season · .1 and .2 mean one and two outs",
+      "questionNote": "Pitchers · 2021 regular season",
+      "options": [],
+      "sourceQuery": "pitching-2021",
+      "statKey": "p_inningsPitched",
+      "playerIds": [
+        605400,
+        669373,
+        594798,
+        445276,
+        676979
+      ],
+      "oddThreshold": "54.1",
+      "oddOut": {
+        "country": "Chris Sale",
+        "flag": "",
+        "value": "42.2",
+        "rank": 6
+      },
+      "oddPlayerId": 519242,
+      "entityPlural": "players"
+    },
+    {
+      "type": "ranking",
+      "answer": "Strikeouts",
+      "rows": [
+        [
+          "",
+          "Gerrit Cole",
+          "243"
+        ],
+        [
+          "",
+          "Kyle Hendricks",
+          "131"
+        ],
+        [
+          "",
+          "Jake Arrieta",
+          "83"
+        ],
+        [
+          "",
+          "Ryan Helsley",
+          "47"
+        ]
+      ],
+      "year": 2021,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=season&group=pitching&season=2021&sportIds=1&gameType=R&limit=2000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "detail": "MLB · 2021 regular season",
+      "questionNote": "Pitchers",
+      "options": [],
+      "sourceQuery": "pitching-2021",
+      "statKey": "p_strikeOuts",
+      "playerIds": [
+        543037,
+        543294,
+        453562,
+        664854
+      ],
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "rankingTitle": "Strikeouts · 2021 regular season"
+    },
+    {
+      "type": "country-board",
+      "answer": "Total bases",
+      "rows": [
+        [
+          "",
+          "Vladimir Guerrero Jr.",
+          "363",
+          1
+        ],
+        [
+          "",
+          "Marcus Semien",
+          "351",
+          2
+        ],
+        [
+          "",
+          "Salvador Perez",
+          "337",
+          3
+        ],
+        [
+          "",
+          "Trea Turner",
+          "319",
+          4
+        ],
+        [
+          "",
+          "Rafael Devers",
+          "318",
+          5
+        ],
+        [
+          "",
+          "Shohei Ohtani",
+          "318",
+          5
+        ],
+        [
+          "",
+          "Austin Riley",
+          "313",
+          7
+        ]
+      ],
+      "year": 2021,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=season&group=hitting&season=2021&sportIds=1&gameType=R&limit=2000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "detail": "MLB · 2021 regular season · A single counts one base, a double two, a triple three and a home run four. · All ties at the cutoff are included; tied players are listed alphabetically.",
+      "questionNote": "Hitters · 2021 regular season",
+      "options": [],
+      "sourceQuery": "hitting-2021",
+      "statKey": "totalBases",
+      "playerIds": [
+        665489,
+        543760,
+        521692,
+        607208,
+        646240,
+        660271,
+        663586
+      ],
+      "boardTitle": "Top 7 MLB hitters · total bases · 2021 regular season",
+      "boardHintNote": "Equal ranks mean a tie.",
+      "boardLimit": 7
+    }
+  ],
+  "aliases": {
+    "boomstick": "nelson cruz",
+    "aj alexy": "a j alexy",
+    "aj cole": "a j cole",
+    "aj minter": "a j minter",
+    "aj puk": "a j puk",
+    "a j pollock": "aj pollock",
+    "a j ramos": "aj ramos",
+    "albert almora": "albert almora jr",
+    "alfonso rivas": "alfonso rivas iii",
+    "bernardo flores": "bernardo flores jr",
+    "cj cron": "c j cron",
+    "carl edwards": "carl edwards jr",
+    "d j johnson": "dj johnson",
+    "d j lemahieu": "dj lemahieu",
+    "d j peters": "dj peters",
+    "d j stewart": "dj stewart",
+    "daniel lynch": "daniel lynch iv",
+    "duane underwood": "duane underwood jr",
+    "fernando tatis": "fernando tatis jr",
+    "glenn otto": "glenn otto jr",
+    "ja happ": "j a happ",
+    "jb bukauskas": "j b bukauskas",
+    "jb wendelken": "j b wendelken",
+    "jc mejia": "j c mejia",
+    "jd davis": "j d davis",
+    "jd martinez": "j d martinez",
+    "jp crawford": "j p crawford",
+    "jp feyereisen": "j p feyereisen",
+    "jt realmuto": "j t realmuto",
+    "j d hammer": "jd hammer",
+    "j t brubaker": "jt brubaker",
+    "j t chargois": "jt chargois",
+    "j t riddle": "jt riddle",
+    "jackie bradley": "jackie bradley jr",
+    "jazz chisholm": "jazz chisholm jr",
+    "lamonte wade": "lamonte wade jr",
+    "lance mccullers": "lance mccullers jr",
+    "lou trivino": "lou trivino iii",
+    "lourdes gurriel": "lourdes gurriel jr",
+    "luis robert": "luis robert jr",
+    "mike wright": "mike wright jr",
+    "pj higgins": "p j higgins",
+    "rj alaniz": "r j alaniz",
+    "ralph garza": "ralph garza jr",
+    "richie martin": "richie martin jr",
+    "ronald acuna": "ronald acuna jr",
+    "sean kazmar": "sean kazmar jr",
+    "shed long": "shed long jr",
+    "steven souza": "steven souza jr",
+    "tj mcfarland": "t j mcfarland",
+    "tj zeuch": "t j zeuch",
+    "t j friedl": "tj friedl",
+    "troy stokes": "troy stokes jr",
+    "vladimir guerrero": "vladimir guerrero jr"
+  }
+}

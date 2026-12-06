@@ -1,0 +1,325 @@
+{
+  "id": "MLB-006",
+  "revision": 1,
+  "theme": "Back to 1990",
+  "entity": "player",
+  "playerCatalog": "players/1990.json",
+  "questions": [
+    {
+      "type": "choice",
+      "answer": "Doubles",
+      "rows": [
+        [
+          "",
+          "Bobby Bonilla",
+          "39"
+        ],
+        [
+          "",
+          "Barry Larkin",
+          "25"
+        ],
+        [
+          "",
+          "Devon White",
+          "17"
+        ],
+        [
+          "",
+          "José Canseco",
+          "14"
+        ]
+      ],
+      "year": 1990,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=season&group=hitting&season=1990&sportIds=1&gameType=R&limit=2000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "detail": "MLB · 1990 regular season",
+      "questionNote": "Hitters · 1990 regular season",
+      "options": [
+        "Doubles",
+        "Home runs",
+        "Stolen bases",
+        "Walks"
+      ],
+      "sourceQuery": "hitting-1990",
+      "statKey": "doubles",
+      "playerIds": [
+        111199,
+        117501,
+        124164,
+        111962
+      ],
+      "alternativeStats": {
+        "homeRuns": [
+          32,
+          7,
+          11,
+          37
+        ],
+        "stolenBases": [
+          4,
+          30,
+          21,
+          19
+        ],
+        "baseOnBalls": [
+          45,
+          49,
+          44,
+          72
+        ]
+      }
+    },
+    {
+      "type": "choice",
+      "answer": "RBIs",
+      "rows": [
+        [
+          "",
+          "Joe Carter",
+          "115"
+        ],
+        [
+          "",
+          "Kevin McReynolds",
+          "82"
+        ],
+        [
+          "",
+          "Tony Gwynn",
+          "72"
+        ],
+        [
+          "",
+          "Mookie Wilson",
+          "51"
+        ]
+      ],
+      "year": 1990,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=season&group=hitting&season=1990&sportIds=1&gameType=R&limit=2000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "detail": "MLB · 1990 regular season · Runs a hitter brings home, usually with a hit, walk or sacrifice.",
+      "questionNote": "Hitters · 1990 regular season",
+      "options": [
+        "RBIs",
+        "Hits",
+        "Runs scored",
+        "Strikeouts"
+      ],
+      "sourceQuery": "hitting-1990",
+      "statKey": "rbi",
+      "playerIds": [
+        112064,
+        118875,
+        115270,
+        124434
+      ],
+      "alternativeStats": {
+        "hits": [
+          147,
+          140,
+          177,
+          156
+        ],
+        "runs": [
+          79,
+          75,
+          79,
+          81
+        ],
+        "strikeOuts": [
+          93,
+          61,
+          23,
+          102
+        ]
+      }
+    },
+    {
+      "type": "odd-one-out",
+      "answer": "Strikeouts",
+      "rows": [
+        [
+          "",
+          "Dwight Gooden",
+          "223"
+        ],
+        [
+          "",
+          "Jack McDowell",
+          "165"
+        ],
+        [
+          "",
+          "Dave Stieb",
+          "125"
+        ],
+        [
+          "",
+          "Jimmy Key",
+          "88"
+        ],
+        [
+          "",
+          "Bob Ojeda",
+          "62"
+        ]
+      ],
+      "year": 1990,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=season&group=pitching&season=1990&sportIds=1&gameType=R&limit=2000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "detail": "MLB · 1990 regular season",
+      "questionNote": "Pitchers · 1990 regular season",
+      "options": [],
+      "sourceQuery": "pitching-1990",
+      "statKey": "p_strikeOuts",
+      "playerIds": [
+        114947,
+        118656,
+        122791,
+        117032,
+        119964
+      ],
+      "oddThreshold": "62",
+      "oddOut": {
+        "country": "Curt Schilling",
+        "flag": "",
+        "value": "32",
+        "rank": 6
+      },
+      "oddPlayerId": 121811,
+      "entityPlural": "players"
+    },
+    {
+      "type": "ranking",
+      "answer": "Batting average",
+      "rows": [
+        [
+          "",
+          "Eddie Murray",
+          ".330"
+        ],
+        [
+          "",
+          "Alan Trammell",
+          ".304"
+        ],
+        [
+          "",
+          "Cecil Fielder",
+          ".277"
+        ],
+        [
+          "",
+          "Sammy Sosa",
+          ".233"
+        ]
+      ],
+      "year": 1990,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=season&group=hitting&season=1990&sportIds=1&gameType=R&limit=2000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "detail": "MLB · 1990 regular season · at least 502 plate appearances",
+      "questionNote": "Hitters",
+      "options": [],
+      "sourceQuery": "hitting-1990",
+      "statKey": "avg",
+      "playerIds": [
+        119579,
+        123437,
+        114106,
+        122544
+      ],
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "rankingTitle": "Batting average · 1990 regular season"
+    },
+    {
+      "type": "country-board",
+      "answer": "Stolen bases",
+      "rows": [
+        [
+          "",
+          "Vince Coleman",
+          "77",
+          1
+        ],
+        [
+          "",
+          "Rickey Henderson",
+          "65",
+          2
+        ],
+        [
+          "",
+          "Eric Yelding",
+          "64",
+          3
+        ],
+        [
+          "",
+          "Barry Bonds",
+          "52",
+          4
+        ],
+        [
+          "",
+          "Brett Butler",
+          "51",
+          5
+        ],
+        [
+          "",
+          "Otis Nixon",
+          "50",
+          6
+        ],
+        [
+          "",
+          "Tim Raines Sr.",
+          "49",
+          7
+        ]
+      ],
+      "year": 1990,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=season&group=hitting&season=1990&sportIds=1&gameType=R&limit=2000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "detail": "MLB · 1990 regular season",
+      "questionNote": "Hitters · 1990 regular season",
+      "options": [],
+      "sourceQuery": "hitting-1990",
+      "statKey": "stolenBases",
+      "playerIds": [
+        112487,
+        115749,
+        124659,
+        111188,
+        111812,
+        119812,
+        120891
+      ],
+      "boardTitle": "Top 7 MLB hitters · stolen bases · 1990 regular season",
+      "boardLimit": 7
+    }
+  ],
+  "aliases": {
+    "mr padre": "tony gwynn",
+    "big unit": "randy johnson",
+    "bj surhoff": "b j surhoff",
+    "cal ripken": "cal ripken jr",
+    "garry templeton": "garry templeton sr",
+    "lance mccullers": "lance mccullers sr",
+    "mel stottlemyre": "mel stottlemyre jr",
+    "nolan ryan": "nolan ryan jr",
+    "ozzie virgil": "ozzie virgil jr",
+    "rj reynolds": "r j reynolds",
+    "sandy alomar": "sandy alomar jr",
+    "steve lombardozzi": "steve lombardozzi sr",
+    "tim hulett": "tim hulett sr",
+    "tim raines": "tim raines sr",
+    "tony pena": "tony pena sr"
+  }
+}

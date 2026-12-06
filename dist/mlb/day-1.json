@@ -1,0 +1,367 @@
+{
+  "id": "MLB-001",
+  "revision": 1,
+  "theme": "The 2026 season",
+  "entity": "player",
+  "playerCatalog": "players/2026.json",
+  "questions": [
+    {
+      "type": "choice",
+      "answer": "Stolen bases",
+      "rows": [
+        [
+          "",
+          "Jazz Chisholm Jr.",
+          "41"
+        ],
+        [
+          "",
+          "Jackson Merrill",
+          "27"
+        ],
+        [
+          "",
+          "Julio Rodríguez",
+          "22"
+        ],
+        [
+          "",
+          "Riley Greene",
+          "3"
+        ]
+      ],
+      "year": 2026,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=season&group=hitting&season=2026&sportIds=1&gameType=R&limit=2000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "detail": "MLB · 2026 regular season",
+      "questionNote": "Hitters · 2026 regular season",
+      "options": [
+        "Stolen bases",
+        "Home runs",
+        "Doubles",
+        "Walks"
+      ],
+      "sourceQuery": "hitting-2026",
+      "statKey": "stolenBases",
+      "playerIds": [
+        665862,
+        701538,
+        677594,
+        682985
+      ],
+      "alternativeStats": {
+        "homeRuns": [
+          19,
+          26,
+          22,
+          21
+        ],
+        "doubles": [
+          16,
+          26,
+          26,
+          32
+        ],
+        "baseOnBalls": [
+          56,
+          41,
+          47,
+          71
+        ]
+      }
+    },
+    {
+      "type": "choice",
+      "answer": "Hits",
+      "rows": [
+        [
+          "",
+          "Steven Kwan",
+          "152"
+        ],
+        [
+          "",
+          "Willson Contreras",
+          "123"
+        ],
+        [
+          "",
+          "Dansby Swanson",
+          "91"
+        ],
+        [
+          "",
+          "Cal Raleigh",
+          "82"
+        ]
+      ],
+      "year": 2026,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=season&group=hitting&season=2026&sportIds=1&gameType=R&limit=2000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "detail": "MLB · 2026 regular season",
+      "questionNote": "Hitters · 2026 regular season",
+      "options": [
+        "Hits",
+        "RBIs",
+        "Runs scored",
+        "Strikeouts"
+      ],
+      "sourceQuery": "hitting-2026",
+      "statKey": "hits",
+      "playerIds": [
+        680757,
+        575929,
+        621020,
+        663728
+      ],
+      "alternativeStats": {
+        "rbi": [
+          32,
+          81,
+          69,
+          69
+        ],
+        "runs": [
+          80,
+          68,
+          82,
+          49
+        ],
+        "strikeOuts": [
+          62,
+          135,
+          115,
+          164
+        ]
+      }
+    },
+    {
+      "type": "odd-one-out",
+      "answer": "Innings pitched",
+      "rows": [
+        [
+          "",
+          "Michael Wacha",
+          "200.2"
+        ],
+        [
+          "",
+          "Zack Wheeler",
+          "162.0"
+        ],
+        [
+          "",
+          "Luis Castillo",
+          "130.2"
+        ],
+        [
+          "",
+          "Shohei Ohtani",
+          "85.2"
+        ],
+        [
+          "",
+          "Shane Bieber",
+          "55.2"
+        ]
+      ],
+      "year": 2026,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=season&group=pitching&season=2026&sportIds=1&gameType=R&limit=2000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "detail": "MLB · 2026 regular season · .1 and .2 mean one and two outs",
+      "questionNote": "Pitchers · 2026 regular season",
+      "options": [],
+      "sourceQuery": "pitching-2026",
+      "statKey": "p_inningsPitched",
+      "playerIds": [
+        608379,
+        554430,
+        622491,
+        660271,
+        669456
+      ],
+      "oddThreshold": "55.2",
+      "oddOut": {
+        "country": "Devin Williams",
+        "flag": "",
+        "value": "40.2",
+        "rank": 6
+      },
+      "oddPlayerId": 642207,
+      "entityPlural": "players"
+    },
+    {
+      "type": "ranking",
+      "answer": "Strikeouts",
+      "rows": [
+        [
+          "",
+          "Dylan Cease",
+          "239"
+        ],
+        [
+          "",
+          "Roki Sasaki",
+          "123"
+        ],
+        [
+          "",
+          "Aroldis Chapman",
+          "71"
+        ],
+        [
+          "",
+          "Craig Kimbrel",
+          "40"
+        ]
+      ],
+      "year": 2026,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=season&group=pitching&season=2026&sportIds=1&gameType=R&limit=2000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "detail": "MLB · 2026 regular season",
+      "questionNote": "Pitchers",
+      "options": [],
+      "sourceQuery": "pitching-2026",
+      "statKey": "p_strikeOuts",
+      "playerIds": [
+        656302,
+        808963,
+        547973,
+        518886
+      ],
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "rankingTitle": "Strikeouts · 2026 regular season"
+    },
+    {
+      "type": "country-board",
+      "answer": "Home runs",
+      "rows": [
+        [
+          "",
+          "Kyle Schwarber",
+          "45",
+          1
+        ],
+        [
+          "",
+          "Pete Crow-Armstrong",
+          "45",
+          1
+        ],
+        [
+          "",
+          "Pete Alonso",
+          "43",
+          3
+        ],
+        [
+          "",
+          "Junior Caminero",
+          "42",
+          4
+        ],
+        [
+          "",
+          "Yordan Alvarez",
+          "42",
+          4
+        ],
+        [
+          "",
+          "Ben Rice",
+          "41",
+          6
+        ],
+        [
+          "",
+          "Hunter Goodman",
+          "41",
+          6
+        ],
+        [
+          "",
+          "Matt Olson",
+          "41",
+          6
+        ]
+      ],
+      "year": 2026,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=season&group=hitting&season=2026&sportIds=1&gameType=R&limit=2000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "detail": "MLB · 2026 regular season · All ties at the cutoff are included; tied players are listed alphabetically.",
+      "questionNote": "Hitters · 2026 regular season",
+      "options": [],
+      "sourceQuery": "hitting-2026",
+      "statKey": "homeRuns",
+      "playerIds": [
+        656941,
+        691718,
+        624413,
+        691406,
+        670541,
+        700250,
+        696100,
+        621566
+      ],
+      "boardTitle": "Top 8 MLB hitters · home runs · 2026 regular season",
+      "boardHintNote": "Equal ranks mean a tie.",
+      "boardLimit": 8
+    }
+  ],
+  "aliases": {
+    "aj ewing": "a j ewing",
+    "aj minter": "a j minter",
+    "a j blubaugh": "aj blubaugh",
+    "a j smith shawver": "aj smith shawver",
+    "bj murray": "bj murray jr",
+    "b j murray jr": "bj murray jr",
+    "bobby witt": "bobby witt jr",
+    "c j abrams": "cj abrams",
+    "c j kayfus": "cj kayfus",
+    "c j van eyk": "cj van eyk",
+    "carl edwards": "carl edwards jr",
+    "d j herz": "dj herz",
+    "d l hall": "dl hall",
+    "dashawn keirsey": "dashawn keirsey jr",
+    "daniel lynch": "daniel lynch iv",
+    "fernando tatis": "fernando tatis jr",
+    "gabriel rincones": "gabriel rincones jr",
+    "george lombard": "george lombard jr",
+    "jc escarra": "j c escarra",
+    "jp crawford": "j p crawford",
+    "jp france": "j p france",
+    "jt ginn": "j t ginn",
+    "jt realmuto": "j t realmuto",
+    "j j bleday": "jj bleday",
+    "j j wetherholt": "jj wetherholt",
+    "j p sears": "jp sears",
+    "j r ritchie": "jr ritchie",
+    "j t brubaker": "jt brubaker",
+    "jazz chisholm": "jazz chisholm jr",
+    "lamonte wade": "lamonte wade jr",
+    "lance mccullers": "lance mccullers jr",
+    "lou trivino": "lou trivino iii",
+    "lourdes gurriel": "lourdes gurriel jr",
+    "luis robert": "luis robert jr",
+    "m j melendez": "mj melendez",
+    "mark leiter": "mark leiter jr",
+    "michael harris": "michael harris ii",
+    "pj higgins": "p j higgins",
+    "p j poulin": "pj poulin",
+    "rafael flores": "rafael flores jr",
+    "ronald acuna": "ronald acuna jr",
+    "rudy martin": "rudy martin jr",
+    "samy natera": "samy natera jr",
+    "t j friedl": "tj friedl",
+    "t j rumfield": "tj rumfield",
+    "t j shook": "tj shook",
+    "victor mesa": "victor mesa jr",
+    "victor scott": "victor scott ii",
+    "vladimir guerrero": "vladimir guerrero jr"
+  }
+}

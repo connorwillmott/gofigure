@@ -1,0 +1,339 @@
+{
+  "id": "MLB-012",
+  "revision": 1,
+  "theme": "The summer of 1998",
+  "entity": "player",
+  "playerCatalog": "players/1998.json",
+  "questions": [
+    {
+      "type": "choice",
+      "answer": "Walks",
+      "rows": [
+        [
+          "",
+          "Johnny Damon",
+          "58"
+        ],
+        [
+          "",
+          "Alex Rodriguez",
+          "45"
+        ],
+        [
+          "",
+          "Hal Morris",
+          "32"
+        ],
+        [
+          "",
+          "Garret Anderson",
+          "29"
+        ]
+      ],
+      "year": 1998,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=season&group=hitting&season=1998&sportIds=1&gameType=R&limit=2000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "detail": "MLB · 1998 regular season · Times a hitter reaches first base on four balls.",
+      "questionNote": "Hitters · 1998 regular season",
+      "options": [
+        "Walks",
+        "Home runs",
+        "Stolen bases",
+        "Doubles"
+      ],
+      "sourceQuery": "hitting-1998",
+      "statKey": "baseOnBalls",
+      "playerIds": [
+        113028,
+        121347,
+        119406,
+        110236
+      ],
+      "alternativeStats": {
+        "homeRuns": [
+          18,
+          42,
+          1,
+          15
+        ],
+        "stolenBases": [
+          26,
+          46,
+          1,
+          8
+        ],
+        "doubles": [
+          30,
+          35,
+          27,
+          41
+        ]
+      }
+    },
+    {
+      "type": "choice",
+      "answer": "Strikeouts",
+      "rows": [
+        [
+          "",
+          "Cecil Fielder",
+          "111"
+        ],
+        [
+          "",
+          "Tim Salmon",
+          "100"
+        ],
+        [
+          "",
+          "Paul Molitor",
+          "41"
+        ],
+        [
+          "",
+          "Tony Gwynn",
+          "18"
+        ]
+      ],
+      "year": 1998,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=season&group=hitting&season=1998&sportIds=1&gameType=R&limit=2000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "detail": "MLB · 1998 regular season",
+      "questionNote": "Hitters · 1998 regular season",
+      "options": [
+        "Strikeouts",
+        "Hits",
+        "RBIs",
+        "Runs scored"
+      ],
+      "sourceQuery": "hitting-1998",
+      "statKey": "strikeOuts",
+      "playerIds": [
+        114106,
+        121640,
+        119236,
+        115270
+      ],
+      "alternativeStats": {
+        "hits": [
+          97,
+          139,
+          141,
+          148
+        ],
+        "rbi": [
+          68,
+          88,
+          69,
+          69
+        ],
+        "runs": [
+          49,
+          84,
+          75,
+          65
+        ]
+      }
+    },
+    {
+      "type": "odd-one-out",
+      "answer": "Strikeouts",
+      "rows": [
+        [
+          "",
+          "Randy Johnson",
+          "329"
+        ],
+        [
+          "",
+          "Chuck Finley",
+          "212"
+        ],
+        [
+          "",
+          "Andy Pettitte",
+          "146"
+        ],
+        [
+          "",
+          "Dwight Gooden",
+          "83"
+        ],
+        [
+          "",
+          "Mariano Rivera",
+          "36"
+        ]
+      ],
+      "year": 1998,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=season&group=pitching&season=1998&sportIds=1&gameType=R&limit=2000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "detail": "MLB · 1998 regular season",
+      "questionNote": "Pitchers · 1998 regular season",
+      "options": [],
+      "sourceQuery": "pitching-1998",
+      "statKey": "p_strikeOuts",
+      "playerIds": [
+        116615,
+        114133,
+        120485,
+        114947,
+        121250
+      ],
+      "oddThreshold": "36",
+      "oddOut": {
+        "country": "Dave Stieb",
+        "flag": "",
+        "value": "27",
+        "rank": 6
+      },
+      "oddPlayerId": 122791,
+      "entityPlural": "players"
+    },
+    {
+      "type": "ranking",
+      "answer": "Batting average",
+      "rows": [
+        [
+          "",
+          "Larry Walker",
+          ".363"
+        ],
+        [
+          "",
+          "Todd Helton",
+          ".315"
+        ],
+        [
+          "",
+          "Devon White",
+          ".279"
+        ],
+        [
+          "",
+          "John Valentin",
+          ".247"
+        ]
+      ],
+      "year": 1998,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=season&group=hitting&season=1998&sportIds=1&gameType=R&limit=2000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "detail": "MLB · 1998 regular season · at least 502 plate appearances",
+      "questionNote": "Hitters",
+      "options": [],
+      "sourceQuery": "hitting-1998",
+      "statKey": "avg",
+      "playerIds": [
+        123833,
+        115732,
+        124164,
+        123608
+      ],
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "rankingTitle": "Batting average · 1998 regular season"
+    },
+    {
+      "type": "country-board",
+      "answer": "Home runs",
+      "rows": [
+        [
+          "",
+          "Mark McGwire",
+          "70",
+          1
+        ],
+        [
+          "",
+          "Sammy Sosa",
+          "66",
+          2
+        ],
+        [
+          "",
+          "Ken Griffey Jr.",
+          "56",
+          3
+        ],
+        [
+          "",
+          "Greg Vaughn",
+          "50",
+          4
+        ],
+        [
+          "",
+          "Albert Belle",
+          "49",
+          5
+        ],
+        [
+          "",
+          "José Canseco",
+          "46",
+          6
+        ],
+        [
+          "",
+          "Vinny Castilla",
+          "46",
+          6
+        ]
+      ],
+      "year": 1998,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=season&group=hitting&season=1998&sportIds=1&gameType=R&limit=2000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "detail": "MLB · 1998 regular season · All ties at the cutoff are included; tied players are listed alphabetically.",
+      "questionNote": "Hitters · 1998 regular season",
+      "options": [],
+      "sourceQuery": "hitting-1998",
+      "statKey": "homeRuns",
+      "playerIds": [
+        118743,
+        122544,
+        115135,
+        123675,
+        110839,
+        111962,
+        112106
+      ],
+      "boardTitle": "Top 7 MLB hitters · home runs · 1998 regular season",
+      "boardHintNote": "Equal ranks mean a tie.",
+      "boardLimit": 7
+    }
+  ],
+  "aliases": {
+    "big sexy": "bartolo colon",
+    "mr padre": "tony gwynn",
+    "captain": "derek jeter",
+    "big unit": "randy johnson",
+    "big papi": "david ortiz",
+    "aj hinch": "a j hinch",
+    "aj pierzynski": "a j pierzynski",
+    "aj sager": "a j sager",
+    "bj surhoff": "b j surhoff",
+    "cj nitkowski": "c j nitkowski",
+    "cal ripken": "cal ripken jr",
+    "ed sprague": "ed sprague jr",
+    "eric young": "eric young sr",
+    "fp santangelo": "f p santangelo",
+    "fred rath": "fred rath jr",
+    "jd drew": "j d drew",
+    "jr phillips": "j r phillips",
+    "jt snow": "j t snow",
+    "jerry hairston": "jerry hairston jr",
+    "jose cruz": "jose cruz jr",
+    "ken griffey": "ken griffey jr",
+    "matt lawton": "matt lawton iii",
+    "pj forbes": "p j forbes",
+    "ruben amaro": "ruben amaro jr",
+    "sandy alomar": "sandy alomar jr",
+    "tj mathews": "t j mathews",
+    "tim raines": "tim raines sr",
+    "tripp cromer": "tripp cromer iii"
+  }
+}

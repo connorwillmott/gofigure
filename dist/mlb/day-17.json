@@ -1,0 +1,409 @@
+{
+  "id": "MLB-017",
+  "revision": 1,
+  "theme": "Giants, 2014",
+  "entity": "player",
+  "playerCatalog": "players/2014.json",
+  "questions": [
+    {
+      "type": "choice",
+      "answer": "Home runs",
+      "rows": [
+        [
+          "",
+          "Buster Posey",
+          "22"
+        ],
+        [
+          "",
+          "Brandon Belt",
+          "12"
+        ],
+        [
+          "",
+          "Brandon Crawford",
+          "10"
+        ]
+      ],
+      "year": 2014,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=season&group=hitting&season=2014&sportIds=1&gameType=R&limit=2000&playerPool=ALL&teamId=137",
+      "attribution": "MLB Stats API",
+      "detail": "Giants · 2014 regular season · Stats with this club only; other teams are excluded.",
+      "questionNote": "Giants · 2014 regular season",
+      "options": [
+        "Home runs",
+        "Stolen bases",
+        "Doubles",
+        "Walks"
+      ],
+      "sourceQuery": "hitting-2014-team-137",
+      "statKey": "homeRuns",
+      "playerIds": [
+        457763,
+        474832,
+        543063
+      ],
+      "teamsByPlayer": {
+        "Buster Posey": [
+          {
+            "name": "Giants",
+            "logo": "/mlb/logos/137.svg"
+          }
+        ],
+        "Brandon Belt": [
+          {
+            "name": "Giants",
+            "logo": "/mlb/logos/137.svg"
+          }
+        ],
+        "Brandon Crawford": [
+          {
+            "name": "Giants",
+            "logo": "/mlb/logos/137.svg"
+          }
+        ]
+      },
+      "alternativeStats": {
+        "stolenBases": [
+          0,
+          3,
+          5
+        ],
+        "doubles": [
+          28,
+          8,
+          20
+        ],
+        "baseOnBalls": [
+          47,
+          18,
+          59
+        ]
+      }
+    },
+    {
+      "type": "choice",
+      "answer": "Hits allowed",
+      "rows": [
+        [
+          "",
+          "Bronson Arroyo",
+          "92"
+        ],
+        [
+          "",
+          "Matt Cain",
+          "81"
+        ],
+        [
+          "",
+          "Kenley Jansen",
+          "55"
+        ],
+        [
+          "",
+          "Aroldis Chapman",
+          "21"
+        ]
+      ],
+      "year": 2014,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=season&group=pitching&season=2014&sportIds=1&gameType=R&limit=2000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "detail": "MLB · 2014 regular season",
+      "questionNote": "Pitchers · 2014 regular season",
+      "options": [
+        "Hits allowed",
+        "Walks issued",
+        "Strikeouts",
+        "Earned runs allowed"
+      ],
+      "sourceQuery": "pitching-2014",
+      "statKey": "p_hits",
+      "playerIds": [
+        276520,
+        430912,
+        445276,
+        547973
+      ],
+      "alternativeStats": {
+        "p_baseOnBalls": [
+          19,
+          32,
+          19,
+          24
+        ],
+        "p_strikeOuts": [
+          47,
+          70,
+          101,
+          106
+        ],
+        "p_earnedRuns": [
+          39,
+          42,
+          20,
+          12
+        ]
+      }
+    },
+    {
+      "type": "odd-one-out",
+      "answer": "ERA",
+      "rows": [
+        [
+          "",
+          "Justin Verlander",
+          "4.54"
+        ],
+        [
+          "",
+          "John Lackey",
+          "3.82"
+        ],
+        [
+          "",
+          "David Price",
+          "3.26"
+        ],
+        [
+          "",
+          "Zack Greinke",
+          "2.71"
+        ],
+        [
+          "",
+          "Félix Hernández",
+          "2.14"
+        ]
+      ],
+      "year": 2014,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=season&group=pitching&season=2014&sportIds=1&gameType=R&limit=2000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "detail": "MLB · 2014 regular season · at least 162 innings · Earned runs allowed per nine innings; lower is better.",
+      "questionNote": "Pitchers · 2014 regular season",
+      "options": [],
+      "sourceQuery": "pitching-2014",
+      "statKey": "p_era",
+      "playerIds": [
+        434378,
+        407793,
+        456034,
+        425844,
+        433587
+      ],
+      "oddPrompt": "Who had the lowest?",
+      "oddThreshold": "2.14",
+      "oddOut": {
+        "country": "Clayton Kershaw",
+        "flag": "",
+        "value": "1.77",
+        "rank": 6
+      },
+      "oddPlayerId": 477132,
+      "entityPlural": "players"
+    },
+    {
+      "type": "ranking",
+      "answer": "Wins",
+      "rows": [
+        [
+          "",
+          "Lance Lynn",
+          "15"
+        ],
+        [
+          "",
+          "Matt Garza",
+          "8"
+        ],
+        [
+          "",
+          "Brad Peacock",
+          "4"
+        ],
+        [
+          "",
+          "Jonathan Papelbon",
+          "2"
+        ]
+      ],
+      "year": 2014,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=season&group=pitching&season=2014&sportIds=1&gameType=R&limit=2000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "detail": "MLB · 2014 regular season",
+      "questionNote": "Pitchers",
+      "options": [],
+      "sourceQuery": "pitching-2014",
+      "statKey": "p_wins",
+      "playerIds": [
+        458681,
+        490063,
+        502748,
+        449097
+      ],
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "rankingTitle": "Wins · 2014 regular season"
+    },
+    {
+      "type": "country-board",
+      "answer": "Runs scored",
+      "rows": [
+        [
+          "",
+          "Hunter Pence",
+          "106",
+          1
+        ],
+        [
+          "",
+          "Buster Posey",
+          "72",
+          2
+        ],
+        [
+          "",
+          "Pablo Sandoval",
+          "68",
+          3
+        ],
+        [
+          "",
+          "Ángel Pagán",
+          "56",
+          4
+        ],
+        [
+          "",
+          "Brandon Crawford",
+          "54",
+          5
+        ],
+        [
+          "",
+          "Grégor Blanco",
+          "51",
+          6
+        ],
+        [
+          "",
+          "Michael Morse",
+          "48",
+          7
+        ]
+      ],
+      "year": 2014,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=season&group=hitting&season=2014&sportIds=1&gameType=R&limit=2000&playerPool=ALL&teamId=137",
+      "attribution": "MLB Stats API",
+      "detail": "Giants · 2014 regular season · Stats with this club only; other teams are excluded.",
+      "questionNote": "Giants · 2014 regular season",
+      "options": [],
+      "sourceQuery": "hitting-2014-team-137",
+      "statKey": "runs",
+      "playerIds": [
+        452254,
+        457763,
+        467055,
+        434636,
+        543063,
+        453923,
+        434604
+      ],
+      "teamsByPlayer": {
+        "Hunter Pence": [
+          {
+            "name": "Giants",
+            "logo": "/mlb/logos/137.svg"
+          }
+        ],
+        "Buster Posey": [
+          {
+            "name": "Giants",
+            "logo": "/mlb/logos/137.svg"
+          }
+        ],
+        "Pablo Sandoval": [
+          {
+            "name": "Giants",
+            "logo": "/mlb/logos/137.svg"
+          }
+        ],
+        "Ángel Pagán": [
+          {
+            "name": "Giants",
+            "logo": "/mlb/logos/137.svg"
+          }
+        ],
+        "Brandon Crawford": [
+          {
+            "name": "Giants",
+            "logo": "/mlb/logos/137.svg"
+          }
+        ],
+        "Grégor Blanco": [
+          {
+            "name": "Giants",
+            "logo": "/mlb/logos/137.svg"
+          }
+        ],
+        "Michael Morse": [
+          {
+            "name": "Giants",
+            "logo": "/mlb/logos/137.svg"
+          }
+        ]
+      },
+      "boardTitle": "Top 7 Giants hitters · runs scored · 2014 regular season",
+      "boardLimit": 7
+    }
+  ],
+  "aliases": {
+    "big sexy": "bartolo colon",
+    "captain": "derek jeter",
+    "big papi": "david ortiz",
+    "king felix": "felix hernandez",
+    "boomstick": "nelson cruz",
+    "el nino": "salvador perez",
+    "aj achter": "a j achter",
+    "aj burnett": "a j burnett",
+    "aj ellis": "a j ellis",
+    "aj pierzynski": "a j pierzynski",
+    "a j pollock": "aj pollock",
+    "a j ramos": "aj ramos",
+    "bj rosenberg": "b j rosenberg",
+    "bj upton": "b j upton",
+    "cc lee": "c c lee",
+    "cj cron": "c j cron",
+    "cj riefenhauser": "c j riefenhauser",
+    "cj wilson": "c j wilson",
+    "c c sabathia": "cc sabathia",
+    "d j lemahieu": "dj lemahieu",
+    "eric young": "eric young jr",
+    "fernando rodriguez": "fernando rodriguez jr",
+    "ja happ": "j a happ",
+    "jd martinez": "j d martinez",
+    "jj hardy": "j j hardy",
+    "jj hoover": "j j hoover",
+    "jj putz": "j j putz",
+    "jp arencibia": "j p arencibia",
+    "jp howell": "j p howell",
+    "jt realmuto": "j t realmuto",
+    "j b shuck": "jb shuck",
+    "jackie bradley": "jackie bradley jr",
+    "john mayberry": "john mayberry jr",
+    "lj hoes": "l j hoes",
+    "ra dickey": "r a dickey",
+    "rj alvarez": "r j alvarez",
+    "rickie weeks": "rickie weeks jr",
+    "robbie ross": "robbie ross jr",
+    "steve lombardozzi": "steve lombardozzi jr",
+    "steven souza": "steven souza jr",
+    "tj mcfarland": "t j mcfarland",
+    "t j house": "tj house",
+    "tony gwynn": "tony gwynn jr"
+  }
+}

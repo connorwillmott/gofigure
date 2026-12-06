@@ -1,0 +1,399 @@
+{
+  "id": "MLB-002",
+  "revision": 1,
+  "theme": "Red Sox, 2004",
+  "entity": "player",
+  "playerCatalog": "players/2004.json",
+  "questions": [
+    {
+      "type": "choice",
+      "answer": "Stolen bases",
+      "rows": [
+        [
+          "",
+          "Johnny Damon",
+          "19"
+        ],
+        [
+          "",
+          "Jason Varitek",
+          "10"
+        ],
+        [
+          "",
+          "Manny Ramirez",
+          "2"
+        ]
+      ],
+      "year": 2004,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=season&group=hitting&season=2004&sportIds=1&gameType=R&limit=2000&playerPool=ALL&teamId=111",
+      "attribution": "MLB Stats API",
+      "detail": "Red Sox · 2004 regular season · Stats with this club only; other teams are excluded.",
+      "questionNote": "Red Sox · 2004 regular season",
+      "options": [
+        "Stolen bases",
+        "Home runs",
+        "Doubles",
+        "Walks"
+      ],
+      "sourceQuery": "hitting-2004-team-111",
+      "statKey": "stolenBases",
+      "playerIds": [
+        113028,
+        123660,
+        120903
+      ],
+      "teamsByPlayer": {
+        "Johnny Damon": [
+          {
+            "name": "Red Sox",
+            "logo": "/mlb/logos/111.svg"
+          }
+        ],
+        "Jason Varitek": [
+          {
+            "name": "Red Sox",
+            "logo": "/mlb/logos/111.svg"
+          }
+        ],
+        "Manny Ramirez": [
+          {
+            "name": "Red Sox",
+            "logo": "/mlb/logos/111.svg"
+          }
+        ]
+      },
+      "alternativeStats": {
+        "homeRuns": [
+          20,
+          18,
+          43
+        ],
+        "doubles": [
+          35,
+          30,
+          44
+        ],
+        "baseOnBalls": [
+          76,
+          62,
+          82
+        ]
+      }
+    },
+    {
+      "type": "choice",
+      "answer": "Saves",
+      "rows": [
+        [
+          "",
+          "Trevor Hoffman",
+          "41"
+        ],
+        [
+          "",
+          "Keith Foulke",
+          "32"
+        ],
+        [
+          "",
+          "Billy Wagner",
+          "21"
+        ],
+        [
+          "",
+          "Francisco Rodríguez",
+          "12"
+        ]
+      ],
+      "year": 2004,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=season&group=pitching&season=2004&sportIds=1&gameType=R&limit=2000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "detail": "MLB · 2004 regular season · Games finished by protecting a lead in a qualifying relief appearance.",
+      "questionNote": "Pitchers · 2004 regular season",
+      "options": [
+        "Saves",
+        "Wins",
+        "Walks issued",
+        "Earned runs allowed"
+      ],
+      "sourceQuery": "pitching-2004",
+      "statKey": "p_saves",
+      "playerIds": [
+        116034,
+        114342,
+        123790,
+        408061
+      ],
+      "alternativeStats": {
+        "p_wins": [
+          3,
+          5,
+          4,
+          4
+        ],
+        "p_baseOnBalls": [
+          8,
+          15,
+          6,
+          33
+        ],
+        "p_earnedRuns": [
+          14,
+          20,
+          13,
+          17
+        ]
+      }
+    },
+    {
+      "type": "odd-one-out",
+      "answer": "ERA",
+      "rows": [
+        [
+          "",
+          "Cliff Lee",
+          "5.43"
+        ],
+        [
+          "",
+          "John Lackey",
+          "4.67"
+        ],
+        [
+          "",
+          "Pedro Martínez",
+          "3.90"
+        ],
+        [
+          "",
+          "Curt Schilling",
+          "3.26"
+        ],
+        [
+          "",
+          "Johan Santana",
+          "2.61"
+        ]
+      ],
+      "year": 2004,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=season&group=pitching&season=2004&sportIds=1&gameType=R&limit=2000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "detail": "MLB · 2004 regular season · at least 162 innings · Earned runs allowed per nine innings; lower is better.",
+      "questionNote": "Pitchers · 2004 regular season",
+      "options": [],
+      "sourceQuery": "pitching-2004",
+      "statKey": "p_era",
+      "playerIds": [
+        424324,
+        407793,
+        118377,
+        121811,
+        276371
+      ],
+      "oddPrompt": "Who had the lowest?",
+      "oddThreshold": "2.61",
+      "oddOut": {
+        "country": "Jake Peavy",
+        "flag": "",
+        "value": "2.27",
+        "rank": 6
+      },
+      "oddPlayerId": 408241,
+      "entityPlural": "players"
+    },
+    {
+      "type": "ranking",
+      "answer": "Strikeouts",
+      "rows": [
+        [
+          "",
+          "Randy Johnson",
+          "290"
+        ],
+        [
+          "",
+          "Josh Beckett",
+          "152"
+        ],
+        [
+          "",
+          "David Wells",
+          "101"
+        ],
+        [
+          "",
+          "Mariano Rivera",
+          "66"
+        ]
+      ],
+      "year": 2004,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=season&group=pitching&season=2004&sportIds=1&gameType=R&limit=2000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "detail": "MLB · 2004 regular season",
+      "questionNote": "Pitchers",
+      "options": [],
+      "sourceQuery": "pitching-2004",
+      "statKey": "p_strikeOuts",
+      "playerIds": [
+        116615,
+        277417,
+        124071,
+        121250
+      ],
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "rankingTitle": "Strikeouts · 2004 regular season"
+    },
+    {
+      "type": "country-board",
+      "answer": "Hits",
+      "rows": [
+        [
+          "",
+          "Johnny Damon",
+          "189",
+          1
+        ],
+        [
+          "",
+          "David Ortiz",
+          "175",
+          2
+        ],
+        [
+          "",
+          "Manny Ramirez",
+          "175",
+          2
+        ],
+        [
+          "",
+          "Kevin Millar",
+          "151",
+          4
+        ],
+        [
+          "",
+          "Mark Bellhorn",
+          "138",
+          5
+        ],
+        [
+          "",
+          "Jason Varitek",
+          "137",
+          6
+        ],
+        [
+          "",
+          "Bill Mueller",
+          "113",
+          7
+        ]
+      ],
+      "year": 2004,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=season&group=hitting&season=2004&sportIds=1&gameType=R&limit=2000&playerPool=ALL&teamId=111",
+      "attribution": "MLB Stats API",
+      "detail": "Red Sox · 2004 regular season · Stats with this club only; other teams are excluded. · All ties at the cutoff are included; tied players are listed alphabetically.",
+      "questionNote": "Red Sox · 2004 regular season",
+      "options": [],
+      "sourceQuery": "hitting-2004-team-111",
+      "statKey": "hits",
+      "playerIds": [
+        113028,
+        120074,
+        120903,
+        132788,
+        110840,
+        123660,
+        119482
+      ],
+      "teamsByPlayer": {
+        "Johnny Damon": [
+          {
+            "name": "Red Sox",
+            "logo": "/mlb/logos/111.svg"
+          }
+        ],
+        "David Ortiz": [
+          {
+            "name": "Red Sox",
+            "logo": "/mlb/logos/111.svg"
+          }
+        ],
+        "Manny Ramirez": [
+          {
+            "name": "Red Sox",
+            "logo": "/mlb/logos/111.svg"
+          }
+        ],
+        "Kevin Millar": [
+          {
+            "name": "Red Sox",
+            "logo": "/mlb/logos/111.svg"
+          }
+        ],
+        "Mark Bellhorn": [
+          {
+            "name": "Red Sox",
+            "logo": "/mlb/logos/111.svg"
+          }
+        ],
+        "Jason Varitek": [
+          {
+            "name": "Red Sox",
+            "logo": "/mlb/logos/111.svg"
+          }
+        ],
+        "Bill Mueller": [
+          {
+            "name": "Red Sox",
+            "logo": "/mlb/logos/111.svg"
+          }
+        ]
+      },
+      "boardTitle": "Top 7 Red Sox hitters · hits · 2004 regular season",
+      "boardHintNote": "Equal ranks mean a tie.",
+      "boardLimit": 7
+    }
+  ],
+  "aliases": {
+    "big sexy": "bartolo colon",
+    "captain": "derek jeter",
+    "big unit": "randy johnson",
+    "big papi": "david ortiz",
+    "aj burnett": "a j burnett",
+    "aj hinch": "a j hinch",
+    "aj pierzynski": "a j pierzynski",
+    "bj ryan": "b j ryan",
+    "bj surhoff": "b j surhoff",
+    "bj upton": "b j upton",
+    "cj nitkowski": "c j nitkowski",
+    "c c sabathia": "cc sabathia",
+    "dj carrasco": "d j carrasco",
+    "eric young": "eric young sr",
+    "gary matthews": "gary matthews jr",
+    "herbert perry": "herbert perry jr",
+    "jc romero": "j c romero",
+    "jd drew": "j d drew",
+    "jd durbin": "j d durbin",
+    "jj davis": "j j davis",
+    "jj putz": "j j putz",
+    "jr house": "j r house",
+    "jt snow": "j t snow",
+    "j d closser": "jd closser",
+    "jerry hairston": "jerry hairston jr",
+    "jose cruz": "jose cruz jr",
+    "ken griffey": "ken griffey jr",
+    "matt lawton": "matt lawton iii",
+    "ra dickey": "r a dickey",
+    "sandy alomar": "sandy alomar jr",
+    "tj tucker": "t j tucker",
+    "tim raines": "tim raines jr"
+  }
+}

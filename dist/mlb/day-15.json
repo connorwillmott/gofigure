@@ -1,0 +1,407 @@
+{
+  "id": "MLB-015",
+  "revision": 1,
+  "theme": "Astros, 2017",
+  "entity": "player",
+  "playerCatalog": "players/2017.json",
+  "questions": [
+    {
+      "type": "choice",
+      "answer": "Doubles",
+      "rows": [
+        [
+          "",
+          "Yuli Gurriel",
+          "43"
+        ],
+        [
+          "",
+          "Alex Bregman",
+          "39"
+        ],
+        [
+          "",
+          "Jose Altuve",
+          "39"
+        ]
+      ],
+      "year": 2017,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=season&group=hitting&season=2017&sportIds=1&gameType=R&limit=2000&playerPool=ALL&teamId=117",
+      "attribution": "MLB Stats API",
+      "detail": "Astros · 2017 regular season · Stats with this club only; other teams are excluded.",
+      "questionNote": "Astros · 2017 regular season",
+      "options": [
+        "Doubles",
+        "Home runs",
+        "Stolen bases",
+        "Walks"
+      ],
+      "sourceQuery": "hitting-2017-team-117",
+      "statKey": "doubles",
+      "playerIds": [
+        493329,
+        608324,
+        514888
+      ],
+      "teamsByPlayer": {
+        "Yuli Gurriel": [
+          {
+            "name": "Astros",
+            "logo": "/mlb/logos/117.svg"
+          }
+        ],
+        "Alex Bregman": [
+          {
+            "name": "Astros",
+            "logo": "/mlb/logos/117.svg"
+          }
+        ],
+        "Jose Altuve": [
+          {
+            "name": "Astros",
+            "logo": "/mlb/logos/117.svg"
+          }
+        ]
+      },
+      "alternativeStats": {
+        "homeRuns": [
+          18,
+          19,
+          24
+        ],
+        "stolenBases": [
+          3,
+          17,
+          32
+        ],
+        "baseOnBalls": [
+          22,
+          55,
+          58
+        ]
+      }
+    },
+    {
+      "type": "choice",
+      "answer": "Home runs allowed",
+      "rows": [
+        [
+          "",
+          "Madison Bumgarner",
+          "17"
+        ],
+        [
+          "",
+          "Lucas Giolito",
+          "8"
+        ],
+        [
+          "",
+          "Kenley Jansen",
+          "5"
+        ],
+        [
+          "",
+          "Aroldis Chapman",
+          "3"
+        ]
+      ],
+      "year": 2017,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=season&group=pitching&season=2017&sportIds=1&gameType=R&limit=2000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "detail": "MLB · 2017 regular season",
+      "questionNote": "Pitchers · 2017 regular season",
+      "options": [
+        "Home runs allowed",
+        "Wins",
+        "Losses",
+        "Saves"
+      ],
+      "sourceQuery": "pitching-2017",
+      "statKey": "p_homeRuns",
+      "playerIds": [
+        518516,
+        608337,
+        445276,
+        547973
+      ],
+      "alternativeStats": {
+        "p_wins": [
+          4,
+          3,
+          5,
+          4
+        ],
+        "p_losses": [
+          9,
+          3,
+          0,
+          3
+        ],
+        "p_saves": [
+          0,
+          0,
+          41,
+          22
+        ]
+      }
+    },
+    {
+      "type": "odd-one-out",
+      "answer": "Strikeouts",
+      "rows": [
+        [
+          "",
+          "Chris Sale",
+          "308"
+        ],
+        [
+          "",
+          "Trevor Bauer",
+          "196"
+        ],
+        [
+          "",
+          "Brad Peacock",
+          "161"
+        ],
+        [
+          "",
+          "Raisel Iglesias",
+          "92"
+        ],
+        [
+          "",
+          "Josh Hader",
+          "68"
+        ]
+      ],
+      "year": 2017,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=season&group=pitching&season=2017&sportIds=1&gameType=R&limit=2000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "detail": "MLB · 2017 regular season",
+      "questionNote": "Pitchers · 2017 regular season",
+      "options": [],
+      "sourceQuery": "pitching-2017",
+      "statKey": "p_strikeOuts",
+      "playerIds": [
+        519242,
+        545333,
+        502748,
+        628452,
+        623352
+      ],
+      "oddThreshold": "68",
+      "oddOut": {
+        "country": "Bronson Arroyo",
+        "flag": "",
+        "value": "45",
+        "rank": 6
+      },
+      "oddPlayerId": 276520,
+      "entityPlural": "players"
+    },
+    {
+      "type": "ranking",
+      "answer": "Innings pitched",
+      "rows": [
+        [
+          "",
+          "Justin Verlander",
+          "206.0"
+        ],
+        [
+          "",
+          "CC Sabathia",
+          "148.2"
+        ],
+        [
+          "",
+          "Luis Castillo",
+          "89.1"
+        ],
+        [
+          "",
+          "Edwin Díaz",
+          "66.0"
+        ]
+      ],
+      "year": 2017,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=season&group=pitching&season=2017&sportIds=1&gameType=R&limit=2000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "detail": "MLB · 2017 regular season · .1 and .2 mean one and two outs",
+      "questionNote": "Pitchers",
+      "options": [],
+      "sourceQuery": "pitching-2017",
+      "statKey": "p_inningsPitched",
+      "playerIds": [
+        434378,
+        282332,
+        622491,
+        621242
+      ],
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "rankingTitle": "Innings pitched · 2017 regular season"
+    },
+    {
+      "type": "country-board",
+      "answer": "Hits",
+      "rows": [
+        [
+          "",
+          "Jose Altuve",
+          "204",
+          1
+        ],
+        [
+          "",
+          "Alex Bregman",
+          "158",
+          2
+        ],
+        [
+          "",
+          "Yuli Gurriel",
+          "158",
+          2
+        ],
+        [
+          "",
+          "George Springer",
+          "155",
+          4
+        ],
+        [
+          "",
+          "Josh Reddick",
+          "150",
+          5
+        ],
+        [
+          "",
+          "Marwin Gonzalez",
+          "138",
+          6
+        ],
+        [
+          "",
+          "Carlos Correa",
+          "133",
+          7
+        ]
+      ],
+      "year": 2017,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=season&group=hitting&season=2017&sportIds=1&gameType=R&limit=2000&playerPool=ALL&teamId=117",
+      "attribution": "MLB Stats API",
+      "detail": "Astros · 2017 regular season · Stats with this club only; other teams are excluded. · All ties at the cutoff are included; tied players are listed alphabetically.",
+      "questionNote": "Astros · 2017 regular season",
+      "options": [],
+      "sourceQuery": "hitting-2017-team-117",
+      "statKey": "hits",
+      "playerIds": [
+        514888,
+        608324,
+        493329,
+        543807,
+        502210,
+        503556,
+        621043
+      ],
+      "teamsByPlayer": {
+        "Jose Altuve": [
+          {
+            "name": "Astros",
+            "logo": "/mlb/logos/117.svg"
+          }
+        ],
+        "Alex Bregman": [
+          {
+            "name": "Astros",
+            "logo": "/mlb/logos/117.svg"
+          }
+        ],
+        "Yuli Gurriel": [
+          {
+            "name": "Astros",
+            "logo": "/mlb/logos/117.svg"
+          }
+        ],
+        "George Springer": [
+          {
+            "name": "Astros",
+            "logo": "/mlb/logos/117.svg"
+          }
+        ],
+        "Josh Reddick": [
+          {
+            "name": "Astros",
+            "logo": "/mlb/logos/117.svg"
+          }
+        ],
+        "Marwin Gonzalez": [
+          {
+            "name": "Astros",
+            "logo": "/mlb/logos/117.svg"
+          }
+        ],
+        "Carlos Correa": [
+          {
+            "name": "Astros",
+            "logo": "/mlb/logos/117.svg"
+          }
+        ]
+      },
+      "boardTitle": "Top 7 Astros hitters · hits · 2017 regular season",
+      "boardHintNote": "Equal ranks mean a tie.",
+      "boardLimit": 7
+    }
+  ],
+  "aliases": {
+    "big sexy": "bartolo colon",
+    "king felix": "felix hernandez",
+    "boomstick": "nelson cruz",
+    "aj cole": "a j cole",
+    "aj ellis": "a j ellis",
+    "aj griffin": "a j griffin",
+    "aj jimenez": "a j jimenez",
+    "aj minter": "a j minter",
+    "aj schugel": "a j schugel",
+    "a j pollock": "aj pollock",
+    "a j ramos": "aj ramos",
+    "a j reed": "aj reed",
+    "albert almora": "albert almora jr",
+    "cj cron": "c j cron",
+    "c c sabathia": "cc sabathia",
+    "carl edwards": "carl edwards jr",
+    "d j lemahieu": "dj lemahieu",
+    "dwight smith": "dwight smith jr",
+    "eric young": "eric young jr",
+    "ja happ": "j a happ",
+    "jd davis": "j d davis",
+    "jd martinez": "j d martinez",
+    "jj hardy": "j j hardy",
+    "jj hoover": "j j hoover",
+    "jp crawford": "j p crawford",
+    "jp howell": "j p howell",
+    "jt realmuto": "j t realmuto",
+    "j c ramirez": "jc ramirez",
+    "j t riddle": "jt riddle",
+    "jackie bradley": "jackie bradley jr",
+    "lance mccullers": "lance mccullers jr",
+    "mark leiter": "mark leiter jr",
+    "mike wright": "mike wright jr",
+    "ra dickey": "r a dickey",
+    "rickie weeks": "rickie weeks jr",
+    "robbie ross": "robbie ross jr",
+    "steve lombardozzi": "steve lombardozzi jr",
+    "steven souza": "steven souza jr",
+    "tj mcfarland": "t j mcfarland",
+    "tj rivera": "t j rivera",
+    "t j house": "tj house"
+  }
+}

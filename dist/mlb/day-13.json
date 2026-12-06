@@ -1,0 +1,354 @@
+{
+  "id": "MLB-013",
+  "revision": 1,
+  "theme": "The 2025 season",
+  "entity": "player",
+  "playerCatalog": "players/2025.json",
+  "questions": [
+    {
+      "type": "choice",
+      "answer": "Home runs",
+      "rows": [
+        [
+          "",
+          "Cal Raleigh",
+          "60"
+        ],
+        [
+          "",
+          "Pete Crow-Armstrong",
+          "31"
+        ],
+        [
+          "",
+          "Dansby Swanson",
+          "24"
+        ],
+        [
+          "",
+          "Trea Turner",
+          "15"
+        ]
+      ],
+      "year": 2025,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=season&group=hitting&season=2025&sportIds=1&gameType=R&limit=2000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "detail": "MLB · 2025 regular season",
+      "questionNote": "Hitters · 2025 regular season",
+      "options": [
+        "Home runs",
+        "Stolen bases",
+        "Doubles",
+        "Walks"
+      ],
+      "sourceQuery": "hitting-2025",
+      "statKey": "homeRuns",
+      "playerIds": [
+        663728,
+        691718,
+        621020,
+        607208
+      ],
+      "alternativeStats": {
+        "stolenBases": [
+          14,
+          35,
+          20,
+          36
+        ],
+        "doubles": [
+          24,
+          37,
+          24,
+          31
+        ],
+        "baseOnBalls": [
+          97,
+          29,
+          47,
+          43
+        ]
+      }
+    },
+    {
+      "type": "choice",
+      "answer": "Hits",
+      "rows": [
+        [
+          "",
+          "Steven Kwan",
+          "170"
+        ],
+        [
+          "",
+          "Corbin Carroll",
+          "146"
+        ],
+        [
+          "",
+          "Willson Contreras",
+          "126"
+        ],
+        [
+          "",
+          "Jazz Chisholm Jr.",
+          "112"
+        ]
+      ],
+      "year": 2025,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=season&group=hitting&season=2025&sportIds=1&gameType=R&limit=2000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "detail": "MLB · 2025 regular season",
+      "questionNote": "Hitters · 2025 regular season",
+      "options": [
+        "Hits",
+        "RBIs",
+        "Runs scored",
+        "Strikeouts"
+      ],
+      "sourceQuery": "hitting-2025",
+      "statKey": "hits",
+      "playerIds": [
+        680757,
+        682998,
+        575929,
+        665862
+      ],
+      "alternativeStats": {
+        "rbi": [
+          56,
+          84,
+          80,
+          80
+        ],
+        "runs": [
+          81,
+          107,
+          70,
+          75
+        ],
+        "strikeOuts": [
+          60,
+          153,
+          142,
+          148
+        ]
+      }
+    },
+    {
+      "type": "odd-one-out",
+      "answer": "Innings pitched",
+      "rows": [
+        [
+          "",
+          "Logan Webb",
+          "207.0"
+        ],
+        [
+          "",
+          "Yoshinobu Yamamoto",
+          "173.2"
+        ],
+        [
+          "",
+          "Lucas Giolito",
+          "145.0"
+        ],
+        [
+          "",
+          "Max Scherzer",
+          "85.0"
+        ],
+        [
+          "",
+          "Robert Suarez",
+          "69.2"
+        ]
+      ],
+      "year": 2025,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=season&group=pitching&season=2025&sportIds=1&gameType=R&limit=2000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "detail": "MLB · 2025 regular season · .1 and .2 mean one and two outs",
+      "questionNote": "Pitchers · 2025 regular season",
+      "options": [],
+      "sourceQuery": "pitching-2025",
+      "statKey": "p_inningsPitched",
+      "playerIds": [
+        657277,
+        808967,
+        608337,
+        453286,
+        663158
+      ],
+      "oddThreshold": "69.2",
+      "oddOut": {
+        "country": "Shane Bieber",
+        "flag": "",
+        "value": "40.1",
+        "rank": 6
+      },
+      "oddPlayerId": 669456,
+      "entityPlural": "players"
+    },
+    {
+      "type": "ranking",
+      "answer": "Strikeouts",
+      "rows": [
+        [
+          "",
+          "Tarik Skubal",
+          "241"
+        ],
+        [
+          "",
+          "Spencer Strider",
+          "131"
+        ],
+        [
+          "",
+          "Blake Snell",
+          "72"
+        ],
+        [
+          "",
+          "Emmanuel Clase",
+          "47"
+        ]
+      ],
+      "year": 2025,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=season&group=pitching&season=2025&sportIds=1&gameType=R&limit=2000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "detail": "MLB · 2025 regular season",
+      "questionNote": "Pitchers",
+      "options": [],
+      "sourceQuery": "pitching-2025",
+      "statKey": "p_strikeOuts",
+      "playerIds": [
+        669373,
+        675911,
+        605483,
+        661403
+      ],
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "rankingTitle": "Strikeouts · 2025 regular season"
+    },
+    {
+      "type": "country-board",
+      "answer": "RBIs",
+      "rows": [
+        [
+          "",
+          "Kyle Schwarber",
+          "132",
+          1
+        ],
+        [
+          "",
+          "Pete Alonso",
+          "126",
+          2
+        ],
+        [
+          "",
+          "Cal Raleigh",
+          "125",
+          3
+        ],
+        [
+          "",
+          "Eugenio Suárez",
+          "118",
+          4
+        ],
+        [
+          "",
+          "Aaron Judge",
+          "114",
+          5
+        ],
+        [
+          "",
+          "Vinnie Pasquantino",
+          "113",
+          6
+        ],
+        [
+          "",
+          "Riley Greene",
+          "111",
+          7
+        ]
+      ],
+      "year": 2025,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=season&group=hitting&season=2025&sportIds=1&gameType=R&limit=2000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "detail": "MLB · 2025 regular season · Runs a hitter brings home, usually with a hit, walk or sacrifice.",
+      "questionNote": "Hitters · 2025 regular season",
+      "options": [],
+      "sourceQuery": "hitting-2025",
+      "statKey": "rbi",
+      "playerIds": [
+        656941,
+        624413,
+        663728,
+        553993,
+        592450,
+        686469,
+        682985
+      ],
+      "boardTitle": "Top 7 MLB hitters · rbis · 2025 regular season",
+      "boardLimit": 7
+    }
+  ],
+  "aliases": {
+    "aj minter": "a j minter",
+    "aj puk": "a j puk",
+    "a j blubaugh": "aj blubaugh",
+    "a j smith shawver": "aj smith shawver",
+    "bobby witt": "bobby witt jr",
+    "cj stubbs": "c j stubbs",
+    "c j abrams": "cj abrams",
+    "c j alexander": "cj alexander",
+    "c j kayfus": "cj kayfus",
+    "carl edwards": "carl edwards jr",
+    "d j lemahieu": "dj lemahieu",
+    "d l hall": "dl hall",
+    "dashawn keirsey": "dashawn keirsey jr",
+    "daniel lynch": "daniel lynch iv",
+    "fernando tatis": "fernando tatis jr",
+    "jc escarra": "j c escarra",
+    "jd davis": "j d davis",
+    "jp crawford": "j p crawford",
+    "jp feyereisen": "j p feyereisen",
+    "jp france": "j p france",
+    "jt ginn": "j t ginn",
+    "jt realmuto": "j t realmuto",
+    "j j bleday": "jj bleday",
+    "j p sears": "jp sears",
+    "j t brubaker": "jt brubaker",
+    "jazz chisholm": "jazz chisholm jr",
+    "lamonte wade": "lamonte wade jr",
+    "lance mccullers": "lance mccullers jr",
+    "lou trivino": "lou trivino iii",
+    "lourdes gurriel": "lourdes gurriel jr",
+    "luis robert": "luis robert jr",
+    "m j melendez": "mj melendez",
+    "mark leiter": "mark leiter jr",
+    "michael harris": "michael harris ii",
+    "nacho alvarez": "nacho alvarez jr",
+    "p j poulin": "pj poulin",
+    "rafael flores": "rafael flores jr",
+    "robert hassell": "robert hassell iii",
+    "ronald acuna": "ronald acuna jr",
+    "tj mcfarland": "t j mcfarland",
+    "t j friedl": "tj friedl",
+    "victor mesa": "victor mesa jr",
+    "victor scott": "victor scott ii",
+    "vladimir guerrero": "vladimir guerrero jr"
+  }
+}

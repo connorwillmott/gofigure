@@ -1,0 +1,339 @@
+{
+  "id": "MLB-021",
+  "revision": 1,
+  "theme": "Back to 2002",
+  "entity": "player",
+  "playerCatalog": "players/2002.json",
+  "questions": [
+    {
+      "type": "choice",
+      "answer": "Home runs",
+      "rows": [
+        [
+          "",
+          "Alex Rodriguez",
+          "57"
+        ],
+        [
+          "",
+          "Todd Helton",
+          "30"
+        ],
+        [
+          "",
+          "Torii Hunter",
+          "29"
+        ],
+        [
+          "",
+          "Orlando Cabrera",
+          "7"
+        ]
+      ],
+      "year": 2002,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=season&group=hitting&season=2002&sportIds=1&gameType=R&limit=2000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "detail": "MLB · 2002 regular season",
+      "questionNote": "Hitters · 2002 regular season",
+      "options": [
+        "Home runs",
+        "Stolen bases",
+        "Doubles",
+        "Walks"
+      ],
+      "sourceQuery": "hitting-2002",
+      "statKey": "homeRuns",
+      "playerIds": [
+        121347,
+        115732,
+        116338,
+        111851
+      ],
+      "alternativeStats": {
+        "stolenBases": [
+          9,
+          5,
+          23,
+          25
+        ],
+        "doubles": [
+          27,
+          39,
+          37,
+          43
+        ],
+        "baseOnBalls": [
+          87,
+          99,
+          35,
+          48
+        ]
+      }
+    },
+    {
+      "type": "choice",
+      "answer": "Hits",
+      "rows": [
+        [
+          "",
+          "David Eckstein",
+          "178"
+        ],
+        [
+          "",
+          "Sammy Sosa",
+          "160"
+        ],
+        [
+          "",
+          "Andruw Jones",
+          "148"
+        ],
+        [
+          "",
+          "Carlos Delgado",
+          "140"
+        ]
+      ],
+      "year": 2002,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=season&group=hitting&season=2002&sportIds=1&gameType=R&limit=2000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "detail": "MLB · 2002 regular season",
+      "questionNote": "Hitters · 2002 regular season",
+      "options": [
+        "Hits",
+        "RBIs",
+        "Runs scored",
+        "Strikeouts"
+      ],
+      "sourceQuery": "hitting-2002",
+      "statKey": "hits",
+      "playerIds": [
+        275930,
+        122544,
+        116662,
+        113232
+      ],
+      "alternativeStats": {
+        "rbi": [
+          63,
+          108,
+          94,
+          108
+        ],
+        "runs": [
+          107,
+          122,
+          91,
+          103
+        ],
+        "strikeOuts": [
+          44,
+          144,
+          135,
+          126
+        ]
+      }
+    },
+    {
+      "type": "odd-one-out",
+      "answer": "Innings pitched",
+      "rows": [
+        [
+          "",
+          "Roy Halladay",
+          "239.1"
+        ],
+        [
+          "",
+          "Kevin Appier",
+          "188.1"
+        ],
+        [
+          "",
+          "Andy Pettitte",
+          "134.2"
+        ],
+        [
+          "",
+          "Keith Foulke",
+          "77.2"
+        ],
+        [
+          "",
+          "Kevin Brown",
+          "63.2"
+        ]
+      ],
+      "year": 2002,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=season&group=pitching&season=2002&sportIds=1&gameType=R&limit=2000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "detail": "MLB · 2002 regular season · .1 and .2 mean one and two outs",
+      "questionNote": "Pitchers · 2002 regular season",
+      "options": [],
+      "sourceQuery": "pitching-2002",
+      "statKey": "p_inningsPitched",
+      "playerIds": [
+        136880,
+        110293,
+        120485,
+        114342,
+        111554
+      ],
+      "oddThreshold": "63.2",
+      "oddOut": {
+        "country": "Mariano Rivera",
+        "flag": "",
+        "value": "46.0",
+        "rank": 6
+      },
+      "oddPlayerId": 121250,
+      "entityPlural": "players"
+    },
+    {
+      "type": "ranking",
+      "answer": "Total bases",
+      "rows": [
+        [
+          "",
+          "Barry Bonds",
+          "322"
+        ],
+        [
+          "",
+          "Carlos Lee",
+          "238"
+        ],
+        [
+          "",
+          "Jason Varitek",
+          "183"
+        ],
+        [
+          "",
+          "Bengie Molina",
+          "138"
+        ]
+      ],
+      "year": 2002,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=season&group=hitting&season=2002&sportIds=1&gameType=R&limit=2000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "detail": "MLB · 2002 regular season · A single counts one base, a double two, a triple three and a home run four.",
+      "questionNote": "Hitters",
+      "options": [],
+      "sourceQuery": "hitting-2002",
+      "statKey": "totalBases",
+      "playerIds": [
+        111188,
+        150324,
+        123660,
+        134260
+      ],
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "rankingTitle": "Total bases · 2002 regular season"
+    },
+    {
+      "type": "country-board",
+      "answer": "Strikeouts",
+      "rows": [
+        [
+          "",
+          "Randy Johnson",
+          "334",
+          1
+        ],
+        [
+          "",
+          "Curt Schilling",
+          "316",
+          2
+        ],
+        [
+          "",
+          "Pedro Martínez",
+          "239",
+          3
+        ],
+        [
+          "",
+          "Kerry Wood",
+          "217",
+          4
+        ],
+        [
+          "",
+          "Matt Clement",
+          "215",
+          5
+        ],
+        [
+          "",
+          "Roy Oswalt",
+          "208",
+          6
+        ],
+        [
+          "",
+          "A.J. Burnett",
+          "203",
+          7
+        ]
+      ],
+      "year": 2002,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=season&group=pitching&season=2002&sportIds=1&gameType=R&limit=2000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "detail": "MLB · 2002 regular season",
+      "questionNote": "Pitchers · 2002 regular season",
+      "options": [],
+      "sourceQuery": "pitching-2002",
+      "statKey": "p_strikeOuts",
+      "playerIds": [
+        116615,
+        121811,
+        118377,
+        134268,
+        136725,
+        400061,
+        150359
+      ],
+      "boardTitle": "Top 7 MLB pitchers · strikeouts · 2002 regular season",
+      "boardLimit": 7
+    }
+  ],
+  "aliases": {
+    "big sexy": "bartolo colon",
+    "captain": "derek jeter",
+    "big unit": "randy johnson",
+    "big papi": "david ortiz",
+    "aj burnett": "a j burnett",
+    "aj hinch": "a j hinch",
+    "aj pierzynski": "a j pierzynski",
+    "bj ryan": "b j ryan",
+    "bj surhoff": "b j surhoff",
+    "cj nitkowski": "c j nitkowski",
+    "c c sabathia": "cc sabathia",
+    "carl sadler": "carl sadler jr",
+    "donzell mcdonald": "donzell mcdonald ii",
+    "eric young": "eric young sr",
+    "gary matthews": "gary matthews jr",
+    "herbert perry": "herbert perry jr",
+    "jc romero": "j c romero",
+    "jd drew": "j d drew",
+    "jj davis": "j j davis",
+    "jj trujillo": "j j trujillo",
+    "jt snow": "j t snow",
+    "jerry hairston": "jerry hairston jr",
+    "jose cruz": "jose cruz jr",
+    "ken griffey": "ken griffey jr",
+    "matt lawton": "matt lawton iii",
+    "sandy alomar": "sandy alomar jr",
+    "tj mathews": "t j mathews",
+    "tj tucker": "t j tucker",
+    "tim raines": "tim raines sr"
+  }
+}

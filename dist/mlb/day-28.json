@@ -1,0 +1,400 @@
+{
+  "id": "MLB-028",
+  "revision": 1,
+  "theme": "White Sox, 2005",
+  "entity": "player",
+  "playerCatalog": "players/2005.json",
+  "questions": [
+    {
+      "type": "choice",
+      "answer": "Stolen bases",
+      "rows": [
+        [
+          "",
+          "Scott Podsednik",
+          "59"
+        ],
+        [
+          "",
+          "Aaron Rowand",
+          "16"
+        ],
+        [
+          "",
+          "Jermaine Dye",
+          "11"
+        ]
+      ],
+      "year": 2005,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=season&group=hitting&season=2005&sportIds=1&gameType=R&limit=2000&playerPool=ALL&teamId=145",
+      "attribution": "MLB Stats API",
+      "detail": "White Sox · 2005 regular season · Stats with this club only; other teams are excluded.",
+      "questionNote": "White Sox · 2005 regular season",
+      "options": [
+        "Stolen bases",
+        "Home runs",
+        "Doubles",
+        "Walks"
+      ],
+      "sourceQuery": "hitting-2005-team-145",
+      "statKey": "stolenBases",
+      "playerIds": [
+        325392,
+        400023,
+        113679
+      ],
+      "teamsByPlayer": {
+        "Scott Podsednik": [
+          {
+            "name": "White Sox",
+            "logo": "/mlb/logos/145.svg"
+          }
+        ],
+        "Aaron Rowand": [
+          {
+            "name": "White Sox",
+            "logo": "/mlb/logos/145.svg"
+          }
+        ],
+        "Jermaine Dye": [
+          {
+            "name": "White Sox",
+            "logo": "/mlb/logos/145.svg"
+          }
+        ]
+      },
+      "alternativeStats": {
+        "homeRuns": [
+          0,
+          13,
+          31
+        ],
+        "doubles": [
+          28,
+          30,
+          29
+        ],
+        "baseOnBalls": [
+          47,
+          32,
+          39
+        ]
+      }
+    },
+    {
+      "type": "choice",
+      "answer": "Starts",
+      "rows": [
+        [
+          "",
+          "John Lackey",
+          "33"
+        ],
+        [
+          "",
+          "Josh Beckett",
+          "29"
+        ],
+        [
+          "",
+          "Kevin Brown",
+          "13"
+        ],
+        [
+          "",
+          "Curt Schilling",
+          "11"
+        ]
+      ],
+      "year": 2005,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=season&group=pitching&season=2005&sportIds=1&gameType=R&limit=2000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "detail": "MLB · 2005 regular season",
+      "questionNote": "Pitchers · 2005 regular season",
+      "options": [
+        "Starts",
+        "Wins",
+        "Saves",
+        "Losses"
+      ],
+      "sourceQuery": "pitching-2005",
+      "statKey": "p_gamesStarted",
+      "playerIds": [
+        407793,
+        277417,
+        111554,
+        121811
+      ],
+      "alternativeStats": {
+        "p_wins": [
+          14,
+          15,
+          4,
+          8
+        ],
+        "p_saves": [
+          0,
+          0,
+          0,
+          9
+        ],
+        "p_losses": [
+          5,
+          8,
+          7,
+          8
+        ]
+      }
+    },
+    {
+      "type": "odd-one-out",
+      "answer": "Innings pitched",
+      "rows": [
+        [
+          "",
+          "Johan Santana",
+          "231.2"
+        ],
+        [
+          "",
+          "Mike Mussina",
+          "179.2"
+        ],
+        [
+          "",
+          "Roy Halladay",
+          "141.2"
+        ],
+        [
+          "",
+          "Mariano Rivera",
+          "78.1"
+        ],
+        [
+          "",
+          "Trevor Hoffman",
+          "57.2"
+        ]
+      ],
+      "year": 2005,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=season&group=pitching&season=2005&sportIds=1&gameType=R&limit=2000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "detail": "MLB · 2005 regular season · .1 and .2 mean one and two outs",
+      "questionNote": "Pitchers · 2005 regular season",
+      "options": [],
+      "sourceQuery": "pitching-2005",
+      "statKey": "p_inningsPitched",
+      "playerIds": [
+        276371,
+        119608,
+        136880,
+        121250,
+        116034
+      ],
+      "oddThreshold": "57.2",
+      "oddOut": {
+        "country": "Matt Cain",
+        "flag": "",
+        "value": "46.1",
+        "rank": 6
+      },
+      "oddPlayerId": 430912,
+      "entityPlural": "players"
+    },
+    {
+      "type": "ranking",
+      "answer": "Wins",
+      "rows": [
+        [
+          "",
+          "Mark Mulder",
+          "16"
+        ],
+        [
+          "",
+          "Joe Nathan",
+          "7"
+        ],
+        [
+          "",
+          "Billy Wagner",
+          "4"
+        ],
+        [
+          "",
+          "Francisco Rodríguez",
+          "2"
+        ]
+      ],
+      "year": 2005,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=season&group=pitching&season=2005&sportIds=1&gameType=R&limit=2000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "detail": "MLB · 2005 regular season",
+      "questionNote": "Pitchers",
+      "options": [],
+      "sourceQuery": "pitching-2005",
+      "statKey": "p_wins",
+      "playerIds": [
+        150426,
+        150274,
+        123790,
+        408061
+      ],
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "rankingTitle": "Wins · 2005 regular season"
+    },
+    {
+      "type": "country-board",
+      "answer": "Hits",
+      "rows": [
+        [
+          "",
+          "Paul Konerko",
+          "163",
+          1
+        ],
+        [
+          "",
+          "Aaron Rowand",
+          "156",
+          2
+        ],
+        [
+          "",
+          "Scott Podsednik",
+          "147",
+          3
+        ],
+        [
+          "",
+          "Jermaine Dye",
+          "145",
+          4
+        ],
+        [
+          "",
+          "Tadahito Iguchi",
+          "142",
+          5
+        ],
+        [
+          "",
+          "Carl Everett",
+          "123",
+          6
+        ],
+        [
+          "",
+          "Juan Uribe",
+          "121",
+          7
+        ]
+      ],
+      "year": 2005,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=season&group=hitting&season=2005&sportIds=1&gameType=R&limit=2000&playerPool=ALL&teamId=145",
+      "attribution": "MLB Stats API",
+      "detail": "White Sox · 2005 regular season · Stats with this club only; other teams are excluded.",
+      "questionNote": "White Sox · 2005 regular season",
+      "options": [],
+      "sourceQuery": "hitting-2005-team-145",
+      "statKey": "hits",
+      "playerIds": [
+        117244,
+        400023,
+        325392,
+        113679,
+        435338,
+        113946,
+        346874
+      ],
+      "teamsByPlayer": {
+        "Paul Konerko": [
+          {
+            "name": "White Sox",
+            "logo": "/mlb/logos/145.svg"
+          }
+        ],
+        "Aaron Rowand": [
+          {
+            "name": "White Sox",
+            "logo": "/mlb/logos/145.svg"
+          }
+        ],
+        "Scott Podsednik": [
+          {
+            "name": "White Sox",
+            "logo": "/mlb/logos/145.svg"
+          }
+        ],
+        "Jermaine Dye": [
+          {
+            "name": "White Sox",
+            "logo": "/mlb/logos/145.svg"
+          }
+        ],
+        "Tadahito Iguchi": [
+          {
+            "name": "White Sox",
+            "logo": "/mlb/logos/145.svg"
+          }
+        ],
+        "Carl Everett": [
+          {
+            "name": "White Sox",
+            "logo": "/mlb/logos/145.svg"
+          }
+        ],
+        "Juan Uribe": [
+          {
+            "name": "White Sox",
+            "logo": "/mlb/logos/145.svg"
+          }
+        ]
+      },
+      "boardTitle": "Top 7 White Sox hitters · hits · 2005 regular season",
+      "boardLimit": 7
+    }
+  ],
+  "aliases": {
+    "big sexy": "bartolo colon",
+    "captain": "derek jeter",
+    "big unit": "randy johnson",
+    "big papi": "david ortiz",
+    "king felix": "felix hernandez",
+    "boomstick": "nelson cruz",
+    "aj burnett": "a j burnett",
+    "aj pierzynski": "a j pierzynski",
+    "bj ryan": "b j ryan",
+    "bj surhoff": "b j surhoff",
+    "cj nitkowski": "c j nitkowski",
+    "cj wilson": "c j wilson",
+    "c c sabathia": "cc sabathia",
+    "dj carrasco": "d j carrasco",
+    "dj houlton": "d j houlton",
+    "eric young": "eric young sr",
+    "freddie bynum": "freddie bynum jr",
+    "gary matthews": "gary matthews jr",
+    "jc romero": "j c romero",
+    "jd drew": "j d drew",
+    "jj davis": "j j davis",
+    "jj furmaniak": "j j furmaniak",
+    "jj hardy": "j j hardy",
+    "jj putz": "j j putz",
+    "jp howell": "j p howell",
+    "jt snow": "j t snow",
+    "j d closser": "jd closser",
+    "jerry hairston": "jerry hairston jr",
+    "jose cruz": "jose cruz jr",
+    "ken griffey": "ken griffey jr",
+    "matt lawton": "matt lawton iii",
+    "ra dickey": "r a dickey",
+    "rickie weeks": "rickie weeks jr",
+    "sandy alomar": "sandy alomar jr",
+    "tj tucker": "t j tucker"
+  }
+}
