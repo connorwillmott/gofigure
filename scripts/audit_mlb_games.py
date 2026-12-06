@@ -17,7 +17,7 @@ def audit():
  def display(r,key):
   value=r['stats'][key.removeprefix('p_')]
   return str(value)if key=='p_inningsPitched'else f'{float(value):.3f}'[1:]if key=='avg'else f'{float(value):.2f}'if key=='p_era'else f'{int(value):,}'
- fingerprints={};mc=collections.Counter();review=[];source_values=0
+ fingerprints={};mc=collections.Counter();odd_stats=collections.Counter();review=[];source_values=0
  for release in schedule['releases']:
   g=load(ROOT/'dist/mlb'/release['file']);assert g['id']==release['id'];assert g['revision']==1 and g['entity']=='player'
   qs=g['questions'];assert [q['type']for q in qs]==['choice','choice','odd-one-out','ranking','country-board']
@@ -38,6 +38,7 @@ def audit():
     assert len(q['options'])==len(set(q['options']))==4 and q['answer']in q['options'];mc[q['answer']]+=1
     for key,values in q['alternativeStats'].items():assert values==[r['stats'].get(key.removeprefix('p_'),0)for r in checked];source_values+=len(values)
    if i==2:
+    odd_stats[q['answer']]+=1
     r=records[q['oddPlayerId']];odd=q['oddOut'];assert [r['name'],display(r,q['statKey'])]==[odd['country'],odd['value']];assert all(numeric(x,q['statKey'])>numeric(r,q['statKey'])for x in checked);assert len(checked)==5;before.add(r['name'])
    if i==3:
     assert len(q['rows'])==4 and sorted(q['order'])==list(range(4));v=[numeric(checked[n],q['statKey'])for n in q['order']];assert v==sorted(v,reverse=True)and len(set(v))==4
@@ -62,6 +63,6 @@ def audit():
   for q in load(file)['questions']:prior.append((q.get('answer'),json.dumps(q.get('rows'),sort_keys=True)))
  for release in schedule['releases']:
   for q in load(ROOT/'dist/mlb'/release['file'])['questions']:assert(q['answer'],json.dumps(q['rows'],sort_keys=True))not in prior
- print(json.dumps({'games':30,'rounds':150,'frozenOfficialQueries':len(bank),'observations':sum(len(q['records'])for q in bank.values()),'displayAndDistractorValuesReplayed':source_values,'distinctCorrectMCStats':len(mc),'correctMCStats':mc,'exactRepeatedDatasets':0,'maxEarlierBoardAnswers':max(len(r['earlierBoardAnswers'])for r in review),'firstDate':dates[0],'lastDate':dates[-1]},indent=2))
+ print(json.dumps({'games':30,'rounds':150,'frozenOfficialQueries':len(bank),'observations':sum(len(q['records'])for q in bank.values()),'displayAndDistractorValuesReplayed':source_values,'distinctCorrectMCStats':len(mc),'correctMCStats':mc,'oddOneOutStats':odd_stats,'exactRepeatedDatasets':0,'maxEarlierBoardAnswers':max(len(r['earlierBoardAnswers'])for r in review),'firstDate':dates[0],'lastDate':dates[-1]},indent=2))
  return review
 if __name__=='__main__':audit()

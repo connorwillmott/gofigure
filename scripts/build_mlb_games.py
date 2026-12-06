@@ -194,11 +194,11 @@ def build(bank):
   family=['p_saves','p_wins','p_baseOnBalls','p_earnedRuns']if m2=='p_saves'else pitch if m2 in pitch else ['p_baseOnBalls','p_hits','p_strikeOuts','p_earnedRuns']if m2.startswith('p_')and m2!='p_homeRuns'else ['p_homeRuns','p_wins','p_losses','p_saves']if m2=='p_homeRuns'else mid
   o2=[m for m in family if m!=m2]
   q2=select_mc(bank,year,m2,o2,i*13,board_names|used);used.update(r[1]for r in q2['rows'])
-  odd_metric=['p_strikeOuts','p_inningsPitched','p_era'][i%3]
+  odd_metric={3:'homeRuns',4:'hits',6:'p_wins',7:'stolenBases',10:'homeRuns',12:'stolenBases',13:'p_wins',15:'stolenBases',16:'avg',17:'p_gamesPlayed',19:'homeRuns',21:'stolenBases',22:'p_gamesStarted',24:'doubles',25:'stolenBases',27:'p_wins',28:'homeRuns',30:'hits'}.get(i,['p_strikeOuts','p_inningsPitched','p_era'][i%3])
   if odd_metric==board_metric:odd_metric='p_inningsPitched'
   odd_rows=select_ordered(bank,year,odd_metric,i*17,used|board_names,6)
   q3=make_question(bank,year,odd_metric,odd_rows[:5],'odd-one-out');r=odd_rows[-1]
-  if odd_metric=='p_era':q3['oddPrompt']='Who had the lowest?'
+  if odd_metric in ('p_era','avg'):q3['oddPrompt']='Who had the lowest?'
   q3['oddThreshold']=shown(odd_rows[-2],odd_metric);q3['oddOut']={'country':r['name'],'flag':'','value':shown(r,odd_metric),'rank':6};q3['oddPlayerId']=r['id'];q3['entityPlural']='players'
   used.update(r['name']for r in odd_rows)
   rank_metric=['avg','p_strikeOuts','p_inningsPitched','hits','p_wins','homeRuns'][i%6]

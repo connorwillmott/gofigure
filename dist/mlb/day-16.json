@@ -137,57 +137,58 @@
     },
     {
       "type": "odd-one-out",
-      "answer": "Innings pitched",
+      "answer": "Batting average",
       "rows": [
         [
           "",
-          "Gerrit Cole",
-          "209.0"
+          "Corey Seager",
+          ".327"
         ],
         [
           "",
-          "Nathan Eovaldi",
-          "144.0"
+          "Cody Bellinger",
+          ".307"
         ],
         [
           "",
-          "Joe Musgrove",
-          "97.1"
+          "Marcell Ozuna",
+          ".274"
         ],
         [
           "",
-          "Craig Kimbrel",
-          "69.0"
+          "Salvador Perez",
+          ".255"
         ],
         [
           "",
-          "Aroldis Chapman",
-          "58.1"
+          "Spencer Torkelson",
+          ".233"
         ]
       ],
       "year": 2023,
-      "source": "https://statsapi.mlb.com/api/v1/stats?stats=season&group=pitching&season=2023&sportIds=1&gameType=R&limit=2000&playerPool=ALL",
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=season&group=hitting&season=2023&sportIds=1&gameType=R&limit=2000&playerPool=ALL",
       "attribution": "MLB Stats API",
-      "detail": "MLB · 2023 regular season · .1 and .2 mean one and two outs",
-      "questionNote": "Pitchers · 2023 regular season",
+      "detail": "MLB · 2023 regular season · at least 502 plate appearances",
+      "questionNote": "Hitters · 2023 regular season",
       "options": [],
-      "sourceQuery": "pitching-2023",
-      "statKey": "p_inningsPitched",
+      "sourceQuery": "hitting-2023",
+      "statKey": "avg",
       "playerIds": [
-        543037,
-        543135,
-        605397,
-        518886,
-        547973
+        608369,
+        641355,
+        542303,
+        521692,
+        679529
       ],
-      "oddThreshold": "58.1",
+      "oddPrompt": "Who had the lowest?",
+      "oddThreshold": ".233",
       "oddOut": {
-        "country": "Kenley Jansen",
+        "country": "Max Muncy",
         "flag": "",
-        "value": "44.2",
+        "value": ".212",
         "rank": 6
       },
-      "oddPlayerId": 445276,
+      "oddPlayerId": 571970,
       "entityPlural": "players"
     },
     {
@@ -196,18 +197,18 @@
       "rows": [
         [
           "",
-          "Spencer Strider",
-          "20"
+          "Charlie Morton",
+          "14"
         ],
         [
           "",
-          "Shane McClanahan",
-          "11"
+          "Tarik Skubal",
+          "7"
         ],
         [
           "",
-          "Chris Sale",
-          "6"
+          "Hunter Greene",
+          "4"
         ],
         [
           "",
@@ -224,9 +225,9 @@
       "sourceQuery": "pitching-2023",
       "statKey": "p_wins",
       "playerIds": [
-        675911,
-        663556,
-        519242,
+        450203,
+        669373,
+        668881,
         425844
       ],
       "order": [
