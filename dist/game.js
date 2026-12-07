@@ -12,6 +12,8 @@ const entityGame = playerSport || popCulture;
 const boardAssistsEnabled = reviewMode && !entityGame && window.GoFigureBoardAssistConfig?.enabled === true;
 const boardAssists = window.GoFigureBoardAssists;
 const questionStyle = baseball ? "baseball" : popCulture ? "pop-culture" : football ? "football" : "country-games";
+const gameId = baseball ? "mlb" : popCulture ? "pop" : football ? "nfl" : "country";
+const gameName = baseball ? "MLB" : popCulture ? "Pop Culture" : football ? "NFL" : "World";
 const theme = payload.theme || "";
 const showFootballBoardHints = football && !baseball && footballBoardUsesTeamHints(edition, theme);
 const entity = entityGame ? payload.entity : "country";
@@ -125,6 +127,7 @@ const roundTrack = document.querySelector("#round-track");
 const analytics = reviewMode ? {track() {}} : (window.GoFigureAnalytics || {track() {}});
 const questionProperties = (puzzle, round) => ({
   edition,
+  ...window.GoFigureQuestionAnalytics?.questionIdentity(puzzle, puzzles.indexOf(puzzle) + 1),
   question_number: puzzles.indexOf(puzzle) + 1,
   question_type: puzzle.type,
   difficulty: puzzle.level,
@@ -164,6 +167,18 @@ function restore() {
   });
 }
 let state = restore();
+function recordCompletedGame() {
+  if (reviewMode || !window.GoFigureHistory || !state || state.historyEligible === false || state.rounds.length !== 5 || state.rounds.some(round => !Number.isInteger(round.score))) return;
+  const score = state.rounds.reduce((sum, round) => sum + round.score, 0);
+  try {
+    window.GoFigureHistory.recordCompletion({storage: localStorage, game: gameId, edition, score, date: gameDate});
+  } catch {}
+}
+if (!reviewMode) {
+  try { window.GoFigureHistory?.importSavedCompletions(localStorage); } catch {}
+  recordCompletedGame();
+  window.GoFigureHistoryUI?.bindStats(game);
+}
 let reviewIndex = null;
 if (boardAssistsEnabled) window.GoFigureJumpToBoard = () => {
   state = fresh();
@@ -179,6 +194,7 @@ if (state && shareReferral && state.referralSource !== "scorecard") {
 let feedback = "";
 function startDailyGame() {
   state = fresh();
+  state.historyEligible = !reviewMode;
   state.startedAt = Date.now();
   state.referralSource = shareReferral ? "scorecard" : null;
   analytics.track("game_started", { edition, question_count: puzzles.length, question_style: questionStyle, referral_source: state.referralSource });
@@ -356,6 +372,7 @@ function rankingCreditLabel(round, maxPoints) {
 }
 function save() {
   try { localStorage.setItem(storageKey, JSON.stringify(state)); } catch {}
+  recordCompletedGame();
 }
 const HAPTIC_PATTERNS = {
   correct: [14, 26, 18],
@@ -386,7 +403,8 @@ function animatePoints(counter, points, {duration = 620, finishOnLastFrame = fal
   function tick(now) {
     if (!counter.isConnected) return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) { counter.textContent = String(points); onComplete?.(); return; }
-    const progress = Math.min(1, (now - started) / duration);
+    // A frame's timestamp can precede work started later in that same frame.
+    const progress = Math.max(0, Math.min(1, (now - started) / duration));
     const eased = 1 - Math.pow(1 - progress, 3);
     counter.textContent = String(finishOnLastFrame && progress < 1 ? Math.floor(points * eased) : Math.round(points * eased));
     if (progress < 1) requestAnimationFrame(tick);
@@ -718,6 +736,7 @@ function show(focus, answerHaptic, questionTransition = false) {
     game.innerHTML = `
       <section class="results${celebrate ? " is-celebrating" : ""}">
       <div class="scorecard-top"><h2 class="scorecard-total" tabindex="-1" aria-label="${total} / ${MAX_GAME_POINTS}"><span aria-hidden="true"><span class="scorecard-number${total ? " has-points" : ""}"><span data-final-score>${celebrate && total ? 0 : total}</span></span> / ${MAX_GAME_POINTS}</span></h2><p class="scorecard-heading">${scorecardHeadline(total)}</p></div>
+      ${reviewMode ? "" : `<div class="history-scorecard-tools"><div data-daily-streak></div><button type="button" class="text-button" data-score-history="${gameId}">Your ${gameName} scores</button></div>`}
       <ol>${puzzles.map((item, i) => {
         const round = rounds[i];
         const maxPoints = maxPointsForRound(i);
@@ -728,6 +747,7 @@ function show(focus, answerHaptic, questionTransition = false) {
       }).join("")}</ol>
       <div class="controls"><button type="button" class="primary" id="copy">Share score</button><button type="button" class="text-button" id="review-answers">Review answers</button></div>
       <p class="message" role="status" id="copy-status"></p><textarea class="share" id="share-text" aria-label="Score text" readonly hidden></textarea></section>`;
+    if (!reviewMode) window.GoFigureHistoryUI?.mountStreak(game.querySelector('[data-daily-streak]'), {compact: true});
     if (questionTransition) animateQuestionEntry();
     if (celebrate) {
       const results = game.querySelector('.results');
@@ -744,7 +764,7 @@ function show(focus, answerHaptic, questionTransition = false) {
       show("heading");
     };
     game.querySelector("#copy").onclick = async () => {
-      const shareUrl = boardAssistsEnabled ? new URL("./", location.href) : new URL("https://playgofigure.com/country/");
+      const shareUrl = boardAssistsEnabled ? new URL("./", location.href) : new URL("https://playgofigure.com/world/");
       if (boardAssistsEnabled) shareUrl.searchParams.set("theme", payload.themeId);
       if (baseball) {
         shareUrl.pathname = "/mlb/";
@@ -967,6 +987,10 @@ function show(focus, answerHaptic, questionTransition = false) {
         const hitIndex = puzzle.rows.findIndex(matchesRow);
         const onBoard = hitIndex >= 0 && hitIndex < puzzle.boardLimit;
         round.guesses.push(guess);
+        if (window.GoFigureQuestionAnalytics) analytics.track("question_attempted", {
+          ...questionProperties(puzzle, round),
+          ...window.GoFigureQuestionAnalytics.attemptProperties({puzzle, round, questionNumber: state.index + 1, kind: "board", attemptNumber: round.guesses.length, correct: onBoard})
+        });
         if (onBoard) {
           round.hits ||= [];
           round.hits.push(hitIndex);
@@ -1044,6 +1068,10 @@ function show(focus, answerHaptic, questionTransition = false) {
     }
     function answerChoice(selection, answer, odd = false) {
       if (!scoring.submitChoice({round, roundIndex: state.index, selection, answer, scoringVersion: scoringVersion()})) return;
+      if (window.GoFigureQuestionAnalytics) analytics.track("question_attempted", {
+        ...questionProperties(puzzle, round),
+        ...window.GoFigureQuestionAnalytics.attemptProperties({puzzle, round, questionNumber: state.index + 1, kind: "choice", attemptNumber: round.choiceAttempts.length, correct: round.solved, optionIndex: round.options.indexOf(selection)})
+      });
       if (odd) round.selected = selection;
       else round.selectedAnswer = selection;
       if (round.score === null) {

@@ -5,7 +5,7 @@ test('public country homepage serves the approved theme with shared banner and b
   await setDay(page,'2026-12-01T20:00:00Z');
   await page.setViewportSize({width:375,height:720});
   await page.emulateMedia({reducedMotion:'reduce'});
-  await page.goto('/country/');
+  await page.goto('/world/');
   await page.getByRole('button',{name:'Got it',exact:true}).click();
   await expect(page.locator('.daily-theme h2')).toHaveText('Connected World');
   await expect(page.locator('.daily-theme')).toHaveCSS('background-color','rgb(255, 211, 75)');

@@ -1,0 +1,65 @@
+.history-streak{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:8px 24px;padding:15px 0 17px;border-block:1px solid color-mix(in srgb,currentColor 32%,transparent);margin:0 0 22px;font-family:var(--body,"Avenir Next","Helvetica Neue",Arial,sans-serif)}
+.history-streak-summary{display:flex;align-items:baseline;gap:14px;min-width:0;flex-wrap:wrap}
+.history-streak-current{display:flex;align-items:baseline;gap:7px;min-width:0;margin:0;font-size:14px;line-height:1.2}
+.history-streak-current strong{font-size:28px;line-height:1.1;font-weight:800;letter-spacing:-.5px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere;min-width:0}
+.history-streak-current span{white-space:nowrap}
+.history-streak-best{font-size:12px;line-height:1.35;margin:0;font-variant-numeric:tabular-nums}
+.history-week{list-style:none;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;min-width:224px;margin:0;padding:0}
+.history-week li{display:grid;justify-items:center;gap:5px}
+.history-week-label{font-size:11px;line-height:1}
+.history-week-mark{display:flex;align-items:center;justify-content:center;width:24px;height:24px;line-height:1;font-size:17px;font-weight:800;border:1px solid color-mix(in srgb,currentColor 45%,transparent);font-variant-numeric:tabular-nums}
+.history-week .is-played .history-week-mark{background:var(--accent,#ffd34b);color:var(--ink,#2339bd);border-color:var(--accent,#ffd34b)}
+.history-week .is-today .history-week-label{font-weight:800;text-decoration:underline;text-underline-offset:3px}
+.history-week .is-future{opacity:.45}
+.history-streak-caption{grid-column:1/-1;font-size:12px;line-height:1.35;margin:0}
+.history-streak--compact{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 14px;padding:12px 0;margin:0 0 15px}
+.history-streak--compact .history-streak-current strong{font-size:21px}
+.history-streak--compact .history-streak-current{font-size:13px}
+.history-streak--compact .history-streak-best{display:none}
+.history-streak--compact .history-streak-caption{font-size:12px}
+.history-streak-ack{margin:0;font-size:13px;line-height:1.4;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+.history-streak-ack strong{font-weight:800}
+.history-scorecard-tools{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:4px 16px;border-bottom:1px solid color-mix(in srgb,currentColor 30%,transparent);padding:8px 0 12px;margin:0 0 14px}
+.history-scorecard-tools>.history-streak{margin:0;padding:0;border:0;flex:1 1 140px}
+.history-scorecard-tools>[data-score-history]{font-size:13px;line-height:1.35;min-height:44px;padding:4px 0;margin-left:auto;white-space:nowrap}
+.game-menu .score-history-link{font:700 12px/1.3 var(--body,"Avenir Next","Helvetica Neue",Arial,sans-serif);min-height:30px;margin:1px 0 0;padding:4px 0;background:transparent;border:0;border-radius:0;box-shadow:none;color:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.game-menu .score-history-link:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+.game-menu .score-history-link:enabled:is(:hover,:active){background:transparent;color:inherit;text-decoration-thickness:2px}
+.history-sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.history-open{border:0;background:transparent;color:inherit;padding:0;min-height:44px;font:700 13px/1.35 var(--body,"Avenir Next","Helvetica Neue",Arial,sans-serif);text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+.history-open:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+.history-dialog{--paper:#fff8e7;--ink:#2339bd;--accent:#ffd34b;box-sizing:border-box;width:min(calc(100% - 32px),480px);max-width:none;max-height:calc(100svh - 32px);overflow-y:auto;margin:auto;padding:22px;color:var(--ink);background:var(--paper);border:1px solid var(--ink);border-radius:0;font:500 16px/1.4 var(--body,"Avenir Next","Helvetica Neue",Arial,sans-serif);box-shadow:none}
+.history-dialog *{box-sizing:border-box}
+.history-dialog::backdrop{background:#2339bd;opacity:.64}
+.history-dialog-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:20px}
+.history-dialog .history-dialog-heading h2{font:800 25px/1.15 var(--body,"Avenir Next","Helvetica Neue",Arial,sans-serif);letter-spacing:-.4px;margin:5px 0 0}
+.history-dialog .history-close{flex:0 0 36px;width:36px;min-width:36px;min-height:36px;padding:0;border:0;border-radius:0;box-shadow:none;background:transparent;color:var(--ink);font:500 30px/1 var(--body,"Avenir Next","Helvetica Neue",Arial,sans-serif);text-decoration:none;cursor:pointer}
+.history-dialog .history-close:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.history-dialog .history-close:enabled:is(:hover,:active){background:var(--ink);color:var(--paper)}
+.history-stat-totals{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;padding:0 0 20px;margin:0 0 20px;border-bottom:1px solid color-mix(in srgb,var(--ink) 30%,transparent)}
+.history-stat-totals dt{font-size:12px;line-height:1.35}
+.history-stat-totals dd{font-size:29px;line-height:1.15;font-weight:800;letter-spacing:-.5px;font-variant-numeric:tabular-nums;margin:3px 0 0;overflow-wrap:anywhere}
+.history-dialog h3{font-size:16px;line-height:1.3;font-weight:800;margin:0 0 12px}
+.history-dialog .history-empty{font-size:13px;margin:0 0 12px}
+.history-distribution{margin:0}
+.history-bars{display:grid;grid-template-columns:repeat(16,minmax(0,1fr));column-gap:4px;align-items:end;min-width:0}
+.history-bar-column{display:grid;grid-template-rows:auto 130px auto;justify-items:stretch;gap:7px;min-width:0}
+.history-bar-count{font-size:11px;line-height:1.2;min-height:14px;text-align:center;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.history-bar-track{position:relative;display:block;height:130px;background:color-mix(in srgb,var(--ink) 6%,transparent)}
+.history-bar-fill{position:absolute;inset:auto 0 0;display:block;min-height:0;background:var(--ink)}
+.history-bar-score{font-size:11px;line-height:1.2;text-align:center;font-variant-numeric:tabular-nums}
+.history-distribution figcaption{font-size:12px;line-height:1.35;margin:10px 0 0;text-align:center}
+.history-dialog .history-storage-note{font-size:12px;line-height:1.4;margin:20px 0 0}
+@media(max-width:650px){.history-streak{grid-template-columns:1fr;gap:12px;padding-block:14px}.history-streak-summary{justify-content:space-between}.history-week{min-width:0;width:100%;gap:8px}.history-streak-caption{font-size:12px}.history-streak--compact{display:flex;padding-block:12px;gap:6px 12px}}
+@media(max-width:360px){.history-dialog{padding:16px}.history-dialog .history-dialog-heading h2{font-size:22px}.history-dialog-heading{gap:8px}.history-bars{column-gap:3px}.history-stat-totals dd{font-size:25px}}
+@media(pointer:coarse){.game-menu .score-history-link{min-height:44px}.history-dialog .history-close{min-height:44px;min-width:44px;flex-basis:44px}}
+@media(prefers-reduced-motion:reduce){.history-dialog,.history-streak{animation:none;transition:none}}
+
+/* A single quiet row on the game hub, including narrow phones. */
+.game-hub #daily-streak{grid-template-columns:minmax(0,1fr) auto;gap:12px;padding:10px 0;margin-bottom:18px}
+.game-hub #daily-streak .history-streak-current{gap:4px;font-size:13px}
+.game-hub #daily-streak .history-streak-current strong{font-size:16px;letter-spacing:0}
+.game-hub #daily-streak .history-week{width:auto;min-width:0;gap:5px}
+.game-hub #daily-streak .history-week li{gap:4px}
+.game-hub #daily-streak .history-week-mark{width:17px;height:17px;font-size:13px}
+.history-dialog .history-longest{display:flex;justify-content:space-between;gap:12px;font-size:13px;margin:0 0 20px;padding-bottom:15px;border-bottom:1px solid color-mix(in srgb,var(--ink) 30%,transparent)}

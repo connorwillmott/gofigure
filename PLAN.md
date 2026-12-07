@@ -198,3 +198,11 @@
 
 ## Approved finish-day sharing and MLB logo release — December 6
 - User authorized deploying the reviewed local implementation. Publishes the shared final-score daily share action and verified MLB season-specific logos, retaining individual sharing, saved progress, hidden-board policy and all question/answer data. Production and CI verification are recorded in the chat release artifact.
+
+## Daily streaks, personal history and World URL — approved release December 7
+- User approved final checks and deployment, with menu order World, Pop Culture, NFL, MLB. World uses /world/ for home links, individual shares, canonical metadata and sitemap. Vercel permanently redirects /country/:path* to /world/:path*; a static fallback supports local links. Game IDs, analytics identities and browser save keys remain stable.
+- Shared browser history retains all valid completed scores, including zero, with separate per-game score distributions, averages and best scores. Any daily completion counts once toward an unlimited global streak. The compact home row shows the rolling last seven Pacific dates with today at right; gaps stay visible and break the current streak. Longest streak is available in the score-history dialog. Historical scores without reliable dates do not invent streaks.
+- Per-attempt choice/board analytics and content versions support future difficulty reviews without sending typed guesses. The playability rubric and scripts/question_quality_query.py support a bounded weekly report after post-release event verification.
+- This isolated release excludes the separate thirty-day content batch. All production question payloads and daily calendars remain unchanged.
+- Final validation and deployment verification recorded below.
+- Release validation passed:124 unit checks,314 browser scenarios and four WebKit touch completion/history/home flows. Country/Pop publication,MLB frozen replay,source catalog and release schedule checks pass. All production content payloads/calendars match the prior main branch. Live verification follows deployment.

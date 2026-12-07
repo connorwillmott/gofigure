@@ -8,7 +8,7 @@ for(const width of [390,1280])for(const plan of plans)test(`${plan.date} ${plan.
  const payload=JSON.parse(fs.readFileSync(path.join(root,plan.file)));
  await page.addInitScript(instant=>{const RealDate=Date;window.Date=class extends RealDate{constructor(...args){super(...(args.length?args:[instant]));}static now(){return new RealDate(instant).getTime();}};},plan.date+'T20:00:00Z');
  await page.route('**/analytics.js',route=>route.abort());
- await page.goto('/country/');
+ await page.goto('/world/');
  await page.getByRole('button',{name:'Got it',exact:true}).click();
  await expect(page.locator('.daily-theme,.football-theme')).toContainText(plan.theme);
  await page.getByRole('button',{name:'Start puzzle',exact:true}).click();

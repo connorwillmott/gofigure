@@ -1,4 +1,11 @@
 {
   "outputDirectory": "dist",
-  "framework": null
+  "framework": null,
+  "redirects": [
+    {
+      "source": "/country/:path*",
+      "destination": "/world/:path*",
+      "permanent": true
+    }
+  ]
 }

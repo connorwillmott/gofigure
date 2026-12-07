@@ -1,5 +1,5 @@
 const {test,expect}=require('@playwright/test');
-const cases=[['country','/country/','country-games',require('../../dist/content/themes/out-of-office.json').questions[3]],['nfl','/nfl/','football',require('../../dist/nfl/day-16.json').questions[4]],['pop','/pop/','pop-culture',require('../../dist/pop/games/pop-007.json').questions[4]]];
+const cases=[['country','/world/','country-games',require('../../dist/content/themes/out-of-office.json').questions[3]],['nfl','/nfl/','football',require('../../dist/nfl/day-16.json').questions[4]],['pop','/pop/','pop-culture',require('../../dist/pop/games/pop-007.json').questions[4]]];
 async function prepare(page,motion){await page.setViewportSize({width:390,height:700});await page.emulateMedia({reducedMotion:motion});await page.route(/posthog\.com/,r=>r.abort());await page.addInitScript(()=>{const RealDate=Date;window.Date=class extends RealDate{constructor(...a){super(...(a.length?a:['2026-12-05T20:00:00Z']));}static now(){return new RealDate('2026-12-05T20:00:00Z').getTime();}};});}
 for(const [id,route,style,board]of cases)for(const motion of ['no-preference','reduce']){
  test(`${id} ${motion}: first-visit art waits for instructions, then Start transitions`,async({page})=>{

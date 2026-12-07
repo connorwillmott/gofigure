@@ -23,6 +23,8 @@
       if (date !== api.pacificDate()) { refreshing = false; return refresh(); }
       shownDate = date;
       shownGames = games;
+      api.syncHistory(games);
+      window.GoFigureHistoryUI?.mountStreak(document.querySelector('#daily-streak'));
       container.innerHTML = api.cards(games);
       if (window.GoFigureUrlContext?.shareReferral) {
         for (const link of container.querySelectorAll('[data-game-id]')) link.search = '?ref=scorecard';
@@ -47,6 +49,7 @@
     if (share.disabled) return;
     api.shareDailyScores(shownGames, shownDate, {status, field:document.querySelector('#daily-share-text'), from:'home'});
   };
+  window.GoFigureHistoryUI?.bindStats(container);
   container.style.setProperty('--game-count', api.definitions.length);
   container.innerHTML = api.cards(api.definitions.map(game => ({...game, status: 'loading'})));
   refresh();

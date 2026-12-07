@@ -1,0 +1,191 @@
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const history = require('../dist/history.js');
+function storage(initial = {}) {
+  const values = new Map(Object.entries(initial));
+  return {get length() {return values.size;}, key: index => [...values.keys()][index] ?? null,
+    getItem: key => values.get(key) ?? null, setItem: (key, value) => values.set(key, value)};
+}
+const now = '2026-12-07T20:00:00Z';
+const finish = (store, overrides = {}) => history.recordCompletion({storage: store, game: 'country', edition: 'THEME-example', score: 0, date: '2026-12-07', now, ...overrides});
+const save = (scores = [2, 2, 2, 4, 5], index = 5) => JSON.stringify({version: 5, scoringVersion: 2, index, rounds: scores.map(score => ({score, guesses: []}))});
+
+test('zero scores count once; reviewing, reloading and another game do not add streak days', () => {
+  const store = storage();
+  finish(store);
+  finish(store, {score: 15});
+  finish(store, {game: 'nfl', edition: 'NFL-001', score: 12});
+  assert.equal(history.stats(store, 'country', now).played, 1);
+  assert.equal(history.stats(store, 'country', now).distribution[0], 1);
+  assert.equal(history.stats(store, 'nfl', now).average, 12);
+  assert.equal(history.streak(store, now).current, 1);
+  assert.equal(history.streak(store, now).todayComplete, true);
+  assert.equal(history.streak(store, now).week.filter(day => day.played).length, 1);
+});
+
+test('scores and empty distributions stay separate by game', () => {
+  const store = storage();
+  finish(store, {score: 9});
+  finish(store, {edition: 'THEME-another', score: 15});
+  const result = history.stats(store, 'country', now);
+  assert.equal(result.played, 2); assert.equal(result.average, 12); assert.equal(result.best, 15);
+  assert.equal(result.distribution[9], 1); assert.equal(result.distribution[15], 1);
+  assert.deepEqual(history.stats(store, 'pop', now), {played: 0, average: null, best: null, distribution: Array(16).fill(0)});
+});
+
+test('streak length and stored history continue beyond a year without truncation', () => {
+  const store = storage();
+  for (let index = 0; index < 800; index++) {
+    const day = new Date(Date.UTC(2024, 0, 1 + index, 20));
+    const date = day.toISOString().slice(0, 10);
+    finish(store, {edition: `THEME-day-${index}`, date, now: day, score: index % 16});
+  }
+  const end = new Date(Date.UTC(2024, 0, 800, 20));
+  assert.equal(history.streak(store, end).current, 800);
+  assert.equal(history.streak(store, end).best, 800);
+  assert.equal(Object.keys(history.read(store).records).length, 800);
+  assert.equal(history.stats(store, 'country', end).played, 800);
+});
+
+test('yesterday stays current until a full missed day, and the longest streak survives gaps', () => {
+  const store = storage();
+  for (const [day, edition] of [['2026-12-03', 'THEME-one'], ['2026-12-04', 'THEME-two']]) {
+    finish(store, {edition, date: day, now: `${day}T20:00:00Z`});
+  }
+  assert.equal(history.streak(store, '2026-12-05T20:00:00Z').current, 2);
+  assert.equal(history.streak(store, '2026-12-06T20:00:00Z').current, 0);
+  finish(store, {date: '2026-12-06', now: '2026-12-06T20:00:00Z', edition: 'THEME-three'});
+  assert.equal(history.streak(store, now).current, 1);
+  assert.equal(history.streak(store, now).best, 2);
+});
+
+test('Pacific date boundaries, DST and year changes preserve adjacent calendar days', () => {
+  for (const days of [['2026-03-07', '2026-03-08', '2026-03-09'], ['2026-10-31', '2026-11-01', '2026-11-02'], ['2024-02-28', '2024-02-29', '2024-03-01'], ['2026-12-31', '2027-01-01', '2027-01-02']]) {
+    const store = storage();
+    days.forEach((date, index) => finish(store, {edition: `THEME-date-${index}`, date, now: `${date}T20:00:00Z`}));
+    assert.equal(history.streak(store, `${days[2]}T20:00:00Z`).current, 3);
+  }
+  assert.equal(history.pacificDate('2026-12-08T07:59:59Z'), '2026-12-07');
+  assert.equal(history.pacificDate('2026-12-08T08:00:00Z'), '2026-12-08');
+});
+
+test('the rolling strip ends today and retains previous-week completions', () => {
+  const store = storage(); finish(store);
+  const week = history.streak(store, '2026-12-09T20:00:00Z').week;
+  assert.equal(week.length, 7);
+  assert.equal(week[0].date, '2026-12-03');
+  assert.equal(week[4].date, '2026-12-07'); assert.equal(week[4].played, true);
+  assert.equal(week[6].date, '2026-12-09'); assert.equal(week[6].today, true);
+  assert.equal(week.filter(day => day.today).length, 1);
+  assert.equal(week.some(day => day.future), false);
+  assert.deepEqual(week.map(day => day.label), ['T','F','S','S','M','T','W']);
+  const monday = history.streak(store, '2026-12-14T20:00:00Z').week;
+  assert.equal(monday[0].date, '2026-12-08');
+  assert.equal(monday[6].date, '2026-12-14'); assert.equal(monday[6].label, 'M');
+});
+
+test('old puzzle completion can add a score without manufacturing today or yesterday streak dates', () => {
+  const store = storage(); finish(store, {date: '2026-12-06'});
+  assert.equal(history.stats(store, 'country', now).played, 1);
+  assert.equal(history.streak(store, now).current, 0);
+  assert.equal(Object.values(history.read(store).records)[0].date, null);
+  finish(store, {date: '2026-12-07'});
+  assert.equal(history.streak(store, now).current, 1);
+});
+
+test('imports keep historical scores, prefer newer revisions and never invent play dates', () => {
+  const store = storage({
+    'go-figure-country-v4-THEME-food': save([1, 1, 1, 1, 1]),
+    'go-figure-country-v5-THEME-food-r2': save([2, 2, 2, 3, 4]),
+    'go-figure-football-v1-NFL-001': save([0, 0, 0, 0, 0]),
+    'go-figure-football-v2-NFL-001': save([2, 1, 0, 4, 3]),
+    'go-figure-pop-v1-POP-001': save(),
+    'go-figure-mlb-v1-MLB-001': save([2, 2, 2, 4, 0])
+  });
+  assert.equal(history.importSavedCompletions(store, {now}).imported, 4);
+  assert.equal(history.stats(store, 'country', now).average, 13);
+  assert.equal(history.stats(store, 'nfl', now).average, 10);
+  assert.equal(history.streak(store, now).current, 0);
+  assert.equal(history.importSavedCompletions(store, {now}).imported, 0);
+  finish(store, {edition: 'THEME-food', score: 13});
+  assert.equal(history.streak(store, now).current, 1);
+  assert.equal(history.stats(store, 'country', now).played, 1);
+  assert.equal(history.importSavedCompletions(store, {now}).imported, 0);
+});
+
+test('incomplete, impossible, prototype, review and mismatched save names are excluded', () => {
+  const store = storage({
+    'runway-review-go-figure-football-v1-NFL-001': save(),
+    'go-figure-assist-prototype-v3-go-figure-country-v5-RF-001': save(),
+    'go-figure-country-v5-playtest': save(),
+    'go-figure-pop-v1-NFL-001': save(),
+    'go-figure-football-v1-NFL-002': save([3, 2, 2, 4, 5]),
+    'go-figure-football-v1-NFL-003': save([2, 2, 2, 4, null], 4),
+    'go-figure-football-v1-NFL-004': 'broken',
+    'go-figure-country-v5-THEME-foo': save([2, 2, 2, 4, null]),
+    'go-figure-country-v5-RF-001': save([0, 0, 0, 0, 0])
+  });
+  assert.equal(history.importSavedCompletions(store, {now}).imported, 1);
+  assert.equal(history.stats(store, 'country', now).distribution[0], 1);
+});
+
+test('genuine RUNWAY daily editions count, and final answers need no scorecard navigation', () => {
+  const store = storage({
+    'go-figure-country-v5-RUNWAY-pacific-neighbors-r2': save([2, 2, 1, 3, 2], 4),
+    'runway-review-go-figure-country-v5-RUNWAY-europe': save(),
+    'go-figure-country-v5-RUNWAY-incomplete': save([2, 2, 2, 4, null], 4)
+  });
+  assert.equal(history.importSavedCompletions(store, {now}).imported, 1);
+  assert.equal(history.stats(store, 'country', now).average, 10);
+  assert.equal(history.streak(store, now).current, 0);
+  finish(store, {edition: 'RUNWAY-pacific-neighbors', score: 10});
+  assert.equal(history.streak(store, now).current, 1);
+  assert.equal(history.stats(store, 'country', now).played, 1);
+});
+
+test('explicit review provenance blocks canonical-looking saves and stale imports cannot replace a confirmed day', () => {
+  const review = JSON.parse(save()); review.historyEligible = false;
+  const store = storage({
+    'go-figure-country-v5-THEME-review': JSON.stringify(review),
+    'go-figure-football-v1-NFL-001': save([2, 2, 1, 3, 2])
+  });
+  assert.equal(history.importSavedCompletions(store, {now}).imported, 1);
+  finish(store, {game: 'nfl', edition: 'NFL-001', score: 10});
+  const confirmed = history.read(store).records['nfl:NFL-001'];
+  store.setItem('go-figure-football-v9-NFL-001', save());
+  assert.equal(history.importSavedCompletions(store, {now}).imported, 0);
+  assert.deepEqual(history.read(store).records['nfl:NFL-001'], confirmed);
+  assert.equal(history.stats(store, 'country', now).played, 0);
+  assert.equal(history.stats(store, 'nfl', now).average, 10);
+  assert.equal(history.streak(store, now).current, 1);
+});
+
+test('malformed history, denied storage and invalid completion data fail safely', () => {
+  const denied = {get length() {throw Error('disabled');}, getItem() {throw Error('disabled');}, setItem() {throw Error('full');}};
+  assert.equal(finish(denied), null);
+  assert.deepEqual(history.read(denied).records, {});
+  assert.equal(history.streak(denied, now).current, 0);
+  assert.equal(history.importSavedCompletions(denied).available, false);
+  const store = storage({[history.STORAGE_KEY]: '{broken'});
+  for (const overrides of [{score: 16}, {score: -1}, {score: 0.5}, {game: 'unknown'}, {edition: 'playtest'}, {date: '2026-02-30'}, {completedAt: 'bad'}, {eligible: false}]) assert.equal(finish(store, overrides), null);
+  assert.equal(history.stats(store, 'country', now).played, 0);
+});
+
+test('corrupt stored records cannot inject dates or scores and future dates are ignored', () => {
+  const store = storage(); finish(store);
+  const saved = history.read(store);
+  saved.records.bad = {game: 'country', edition: 'THEME-corrupt', score: 14, date: '2026-12-06', completedAt: now};
+  saved.records.future = {game: 'country', edition: 'THEME-future', score: 15, date: '2026-12-09', completedAt: '2026-12-09T20:00:00Z'};
+  store.setItem(history.STORAGE_KEY, JSON.stringify(saved));
+  assert.equal(history.stats(store, 'country', now).played, 1);
+  assert.equal(history.streak(store, now).current, 1);
+});
+
+test('a three-day run, missed day and return retain played markers without joining the runs',()=>{
+ const store=storage();
+ for(const day of ['2026-12-07','2026-12-08','2026-12-09','2026-12-11'])finish(store,{edition:'THEME-gap-'+day,date:day,now:day+'T20:00:00Z'});
+ const result=history.streak(store,'2026-12-11T20:00:00Z');
+ assert.equal(result.current,1);assert.equal(result.best,3);
+ assert.deepEqual(result.week.map(day=>day.played),[false,false,true,true,true,false,true]);
+ assert.equal(history.stats(store,'country','2026-12-11T20:00:00Z').played,4);
+});

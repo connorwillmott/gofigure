@@ -1,7 +1,7 @@
 const {test, expect} = require('@playwright/test');
 const {storageKey} = require('../../dist/games.js');
 const cases = [
-  ['country', '/country/', 'country-games', 'THEME-out-of-office', require('../../dist/content/themes/out-of-office.json')],
+  ['country', '/world/', 'country-games', 'THEME-out-of-office', require('../../dist/content/themes/out-of-office.json')],
   ['nfl', '/nfl/', 'football', 'NFL-016', require('../../dist/nfl/day-16.json')],
   ['pop', '/pop/', 'pop-culture', 'POP-007', require('../../dist/pop/games/pop-007.json')]
 ];

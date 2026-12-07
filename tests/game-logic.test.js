@@ -287,7 +287,7 @@ test('daily edition loader selects Pacific-date games, scheduled editions, and e
 });
 
 test('entry page removes public query strings before loading app scripts', () => {
-  const html = fs.readFileSync(path.join(root, 'dist/country/index.html'), 'utf8');
+  const html = fs.readFileSync(path.join(root, 'dist/world/index.html'), 'utf8');
   const bootstrap = fs.readFileSync(path.join(root, 'dist/url-context.js'), 'utf8');
   const cleanupScript = html.search(/src="\/url-context\.js(?:\?[^"]*)?"/);
   const dailyLoader = html.search(/src="\/week\.js(?:\?[^"]*)?"/);
@@ -417,10 +417,10 @@ test('v1 and v2 saves preserve the first two rounds and restart at round three',
 });
 
 test('site metadata, structured data, crawler rules, and sitemap stay aligned', () => {
-  const html = fs.readFileSync(path.join(root, 'dist/country/index.html'), 'utf8');
-  assert.match(html, /<title>Go Figure — Daily Country Trivia Game<\/title>/);
-  assert.match(html, /<link rel="canonical" href="https:\/\/www\.playgofigure\.com\/country\/">/);
-  assert.match(html, /Play a free daily country puzzle/);
+  const html = fs.readFileSync(path.join(root, 'dist/world/index.html'), 'utf8');
+  assert.match(html, /<title>Go Figure — Daily World Trivia Game<\/title>/);
+  assert.match(html, /<link rel="canonical" href="https:\/\/www\.playgofigure\.com\/world\/">/);
+  assert.match(html, /Play Go Figure World/);
   const jsonLdText = html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)?.[1];
   assert.ok(jsonLdText, 'structured data block exists');
   const jsonLd = JSON.parse(jsonLdText);
@@ -447,7 +447,7 @@ test('site metadata, structured data, crawler rules, and sitemap stay aligned', 
 
 test('scorecard links use the canonical game route without edition selection', () => {
   const game = fs.readFileSync(path.join(root, 'dist/game.js'), 'utf8');
-  assert.match(game, /new URL\("https:\/\/playgofigure\.com\/country\/"\)/);
+  assert.match(game, /new URL\("https:\/\/playgofigure\.com\/world\/"\)/);
   assert.ok(game.includes('I scored ${total}/${MAX_GAME_POINTS}. Can you beat me?\\n${squares}'));
   assert.match(game, /window\.GoFigureShare\.shareText/);
   assert.doesNotMatch(game, /solved · .*partial · .*missed/i);
