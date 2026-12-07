@@ -3,6 +3,16 @@
   "framework": null,
   "redirects": [
     {
+      "source": "/country",
+      "destination": "/world/",
+      "permanent": true
+    },
+    {
+      "source": "/country/",
+      "destination": "/world/",
+      "permanent": true
+    },
+    {
       "source": "/country/:path*",
       "destination": "/world/:path*",
       "permanent": true
