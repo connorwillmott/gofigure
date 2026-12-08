@@ -9,7 +9,7 @@ async function setup(page,{signedIn=true,needsName=false}={}){
  let displayName='Alex',chosen=!needsName;
  await page.route('**/analytics.js',r=>r.fulfill({contentType:'text/javascript',body:"window.__authEvents=[];window.__analyticsInitialUrl=location.href;window.GoFigureAnalytics={track:(name,properties={})=>window.__authEvents.push({name,properties})};"}));
  const calls=[];
- await page.route('**/api/social?*',async route=>{const request=route.request(),params=new URL(request.url()).searchParams,action=params.get('action'),data=request.postDataJSON();calls.push({action,data,params:Object.fromEntries(params)});let result={};
+ await page.route('**/api/social?*',async route=>{const request=route.request(),params=new URL(request.url()).searchParams,action=params.get('action'),data=request.postDataJSON();calls.push({action,data,method:request.method(),params:Object.fromEntries(params)});let result={};
  if(action==='profile'){if(data?.displayName){displayName=data.displayName;chosen=true;}result={id:uid,name:displayName,needsName:!chosen};}
  if(action==='leaderboard')result={viewer:uid,possible:60,available:4,rows:[{id:uid,name:displayName,points:0,played:1,days:1,rank:1},{id:friend,name:'Sam',points:0,played:0,days:0,rank:null}]};
  if(action==='review')result=null;
@@ -85,4 +85,15 @@ test('Friends: Account closes from its top button, backdrop and Escape',async({p
  await page.getByRole('button',{name:'Account',exact:true}).click();await page.getByLabel('Display name',{exact:true}).click();await expect(dialog).toBeVisible();
  await page.mouse.click(2,2);await expect(dialog).not.toBeVisible();
  await page.getByRole('button',{name:'Account',exact:true}).click();await page.keyboard.press('Escape');await expect(dialog).not.toBeVisible();
+});
+
+test('Friends: invite sharing copies the full public link and invokes native sharing on a direct tap',async({page})=>{
+ const calls=await setup(page);
+ await page.addInitScript(()=>{window.__inviteShares=[];Object.defineProperty(navigator,'clipboard',{configurable:true,value:{writeText:async text=>{window.__inviteCopied=text;}}});Object.defineProperty(navigator,'share',{configurable:true,value:data=>{window.__inviteShares.push(data);return Promise.resolve();}});Object.defineProperty(navigator,'canShare',{configurable:true,value:()=>true});});
+ await page.goto('/friends/');await page.getByRole('button',{name:'Invite a friend',exact:true}).click();await expect(page.locator('#invite-status')).toHaveText('Invite copied.');
+ expect(await page.evaluate(()=>window.__inviteShares.length)).toBe(1);expect(await page.evaluate(()=>window.__inviteCopied)).toContain('https://www.playgofigure.com/friends/#invite=');
+ await page.reload();await page.getByRole('button',{name:'Share invite',exact:true}).click();
+ expect(await page.evaluate(()=>window.__inviteShares)).toEqual([{text:await page.evaluate(()=>window.__inviteCopied)}]);
+ expect(calls.filter(c=>c.action==='invites'&&c.method==='POST')).toHaveLength(1);
+ await page.getByRole('button',{name:'Account',exact:true}).click();await expect(page.getByRole('button',{name:'Add today’s finished scores'})).toHaveCount(0);await expect(page.getByRole('heading',{name:'Invite links',exact:true})).toHaveCount(0);await expect(page.getByRole('button',{name:'Revoke',exact:true})).toHaveCount(0);await expect(page.getByText('Ties share a rank. Only finished games count. New games at midnight Pacific.')).toHaveCount(0);
 });
