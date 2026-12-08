@@ -1,0 +1,37 @@
+/* Own-account celebrations only. Nothing is added to scores or public shares. */
+(()=>{
+ const social=window.GoFigureSocial,awards=window.GoFigureAchievements;if(!social?.enabled||!awards||window.GoFigureUrlContext?.reviewMode)return;
+ let inFlight=null,queued=[],dialog=null,timer=0,lastCheck=0,owner=null,recheck=false;
+ const known=ids=>awards.notices(ids);
+ const track=(event,extra={})=>window.GoFigureAnalytics?.track(event,extra);
+ function clear(){clearTimeout(timer);queued=[];dialog?.remove();dialog=null;owner=null;}
+ function eligible(){
+  if(document.hidden||document.querySelector('dialog[open]')||[...document.querySelectorAll('.leaderboard-component')].some(el=>el.shadowRoot?.querySelector('dialog[open]')))return false;
+  const game=document.querySelector('#game');return !game||!!game.querySelector('.welcome,.results');
+ }
+ function show(){
+  clearTimeout(timer);if(!queued.length||dialog)return;if(social.user?.id!==owner){clear();return;}
+  if(!eligible()){timer=setTimeout(show,700);return;}
+  const batch=queued;queued=[];const single=batch.length===1,globalOnly=batch.every(a=>a.group==='global'),previous=document.activeElement;
+  dialog=document.createElement('dialog');dialog.className='achievement-notice';dialog.setAttribute('aria-labelledby','new-achievement-title');dialog.setAttribute('aria-describedby','new-achievement-description');
+  dialog.innerHTML='<button type="button" class="achievement-notice-close" aria-label="Close achievement notice">×</button><div class="achievement-notice-art" aria-hidden="true">'+awards.badge(single?batch[0].mark:'★',true)+'<span class="achievement-spark s1"></span><span class="achievement-spark s2"></span><span class="achievement-spark s3"></span><span class="achievement-spark s4"></span></div><p class="achievement-notice-eyebrow">'+(single?(batch[0].tier?'Achievement leveled up':'Achievement unlocked'):batch.length+' achievement updates')+'</p><h2 id="new-achievement-title"></h2><p id="new-achievement-description"></p><div class="achievement-notice-list"></div><p class="achievement-notice-status" role="status"></p><div class="achievement-notice-actions"><button type="button" class="achievement-notice-done">Nice!</button><button type="button" class="achievement-notice-view">View achievements</button></div>';
+  dialog.querySelector('h2').textContent=single?batch[0].name:globalOnly?'The standings are in':'Look what you earned';dialog.querySelector('#new-achievement-description').textContent=single?batch[0].description:'New additions to your collection.';
+  const list=dialog.querySelector('.achievement-notice-list');if(single){const p=document.createElement('p');p.textContent=batch[0].unlock;list.append(p);}else{for(const a of batch.slice(0,3)){const row=document.createElement('p'),name=document.createElement('strong'),note=document.createElement('span');name.textContent=a.name;note.textContent=a.unlock;row.append(name,note);list.append(row);}if(batch.length>3){const more=document.createElement('p');more.className='achievement-notice-more';more.textContent='And '+(batch.length-3)+' more';list.append(more);}}
+  document.body.append(dialog);const current=dialog;let saving=false,dismissed=false;
+  async function acknowledge(view=false){
+   if(saving||social.user?.id!==owner)return;saving=true;current.querySelectorAll('.achievement-notice-actions button').forEach(b=>b.disabled=true);
+   try{await social.api('achievement-notices',{method:'PATCH',data:{ids:batch.flatMap(a=>a.ackIds||[a.id])}});if(social.user?.id!==owner){clear();return;}track('achievement_notice_acknowledged',{count:batch.length});current.close();current.remove();if(dialog===current)dialog=null;previous?.isConnected&&previous.focus({preventScroll:true});if(view&&!dismissed)location.assign('/profile/');else show();}
+   catch{if(current.isConnected){current.querySelector('.achievement-notice-status').textContent='Couldn’t save that. Try again.';current.querySelectorAll('.achievement-notice-actions button').forEach(b=>b.disabled=false);}saving=false;}
+  }
+  current.querySelector('.achievement-notice-close').onclick=()=>{dismissed=true;current.close();current.remove();if(dialog===current)dialog=null;previous?.isConnected&&previous.focus({preventScroll:true});if(!saving)social.api('achievement-notices',{method:'PATCH',data:{ids:batch.flatMap(a=>a.ackIds||[a.id])}}).catch(()=>{});};
+  current.querySelector('.achievement-notice-done').onclick=()=>acknowledge();current.querySelector('.achievement-notice-view').onclick=()=>acknowledge(true);current.addEventListener('cancel',event=>{event.preventDefault();acknowledge();});
+  current.showModal();current.querySelector('.achievement-notice-done').focus({preventScroll:true});track('achievement_notice_shown',{count:batch.length,source:globalOnly?'final_standings':'verified_scores'});
+ }
+ async function check({delay=400,force=false}={}){
+  await social.ready;if(!social.user){clear();return;}if(inFlight){if(force)recheck=true;return;}if(dialog)return;if(!force&&Date.now()-lastCheck<60000)return;lastCheck=Date.now();const user=social.user.id;owner=user;
+  inFlight=(async()=>{try{const result=await social.api('achievements');if(social.user?.id!==user)return;queued=known(result.unseen);if(queued.length)window.dispatchEvent(new CustomEvent('gf-achievements-earned',{detail:queued}));if(queued.length){clearTimeout(timer);timer=setTimeout(show,delay);}}catch{/* Offline/service failures retry on the next visit or focus. */}finally{inFlight=null;if(recheck){recheck=false;check({delay:1400,force:true});}}})();return inFlight;
+ }
+ social.subscribe(event=>{if(event?.type==='result_saved'&&event.status==='accepted')check({delay:1400,force:true});else if(!event){clear();lastCheck=0;check({force:true});}else if(owner&&social.user?.id!==owner)clear();});
+ window.addEventListener('focus',()=>check());window.addEventListener('online',()=>check({force:true}));window.addEventListener('pageshow',()=>check());
+ check();
+})();

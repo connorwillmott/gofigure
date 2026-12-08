@@ -140,3 +140,16 @@
 .results>.scorecard-secondary{justify-content:space-between;margin:12px 0 0;gap:16px}
 .results>.scorecard-secondary :is(button,a){font-size:13px;font-weight:500;min-height:44px;display:inline-flex;align-items:center;text-underline-offset:3px}
 .results #social-save-status{font-size:11px;margin:8px 0 0;opacity:.75}
+
+.leaderboard-preview.is-expanded>:not(.leaderboard-expanded){display:none}
+.leaderboard-expanded{color:var(--ink,#2339bd);background:var(--paper,#fff8e7);scroll-margin-top:16px}
+.leaderboard-expanded>header{display:flex;align-items:center;justify-content:space-between;gap:14px;border-bottom:1px solid #2339bd40;margin-bottom:8px}
+.leaderboard-expanded>header h2{font:800 22px/1.2 "Avenir Next","Helvetica Neue",Arial,sans-serif;margin:0;outline:none}
+.leaderboard-expanded>header button{min-height:44px;padding:8px 0;border:0;background:none;color:inherit;font:600 13px/1.3 "Avenir Next","Helvetica Neue",Arial,sans-serif;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.leaderboard-inline-host{background:var(--paper,#fff8e7);color:var(--ink,#2339bd);padding:18px;margin-block:24px;box-sizing:border-box}
+.leaderboard-expanded button:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+
+/* Quiet personal nods; the full daily total owns the finished-day screen. */
+.personal-score-nod,.friend-score-nod{font:600 14px/1.4 "Avenir Next","Helvetica Neue",Arial,sans-serif;margin:10px 0 0}.personal-score-nod:empty,.friend-score-nod:empty{display:none}.results.is-daily-complete .scorecard-total{font-size:1.7rem}.results.is-daily-complete .scorecard-heading{font-size:.85rem;margin-top:4px}.results.is-daily-complete .day-finish-share{display:flex;flex-wrap:wrap;gap:14px;align-items:center}.results.is-daily-complete .day-finish-points{font-size:2.7rem;line-height:1.1}.day-finish-share .friend-score-nod,.day-finish-share .finish-new-awards,.day-finish-share .tomorrow-preview{flex-basis:100%;width:100%}.finish-new-awards{font-size:13px;margin:0;line-height:1.5}.tomorrow-preview{border-top:1px solid #2339bd55;margin-top:8px;padding-top:16px;font:500 14px/1.4 "Avenir Next","Helvetica Neue",Arial,sans-serif}.tomorrow-preview h3{font:750 17px/1.25 "Avenir Next","Helvetica Neue",Arial,sans-serif;margin:0 0 12px}.tomorrow-preview dl{margin:0;display:grid;gap:9px}.tomorrow-preview dl>div{display:grid;grid-template-columns:100px minmax(0,1fr);gap:10px}.tomorrow-preview dt{font-weight:700}.tomorrow-preview dd{margin:0}.home-day-finish{flex-wrap:wrap;border-block:1px solid #fff8e766;padding:18px 0}.home-finish-label{flex-basis:100%;font-size:18px;font-weight:750}.home-day-finish .tomorrow-preview,.home-day-finish .finish-new-awards{flex-basis:100%}.home-day-finish .tomorrow-preview{border-color:#fff8e766}.tomorrow-preview[hidden],.finish-new-awards[hidden],.home-finish-label[hidden]{display:none!important}@media(max-width:400px){.results.is-daily-complete .day-finish-points{font-size:2.2rem}.tomorrow-preview dl>div{grid-template-columns:88px minmax(0,1fr)}.personal-score-nod,.friend-score-nod{font-size:13px}}
+
+.results.is-daily-complete #share-all-scores{width:100%;min-height:48px}

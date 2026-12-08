@@ -1,5 +1,6 @@
 const crypto=require('node:crypto');
 const games=require('../dist/games'),{build}=require('../lib/leaderboard'),{release}=require('../lib/social/catalog'),{grade}=require('../lib/social/scorer'),{service}=require('../lib/social/service');
+const achievements=require('../dist/achievements');
 const UUID=/^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
 const sha=s=>crypto.createHash('sha256').update(s).digest('hex');
 const fail=(message,status=400)=>{throw Object.assign(Error(message),{status});};
@@ -29,7 +30,15 @@ function createHandler({env=process.env,backend=service,now=()=>new Date(),catal
    if(!data||Array.isArray(data)||typeof data!=='object'||Buffer.byteLength(JSON.stringify(data))>16384)fail('Invalid request.');
    const query=new URL(req.url,'http://localhost').searchParams,action=query.get('action'),today=games.pacificDate(now());
    let result;
-   if(action==='world-preference'&&['GET','PATCH'].includes(req.method)){
+   if(action==='achievements'&&req.method==='GET'){
+    for(const definition of games.definitions){let r;try{r=catalog(definition.id,today);}catch{continue;}await api.publish(r);}
+    const stats=await api.achievements(user.id);
+    const unseen=await api.achievementNotices(user.id,achievements.unlockIds(stats),[]);
+    result={...stats,unseen};
+   }else if(action==='achievement-notices'&&req.method==='PATCH'){
+    if(!Array.isArray(data.ids)||data.ids.length>128||!data.ids.every(id=>typeof id==='string'&&!!achievements.lookup(id)))fail('Invalid achievements.');
+    result={unseen:await api.achievementNotices(user.id,[],[...new Set(data.ids)])};
+   }else if(action==='world-preference'&&['GET','PATCH'].includes(req.method)){
     if(req.method==='PATCH'&&typeof data.enabled!=='boolean')fail('Invalid preference.');
     result=await api.worldPreference(user.id,req.method==='PATCH'?data.enabled:null);
    }else if(action==='profile'&&['GET','PATCH'].includes(req.method)){
@@ -74,7 +83,9 @@ function createHandler({env=process.env,backend=service,now=()=>new Date(),catal
    }else if(action==='results'&&req.method==='POST'){
     if(!games.definitions.some(g=>g.id===data.game)||typeof data.date!=='string'||!/^\d{4}-\d{2}-\d{2}$/.test(data.date)||!Number.isFinite(Date.parse(data.date+'T12:00:00Z'))||new Date(data.date+'T12:00:00Z').toISOString().slice(0,10)!==data.date||data.date>today||Date.parse(today+'T12:00:00Z')-Date.parse(data.date+'T12:00:00Z')>7*86400000)fail('This game is closed for the friends leaderboard.');
     const r=await api.snapshot?.(data.game+':'+data.date)||catalog(data.game,data.date);if(data.edition!==r.edition||data.contentHash!==r.hash)fail('Game version changed. Please reload.',409);
-    const checked=grade(data.game,r.payload,data.transcript);await api.publish(r);
+    const checked=grade(data.game,r.payload,data.transcript);
+    for(const definition of games.definitions){let current;try{current=catalog(definition.id,today);}catch{continue;}await api.publish(current);}
+    await api.publish(r);
     if(data.date<today){const existing=await api.call(user.id,'review',{release:r.id});if(existing){if(!require('node:util').isDeepStrictEqual(existing.transcript,checked.transcript))fail('Your first score is already saved.',409);result={status:'existing',points:existing.points};}else{await api.call(user.id,'import',{records:[{game:r.game,edition:r.edition,score:checked.points}]});result={status:'private',points:checked.points};}}else result=await api.call(user.id,'result',{release:r.id,roundPoints:checked.roundPoints,hash:checked.hash,transcript:checked.transcript});
    }else if(action==='release'&&req.method==='GET'){
     const r=catalog(query.get('game'),today);result={id:r.id,edition:r.edition,date:r.date,contentHash:r.hash};

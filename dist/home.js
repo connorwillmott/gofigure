@@ -14,6 +14,12 @@
     points.textContent = summary.incomplete ? '—' : `${summary.points} / ${summary.possible}`;
     share.disabled = summary.incomplete || !summary.hasActivity;
     status.textContent = summary.incomplete ? 'Couldn’t load all scores.' : '';
+    total.classList.toggle('home-day-finish',summary.allComplete);
+    let label=total.querySelector('.home-finish-label');
+    if(summary.allComplete&&!label){label=document.createElement('span');label.className='home-finish-label';label.textContent='You’re done for today';total.prepend(label);}
+    if(label)label.hidden=!summary.allComplete;
+    if(summary.allComplete)window.GoFigurePlayerMoments?.decorateFinish(total,shownDate);
+    else total.querySelectorAll('.tomorrow-preview,.finish-new-awards').forEach(el=>el.remove());
   }
   async function refresh() {
     if (refreshing) return;

@@ -23,7 +23,7 @@
   }
   async function loadDailyGames(now=new Date()){
     const date=pacificDate(now);if(date===cachedDate&&cachedGames)return cachedGames;
-    const read=async url=>{const r=await fetch(url,{cache:'no-cache'});if(!r.ok)throw Error('Could not load '+url);return r.json();};
+    const read=async url=>{for(let attempt=0;attempt<2;attempt++){try{const r=await fetch(url,{cache:'no-cache'});if(!r.ok)throw Object.assign(Error('Could not load '+url),{permanent:r.status>=400&&r.status<500&&![408,429].includes(r.status)});return await r.json();}catch(error){if(attempt||error.permanent)throw error;}}};
     cachedDate=date;cachedGames=Promise.all(definitions.map(async game=>{try{const calendar=await read(game.calendar),release=releaseFor(game.id,calendar,date);if(!release)return {...game,date,status:'unavailable'};const payload=await read(release.file);return {...game,date,edition:release.edition,theme:payload.theme||'',payload,storageKey:storageKey(game.id,release.edition,payload),status:'available'};}catch{return {...game,date,status:'error'};}}));return cachedGames;
   }
   function withProgress(game,storage){if(game.status!=='available')return game;const official=globalThis.GoFigureSocial?.user&&globalThis.GoFigureSocial.results?.[game.id+':'+game.date];if(official)return {...game,status:'played',score:official.score};try{return {...game,...progress(storage.getItem(game.storageKey))};}catch{return {...game,status:'new'};}}
@@ -110,7 +110,7 @@
     let bar=results.querySelector('.day-finish-share');
     if(complete&&!bar){
       results.querySelector('.scorecard-top').insertAdjacentHTML('afterend',
-        '<section class="day-finish-share" aria-label="Daily scores"><div><span class="day-finish-label">All games played</span><strong class="day-finish-points"><span data-day-points></span> <small>today</small></strong></div><button type="button" class="primary" id="share-all-scores">Share all scores</button></section>');
+        '<section class="day-finish-share" aria-label="Daily scores"><div><span class="day-finish-label">You’re done for today</span><strong class="day-finish-points"><span data-day-points></span> <small>today</small></strong></div><button type="button" class="primary" id="share-all-scores">Share all scores</button></section>');
       bar=results.querySelector('.day-finish-share');
     }
     if(bar){
@@ -123,6 +123,9 @@
         }
       };
     }
+    results.classList.toggle('is-daily-complete',complete);
+    if(complete)window.GoFigurePlayerMoments?.decorateFinish(bar,date);
+    window.GoFigurePlayerMoments?.mountResult(results,exclude,date,games.find(g=>g.id===exclude)?.edition);
     const copy=results.querySelector('#copy');
     copy.className='text-button';
     copy.textContent=complete?'Share this game':'Share score';

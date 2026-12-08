@@ -234,51 +234,65 @@ function rankingView(puzzle, round, questionNote = puzzle.questionNote) {
 function bindRanking(container,round,refresh,submit) {
   const list=container.querySelector('.sort-list');
   const rows=()=>[...list.querySelectorAll('[data-item]')];
-  let drag=null;
-  function move(from,to) {
-    if(!Number.isInteger(from)||from<0||to<0||from>=round.order.length||to>=round.order.length)return;
-    round.order.splice(to,0,round.order.splice(from,1)[0]); refresh();
-    container.querySelector(`[data-pos="${to}"] button:not(:disabled)`)?.focus();
-  }
-  list.addEventListener('pointerdown',event=>{
-    const handle=event.target.closest('.drag-handle');
-    if(drag || !handle || (event.pointerType==='mouse' && event.button!==0))return;
-    const row=handle.closest('[data-item]');
-    event.preventDefault();
-    // Keep the capture on the list, since the handle moves with its row.
-    list.setPointerCapture(event.pointerId);
-    drag={pointerId:event.pointerId,row,startY:event.clientY,active:false};
-  });
-  list.addEventListener('pointermove',event=>{
-    if(!drag || drag.pointerId!==event.pointerId)return;
-    if(!drag.active && Math.abs(event.clientY-drag.startY)<5)return;
-    if(!drag.active){drag.active=true;drag.row.classList.add('is-dragging');}
-    const target=document.elementFromPoint(event.clientX,event.clientY)?.closest('.sort-row');
-    if(!target || target===drag.row)return;
-    const rect=target.getBoundingClientRect();
-    list.insertBefore(drag.row,event.clientY<rect.top+rect.height/2?target:target.nextSibling);
-  });
-  function finish(event,commit) {
-    if(!drag || drag.pointerId!==event.pointerId)return;
-    const current=drag;
-    drag=null;
-    if(list.hasPointerCapture(event.pointerId))list.releasePointerCapture(event.pointerId);
-    if(current.active){
-      current.row.classList.remove('is-dragging');
-      if(commit)round.order=rows().map(row=>Number(row.dataset.item));
-      refresh();
+  const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let drag=null,scrollFrame=0;
+  const snapshot=()=>new Map(rows().map(row=>[row.dataset.item,row.getBoundingClientRect().top]));
+  function animatePositions(before,exclude) {
+    const current=[...container.querySelectorAll('.sort-row')];
+    for(const row of current)row.getAnimations().forEach(animation=>animation.cancel());
+    if(reduced)return;
+    for(const row of current){
+      if(row===exclude||!before.has(row.dataset.item))continue;
+      const distance=before.get(row.dataset.item)-row.getBoundingClientRect().top;
+      if(Math.abs(distance)>.5)row.animate([{transform:`translateY(${distance}px)`},{transform:'translateY(0)'}],{duration:260,easing:'cubic-bezier(.2,.85,.25,1.08)'});
     }
   }
-  list.addEventListener('pointerup',event=>finish(event,true));
-  list.addEventListener('pointercancel',event=>finish(event,false));
-  list.addEventListener('lostpointercapture',event=>{
-    if(event.target===list)finish(event,false);
-  });
-  for(const row of rows()) {
-    const pos=Number(row.dataset.pos);
-    for(const button of row.querySelectorAll('[data-step]')) button.onclick=()=>move(pos,pos+Number(button.dataset.step));
+  function move(from,to) {
+    if(drag||!Number.isInteger(from)||from<0||to<0||from>=round.order.length||to>=round.order.length)return;
+    const before=snapshot();round.order.splice(to,0,round.order.splice(from,1)[0]);refresh();animatePositions(before);
+    container.querySelector(`[data-pos="${to}"] button:not(:disabled)`)?.focus({preventScroll:true});
   }
-  container.querySelector('#commit').onclick=submit;
+  function layoutTop(row) {
+    const rect=row.getBoundingClientRect(),transform=getComputedStyle(row).transform;
+    return rect.top-(transform==='none'?0:new DOMMatrixReadOnly(transform).m42);
+  }
+  function updateDrag() {
+    if(!drag?.active||!list.isConnected)return;
+    const others=rows().filter(row=>row!==drag.row);
+    const next=others.find(row=>drag.y<layoutTop(row)+row.getBoundingClientRect().height/2)||null;
+    if(drag.row.nextElementSibling!==next){
+      const before=snapshot();list.insertBefore(drag.row,next);animatePositions(before,drag.row);
+      rows().forEach((row,index)=>{row.dataset.pos=index;row.querySelector('.rank').textContent=index+1;for(const button of row.querySelectorAll('[data-step]'))button.disabled=index+Number(button.dataset.step)<0||index+Number(button.dataset.step)>=round.order.length;});
+    }
+    const top=layoutTop(drag.row);drag.dy=drag.y-drag.offset-top;drag.row.style.transform=`translate3d(0,${drag.dy}px,0)`;
+  }
+  function autoScroll() {
+    if(!drag?.active||!list.isConnected)return;
+    const top=window.visualViewport?.offsetTop||0,bottom=top+(window.visualViewport?.height||innerHeight);
+    const distance=drag.y<top+48?-Math.min(8,(top+48-drag.y)/4):drag.y>bottom-48?Math.min(8,(drag.y-bottom+48)/4):0;
+    if(distance){window.scrollBy(0,distance);updateDrag();}
+    scrollFrame=requestAnimationFrame(autoScroll);
+  }
+  list.addEventListener('pointerdown',event=>{
+    const handle=event.target.closest('.drag-handle');if(drag||!handle||(event.pointerType==='mouse'&&event.button!==0))return;
+    const row=handle.closest('[data-item]');event.preventDefault();list.setPointerCapture(event.pointerId);
+    drag={pointerId:event.pointerId,row,startY:event.clientY,y:event.clientY,offset:event.clientY-row.getBoundingClientRect().top,dy:0,active:false};
+  });
+  list.addEventListener('pointermove',event=>{
+    if(!drag||drag.pointerId!==event.pointerId)return;drag.y=event.clientY;
+    if(!drag.active&&Math.abs(drag.y-drag.startY)<5)return;
+    if(!drag.active){drag.active=true;drag.row.getAnimations().forEach(animation=>animation.cancel());drag.row.classList.add('is-dragging');scrollFrame=requestAnimationFrame(autoScroll);}
+    updateDrag();
+  });
+  function finish(event,commit) {
+    if(!drag||drag.pointerId!==event.pointerId)return;
+    const current=drag,before=snapshot();drag=null;cancelAnimationFrame(scrollFrame);
+    if(list.hasPointerCapture(event.pointerId))list.releasePointerCapture(event.pointerId);
+    if(current.active){current.row.classList.remove('is-dragging');current.row.style.transform='';if(commit)round.order=rows().map(row=>Number(row.dataset.item));refresh();animatePositions(before);}
+  }
+  list.addEventListener('pointerup',event=>finish(event,true));list.addEventListener('pointercancel',event=>finish(event,false));list.addEventListener('lostpointercapture',event=>{if(event.target===list)finish(event,false);});
+  for(const row of rows()){const pos=Number(row.dataset.pos);for(const button of row.querySelectorAll('[data-step]'))button.onclick=()=>move(pos,pos+Number(button.dataset.step));}
+  container.querySelector('#commit').onclick=()=>{if(!drag)submit();};
 }
 
 // The server uses these exact scoring helpers when accepting a finished game.

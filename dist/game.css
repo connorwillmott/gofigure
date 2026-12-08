@@ -186,7 +186,7 @@ dialog::backdrop { background: var(--ink); opacity: .56; }
   font-size: 1.25em;
 }
 .drag-handle:active { cursor: grabbing; }
-.sort-row.is-dragging { opacity: .55; }
+.sort-row.is-dragging { position:relative;z-index:5;opacity:1;background:var(--paper);outline:1px solid var(--ink);box-shadow:3px 3px 0 color-mix(in srgb,var(--ink) 24%,transparent);pointer-events:none;will-change:transform; }
 .sort-row button { min-width: 44px; }
 .country-board { margin-block: .55rem; }
 .country-slot { letter-spacing: .12em; }
