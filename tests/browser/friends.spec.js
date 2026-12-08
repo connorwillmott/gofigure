@@ -68,7 +68,7 @@ test('Friends: sign-in analytics distinguish email acceptance, invalid code and 
 });
 
 test('Friends: a rejected email request logs failure rather than accepted delivery',async({page})=>{
- await setup(page,{signedIn:false});await page.route('**/mock-supabase/auth/v1/otp',r=>r.fulfill({status:429,json:{msg:'Rate limited',error_code:'over_email_send_rate_limit'}}));
+ await setup(page,{signedIn:false});await page.route('**/mock-supabase/auth/v1/otp?*',r=>r.fulfill({status:429,json:{msg:'Rate limited',error_code:'over_email_send_rate_limit'}}));
  await page.goto('/friends/');await page.getByLabel('Email',{exact:true}).fill('test@example.invalid');await page.getByRole('button',{name:'Send a code'}).click();await expect(page.locator('#login-status')).toContainText('Could not send');
  const events=await page.evaluate(()=>window.__authEvents);expect(events.some(e=>e.name==='sign_in_code_accepted')).toBe(false);expect(events.find(e=>e.name==='sign_in_code_request_failed').properties.reason).toBe('rate_limited');
 });
@@ -97,3 +97,44 @@ test('Friends: invite sharing copies the full public link and invokes native sha
  expect(calls.filter(c=>c.action==='invites'&&c.method==='POST')).toHaveLength(1);
  await page.getByRole('button',{name:'Account',exact:true}).click();await expect(page.getByRole('button',{name:'Add today’s finished scores'})).toHaveCount(0);await expect(page.getByRole('heading',{name:'Invite links',exact:true})).toHaveCount(0);await expect(page.getByRole('button',{name:'Revoke',exact:true})).toHaveCount(0);await expect(page.getByText('Ties share a rank. Only finished games count. New games at midnight Pacific.')).toHaveCount(0);
 });
+
+test('Friends: sign-in email carries a private invite only to the canonical callback',async({page})=>{
+ await setup(page,{signedIn:false});const invite='b'.repeat(43);await page.goto('/friends/#invite='+invite);
+ const request=page.waitForRequest(r=>r.url().includes('/auth/v1/otp'));
+ await page.getByLabel('Email',{exact:true}).fill('test@example.invalid');await page.getByRole('button',{name:'Send a code'}).click();
+ const sent=await request,target=new URL(new URL(sent.url()).searchParams.get('redirect_to'));
+ expect(target.origin+target.pathname).toBe('https://www.playgofigure.com/auth/confirm/');expect(new URLSearchParams(target.hash.slice(1)).get('invite')).toBe(invite);
+ expect(JSON.stringify(await page.evaluate(()=>window.__authEvents))).not.toContain(invite);
+});
+
+test('Friends: email link signs in a fresh browser and preserves explicit invite acceptance',async({page})=>{
+ const calls=await setup(page,{signedIn:false,needsName:true}),invite='b'.repeat(43),token='c'.repeat(64);
+ const verification=page.waitForRequest(r=>r.url().endsWith('/auth/v1/verify'));
+ await page.goto('/auth/confirm/#flow=email&invite='+invite+'&token_hash='+token+'&next=https://example.invalid');
+ expect((await verification).postDataJSON()).toMatchObject({token_hash:token,type:'email'});
+ await expect(page.getByRole('heading',{name:'Choose a display name'})).toBeVisible();
+ expect(new URL(page.url()).pathname).toBe('/friends/');expect(new URL(page.url()).hash).toBe('');
+ await page.locator('#name-form').getByLabel('Display name',{exact:true}).fill('Pat');await page.getByRole('button',{name:'Continue',exact:true}).click();await expect(page.getByRole('button',{name:'Accept invite'})).toBeVisible();
+ expect(calls.some(c=>c.action==='invite-accept')).toBe(false);
+ expect(await page.evaluate(()=>window.__analyticsInitialUrl)).not.toContain(token);
+});
+
+test('Friends: expired email link is scrubbed and offers a safe way back',async({page})=>{
+ await setup(page,{signedIn:false});await page.route('**/mock-supabase/auth/v1/verify',r=>r.fulfill({status:403,json:{msg:'Expired',error_code:'otp_expired'}}));
+ const token='c'.repeat(64);await page.goto('/auth/confirm/#flow=email&token_hash='+token);
+ await expect(page.locator('#confirm-title')).toHaveText('Couldn’t sign in');await expect(page.locator('#confirm-status')).toContainText('expired');
+ expect(new URL(page.url()).hash).toBe('');expect(await page.evaluate(()=>window.__analyticsInitialUrl)).not.toContain(token);
+ expect(JSON.stringify(await page.evaluate(()=>window.__authEvents))).not.toContain(token);
+ await expect(page.getByRole('link',{name:'Back to Friends'})).toHaveAttribute('href','/friends/');
+});
+
+test('Friends: missing email credentials never submit a verification request',async({page})=>{
+ await setup(page,{signedIn:false});let verifies=0;page.on('request',r=>{if(r.url().endsWith('/auth/v1/verify'))verifies++;});
+ await page.goto('/auth/confirm/#token_hash=bad&next=https://example.invalid');await expect(page.locator('#confirm-title')).toHaveText('Open your sign-in email');expect(verifies).toBe(0);expect(new URL(page.url()).hash).toBe('');
+});
+
+ test('Friends: an email link can switch accounts without losing its verification',async({page})=>{
+ await setup(page);await page.addInitScript(friend=>{const saved=JSON.parse(localStorage.getItem('gf-auth-session-v1'));saved.user.id=friend;localStorage.setItem('gf-auth-session-v1',JSON.stringify(saved));},friend);
+ let verifies=0;page.on('request',r=>{if(r.url().endsWith('/auth/v1/verify'))verifies++;});
+ await page.goto('/auth/confirm/#flow=email&token_hash='+'c'.repeat(64));await expect(page.getByRole('table')).toBeVisible();expect(verifies).toBe(1);expect(new URL(page.url()).pathname).toBe('/friends/');
+ });
