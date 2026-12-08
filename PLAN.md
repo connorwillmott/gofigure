@@ -206,3 +206,8 @@
 - This isolated release excludes the separate thirty-day content batch. All production question payloads and daily calendars remain unchanged.
 - Final validation and deployment verification recorded below.
 - Release validation passed:124 unit checks,314 browser scenarios and four WebKit touch completion/history/home flows. Country/Pop publication,MLB frozen replay,source catalog and release schedule checks pass. All production content payloads/calendars match the prior main branch. Live verification follows deployment.
+
+## Friends leaderboard — implementation plan (December 7)
+- Detailed architecture and milestone plan: docs/friends/IMPLEMENTATION.md. Verification and launch gates: docs/friends/TEST-MATRIX.md. Usage-interruption handoff: docs/friends/RESUME.md.
+- Agreed default is All games + Today, summing completed scores across World, Pop Culture, NFL and MLB. Per-game and rolling seven-day views, optional email-code sign-in, shared direct friendships, private history and server-recomputed results are specified.
+- Planning only: no application, Supabase schema/Auth/SMTP setting, billing, invitation or production change. Connected-project inventory remains pending because no Supabase tools were exposed in the planning session. Work is isolated on feature/friends-leaderboard, separate from the unpublished content batch.
