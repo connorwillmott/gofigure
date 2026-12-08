@@ -42,6 +42,19 @@ function editDistance(a,b) {
   }
   return previous[b.length];
 }
+// Only exact names/aliases or an unambiguous prefix may submit automatically.
+// Fuzzy spelling suggestions remain available for an explicit tap.
+function resolveCatalogGuess(value, catalog) {
+  const q = normalize(value);
+  if (!q) return null;
+  const aliases = Object.entries(countryAliases);
+  const termsFor = item => [normalize(item.name), ...(item.aliases || []).map(normalize),
+    ...aliases.filter(([,target]) => target === canonicalCountry(item.name)).map(([alias]) => alias)];
+  const exact = catalog.filter(item => termsFor(item).includes(q));
+  if (exact.length === 1) return exact[0];
+  const prefixes = catalog.filter(item => termsFor(item).some(term => term.startsWith(q) || (!q.includes(' ') && term.split(' ').some(word => word.startsWith(q)))));
+  return prefixes.length === 1 ? prefixes[0] : null;
+}
 function countrySuggestions(query,countryCatalog) {
   const q=normalize(query);
   if(!q) return [];
@@ -63,5 +76,5 @@ function countrySuggestions(query,countryCatalog) {
     return {country,score};
   }).filter(item=>Number.isFinite(item.score)).sort((a,b)=>a.score-b.score||a.country.name.localeCompare(b.country.name)).slice(0,8).map(item=>item.country);
 }
-  return {normalize,canonicalCountry,editDistance,countrySuggestions};
+  return {normalize,canonicalCountry,editDistance,countrySuggestions,resolveCatalogGuess};
 });

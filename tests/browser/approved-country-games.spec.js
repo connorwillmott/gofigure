@@ -47,7 +47,7 @@ for(const width of [390,1280])for(const plan of plans)test(`${plan.date} ${plan.
  await expect(page.locator('body')).not.toContainText(/hectare|ton-km|passenger-km|biomass/i);
  await page.getByRole('button',{name:'See score',exact:true}).click();
  await expect(page.getByRole('heading',{name:'15 / 15',exact:true})).toBeVisible();
- await page.getByRole('button',{name:'Review answers',exact:true}).click();
+ await page.getByRole('button',{name:'Review answers',exact:true}).click();await page.locator('[data-review-answer="0"]').click();
  await expect(page.locator('.reveal')).toBeVisible();
  await page.getByRole('button',{name:'Back to score',exact:true}).click();
  await page.reload();await expect(page.getByRole('heading',{name:'15 / 15',exact:true})).toBeVisible();

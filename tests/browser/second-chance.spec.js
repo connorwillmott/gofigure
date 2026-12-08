@@ -75,7 +75,7 @@ for (const width of [375, 1280]) for (const item of cases) {
     const saved = await page.evaluate(key => JSON.parse(localStorage.getItem(key)), key);
     expect(saved.scoringVersion).toBe(2);
     expect(saved.rounds.map(r => r.score)).toEqual([2, 1, 0, 0, 0]);
-    await page.getByRole('button', {name: 'Review answers', exact: true}).click();
+    await page.getByRole('button', {name: 'Review answers', exact: true}).click();await page.locator('[data-review-answer="0"]').click();
     await page.getByRole('button', {name: 'Review round 2', exact: true}).click();
     await expect(page.locator('.points-earned')).toContainText('1 / 2');
     await expect(page.locator('[data-choice]')).toHaveCount(0);

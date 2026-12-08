@@ -205,7 +205,7 @@ async function startDailyGame() {
   save();
   show("heading", undefined, true);
 }
-const {normalize, canonicalCountry, countrySuggestions} = window.GoFigureText;
+const {normalize, canonicalCountry, countrySuggestions, resolveCatalogGuess} = window.GoFigureText;
 const countryRegionNames = new Intl.DisplayNames(["en"],{type:"region"});
 const countryNameOverrides = {
   CN:"China", CV:"Cape Verde (Cabo Verde)", CG:"Republic of the Congo (Congo-Brazzaville)",
@@ -566,19 +566,19 @@ function welcomeFootballPlay() {
 }
 function howToPlayContent() {
   const choiceRule = scoringVersion() === 2 ? '<p class="instructions-summary">Rounds 1–3: two tries. Earn 2 points first try or 1 on your second.</p>' : '';
-  if (popCulture) return `<p class="instructions-summary">Five rounds · up to 15 points.</p>${choiceRule}<ol class="instructions-list"><li><strong>Rounds 1–2 · Pick an answer</strong><p>Choose one of four answers. Some questions show numbers; others test the day’s topic.</p></li><li><strong>Round 3 · Find the odd one out</strong><p>Read the rule in yellow, then choose its one exception.</p></li><li><strong>Round 4 · Put four in order</strong><p>Follow the direction shown. Drag the handles or use the arrows. Earn up to 4 points, including partial credit for pairs in the right order.</p></li><li><strong>Round 5 · Find five answers</strong><p>The category tells you what belongs on the board. You get five guesses and one point per hit. Tap a suggestion or press Enter to submit; repeats don’t use a guess.</p></li></ol>`;
+  if (popCulture) return `<p class="instructions-summary">Five rounds · up to 15 points.</p>${choiceRule}<ol class="instructions-list"><li><strong>Rounds 1–2 · Pick an answer</strong><p>Choose from four answers about today’s topic.</p></li><li><strong>Round 3 · Find the odd one out</strong><p>Read the rule in yellow, then choose its one exception.</p></li><li><strong>Round 4 · Put four in order</strong><p>Follow the direction shown. Drag or use the arrows. Earn points for pairs in the right order.</p></li><li><strong>Round 5 · Find five answers</strong><p>Five guesses. One point per hit. Tap a suggestion or press Enter to guess; repeats don’t count.</p></li></ol>`;
   const entityName = playerSport ? "player" : "country";
   const thirdRound = puzzles[2].oddThreshold
     ? `Choose the ${entityName} with the lowest figure.`
     : football
-      ? "Four players are in the top five for this stat. Choose the one outside that group."
-      : "Four countries are in the metric’s top five. Choose the one outside that group.";
+      ? "Four players are in the top five. Pick the other one."
+      : "Four countries are in the top five. Pick the other one.";
   const items = [
     [
       `Rounds 1–2 · ${playerSport ? "Guess the stat" : "What do the numbers show?"}`,
       playerSport
-        ? `Compare the player figures and choose which ${baseball ? "MLB" : "NFL"} stat each set shows.`
-        : "Compare the country figures and choose which statistic each set shows."
+        ? `Compare the player figures. Choose the ${baseball ? "MLB" : "NFL"} stat.`
+        : "Compare the country figures. Choose what they measure."
     ],
     [
       `Round 3 · ${roundThreePrompt}`,
@@ -586,11 +586,11 @@ function howToPlayContent() {
     ],
     [
       `Round 4 · ${rankingPrompt}`,
-      `Reorder the four ${playerSport ? "players" : "countries"} from highest to lowest. Drag them or use the arrows. Earn partial credit for pairs in the right order.`
+      `Drag the four ${playerSport ? "players" : "countries"} or use the arrows. Earn points for pairs in the right order.`
     ],
     [
       `Round 5 · Find ${entities}`,
-      `Name as many ${entities} on the board as you can. You have five guesses, and each correct answer earns one point.`
+      `Five guesses. One point for each ${entity} you find. Tap a suggestion or press Enter to guess.`
     ]
   ];
   return `<p class="instructions-summary">Five rounds · up to ${MAX_GAME_POINTS} points.</p>${choiceRule}
@@ -683,11 +683,12 @@ function dailyThemeBanner() {
   return `<div class="daily-theme${football ? " football-theme" : ""}"><span class="daily-theme-label">Today's theme</span><h2 id="daily-theme-title">${theme}</h2></div>`;
 }
 function show(focus, answerHaptic, questionTransition = false) {
+  document.body.classList.toggle("has-active-game", state !== null);
   game.classList.remove("country-miss-flash");
-  if (otherGames) otherGames.hidden = true;
+  if (otherGames) { otherGames.hidden = true; if (game.contains(otherGames)) game.parentElement.append(otherGames); }
   document.body.classList.remove("has-other-games");
   game.classList.remove("country-miss-flash");
-  roundTrack.hidden = state === null;
+  roundTrack.hidden = state === null || (state.index >= puzzles.length && reviewIndex === null);
   if (state === null) {
     progress.textContent = "";
     game.innerHTML = `
@@ -725,7 +726,7 @@ function show(focus, answerHaptic, questionTransition = false) {
     feedback = "";
     show("heading");
   };
-  progress.textContent = puzzle ? `${reviewIndex !== null ? "Reviewing round" : "Round"} ${index + 1} of ${puzzles.length}` : "Puzzle complete";
+  progress.textContent = puzzle ? `${reviewIndex !== null ? "Reviewing round" : "Round"} ${index + 1} of ${puzzles.length}` : "";
   if (!puzzle) {
     const total = rounds.reduce((sum, round) => sum + roundPoints(round), 0);
     if (!state.analyticsCompleted) {
@@ -746,20 +747,21 @@ function show(focus, answerHaptic, questionTransition = false) {
       window.parent.postMessage({ type: "gofigure:review-complete", edition, questionStyle }, location.origin);
     }
     const celebrate = questionTransition && !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const squares = rounds.map(round => round.solved ? "🟩" : round.score ? "🟨" : "❌").join(" ");
     game.innerHTML = `
       <section class="results${celebrate ? " is-celebrating" : ""}">
-      <div class="scorecard-top"><h2 class="scorecard-total" tabindex="-1" aria-label="${total} / ${MAX_GAME_POINTS}"><span aria-hidden="true"><span class="scorecard-number${total ? " has-points" : ""}"><span data-final-score>${celebrate && total ? 0 : total}</span></span> / ${MAX_GAME_POINTS}</span></h2><p class="scorecard-heading">${scorecardHeadline(total)}</p></div>
-      ${reviewMode ? "" : `<div class="history-scorecard-tools"><div data-daily-streak></div><button type="button" class="text-button" data-score-history="${gameId}">Your ${gameName} scores</button></div>`}
+      <div class="scorecard-top"><h2 class="scorecard-total" tabindex="-1" aria-label="${total} / ${MAX_GAME_POINTS}"><span aria-hidden="true"><span class="scorecard-number${total ? " has-points" : ""}"><span data-final-score>${celebrate && total ? 0 : total}</span></span> / ${MAX_GAME_POINTS}</span></h2><p class="scorecard-heading">${scorecardHeadline(total)}</p>${reviewMode ? "" : '<div class="scorecard-streak" data-daily-streak></div>'}</div>
+      <details class="scorecard-breakdown"><summary id="review-answers" role="button" aria-label="Review answers">Review answers</summary>
       <ol>${puzzles.map((item, i) => {
         const round = rounds[i];
         const maxPoints = maxPointsForRound(i);
         let outcome = item.type === "ranking" && round.outcome === "Partial credit"
           ? rankingCreditLabel(round, maxPoints)
           : round.outcome || (round.solved ? "Solved" : "Gave up");
+        if (item.type === "country-board") { const found=(round.hits || []).length; outcome = `${found} ${found === 1 ? entity : entities} found`; }
         return `<li class="result-row"><button type="button" class="review-answer" data-review-answer="${i}" aria-label="Review round ${i+1}: ${item.answer}"><strong>${item.answer}</strong><span class="result-note">${outcome}</span></button><span class="result-points">${roundPoints(round)}/${maxPoints}</span></li>`;
       }).join("")}</ol>
-      <div class="controls"><button type="button" class="primary" id="copy">Share score</button><button type="button" class="text-button" id="review-answers">Review answers</button></div>
+      ${reviewMode ? "" : `<button type="button" class="text-button" data-score-history="${gameId}">Your ${gameName} scores</button>`}</details>
+      <div class="controls scorecard-secondary"><button type="button" class="text-button" id="copy">Share score</button><a href="/friends/" data-friends-link hidden>Leaderboard</a></div>
       <p class="message" role="status" id="copy-status"></p><textarea class="share" id="share-text" aria-label="Score text" readonly hidden></textarea></section>`;
     if (!reviewMode) window.GoFigureHistoryUI?.mountStreak(game.querySelector('[data-daily-streak]'), {compact: true});
     if (questionTransition) animateQuestionEntry();
@@ -768,7 +770,6 @@ function show(focus, answerHaptic, questionTransition = false) {
       const onComplete = () => { if (results.isConnected) results.classList.add('scorecard-counted'); };
       animatePoints(game.querySelector('[data-final-score]'), total, {duration: 700, finishOnLastFrame: true, onComplete});
     }
-    game.querySelector("#review-answers").onclick = () => { reviewIndex = 0; show("heading"); };
     if (!reviewMode && otherGames && window.GoFigureGames) {
       otherGames.hidden = true;
       window.GoFigureGames.mountRecommendations(otherGames, baseball ? "mlb" : popCulture ? "pop" : football ? "nfl" : "country");
@@ -778,29 +779,16 @@ function show(focus, answerHaptic, questionTransition = false) {
       show("heading");
     };
     game.querySelector("#copy").onclick = async () => {
-      const shareUrl = boardAssistsEnabled ? new URL("./", location.href) : new URL("https://playgofigure.com/world/");
-      if (boardAssistsEnabled) shareUrl.searchParams.set("theme", payload.themeId);
-      if (baseball) {
-        shareUrl.pathname = "/mlb/";
-      } else if (football) {
-        shareUrl.pathname = "/nfl/";
-      } else if (popCulture) {
-        shareUrl.pathname = "/pop/";
-      };
       const scheduledDate = manifest.releaseSchedule?.find(item => item.edition === edition)?.date;
-      const scorecardDate = entityGame || edition === "playtest" ? null : gameDate || scheduledDate;
-      const gameLabel = scorecardDate
-        ? new Intl.DateTimeFormat(undefined, { timeZone: "UTC", year: "numeric", month: "short", day: "numeric" }).format(new Date(`${scorecardDate}T00:00:00Z`))
-        : entityGame ? theme : edition;
-      const shareText = `${boardAssistsEnabled ? "Go Figure · Continent prototype" : baseball ? "Go Figure: Baseball" : popCulture ? "Go Figure: Pop Culture" : football ? "Go Figure: Football" : "Go Figure"} · ${gameLabel}\nI scored ${total}/${MAX_GAME_POINTS}. Can you beat me?\n${squares}`;
-      shareUrl.searchParams.set("ref", "scorecard");
-      const share = `${shareText}\n${shareUrl}`;
+      const share = window.GoFigureGames.gameShareText({game:gameId,
+        date:gameDate || scheduledDate || window.GoFigureGames.pacificDate(),theme,rounds,
+        pointsByRound:puzzles.map((_,index)=>maxPointsForRound(index))});
       analytics.track("scorecard_share_clicked", { edition, total_points: total });
       await window.GoFigureShare.shareText({text: share,
         status: game.querySelector("#copy-status"), field: game.querySelector("#share-text")});
     };
-    if(!reviewMode&&window.GoFigureLeaderboardUI){const standings=document.createElement('section');standings.className='scorecard-leaderboard';game.querySelector('.results>.controls').after(standings);window.GoFigureLeaderboardUI.mount(standings,{from:'scorecard',game:gameId});}
-    if(window.GoFigureSocial?.enabled){const note=document.createElement("p");note.className="message";note.id="social-save-status";const status=document.createElement("span");status.dataset.saveStatus="";status.textContent=window.GoFigureSocial.user?state?.socialAccepted?"Saved to your account":"Saved on this device · Syncing…":"Sign in to compare scores with friends.";note.append(status);game.querySelector(".results")?.append(note);if(window.GoFigureSocial.user)save();}
+    if(window.GoFigureSocial?.enabled) game.querySelector('[data-friends-link]').hidden=false;
+    if(window.GoFigureSocial?.enabled && window.GoFigureSocial.user){const note=document.createElement("p");note.className="message";note.id="social-save-status";const status=document.createElement("span");status.dataset.saveStatus="";status.textContent=window.GoFigureSocial.user?state?.socialAccepted?"Saved to your account":"Saved on this device · Syncing…":"Sign in to compare scores with friends.";note.append(status);game.querySelector(".results")?.append(note);if(window.GoFigureSocial.user)save();}
     if (focus) focusScreenStart("h2");
     return;
   }
@@ -894,7 +882,7 @@ function show(focus, answerHaptic, questionTransition = false) {
       ${!rankingPartial && round.pairReport ? `<p>${round.pairReport}</p>` : ""}
       <p class="source-line">${puzzle.year} · <a href="${puzzle.source}" target="_blank" rel="noopener noreferrer">${puzzle.attribution}</a>${(puzzle.additionalSources || []).map(source => ` · <a href="${source.url}" target="_blank" rel="noopener noreferrer">${source.label}</a>`).join("")}</p>
       <details class="measure-details"><summary>${popCulture ? "About this answer" : "About this measure"}</summary><p>${puzzle.detail.replace(/^2022 · /,"")}</p></details></section>
-      <div class="controls"><button class="primary" id="next">${reviewIndex !== null ? (state.index >= puzzles.length ? "Back to score" : "Back to current round") : index === puzzles.length - 1 ? "See score" : "Next round"}</button></div>`
+      <div class="controls post-answer-controls"><button class="primary" id="next">${reviewIndex !== null ? (state.index >= puzzles.length ? "Back to score" : "Back to current round") : index === puzzles.length - 1 ? "See score" : "Next round"}</button></div>`
     : `
       ${ranking || countryBoard || oddOneOut ? "" : choice ? `${round.converted ? `<p class="message">Choice mode · up to ${Math.min(2,maxPoints)} ${Math.min(2,maxPoints)===1?"point":"points"} for this question.</p>` : ""}${choiceStatus}${choiceView(round)}` : `<form><input aria-label="Your guess" aria-describedby="guess-help" name="guess" placeholder="Type your guess" maxlength="120" autocomplete="off" required><button class="primary">Guess</button></form>
       <p class="message guess-status${feedback ? " is-wrong" : ""}" role="status">${guessStatus}</p>
@@ -981,9 +969,15 @@ function show(focus, answerHaptic, questionTransition = false) {
 
       countryGuessForm.onsubmit = event => {
         event.preventDefault();
-        if (!list.hidden && list.children.length === 1) {
-          selectSuggestion(list.firstElementChild);
+        const entry = resolveCatalogGuess(input.value, entityGame ? footballGuessCatalog : countryCatalog);
+        if (!entry) {
+          input.dispatchEvent(new Event("input", {bubbles: true}));
+          status.textContent = list.children.length ? "Choose a name from the list. No guess used." : "We couldn’t find that name. Try another spelling. No guess used.";
+          input.focus({preventScroll: true});
+          return;
         }
+        input.value = entry.name;
+        if (!entityGame) input.dataset.countryCode = entry.code;
         const value = input.value;
         const code = entityGame ? null : input.dataset.countryCode || countryCodeForName(value);
         const canonicalGuess = entityGame ? footballGuess(value) : canonicalCountry(value);
@@ -1173,18 +1167,25 @@ function show(focus, answerHaptic, questionTransition = false) {
 analytics.track("app_opened", { edition, saved_game: state !== null, referral_source: shareReferral ? "scorecard" : null });
 const instructionsDialog = document.querySelector("#how-to-play-dialog");
 const instructionsButton = document.querySelector("#how-to-play-open");
-instructionsDialog.addEventListener("close", startWelcomeMotion);
+const sharedInstructionsKey = "gofigure-how-to-play-seen-v1";
+function rememberInstructions() {
+  try { localStorage.setItem(sharedInstructionsKey, "seen"); localStorage.setItem(`gofigure-how-to-play-seen-v1-${questionStyle}`, "seen"); } catch {}
+}
+instructionsDialog.addEventListener("submit", rememberInstructions);
+instructionsDialog.addEventListener("cancel", rememberInstructions);
+instructionsDialog.addEventListener("close", () => { rememberInstructions(); startWelcomeMotion(); });
 document.querySelector("#how-to-play-content").innerHTML = howToPlayContent();
 instructionsButton.addEventListener("click", () => {
   if (!instructionsDialog.open) instructionsDialog.showModal();
 });
-const instructionsSeenKey = `gofigure-how-to-play-seen-v1-${questionStyle}`;
 let firstVisit = true;
-try { firstVisit = localStorage.getItem(instructionsSeenKey) !== "seen"; } catch {}
+try {
+  firstVisit = localStorage.getItem(sharedInstructionsKey) !== "seen" && !["country-games", "football", "pop-culture", "baseball"].some(style => localStorage.getItem(`gofigure-how-to-play-seen-v1-${style}`) === "seen");
+  if (!firstVisit) localStorage.setItem(sharedInstructionsKey, "seen");
+} catch {}
 if (firstVisit) {
   try {
     instructionsDialog.showModal();
-    localStorage.setItem(instructionsSeenKey, "seen");
   } catch {}
 }
 

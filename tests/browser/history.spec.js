@@ -15,10 +15,10 @@ for(const g of entries)test(`${g.id}: finishing all rounds records zero once and
  await page.getByRole('button',{name:'Start puzzle',exact:true}).click();
  for(let i=0;i<5;i++){await page.getByRole('button',{name:'Give up',exact:true}).click();if(i===4){expect(await page.evaluate(()=>window.GoFigureHistory.streak(localStorage).todayComplete)).toBe(true);}
  await page.getByRole('button',{name:i===4?'See score':'Next round',exact:true}).click();}
- await expect(page.locator('[data-daily-streak]')).toHaveText('Day complete · 1-day streak');
- const button=page.getByRole('button',{name:'Your '+g.name+' scores',exact:true});await button.click();await expect(page.locator('.history-dialog')).toBeVisible();await expect(page.locator('.history-stat-totals dd').nth(0)).toHaveText('1');await expect(page.locator('.history-stat-totals dd').nth(1)).toHaveText('0.0');await expect(page.locator('.history-bar-column').first()).toContainText('1');
- await page.keyboard.press('Escape');await expect(button).toBeFocused();await page.reload();await expect(page.locator('[data-daily-streak]')).toHaveText('Day complete · 1-day streak');
- await page.getByRole('button',{name:'Review answers',exact:true}).click();await page.getByRole('button',{name:'Back to score',exact:true}).click();
+ await expect(page.locator('[data-daily-streak]')).toHaveText('Streak saved · 1-day streak');
+ await page.getByRole('button',{name:'Review answers',exact:true}).click();const button=page.getByRole('button',{name:'Your '+g.name+' scores',exact:true});await button.click();await expect(page.locator('.history-dialog')).toBeVisible();await expect(page.locator('.history-stat-totals dd').nth(0)).toHaveText('1');await expect(page.locator('.history-stat-totals dd').nth(1)).toHaveText('0.0');await expect(page.locator('.history-bar-column').first()).toContainText('1');
+ await page.keyboard.press('Escape');await expect(button).toBeFocused();await page.reload();await expect(page.locator('[data-daily-streak]')).toHaveText('Streak saved · 1-day streak');
+ await page.getByRole('button',{name:'Review answers',exact:true}).click();await page.locator('[data-review-answer="0"]').click();await page.getByRole('button',{name:'Back to score',exact:true}).click();
  expect(await page.evaluate(id=>window.GoFigureHistory.stats(localStorage,id).played,g.id)).toBe(1);
  await page.getByRole('link',{name:'Go Figure home',exact:true}).click();await expect(page.locator('.history-streak-current')).toContainText('1');
  await page.getByRole('button',{name:'Your '+g.name+' scores',exact:true}).click();await expect(page.locator('.history-dialog')).toBeVisible();expect(errors).toEqual([]);
@@ -56,8 +56,8 @@ test('choice misses and board attempts have versioned analytics without typed gu
  await page.getByRole('button',{name:'Start puzzle',exact:true}).click();await page.locator('[data-choice]').filter({hasNotText:g.payload.questions[0].answer}).first().click();
  let events=await page.evaluate(()=>window.__attempts.filter(e=>e.name==='question_attempted'));expect(events).toHaveLength(1);expect(events[0]).toMatchObject({result:'incorrect',attempt_kind:'choice',attempt_number:1,question_id:'round-1'});expect(events[0].content_version).toMatch(/^qv1-/);expect(events[0].option_id).toMatch(/^option-/);
  for(let i=0;i<4;i++){await page.getByRole('button',{name:'Give up',exact:true}).click();await page.getByRole('button',{name:'Next round',exact:true}).click();}
- const input=page.getByPlaceholder('Guess a country');await input.fill('Atlantis');await page.getByRole('button',{name:'Guess',exact:true}).click();
- events=await page.evaluate(()=>window.__attempts.filter(e=>e.name==='question_attempted'));expect(events).toHaveLength(2);expect(events[1]).toMatchObject({result:'incorrect',attempt_kind:'board',attempt_number:1,question_id:'round-5'});expect(JSON.stringify(events)).not.toContain('Atlantis');await input.fill('Atlantis');await page.getByRole('button',{name:'Guess',exact:true}).click();expect(await page.evaluate(()=>window.__attempts.filter(e=>e.name==='question_attempted').length)).toBe(2);
+ const input=page.getByPlaceholder('Guess a country');await input.fill('Zambia');await page.getByRole('button',{name:'Guess',exact:true}).click();
+ events=await page.evaluate(()=>window.__attempts.filter(e=>e.name==='question_attempted'));expect(events).toHaveLength(2);expect(events[1]).toMatchObject({result:'incorrect',attempt_kind:'board',attempt_number:1,question_id:'round-5'});expect(JSON.stringify(events)).not.toContain('Zambia');await input.fill('Zambia');await page.getByRole('button',{name:'Guess',exact:true}).click();expect(await page.evaluate(()=>window.__attempts.filter(e=>e.name==='question_attempted').length)).toBe(2);
 });
 
 test('review previews do not write scores or streaks',async({page})=>{

@@ -12,7 +12,7 @@ async function setup(page,states={}){
 for(const width of [320,390,1280])test(`daily total and complete native share at ${width}px`,async({page})=>{
  await page.setViewportSize({width,height:760});await setup(page,demo);await page.goto('/');
  await expect(page.locator('#daily-points')).toHaveText('23 / 45');await expect(page.locator('[data-game="pop"] .game-score')).toHaveText('4/15');
- await page.getByRole('button',{name:'Share scores',exact:true}).click();await expect(page.locator('#daily-share-status')).toHaveText('Scores copied.');
+ await page.getByRole('button',{name:'Share all scores',exact:true}).click();await expect(page.locator('#daily-share-status')).toHaveText('Scores copied.');
  const data=await page.evaluate(()=>({text:window.__copied,shares:window.__nativeShares}));
  expect(data.text).toContain('World: 12/15');expect(data.text).toContain('NFL: 7/15');expect(data.text).toContain('Pop Culture: 4/15 · Playing');expect(data.text).toContain('Total: 23/45');expect(data.text).toContain('Dec 5, 2026');expect(data.text).toContain('https://playgofigure.com/?ref=scorecard');expect(data.shares[0]).toEqual({text:data.text});
  expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBe(width);

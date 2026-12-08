@@ -1,6 +1,7 @@
 (async () => {
   await window.GoFigureSocial?.ready;
-  const accountHistory=window.GoFigureSocial?.syncHistory().catch(()=>{});
+  let historyPending=!!window.GoFigureSocial?.user, historyFailed=false;
+  window.GoFigureSocial?.syncHistory().catch(()=>{historyFailed=true;}).finally(()=>{historyPending=false;refresh();});
   const api = window.GoFigureGames;
   const container = document.querySelector('#daily-games');
   const total = document.querySelector('#daily-total');
@@ -9,7 +10,7 @@
   const status = document.querySelector('#daily-share-status');
   let refreshing = false, shownDate, shownGames = [];
   function showTotal(summary) {
-    total.hidden = !summary.incomplete && !summary.possible;
+    total.hidden = !summary.hasActivity || summary.incomplete || !summary.possible;
     points.textContent = summary.incomplete ? '—' : `${summary.points} / ${summary.possible}`;
     share.disabled = summary.incomplete || !summary.hasActivity;
     status.textContent = summary.incomplete ? 'Couldn’t load all scores.' : '';
@@ -21,14 +22,15 @@
       const date = api.pacificDate();
       const focused = container.contains(document.activeElement) ? document.activeElement.dataset.gameId : null;
       const games = await api.loadDailyGames();
-      await accountHistory;
       // A slow fetch crossing midnight must not label yesterday’s scores today.
       if (date !== api.pacificDate()) { refreshing = false; return refresh(); }
       shownDate = date;
       shownGames = games;
-      api.syncHistory(games);
-      window.GoFigureHistoryUI?.mountStreak(document.querySelector('#daily-streak'));
-      container.innerHTML = api.cards(games);
+      if (!historyPending && !historyFailed) api.syncHistory(games);
+      const streakHost=document.querySelector('#daily-streak');
+      const streak=!historyPending && !historyFailed ? window.GoFigureHistoryUI?.mountStreak(streakHost) : null;
+      streakHost.hidden=!(streak?.best>0 || streak?.current>0);
+      container.innerHTML = api.cards(games,{checkingProgress:historyPending||historyFailed});
       if (window.GoFigureUrlContext?.shareReferral) {
         for (const link of container.querySelectorAll('[data-game-id]')) link.search = '?ref=scorecard';
       }
@@ -36,7 +38,8 @@
       document.querySelector('#today').textContent = new Intl.DateTimeFormat('en-US', {
         timeZone: 'America/Los_Angeles', weekday: 'long', month: 'short', day: 'numeric'
       }).format(new Date());
-      showTotal(api.dailySummary(games));
+      if(historyPending||historyFailed){total.hidden=true;share.disabled=true;status.textContent=historyFailed?'Couldn’t sync scores. You can still open a game.':'';}
+      else showTotal(api.dailySummary(games));
       api.bindTracking(container, 'home');
     } finally { refreshing = false; }
   }

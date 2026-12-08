@@ -14,7 +14,7 @@ for(const width of [375,390,1440])test('home shows real themes, saved scores and
 for(const [id,url,name]of[['country','/world/','World'],['nfl','/nfl/','NFL'],['pop','/pop/','Pop Culture']])test(id+' finishes, suggests only other games and returns to score on the hub',async({page})=>{
  await page.setViewportSize({width:390,height:720});await page.goto(url);await page.getByRole('button',{name:'Got it',exact:true}).click();await page.getByRole('button',{name:'Start puzzle',exact:true}).click();for(let i=0;i<5;i++){await page.getByRole('button',{name:'Give up',exact:true}).click();await page.getByRole('button',{name:i===4?'See score':'Next round',exact:true}).click();}
  await expect(page.getByRole('heading',{name:'0 / 15',exact:true})).toBeVisible();await expect(page.locator('#other-games .game-tile')).toHaveCount(3);await expect(page.locator(`#other-games [data-game="${id}"]`)).toHaveCount(0);expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBe(390);
- if(id==='country'){await page.mouse.move(0,0);await page.screenshot({path:path.join(output,'game-hub-live-ready-results.png'),fullPage:true});await page.getByRole('button',{name:'Review answers',exact:true}).click();await expect(page.locator('#other-games')).toBeHidden();await page.getByRole('button',{name:'Back to score',exact:true}).click();await expect(page.locator('#other-games .game-tile')).toHaveCount(3);}
+ if(id==='country'){await page.mouse.move(0,0);await page.screenshot({path:path.join(output,'game-hub-live-ready-results.png'),fullPage:true});await page.getByRole('button',{name:'Review answers',exact:true}).click();await page.locator('[data-review-answer="0"]').click();await expect(page.locator('#other-games')).toBeHidden();await page.getByRole('button',{name:'Back to score',exact:true}).click();await expect(page.locator('#other-games .game-tile')).toHaveCount(3);}
  await page.getByRole('link',{name:'← All games',exact:true}).click();await expect(page.locator(`[data-game="${id}"]`)).toContainText('0/15');await page.getByRole('link',{name:'Review '+name,exact:true}).click();await expect(page.getByRole('heading',{name:'0 / 15',exact:true})).toBeVisible();
 });
 test('moving Country preserves an existing game and shares the Country URL',async({page,context})=>{
@@ -29,4 +29,9 @@ test('old Country links reach World and preserve scores and referral attribution
  await page.addInitScript(({key,saved})=>localStorage.setItem(key,JSON.stringify(saved)),{key:keys.country,saved:state([0,0,0,0,0])});
  await page.goto('/country/?ref=scorecard&game=RF-001');await expect(page).toHaveURL(/\/world\/$/);await expect(page.getByRole('heading',{name:'0 / 15',exact:true})).toBeVisible();expect(await page.evaluate(()=>window.GoFigureUrlContext.shareReferral)).toBe(true);
  await page.goto('/');await expect(page.locator('#daily-games > article').evaluateAll(rows=>rows.map(row=>row.dataset.game))).resolves.toEqual(['country','pop','nfl','mlb']);await expect(page.getByRole('link',{name:'Review World',exact:true})).toHaveAttribute('href','/world/');
+});
+
+test('a fresh home puts games before empty totals, streaks and history',async({page})=>{
+ await clock(page,'2026-12-08T20:00:00Z');await page.setViewportSize({width:390,height:720});await page.goto('/');await expect(page.getByRole('link',{name:'Play World',exact:true})).toBeVisible();await expect(page.locator('#daily-total')).toBeHidden();await expect(page.locator('#daily-streak')).toBeHidden();await expect(page.locator('[data-score-history]')).toHaveCount(0);
+ const mlb=await page.getByRole('link',{name:'Play MLB',exact:true}).boundingBox();expect(mlb.y+mlb.height).toBeLessThan(720);
 });

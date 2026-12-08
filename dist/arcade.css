@@ -312,3 +312,7 @@
 [data-look="arcade"] button.is-eliminated { opacity: .48; text-decoration: line-through; pointer-events: none; }
 [data-look="arcade"] button.is-eliminated:hover { background: transparent; color: var(--ink); }
 [data-look="arcade"] .choice-status { margin-block: .65rem .4rem; font-size: .85rem; }
+
+/* Keep continuation reachable while the answer remains freely scrollable. */
+[data-look="arcade"] .post-answer-controls{position:sticky;bottom:0;z-index:4;background:var(--paper);border-top:1px solid var(--ink);padding:10px 0 max(10px,env(safe-area-inset-bottom));margin-top:16px;min-height:64px}
+[data-look="arcade"] .post-answer-controls #next{margin:0;min-height:44px}

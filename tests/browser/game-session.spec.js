@@ -105,6 +105,7 @@ test('a player can complete all five rounds, earn a scorecard, and resume after 
   expect(sharedData.shares[0].text).toBe(sharedData.copied);
   expect(sharedData.shares[0]).not.toHaveProperty('url');
   for(let i=0;i<5;i++) {
+    await page.getByRole("button",{name:"Review answers",exact:true}).click();
     await page.locator(`[data-review-answer="${i}"]`).click();
     await expect(page.locator('.reveal')).toBeVisible();
     await expect(page.locator('[data-choice],#country-guess-form,#commit')).toHaveCount(0);
@@ -163,7 +164,7 @@ test('Football answer review preserves given-up scores and the completed game', 
   }
   await expect(page.getByRole('heading',{name:'0 / 15',exact:true})).toBeVisible();
   const scores = await page.locator('.result-points').allTextContents();
-  await page.getByRole('button',{name:'Review answers',exact:true}).click();
+  await page.getByRole('button',{name:'Review answers',exact:true}).click();await page.locator('[data-review-answer="0"]').click();
   for(let i=0;i<5;i++) {
     await page.getByRole('button',{name:`Review round ${i+1}`,exact:true}).click();
     await expect(page.locator('#progress')).toHaveText(`Reviewing round ${i+1} of 5`);
@@ -291,3 +292,24 @@ for (const size of [9, 10]) {
     await expect(page.locator('#how-to-play-dialog')).toBeVisible();
   });
 }
+
+test('board Enter accepts a unique prefix but never spends a guess on unresolved input',async({page})=>{
+ await page.emulateMedia({reducedMotion:'reduce'});await page.goto('/world/?game=RF-001&review=1');await dismissInstructions(page);await page.getByRole('button',{name:'Start puzzle',exact:true}).click();
+ for(let i=0;i<4;i++){await page.getByRole('button',{name:'Give up',exact:true}).click();await page.getByRole('button',{name:'Next round',exact:true}).click();}
+ const input=page.getByRole('combobox',{name:'Guess a country'}),remaining=page.locator('#guess-help');
+ for(const query of ['United','Untied States','zzzzzz']){await input.fill(query);await input.press('Enter');await expect(remaining).toContainText('5 guesses left');await expect(page.locator('.guess-status')).toContainText('No guess used');}
+ await input.fill('United');await input.blur();await page.locator('#country-guess-form button').click();await expect(page.locator('[data-country-suggestion]').first()).toBeVisible();await expect(remaining).toContainText('5 guesses left');
+ await input.fill('United Sta');await input.press('Enter');await expect(remaining).toContainText('4 guesses left');await expect(page.locator('.country-board')).toContainText('United States');
+ await input.fill('United States');await input.press('Enter');await expect(remaining).toContainText('4 guesses left');await expect(page.locator('.guess-status')).toContainText('already tried');
+ await input.fill('Zambia');await input.press('Enter');await expect(remaining).toContainText('3 guesses left');
+});
+
+test('submitted answers keep Next round visible in a short phone viewport',async({page})=>{
+ await page.setViewportSize({width:390,height:500});await page.emulateMedia({reducedMotion:'reduce'});await page.goto('/world/?game=RF-001&review=1');await dismissInstructions(page);await page.getByRole('button',{name:'Start puzzle',exact:true}).click();
+ for(let i=0;i<5;i++){await page.getByRole('button',{name:'Give up',exact:true}).click();const next=page.locator('#next');const box=await next.boundingBox();expect(box.y).toBeGreaterThanOrEqual(0);expect(box.y+box.height).toBeLessThanOrEqual(500);await next.click();}
+});
+
+test('shared instructions show once while each game retains its help button',async({page})=>{
+ await page.goto('/world/?game=RF-001&review=1');await expect(page.locator('#how-to-play-dialog')).toBeVisible();await page.getByRole('button',{name:'Got it',exact:true}).click();
+ for(const url of ['/nfl/?review=1&day=1','/pop/?review=1','/mlb/?review=1&day=1']){await page.goto(url);await expect(page.getByRole('button',{name:'Start puzzle',exact:true})).toBeVisible();await expect(page.locator('#how-to-play-dialog')).not.toBeVisible();await page.getByRole('button',{name:'How to play',exact:true}).click();await expect(page.locator('#how-to-play-dialog')).toBeVisible();await page.getByRole('button',{name:'Got it',exact:true}).click();}
+});

@@ -23,7 +23,7 @@
     container.setAttribute('aria-label', 'Daily streak');
     const caption = !storage ? 'Scores aren’t saved in this browser.' : data.todayComplete ? 'Today complete' : 'Finish any game to count today';
     if (compact) {
-      container.innerHTML = `<p class="history-streak-ack">${!storage ? caption : data.todayComplete ? `Day complete · <strong>${count(current)}</strong>-day streak` : `<strong>${count(current)}</strong>-day streak · Finish a game today`}</p>`;
+      container.innerHTML = `<p class="history-streak-ack">${!storage ? caption : data.todayComplete ? `Streak saved · <strong>${count(current)}</strong>-day streak` : `<strong>${count(current)}</strong>-day streak · Finish a game today`}</p>`;
       return data;
     }
     container.innerHTML = `<div class="history-streak-summary"><p class="history-streak-current"><strong>${count(current)}</strong><span>day streak</span></p></div>${compact ? '' : `<ol class="history-week" aria-label="Last seven days">${(data.week || []).map(day => `<li class="${day.played ? 'is-played ' : ''}${day.today ? 'is-today ' : ''}${day.future ? 'is-future' : ''}"${day.today ? ' aria-current="date"' : ''}><span class="history-week-label" aria-hidden="true">${escape(String(day.label || '').slice(0, 1))}</span><span class="history-week-mark" aria-hidden="true">${day.played ? '✓' : day.today ? '·' : ''}</span><span class="history-sr-only">${escape(day.date)}: ${day.played ? 'completed' : day.future ? 'upcoming' : day.today ? 'today, not completed' : 'not played'}</span></li>`).join('')}</ol>`}<p class="history-streak-caption history-sr-only">${caption}</p>`;

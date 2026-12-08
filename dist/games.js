@@ -43,13 +43,13 @@
     }
   }
   const escape=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-  function cards(games,{exclude,storage,prioritize=false}={}){
+  function cards(games,{exclude,storage,prioritize=false,checkingProgress=false}={}){
     if(storage===undefined)try{storage=globalThis.GoFigureStorage||localStorage;}catch{storage=null;}
-    let items=games.filter(g=>g.id!==exclude).map(g=>withProgress(g,storage));
+    let items=games.filter(g=>g.id!==exclude).map(g=>checkingProgress&&g.status==='available'?{...g,status:'checking'}:withProgress(g,storage));
     if(prioritize){const priority={started:0,new:1,played:2,unavailable:3,error:4};items.sort((a,b)=>priority[a.status]-priority[b.status]);}
-    return items.map(g=>{const played=g.status==='played',started=g.status==='started',available=played||started||g.status==='new';const label=played?'Review':started?'Continue':g.status==='error'?'Open':'Play';
-      const status=g.status==='loading'?'<span>Loading…</span>':played?`<span>Played</span><strong class="game-score">${g.score}/15</strong>`:started?`<span>Round ${g.round} of 5</span><strong class="game-score">${g.score}/15</strong>`:g.status==='unavailable'?'<span>Not scheduled</span>':g.status==='error'?'<span>Couldn’t load</span>':'<span>Not played</span>';
-      return `<article class="game-tile ${played?'is-played':available?'is-available':'is-unavailable'}" data-game="${g.id}" data-progress-state="${g.status}"><img class="game-icon" src="${g.icon}" alt="" width="154" height="97"><div class="game-identity"><h2>${g.name}</h2><p>${escape(g.theme|| (g.status==='loading'?'\u00a0':g.status==='error'?'Try opening the game':'Check back soon'))}</p></div><div class="game-status">${status}${g.status==='loading'?'':`<button type="button" class="score-history-link" data-score-history="${g.id}" aria-label="Your ${g.name} scores">Scores</button>`}</div>${g.status==='unavailable'||g.status==='loading'?'':`<a class="game-action" href="${g.href}" data-game-id="${g.id}" data-edition="${escape(g.edition||'')}" data-progress="${g.status}" aria-label="${label} ${g.name}">${label}<span aria-hidden="true">→</span></a>`}</article>`;
+    return items.map(g=>{const played=g.status==='played',started=g.status==='started',available=played||started||g.status==='new'||g.status==='checking';const label=played?'Review':started?'Continue':['error','checking'].includes(g.status)?'Open':'Play';
+      const status=g.status==='checking'?'<span>Checking scores…</span>':g.status==='loading'?'<span>Loading…</span>':played?`<span>Played</span><strong class="game-score">${g.score}/15</strong>`:started?`<span>Round ${g.round} of 5</span><strong class="game-score">${g.score}/15</strong>`:g.status==='unavailable'?'<span>Not scheduled</span>':g.status==='error'?'<span>Couldn’t load</span>':'<span>Not played</span>';
+      return `<article class="game-tile ${played?'is-played':available?'is-available':'is-unavailable'}" data-game="${g.id}" data-progress-state="${g.status}"><img class="game-icon" src="${g.icon}" alt="" width="154" height="97"><div class="game-identity"><h2>${g.name}</h2><p>${escape(g.theme|| (g.status==='loading'?'\u00a0':g.status==='error'?'Try opening the game':'Check back soon'))}</p></div><div class="game-status">${status}${g.status==='loading'||g.status==='checking'||(!played&&!started&&!(globalThis.GoFigureHistory?.stats(storage,g.id)?.played>0))?'':`<button type="button" class="score-history-link" data-score-history="${g.id}" aria-label="Your ${g.name} scores">History</button>`}</div>${g.status==='unavailable'||g.status==='loading'?'':`<a class="game-action" href="${g.href}" data-game-id="${g.id}" data-edition="${escape(g.edition||'')}" data-progress="${g.status}" aria-label="${label} ${g.name}">${label}<span aria-hidden="true">→</span></a>`}</article>`;
     }).join('');
   }
   function dailySummary(games,{storage}={}) {
@@ -60,10 +60,21 @@
     return {games:available,points:available.reduce((sum,g)=>sum+(g.score||0),0),possible:available.length*15,
       incomplete,allComplete:!incomplete&&available.length>0&&available.every(g=>g.status==='played'),hasActivity:available.some(g=>g.status==='started'||g.status==='played')};
   }
+  function shareDateLabel(date=pacificDate()) {
+    return new Intl.DateTimeFormat('en-US',{timeZone:'UTC',month:'short',day:'numeric',year:'numeric'}).format(new Date(date+'T00:00:00Z'));
+  }
+  function gameShareText({game,date=pacificDate(),theme='',rounds,pointsByRound=[2,2,2,4,5]}) {
+    const definition=definitions.find(item=>item.id===game);
+    if(!definition || !Array.isArray(rounds) || rounds.length!==5)return '';
+    const scores=rounds.map(round=>Number.isFinite(round.score)?round.score:0);
+    const total=scores.reduce((sum,score)=>sum+score,0),possible=pointsByRound.reduce((sum,score)=>sum+score,0);
+    const squares=scores.map((score,index)=>score===pointsByRound[index]?'🟩':score>0?'🟨':'❌').join(' ');
+    return [`Go Figure: ${definition.name} · ${shareDateLabel(date)}`,theme,`I scored ${total}/${possible}. Can you beat me?`,squares,`https://playgofigure.com${definition.href}?ref=scorecard`].filter(Boolean).join('\n');
+  }
   function dailyShareText(summary,date=pacificDate()) {
     if(summary.incomplete||!summary.games.length)return '';
-    const label=new Intl.DateTimeFormat('en-US',{timeZone:'UTC',month:'short',day:'numeric',year:'numeric'}).format(new Date(date+'T00:00:00Z'));
-    const lines=summary.games.map(g=>`${g.shareIcon||'🎮'} ${g.name}: ${g.status==='new'?'Not played':`${g.score}/15${g.status==='started'?' · Playing':''}`}`);
+    const label=shareDateLabel(date);
+    const lines=summary.games.map(g=>`${g.shareIcon||'🎮'} ${definitions.find(item=>item.id===g.id)?.name||g.name}: ${g.status==='new'?'Not played':`${g.score}/15${g.status==='started'?' · Playing':''}`}`);
     return [`Go Figure · ${label}`,...lines,`Total: ${summary.points}/${summary.possible}`,'Can you beat me?','https://playgofigure.com/?ref=scorecard'].join('\n');
   }
   function bindTracking(container,from){if(container.dataset.gameLinksBound)return;container.dataset.gameLinksBound='true';container.addEventListener('click',e=>{const link=e.target.closest('[data-game-id]');if(link)window.GoFigureAnalytics?.track('game_selected',{game:link.dataset.gameId,edition:link.dataset.edition,from,status:link.dataset.progress});});}
@@ -113,15 +124,19 @@
       };
     }
     const copy=results.querySelector('#copy');
-    copy.className=complete?'text-button':'primary';
+    copy.className='text-button';
     copy.textContent=complete?'Share this game':'Share score';
     copy.closest('.controls').classList.toggle('has-daily-share',complete);
     container.hidden=complete;
-    document.body.classList.toggle('has-other-games',!complete);
+    document.body.classList.remove('has-other-games');
     if(complete)return;
-    container.innerHTML='<h2>Play another game</h2><div class="game-menu">'+cards(games,{exclude,prioritize:true})+'</div>';
+    container.innerHTML='<h2>Play next</h2><div class="game-menu">'+cards(games,{exclude,prioritize:true})+'</div>';
+    results.querySelector('.scorecard-top').after(container);
+    const menu=container.querySelector('.game-menu'), alternatives=[...menu.children].slice(1);
+    if(alternatives.length){const more=document.createElement('details');more.className='next-game-alternatives';more.innerHTML='<summary>More games</summary><div class="game-menu"></div>';more.querySelector('.game-menu').append(...alternatives);container.append(more);}
+    for(const tile of container.querySelectorAll('.game-tile')){const action=tile.querySelector('.game-action');if(action){const arrow=document.createElement('span');arrow.setAttribute('aria-hidden','true');arrow.textContent='→';action.replaceChildren(document.createTextNode(action.getAttribute('aria-label')+' '),arrow);}}
     bindTracking(container,'scorecard');
   }
   if(typeof window!=='undefined'&&window.addEventListener){const refresh=()=>{const c=document.querySelector('#other-games');if(c&&c.dataset.exclude&&document.querySelector('#game .results'))mountRecommendations(c,c.dataset.exclude);};window.addEventListener('storage',refresh);window.addEventListener('pageshow',refresh);window.addEventListener('focus',refresh);document.addEventListener('visibilitychange',()=>{if(!document.hidden)refresh();});setInterval(()=>{const c=document.querySelector('#other-games');if(!document.hidden&&c?.dataset.date&&c.dataset.date!==pacificDate())refresh();},60000);}
-  return {definitions,pacificDate,storageKey,progress,releaseFor,loadDailyGames,cards,syncHistory,dailySummary,dailyShareText,shareDailyScores,bindTracking,mountRecommendations};
+  return {definitions,pacificDate,storageKey,progress,releaseFor,loadDailyGames,cards,syncHistory,dailySummary,gameShareText,dailyShareText,shareDailyScores,bindTracking,mountRecommendations};
 });

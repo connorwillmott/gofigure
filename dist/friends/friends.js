@@ -15,6 +15,11 @@
  const bindScope=()=>content.querySelectorAll('[data-scope]').forEach(button=>button.onclick=()=>{scope=button.dataset.scope;if(scope==='friends'&&!social.user)signedOut();else board();});
  const notifyAccount=()=>{if(embedded&&initialUser!==(social.user?.id||null))parent.postMessage({type:'gf-leaderboard-account'},location.origin);};
  if(embedded)document.addEventListener('keydown',event=>{if(event.key==='Escape'&&!document.querySelector('dialog[open]'))parent.postMessage({type:'gf-leaderboard-close'},location.origin);});
+ const draftKey='gf-sign-in-draft-v1';
+ let signInDraft=null;
+ try{const saved=JSON.parse(sessionStorage.getItem(draftKey));if(saved&&typeof saved.email==='string'&&saved.email.length<=254&&saved.expiresAt>Date.now()&&Number.isFinite(saved.resendAt))signInDraft=saved;else sessionStorage.removeItem(draftKey);}catch{}
+ const saveDraft=()=>{signInDraft={email,resendAt:Date.now()+60000,expiresAt:Date.now()+15*60000};try{sessionStorage.setItem(draftKey,JSON.stringify(signInDraft));}catch{}};
+ const clearDraft=()=>{signInDraft=null;try{sessionStorage.removeItem(draftKey);}catch{}};
  const message=s=>{status.textContent=s;};
  const formError=(node,error)=>{node.textContent=error.message||'Could not connect. Try again.';};
  await social.ready;
@@ -28,14 +33,16 @@
   message('');document.querySelector('#account-button').hidden=true;
   content.innerHTML=`<section class="friends-panel">${scopeNav()}<h2>Play with your friends</h2><p class="friends-copy">Compare today’s total across all games, or choose one game. Sign in to save finished scores across devices.</p>${invite?'<p>A friend invited you. Sign in to see who.</p>':''}<form id="email-form"><label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email" required maxlength="254"><button type="submit">Send a code</button><p id="login-status" role="status"></p></form><p class="friends-note">You can keep playing without an account.</p></section>`;
   bindScope();
-  document.querySelector('#email-form').onsubmit=async event=>{event.preventDefault();const button=event.target.querySelector('button'),note=document.querySelector('#login-status');email=event.target.email.value.trim();button.disabled=true;note.textContent='Sending…';try{await social.requestCode(email);codeEntry();}catch(error){formError(note,error);button.disabled=false;}};
+  document.querySelector('#email-form').onsubmit=async event=>{event.preventDefault();const button=event.target.querySelector('button'),note=document.querySelector('#login-status');email=event.target.email.value.trim();button.disabled=true;note.textContent='Sending…';try{await social.requestCode(email);saveDraft();codeEntry();}catch(error){formError(note,error);button.disabled=false;}};
  }
  function codeEntry(){
   content.innerHTML=`<section class="friends-panel"><h2>Check your email</h2><p>Tap Sign in in the email sent to ${esc(email)}, or enter its code here.</p><form id="code-form"><label for="code">Sign-in code</label><input id="code" name="code" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6,8}" maxlength="8" required><button type="submit">Sign in</button><p id="code-status" role="status"></p></form><button class="plain" id="change-email" type="button">Use another email</button><button class="plain" id="resend" type="button" disabled>Resend code</button></section>`;
-  document.querySelector('#code').focus();const resend=document.querySelector('#resend');setTimeout(()=>{if(resend.isConnected)resend.disabled=false;},60000);
-  resend.onclick=async()=>{resend.disabled=true;try{await social.requestCode(email,{resend:true});document.querySelector('#code-status').textContent='New code sent.';}catch(error){formError(document.querySelector('#code-status'),error);}setTimeout(()=>{if(resend.isConnected)resend.disabled=false;},60000);};
-  document.querySelector('#change-email').onclick=signedOut;
-  document.querySelector('#code-form').onsubmit=async event=>{event.preventDefault();const button=event.target.querySelector('button');button.disabled=true;try{await social.verifyCode(email,event.target.code.value.trim());await initialize();}catch(error){formError(document.querySelector('#code-status'),error);button.disabled=false;}};
+  document.querySelector('#code').focus();const resend=document.querySelector('#resend');
+  function updateResend(){if(!resend.isConnected)return;const seconds=Math.max(0,Math.ceil(((signInDraft?.resendAt||0)-Date.now())/1000));resend.disabled=seconds>0;resend.textContent=seconds?`Resend in ${seconds}s`:'Resend code';if(seconds)setTimeout(updateResend,500);}
+  updateResend();
+  resend.onclick=async()=>{saveDraft();updateResend();try{await social.requestCode(email,{resend:true});document.querySelector('#code-status').textContent='New code sent.';}catch(error){formError(document.querySelector('#code-status'),error);}};
+  document.querySelector('#change-email').onclick=()=>{clearDraft();signedOut();};
+  document.querySelector('#code-form').onsubmit=async event=>{event.preventDefault();const button=event.target.querySelector('button');button.disabled=true;try{await social.verifyCode(email,event.target.code.value.trim());clearDraft();await initialize();}catch(error){formError(document.querySelector('#code-status'),error);button.disabled=false;}};
  }
  async function initialize(){
   try{profile=await social.api('profile');document.querySelector('#account-button').hidden=false;document.querySelector('#display-name').value=profile.name;if(profile.needsName){chooseName();return;}await claimFinished();if(invite)await invitation();else await board();}catch(error){if(error.status===401){await signedOut();message('Please sign in again.');return;}message(error.message);content.innerHTML='<button id="retry" type="button">Try again</button>';document.querySelector('#retry').onclick=initialize;}
@@ -96,5 +103,5 @@
   const button=document.createElement('button');button.type='button';button.textContent='Add to my private history';button.onclick=async()=>{button.disabled=true;try{localStorage.setItem('gf-guest-history-claimed',social.user.id);for(let i=0;i<records.length;i+=100)await social.api('imports',{method:'POST',data:{records:records.slice(i,i+100)}});await social.syncHistory();note.textContent='Past scores added to your private history.';button.remove();}catch(error){formError(note,error);button.disabled=false;}};host.append(button);
  };
  document.querySelector('#delete-account').onclick=async event=>{if(document.querySelector('#delete-confirm').value!=='DELETE'){document.querySelector('#profile-status').textContent='Type DELETE to confirm.';return;}event.target.disabled=true;try{await social.api('account',{method:'DELETE',data:{confirm:'DELETE'}});await social.clearDeletedAccount();}catch(error){formError(document.querySelector('#profile-status'),error);event.target.disabled=false;}};
- if(social.user)await initialize();else if(scope==='world')await worldBoard();else await signedOut();
+ if(social.user){clearDraft();await initialize();}else if(signInDraft){email=signInDraft.email;codeEntry();}else if(scope==='world')await worldBoard();else await signedOut();
 })();

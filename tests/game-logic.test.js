@@ -447,11 +447,9 @@ test('site metadata, structured data, crawler rules, and sitemap stay aligned', 
 
 test('scorecard links use the canonical game route without edition selection', () => {
   const game = fs.readFileSync(path.join(root, 'dist/game.js'), 'utf8');
-  assert.match(game, /new URL\("https:\/\/playgofigure\.com\/world\/"\)/);
-  assert.ok(game.includes('I scored ${total}/${MAX_GAME_POINTS}. Can you beat me?\\n${squares}'));
+  assert.match(game, /GoFigureGames\.gameShareText/);
   assert.match(game, /window\.GoFigureShare\.shareText/);
   assert.doesNotMatch(game, /solved · .*partial · .*missed/i);
-  assert.match(game, /if \(football\) \{\s+shareUrl\.pathname = "\/nfl\/";/);
   assert.doesNotMatch(game, /shareUrl\.searchParams\.set\("day"/);
   assert.doesNotMatch(game, /history\.replaceState/);
 });

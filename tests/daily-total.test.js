@@ -29,7 +29,7 @@ test('a missing game blocks incomplete totals from being shared',()=>{
 test('daily shares use the Pacific date, each game, partial state and the root referral link',()=>{
  const summary=api.dailySummary(games,{storage:storage({'today-country':state([2,2,1,3,4]),'today-nfl':state([2,1,null,null,null],2)})});
  const text=api.dailyShareText(summary,'2026-12-05');
- assert.match(text,/Dec 5, 2026/);assert.match(text,/🌍 Country: 12\/15/);assert.match(text,/🏈 NFL: 3\/15 · Playing/);assert.match(text,/🎬 Pop Culture: Not played/);assert.match(text,/Total: 15\/45/);assert.match(text,/Can you beat me\?/);assert.ok(text.endsWith('https://playgofigure.com/?ref=scorecard'));assert.doesNotMatch(text,/game=|RF-/);
+ assert.match(text,/Dec 5, 2026/);assert.match(text,/🌍 World: 12\/15/);assert.match(text,/🏈 NFL: 3\/15 · Playing/);assert.match(text,/🎬 Pop Culture: Not played/);assert.match(text,/Total: 15\/45/);assert.match(text,/Can you beat me\?/);assert.ok(text.endsWith('https://playgofigure.com/?ref=scorecard'));assert.doesNotMatch(text,/game=|RF-/);
 });
 test('only current edition keys contribute, preserving yesterday and malformed saves',()=>{
  const summary=api.dailySummary(games,{storage:storage({'yesterday-country':state([2,2,2,4,5]),'today-nfl':{broken:true}})});
