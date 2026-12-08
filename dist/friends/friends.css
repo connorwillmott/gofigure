@@ -4,3 +4,26 @@
 .friends-embedded{background:var(--paper);color:var(--ink)}.friends-embedded>.hub-mast{display:none}.friends-embedded .friends-shell{width:100%;max-width:none;padding:0 0 20px}.friends-embedded .friends-heading{margin:0;justify-content:flex-end;padding:6px 16px}.friends-embedded .friends-heading h1{display:none}.friends-embedded .friends-heading button{color:var(--ink);font-size:13px;min-height:36px;padding:6px 8px}.friends-embedded #friends-status{margin:0 16px;font-size:13px}.friends-embedded #friends-status:empty{display:none}.friends-embedded .friends-panel{padding:12px 18px}.friends-embedded .friends-board caption{font-size:20px}.world-join{border-top:1px solid #2339bd55;margin-top:16px;padding-top:8px}.world-join p{font-size:14px}
 .friends-embedded .friends-shell>.friends-note{margin:12px 18px;font-size:12px}
 .friends-panel .global-signup-choice{display:grid;grid-template-columns:20px minmax(0,1fr);gap:10px;align-items:start;margin:18px 0 6px;font-size:15px;line-height:1.4;cursor:pointer}.friends-panel .global-signup-choice input{width:20px;height:20px;min-height:20px;margin:1px 0 0;padding:0;accent-color:var(--ink)}.global-signup-choice small{display:block;font-size:12px;font-weight:500;margin-top:4px}
+
+/* Standings take priority: two compact filters and quiet account access. */
+.leaderboard-filters{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;margin:0 0 18px}
+.friends-panel .leaderboard-filters label{display:block;margin:0;font-size:12px;font-weight:500}
+.leaderboard-filters select{display:block;width:100%;min-height:44px;height:44px;margin-top:5px;padding:9px 26px 9px 10px;border:1px solid #2339bd66;border-radius:0;background:var(--paper);color:var(--ink);font:600 16px/1.3 "Avenir Next","Helvetica Neue",Arial,sans-serif}
+.leaderboard-filters select:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.leaderboard-today{align-self:end;justify-self:end;display:flex;align-items:center;min-height:44px;font-size:14px}
+.friends-board{table-layout:fixed}
+.friends-board caption{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.friends-board th{font-size:10px;padding:0 6px 9px;font-weight:600;letter-spacing:.04em}
+.friends-board th:first-child{width:40px}.friends-board th:last-child{width:104px;text-align:right}
+.friends-board td{padding:13px 6px;font-size:16px}.friends-board td:first-child{width:40px;font-size:14px}.friends-board td:last-child{font-size:17px}
+.friends-board small{font-size:11px;margin-top:3px}.friend-name{font-weight:650}
+.friends-scope{margin-bottom:16px;gap:22px;padding-right:76px}.friends-scope button{font-size:17px;min-height:44px}
+.friends-embedded .friends-shell{position:relative}
+.friends-embedded .friends-heading{position:absolute;right:16px;top:9px;margin:0;padding:0;z-index:1}
+.friends-embedded .friends-heading button{min-height:44px;padding:8px 0;border:0;text-decoration:underline;text-underline-offset:3px;font-size:13px;font-weight:500}
+.friends-embedded .friends-panel{padding:10px 18px 18px}
+#account-friends p{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0;border-bottom:1px solid #2339bd40;min-height:44px}
+#account-friends span{overflow-wrap:anywhere}#account-friends button{flex-shrink:0;font-size:14px}
+@media(max-width:360px){.friends-embedded .friends-panel{padding-inline:14px}.friends-board th:last-child{width:92px}.leaderboard-filters{gap:10px}.friends-embedded .friends-heading{right:14px}}
+
+.friends-embedded #friends-status:not(:empty){padding-top:54px}

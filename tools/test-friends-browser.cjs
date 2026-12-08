@@ -31,14 +31,14 @@ async function fixture(context,{signedIn=true}={}){
  const outputs=[];
  for(const viewport of [{width:390,height:844},{width:320,height:700},{width:1280,height:900}]){
   const context=await browser.newContext({viewport}),calls=await fixture(context),page=await context.newPage(),errors=[];page.on('pageerror',e=>errors.push(e.message));
-  await page.goto(base+'/friends/');await page.getByRole('table').waitFor();assert.equal(await page.locator('button[data-filter=all]').getAttribute('aria-pressed'),'true');assert.equal(await page.locator('button[data-period=today]').getAttribute('aria-pressed'),'true');
+  await page.goto(base+'/friends/');await page.getByRole('table').waitFor();assert.equal(await page.getByLabel('Game',{exact:true}).inputValue(),'all');assert.equal(await page.getByLabel('When',{exact:true}).inputValue(),'today');
   assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
   const shot='/tmp/friends-'+viewport.width+'.png';await page.screenshot({path:shot,fullPage:true});outputs.push(shot);
-  await page.getByRole('button',{name:'Last 7 days',exact:true}).click();await page.waitForFunction(()=>document.querySelector('[data-period=week]')?.getAttribute('aria-pressed')==='true');assert.equal(calls.at(-1).query.period,'week');
-  await page.getByRole('button',{name:'NFL',exact:true}).click();await page.waitForFunction(()=>document.querySelector('[data-filter=nfl]')?.getAttribute('aria-pressed')==='true');
+  await page.getByLabel('When',{exact:true}).selectOption('week');await page.waitForFunction(()=>document.querySelector('.friends-board caption')?.textContent.includes('Last 7 days'));assert.equal(calls.at(-1).query.period,'week');
+  await page.getByLabel('Game',{exact:true}).selectOption('nfl');await page.waitForFunction(()=>document.querySelector('.friends-board caption')?.textContent.includes('NFL'));
   await page.getByRole('button',{name:'Account',exact:true}).click();await page.getByLabel('Display name').fill('New name');await page.getByRole('button',{name:'Save name'}).click();await page.waitForFunction(()=>!document.querySelector('#account-dialog').open);
   assert(calls.some(c=>c.action==='profile'&&c.data?.displayName==='New name'));
-  await page.getByRole('button',{name:'Remove / block'}).click();await page.getByRole('button',{name:'Remove',exact:true}).click();await page.waitForFunction(()=>!document.querySelector('#confirm-dialog').open);assert(calls.some(c=>c.action==='remove'&&c.data.id===other));
+  await page.getByRole('button',{name:'Account',exact:true}).click();await page.getByRole('button',{name:'Manage Sam',exact:true}).click();await page.getByRole('button',{name:'Remove',exact:true}).click();await page.waitForFunction(()=>!document.querySelector('#confirm-dialog').open);assert(calls.some(c=>c.action==='remove'&&c.data.id===other));
   await page.getByRole('button',{name:'Invite a friend',exact:true}).click();await page.getByRole('button',{name:'Share invite',exact:true}).waitFor();assert.match(await page.locator('#invite-text').inputValue(),/\/friends\/#invite=/);
   assert.deepEqual(errors,[]);await context.close();
  }

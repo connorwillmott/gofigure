@@ -101,3 +101,7 @@
  .home-play-area #daily-games{min-height:calc(var(--game-count,4)*116px + (var(--game-count,4) - 1)*10px)}
 }
 @media(max-width:360px){.home-play-area .game-tile{grid-template-columns:30px minmax(0,1fr) 76px;gap:3px 8px;padding:10px}.home-play-area .game-icon{width:30px;height:36px}.home-play-area .game-action{min-width:76px;font-size:13px;padding:7px;gap:4px}.home-play-area .game-identity h2{font-size:20px}}
+/* The sheet title does not compete with the filter and table headings. */
+.leaderboard-dialog>header{height:52px;padding:4px 14px}
+.leaderboard-dialog>header h2{font-size:21px;outline:0}
+.leaderboard-dialog iframe{height:calc(100% - 52px)}
