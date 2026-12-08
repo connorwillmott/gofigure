@@ -3,6 +3,8 @@ const {scopedStorage}=require('./storage');
 const config=window.GoFigureSocialConfig||{},enabled=config.enabled===true;
 let user=null,generation=0,sdk=null,inflight=null,accountResults={};
 const listeners=new Set();
+const track=(name,properties={})=>{try{window.GoFigureAnalytics?.track(name,properties);}catch{}};
+const authFailure=error=>error?.status===429?'rate_limited':error?.name==='AuthRetryableFetchError'||error?.name==='TypeError'?'network':'service';
 const emit=detail=>listeners.forEach(fn=>fn(detail));
 const safeStorage=()=>{try{return scopedStorage(localStorage,user?.id);}catch{return null;}};
 window.GoFigureStorage=safeStorage();
@@ -69,8 +71,8 @@ async function claimableToday(){
  return found;
 }
 window.GoFigureSocial={enabled,ready,api,subscribe(fn){listeners.add(fn);return()=>listeners.delete(fn);},get user(){return user;},get results(){return accountResults;},
- async requestCode(email){const {error}=await sdk.auth.signInWithOtp({email});if(error)throw Error('Could not send a code. Please try again shortly.');},
- async verifyCode(email,token){const {data,error}=await sdk.auth.verifyOtp({email,token,type:'email'});if(error||!data.user)throw Error('That code didn’t work. Check it or request a new one.');user=data.user;generation++;window.GoFigureStorage=safeStorage();await api('profile');emit();},
+ async requestCode(email,{resend=false}={}){track('sign_in_code_requested',{resend});let result;try{result=await sdk.auth.signInWithOtp({email});if(result.error)throw result.error;}catch(error){track('sign_in_code_request_failed',{resend,reason:authFailure(error)});throw Error('Could not send a code. Please try again shortly.');}track('sign_in_code_accepted',{resend});},
+ async verifyCode(email,token){track('sign_in_code_submitted');let data;try{const result=await sdk.auth.verifyOtp({email,token,type:'email'});if(result.error||!result.data.user)throw result.error||Error('Missing user');data=result.data;}catch(error){track('sign_in_failed',{reason:error?.code==='otp_expired'?'invalid_or_expired':authFailure(error)});throw Error('That code didn’t work. Check it or request a new one.');}user=data.user;generation++;window.GoFigureStorage=safeStorage();track('sign_in_succeeded');try{const profile=await api('profile');if(!profile.needsName)track('account_setup_completed',{firstTime:false});}catch(error){track('account_setup_failed',{stage:'profile'});throw error;}emit();},
  async signOut(){generation++;const old=user;user=null;window.GoFigureStorage=safeStorage();emit();const {error}=await sdk.auth.signOut({scope:'global'});if(error){user=old;window.GoFigureStorage=safeStorage();throw Error('Could not sign out. Please reconnect and try again.');}location.href='/';},
  async clearDeletedAccount(){generation++;user=null;window.GoFigureStorage=safeStorage();await sdk.auth.signOut({scope:'local'});location.href='/';},
  async review(game){if(user)await retry();return user?api('review',{query:{game}}):null;},

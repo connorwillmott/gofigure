@@ -7,6 +7,7 @@ async function setup(page,{signedIn=true,needsName=false}={}){
  await page.route('**/social-config.js',r=>r.fulfill({contentType:'text/javascript',body:"window.GoFigureSocialConfig={enabled:true,url:'http://127.0.0.1:4173/mock-supabase',publishableKey:'public-fixture'};"}));
  await page.route('**/mock-supabase/auth/v1/**',route=>{const path=new URL(route.request().url()).pathname;if(path.endsWith('/verify')){if(route.request().postDataJSON().token==='000000')return route.fulfill({status:400,json:{msg:'Invalid code',error_code:'otp_expired'}});return route.fulfill({json:session});}return route.fulfill({json:path.endsWith('/user')?user:{}});});
  let displayName='Alex',chosen=!needsName;
+ await page.route('**/analytics.js',r=>r.fulfill({contentType:'text/javascript',body:"window.__authEvents=[];window.__analyticsInitialUrl=location.href;window.GoFigureAnalytics={track:(name,properties={})=>window.__authEvents.push({name,properties})};"}));
  const calls=[];
  await page.route('**/api/social?*',async route=>{const request=route.request(),params=new URL(request.url()).searchParams,action=params.get('action'),data=request.postDataJSON();calls.push({action,data,params:Object.fromEntries(params)});let result={};
  if(action==='profile'){if(data?.displayName){displayName=data.displayName;chosen=true;}result={id:uid,name:displayName,needsName:!chosen};}
@@ -49,4 +50,31 @@ test('Friends: reconnect drains every queued result without crossing accounts',a
  await expect.poll(()=>calls.filter(c=>c.action==='results').length).toBe(4);
  expect(calls.filter(c=>c.action==='results').map(c=>c.data.game).sort()).toEqual(['country','mlb','nfl','pop']);
  expect(await page.evaluate(({uid,friend})=>({remaining:Object.keys(localStorage).filter(k=>k.startsWith(`gf-account:${uid}:social-pending:`)).length,other:!!localStorage.getItem(`gf-account:${friend}:social-pending:nfl:2026-12-07`)}),{uid,friend})).toEqual({remaining:0,other:true});
+});
+
+test('Friends: sign-in analytics distinguish email acceptance, invalid code and success without personal data',async({page})=>{
+ await setup(page,{signedIn:false,needsName:true});
+ const invite='b'.repeat(43);await page.goto('/friends/#invite='+invite);
+ expect(await page.evaluate(()=>window.__analyticsInitialUrl)).not.toContain(invite);
+ await page.getByLabel('Email',{exact:true}).fill('test@example.invalid');await page.getByRole('button',{name:'Send a code'}).click();
+ await page.getByLabel('Sign-in code').fill('000000');await page.getByRole('button',{name:'Sign in',exact:true}).click();await expect(page.locator('#code-status')).toContainText('That code didn’t work');
+ await page.getByLabel('Sign-in code').fill('12345678');await page.getByRole('button',{name:'Sign in',exact:true}).click();
+ await page.locator('#name-form').getByLabel('Display name',{exact:true}).fill('Private nickname');await page.getByRole('button',{name:'Continue',exact:true}).click();await expect(page.getByRole('button',{name:'Accept invite'})).toBeVisible();
+ const events=await page.evaluate(()=>window.__authEvents);
+ for(const name of ['friends_opened','sign_in_code_requested','sign_in_code_accepted','sign_in_code_submitted','sign_in_failed','sign_in_succeeded','account_setup_completed'])expect(events.some(e=>e.name===name)).toBe(true);
+ expect(events.find(e=>e.name==='sign_in_failed').properties.reason).toBe('invalid_or_expired');
+ expect(events.filter(e=>e.name==='sign_in_succeeded')).toHaveLength(1);
+ for(const value of ['test@example.invalid','000000','12345678','Private nickname',invite])expect(JSON.stringify(events)).not.toContain(value);
+});
+
+test('Friends: a rejected email request logs failure rather than accepted delivery',async({page})=>{
+ await setup(page,{signedIn:false});await page.route('**/mock-supabase/auth/v1/otp',r=>r.fulfill({status:429,json:{msg:'Rate limited',error_code:'over_email_send_rate_limit'}}));
+ await page.goto('/friends/');await page.getByLabel('Email',{exact:true}).fill('test@example.invalid');await page.getByRole('button',{name:'Send a code'}).click();await expect(page.locator('#login-status')).toContainText('Could not send');
+ const events=await page.evaluate(()=>window.__authEvents);expect(events.some(e=>e.name==='sign_in_code_accepted')).toBe(false);expect(events.find(e=>e.name==='sign_in_code_request_failed').properties.reason).toBe('rate_limited');
+});
+
+test('Friends: backend setup failure is not reported as a bad sign-in code',async({page})=>{
+ await setup(page,{signedIn:false});await page.route('**/api/social?action=profile',r=>r.fulfill({status:503,json:{error:'Could not connect.'}}));
+ await page.goto('/friends/');await page.getByLabel('Email',{exact:true}).fill('test@example.invalid');await page.getByRole('button',{name:'Send a code'}).click();await page.getByLabel('Sign-in code').fill('12345678');await page.getByRole('button',{name:'Sign in',exact:true}).click();await expect(page.locator('#code-status')).toContainText('Could not connect');
+ const events=await page.evaluate(()=>window.__authEvents);expect(events.filter(e=>e.name==='sign_in_succeeded')).toHaveLength(1);expect(events.filter(e=>e.name==='account_setup_failed')).toHaveLength(1);expect(events.some(e=>e.name==='sign_in_failed')).toBe(false);
 });
