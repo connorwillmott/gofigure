@@ -38,3 +38,15 @@ test('Friends: an invalid code keeps the form usable for another try',async({pag
 test('Friends: a new account chooses a display name before viewing the board',async({page})=>{await setup(page,{needsName:true});await page.goto('/friends/');await expect(page.getByRole('heading',{name:'Choose a display name'})).toBeVisible();await page.locator('#name-form').getByLabel('Display name',{exact:true}).fill('Lana');await page.getByRole('button',{name:'Continue',exact:true}).click();await expect(page.getByRole('table')).toBeVisible();});
 
 test('Friends: a nickname is saved and shown after reloading',async({page})=>{await setup(page,{needsName:true});await page.goto('/friends/');await page.locator('#name-form').getByLabel('Display name',{exact:true}).fill('@numbers_guy');await page.getByRole('button',{name:'Continue',exact:true}).click();await expect(page.locator('.mine .friend-name')).toHaveText('@numbers_guy (you)');await page.reload();await expect(page.locator('.mine .friend-name')).toHaveText('@numbers_guy (you)');await expect(page.locator('#name-form')).toHaveCount(0);});
+
+test('Friends: reconnect drains every queued result without crossing accounts',async({page})=>{
+ const calls=await setup(page);
+ await page.addInitScript(({uid,friend})=>{
+  for(const game of ['country','pop','nfl','mlb'])localStorage.setItem(`gf-account:${uid}:social-pending:${game}:2026-12-07`,JSON.stringify({owner:uid,game,date:'2026-12-07',edition:'fixture',transcript:{version:2,rounds:[]},contentHash:'a'.repeat(64)}));
+  localStorage.setItem(`gf-account:${friend}:social-pending:nfl:2026-12-07`,JSON.stringify({owner:friend,game:'nfl'}));
+ },{uid,friend});
+ await page.goto('/friends/');
+ await expect.poll(()=>calls.filter(c=>c.action==='results').length).toBe(4);
+ expect(calls.filter(c=>c.action==='results').map(c=>c.data.game).sort()).toEqual(['country','mlb','nfl','pop']);
+ expect(await page.evaluate(({uid,friend})=>({remaining:Object.keys(localStorage).filter(k=>k.startsWith(`gf-account:${uid}:social-pending:`)).length,other:!!localStorage.getItem(`gf-account:${friend}:social-pending:nfl:2026-12-07`)}),{uid,friend})).toEqual({remaining:0,other:true});
+});
