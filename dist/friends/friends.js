@@ -25,10 +25,10 @@
   document.querySelector('#code-form').onsubmit=async event=>{event.preventDefault();const button=event.target.querySelector('button');button.disabled=true;try{await social.verifyCode(email,event.target.code.value.trim());await initialize();}catch(error){formError(document.querySelector('#code-status'),error);button.disabled=false;}};
  }
  async function initialize(){
-  try{profile=await social.api('profile');document.querySelector('#account-button').hidden=false;document.querySelector('#display-name').value=profile.name;if(profile.needsName){chooseName();return;}if(invite)await invitation();else await board();}catch(error){message(error.message);content.innerHTML='<button id="retry" type="button">Try again</button>';document.querySelector('#retry').onclick=initialize;}
+  try{profile=await social.api('profile');document.querySelector('#account-button').hidden=false;document.querySelector('#display-name').value=profile.name;if(profile.needsName){chooseName();return;}if(invite)await invitation();else await board();}catch(error){if(error.status===401){await signedOut();message('Please sign in again.');return;}message(error.message);content.innerHTML='<button id="retry" type="button">Try again</button>';document.querySelector('#retry').onclick=initialize;}
  }
  function chooseName(){
-  message('');content.innerHTML='<section class="friends-panel"><h2>What should friends call you?</h2><form id="name-form"><label for="new-name">Your name</label><input id="new-name" autocomplete="nickname" maxlength="30" required><button type="submit">Continue</button><p id="name-status" role="status"></p></form></section>';
+  message('');content.innerHTML='<section class="friends-panel"><h2>Choose a display name</h2><p>Use your name or a nickname. This is what friends see.</p><form id="name-form"><label for="new-name">Display name</label><input id="new-name" autocomplete="nickname" maxlength="30" required><button type="submit">Continue</button><p id="name-status" role="status"></p></form></section>';
   document.querySelector('#new-name').focus();document.querySelector('#name-form').onsubmit=async event=>{event.preventDefault();const button=event.target.querySelector('button');button.disabled=true;try{profile=await social.api('profile',{method:'PATCH',data:{displayName:document.querySelector('#new-name').value}});document.querySelector('#display-name').value=profile.name;if(invite)await invitation();else await board();}catch(error){formError(document.querySelector('#name-status'),error);button.disabled=false;}};
  }
  async function invitation(){

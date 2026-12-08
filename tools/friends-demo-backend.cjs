@@ -12,7 +12,7 @@ async function demoBackend(){
  for(const file of fs.readdirSync(path.join(root,'supabase/migrations')).filter(x=>x.endsWith('.sql')).sort())await db.exec(fs.readFileSync(path.join(root,'supabase/migrations',file),'utf8'));
  for(const [id,name]of [[A,'Alex'],[B,'Sam']]){
   await db.query('insert into auth.users values($1,$2,now(),false,null)',[id,name.toLowerCase()+'@example.invalid']);
-  await db.query('insert into public.gf_profiles(user_id,display_name,name_chosen) values($1,$2,true)',[id,name]);
+  await db.query('insert into public.gf_profiles(user_id,display_name,name_chosen) values($1,$2,false)',[id,name]);
  }
  await db.query('insert into public.gf_friendships(user_low,user_high) values($1,$2)',[A,B]);
  const userFor=id=>({id,email:(id===A?'alex':'sam')+'@example.invalid',email_confirmed_at:new Date().toISOString(),last_sign_in_at:new Date().toISOString(),role:'authenticated',aud:'authenticated',is_anonymous:false});

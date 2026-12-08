@@ -2,6 +2,8 @@
 const http=require('node:http'),fs=require('node:fs'),path=require('node:path');
 try{process.loadEnvFile(path.resolve(__dirname,'../.env.local'));}catch(error){if(error.code!=='ENOENT')throw error;}
 const demo=process.argv.includes('--demo'),root=path.resolve(__dirname,'../dist');
+const hosted=process.argv.includes('--hosted-api');
+if(demo&&hosted)throw Error('Choose sample mode or hosted API mode, not both.');
 const {createHandler}=require('../api/social');
 const env={...process.env,GOFIGURE_SOCIAL_ENABLED:'true',SUPABASE_URL:'https://aqjekzbyzlfxpvmsjvnx.supabase.co',SUPABASE_PUBLISHABLE_KEY:'sb_publishable_T4mCR-tTLZT1_x8D51xZ2A_r_aooXeK',SOCIAL_ALLOWED_ORIGINS:'http://localhost:4186,http://127.0.0.1:4186'};
 const setup=demo?require('./friends-demo-backend.cjs').demoBackend():Promise.resolve(null);
@@ -13,7 +15,15 @@ const server=http.createServer(async(req,res)=>{
   if(demo&&req.url.startsWith('/demo-supabase/auth/v1/')){let raw='';for await(const chunk of req){raw+=chunk;if(raw.length>16384){res.statusCode=413;res.end('{}');return;}}const backend=await setup;return backend.auth(req,res,raw?JSON.parse(raw):{});}
   if(req.url.startsWith('/api/social')){
    await setup;
-   let size=0,chunks=[];for await(const chunk of req){size+=chunk.length;if(size>16384){res.statusCode=413;res.end('{}');return;}chunks.push(chunk);}req.body=Buffer.concat(chunks).toString()||undefined;return handle(req,res);
+   let size=0,chunks=[];for await(const chunk of req){size+=chunk.length;if(size>16384){res.statusCode=413;res.end('{}');return;}chunks.push(chunk);}req.body=Buffer.concat(chunks).toString()||undefined;
+   if(hosted){
+    if(req.headers.origin&&!['http://localhost:4186','http://127.0.0.1:4186'].includes(req.headers.origin)){res.statusCode=403;res.end('{}');return;}
+    if(!/^\/api\/social(?:\?|$)/.test(req.url)){res.statusCode=404;res.end('{}');return;}
+    // Fixed destination: never send a player's session to a configurable host.
+    const remote=await fetch('https://www.playgofigure.com'+req.url,{method:req.method,headers:{'Content-Type':'application/json',Origin:'https://www.playgofigure.com',...(req.headers.authorization?{Authorization:req.headers.authorization}:{})},...(!['GET','HEAD'].includes(req.method)?{body:req.body}:{}),redirect:'error',signal:AbortSignal.timeout(30000)});
+    res.statusCode=remote.status;res.setHeader('Content-Type','application/json');res.setHeader('Cache-Control','private, no-store');res.end(await remote.text());return;
+   }
+   return handle(req,res);
   }
   let url=new URL(req.url,'http://localhost');
   if(url.pathname==='/social-config.js'){
@@ -25,4 +35,4 @@ const server=http.createServer(async(req,res)=>{
   res.setHeader('Content-Type',types[path.extname(file)]||'application/octet-stream');res.setHeader('Cache-Control','no-store');fs.createReadStream(file).pipe(res);
  }catch{res.statusCode=404;res.end('Not found');}
 });
-server.listen(4186,'127.0.0.1',()=>console.log('Friends review: http://127.0.0.1:4186/friends/ · '+(demo?'sample data · sign in as alex@example.invalid with code 123456 · no emails sent':'real backend; no email sent until requested')));
+server.listen(4186,'127.0.0.1',()=>console.log('Friends review: http://127.0.0.1:4186/friends/ · '+(demo?'sample data · sign in as alex@example.invalid with code 123456 · no emails sent':hosted?'live backend · real account changes':'real backend; no email sent until requested')));

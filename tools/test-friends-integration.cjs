@@ -3,7 +3,7 @@ const {release}=require('../lib/social/catalog'),{puzzlesFor}=require('../lib/so
 const games=require('../dist/games');
 const base='http://127.0.0.1:4186',today=games.pacificDate();
 async function signIn(page,email='alex@example.invalid'){
- await page.goto(base+'/friends/');await page.getByLabel('Email',{exact:true}).fill(email);await page.getByRole('button',{name:'Send a code'}).click();await page.getByLabel('Sign-in code').fill('123456');await page.getByRole('button',{name:'Sign in',exact:true}).click();await page.getByRole('table').waitFor();
+ await page.goto(base+'/friends/');await page.getByLabel('Email',{exact:true}).fill(email);await page.getByRole('button',{name:'Send a code'}).click();await page.getByLabel('Sign-in code').fill('123456');await page.getByRole('button',{name:'Sign in',exact:true}).click();await page.waitForFunction(()=>document.querySelector('#name-form')||document.querySelector('.friends-board'));if(await page.locator('#name-form').count()){await page.locator('#name-form input').fill(email.startsWith('alex')?'Alex':'Sam');await page.getByRole('button',{name:'Continue',exact:true}).click();}await page.getByRole('table').waitFor();
 }
 (async()=>{
  const browser=await chromium.launch({executablePath:'/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',headless:true});

@@ -218,3 +218,11 @@
 - The user-created GoFigure Supabase project has the additive schema/security foundation. It is isolated from live gameplay. Production client/server social flags and feature-branch deployment remain off.
 - Unit, browser, local SQL and WebKit evidence plus remaining real Auth/email/staging gates: [Friends review](docs/friends/REVIEW.md). Resume details: [handoff](docs/friends/RESUME.md).
 - Local review is ready; real email delivery, staging secrets, hosted concurrency/load checks and final policy confirmation remain release gates. No production deployment or billing changes.
+
+- Display names: first sign-in explicitly asks for a name or nickname; Account can edit it. The sample accounts now follow the same onboarding step. Names remain non-unique and separate from the private sign-in email. Local review only.
+
+### Friends sign-in email setup
+- Verified the Resend sending subdomain and enabled Supabase SMTP with the approved sender. User entered the restricted key directly. Saved matching code-only templates for new and returning players; source in `docs/friends/email/sign-in.html`.
+- Real-inbox delivery, real authenticated API/staging checks and production server credentials remain pending. No website deployment occurred during email setup.
+- Email code autofill: verified the native code field already exposes `autocomplete="one-time-code"`; prepared clearer verification wording, contiguous digits and a domain footer in the email source. Gmail offers no published OTP markup schema. Revised hosted templates and physical-device AutoFill checks are pending while the user has browser control.
+- Friends backend: production server secret saved by user and four required runtime settings verified in Vercel. Preparing a frontend-disabled backend deployment for real-session smoke checks; public enablement follows successful checks. Local review can use the fixed hosted API without copying a server key onto the workstation.

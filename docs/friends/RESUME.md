@@ -38,3 +38,20 @@ The earlier “tools unavailable / planning only” status above is historical. 
 - Mac native build tools stall under the protected Documents path. `tools/build-social.js` copies sources/dependencies into a temporary directory, builds there, and copies only the browser bundle back. Node is available at `/Applications/ChatGPT.app/Contents/Resources/node` in this session; npm was bootstrapped under `/tmp/gofigure-npm/`. CLI-generated skeletons were reconciled to actual hosted migration IDs. No user-wide runtime was modified.
 
 Next step: review the local sample UI, then finish the real-project Auth/email/staging gates from REVIEW.md once the credential and email sender are available. Preserve all existing gameplay/content/calendar changes and keep production off.
+
+## Resend email setup checkpoint — December 7 evening
+
+- User authorized release after final tests; the earlier no-deploy instructions describe the development checkpoint, not a permanent prohibition. Real backend/email validation still must pass before release.
+- Official Resend setup instructions followed. Resend MCP OAuth succeeded, but tools did not hot-load in this session; signed-in browser used for setup.
+- `mail.playgofigure.com` domain ID `486deefb-83cf-4820-858a-3dd41c218ab2`, us-east-1, is VERIFIED and Ready. Four explicitly approved additive Porkbun DNS records: TXT `resend._domainkey.mail` (generated public key), CNAME `rsend.mail` → `rsend.forge.rmta.net`, CNAME `send.mail` → `send.forge.rmta.net`, TXT `_dmarc.mail` → `v=DMARC1; p=none;`. Public DNS confirmed. Root website, forwarding MX/SPF and ACME records untouched. Receiving stays disabled.
+- User created the prepared sending-only key restricted to this domain and entered it directly into Supabase SMTP. Saved/enabled SMTP observed: sender `Go Figure <hello@mail.playgofigure.com>`, host `smtp.resend.com`, port 465, username `resend`, stored password hidden. No secret copied to files/chat by agent.
+- Both Confirm sign up and Magic link or OTP templates now saved with subject `Your Go Figure sign-in code`, body `docs/friends/email/sign-in.html`, token instead of clickable login link. Preview verified. Email provider enabled, email confirmation on, OTP enabled, existing expiry 3600 seconds and length 8 unchanged. App supports 6–8 digits.
+- Real app email delivery/sign-in has NOT yet been verified. Waiting for user-selected test inbox. Server secret remains unconfigured; no production deploy yet. No marketing/receiving/billing changes.
+
+## Backend release preparation
+
+- User completed real email-code entry; authentication succeeded but the local API reported missing server configuration. This was expected from the absent local secret, not an email delivery failure.
+- User saved `SUPABASE_SECRET_KEY` as a Production Secret in Vercel project `go-figure2/gofigure`. Agent verified its presence, never revealed its value. Added Production Config values for project URL/publishable key, `GOFIGURE_SOCIAL_ENABLED=true`, and exact origins `https://www.playgofigure.com,https://playgofigure.com`. These require a new deployment. Current frontend flag remains false.
+- Added local-only review `--hosted-api` mode: reuses local signed-in session against the fixed canonical Go Figure API, so no server secret needs to be downloaded to the workstation. Never configurable to an arbitrary host; no credentials logged. This mode changes real account data and must not be confused with `--demo`.
+- Final rerun: 138/138 unit tests and clean database migration/privacy/session/rate-limit checks pass. Initial browser rerun could not launch because bundled Chromium is absent; rerun using installed Chrome is in progress. Source/browser artifact secret scan passes. Full production API smoke remains pending deployment.
+- Both hosted sign-up and returning-user templates now use the revised verification wording and domain footer. Real email was delivered; physical device AutoFill remains unverified.
