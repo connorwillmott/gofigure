@@ -5,12 +5,23 @@ const sha=s=>crypto.createHash('sha256').update(s).digest('hex');
 const fail=(message,status=400)=>{throw Object.assign(Error(message),{status});};
 function createHandler({env=process.env,backend=service,now=()=>new Date(),catalog=release}={}){
  return async(req,res)=>{
-  res.setHeader('Content-Type','application/json; charset=utf-8');res.setHeader('Cache-Control','private, no-store');res.setHeader('Vary','Origin');res.setHeader('X-Content-Type-Options','nosniff');
+  res.setHeader('Content-Type','application/json; charset=utf-8');res.setHeader('Cache-Control','private, no-store');res.setHeader('Vary','Origin, Authorization');res.setHeader('X-Content-Type-Options','nosniff');
   try{
    if(env.GOFIGURE_SOCIAL_ENABLED!=='true')fail('Friends is not available yet.',503);
    const origin=req.headers.origin,allowed=(env.SOCIAL_ALLOWED_ORIGINS||'').split(',').filter(Boolean);
    if(origin&&!allowed.includes(origin))fail('Request not allowed.',403);
    if(!['GET','POST','PATCH','DELETE'].includes(req.method))fail('Method not allowed.',405);
+   const earlyQuery=new URL(req.url,'http://localhost').searchParams;
+   if(earlyQuery.get('action')==='world-leaderboard'&&req.method==='GET'){
+    const game=earlyQuery.get('game')||'all';if(!['all','country','pop','nfl','mlb'].includes(game))fail('Invalid filter.');
+    const api=backend(env),bearer=/^Bearer ([^\s]+)$/.exec(req.headers.authorization||'')?.[1];
+    if(req.headers.authorization&&(!bearer||bearer.length>8192))fail('Please sign in.',401);
+    const viewer=bearer?(await api.user(bearer)).id:null,today=games.pacificDate(now());
+    for(const definition of games.definitions){if(game!=='all'&&game!==definition.id)continue;let r;try{r=catalog(definition.id,today);}catch{continue;}await api.publish(r);}
+    const result=await api.worldLeaderboard(viewer,today,game);
+    if(!viewer)res.setHeader('Cache-Control','public, max-age=0, s-maxage=30, stale-while-revalidate=30');
+    res.statusCode=200;res.end(JSON.stringify(result));return;
+   }
    const token=/^Bearer ([^\s]+)$/.exec(req.headers.authorization||'')?.[1];if(!token||token.length>8192)fail('Please sign in.',401);
    const api=backend(env),user=await api.user(token);
    let data=req.body||{};
@@ -18,7 +29,10 @@ function createHandler({env=process.env,backend=service,now=()=>new Date(),catal
    if(!data||Array.isArray(data)||typeof data!=='object'||Buffer.byteLength(JSON.stringify(data))>16384)fail('Invalid request.');
    const query=new URL(req.url,'http://localhost').searchParams,action=query.get('action'),today=games.pacificDate(now());
    let result;
-   if(action==='profile'&&['GET','PATCH'].includes(req.method)){
+   if(action==='world-preference'&&['GET','PATCH'].includes(req.method)){
+    if(req.method==='PATCH'&&typeof data.enabled!=='boolean')fail('Invalid preference.');
+    result=await api.worldPreference(user.id,req.method==='PATCH'?data.enabled:null);
+   }else if(action==='profile'&&['GET','PATCH'].includes(req.method)){
     if(req.method==='PATCH'&&(typeof data.displayName!=='string'||[...data.displayName.trim()].length<1||[...data.displayName.trim()].length>30||/[\x00-\x1f\x7f]/.test(data.displayName)))fail('Use a name with 1–30 characters.');
     result=await api.call(user.id,'profile',req.method==='PATCH'?{displayName:data.displayName}:{});
    }else if(action==='history'&&req.method==='GET'){

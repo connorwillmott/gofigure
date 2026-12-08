@@ -15,11 +15,20 @@ async function demoBackend(){
   await db.query('insert into public.gf_profiles(user_id,display_name,name_chosen) values($1,$2,false)',[id,name]);
  }
  await db.query('insert into public.gf_friendships(user_low,user_high) values($1,$2)',[A,B]);
+ // Clearly fictional review fixtures; this server never contacts hosted Auth/database.
+ const demoPeople=[[B,'Sam',46],['10000000-0000-4000-8000-000000000003','Maya',50],['10000000-0000-4000-8000-000000000004','Jordan',44]];
+ for(const [id,name] of demoPeople){if(id!==B){await db.query('insert into auth.users(id,email,email_confirmed_at,is_anonymous) values($1,$2,now(),false)',[id,name.toLowerCase()+'@example.invalid']);await db.query('insert into public.gf_profiles(user_id,display_name,name_chosen,world_visible) values($1,$2,true,true)',[id,name]);}else await db.query('update public.gf_profiles set name_chosen=true,world_visible=true where user_id=$1',[id]);}
+ const date=require('../dist/games').pacificDate(),catalog=require('../lib/social/catalog');let gameIndex=0;
+ for(const game of ['country','pop','nfl','mlb']){let r;try{r=catalog.release(game,date);}catch{continue;}await db.query('select public.gf_publish_release($1::jsonb)',[JSON.stringify(r)]);
+  for(const [id,,total] of demoPeople){const points=Math.floor(total/4)+(gameIndex<total%4?1:0);await db.query('insert into public.gf_results(user_id,release_id,points,round_points,transcript_hash) values($1,$2,$3,$4,$5)',[id,r.id,points,[2,2,2,4,points-10],'a'.repeat(64)]);}gameIndex++;
+ }
  const userFor=id=>({id,email:(id===A?'alex':'sam')+'@example.invalid',email_confirmed_at:new Date().toISOString(),last_sign_in_at:new Date().toISOString(),role:'authenticated',aud:'authenticated',is_anonymous:false});
  const session=id=>{const sid=crypto.randomUUID(),u=userFor(id),access=Buffer.from(JSON.stringify({alg:'HS256',typ:'JWT'})).toString('base64url')+'.'+Buffer.from(JSON.stringify({sub:id,session_id:sid,exp:Math.floor(Date.now()/1000)+3600})).toString('base64url')+'.local-demo-only';sessions.set(access,u);return {access_token:access,refresh_token:crypto.randomBytes(24).toString('hex'),expires_at:Math.floor(Date.now()/1000)+3600,expires_in:3600,token_type:'bearer',user:u};};
  const backend=()=>({
   async user(token){const u=sessions.get(token);if(!u)throw Object.assign(Error('Please sign in again.'),{status:401});return u;},
   async call(actor,action,data={}){try{return await db.transaction(async tx=>{await tx.exec('set local role service_role');return (await tx.query('select public.gf_social($1,$2,$3::jsonb) as value',[actor,action,JSON.stringify(data)])).rows[0].value;});}catch(error){throw Object.assign(Error(error.message.split('\n')[0]),{status:error.message.includes('conflict')?409:400});}},
+  async worldLeaderboard(actor,date,game){return (await db.query('select public.gf_world_leaderboard($1,$2,$3) as value',[actor,date,game])).rows[0].value;},
+  async worldPreference(actor,enabled){return (await db.query('select public.gf_world_preference($1,$2) as value',[actor,enabled])).rows[0].value;},
   async snapshot(id){return (await db.query('select public.gf_release_snapshot($1) as value',[id])).rows[0].value;},
   async publish(r){await db.query('select public.gf_publish_release($1::jsonb)',[JSON.stringify(r)]);},
   async deleteAccount(id){for(const [token,u]of sessions)if(u.id===id)sessions.delete(token);await db.query('delete from auth.users where id=$1',[id]);}

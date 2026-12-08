@@ -799,7 +799,8 @@ function show(focus, answerHaptic, questionTransition = false) {
       await window.GoFigureShare.shareText({text: share,
         status: game.querySelector("#copy-status"), field: game.querySelector("#share-text")});
     };
-    if(window.GoFigureSocial?.enabled){const note=document.createElement("p");note.className="message";note.id="social-save-status";const status=document.createElement("span");status.dataset.saveStatus="";status.textContent=window.GoFigureSocial.user?state?.socialAccepted?"Saved to your account":"Saved on this device · Syncing…":"Sign in to compare scores with friends.";note.append(status);const link=document.createElement("a");link.href="/friends/";link.textContent=" Friends →";note.append(link);game.querySelector(".results")?.append(note);if(window.GoFigureSocial.user)save();}
+    if(!reviewMode&&window.GoFigureLeaderboardUI){const standings=document.createElement('section');standings.className='scorecard-leaderboard';game.querySelector('.results>.controls').after(standings);window.GoFigureLeaderboardUI.mount(standings,{from:'scorecard',game:gameId});}
+    if(window.GoFigureSocial?.enabled){const note=document.createElement("p");note.className="message";note.id="social-save-status";const status=document.createElement("span");status.dataset.saveStatus="";status.textContent=window.GoFigureSocial.user?state?.socialAccepted?"Saved to your account":"Saved on this device · Syncing…":"Sign in to compare scores with friends.";note.append(status);game.querySelector(".results")?.append(note);if(window.GoFigureSocial.user)save();}
     if (focus) focusScreenStart("h2");
     return;
   }

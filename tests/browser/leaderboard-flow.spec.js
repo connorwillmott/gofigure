@@ -1,0 +1,39 @@
+const {test,expect}=require('@playwright/test');
+const uid='10000000-0000-4000-8000-000000000001',other='10000000-0000-4000-8000-000000000002';
+async function fixture(page,{signedIn=true}={}){
+ const user={id:uid,email:'test@example.invalid',role:'authenticated',aud:'authenticated',email_confirmed_at:new Date().toISOString()};
+ const session={access_token:Buffer.from('{}').toString('base64url')+'.'+Buffer.from(JSON.stringify({sub:uid,exp:Math.floor(Date.now()/1000)+3600})).toString('base64url')+'.fixture',refresh_token:'fixture',expires_at:Math.floor(Date.now()/1000)+3600,expires_in:3600,token_type:'bearer',user};
+ await page.addInitScript(({signedIn,session})=>{if(signedIn)localStorage.setItem('gf-auth-session-v1',JSON.stringify(session));for(const style of ['country-games','football','pop-culture','baseball'])localStorage.setItem('gofigure-how-to-play-seen-v1-'+style,'seen');},{signedIn,session});
+ await page.route('**/social-config.js',r=>r.fulfill({contentType:'text/javascript',body:"window.GoFigureSocialConfig={enabled:true,url:'http://127.0.0.1:4173/mock-auth',publishableKey:'public-fixture'};"}));
+ await page.route('**/mock-auth/auth/v1/**',r=>r.fulfill({json:r.request().url().includes('/verify')?session:r.request().url().endsWith('/user')?user:{}}));
+ await page.route('**/analytics.js',r=>r.fulfill({contentType:'text/javascript',body:'window.GoFigureAnalytics={track(){}};'}));
+ const calls=[];let joined=false;
+ await page.route('**/api/social?*',r=>{const q=new URL(r.request().url()).searchParams,action=q.get('action'),data=r.request().postDataJSON();calls.push({action,data,game:q.get('game')});let result={};
+ if(action==='profile')result={id:uid,name:'Alex',needsName:false};
+ if(action==='leaderboard')result={viewer:uid,possible:60,available:4,rows:[{id:other,name:'Sam',rank:1,points:45,played:4},{id:uid,name:'Alex',rank:2,points:32,played:3}]};
+ if(action==='world-leaderboard')result={possible:q.get('game')==='nfl'?15:60,available:q.get('game')==='nfl'?1:4,joined,totalPlayers:25,rows:[{name:'Riley',rank:1,points:52,played:4},{name:'Sam',rank:2,points:45,played:4},{name:'Alex',rank:12,points:32,played:3,isYou:true}]};
+ if(action==='world-preference'){joined=data.enabled;result={enabled:joined};}
+ if(['history','imports','blocks'].includes(action))result=[];if(action==='review')result=null;
+ return r.fulfill({json:result});});return calls;
+}
+for(const width of [320,390,1280])test(`home leaderboard stays compact and opens in place at ${width}px`,async({page})=>{
+ await page.setViewportSize({width,height:844});await fixture(page);await page.goto('/');
+ const preview=page.locator('#home-leaderboard');await expect(preview.getByRole('table')).toContainText('Alex');
+ await expect(page.locator('#daily-games .game-tile')).toHaveCount(4);const tile=await page.locator('#daily-games .game-tile').first().boundingBox();expect(tile.height).toBeLessThanOrEqual(130);
+ expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
+ await preview.getByRole('button',{name:'World',exact:true}).click();await expect(preview.getByRole('table')).toContainText('Riley');await expect(preview).toContainText('32/60');await expect(preview.locator('tr.is-you')).toHaveCount(1);
+ await preview.getByRole('button',{name:'View leaderboard'}).click();const dialog=page.getByRole('dialog');await expect(dialog).toBeVisible();const sheet=page.frameLocator('.leaderboard-dialog iframe');await expect(sheet.getByRole('table')).toContainText('Riley');
+ await sheet.getByRole('button',{name:'NFL',exact:true}).click();await expect(sheet.getByRole('table')).toContainText('/15');
+ await expect(sheet.getByRole('button',{name:'Join World leaderboard',exact:true})).toBeVisible();await expect(sheet.locator('.world-join')).toContainText('Your display name and scores will be public.');
+ await sheet.getByRole('button',{name:'Join World leaderboard',exact:true}).click();await expect(sheet.getByRole('button',{name:'Leave World leaderboard'})).toBeVisible();await sheet.getByRole('button',{name:'Leave World leaderboard'}).click();await expect(sheet.getByRole('button',{name:'Join World leaderboard',exact:true})).toBeVisible();
+ await page.getByRole('button',{name:'Close leaderboard',exact:true}).click();await expect(dialog).not.toBeVisible();await expect(preview.getByRole('button',{name:'View leaderboard'})).toBeFocused();expect(new URL(page.url()).pathname).toBe('/');
+});
+test('guest can view World without signing in and sign in within the overlay for Friends',async({page})=>{
+ const calls=await fixture(page,{signedIn:false});await page.goto('/');const preview=page.locator('#home-leaderboard');await expect(preview.getByRole('button',{name:'Compare with friends'})).toBeVisible();
+ await preview.getByRole('button',{name:'World',exact:true}).click();await expect(preview.getByRole('table')).toContainText('Riley');expect(calls.some(c=>c.action==='profile')).toBe(false);
+ await preview.getByRole('button',{name:'Friends',exact:true}).click();await preview.getByRole('button',{name:'Compare with friends'}).click();const sheet=page.frameLocator('.leaderboard-dialog iframe');
+ await sheet.getByLabel('Email',{exact:true}).fill('test@example.invalid');await sheet.getByRole('button',{name:'Send a code'}).click();await sheet.getByLabel('Sign-in code').fill('123456');await sheet.getByRole('button',{name:'Sign in',exact:true}).click();await expect(sheet.getByRole('table')).toContainText('Alex');await page.getByRole('button',{name:'Close leaderboard'}).click();await expect(page.locator('#home-leaderboard').getByRole('table')).toContainText('Alex');
+});
+test('header opens leaderboard over an active puzzle and Escape restores it',async({page})=>{
+ await fixture(page);await page.goto('/nfl/');const link=page.getByRole('link',{name:'Leaderboard',exact:true});await expect(link).toBeVisible();await link.click();await expect(page.getByRole('dialog',{name:'Leaderboard',exact:true})).toBeVisible();await page.getByRole('button',{name:'Close leaderboard'}).focus();await page.keyboard.press('Escape');await expect(page.getByRole('dialog',{name:'Leaderboard',exact:true})).not.toBeVisible();expect(new URL(page.url()).pathname).toBe('/nfl/');await expect(link).toBeFocused();
+});
