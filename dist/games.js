@@ -5,7 +5,7 @@
     {id:'nfl',name:'NFL',shareIcon:'🏈',href:'/nfl/',icon:'/game-icons/nfl.svg',calendar:'/nfl/schedule.json'},
     {id:'mlb',name:'MLB',shareIcon:'⚾',href:'/mlb/',icon:'/game-icons/mlb.svg',calendar:'/mlb/schedule.json'}
   ];
-  const caps=[1,2,3,4,5],secondChanceCaps=[2,2,2,4,5];let cachedDate,cachedGames;
+  const caps=[1,2,3,4,5],secondChanceCaps=[2,2,2,4,5];let cachedDate,cachedGames,recommendationHistoryKey,recommendationHistory;
   function pacificDate(now=new Date()){return new Intl.DateTimeFormat('en-CA',{timeZone:'America/Los_Angeles',year:'numeric',month:'2-digit',day:'2-digit'}).format(now);}
   function storageKey(id,edition,payload){return id==='country'?`go-figure-country-v5-${edition}${payload.revision?`-r${payload.revision}`:''}`:`go-figure-${id==='nfl'?'football':id}-v${payload.revision||1}-${edition}`;}
   function progress(raw){
@@ -83,7 +83,13 @@
     container.dataset.exclude=exclude;
     const results=document.querySelector('#game .results');
     if(!results)return;
-    const date=pacificDate(),games=await loadDailyGames();
+    const date=pacificDate(),social=globalThis.GoFigureSocial;
+    if(social?.user){
+      const key=social.user.id+':'+date;
+      if(recommendationHistoryKey!==key){recommendationHistoryKey=key;recommendationHistory=social.syncHistory().catch(()=>{recommendationHistoryKey=null;});}
+      await recommendationHistory;
+    }
+    const games=await loadDailyGames();
     if(document.querySelector('#game .results')!==results)return;
     if(date!==pacificDate())return mountRecommendations(container,exclude);
     container.dataset.date=date;

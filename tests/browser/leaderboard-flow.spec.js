@@ -37,3 +37,9 @@ test('guest can view World without signing in and sign in within the overlay for
 test('header opens leaderboard over an active puzzle and Escape restores it',async({page})=>{
  await fixture(page);await page.goto('/nfl/');const link=page.getByRole('link',{name:'Leaderboard',exact:true});await expect(link).toBeVisible();await link.click();await expect(page.getByRole('dialog',{name:'Leaderboard',exact:true})).toBeVisible();await page.getByRole('button',{name:'Close leaderboard'}).focus();await page.keyboard.press('Escape');await expect(page.getByRole('dialog',{name:'Leaderboard',exact:true})).not.toBeVisible();expect(new URL(page.url()).pathname).toBe('/nfl/');await expect(link).toBeFocused();
 });
+test('finished scorecard loads other account scores before offering more games',async({page})=>{
+ await fixture(page);await page.emulateMedia({reducedMotion:'reduce'});
+ await page.route('**/api/social?*',async(r)=>{const q=new URL(r.request().url()).searchParams;if(q.get('action')!=='history')return r.fallback();const rows=await page.evaluate(async()=>{const games=await window.GoFigureGames.loadDailyGames();return games.filter(g=>g.status==='available').map(g=>({id:g.id+':'+g.date,game:g.id,edition:g.edition,date:g.date,points:10,acceptedAt:new Date().toISOString()}));});return r.fulfill({json:rows});});
+ await page.goto('/nfl/');await page.getByRole('button',{name:'Start puzzle',exact:true}).click();for(let i=0;i<5;i++){await page.getByRole('button',{name:'Give up',exact:true}).click();await page.getByRole('button',{name:i===4?'See score':'Next round',exact:true}).click();}
+ await expect(page.getByRole('button',{name:'Share all scores',exact:true})).toBeVisible();await expect(page.locator('#other-games')).not.toBeVisible();await expect(page.locator('[data-day-points]')).toHaveText('40 / 60');
+});
