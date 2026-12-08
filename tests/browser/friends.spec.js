@@ -78,3 +78,11 @@ test('Friends: backend setup failure is not reported as a bad sign-in code',asyn
  await page.goto('/friends/');await page.getByLabel('Email',{exact:true}).fill('test@example.invalid');await page.getByRole('button',{name:'Send a code'}).click();await page.getByLabel('Sign-in code').fill('12345678');await page.getByRole('button',{name:'Sign in',exact:true}).click();await expect(page.locator('#code-status')).toContainText('Could not connect');
  const events=await page.evaluate(()=>window.__authEvents);expect(events.filter(e=>e.name==='sign_in_succeeded')).toHaveLength(1);expect(events.filter(e=>e.name==='account_setup_failed')).toHaveLength(1);expect(events.some(e=>e.name==='sign_in_failed')).toBe(false);
 });
+
+test('Friends: Account closes from its top button, backdrop and Escape',async({page})=>{
+ await page.setViewportSize({width:390,height:700});await setup(page);await page.goto('/friends/');await page.getByRole('button',{name:'Account',exact:true}).click();
+ const dialog=page.locator('#account-dialog');await expect(dialog).toBeVisible();await page.getByRole('button',{name:'Close account',exact:true}).click();await expect(dialog).not.toBeVisible();
+ await page.getByRole('button',{name:'Account',exact:true}).click();await page.getByLabel('Display name',{exact:true}).click();await expect(dialog).toBeVisible();
+ await page.mouse.click(2,2);await expect(dialog).not.toBeVisible();
+ await page.getByRole('button',{name:'Account',exact:true}).click();await page.keyboard.press('Escape');await expect(dialog).not.toBeVisible();
+});

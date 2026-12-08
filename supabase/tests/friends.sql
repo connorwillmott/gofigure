@@ -16,10 +16,8 @@ select public.gf_social('10000000-0000-4000-8000-000000000002','invite_accept',j
 select public.gf_social('10000000-0000-4000-8000-000000000002','invite_accept',jsonb_build_object('hash',repeat('a',64)));
 do $$begin
  if (select count(*) from public.gf_friendships)<>1 then raise exception 'duplicate acceptance';end if;
- begin
-  perform public.gf_social('10000000-0000-4000-8000-000000000003','invite_accept',jsonb_build_object('hash',repeat('a',64)));
-  raise exception 'single use failed';
- exception when raise_exception then if sqlerrm<>'invite_unavailable' then raise;end if;end;
+ perform public.gf_social('10000000-0000-4000-8000-000000000003','invite_accept',jsonb_build_object('hash',repeat('a',64)));
+ if (select count(*) from public.gf_friendships)<>2 then raise exception 'group link did not connect second recipient';end if;
 end$$;
 insert into public.gf_daily_releases(id,game_id,release_date,edition,content_hash,scoring_version,published)
  values('test:today','country',(now() at time zone 'America/Los_Angeles')::date,'TEST',repeat('d',64),2,true);
@@ -65,4 +63,4 @@ do $$begin
 end$$;
 reset role;
 rollback;
-select 'PASS: profile, friend privacy, single use, idempotent score, immutable score, block, RLS, denied client writes, denied anonymous access; fixtures rolled back' as result;
+select 'PASS: profile, friend privacy, reusable invites, idempotent score, immutable score, block, RLS, denied client writes, denied anonymous access; fixtures rolled back' as result;

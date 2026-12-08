@@ -34,3 +34,6 @@
 .mast-game-links{grid-column:2;grid-row:2;justify-self:end;display:flex;align-items:center;gap:16px}.mast-game-links .all-games-link{grid-column:auto;grid-row:auto}.mast-game-links [hidden],.hub-mast [hidden]{display:none!important}
 
 .hub-actions{display:grid;justify-items:end;gap:6px;font-size:14px}.hub-actions #today{font-size:12px;white-space:nowrap}
+
+/* Navigation width on row two must not squeeze the brand on row one. */
+[data-look="arcade"] .mast .brand{grid-column:1/-1;min-width:0;padding-right:3rem}
