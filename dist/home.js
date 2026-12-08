@@ -1,6 +1,6 @@
 (async () => {
   await window.GoFigureSocial?.ready;
-  window.GoFigureSocial?.syncHistory().then(()=>window.dispatchEvent(new Event("focus"))).catch(()=>{});
+  const accountHistory=window.GoFigureSocial?.syncHistory().catch(()=>{});
   const api = window.GoFigureGames;
   const container = document.querySelector('#daily-games');
   const total = document.querySelector('#daily-total');
@@ -21,6 +21,7 @@
       const date = api.pacificDate();
       const focused = container.contains(document.activeElement) ? document.activeElement.dataset.gameId : null;
       const games = await api.loadDailyGames();
+      await accountHistory;
       // A slow fetch crossing midnight must not label yesterday’s scores today.
       if (date !== api.pacificDate()) { refreshing = false; return refresh(); }
       shownDate = date;
