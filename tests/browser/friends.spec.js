@@ -138,3 +138,5 @@ test('Friends: missing email credentials never submit a verification request',as
  let verifies=0;page.on('request',r=>{if(r.url().endsWith('/auth/v1/verify'))verifies++;});
  await page.goto('/auth/confirm/#flow=email&token_hash='+'c'.repeat(64));await expect(page.getByRole('table')).toBeVisible();expect(verifies).toBe(1);expect(new URL(page.url()).pathname).toBe('/friends/');
  });
+
+for(const choice of [true,false])test(`Friends: Global signup is checked by default and saves ${choice}`,async({page})=>{const calls=await setup(page,{needsName:true});await page.goto('/friends/');const form=page.locator('#name-form'),checkbox=form.getByRole('checkbox',{name:'Show me on the Global leaderboard'});await expect(checkbox).toBeChecked();await form.getByLabel('Display name',{exact:true}).fill('New player');if(!choice)await checkbox.uncheck();await form.getByRole('button',{name:'Continue',exact:true}).click();await expect(page.getByRole('table')).toBeVisible();expect(calls.some(c=>c.action==='profile'&&c.data?.displayName==='New player'&&c.data.worldVisible===choice)).toBe(true);});

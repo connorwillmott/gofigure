@@ -34,7 +34,8 @@ function createHandler({env=process.env,backend=service,now=()=>new Date(),catal
     result=await api.worldPreference(user.id,req.method==='PATCH'?data.enabled:null);
    }else if(action==='profile'&&['GET','PATCH'].includes(req.method)){
     if(req.method==='PATCH'&&(typeof data.displayName!=='string'||[...data.displayName.trim()].length<1||[...data.displayName.trim()].length>30||/[\x00-\x1f\x7f]/.test(data.displayName)))fail('Use a name with 1–30 characters.');
-    result=await api.call(user.id,'profile',req.method==='PATCH'?{displayName:data.displayName}:{});
+    if(req.method==='PATCH'&&data.worldVisible!==undefined){if(typeof data.worldVisible!=='boolean')fail('Invalid preference.');result=await api.setupProfile(user.id,data.displayName,data.worldVisible);}
+    else result=await api.call(user.id,'profile',req.method==='PATCH'?{displayName:data.displayName}:{});
    }else if(action==='history'&&req.method==='GET'){
     const before=query.get('before'),beforeId=query.get('beforeId');
     if(before&&(!Number.isFinite(Date.parse(before))||typeof beforeId!=='string'||beforeId.length>100))fail('Invalid page.');

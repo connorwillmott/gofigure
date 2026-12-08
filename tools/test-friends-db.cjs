@@ -50,6 +50,7 @@ const fs=require('node:fs'),path=require('node:path'),assert=require('node:asser
  delete from auth.users where id='10000000-0000-4000-8000-000000000001';
  do $$begin if exists(select 1 from gf_private.personal_imports) or exists(select 1 from gf_private.invites) then raise exception 'deletion cascade';end if;end$$;
  rollback;`);
+ const signup=await db.exec(fs.readFileSync(path.join(root,'supabase/tests/global-signup.sql'),'utf8'));console.log(signup.at(-1).rows);
  const world=await db.exec(fs.readFileSync(path.join(root,'supabase/tests/world-leaderboard.sql'),'utf8'));console.log(world.at(-1).rows);
  const reusable=await db.exec(fs.readFileSync(path.join(root,'supabase/tests/friends-reusable.sql'),'utf8'));console.log(reusable.at(-1).rows);
  console.log('PASS: self/revoked invitations, private idempotent imports, no competitive backfill, deletion cascade');

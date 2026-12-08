@@ -1,5 +1,6 @@
 const {test,expect}=require('@playwright/test');
 const uid='10000000-0000-4000-8000-000000000001',other='10000000-0000-4000-8000-000000000002';
+function dailyAccountScores(){const date=require('../../dist/games').pacificDate(),catalog=require('../../lib/social/catalog');return ['country','pop','nfl','mlb'].map(game=>{const r=catalog.release(game,date);return {id:r.id,game,edition:r.edition,date,points:10,acceptedAt:new Date().toISOString()};});}
 async function fixture(page,{signedIn=true}={}){
  const user={id:uid,email:'test@example.invalid',role:'authenticated',aud:'authenticated',email_confirmed_at:new Date().toISOString()};
  const session={access_token:Buffer.from('{}').toString('base64url')+'.'+Buffer.from(JSON.stringify({sub:uid,exp:Math.floor(Date.now()/1000)+3600})).toString('base64url')+'.fixture',refresh_token:'fixture',expires_at:Math.floor(Date.now()/1000)+3600,expires_in:3600,token_type:'bearer',user};
@@ -39,7 +40,9 @@ test('header opens leaderboard over an active puzzle and Escape restores it',asy
 });
 test('finished scorecard loads other account scores before offering more games',async({page})=>{
  await fixture(page);await page.emulateMedia({reducedMotion:'reduce'});
- await page.route('**/api/social?*',async(r)=>{const q=new URL(r.request().url()).searchParams;if(q.get('action')!=='history')return r.fallback();const rows=await page.evaluate(async()=>{const games=await window.GoFigureGames.loadDailyGames();return games.filter(g=>g.status==='available').map(g=>({id:g.id+':'+g.date,game:g.id,edition:g.edition,date:g.date,points:10,acceptedAt:new Date().toISOString()}));});return r.fulfill({json:rows});});
+ await page.route('**/api/social?*',async(r)=>{const q=new URL(r.request().url()).searchParams;if(q.get('action')!=='history')return r.fallback();const rows=dailyAccountScores();return r.fulfill({json:rows});});
  await page.goto('/nfl/');await page.getByRole('button',{name:'Start puzzle',exact:true}).click();for(let i=0;i<5;i++){await page.getByRole('button',{name:'Give up',exact:true}).click();await page.getByRole('button',{name:i===4?'See score':'Next round',exact:true}).click();}
  await expect(page.getByRole('button',{name:'Share all scores',exact:true})).toBeVisible();await expect(page.locator('#other-games')).not.toBeVisible();await expect(page.locator('[data-day-points]')).toHaveText('40 / 60');await page.getByRole('link',{name:'Go Figure home',exact:true}).click();await expect(page.locator('#daily-points')).toHaveText('40 / 60');await expect(page.locator('#daily-games .is-played')).toHaveCount(4);
 });
+
+for(const width of [320,390,1280])test(`completed home Review buttons fit at ${width}px`,async({page})=>{await page.setViewportSize({width,height:844});await fixture(page);await page.route('**/api/social?*',async r=>{if(new URL(r.request().url()).searchParams.get('action')!=='history')return r.fallback();const rows=dailyAccountScores();return r.fulfill({json:rows});});await page.goto('/');await expect(page.locator('#daily-games .is-played')).toHaveCount(4);for(const button of await page.locator('#daily-games .game-action').all()){await expect(button).toContainText('Review');expect(await button.evaluate(el=>el.scrollWidth<=el.clientWidth)).toBe(true);expect((await button.boundingBox()).height).toBeGreaterThanOrEqual(44);}expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);if(width===390)await page.screenshot({path:'/tmp/gf-home-review-fixed-390.png',fullPage:true});});
