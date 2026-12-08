@@ -1,0 +1,80 @@
+const {createClient}=require('@supabase/supabase-js');
+const {scopedStorage}=require('./storage');
+const config=window.GoFigureSocialConfig||{},enabled=config.enabled===true;
+let user=null,generation=0,sdk=null,inflight=null,accountResults={};
+const listeners=new Set();
+const emit=detail=>listeners.forEach(fn=>fn(detail));
+const safeStorage=()=>{try{return scopedStorage(localStorage,user?.id);}catch{return null;}};
+window.GoFigureStorage=safeStorage();
+const api=async(action,{method='GET',data,query={}}={})=>{
+ if(!enabled||!sdk)throw Error('Friends is not available yet.');
+ const gen=generation,{data:sessionData,error}=await sdk.auth.getSession();
+ if(error||!sessionData.session||!user)throw Error('Please sign in.');
+ if(sessionData.session.user.id!==user.id)throw Error('Account changed. Please reload.');
+ const response=await fetch('/api/social?'+new URLSearchParams({action,...query}),{method,headers:{Authorization:'Bearer '+sessionData.session.access_token,'Content-Type':'application/json'},body:data===undefined?undefined:JSON.stringify(data),signal:AbortSignal.timeout(15000)});
+ const result=await response.json();
+ if(gen!==generation)throw Error('Account changed. Please try again.');
+ if(!response.ok)throw Object.assign(Error(result.error||'Could not connect.'),{status:response.status});return result;
+};
+function transcript(state){
+ if(state?.scoringVersion!==2||!state.rounds?.every(r=>Number.isInteger(r.score)))return null;
+ return {version:2,rounds:state.rounds.map((r,i)=>i<3?{attempts:r.choiceAttempts||[],gaveUp:r.outcome==='Gave up'}:i===3?{order:r.outcome==='Gave up'?[]:r.submittedOrder||r.order,gaveUp:r.outcome==='Gave up'}:{guesses:r.socialGuesses||[],gaveUp:r.outcome==='Gave up'})};
+}
+async function submit(game,date,edition,state,payload){
+ if(!user||!enabled)return {status:'device'};
+ const answers=transcript(state);if(!answers||state.rounds[4].guesses.length!==answers.rounds[4].guesses.length)return {status:'unsupported'};
+ const key=`social-pending:${game}:${date}`,storage=safeStorage(),item={owner:user.id,game,date,edition,transcript:answers,contentHash:await payloadHash(payload,game)};
+ try{storage?.setItem(key,JSON.stringify(item));}catch{}
+ return sendPending(key,item);
+}
+async function sendPending(key,item){
+ if(!user||item.owner!==user.id)throw Error('Account changed.');
+ let result;try{result=await api('results',{method:'POST',data:item});}catch(error){if([400,409].includes(error.status))safeStorage()?.removeItem(key);throw error;}
+ safeStorage()?.removeItem(key);emit({type:'result_saved',game:item.game,date:item.date,status:result.status,owner:item.owner});return result;
+}
+async function retry(){
+ if(!user)return;if(inflight)return inflight;const storage=safeStorage(),gen=generation;
+ inflight=(async()=>{for(let i=0;i<(storage?.length||0);i++){const key=storage.key(i);if(!key?.startsWith('social-pending:'))continue;let item;try{item=JSON.parse(storage.getItem(key));}catch{continue;}if(gen!==generation)break;try{await sendPending(key,item);}catch{}}})().finally(()=>{inflight=null;});return inflight;
+}
+async function payloadHash(payload,game){const copy={...payload};if(['nfl','mlb'].includes(game))delete copy.guessNames;const digest=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(JSON.stringify(copy)));return [...new Uint8Array(digest)].map(n=>n.toString(16).padStart(2,'0')).join('');}
+const ready=(async()=>{
+ if(!enabled)return;
+ sdk=createClient(config.url,config.publishableKey,{auth:{storageKey:'gf-auth-session-v1',detectSessionInUrl:false},global:{fetch:(url,options)=>fetch(url,{...options,signal:AbortSignal.timeout(10000)})}});
+ const {data,error}=await Promise.race([sdk.auth.getSession(),new Promise(resolve=>setTimeout(()=>resolve({data:{},error:true}),2500))]);
+ if(!error&&data.session){if(!data.session.user?.is_anonymous)user=data.session.user;}
+ window.GoFigureStorage=safeStorage();
+ sdk.auth.onAuthStateChange((event,session)=>{if(event==='TOKEN_REFRESHED')return;if(event==='SIGNED_IN'&&user&&session?.user.id!==user.id){generation++;location.reload();return;}if(event==='SIGNED_OUT'&&user){user=null;generation++;window.GoFigureStorage=safeStorage();location.reload();}});
+})().catch(()=>{});
+async function claimableToday(){
+ if(!user||!window.GoFigureGames)return [];
+ const found=[];
+ for(const game of await window.GoFigureGames.loadDailyGames()){
+  if(game.status!=='available')continue;
+  let state,owner;try{state=JSON.parse(localStorage.getItem(game.storageKey));owner=localStorage.getItem('gf-guest-claim:'+game.id+':'+game.date);}catch{continue;}
+  if(owner&&owner!==user.id||!state||state.scoringVersion!==2||state.historyEligible===false||!state.rounds?.every(r=>Number.isInteger(r.score)))continue;
+  const puzzle=game.payload.questions[game.id==='country'?3:4],round=state.rounds[4];
+  if(!round.socialGuesses){
+   const normalize=window.GoFigureText?.normalize,canonical=window.GoFigureText?.canonicalCountry;if(!normalize||!canonical)continue;
+   round.socialGuesses=round.guesses.map((guess,j)=>{
+    const index=puzzle.rows.findIndex(row=>{
+     if(game.id==='country'&&/^iso:[A-Z]{2}$/.test(guess)){const flag=[...row[0]];return flag.length===2&&String.fromCharCode(...flag.map(c=>c.codePointAt(0)-127397))===guess.slice(4);}
+     return (game.id==='country'?canonical(row[1]):normalize(row[1]))===guess;
+    });return index<0?`miss-${j}`:index;
+   });
+  }
+  found.push({...game,state});
+ }
+ return found;
+}
+window.GoFigureSocial={enabled,ready,api,subscribe(fn){listeners.add(fn);return()=>listeners.delete(fn);},get user(){return user;},get results(){return accountResults;},
+ async requestCode(email){const {error}=await sdk.auth.signInWithOtp({email});if(error)throw Error('Could not send a code. Please try again shortly.');},
+ async verifyCode(email,token){const {data,error}=await sdk.auth.verifyOtp({email,token,type:'email'});if(error||!data.user)throw Error('That code didn’t work. Check it or request a new one.');user=data.user;generation++;window.GoFigureStorage=safeStorage();await api('profile');emit();},
+ async signOut(){generation++;const old=user;user=null;window.GoFigureStorage=safeStorage();emit();const {error}=await sdk.auth.signOut({scope:'global'});if(error){user=old;window.GoFigureStorage=safeStorage();throw Error('Could not sign out. Please reconnect and try again.');}location.href='/';},
+ async clearDeletedAccount(){generation++;user=null;window.GoFigureStorage=safeStorage();await sdk.auth.signOut({scope:'local'});location.href='/';},
+ async review(game){if(user)await retry();return user?api('review',{query:{game}}):null;},
+ async syncHistory(){if(!user||!window.GoFigureHistory)return;const storage=safeStorage();let query={},rows=[];for(let page=0;page<100;page++){const batch=await api('history',{query});rows.push(...batch);if(batch.length<100)break;const last=batch.at(-1);query={before:last.acceptedAt,beforeId:last.id};}let saved;try{saved=JSON.parse(storage.getItem('go-figure-history-v1'))||{version:1,records:{}};}catch{saved={version:1,records:{}};}for(const r of rows){delete saved.records[r.game+':'+r.edition];saved.records[r.id]={game:r.game,edition:r.edition,score:r.points,date:r.date,completedAt:r.acceptedAt,release:r.id};}const imports=await api('imports');for(const r of imports){const id=r.game+':'+r.edition;if(!saved.records[id]&&!Object.values(saved.records).some(x=>x.game===r.game&&x.edition===r.edition))saved.records[id]={...r,completedAt:null,imported:true,saveRank:0};}storage.setItem('go-figure-history-v1',JSON.stringify(saved));accountResults=Object.fromEntries(rows.map(r=>[r.id,{score:r.points,edition:r.edition}]));},
+ claimableToday,async claimToday(){for(const game of await claimableToday()){localStorage.setItem("gf-guest-claim:"+game.id+":"+game.date,user.id);if(!localStorage.getItem("gf-guest-history-claimed"))localStorage.setItem("gf-guest-history-claimed",user.id);await submit(game.id,game.date,game.edition,game.state,game.payload);}await window.GoFigureSocial.syncHistory();},
+ fingerprint:payloadHash,submit,retry,transcript
+};
+window.addEventListener('online',retry);
+ready.then(()=>{if(!enabled)return;document.querySelectorAll('[data-friends-link]').forEach(x=>x.hidden=false);retry();});

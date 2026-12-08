@@ -280,3 +280,6 @@ function bindRanking(container,round,refresh,submit) {
   }
   container.querySelector('#commit').onclick=submit;
 }
+
+// The server uses these exact scoring helpers when accepting a finished game.
+if(typeof module==='object'&&module.exports)module.exports={rankingIndices,rankingScore};

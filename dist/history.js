@@ -11,7 +11,7 @@
     mlb: /^MLB-\d{3,}$/
   };
   const empty = () => ({version: 1, records: {}});
-  const keyFor = (game, edition) => `${game}:${edition}`;
+  const keyFor = (game, edition, release) => release || `${game}:${edition}`;
   const dateFormatter = new Intl.DateTimeFormat('en-CA', {
     timeZone: 'America/Los_Angeles', year: 'numeric', month: '2-digit', day: '2-digit'
   });
@@ -36,6 +36,7 @@
     if (record.date && (!completedAt || pacificDate(completedAt) !== record.date)) return null;
     return {
       game: record.game, edition: record.edition, score: record.score, date: record.date,
+      ...(typeof record.release === "string" && record.release === `${record.game}:${record.date}` ? {release: record.release} : {}),
       completedAt: completedAt ? completedAt.toISOString() : null,
       ...(record.imported === true ? {imported: true, saveRank: Number.isSafeInteger(record.saveRank) ? record.saveRank : 0} : {})
     };
@@ -47,7 +48,7 @@
       const history = empty();
       for (const value of Object.values(saved.records)) {
         const record = cleanRecord(value);
-        if (record) history.records[keyFor(record.game, record.edition)] = record;
+        if (record) history.records[keyFor(record.game, record.edition, record.release)] = record;
       }
       return history;
     } catch { return empty(); }
@@ -63,7 +64,10 @@
     if (!Number.isFinite(finished.getTime())) return null;
     // A saved puzzle from yesterday can add a score, but cannot earn today's streak.
     const confirmedDate = date && date === pacificDate(now) && date === pacificDate(finished) ? date : null;
-    const history = read(storage), key = keyFor(game, edition), previous = history.records[key];
+    const history = read(storage);
+    const official = Object.values(history.records).find(r=>r.release===`${game}:${date}`);
+    if(official)return official;
+    const key = keyFor(game, edition), previous = history.records[key];
     if (previous && !previous.imported && (previous.date || !confirmedDate)) return previous;
     const record = {
       game, edition, score: previous && !previous.imported ? previous.score : score,

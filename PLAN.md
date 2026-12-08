@@ -211,3 +211,10 @@
 - Detailed architecture and milestone plan: docs/friends/IMPLEMENTATION.md. Verification and launch gates: docs/friends/TEST-MATRIX.md. Usage-interruption handoff: docs/friends/RESUME.md.
 - Agreed default is All games + Today, summing completed scores across World, Pop Culture, NFL and MLB. Per-game and rolling seven-day views, optional email-code sign-in, shared direct friendships, private history and server-recomputed results are specified.
 - Planning only: no application, Supabase schema/Auth/SMTP setting, billing, invitation or production change. Connected-project inventory remains pending because no Supabase tools were exposed in the planning session. Work is isolated on feature/friends-leaderboard, separate from the unpublished content batch.
+
+### Friends leaderboard — December 7 development checkpoint
+
+- Shared `/friends/` local review candidate implemented on `feature/friends-leaderboard`; All games + Today remains default. Game-specific and rolling-week totals, explicit invites, remove/block, scoped saves and server-graded finished results are implemented.
+- The user-created GoFigure Supabase project has the additive schema/security foundation. It is isolated from live gameplay. Production client/server social flags and feature-branch deployment remain off.
+- Unit, browser, local SQL and WebKit evidence plus remaining real Auth/email/staging gates: [Friends review](docs/friends/REVIEW.md). Resume details: [handoff](docs/friends/RESUME.md).
+- Local review is ready; real email delivery, staging secrets, hosted concurrency/load checks and final policy confirmation remain release gates. No production deployment or billing changes.

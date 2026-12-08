@@ -1,6 +1,6 @@
 # Friends leaderboard implementation plan
 
-Status: planning only, December 7, 2026. No Supabase project, schema, Auth setting, email, application code or production deployment was changed while preparing this plan.
+Planning baseline, December 7, 2026. Implementation has since proceeded on the feature branch; see RESUME.md and REVIEW.md for current changes, executed checks and remaining release gates.
 
 ## Resume and scope
 
@@ -8,7 +8,7 @@ Start with [RESUME.md](RESUME.md), then implement one milestone at a time. Run t
 
 Base: production `e8732da8b338ec9e4d67f259df02946a2a51ec0c`. Working branch: `feature/friends-leaderboard`, checkout `work/friends-leaderboard`. The unrelated thirty-day content batch is still in `work/motion-audit` on `feature/thirty-day-runway`; do not merge it or publish its calendars as part of this work.
 
-The Supabase skills were available and read, but this session's tool catalog exposed no Supabase MCP tools, even when searching tool descriptions. Project reference, organization, region, tier, tables, grants, Auth settings and SMTP therefore remain **unverified**. Connection discovery is the first implementation step; no project identifier or key should be guessed.
+The initial planning session lacked Supabase database tools. They are now available, and the user-created GoFigure project has been inventoried and given an additive development schema. The exact project, environment and current checks are recorded in RESUME.md; do not rely on the original unavailable-tools assumption.
 
 ## Agreed product behavior
 

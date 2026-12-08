@@ -1,0 +1,71 @@
+const crypto=require('node:crypto');
+const games=require('../dist/games'),{build}=require('../lib/leaderboard'),{release}=require('../lib/social/catalog'),{grade}=require('../lib/social/scorer'),{service}=require('../lib/social/service');
+const UUID=/^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
+const sha=s=>crypto.createHash('sha256').update(s).digest('hex');
+const fail=(message,status=400)=>{throw Object.assign(Error(message),{status});};
+function createHandler({env=process.env,backend=service,now=()=>new Date(),catalog=release}={}){
+ return async(req,res)=>{
+  res.setHeader('Content-Type','application/json; charset=utf-8');res.setHeader('Cache-Control','private, no-store');res.setHeader('Vary','Origin');res.setHeader('X-Content-Type-Options','nosniff');
+  try{
+   if(env.GOFIGURE_SOCIAL_ENABLED!=='true')fail('Friends is not available yet.',503);
+   const origin=req.headers.origin,allowed=(env.SOCIAL_ALLOWED_ORIGINS||'').split(',').filter(Boolean);
+   if(origin&&!allowed.includes(origin))fail('Request not allowed.',403);
+   if(!['GET','POST','PATCH','DELETE'].includes(req.method))fail('Method not allowed.',405);
+   const token=/^Bearer ([^\s]+)$/.exec(req.headers.authorization||'')?.[1];if(!token||token.length>8192)fail('Please sign in.',401);
+   const api=backend(env),user=await api.user(token);
+   let data=req.body||{};
+   if(typeof data==='string'){if(Buffer.byteLength(data)>16384)fail('Request too large.',413);try{data=JSON.parse(data);}catch{fail('Invalid request.');}}
+   if(!data||Array.isArray(data)||typeof data!=='object'||Buffer.byteLength(JSON.stringify(data))>16384)fail('Invalid request.');
+   const query=new URL(req.url,'http://localhost').searchParams,action=query.get('action'),today=games.pacificDate(now());
+   let result;
+   if(action==='profile'&&['GET','PATCH'].includes(req.method)){
+    if(req.method==='PATCH'&&(typeof data.displayName!=='string'||[...data.displayName.trim()].length<1||[...data.displayName.trim()].length>30||/[\x00-\x1f\x7f]/.test(data.displayName)))fail('Use a name with 1–30 characters.');
+    result=await api.call(user.id,'profile',req.method==='PATCH'?{displayName:data.displayName}:{});
+   }else if(action==='history'&&req.method==='GET'){
+    const before=query.get('before'),beforeId=query.get('beforeId');
+    if(before&&(!Number.isFinite(Date.parse(before))||typeof beforeId!=='string'||beforeId.length>100))fail('Invalid page.');
+    result=await api.call(user.id,'history_page',before?{before,beforeId}:{});
+   }else if(action==='review'&&req.method==='GET'){
+    const game=query.get('game');if(!games.definitions.some(g=>g.id===game))fail('Invalid game.');
+    result=await api.call(user.id,'review',{release:game+':'+today});if(result&&api.snapshot){const saved=await api.snapshot(game+':'+today);result.contentHash=saved?.hash;}
+   }else if(action==='blocks'&&req.method==='GET')result=await api.call(user.id,'blocks');
+   else if(action==='imports'&&req.method==='GET')result=await api.call(user.id,'imports');
+   else if(action==='imports'&&req.method==='POST'){
+    if(!Array.isArray(data.records)||data.records.length>1000||!data.records.every(r=>games.definitions.some(g=>g.id===r.game)&&typeof r.edition==='string'&&r.edition.length<=100&&Number.isInteger(r.score)&&r.score>=0&&r.score<=15))fail('Invalid history.');
+    result=await api.call(user.id,'import',{records:data.records.map(({game,edition,score})=>({game,edition,score}))});
+   }else if(action==='account'&&req.method==='DELETE'){
+    if(data.confirm!=='DELETE')fail('Type DELETE to confirm.');
+    if(!user.last_sign_in_at||now()-new Date(user.last_sign_in_at)>10*60*1000)fail('Please sign out and sign in again before deleting your account.',401);
+    await api.deleteAccount(user.id,token);result={deleted:true};
+   }else if(action==='leaderboard'&&req.method==='GET'){
+    const game=query.get('game')||'all',period=query.get('period')||'today';
+    if(!['all','country','pop','nfl','mlb'].includes(game)||!['today','week'].includes(period))fail('Invalid filter.');
+    const start=period==='week'?new Date(Date.parse(today+'T12:00:00Z')-6*86400000).toISOString().slice(0,10):today;
+    // Resolve only releases actually published in the shared calendars.
+    for(let day=start;day<=today;day=new Date(Date.parse(day+'T12:00:00Z')+86400000).toISOString().slice(0,10)){
+     for(const definition of games.definitions){if(game!=='all'&&game!==definition.id)continue;let r;try{r=catalog(definition.id,day);}catch{continue;}await api.publish(r);}
+    }
+    const raw=await api.call(user.id,action,{start,end:today,game});
+    result={...build({...raw,start,end:today,game}),viewer:user.id,start,end:today};
+   }else if(action==='invites'&&req.method==='POST'){
+    const token=crypto.randomBytes(32).toString('base64url');await api.call(user.id,'invite_create',{hash:sha(token)});result={token,expiresInDays:7};
+   }else if(action==='invites'&&req.method==='GET')result=await api.call(user.id,'invites');
+   else if(action==='invites'&&req.method==='DELETE'){
+    if(!/^[a-f0-9]{64}$/.test(data.id||''))fail('Invalid invitation.');result=await api.call(user.id,'invite_revoke',{hash:data.id});
+   }else if(['invite-preview','invite-accept'].includes(action)&&req.method==='POST'){
+    if(!/^[A-Za-z0-9_-]{43}$/.test(data.token||''))fail('Invalid invitation.');result=await api.call(user.id,action==='invite-preview'?'invite_preview':'invite_accept',{hash:sha(data.token)});
+   }else if(['remove','block','unblock'].includes(action)&&req.method==='POST'){
+    if(!UUID.test(data.id||'')||data.id===user.id)fail('Invalid player.');result=await api.call(user.id,action==='remove'?'friend_remove':action,{id:data.id});
+   }else if(action==='results'&&req.method==='POST'){
+    if(!games.definitions.some(g=>g.id===data.game)||typeof data.date!=='string'||!/^\d{4}-\d{2}-\d{2}$/.test(data.date)||!Number.isFinite(Date.parse(data.date+'T12:00:00Z'))||new Date(data.date+'T12:00:00Z').toISOString().slice(0,10)!==data.date||data.date>today||Date.parse(today+'T12:00:00Z')-Date.parse(data.date+'T12:00:00Z')>7*86400000)fail('This game is closed for the friends leaderboard.');
+    const r=await api.snapshot?.(data.game+':'+data.date)||catalog(data.game,data.date);if(data.edition!==r.edition||data.contentHash!==r.hash)fail('Game version changed. Please reload.',409);
+    const checked=grade(data.game,r.payload,data.transcript);await api.publish(r);
+    if(data.date<today){const existing=await api.call(user.id,'review',{release:r.id});if(existing){if(!require('node:util').isDeepStrictEqual(existing.transcript,checked.transcript))fail('Your first score is already saved.',409);result={status:'existing',points:existing.points};}else{await api.call(user.id,'import',{records:[{game:r.game,edition:r.edition,score:checked.points}]});result={status:'private',points:checked.points};}}else result=await api.call(user.id,'result',{release:r.id,roundPoints:checked.roundPoints,hash:checked.hash,transcript:checked.transcript});
+   }else if(action==='release'&&req.method==='GET'){
+    const r=catalog(query.get('game'),today);result={id:r.id,edition:r.edition,date:r.date,contentHash:r.hash};
+   }else fail('Not found.',404);
+   res.statusCode=200;res.end(JSON.stringify(result));
+  }catch(error){res.statusCode=error.status||503;res.end(JSON.stringify({error:error.status?error.message:'Could not connect. Try again.'}));}
+ };
+}
+module.exports=createHandler();module.exports.createHandler=createHandler;

@@ -1,0 +1,37 @@
+const {test,expect}=require('@playwright/test');
+const uid='10000000-0000-4000-8000-000000000001',friend='10000000-0000-4000-8000-000000000002';
+async function setup(page,{signedIn=true,needsName=false}={}){
+ const user={id:uid,email:'test@example.invalid',role:'authenticated',aud:'authenticated',email_confirmed_at:new Date().toISOString()};
+ const session={access_token:Buffer.from('{}').toString('base64url')+'.'+Buffer.from(JSON.stringify({sub:uid,exp:Math.floor(Date.now()/1000)+3600})).toString('base64url')+'.fixture',refresh_token:'fixture',expires_at:Math.floor(Date.now()/1000)+3600,expires_in:3600,token_type:'bearer',user};
+ await page.addInitScript(({signedIn,session})=>{if(signedIn)localStorage.setItem('gf-auth-session-v1',JSON.stringify(session));for(const style of ['country-games','football','pop-culture','baseball'])localStorage.setItem('gofigure-how-to-play-seen-v1-'+style,'seen');},{signedIn,session});
+ await page.route('**/social-config.js',r=>r.fulfill({contentType:'text/javascript',body:"window.GoFigureSocialConfig={enabled:true,url:'http://127.0.0.1:4173/mock-supabase',publishableKey:'public-fixture'};"}));
+ await page.route('**/mock-supabase/auth/v1/**',route=>{const path=new URL(route.request().url()).pathname;if(path.endsWith('/verify')){if(route.request().postDataJSON().token==='000000')return route.fulfill({status:400,json:{msg:'Invalid code',error_code:'otp_expired'}});return route.fulfill({json:session});}return route.fulfill({json:path.endsWith('/user')?user:{}});});
+ const calls=[];
+ await page.route('**/api/social?*',async route=>{const request=route.request(),params=new URL(request.url()).searchParams,action=params.get('action'),data=request.postDataJSON();calls.push({action,data,params:Object.fromEntries(params)});let result={};
+ if(action==='profile')result={id:uid,name:data?.displayName||'Alex',needsName:needsName&&!data?.displayName};
+ if(action==='leaderboard')result={viewer:uid,possible:60,available:4,rows:[{id:uid,name:'Alex',points:0,played:1,days:1,rank:1},{id:friend,name:'Sam',points:0,played:0,days:0,rank:null}]};
+ if(action==='review')result=null;
+ if(['history','blocks','imports'].includes(action))result=[];
+ if(action==='invites')result=request.method()==='POST'?{token:'a'.repeat(43)}:[];
+ if(action==='invite-preview')result={name:'Sam'};
+ return route.fulfill({json:result});
+ });
+ await page.route(/posthog\.com/,r=>r.abort());return calls;
+}
+for(const width of [320,390,1280])test(`Friends: combined default, zero vs unplayed, filters and account at ${width}px`,async({page})=>{
+ await page.setViewportSize({width,height:844});const calls=await setup(page);await page.goto('/friends/');
+ await expect(page.getByRole('table')).toBeVisible();await expect(page.locator('[data-filter=all]')).toHaveAttribute('aria-pressed','true');await expect(page.locator('.mine')).toContainText('0/60');await expect(page.getByRole('row').last()).toContainText('Not played');expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
+ await page.getByRole('button',{name:'Last 7 days',exact:true}).click();await expect(page.locator('[data-period=week]')).toHaveAttribute('aria-pressed','true');expect(calls.at(-1).params.period).toBe('week');
+ await page.getByRole('button',{name:'Account',exact:true}).click();await page.getByLabel('Display name').fill('Pat');await page.getByRole('button',{name:'Save name'}).click();await expect(page.locator('#account-dialog')).not.toBeVisible();expect(calls.some(c=>c.data?.displayName==='Pat')).toBe(true);
+ await page.getByRole('button',{name:'Remove / block'}).click();await page.getByRole('button',{name:'Remove',exact:true}).click();await expect(page.locator('#confirm-dialog')).not.toBeVisible();expect(calls.some(c=>c.action==='remove'&&c.data.id===friend)).toBe(true);
+});
+test('Friends: email code preserves invitation until explicit acceptance',async({page})=>{
+ const calls=await setup(page,{signedIn:false});await page.goto('/friends/#invite='+'b'.repeat(43));await page.getByLabel('Email',{exact:true}).fill('test@example.invalid');await page.getByRole('button',{name:'Send a code'}).click();await page.getByLabel('Sign-in code').fill('123456');await page.getByRole('button',{name:'Sign in',exact:true}).click();await expect(page.getByRole('button',{name:'Accept invite'})).toBeVisible();expect(new URL(page.url()).hash).toBe('');expect(calls.some(c=>c.action==='invite-accept')).toBe(false);await page.getByRole('button',{name:'Accept invite'}).click();await expect(page.getByRole('table')).toBeVisible();expect(calls.some(c=>c.action==='invite-accept')).toBe(true);
+});
+test('Friends links stay separate from All games and help on narrow game headers',async({page})=>{
+ await page.setViewportSize({width:320,height:740});await setup(page);await page.goto('/nfl/');const friends=page.getByRole('link',{name:'Friends',exact:true}),home=page.getByRole('link',{name:'← All games',exact:true});await expect(friends).toBeVisible();const a=await friends.boundingBox(),b=await home.boundingBox();expect(a.x+a.width).toBeLessThanOrEqual(b.x);expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
+});
+
+test('Friends: an invalid code keeps the form usable for another try',async({page})=>{await setup(page,{signedIn:false});await page.goto('/friends/');await page.getByLabel('Email',{exact:true}).fill('test@example.invalid');await page.getByRole('button',{name:'Send a code'}).click();await page.getByLabel('Sign-in code').fill('000000');await page.getByRole('button',{name:'Sign in',exact:true}).click();await expect(page.locator('#code-status')).toContainText('That code didn’t work');await expect(page.getByRole('button',{name:'Sign in',exact:true})).toBeEnabled();await page.getByLabel('Sign-in code').fill('123456');await page.getByRole('button',{name:'Sign in',exact:true}).click();await expect(page.getByRole('table')).toBeVisible();});
+
+test('Friends: a new account chooses a display name before viewing the board',async({page})=>{await setup(page,{needsName:true});await page.goto('/friends/');await expect(page.getByRole('heading',{name:'What should friends call you?'})).toBeVisible();await page.getByLabel('Your name',{exact:true}).fill('Lana');await page.getByRole('button',{name:'Continue',exact:true}).click();await expect(page.getByRole('table')).toBeVisible();});

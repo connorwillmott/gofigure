@@ -1,24 +1,16 @@
 # Friends leaderboard handoff
 
-Updated December 7, 2026. Planning complete; initial calculation helper and local prototype started.
+Updated December 7, 2026. The implementation is ready for **local product review**. Real-project Auth/email and staging release gates remain open. Nothing was deployed to the live site.
 
 ## Cloud handoff
 
 Repository: https://github.com/connorwillmott/gofigure
 Branch: `feature/friends-leaderboard`
-Entry file from repository root: `docs/friends/RESUME.md`. The `work/friends-leaderboard` path below is a Mac checkout location, NOT a Git branch or a path inside the GitHub repository. Cloud sessions should check out this branch (or read its files using GitHub tools), then use repository-relative paths. Do not look for these new files on main.
+Read this file from the repository root. `work/friends-leaderboard` is a Mac checkout location, not a Git ref or a path inside GitHub.
 
-The user's Cloud chat successfully accessed Supabase and reported zero visible projects. Verify intended account/organization and project visibility before creating anything; an empty list is not proof the user has no project elsewhere. This Mac session still has no Supabase database tools.
+Read [REVIEW.md](REVIEW.md) for how to play the review build and its exact verification limits, then [IMPLEMENTATION.md](IMPLEMENTATION.md) and [TEST-MATRIX.md](TEST-MATRIX.md). Check git status and preserve unrelated work. Do not merge, deploy, remove the Vercel branch deployment guard, purchase services or send emails.
 
-Vercel automatic deployment is explicitly disabled for this feature branch. Do not remove that guard, merge into main, or deploy without authorization.
-
-## First action next session
-
-1. Read this file, [IMPLEMENTATION.md](IMPLEMENTATION.md) and [TEST-MATRIX.md](TEST-MATRIX.md), plus the Supabase skills. Check git status before edits.
-2. Work in `/Users/connorwillmott/Documents/Codex/2026-11-28/continue-building-my-game-go-figure-2/work/friends-leaderboard`, branch `feature/friends-leaderboard`, based on production `e8732da8b338ec9e4d67f259df02946a2a51ec0c`. Fetch latest main before implementation and reconcile approved changes; do not overwrite unrelated work.
-3. Discover Supabase tools again. In the planning session, no Supabase MCP tools appeared in ALL_TOOLS despite the user connecting the integration. Do not assume the project is empty or authenticated, create a replacement project, read broad credential files, or ask for a service key in chat. If tools are available, inventory projects and non-secret settings read-only; select the user's intended project, asking only if actually ambiguous.
-4. Record actual project refs, tier/region, schema inventory, exposed schemas, grants/RLS, enabled Auth methods, SMTP readiness and installed CLI/version. This inventory is pending. Never output secrets or customer rows.
-5. Start M1's local click-through while hosted setup is unresolved. M2 uses an isolated local database; public rollout waits for all release gates and explicit deployment authorization.
+The Supabase integration now works in this session. The user created GoFigure; use the exact project below. Do not create a replacement project. Credentials stay out of Git, screenshots, output and chat.
 
 ## Settled requirements
 
@@ -30,45 +22,19 @@ Vercel automatic deployment is explicitly disabled for this feature branch. Do n
 - Cloud sync finished scores/streaks/history; private legacy imports do not retroactively create competitive results or invent dates.
 - Use the current Arcade visual identity, shared code and routes; `/world/` and legacy redirects remain intact.
 
-## Important implementation choices still proposed
+## December 7 implementation checkpoint
 
-- Supabase Auth + Postgres; small Vercel server APIs; retain static app.
-- Recompute sanitized results server-side, first accepted result immutable, transactional invite redemption.
-- Single-use seven-day invites, configurable 200 friends / 10 active invitations per account; these are suggested launch defaults, not user-approved immutable rules.
-- Decide the late/offline/midnight competitive deadline before release. Current proposal excludes late historical submissions from competition and retains them privately; any grace period needs trusted start evidence.
-- Configure production SMTP and decide transcript/import retention/deletion policies. User previously accepted planning around Free development and Pro from $25/month plus mail, but no purchase/upgrade was authorized or performed.
+The earlier “tools unavailable / planning only” status above is historical. The user created **GoFigure** and explicitly authorized development through a production-review candidate, without a production deployment.
 
-## Progress and checks
+- Project: `aqjekzbyzlfxpvmsjvnx`, organization `xrchyeekilsejygtulie`, Ohio `us-east-2`, healthy Postgres 17.12. Initially zero public tables and zero Auth users. Treated as the isolated development backend; **not connected to the live website**. Plan/tier and SMTP settings are not verified. No billing change or email send occurred.
+- Branch remains `feature/friends-leaderboard`; main remains `e8732da8b338ec9e4d67f259df02946a2a51ec0c`. The branch's Vercel deployment guard remains in place. Public social config is disabled and `.env.local` is ignored. Never put a secret in `dist/`.
+- Added the shared optional Supabase client, separate guest/account storage, `/friends/` UI, one same-origin API, server grading using the existing scoring/ranking functions, immutable first results, private grading snapshots, accepted-friend-only totals, rolling week filter, explicit single-use invites, revoke/remove/block, private historical imports, account deletion with fresh-session verification, and safe cross-device finished-game review.
+- Real Auth verification checks the user and the still-active Auth session. Database-backed rate limiting and explicit service-only RPC grants protect privileged routes. Narrow private session lookup functions are the only SECURITY DEFINER exceptions; see MIGRATIONS.md.
+- Hosted additive migrations are recorded exactly in `supabase/migrations/`, matching the actual hosted migration IDs. `supabase/schema/` is a review copy. Do not reset the hosted project. Clean replay and synthetic Auth/permission checks run in ephemeral PGlite; stubs are **not** a substitute for real Supabase Auth/email testing.
+- Local sample review: `npm run review:friends -- --demo`, URL `http://127.0.0.1:4186/friends/`. Use `alex@example.invalid` or `sam@example.invalid`, code `123456`. This mode uses an in-memory database and a local-only Auth adapter in `tools/`; deployed API code does not import it. No email is sent. The sample state disappears on server restart.
+- Real local mode: add server secret only to ignored `.env.local`, then `npm run review:friends` without `--demo`. Public URL/key are supplied by the local server. The requested credential file is not present at checkpoint time. No secret was requested in chat.
+- Review and release gates: read `docs/friends/REVIEW.md`. **Do not call real email sign-in or production release complete.** SMTP/OTP template, two real accounts, Vercel staging secrets/origins, rate/latency checks on hosted data, and the strict Pacific-day submission policy still need validation/confirmation before launch.
+- Pre-existing deletion of `tools/friends-preview/index.html` was found before implementation and deliberately left untouched/uncommitted. The new review UI is `dist/friends/`, not that obsolete prototype.
+- Mac native build tools stall under the protected Documents path. `tools/build-social.js` copies sources/dependencies into a temporary directory, builds there, and copies only the browser bundle back. Node is available at `/Applications/ChatGPT.app/Contents/Resources/node` in this session; npm was bootstrapped under `/tmp/gofigure-npm/`. CLI-generated skeletons were reconciled to actual hosted migration IDs. No user-wide runtime was modified.
 
-| Item | Status | Evidence |
-|---|---|---|
-| Existing app/scoring/history/deployment inspected | Complete | Production checkout, shared modules and existing test workflow read |
-| Current docs/changelog and Supabase skills reviewed | Complete | Sources linked in IMPLEMENTATION.md, including CLI v3/config changes |
-| Architecture, constraints, safety and rollback plan | Complete | IMPLEMENTATION.md |
-| Test design | Complete | TEST-MATRIX.md; execution pending |
-| Supabase connection/project inventory | Pending | Tools unavailable in planning session |
-| M1 interactive UI | Pending | Static visual reference exists only; no working Auth/UI flow |
-| M2–M7 schema, Auth, scoring, friends, staging, release | Pending | No code, migrations, project changes or deployment |
-
-Static design reference: parent chat `outputs/friends-leaderboard-proposal.html`; default updated to All games, with a prior World-only screenshot. Recapture before reviewing the updated visual. Copy into a local-only prototype during M1, not into production as if functional.
-
-The separate content batch lives in `work/motion-audit` on `feature/thirty-day-runway` and is not deployed. Production release checkout is `work/daily-habit-release`; it is separate. Do not merge either branch wholesale to start this feature.
-
-The prior UI release's GitHub run https://github.com/connorwillmott/gofigure/actions/runs/47911577086 completed successfully. Its test counts are historical baseline evidence, not new-feature passes.
-
-## Checkpoint format for every implementation session
-
-Append: date, milestone, branch/commit, actual environment/project, changed files/migrations, exact tests run and results, artifact/log paths, deployment/flags state, blockers and the single next step. Store no credentials. Mark tests not run explicitly. Commit coherent local work before a usage interruption; leave hosted mutations and deployment off unless the user has authorized them.
-
-## Safety boundary
-
-The current user request authorized a detailed plan and test/safety design. It did not authorize creating a billable project, changing a connected schema/Auth configuration, sending emails/invitations, or publishing this feature. Prepare implementation locally; present concrete staged results before any new approval that is actually needed. Never reset, migrate or seed a database until its environment has been positively verified.
-
-## Scheduled kickoff
-
-User requested December 7, 2026 at 5:00 p.m. America/Los_Angeles (December 8 at 01:00 UTC). An anchored one-time scheduling card was rendered with automation_update suggested_create. Activation is pending confirmation in the app; no automation ID was returned. Do not assume it is active until that card is confirmed. The prompt points to this checkout and these plans, limits work to local development/testing, requires checkpointing, and deletes the one-time automation after processing.
-
-## Development started
-- Added lib/leaderboard.js with combined/per-game/window aggregation, dynamic denominators, zero/unplayed distinction, shared ranks and duplicate/invalid-result rejection. Three focused unit tests pass. This helper assumes the server supplies an authorized friend set; it is not an authorization boundary.
-- tools/friends-preview contains a local-only interactive filter prototype with sample data. Auth/invitation controls are not implemented; browser validation is pending. No production files or hosted database changed. Supabase tools and local supabase/docker binaries remain unavailable in this session.
-- Next: inspect prototype in browser, finish sign-in/invite/error states, then establish local Supabase tooling for M2.
+Next step: review the local sample UI, then finish the real-project Auth/email/staging gates from REVIEW.md once the credential and email sender are available. Preserve all existing gameplay/content/calendar changes and keep production off.

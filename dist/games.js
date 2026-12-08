@@ -24,13 +24,13 @@
   async function loadDailyGames(now=new Date()){
     const date=pacificDate(now);if(date===cachedDate&&cachedGames)return cachedGames;
     const read=async url=>{const r=await fetch(url,{cache:'no-cache'});if(!r.ok)throw Error('Could not load '+url);return r.json();};
-    cachedDate=date;cachedGames=Promise.all(definitions.map(async game=>{try{const calendar=await read(game.calendar),release=releaseFor(game.id,calendar,date);if(!release)return {...game,date,status:'unavailable'};const payload=await read(release.file);return {...game,date,edition:release.edition,theme:payload.theme||'',storageKey:storageKey(game.id,release.edition,payload),status:'available'};}catch{return {...game,date,status:'error'};}}));return cachedGames;
+    cachedDate=date;cachedGames=Promise.all(definitions.map(async game=>{try{const calendar=await read(game.calendar),release=releaseFor(game.id,calendar,date);if(!release)return {...game,date,status:'unavailable'};const payload=await read(release.file);return {...game,date,edition:release.edition,theme:payload.theme||'',payload,storageKey:storageKey(game.id,release.edition,payload),status:'available'};}catch{return {...game,date,status:'error'};}}));return cachedGames;
   }
-  function withProgress(game,storage){if(game.status!=='available')return game;try{return {...game,...progress(storage.getItem(game.storageKey))};}catch{return {...game,status:'new'};}}
+  function withProgress(game,storage){if(game.status!=='available')return game;const official=globalThis.GoFigureSocial?.user&&globalThis.GoFigureSocial.results?.[game.id+':'+game.date];if(official)return {...game,status:'played',score:official.score};try{return {...game,...progress(storage.getItem(game.storageKey))};}catch{return {...game,status:'new'};}}
   function syncHistory(games,{storage}={}) {
     const history=typeof globalThis==='undefined'?null:globalThis.GoFigureHistory;
     if(!history || (typeof window!=='undefined' && window.GoFigureUrlContext?.reviewMode))return;
-    if(storage===undefined)try{storage=localStorage;}catch{return;}
+    if(storage===undefined)try{storage=globalThis.GoFigureStorage||localStorage;}catch{return;}
     history.importSavedCompletions(storage);
     const date=pacificDate();
     for(const game of games){
@@ -44,7 +44,7 @@
   }
   const escape=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   function cards(games,{exclude,storage,prioritize=false}={}){
-    if(storage===undefined)try{storage=localStorage;}catch{storage=null;}
+    if(storage===undefined)try{storage=globalThis.GoFigureStorage||localStorage;}catch{storage=null;}
     let items=games.filter(g=>g.id!==exclude).map(g=>withProgress(g,storage));
     if(prioritize){const priority={started:0,new:1,played:2,unavailable:3,error:4};items.sort((a,b)=>priority[a.status]-priority[b.status]);}
     return items.map(g=>{const played=g.status==='played',started=g.status==='started',available=played||started||g.status==='new';const label=played?'Review':started?'Continue':g.status==='error'?'Open':'Play';
@@ -53,7 +53,7 @@
     }).join('');
   }
   function dailySummary(games,{storage}={}) {
-    if(storage===undefined)try{storage=localStorage;}catch{storage=null;}
+    if(storage===undefined)try{storage=globalThis.GoFigureStorage||localStorage;}catch{storage=null;}
     const items=games.filter(g=>g.status!=='unavailable').map(g=>withProgress(g,storage));
     const incomplete=items.some(g=>g.status==='error'||g.status==='loading');
     const available=items.filter(g=>['new','started','played'].includes(g.status));
