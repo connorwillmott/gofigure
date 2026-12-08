@@ -117,6 +117,6 @@ window.GoFigureFriends={mount:async function({root=window.document,query=locatio
   const button=document.createElement('button');button.type='button';button.textContent='Add to my private history';button.onclick=async()=>{button.disabled=true;try{localStorage.setItem('gf-guest-history-claimed',social.user.id);for(let i=0;i<records.length;i+=100)await social.api('imports',{method:'POST',data:{records:records.slice(i,i+100)}});await social.syncHistory();note.textContent='Past scores added to your private history.';button.remove();}catch(error){formError(note,error);button.disabled=false;}};host.append(button);
  };
  document.querySelector('#delete-account').onclick=async event=>{if(document.querySelector('#delete-confirm').value!=='DELETE'){document.querySelector('#profile-status').textContent='Type DELETE to confirm.';return;}event.target.disabled=true;try{await social.api('account',{method:'DELETE',data:{confirm:'DELETE'}});await social.clearDeletedAccount();}catch(error){formError(document.querySelector('#profile-status'),error);event.target.disabled=false;}};
- if(social.user){clearDraft();await initialize();}else if(signInDraft){email=signInDraft.email;codeEntry();}else if(scope==='world')await worldBoard();else await signedOut();
+ if(social.user){clearDraft();await initialize();}else if(signInDraft){email=signInDraft.email;codeEntry();}else if(scope==='world'&&!profileView)await worldBoard();else await signedOut();
 }};
 if(document.querySelector('#friends-content'))window.GoFigureFriends.mount();
