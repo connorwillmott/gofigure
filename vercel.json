@@ -17,5 +17,16 @@
       "destination": "/world/:path*",
       "permanent": true
     }
-  ]
+  ],
+  "git": {
+    "deploymentEnabled": {
+      "feature/friends-leaderboard": false
+    }
+  },
+  "functions": {
+    "api/social.js": {
+      "includeFiles": "{dist/**,lib/**}",
+      "maxDuration": 30
+    }
+  }
 }

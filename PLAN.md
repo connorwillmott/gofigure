@@ -206,3 +206,24 @@
 - This isolated release excludes the separate thirty-day content batch. All production question payloads and daily calendars remain unchanged.
 - Final validation and deployment verification recorded below.
 - Release validation passed:124 unit checks,314 browser scenarios and four WebKit touch completion/history/home flows. Country/Pop publication,MLB frozen replay,source catalog and release schedule checks pass. All production content payloads/calendars match the prior main branch. Live verification follows deployment.
+
+## Friends leaderboard — implementation plan (December 7)
+- Detailed architecture and milestone plan: docs/friends/IMPLEMENTATION.md. Verification and launch gates: docs/friends/TEST-MATRIX.md. Usage-interruption handoff: docs/friends/RESUME.md.
+- Agreed default is All games + Today, summing completed scores across World, Pop Culture, NFL and MLB. Per-game and rolling seven-day views, optional email-code sign-in, shared direct friendships, private history and server-recomputed results are specified.
+- Planning only: no application, Supabase schema/Auth/SMTP setting, billing, invitation or production change. Connected-project inventory remains pending because no Supabase tools were exposed in the planning session. Work is isolated on feature/friends-leaderboard, separate from the unpublished content batch.
+
+### Friends leaderboard — December 7 development checkpoint
+
+- Shared `/friends/` local review candidate implemented on `feature/friends-leaderboard`; All games + Today remains default. Game-specific and rolling-week totals, explicit invites, remove/block, scoped saves and server-graded finished results are implemented.
+- The user-created GoFigure Supabase project has the additive schema/security foundation. It is isolated from live gameplay. Production client/server social flags and feature-branch deployment remain off.
+- Unit, browser, local SQL and WebKit evidence plus remaining real Auth/email/staging gates: [Friends review](docs/friends/REVIEW.md). Resume details: [handoff](docs/friends/RESUME.md).
+- Local review is ready; real email delivery, staging secrets, hosted concurrency/load checks and final policy confirmation remain release gates. No production deployment or billing changes.
+
+- Display names: first sign-in explicitly asks for a name or nickname; Account can edit it. The sample accounts now follow the same onboarding step. Names remain non-unique and separate from the private sign-in email. Local review only.
+
+### Friends sign-in email setup
+- Verified the Resend sending subdomain and enabled Supabase SMTP with the approved sender. User entered the restricted key directly. Saved matching code-only templates for new and returning players; source in `docs/friends/email/sign-in.html`.
+- Real-inbox delivery, real authenticated API/staging checks and production server credentials remain pending. No website deployment occurred during email setup.
+- Email code autofill: verified the native code field already exposes `autocomplete="one-time-code"`; prepared clearer verification wording, contiguous digits and a domain footer in the email source. Gmail offers no published OTP markup schema. Revised hosted templates and physical-device AutoFill checks are pending while the user has browser control.
+- Friends backend: production server secret saved by user and four required runtime settings verified in Vercel. Preparing a frontend-disabled backend deployment for real-session smoke checks; public enablement follows successful checks. Local review can use the fixed hosted API without copying a server key onto the workstation.
+- Final reconnect review reproduced and fixed a queue-index bug that skipped saved results as earlier entries were removed. A browser regression covers four queued games and preserves another account’s queue.

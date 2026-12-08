@@ -29,3 +29,8 @@
 .results>.controls.has-daily-share{justify-content:space-between}
 .results>.controls.has-daily-share #copy,.results>.controls.has-daily-share #review-answers{font-size:14px}
 @media(max-width:360px){.day-finish-share{flex-wrap:wrap}.day-finish-share .primary{width:100%}}
+
+/* Both links share one reserved header row; the help icon keeps its own cell. */
+.mast-game-links{grid-column:2;grid-row:2;justify-self:end;display:flex;align-items:center;gap:16px}.mast-game-links .all-games-link{grid-column:auto;grid-row:auto}.mast-game-links [hidden],.hub-mast [hidden]{display:none!important}
+
+.hub-actions{display:grid;justify-items:end;gap:6px;font-size:14px}.hub-actions #today{font-size:12px;white-space:nowrap}

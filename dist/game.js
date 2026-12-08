@@ -1,5 +1,7 @@
 (async function startGoFigure() {
 const catalog = await window.GoFigureCatalog;
+await window.GoFigureSocial?.ready;
+const gameStorage = window.GoFigureStorage || localStorage;
 const {manifest,edition,gameDate,payload,shareReferral} = catalog;
 const reviewMode = !!window.GoFigureUrlContext?.reviewMode;
 if (!payload) return;
@@ -155,7 +157,7 @@ const {createFreshState,restoreSavedState} = window.GoFigureState;
 const fresh = () => createFreshState(puzzles,startRound);
 function restore() {
   return restoreSavedState({
-    storage: localStorage,
+    storage: gameStorage,
     storageKey,
     previousKeys: entityGame || boardAssistsEnabled ? [] : previousCountryStorageKeys,
     edition,
@@ -167,15 +169,16 @@ function restore() {
   });
 }
 let state = restore();
+let cloudSubmission = null, cloudAlreadyCompleted=false;
 function recordCompletedGame() {
   if (reviewMode || !window.GoFigureHistory || !state || state.historyEligible === false || state.rounds.length !== 5 || state.rounds.some(round => !Number.isInteger(round.score))) return;
   const score = state.rounds.reduce((sum, round) => sum + round.score, 0);
   try {
-    window.GoFigureHistory.recordCompletion({storage: localStorage, game: gameId, edition, score, date: gameDate});
+    window.GoFigureHistory.recordCompletion({storage: gameStorage, game: gameId, edition, score, date: gameDate});
   } catch {}
 }
 if (!reviewMode) {
-  try { window.GoFigureHistory?.importSavedCompletions(localStorage); } catch {}
+  try { window.GoFigureHistory?.importSavedCompletions(gameStorage); } catch {}
   recordCompletedGame();
   window.GoFigureHistoryUI?.bindStats(game);
 }
@@ -192,7 +195,8 @@ if (state && shareReferral && state.referralSource !== "scorecard") {
   save();
 }
 let feedback = "";
-function startDailyGame() {
+async function startDailyGame() {
+  if(window.GoFigureSocialGameReady){await window.GoFigureSocialGameReady;if(cloudAlreadyCompleted)return;if(state?.index===5){show();return;}}
   state = fresh();
   state.historyEligible = !reviewMode;
   state.startedAt = Date.now();
@@ -371,9 +375,19 @@ function rankingCreditLabel(round, maxPoints) {
   return round.rankingScoring === "pairs" ? round.pairReport : `${roundPoints(round)} of ${maxPoints} correct`;
 }
 function save() {
-  try { localStorage.setItem(storageKey, JSON.stringify(state)); } catch {}
+  try { gameStorage.setItem(storageKey, JSON.stringify(state)); } catch {}
   recordCompletedGame();
+  if (!reviewMode && window.GoFigureSocial?.user && state?.historyEligible !== false && state?.rounds.every(r=>Number.isInteger(r.score))) {
+    if(!cloudSubmission) cloudSubmission=window.GoFigureSocial.submit(gameId,gameDate,edition,state,payload).then(result=>{if(["accepted","existing"].includes(result.status)){state.socialAccepted=true;try{gameStorage.setItem(storageKey,JSON.stringify(state));}catch{}}const node=document.querySelector("#social-save-status [data-save-status]");if(node)node.textContent=result.status==="accepted"||result.status==="existing"?"Saved to your account":"Saved on this device";}).catch(error=>{cloudSubmission=null;const node=document.querySelector("#social-save-status [data-save-status]");if(node)node.textContent=error.status===409?"Saved on this device · Reload to check your first score":error.status===400?"Saved on this device · Not added to the leaderboard":"Saved on this device · Sync pending";});
+  }
 }
+window.GoFigureSocial?.subscribe(detail=>{
+  if(!state || detail?.type!=="result_saved" || detail.game!==gameId || detail.date!==gameDate || detail.owner!==window.GoFigureSocial?.user?.id)return;
+  state.socialAccepted=["accepted","existing"].includes(detail.status);
+  try{gameStorage.setItem(storageKey,JSON.stringify(state));}catch{}
+  const note=document.querySelector("#social-save-status [data-save-status]");
+  if(note)note.textContent=state.socialAccepted?"Saved to your account":"Saved to private history · Day closed";
+});
 const HAPTIC_PATTERNS = {
   correct: [14, 26, 18],
   wrong: 16,
@@ -785,6 +799,7 @@ function show(focus, answerHaptic, questionTransition = false) {
       await window.GoFigureShare.shareText({text: share,
         status: game.querySelector("#copy-status"), field: game.querySelector("#share-text")});
     };
+    if(window.GoFigureSocial?.enabled){const note=document.createElement("p");note.className="message";note.id="social-save-status";const status=document.createElement("span");status.dataset.saveStatus="";status.textContent=window.GoFigureSocial.user?state?.socialAccepted?"Saved to your account":"Saved on this device · Syncing…":"Sign in to compare scores with friends.";note.append(status);const link=document.createElement("a");link.href="/friends/";link.textContent=" Friends →";note.append(link);game.querySelector(".results")?.append(note);if(window.GoFigureSocial.user)save();}
     if (focus) focusScreenStart("h2");
     return;
   }
@@ -986,6 +1001,8 @@ function show(focus, answerHaptic, questionTransition = false) {
         const matchesRow = row => (code && countryCodeFromFlag(row[0]) === code) || (entityGame ? footballGuessKey(row[1]) : canonicalCountry(row[1])) === canonicalGuess;
         const hitIndex = puzzle.rows.findIndex(matchesRow);
         const onBoard = hitIndex >= 0 && hitIndex < puzzle.boardLimit;
+        round.socialGuesses ||= [];
+        round.socialGuesses.push(hitIndex >= 0 ? hitIndex : `miss-${round.guesses.length}`);
         round.guesses.push(guess);
         if (window.GoFigureQuestionAnalytics) analytics.track("question_attempted", {
           ...questionProperties(puzzle, round),
@@ -1171,5 +1188,24 @@ if (firstVisit) {
 }
 
 show();
+const initialSocialState=JSON.stringify(state);
+if(!reviewMode && window.GoFigureSocial?.user){
+  window.GoFigureSocialGameReady=(async()=>{try {
+    const accepted=await window.GoFigureSocial.review(gameId);
+    if(accepted?.transcript && JSON.stringify(state)===initialSocialState){
+      if(accepted.contentHash && accepted.contentHash!==await window.GoFigureSocial.fingerprint(payload,gameId)){
+        cloudAlreadyCompleted=true;game.innerHTML=`<section class="welcome"><h2>Today’s game is complete</h2><p>Your saved score: ${Number(accepted.points)}/15.</p><p>This puzzle was updated after you played. Your original score stays saved.</p><a href="/friends/">View your scores →</a></section>`;return;
+      }
+      const remote=fresh();remote.index=5;
+      accepted.transcript.rounds.forEach((answer,i)=>{
+        const round=remote.rounds[i],puzzle=puzzles[i];round.score=accepted.roundPoints[i];round.solved=round.score===scoring.maxPointsForRound(i,2);round.outcome=answer.gaveUp?"Gave up":round.solved?"Correct":round.score?"Partial credit":"Incorrect";
+        if(i<3){round.choiceAttempts=answer.attempts;round.selected=answer.attempts.at(-1);round.selectedAnswer=answer.attempts.at(-1);if(i===2)round.options=[...answer.attempts,...round.options.filter(x=>!answer.attempts.includes(x))];}
+        else if(i===3){round.order=answer.gaveUp?round.order:answer.order;round.submittedOrder=round.order;round.correctOrder=rankingIndices(puzzle);round.rankingScoring="pairs";const result=rankingScore(round.order,round.correctOrder);round.pairReport=`${result.right} of ${result.pairs} pairs in the right order.`;}
+        else {round.socialGuesses=answer.guesses;round.guesses=answer.guesses.map((x,j)=>Number.isInteger(x)?entityGame?footballGuessKey(puzzle.rows[x][1]):canonicalCountry(puzzle.rows[x][1]):`miss-${j}`);round.hits=answer.guesses.filter(x=>Number.isInteger(x)&&x<puzzle.boardLimit);}
+      });
+      state=remote;state.socialAccepted=true;gameStorage.setItem(storageKey,JSON.stringify(state));cloudSubmission=Promise.resolve();show();
+    }
+  }catch{}})();
+}
 
 })().catch(error => console.error("Go Figure could not start:", error));

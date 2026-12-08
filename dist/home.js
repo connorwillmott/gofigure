@@ -1,4 +1,6 @@
-(() => {
+(async () => {
+  await window.GoFigureSocial?.ready;
+  window.GoFigureSocial?.syncHistory().then(()=>window.dispatchEvent(new Event("focus"))).catch(()=>{});
   const api = window.GoFigureGames;
   const container = document.querySelector('#daily-games');
   const total = document.querySelector('#daily-total');
