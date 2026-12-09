@@ -20,7 +20,7 @@
   'nailed-it':'<circle cx="50" cy="50" r="24"/><circle cx="50" cy="50" r="14"/><path d="m40 50 7 7 16-18"/>',
   'repeat-performance':'<path d="M34 28h34v40H34Z M27 35v40h34M42 44l7 7 11-13M42 59h17"/>',
   'specialist':'<circle cx="45" cy="45" r="18"/><path d="m58 59 15 16M37 45l6 6 12-14"/>',
-  'clean-sweep':'<path d="m59 24 8 5-18 30-8-5Z M41 54l-14 9 26 16 2-16Z M35 63l-3 7m11-4-4 9m26-22h10m-5-5v10"/>',
+  'clean-sweep':'<path d="M47 52V24a3 3 0 0 1 6 0v28M42 52h16v8H42Z"/><path d="m42 60-9 17c10 5 24 5 34 0l-9-17M44 65l-4 11m10-11v14m6-14 4 11"/>',
   'top-of-the-heap':'<path d="M36 27h28v21c0 19-28 19-28 0Z M36 33H25v8c0 9 6 13 14 13m25-21h11v8c0 9-6 13-14 13M50 62v12M38 76h24"/><path d="m45 43 5-7v16"/>',
   'hat-trick':'<path d="M29 59h42v11H29Z M36 59V34h28v25M36 49h28"/><path d="m32 22 3 5 5 1-4 4 1 5-5-2-5 2 1-5-4-4 5-1m38-5 3 5 5 1-4 4 1 5-5-2-5 2 1-5-4-4 5-1"/>',
   'double-digits':'<ellipse cx="62" cy="50" rx="11" ry="18"/><path d="M26 38l7-6v35M25 77h50"/>',
@@ -40,6 +40,8 @@
   'perfectly-average':'<path d="M25 65h10V49H25Zm20 0h10V36H45Zm20 0h10V24H65Z M22 45h56" stroke-dasharray="0"/><path d="M22 78h56"/>',
   'board-certified':'<path d="M29 26h42v50H29Z M40 26v8h20v-8M38 46l3 3 5-6m-8 17 3 3 5-6M53 46h10m-10 14h10"/>'
  };
+ // Measured drawing centers keep asymmetric symbols balanced in each frame.
+ const glyphCenters={"getting-going":[50.734,48],"weekly-regular":[50,48],"standing-appointment":[50,50.5],"century-club":[50,42.5],"nailed-it":[50,50],"repeat-performance":[47.5,51.5],"specialist":[50,51],"clean-sweep":[50,50.875],"top-of-the-heap":[50,51.5],"hat-trick":[49.5,46],"double-digits":[50,54.5],"three-peat":[50,50],"silver-lining":[50,53],"podium-finish":[50,48],"frequent-flyer":[48.5,51],"photo-finish":[51,51.5],"wooden-spoon":[50,51.25],"plot-twist":[50,51.5],"so-close":[52,52],"full-house":[50,49],"late-bloomer":[50,46.875],"peaked-early":[50,45],"all-or-nothing":[50,50],"bookends":[50,54.5],"perfectly-average":[50,51],"board-certified":[50,51]};
  const frames={
   streaks:'M26 8h48l18 18v58L74 102H26L8 84V26Z',
   scores:'M12 10h76v69l-38 24L12 79Z',
@@ -49,7 +51,9 @@
   const item=achievement&&typeof achievement==='object'?achievement:lookup(achievement);
   const identity=item&&(item.familyId||item.id),glyph=artwork[identity];
   const tier=item&&(item.level>1?item.level:item.tier?(tierTargets[item.familyId]||[]).indexOf(item.target)+1:0);
-  return `<svg class="achievement-stamp" data-badge="${esc(glyph?identity:'celebration')}" viewBox="0 0 100 110" aria-hidden="true" focusable="false"><path d="${frames[item?.group]||frames.scores}" fill="${earned?'var(--accent)':'var(--paper)'}" stroke="currentColor" stroke-width="2"/><g fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">${glyph||'<path d="m50 26 7 15 17 2-12 12 3 17-15-8-15 8 3-17-12-12 17-2Z"/>'}</g>${tier>1?`<path d="M35 83h30v18H35Z" fill="var(--ink)"/><text x="50" y="96" text-anchor="middle" fill="var(--paper)" font-family="Avenir Next,Arial" font-weight="800" font-size="12">${tier}</text>`:''}</svg>`;
+  const center=glyphCenters[identity]||[50,49],faceY=item?.group==='streaks'?55:51;
+  const glyphTransform=`translate(50 ${tier>1?faceY-5:faceY}) scale(${tier>1 ? .85 : 1}) translate(${-center[0]} ${-center[1]})`;
+  return `<svg class="achievement-stamp" data-badge="${esc(glyph?identity:'celebration')}" viewBox="0 0 100 110" aria-hidden="true" focusable="false"><path d="${frames[item?.group]||frames.scores}" fill="${earned?'var(--accent)':'var(--paper)'}" stroke="currentColor" stroke-width="2"/><g class="achievement-glyph" transform="${glyphTransform}" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">${glyph||'<path d="m50 26 7 15 17 2-12 12 3 17-15-8-15 8 3-17-12-12 17-2Z"/>'}</g>${tier>1?`<path d="M35 83h30v18H35Z" fill="var(--ink)"/><text x="50" y="96" text-anchor="middle" fill="var(--paper)" font-family="Avenir Next,Arial" font-weight="800" font-size="12">${tier}</text>`:''}</svg>`;
  }
 
  function render(stats={}){
