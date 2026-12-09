@@ -2,6 +2,7 @@ const {createClient}=require('@supabase/supabase-js');
 const {scopedStorage}=require('./storage');
 const config=window.GoFigureSocialConfig||{},enabled=config.enabled===true;
 let user=null,generation=0,sdk=null,inflight=null,accountResults={},authTransition=false;
+let historySync=null;
 const listeners=new Set();
 const track=(name,properties={})=>{try{window.GoFigureAnalytics?.track(name,properties);}catch{}};
 const authFailure=error=>error?.status===429?'rate_limited':error?.name==='AuthRetryableFetchError'||error?.name==='TypeError'?'network':'service';
@@ -47,8 +48,35 @@ const ready=(async()=>{
  const {data,error}=await Promise.race([sdk.auth.getSession(),new Promise(resolve=>setTimeout(()=>resolve({data:{},error:true}),2500))]);
  if(!error&&data.session){if(!data.session.user?.is_anonymous)user=data.session.user;}
  window.GoFigureStorage=safeStorage();
- sdk.auth.onAuthStateChange((event,session)=>{if(event==='TOKEN_REFRESHED')return;if(event==='SIGNED_IN'&&user&&session?.user.id!==user.id&&!authTransition){generation++;location.reload();return;}if(event==='SIGNED_OUT'&&user){user=null;generation++;window.GoFigureStorage=safeStorage();location.reload();}});
+ sdk.auth.onAuthStateChange((event,session)=>{if(event==='TOKEN_REFRESHED')return;if(event==='SIGNED_IN'&&user&&session?.user.id!==user.id&&!authTransition){generation++;location.reload();return;}if(event==='SIGNED_OUT'&&user){user=null;accountResults={};generation++;window.GoFigureStorage=safeStorage();location.reload();}});
 })().catch(()=>{});
+async function syncHistory(){
+ if(!user||!window.GoFigureHistory)return;
+ const owner=user.id,gen=generation;
+ if(historySync?.owner===owner&&historySync.generation===gen)return historySync.promise;
+ const job={owner,generation:gen};historySync=job;
+ job.promise=(async()=>{
+  const storage=safeStorage();
+  const guard=()=>{if(generation!==gen||user?.id!==owner)throw Error('Account changed. Please try again.');};
+  const readSaved=()=>{try{const saved=JSON.parse(storage?.getItem('go-figure-history-v1'));if(saved?.version===1&&saved.records&&typeof saved.records==='object'&&!Array.isArray(saved.records))return saved;}catch{}return {version:1,records:{}};};
+  const persist=saved=>{try{storage?.setItem('go-figure-history-v1',JSON.stringify(saved));}catch{}};
+  let query={},rows=[];
+  for(let page=0;page<100;page++){
+   const batch=await api('history',{query});guard();rows.push(...batch);
+   if(batch.length<100)break;const last=batch.at(-1);query={before:last.acceptedAt,beforeId:last.id};
+  }
+  guard();const saved=readSaved();
+  for(const r of rows){delete saved.records[r.game+':'+r.edition];saved.records[r.id]={game:r.game,edition:r.edition,score:r.points,date:r.date,completedAt:r.acceptedAt,release:r.id};}
+  // Accepted scores are useful immediately. Older undated imports are optional
+  // enrichment and must not hold today's completion UI behind another request.
+  persist(saved);accountResults=Object.fromEntries(rows.map(r=>[r.id,{score:r.points,edition:r.edition}]));
+  emit({type:'history_updated',owner});
+  const imports=await api('imports');guard();const latest=readSaved();
+  for(const r of imports){const id=r.game+':'+r.edition;if(!latest.records[id]&&!Object.values(latest.records).some(x=>x.game===r.game&&x.edition===r.edition))latest.records[id]={...r,completedAt:null,imported:true,saveRank:0};}
+  persist(latest);
+ })().finally(()=>{if(historySync===job)historySync=null;});
+ return job.promise;
+}
 async function claimableToday(){
  if(!user||!window.GoFigureGames)return [];
  const found=[];
@@ -73,14 +101,14 @@ async function claimableToday(){
 window.GoFigureSocial={enabled,ready,api,subscribe(fn){listeners.add(fn);return()=>listeners.delete(fn);},get user(){return user;},get results(){return accountResults;},
  async worldLeaderboard(game='all'){await ready;const headers={};if(user){const {data}=await sdk.auth.getSession();if(data.session)headers.Authorization='Bearer '+data.session.access_token;}const response=await fetch('/api/social?'+new URLSearchParams({action:'world-leaderboard',game}),{headers,signal:AbortSignal.timeout(15000)});const result=await response.json();if(!response.ok)throw Error(result.error||'Could not load scores.');return result;},
  async requestCode(email,{resend=false}={}){track('sign_in_code_requested',{resend});let result;try{const target=new URL('https://www.playgofigure.com/auth/confirm/');const params=new URLSearchParams({flow:'email'});let invite;try{invite=sessionStorage.getItem('gf-invite');}catch{}if(/^[A-Za-z0-9_-]{43}$/.test(invite||''))params.set('invite',invite);target.hash=params.toString();result=await sdk.auth.signInWithOtp({email,options:{emailRedirectTo:target.href}});if(result.error)throw result.error;}catch(error){track('sign_in_code_request_failed',{resend,reason:authFailure(error)});throw Error('Could not send a code. Please try again shortly.');}track('sign_in_code_accepted',{resend});},
- async verifyCode(email,token){track('sign_in_code_submitted');let data;try{const result=await sdk.auth.verifyOtp({email,token,type:'email'});if(result.error||!result.data.user)throw result.error||Error('Missing user');data=result.data;}catch(error){track('sign_in_failed',{reason:error?.code==='otp_expired'?'invalid_or_expired':authFailure(error)});throw Error('That code didn’t work. Check it or request a new one.');}user=data.user;generation++;window.GoFigureStorage=safeStorage();try{sessionStorage.setItem('gf-claim-finished','1');}catch{}track('sign_in_succeeded');try{const profile=await api('profile');if(!profile.needsName)track('account_setup_completed',{firstTime:false});}catch(error){track('account_setup_failed',{stage:'profile'});throw error;}emit();},
- async verifyEmailLink(tokenHash){track('sign_in_link_opened');authTransition=true;try{const {data,error}=await sdk.auth.verifyOtp({token_hash:tokenHash,type:'email'});if(error||!data?.user){track('sign_in_failed',{method:'magic_link',reason:error?.code==='otp_expired'?'invalid_or_expired':authFailure(error)});throw Error('This sign-in link has expired or is invalid. Request a new email or use its code.');}user=data.user;generation++;window.GoFigureStorage=safeStorage();try{sessionStorage.setItem('gf-claim-finished','1');}catch{}track('sign_in_succeeded',{method:'magic_link'});emit();}finally{authTransition=false;}},
+ async verifyCode(email,token){track('sign_in_code_submitted');let data;try{const result=await sdk.auth.verifyOtp({email,token,type:'email'});if(result.error||!result.data.user)throw result.error||Error('Missing user');data=result.data;}catch(error){track('sign_in_failed',{reason:error?.code==='otp_expired'?'invalid_or_expired':authFailure(error)});throw Error('That code didn’t work. Check it or request a new one.');}user=data.user;accountResults={};generation++;window.GoFigureStorage=safeStorage();try{sessionStorage.setItem('gf-claim-finished','1');}catch{}track('sign_in_succeeded');try{const profile=await api('profile');if(!profile.needsName)track('account_setup_completed',{firstTime:false});}catch(error){track('account_setup_failed',{stage:'profile'});throw error;}emit();},
+ async verifyEmailLink(tokenHash){track('sign_in_link_opened');authTransition=true;try{const {data,error}=await sdk.auth.verifyOtp({token_hash:tokenHash,type:'email'});if(error||!data?.user){track('sign_in_failed',{method:'magic_link',reason:error?.code==='otp_expired'?'invalid_or_expired':authFailure(error)});throw Error('This sign-in link has expired or is invalid. Request a new email or use its code.');}user=data.user;accountResults={};generation++;window.GoFigureStorage=safeStorage();try{sessionStorage.setItem('gf-claim-finished','1');}catch{}track('sign_in_succeeded',{method:'magic_link'});emit();}finally{authTransition=false;}},
  async signOut(){generation++;const old=user;user=null;window.GoFigureStorage=safeStorage();emit();const {error}=await sdk.auth.signOut({scope:'global'});if(error){user=old;window.GoFigureStorage=safeStorage();throw Error('Could not sign out. Please reconnect and try again.');}location.href='/';},
  async clearDeletedAccount(){generation++;user=null;window.GoFigureStorage=safeStorage();await sdk.auth.signOut({scope:'local'});location.href='/';},
  async review(game){if(user)await retry();return user?api('review',{query:{game}}):null;},
- async syncHistory(){if(!user||!window.GoFigureHistory)return;const storage=safeStorage();let query={},rows=[];for(let page=0;page<100;page++){const batch=await api('history',{query});rows.push(...batch);if(batch.length<100)break;const last=batch.at(-1);query={before:last.acceptedAt,beforeId:last.id};}let saved;try{saved=JSON.parse(storage.getItem('go-figure-history-v1'))||{version:1,records:{}};}catch{saved={version:1,records:{}};}for(const r of rows){delete saved.records[r.game+':'+r.edition];saved.records[r.id]={game:r.game,edition:r.edition,score:r.points,date:r.date,completedAt:r.acceptedAt,release:r.id};}const imports=await api('imports');for(const r of imports){const id=r.game+':'+r.edition;if(!saved.records[id]&&!Object.values(saved.records).some(x=>x.game===r.game&&x.edition===r.edition))saved.records[id]={...r,completedAt:null,imported:true,saveRank:0};}storage.setItem('go-figure-history-v1',JSON.stringify(saved));accountResults=Object.fromEntries(rows.map(r=>[r.id,{score:r.points,edition:r.edition}]));},
+ syncHistory,
  claimableToday,async claimToday(){for(const game of await claimableToday()){localStorage.setItem("gf-guest-claim:"+game.id+":"+game.date,user.id);if(!localStorage.getItem("gf-guest-history-claimed"))localStorage.setItem("gf-guest-history-claimed",user.id);await submit(game.id,game.date,game.edition,game.state,game.payload);}await window.GoFigureSocial.syncHistory();},
  fingerprint:payloadHash,submit,retry,transcript
 };
 window.addEventListener('online',retry);
-ready.then(()=>{if(!enabled||window.GoFigureEmailLinkContext)return;document.querySelectorAll('[data-friends-link]').forEach(x=>x.hidden=false);retry();});
+ready.then(()=>{if(!enabled||window.GoFigureEmailLinkContext)return;document.querySelectorAll('[data-friends-link]').forEach(x=>x.hidden=false);document.querySelectorAll('[data-profile-link]').forEach(x=>x.hidden=!user);retry();});

@@ -13,7 +13,9 @@
     total.hidden = !summary.hasActivity || summary.incomplete || !summary.possible;
     points.textContent = summary.incomplete ? '—' : `${summary.points} / ${summary.possible}`;
     share.disabled = summary.incomplete || !summary.hasActivity;
-    status.textContent = summary.incomplete ? 'Couldn’t load all scores.' : '';
+    const signature=JSON.stringify([shownDate,summary.points,summary.possible,summary.incomplete,summary.games.map(g=>[g.id,g.status,g.score])]);
+    if(total.dataset.scoreSignature!==signature){status.textContent='';total.dataset.scoreSignature=signature;}
+    if(summary.incomplete)status.textContent='Couldn’t load all scores.';
     total.classList.toggle('home-day-finish',summary.allComplete);
     let label=total.querySelector('.home-finish-label');
     if(summary.allComplete&&!label){label=document.createElement('span');label.className='home-finish-label';label.textContent='You’re done for today';total.prepend(label);}
@@ -34,9 +36,10 @@
       shownGames = games;
       if (!historyPending && !historyFailed) api.syncHistory(games);
       const streakHost=document.querySelector('#daily-streak');
-      const streak=!historyPending && !historyFailed ? window.GoFigureHistoryUI?.mountStreak(streakHost) : null;
+      const streak=window.GoFigureHistoryUI?.mountStreak(streakHost);
       streakHost.hidden=!(streak?.best>0 || streak?.current>0);
-      container.innerHTML = api.cards(games,{checkingProgress:historyPending||historyFailed});
+      container.innerHTML = api.cards(games,{checkingProgress:historyPending||historyFailed,syncFailed:historyFailed});
+      container.setAttribute('aria-busy','false');
       if (window.GoFigureUrlContext?.shareReferral) {
         for (const link of container.querySelectorAll('[data-game-id]')) link.search = '?ref=scorecard';
       }
@@ -44,8 +47,10 @@
       document.querySelector('#today').textContent = new Intl.DateTimeFormat('en-US', {
         timeZone: 'America/Los_Angeles', weekday: 'long', month: 'short', day: 'numeric'
       }).format(new Date());
-      if(historyPending||historyFailed){total.hidden=true;share.disabled=true;status.textContent=historyFailed?'Couldn’t sync scores. You can still open a game.':'';}
-      else showTotal(api.dailySummary(games));
+      const summary=api.dailySummary(games,{checkingProgress:historyPending||historyFailed});
+      showTotal(summary);
+      if(historyPending&&summary.incomplete)status.textContent='';
+      if(historyFailed&&!status.textContent)status.textContent='Couldn’t sync scores. Showing saved progress. You can still open a game.';
       api.bindTracking(container, 'home');
     } finally { refreshing = false; }
   }
@@ -56,7 +61,7 @@
       refresh();
       return;
     }
-    const summary = api.dailySummary(shownGames);
+    const summary = api.dailySummary(shownGames,{checkingProgress:historyPending||historyFailed});
     showTotal(summary);
     if (share.disabled) return;
     api.shareDailyScores(shownGames, shownDate, {status, field:document.querySelector('#daily-share-text'), from:'home'});
@@ -68,6 +73,7 @@
   window.GoFigureAnalytics?.track('hub_opened', {
     date: api.pacificDate(), referral_source: window.GoFigureUrlContext?.shareReferral ? 'scorecard' : null
   });
+  window.GoFigureSocial?.subscribe(detail=>{if(detail?.type==='history_updated'||detail?.type==='result_saved')refresh();});
   window.addEventListener('storage', refresh);
   window.addEventListener('pageshow', refresh);
   window.addEventListener('focus', refresh);

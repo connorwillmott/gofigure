@@ -761,7 +761,7 @@ function show(focus, answerHaptic, questionTransition = false) {
         return `<li class="result-row"><button type="button" class="review-answer" data-review-answer="${i}" aria-label="Review round ${i+1}: ${item.answer}"><strong>${item.answer}</strong><span class="result-note">${outcome}</span></button><span class="result-points">${roundPoints(round)}/${maxPoints}</span></li>`;
       }).join("")}</ol>
       ${reviewMode ? "" : `<button type="button" class="text-button" data-score-history="${gameId}">Your ${gameName} scores</button>`}</details>
-      <div class="controls scorecard-secondary"><button type="button" class="text-button" id="copy">Share score</button><a href="/friends/" data-friends-link hidden>Leaderboard</a></div>
+      <div class="controls scorecard-secondary"><button type="button" class="text-button" id="copy">Share score</button><a href="/friends/" data-friends-link hidden>Leaderboard</a></div><a class="scorecard-achievements" href="/profile/" data-profile-link hidden>Achievements →</a>
       <p class="message" role="status" id="copy-status"></p><textarea class="share" id="share-text" aria-label="Score text" readonly hidden></textarea></section>`;
     if (!reviewMode) window.GoFigureHistoryUI?.mountStreak(game.querySelector('[data-daily-streak]'), {compact: true});
     if (questionTransition) animateQuestionEntry();
@@ -788,6 +788,7 @@ function show(focus, answerHaptic, questionTransition = false) {
         status: game.querySelector("#copy-status"), field: game.querySelector("#share-text")});
     };
     if(window.GoFigureSocial?.enabled) game.querySelector('[data-friends-link]').hidden=false;
+    if(window.GoFigureSocial?.enabled&&window.GoFigureSocial.user)game.querySelector('[data-profile-link]').hidden=false;
     if(window.GoFigureSocial?.enabled && window.GoFigureSocial.user){const note=document.createElement("p");note.className="message";note.id="social-save-status";const status=document.createElement("span");status.dataset.saveStatus="";status.textContent=window.GoFigureSocial.user?state?.socialAccepted?"Saved to your account":"Saved on this device · Syncing…":"Sign in to compare scores with friends.";note.append(status);game.querySelector(".results")?.append(note);if(window.GoFigureSocial.user)save();}
     if (focus) focusScreenStart("h2");
     return;

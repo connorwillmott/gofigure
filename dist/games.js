@@ -26,7 +26,15 @@
     const read=async url=>{for(let attempt=0;attempt<2;attempt++){try{const r=await fetch(url,{cache:'no-cache'});if(!r.ok)throw Object.assign(Error('Could not load '+url),{permanent:r.status>=400&&r.status<500&&![408,429].includes(r.status)});return await r.json();}catch(error){if(attempt||error.permanent)throw error;}}};
     cachedDate=date;cachedGames=Promise.all(definitions.map(async game=>{try{const calendar=await read(game.calendar),release=releaseFor(game.id,calendar,date);if(!release)return {...game,date,status:'unavailable'};const payload=await read(release.file);return {...game,date,edition:release.edition,theme:payload.theme||'',payload,storageKey:storageKey(game.id,release.edition,payload),status:'available'};}catch{return {...game,date,status:'error'};}}));return cachedGames;
   }
-  function withProgress(game,storage){if(game.status!=='available')return game;const official=globalThis.GoFigureSocial?.user&&globalThis.GoFigureSocial.results?.[game.id+':'+game.date];if(official)return {...game,status:'played',score:official.score};try{return {...game,...progress(storage.getItem(game.storageKey))};}catch{return {...game,status:'new'};}}
+  function withProgress(game,storage){
+    if(game.status!=='available')return game;
+    const account=globalThis.GoFigureSocial?.user,official=account&&globalThis.GoFigureSocial.results?.[game.id+':'+game.date];
+    if(official&&Number.isInteger(official.score)&&official.score>=0&&official.score<=15&&official.edition===game.edition)return {...game,status:'played',score:official.score};
+    // History already lives in the current account's storage namespace. A cached
+    // accepted release can render immediately, even when no playable state is local.
+    if(account){const saved=Object.values(globalThis.GoFigureHistory?.read(storage).records||{}).find(r=>r.release===game.id+':'+game.date&&r.game===game.id&&r.edition===game.edition&&r.date===game.date);if(saved)return {...game,status:'played',score:saved.score};}
+    try{return {...game,...progress(storage.getItem(game.storageKey))};}catch{return {...game,status:'new'};}
+  }
   function syncHistory(games,{storage}={}) {
     const history=typeof globalThis==='undefined'?null:globalThis.GoFigureHistory;
     if(!history || (typeof window!=='undefined' && window.GoFigureUrlContext?.reviewMode))return;
@@ -43,19 +51,22 @@
     }
   }
   const escape=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-  function cards(games,{exclude,storage,prioritize=false,checkingProgress=false}={}){
+  function loadingCard(g){
+    return `<article class="game-tile is-loading" data-game="${g.id}" data-progress-state="loading" aria-busy="true"><img class="game-icon" src="${g.icon}" alt="" width="154" height="97"><div class="game-identity"><h2>${escape(g.name)}</h2><p><span class="skeleton-line skeleton-theme" aria-hidden="true"></span></p></div><div class="game-status"><span class="skeleton-line skeleton-score" aria-hidden="true"></span></div><div class="game-action skeleton-action" aria-hidden="true"><span class="skeleton-line"></span></div></article>`;
+  }
+  function cards(games,{exclude,storage,prioritize=false,checkingProgress=false,syncFailed=false}={}){
     if(storage===undefined)try{storage=globalThis.GoFigureStorage||localStorage;}catch{storage=null;}
-    let items=games.filter(g=>g.id!==exclude).map(g=>checkingProgress&&g.status==='available'?{...g,status:'checking'}:withProgress(g,storage));
+    let items=games.filter(g=>g.id!==exclude).map(g=>{const saved=withProgress(g,storage);return checkingProgress&&saved.status==='new'?{...saved,status:'checking'}:saved;});
     if(prioritize){const priority={started:0,new:1,played:2,unavailable:3,error:4};items.sort((a,b)=>priority[a.status]-priority[b.status]);}
-    return items.map(g=>{const played=g.status==='played',started=g.status==='started',available=played||started||g.status==='new'||g.status==='checking';const label=played?'Review':started?'Continue':['error','checking'].includes(g.status)?'Open':'Play';
-      const status=g.status==='checking'?'<span>Checking scores…</span>':g.status==='loading'?'<span>Loading…</span>':played?`<span>Played</span><strong class="game-score">${g.score}/15</strong>`:started?`<span>Round ${g.round} of 5</span><strong class="game-score">${g.score}/15</strong>`:g.status==='unavailable'?'<span>Not scheduled</span>':g.status==='error'?'<span>Couldn’t load</span>':'<span>Not played</span>';
-      return `<article class="game-tile ${played?'is-played':available?'is-available':'is-unavailable'}" data-game="${g.id}" data-progress-state="${g.status}"><img class="game-icon" src="${g.icon}" alt="" width="154" height="97"><div class="game-identity"><h2>${g.name}</h2><p>${escape(g.theme|| (g.status==='loading'?'\u00a0':g.status==='error'?'Try opening the game':'Check back soon'))}</p></div><div class="game-status">${status}${g.status==='loading'||g.status==='checking'||(!played&&!started&&!(globalThis.GoFigureHistory?.stats(storage,g.id)?.played>0))?'':`<button type="button" class="score-history-link" data-score-history="${g.id}" aria-label="Your ${g.name} scores">History</button>`}</div>${g.status==='unavailable'||g.status==='loading'?'':`<a class="game-action" href="${g.href}" data-game-id="${g.id}" data-edition="${escape(g.edition||'')}" data-progress="${g.status}" aria-label="${label} ${g.name}">${label}<span aria-hidden="true">→</span></a>`}</article>`;
+    return items.map(g=>{if(g.status==='loading')return loadingCard(g);const played=g.status==='played',started=g.status==='started',available=played||started||g.status==='new'||g.status==='checking';const label=played?'Review':started?'Continue':['error','checking'].includes(g.status)?'Open':'Play';
+      const status=g.status==='checking'?(syncFailed?'<span class="score-unavailable">Score unavailable</span>':'<span class="skeleton-sr">Checking scores…</span><span class="skeleton-line skeleton-score" aria-hidden="true"></span>'):g.status==='loading'?'<span>Loading…</span>':played?`<span>Played</span><strong class="game-score">${g.score}/15</strong>`:started?`<span>Round ${g.round} of 5</span><strong class="game-score">${g.score}/15</strong>`:g.status==='unavailable'?'<span>Not scheduled</span>':g.status==='error'?'<span>Couldn’t load</span>':'<span>Not played</span>';
+      return `<article class="game-tile ${played?'is-played':g.status==='checking'?'is-checking':available?'is-available':'is-unavailable'}" data-game="${g.id}" data-progress-state="${g.status}"><img class="game-icon" src="${g.icon}" alt="" width="154" height="97"><div class="game-identity"><h2>${g.name}</h2><p>${escape(g.theme|| (g.status==='loading'?'\u00a0':g.status==='error'?'Try opening the game':'Check back soon'))}</p></div><div class="game-status">${status}${g.status==='loading'||g.status==='checking'||(!played&&!started&&!(globalThis.GoFigureHistory?.stats(storage,g.id)?.played>0))?'':`<button type="button" class="score-history-link" data-score-history="${g.id}" aria-label="Your ${g.name} scores">History</button>`}</div>${g.status==='unavailable'||g.status==='loading'?'':`<a class="game-action" href="${g.href}" data-game-id="${g.id}" data-edition="${escape(g.edition||'')}" data-progress="${g.status}" aria-label="${label} ${g.name}">${label}<span aria-hidden="true">→</span></a>`}</article>`;
     }).join('');
   }
-  function dailySummary(games,{storage}={}) {
+  function dailySummary(games,{storage,checkingProgress=false}={}) {
     if(storage===undefined)try{storage=globalThis.GoFigureStorage||localStorage;}catch{storage=null;}
     const items=games.filter(g=>g.status!=='unavailable').map(g=>withProgress(g,storage));
-    const incomplete=items.some(g=>g.status==='error'||g.status==='loading');
+    const incomplete=items.some(g=>g.status==='error'||g.status==='loading'||checkingProgress&&g.status==='new');
     const available=items.filter(g=>['new','started','played'].includes(g.status));
     return {games:available,points:available.reduce((sum,g)=>sum+(g.score||0),0),possible:available.length*15,
       incomplete,allComplete:!incomplete&&available.length>0&&available.every(g=>g.status==='played'),hasActivity:available.some(g=>g.status==='started'||g.status==='played')};

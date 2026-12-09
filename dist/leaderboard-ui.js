@@ -40,7 +40,7 @@
  async function refresh(host){
   const config=mounts.get(host);if(!config||!host.isConnected){mounts.delete(host);return;}if(active?.host===host)return;
   const selection=state.read(),request=++config.request,{scope,game}=selection,period=scope==='world'?'today':selection.period;
-  host.setAttribute('aria-busy','true');const body=host.querySelector('[data-board-preview]');body.innerHTML='<p class="leaderboard-note" role="status">Loading scores…</p>';
+  host.setAttribute('aria-busy','true');const body=host.querySelector('[data-board-preview]');if(!body.querySelector('table'))body.innerHTML='<div class="leaderboard-skeleton" role="status" aria-label="Loading scores">'+Array.from({length:3},()=>'<div class="leaderboard-skeleton-row" aria-hidden="true"><span class="skeleton-line skeleton-rank"></span><span class="skeleton-line skeleton-name"></span><span class="skeleton-line skeleton-score"></span></div>').join('')+'</div>';
   try{
    await social.ready;if(config.request!==request)return;
    if(scope==='friends'&&!social.user){body.innerHTML='<p class="leaderboard-note">See how you stack up with friends.</p><button type="button" data-open-board>Compare with friends</button>';return;}

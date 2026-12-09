@@ -43,3 +43,5 @@ test('new scores from another tab refresh the total',async({page})=>{
 test('a daily share referral follows a selected game while the visible URL stays clean',async({page})=>{
  await setup(page);await page.goto('/?ref=scorecard');await expect(page).toHaveURL(/\/$/);await page.getByRole('link',{name:'Play World',exact:true}).click();await expect(page).toHaveURL(/\/world\/$/);expect(await page.evaluate(()=>window.GoFigureUrlContext.shareReferral)).toBe(true);
 });
+
+test('background home refresh preserves copied-score feedback when scores are unchanged',async({page})=>{await setup(page,demo);await page.goto('/');await expect(page.locator('#daily-points')).toHaveText('23 / 45');await page.getByRole('button',{name:'Share all scores',exact:true}).click();await expect(page.locator('#daily-share-status')).toHaveText('Scores copied.');await page.evaluate(()=>new Promise(resolve=>{const observer=new MutationObserver(()=>{observer.disconnect();resolve();});observer.observe(document.querySelector('#daily-games'),{childList:true});window.dispatchEvent(new Event('focus'));}));await expect(page.locator('#daily-share-status')).toHaveText('Scores copied.');});
