@@ -123,6 +123,21 @@ function startWelcomeMotion() {
   }
 }
 
+// An overnight tab keeps its answers, but makes today's game easy to find.
+function updateDailyRollover() {
+  if (reviewMode || !gameDate || document.hidden || !window.GoFigureGames || window.GoFigureGames.pacificDate() <= gameDate || document.querySelector('#daily-rollover-notice')) return;
+  const notice = document.createElement('aside');
+  notice.id = 'daily-rollover-notice';notice.className = 'shell daily-rollover-notice';notice.setAttribute('role', 'status');
+  const label = document.createElement('strong');label.textContent = "Today’s puzzle is ready";
+  const link = document.createElement('a');link.href = location.pathname;link.textContent = "Play today’s puzzle →";
+  notice.append(label, link);document.querySelector('.mast').after(notice);
+}
+window.addEventListener('focus', updateDailyRollover);
+window.addEventListener('pageshow', updateDailyRollover);
+document.addEventListener('visibilitychange', updateDailyRollover);
+setInterval(updateDailyRollover, 60000);
+updateDailyRollover();
+
 const otherGames = document.querySelector("#other-games");
 const progress = document.querySelector("#progress");
 const roundTrack = document.querySelector("#round-track");

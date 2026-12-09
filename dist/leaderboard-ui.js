@@ -9,7 +9,7 @@
   return moduleReady;
  }
  function close(){
-  if(!active)return;const previous=active;active=null;previous.host.classList.remove('is-expanded');previous.panel.remove();
+  if(!active)return;const previous=active;previous.stopWatching?.();active=null;previous.host.classList.remove('is-expanded');previous.panel.remove();
   if(previous.user!==(social.user?.id||null)||previous.accountChanged){location.reload();return;}
   if(!previous.opener?.isConnected||previous.host.contains(previous.opener))mounts.get(previous.host).restoreFocus=true;
   render(previous.host);
@@ -25,6 +25,10 @@
   const config=mounts.get(host);config.request++;config.restoreFocus=false;host.removeAttribute('aria-busy');
   const panel=document.createElement('section');panel.className='leaderboard-expanded';panel.setAttribute('aria-label','Expanded leaderboard');panel.innerHTML='<header><h2 tabindex="-1">Leaderboard</h2><button type="button" aria-label="Collapse leaderboard">Collapse ↑</button></header><div class="leaderboard-component"><p role="status">Loading leaderboard…</p></div>';
   host.classList.add('is-expanded');host.append(panel);active={host,panel,opener,scrollY,user:social.user?.id||null,accountChanged:false};const current=active;
+  // Loading starts shorter than the finished board. Align once it has its real
+  // height, unless the user has already begun interacting or scrolling.
+  const loadingIntent=new AbortController();current.stopWatching=()=>loadingIntent.abort();
+  for(const type of ['pointerdown','keydown','wheel','touchmove'])window.addEventListener(type,()=>{current.interacted=true;},{capture:true,passive:true,signal:loadingIntent.signal});
   panel.querySelector('button').onclick=close;panel.addEventListener('keydown',event=>{if(event.key==='Escape'&&!panel.querySelector('.leaderboard-component')?.shadowRoot?.querySelector('dialog[open]'))close();});
   panel.scrollIntoView({block:'start',behavior:'instant'});panel.querySelector('h2').focus({preventScroll:true});
   window.GoFigureAnalytics?.track('leaderboard_opened',{from,scope:selection.scope,game:selection.game,presentation:'inline'});
@@ -33,9 +37,10 @@
    const parsed=new DOMParser().parseFromString(html,'text/html');parsed.querySelectorAll('script').forEach(node=>node.remove());
    const root=panel.querySelector('.leaderboard-component').attachShadow({mode:'open'});
    root.innerHTML='<link rel="stylesheet" href="/game-menu.css"><link rel="stylesheet" href="/friends/friends.css"><link rel="stylesheet" href="/achievements.css"><style>:host{display:block} .friends-inline-body{background:var(--paper);color:var(--ink);font:500 16px/1.4 "Avenir Next","Helvetica Neue",Arial,sans-serif}.friends-inline-body .friends-shell{padding-bottom:0}.friends-inline-body .friends-panel{padding:6px 0 12px}.friends-inline-body .friends-heading{right:0;top:5px}.friends-inline-body .friends-note{margin-inline:0}.friends-inline-body .hub-mast{display:none}</style><div class="friends-inline-body game-hub friends-embedded">'+parsed.body.innerHTML+'</div>';
-   root.querySelectorAll('link[rel=stylesheet]').forEach(link=>link.addEventListener('load',()=>{if(active===current)panel.querySelector('h2').focus({preventScroll:true});},{once:true}));
+   await Promise.all([...root.querySelectorAll('link[rel=stylesheet]')].map(link=>new Promise(resolve=>{if(link.sheet)return resolve();link.addEventListener('load',resolve,{once:true});link.addEventListener('error',resolve,{once:true});})));if(active!==current)return;
    await window.GoFigureFriends.mount({root,query:new URLSearchParams({embedded:'1',scope:selection.scope,game:selection.game,period:selection.period}).toString(),inline:true,onClose:close,onAccountChange:()=>{if(active===current)current.accountChanged=true;}});
-  }catch{if(active!==current)return;panel.querySelector('.leaderboard-component').innerHTML='<p role="status">Couldn’t load the leaderboard.</p><button type="button">Try again</button>';panel.querySelector('.leaderboard-component button').onclick=()=>{close();open({host,from});};}
+   if(active===current&&!current.interacted){panel.scrollIntoView({block:'start',behavior:'instant'});panel.querySelector('h2').focus({preventScroll:true});}
+  }catch{if(active!==current)return;panel.querySelector('.leaderboard-component').innerHTML='<p role="status">Couldn’t load the leaderboard.</p><button type="button">Try again</button>';panel.querySelector('.leaderboard-component button').onclick=()=>{close();open({host,from});};}finally{current.stopWatching();}
  }
  async function refresh(host){
   const config=mounts.get(host);if(!config||!host.isConnected){mounts.delete(host);return;}if(active?.host===host)return;

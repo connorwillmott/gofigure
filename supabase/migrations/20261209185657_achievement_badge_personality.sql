@@ -1,0 +1,51 @@
+-- New private awards use only the actor’s accepted, dated results.
+create or replace function public.gf_achievement_stats(p_actor uuid) returns jsonb
+language plpgsql security invoker set search_path='' as $$
+declare v_stats jsonb;
+begin
+ if p_actor is null or not exists(select 1 from public.gf_profiles where user_id=p_actor) then raise exception 'profile_required';end if;
+ perform gf_private.finalize_achievements();
+ with results as materialized (
+  select r.points,r.round_points,d.maximum,d.game_id,d.release_date as day from public.gf_results r join public.gf_daily_releases d on d.id=r.release_id
+  where r.user_id=p_actor and d.published and d.release_date<=(now() at time zone 'America/Los_Angeles')::date
+ ), days as (
+  select distinct day from results
+ ), runs as (
+  select day,day-(row_number() over(order by day))::integer as island from days
+ ), lengths as (
+  select count(*)::integer as length,max(day) as last from runs group by island
+ ), perfects as (
+  select game_id,count(*)::integer as count from results where points=maximum group by game_id
+ ), full_days as (
+  select r.day,bool_and(r.points=r.maximum) as perfect, bool_and(r.points in (7,8)) and count(*)>=2 as average from results r group by r.day
+  having count(*)=(select count(*) from public.gf_daily_releases d where d.published and d.release_date=r.day)
+ ), placements as materialized (
+  select * from gf_private.achievement_placements where user_id=p_actor and players>=5
+ ), win_runs as (
+  select day,day-(row_number() over(order by day))::integer as island from placements where rank=1
+ )
+ select jsonb_build_object(
+  'currentStreak',coalesce((select max(length) from lengths where last>=(now() at time zone 'America/Los_Angeles')::date-1),0),
+  'bestStreak',coalesce((select max(length) from lengths),0),
+  'perfectGames',(select count(*) from results where points=maximum),
+  'perfectByGame',coalesce((select jsonb_object_agg(game_id,count) from perfects),'{}'),
+  'cleanSweeps',(select count(*) from full_days where perfect),
+  'fullDays',(select count(*) from full_days),'nearPerfect',(select count(*) from results where points=maximum-1),
+  'lateBloomers',(select count(*) from results where round_points[1]+round_points[2]+round_points[3]<=2 and round_points[4]+round_points[5]>=7),
+  'earlyPeaks',(select count(*) from results where round_points[1:3]=array[2,2,2] and round_points[4:5]=array[0,0]),
+  'allOrNothing',(select count(*) from (select game_id from results group by game_id having bool_or(points=0) and bool_or(points=maximum)) x),
+  'bookends',(select count(*) from results where round_points=array[2,0,0,0,5]),
+  'averageDays',(select count(*) from full_days where average),
+  'perfectBoards',(select count(*) from results where round_points[5]=5),
+  'wins',(select count(*) from placements where rank=1),
+  'winStreak',coalesce((select max(n) from (select count(*) as n from win_runs group by island) x),0),
+  'silver',(select count(*) from placements where rank=2),'bronze',(select count(*) from placements where rank=3),
+  'podiums',(select count(*) from placements where rank<=3),
+  'photoFinishes',(select count(*) from placements where rank=1 and margin=1),
+  'lastPlaces',(select count(*) from placements where last_place and played=available),
+  'comebacks',(select count(*) from placements p where p.rank<=3 and exists(select 1 from placements l where l.last_place and l.played=l.available and l.day<p.day))
+ ) into v_stats;
+ return v_stats;
+end;$$;
+revoke all on function public.gf_achievement_stats(uuid) from public,anon,authenticated;
+grant execute on function public.gf_achievement_stats(uuid) to service_role;

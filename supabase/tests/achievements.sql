@@ -98,3 +98,46 @@ reset role;delete from auth.users where id='30000000-0000-4000-8000-000000000001
 do $$begin if exists(select 1 from gf_private.achievement_awards) then raise exception 'deleted user notices retained';end if;end$$;
 rollback;
 select 'PASS: private persistent notices, idempotent earned awards, owner-only acknowledgment, no cross-device repeats after acknowledgment, no client grants and cascade deletion' as result;
+
+-- Funny badges must come from an actor's accepted dated results, not imports.
+begin;
+insert into auth.users(id,email,email_confirmed_at,is_anonymous)
+select ('40000000-0000-4000-8000-'||lpad(i::text,12,'0'))::uuid,'funny'||i||'@example.invalid',now(),false from generate_series(1,6) i;
+insert into public.gf_profiles(user_id,display_name) select id,'Fixture' from auth.users where id::text like '40000000-%';
+set local role service_role;
+insert into public.gf_daily_releases(id,game_id,release_date,edition,content_hash,scoring_version,maximum,published)
+select g||':'||((now() at time zone 'America/Los_Angeles')::date-i),g,(now() at time zone 'America/Los_Angeles')::date-i,'funny-fixture',repeat('c',64),2,15,true
+from generate_series(0,2) i cross join unnest(array['country','pop','nfl','mlb']) g;
+-- Day 0: seven points with a perfect final board, but too few late points for Late Bloomer.
+insert into public.gf_results(user_id,release_id,points,round_points,transcript_hash)
+select '40000000-0000-4000-8000-000000000001',id,7,array[2,0,0,0,5],repeat('c',64) from public.gf_daily_releases where edition='funny-fixture' and release_date=(now() at time zone 'America/Los_Angeles')::date;
+-- A seven-point late rally, an early peak, and opposite ends on distinct World days.
+insert into public.gf_results(user_id,release_id,points,round_points,transcript_hash) values
+('40000000-0000-4000-8000-000000000001','country:'||((now() at time zone 'America/Los_Angeles')::date-1),9,array[2,0,0,2,5],repeat('c',64)),
+('40000000-0000-4000-8000-000000000001','pop:'||((now() at time zone 'America/Los_Angeles')::date-1),6,array[2,2,2,0,0],repeat('c',64)),
+('40000000-0000-4000-8000-000000000002','country:'||((now() at time zone 'America/Los_Angeles')::date-1),0,array[0,0,0,0,0],repeat('c',64)),
+('40000000-0000-4000-8000-000000000002','country:'||((now() at time zone 'America/Los_Angeles')::date-2),15,array[2,2,2,4,5],repeat('c',64)),
+-- Near misses: 3 early points / only 6 late; early full marks but one later point.
+('40000000-0000-4000-8000-000000000003','country:'||((now() at time zone 'America/Los_Angeles')::date-1),10,array[2,1,0,2,5],repeat('c',64)),
+('40000000-0000-4000-8000-000000000003','pop:'||((now() at time zone 'America/Los_Angeles')::date-1),6,array[0,0,0,2,4],repeat('c',64)),
+('40000000-0000-4000-8000-000000000003','nfl:'||((now() at time zone 'America/Los_Angeles')::date-1),7,array[2,2,2,1,0],repeat('c',64)),
+-- Different games don't qualify as opposite ends of the same game.
+('40000000-0000-4000-8000-000000000004','country:'||((now() at time zone 'America/Los_Angeles')::date-1),0,array[0,0,0,0,0],repeat('c',64)),
+('40000000-0000-4000-8000-000000000004','pop:'||((now() at time zone 'America/Los_Angeles')::date-2),15,array[2,2,2,4,5],repeat('c',64)),
+-- One average game cannot qualify as an average full day.
+('40000000-0000-4000-8000-000000000005','country:'||((now() at time zone 'America/Los_Angeles')::date-1),8,array[1,1,1,1,4],repeat('c',64));
+select public.gf_social('40000000-0000-4000-8000-000000000006','import','{"records":[{"game":"country","edition":"RF-001","score":15}]}');
+do $$declare s jsonb;begin
+ s:=public.gf_achievement_stats('40000000-0000-4000-8000-000000000001');
+ if (s->>'lateBloomers')::int<>1 or (s->>'earlyPeaks')::int<>1 or (s->>'bookends')::int<>4 or (s->>'averageDays')::int<>1 or (s->>'perfectBoards')::int<>5 or (s->>'allOrNothing')::int<>0 then raise exception 'funny badge rules %',s;end if;
+ if (public.gf_achievement_stats('40000000-0000-4000-8000-000000000002')->>'allOrNothing')::int<>1 then raise exception 'same game opposite days missed';end if;
+ s:=public.gf_achievement_stats('40000000-0000-4000-8000-000000000003');
+ if (s->>'lateBloomers')::int<>0 or (s->>'earlyPeaks')::int<>0 or (s->>'bookends')::int<>0 then raise exception 'near miss earned funny badge %',s;end if;
+ if (public.gf_achievement_stats('40000000-0000-4000-8000-000000000004')->>'allOrNothing')::int<>0 then raise exception 'mixed games earned extremes';end if;
+ if (public.gf_achievement_stats('40000000-0000-4000-8000-000000000005')->>'averageDays')::int<>0 then raise exception 'partial day earned badge';end if;
+ s:=public.gf_achievement_stats('40000000-0000-4000-8000-000000000006');
+ if (s->>'perfectBoards')::int<>0 or (s->>'allOrNothing')::int<>0 or (s->>'averageDays')::int<>0 then raise exception 'private import manufactured awards';end if;
+end$$;
+reset role;
+rollback;
+select 'PASS: six funny badge rules, exact round boundaries, same-game extremes, complete-day requirement, other accounts and imports excluded' as result;

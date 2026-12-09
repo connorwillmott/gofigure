@@ -27,7 +27,12 @@ window.GoFigureFriends={mount:async function({root=window.document,query=locatio
  try{const saved=JSON.parse(sessionStorage.getItem(draftKey));if(saved&&typeof saved.email==='string'&&saved.email.length<=254&&saved.expiresAt>Date.now()&&Number.isFinite(saved.resendAt))signInDraft=saved;else sessionStorage.removeItem(draftKey);}catch{}
  const saveDraft=()=>{signInDraft={email,resendAt:Date.now()+60000,expiresAt:Date.now()+15*60000};try{sessionStorage.setItem(draftKey,JSON.stringify(signInDraft));}catch{}};
  const clearDraft=()=>{signInDraft=null;try{sessionStorage.removeItem(draftKey);}catch{}};
- const message=s=>{status.textContent=s;};
+ const message=s=>{status.classList.remove('friends-refresh-status');status.textContent=s;};
+ // Refresh scores in place; keep filters and the user's keyboard position steady.
+ function beginBoardLoading(){message('Loading scores…');status.classList.toggle('friends-refresh-status',!!content.querySelector('.friends-board'));content.classList.add('friends-loading');content.setAttribute('aria-busy','true');}
+ function finishBoardLoading(current){if(current===sequence){content.classList.remove('friends-loading');content.removeAttribute('aria-busy');}}
+ function renderBoard(html){const focused=root===window.document?window.document.activeElement:root.activeElement;const previous=focused&&content.contains(focused)?focused:null;const id=previous?.id,selected=previous?.dataset.scope;content.innerHTML=html;if(id)content.querySelector('#'+id)?.focus({preventScroll:true});else if(selected)content.querySelector('[data-scope="'+selected+'"]')?.focus({preventScroll:true});}
+
  const formError=(node,error)=>{node.textContent=error.message||'Could not connect. Try again.';};
  await social.ready;
  const initialUser=social.user?.id||null;
@@ -63,24 +68,24 @@ window.GoFigureFriends={mount:async function({root=window.document,query=locatio
  }
  async function claimFinished(){let pending=false;try{pending=sessionStorage.getItem('gf-claim-finished')==='1';}catch{}if(!claimed&&pending){claimed=true;try{await social.claimToday();sessionStorage.removeItem('gf-claim-finished');}catch{claimed=false;}}notifyAccount();}
  async function worldBoard(){
-  const current=++sequence;message('Loading scores…');
+  const current=++sequence;beginBoardLoading();
   try{
    const data=await social.worldLeaderboard(game);if(current!==sequence)return;
    const games=[['all','All games'],['country','World'],['pop','Pop Culture'],['nfl','NFL'],['mlb','MLB']];
-   content.innerHTML='<section class="friends-panel">'+scopeNav()+filterControls(false)+'<table class="friends-board"><caption>'+games.find(([id])=>id===game)[1]+' · Today</caption><thead><tr><th scope="col">Rank</th><th scope="col">Player</th><th scope="col">Points</th></tr></thead><tbody>'+data.rows.map(r=>'<tr class="'+(r.isYou?'mine':'')+'"><td>'+esc(r.rank)+'</td><td><span class="friend-name">'+esc(r.name)+(r.isYou?' (you)':'')+'</span></td><td>'+esc(r.points)+'/'+esc(data.possible)+'<small>'+esc(r.played)+'/'+esc(data.available)+' played</small></td></tr>').join('')+'</tbody></table>'+(!data.rows.length?'<p>No Global scores yet today.</p>':'')+'<p class="friends-note">Top 20 today'+(data.totalPlayers?' · '+esc(data.totalPlayers)+' players':'')+'</p><div class="world-join">'+(!social.user?'<button type="button" id="join-world">Sign in to join Global</button>':data.joined?'<button type="button" class="plain" id="leave-world">Leave Global leaderboard</button>':'<p>Your display name and scores will be public.</p><button type="button" id="join-world">Join Global leaderboard</button>')+'<p id="world-status" role="status"></p></div></section>';
+   renderBoard('<section class="friends-panel">'+scopeNav()+filterControls(false)+'<table class="friends-board"><caption>'+games.find(([id])=>id===game)[1]+' · Today</caption><thead><tr><th scope="col">Rank</th><th scope="col">Player</th><th scope="col">Points</th></tr></thead><tbody>'+data.rows.map(r=>'<tr class="'+(r.isYou?'mine':'')+'"><td>'+esc(r.rank)+'</td><td><span class="friend-name">'+esc(r.name)+(r.isYou?' (you)':'')+'</span></td><td>'+esc(r.points)+'/'+esc(data.possible)+'<small>'+esc(r.played)+'/'+esc(data.available)+' played</small></td></tr>').join('')+'</tbody></table>'+(!data.rows.length?'<p>No Global scores yet today.</p>':'')+'<p class="friends-note">Top 20 today'+(data.totalPlayers?' · '+esc(data.totalPlayers)+' players':'')+'</p><div class="world-join">'+(!social.user?'<button type="button" id="join-world">Sign in to join Global</button>':data.joined?'<button type="button" class="plain" id="leave-world">Leave Global leaderboard</button>':'<p>Your display name and scores will be public.</p><button type="button" id="join-world">Join Global leaderboard</button>')+'<p id="world-status" role="status"></p></div></section>');
    bindScope();bindFilters();
    const join=content.querySelector('#join-world'),leave=content.querySelector('#leave-world');
    if(join)join.onclick=async()=>{if(!social.user){signedOut();return;}join.disabled=true;try{await social.api('world-preference',{method:'PATCH',data:{enabled:true}});await worldBoard();}catch(error){content.querySelector('#world-status').textContent=error.message;join.disabled=false;}};
    if(leave)leave.onclick=async()=>{leave.disabled=true;try{await social.api('world-preference',{method:'PATCH',data:{enabled:false}});await worldBoard();}catch(error){content.querySelector('#world-status').textContent=error.message;leave.disabled=false;}};
    message('');
-  }catch(error){if(current===sequence){message(error.message);content.innerHTML='<button type="button" id="retry-world">Try again</button>';content.querySelector('button').onclick=worldBoard;}}
+  }catch(error){if(current===sequence){message(error.message);content.innerHTML='<button type="button" id="retry-world">Try again</button>';content.querySelector('button').onclick=worldBoard;}}finally{finishBoardLoading(current);}
  }
  async function board(){
   if(scope==='world')return worldBoard();
-  const current=++sequence;message('Loading scores…');content.classList.add('friends-loading');
+  const current=++sequence;beginBoardLoading();
   try{const data=await social.api('leaderboard',{query:{game,period}});if(current!==sequence)return;
    const games=[['all','All games'],['country','World'],['pop','Pop Culture'],['nfl','NFL'],['mlb','MLB']];
-   content.innerHTML=`<section class="friends-panel">${scopeNav()}${filterControls()}<table class="friends-board"><caption>${games.find(([id])=>id===game)[1]} · ${period==='today'?'Today':'Last 7 days'}</caption><thead><tr><th scope="col">Rank</th><th scope="col">Player</th><th scope="col">Points</th></tr></thead><tbody>${data.rows.map(r=>`<tr class="${r.id===data.viewer?'mine':''}"><td>${r.rank??'—'}</td><td><span class="friend-name">${esc(r.name)}${r.id===data.viewer?' (you)':''}</span></td><td>${r.played?`${r.points}/${data.possible}<small>${r.played}/${data.available} played${period==='week'?` · ${r.days} days`:''}</small>`:'Not played'}</td></tr>`).join('')}</tbody></table>${data.rows.length===1?'<p class="friends-empty">Invite a friend to compare scores.</p>':''}<div class="friends-toolbar"><button type="button" id="invite">Invite a friend</button><button type="button" id="refresh" class="plain">Refresh</button></div><p id="invite-status" role="status"></p><textarea id="invite-text" aria-label="Invitation link" readonly hidden></textarea></section>`;
+   renderBoard(`<section class="friends-panel">${scopeNav()}${filterControls()}<table class="friends-board"><caption>${games.find(([id])=>id===game)[1]} · ${period==='today'?'Today':'Last 7 days'}</caption><thead><tr><th scope="col">Rank</th><th scope="col">Player</th><th scope="col">Points</th></tr></thead><tbody>${data.rows.map(r=>`<tr class="${r.id===data.viewer?'mine':''}"><td>${r.rank??'—'}</td><td><span class="friend-name">${esc(r.name)}${r.id===data.viewer?' (you)':''}</span></td><td>${r.played?`${r.points}/${data.possible}<small>${r.played}/${data.available} played${period==='week'?` · ${r.days} days`:''}</small>`:'Not played'}</td></tr>`).join('')}</tbody></table>${data.rows.length===1?'<p class="friends-empty">Invite a friend to compare scores.</p>':''}<div class="friends-toolbar"><button type="button" id="invite">Invite a friend</button><button type="button" id="refresh" class="plain">Refresh</button></div><p id="invite-status" role="status"></p><textarea id="invite-text" aria-label="Invitation link" readonly hidden></textarea></section>`);
    message('');bindScope();bindFilters();document.querySelector('#refresh').onclick=board;
    const inviteButton=document.querySelector('#invite'),inviteField=document.querySelector('#invite-text'),inviteNote=document.querySelector('#invite-status');
    const cacheKey='gf-account:'+social.user.id+':invite-share';
@@ -95,7 +100,7 @@ window.GoFigureFriends={mount:async function({root=window.document,query=locatio
     catch(error){formError(inviteNote,error);}finally{inviteButton.disabled=false;}
    };
 
-  }catch(error){if(current!==sequence)return;message(error.message);if(!content.children.length)content.innerHTML='<button id="load-retry" type="button">Try again</button>';const retry=content.querySelector('#load-retry');if(retry)retry.onclick=board;}finally{if(current===sequence)content.classList.remove('friends-loading');}
+  }catch(error){if(current!==sequence)return;message(error.message);if(!content.children.length)content.innerHTML='<button id="load-retry" type="button">Try again</button>';const retry=content.querySelector('#load-retry');if(retry)retry.onclick=board;}finally{finishBoardLoading(current);}
  }
  function confirmPerson(id,onRemoved){const dialog=document.querySelector('#confirm-dialog');dialog.querySelector('p').innerHTML='Removing needs a new invite to reconnect. Blocking also prevents new invites.<br><label><input type="checkbox" id="also-block"> Block this player</label>';dialog.showModal();document.querySelector('#cancel-action').onclick=()=>dialog.close();document.querySelector('#confirm-action').onclick=async event=>{event.target.disabled=true;try{await social.api(dialog.querySelector('#also-block').checked?'block':'remove',{method:'POST',data:{id}});dialog.close();await board();onRemoved?.();}catch(error){message(error.message);}finally{event.target.disabled=false;}};}
  async function achievements(){

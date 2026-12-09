@@ -29,3 +29,7 @@
 .friends-embedded #friends-status:not(:empty){padding-top:54px}
 
 .account-more{margin-top:18px;border-top:1px solid #2339bd40}.account-more>summary{cursor:pointer;padding:12px 0;min-height:44px;font-weight:650}
+
+/* Announce background refreshes without inserting a row above the filters. */
+#friends-status.friends-refresh-status:not(:empty){position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media(prefers-reduced-motion:reduce){.friends-panel button:active,dialog button:active{transform:none}}
