@@ -46,6 +46,6 @@
   let earned=host.querySelector('.finish-new-awards');if(!earned){earned=document.createElement('p');earned.className='finish-new-awards';preview.before(earned);}earned.hidden=!latestAwards.length;earned.textContent=latestAwards.length?'New achievements: '+latestAwards.slice(0,3).map(a=>a.name).join(' · ')+(latestAwards.length>3?' +'+(latestAwards.length-3)+' more':''):'';
  }
  let account=root?.GoFigureSocial?.user?.id||null;root?.GoFigureSocial?.subscribe(event=>{const next=root.GoFigureSocial.user?.id||null;if(next!==account){account=next;latestAwards=[];document.querySelectorAll('.finish-new-awards,.friend-score-nod,.personal-score-nod').forEach(el=>el.remove());}else if(event?.type==='result_saved'&&event.status==='accepted'&&resultContext?.results.isConnected){const c=resultContext;mountResult(c.results,c.game,c.date,c.edition);}});
- root?.addEventListener('gf-achievements-earned',event=>{latestAwards=event.detail||[];document.querySelectorAll('.day-finish-share:not([hidden]),.home-day-finish:not([hidden])').forEach(host=>decorateFinish(host,root.GoFigureGames.pacificDate()));});
+ root?.addEventListener('gf-achievements-earned',event=>{latestAwards=event.detail||[];document.querySelectorAll('.day-finish-share:not([hidden])').forEach(host=>decorateFinish(host,root.GoFigureGames.pacificDate()));});
  return {personalBest,nod,friendNod,tomorrowThemes,mountTomorrow,mountResult,decorateFinish};
 });

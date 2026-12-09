@@ -16,12 +16,25 @@
     const signature=JSON.stringify([shownDate,summary.points,summary.possible,summary.incomplete,summary.games.map(g=>[g.id,g.status,g.score])]);
     if(total.dataset.scoreSignature!==signature){status.textContent='';total.dataset.scoreSignature=signature;}
     if(summary.incomplete)status.textContent='Couldn’t load all scores.';
-    total.classList.toggle('home-day-finish',summary.allComplete);
-    let label=total.querySelector('.home-finish-label');
-    if(summary.allComplete&&!label){label=document.createElement('span');label.className='home-finish-label';label.textContent='You’re done for today';total.prepend(label);}
-    if(label)label.hidden=!summary.allComplete;
-    if(summary.allComplete)window.GoFigurePlayerMoments?.decorateFinish(total,shownDate);
-    else total.querySelectorAll('.tomorrow-preview,.finish-new-awards').forEach(el=>el.remove());
+    const complete=summary.allComplete;
+    total.classList.toggle('home-day-finish',complete);
+    document.body.classList.toggle('day-complete',complete);
+    const intro=document.querySelector('.hub-intro');
+    intro.querySelector('h1').textContent=complete?'Done for today':'Today’s games';
+    intro.querySelector(':scope > p').hidden=complete;
+    total.querySelector('.daily-total-label').hidden=complete;
+    const streakHost=document.querySelector('#daily-streak');
+    if(complete)total.append(streakHost);else intro.after(streakHost);
+    const streak=window.GoFigureHistoryUI?.mountStreak(streakHost,{compact:complete});
+    streakHost.hidden=!(streak?.best>0||streak?.current>0);
+    let tomorrow=document.querySelector('#home-tomorrow');
+    if(complete&&tomorrow&&tomorrow.dataset.date!==shownDate){tomorrow.remove();tomorrow=null;}
+    if(complete&&!tomorrow){
+      tomorrow=document.createElement('details');tomorrow.id='home-tomorrow';tomorrow.dataset.date=shownDate;tomorrow.className='home-tomorrow';tomorrow.hidden=true;
+      tomorrow.innerHTML='<summary>Tomorrow’s games</summary><section class="tomorrow-preview" hidden></section>';
+      document.querySelector('.home-play-area').after(tomorrow);
+      window.GoFigurePlayerMoments?.mountTomorrow(tomorrow.querySelector('.tomorrow-preview'),shownDate).then(()=>{if(tomorrow.isConnected)tomorrow.hidden=tomorrow.querySelector('.tomorrow-preview').hidden;});
+    }else if(!complete)tomorrow?.remove();
   }
   async function refresh() {
     if (refreshing) return;
@@ -35,9 +48,6 @@
       shownDate = date;
       shownGames = games;
       if (!historyPending && !historyFailed) api.syncHistory(games);
-      const streakHost=document.querySelector('#daily-streak');
-      const streak=window.GoFigureHistoryUI?.mountStreak(streakHost);
-      streakHost.hidden=!(streak?.best>0 || streak?.current>0);
       container.innerHTML = api.cards(games,{checkingProgress:historyPending||historyFailed,syncFailed:historyFailed});
       container.setAttribute('aria-busy','false');
       if (window.GoFigureUrlContext?.shareReferral) {

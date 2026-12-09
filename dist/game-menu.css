@@ -162,3 +162,37 @@
 
 /* An old tab offers today’s puzzle without discarding yesterday’s answers. */
 .daily-rollover-notice{display:flex;align-items:center;justify-content:space-between;gap:8px 20px;margin-block:8px 12px;padding:8px 12px;background:var(--paper);color:var(--ink);border-left:4px solid var(--accent);font:500 14px/1.4 "Avenir Next","Helvetica Neue",Arial,sans-serif}.daily-rollover-notice strong{font-weight:700}.daily-rollover-notice a{display:flex;align-items:center;min-height:44px;color:inherit;text-underline-offset:3px;white-space:nowrap}@media(max-width:440px){.daily-rollover-notice{flex-wrap:wrap}.daily-rollover-notice a{min-height:44px}}
+
+/* A finished day becomes a score summary, with the next visit kept below it. */
+.day-complete .hub-shell{max-width:680px}
+.day-complete .hub-intro{margin:24px 0 10px}
+.day-complete .home-intro-title{width:100%;justify-content:space-between}
+.day-complete .hub-intro h1{font-size:27px}
+.day-complete #daily-total{display:grid;grid-template-columns:1fr;gap:16px;border:0;padding:0;margin:0 0 24px}
+.day-complete #daily-total>p{display:block}
+.day-complete #daily-points{display:block;margin:0;font-size:62px;letter-spacing:-2px;line-height:1.05}
+.day-complete #share-day{width:100%;min-height:48px;font-size:16px}
+.day-complete #daily-total #daily-streak{border:0;padding:0;margin:0;gap:0;justify-content:flex-start}
+.day-complete #daily-total #daily-streak p{display:block;gap:0;margin:0;font-size:13px;opacity:.8}
+.day-complete .home-play-area{display:block}
+.day-complete .home-play-area #daily-games{min-height:0;gap:0;padding:0 16px;background:var(--paper);color:var(--ink)}
+.day-complete #daily-games .game-tile{display:grid;grid-template-columns:minmax(0,1fr) 64px 76px;gap:12px;padding:7px 0;min-height:60px;border:0;background:transparent}
+.day-complete #daily-games .game-tile+.game-tile{border-top:1px solid #2339bd40}
+.day-complete #daily-games :is(.game-icon,.game-identity p,.game-status>span,.score-history-link,.game-action>span){display:none}
+.day-complete #daily-games .game-identity{grid-column:1;grid-row:1}
+.day-complete #daily-games .game-identity h2{font-size:18px;margin:0;opacity:1;letter-spacing:0}
+.day-complete #daily-games .game-status{grid-column:2;grid-row:1;justify-content:flex-end;opacity:1}
+.day-complete #daily-games .game-score{font-size:18px;font-weight:650;letter-spacing:0}
+.day-complete #daily-games .game-action{grid-column:3;grid-row:1;min-width:0;min-height:44px;padding:8px 0;border:0;justify-content:flex-end;text-decoration:underline;text-underline-offset:4px;font-size:14px;font-weight:500;background:transparent}
+.day-complete #daily-games .game-action:hover{background:transparent;text-decoration-thickness:2px}
+.day-complete #home-leaderboard{margin-top:24px}
+.home-tomorrow{margin:20px 0 0;border-block:1px solid #fff8e755;font-size:14px}
+.home-tomorrow>summary{display:flex;align-items:center;justify-content:space-between;min-height:48px;list-style:none;cursor:pointer;font-weight:600}
+.home-tomorrow>summary::-webkit-details-marker{display:none}
+.home-tomorrow>summary::after{content:'+';font-size:20px;font-weight:500}
+.home-tomorrow[open]>summary::after{content:'−'}
+.home-tomorrow .tomorrow-preview{border:0;padding:0 0 16px;margin:0;font-size:13px}
+.home-tomorrow .tomorrow-preview h3{display:none}
+.day-complete .hub-foot{font-size:12px;padding-top:18px}
+@media(max-width:360px){.day-complete .hub-intro h1{font-size:24px}.day-complete #daily-points{font-size:56px}.day-complete .home-play-area #daily-games{padding-inline:12px}.day-complete #daily-games .game-tile{grid-template-columns:minmax(0,1fr) 54px 62px;gap:8px}.day-complete #daily-games .game-identity h2,.day-complete #daily-games .game-score{font-size:17px}}
+.day-complete #daily-total #daily-streak strong{display:inline;margin:0;font-size:inherit;line-height:inherit;letter-spacing:0;font-weight:750}
