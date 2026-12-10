@@ -14,6 +14,8 @@ window.GoFigureFriends={mount:async function({root=window.document,query=locatio
  const remembered=window.GoFigureLeaderboardState.read();
  let game=['all','country','pop','nfl','mlb'].includes(options.get('game'))?options.get('game'):remembered.game,scope=['friends','world'].includes(options.get('scope'))?options.get('scope'):remembered.scope,period=options.get('period')==='week'?'week':options.get('period')==='today'?'today':remembered.period,sequence=0,email='',profile,claimed=false;
  const remember=()=>window.GoFigureLeaderboardState.save({scope,game,period});
+ let boardVisitRecorded=false;
+ const recordBoardVisit=()=>{if(!profileView&&!boardVisitRecorded){boardVisitRecorded=true;social.recordActivity?.('leaderboard-check');}};
  remember();
  const scopeNav=()=>'<nav class="friends-scope" aria-label="Leaderboard"><button type="button" data-scope="friends" aria-pressed="'+(scope==='friends')+'">Friends</button><button type="button" data-scope="world" aria-pressed="'+(scope==='world')+'">Global</button></nav>';
  const gameNames=[['all','All games'],['country','World'],['pop','Pop Culture'],['nfl','NFL'],['mlb','MLB']];
@@ -73,7 +75,7 @@ window.GoFigureFriends={mount:async function({root=window.document,query=locatio
    const data=await social.worldLeaderboard(game);if(current!==sequence)return;
    const games=[['all','All games'],['country','World'],['pop','Pop Culture'],['nfl','NFL'],['mlb','MLB']];
    renderBoard('<section class="friends-panel">'+scopeNav()+filterControls(false)+'<table class="friends-board"><caption>'+games.find(([id])=>id===game)[1]+' · Today</caption><thead><tr><th scope="col">Rank</th><th scope="col">Player</th><th scope="col">Points</th></tr></thead><tbody>'+data.rows.map(r=>'<tr class="'+(r.isYou?'mine':'')+'"><td>'+esc(r.rank)+'</td><td><span class="friend-name">'+esc(r.name)+(r.isYou?' (you)':'')+'</span></td><td>'+esc(r.points)+'/'+esc(data.possible)+'<small>'+esc(r.played)+'/'+esc(data.available)+' played</small></td></tr>').join('')+'</tbody></table>'+(!data.rows.length?'<p>No Global scores yet today.</p>':'')+'<p class="friends-note">Top 20 today'+(data.totalPlayers?' · '+esc(data.totalPlayers)+' players':'')+'</p><div class="world-join">'+(!social.user?'<button type="button" id="join-world">Sign in to join Global</button>':data.joined?'<button type="button" class="plain" id="leave-world">Leave Global leaderboard</button>':'<p>Your display name and scores will be public.</p><button type="button" id="join-world">Join Global leaderboard</button>')+'<p id="world-status" role="status"></p></div></section>');
-   bindScope();bindFilters();
+   recordBoardVisit();bindScope();bindFilters();
    const join=content.querySelector('#join-world'),leave=content.querySelector('#leave-world');
    if(join)join.onclick=async()=>{if(!social.user){signedOut();return;}join.disabled=true;try{await social.api('world-preference',{method:'PATCH',data:{enabled:true}});await worldBoard();}catch(error){content.querySelector('#world-status').textContent=error.message;join.disabled=false;}};
    if(leave)leave.onclick=async()=>{leave.disabled=true;try{await social.api('world-preference',{method:'PATCH',data:{enabled:false}});await worldBoard();}catch(error){content.querySelector('#world-status').textContent=error.message;leave.disabled=false;}};
@@ -86,7 +88,7 @@ window.GoFigureFriends={mount:async function({root=window.document,query=locatio
   try{const data=await social.api('leaderboard',{query:{game,period}});if(current!==sequence)return;
    const games=[['all','All games'],['country','World'],['pop','Pop Culture'],['nfl','NFL'],['mlb','MLB']];
    renderBoard(`<section class="friends-panel">${scopeNav()}${filterControls()}<table class="friends-board"><caption>${games.find(([id])=>id===game)[1]} · ${period==='today'?'Today':'Last 7 days'}</caption><thead><tr><th scope="col">Rank</th><th scope="col">Player</th><th scope="col">Points</th></tr></thead><tbody>${data.rows.map(r=>`<tr class="${r.id===data.viewer?'mine':''}"><td>${r.rank??'—'}</td><td><span class="friend-name">${esc(r.name)}${r.id===data.viewer?' (you)':''}</span></td><td>${r.played?`${r.points}/${data.possible}<small>${r.played}/${data.available} played${period==='week'?` · ${r.days} days`:''}</small>`:'Not played'}</td></tr>`).join('')}</tbody></table>${data.rows.length===1?'<p class="friends-empty">Invite a friend to compare scores.</p>':''}<div class="friends-toolbar"><button type="button" id="invite">Invite a friend</button><button type="button" id="refresh" class="plain">Refresh</button></div><p id="invite-status" role="status"></p><textarea id="invite-text" aria-label="Invitation link" readonly hidden></textarea></section>`);
-   message('');bindScope();bindFilters();document.querySelector('#refresh').onclick=board;
+   message('');recordBoardVisit();bindScope();bindFilters();document.querySelector('#refresh').onclick=()=>{boardVisitRecorded=false;board();};
    const inviteButton=document.querySelector('#invite'),inviteField=document.querySelector('#invite-text'),inviteNote=document.querySelector('#invite-status');
    const cacheKey='gf-account:'+social.user.id+':invite-share';
    let shareInvite=null;

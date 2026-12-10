@@ -791,6 +791,7 @@ function show(focus, answerHaptic, questionTransition = false) {
     }
     for(const button of game.querySelectorAll("[data-review-answer]")) button.onclick = () => {
       reviewIndex = Number(button.dataset.reviewAnswer);
+      if(!reviewMode)window.GoFigureSocial?.recordActivity?.('answer-review',{game:gameId,date:gameDate,round:reviewIndex});
       show("heading");
     };
     game.querySelector("#copy").onclick = async () => {
@@ -1211,6 +1212,7 @@ if(!reviewMode && window.GoFigureSocial?.user){
   window.GoFigureSocialGameReady=(async()=>{try {
     const accepted=await window.GoFigureSocial.review(gameId);
     if(accepted?.transcript && JSON.stringify(state)===initialSocialState){
+      window.GoFigureSocial.recordActivity?.('score-revisit',{game:gameId,date:gameDate});
       if(accepted.contentHash && accepted.contentHash!==await window.GoFigureSocial.fingerprint(payload,gameId)){
         cloudAlreadyCompleted=true;game.innerHTML=`<section class="welcome"><h2>Today’s game is complete</h2><p>Your saved score: ${Number(accepted.points)}/15.</p><p>This puzzle was updated after you played. Your original score stays saved.</p><a href="/friends/">View your scores →</a></section>`;return;
       }

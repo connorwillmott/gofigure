@@ -35,6 +35,17 @@ function createHandler({env=process.env,backend=service,now=()=>new Date(),catal
     const stats=await api.achievements(user.id);
     const unseen=await api.achievementNotices(user.id,achievements.unlockIds(stats),[]);
     result={...stats,unseen};
+   }else if(action==='achievement-activity'&&req.method==='POST'){
+    if(!['score-revisit','leaderboard-check','answer-review'].includes(data.kind))fail('Invalid activity.');
+    let releaseId=null;
+    if(data.kind==='leaderboard-check'){
+     if(data.game!==undefined||data.date!==undefined||data.round!==undefined)fail('Invalid activity.');
+    }else{
+     if(!games.definitions.some(g=>g.id===data.game)||typeof data.date!=='string'||!/^\d{4}-\d{2}-\d{2}$/.test(data.date)||!Number.isFinite(Date.parse(data.date+'T12:00:00Z'))||new Date(data.date+'T12:00:00Z').toISOString().slice(0,10)!==data.date||data.date>today)fail('Invalid activity.');
+     if(data.kind==='answer-review'?!Number.isInteger(data.round)||data.round<0||data.round>4:data.round!==undefined)fail('Invalid activity.');
+     releaseId=data.game+':'+data.date;
+    }
+    result=await api.achievementActivity(user.id,data.kind,releaseId,data.round);
    }else if(action==='achievement-notices'&&req.method==='PATCH'){
     if(!Array.isArray(data.ids)||data.ids.length>128||!data.ids.every(id=>typeof id==='string'&&!!achievements.lookup(id)))fail('Invalid achievements.');
     result={unseen:await api.achievementNotices(user.id,[],[...new Set(data.ids)])};

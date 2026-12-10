@@ -5,7 +5,7 @@ const A='10000000-0000-4000-8000-000000000001',B='10000000-0000-4000-8000-000000
 async function demoBackend(){
  const db=new PGlite(),root=path.resolve(__dirname,'..'),sessions=new Map();
  await db.exec(`create role anon;create role authenticated;create role service_role bypassrls;create schema auth;
- create table auth.users(id uuid primary key,email text,email_confirmed_at timestamptz,is_anonymous boolean,banned_until timestamptz);
+ create table auth.users(id uuid primary key,email text,email_confirmed_at timestamptz,is_anonymous boolean,banned_until timestamptz,created_at timestamptz default now());
  create table auth.sessions(id uuid primary key,user_id uuid references auth.users on delete cascade,not_after timestamptz,created_at timestamptz default now());
  create function auth.uid() returns uuid language sql stable as $$select nullif(current_setting('request.jwt.claim.sub',true),'')::uuid$$;
  grant usage on schema public,auth to anon,authenticated,service_role;`);
@@ -31,6 +31,7 @@ async function demoBackend(){
   async worldLeaderboard(actor,date,game){return (await db.query('select public.gf_world_leaderboard($1,$2,$3) as value',[actor,date,game])).rows[0].value;},
   async achievementNotices(actor,earned,ack){return (await db.query('select public.gf_achievement_notices($1,$2,$3) as value',[actor,earned,ack])).rows[0].value;},
   async achievements(actor){return (await db.query('select public.gf_achievement_stats($1) as value',[actor])).rows[0].value;},
+  async achievementActivity(actor,kind,release,round){return (await db.query('select public.gf_achievement_activity($1,$2,$3,$4) as value',[actor,kind,release,round??null])).rows[0].value;},
   async worldPreference(actor,enabled){return (await db.query('select public.gf_world_preference($1,$2) as value',[actor,enabled])).rows[0].value;},
   async snapshot(id){return (await db.query('select public.gf_release_snapshot($1) as value',[id])).rows[0].value;},
   async publish(r){await db.query('select public.gf_publish_release($1::jsonb)',[JSON.stringify(r)]);},

@@ -3,13 +3,35 @@ const fs=require('node:fs'),path=require('node:path'),assert=require('node:asser
 (async()=>{
  const db=new PGlite();
  await db.exec(`create role anon;create role authenticated;create role service_role bypassrls;
- create schema auth;create table auth.users(id uuid primary key,email text,email_confirmed_at timestamptz,is_anonymous boolean,banned_until timestamptz);
+ create schema auth;create table auth.users(id uuid primary key,email text,email_confirmed_at timestamptz,is_anonymous boolean,banned_until timestamptz,created_at timestamptz default now());
  create table auth.sessions(id uuid primary key,user_id uuid references auth.users on delete cascade,not_after timestamptz,created_at timestamptz default now());
  create function auth.uid() returns uuid language sql stable as $$select nullif(current_setting('request.jwt.claim.sub',true),'')::uuid$$;
  grant usage on schema public,auth to anon,authenticated,service_role;
  grant execute on function auth.uid() to public;`);
  const root=path.resolve(__dirname,'..');
- for(const file of fs.readdirSync(path.join(root,'supabase/migrations')).filter(x=>x.endsWith('.sql')).sort())await db.exec(fs.readFileSync(path.join(root,'supabase/migrations',file),'utf8'));
+ for(const file of fs.readdirSync(path.join(root,'supabase/migrations')).filter(x=>x.endsWith('.sql')).sort()){
+  const referralMigration=file.endsWith('_referral_and_activity_achievements.sql');
+  if(referralMigration)await db.exec(`
+   insert into auth.users(id,email,email_confirmed_at,is_anonymous,created_at)
+   select ('81000000-0000-4000-8000-'||lpad(n::text,12,'0'))::uuid,'legacy'||n||'@example.invalid',now()-interval '1 hour',false,
+    now()-case when n=3 then interval '1 hour' else interval '10 days' end from generate_series(1,4)n;
+   insert into public.gf_profiles(user_id,display_name) select id,'Historical fixture' from auth.users;
+   insert into gf_private.invites(token_hash,inviter,created_at,expires_at) values
+    (repeat('9',64),'81000000-0000-4000-8000-000000000001',now()-interval '2 hours',now()+interval '1 day'),
+    (repeat('8',64),'81000000-0000-4000-8000-000000000002',now()-interval '2 hours',now()+interval '1 day');
+   insert into gf_private.invite_redemptions(token_hash,user_id,redeemed_at) values
+    (repeat('8',64),'81000000-0000-4000-8000-000000000003',now()-interval '10 minutes'),
+    (repeat('9',64),'81000000-0000-4000-8000-000000000003',now()-interval '20 minutes'),
+    (repeat('9',64),'81000000-0000-4000-8000-000000000004',now()-interval '20 minutes');
+  `);
+  await db.exec(fs.readFileSync(path.join(root,'supabase/migrations',file),'utf8'));
+  if(referralMigration){
+   const credited=(await db.query('select referred,inviter from gf_private.referrals')).rows;
+   assert.deepEqual(credited,[{referred:'81000000-0000-4000-8000-000000000003',inviter:'81000000-0000-4000-8000-000000000001'}]);
+   await db.exec("delete from auth.users where id::text like '81000000-%'");
+   console.log('PASS: real migration backfills first qualifying historical inviter once and excludes pre-existing accounts');
+  }
+ }
  const result=await db.exec(fs.readFileSync(path.join(root,'supabase/tests/friends.sql'),'utf8'));console.log(result.at(-1).rows);
  assert.equal((await db.query('select count(*)::integer as n from auth.users')).rows[0].n,0);
  await db.exec(`begin;
@@ -54,6 +76,7 @@ const fs=require('node:fs'),path=require('node:path'),assert=require('node:asser
  const signup=await db.exec(fs.readFileSync(path.join(root,'supabase/tests/global-signup.sql'),'utf8'));console.log(signup.at(-1).rows);
  const world=await db.exec(fs.readFileSync(path.join(root,'supabase/tests/world-leaderboard.sql'),'utf8'));console.log(world.at(-1).rows);
  const reusable=await db.exec(fs.readFileSync(path.join(root,'supabase/tests/friends-reusable.sql'),'utf8'));console.log(reusable.at(-1).rows);
+ const referralActivity=await db.exec(fs.readFileSync(path.join(root,'supabase/tests/referral-activity.sql'),'utf8'));console.log(referralActivity.at(-1).rows);
  console.log('PASS: self/revoked invitations, private idempotent imports, no competitive backfill, deletion cascade');
  await db.close();console.log('PASS: clean migration replay, privacy transaction, no fixtures retained, active/wrong/revoked sessions, persistent rate limit, no anonymous RPC grants');
 })().catch(error=>{console.error(error);process.exitCode=1;});

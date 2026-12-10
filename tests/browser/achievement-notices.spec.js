@@ -5,6 +5,14 @@ async function fixture(page,{pending=['hat-trick'],active=false,firstCheckGate=n
  await page.route('**/api/social?*',async r=>{const action=new URL(r.request().url()).searchParams.get('action');if(action==='achievement-notices'){const ids=r.request().postDataJSON().ids;acks.push(ids);unread=unread.filter(id=>!ids.includes(id));return r.fulfill({json:{unseen:unread}});}const snapshot=[...unread];checks++;if(firstCheckGate&&checks===1)await firstCheckGate;return r.fulfill({json:{wins:3,unseen:snapshot}});});
  await page.goto('/notice-test/');return {acks,errors,get checks(){return checks;},setPending:ids=>unread=ids};
 }
+for(const id of ['plus-one','still-looks-good','any-movement','just-being-thorough'])test('new private badge celebrates '+id,async({page})=>{
+ await page.setViewportSize({width:320,height:700});const f=await fixture(page,{pending:id==='plus-one'?[id]:[]});
+ if(id!=='plus-one'){await expect.poll(()=>f.checks).toBeGreaterThan(0);f.setPending([id]);await page.evaluate(()=>__emit({type:'achievement_activity'}));}
+ const d=page.locator('.achievement-notice');await expect(d).toBeVisible();await expect(d.locator('[data-badge="'+id+'"]')).toBeVisible();
+ expect(await d.evaluate(el=>el.scrollWidth<=el.clientWidth)).toBe(true);
+ if(id==='still-looks-good')await page.screenshot({path:'outputs/achievement-mockups/still-looks-good-320.png'});
+ await d.getByRole('button',{name:'Nice!',exact:true}).click();expect(f.acks).toEqual([[id]]);
+});
 for(const width of [320,390,1280])test(`a delayed Global award has a private earned moment at ${width}px`,async({page})=>{
  await page.setViewportSize({width,height:760});const f=await fixture(page);const dialog=page.getByRole('dialog',{name:'Hat Trick'});await expect(dialog).toBeVisible();await expect(dialog).toContainText('We’re going to hear about this, aren’t we?');await expect(dialog.getByRole('button',{name:'Nice!',exact:true})).toBeFocused();expect(await dialog.evaluate(el=>el.scrollWidth<=el.clientWidth)).toBe(true);if(width===390)await page.screenshot({path:'outputs/achievement-mockups/achievement-moment-390.png'});await dialog.getByRole('button',{name:'Nice!',exact:true}).click();await expect(dialog).not.toBeVisible();expect(f.acks).toEqual([['hat-trick']]);await page.reload();await page.waitForTimeout(650);await expect(page.locator('.achievement-notice')).toHaveCount(0);expect(f.errors).toEqual([]);
 });

@@ -26,13 +26,13 @@
   }
   current.querySelector('.achievement-notice-close').onclick=()=>{dismissed=true;current.close();current.remove();if(dialog===current)dialog=null;previous?.isConnected&&previous.focus({preventScroll:true});if(!saving)social.api('achievement-notices',{method:'PATCH',data:{ids:batch.flatMap(a=>a.ackIds||[a.id])}}).catch(()=>{});};
   current.querySelector('.achievement-notice-done').onclick=()=>acknowledge();current.querySelector('.achievement-notice-view').onclick=()=>acknowledge(true);current.addEventListener('cancel',event=>{event.preventDefault();acknowledge();});
-  current.showModal();current.querySelector('.achievement-notice-done').focus({preventScroll:true});track('achievement_notice_shown',{count:batch.length,source:globalOnly?'final_standings':'verified_scores'});
+  current.showModal();current.querySelector('.achievement-notice-done').focus({preventScroll:true});track('achievement_notice_shown',{count:batch.length,source:globalOnly?'final_standings':batch.every(a=>a.group==='friends')?'referrals':batch.every(a=>a.group==='extras')?'private_activity':'verified_scores'});
  }
  async function check({delay=400,force=false}={}){
   await social.ready;if(!social.user){clear();return;}if(inFlight){if(force)recheck=true;return;}if(dialog)return;if(!force&&Date.now()-lastCheck<60000)return;lastCheck=Date.now();const user=social.user.id;owner=user;
   inFlight=(async()=>{try{const result=await social.api('achievements');if(social.user?.id!==user)return;queued=known(result.unseen);if(queued.length)window.dispatchEvent(new CustomEvent('gf-achievements-earned',{detail:queued}));if(queued.length){clearTimeout(timer);timer=setTimeout(show,delay);}}catch{/* Offline/service failures retry on the next visit or focus. */}finally{inFlight=null;if(recheck){recheck=false;check({delay:1400,force:true});}}})();return inFlight;
  }
- social.subscribe(event=>{if(event?.type==='result_saved'&&event.status==='accepted')check({delay:1400,force:true});else if(!event){clear();lastCheck=0;check({force:true});}else if(owner&&social.user?.id!==owner)clear();});
+ social.subscribe(event=>{if(event?.type==='result_saved'&&event.status==='accepted'||event?.type==='achievement_activity')check({delay:1400,force:true});else if(!event){clear();lastCheck=0;check({force:true});}else if(owner&&social.user?.id!==owner)clear();});
  window.addEventListener('focus',()=>check());window.addEventListener('online',()=>check({force:true}));window.addEventListener('pageshow',()=>check());
  check();
 })();

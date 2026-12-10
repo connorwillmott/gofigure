@@ -17,6 +17,32 @@ async function fixture(page,{signedIn=true}={}){
  if(['history','imports','blocks'].includes(action))result=[];if(action==='review')result=null;
  return r.fulfill({json:result});});return calls;
 }
+test('only deliberate board visits and refreshes record activity, not previews or filters',async({page})=>{
+ const calls=await fixture(page);await page.goto('/');await expect(page.locator('#home-leaderboard table')).toBeVisible();
+ const activity=()=>calls.filter(c=>c.action==='achievement-activity');expect(activity()).toHaveLength(0);
+ await page.locator('#home-leaderboard').getByRole('button',{name:'View leaderboard'}).click();
+ await expect.poll(()=>activity().length).toBe(1);expect(activity()[0].data).toEqual({kind:'leaderboard-check'});
+ const board=page.locator('.leaderboard-expanded');await board.getByLabel('Game',{exact:true}).selectOption('nfl');
+ await expect(board.getByRole('table')).toContainText('Alex');expect(activity()).toHaveLength(1);
+ await board.getByRole('button',{name:'Refresh',exact:true}).click();await expect.poll(()=>activity().length).toBe(2);
+ await page.getByRole('button',{name:'Collapse leaderboard',exact:true}).click();
+ await page.locator('#home-leaderboard').getByRole('button',{name:'View leaderboard'}).click();await expect.poll(()=>activity().length).toBe(3);
+});
+test('first completion is not a score revisit; reopening a saved game and reviewing rounds records only own activity',async({page})=>{
+ await page.emulateMedia({reducedMotion:'reduce'});const calls=await fixture(page);await page.goto('/nfl/');await page.waitForFunction(()=>!!window.GoFigureSocialGameReady);await page.evaluate(()=>GoFigureSocialGameReady);
+ await page.getByRole('button',{name:'Start puzzle',exact:true}).click();
+ for(let i=0;i<5;i++){await page.locator('#give-up').click();await page.locator('#next').click();}
+ await expect(page.locator('[data-final-score]')).toHaveText('0');expect(calls.filter(c=>c.action==='achievement-activity')).toHaveLength(0);
+ await page.route('**/api/social?action=review*',r=>r.fulfill({json:{points:0,roundPoints:[0,0,0,0,0],transcript:{version:2,rounds:[...Array.from({length:3},()=>({attempts:[],gaveUp:true})),{order:[],gaveUp:true},{guesses:[],gaveUp:true}]}}}));
+ await page.reload();await page.waitForFunction(()=>!!window.GoFigureSocialGameReady);await page.evaluate(()=>GoFigureSocialGameReady);
+ await expect.poll(()=>calls.filter(c=>c.data?.kind==='score-revisit').length).toBe(1);
+ for(let i=0;i<5;i++){
+  await page.locator('#review-answers').click();await page.locator('[data-review-answer="'+i+'"]').click();await page.locator('#next').click();
+ }
+ await expect.poll(()=>calls.filter(c=>c.data?.kind==='answer-review').length).toBe(5);
+ expect(calls.filter(c=>c.data?.kind==='answer-review').map(c=>c.data.round)).toEqual([0,1,2,3,4]);
+ expect(calls.filter(c=>c.data?.kind==='score-revisit')).toHaveLength(1);
+});
 for(const width of [320,390,1280])test(`home leaderboard stays compact and opens in place at ${width}px`,async({page})=>{
  await page.setViewportSize({width,height:844});await fixture(page);await page.goto('/');
  const preview=page.locator('#home-leaderboard');await expect(preview.getByRole('table')).toContainText('Alex');
