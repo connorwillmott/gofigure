@@ -13,6 +13,13 @@ for(const id of ['plus-one','still-looks-good','any-movement','just-being-thorou
  if(id==='still-looks-good')await page.screenshot({path:'outputs/achievement-mockups/still-looks-good-320.png'});
  await d.getByRole('button',{name:'Nice!',exact:true}).click();expect(f.acks).toEqual([[id]]);
 });
+for(const id of ['first-one-down','branching-out','back-again'])test('starter celebration uses its own badge: '+id,async({page})=>{
+ await page.setViewportSize({width:320,height:700});const f=await fixture(page,{pending:[id]});
+ const notice=page.locator('.achievement-notice');await expect(notice).toBeVisible();await expect(notice.locator('[data-badge="'+id+'"]')).toBeVisible();
+ expect(await notice.evaluate(el=>el.scrollWidth<=el.clientWidth)).toBe(true);
+ if(id==='first-one-down')await page.screenshot({path:'outputs/achievement-mockups/first-one-down-320.png'});
+ await notice.getByRole('button',{name:'Nice!',exact:true}).click();expect(f.acks).toEqual([[id]]);
+});
 for(const width of [320,390,1280])test(`a delayed Global award has a private earned moment at ${width}px`,async({page})=>{
  await page.setViewportSize({width,height:760});const f=await fixture(page);const dialog=page.getByRole('dialog',{name:'Hat Trick'});await expect(dialog).toBeVisible();await expect(dialog).toContainText('We’re going to hear about this, aren’t we?');await expect(dialog.getByRole('button',{name:'Nice!',exact:true})).toBeFocused();expect(await dialog.evaluate(el=>el.scrollWidth<=el.clientWidth)).toBe(true);if(width===390)await page.screenshot({path:'outputs/achievement-mockups/achievement-moment-390.png'});await dialog.getByRole('button',{name:'Nice!',exact:true}).click();await expect(dialog).not.toBeVisible();expect(f.acks).toEqual([['hat-trick']]);await page.reload();await page.waitForTimeout(650);await expect(page.locator('.achievement-notice')).toHaveCount(0);expect(f.errors).toEqual([]);
 });
