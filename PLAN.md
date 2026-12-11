@@ -246,4 +246,8 @@
 ### Public earned achievements
 - Applied the approved live preference: earned-badge sharing defaults on for existing and new profiles; Account retains an opt-out. Hidden achievements show only icon and name publicly, without descriptions or unlock methods. Hidden presentation deployed before the backfill. Migration `20261211195754_public_earned_achievements.sql`.
 - Verified migration replay, historical/new defaults and an explicit opt-out. Profile progress and locked achievements stay private.
-- Further mobile leaderboard and player-dialog layout polish remains local for review.
+
+### Reviewed player UI polish
+- Approved for production: inline Account/Requests toolbar, narrow request-list spacing, quieter Cancel request, a single close-button focus outline, sharing-help dismissal and compact supporting XP/filter text.
+- Verified 193 unit/API tests, the full browser pass (453 passed with the remaining 3 passing on focused recheck), four WebKit viewport walkthroughs and clean DB migration replay. Review screenshots/video and notes: `docs/friends/UI-REVIEW.md`.
+- Unfinished content/library work is excluded from this release. Daily data, scoring, publishing schedules and XP rules are unchanged.
