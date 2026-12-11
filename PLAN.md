@@ -241,3 +241,9 @@
 - Added private service-only request/mail/XP storage, separate public player IDs, block/ownership checks, caps, cooldowns, deduplicated mail claims and monotonic server-calculated XP. Cached XP keeps repeat leaderboard refreshes light. Mirrored hosted player_profiles_and_requests migration as20261211192704.
 - Friend-request emails use the verified Go Figure sender, a domain-restricted production Resend secret and a one-time recipient-specific magic sign-in link. Acceptance still requires a tap on the page. Both sign-in templates and request emails use matching brand typography. Bounded retries currently use involved accounts' inbox visits; independent retry scheduling is a follow-up.
 - Validation:192 unit/API checks,442 full browser scenarios plus focused follow-up checks, clean database replay and rollback-only hosted privacy/ownership/idempotency checks. Existing games, scoring and calendars are unchanged; unpublished content/library work remains excluded.
+
+
+### Public earned achievements
+- Applied the approved live preference: earned-badge sharing defaults on for existing and new profiles; Account retains an opt-out. Hidden achievements show only icon and name publicly, without descriptions or unlock methods. Hidden presentation deployed before the backfill. Migration `20261211195754_public_earned_achievements.sql`.
+- Verified migration replay, historical/new defaults and an explicit opt-out. Profile progress and locked achievements stay private.
+- Further mobile leaderboard and player-dialog layout polish remains local for review.

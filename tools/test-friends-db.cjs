@@ -11,6 +11,8 @@ const fs=require('node:fs'),path=require('node:path'),assert=require('node:asser
  const root=path.resolve(__dirname,'..');
  for(const file of fs.readdirSync(path.join(root,'supabase/migrations')).filter(x=>x.endsWith('.sql')).sort()){
   const referralMigration=file.endsWith('_referral_and_activity_achievements.sql');
+  const publicVisibilityMigration=file.endsWith('_public_earned_achievements.sql');
+  if(publicVisibilityMigration)await db.exec("insert into auth.users(id,email,email_confirmed_at,is_anonymous) values('89000000-0000-4000-8000-000000000001','visibility-fixture@example.invalid',now(),false);insert into public.gf_profiles(user_id,display_name,name_chosen,share_achievements) values('89000000-0000-4000-8000-000000000001','Visibility fixture',true,false);");
   if(referralMigration)await db.exec(`
    insert into auth.users(id,email,email_confirmed_at,is_anonymous,created_at)
    select ('81000000-0000-4000-8000-'||lpad(n::text,12,'0'))::uuid,'legacy'||n||'@example.invalid',now()-interval '1 hour',false,
@@ -25,6 +27,15 @@ const fs=require('node:fs'),path=require('node:path'),assert=require('node:asser
     (repeat('9',64),'81000000-0000-4000-8000-000000000004',now()-interval '20 minutes');
   `);
   await db.exec(fs.readFileSync(path.join(root,'supabase/migrations',file),'utf8'));
+  if(publicVisibilityMigration){
+   assert.equal((await db.query("select share_achievements from public.gf_profiles where user_id='89000000-0000-4000-8000-000000000001'")).rows[0].share_achievements,true);
+   await db.exec("insert into auth.users(id,email,email_confirmed_at,is_anonymous) values('89000000-0000-4000-8000-000000000002','new-visibility-fixture@example.invalid',now(),false);insert into public.gf_profiles(user_id,display_name,name_chosen) values('89000000-0000-4000-8000-000000000002','New fixture',true);");
+   assert.equal((await db.query("select share_achievements from public.gf_profiles where user_id='89000000-0000-4000-8000-000000000002'")).rows[0].share_achievements,true);
+   await db.exec("select public.gf_players('89000000-0000-4000-8000-000000000002','settings','{\"sharing\":false}');select public.gf_social('89000000-0000-4000-8000-000000000002','profile');");
+   assert.equal((await db.query("select share_achievements from public.gf_profiles where user_id='89000000-0000-4000-8000-000000000002'")).rows[0].share_achievements,false);
+   await db.exec("delete from auth.users where id::text like '89000000-%'");
+   console.log('PASS: local public-badge migration updates existing defaults, new profiles share earned badges, and an explicit opt-out remains off');
+  }
   if(referralMigration){
    const credited=(await db.query('select referred,inviter from gf_private.referrals')).rows;
    assert.deepEqual(credited,[{referred:'81000000-0000-4000-8000-000000000003',inviter:'81000000-0000-4000-8000-000000000001'}]);
