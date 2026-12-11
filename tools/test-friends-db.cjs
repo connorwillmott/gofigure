@@ -78,6 +78,7 @@ const fs=require('node:fs'),path=require('node:path'),assert=require('node:asser
  const reusable=await db.exec(fs.readFileSync(path.join(root,'supabase/tests/friends-reusable.sql'),'utf8'));console.log(reusable.at(-1).rows);
  const referralActivity=await db.exec(fs.readFileSync(path.join(root,'supabase/tests/referral-activity.sql'),'utf8'));console.log(referralActivity.at(-1).rows);
  const firstDay=await db.exec(fs.readFileSync(path.join(root,'supabase/tests/first-day-achievements.sql'),'utf8'));console.log(firstDay.at(-1).rows);
+ const network=await db.exec(fs.readFileSync(path.join(root,'supabase/tests/player-network.sql'),'utf8'));console.log(network.at(-1).rows);
  console.log('PASS: self/revoked invitations, private idempotent imports, no competitive backfill, deletion cascade');
  await db.close();console.log('PASS: clean migration replay, privacy transaction, no fixtures retained, active/wrong/revoked sessions, persistent rate limit, no anonymous RPC grants');
 })().catch(error=>{console.error(error);process.exitCode=1;});

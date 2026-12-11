@@ -1,10 +1,23 @@
 const crypto=require('node:crypto');
 const games=require('../dist/games'),{build}=require('../lib/leaderboard'),{release}=require('../lib/social/catalog'),{grade}=require('../lib/social/scorer'),{service}=require('../lib/social/service');
 const achievements=require('../dist/achievements');
+const players=require('../lib/social/players');
 const UUID=/^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
 const sha=s=>crypto.createHash('sha256').update(s).digest('hex');
 const fail=(message,status=400)=>{throw Object.assign(Error(message),{status});};
 function createHandler({env=process.env,backend=service,now=()=>new Date(),catalog=release}={}){
+ async function levels(api,actor,result){
+  if(!actor||!api.players||!result.rows?.some(r=>r.playerId))return result;
+  try{
+   const ids=result.rows.filter(r=>r.playerId).slice(0,201).map(r=>r.playerId),byId=new Map();
+   for(let start=0;start<ids.length;start+=21){
+    const records=await api.players(actor,'summaries',{ids:ids.slice(start,start+21)});
+    const fresh=[];for(const record of records){if(Number.isSafeInteger(record.cachedXp)&&record.cachedXp>=0)byId.set(record.playerId,record.cachedXp);else fresh.push({id:record.playerId,xp:players.experience(record.stats,record.earned).xp});}
+    if(fresh.length){const saved=await api.players(actor,'experience-batch',{records:fresh});for(const record of saved)byId.set(record.playerId,record.experience.xp);}
+   }
+   return {...result,rows:result.rows.map(r=>byId.has(r.playerId)?{...r,experience:{xp:byId.get(r.playerId),level:1+Math.floor(byId.get(r.playerId)/100)}}:r)};
+  }catch{return result;}
+ }
  return async(req,res)=>{
   res.setHeader('Content-Type','application/json; charset=utf-8');res.setHeader('Cache-Control','private, no-store');res.setHeader('Vary','Origin, Authorization');res.setHeader('X-Content-Type-Options','nosniff');
   try{
@@ -19,7 +32,7 @@ function createHandler({env=process.env,backend=service,now=()=>new Date(),catal
     if(req.headers.authorization&&(!bearer||bearer.length>8192))fail('Please sign in.',401);
     const viewer=bearer?(await api.user(bearer)).id:null,today=games.pacificDate(now());
     for(const definition of games.definitions){if(game!=='all'&&game!==definition.id)continue;let r;try{r=catalog(definition.id,today);}catch{continue;}await api.publish(r);}
-    const result=await api.worldLeaderboard(viewer,today,game);
+    const result=await levels(api,viewer,await api.worldLeaderboard(viewer,today,game));
     if(!viewer)res.setHeader('Cache-Control','public, max-age=0, s-maxage=30, stale-while-revalidate=30');
     res.statusCode=200;res.end(JSON.stringify(result));return;
    }
@@ -30,7 +43,23 @@ function createHandler({env=process.env,backend=service,now=()=>new Date(),catal
    if(!data||Array.isArray(data)||typeof data!=='object'||Buffer.byteLength(JSON.stringify(data))>16384)fail('Invalid request.');
    const query=new URL(req.url,'http://localhost').searchParams,action=query.get('action'),today=games.pacificDate(now());
    let result;
-   if(action==='achievements'&&req.method==='GET'){
+   if(action==='player-settings'&&['GET','PATCH'].includes(req.method)){
+    if(req.method==='PATCH'&&((data.sharing!==undefined&&typeof data.sharing!=='boolean')||(data.email!==undefined&&typeof data.email!=='boolean')))fail('Invalid preference.');
+    result=await api.players(user.id,'settings',req.method==='PATCH'?{...data.sharing!==undefined&&{sharing:data.sharing},...data.email!==undefined&&{email:data.email}}:{});
+   }else if(action==='player-search'&&req.method==='GET'){
+    const q=(query.get('q')||'').trim();if(q.length<2||[...q].length>30)fail('Type at least 2 characters.');result=await api.players(user.id,'search',{q});
+   }else if(action==='player-profile'&&req.method==='GET'){
+    const id=query.get('id');if(!UUID.test(id||''))fail('Invalid player.');
+    const raw=await api.players(user.id,'profile',{id});const calculated=players.experience(raw.stats,raw.earned);
+    const saved=await api.players(user.id,'experience',{id,xp:calculated.xp});result=players.card(raw,saved.xp);
+   }else if(action==='friend-inbox'&&req.method==='GET'){
+    result=await api.players(user.id,'inbox');if(result.emailPending&&api.deliverFriendMail)await api.deliverFriendMail(user.id).catch(()=>{});
+   }else if(action==='friend-request'&&req.method==='POST'){
+    if(!UUID.test(data.id||''))fail('Invalid player.');result=await api.players(user.id,'request',{id:data.id});
+    if(result.emailPending&&api.deliverFriendMail)await api.deliverFriendMail(user.id).catch(()=>{});
+   }else if(action==='friend-respond'&&req.method==='POST'){
+    if(!UUID.test(data.id||'')||!['accept','decline','cancel'].includes(data.decision))fail('Invalid request.');result=await api.players(user.id,data.decision,{id:data.id});
+   }else if(action==='achievements'&&req.method==='GET'){
     for(const definition of games.definitions){let r;try{r=catalog(definition.id,today);}catch{continue;}await api.publish(r);}
     const stats=await api.achievements(user.id);
     const unseen=await api.achievementNotices(user.id,achievements.unlockIds(stats),[]);
@@ -81,7 +110,8 @@ function createHandler({env=process.env,backend=service,now=()=>new Date(),catal
      for(const definition of games.definitions){if(game!=='all'&&game!==definition.id)continue;let r;try{r=catalog(definition.id,day);}catch{continue;}await api.publish(r);}
     }
     const raw=await api.call(user.id,action,{start,end:today,game});
-    result={...build({...raw,start,end:today,game}),viewer:user.id,start,end:today};
+    if(api.players){const links=await api.players(user.id,'links',{ids:raw.people.map(p=>p.id)});raw.people=raw.people.map(p=>({...p,playerId:links[p.id]}));}
+    result=await levels(api,user.id,{...build({...raw,start,end:today,game}),viewer:user.id,start,end:today});
    }else if(action==='invites'&&req.method==='POST'){
     const token=crypto.randomBytes(32).toString('base64url');await api.call(user.id,'invite_create',{hash:sha(token)});result={token,expiresInDays:7};
    }else if(action==='invites'&&req.method==='GET')result=await api.call(user.id,'invites');

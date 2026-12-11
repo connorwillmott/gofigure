@@ -17,3 +17,5 @@ References:
 - https://developers.google.com/workspace/gmail/markup/reference
 
 December 7 checkpoint: baseline email delivered via the actual app to the user-approved inbox (Resend message ID `01a25458-bd03-782b-99ab-33679c261d3e`). The revised template in this directory is now saved in both hosted Supabase templates; previews match. Physical iPhone/Gmail recognition checks remain pending. No new test email sent for this revision yet.
+
+Local typography revision: sign-in and friend-request emails now use Avenir Next, Helvetica Neue, Arial with the same bold brand heading and yellow button styles. Both hosted Supabase sign-in templates now use these reviewed styles. See lib/social/email-style.js for shared style values and tests/friend-email.test.js for parity checks.

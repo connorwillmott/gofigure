@@ -18,6 +18,7 @@ async function demoBackend(){
  // Clearly fictional review fixtures; this server never contacts hosted Auth/database.
  const demoPeople=[[B,'Sam',46],['10000000-0000-4000-8000-000000000003','Maya',50],['10000000-0000-4000-8000-000000000004','Jordan',44]];
  for(const [id,name] of demoPeople){if(id!==B){await db.query('insert into auth.users(id,email,email_confirmed_at,is_anonymous) values($1,$2,now(),false)',[id,name.toLowerCase()+'@example.invalid']);await db.query('insert into public.gf_profiles(user_id,display_name,name_chosen,world_visible) values($1,$2,true,true)',[id,name]);}else await db.query('update public.gf_profiles set name_chosen=true,world_visible=true where user_id=$1',[id]);}
+ await db.exec("update public.gf_profiles set share_achievements=true,name_chosen=true,world_visible=true; select public.gf_players('10000000-0000-4000-8000-000000000004','request',jsonb_build_object('id',(select player_id from public.gf_profiles where user_id='10000000-0000-4000-8000-000000000001')));");
  const date=require('../dist/games').pacificDate(),catalog=require('../lib/social/catalog');let gameIndex=0;
  for(const game of ['country','pop','nfl','mlb']){let r;try{r=catalog.release(game,date);}catch{continue;}await db.query('select public.gf_publish_release($1::jsonb)',[JSON.stringify(r)]);
   for(const [id,,total] of demoPeople){const points=Math.floor(total/4)+(gameIndex<total%4?1:0);await db.query('insert into public.gf_results(user_id,release_id,points,round_points,transcript_hash) values($1,$2,$3,$4,$5)',[id,r.id,points,[2,2,2,4,points-10],'a'.repeat(64)]);}gameIndex++;
@@ -31,6 +32,8 @@ async function demoBackend(){
   async worldLeaderboard(actor,date,game){return (await db.query('select public.gf_world_leaderboard($1,$2,$3) as value',[actor,date,game])).rows[0].value;},
   async achievementNotices(actor,earned,ack){return (await db.query('select public.gf_achievement_notices($1,$2,$3) as value',[actor,earned,ack])).rows[0].value;},
   async achievements(actor){return (await db.query('select public.gf_achievement_stats($1) as value',[actor])).rows[0].value;},
+  async players(actor,action,data={}){try{return (await db.query('select public.gf_players($1,$2,$3::jsonb) as value',[actor,action,JSON.stringify(data)])).rows[0].value;}catch{throw Object.assign(Error('Could not update players.'),{status:400});}},
+  async deliverFriendMail(){return {status:'preview_disabled'};},
   async achievementActivity(actor,kind,release,round){return (await db.query('select public.gf_achievement_activity($1,$2,$3,$4) as value',[actor,kind,release,round??null])).rows[0].value;},
   async worldPreference(actor,enabled){return (await db.query('select public.gf_world_preference($1,$2) as value',[actor,enabled])).rows[0].value;},
   async snapshot(id){return (await db.query('select public.gf_release_snapshot($1) as value',[id])).rows[0].value;},

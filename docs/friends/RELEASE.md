@@ -1,41 +1,29 @@
-# Friends release verification
+# Friends release notes
 
-December 7, 2026, Pacific time. Work is isolated from the unpublished content batch. The first deployment keeps the public client disabled while validating the configured server. Do not enable it based solely on this file: record the actual hosted checks below.
+Friends is available from the Go Figure home page and at /friends/. Sign-in is optional; guests can keep playing.
 
-## Passed before backend deployment
+## Behavior
 
-- 138 unit tests, including server grading and account storage separation.
-- Clean migration replay; private friends and result access; denied client/anonymous writes; single-use, self and revoked invitations; immutable/idempotent scores; private imports; deletion cascade; active/revoked/wrong-owner session checks; persistent request limits.
-- Nine focused Friends browser cases, including first-time display name, invalid-code recovery, invitation acceptance, phone/desktop layout, and all four queued offline results draining without crossing accounts.
-- Full 322-case browser suite: 318 passed on the initial run. Four cases had trace-file cleanup errors caused by overlapping local Playwright processes; all four passed in an isolated serial rerun. This was a test artifact collision, not a gameplay assertion failure. Subsequent focused runs use a separate output directory.
-- Actual Supabase OTP email delivered through Resend to the user-selected inbox. User entered the code; hosted Supabase confirms one verified account. The original post-login configuration error was the absent API server secret, now saved by the user in Vercel.
-- Confirm-sign-up and returning-user email templates saved with verification wording, contiguous token digits and canonical-domain footer. Website input already supports one-time-code AutoFill and 6–8 digits. Physical Gmail/Apple recognition is not verified and cannot be forced with an invented metadata schema.
-- Server secret is a Vercel Production Secret. Project URL, publishable key, enable flag and exact production origins are saved. No server secret was copied into source/browser artifacts. Existing daily payloads and calendars are unchanged.
-- Local PGlite capacity check: 10,000 synthetic accounts and 1,000,000 results across 100 releases; 12 samples each for 0/10/50/200 direct friends. Seven-day database-call p95 was 8.3/2.4/5.2/7.2 ms respectively. Query plan uses `gf_results_pkey`; no global result-table scan. These are local warm database measurements, not hosted/API/mobile-network latency. Evidence: parent workspace `outputs/friends-review/capacity-local.log`.
-- Hosted security advisor has no database/RLS finding. Its remaining Auth warning concerns leaked-password checks, a paid-plan feature; the app offers email codes, not password creation. No plan change made.
+- Email-code sign-in with editable display names.
+- All games + Today by default, with individual-game and rolling seven-day filters.
+- Finished scores, history and streaks sync to a signed-in account across devices.
+- Only accepted friends can compare scores. Unplayed is separate from a completed zero; ties share a rank.
+- Reusable invitations work for group chats. Each recipient explicitly connects to the sender, links expire after seven days, and senders can revoke them. Recipients are not automatically connected to each other. Removed or blocked friendships cannot be silently restored.
+- Account closes using its top button, outside tap or Escape. Its close control remains reachable while scrolling.
+- The shared game header keeps its brand on one row, including narrow screens.
 
-## Product defaults for initial release
+## Verification
 
-Use the implemented defaults: competition closes at the end of the release's Pacific day; up to seven-day-late regraded results are private history; 200 direct friends; ten active invitations; single-use links expire after seven days. Guests remain fully playable. Older browser history without reliable dates stays private and does not invent streaks or past competitive results.
+Unit and browser checks cover scoring, saved progress, account separation, filters, sign-in errors, analytics privacy, invitation acceptance and Account dismissal. Clean database replay and rollback-only hosted tests cover reusable links, expiry, revocation, limits, privacy and immutable scores. A local synthetic capacity check exercises large score history and the maximum friend set. Physical-device email AutoFill and a real two-person, cross-device acceptance journey remain manual checks; browser fixtures do not prove those client behaviors.
 
-## Hosted checks still to record
+Email-delivery status belongs in the email provider logs. Product events distinguish a requested code, provider acceptance, a rejected code, successful authentication and account setup. Event properties exclude email addresses, display names, codes and invite tokens. Private invitation fragments are removed before analytics loads.
 
-- Exact GitHub/deployed revisions and successful CI.
-- Real-session profile creation, display name, All games and per-game filters, rolling week, refresh and invalid-session/origin rejection.
-- Own invite creation/revocation without sending an invitation or exposing its token.
-- Rollback-only hosted grading/score constraints and permission check; do not record test scores against the user's real account.
-- Public enablement and guest gameplay smoke.
+Keep detailed operational evidence outside the public source tree. Never include server credentials in website assets. Daily game questions and release schedules are unchanged by this feature.
 
-Physical iPhone/Android email AutoFill, two-person invitation acceptance and multi-device sessions remain human acceptance checks. Local real-API/database-backed playthrough and browser fixtures cover these mechanics, but are not evidence of two real external inboxes. Observe initial usage and latency before claiming broad production capacity. Keep rollback available by disabling the public client and server flags; never reset the hosted database to roll back.
+## Player profiles and experience
 
-## Hosted verification and public enablement
+Find players by display name or click a leaderboard name to view XP and shared earned badges. Existing badges remain private until the player chooses to share them; progress and locked goals stay private. Lifetime XP appears beneath leaderboard names and does not change daily points or rank. Fresh finished games can show a short inline XP count-up, with no extra popup and an immediate final value for Reduce Motion.
 
-- GitHub PR #2 passed the complete catalog validation workflow at `e60dc5095626d0a0c752702f3e08ce6786f87e36`; merged as `c29465a87125117021b8221f19b3169d42159772`. Vercel confirmed Ready for that exact main revision (deployment `bgqVUCRMCwXto7jeBVpFXxaq7Gcf`).
-- Deployed API returns 401 to unsigned requests and 403 for an unapproved Origin. Real verified account reached name setup and the live leaderboard through the local review proxy. Set reversible display name Connor for the test; All games, Last 7 days, NFL filtering and refresh work. No scores submitted to the user's account.
-- User explicitly approved creating/revoking a live invitation without sending it. Creation and Account → Revoke succeeded. Database confirms one profile, zero results, zero active invites and one revoked test invitation. No invitation was sent.
-- Hosted rollback-only privacy/score/invitation tests passed and retained no synthetic identities or results.
-- Public launch explicitly authorized. Final public-enabled frontend and analytics changes pass 12 focused browser cases and the unit suite; final deployed revision to be recorded after publication.
+Requests have an in-app inbox, notification count, explicit Accept/Decline and sender cancellation. Blocked players cannot connect. Friend lists refresh after a request response. Transactional email uses a domain-restricted sending-only Resend key stored as a production secret. Its one-time magic link signs in and opens the exact request, with explicit acceptance on the page. Existing group-chat invitations still work.
 
-## Sign-in observability
-
-Resend is the source of delivery/bounce status. Supabase Auth logs authentication. PostHog events distinguish `friends_opened`, `sign_in_code_requested`, `sign_in_code_accepted`, `sign_in_code_request_failed`, `sign_in_code_submitted`, `sign_in_failed`, `sign_in_succeeded`, `account_setup_failed`, and `account_setup_completed`. Accepted means the provider accepted the request, not proven delivery. No email, name, code, user-entered error message or invitation token is included in event properties. Invitation context is captured and removed from the URL before the analytics SDK loads. Browser tests check URL ordering, payload privacy, invalid code, rate-limited request and successful authentication followed by an API failure. Provider-delivery webhooks into PostHog are not configured; use Resend for delivery evidence.
+Release checks include unit/API regression, the full browser suite, narrow-screen compact/expanded XP layouts, account isolation, clean database replay and rollback-only hosted ownership/privacy tests. Saved XP avoids recalculating every friend's history on every refresh. Email has bounded deduplicated retries on involved accounts' inbox visits; an independent scheduled retry worker remains future work.
