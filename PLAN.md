@@ -284,3 +284,10 @@
 - Verification: 240 draft walkthroughs; 160 real daily-route walkthroughs with server grading, hashes, reload, review and sharing; 32 give-up/mixed cases; 245 Node unit checks; publication mutation tests; deterministic publishers and saved source replays. All 565 regression scenarios validated after correcting two timing-only animation checks and retesting all 12 motion cases.
 - A permanent CI gate checks original source hashes, immutable published payloads, approved transformations and append-only release prefixes. Strict release mode also checks current app bytes; future UI changes and weekly calendar additions remain possible. Reused frozen fact reviews are explicitly distinguished from new provider research.
 - Review and selected calendars: `content/prepared-120-publication/REVIEW.md`. Local `/prepared-review/` shows dates and held reasons without writing account scores.
+
+
+### Returning-player format notice — December 14
+- One short announcement on the home page explains the four scored choices and extra games for fun. It starts at Pacific midnight on December 14 and waits until more than four games are available. New players keep the ordinary first-visit flow.
+- Existing instructions or saved play identify returning browsers; synced account history can identify a returning player on a new device. The first post-launch visit is recorded before new instructions are written, so fresh players do not receive the announcement on their second visit. Dismissal is remembered in this browser and shared across tabs.
+- Uses the approved plain copy and existing brand styles. Got it, Escape or a backdrop tap dismisses it. It waits for other dialogs and does not interrupt gameplay. No changes to scores, selections, data, accounts or the daily calendars.
+- Verified 251 unit/API checks, 45 notice, selection and existing home-flow browser scenarios, original content integrity and deterministic History/Nature publication.
