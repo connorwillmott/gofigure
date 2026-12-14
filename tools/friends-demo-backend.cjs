@@ -3,7 +3,7 @@ const {PGlite}=require('@electric-sql/pglite'),fs=require('node:fs'),path=requir
 const crypto=require('node:crypto');
 const A='10000000-0000-4000-8000-000000000001',B='10000000-0000-4000-8000-000000000002';
 async function demoBackend(){
- const db=new PGlite(),root=path.resolve(__dirname,'..'),sessions=new Map();
+ const db=new PGlite(),root=path.resolve(__dirname,'..'),sessions=new Map(),photos=new Map();
  await db.exec(`create role anon;create role authenticated;create role service_role bypassrls;create schema auth;
  create table auth.users(id uuid primary key,email text,email_confirmed_at timestamptz,is_anonymous boolean,banned_until timestamptz,created_at timestamptz default now());
  create table auth.sessions(id uuid primary key,user_id uuid references auth.users on delete cascade,not_after timestamptz,created_at timestamptz default now());
@@ -25,7 +25,12 @@ async function demoBackend(){
  }
  const userFor=id=>({id,email:(id===A?'alex':'sam')+'@example.invalid',email_confirmed_at:new Date().toISOString(),last_sign_in_at:new Date().toISOString(),role:'authenticated',aud:'authenticated',is_anonymous:false});
  const session=id=>{const sid=crypto.randomUUID(),u=userFor(id),access=Buffer.from(JSON.stringify({alg:'HS256',typ:'JWT'})).toString('base64url')+'.'+Buffer.from(JSON.stringify({sub:id,session_id:sid,exp:Math.floor(Date.now()/1000)+3600})).toString('base64url')+'.local-demo-only';sessions.set(access,u);return {access_token:access,refresh_token:crypto.randomBytes(24).toString('hex'),expires_at:Math.floor(Date.now()/1000)+3600,expires_in:3600,token_type:'bearer',user:u};};
+  const rpc=async(name,args)=>{try{return {data:(await db.query('select public.'+name+'('+Object.keys(args).map((k,i)=>k+'=> $'+(i+1)).join(',')+') as value',Object.values(args))).rows[0].value};}catch(error){return {error};}};
+ const storage={from:()=>({list:async(prefix,{limit=100,offset=0}={})=>({data:[...photos.keys()].filter(k=>k.startsWith(prefix+'/')).slice(offset,offset+limit).map(k=>({name:k.slice(prefix.length+1)}))}),upload:async(key,bytes)=>{photos.set(key,bytes);return {};},remove:async(keys)=>{for(const key of keys)photos.delete(key);return {};},createSignedUrls:async keys=>({data:keys.map(key=>({path:key,signedUrl:'/demo-avatars/'+key}))})})};
+ const avatars=require('../lib/social/avatars').avatarService({rpc,storage});
+ for(const [id,,]of demoPeople){const p=(await db.query('select public.gf_avatar_preferences($1) as value',[id])).rows[0].value;await avatars.saveAvatar(id,{kind:'preset',id:id===B?'lucky-duck':id.endsWith('3')?'space-cadet':'good-egg',version:p.version});}
  const backend=()=>({
+  ...avatars,
   async user(token){const u=sessions.get(token);if(!u)throw Object.assign(Error('Please sign in again.'),{status:401});return u;},
   async call(actor,action,data={}){try{return await db.transaction(async tx=>{await tx.exec('set local role service_role');return (await tx.query('select public.gf_social($1,$2,$3::jsonb) as value',[actor,action,JSON.stringify(data)])).rows[0].value;});}catch(error){throw Object.assign(Error(error.message.split('\n')[0]),{status:error.message.includes('conflict')?409:400});}},
   async dailySelection(actor,date,games=null){return (await db.query('select public.gf_daily_selection($1,$2,$3) as value',[actor,date,games])).rows[0].value;},
@@ -39,9 +44,9 @@ async function demoBackend(){
   async worldPreference(actor,enabled){return (await db.query('select public.gf_world_preference($1,$2) as value',[actor,enabled])).rows[0].value;},
   async snapshot(id){return (await db.query('select public.gf_release_snapshot($1) as value',[id])).rows[0].value;},
   async publish(r){await db.query('select public.gf_publish_release($1::jsonb)',[JSON.stringify(r)]);},
-  async deleteAccount(id){for(const [token,u]of sessions)if(u.id===id)sessions.delete(token);await db.query('delete from auth.users where id=$1',[id]);}
+  async deleteAccount(id){const locked=await avatars.beginAvatarDelete(id);if(locked)await avatars.clearAvatarFiles(locked.playerId);for(const [token,u]of sessions)if(u.id===id)sessions.delete(token);await db.query('delete from auth.users where id=$1',[id]);}
  });
- return {backend,async auth(req,res,data){const part=new URL(req.url,'http://localhost').pathname.split('/').at(-1);res.setHeader('Content-Type','application/json');
+ return {backend,photo:key=>photos.get(key),async auth(req,res,data){const part=new URL(req.url,'http://localhost').pathname.split('/').at(-1);res.setHeader('Content-Type','application/json');
   if(part==='otp'){res.end('{}');return;}
   if(part==='verify'){if(data.token!=='123456'||!['alex@example.invalid','sam@example.invalid'].includes(data.email)){res.statusCode=400;res.end(JSON.stringify({msg:'Use alex@example.invalid or sam@example.invalid and code 123456.'}));return;}res.end(JSON.stringify(session(data.email.startsWith('alex')?A:B)));return;}
   const token=(req.headers.authorization||'').replace(/^Bearer /,'');

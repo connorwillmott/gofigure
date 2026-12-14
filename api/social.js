@@ -18,6 +18,10 @@ function createHandler({env=process.env,backend=service,now=()=>new Date(),catal
    return {...result,rows:result.rows.map(r=>byId.has(r.playerId)?{...r,experience:{xp:byId.get(r.playerId),level:1+Math.floor(byId.get(r.playerId)/100)}}:r)};
   }catch{return result;}
  }
+ async function withAvatars(api,actor,result){
+  if(!api.avatars||!result.rows?.length)return result;
+  try{const map=await api.avatars(actor,result.rows.map(r=>r.playerId).filter(Boolean).slice(0,201));return {...result,rows:result.rows.map(r=>({...r,avatar:map[r.playerId]||{kind:'initials'}}))};}catch{return result;}
+ }
  return async(req,res)=>{
   res.setHeader('Content-Type','application/json; charset=utf-8');res.setHeader('Cache-Control','private, no-store');res.setHeader('Vary','Origin, Authorization');res.setHeader('X-Content-Type-Options','nosniff');
   try{
@@ -32,18 +36,21 @@ function createHandler({env=process.env,backend=service,now=()=>new Date(),catal
     if(req.headers.authorization&&(!bearer||bearer.length>8192))fail('Please sign in.',401);
     const viewer=bearer?(await api.user(bearer)).id:null,today=games.pacificDate(now());
     for(const definition of games.definitions){if(game!=='all'&&game!==definition.id)continue;let r;try{r=catalog(definition.id,today);}catch{continue;}await api.publish(r);}
-    const result=await levels(api,viewer,await api.worldLeaderboard(viewer,today,game));
+    const result=await withAvatars(api,viewer,await levels(api,viewer,await api.worldLeaderboard(viewer,today,game)));
     if(!viewer)res.setHeader('Cache-Control','public, max-age=0, s-maxage=30, stale-while-revalidate=30');
     res.statusCode=200;res.end(JSON.stringify(result));return;
    }
    const token=/^Bearer ([^\s]+)$/.exec(req.headers.authorization||'')?.[1];if(!token||token.length>8192)fail('Please sign in.',401);
    const api=backend(env),user=await api.user(token);
+   const bodyLimit=earlyQuery.get('action')==='avatar'&&req.method==='POST'?140000:16384;
    let data=req.body||{};
-   if(typeof data==='string'){if(Buffer.byteLength(data)>16384)fail('Request too large.',413);try{data=JSON.parse(data);}catch{fail('Invalid request.');}}
-   if(!data||Array.isArray(data)||typeof data!=='object'||Buffer.byteLength(JSON.stringify(data))>16384)fail('Invalid request.');
+   if(typeof data==='string'){if(Buffer.byteLength(data)>bodyLimit)fail('Request too large.',413);try{data=JSON.parse(data);}catch{fail('Invalid request.');}}
+   if(!data||Array.isArray(data)||typeof data!=='object'||Buffer.byteLength(JSON.stringify(data))>bodyLimit)fail('Invalid request.');
    const query=new URL(req.url,'http://localhost').searchParams,action=query.get('action'),today=games.pacificDate(now());
    let result;
-   if(action==='daily-selection'&&['GET','POST'].includes(req.method)){
+   if(action==='avatar'&&['GET','POST'].includes(req.method)){
+    result=req.method==='GET'?await api.avatarSettings(user.id):await api.saveAvatar(user.id,require('../lib/social/avatars').input(data));
+   }else if(action==='daily-selection'&&['GET','POST'].includes(req.method)){
     const date=(req.method==='POST'?data.date:query.get('date'))||today;
     if(typeof date!=='string'||!/^\d{4}-\d{2}-\d{2}$/.test(date)||!Number.isFinite(Date.parse(date+'T12:00:00Z'))||new Date(date+'T12:00:00Z').toISOString().slice(0,10)!==date||date>today||req.method==='POST'&&date!==today)fail('Invalid selection date.');
     const requested=req.method==='POST'?data.games:null;
@@ -61,6 +68,7 @@ function createHandler({env=process.env,backend=service,now=()=>new Date(),catal
     const id=query.get('id');if(!UUID.test(id||''))fail('Invalid player.');
     const raw=await api.players(user.id,'profile',{id});const calculated=players.experience(raw.stats,raw.earned);
     const saved=await api.players(user.id,'experience',{id,xp:calculated.xp});result=players.card(raw,saved.xp);
+    if(api.avatars)try{result.avatar=(await api.avatars(user.id,[id]))[id];}catch{/* Picture failure never blocks a profile. */}
    }else if(action==='friend-inbox'&&req.method==='GET'){
     result=await api.players(user.id,'inbox');if(result.emailPending&&api.deliverFriendMail)await api.deliverFriendMail(user.id).catch(()=>{});
    }else if(action==='friend-request'&&req.method==='POST'){
@@ -125,7 +133,7 @@ function createHandler({env=process.env,backend=service,now=()=>new Date(),catal
     }
     const raw=await api.call(user.id,action,{start,end:today,game});
     if(api.players){const links=await api.players(user.id,'links',{ids:raw.people.map(p=>p.id)});raw.people=raw.people.map(p=>({...p,playerId:links[p.id]}));}
-    result=await levels(api,user.id,{...build({...raw,start,end:today,game}),viewer:user.id,start,end:today});
+    result=await withAvatars(api,user.id,await levels(api,user.id,{...build({...raw,start,end:today,game}),viewer:user.id,start,end:today}));
    }else if(action==='invites'&&req.method==='POST'){
     const token=crypto.randomBytes(32).toString('base64url');await api.call(user.id,'invite_create',{hash:sha(token)});result={token,expiresInDays:7};
    }else if(action==='invites'&&req.method==='GET')result=await api.call(user.id,'invites');

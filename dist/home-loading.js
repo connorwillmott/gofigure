@@ -41,7 +41,7 @@
   const intro=root.document.querySelector('.hub-intro'),total=root.document.querySelector('#daily-total'),share=root.document.querySelector('#share-day');
   intro.querySelector('h1').textContent=mode==='complete'?(day>=LAUNCH&&!implicit?'Your four, finished':'Done for today'):mode==='picker'?'Pick your four':'Today’s games';
   intro.querySelector(':scope > p').hidden=mode==='complete';
-  if(owner()==='guest'&&mode==='picker'&&!intro.querySelector('.guest-play-note'))intro.insertAdjacentHTML('beforeend','<p class="guest-play-note">No account needed</p>');
+  if(owner()==='guest'&&mode==='picker'&&!intro.querySelector('.guest-play-note'))intro.querySelector('.home-intro-title').insertAdjacentHTML('beforeend','<p class="guest-play-note">No account needed</p>');
   if(mode==='games')intro.querySelector(':scope > p').textContent=day>=LAUNCH?(implicit?'All available games count today.':'Your four count toward today’s score. Extras are for fun.'):'Pick a game. Five rounds each.';
   if(mode==='picker'){
    intro.querySelector(':scope > p').textContent='Four games count toward your score. Play the others for fun.';

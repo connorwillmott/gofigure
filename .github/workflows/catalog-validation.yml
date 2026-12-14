@@ -56,10 +56,13 @@ jobs:
           node tools/test-daily-four-db.cjs
           node tools/test-extra-game-achievements-db.cjs
           node tools/test-leaderboard-round-achievements-db.cjs
+          node tools/test-avatars-db.cjs
       - name: Install Chromium for browser tests
         run: npx playwright install --with-deps chromium
       - name: Run full browser session tests
         run: npm run test:browser
+      - name: Check profile pictures with isolated accounts
+        run: node tools/test-avatar-session.cjs
       - name: Validate source catalog
         run: python3 scripts/catalog.py validate
       - name: Validate release schedule

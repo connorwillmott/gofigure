@@ -14,10 +14,11 @@ setup.then(d=>{if(d)handle=createHandler({env,backend:d.backend});});
 const types={'.html':'text/html','.js':'text/javascript','.css':'text/css','.json':'application/json','.svg':'image/svg+xml','.png':'image/png','.woff2':'font/woff2'};
 const server=http.createServer(async(req,res)=>{
  try{
+  if(demo&&req.url.startsWith('/demo-avatars/')){const key=new URL(req.url,'http://localhost').pathname.slice('/demo-avatars/'.length),photo=(await setup).photo(key);res.setHeader('Cache-Control','no-store');res.setHeader('X-Content-Type-Options','nosniff');if(!photo){res.statusCode=404;res.end();return;}res.setHeader('Content-Type','image/jpeg');res.end(photo);return;}
   if(demo&&req.url.startsWith('/demo-supabase/auth/v1/')){let raw='';for await(const chunk of req){raw+=chunk;if(raw.length>16384){res.statusCode=413;res.end('{}');return;}}const backend=await setup;return backend.auth(req,res,raw?JSON.parse(raw):{});}
   if(req.url.startsWith('/api/social')){
    await setup;
-   let size=0,chunks=[];for await(const chunk of req){size+=chunk.length;if(size>16384){res.statusCode=413;res.end('{}');return;}chunks.push(chunk);}req.body=Buffer.concat(chunks).toString()||undefined;
+   let size=0,chunks=[];for await(const chunk of req){size+=chunk.length;if(size>(new URL(req.url,'http://localhost').searchParams.get('action')==='avatar'&&req.method==='POST'?140000:16384)){res.statusCode=413;res.end('{}');return;}chunks.push(chunk);}req.body=Buffer.concat(chunks).toString()||undefined;
    if(hosted){
     if(req.headers.origin&&!origins.includes(req.headers.origin)){res.statusCode=403;res.end('{}');return;}
     if(!/^\/api\/social(?:\?|$)/.test(req.url)){res.statusCode=404;res.end('{}');return;}

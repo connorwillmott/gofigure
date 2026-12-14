@@ -64,7 +64,7 @@
   else rankLine(node,{game,date,points:score,possible:15});
  }
  function mountHome({games,date,summary}={}){
-  const intro=root.document.querySelector('.hub-intro');if(guest()){welcome(intro,{signIn:false});const cue=intro?.querySelector('.guest-play-note');if(cue)cue.hidden=!!summary?.hasActivity;}else intro?.querySelector('.guest-play-note')?.remove();
+  const intro=root.document.querySelector('.hub-intro');if(guest()){welcome(intro?.querySelector('.home-intro-title')||intro,{signIn:false});const cue=intro?.querySelector('.guest-play-note');if(cue)cue.hidden=!!summary?.hasActivity;}else intro?.querySelector('.guest-play-note')?.remove();
   const header=root.document.querySelector('.hub-actions');let signIn=header?.querySelector('[data-guest-sign-in]');
   if(eligible()&&!signIn){signIn=root.document.createElement('button');signIn.type='button';signIn.className='guest-sign-in';signIn.dataset.guestSignIn='';signIn.textContent='Sign in';signIn.onclick=()=>open({from:'home_header',context:{intent:'signin',date}});header.querySelector('#today')?.before(signIn);header.classList.add('has-guest-sign-in');}
   if(!eligible()){signIn?.remove();header?.classList.remove('has-guest-sign-in');}

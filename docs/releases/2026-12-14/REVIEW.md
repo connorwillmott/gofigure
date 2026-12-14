@@ -2,7 +2,7 @@
 
 Follow-up additions: inline per-player game totals and two hidden round awards are also ready. See LEADERBOARD.md and leaderboard-migration.json for the additive service-only function migration and final298-test check. The exact reviewed function migration was applied at 20:24:25 UTC before publishing clients; its checked-in filename matches hosted migration history. All three function hashes and service-only grants match; every existing result and selection remains unchanged.
 
-The user subsequently authorized bringing this release forward on December 14, provided today’s puzzles remain unchanged. All six December 14 resolver payloads and hashes match main exactly; scorer and saved-selection logic are unchanged. The original 9:30 p.m. hold is superseded for this reviewed release only. Avatar work remains strictly local.
+The user subsequently authorized bringing this release forward on December 14, provided today’s puzzles remain unchanged. All six December 14 resolver payloads and hashes match main exactly; scorer and saved-selection logic are unchanged. The original 9:30 p.m. hold is superseded for this reviewed release only. Avatar work was initially held local; the user subsequently approved including it. See `docs/player-avatars/RELEASE.md` for the separately verified follow-up.
 
 ## Guest play and score saving
 
