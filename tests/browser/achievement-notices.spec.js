@@ -34,3 +34,16 @@ test('View achievements acknowledges the batch before opening the private profil
 test('several earned tiers of one badge become one level-up moment',async({page})=>{const f=await fixture(page,{pending:['repeat-performance','repeat-performance-level-10','repeat-performance-level-25']});const d=page.getByRole('dialog',{name:'Repeat Performance · Level 3',exact:true});await expect(d).toBeVisible();await expect(d).toContainText('Achievement leveled up');await expect(d).toContainText('Get 25 perfect scores');await d.getByRole('button',{name:'Nice!',exact:true}).click();await expect(d).not.toBeVisible();expect(f.acks[0]).toHaveLength(3);});
 test('a funny award uses its own badge and stays readable on a small phone',async({page})=>{await page.setViewportSize({width:320,height:640});const f=await fixture(page,{pending:['late-bloomer']});const d=page.getByRole('dialog',{name:'Late Bloomer',exact:true});await expect(d).toBeVisible();await expect(d.locator('[data-badge="late-bloomer"]')).toBeVisible();await expect(d).toContainText('Apparently the first three rounds were practice.');expect(await d.evaluate(el=>el.scrollWidth<=el.clientWidth)).toBe(true);await d.getByRole('button',{name:'Nice!',exact:true}).click();await expect.poll(()=>f.acks).toEqual([['late-bloomer']]);});
 for(const interaction of ['expanded leaderboard','typing'])test('an achievement waits while the user is '+interaction,async({page})=>{let release;const gate=new Promise(resolve=>release=resolve);await fixture(page,{pending:['peaked-early'],firstCheckGate:gate});await page.evaluate(interaction=>{if(interaction==='typing'){const input=document.createElement('input');input.id='audit-input';document.body.append(input);input.focus();}else{const board=document.createElement('section');board.className='leaderboard-expanded';board.textContent='Leaderboard';document.body.append(board);}},interaction);release();await page.waitForTimeout(1100);await expect(page.locator('.achievement-notice')).toHaveCount(0);await page.evaluate(()=>{document.querySelector('.leaderboard-expanded')?.remove();document.querySelector('#audit-input')?.blur();});await expect(page.getByRole('dialog',{name:'Peaked Early',exact:true})).toBeVisible();});
+
+for(const id of ['extra-credit','i-was-done','branching-out-level-4','branching-out-level-6'])test('new category award celebrates '+id,async({page})=>{
+ await page.setViewportSize({width:320,height:700});await page.emulateMedia({reducedMotion:'reduce'});
+ const f=await fixture(page,{pending:[id]});const award=require('../../dist/achievements').lookup(id);
+ const notice=page.locator('.achievement-notice');await expect(notice).toBeVisible();
+ await expect(notice.locator('h2')).toHaveText(award.name);
+ await expect(notice.locator('#new-achievement-description')).toHaveText(award.description);
+ if(id==='i-was-done'){await expect(notice).toContainText('Hidden achievement unlocked');await expect(notice.getByText(award.unlock,{exact:true})).toHaveCount(0);}
+ else await expect(notice).toContainText(award.unlock);
+ expect(await notice.evaluate(el=>el.scrollWidth<=el.clientWidth)).toBe(true);
+ if(id==='extra-credit'||id==='i-was-done')await page.screenshot({path:`outputs/six-achievements/${id}-notice-320.png`});
+ await notice.getByRole('button',{name:'Nice!',exact:true}).click();await expect.poll(()=>f.acks).toEqual([[id]]);
+});

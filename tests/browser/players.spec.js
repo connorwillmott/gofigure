@@ -35,3 +35,11 @@ test('public hidden achievements show the icon and name without clues or methods
 for(const width of [320,390,1280])test('pending profile keeps cancellation secondary and usable at '+width,async({page})=>{
  await page.setViewportSize({width,height:600});const f=await fixture(page,{pending:false});await page.getByRole('button',{name:'Find players',exact:true}).click();const search=page.getByRole('dialog',{name:'Find players'});await search.getByRole('searchbox').fill('Maya');await search.getByRole('button',{name:'Add friend',exact:true}).click();await search.getByRole('button',{name:'Maya',exact:true}).click();const profile=page.getByRole('dialog',{name:'Maya',exact:true}),cancel=profile.getByRole('button',{name:'Cancel request',exact:true});await expect(profile.getByText('Request sent',{exact:true})).toBeVisible();await expect(cancel).toHaveCSS('border-top-color','rgba(0, 0, 0, 0)');expect((await cancel.boundingBox()).height).toBeGreaterThanOrEqual(44);expect(await profile.evaluate(e=>e.scrollWidth<=e.clientWidth)).toBe(true);await cancel.click();await expect(page.getByRole('dialog',{name:'Maya',exact:true}).getByRole('button',{name:'Add friend',exact:true})).toBeVisible();expect(f.calls.filter(c=>c.action==='friend-respond')).toEqual([{action:'friend-respond',data:{id:requestId,decision:'cancel'}}]);expect(f.errors).toEqual([]);
 });
+
+test('the new hidden completion badge exposes only its name on another player profile',async({page})=>{
+ await fixture(page,{sharing:true,pending:false});await page.route('**/api/social?action=player-profile*',r=>r.fulfill({json:{playerId:id,name:'Maya',relationship:'none',sharing:true,achievements:['extra-credit','i-was-done','branching-out-level-6'],experience:{xp:1200,level:13}}}));
+ await page.locator('#game [data-player-id]').click();const profile=page.getByRole('dialog',{name:'Maya',exact:true});
+ const hidden=profile.locator('.is-hidden-achievement');await expect(hidden.getByRole('heading',{name:'I Was Done',exact:true})).toBeVisible();await expect(hidden.locator('p,small')).toHaveCount(0);
+ await expect(profile.locator('[data-badge="extra-credit"]')).toBeVisible();await expect(profile.locator('[data-badge="branching-out"]')).toBeVisible();
+ await expect(profile).not.toContainText('Finish all available games');
+});

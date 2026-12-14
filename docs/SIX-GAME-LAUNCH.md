@@ -17,4 +17,11 @@ All six have dated games December 14–18. World, Pop, History and Nature need r
 
 Deploy from the isolated release branch based on the latest production commit. Keep unfinished authoring batches and generated review fixtures out of the commit. Verify GitHub validation and Vercel status, today's unchanged four-game menu, tomorrow's six-game calendar, public new routes/OG assets and the geolocation-denying Permissions-Policy. Production checks must not insert test scores into real accounts.
 
-If a rollout problem occurs, preserve the additive database tables and accepted selections/results. Fix the client/API together; do not delete selection history or retroactively change competitive flags. The four-game rules become active at2026-12-14 midnight America/Los_Angeles.
+If a rollout problem occurs, preserve the additive database tables and accepted selections/results. Fix the client/API together; do not delete selection history or retroactively change competitive flags. The four-game rules become active at 2026-12-14 midnight America/Los_Angeles.
+
+
+## Production confirmation
+
+Deployed commit 4cbece9efc5ddbbac36a64d910990fffe2ef16a5. Vercel is ready. GitHub run 49218620287 passed 236 unit/API checks and 470 browser scenarios, clean database checks, source catalog and runway validation. Public static asset hashes and all 30 dated game payloads for December 14–18 match the release. Today's four-game menu, tomorrow's six-game picker, both new first rounds, For fun labels and the Permissions-Policy header passed anonymous production smoke checks. No production test scores or emails were created.
+
+The user approved the subsequent category achievement preview and authorized deployment. The additive extra-game counters migration is applied; the badge client/API is included in the follow-up release. Its 239 unit/API tests, 47 focused browser scenarios, 13 new counter scenarios and existing database suites passed. No competitive scoring rules or content calendars changed.

@@ -40,7 +40,9 @@ jobs:
       - name: Test social database from clean migrations
         run: npm run test:social-db
       - name: Verify four-game competition database rules
-        run: node tools/test-daily-four-db.cjs
+        run: |
+          node tools/test-daily-four-db.cjs
+          node tools/test-extra-game-achievements-db.cjs
       - name: Install Chromium for browser tests
         run: npx playwright install --with-deps chromium
       - name: Run full browser session tests
