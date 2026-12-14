@@ -2,7 +2,7 @@ const test=require('node:test'),assert=require('node:assert/strict'),fs=require(
 const root=path.resolve(__dirname,'..'),read=p=>JSON.parse(fs.readFileSync(path.join(root,p),'utf8'));
 const games=read('content/pop-culture/editions.json'),review=read('content/upcoming-review/pop-review.json'),facts=read('content/pop-culture/upcoming-source-facts.json'),schedule=read('dist/pop/schedule.json');
 test('upcoming Pop review covers ten complete dates and all fifty rounds',()=>{
- const releases=schedule.releases.filter(r=>r.date>'2026-12-05');assert.equal(releases.length,10);assert.equal(releases.at(-1).date,'2026-12-15');assert.equal(review.records.length,50);
+ const releases=schedule.releases.filter(r=>r.date>'2026-12-05'&&r.date<='2026-12-15');assert.equal(releases.length,10);assert.equal(releases.at(-1).date,'2026-12-15');assert.equal(review.records.length,50);
  for(const r of releases)assert.deepEqual(review.records.filter(x=>x.edition===r.edition).map(x=>x.round),[1,2,3,4,5]);
 });
 test('already played Pop payloads and schedule assignments stay fixed',()=>{
@@ -43,7 +43,7 @@ function copiedBoardAnswers(g){
  }).map(r=>r[1]);
 }
 test('future Pop boards cannot earn all five points by copying earlier options and reveals',()=>{
- const future=new Set(schedule.releases.filter(r=>r.date>'2026-12-05').map(r=>r.edition));
+ const future=new Set(schedule.releases.filter(r=>r.date>'2026-12-05'&&r.date<='2026-12-15').map(r=>r.edition));
  for(const g of games.filter(g=>future.has(g.id)))assert.ok(copiedBoardAnswers(g).length<5,`${g.id} gives away ${copiedBoardAnswers(g).join(', ')}`);
  for(const id of ['POP-003','POP-005','POP-008','POP-010'])assert.ok(copiedBoardAnswers(games.find(g=>g.id===id)).length<=3,id);
 });

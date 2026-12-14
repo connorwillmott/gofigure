@@ -1,0 +1,691 @@
+{
+  "id": "NAT-914",
+  "revision": 3,
+  "gameFamily": "nature-science",
+  "theme": "Water Wonders",
+  "area": "Nature & Science",
+  "entity": "lake",
+  "entities": "lakes",
+  "questions": [
+    {
+      "type": "choice",
+      "answer": "Ice is less dense than liquid water",
+      "prompt": "Why does ice float?",
+      "rows": [],
+      "options": [
+        "Ice is less dense than liquid water",
+        "Air bubbles are what keep it afloat",
+        "The surface holds it up like a water bug",
+        "Anything cold floats on warmer water"
+      ],
+      "source": "https://gml.noaa.gov/education/info_activities/pdfs/MAA_icebergs.pdf",
+      "attribution": "gml.noaa.gov",
+      "sourceKeys": [
+        "identity-ice"
+      ],
+      "sourceVersions": {
+        "identity-ice": "f1f4364afab7e658ab6d0b7f26ec7e3fbecc324bc6a0f02cd1a47c36019604ab"
+      },
+      "additionalSources": [],
+      "evidenceSources": [],
+      "year": "",
+      "detail": "Ordinary ice has a lower density than liquid water. Water molecules spread into a more open structure when they freeze. Ice can float without needing trapped air bubbles.",
+      "questionNote": "Water and ice",
+      "hideRows": true
+    },
+    {
+      "type": "choice",
+      "answer": "Deepest point (m)",
+      "prompt": "What do the numbers show?",
+      "rows": [
+        [
+          "",
+          "Lake Baikal",
+          "1,642"
+        ],
+        [
+          "",
+          "Lake Tahoe",
+          "501"
+        ],
+        [
+          "",
+          "Lake Ontario",
+          "244"
+        ],
+        [
+          "",
+          "Loch Ness",
+          "230"
+        ]
+      ],
+      "options": [
+        "Deepest point (m)",
+        "Height above sea level (m)",
+        "Shoreline length (km)",
+        "Longest distance across (km)"
+      ],
+      "source": "https://www.lin.irk.ru/intas_eng/morphometry.htm",
+      "attribution": "lin.irk.ru",
+      "sourceKeys": [
+        "critical-baikal",
+        "critical-tahoe-observed",
+        "critical-ontario-final",
+        "critical-loch-final"
+      ],
+      "sourceVersions": {
+        "critical-baikal": "d82d49f79b885f147b7cbe0bf5093cca0e87e5e3bf13ce7a34fdd3a23c988018",
+        "critical-tahoe-observed": "58c1ae399119cdeeb1aa8d5c8e10e12f15440dcd0430027f49408d4b4e739c49",
+        "critical-ontario-final": "f0cdf6df7b5293e3460752ad9197f9b3b62e719d977418d3adbb0c8bdaf0789a",
+        "critical-loch-final": "c848f1f1cee047e2c4ab467faa5b7ef3ef0ddf1c25651eb779827488713916b7"
+      },
+      "additionalSources": [
+        {
+          "url": "https://tahoe.ucdavis.edu/tahoe-facts-and-trivia",
+          "label": "tahoe.ucdavis.edu"
+        },
+        {
+          "url": "https://www.canada.ca/en/canada-water-agency/freshwater-ecosystem-initiatives/great-lakes/great-lakes-protection/action-plan-reduce-phosphorus-lake-erie.html",
+          "label": "Government of Canada"
+        },
+        {
+          "url": "https://wldb.ilec.or.jp/Display/html/3470",
+          "label": "wldb.ilec.or.jp"
+        }
+      ],
+      "evidenceSources": [],
+      "year": "",
+      "detail": "These are published maximum-depth reference figures, rounded to metres, rather than current water-level measurements. Deep water and high elevation are different things: Tahoe is high in the mountains, but Baikal is much deeper.",
+      "questionNote": "Published lake reference figures",
+      "hideRows": false
+    },
+    {
+      "type": "odd-one-out",
+      "answer": "Lake Mead",
+      "prompt": "Which lake was made by a dam?",
+      "rows": [
+        [
+          "",
+          "Lake Baikal",
+          "Natural lake"
+        ],
+        [
+          "",
+          "Lake Geneva",
+          "Natural lake"
+        ],
+        [
+          "",
+          "Lake Titicaca",
+          "Natural lake"
+        ],
+        [
+          "",
+          "Loch Ness",
+          "Natural lake"
+        ]
+      ],
+      "options": [],
+      "source": "https://water.utah.gov/interstate-streams/colorado-river-timeline/",
+      "attribution": "water.utah.gov",
+      "sourceKeys": [
+        "identity-lake-mead",
+        "jpl-world-lakes",
+        "critical-geneva",
+        "critical-loch-final"
+      ],
+      "sourceVersions": {
+        "identity-lake-mead": "bc860a2041bc2140eaec081c071046a28503bc2f09ba1bf469a78e17b2cad44a",
+        "jpl-world-lakes": "fbf0d16cd9341c60261b5f0f3d76e539db3af50d0b510f6d4962ec5cc52b0172",
+        "critical-geneva": "de877fcf027a2446648ffaab2cd00e202a5e6943ae708a7d048e942c1e7233a9",
+        "critical-loch-final": "c848f1f1cee047e2c4ab467faa5b7ef3ef0ddf1c25651eb779827488713916b7"
+      },
+      "additionalSources": [
+        {
+          "url": "https://largelakes.jpl.nasa.gov/world-lakes/",
+          "label": "NASA/JPL"
+        },
+        {
+          "url": "https://www.cipel.org/le-leman/",
+          "label": "cipel.org"
+        },
+        {
+          "url": "https://wldb.ilec.or.jp/Display/html/3470",
+          "label": "wldb.ilec.or.jp"
+        }
+      ],
+      "evidenceSources": [],
+      "year": "",
+      "detail": "Lake Mead is a reservoir created behind Hoover Dam. The other four lakes formed naturally. A natural lake can still have its water level controlled by a dam; that does not mean the dam originally created it.",
+      "questionNote": "How the lake formed",
+      "oddRule": true,
+      "oddOut": {
+        "flag": "",
+        "country": "Lake Mead",
+        "value": "A reservoir created by Hoover Dam"
+      }
+    },
+    {
+      "type": "ranking",
+      "answer": "Lake surface above sea level",
+      "prompt": "Rank from highest to lowest",
+      "rows": [
+        [
+          "",
+          "Lake Tahoe",
+          "1,897.0 m"
+        ],
+        [
+          "",
+          "Lake Geneva",
+          "372.0 m"
+        ],
+        [
+          "",
+          "Lake Ontario",
+          "74.0 m"
+        ],
+        [
+          "",
+          "Loch Ness",
+          "15.8 m"
+        ]
+      ],
+      "options": [],
+      "source": "https://tahoe.ucdavis.edu/tahoe-facts-and-trivia",
+      "attribution": "tahoe.ucdavis.edu",
+      "sourceKeys": [
+        "critical-tahoe-observed",
+        "critical-geneva",
+        "critical-ontario-final",
+        "critical-loch-final"
+      ],
+      "sourceVersions": {
+        "critical-tahoe-observed": "58c1ae399119cdeeb1aa8d5c8e10e12f15440dcd0430027f49408d4b4e739c49",
+        "critical-geneva": "de877fcf027a2446648ffaab2cd00e202a5e6943ae708a7d048e942c1e7233a9",
+        "critical-ontario-final": "f0cdf6df7b5293e3460752ad9197f9b3b62e719d977418d3adbb0c8bdaf0789a",
+        "critical-loch-final": "c848f1f1cee047e2c4ab467faa5b7ef3ef0ddf1c25651eb779827488713916b7"
+      },
+      "additionalSources": [
+        {
+          "url": "https://www.cipel.org/le-leman/",
+          "label": "cipel.org"
+        },
+        {
+          "url": "https://www.canada.ca/en/canada-water-agency/freshwater-ecosystem-initiatives/great-lakes/great-lakes-protection/action-plan-reduce-phosphorus-lake-erie.html",
+          "label": "Government of Canada"
+        },
+        {
+          "url": "https://wldb.ilec.or.jp/Display/html/3470",
+          "label": "wldb.ilec.or.jp"
+        }
+      ],
+      "evidenceSources": [],
+      "year": "",
+      "detail": "Tahoe’s surface is high in the Sierra Nevada. Geneva sits below the Alps, Ontario is much lower and Loch Ness is close to sea level. These are published reference elevations; water levels fluctuate.",
+      "questionNote": "Surface elevation · reference figures",
+      "rankingTitle": "Lake surface above sea level",
+      "rankingDirection": "descending",
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "type": "country-board",
+      "answer": "Top 10 freshwater lakes · surface area",
+      "prompt": "Find up to 5 of 10 answers",
+      "rows": [
+        [
+          "",
+          "Lake Superior",
+          "81,935.7 km²"
+        ],
+        [
+          "",
+          "Lake Victoria",
+          "67,075.2 km²"
+        ],
+        [
+          "",
+          "Lake Huron",
+          "59,756.5 km²"
+        ],
+        [
+          "",
+          "Lake Michigan",
+          "57,399.4 km²"
+        ],
+        [
+          "",
+          "Lake Tanganyika",
+          "32,820.5 km²"
+        ],
+        [
+          "",
+          "Lake Baikal",
+          "31,924.6 km²"
+        ],
+        [
+          "",
+          "Great Bear Lake",
+          "30,530.1 km²"
+        ],
+        [
+          "",
+          "Lake Malawi",
+          "29,251.5 km²"
+        ],
+        [
+          "",
+          "Great Slave Lake",
+          "27,816.3 km²"
+        ],
+        [
+          "",
+          "Lake Erie",
+          "25,691.0 km²"
+        ]
+      ],
+      "options": [],
+      "source": "https://largelakes.jpl.nasa.gov/world-lakes/",
+      "attribution": "NASA/JPL",
+      "sourceKeys": [
+        "jpl-world-lakes",
+        "nasa-caspian-salinity",
+        "nasa-aral-change"
+      ],
+      "sourceVersions": {
+        "jpl-world-lakes": "fbf0d16cd9341c60261b5f0f3d76e539db3af50d0b510f6d4962ec5cc52b0172",
+        "nasa-caspian-salinity": "bbe83d0850b3276de9186b7c88f986a155935a9f2a8a8daae68b10540fe80a1f",
+        "nasa-aral-change": "3b5df8e2a6850d26fe3ac64d894aad08e9ae3bb7c961cfb8e45430843962ca98"
+      },
+      "additionalSources": [
+        {
+          "url": "https://science.nasa.gov/earth/earth-observatory/caspian-sea-44253/",
+          "label": "NASA"
+        }
+      ],
+      "evidenceSources": [
+        {
+          "url": "https://largelakes.jpl.nasa.gov/world-lakes/",
+          "label": "NASA/JPL · reference 1"
+        },
+        {
+          "url": "https://science.nasa.gov/earth/earth-observatory/caspian-sea-44253/",
+          "label": "NASA · reference 2"
+        },
+        {
+          "url": "https://science.nasa.gov/earth/earth-observatory/world-of-change/aral-sea/",
+          "label": "NASA · reference 3"
+        }
+      ],
+      "year": "NASA/JPL reference table · GLWD 2004 basis",
+      "detail": "Uses the areas in NASA/JPL’s reference table, not new measurements for a single year. The Caspian and Aral seas are excluded because they are saline. Huron and Michigan are listed separately, following this table’s convention. Lake Winnipeg is the next freshwater lake below the cutoff.",
+      "questionNote": "",
+      "boardTitle": "Top 10 freshwater lakes · surface area",
+      "boardLimit": 10,
+      "unrankedBoard": false,
+      "hideBoardValues": false,
+      "boardClues": [
+        "US–Canada border",
+        "East Africa",
+        "US–Canada border",
+        "United States",
+        "East Africa",
+        "Siberia",
+        "Canada",
+        "East Africa",
+        "Canada",
+        "US–Canada border"
+      ],
+      "closedSetReason": "",
+      "boardContext": "Freshwater · GLWD 2004 reference · Huron and Michigan separate"
+    }
+  ],
+  "guessNames": [
+    "Caspian Sea",
+    "Lake Superior",
+    "Lake Victoria",
+    "Aral Sea",
+    "Lake Huron",
+    "Lake Michigan",
+    "Lake Tanganyika",
+    "Lake Baikal",
+    "Great Bear Lake",
+    "Lake Malawi",
+    "Great Slave Lake",
+    "Lake Erie",
+    "Winnipeg",
+    "Chad",
+    "Lake Ontario",
+    "Ladoga",
+    "Balkhash",
+    "Onegh",
+    "Itaparica",
+    "Titicaca",
+    "Nicaragua",
+    "Turkana",
+    "Athabasca",
+    "Volta",
+    "Issyk-kul",
+    "Great Salt Lake",
+    "Smallwood",
+    "Reindeer",
+    "Vanern",
+    "Albert",
+    "Winnipegosis",
+    "Nettiling",
+    "Kuybyshevskoye",
+    "Urmia",
+    "Kariba",
+    "Mweru",
+    "Manitoba",
+    "Nipigon",
+    "Bratskoye",
+    "Zaysan",
+    "Qinghai",
+    "Cabora Bassa",
+    "Taymyr",
+    "Lake of the Woods",
+    "Khanka",
+    "Rybinkskoye",
+    "Nasser",
+    "Dubawnt",
+    "Peipus",
+    "Van",
+    "Uvs",
+    "T'ana",
+    "Amadjuak",
+    "Alakol",
+    "Hovs Gol",
+    "Iliamna Lake",
+    "Boeng Tonle Chhma",
+    "Tai",
+    "Kivu",
+    "Edward",
+    "Tsimlyanskoye",
+    "Hulun",
+    "Buhayrat ath Tharthar",
+    "Bangweulu",
+    "Chiquita",
+    "Rukwa",
+    "Kremenshugskoye",
+    "Zeyskoye",
+    "Mai-Ndombe",
+    "Na-Mu",
+    "Buenos Aires",
+    "Vattern",
+    "Argyle",
+    "Martre",
+    "Se-lin",
+    "Blommesteinmeer",
+    "Hongze",
+    "Lake Okeechobee",
+    "Kainji",
+    "Argentina",
+    "Chishi",
+    "Hyargas",
+    "Kasba",
+    "Claire",
+    "KapchagayskoyeVodo.",
+    "Poopo",
+    "Sevan",
+    "Limfjorden",
+    "Har us",
+    "Becharof Lake",
+    "Lake Saint Clair",
+    "Danau Toba",
+    "Red Lake (Upper and Lower)",
+    "Chapala",
+    "Eyasi",
+    "St. Jean",
+    "Beloye",
+    "Abaya",
+    "Selawik Lake",
+    "Viedma",
+    "Bahr al Milh",
+    "Songkhla Lake (Thale Luang)",
+    "Managua",
+    "Cha-jih nan-mu-ts'o",
+    "Bosten",
+    "Bras d'Or",
+    "Il'Men'",
+    "Gorkovskoye",
+    "Salton Sea",
+    "Chilka",
+    "Bay",
+    "Lianquihui",
+    "Alexandrina",
+    "Teshekpuk Lake",
+    "Tang-je yung-ts'o",
+    "Colhue Huapi",
+    "Chocon",
+    "Peter Pond",
+    "Segozero",
+    "Barun-Torey",
+    "Chao",
+    "Simcoe",
+    "Ulungar",
+    "Pyasino",
+    "Sarykamyshskoye",
+    "Dead Sea",
+    "Izabal",
+    "Sasykkol",
+    "Tumba",
+    "Chilwa",
+    "Kulundinskoye",
+    "Beysehir",
+    "Biwa-ko",
+    "Tulemalu",
+    "Dore",
+    "Gaoyou",
+    "Buyr",
+    "Har",
+    "Taupo",
+    "Chardarinskoye",
+    "Ai-pi",
+    "Ngoring",
+    "Balaton",
+    "Ayakkum",
+    "Upemba",
+    "Lake Geneva",
+    "Labaz",
+    "Gyaring",
+    "Nerpich'ye",
+    "Lake Winnebago",
+    "Dauphin",
+    "Lake Constance",
+    "Razelm",
+    "Lake Tahoe",
+    "Pyramid Lake",
+    "Garda",
+    "Mono Lake",
+    "Walker Lake",
+    "Clear Lake",
+    "Atitlan",
+    "Lake Almanor",
+    "Chiemsee",
+    "Starnberger See",
+    "Crater Lake",
+    "Ammersee",
+    "Trout Lake",
+    "Loch Ness",
+    "Lake Mead"
+  ],
+  "aliases": {
+    "lake winnipeg": "winnipeg",
+    "lake chad": "chad",
+    "lake ladoga": "ladoga",
+    "lake balkhash": "balkhash",
+    "lake onegh": "onegh",
+    "lake itaparica": "itaparica",
+    "lake titicaca": "titicaca",
+    "lake nicaragua": "nicaragua",
+    "lake turkana": "turkana",
+    "lake athabasca": "athabasca",
+    "lake volta": "volta",
+    "lake issyk kul": "issyk kul",
+    "lake smallwood": "smallwood",
+    "lake reindeer": "reindeer",
+    "lake vanern": "vanern",
+    "lake albert": "albert",
+    "lake winnipegosis": "winnipegosis",
+    "lake nettiling": "nettiling",
+    "lake kuybyshevskoye": "kuybyshevskoye",
+    "lake urmia": "urmia",
+    "lake kariba": "kariba",
+    "lake mweru": "mweru",
+    "lake manitoba": "manitoba",
+    "lake nipigon": "nipigon",
+    "lake bratskoye": "bratskoye",
+    "lake zaysan": "zaysan",
+    "lake qinghai": "qinghai",
+    "lake cabora bassa": "cabora bassa",
+    "lake taymyr": "taymyr",
+    "lake khanka": "khanka",
+    "lake rybinkskoye": "rybinkskoye",
+    "lake nasser": "nasser",
+    "lake dubawnt": "dubawnt",
+    "lake peipus": "peipus",
+    "lake van": "van",
+    "lake uvs": "uvs",
+    "lake tana": "tana",
+    "lake amadjuak": "amadjuak",
+    "lake alakol": "alakol",
+    "lake hovs gol": "hovs gol",
+    "lake boeng tonle chhma": "boeng tonle chhma",
+    "lake tai": "tai",
+    "lake kivu": "kivu",
+    "lake edward": "edward",
+    "lake tsimlyanskoye": "tsimlyanskoye",
+    "lake hulun": "hulun",
+    "lake buhayrat ath tharthar": "buhayrat ath tharthar",
+    "lake bangweulu": "bangweulu",
+    "lake chiquita": "chiquita",
+    "lake rukwa": "rukwa",
+    "lake kremenshugskoye": "kremenshugskoye",
+    "lake zeyskoye": "zeyskoye",
+    "lake mai ndombe": "mai ndombe",
+    "lake na mu": "na mu",
+    "lake buenos aires": "buenos aires",
+    "lake vattern": "vattern",
+    "lake argyle": "argyle",
+    "lake martre": "martre",
+    "lake se lin": "se lin",
+    "lake blommesteinmeer": "blommesteinmeer",
+    "lake hongze": "hongze",
+    "lake kainji": "kainji",
+    "lake argentina": "argentina",
+    "lake chishi": "chishi",
+    "lake hyargas": "hyargas",
+    "lake kasba": "kasba",
+    "lake claire": "claire",
+    "lake kapchagayskoyevodo": "kapchagayskoyevodo",
+    "lake poopo": "poopo",
+    "lake sevan": "sevan",
+    "lake limfjorden": "limfjorden",
+    "lake har us": "har us",
+    "lake danau toba": "danau toba",
+    "lake red lake upper and lower": "red lake upper and lower",
+    "lake chapala": "chapala",
+    "lake eyasi": "eyasi",
+    "lake st jean": "st jean",
+    "lake beloye": "beloye",
+    "lake abaya": "abaya",
+    "lake viedma": "viedma",
+    "lake bahr al milh": "bahr al milh",
+    "lake songkhla lake thale luang": "songkhla lake thale luang",
+    "lake managua": "managua",
+    "lake cha jih nan mu tso": "cha jih nan mu tso",
+    "lake bosten": "bosten",
+    "lake bras dor": "bras dor",
+    "lake ilmen": "ilmen",
+    "lake gorkovskoye": "gorkovskoye",
+    "lake chilka": "chilka",
+    "lake bay": "bay",
+    "lake lianquihui": "lianquihui",
+    "lake alexandrina": "alexandrina",
+    "lake tang je yung tso": "tang je yung tso",
+    "lake colhue huapi": "colhue huapi",
+    "lake chocon": "chocon",
+    "lake peter pond": "peter pond",
+    "lake segozero": "segozero",
+    "lake barun torey": "barun torey",
+    "lake chao": "chao",
+    "lake simcoe": "simcoe",
+    "lake ulungar": "ulungar",
+    "lake pyasino": "pyasino",
+    "lake sarykamyshskoye": "sarykamyshskoye",
+    "lake izabal": "izabal",
+    "lake sasykkol": "sasykkol",
+    "lake tumba": "tumba",
+    "lake chilwa": "chilwa",
+    "lake kulundinskoye": "kulundinskoye",
+    "lake beysehir": "beysehir",
+    "lake biwa ko": "biwa ko",
+    "lake tulemalu": "tulemalu",
+    "lake dore": "dore",
+    "lake gaoyou": "gaoyou",
+    "lake buyr": "buyr",
+    "lake har": "har",
+    "lake taupo": "taupo",
+    "lake chardarinskoye": "chardarinskoye",
+    "lake ai pi": "ai pi",
+    "lake ngoring": "ngoring",
+    "lake balaton": "balaton",
+    "lake ayakkum": "ayakkum",
+    "lake upemba": "upemba",
+    "lake geneva": "lake geneva",
+    "lake labaz": "labaz",
+    "lake gyaring": "gyaring",
+    "lake nerpichye": "nerpichye",
+    "lake dauphin": "dauphin",
+    "lake bodensee": "lake constance",
+    "lake razelm": "razelm",
+    "lake garda": "garda",
+    "lake atitlan": "atitlan",
+    "lake chiemsee": "chiemsee",
+    "lake starnberger see": "starnberger see",
+    "lake ammersee": "ammersee",
+    "superior": "lake superior",
+    "lake superior": "lake superior",
+    "victoria": "lake victoria",
+    "lake victoria": "lake victoria",
+    "huron": "lake huron",
+    "lake huron": "lake huron",
+    "michigan": "lake michigan",
+    "lake michigan": "lake michigan",
+    "tanganyika": "lake tanganyika",
+    "lake tanganyika": "lake tanganyika",
+    "baikal": "lake baikal",
+    "lake baikal": "lake baikal",
+    "great bear": "great bear lake",
+    "lake great bear": "great bear lake",
+    "malawi": "lake malawi",
+    "lake malawi": "lake malawi",
+    "great slave": "great slave lake",
+    "lake great slave": "great slave lake",
+    "erie": "lake erie",
+    "lake erie": "lake erie",
+    "nyasa": "lake malawi",
+    "lake nyasa": "lake malawi",
+    "nyassa": "lake malawi",
+    "lake nyassa": "lake malawi",
+    "nyanza": "lake victoria",
+    "victoria nyanza": "lake victoria",
+    "lake victoria nyanza": "lake victoria",
+    "tahoe": "lake tahoe",
+    "geneva": "lake geneva",
+    "constance": "lake constance",
+    "bodensee": "lake constance",
+    "mead": "lake mead"
+  },
+  "editorialNotes": "Continental summit comparison replaced by why ice floats; national shorelines replaced by natural-versus-dammed lake formation. Depth, elevation and surface area remain physical Earth-science comparisons. The largest-lake board stays complete and region-clued; it remains the hardest of these five closing boards.",
+  "reviewStatus": "Identity revision: source and UI checks pending; local only",
+  "editorialIntent": [
+    "Continental summit comparison replaced by why ice floats; national shorelines replaced by natural-versus-dammed lake formation. Depth, elevation and surface area remain physical Earth-science comparisons. The largest-lake board stays complete and region-clued; it remains the hardest of these five closing boards."
+  ]
+}

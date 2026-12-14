@@ -1,0 +1,339 @@
+{
+  "id": "HIS-915",
+  "revision": 2,
+  "gameFamily": "history",
+  "theme": "Japan Then and Now",
+  "area": "World History",
+  "entity": "city",
+  "entities": "cities",
+  "questions": [
+    {
+      "type": "choice",
+      "answer": "People living there",
+      "prompt": "What do the numbers show?",
+      "rows": [
+        [
+          "",
+          "Hokkaido",
+          "5.2M"
+        ],
+        [
+          "",
+          "Okinawa",
+          "1.5M"
+        ],
+        [
+          "",
+          "Fukushima",
+          "1.8M"
+        ],
+        [
+          "",
+          "Hiroshima",
+          "2.8M"
+        ]
+      ],
+      "options": [
+        "People living there",
+        "Hotel stays during the year",
+        "Foreign residents",
+        "Rail trips during the year"
+      ],
+      "source": "https://www.stat.go.jp/english/data/handbook/pdf/2024all.pdf",
+      "attribution": "Statistics Bureau of Japan",
+      "sourceKeys": [
+        "japan-handbook-2024"
+      ],
+      "sourceVersions": {
+        "japan-handbook-2024": "b30b6e94a19964528629dc29391862cb364506e964dcf4a75d4c6875a8f864d3"
+      },
+      "additionalSources": [],
+      "evidenceSources": [],
+      "year": "2020",
+      "detail": "These are prefecture populations, not just the populations of their capital cities. The 2020 census gives Hokkaido 5.225 million, Okinawa 1.467 million, Fukushima 1.833 million and Hiroshima 2.800 million.",
+      "questionNote": "Whole Japanese regions · 2020",
+      "hideRows": false
+    },
+    {
+      "type": "choice",
+      "answer": "Tokyo–Osaka",
+      "prompt": "Which cities did the first bullet train connect?",
+      "rows": [],
+      "options": [
+        "Tokyo–Osaka",
+        "Tokyo–Kyoto",
+        "Nagoya–Osaka",
+        "Tokyo–Hiroshima"
+      ],
+      "source": "https://global.jr-central.co.jp/en/company/about_shinkansen/",
+      "attribution": "JR Central",
+      "sourceKeys": [
+        "jr-bullet-history"
+      ],
+      "sourceVersions": {
+        "jr-bullet-history": "797497098c4f7517cabbb36b1afc9385bc721cb59b1e7f474292a6d536324206"
+      },
+      "additionalSources": [],
+      "evidenceSources": [],
+      "year": "1964",
+      "detail": "The first Shinkansen line opened between Tokyo and Shin-Osaka in 1964, just before the Tokyo Olympics. Kyoto and Nagoya are stops along that route, rather than its two endpoints.",
+      "questionNote": "Japan’s first bullet-train line · 1964",
+      "hideRows": true
+    },
+    {
+      "type": "odd-one-out",
+      "answer": "Kyoto",
+      "prompt": "Which city was Japan’s capital immediately before Tokyo?",
+      "rows": [
+        [
+          "",
+          "Nara",
+          "Earlier capital"
+        ],
+        [
+          "",
+          "Kamakura",
+          "Earlier political center"
+        ],
+        [
+          "",
+          "Hiroshima",
+          "Not the immediately preceding capital"
+        ],
+        [
+          "",
+          "Nagasaki",
+          "Not the immediately preceding capital"
+        ]
+      ],
+      "options": [],
+      "source": "https://www.gotokyo.org/en/see-and-do/history/index.html",
+      "attribution": "Tokyo Convention & Visitors Bureau",
+      "sourceKeys": [
+        "tokyo-official-history"
+      ],
+      "sourceVersions": {
+        "tokyo-official-history": "859dbab0eb55d6d560055a412da711852ae74ef4cf6e28842d6c65ff1aa43097"
+      },
+      "additionalSources": [],
+      "evidenceSources": [],
+      "year": "",
+      "detail": "Kyoto was the capital immediately before the move to Tokyo in 1868. Nara was an earlier capital, so the word immediately matters.",
+      "questionNote": "Immediately before the move in 1868",
+      "oddRule": true,
+      "oddOut": {
+        "flag": "",
+        "country": "Kyoto",
+        "value": "Capital before the move to Tokyo"
+      }
+    },
+    {
+      "type": "ranking",
+      "answer": "Modern Japan · opening year",
+      "prompt": "Put these openings in time order",
+      "rows": [
+        [
+          "",
+          "Tokyo Tower",
+          "1958"
+        ],
+        [
+          "",
+          "First bullet-train line",
+          "1964"
+        ],
+        [
+          "",
+          "Kansai International Airport",
+          "1994"
+        ],
+        [
+          "",
+          "Tokyo Skytree",
+          "2012"
+        ]
+      ],
+      "options": [],
+      "source": "https://en.tokyotower.co.jp/company/",
+      "attribution": "en.tokyotower.co.jp",
+      "sourceKeys": [
+        "familiar-tokyo-profile",
+        "jr-bullet-history",
+        "familiar-kansai",
+        "familiar-skytree-history"
+      ],
+      "sourceVersions": {
+        "familiar-tokyo-profile": "037971591e542bc13e322b9ce8e7ad18e306a749beeb692e128f9bc0837b7268",
+        "jr-bullet-history": "797497098c4f7517cabbb36b1afc9385bc721cb59b1e7f474292a6d536324206",
+        "familiar-kansai": "2a01a82fd42c8de4de5e1b950f73dfa93c23118fdfcb0d0f25794e2c5f77e40d",
+        "familiar-skytree-history": "4132b436ccad1b67ca422a084cb2451f0bed0ba152b3cb192ae51abcb03184c7"
+      },
+      "additionalSources": [
+        {
+          "url": "https://global.jr-central.co.jp/en/company/about_shinkansen/",
+          "label": "JR Central"
+        },
+        {
+          "url": "https://www.kansai-airports.co.jp/en/company-profile/about-airports/kix.html",
+          "label": "kansai-airports.co.jp"
+        },
+        {
+          "url": "https://www.tokyo-skytree.jp/en/about/history/",
+          "label": "tokyo-skytree.jp"
+        }
+      ],
+      "evidenceSources": [],
+      "year": "",
+      "detail": "Tokyo Tower opened in 1958, before the first Shinkansen in 1964. Kansai Airport followed in 1994 and Tokyo Skytree in 2012. The two towers belong to very different eras.",
+      "questionNote": "Public opening · earliest first",
+      "rankingTitle": "Modern Japan · opening year",
+      "rankingDirection": "ascending",
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "type": "country-board",
+      "answer": "Japan’s 10 largest cities · 2020",
+      "prompt": "Find up to 5 of 10 answers",
+      "rows": [
+        [
+          "",
+          "Tokyo",
+          "9.7M people"
+        ],
+        [
+          "",
+          "Yokohama",
+          "3.8M people"
+        ],
+        [
+          "",
+          "Osaka",
+          "2.8M people"
+        ],
+        [
+          "",
+          "Nagoya",
+          "2.3M people"
+        ],
+        [
+          "",
+          "Sapporo",
+          "2.0M people"
+        ],
+        [
+          "",
+          "Fukuoka",
+          "1.6M people"
+        ],
+        [
+          "",
+          "Kawasaki",
+          "1.5M people"
+        ],
+        [
+          "",
+          "Kobe",
+          "1.5M people"
+        ],
+        [
+          "",
+          "Kyoto",
+          "1.5M people"
+        ],
+        [
+          "",
+          "Saitama",
+          "1.3M people"
+        ]
+      ],
+      "options": [],
+      "source": "https://www.stat.go.jp/english/data/handbook/pdf/2024all.pdf",
+      "attribution": "Statistics Bureau of Japan",
+      "sourceKeys": [
+        "japan-handbook-2024"
+      ],
+      "sourceVersions": {
+        "japan-handbook-2024": "b30b6e94a19964528629dc29391862cb364506e964dcf4a75d4c6875a8f864d3"
+      },
+      "additionalSources": [],
+      "evidenceSources": [],
+      "year": "2020 census",
+      "detail": "City populations from Japan’s 2020 census, as reported in the 2024 Statistical Handbook. Tokyo means its 23 wards together, not the entire metropolitan region. The reference table reports population in thousands. Hiroshima, the next city, had about 1.2 million.",
+      "questionNote": "City boundaries · Tokyo = 23 wards",
+      "boardTitle": "Japan’s 10 largest cities · 2020",
+      "boardLimit": 10,
+      "unrankedBoard": false,
+      "hideBoardValues": false,
+      "boardClues": [
+        "23 wards",
+        "South of Tokyo",
+        "Kansai region",
+        "Central Honshu",
+        "Hokkaido",
+        "Kyushu",
+        "Between Tokyo and Yokohama",
+        "Kansai port",
+        "Former capital",
+        "North of Tokyo"
+      ],
+      "closedSetReason": "",
+      "boardContext": "City boundaries · Tokyo's 23 special wards"
+    }
+  ],
+  "guessNames": [
+    "Tokyo",
+    "Yokohama",
+    "Osaka",
+    "Nagoya",
+    "Sapporo",
+    "Fukuoka",
+    "Kawasaki",
+    "Kobe",
+    "Kyoto",
+    "Saitama",
+    "Hiroshima",
+    "Sendai",
+    "Chiba",
+    "Sakai",
+    "Niigata",
+    "Hamamatsu",
+    "Shizuoka",
+    "Okayama",
+    "Kumamoto",
+    "Sagamihara",
+    "Kitakyushu",
+    "Nara",
+    "Nagasaki",
+    "Kagoshima",
+    "Kanazawa",
+    "Himeji",
+    "Matsuyama",
+    "Okinawa City",
+    "Naha",
+    "Beppu",
+    "Hakodate",
+    "Otaru",
+    "Kamakura",
+    "Kochi",
+    "Akita",
+    "Aomori",
+    "Nagano"
+  ],
+  "aliases": {
+    "tokyo 23 wards": "tokyo",
+    "tokio": "tokyo",
+    "kobe": "kobe",
+    "kyoto": "kyoto",
+    "osaka": "osaka"
+  },
+  "editorialNotes": "Replaced bare-year matching with a concrete train route. Region boundaries are explicit without the word census revealing population. Reduced final-board name priming. This remains more suited to Japan fans.",
+  "reviewStatus": "Critical author revision; automated/source checks tracked separately; held for user playtesting, not scheduled",
+  "editorialIntent": [
+    "Replaced bare-year matching with a concrete train route. Region boundaries are explicit without the word census revealing population. Reduced final-board name priming. This remains more suited to Japan fans."
+  ]
+}

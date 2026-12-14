@@ -6,7 +6,8 @@
   window.GoFigureUrlContext = {
     reviewMode,
     requested: reviewMode ? query.get("game") : null,
-    shareReferral: query.get("ref") === "scorecard"
+    shareReferral: query.get("ref") === "scorecard",
+    ...(["country","pop","history","nature","nfl","mlb"].includes(query.get("choose")) ? {chooseGame:query.get("choose")} : {})
   };
   if (!reviewMode && location.search) {
     window.history.replaceState(null, "", `${location.pathname || "/"}${location.hash}`);

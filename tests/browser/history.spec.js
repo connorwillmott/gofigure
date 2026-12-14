@@ -2,7 +2,7 @@ const {test,expect}=require('@playwright/test');
 const fs=require('node:fs'),path=require('node:path');
 const api=require('../../dist/games.js');
 const date='2026-12-06';
-const entries=api.definitions.map(g=>{const calendar=JSON.parse(fs.readFileSync(path.join(__dirname,'../../dist',g.calendar)));const r=api.releaseFor(g.id,calendar,date);const p=JSON.parse(fs.readFileSync(path.join(__dirname,'../../dist',r.file)));return {...g,edition:r.edition,payload:p,key:api.storageKey(g.id,r.edition,p)};});
+const entries=api.definitions.filter(g=>!g.launchDate||g.launchDate<=date).map(g=>{const calendar=JSON.parse(fs.readFileSync(path.join(__dirname,'../../dist',g.calendar)));const r=api.releaseFor(g.id,calendar,date);const p=JSON.parse(fs.readFileSync(path.join(__dirname,'../../dist',r.file)));return {...g,edition:r.edition,payload:p,key:api.storageKey(g.id,r.edition,p)};});
 const saved=(scores,index=5)=>({version:5,scoringVersion:2,index,analyticsCompleted:true,rounds:scores.map(score=>({score,guesses:[],hits:[],options:[],order:[0,1,2,3],outcome:score?'Partial credit':'Gave up',solved:false}))});
 async function prepare(page,{states={},history,at='2026-12-06T20:00:00Z'}={}){
  await page.emulateMedia({reducedMotion:'reduce'});await page.route(/posthog\.com/,r=>r.abort());

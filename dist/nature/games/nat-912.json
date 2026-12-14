@@ -1,0 +1,478 @@
+{
+  "id": "NAT-912",
+  "revision": 3,
+  "gameFamily": "nature-science",
+  "theme": "Fruit Bowl",
+  "area": "Nature & Science",
+  "entity": "fruit",
+  "entities": "fruits",
+  "questions": [
+    {
+      "type": "choice",
+      "answer": "Calories in 100 grams",
+      "prompt": "What do the numbers show?",
+      "rows": [
+        [
+          "",
+          "Coconut flesh",
+          "354.0"
+        ],
+        [
+          "",
+          "Dates",
+          "277.0"
+        ],
+        [
+          "",
+          "Lemon",
+          "29.0"
+        ],
+        [
+          "",
+          "Cantaloupe",
+          "34.0"
+        ]
+      ],
+      "options": [
+        "Calories in 100 grams",
+        "Vitamin C (mg per 100 g)",
+        "Calcium (mg per 100 g)",
+        "Potassium (mg per 100 g)"
+      ],
+      "source": "https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_csv_2018-04.zip",
+      "attribution": "USDA FoodData Central",
+      "sourceKeys": [
+        "usda-sr-legacy-csv"
+      ],
+      "sourceVersions": {
+        "usda-sr-legacy-csv": "b80817294b8850530aaedf2e515c02593b1824f763a0ff356e5c2081643e6fd0"
+      },
+      "additionalSources": [],
+      "evidenceSources": [],
+      "year": "2018 reference",
+      "detail": "The same 100 g of edible food is compared in each row. Coconut flesh has more calories than dates in this reference. The dates are Medjool, and the other fruits are raw.",
+      "questionNote": "100 g of edible fruit · 2018 reference",
+      "hideRows": false
+    },
+    {
+      "type": "choice",
+      "answer": "Sugar (g per 100 g)",
+      "prompt": "What do the numbers show?",
+      "rows": [
+        [
+          "",
+          "Figs",
+          "16.3"
+        ],
+        [
+          "",
+          "Raspberries",
+          "4.4"
+        ],
+        [
+          "",
+          "Lemon",
+          "2.5"
+        ],
+        [
+          "",
+          "Papaya",
+          "7.8"
+        ]
+      ],
+      "options": [
+        "Sugar (g per 100 g)",
+        "Fibre (g per 100 g)",
+        "Protein (g per 100 g)",
+        "Fat (g per 100 g)"
+      ],
+      "source": "https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_csv_2018-04.zip",
+      "attribution": "USDA FoodData Central",
+      "sourceKeys": [
+        "usda-sr-legacy-csv"
+      ],
+      "sourceVersions": {
+        "usda-sr-legacy-csv": "b80817294b8850530aaedf2e515c02593b1824f763a0ff356e5c2081643e6fd0"
+      },
+      "additionalSources": [],
+      "evidenceSources": [],
+      "year": "2018 reference",
+      "detail": "These are grams of sugar in equal 100 g portions of raw edible fruit. Figs have more sugar by weight than raspberries, lemon or papaya in this reference.",
+      "questionNote": "100 g of raw fruit · 2018 reference",
+      "hideRows": false
+    },
+    {
+      "type": "odd-one-out",
+      "answer": "Dragon fruit",
+      "prompt": "Which fruit grows on a cactus?",
+      "rows": [
+        [
+          "",
+          "Kiwifruit",
+          "Woody vine"
+        ],
+        [
+          "",
+          "Passion fruit",
+          "Vine"
+        ],
+        [
+          "",
+          "Lychee",
+          "Tree"
+        ],
+        [
+          "",
+          "Pomegranate",
+          "Shrub or small tree"
+        ]
+      ],
+      "options": [],
+      "source": "https://floridafresh.ifas.ufl.edu/PlantDetails/Details/518",
+      "attribution": "floridafresh.ifas.ufl.edu",
+      "sourceKeys": [
+        "critical-dragon-observed"
+      ],
+      "sourceVersions": {
+        "critical-dragon-observed": "d3651a9587b997dd73e4a8ea1dfbf9af8be1995d1446fe7a4465b912b93299bb"
+      },
+      "additionalSources": [],
+      "evidenceSources": [],
+      "year": "",
+      "detail": "Dragon fruit grows on a climbing cactus. Despite the unusual plant, the fruit is often sold alongside other tropical fruit.",
+      "questionNote": "The plant that produces the fruit",
+      "oddRule": true,
+      "oddOut": {
+        "flag": "",
+        "country": "Dragon fruit",
+        "value": "Climbing cactus"
+      }
+    },
+    {
+      "type": "ranking",
+      "answer": "Fibre in 100 g of raw fruit",
+      "prompt": "Rank from most fibre to least",
+      "rows": [
+        [
+          "",
+          "Raspberries",
+          "6.5 g"
+        ],
+        [
+          "",
+          "Blueberries",
+          "2.4 g"
+        ],
+        [
+          "",
+          "Apricots",
+          "2.0 g"
+        ],
+        [
+          "",
+          "Papaya",
+          "1.7 g"
+        ]
+      ],
+      "options": [],
+      "source": "https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_csv_2018-04.zip",
+      "attribution": "USDA FoodData Central",
+      "sourceKeys": [
+        "usda-sr-legacy-csv"
+      ],
+      "sourceVersions": {
+        "usda-sr-legacy-csv": "b80817294b8850530aaedf2e515c02593b1824f763a0ff356e5c2081643e6fd0"
+      },
+      "additionalSources": [],
+      "evidenceSources": [],
+      "year": "2018 reference",
+      "detail": "Raspberries have the most fibre of these four. Equal-weight raw portions make this a fair comparison: a whole papaya is not being compared with a single berry.",
+      "questionNote": "2018 reference · 100 g raw fruit",
+      "rankingTitle": "Fibre in 100 g of raw fruit",
+      "rankingDirection": "descending",
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "type": "country-board",
+      "answer": "Top 10 for vitamin C",
+      "prompt": "Find up to 5 of 10 fruits",
+      "rows": [
+        [
+          "",
+          "Kiwifruit",
+          "92.7 mg"
+        ],
+        [
+          "",
+          "Strawberry",
+          "58.8 mg"
+        ],
+        [
+          "",
+          "Orange",
+          "53.2 mg"
+        ],
+        [
+          "",
+          "Lemon",
+          "53.0 mg"
+        ],
+        [
+          "",
+          "Pineapple",
+          "47.8 mg"
+        ],
+        [
+          "",
+          "Cantaloupe",
+          "36.7 mg"
+        ],
+        [
+          "",
+          "Grapefruit",
+          "34.4 mg"
+        ],
+        [
+          "",
+          "Lime",
+          "29.1 mg"
+        ],
+        [
+          "",
+          "Tangerine",
+          "26.7 mg"
+        ],
+        [
+          "",
+          "Honeydew",
+          "18.0 mg"
+        ]
+      ],
+      "options": [],
+      "source": "https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_csv_2018-04.zip",
+      "attribution": "USDA FoodData Central",
+      "sourceKeys": [
+        "usda-sr-legacy-csv",
+        "identity-fruit-poster"
+      ],
+      "sourceVersions": {
+        "usda-sr-legacy-csv": "b80817294b8850530aaedf2e515c02593b1824f763a0ff356e5c2081643e6fd0",
+        "identity-fruit-poster": "cdfbe07b6485c2f86c709d15259e2e923e3f839db97f5eda0e37e445ae383afc"
+      },
+      "additionalSources": [
+        {
+          "url": "https://www.fda.gov/food/food-labeling-nutrition/raw-fruits-poster-text-version-accessible-version",
+          "label": "FDA · twenty-fruit comparison set"
+        }
+      ],
+      "evidenceSources": [],
+      "year": "2018 USDA reference",
+      "detail": "The twenty fruit choices follow the FDA raw-fruit poster. Values come from the USDA raw edible-food references, in equal 100 g portions, rather than the FDA poster’s differently sized servings or old daily-value percentages. This is a complete top ten within the displayed twenty-fruit set, not a claim to cover every fruit in the world. The source descriptions retain skin, variety and edible-part definitions.",
+      "questionNote": "",
+      "boardTitle": "Top 10 for vitamin C",
+      "boardLimit": 10,
+      "unrankedBoard": false,
+      "hideBoardValues": false,
+      "boardClues": [],
+      "closedSetReason": "",
+      "boardCandidates": [
+        "Apple",
+        "Avocado",
+        "Banana",
+        "Cantaloupe",
+        "Grapefruit",
+        "Grapes",
+        "Honeydew",
+        "Kiwifruit",
+        "Lemon",
+        "Lime",
+        "Nectarine",
+        "Orange",
+        "Peach",
+        "Pear",
+        "Pineapple",
+        "Plum",
+        "Strawberry",
+        "Sweet cherries",
+        "Tangerine",
+        "Watermelon"
+      ],
+      "boardContext": "20 fruits · per 100 g, raw · 2018 reference",
+      "foodEvidence": {
+        "Apple": {
+          "fdcId": "171688",
+          "description": "Apples, raw, with skin (Includes foods for USDA's Food Distribution Program)",
+          "nutrient": "1162",
+          "rawValue": "4.6"
+        },
+        "Avocado": {
+          "fdcId": "171706",
+          "description": "Avocados, raw, California",
+          "nutrient": "1162",
+          "rawValue": "8.8"
+        },
+        "Banana": {
+          "fdcId": "173944",
+          "description": "Bananas, raw",
+          "nutrient": "1162",
+          "rawValue": "8.7"
+        },
+        "Cantaloupe": {
+          "fdcId": "169092",
+          "description": "Melons, cantaloupe, raw",
+          "nutrient": "1162",
+          "rawValue": "36.7"
+        },
+        "Grapefruit": {
+          "fdcId": "173033",
+          "description": "Grapefruit, raw, pink and red and white, all areas",
+          "nutrient": "1162",
+          "rawValue": "34.4"
+        },
+        "Grapes": {
+          "fdcId": "174683",
+          "description": "Grapes, red or green (European type, such as Thompson seedless), raw",
+          "nutrient": "1162",
+          "rawValue": "3.2"
+        },
+        "Honeydew": {
+          "fdcId": "169911",
+          "description": "Melons, honeydew, raw",
+          "nutrient": "1162",
+          "rawValue": "18"
+        },
+        "Kiwifruit": {
+          "fdcId": "168153",
+          "description": "Kiwifruit, green, raw",
+          "nutrient": "1162",
+          "rawValue": "92.7"
+        },
+        "Lemon": {
+          "fdcId": "167746",
+          "description": "Lemons, raw, without peel",
+          "nutrient": "1162",
+          "rawValue": "53"
+        },
+        "Lime": {
+          "fdcId": "168155",
+          "description": "Limes, raw",
+          "nutrient": "1162",
+          "rawValue": "29.1"
+        },
+        "Nectarine": {
+          "fdcId": "169914",
+          "description": "Nectarines, raw",
+          "nutrient": "1162",
+          "rawValue": "5.4"
+        },
+        "Orange": {
+          "fdcId": "169097",
+          "description": "Oranges, raw, all commercial varieties",
+          "nutrient": "1162",
+          "rawValue": "53.2"
+        },
+        "Peach": {
+          "fdcId": "169928",
+          "description": "Peaches, yellow, raw",
+          "nutrient": "1162",
+          "rawValue": "6.6"
+        },
+        "Pear": {
+          "fdcId": "169118",
+          "description": "Pears, raw",
+          "nutrient": "1162",
+          "rawValue": "4.3"
+        },
+        "Pineapple": {
+          "fdcId": "169124",
+          "description": "Pineapple, raw, all varieties",
+          "nutrient": "1162",
+          "rawValue": "47.8"
+        },
+        "Plum": {
+          "fdcId": "169949",
+          "description": "Plums, raw",
+          "nutrient": "1162",
+          "rawValue": "9.5"
+        },
+        "Strawberry": {
+          "fdcId": "167762",
+          "description": "Strawberries, raw",
+          "nutrient": "1162",
+          "rawValue": "58.8"
+        },
+        "Sweet cherries": {
+          "fdcId": "171719",
+          "description": "Cherries, sweet, raw",
+          "nutrient": "1162",
+          "rawValue": "7"
+        },
+        "Tangerine": {
+          "fdcId": "169105",
+          "description": "Tangerines, (mandarin oranges), raw",
+          "nutrient": "1162",
+          "rawValue": "26.7"
+        },
+        "Watermelon": {
+          "fdcId": "167765",
+          "description": "Watermelon, raw",
+          "nutrient": "1162",
+          "rawValue": "8.1"
+        }
+      }
+    }
+  ],
+  "guessNames": [
+    "Apple",
+    "Avocado",
+    "Banana",
+    "Cantaloupe",
+    "Grapefruit",
+    "Grapes",
+    "Honeydew",
+    "Kiwifruit",
+    "Lemon",
+    "Lime",
+    "Nectarine",
+    "Orange",
+    "Peach",
+    "Pear",
+    "Pineapple",
+    "Plum",
+    "Strawberry",
+    "Sweet cherries",
+    "Tangerine",
+    "Watermelon"
+  ],
+  "aliases": {
+    "apples": "apple",
+    "avocados": "avocado",
+    "bananas": "banana",
+    "kiwi": "kiwifruit",
+    "kiwi fruit": "kiwifruit",
+    "lemons": "lemon",
+    "limes": "lime",
+    "oranges": "orange",
+    "nectarines": "nectarine",
+    "peaches": "peach",
+    "pears": "pear",
+    "plums": "plum",
+    "strawberries": "strawberry",
+    "cherry": "sweet cherries",
+    "cherries": "sweet cherries",
+    "mandarin": "tangerine",
+    "mandarins": "tangerine",
+    "honeydew melon": "honeydew",
+    "rockmelon": "cantaloupe"
+  },
+  "editorialNotes": "US food-supply board replaced by vitamin C in an explicit20-fruit set. FDA defines the familiar choices; USDA provides raw mg per equal100g, without misusing old percent-DV figures. All twenty candidates can be inspected. All ten board answers are familiar; no acerola/exotic-fruit knowledge required. Earlier lemon/cantaloupe clues name two answers but do not reveal vitamin C amounts.",
+  "reviewStatus": "Identity revision: source and UI checks pending; local only",
+  "editorialIntent": [
+    "US food-supply board replaced by vitamin C in an explicit20-fruit set. FDA defines the familiar choices; USDA provides raw mg per equal100g, without misusing old percent-DV figures. All twenty candidates can be inspected. All ten board answers are familiar; no acerola/exotic-fruit knowledge required. Earlier lemon/cantaloupe clues name two answers but do not reveal vitamin C amounts."
+  ]
+}

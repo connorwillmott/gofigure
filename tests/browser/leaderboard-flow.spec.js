@@ -120,3 +120,17 @@ for(const width of [320,390,430,1280])for(const scope of ['friends','world'])tes
  await page.goto('/');await page.locator('#home-leaderboard [data-scope="'+scope+'"]').click();await page.getByRole('link',{name:'Leaderboard',exact:true}).click();const sheet=page.locator('.leaderboard-expanded');await expect(sheet.getByRole('table')).toBeVisible();const nav=sheet.locator('.player-tools');await expect(nav.locator('[data-player-account]')).toBeVisible();await expect(nav.locator('.player-request-count')).toHaveText('9+');const boxes=await nav.locator('button').evaluateAll(list=>list.map(e=>{const r=e.getBoundingClientRect();return {left:r.left,right:r.right,top:r.top,bottom:r.bottom};}));for(let i=0;i<boxes.length;i++)for(let j=i+1;j<boxes.length;j++){const a=boxes[i],b=boxes[j];expect(a.right<=b.left||b.right<=a.left||a.bottom<=b.top||b.bottom<=a.top).toBe(true);}expect(await sheet.locator('.friends-inline-body').evaluate(e=>e.scrollWidth<=e.clientWidth)).toBe(true);
  if(width===390)await page.screenshot({path:`outputs/player-network/polish-${scope}-390.png`});await nav.getByRole('button',{name:'Account',exact:true}).click();await expect(sheet.locator('#account-dialog')).toBeVisible();if(width===390&&scope==='world')await page.screenshot({path:'outputs/player-network/polish-account-390.png'});await sheet.getByRole('button',{name:'Close account',exact:true}).click();await nav.getByRole('button',{name:'Friend requests, 12 pending',exact:true}).click();const inbox=page.getByRole('dialog',{name:'Friend requests',exact:true});await expect(inbox.getByRole('button',{name:'Alexandria Montgomery-Smith',exact:true}).first()).toBeVisible();expect(await inbox.evaluate(e=>e.scrollWidth<=e.clientWidth)).toBe(true);if(width===320&&scope==='world')await page.screenshot({path:'outputs/player-network/polish-long-requests-320.png'});
 });
+
+test('History and Nature filters persist between the full page and inline leaderboard',async({page})=>{
+ const calls=await fixture(page);
+ await page.goto('/friends/?scope=world&game=history');
+ await expect(page.locator('#leaderboard-game')).toHaveValue('history');
+ await expect.poll(()=>calls.some(c=>c.action==='world-leaderboard'&&c.game==='history')).toBe(true);
+ await page.goto('/');await expect(page.locator('#home-leaderboard table')).toBeVisible();
+ await page.locator('#home-leaderboard').getByRole('button',{name:'View leaderboard'}).click();
+ const board=page.locator('.leaderboard-expanded');await expect(board.locator('#leaderboard-game')).toHaveValue('history');
+ await board.locator('#leaderboard-game').selectOption('nature');
+ await expect.poll(()=>calls.some(c=>c.action==='world-leaderboard'&&c.game==='nature')).toBe(true);
+ await page.goto('/friends/');await expect(page.locator('#leaderboard-game')).toHaveValue('nature');
+ await expect(page.locator('.friends-board caption')).toHaveText('Nature & Science · Today');
+});

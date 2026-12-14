@@ -1,0 +1,258 @@
+{
+  "id": "POP-032",
+  "revision": 1,
+  "theme": "Minecraft · Craft and Mine",
+  "area": "Games",
+  "hook": "A crafting table, a familiar block palette and eight ores.",
+  "entity": "answer",
+  "entities": "answers",
+  "questions": [
+    {
+      "type": "choice",
+      "answer": "Items made per recipe",
+      "year": "Checked December 2026",
+      "source": "https://raw.githubusercontent.com/PrismarineJS/minecraft-data/0a9bada15dbbdf34f0d11f2a77b0586df02760f4/data/pc/1.21.4/recipes.json",
+      "attribution": "Minecraft Java 1.21.4 · extracted recipes",
+      "additionalSources": [],
+      "sourceKeys": [
+        "runway-minecraft-recipes"
+      ],
+      "detail": "The number of result items from crafting once. Slabs produce six from three planks; ladders produce three from seven sticks.",
+      "rows": [
+        [
+          "",
+          "Oak slab",
+          "6"
+        ],
+        [
+          "",
+          "Oak fence",
+          "3"
+        ],
+        [
+          "",
+          "Ladder",
+          "3"
+        ],
+        [
+          "",
+          "Oak button",
+          "1"
+        ]
+      ],
+      "options": [
+        "Items made per recipe",
+        "Planks used per recipe",
+        "Sticks used per recipe",
+        "Filled crafting slots"
+      ],
+      "prompt": "What do the numbers show?",
+      "questionNote": "Java 1.21.4 · crafting-table recipes",
+      "hideRows": false
+    },
+    {
+      "type": "choice",
+      "answer": "Obsidian",
+      "year": "Checked December 2026",
+      "source": "https://www.minecraft.net/en-us/article/block-week-obsidian",
+      "attribution": "Mojang · Obsidian",
+      "additionalSources": [],
+      "sourceKeys": [
+        "runway-minecraft-obsidian"
+      ],
+      "detail": "Water cooling a lava-source block forms obsidian. Flowing lava can instead form cobblestone, so source block matters.",
+      "rows": [],
+      "options": [
+        "Obsidian",
+        "Cobblestone",
+        "Basalt",
+        "Stone"
+      ],
+      "prompt": "What forms when water meets a lava-source block?",
+      "questionNote": "",
+      "hideRows": true
+    },
+    {
+      "type": "odd-one-out",
+      "answer": "Shears",
+      "year": "Checked December 2026",
+      "source": "https://raw.githubusercontent.com/PrismarineJS/minecraft-data/0a9bada15dbbdf34f0d11f2a77b0586df02760f4/data/pc/1.21.4/recipes.json",
+      "attribution": "Minecraft Java 1.21.4 · extracted recipes",
+      "additionalSources": [],
+      "sourceKeys": [
+        "runway-minecraft-recipes"
+      ],
+      "detail": "The four tools have wooden versions. Shears require two iron ingots; there is no wooden-shears recipe.",
+      "rows": [
+        [
+          "",
+          "Sword",
+          "Has a wooden recipe"
+        ],
+        [
+          "",
+          "Pickaxe",
+          "Has a wooden recipe"
+        ],
+        [
+          "",
+          "Shovel",
+          "Has a wooden recipe"
+        ],
+        [
+          "",
+          "Axe",
+          "Has a wooden recipe"
+        ]
+      ],
+      "options": [],
+      "prompt": "Which can’t be crafted from wooden planks and sticks?",
+      "questionNote": "Vanilla Java 1.21.4",
+      "oddRule": true,
+      "oddOut": {
+        "flag": "",
+        "country": "Shears",
+        "value": "Needs iron"
+      }
+    },
+    {
+      "type": "ranking",
+      "answer": "Java 1.21.4 · block hardness",
+      "year": "Checked December 2026",
+      "source": "https://raw.githubusercontent.com/PrismarineJS/minecraft-data/0a9bada15dbbdf34f0d11f2a77b0586df02760f4/data/pc/1.21.4/blocks.json",
+      "attribution": "Minecraft Java 1.21.4 · extracted blocks",
+      "additionalSources": [],
+      "sourceKeys": [
+        "runway-minecraft-blocks"
+      ],
+      "detail": "Internal block-hardness values, not seconds: actual mining time also depends on tools and enchantments. The displayed order compares hardness only.",
+      "rows": [
+        [
+          "",
+          "Obsidian",
+          "50.0"
+        ],
+        [
+          "",
+          "Oak log",
+          "2.0"
+        ],
+        [
+          "",
+          "Stone",
+          "1.5"
+        ],
+        [
+          "",
+          "Dirt",
+          "0.5"
+        ]
+      ],
+      "options": [],
+      "prompt": "Rank from highest block hardness to lowest",
+      "rankingTitle": "Java 1.21.4 · block hardness",
+      "questionNote": "Java 1.21.4 · fixed hardness values; tools ignored",
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "rankingDirection": "descending"
+    },
+    {
+      "type": "country-board",
+      "answer": "The eight Overworld ore materials",
+      "year": "Checked December 2026",
+      "source": "https://raw.githubusercontent.com/PrismarineJS/minecraft-data/0a9bada15dbbdf34f0d11f2a77b0586df02760f4/data/pc/1.21.4/blocks.json",
+      "attribution": "Minecraft Java 1.21.4 · extracted blocks",
+      "additionalSources": [],
+      "sourceKeys": [
+        "runway-minecraft-blocks"
+      ],
+      "detail": "All eight materials with naturally generated Overworld ore blocks in vanilla Java 1.21.4. Stone and deepslate variants count together. Quartz and ancient debris belong to the Nether, so do not count.",
+      "rows": [
+        [
+          "",
+          "Coal",
+          ""
+        ],
+        [
+          "",
+          "Iron",
+          ""
+        ],
+        [
+          "",
+          "Gold",
+          ""
+        ],
+        [
+          "",
+          "Copper",
+          ""
+        ],
+        [
+          "",
+          "Lapis Lazuli",
+          ""
+        ],
+        [
+          "",
+          "Redstone",
+          ""
+        ],
+        [
+          "",
+          "Diamond",
+          ""
+        ],
+        [
+          "",
+          "Emerald",
+          ""
+        ]
+      ],
+      "options": [],
+      "boardTitle": "The eight Overworld ore materials",
+      "boardLimit": 8,
+      "unrankedBoard": true,
+      "hideBoardValues": true,
+      "boardClues": [],
+      "boardHintNote": "Java 1.21.4 · Overworld only",
+      "boardContext": "Vanilla Java 1.21.4"
+    }
+  ],
+  "guessNames": [
+    "Amethyst",
+    "Ancient Debris",
+    "Clay",
+    "Coal",
+    "Copper",
+    "Diamond",
+    "Emerald",
+    "Glowstone",
+    "Gold",
+    "Iron",
+    "Lapis Lazuli",
+    "Nether Quartz",
+    "Netherite",
+    "Obsidian",
+    "Quartz",
+    "Redstone",
+    "Stone"
+  ],
+  "aliases": {
+    "lapis": "lapis lazuli",
+    "lapis ore": "lapis lazuli",
+    "red stone": "redstone",
+    "coal ore": "coal",
+    "iron ore": "iron",
+    "gold ore": "gold",
+    "copper ore": "copper",
+    "diamond ore": "diamond",
+    "emerald ore": "emerald",
+    "redstone ore": "redstone"
+  },
+  "editorialNotes": "The recipe table separates genuinely different counts with the same small scale. The complete ore board is versioned and has no ore-name giveaway beyond iron in the reveal."
+}

@@ -1,7 +1,7 @@
 const test=require('node:test'),assert=require('node:assert/strict');
 const api=require('../dist/games.js');
 const state=(scores,index=5)=>({version:5,scoringVersion:2,index,rounds:scores.map(score=>({guesses:[],score}))});
-const games=[{id:'country',name:'Country',shareIcon:'🌍',status:'available',storageKey:'today-country'},{id:'nfl',name:'NFL',shareIcon:'🏈',status:'available',storageKey:'today-nfl'},{id:'pop',name:'Pop Culture',shareIcon:'🎬',status:'available',storageKey:'today-pop'}];
+const games=[{id:'country',name:'Country',date:'2026-12-05',shareIcon:'🌍',status:'available',storageKey:'today-country'},{id:'nfl',name:'NFL',date:'2026-12-05',shareIcon:'🏈',status:'available',storageKey:'today-nfl'},{id:'pop',name:'Pop Culture',date:'2026-12-05',shareIcon:'🎬',status:'available',storageKey:'today-pop'}];
 const storage=values=>({getItem:key=>values[key]?JSON.stringify(values[key]):null});
 test('daily points include completed rounds and banked board hits without counting a hit twice',()=>{
  const nfl=state([2,2,0,3,null],4);nfl.rounds[4].hits=[0,1,1];

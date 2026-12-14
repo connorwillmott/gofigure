@@ -1,0 +1,538 @@
+{
+  "id": "HIS-911",
+  "revision": 2,
+  "gameFamily": "history",
+  "theme": "Cities in Motion",
+  "area": "World History",
+  "entity": "city",
+  "entities": "cities",
+  "questions": [
+    {
+      "type": "choice",
+      "answer": "People living in the urban area",
+      "prompt": "What do the numbers show?",
+      "rows": [
+        [
+          "",
+          "Tokyo",
+          "11.3M"
+        ],
+        [
+          "",
+          "Rome",
+          "1.9M"
+        ],
+        [
+          "",
+          "Cairo",
+          "2.5M"
+        ],
+        [
+          "",
+          "Lagos",
+          "0.3M"
+        ]
+      ],
+      "options": [
+        "People living in the urban area",
+        "Households",
+        "Airport passengers during the year",
+        "Hotel nights during the year"
+      ],
+      "source": "https://population.un.org/wup/assets/Download/Archive/WUP2018-Excel-files.zip",
+      "attribution": "UN Population Division",
+      "sourceKeys": [
+        "un-wup-2018-archive"
+      ],
+      "sourceVersions": {
+        "un-wup-2018-archive": "80eb71bbabb46cb2e1599b51b16133bf28b0a99a541d72de20a1248ec6170a75"
+      },
+      "additionalSources": [],
+      "evidenceSources": [],
+      "year": "1950",
+      "detail": "These are UN estimates for urban areas in 1950, not the population inside today’s city boundaries. Tokyo already had more than 11 million people; Lagos had about 325,000.",
+      "questionNote": "1950 · UN urban areas",
+      "hideRows": false
+    },
+    {
+      "type": "choice",
+      "answer": "First subway opened",
+      "prompt": "What happened in these years?",
+      "rows": [
+        [
+          "",
+          "London",
+          "1863"
+        ],
+        [
+          "",
+          "New York",
+          "1904"
+        ],
+        [
+          "",
+          "Tokyo",
+          "1927"
+        ],
+        [
+          "",
+          "Mexico City",
+          "1969"
+        ]
+      ],
+      "options": [
+        "First subway opened",
+        "First city bus service began",
+        "First main railway station opened",
+        "First streetcar service began"
+      ],
+      "source": "https://foi.tfl.gov.uk/FOI-0773-2324/TUBE160%20Heritage%20Leaflet.pdf",
+      "attribution": "Transport for London",
+      "sourceKeys": [
+        "tfl-first-tube",
+        "ny-transit-subway-day",
+        "critical-tokyo-metro",
+        "critical-mexico-final"
+      ],
+      "sourceVersions": {
+        "tfl-first-tube": "31b0051f66e850dd842a780d744ee34be175bedc48b183172a8a5a9472803ebd",
+        "ny-transit-subway-day": "a9d055e77619d27583e4603635f8d5b26fafbbce2a7ea64be94193e25b811869",
+        "critical-tokyo-metro": "30a3ac90d61e33a29cec685ab25d92d02b5195c267eed07f7ad72c5625ce5e77",
+        "critical-mexico-final": "b385f4cd6fde3d1c4d56550bf7d3c8d3f5eb2eb8ae756d889c0b14979e879ed0"
+      },
+      "additionalSources": [
+        {
+          "url": "https://www.nytransitmuseum.org/subway-day/",
+          "label": "New York Transit Museum"
+        },
+        {
+          "url": "https://www.tokyometro.jp/lang_en/corporate/profile/history/index.html",
+          "label": "tokyometro.jp"
+        },
+        {
+          "url": "https://mexicocity.cdmx.gob.mx/e/getting-around/mexico-city-metro-faq/",
+          "label": "mexicocity.cdmx.gob.mx"
+        }
+      ],
+      "evidenceSources": [],
+      "year": "1863–1969",
+      "detail": "These are the opening years of each city’s first subway. London opened in 1863; Mexico City followed more than a century later. New York’s 1904 date is its first subway, not its earlier elevated railways.",
+      "questionNote": "City transport · opening year · 1863–1969",
+      "hideRows": false
+    },
+    {
+      "type": "odd-one-out",
+      "answer": "Canberra",
+      "prompt": "Which wasn’t a national capital in 1900?",
+      "rows": [
+        [
+          "",
+          "Berlin",
+          "Germany"
+        ],
+        [
+          "",
+          "Rome",
+          "Italy"
+        ],
+        [
+          "",
+          "Tokyo",
+          "Japan"
+        ],
+        [
+          "",
+          "Washington, DC",
+          "United States"
+        ]
+      ],
+      "options": [],
+      "source": "https://peo.gov.au/understand-our-parliament/your-questions-on-notice/questions/where-was-parliament-held-from-1901-1927",
+      "attribution": "peo.gov.au",
+      "sourceKeys": [
+        "critical-canberra-final",
+        "critical-berlin",
+        "critical-rome-final",
+        "tokyo-official-history",
+        "critical-washington-capital"
+      ],
+      "sourceVersions": {
+        "critical-canberra-final": "01af1c5f2e4634dff93a59f696458fa4a42a0176607008eeec773bd20fbf7850",
+        "critical-berlin": "fcaf1f1088fdd2c396014a5f1d8263bf2dd04357a4b404a86524788391678359",
+        "critical-rome-final": "4d9050cdf3c3f951e377ebb99760c993113f0e13b3657d159eb0d74ff4bd802f",
+        "tokyo-official-history": "859dbab0eb55d6d560055a412da711852ae74ef4cf6e28842d6c65ff1aa43097",
+        "critical-washington-capital": "369cfe636129503afdaa3ac21d439530781b3792d8c7b0ccec170b3358d8fe69"
+      },
+      "additionalSources": [
+        {
+          "url": "https://www.berlin.de/en/history/8481401-8619314-greater-berlin-act.en.html",
+          "label": "berlin.de"
+        },
+        {
+          "url": "https://anniversarinazionali.governo.it/it/attivita/anniversari/150-anniversario-di-roma-capitale-ditalia-3-febbraio-1871/",
+          "label": "anniversarinazionali.governo.it"
+        },
+        {
+          "url": "https://www.gotokyo.org/en/see-and-do/history/index.html",
+          "label": "Tokyo Convention & Visitors Bureau"
+        },
+        {
+          "url": "https://www.senate.gov/about/historic-buildings-spaces/meeting-places/senate-moves-to-washington.htm",
+          "label": "US Senate"
+        }
+      ],
+      "evidenceSources": [],
+      "year": "1900",
+      "detail": "Canberra was not yet Australia’s capital in 1900. Parliament first met there in 1927. All four other cities were national capitals by 1900.",
+      "questionNote": "National capitals · 1900",
+      "oddRule": true,
+      "oddOut": {
+        "flag": "",
+        "country": "Canberra",
+        "value": "Not yet the capital"
+      }
+    },
+    {
+      "type": "ranking",
+      "answer": "Landmarks · completion year",
+      "prompt": "Put these landmarks in time order",
+      "rows": [
+        [
+          "",
+          "Taj Mahal",
+          "1648"
+        ],
+        [
+          "",
+          "Cologne Cathedral",
+          "1880"
+        ],
+        [
+          "",
+          "Christ the Redeemer",
+          "1931"
+        ],
+        [
+          "",
+          "Sydney Opera House",
+          "1973"
+        ]
+      ],
+      "options": [],
+      "source": "https://data.unesco.org/api/explore/v2.1/catalog/datasets/whc001/exports/json?lang=en&timezone=UTC",
+      "attribution": "UNESCO",
+      "sourceKeys": [
+        "unesco-open-data",
+        "redeemer-official"
+      ],
+      "sourceVersions": {
+        "unesco-open-data": "4631c88f54932dd2e9709fb34d98473f2c43b14b3e779d5cef62d20f3d52699a",
+        "redeemer-official": "cc7407f40905c47e5a66f21ffecec405907a33327f5b68eac38e8548232e8502"
+      },
+      "additionalSources": [
+        {
+          "url": "https://world.new7wonders.com/wonders/cristo-redentor-1931-rio-de-janeiro-brazil/",
+          "label": "New7Wonders"
+        }
+      ],
+      "evidenceSources": [],
+      "year": "",
+      "detail": "Cologne Cathedral looks older than the Taj Mahal, and construction did begin in 1248. But it was not completed until 1880. These dates use completion or inauguration, not the year work started.",
+      "questionNote": "Earliest completion first",
+      "rankingTitle": "Landmarks · completion year",
+      "rankingDirection": "ascending",
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "type": "country-board",
+      "answer": "Ten largest US cities · 1920",
+      "prompt": "Find up to 5 of 10 answers",
+      "rows": [
+        [
+          "",
+          "New York",
+          "5,620,048 people"
+        ],
+        [
+          "",
+          "Chicago",
+          "2,701,705 people"
+        ],
+        [
+          "",
+          "Philadelphia",
+          "1,823,779 people"
+        ],
+        [
+          "",
+          "Detroit",
+          "993,078 people"
+        ],
+        [
+          "",
+          "Cleveland",
+          "796,841 people"
+        ],
+        [
+          "",
+          "St. Louis",
+          "772,897 people"
+        ],
+        [
+          "",
+          "Boston",
+          "748,060 people"
+        ],
+        [
+          "",
+          "Baltimore",
+          "733,826 people"
+        ],
+        [
+          "",
+          "Pittsburgh",
+          "588,343 people"
+        ],
+        [
+          "",
+          "Los Angeles",
+          "576,673 people"
+        ]
+      ],
+      "options": [],
+      "source": "https://www2.census.gov/library/working-papers/1998/demo/pop-twps0027/tab15.txt",
+      "attribution": "US Census Bureau",
+      "sourceKeys": [
+        "census-1920-table15"
+      ],
+      "sourceVersions": {
+        "census-1920-table15": "7e377eb267548882f67f68f3a4601619fb13c54c02842cfc08e6e86adf699d91"
+      },
+      "additionalSources": [],
+      "evidenceSources": [],
+      "year": "1920 US Census",
+      "detail": "The complete top ten from the 1920 US census, using city boundaries rather than wider urban areas. Cleveland was larger than Los Angeles. Buffalo was next, in eleventh place.",
+      "questionNote": "",
+      "boardTitle": "Ten largest US cities · 1920",
+      "boardLimit": 10,
+      "unrankedBoard": false,
+      "hideBoardValues": false,
+      "boardClues": [
+        "Northeast",
+        "Midwest",
+        "Northeast",
+        "Midwest",
+        "Midwest",
+        "Midwest",
+        "Northeast",
+        "Northeast",
+        "Northeast",
+        "West Coast"
+      ],
+      "closedSetReason": "",
+      "boardContext": "US city populations · 1920 census"
+    }
+  ],
+  "guessNames": [
+    "New York",
+    "Tokyo",
+    "London",
+    "Osaka",
+    "Paris",
+    "Moscow",
+    "Buenos Aires",
+    "Chicago",
+    "Kolkata",
+    "Shanghai",
+    "Cairo",
+    "Rome",
+    "Lagos",
+    "São Paulo",
+    "Istanbul",
+    "Nairobi",
+    "Los Angeles",
+    "Mumbai",
+    "Beijing",
+    "Delhi",
+    "Mexico City",
+    "Hong Kong",
+    "Berlin",
+    "Madrid",
+    "Barcelona",
+    "Seoul",
+    "Singapore",
+    "Bangkok",
+    "Jakarta",
+    "Manila",
+    "Dhaka",
+    "Karachi",
+    "Tehran",
+    "Baghdad",
+    "Athens",
+    "Lisbon",
+    "Vienna",
+    "Budapest",
+    "Warsaw",
+    "Prague",
+    "Amsterdam",
+    "Brussels",
+    "Stockholm",
+    "Copenhagen",
+    "Dublin",
+    "Edinburgh",
+    "Glasgow",
+    "Boston",
+    "Philadelphia",
+    "Detroit",
+    "San Francisco",
+    "Washington, DC",
+    "Toronto",
+    "Montreal",
+    "Vancouver",
+    "Havana",
+    "Lima",
+    "Bogotá",
+    "Santiago",
+    "Rio de Janeiro",
+    "Brasília",
+    "Sydney",
+    "Melbourne",
+    "Perth",
+    "Auckland",
+    "Cape Town",
+    "Johannesburg",
+    "Kinshasa",
+    "Casablanca",
+    "Algiers",
+    "Addis Ababa",
+    "Accra",
+    "Dakar",
+    "Abidjan",
+    "Honolulu",
+    "Jerusalem",
+    "Riyadh",
+    "Dubai",
+    "Cleveland",
+    "St. Louis",
+    "Baltimore",
+    "Pittsburgh",
+    "Buffalo",
+    "Milwaukee",
+    "Newark",
+    "Cincinnati",
+    "New Orleans",
+    "Minneapolis",
+    "Kansas City",
+    "Seattle",
+    "Indianapolis",
+    "Jersey City",
+    "Rochester",
+    "Portland",
+    "Denver",
+    "Toledo",
+    "Providence",
+    "Columbus",
+    "Louisville",
+    "St. Paul",
+    "Oakland",
+    "Akron",
+    "Atlanta",
+    "Omaha",
+    "Worcester",
+    "Birmingham",
+    "Syracuse",
+    "Richmond",
+    "New Haven",
+    "Memphis",
+    "San Antonio",
+    "Dallas",
+    "Dayton",
+    "Bridgeport",
+    "Houston",
+    "Hartford",
+    "Scranton",
+    "Grand Rapids",
+    "Paterson",
+    "Youngstown",
+    "Springfield",
+    "Des Moines",
+    "New Bedford",
+    "Fall River",
+    "Trenton",
+    "Nashville",
+    "Salt Lake City",
+    "Camden",
+    "Norfolk",
+    "Albany",
+    "Lowell",
+    "Wilmington",
+    "Cambridge",
+    "Reading",
+    "Fort Worth",
+    "Spokane",
+    "Yonkers",
+    "Lynn",
+    "Duluth",
+    "Tacoma",
+    "Elizabeth",
+    "Lawrence",
+    "Utica",
+    "Erie",
+    "Somerville",
+    "Waterbury",
+    "Flint",
+    "Jacksonville",
+    "Oklahoma City",
+    "Schenectady",
+    "Canton",
+    "Fort Wayne",
+    "Evansville",
+    "Savannah",
+    "Manchester",
+    "St. Joseph",
+    "Knoxville",
+    "El Paso",
+    "Bayonne",
+    "Peoria",
+    "Harrisburg",
+    "San Diego",
+    "Wilkes-Barre",
+    "Allentown",
+    "Wichita",
+    "Tulsa",
+    "Troy",
+    "Sioux City",
+    "South Bend"
+  ],
+  "aliases": {
+    "new york city": "new york",
+    "nyc": "new york",
+    "new york newark": "new york",
+    "calcutta": "kolkata",
+    "moskva": "moscow",
+    "bombay": "mumbai",
+    "roma": "rome",
+    "kinki": "osaka",
+    "kinki mma": "osaka",
+    "osaka kobe kyoto": "osaka",
+    "la": "los angeles",
+    "sao paulo": "sao paulo",
+    "washington": "washington dc",
+    "st louis": "st louis",
+    "saint louis": "st louis",
+    "washington dc": "washington dc",
+    "dc": "washington dc",
+    "kc": "kansas city",
+    "portland oregon": "portland"
+  },
+  "editorialNotes": "Subway dates now span a century; the capital question depends on 1900; the 1920 US-city board is fresh apart from one earlier New York clue. Broad regions replace near-answer state clues. The board is US-focused.",
+  "reviewStatus": "Critical author revision; automated/source checks tracked separately; held for user playtesting, not scheduled",
+  "editorialIntent": [
+    "Subway dates now span a century; the capital question depends on 1900; the 1920 US-city board is fresh apart from one earlier New York clue. Broad regions replace near-answer state clues. The board is US-focused."
+  ]
+}

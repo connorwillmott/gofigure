@@ -308,3 +308,12 @@ dialog::backdrop { background: var(--ink); opacity: .56; }
 
 /* Keep the small close glyph easy to tap without enlarging the icon. */
 .instructions-close{min-width:44px;min-height:44px}
+
+/* Full references stay inside the optional answer explanation. */
+.source-references { font-size: .8rem; line-height: 1.5; padding-inline-start: 1.25rem; margin-block: .6rem 0; }
+.source-references li + li { margin-block-start: .3rem; }
+
+/* Explicit comparison cohorts: a player can inspect every candidate before guessing. */
+.board-candidates { margin-top: .65rem; font-size: .875rem; }
+.board-candidates summary { cursor: pointer; min-height: 44px; display: list-item; align-content: center; font-weight: 700; }
+.board-candidates p { line-height: 1.65; margin: .25rem 0 .75rem; }

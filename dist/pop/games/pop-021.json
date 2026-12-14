@@ -1,0 +1,266 @@
+{
+  "id": "POP-021",
+  "revision": 1,
+  "theme": "Grammy Night · The Big Winners",
+  "area": "Music",
+  "hook": "Big trophies, different awards and seven breakout winners.",
+  "entity": "answer",
+  "entities": "answers",
+  "questions": [
+    {
+      "type": "choice",
+      "answer": "Grammy Awards won",
+      "year": "Checked December 2026",
+      "source": "https://live.grammy.com/news/9-times-women-made-grammy-history/",
+      "attribution": "Recording Academy · GRAMMY records",
+      "additionalSources": [
+        {
+          "url": "https://www.grammy.com/artists/adele/528/",
+          "label": "Recording Academy · Adele"
+        },
+        {
+          "url": "https://www.grammy.com/artists/taylor-swift/15450/",
+          "label": "Recording Academy · Taylor Swift"
+        },
+        {
+          "url": "https://www.grammy.com/artists/billie-eilish/251741/",
+          "label": "Recording Academy · Billie Eilish"
+        }
+      ],
+      "sourceKeys": [
+        "runway-grammy-wins",
+        "runway-grammy-adele",
+        "runway-grammy-taylor",
+        "runway-grammy-billie"
+      ],
+      "detail": "Competitive GRAMMY wins through the 2025 ceremony, including group or collaboration wins credited to the artist. These are not nomination totals.",
+      "rows": [
+        [
+          "",
+          "Beyoncé",
+          "35"
+        ],
+        [
+          "",
+          "Adele",
+          "16"
+        ],
+        [
+          "",
+          "Taylor Swift",
+          "14"
+        ],
+        [
+          "",
+          "Billie Eilish",
+          "9"
+        ]
+      ],
+      "options": [
+        "Grammy Awards won",
+        "US No. 1 singles",
+        "UK Top 10 singles",
+        "US platinum singles"
+      ],
+      "prompt": "What do the numbers show?",
+      "questionNote": "Career totals · through the 2025 Grammys",
+      "hideRows": false
+    },
+    {
+      "type": "choice",
+      "answer": "The songwriters",
+      "year": "Checked December 2026",
+      "source": "https://customerservice.recordingacademy.com/support/solutions/articles/63000265501-grammy-voting-faqs-frequently-asked-questions-",
+      "attribution": "Recording Academy · award-category rules",
+      "additionalSources": [],
+      "sourceKeys": [
+        "runway-grammy-rules"
+      ],
+      "detail": "Song of the Year honors the people who wrote the song. A performing artist receives it when also credited as a songwriter.",
+      "rows": [],
+      "options": [
+        "The songwriters",
+        "The music-video director",
+        "The live band",
+        "The album-cover designer"
+      ],
+      "prompt": "Who receives the Song of the Year Grammy?",
+      "questionNote": "",
+      "hideRows": true
+    },
+    {
+      "type": "odd-one-out",
+      "answer": "Katy Perry",
+      "year": "Checked December 2026",
+      "source": "https://www.grammy.com/awards/categories/album-of-the-year/2025/",
+      "attribution": "Recording Academy · Album of the Year history",
+      "additionalSources": [],
+      "sourceKeys": [
+        "runway-aoty"
+      ],
+      "detail": "Katy Perry had no Album of the Year win through the 2025 ceremony. This question is about the main album award, not any Grammy win.",
+      "rows": [
+        [
+          "",
+          "Taylor Swift",
+          "Album of the Year winner"
+        ],
+        [
+          "",
+          "Adele",
+          "Album of the Year winner"
+        ],
+        [
+          "",
+          "Billie Eilish",
+          "Album of the Year winner"
+        ],
+        [
+          "",
+          "Harry Styles",
+          "Album of the Year winner"
+        ]
+      ],
+      "options": [],
+      "prompt": "Who hadn’t won Album of the Year by 2025?",
+      "questionNote": "Through the 2025 ceremony",
+      "oddRule": true,
+      "oddOut": {
+        "flag": "",
+        "country": "Katy Perry",
+        "value": "No Album of the Year win"
+      }
+    },
+    {
+      "type": "ranking",
+      "answer": "Album of the Year · ceremony year",
+      "year": "Checked December 2026",
+      "source": "https://www.grammy.com/awards/categories/album-of-the-year/2025/",
+      "attribution": "Recording Academy · Album of the Year history",
+      "additionalSources": [],
+      "sourceKeys": [
+        "runway-aoty"
+      ],
+      "detail": "Album of the Year ceremony years. These are the years the albums won, which can be later than their release years.",
+      "rows": [
+        [
+          "",
+          "The Miseducation of Lauryn Hill",
+          "1999"
+        ],
+        [
+          "",
+          "Come Away with Me",
+          "2003"
+        ],
+        [
+          "",
+          "21",
+          "2012"
+        ],
+        [
+          "",
+          "Golden Hour",
+          "2019"
+        ]
+      ],
+      "options": [],
+      "prompt": "Rank from earliest win to latest",
+      "rankingTitle": "Album of the Year · ceremony year",
+      "questionNote": "",
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "rankingDirection": "ascending"
+    },
+    {
+      "type": "country-board",
+      "answer": "Seven Best New Artist winners · 2018–2024",
+      "year": "Checked December 2026",
+      "source": "https://www.grammy.com/awards/categories/best-new-artist/2024/",
+      "attribution": "Recording Academy · Best New Artist winners",
+      "additionalSources": [],
+      "sourceKeys": [
+        "runway-bna"
+      ],
+      "detail": "The complete winner list for the seven ceremonies from 2018 through 2024. This is ceremony year, not the year the artist first released a song.",
+      "rows": [
+        [
+          "",
+          "Alessia Cara",
+          ""
+        ],
+        [
+          "",
+          "Dua Lipa",
+          ""
+        ],
+        [
+          "",
+          "Billie Eilish",
+          ""
+        ],
+        [
+          "",
+          "Megan Thee Stallion",
+          ""
+        ],
+        [
+          "",
+          "Olivia Rodrigo",
+          ""
+        ],
+        [
+          "",
+          "Samara Joy",
+          ""
+        ],
+        [
+          "",
+          "Victoria Monét",
+          ""
+        ]
+      ],
+      "options": [],
+      "boardTitle": "Seven Best New Artist winners · 2018–2024",
+      "boardLimit": 7,
+      "unrankedBoard": true,
+      "hideBoardValues": true,
+      "boardClues": [],
+      "boardHintNote": "Grammy ceremony years · 2018–2024"
+    }
+  ],
+  "guessNames": [
+    "Adele",
+    "Alessia Cara",
+    "Billie Eilish",
+    "Chance the Rapper",
+    "Chappell Roan",
+    "Dua Lipa",
+    "Lizzo",
+    "Macklemore & Ryan Lewis",
+    "Megan Thee Stallion",
+    "Norah Jones",
+    "Olivia Rodrigo",
+    "SZA",
+    "Sabrina Carpenter",
+    "Sam Smith",
+    "Samara Joy",
+    "Tate McRae",
+    "Victoria Monét"
+  ],
+  "aliases": {
+    "alessia": "alessia cara",
+    "billie": "billie eilish",
+    "megan": "megan thee stallion",
+    "megan thee stallion": "megan thee stallion",
+    "olivia": "olivia rodrigo",
+    "samara": "samara joy",
+    "victoria": "victoria monet",
+    "dua": "dua lipa"
+  },
+  "editorialNotes": "The numbers and final-board years are frozen. The award-label explanation teaches a useful distinction without relying on insider voting rules."
+}

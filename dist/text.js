@@ -45,8 +45,16 @@ function editDistance(a,b) {
 // Only exact names/aliases or an unambiguous prefix may submit automatically.
 // Fuzzy spelling suggestions remain available for an explicit tap.
 function resolveCatalogGuess(value, catalog) {
+  // Explicit symbol aliases preserve distinctions ordinary name matching drops,
+  // such as A+ versus A−. Never infer a match from stripped punctuation.
+  const symbolKey = input => String(input || "").trim().normalize("NFKC").toLowerCase().replace(/\s*([+#−-])\s*/g,"$1");
+  const literal = symbolKey(value);
+  const symbolMatches = catalog.filter(item => (item.literalAliases || []).some(alias => symbolKey(alias) === literal));
+  if (symbolMatches.length) return symbolMatches.length === 1 ? symbolMatches[0] : null;
   const q = normalize(value);
   if (!q) return null;
+  // A mistyped symbol must not silently become another real entry (C+ → C).
+  if (/[+#−-]/.test(literal) && catalog.some(item => (item.literalAliases || []).some(alias => normalize(alias) === q))) return null;
   const aliases = Object.entries(countryAliases);
   const termsFor = item => [normalize(item.name), ...(item.aliases || []).map(normalize),
     ...aliases.filter(([,target]) => target === canonicalCountry(item.name)).map(([alias]) => alias)];
@@ -57,12 +65,13 @@ function resolveCatalogGuess(value, catalog) {
 }
 function countrySuggestions(query,countryCatalog) {
   const q=normalize(query);
-  if(!q) return [];
+  const literal=String(query || "").trim().normalize("NFKC").toLowerCase();
+  if(!q) return literal ? countryCatalog.filter(country=>(country.literalAliases || []).some(alias=>String(alias).trim().normalize("NFKC").toLowerCase()===literal)).slice(0,8) : [];
   const aliases=Object.entries(countryAliases);
   return countryCatalog.map(country=>{
     const key=canonicalCountry(country.name);
     const terms=[normalize(country.name),...(Array.isArray(country.aliases)?country.aliases:[]).map(normalize),...aliases.filter(([,target])=>target===key).map(([alias])=>alias)];
-    let score=Infinity;
+    let score=(country.literalAliases || []).some(alias=>String(alias).trim().normalize("NFKC").toLowerCase()===literal)?-1:Infinity;
     for(const term of terms) {
       if(term.startsWith(q)) score=Math.min(score,0);
       else if(term.split(" ").some(word=>word.startsWith(q))) score=Math.min(score,1);

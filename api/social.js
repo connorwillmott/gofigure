@@ -27,7 +27,7 @@ function createHandler({env=process.env,backend=service,now=()=>new Date(),catal
    if(!['GET','POST','PATCH','DELETE'].includes(req.method))fail('Method not allowed.',405);
    const earlyQuery=new URL(req.url,'http://localhost').searchParams;
    if(earlyQuery.get('action')==='world-leaderboard'&&req.method==='GET'){
-    const game=earlyQuery.get('game')||'all';if(!['all','country','pop','nfl','mlb'].includes(game))fail('Invalid filter.');
+    const game=earlyQuery.get('game')||'all';if(!['all','country','pop','history','nature','nfl','mlb'].includes(game))fail('Invalid filter.');
     const api=backend(env),bearer=/^Bearer ([^\s]+)$/.exec(req.headers.authorization||'')?.[1];
     if(req.headers.authorization&&(!bearer||bearer.length>8192))fail('Please sign in.',401);
     const viewer=bearer?(await api.user(bearer)).id:null,today=games.pacificDate(now());
@@ -43,7 +43,16 @@ function createHandler({env=process.env,backend=service,now=()=>new Date(),catal
    if(!data||Array.isArray(data)||typeof data!=='object'||Buffer.byteLength(JSON.stringify(data))>16384)fail('Invalid request.');
    const query=new URL(req.url,'http://localhost').searchParams,action=query.get('action'),today=games.pacificDate(now());
    let result;
-   if(action==='player-settings'&&['GET','PATCH'].includes(req.method)){
+   if(action==='daily-selection'&&['GET','POST'].includes(req.method)){
+    const date=(req.method==='POST'?data.date:query.get('date'))||today;
+    if(typeof date!=='string'||!/^\d{4}-\d{2}-\d{2}$/.test(date)||!Number.isFinite(Date.parse(date+'T12:00:00Z'))||new Date(date+'T12:00:00Z').toISOString().slice(0,10)!==date||date>today||req.method==='POST'&&date!==today)fail('Invalid selection date.');
+    const requested=req.method==='POST'?data.games:null;
+    if(req.method==='POST'&&(!Array.isArray(requested)||requested.length!==4||new Set(requested).size!==4||!requested.every(id=>games.definitions.some(g=>g.id===id))))fail('Choose four different games.');
+    const available=[];
+    for(const definition of games.definitions){let r;try{r=catalog(definition.id,date);}catch{continue;}await api.publish(r);available.push(definition.id);}
+    if(requested&&!requested.every(id=>available.includes(id)))fail('One of those games is not available today.');
+    result=await api.dailySelection(user.id,date,requested);
+   }else if(action==='player-settings'&&['GET','PATCH'].includes(req.method)){
     if(req.method==='PATCH'&&((data.sharing!==undefined&&typeof data.sharing!=='boolean')||(data.email!==undefined&&typeof data.email!=='boolean')))fail('Invalid preference.');
     result=await api.players(user.id,'settings',req.method==='PATCH'?{...data.sharing!==undefined&&{sharing:data.sharing},...data.email!==undefined&&{email:data.email}}:{});
    }else if(action==='player-search'&&req.method==='GET'){
@@ -103,7 +112,7 @@ function createHandler({env=process.env,backend=service,now=()=>new Date(),catal
     await api.deleteAccount(user.id,token);result={deleted:true};
    }else if(action==='leaderboard'&&req.method==='GET'){
     const game=query.get('game')||'all',period=query.get('period')||'today';
-    if(!['all','country','pop','nfl','mlb'].includes(game)||!['today','week'].includes(period))fail('Invalid filter.');
+    if(!['all','country','pop','history','nature','nfl','mlb'].includes(game)||!['today','week'].includes(period))fail('Invalid filter.');
     const start=period==='week'?new Date(Date.parse(today+'T12:00:00Z')-6*86400000).toISOString().slice(0,10):today;
     // Resolve only releases actually published in the shared calendars.
     for(let day=start;day<=today;day=new Date(Date.parse(day+'T12:00:00Z')+86400000).toISOString().slice(0,10)){

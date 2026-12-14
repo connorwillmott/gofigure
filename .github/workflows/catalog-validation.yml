@@ -28,6 +28,7 @@ jobs:
           python3 scripts/publish_daily_lineups.py --check
           python3 scripts/audit_approved_country_editions.py
           python3 scripts/publish_pop_culture.py --check
+          python3 scripts/publish_new_games.py --check
           python3 scripts/build_mlb_games.py --check
           python3 scripts/audit_mlb_games.py
       - name: Install pinned dependencies
@@ -38,6 +39,8 @@ jobs:
         run: npm run build:social
       - name: Test social database from clean migrations
         run: npm run test:social-db
+      - name: Verify four-game competition database rules
+        run: node tools/test-daily-four-db.cjs
       - name: Install Chromium for browser tests
         run: npx playwright install --with-deps chromium
       - name: Run full browser session tests

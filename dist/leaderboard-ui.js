@@ -2,10 +2,10 @@
 (()=>{
  const social=window.GoFigureSocial;if(!social?.enabled)return;
  const state=window.GoFigureLeaderboardState, mounts=new Map();let active=null,moduleReady;
- const names={all:'All games',country:'World',pop:'Pop Culture',nfl:'NFL',mlb:'MLB'};
+ const names={all:'All games',country:'World',pop:'Pop Culture',history:'World History',nature:'Nature & Science',nfl:'NFL',mlb:'MLB'};
  const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
  async function loadModule(){
-  if(!moduleReady)moduleReady=Promise.all([fetch('/friends/').then(r=>{if(!r.ok)throw Error('Could not load leaderboard.');return r.text();}),new Promise((resolve,reject)=>{if(window.GoFigureFriends)return resolve();const script=document.createElement('script');script.src='/friends/friends.js';script.onload=resolve;script.onerror=()=>reject(Error('Could not load leaderboard.'));document.head.append(script);})]).catch(error=>{moduleReady=null;throw error;});
+  if(!moduleReady)moduleReady=Promise.all([fetch('/friends/').then(r=>{if(!r.ok)throw Error('Could not load leaderboard.');return r.text();}),new Promise((resolve,reject)=>{if(window.GoFigureFriends)return resolve();const script=document.createElement('script');script.src='/friends/friends.js?v=four-launch-1';script.onload=resolve;script.onerror=()=>reject(Error('Could not load leaderboard.'));document.head.append(script);})]).catch(error=>{moduleReady=null;throw error;});
   return moduleReady;
  }
  function close(){

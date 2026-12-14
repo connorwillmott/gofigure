@@ -8,7 +8,9 @@
     country: /^(?:RF-\d{3,}|(?:THEME|RUNWAY)-[a-z0-9-]+)$/,
     nfl: /^NFL-\d{3,}$/,
     pop: /^POP-\d{3,}$/,
-    mlb: /^MLB-\d{3,}$/
+    mlb: /^MLB-\d{3,}$/,
+    history: /^HIS-\d{3,}$/,
+    nature: /^NAT-\d{3,}$/
   };
   const empty = () => ({version: 1, records: {}});
   const keyFor = (game, edition, release) => release || `${game}:${edition}`;
@@ -114,9 +116,9 @@
   function savedIdentity(key) {
     let match = /^go-figure-country-v([1-5])-(RF-\d{3,}|(?:THEME|RUNWAY)-[a-z0-9-]+?)(?:-r(\d+))?$/.exec(key);
     if (match) return {game: 'country', edition: match[2], saveRank: Number(match[1]) * 1000000 + Number(match[3] || 0)};
-    match = /^go-figure-(football|pop|mlb)-v(\d+)-((?:NFL|POP|MLB)-\d{3,})$/.exec(key);
+    match = /^go-figure-(football|pop|mlb|history|nature)-v(\d+)-((?:NFL|POP|MLB|HIS|NAT)-\d{3,})$/.exec(key);
     if (!match) return null;
-    const game = {football: 'nfl', pop: 'pop', mlb: 'mlb'}[match[1]];
+    const game = {football: 'nfl', pop: 'pop', mlb: 'mlb', history: 'history', nature: 'nature'}[match[1]];
     return validIdentity(game, match[3]) ? {game, edition: match[3], saveRank: Number(match[2])} : null;
   }
   function completedScore(raw) {

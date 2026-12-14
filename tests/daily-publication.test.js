@@ -26,7 +26,7 @@ test('approved country themes are served at the Country route starting at Pacifi
 });
 test('all fifteen approved country themes have consecutive dates, complete context and matching public payloads',async()=>{
   const source=require('../content/theme-editions/manifest.json');
-  assert.equal(manifest.themeEditions.length,15);
+  assert.equal(manifest.themeEditions.length,15+(approval.countryExtensions||[]).length);
   assert.equal(manifest.editions.length,100,'legacy editorial catalog is preserved');
   for(const [i,themeId] of approval.countryThemes.entries()){
     const day=new Date(Date.UTC(2026,11,1+i)).toISOString().slice(0,10);
@@ -42,7 +42,7 @@ test('all fifteen approved country themes have consecutive dates, complete conte
     const board=game.payload.questions[3];
     assert.ok(Object.keys(board.assistData.countries).length>=board.boardLimit);
   }
-  const after=await load('2026-12-16T20:00:00Z');
+  const after=await load('2026-12-19T20:00:00Z');
   assert.equal(after.game.payload,null,'no repeats after the approved runway');
 });
 

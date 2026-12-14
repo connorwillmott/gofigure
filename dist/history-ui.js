@@ -3,7 +3,7 @@
   if (typeof module === 'object' && module.exports) module.exports = api;
   if (root) root.GoFigureHistoryUI = api;
 })(typeof globalThis === 'undefined' ? this : globalThis, function(root) {
-  const names = {country: 'World', nfl: 'NFL', pop: 'Pop Culture', mlb: 'MLB'};
+  const names = {country: 'World', nfl: 'NFL', pop: 'Pop Culture', history: 'World History', nature: 'Nature & Science', mlb: 'MLB'};
   const bindings = new WeakMap();
   let activeDialog = null, sequence = 0;
   const escape = value => String(value ?? '').replace(/[&<>"']/g, char => ({'&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;'}[char]));

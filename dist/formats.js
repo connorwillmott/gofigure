@@ -163,8 +163,9 @@ function startRound(puzzle) {
   const round = {guesses:[],score:null,options:shuffled(puzzle.options)};
   if(puzzle.type==='country-board') round.hits=[];
   if(puzzle.type==='odd-one-out') {
-    const omitted=puzzle.oddRule ? -1 : Math.floor(Math.random()*5);
-    const count=puzzle.oddRule ? puzzle.rows.length : 5;
+    const exactChoices=!!puzzle.oddRule || !!puzzle.comparisonPrompt;
+    const omitted=exactChoices ? -1 : Math.floor(Math.random()*5);
+    const count=exactChoices ? puzzle.rows.length : 5;
     round.options=shuffled([...Array.from({length:count},(_,index)=>index).filter(index=>index!==omitted),'odd-out']);
   }
   if(puzzle.type==='ranking') {

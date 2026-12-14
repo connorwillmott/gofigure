@@ -1,6 +1,6 @@
 const {test,expect}=require('@playwright/test');const fs=require('fs'),path=require('path');
 const games=require('../../content/pop-culture/editions.json');const schedule=require('../../dist/pop/schedule.json');
-async function setDay(page,instant){await page.addInitScript(instant=>{const RealDate=Date;window.Date=class extends RealDate{constructor(...args){super(...(args.length?args:[instant]));}static now(){return new RealDate(instant).getTime();}};},instant);}
+async function setDay(page,instant){await page.addInitScript(instant=>{const day=instant.slice(0,10);if(day>='2026-12-14')localStorage.setItem('gofigure-daily-four-v1:'+day,JSON.stringify({date:day,games:['country','pop','nfl','mlb'],locked:true,legacy:false}));const RealDate=Date;window.Date=class extends RealDate{constructor(...args){super(...(args.length?args:[instant]));}static now(){return new RealDate(instant).getTime();}};},instant);}
 async function start(page,g){const r=schedule.releases.find(r=>r.edition===g.id);await setDay(page,r.date+'T20:00:00Z');await page.goto('/pop/');const got=page.getByRole('button',{name:'Got it',exact:true});await got.click();await page.getByRole('button',{name:'Start puzzle',exact:true}).click();}
 async function next(page){await page.getByRole('button',{name:'Next round',exact:true}).click();}
 test.beforeEach(async({page})=>{await page.route(/posthog\.com/,r=>r.abort());});
@@ -20,7 +20,7 @@ for(const width of [390,1280])for(const g of games)test(`${g.id} ${g.theme} · $
  await page.reload();await page.evaluate(()=>window.GoFigureCatalog);await expect(page.getByRole('heading',{name:'15 / 15',exact:true})).toBeVisible();await page.getByRole('button',{name:'Review answers',exact:true}).click();await page.locator('[data-review-answer="0"]').click();await expect(page.locator('.points-earned')).toContainText('2 / 2');expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBe(width);expect(errors).toEqual([]);
 });
 
-for(const [instant,expected] of [['2026-12-03T07:59:59Z',null],['2026-12-03T08:00:00Z','POP-001'],['2026-12-04T07:59:59Z','POP-001'],['2026-12-04T08:00:00Z','POP-002'],['2026-12-15T08:00:00Z','POP-013'],['2026-12-16T08:00:00Z',null]])test('Pacific release boundary '+instant,async({page})=>{
+for(const [instant,expected] of [['2026-12-03T07:59:59Z',null],['2026-12-03T08:00:00Z','POP-001'],['2026-12-04T07:59:59Z','POP-001'],['2026-12-04T08:00:00Z','POP-002'],['2026-12-15T08:00:00Z','POP-013'],['2026-12-16T08:00:00Z','POP-021'],['2026-12-17T08:00:00Z','POP-014'],['2026-12-18T08:00:00Z','POP-032'],['2026-12-19T08:00:00Z',null]])test('Pacific release boundary '+instant,async({page})=>{
  await setDay(page,instant);await page.goto('/pop/?game=POP-012&day=12');const c=await page.evaluate(()=>window.GoFigureCatalog);expect(c.edition).toBe(expected);await expect(page).toHaveURL(/\/pop\/$/);await expect(page.locator('.pop-review-nav')).toHaveCount(0);if(!expected)await expect(page.locator('#game')).toContainText('not scheduled yet');
 });
 test('public score share and analytics use the separate Pop namespace',async({page,context})=>{

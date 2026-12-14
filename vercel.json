@@ -28,5 +28,16 @@
       "includeFiles": "{dist/**,lib/**}",
       "maxDuration": 30
     }
-  }
+  },
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "Permissions-Policy",
+          "value": "geolocation=()"
+        }
+      ]
+    }
+  ]
 }

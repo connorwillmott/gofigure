@@ -1,0 +1,581 @@
+{
+  "id": "NAT-913",
+  "revision": 2,
+  "gameFamily": "nature-science",
+  "theme": "Dog People",
+  "area": "Nature & Science",
+  "entity": "breed",
+  "entities": "breeds",
+  "questions": [
+    {
+      "type": "choice",
+      "answer": "Height at the shoulder, in inches",
+      "prompt": "What do the numbers show?",
+      "rows": [
+        [
+          "",
+          "Great Dane",
+          "30–32"
+        ],
+        [
+          "",
+          "Newfoundland",
+          "28"
+        ],
+        [
+          "",
+          "Whippet",
+          "19–22"
+        ],
+        [
+          "",
+          "Chihuahua",
+          "5–8"
+        ]
+      ],
+      "options": [
+        "Height at the shoulder, in inches",
+        "Adult weight, in pounds",
+        "Running speed, in mph",
+        "Daily food, in ounces"
+      ],
+      "source": "https://www.akc.org/dog-breeds/great-dane/",
+      "attribution": "American Kennel Club",
+      "sourceKeys": [
+        "akc-great-dane",
+        "akc-newfoundland",
+        "akc-whippet",
+        "akc-chihuahua"
+      ],
+      "sourceVersions": {
+        "akc-great-dane": "2330e23ae2204a53047d4d6fd3c4da8f1ecfc22884a0f8f030c71b3747310ca4",
+        "akc-newfoundland": "52818e7812744fed75b38516bf5a4cbfebc810528a3831c4af26ea49e6fcd5f6",
+        "akc-whippet": "3439c1fd62ce4a58483819e678c90c6f2dae3364b84b713b15e8760e5b90d33b",
+        "akc-chihuahua": "02c6ba51af269aab8fd946c9d658a0c74b23fabe9cda864c6c01778bdf9b06d9"
+      },
+      "additionalSources": [],
+      "evidenceSources": [
+        {
+          "url": "https://www.akc.org/dog-breeds/great-dane/",
+          "label": "American Kennel Club · reference 1"
+        },
+        {
+          "url": "https://www.akc.org/dog-breeds/newfoundland/",
+          "label": "American Kennel Club · reference 2"
+        },
+        {
+          "url": "https://www.akc.org/dog-breeds/whippet/",
+          "label": "American Kennel Club · reference 3"
+        },
+        {
+          "url": "https://www.akc.org/dog-breeds/chihuahua/",
+          "label": "American Kennel Club · reference 4"
+        }
+      ],
+      "year": "",
+      "detail": "AKC height guides for adult males where given:30–32 in for Great Danes,28 in for an average male Newfoundland and 19–22 in for male Whippets. The Chihuahua guide gives 5–8 in without splitting sexes. These are breed guides, not a claim that every dog is the same size.",
+      "questionNote": "AKC breed guides · adult males where specified",
+      "hideRows": false
+    },
+    {
+      "type": "choice",
+      "answer": "They can see blue and yellow",
+      "prompt": "Which best describes a dog’s color vision?",
+      "rows": [],
+      "options": [
+        "They can see blue and yellow",
+        "They see only black and white",
+        "They see red and green best",
+        "They see the same colors as most humans"
+      ],
+      "source": "https://vcahospitals.com/know-your-pet/do-dogs-see-color",
+      "attribution": "VCA Animal Hospitals",
+      "sourceKeys": [
+        "vca-dog-colors"
+      ],
+      "sourceVersions": {
+        "vca-dog-colors": "d908142654640d2f3d476efc76237cfb63ec1881e249182964141e9789b0d448"
+      },
+      "additionalSources": [],
+      "evidenceSources": [],
+      "year": "",
+      "detail": "Dogs have two types of color-sensitive cone cells. They can distinguish blue and yellow, but do not see the full range of colors that most humans do. They do not see only in black and white.",
+      "questionNote": "",
+      "hideRows": true
+    },
+    {
+      "type": "odd-one-out",
+      "answer": "Rottweiler",
+      "prompt": "Which was the most registered breed of these five?",
+      "rows": [
+        [
+          "",
+          "Great Dane",
+          "#21",
+          4
+        ],
+        [
+          "",
+          "Newfoundland",
+          "#47",
+          5
+        ],
+        [
+          "",
+          "Boxer",
+          "#17",
+          3
+        ],
+        [
+          "",
+          "Doberman Pinscher",
+          "#16",
+          2
+        ]
+      ],
+      "options": [],
+      "source": "https://www.akc.org/expert-advice/news/most-popular-dog-breeds-2024/",
+      "attribution": "American Kennel Club",
+      "sourceKeys": [
+        "akc-breeds-2024"
+      ],
+      "sourceVersions": {
+        "akc-breeds-2024": "e7d4d466f8cabafd580378d00bcf613bfe96d260284a49a36400c28401c8ac31"
+      },
+      "additionalSources": [],
+      "evidenceSources": [],
+      "year": "2024 AKC registrations",
+      "detail": "Rottweiler ranks highest among these five in the AKC’s 2024 registrations. This measures registered pedigreed dogs, not every dog living in the US.",
+      "questionNote": "US · AKC registrations in 2024 · 2024 AKC registrations",
+      "oddRule": false,
+      "oddOut": {
+        "flag": "",
+        "country": "Rottweiler",
+        "value": "#8",
+        "rank": 1
+      },
+      "oddThreshold": true,
+      "comparisonPrompt": "Which was the most registered breed of these five?",
+      "comparisonLabel": "Most registered",
+      "comparisonOrderLabel": "Most registered to least",
+      "comparisonResult": "Rottweiler ranked highest among these five in the AKC’s 2024 registrations."
+    },
+    {
+      "type": "ranking",
+      "answer": "Wild dog relatives · reported weight ranges",
+      "prompt": "Rank from largest upper weight to smallest",
+      "rows": [
+        [
+          "",
+          "Gray wolf",
+          "80.0 kg"
+        ],
+        [
+          "",
+          "African wild dog",
+          "36.0 kg"
+        ],
+        [
+          "",
+          "Coyote",
+          "21.0 kg"
+        ],
+        [
+          "",
+          "Red fox",
+          "14.0 kg"
+        ]
+      ],
+      "options": [],
+      "source": "https://animaldiversity.org/accounts/Canis_lupus/",
+      "attribution": "Animal Diversity Web",
+      "sourceKeys": [
+        "adw-dog-wolf",
+        "adw-dog-wild",
+        "adw-dog-coyote",
+        "adw-dog-fox"
+      ],
+      "sourceVersions": {
+        "adw-dog-wolf": "3c789547f6e7a6289f5e16e774bd899908a3cdd0867a41cb6effa5978aa0dbcd",
+        "adw-dog-wild": "2b6a7c77d8d72dd780d7077a7b938dc23a70df119c415edb144e778217974ea8",
+        "adw-dog-coyote": "9c21a97df929f812ae384ec54aae585d9800e3642457d179243a95f7cef35c29",
+        "adw-dog-fox": "b206b0aa2b8640b40401aa837a43dc58df2f4766eaf4ad90bf9c3bc3028dd6de"
+      },
+      "additionalSources": [],
+      "evidenceSources": [
+        {
+          "url": "https://animaldiversity.org/accounts/Canis_lupus/",
+          "label": "Animal Diversity Web · reference 1"
+        },
+        {
+          "url": "https://animaldiversity.org/accounts/Lycaon_pictus/",
+          "label": "Animal Diversity Web · reference 2"
+        },
+        {
+          "url": "https://animaldiversity.org/accounts/Canis_latrans/",
+          "label": "Animal Diversity Web · reference 3"
+        },
+        {
+          "url": "https://animaldiversity.org/accounts/Vulpes_vulpes/",
+          "label": "Animal Diversity Web · reference 4"
+        }
+      ],
+      "year": "",
+      "detail": "The upper ends of Animal Diversity Web’s body-weight ranges are 80, 36, 21 and 14 kilograms respectively. These are reference ranges across animals, not average weights.",
+      "questionNote": "",
+      "rankingTitle": "Wild dog relatives · reported weight ranges",
+      "rankingDirection": "descending",
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "type": "country-board",
+      "answer": "Top 10 registered dog breeds · AKC · 2024",
+      "prompt": "Find up to 5 of 10 answers",
+      "rows": [
+        [
+          "",
+          "French Bulldog",
+          ""
+        ],
+        [
+          "",
+          "Labrador Retriever",
+          ""
+        ],
+        [
+          "",
+          "Golden Retriever",
+          ""
+        ],
+        [
+          "",
+          "German Shepherd Dog",
+          ""
+        ],
+        [
+          "",
+          "Poodle",
+          ""
+        ],
+        [
+          "",
+          "Dachshund",
+          ""
+        ],
+        [
+          "",
+          "Beagle",
+          ""
+        ],
+        [
+          "",
+          "Rottweiler",
+          ""
+        ],
+        [
+          "",
+          "Bulldog",
+          ""
+        ],
+        [
+          "",
+          "German Shorthaired Pointer",
+          ""
+        ]
+      ],
+      "options": [],
+      "source": "https://www.akc.org/expert-advice/news/most-popular-dog-breeds-2024/",
+      "attribution": "American Kennel Club",
+      "sourceKeys": [
+        "akc-breeds-2024"
+      ],
+      "sourceVersions": {
+        "akc-breeds-2024": "e7d4d466f8cabafd580378d00bcf613bfe96d260284a49a36400c28401c8ac31"
+      },
+      "additionalSources": [],
+      "evidenceSources": [],
+      "year": "2024 AKC registrations",
+      "detail": "Based on American Kennel Club registrations for 2024, not a survey of every US pet or a world dog census. Mixed-breed dogs are outside this pedigreed-breed ranking. Yorkshire Terrier is next at number eleven.",
+      "questionNote": "",
+      "boardTitle": "Top 10 registered dog breeds · AKC · 2024",
+      "boardLimit": 10,
+      "unrankedBoard": false,
+      "hideBoardValues": false,
+      "boardClues": [
+        "Small, upright bat-like ears",
+        "Retriever",
+        "Retriever",
+        "Herding breed",
+        "Curly coat",
+        "Long body, short legs",
+        "Small scent hound",
+        "Black and tan",
+        "Broad head, stocky body",
+        "Sporting dog, short coat"
+      ],
+      "closedSetReason": ""
+    }
+  ],
+  "guessNames": [
+    "French Bulldog",
+    "Labrador Retriever",
+    "Golden Retriever",
+    "German Shepherd Dog",
+    "Poodle",
+    "Dachshund",
+    "Beagle",
+    "Rottweiler",
+    "Bulldog",
+    "German Shorthaired Pointer",
+    "Yorkshire Terrier",
+    "Australian Shepherd",
+    "Cavalier King Charles Spaniel",
+    "Cane Corso",
+    "Pembroke Welsh Corgi",
+    "Doberman Pinscher",
+    "Boxer",
+    "Miniature Schnauzer",
+    "Bernese Mountain Dog",
+    "Shih Tzu",
+    "Great Dane",
+    "Pomeranian",
+    "Boston Terrier",
+    "Miniature American Shepherd",
+    "Havanese",
+    "Siberian Husky",
+    "Chihuahua",
+    "English Springer Spaniel",
+    "Shetland Sheepdog",
+    "Border Collie",
+    "Brittany",
+    "Cocker Spaniel",
+    "Belgian Malinois",
+    "Basset Hound",
+    "Vizsla",
+    "English Cocker Spaniel",
+    "Maltese",
+    "Pug",
+    "Collie",
+    "Mastiff",
+    "West Highland White Terrier",
+    "Shiba Inu",
+    "Rhodesian Ridgeback",
+    "Papillon",
+    "Portuguese Water Dog",
+    "Bichon Frise",
+    "Newfoundland",
+    "Dalmatian",
+    "Australian Cattle Dog",
+    "Whippet",
+    "Wirehaired Pointing Griffon",
+    "Chesapeake Bay Retriever",
+    "Samoyed",
+    "Scottish Terrier",
+    "Weimaraner",
+    "Italian Greyhound",
+    "Giant Schnauzer",
+    "Bloodhound",
+    "Akita",
+    "Cardigan Welsh Corgi",
+    "German Wirehaired Pointer",
+    "Saint Bernard",
+    "Staffordshire Bull Terrier",
+    "Airedale Terrier",
+    "Boykin Spaniel",
+    "Russell Terrier",
+    "Bullmastiff",
+    "Chinese Crested",
+    "Nova Scotia Duck Tolling Retriever",
+    "Biewer Terrier",
+    "Cairn Terrier",
+    "Bull Terrier",
+    "Miniature Pinscher",
+    "Great Pyrenees",
+    "Soft Coated Wheaten Terrier",
+    "Irish Wolfhound",
+    "American Staffordshire Terrier",
+    "Lagotto Romagnolo",
+    "Alaskan Malamute",
+    "Basenji",
+    "Rat Terrier",
+    "Greater Swiss Mountain Dog",
+    "Chinese Shar-Pei",
+    "Brussels Griffon",
+    "Irish Setter",
+    "Anatolian Shepherd Dog",
+    "Pekingese",
+    "Chow Chow",
+    "Old English Sheepdog",
+    "Keeshond",
+    "Standard Schnauzer",
+    "Coton de Tulear",
+    "English Setter",
+    "Lhasa Apso",
+    "Dogo Argentino",
+    "Dogue de Bordeaux",
+    "Flat-Coated Retriever",
+    "Border Terrier",
+    "Leonberger",
+    "Beauceron",
+    "Bouvier des Flandres",
+    "Borzoi",
+    "Japanese Chin",
+    "Norwich Terrier",
+    "Miniature Bull Terrier",
+    "Schipperke",
+    "Belgian Tervuren",
+    "Toy Fox Terrier",
+    "Gordon Setter",
+    "Afghan Hound",
+    "Silky Terrier",
+    "Parson Russell Terrier",
+    "Wire Fox Terrier",
+    "Boerboel",
+    "Manchester Terrier",
+    "American Eskimo Dog",
+    "Tibetan Terrier",
+    "Greyhound",
+    "Xoloitzcuintli",
+    "Spinone Italiano",
+    "English Pointer",
+    "Mudi",
+    "Welsh Terrier",
+    "Norwegian Elkhound",
+    "American Hairless Terrier",
+    "Tibetan Spaniel",
+    "Black Russian Terrier",
+    "Neapolitan Mastiff",
+    "Finnish Lapphund",
+    "Norfolk Terrier",
+    "Belgian Sheepdog",
+    "Bracco Italiano",
+    "German Pinscher",
+    "Bedlington Terrier",
+    "Kerry Blue Terrier",
+    "Irish Terrier",
+    "Bluetick Coonhound",
+    "Welsh Springer Spaniel",
+    "Smooth Fox Terrier",
+    "Bearded Collie",
+    "Saluki",
+    "Barbet",
+    "Icelandic Sheepdog",
+    "Redbone Coonhound",
+    "Briard",
+    "English Toy Spaniel",
+    "Spanish Water Dog",
+    "Tibetan Mastiff",
+    "Clumber Spaniel",
+    "Russian Toy",
+    "Black and Tan Coonhound",
+    "Treeing Walker Coonhound",
+    "Swedish Vallhund",
+    "Löwchen",
+    "Petit Basset Griffon Vendéen",
+    "Lakeland Terrier",
+    "Portuguese Podengo Pequeno",
+    "Australian Terrier",
+    "Wirehaired Vizsla",
+    "Field Spaniel",
+    "Nederlandse Kooikerhondje",
+    "Affenpinscher",
+    "Curly-Coated Retriever",
+    "Kuvasz",
+    "Scottish Deerhound",
+    "Berger Picard",
+    "American Water Spaniel",
+    "Sealyham Terrier",
+    "Pumi",
+    "Irish Red and White Setter",
+    "American English Coonhound",
+    "Puli",
+    "Plott Hound",
+    "Ibizan Hound",
+    "Sussex Spaniel",
+    "Glen of Imaal Terrier",
+    "Irish Water Spaniel",
+    "Entlebucher Mountain Dog",
+    "Skye Terrier",
+    "Dandie Dinmont Terrier",
+    "Polish Lowland Sheepdog",
+    "Chinook",
+    "Harrier",
+    "Norwegian Buhund",
+    "Pharaoh Hound",
+    "Komondor",
+    "Cesky Terrier",
+    "Pyrenean Shepherd",
+    "Lancashire Heeler",
+    "Belgian Laekenois",
+    "Cirnecho dell’Etna",
+    "Azawakh",
+    "American Foxhound",
+    "Finnish Spitz",
+    "Canaan Dog",
+    "Otterhound",
+    "Sloughi",
+    "Norwegian Lundehund",
+    "Grand Basset Griffon Vendeen",
+    "Bergamasco Sheepdog",
+    "English Foxhound",
+    "Gray wolf",
+    "Coyote",
+    "Golden jackal",
+    "African wild dog",
+    "Red fox",
+    "Dingo",
+    "Mixed-breed dog",
+    "Labradoodle",
+    "Goldendoodle",
+    "Cockapoo"
+  ],
+  "aliases": {
+    "frenchie": "french bulldog",
+    "frenchies": "french bulldog",
+    "french bulldog dog": "french bulldog",
+    "lab": "labrador retriever",
+    "labrador": "labrador retriever",
+    "labs": "labrador retriever",
+    "golden": "golden retriever",
+    "golden retrievers": "golden retriever",
+    "german shepherd": "german shepherd dog",
+    "german shepard": "german shepherd dog",
+    "alsatian": "german shepherd dog",
+    "sausage dog": "dachshund",
+    "wiener dog": "dachshund",
+    "doxie": "dachshund",
+    "rottie": "rottweiler",
+    "english bulldog": "bulldog",
+    "gsp": "german shorthaired pointer",
+    "german short hair pointer": "german shorthaired pointer",
+    "german shorthair pointer": "german shorthaired pointer",
+    "labradors": "labrador retriever",
+    "goldens": "golden retriever",
+    "german shepherds": "german shepherd dog",
+    "alsatians": "german shepherd dog",
+    "sausage dogs": "dachshund",
+    "wiener dogs": "dachshund",
+    "doxies": "dachshund",
+    "rotties": "rottweiler",
+    "english bulldogs": "bulldog",
+    "french bulldogs": "french bulldog",
+    "labrador retrievers": "labrador retriever",
+    "german shepherd dogs": "german shepherd dog",
+    "poodles": "poodle",
+    "dachshunds": "dachshund",
+    "beagles": "beagle",
+    "rottweilers": "rottweiler",
+    "bulldogs": "bulldog",
+    "german shorthaired pointers": "german shorthaired pointer"
+  },
+  "editorialNotes": "Removed the implausible 30-year lifespan distractor. Breed heights, color vision and popularity offer different clues. Rottweiler versus other large breeds is a knowledge test; the full breed catalog does not expose just board answers.",
+  "reviewStatus": "Critical author revision; automated/source checks tracked separately; held for user playtesting, not scheduled",
+  "editorialIntent": [
+    "Removed the implausible 30-year lifespan distractor. Breed heights, color vision and popularity offer different clues. Rottweiler versus other large breeds is a knowledge test; the full breed catalog does not expose just board answers."
+  ]
+}

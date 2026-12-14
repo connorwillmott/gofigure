@@ -49,6 +49,18 @@ def outputs():
         slot['edition'] = payload['id']
         pending['dist/content/' + relative] = payload
     assert len(entries) == len({r['id'] for r in entries}) == 15
+    # Explicit additive runway, without altering any established date.
+    for extension in approval.get('countryExtensions', []):
+        assert extension['date'] > max(r['date'] for r in scheduled)
+        assert extension['approvedDate'] <= extension['date']
+        name = extension['payload']; assert name.startswith('content/approved-country-editions/')
+        payload=read(name); assert payload['status']=='approved'
+        relative='themes/'+Path(name).name
+        assert payload['id'] not in {entry['id']for entry in entries}
+        entries.append(dict(id=payload['id'],index=100+len(entries),file=relative,theme=payload['theme']))
+        scheduled.append(dict(date=extension['date'],edition=payload['id']))
+        pending['dist/content/'+relative]=payload
+        approval_dates[payload['id']]=extension['approvedDate']
     manifest['themeEditions'] = entries
     manifest['releaseSchedule'] = scheduled
     pending['dist/content/manifest.json'] = manifest

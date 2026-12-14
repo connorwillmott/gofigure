@@ -1,0 +1,405 @@
+{
+  "id": "HIS-914",
+  "revision": 2,
+  "gameFamily": "history",
+  "theme": "Big Builds",
+  "area": "World History",
+  "entity": "landmark",
+  "entities": "landmarks",
+  "questions": [
+    {
+      "type": "choice",
+      "answer": "Height, in metres",
+      "prompt": "What do the numbers show?",
+      "rows": [
+        [
+          "",
+          "Gateway Arch",
+          "192.0"
+        ],
+        [
+          "",
+          "Statue of Liberty",
+          "93.0"
+        ],
+        [
+          "",
+          "Washington Monument",
+          "169.3"
+        ],
+        [
+          "",
+          "Empire State Building",
+          "443.2"
+        ]
+      ],
+      "options": [
+        "Height, in metres",
+        "Age in years, in 2024",
+        "Number of steps to the top",
+        "Construction cost, in million US dollars"
+      ],
+      "source": "https://www.nps.gov/jeff/learn/historyculture/index.htm",
+      "attribution": "National Park Service",
+      "sourceKeys": [
+        "nps-gateway",
+        "nps-statue-height",
+        "nps-washington-height",
+        "empire-state-height"
+      ],
+      "sourceVersions": {
+        "nps-gateway": "06e3be9777b0ad0098abca5dc6af09e10afda147926a814eb48831765d909896",
+        "nps-statue-height": "c3032520ac135ea9031653b5e17a063afb3b1e9c3ad6ccde04ca02dde657e9b8",
+        "nps-washington-height": "3d7b6b46e470791058fb101262e8273635da5a2f4df436534c382fe96904ca15",
+        "empire-state-height": "96cda4b81f2d39efc44d032cf53108c297aa9ae2a8d8fbcfa72ae37ce1c38a0d"
+      },
+      "additionalSources": [
+        {
+          "url": "https://www.esbnyc.com/about/facts-figures",
+          "label": "esbnyc.com"
+        }
+      ],
+      "evidenceSources": [
+        {
+          "url": "https://www.nps.gov/jeff/learn/historyculture/index.htm",
+          "label": "National Park Service · reference 1"
+        },
+        {
+          "url": "https://www.nps.gov/stli/learn/historyculture/statue-statistics.htm",
+          "label": "National Park Service · reference 2"
+        },
+        {
+          "url": "https://www.nps.gov/wamo/learn/historyculture/index.htm",
+          "label": "National Park Service · reference 3"
+        },
+        {
+          "url": "https://www.esbnyc.com/about/facts-figures",
+          "label": "esbnyc.com · reference 4"
+        }
+      ],
+      "year": "",
+      "detail": "Heights from ground level to the top: the Arch 630 ft, Liberty 305 ft 1 in including its pedestal, Washington Monument 555 ft 5.125 in and Empire State 1,454 ft including its antenna. Imperial measurements are converted to metres.",
+      "questionNote": "Published reference figures",
+      "hideRows": false
+    },
+    {
+      "type": "choice",
+      "answer": "For the World’s Fair",
+      "prompt": "Why was the Eiffel Tower originally built?",
+      "rows": [],
+      "options": [
+        "For the World’s Fair",
+        "A military lookout tower",
+        "A radio broadcasting station",
+        "A monument to a French king"
+      ],
+      "source": "https://www.toureiffel.paris/en/the-monument/history",
+      "attribution": "Eiffel Tower",
+      "sourceKeys": [
+        "eiffel-web"
+      ],
+      "sourceVersions": {
+        "eiffel-web": "4693b86eba00046c14fd2302c27957e4137e1df5d9546254981963b5779cb6b7"
+      },
+      "additionalSources": [],
+      "evidenceSources": [],
+      "year": "1889",
+      "detail": "It was built for the 1889 World’s Fair in Paris. Radio later helped give the tower a lasting practical use.",
+      "questionNote": "Paris · 1889",
+      "hideRows": true
+    },
+    {
+      "type": "odd-one-out",
+      "answer": "Sydney Opera House",
+      "prompt": "Which landmark is newest?",
+      "rows": [
+        [
+          "",
+          "Gateway Arch",
+          "1965",
+          2
+        ],
+        [
+          "",
+          "Eiffel Tower",
+          "1889",
+          4
+        ],
+        [
+          "",
+          "Statue of Liberty",
+          "1886",
+          5
+        ],
+        [
+          "",
+          "Tower Bridge",
+          "1894",
+          3
+        ]
+      ],
+      "options": [],
+      "source": "https://data.unesco.org/api/explore/v2.1/catalog/datasets/whc001/exports/json?lang=en&timezone=UTC",
+      "attribution": "UNESCO",
+      "sourceKeys": [
+        "unesco-open-data",
+        "nps-gateway",
+        "eiffel-web",
+        "liberty-facts",
+        "tower-bridge-history"
+      ],
+      "sourceVersions": {
+        "unesco-open-data": "4631c88f54932dd2e9709fb34d98473f2c43b14b3e779d5cef62d20f3d52699a",
+        "nps-gateway": "06e3be9777b0ad0098abca5dc6af09e10afda147926a814eb48831765d909896",
+        "eiffel-web": "4693b86eba00046c14fd2302c27957e4137e1df5d9546254981963b5779cb6b7",
+        "liberty-facts": "36b2c78220f8c63a1229b794436b1e83b16e1876bbd5abd54ef53e4e904a89bc",
+        "tower-bridge-history": "fd43a47af018018c3d62a92299047443404747a367109400f191e09ea8e9edef"
+      },
+      "additionalSources": [
+        {
+          "url": "https://www.nps.gov/jeff/learn/historyculture/index.htm",
+          "label": "National Park Service"
+        },
+        {
+          "url": "https://www.toureiffel.paris/en/the-monument/history",
+          "label": "Eiffel Tower"
+        },
+        {
+          "url": "https://www.towerbridge.org.uk/about-us",
+          "label": "Tower Bridge"
+        }
+      ],
+      "evidenceSources": [
+        {
+          "url": "https://data.unesco.org/api/explore/v2.1/catalog/datasets/whc001/exports/json?lang=en&timezone=UTC",
+          "label": "UNESCO · reference 1"
+        },
+        {
+          "url": "https://www.nps.gov/jeff/learn/historyculture/index.htm",
+          "label": "National Park Service · reference 2"
+        },
+        {
+          "url": "https://www.toureiffel.paris/en/the-monument/history",
+          "label": "Eiffel Tower · reference 3"
+        },
+        {
+          "url": "https://www.nps.gov/stli/learn/statue-of-liberty-facts.htm",
+          "label": "National Park Service · reference 4"
+        },
+        {
+          "url": "https://www.towerbridge.org.uk/about-us",
+          "label": "Tower Bridge · reference 5"
+        }
+      ],
+      "year": "",
+      "detail": "Sydney Opera House opened in 1973, eight years after the Gateway Arch was completed. The other three opened in the 1800s.",
+      "questionNote": "Completion or public opening",
+      "oddRule": false,
+      "oddOut": {
+        "flag": "",
+        "country": "Sydney Opera House",
+        "value": "1973",
+        "rank": 1
+      },
+      "oddThreshold": true,
+      "comparisonPrompt": "Which landmark is newest?",
+      "comparisonLabel": "Newest",
+      "comparisonOrderLabel": "Newest to oldest",
+      "comparisonResult": "Sydney Opera House is the newest of these five landmarks."
+    },
+    {
+      "type": "ranking",
+      "answer": "European landmarks · total height",
+      "prompt": "Rank from tallest to shortest",
+      "rows": [
+        [
+          "",
+          "Eiffel Tower",
+          "330.0 m"
+        ],
+        [
+          "",
+          "Cologne Cathedral",
+          "157.2 m"
+        ],
+        [
+          "",
+          "Elizabeth Tower · Big Ben",
+          "96.3 m"
+        ],
+        [
+          "",
+          "Arc de Triomphe",
+          "50.0 m"
+        ]
+      ],
+      "options": [],
+      "source": "https://www.toureiffel.paris/en/news/history-and-culture/why-does-eiffel-tower-change-size",
+      "attribution": "Eiffel Tower",
+      "sourceKeys": [
+        "eiffel-size",
+        "cologne-height",
+        "parliament-tower-height",
+        "arc-height"
+      ],
+      "sourceVersions": {
+        "eiffel-size": "af605de77872d98753a7bc81d93a32ff3a7c1fe5fb3abb8b3f4cd2abc79a202f",
+        "cologne-height": "19e98e4b3b23f9459041d7329eabd4a815d81b32fe34c42f8c3a8a9a815b88c0",
+        "parliament-tower-height": "edfebf92bcb092247d397bc51aec6d520f9cf28ddda8f4cdb39b086eb0aea0ef",
+        "arc-height": "5e4e5c9ed8e4711c88cd54572bdff6cfb5ae534e6bb124c8609df06993257f31"
+      },
+      "additionalSources": [
+        {
+          "url": "https://www.koelner-dom.de/erleben/der-dom-in-zahlen",
+          "label": "Cologne Cathedral"
+        },
+        {
+          "url": "https://www.parliament.uk/about/living-heritage/building/palace/architecture/palacestructure/towers-of-parliament/",
+          "label": "UK Parliament"
+        },
+        {
+          "url": "https://www.paris-arc-de-triomphe.fr/en/visit/practical-information",
+          "label": "Centre des monuments nationaux"
+        }
+      ],
+      "evidenceSources": [],
+      "year": "Published reference heights · Eiffel antenna added 2022",
+      "detail": "Heights are measured to each structure’s top. The Eiffel Tower includes its antennas; Cologne’s figure is its taller south tower. Big Ben is the bell inside Elizabeth Tower.",
+      "questionNote": "Published reference heights · Eiffel antenna added 2022",
+      "rankingTitle": "European landmarks · total height",
+      "rankingDirection": "descending",
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "type": "country-board",
+      "answer": "The seven New 7 Wonders · 2007 vote",
+      "prompt": "Find up to 5 of 7 answers",
+      "rows": [
+        [
+          "",
+          "Great Wall of China",
+          ""
+        ],
+        [
+          "",
+          "Petra",
+          ""
+        ],
+        [
+          "",
+          "Christ the Redeemer",
+          ""
+        ],
+        [
+          "",
+          "Machu Picchu",
+          ""
+        ],
+        [
+          "",
+          "Chichen Itza",
+          ""
+        ],
+        [
+          "",
+          "Colosseum",
+          ""
+        ],
+        [
+          "",
+          "Taj Mahal",
+          ""
+        ]
+      ],
+      "options": [],
+      "source": "https://world.new7wonders.com/wonders/",
+      "attribution": "New7Wonders",
+      "sourceKeys": [
+        "new-seven-wonders"
+      ],
+      "sourceVersions": {
+        "new-seven-wonders": "60f56615d007121220fb4149f2188599d8a0b7ee7f3b2d6d53a8b3872b36204a"
+      },
+      "additionalSources": [],
+      "evidenceSources": [],
+      "year": "2007 New 7 Wonders vote",
+      "detail": "These seven winners were announced in Lisbon on July 7, 2007. This was a public vote organized by New 7 Wonders, separate from UNESCO’s World Heritage List and the traditional ancient wonders.",
+      "questionNote": "",
+      "boardTitle": "The seven New7Wonders · 2007 vote",
+      "boardLimit": 7,
+      "unrankedBoard": true,
+      "hideBoardValues": true,
+      "boardClues": [
+        "China",
+        "Jordan",
+        "Brazil",
+        "Peru",
+        "Mexico",
+        "Italy",
+        "India"
+      ],
+      "closedSetReason": ""
+    }
+  ],
+  "guessNames": [
+    "Great Wall of China",
+    "Petra",
+    "Christ the Redeemer",
+    "Machu Picchu",
+    "Chichen Itza",
+    "Colosseum",
+    "Taj Mahal",
+    "Great Pyramid of Giza",
+    "Hanging Gardens of Babylon",
+    "Statue of Zeus at Olympia",
+    "Temple of Artemis at Ephesus",
+    "Colossus of Rhodes",
+    "Lighthouse of Alexandria",
+    "Eiffel Tower",
+    "Tower Bridge",
+    "Gateway Arch",
+    "Sydney Opera House",
+    "Tower of London",
+    "Palace of Versailles",
+    "Acropolis of Athens",
+    "Grand Canyon",
+    "Statue of Liberty",
+    "Stonehenge",
+    "Angkor Wat",
+    "Hagia Sophia",
+    "Alhambra",
+    "Neuschwanstein Castle",
+    "Kremlin",
+    "St. Basil’s Cathedral",
+    "Easter Island",
+    "Moai",
+    "Sagrada Familia",
+    "Burj Khalifa",
+    "Big Ben",
+    "Pantheon",
+    "Leaning Tower of Pisa",
+    "Mount Rushmore",
+    "Golden Gate Bridge"
+  ],
+  "aliases": {
+    "great wall": "great wall of china",
+    "wall of china": "great wall of china",
+    "cristo redentor": "christ the redeemer",
+    "christ redeemer": "christ the redeemer",
+    "chichen itza": "chichen itza",
+    "machu pichu": "machu picchu",
+    "roman colosseum": "colosseum",
+    "coliseum": "colosseum",
+    "taj": "taj mahal"
+  },
+  "editorialNotes": "Removed the pre-answer pedestal/antenna hint. Separate landmark sets preserve the height ranking. The New7Wonders board uses a broad landmark catalog; familiarity with travel landmarks helps.",
+  "reviewStatus": "Critical author revision; automated/source checks tracked separately; held for user playtesting, not scheduled",
+  "editorialIntent": [
+    "Removed the pre-answer pedestal/antenna hint. Separate landmark sets preserve the height ranking. The New7Wonders board uses a broad landmark catalog; familiarity with travel landmarks helps."
+  ]
+}

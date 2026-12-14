@@ -1,0 +1,271 @@
+{
+  "id": "POP-014",
+  "revision": 1,
+  "theme": "The Lord of the Rings · The Fellowship",
+  "area": "Movies",
+  "hook": "A ring, a journey and nine companions.",
+  "entity": "answer",
+  "entities": "answers",
+  "questions": [
+    {
+      "type": "choice",
+      "answer": "Runtime in minutes",
+      "year": "Checked December 2026",
+      "source": "https://www.warnerbros.com/movies/lord-rings-fellowship-ring",
+      "attribution": "Warner Bros. · Middle-earth film records",
+      "additionalSources": [],
+      "sourceKeys": [
+        "runway-lotr-times"
+      ],
+      "detail": "Full theatrical cuts, including credits. The extended editions are longer.",
+      "rows": [
+        [
+          "",
+          "The Fellowship of the Ring",
+          "178"
+        ],
+        [
+          "",
+          "The Two Towers",
+          "179"
+        ],
+        [
+          "",
+          "The Return of the King",
+          "201"
+        ],
+        [
+          "",
+          "An Unexpected Journey",
+          "169"
+        ]
+      ],
+      "options": [
+        "Runtime in minutes",
+        "Budget in millions of dollars",
+        "US opening weekend in millions of dollars",
+        "Days shown in US cinemas"
+      ],
+      "prompt": "What do the numbers show?",
+      "questionNote": "Theatrical versions · 2001–2012",
+      "hideRows": false
+    },
+    {
+      "type": "choice",
+      "answer": "Mount Doom",
+      "year": "Checked December 2026",
+      "source": "https://www.tolkienestate.com/painting/the-lord-of-the-rings/",
+      "attribution": "Tolkien Estate · Middle-earth",
+      "additionalSources": [],
+      "sourceKeys": [
+        "runway-lotr-places"
+      ],
+      "detail": "The Ring must be taken to the fire of Mount Doom, where it was made.",
+      "rows": [],
+      "options": [
+        "Mount Doom",
+        "Rivendell",
+        "Minas Tirith",
+        "Isengard"
+      ],
+      "prompt": "Where must the One Ring be destroyed?",
+      "questionNote": "",
+      "hideRows": true
+    },
+    {
+      "type": "odd-one-out",
+      "answer": "Mordor",
+      "year": "Checked December 2026",
+      "source": "https://www.tolkienestate.com/painting/the-lord-of-the-rings/",
+      "attribution": "Tolkien Estate · Middle-earth",
+      "additionalSources": [],
+      "sourceKeys": [
+        "runway-lotr-places"
+      ],
+      "detail": "Mordor is Sauron’s realm. The others house Elves in Tolkien’s Middle-earth.",
+      "rows": [
+        [
+          "",
+          "Rivendell",
+          "Elven home"
+        ],
+        [
+          "",
+          "Lothlórien",
+          "Elven home"
+        ],
+        [
+          "",
+          "Mirkwood",
+          "Elven home"
+        ],
+        [
+          "",
+          "The Grey Havens",
+          "Elven home"
+        ]
+      ],
+      "options": [],
+      "prompt": "Which place isn’t an Elven home?",
+      "questionNote": "",
+      "oddRule": true,
+      "oddOut": {
+        "flag": "",
+        "country": "Mordor",
+        "value": "Sauron’s realm"
+      }
+    },
+    {
+      "type": "ranking",
+      "answer": "Middle-earth films · first release",
+      "year": "Checked December 2026",
+      "source": "https://www.warnerbros.com/movies/lord-rings-fellowship-ring",
+      "attribution": "Warner Bros. · Middle-earth film records",
+      "additionalSources": [],
+      "sourceKeys": [
+        "runway-lotr-times"
+      ],
+      "detail": "First theatrical release years. The Hobbit films were released after the Lord of the Rings trilogy, even though their story comes earlier.",
+      "rows": [
+        [
+          "",
+          "The Fellowship of the Ring",
+          "2001"
+        ],
+        [
+          "",
+          "The Return of the King",
+          "2003"
+        ],
+        [
+          "",
+          "An Unexpected Journey",
+          "2012"
+        ],
+        [
+          "",
+          "The Battle of the Five Armies",
+          "2014"
+        ]
+      ],
+      "options": [],
+      "prompt": "Rank from oldest to newest",
+      "rankingTitle": "Middle-earth films · first release",
+      "questionNote": "",
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "rankingDirection": "ascending"
+    },
+    {
+      "type": "country-board",
+      "answer": "The nine members of the Fellowship",
+      "year": "Checked December 2026",
+      "source": "https://www.youtube.com/watch?v=_nZdmwHrcnw",
+      "attribution": "Warner Bros. · The Fellowship of the Ring",
+      "additionalSources": [
+        {
+          "url": "https://www.tolkienestate.com/writing/the-lord-of-the-rings/",
+          "label": "Tolkien Estate · The Lord of the Rings"
+        }
+      ],
+      "sourceKeys": [
+        "runway-fellowship",
+        "runway-tolkien"
+      ],
+      "detail": "The nine who leave Rivendell together. Bilbo, Elrond and Gollum are outside this company. First names and familiar nicknames are accepted.",
+      "rows": [
+        [
+          "",
+          "Frodo Baggins",
+          ""
+        ],
+        [
+          "",
+          "Samwise Gamgee",
+          ""
+        ],
+        [
+          "",
+          "Merry Brandybuck",
+          ""
+        ],
+        [
+          "",
+          "Pippin Took",
+          ""
+        ],
+        [
+          "",
+          "Aragorn",
+          ""
+        ],
+        [
+          "",
+          "Boromir",
+          ""
+        ],
+        [
+          "",
+          "Legolas",
+          ""
+        ],
+        [
+          "",
+          "Gimli",
+          ""
+        ],
+        [
+          "",
+          "Gandalf",
+          ""
+        ]
+      ],
+      "options": [],
+      "boardTitle": "The nine members of the Fellowship",
+      "boardLimit": 9,
+      "unrankedBoard": true,
+      "hideBoardValues": true,
+      "boardClues": [],
+      "boardHintNote": ""
+    }
+  ],
+  "guessNames": [
+    "Aragorn",
+    "Arwen",
+    "Bilbo Baggins",
+    "Boromir",
+    "Elrond",
+    "Faramir",
+    "Frodo Baggins",
+    "Gandalf",
+    "Gimli",
+    "Gollum",
+    "Legolas",
+    "Merry Brandybuck",
+    "Pippin Took",
+    "Samwise Gamgee",
+    "Saruman",
+    "Théoden",
+    "Éowyn"
+  ],
+  "aliases": {
+    "frodo": "frodo baggins",
+    "sam": "samwise gamgee",
+    "samwise": "samwise gamgee",
+    "sam gamgee": "samwise gamgee",
+    "merry": "merry brandybuck",
+    "meriadoc": "merry brandybuck",
+    "meriadoc brandybuck": "merry brandybuck",
+    "pippin": "pippin took",
+    "peregrin": "pippin took",
+    "peregrin took": "pippin took",
+    "strider": "aragorn",
+    "gandalf the grey": "gandalf",
+    "gandalf the white": "gandalf"
+  },
+  "editorialNotes": "Two familiar theatrical trilogies; story and cast board use no extended-cut trivia. No five-answer leak."
+}
