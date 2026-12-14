@@ -30,16 +30,31 @@ test('sign-out clears notification counts and ignores a late inbox reply',async(
 
 test('a failed inbox refresh offers retry instead of presenting stale requests',async({page})=>{await fixture(page);await page.route('**/api/social?action=friend-inbox',r=>r.fulfill({status:503,json:{error:'Offline'}}));await page.getByRole('button',{name:'Friend requests, 1 pending',exact:true}).click();const d=page.getByRole('dialog',{name:'Friend requests',exact:true});await expect(d.getByRole('button',{name:'Try again',exact:true})).toBeVisible();await expect(d.locator('.player-list')).toHaveCount(0);});
 
-test('public hidden achievements show the icon and name without clues or methods',async({page})=>{await fixture(page,{sharing:true,pending:false});await page.locator('#game [data-player-id]').click();const d=page.getByRole('dialog',{name:'Maya'}),hidden=d.locator('.is-hidden-achievement');await expect(hidden.getByRole('heading',{name:'Peaked Early',exact:true})).toBeVisible();await expect(hidden.locator('p,small')).toHaveCount(0);await expect(hidden.locator('[data-badge="peaked-early"]')).toBeVisible();await page.screenshot({path:'outputs/player-network/local-hidden-public-profile.png'});});
+test('public hidden achievements show a subtitle and italic hint without unlock methods',async({page})=>{await fixture(page,{sharing:true,pending:false});await page.locator('#game [data-player-id]').click();const d=page.getByRole('dialog',{name:'Maya'}),hidden=d.locator('.is-hidden-achievement');await expect(hidden.getByRole('heading',{name:'Peaked Early',exact:true})).toBeVisible();await expect(hidden.locator('p')).toHaveText(require('../../dist/achievements').lookup('peaked-early').description);await expect(hidden.locator('small em')).toHaveText('Hidden achievement · Find it to unlock it');await expect(hidden.locator('small em')).toHaveCSS('font-style','italic');await expect(hidden).not.toContainText(require('../../dist/achievements').lookup('peaked-early').unlock);await expect(hidden.locator('[data-badge="peaked-early"]')).toBeVisible();await page.screenshot({path:'outputs/player-network/local-hidden-public-profile.png'});});
 
 for(const width of [320,390,1280])test('pending profile keeps cancellation secondary and usable at '+width,async({page})=>{
  await page.setViewportSize({width,height:600});const f=await fixture(page,{pending:false});await page.getByRole('button',{name:'Find players',exact:true}).click();const search=page.getByRole('dialog',{name:'Find players'});await search.getByRole('searchbox').fill('Maya');await search.getByRole('button',{name:'Add friend',exact:true}).click();await search.getByRole('button',{name:'Maya',exact:true}).click();const profile=page.getByRole('dialog',{name:'Maya',exact:true}),cancel=profile.getByRole('button',{name:'Cancel request',exact:true});await expect(profile.getByText('Request sent',{exact:true})).toBeVisible();await expect(cancel).toHaveCSS('border-top-color','rgba(0, 0, 0, 0)');expect((await cancel.boundingBox()).height).toBeGreaterThanOrEqual(44);expect(await profile.evaluate(e=>e.scrollWidth<=e.clientWidth)).toBe(true);await cancel.click();await expect(page.getByRole('dialog',{name:'Maya',exact:true}).getByRole('button',{name:'Add friend',exact:true})).toBeVisible();expect(f.calls.filter(c=>c.action==='friend-respond')).toEqual([{action:'friend-respond',data:{id:requestId,decision:'cancel'}}]);expect(f.errors).toEqual([]);
 });
 
-test('the new hidden completion badge exposes only its name on another player profile',async({page})=>{
+test('the hidden completion badge shows its subtitle without the unlock method on another profile',async({page})=>{
  await fixture(page,{sharing:true,pending:false});await page.route('**/api/social?action=player-profile*',r=>r.fulfill({json:{playerId:id,name:'Maya',relationship:'none',sharing:true,achievements:['extra-credit','i-was-done','branching-out-level-6'],experience:{xp:1200,level:13}}}));
  await page.locator('#game [data-player-id]').click();const profile=page.getByRole('dialog',{name:'Maya',exact:true});
- const hidden=profile.locator('.is-hidden-achievement');await expect(hidden.getByRole('heading',{name:'I Was Done',exact:true})).toBeVisible();await expect(hidden.locator('p,small')).toHaveCount(0);
+ const hidden=profile.locator('.is-hidden-achievement');await expect(hidden.getByRole('heading',{name:'I Was Done',exact:true})).toBeVisible();await expect(hidden.locator('p')).toHaveText('You were given permission to leave.');await expect(hidden.locator('small em')).toHaveText('Hidden achievement · Find it to unlock it');
  await expect(profile.locator('[data-badge="extra-credit"]')).toBeVisible();await expect(profile.locator('[data-badge="branching-out"]')).toBeVisible();
  await expect(profile).not.toContainText('Finish all available games');
+});
+
+for(const width of [390,1280])test(`mixed public achievement rows have matching hierarchy at ${width}px`,async({page})=>{
+ await page.setViewportSize({width,height:1000});await fixture(page,{sharing:true,pending:false});
+ await page.route('**/api/social?action=player-profile*',r=>r.fulfill({json:{playerId:id,name:'Maya',relationship:'friends',sharing:true,achievements:['hat-trick','so-close','full-house','late-bloomer','board-certified','plus-one'],experience:{xp:1200,level:13}}}));
+ await page.locator('#game [data-player-id]').click();const profile=page.getByRole('dialog',{name:'Maya',exact:true});
+ await expect(profile.locator('.player-earned article')).toHaveCount(6);
+ for(const row of await profile.locator('.player-earned .is-hidden-achievement').all()){await expect(row.locator('p')).not.toBeEmpty();await expect(row.locator('small em')).toHaveText('Hidden achievement · Find it to unlock it');await expect(row).toHaveCSS('align-items','start');}
+ expect(await profile.evaluate(e=>e.scrollWidth<=e.clientWidth)).toBe(true);await page.screenshot({path:`outputs/hidden-profiles/public-${width}.png`,fullPage:true});
+});
+
+test('your own leaderboard profile card explains earned hidden badges',async({page})=>{
+ await fixture(page,{sharing:true,pending:false});await page.route('**/api/social?action=player-profile*',r=>r.fulfill({json:{playerId:id,name:'Maya',relationship:'self',sharing:true,achievements:['i-was-done'],experience:{xp:1200,level:13}}}));
+ await page.locator('#game [data-player-id]').click();const profile=page.getByRole('dialog',{name:'Maya',exact:true}),award=require('../../dist/achievements').lookup('i-was-done');
+ await expect(profile.locator('.is-hidden-achievement small')).toHaveText(award.unlock);await expect(profile.locator('.is-hidden-achievement p')).toHaveText(award.description);await expect(profile).not.toContainText('Find it to unlock it');
 });

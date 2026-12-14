@@ -265,7 +265,13 @@
 
 ### Category achievements — December 13 release
 - Branching Out now levels up after 2, 4 and 6 categories. Added visible Extra Credit for an accepted For fun completion, and hidden I Was Done for completing every available game on a day with more than 4 games. These do not change competitive points or the four-game completion awards.
-- Both new badges use custom artwork in the existing badge system. I Was Done remains absent from locked goals and reveals only its name/art on public profiles. Existing badge families and earned IDs remain valid; level-up celebrations reuse the existing grouped notice.
+- Both new badges use custom artwork in the existing badge system. I Was Done remains absent from locked goals. Public profiles show its name, artwork, funny description and a generic hidden-achievement hint; the owner can read the earned requirement. Existing badge families and earned IDs remain valid; level-up celebrations reuse the existing grouped notice.
 - Server-only counters derive from accepted published results. A separate additive migration and disposable database scenarios cover incomplete sets, replay, legacy four-game days, future/unpublished results, imports and account boundaries. User approved the preview and authorized deployment. Applied the additive extra-game achievement counters migration; publishing the badge client/API together as a follow-up to the six-game release.
 - Local preview: `outputs/selection-badges/achievement-badges.png`; private celebrations and public-hidden privacy checked at phone widths.
 - Release validation: 239 unit/API tests, 47 focused badge/profile/notice browser scenarios and 13 new counter scenarios passed, together with the existing database privacy and choose-four suites. Hidden methods stay absent from public profiles and celebrations.
+
+
+### Hidden achievement profile details — December 13
+- Public player cards now give hidden badges the same hierarchy as other earned badges: name, funny subtitle and a smaller italic “Hidden achievement · Find it to unlock it” line. Badge/text alignment is consistent at phone and desktop widths; actual unlock rules stay hidden from other players.
+- Your own achievement page and your own leaderboard profile card show how you earned each hidden badge once earned. Locked hidden badges remain absent. Featured and completed-tier requirements show the earned level accurately.
+- Validation: 240 unit/API checks and 88 focused browser scenarios passed across public/private profiles, award notices and leaderboard flows. Deterministic publication checks passed. Cache versions updated across public pages and the shared leaderboard overlay. No database, scoring or game-content changes.

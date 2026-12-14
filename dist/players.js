@@ -45,7 +45,7 @@
    else button('Add friend',async()=>{await request(id);openPlayer(id);});
    const earned=body.querySelector('.player-earned');
    if(!p.sharing){earned.insertAdjacentHTML('beforeend','<p>Achievements are private.</p>');}
-   else {const items=(p.achievements||[]).map(id=>awards.lookup(id)).filter(Boolean);earned.insertAdjacentHTML('beforeend',items.length?items.map(a=>'<article'+(awards.isHidden(a.id)?' class="is-hidden-achievement"':'')+'>'+awards.badge(a,true)+'<div><h4>'+esc(a.name)+'</h4>'+(awards.isHidden(a.id)?'':'<p>'+esc(a.description)+'</p><small>'+esc(a.unlock)+'</small>')+'</div></article>').join(''):'<p>No achievements yet.</p>');}
+   else {const items=(p.achievements||[]).map(id=>awards.lookup(id)).filter(Boolean);earned.insertAdjacentHTML('beforeend',items.length?items.map(a=>'<article'+(awards.isHidden(a.id)?' class="is-hidden-achievement"':'')+'>'+awards.badge(a,true)+'<div><h4>'+esc(a.name)+'</h4>'+'<p>'+esc(a.description)+'</p><small>'+(awards.isHidden(a.id)&&p.relationship!=='self'?'<em>Hidden achievement · Find it to unlock it</em>':esc(a.unlock))+'</small>'+'</div></article>').join(''):'<p>No achievements yet.</p>');}
   }catch{if(d.isConnected)error(body,()=>openPlayer(id));}
  }
  function openSearch(){const {d,body}=modal('Find players');if(!social.user){signIn(body,'search');return;}
