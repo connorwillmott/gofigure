@@ -1,5 +1,10 @@
 # Go Figure roadmap
 
+## Avatar follow-up — approved release
+- Added the ten approved illustrations, including the simplified Top banana, to the shared twenty-avatar catalog and picker. Original artwork/IDs are unchanged. A narrow constraint migration accepts the new IDs while retaining photo ownership, UUID, file-extension and version checks. Hosted version `20261214221636_more_player_avatars` is applied; hashes confirm all 18 profiles, 248 results and 12 game selections are preserved.
+- Initials now use a centered capital-letter baseline with no extra tracking. The account sharing-info control uses one SVG instead of separately positioned type and a CSS circle. Public pages, inline leaderboards and source templates use fresh asset versions.
+- 314 unit/API checks,51 focused browser checks, clean database replay with all 20 preset saves and existing-photo/preset preservation, and the isolated crop/upload/reload/delete session pass. Phone/desktop widths 320/390/1280 were checked. No daily question, calendar, scoring, privacy choice or saved-progress changes. Release notes: `docs/player-avatars/FOLLOWUP.md`.
+
 ## Player pictures — production integration
 - User approved including optional profile photos and ten default avatars with the release. Integrated the reviewed avatar branch while preserving the desktop/mobile loading and heading-spacing fixes. Ten presets, cropped photo uploads, private storage, per-user photo limits, version guards, cleanup and account-deletion handling are verified. The avatar migration is applied with all 248 existing results and 12 selections preserved.314 unit/API,106 combined browser and43 targeted checks pass, plus real local upload/delete sessions; repeatable photo checks are now in CI. Baseball remains removed. See `docs/player-avatars/RELEASE.md`.
 
