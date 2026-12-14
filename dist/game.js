@@ -17,9 +17,9 @@ const questionStyle = baseball ? "baseball" : popCulture ? "pop-culture" : footb
 const gameId = catalog.gameId || (baseball ? "mlb" : popCulture ? "pop" : football ? "nfl" : "country");
 const defaultGameName = catalog.gameName || (baseball ? "MLB" : popCulture ? "Pop Culture" : football ? "NFL" : "World");
 // Local authoring previews reuse the live renderer without posing as Pop Culture.
-const reviewLabel = reviewMode && ["World History", "Nature & Science"].includes(catalog.reviewLabel) ? catalog.reviewLabel : null;
-const gameName = reviewLabel || defaultGameName;
-const theme = payload.theme || "";
+const reviewLabel = reviewMode && ["World History", "History", "Nature & Science"].includes(catalog.reviewLabel) ? catalog.reviewLabel : null;
+const gameName = reviewLabel === "World History" ? "History" : reviewLabel || defaultGameName;
+const theme = catalog.themeLabel || payload.theme || "";
 const forFun = () => !reviewMode && !!gameDate && window.GoFigureDailySelection && !window.GoFigureDailySelection.isScored(gameId,gameDate);
 const forFunNote = () => forFun() ? `<p class="message for-fun-note">For fun · Your daily total stays unchanged.</p>` : "";
 const showFootballBoardHints = football && !baseball && footballBoardUsesTeamHints(edition, theme);
@@ -229,7 +229,7 @@ async function startDailyGame() {
   save();
   show("heading", undefined, true);
 }
-const {normalize, canonicalCountry, countrySuggestions, resolveCatalogGuess} = window.GoFigureText;
+const {normalize, canonicalCountry, countrySuggestions, resolveCatalogGuess, boardSuggestionMode, boardSuggestions} = window.GoFigureText;
 const countryRegionNames = new Intl.DisplayNames(["en"],{type:"region"});
 const countryNameOverrides = {
   CN:"China", CV:"Cape Verde (Cabo Verde)", CG:"Republic of the Congo (Congo-Brazzaville)",
@@ -533,8 +533,11 @@ function boardScore(round) {
 function boardReport(puzzle, round) {
   return `You found ${(round.hits || []).length} of ${puzzle.boardLimit} ${entities} on the board.${(boardAssistsEnabled || boardContextEnabled) && round.lastMissFeedback ? ` Last guess: ${round.lastMissFeedback}` : ""}`;
 }
+function boardHasSuggestions(puzzle) {
+  return boardSuggestionMode(entityGame ? footballGuessCatalog : countryCatalog, puzzle.boardLimit, puzzle.suggestions ?? true) !== "recall";
+}
 function countryGuessView(status, remaining) {
-  const suggestions = puzzles[state.index]?.suggestions !== false;
+  const suggestions = boardHasSuggestions(puzzles[state.index]);
   return `<form id="country-guess-form" autocomplete="off">
     <div class="country-autocomplete">
       <input aria-label="${popCulture ? "Guess an answer" : `Guess a ${entity}`}" aria-describedby="guess-help" ${suggestions ? 'aria-autocomplete="list" aria-controls="country-suggestions" aria-expanded="false" role="combobox"' : ""} name="guess"
@@ -702,8 +705,9 @@ function welcomeBaseball() {
 function welcomePopCulture() {
   if (catalog.introArt) return `<img class="pop-intro-art" src="${catalog.introArt}" alt="${catalog.introAlt || gameName}" width="640" height="180">`;
   if (reviewLabel) {
-    const name = reviewLabel === "World History" ? "history" : "nature-science";
-    return `<img class="pop-intro-art" src="/new-games/assets/${name}.svg" alt="${reviewLabel === "World History" ? "A column, a globe and a timeline" : "A leaf, a planet and an atom"}" width="640" height="180">`;
+    const historyReview = reviewLabel === "World History" || reviewLabel === "History";
+    const name = historyReview ? "history" : "nature-science";
+    return `<img class="pop-intro-art" src="/new-games/assets/${name}.svg" alt="${historyReview ? "A column, a globe and a timeline" : "A leaf, a planet and an atom"}" width="640" height="180">`;
   }
   return `<svg class="pop-intro-art" viewBox="0 0 640 180" role="img" aria-label="A record, a movie frame, a book and a game controller"><g fill="none" stroke="currentColor" stroke-width="3"><circle cx="95" cy="90" r="58"/><circle cx="95" cy="90" r="39"/><circle cx="95" cy="90" r="12"/><path d="M179 39h110v102H179z M179 56h110 M179 124h110 M200 39v17 M224 39v17 M248 39v17 M271 39v17 M200 124v17 M224 124v17 M248 124v17 M271 124v17"/><path d="m219 72 29 18-29 18z" fill="currentColor"/><path d="M330 43q34-12 65 0 31-12 65 0v97q-34-12-65 0-31-12-65 0z M395 43v97 M344 65h35 M344 79h35 M409 65h35 M409 79h35"/><path d="M513 64q-15 0-18 17l-8 40q-3 20 14 13l20-20h48l20 20q17 7 14-13l-8-40q-3-17-18-17z M514 83v22 M503 94h22"/><circle cx="574" cy="88" r="3" fill="currentColor"/><circle cx="585" cy="101" r="3" fill="currentColor"/></g><circle class="pop-needle" cx="95" cy="90" r="5"/></svg>`;
 }
@@ -736,6 +740,7 @@ function show(focus, answerHaptic, questionTransition = false) {
     game.querySelector("#start").onclick = startDailyGame;
     if (!entityGame) showAtlasWhenReady(game.querySelector(".atlas-route"));
     startWelcomeMotion();
+    window.GoFigureGuestScores?.welcome(game.querySelector('.welcome'));
     if (focus) focusScreenStart(theme ? "#daily-theme-title" : "#start");
     return;
   }
@@ -778,7 +783,7 @@ function show(focus, answerHaptic, questionTransition = false) {
     }
     const celebrate = questionTransition && !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     game.innerHTML = `
-      <section class="results${celebrate ? " is-celebrating" : ""}">
+      <section class="results${celebrate ? " is-celebrating" : ""}" data-game-date="${gameDate||''}">
       ${forFunNote()}
       <div class="scorecard-top"><h2 class="scorecard-total" tabindex="-1" aria-label="${total} / ${MAX_GAME_POINTS}"><span aria-hidden="true"><span class="scorecard-number${total ? " has-points" : ""}"><span data-final-score>${celebrate && total ? 0 : total}</span></span> / ${MAX_GAME_POINTS}</span></h2><p class="scorecard-heading">${scorecardHeadline(total)}</p>${reviewMode ? "" : '<div class="scorecard-streak" data-daily-streak></div>'}</div>
       <details class="scorecard-breakdown"><summary id="review-answers" role="button" aria-label="Review answers">Review answers</summary>
@@ -972,7 +977,7 @@ function show(focus, answerHaptic, questionTransition = false) {
     const countryGuessForm = game.querySelector("#country-guess-form");
     if (countryGuessForm) {
       const input = countryGuessForm.elements.guess;
-      const suggestions = puzzle.suggestions !== false;
+      const suggestions = boardHasSuggestions(puzzle);
       const list = countryGuessForm.querySelector("#country-suggestions");
       const status = game.querySelector(".guess-status");
       const help = game.querySelector("#guess-help");
@@ -1071,7 +1076,7 @@ function show(focus, answerHaptic, questionTransition = false) {
       input.addEventListener("input", () => {
         delete input.dataset.countryCode;
         if (!suggestions) { closeSuggestions(); return; }
-        const matches = countrySuggestions(input.value, entityGame ? footballGuessCatalog : countryCatalog);
+        const matches = boardSuggestions(input.value, entityGame ? footballGuessCatalog : countryCatalog, puzzle.boardLimit, puzzle.suggestions ?? true);
         list.innerHTML = matches.map((country, index) => `<li id="country-suggestion-${index}" role="option" aria-selected="false" data-country-suggestion="${index}" data-country-code="${country.code}" data-country-name="${encodeURIComponent(country.name)}"><span aria-hidden="true">${country.flag}</span> ${country.name}</li>`).join("");
         list.hidden = matches.length === 0;
         input.setAttribute("aria-expanded", String(matches.length > 0));
@@ -1226,10 +1231,12 @@ if (firstVisit) {
   } catch {}
 }
 
-show();
+const account=window.GoFigureSocial?.user,officialRecord=account&&gameDate?(window.GoFigureSocial.results?.[gameId+':'+gameDate]||Object.values(window.GoFigureHistory?.read(gameStorage).records||{}).find(r=>r.release===gameId+':'+gameDate&&r.edition===edition)):null;
+const waitingForSavedScore=!reviewMode&&!!officialRecord&&(!state||state.index!==5||!state.socialAccepted||state.rounds.reduce((sum,r)=>sum+(r.score||0),0)!==officialRecord.score);
+if(waitingForSavedScore){roundTrack.hidden=true;progress.textContent='';game.innerHTML='<section class="score-restore" aria-busy="true"><p role="status">Loading your saved score…</p></section>';}else show();
 const initialSocialState=JSON.stringify(state);
-if(!reviewMode && window.GoFigureSocial?.user){
-  window.GoFigureSocialGameReady=(async()=>{try {
+if(!reviewMode && account){
+  const restoreAccountScore=async()=>{try {
     const accepted=await window.GoFigureSocial.review(gameId);
     if(accepted?.transcript && JSON.stringify(state)===initialSocialState){
       window.GoFigureSocial.recordActivity?.('score-revisit',{game:gameId,date:gameDate});
@@ -1243,9 +1250,10 @@ if(!reviewMode && window.GoFigureSocial?.user){
         else if(i===3){round.order=answer.gaveUp?round.order:answer.order;round.submittedOrder=round.order;round.correctOrder=rankingIndices(puzzle);round.rankingScoring="pairs";const result=rankingScore(round.order,round.correctOrder);round.pairReport=`${result.right} of ${result.pairs} pairs in the right order.`;}
         else {round.socialGuesses=answer.guesses;round.guesses=answer.guesses.map((x,j)=>Number.isInteger(x)?entityGame?footballGuessKey(puzzle.rows[x][1]):canonicalCountry(puzzle.rows[x][1]):`miss-${j}`);round.hits=answer.guesses.filter(x=>Number.isInteger(x)&&x<puzzle.boardLimit);}
       });
-      state=remote;state.socialAccepted=true;gameStorage.setItem(storageKey,JSON.stringify(state));cloudSubmission=Promise.resolve();show();
-    }
-  }catch{}})();
+      state=remote;state.socialAccepted=true;try{gameStorage.setItem(storageKey,JSON.stringify(state));}catch{}cloudSubmission=Promise.resolve();show();
+    }else if(waitingForSavedScore)show();
+  }catch{if(waitingForSavedScore){game.innerHTML='<section class="score-restore"><p role="status">Couldn’t load your saved score.</p><button type="button" class="primary" id="retry-saved-score">Try again</button></section>';game.querySelector('button').onclick=()=>{game.innerHTML='<section class="score-restore" aria-busy="true"><p role="status">Loading your saved score…</p></section>';window.GoFigureSocialGameReady=restoreAccountScore();};}}};
+  window.GoFigureSocialGameReady=restoreAccountScore();
 }
 
 })().catch(error => console.error("Go Figure could not start:", error));

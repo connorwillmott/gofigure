@@ -4,6 +4,7 @@
   window.GoFigureSocial?.syncHistory().catch(()=>{historyFailed=true;}).finally(()=>{historyPending=false;refresh();});
   const api = window.GoFigureGames;
   const selection = window.GoFigureDailySelection;
+  const loading = window.GoFigureHomeLoading;
   let choosingDate, chosen = new Set(), locking = false;
   const esc = value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const container = document.querySelector('#daily-games');
@@ -41,6 +42,7 @@
     }else if(!complete)tomorrow?.remove();
   }
   function renderPicker(games,date) {
+    loading?.finish();loading?.remember({date,games:games.filter(g=>g.status!=='unavailable'),picker:true});
     if(choosingDate!==date){choosingDate=date;chosen=new Set();}
     document.body.classList.remove('day-complete');document.body.classList.add('is-choosing-four');
     total.hidden=true;share.disabled=true;document.querySelector('#daily-streak').hidden=true;
@@ -66,11 +68,13 @@
       if (date !== api.pacificDate()) { refreshing = false; return refresh(); }
       shownDate = date;
       shownGames = games;
-      let choice;try{choice=await selection?.load(date,{force:!!window.GoFigureSocial?.user});}catch{container.innerHTML='<section class="four-load-error"><h2>Couldn’t load your four</h2><p>Reconnect before starting a game.</p><button type="button" id="retry-four">Try again</button></section>';container.querySelector('button').onclick=refresh;total.hidden=true;container.setAttribute('aria-busy','false');return;}
-      if(choice&&!choice.locked){renderPicker(games,date);window.GoFigureFormatNote?.consider({date,historyPending,historyFailed,available:games.filter(g=>g.status==='available').length});return;}
-      document.body.classList.remove('is-choosing-four');
+      let choice;try{choice=await selection?.load(date,{force:!!window.GoFigureSocial?.user});}catch{loading?.finish();container.innerHTML='<section class="four-load-error"><h2>Couldn’t load your four</h2><p>Reconnect before starting a game.</p><button type="button" id="retry-four">Try again</button></section>';container.querySelector('button').onclick=refresh;total.hidden=true;container.setAttribute('aria-busy','false');return;}
+      if(choice&&!choice.locked){renderPicker(games,date);window.GoFigureGuestScores?.mountHome({games,date});window.GoFigureFormatNote?.consider({date,historyPending,historyFailed,available:games.filter(g=>g.status==='available').length});return;}
       if (!historyPending && !historyFailed) api.syncHistory(games);
       const selected=choice?.locked?games.filter(g=>choice.games.includes(g.id)):games,extras=choice?.locked?games.filter(g=>!choice.games.includes(g.id)&&g.status!=='unavailable'):[];
+      const summary=api.dailySummary(games,{checkingProgress:historyPending||historyFailed});
+      if(historyPending&&summary.incomplete&&loading?.pending){loading.show({games,date,choice});api.bindTracking(container,'home');return;}
+      loading?.finish();document.body.classList.remove('is-choosing-four');
       const renderCards=items=>api.cards(items,{checkingProgress:historyPending||historyFailed,syncFailed:historyFailed});
       container.innerHTML = date>=selection?.LAUNCH?'<section class="scored-games"><h2 class="game-group-heading">'+(choice?.implicit?'Your games':'Your four')+'</h2><div class="game-menu">'+renderCards(selected)+'</div></section>'+(extras.length?'<section class="for-fun-games"><h2 class="game-group-heading">Play for fun</h2><div class="game-menu">'+renderCards(extras)+'</div></section>':''):renderCards(games);
       container.setAttribute('aria-busy','false');
@@ -81,8 +85,9 @@
       document.querySelector('#today').textContent = new Intl.DateTimeFormat('en-US', {
         timeZone: 'America/Los_Angeles', weekday: 'long', month: 'short', day: 'numeric'
       }).format(new Date());
-      const summary=api.dailySummary(games,{checkingProgress:historyPending||historyFailed});
       showTotal(summary);
+      if(!summary.incomplete)loading?.remember({date,games:games.filter(g=>g.status!=='unavailable'),selected,extras,complete:summary.allComplete});
+      window.GoFigureGuestScores?.mountHome({games,date,summary});
       window.GoFigureFormatNote?.consider({date,historyPending,historyFailed,available:games.filter(g=>g.status==='available').length});
       if(historyPending&&summary.incomplete)status.textContent='';
       if(historyFailed&&!status.textContent)status.textContent='Couldn’t sync scores. Showing saved progress. You can still open a game.';
@@ -103,7 +108,8 @@
   };
   window.GoFigureHistoryUI?.bindStats(container);
   container.style.setProperty('--game-count', api.definitions.filter(g=>!g.launchDate||api.pacificDate()>=g.launchDate).length);
-  container.innerHTML = api.cards(api.definitions.filter(g=>!g.launchDate||api.pacificDate()>=g.launchDate).map(game => ({...game, status: 'loading'})));
+  if(loading)loading.show({games:api.definitions,date:api.pacificDate()});
+  else container.innerHTML = api.cards(api.definitions.filter(g=>!g.launchDate||api.pacificDate()>=g.launchDate).map(game => ({...game, status: 'loading'})));
   refresh();
   window.GoFigureAnalytics?.track('hub_opened', {
     date: api.pacificDate(), referral_source: window.GoFigureUrlContext?.shareReferral ? 'scorecard' : null

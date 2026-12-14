@@ -1,0 +1,506 @@
+{
+  "id": "MLB-068",
+  "revision": 1,
+  "theme": "The 2021 season · Closing time",
+  "entity": "player",
+  "questions": [
+    {
+      "type": "choice",
+      "answer": "Runs scored",
+      "rows": [
+        [
+          "",
+          "Mookie Betts",
+          "93"
+        ],
+        [
+          "",
+          "Adolis García",
+          "77"
+        ],
+        [
+          "",
+          "Joey Votto",
+          "73"
+        ],
+        [
+          "",
+          "Eric Hosmer",
+          "53"
+        ]
+      ],
+      "year": 2021,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=season&group=hitting&season=2021&sportIds=1&gameType=R&limit=2000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "detail": "MLB · 2021 regular season",
+      "questionNote": "Hitters · 2021 regular season",
+      "options": [
+        "Runs scored",
+        "Hits",
+        "RBIs",
+        "Walks"
+      ],
+      "sourceQuery": "hitting-2021",
+      "statKey": "runs",
+      "playerIds": [
+        605141,
+        666969,
+        458015,
+        543333
+      ],
+      "alternativeStats": {
+        "hits": [
+          123,
+          141,
+          119,
+          137
+        ],
+        "rbi": [
+          58,
+          90,
+          99,
+          65
+        ],
+        "baseOnBalls": [
+          68,
+          32,
+          77,
+          48
+        ]
+      },
+      "teamsByPlayer": {
+        "Mookie Betts": [
+          {
+            "name": "Los Angeles Dodgers",
+            "logo": "/mlb/logos/119-da9326eb8455.svg"
+          }
+        ],
+        "Adolis García": [
+          {
+            "name": "Texas Rangers",
+            "logo": "/sports-upcoming/mlb/logos/3ef78837a1921d4aef87.svg"
+          }
+        ],
+        "Joey Votto": [
+          {
+            "name": "Cincinnati Reds",
+            "logo": "/mlb/logos/113-703396cd1604.svg"
+          }
+        ],
+        "Eric Hosmer": [
+          {
+            "name": "San Diego Padres",
+            "logo": "/mlb/logos/135-8105baddadd1.svg"
+          }
+        ]
+      }
+    },
+    {
+      "type": "choice",
+      "answer": "Wins",
+      "rows": [
+        [
+          "",
+          "Carlos Rodón",
+          "13"
+        ],
+        [
+          "",
+          "Corbin Burnes",
+          "11"
+        ],
+        [
+          "",
+          "Jake Arrieta",
+          "5"
+        ],
+        [
+          "",
+          "David Price",
+          "5"
+        ]
+      ],
+      "year": 2021,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=season&group=pitching&season=2021&sportIds=1&gameType=R&limit=2000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "detail": "MLB · 2021 regular season",
+      "questionNote": "Pitchers · 2021 regular season",
+      "options": [
+        "Wins",
+        "Losses",
+        "Starts",
+        "Home runs allowed"
+      ],
+      "sourceQuery": "pitching-2021",
+      "statKey": "p_wins",
+      "playerIds": [
+        607074,
+        669203,
+        453562,
+        456034
+      ],
+      "alternativeStats": {
+        "p_losses": [
+          5,
+          5,
+          14,
+          2
+        ],
+        "p_gamesStarted": [
+          24,
+          28,
+          24,
+          11
+        ],
+        "p_homeRuns": [
+          13,
+          7,
+          24,
+          8
+        ]
+      },
+      "teamsByPlayer": {
+        "Carlos Rodón": [
+          {
+            "name": "Chicago White Sox",
+            "logo": "/mlb/logos/145-7b8b99a38a24.svg"
+          }
+        ],
+        "Corbin Burnes": [
+          {
+            "name": "Milwaukee Brewers",
+            "logo": "/mlb/logos/158-0be6d4f2ee9f.svg"
+          }
+        ],
+        "Jake Arrieta": [
+          {
+            "name": "Chicago Cubs",
+            "logo": "/mlb/logos/112-a7d29053e4cb.svg"
+          },
+          {
+            "name": "San Diego Padres",
+            "logo": "/mlb/logos/135-8105baddadd1.svg"
+          }
+        ],
+        "David Price": [
+          {
+            "name": "Los Angeles Dodgers",
+            "logo": "/mlb/logos/119-da9326eb8455.svg"
+          }
+        ]
+      }
+    },
+    {
+      "type": "odd-one-out",
+      "answer": "Home runs",
+      "rows": [
+        [
+          "",
+          "Marcus Semien",
+          "45"
+        ],
+        [
+          "",
+          "Juan Soto",
+          "29"
+        ],
+        [
+          "",
+          "Anthony Rizzo",
+          "22"
+        ],
+        [
+          "",
+          "Corey Seager",
+          "16"
+        ],
+        [
+          "",
+          "Brett Gardner",
+          "10"
+        ]
+      ],
+      "year": 2021,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=season&group=hitting&season=2021&sportIds=1&gameType=R&limit=2000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "detail": "MLB · 2021 regular season",
+      "questionNote": "Hitters · 2021 regular season",
+      "options": [],
+      "sourceQuery": "hitting-2021",
+      "statKey": "homeRuns",
+      "playerIds": [
+        543760,
+        665742,
+        519203,
+        608369,
+        458731
+      ],
+      "oddOut": {
+        "country": "Luis Arraez",
+        "flag": "",
+        "value": "2",
+        "rank": 6
+      },
+      "oddPlayerId": 650333,
+      "oddThreshold": "10",
+      "entityPlural": "players",
+      "teamsByPlayer": {
+        "Marcus Semien": [
+          {
+            "name": "Toronto Blue Jays",
+            "logo": "/mlb/logos/141-96dd8cbf9a7b.svg"
+          }
+        ],
+        "Juan Soto": [
+          {
+            "name": "Washington Nationals",
+            "logo": "/mlb/logos/120-0327a298af80.svg"
+          }
+        ],
+        "Anthony Rizzo": [
+          {
+            "name": "Chicago Cubs",
+            "logo": "/mlb/logos/112-a7d29053e4cb.svg"
+          },
+          {
+            "name": "New York Yankees",
+            "logo": "/mlb/logos/147-8eb54f40e1d7.svg"
+          }
+        ],
+        "Corey Seager": [
+          {
+            "name": "Los Angeles Dodgers",
+            "logo": "/mlb/logos/119-da9326eb8455.svg"
+          }
+        ],
+        "Brett Gardner": [
+          {
+            "name": "New York Yankees",
+            "logo": "/mlb/logos/147-8eb54f40e1d7.svg"
+          }
+        ],
+        "Luis Arraez": [
+          {
+            "name": "Minnesota Twins",
+            "logo": "/mlb/logos/142-f99663c80f55.svg"
+          }
+        ]
+      }
+    },
+    {
+      "type": "ranking",
+      "answer": "Total bases",
+      "rows": [
+        [
+          "",
+          "Vladimir Guerrero Jr.",
+          "363"
+        ],
+        [
+          "",
+          "Nelson Cruz",
+          "255"
+        ],
+        [
+          "",
+          "Buster Posey",
+          "197"
+        ],
+        [
+          "",
+          "Christian Yelich",
+          "149"
+        ]
+      ],
+      "year": 2021,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=season&group=hitting&season=2021&sportIds=1&gameType=R&limit=2000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "detail": "MLB · 2021 regular season · A single counts one base, a double two, a triple three and a home run four.",
+      "questionNote": "Hitters",
+      "options": [],
+      "sourceQuery": "hitting-2021",
+      "statKey": "totalBases",
+      "playerIds": [
+        665489,
+        443558,
+        457763,
+        592885
+      ],
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "rankingTitle": "Total bases · 2021 regular season",
+      "teamsByPlayer": {
+        "Vladimir Guerrero Jr.": [
+          {
+            "name": "Toronto Blue Jays",
+            "logo": "/mlb/logos/141-96dd8cbf9a7b.svg"
+          }
+        ],
+        "Nelson Cruz": [
+          {
+            "name": "Minnesota Twins",
+            "logo": "/mlb/logos/142-f99663c80f55.svg"
+          },
+          {
+            "name": "Tampa Bay Rays",
+            "logo": "/sports-upcoming/mlb/logos/a982ef0f89a7a6e89b9b.svg"
+          }
+        ],
+        "Buster Posey": [
+          {
+            "name": "San Francisco Giants",
+            "logo": "/mlb/logos/137-0f1e0235767d.svg"
+          }
+        ],
+        "Christian Yelich": [
+          {
+            "name": "Milwaukee Brewers",
+            "logo": "/mlb/logos/158-0be6d4f2ee9f.svg"
+          }
+        ]
+      }
+    },
+    {
+      "type": "country-board",
+      "answer": "Saves",
+      "rows": [
+        [
+          "",
+          "Mark Melancon",
+          "39",
+          1
+        ],
+        [
+          "",
+          "Kenley Jansen",
+          "38",
+          2
+        ],
+        [
+          "",
+          "Liam Hendriks",
+          "38",
+          2
+        ],
+        [
+          "",
+          "Will Smith",
+          "37",
+          4
+        ],
+        [
+          "",
+          "Josh Hader",
+          "34",
+          5
+        ],
+        [
+          "",
+          "Raisel Iglesias",
+          "34",
+          5
+        ],
+        [
+          "",
+          "Edwin Díaz",
+          "32",
+          7
+        ]
+      ],
+      "year": 2021,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=season&group=pitching&season=2021&sportIds=1&gameType=R&limit=2000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "detail": "MLB · 2021 regular season · Games finished by protecting a lead in a qualifying relief appearance.",
+      "questionNote": "Pitchers · 2021 regular season",
+      "options": [],
+      "sourceQuery": "pitching-2021",
+      "statKey": "p_saves",
+      "playerIds": [
+        453343,
+        445276,
+        521230,
+        519293,
+        623352,
+        628452,
+        621242
+      ],
+      "boardLimit": 7,
+      "boardTitle": "Top 7 MLB pitchers · saves · 2021 regular season",
+      "boardHintNote": "Tied players share a rank.",
+      "teamsByPlayer": {
+        "Mark Melancon": [
+          {
+            "name": "San Diego Padres",
+            "logo": "/mlb/logos/135-8105baddadd1.svg"
+          }
+        ],
+        "Kenley Jansen": [
+          {
+            "name": "Los Angeles Dodgers",
+            "logo": "/mlb/logos/119-da9326eb8455.svg"
+          }
+        ],
+        "Liam Hendriks": [
+          {
+            "name": "Chicago White Sox",
+            "logo": "/mlb/logos/145-7b8b99a38a24.svg"
+          }
+        ],
+        "Will Smith": [
+          {
+            "name": "Atlanta Braves",
+            "logo": "/mlb/logos/144-1ffbddaeec01.svg"
+          }
+        ],
+        "Josh Hader": [
+          {
+            "name": "Milwaukee Brewers",
+            "logo": "/mlb/logos/158-0be6d4f2ee9f.svg"
+          }
+        ],
+        "Raisel Iglesias": [
+          {
+            "name": "Los Angeles Angels",
+            "logo": "/mlb/logos/108-4a170c27f5e7.svg"
+          }
+        ],
+        "Edwin Díaz": [
+          {
+            "name": "New York Mets",
+            "logo": "/mlb/logos/121-f094dc950ef2.svg"
+          }
+        ]
+      }
+    }
+  ],
+  "aliases": {
+    "boomstick": "nelson cruz",
+    "kenleyfornia": "kenley jansen",
+    "muh lan son": "mark melancon",
+    "snake": "jake arrieta",
+    "hum buss": "buster posey",
+    "who": "joey votto",
+    "amadito": "luis garcia st louis cardinals",
+    "tony": "anthony rizzo",
+    "slydah": "liam hendriks",
+    "papo": "eric hosmer",
+    "simmy": "marcus semien",
+    "yeli": "christian yelich",
+    "los": "carlos rodon",
+    "seags": "corey seager",
+    "sugar": "edwin diaz",
+    "haderade": "josh hader",
+    "oliver": "raisel iglesias",
+    "la regadera": "luis arraez",
+    "el k": "vladimir guerrero jr",
+    "vladimir guerrero": "vladimir guerrero jr",
+    "soto pacheco": "juan soto",
+    "el bombi": "adolis garcia",
+    "burnesy": "corbin burnes"
+  },
+  "playerCatalog": "../sports-upcoming/mlb/players/mlb-068-3ace26ae7fc6997d1775.json"
+}

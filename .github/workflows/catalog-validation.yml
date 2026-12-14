@@ -29,12 +29,20 @@ jobs:
           python3 scripts/audit_approved_country_editions.py
           python3 scripts/publish_pop_culture.py --check
           python3 scripts/publish_new_games.py --check
+          python3 scripts/audit_nature_corrections.py
+          python3 content/nature-board-corrections/check.py
+          node content/nature-board-corrections/aliases.cjs
           python3 scripts/build_mlb_games.py --check
           python3 scripts/audit_mlb_games.py
+          python3 scripts/sports_calendar_revision.py --check
+          python3 tools/audit-imported-sports.py
+          node tools/check-imported-sports-picker.cjs
       - name: Audit reviewed future-content publication
         run: |
           python3 scripts/audit_prepared_120_publication.py
           python3 -m unittest discover -s tests -p test_prepared_120_publication.py -v
+          python3 -m unittest discover -s tests -p test_sports_calendar_revision.py -v
+          python3 -m unittest discover -s tests -p test_nature_corrections.py -v
       - name: Install pinned dependencies
         run: npm ci --no-audit --no-fund
       - name: Run unit tests
@@ -47,6 +55,7 @@ jobs:
         run: |
           node tools/test-daily-four-db.cjs
           node tools/test-extra-game-achievements-db.cjs
+          node tools/test-leaderboard-round-achievements-db.cjs
       - name: Install Chromium for browser tests
         run: npx playwright install --with-deps chromium
       - name: Run full browser session tests

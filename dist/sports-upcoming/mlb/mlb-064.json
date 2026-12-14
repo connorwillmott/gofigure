@@ -1,0 +1,514 @@
+{
+  "id": "MLB-064",
+  "revision": 1,
+  "theme": "The 2016 season · Running wild",
+  "entity": "player",
+  "questions": [
+    {
+      "type": "choice",
+      "answer": "Walks",
+      "rows": [
+        [
+          "",
+          "Alex Gordon",
+          "52"
+        ],
+        [
+          "",
+          "J.T. Realmuto",
+          "28"
+        ],
+        [
+          "",
+          "Salvador Perez",
+          "22"
+        ],
+        [
+          "",
+          "Ketel Marte",
+          "18"
+        ]
+      ],
+      "year": 2016,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=season&group=hitting&season=2016&sportIds=1&gameType=R&limit=2000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "detail": "MLB · 2016 regular season · Times a hitter reaches first base on four balls.",
+      "questionNote": "Hitters · 2016 regular season",
+      "options": [
+        "Walks",
+        "Home runs",
+        "Doubles",
+        "Stolen bases"
+      ],
+      "sourceQuery": "hitting-2016",
+      "statKey": "baseOnBalls",
+      "playerIds": [
+        460086,
+        592663,
+        521692,
+        606466
+      ],
+      "alternativeStats": {
+        "homeRuns": [
+          17,
+          11,
+          22,
+          1
+        ],
+        "doubles": [
+          16,
+          31,
+          28,
+          21
+        ],
+        "stolenBases": [
+          8,
+          12,
+          0,
+          11
+        ]
+      },
+      "teamsByPlayer": {
+        "Alex Gordon": [
+          {
+            "name": "Kansas City Royals",
+            "logo": "/mlb/logos/118-805d92209644.svg"
+          }
+        ],
+        "J.T. Realmuto": [
+          {
+            "name": "Miami Marlins",
+            "logo": "/mlb/logos/146-2c00d78a9bb6.svg"
+          }
+        ],
+        "Salvador Perez": [
+          {
+            "name": "Kansas City Royals",
+            "logo": "/mlb/logos/118-805d92209644.svg"
+          }
+        ],
+        "Ketel Marte": [
+          {
+            "name": "Seattle Mariners",
+            "logo": "/mlb/logos/136-c13b4ba06dde.svg"
+          }
+        ]
+      }
+    },
+    {
+      "type": "choice",
+      "answer": "Losses",
+      "rows": [
+        [
+          "",
+          "Sonny Gray",
+          "11"
+        ],
+        [
+          "",
+          "Gerrit Cole",
+          "10"
+        ],
+        [
+          "",
+          "Chris Sale",
+          "10"
+        ],
+        [
+          "",
+          "Clayton Kershaw",
+          "4"
+        ]
+      ],
+      "year": 2016,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=season&group=pitching&season=2016&sportIds=1&gameType=R&limit=2000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "detail": "MLB · 2016 regular season",
+      "questionNote": "Pitchers · 2016 regular season",
+      "options": [
+        "Losses",
+        "Wins",
+        "Starts",
+        "Home runs allowed"
+      ],
+      "sourceQuery": "pitching-2016",
+      "statKey": "p_losses",
+      "playerIds": [
+        543243,
+        543037,
+        519242,
+        477132
+      ],
+      "alternativeStats": {
+        "p_wins": [
+          5,
+          7,
+          17,
+          12
+        ],
+        "p_gamesStarted": [
+          22,
+          21,
+          32,
+          21
+        ],
+        "p_homeRuns": [
+          18,
+          7,
+          27,
+          8
+        ]
+      },
+      "teamsByPlayer": {
+        "Sonny Gray": [
+          {
+            "name": "Oakland Athletics",
+            "logo": "/sports-upcoming/mlb/logos/f9c1b7de23480ec66a17.svg"
+          }
+        ],
+        "Gerrit Cole": [
+          {
+            "name": "Pittsburgh Pirates",
+            "logo": "/sports-upcoming/mlb/logos/fc503a2c8cf10251425a.svg"
+          }
+        ],
+        "Chris Sale": [
+          {
+            "name": "Chicago White Sox",
+            "logo": "/mlb/logos/145-b0f2e87306ac.svg"
+          }
+        ],
+        "Clayton Kershaw": [
+          {
+            "name": "Los Angeles Dodgers",
+            "logo": "/mlb/logos/119-68ab1d9d3259.svg"
+          }
+        ]
+      }
+    },
+    {
+      "type": "odd-one-out",
+      "answer": "RBIs",
+      "rows": [
+        [
+          "",
+          "Albert Pujols",
+          "119"
+        ],
+        [
+          "",
+          "Josh Donaldson",
+          "99"
+        ],
+        [
+          "",
+          "Brandon Belt",
+          "82"
+        ],
+        [
+          "",
+          "Jayson Werth",
+          "69"
+        ],
+        [
+          "",
+          "Brett Gardner",
+          "41"
+        ]
+      ],
+      "year": 2016,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=season&group=hitting&season=2016&sportIds=1&gameType=R&limit=2000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "detail": "MLB · 2016 regular season · Runs a hitter brings home, usually with a hit, walk or sacrifice.",
+      "questionNote": "Hitters · 2016 regular season",
+      "options": [],
+      "sourceQuery": "hitting-2016",
+      "statKey": "rbi",
+      "playerIds": [
+        405395,
+        518626,
+        474832,
+        150029,
+        458731
+      ],
+      "oddOut": {
+        "country": "Tim Anderson",
+        "flag": "",
+        "value": "30",
+        "rank": 6
+      },
+      "oddPlayerId": 641313,
+      "oddThreshold": "41",
+      "entityPlural": "players",
+      "teamsByPlayer": {
+        "Albert Pujols": [
+          {
+            "name": "Los Angeles Angels",
+            "logo": "/mlb/logos/108-6b955975685d.svg"
+          }
+        ],
+        "Josh Donaldson": [
+          {
+            "name": "Toronto Blue Jays",
+            "logo": "/sports-upcoming/mlb/logos/355e586ed3d8cd63652a.svg"
+          }
+        ],
+        "Brandon Belt": [
+          {
+            "name": "San Francisco Giants",
+            "logo": "/mlb/logos/137-29904e9e9813.svg"
+          }
+        ],
+        "Jayson Werth": [
+          {
+            "name": "Washington Nationals",
+            "logo": "/mlb/logos/120-4bdf055118c2.svg"
+          }
+        ],
+        "Brett Gardner": [
+          {
+            "name": "New York Yankees",
+            "logo": "/mlb/logos/147-cb75fbd861f7.svg"
+          }
+        ],
+        "Tim Anderson": [
+          {
+            "name": "Chicago White Sox",
+            "logo": "/mlb/logos/145-b0f2e87306ac.svg"
+          }
+        ]
+      }
+    },
+    {
+      "type": "ranking",
+      "answer": "ERA",
+      "rows": [
+        [
+          "",
+          "Trevor Bauer",
+          "4.26"
+        ],
+        [
+          "",
+          "John Lackey",
+          "3.35"
+        ],
+        [
+          "",
+          "Madison Bumgarner",
+          "2.74"
+        ],
+        [
+          "",
+          "Kyle Hendricks",
+          "2.13"
+        ]
+      ],
+      "year": 2016,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=season&group=pitching&season=2016&sportIds=1&gameType=R&limit=2000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "detail": "MLB · 2016 regular season · at least 162 innings · Earned runs allowed per nine innings; lower is better.",
+      "questionNote": "Pitchers",
+      "options": [],
+      "sourceQuery": "pitching-2016",
+      "statKey": "p_era",
+      "playerIds": [
+        545333,
+        407793,
+        518516,
+        543294
+      ],
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "rankingTitle": "ERA · 2016 regular season",
+      "teamsByPlayer": {
+        "Trevor Bauer": [
+          {
+            "name": "Cleveland Indians",
+            "logo": "/mlb/logos/114-562253053dda.svg"
+          }
+        ],
+        "John Lackey": [
+          {
+            "name": "Chicago Cubs",
+            "logo": "/mlb/logos/112-46b1b2a85fce.svg"
+          }
+        ],
+        "Madison Bumgarner": [
+          {
+            "name": "San Francisco Giants",
+            "logo": "/mlb/logos/137-29904e9e9813.svg"
+          }
+        ],
+        "Kyle Hendricks": [
+          {
+            "name": "Chicago Cubs",
+            "logo": "/mlb/logos/112-46b1b2a85fce.svg"
+          }
+        ]
+      }
+    },
+    {
+      "type": "country-board",
+      "answer": "Stolen bases",
+      "rows": [
+        [
+          "",
+          "Jonathan Villar",
+          "62",
+          1
+        ],
+        [
+          "",
+          "Billy Hamilton",
+          "58",
+          2
+        ],
+        [
+          "",
+          "Starling Marte",
+          "47",
+          3
+        ],
+        [
+          "",
+          "Rajai Davis",
+          "43",
+          4
+        ],
+        [
+          "",
+          "Eduardo Núñez",
+          "40",
+          5
+        ],
+        [
+          "",
+          "Hernán Pérez",
+          "34",
+          6
+        ],
+        [
+          "",
+          "Jean Segura",
+          "33",
+          7
+        ],
+        [
+          "",
+          "Trea Turner",
+          "33",
+          7
+        ]
+      ],
+      "year": 2016,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=season&group=hitting&season=2016&sportIds=1&gameType=R&limit=2000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "detail": "MLB · 2016 regular season",
+      "questionNote": "Hitters · 2016 regular season",
+      "options": [],
+      "sourceQuery": "hitting-2016",
+      "statKey": "stolenBases",
+      "playerIds": [
+        542340,
+        571740,
+        516782,
+        434658,
+        456488,
+        541650,
+        516416,
+        607208
+      ],
+      "boardLimit": 8,
+      "boardTitle": "Top 8 MLB hitters · stolen bases · 2016 regular season",
+      "teamsByPlayer": {
+        "Jonathan Villar": [
+          {
+            "name": "Milwaukee Brewers",
+            "logo": "/mlb/logos/158-ec6df9c3225f.svg"
+          }
+        ],
+        "Billy Hamilton": [
+          {
+            "name": "Cincinnati Reds",
+            "logo": "/sports-upcoming/mlb/logos/9ac55bb4d7783f662abf.svg"
+          }
+        ],
+        "Starling Marte": [
+          {
+            "name": "Pittsburgh Pirates",
+            "logo": "/sports-upcoming/mlb/logos/fc503a2c8cf10251425a.svg"
+          }
+        ],
+        "Rajai Davis": [
+          {
+            "name": "Cleveland Indians",
+            "logo": "/mlb/logos/114-562253053dda.svg"
+          }
+        ],
+        "Eduardo Núñez": [
+          {
+            "name": "Minnesota Twins",
+            "logo": "/mlb/logos/142-121474d6ca85.svg"
+          },
+          {
+            "name": "San Francisco Giants",
+            "logo": "/mlb/logos/137-29904e9e9813.svg"
+          }
+        ],
+        "Hernán Pérez": [
+          {
+            "name": "Milwaukee Brewers",
+            "logo": "/mlb/logos/158-ec6df9c3225f.svg"
+          }
+        ],
+        "Jean Segura": [
+          {
+            "name": "Arizona Diamondbacks",
+            "logo": "/sports-upcoming/mlb/logos/c8dd1d6aac173501c259.svg"
+          }
+        ],
+        "Trea Turner": [
+          {
+            "name": "Washington Nationals",
+            "logo": "/mlb/logos/120-4bdf055118c2.svg"
+          }
+        ]
+      },
+      "boardHintNote": "Tied players share a rank."
+    }
+  ],
+  "aliases": {
+    "dub": "jayson werth",
+    "la maquina": "albert pujols",
+    "lack": "john lackey",
+    "raj": "rajai davis",
+    "nunie": "eduardo nunez",
+    "gordo": "alex gordon",
+    "bob": "brandon belt",
+    "kersh": "clayton kershaw",
+    "el mambo": "jean segura",
+    "tato": "starling marte",
+    "mad bum": "madison bumgarner",
+    "bringer of rain": "josh donaldson",
+    "conductor": "chris sale",
+    "pepper": "hernan perez",
+    "gaby": "jonathan villar",
+    "rami": "jose ramirez p",
+    "chef g": "gerrit cole",
+    "pickles": "sonny gray",
+    "hendo": "kyle hendricks",
+    "j ochart": "trevor bauer",
+    "bone": "billy hamilton",
+    "real": "j t realmuto",
+    "enriquito": "jose ramirez",
+    "rey rey": "matt reynolds",
+    "duffman": "matt duffy",
+    "ta7": "tim anderson"
+  },
+  "playerCatalog": "../sports-upcoming/mlb/players/mlb-064-87258970b80e634176c8.json"
+}

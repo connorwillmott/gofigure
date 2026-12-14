@@ -6,6 +6,9 @@
  try{
   await window.GoFigureSocial.ready;
   await window.GoFigureSocial.verifyEmailLink(tokenHash);
-  location.replace('/friends/');
+  const returnTo=window.GoFigureSocial.safeReturnTo(context.returnTo);
+  const query=returnTo?new URLSearchParams({auth:'save',returnTo}):null;
+  if(query&&context.date)query.set('date',context.date);
+  location.replace(query?'/friends/?'+query:'/friends/');
  }catch(error){heading.textContent='Couldn’t sign in';status.textContent=error.message||'Please request a new email and try again.';}
 })();

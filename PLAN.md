@@ -1,5 +1,11 @@
 # Go Figure roadmap
 
+## December 14 loading-layout follow-up
+- Confirmed and corrected desktop/mobile skeleton mismatch for returning users: remember presentation per Pacific day/account, preserve the correct chooser/playing/completed geometry, and reserve the total/streak areas. Add12px above the Your four heading in both loading and loaded views. Never store or invent scores in layout hints. Existing accepted history helps the first load; mismatched days/accounts/editions are ignored. Open/Review entry stays available while scores sync. Today’s game data/scoring/saves are unchanged. Final301 unit/API and106 browser checks pass, including first-paint navigation space and valid cached Review / unknown Open links.
+
+## December 14 release verification
+- User authorized bringing the reviewed evening release forward provided today’s puzzles are unchanged. The six current resolver payloads/hashes match main exactly; saved scoring and selection logic are unchanged. Applied only the reviewed service-only function migration as hosted version `20261214202425`: expected function hashes/grants match, all 246 existing results and 12 selections are intact, and 18 profile counter checks pass. Avatar branch and migration remain local. Website publication and live checks follow.
+
 ## Shipped
 - Approved November 30 release: the themed Country lineup is the public default from December 1–15, 2026; the reviewed 40-game NFL order runs through January 7, 2027. Already-published November 29–30 assignments stay fixed. Both games use Pacific midnight and the same plain public URLs. Approval is recorded in `content/daily-lineups.json`; `scripts/publish_daily_lineups.py` applies or checks the calendars and approved public Country payloads. The legacy 100-edition country catalog remains available for editorial use.
 - This release includes the shared daily-theme banner, header help/instructions, phone layout and expanded-list fixes, one-step country/player suggestions, partial ranking credit based on six relative-order pairs, source-backed continent and miss-rank clues on themed country boards, and the reviewed NFL samples and logo policies. Browser state remains separate between Country and NFL.
@@ -291,3 +297,41 @@
 - Existing instructions or saved play identify returning browsers; synced account history can identify a returning player on a new device. The first post-launch visit is recorded before new instructions are written, so fresh players do not receive the announcement on their second visit. Dismissal is remembered in this browser and shared across tabs.
 - Uses the approved plain copy and existing brand styles. Got it, Escape or a backdrop tap dismisses it. It waits for other dialogs and does not interrupt gameplay. No changes to scores, selections, data, accounts or the daily calendars.
 - Verified 251 unit/API checks, 45 notice, selection and existing home-flow browser scenarios, original content integrity and deterministic History/Nature publication.
+
+### Nature landing and final-round coherence — local review, December 14
+- Replaced the disconnected Nature landing symbols with one leaf-and-magnifier illustration, tighter art spacing and the same full-width start action used by the sports games. Changes are Nature-specific; the shared fonts and palette remain intact.
+- Inspected all 196 published-calendar final rounds and 40 unpublished weekly candidate pools. The Biology/protein and Fruit/vitamin-C boards use arbitrary twenty-item comparisons; they need replacement before reuse. The planned twenty-vegetable board is held for the same reason. Other Nature boards use broader real populations.
+- Draft shared picker policy prevents small answer-heavy catalogs from giving away the board. Small broader catalogs provide spelling help after a meaningful fragment; countries and large player/breed lists retain their normal picker. Exact names, aliases and unambiguous prefixes still submit; scoring and published payloads stay intact.
+- Two sourced food-board replacements are separate local candidates, not daily-calendar edits. The fresh-fruit supply candidate still needs plain-copy and commodity-coverage review; do not call it ready for release. Review, evidence, limitations and replay tools: `content/board-pool-review/REVIEW.md`. No changes deployed.
+- Verification: 253 unit/API checks and 392 phone/desktop final-round cases passed, plus deterministic publishers and protected-content audit. These are final-round checks; earlier questions were seeded and source facts were not all re-researched.
+
+- Leaf refinement: every side vein now joins the curved central rib and stays within the leaf outline; removed the floating dashed callout lines. Local illustration preview only.
+
+## Ready for evening release — sports familiarity (December 14, 2026)
+- Upcoming NFL/MLB use 2016 onward by default. Older exceptions require a recognizable story, visible period and at least five familiar board answers; 2004 Boston is a deliberate exception. Policy: content/sports-recency/EDITORIAL.md.
+- Held 21 existing NFL and 35 existing MLB editions that missed this standard; retained their payloads and preserved every date through December 14. Added 20 reviewed editions using frozen official-source evidence, complete boards and tested aliases. Future queue ends January 22 (NFL) and January 8 (MLB).
+- Reviewed all 64 future sports editions in the public dated routes, completing five rounds on phone and desktop (128 sessions). Source replay, server grading, picker aliases, past-content preservation and mutation checks passed. Review basis and limits: content/sports-recency/REVIEW.md. Local only; scheduled release remains 9:30 p.m. Pacific.
+
+
+## Ready for review — guest scores (December 14, 2026)
+- Guest play is explicit on the home and game intro screens. Sign-in stays optional and dismissible; it reuses the existing email, code/link and display-name flow.
+- Finished guest scores offer saving after Play next. All-four completion keeps Share all scores first. For-fun scores offer history saving without a leaderboard claim.
+- Projected Global placement uses validated public standings, correct ties and only mathematically known ranks. Incomplete/truncated standings, old dates, linked/shared-browser results and unavailable data never produce an invented rank.
+- Sign-in adopts the guest's four only when the account has no locked set. Existing account selections and first scores win. The server grades submitted transcripts; partial uploads remain retryable and are not reported as successful. A read-only review response now labels its release identity to distinguish a real existing score from a content/date conflict.
+- Magic-link returns allow only home/game paths and scrub tokens before analytics. A link opened in another browser cannot save scores that exist only in the original browser; the UI explains where to sign in.
+- Verification: 280 unit tests and 16 focused browser cases passed. A separate local in-memory database check used the real bundled client, fake OTP and actual API/scorer to save a 15/15 guest result and preserve it on retry. No hosted account/database changes or real email sends. Screenshots: /tmp/gofigure-guest-artifacts and /tmp/gofigure-real-guest-save. Not deployed.
+
+## Ready for evening release — combined final check (December 14, 2026)
+- Guest play and postgame saving are integrated with the approved Nature landing and sports calendar fixes. Guests can save today's completed scores through the existing account flow; truthful projected Global ranks supply the value without interrupting Play next or Share all scores.
+- Fruit Bowl gets an explicit future-only NAT-912 revision 4 with a complete USDA fresh-fruit supply board, broad spelling help and tested group aliases. Original revision 3 and all earlier questions/payloads remain intact. A genuinely new Human Body edition appends December 19 with FDA's natural nine-allergen board.
+- 292 unit/API tests, protected-content and publisher checks, source/alias replay, all Nature admission mutations and local database rules pass. Phone/desktop full playthroughs and post-login server grading are verified. Broad UI sweep findings were fixed and the affected groups pass on rerun. Full basis, limitations and exact review locations: docs/releases/2026-12-14/REVIEW.md. Not deployed before the scheduled 9:30 p.m. Pacific release.
+
+## Ready locally — leaderboard breakdown and hidden round awards (December 14)
+- A small score/caret expands each player's per-game scored totals in place, shared across compact home, full in-page and standalone leaderboards. Preserve open rows across refresh/compact/full views and separate filter/date contexts. Completed counted games only; for-fun scores and round answers stay private.
+- Hidden Top Billing recognizes exactly board entries 1–5 in any guess order on ranked boards. Hidden Other Way Round recognizes an explicitly submitted completely reversed ranking. Both derive from accepted transcripts/frozen snapshots, have custom centered badges and reuse the existing celebration/private unlock details. Earlier saved games can qualify with sufficient evidence.
+- 298 unit/API tests, thirteen new local PostgreSQL cases, the existing privacy/four-game database suites and 87 shared flow regressions pass, plus focused inline/caret and badge checks. Hosted inspection was read-only; the additive migration is prepared for the scheduled evening release, not applied live. Detailed review and migration compatibility hashes: docs/releases/2026-12-14/LEADERBOARD.md and leaderboard-migration.json.
+
+### History label and scored-game emojis — December 14 follow-up
+- Expanded leaderboard score lists now use the existing game emojis, with decorative icons hidden from screen readers. Compact and full leaderboards retain the same shared disclosure component.
+- Shortened the player-facing World History label to History across the home/chooser, game masthead, filters, profile/history labels, shares, metadata and its rendered Open Graph image. Route /history/, game IDs, save keys, schedules and immutable question/evidence JSON remain unchanged. Old local-review labels remain compatible but display as History.
+- Verified 298 unit/API checks, seven focused phone/desktop browser cases, regenerated and visually inspected the History1200×630 share image and phone score-list mockup. Publishers and protected-content audit pass. Queued with the existing9:30p.m.Pacific release; no production changes made.

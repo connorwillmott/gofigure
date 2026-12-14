@@ -11,12 +11,14 @@ import gzip
 import hashlib
 import json
 import re
+import sys
 import unicodedata
 from collections import Counter
 from datetime import date, timedelta
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / 'scripts'))
 BASE = 'content/prepared-120-publication'
 COUNTS = {'country': 14, 'pop': 11, 'nfl': 26, 'mlb': 29}
 
@@ -92,6 +94,10 @@ def validate_protected(s, release_lock=False):
             require(sha(s.bytes(path)) == expected, 'Protected ' + group + ' changed: ' + path)
     for path, old in baseline['calendars'].items():
         current = s.read(path)
+        from sports_calendar_revision import calendar_for_original_audit
+        current = calendar_for_original_audit(s, path, current, release_lock)
+        from nature_board_corrections import calendar_for_original_audit as nature_calendar_for_original_audit
+        current = nature_calendar_for_original_audit(s, path, current, release_lock)
         if path.endswith('manifest.json'):
             extending = ('releaseSchedule', 'themeEditions')
         elif release_lock and ('/history/' in path or '/nature/' in path):
@@ -255,6 +261,10 @@ def validate_publication(s, baseline, sources, release_lock=False):
         path = 'dist/content/manifest.json' if game == 'country' else f'dist/{game}/schedule.json'
         old = baseline['calendars'][path]
         current = s.read(path)
+        from sports_calendar_revision import calendar_for_original_audit
+        current = calendar_for_original_audit(s, path, current, release_lock)
+        from nature_board_corrections import calendar_for_original_audit as nature_calendar_for_original_audit
+        current = nature_calendar_for_original_audit(s, path, current, release_lock)
         releases_key = 'releaseSchedule' if game == 'country' else 'releases'
         prefix = old[releases_key]
         appended = current[releases_key][len(prefix):]

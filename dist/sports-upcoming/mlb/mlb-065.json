@@ -1,0 +1,493 @@
+{
+  "id": "MLB-065",
+  "revision": 1,
+  "theme": "The 2022 season · Judge hits 62",
+  "entity": "player",
+  "questions": [
+    {
+      "type": "choice",
+      "answer": "Doubles",
+      "rows": [
+        [
+          "",
+          "Adolis García",
+          "34"
+        ],
+        [
+          "",
+          "Bobby Witt Jr.",
+          "31"
+        ],
+        [
+          "",
+          "Julio Rodríguez",
+          "25"
+        ],
+        [
+          "",
+          "Giancarlo Stanton",
+          "7"
+        ]
+      ],
+      "year": 2022,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=season&group=hitting&season=2022&sportIds=1&gameType=R&limit=2000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "detail": "MLB · 2022 regular season",
+      "questionNote": "Hitters · 2022 regular season",
+      "options": [
+        "Doubles",
+        "Home runs",
+        "Stolen bases",
+        "Walks"
+      ],
+      "sourceQuery": "hitting-2022",
+      "statKey": "doubles",
+      "playerIds": [
+        666969,
+        677951,
+        677594,
+        519317
+      ],
+      "alternativeStats": {
+        "homeRuns": [
+          27,
+          20,
+          28,
+          31
+        ],
+        "stolenBases": [
+          25,
+          30,
+          25,
+          0
+        ],
+        "baseOnBalls": [
+          40,
+          30,
+          40,
+          50
+        ]
+      },
+      "teamsByPlayer": {
+        "Adolis García": [
+          {
+            "name": "Texas Rangers",
+            "logo": "/sports-upcoming/mlb/logos/3ef78837a1921d4aef87.svg"
+          }
+        ],
+        "Bobby Witt Jr.": [
+          {
+            "name": "Kansas City Royals",
+            "logo": "/mlb/logos/118-b79df701aabe.svg"
+          }
+        ],
+        "Julio Rodríguez": [
+          {
+            "name": "Seattle Mariners",
+            "logo": "/mlb/logos/136-f188c625546a.svg"
+          }
+        ],
+        "Giancarlo Stanton": [
+          {
+            "name": "New York Yankees",
+            "logo": "/mlb/logos/147-8eb54f40e1d7.svg"
+          }
+        ]
+      }
+    },
+    {
+      "type": "choice",
+      "answer": "Home runs allowed",
+      "rows": [
+        [
+          "",
+          "Nathan Eovaldi",
+          "21"
+        ],
+        [
+          "",
+          "Zack Wheeler",
+          "13"
+        ],
+        [
+          "",
+          "Blake Snell",
+          "11"
+        ],
+        [
+          "",
+          "Spencer Strider",
+          "7"
+        ]
+      ],
+      "year": 2022,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=season&group=pitching&season=2022&sportIds=1&gameType=R&limit=2000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "detail": "MLB · 2022 regular season",
+      "questionNote": "Pitchers · 2022 regular season",
+      "options": [
+        "Home runs allowed",
+        "Wins",
+        "Losses",
+        "Starts"
+      ],
+      "sourceQuery": "pitching-2022",
+      "statKey": "p_homeRuns",
+      "playerIds": [
+        543135,
+        554430,
+        605483,
+        675911
+      ],
+      "alternativeStats": {
+        "p_wins": [
+          6,
+          12,
+          8,
+          11
+        ],
+        "p_losses": [
+          3,
+          7,
+          10,
+          5
+        ],
+        "p_gamesStarted": [
+          20,
+          26,
+          24,
+          20
+        ]
+      },
+      "teamsByPlayer": {
+        "Nathan Eovaldi": [
+          {
+            "name": "Boston Red Sox",
+            "logo": "/sports-upcoming/mlb/logos/dd870d01c46f255f855b.svg"
+          }
+        ],
+        "Zack Wheeler": [
+          {
+            "name": "Philadelphia Phillies",
+            "logo": "/mlb/logos/143-f040f1bde9f3.svg"
+          }
+        ],
+        "Blake Snell": [
+          {
+            "name": "San Diego Padres",
+            "logo": "/sports-upcoming/mlb/logos/8105baddadd1b9b4a019.svg"
+          }
+        ],
+        "Spencer Strider": [
+          {
+            "name": "Atlanta Braves",
+            "logo": "/mlb/logos/144-1ffbddaeec01.svg"
+          }
+        ]
+      }
+    },
+    {
+      "type": "odd-one-out",
+      "answer": "Stolen bases",
+      "rows": [
+        [
+          "",
+          "Tommy Edman",
+          "32"
+        ],
+        [
+          "",
+          "Mookie Betts",
+          "12"
+        ],
+        [
+          "",
+          "Teoscar Hernández",
+          "6"
+        ],
+        [
+          "",
+          "Rafael Devers",
+          "3"
+        ],
+        [
+          "",
+          "Marcell Ozuna",
+          "2"
+        ]
+      ],
+      "year": 2022,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=season&group=hitting&season=2022&sportIds=1&gameType=R&limit=2000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "detail": "MLB · 2022 regular season",
+      "questionNote": "Hitters · 2022 regular season",
+      "options": [],
+      "sourceQuery": "hitting-2022",
+      "statKey": "stolenBases",
+      "playerIds": [
+        669242,
+        605141,
+        606192,
+        646240,
+        542303
+      ],
+      "oddOut": {
+        "country": "Brandon Crawford",
+        "flag": "",
+        "value": "1",
+        "rank": 6
+      },
+      "oddPlayerId": 543063,
+      "oddThreshold": "2",
+      "entityPlural": "players",
+      "teamsByPlayer": {
+        "Tommy Edman": [
+          {
+            "name": "St. Louis Cardinals",
+            "logo": "/mlb/logos/138-70eef10d96b5.svg"
+          }
+        ],
+        "Mookie Betts": [
+          {
+            "name": "Los Angeles Dodgers",
+            "logo": "/mlb/logos/119-da9326eb8455.svg"
+          }
+        ],
+        "Teoscar Hernández": [
+          {
+            "name": "Toronto Blue Jays",
+            "logo": "/mlb/logos/141-96dd8cbf9a7b.svg"
+          }
+        ],
+        "Rafael Devers": [
+          {
+            "name": "Boston Red Sox",
+            "logo": "/sports-upcoming/mlb/logos/dd870d01c46f255f855b.svg"
+          }
+        ],
+        "Marcell Ozuna": [
+          {
+            "name": "Atlanta Braves",
+            "logo": "/mlb/logos/144-1ffbddaeec01.svg"
+          }
+        ],
+        "Brandon Crawford": [
+          {
+            "name": "San Francisco Giants",
+            "logo": "/mlb/logos/137-0f1e0235767d.svg"
+          }
+        ]
+      }
+    },
+    {
+      "type": "ranking",
+      "answer": "Strikeouts",
+      "rows": [
+        [
+          "",
+          "Dylan Cease",
+          "227"
+        ],
+        [
+          "",
+          "Clayton Kershaw",
+          "137"
+        ],
+        [
+          "",
+          "Zack Greinke",
+          "73"
+        ],
+        [
+          "",
+          "David Price",
+          "37"
+        ]
+      ],
+      "year": 2022,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=season&group=pitching&season=2022&sportIds=1&gameType=R&limit=2000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "detail": "MLB · 2022 regular season",
+      "questionNote": "Pitchers",
+      "options": [],
+      "sourceQuery": "pitching-2022",
+      "statKey": "p_strikeOuts",
+      "playerIds": [
+        656302,
+        477132,
+        425844,
+        456034
+      ],
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "rankingTitle": "Strikeouts · 2022 regular season",
+      "teamsByPlayer": {
+        "Dylan Cease": [
+          {
+            "name": "Chicago White Sox",
+            "logo": "/mlb/logos/145-7b8b99a38a24.svg"
+          }
+        ],
+        "Clayton Kershaw": [
+          {
+            "name": "Los Angeles Dodgers",
+            "logo": "/mlb/logos/119-da9326eb8455.svg"
+          }
+        ],
+        "Zack Greinke": [
+          {
+            "name": "Kansas City Royals",
+            "logo": "/mlb/logos/118-b79df701aabe.svg"
+          }
+        ],
+        "David Price": [
+          {
+            "name": "Los Angeles Dodgers",
+            "logo": "/mlb/logos/119-da9326eb8455.svg"
+          }
+        ]
+      }
+    },
+    {
+      "type": "country-board",
+      "answer": "Home runs",
+      "rows": [
+        [
+          "",
+          "Aaron Judge",
+          "62",
+          1
+        ],
+        [
+          "",
+          "Kyle Schwarber",
+          "46",
+          2
+        ],
+        [
+          "",
+          "Mike Trout",
+          "40",
+          3
+        ],
+        [
+          "",
+          "Pete Alonso",
+          "40",
+          3
+        ],
+        [
+          "",
+          "Austin Riley",
+          "38",
+          5
+        ],
+        [
+          "",
+          "Yordan Alvarez",
+          "37",
+          6
+        ],
+        [
+          "",
+          "Christian Walker",
+          "36",
+          7
+        ]
+      ],
+      "year": 2022,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=season&group=hitting&season=2022&sportIds=1&gameType=R&limit=2000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "detail": "MLB · 2022 regular season",
+      "questionNote": "Hitters · 2022 regular season",
+      "options": [],
+      "sourceQuery": "hitting-2022",
+      "statKey": "homeRuns",
+      "playerIds": [
+        592450,
+        656941,
+        545361,
+        624413,
+        663586,
+        670541,
+        572233
+      ],
+      "boardLimit": 7,
+      "boardTitle": "Top 7 MLB hitters · home runs · 2022 regular season",
+      "boardHintNote": "Tied players share a rank.",
+      "teamsByPlayer": {
+        "Aaron Judge": [
+          {
+            "name": "New York Yankees",
+            "logo": "/mlb/logos/147-8eb54f40e1d7.svg"
+          }
+        ],
+        "Kyle Schwarber": [
+          {
+            "name": "Philadelphia Phillies",
+            "logo": "/mlb/logos/143-f040f1bde9f3.svg"
+          }
+        ],
+        "Mike Trout": [
+          {
+            "name": "Los Angeles Angels",
+            "logo": "/mlb/logos/108-4a170c27f5e7.svg"
+          }
+        ],
+        "Pete Alonso": [
+          {
+            "name": "New York Mets",
+            "logo": "/sports-upcoming/mlb/logos/f094dc950ef258bcb74d.svg"
+          }
+        ],
+        "Austin Riley": [
+          {
+            "name": "Atlanta Braves",
+            "logo": "/mlb/logos/144-1ffbddaeec01.svg"
+          }
+        ],
+        "Yordan Alvarez": [
+          {
+            "name": "Houston Astros",
+            "logo": "/mlb/logos/117-156a1f128fae.svg"
+          }
+        ],
+        "Christian Walker": [
+          {
+            "name": "Arizona Diamondbacks",
+            "logo": "/sports-upcoming/mlb/logos/7ccca0f29868a19463f0.svg"
+          }
+        ]
+      }
+    }
+  ],
+  "aliases": {
+    "amadito": "luis garcia san diego padres",
+    "kersh": "clayton kershaw",
+    "parmigiancarlo": "giancarlo stanton",
+    "big bear": "marcell ozuna",
+    "dj bc raw": "brandon crawford",
+    "nitro": "nathan eovaldi",
+    "kiiiiid": "mike trout",
+    "wheels": "zack wheeler",
+    "c walk": "christian walker",
+    "baj": "aaron judge",
+    "zilla": "blake snell",
+    "mr seeds": "teoscar hernandez",
+    "polar bear": "pete alonso",
+    "carita": "rafael devers",
+    "samana": "diego castillo p",
+    "cease": "dylan cease",
+    "schwarbs": "kyle schwarber",
+    "ocho": "austin riley",
+    "el bombi": "adolis garcia",
+    "eddie": "tommy edman",
+    "yordan": "yordan alvarez",
+    "bobby witt": "bobby witt jr"
+  },
+  "playerCatalog": "../sports-upcoming/mlb/players/mlb-065-036e32b953d262129a4c.json"
+}

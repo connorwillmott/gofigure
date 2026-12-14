@@ -1,0 +1,47 @@
+{
+  "edition": "NAT-916",
+  "payloadSha256": "d37191bae89dd40e5fef8cffece3274af4b31994e12c02f65cd2c04765bd7a5e",
+  "sharedGameSha256": "84889eba5c24875f0b47a6c5d776b9a5e761e82f36f9cb7967712372c4ca4316",
+  "scope": "Current shared dist UI, intercepted unpublished local catalog only. Chrome phone/desktop viewports; one normal-motion and two reduced-motion runs. No production/account/mail mutations; no assertion of physical iOS keyboard or Safari coverage.",
+  "results": [
+    {
+      "name": "phone",
+      "width": 390,
+      "motion": "no-preference",
+      "wrong": false,
+      "rounds": 5,
+      "points": 15,
+      "status": "passed",
+      "boardRows": 9,
+      "review": true,
+      "share": "nature/",
+      "errors": []
+    },
+    {
+      "name": "desktop",
+      "width": 1280,
+      "motion": "reduce",
+      "wrong": false,
+      "rounds": 5,
+      "points": 15,
+      "status": "passed",
+      "boardRows": 9,
+      "review": true,
+      "share": "nature/",
+      "errors": []
+    },
+    {
+      "name": "phone-misses",
+      "width": 320,
+      "motion": "reduce",
+      "wrong": true,
+      "rounds": 5,
+      "points": 3,
+      "status": "passed",
+      "boardRows": 9,
+      "review": true,
+      "share": "nature/",
+      "errors": []
+    }
+  ]
+}

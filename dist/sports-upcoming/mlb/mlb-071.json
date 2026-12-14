@@ -1,0 +1,498 @@
+{
+  "id": "MLB-071",
+  "revision": 1,
+  "theme": "The 2017 season · Getting on base",
+  "entity": "player",
+  "questions": [
+    {
+      "type": "choice",
+      "answer": "Doubles",
+      "rows": [
+        [
+          "",
+          "Alcides Escobar",
+          "36"
+        ],
+        [
+          "",
+          "Manny Machado",
+          "33"
+        ],
+        [
+          "",
+          "Cody Bellinger",
+          "26"
+        ],
+        [
+          "",
+          "José Reyes",
+          "25"
+        ]
+      ],
+      "year": 2017,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=season&group=hitting&season=2017&sportIds=1&gameType=R&limit=2000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "detail": "MLB · 2017 regular season",
+      "questionNote": "Hitters · 2017 regular season",
+      "options": [
+        "Doubles",
+        "Home runs",
+        "Stolen bases",
+        "Walks"
+      ],
+      "sourceQuery": "hitting-2017",
+      "statKey": "doubles",
+      "playerIds": [
+        444876,
+        592518,
+        641355,
+        408314
+      ],
+      "alternativeStats": {
+        "homeRuns": [
+          6,
+          33,
+          39,
+          15
+        ],
+        "stolenBases": [
+          4,
+          9,
+          10,
+          24
+        ],
+        "baseOnBalls": [
+          15,
+          50,
+          64,
+          50
+        ]
+      },
+      "teamsByPlayer": {
+        "Alcides Escobar": [
+          {
+            "name": "Kansas City Royals",
+            "logo": "/mlb/logos/118-805d92209644.svg"
+          }
+        ],
+        "Manny Machado": [
+          {
+            "name": "Baltimore Orioles",
+            "logo": "/sports-upcoming/mlb/logos/a2fb8824bb3dc121a5e4.svg"
+          }
+        ],
+        "Cody Bellinger": [
+          {
+            "name": "Los Angeles Dodgers",
+            "logo": "/mlb/logos/119-68ab1d9d3259.svg"
+          }
+        ],
+        "José Reyes": [
+          {
+            "name": "New York Mets",
+            "logo": "/sports-upcoming/mlb/logos/369b0a535f88c07abada.svg"
+          }
+        ]
+      }
+    },
+    {
+      "type": "choice",
+      "answer": "Earned runs allowed",
+      "rows": [
+        [
+          "",
+          "John Lackey",
+          "87"
+        ],
+        [
+          "",
+          "Jacob deGrom",
+          "79"
+        ],
+        [
+          "",
+          "Bronson Arroyo",
+          "58"
+        ],
+        [
+          "",
+          "Brad Peacock",
+          "44"
+        ]
+      ],
+      "year": 2017,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=season&group=pitching&season=2017&sportIds=1&gameType=R&limit=2000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "detail": "MLB · 2017 regular season",
+      "questionNote": "Pitchers · 2017 regular season",
+      "options": [
+        "Earned runs allowed",
+        "Walks issued",
+        "Strikeouts",
+        "Hits allowed"
+      ],
+      "sourceQuery": "pitching-2017",
+      "statKey": "p_earnedRuns",
+      "playerIds": [
+        407793,
+        594798,
+        276520,
+        502748
+      ],
+      "alternativeStats": {
+        "p_baseOnBalls": [
+          53,
+          59,
+          19,
+          57
+        ],
+        "p_strikeOuts": [
+          149,
+          239,
+          45,
+          161
+        ],
+        "p_hits": [
+          165,
+          180,
+          94,
+          100
+        ]
+      },
+      "teamsByPlayer": {
+        "John Lackey": [
+          {
+            "name": "Chicago Cubs",
+            "logo": "/mlb/logos/112-46b1b2a85fce.svg"
+          }
+        ],
+        "Jacob deGrom": [
+          {
+            "name": "New York Mets",
+            "logo": "/sports-upcoming/mlb/logos/369b0a535f88c07abada.svg"
+          }
+        ],
+        "Bronson Arroyo": [
+          {
+            "name": "Cincinnati Reds",
+            "logo": "/mlb/logos/113-9ac55bb4d778.svg"
+          }
+        ],
+        "Brad Peacock": [
+          {
+            "name": "Houston Astros",
+            "logo": "/mlb/logos/117-5800261766a7.svg"
+          }
+        ]
+      }
+    },
+    {
+      "type": "odd-one-out",
+      "answer": "Stolen bases",
+      "rows": [
+        [
+          "",
+          "Trea Turner",
+          "46"
+        ],
+        [
+          "",
+          "Chris Taylor",
+          "17"
+        ],
+        [
+          "",
+          "Freddie Freeman",
+          "8"
+        ],
+        [
+          "",
+          "Corey Seager",
+          "4"
+        ],
+        [
+          "",
+          "Joe Mauer",
+          "2"
+        ]
+      ],
+      "year": 2017,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=season&group=hitting&season=2017&sportIds=1&gameType=R&limit=2000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "detail": "MLB · 2017 regular season",
+      "questionNote": "Hitters · 2017 regular season",
+      "options": [],
+      "sourceQuery": "hitting-2017",
+      "statKey": "stolenBases",
+      "playerIds": [
+        607208,
+        621035,
+        518692,
+        608369,
+        408045
+      ],
+      "oddOut": {
+        "country": "Hanley Ramirez",
+        "flag": "",
+        "value": "1",
+        "rank": 6
+      },
+      "oddPlayerId": 434670,
+      "oddThreshold": "2",
+      "entityPlural": "players",
+      "teamsByPlayer": {
+        "Trea Turner": [
+          {
+            "name": "Washington Nationals",
+            "logo": "/mlb/logos/120-4bdf055118c2.svg"
+          }
+        ],
+        "Chris Taylor": [
+          {
+            "name": "Los Angeles Dodgers",
+            "logo": "/mlb/logos/119-68ab1d9d3259.svg"
+          }
+        ],
+        "Freddie Freeman": [
+          {
+            "name": "Atlanta Braves",
+            "logo": "/mlb/logos/144-e62d06dfac72.svg"
+          }
+        ],
+        "Corey Seager": [
+          {
+            "name": "Los Angeles Dodgers",
+            "logo": "/mlb/logos/119-68ab1d9d3259.svg"
+          }
+        ],
+        "Joe Mauer": [
+          {
+            "name": "Minnesota Twins",
+            "logo": "/sports-upcoming/mlb/logos/121474d6ca85c54798fa.svg"
+          }
+        ],
+        "Hanley Ramirez": [
+          {
+            "name": "Boston Red Sox",
+            "logo": "/mlb/logos/111-c60ab548e0f0.svg"
+          }
+        ]
+      }
+    },
+    {
+      "type": "ranking",
+      "answer": "Strikeouts",
+      "rows": [
+        [
+          "",
+          "Chris Sale",
+          "308"
+        ],
+        [
+          "",
+          "Jon Lester",
+          "180"
+        ],
+        [
+          "",
+          "Félix Hernández",
+          "78"
+        ],
+        [
+          "",
+          "Lucas Giolito",
+          "34"
+        ]
+      ],
+      "year": 2017,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=season&group=pitching&season=2017&sportIds=1&gameType=R&limit=2000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "detail": "MLB · 2017 regular season",
+      "questionNote": "Pitchers",
+      "options": [],
+      "sourceQuery": "pitching-2017",
+      "statKey": "p_strikeOuts",
+      "playerIds": [
+        519242,
+        452657,
+        433587,
+        608337
+      ],
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "rankingTitle": "Strikeouts · 2017 regular season",
+      "teamsByPlayer": {
+        "Chris Sale": [
+          {
+            "name": "Boston Red Sox",
+            "logo": "/mlb/logos/111-c60ab548e0f0.svg"
+          }
+        ],
+        "Jon Lester": [
+          {
+            "name": "Chicago Cubs",
+            "logo": "/mlb/logos/112-46b1b2a85fce.svg"
+          }
+        ],
+        "Félix Hernández": [
+          {
+            "name": "Seattle Mariners",
+            "logo": "/mlb/logos/136-c13b4ba06dde.svg"
+          }
+        ],
+        "Lucas Giolito": [
+          {
+            "name": "Chicago White Sox",
+            "logo": "/mlb/logos/145-b0f2e87306ac.svg"
+          }
+        ]
+      }
+    },
+    {
+      "type": "country-board",
+      "answer": "Walks",
+      "rows": [
+        [
+          "",
+          "Joey Votto",
+          "134",
+          1
+        ],
+        [
+          "",
+          "Aaron Judge",
+          "127",
+          2
+        ],
+        [
+          "",
+          "Matt Carpenter",
+          "109",
+          3
+        ],
+        [
+          "",
+          "Edwin Encarnación",
+          "104",
+          4
+        ],
+        [
+          "",
+          "Kris Bryant",
+          "95",
+          5
+        ],
+        [
+          "",
+          "Mike Trout",
+          "94",
+          6
+        ],
+        [
+          "",
+          "Paul Goldschmidt",
+          "94",
+          6
+        ]
+      ],
+      "year": 2017,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=season&group=hitting&season=2017&sportIds=1&gameType=R&limit=2000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "detail": "MLB · 2017 regular season · Times a hitter reaches first base on four balls.",
+      "questionNote": "Hitters · 2017 regular season",
+      "options": [],
+      "sourceQuery": "hitting-2017",
+      "statKey": "baseOnBalls",
+      "playerIds": [
+        458015,
+        592450,
+        572761,
+        429665,
+        592178,
+        545361,
+        502671
+      ],
+      "boardLimit": 7,
+      "boardTitle": "Top 7 MLB hitters · walks · 2017 regular season",
+      "teamsByPlayer": {
+        "Joey Votto": [
+          {
+            "name": "Cincinnati Reds",
+            "logo": "/mlb/logos/113-9ac55bb4d778.svg"
+          }
+        ],
+        "Aaron Judge": [
+          {
+            "name": "New York Yankees",
+            "logo": "/mlb/logos/147-cb75fbd861f7.svg"
+          }
+        ],
+        "Matt Carpenter": [
+          {
+            "name": "St. Louis Cardinals",
+            "logo": "/mlb/logos/138-f7f511fb63a9.svg"
+          }
+        ],
+        "Edwin Encarnación": [
+          {
+            "name": "Cleveland Indians",
+            "logo": "/mlb/logos/114-562253053dda.svg"
+          }
+        ],
+        "Kris Bryant": [
+          {
+            "name": "Chicago Cubs",
+            "logo": "/mlb/logos/112-46b1b2a85fce.svg"
+          }
+        ],
+        "Mike Trout": [
+          {
+            "name": "Los Angeles Angels",
+            "logo": "/sports-upcoming/mlb/logos/6b955975685d1174e84a.svg"
+          }
+        ],
+        "Paul Goldschmidt": [
+          {
+            "name": "Arizona Diamondbacks",
+            "logo": "/mlb/logos/109-c8dd1d6aac17.svg"
+          }
+        ]
+      },
+      "boardHintNote": "Tied players share a rank."
+    }
+  ],
+  "aliases": {
+    "free love": "bronson arroyo",
+    "lack": "john lackey",
+    "la melaza": "jose reyes",
+    "rivera": "edwin encarnacion",
+    "king felix": "felix hernandez",
+    "el trece": "hanley ramirez",
+    "rock n fire": "chris smith",
+    "magic": "alcides escobar",
+    "lefthander": "jon lester",
+    "who": "joey votto",
+    "goldy": "paul goldschmidt",
+    "phillip": "freddie freeman",
+    "conductor": "chris sale",
+    "rami": "jose ramirez p",
+    "sparky": "daniel robertson lf",
+    "kiiiiid": "mike trout",
+    "carp": "matt carpenter",
+    "baj": "aaron judge",
+    "el ministro": "manny machado",
+    "jake": "jacob degrom",
+    "enriquito": "jose ramirez",
+    "big foot": "lucas giolito",
+    "seags": "corey seager",
+    "d rob": "daniel robertson",
+    "ct3": "chris taylor",
+    "smitty": "chris smith toronto blue jays",
+    "belli": "cody bellinger"
+  },
+  "playerCatalog": "../sports-upcoming/mlb/players/mlb-071-0bdbff39ee52a425226f.json"
+}

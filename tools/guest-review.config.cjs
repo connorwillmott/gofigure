@@ -1,0 +1,2 @@
+const {defineConfig,devices}=require('@playwright/test');const path=require('node:path');
+module.exports=defineConfig({testDir:path.resolve(__dirname,'../tests/browser'),testMatch:'guest-scores.spec.js',workers:1,reporter:'list',outputDir:'/tmp/gofigure-guest-browser-results',use:{baseURL:process.env.GUEST_REVIEW_URL||'http://127.0.0.1:4260',...devices['Desktop Chrome'],channel:'chrome',trace:'retain-on-failure',screenshot:'only-on-failure'}});

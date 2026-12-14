@@ -12,7 +12,10 @@ def audit():
   key=f.name.removesuffix('.json.gz');table=json.loads(gzip.decompress(f.read_bytes()))
   if key in bank:assert bank[key]['records']==table['records'] and bank[key]['url']==table['url'],f'Conflicting frozen MLB query: {key}'
   bank[key]=table
- schedule=load(ROOT/'dist/mlb/schedule.json');assert schedule['timeZone']=='America/Los_Angeles'
+ from sports_calendar_revision import POLICY, validate_current, legacy_calendar
+ public_schedule=load(ROOT/'dist/mlb/schedule.json');assert public_schedule['timeZone']=='America/Los_Angeles'
+ if (ROOT/POLICY).exists():validate_current('mlb',public_schedule)
+ schedule=legacy_calendar('mlb') if (ROOT/POLICY).exists() else public_schedule
  dates=[r['date']for r in schedule['releases']];assert len(dates)==30+extensions and len(set(dates))==len(dates)
  start=dt.date.fromisoformat(dates[0]);assert dates==[str(start+dt.timedelta(days=n))for n in range(len(dates))]
  def numeric(r,key):
@@ -69,6 +72,6 @@ def audit():
   for q in load(file)['questions']:prior.append((q.get('answer'),json.dumps(q.get('rows'),sort_keys=True)))
  for release in schedule['releases']:
   for q in load(ROOT/'dist/mlb'/release['file'])['questions']:assert(q['answer'],json.dumps(q['rows'],sort_keys=True))not in prior
- print(json.dumps({'games':len(dates),'rounds':len(dates)*5,'frozenBaselineGames':30,'reviewedExtensions':extensions,'verifiedTeamAssignments':len(load(ROOT/'content/mlb/player-teams.json')),'seasonTeamLogos':len(load(ROOT/'content/mlb/team-logo-sources.json')),'frozenOfficialQueries':len(bank),'observations':sum(len(q['records'])for q in bank.values()),'displayAndDistractorValuesReplayed':source_values,'distinctCorrectMCStats':len(mc),'correctMCStats':mc,'oddOneOutStats':odd_stats,'exactRepeatedDatasets':0,'maxEarlierBoardAnswers':max(len(r['earlierBoardAnswers'])for r in review),'firstDate':dates[0],'lastDate':dates[-1]},indent=2))
+ print(json.dumps({'sourceArchiveGames':len(dates),'sourceArchiveRounds':len(dates)*5,'scheduledGames':len(public_schedule['releases']),'scheduledThrough':public_schedule['releases'][-1]['date'],'frozenBaselineGames':30,'reviewedExtensions':extensions,'verifiedTeamAssignments':len(load(ROOT/'content/mlb/player-teams.json')),'seasonTeamLogos':len(load(ROOT/'content/mlb/team-logo-sources.json')),'frozenOfficialQueries':len(bank),'observations':sum(len(q['records'])for q in bank.values()),'displayAndDistractorValuesReplayed':source_values,'distinctCorrectMCStats':len(mc),'correctMCStats':mc,'oddOneOutStats':odd_stats,'exactRepeatedDatasets':0,'maxEarlierBoardAnswers':max(len(r['earlierBoardAnswers'])for r in review),'firstDate':dates[0],'lastDate':dates[-1]},indent=2))
  return review
 if __name__=='__main__':audit()

@@ -1,0 +1,511 @@
+{
+  "id": "MLB-062",
+  "revision": 1,
+  "theme": "The 2024 season · Hit parade",
+  "entity": "player",
+  "questions": [
+    {
+      "type": "choice",
+      "answer": "Runs scored",
+      "rows": [
+        [
+          "",
+          "Trea Turner",
+          "88"
+        ],
+        [
+          "",
+          "Will Smith",
+          "77"
+        ],
+        [
+          "",
+          "Justin Turner",
+          "59"
+        ],
+        [
+          "",
+          "Salvador Perez",
+          "58"
+        ]
+      ],
+      "year": 2024,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=season&group=hitting&season=2024&sportIds=1&gameType=R&limit=2000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "detail": "MLB · 2024 regular season",
+      "questionNote": "Hitters · 2024 regular season",
+      "options": [
+        "Runs scored",
+        "Hits",
+        "RBIs",
+        "Walks"
+      ],
+      "sourceQuery": "hitting-2024",
+      "statKey": "runs",
+      "playerIds": [
+        607208,
+        669257,
+        457759,
+        521692
+      ],
+      "alternativeStats": {
+        "hits": [
+          149,
+          118,
+          119,
+          160
+        ],
+        "rbi": [
+          62,
+          75,
+          55,
+          104
+        ],
+        "baseOnBalls": [
+          27,
+          51,
+          59,
+          44
+        ]
+      },
+      "teamsByPlayer": {
+        "Trea Turner": [
+          {
+            "name": "Philadelphia Phillies",
+            "logo": "/mlb/logos/143-f040f1bde9f3.svg"
+          }
+        ],
+        "Will Smith": [
+          {
+            "name": "Los Angeles Dodgers",
+            "logo": "/mlb/logos/119-da9326eb8455.svg"
+          }
+        ],
+        "Justin Turner": [
+          {
+            "name": "Toronto Blue Jays",
+            "logo": "/mlb/logos/141-96dd8cbf9a7b.svg"
+          },
+          {
+            "name": "Seattle Mariners",
+            "logo": "/mlb/logos/136-f188c625546a.svg"
+          }
+        ],
+        "Salvador Perez": [
+          {
+            "name": "Kansas City Royals",
+            "logo": "/mlb/logos/118-b79df701aabe.svg"
+          }
+        ]
+      }
+    },
+    {
+      "type": "choice",
+      "answer": "Walks issued",
+      "rows": [
+        [
+          "",
+          "Blake Snell",
+          "44"
+        ],
+        [
+          "",
+          "Aroldis Chapman",
+          "39"
+        ],
+        [
+          "",
+          "Gerrit Cole",
+          "29"
+        ],
+        [
+          "",
+          "George Kirby",
+          "23"
+        ]
+      ],
+      "year": 2024,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=season&group=pitching&season=2024&sportIds=1&gameType=R&limit=2000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "detail": "MLB · 2024 regular season · Batters sent to first base on four balls.",
+      "questionNote": "Pitchers · 2024 regular season",
+      "options": [
+        "Walks issued",
+        "Strikeouts",
+        "Hits allowed",
+        "Earned runs allowed"
+      ],
+      "sourceQuery": "pitching-2024",
+      "statKey": "p_baseOnBalls",
+      "playerIds": [
+        605483,
+        547973,
+        543037,
+        669923
+      ],
+      "alternativeStats": {
+        "p_strikeOuts": [
+          145,
+          98,
+          99,
+          179
+        ],
+        "p_hits": [
+          65,
+          44,
+          78,
+          181
+        ],
+        "p_earnedRuns": [
+          36,
+          26,
+          36,
+          75
+        ]
+      },
+      "teamsByPlayer": {
+        "Blake Snell": [
+          {
+            "name": "San Francisco Giants",
+            "logo": "/sports-upcoming/mlb/logos/0f1e0235767d461e2052.svg"
+          }
+        ],
+        "Aroldis Chapman": [
+          {
+            "name": "Pittsburgh Pirates",
+            "logo": "/sports-upcoming/mlb/logos/ee222d2e39f9e6c6f363.svg"
+          }
+        ],
+        "Gerrit Cole": [
+          {
+            "name": "New York Yankees",
+            "logo": "/mlb/logos/147-8eb54f40e1d7.svg"
+          }
+        ],
+        "George Kirby": [
+          {
+            "name": "Seattle Mariners",
+            "logo": "/mlb/logos/136-f188c625546a.svg"
+          }
+        ]
+      }
+    },
+    {
+      "type": "odd-one-out",
+      "answer": "Home runs",
+      "rows": [
+        [
+          "",
+          "Kyle Schwarber",
+          "38"
+        ],
+        [
+          "",
+          "Matt Olson",
+          "29"
+        ],
+        [
+          "",
+          "Jackson Merrill",
+          "24"
+        ],
+        [
+          "",
+          "Julio Rodríguez",
+          "20"
+        ],
+        [
+          "",
+          "Steven Kwan",
+          "14"
+        ]
+      ],
+      "year": 2024,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=season&group=hitting&season=2024&sportIds=1&gameType=R&limit=2000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "detail": "MLB · 2024 regular season",
+      "questionNote": "Hitters · 2024 regular season",
+      "options": [],
+      "sourceQuery": "hitting-2024",
+      "statKey": "homeRuns",
+      "playerIds": [
+        656941,
+        621566,
+        701538,
+        677594,
+        680757
+      ],
+      "oddOut": {
+        "country": "Ozzie Albies",
+        "flag": "",
+        "value": "10",
+        "rank": 6
+      },
+      "oddPlayerId": 645277,
+      "oddThreshold": "14",
+      "entityPlural": "players",
+      "teamsByPlayer": {
+        "Kyle Schwarber": [
+          {
+            "name": "Philadelphia Phillies",
+            "logo": "/mlb/logos/143-f040f1bde9f3.svg"
+          }
+        ],
+        "Matt Olson": [
+          {
+            "name": "Atlanta Braves",
+            "logo": "/mlb/logos/144-1ffbddaeec01.svg"
+          }
+        ],
+        "Jackson Merrill": [
+          {
+            "name": "San Diego Padres",
+            "logo": "/mlb/logos/135-8105baddadd1.svg"
+          }
+        ],
+        "Julio Rodríguez": [
+          {
+            "name": "Seattle Mariners",
+            "logo": "/mlb/logos/136-f188c625546a.svg"
+          }
+        ],
+        "Steven Kwan": [
+          {
+            "name": "Cleveland Guardians",
+            "logo": "/mlb/logos/114-ac47d3d36e0e.svg"
+          }
+        ],
+        "Ozzie Albies": [
+          {
+            "name": "Atlanta Braves",
+            "logo": "/mlb/logos/144-1ffbddaeec01.svg"
+          }
+        ]
+      }
+    },
+    {
+      "type": "ranking",
+      "answer": "ERA",
+      "rows": [
+        [
+          "",
+          "Charlie Morton",
+          "4.19"
+        ],
+        [
+          "",
+          "Dylan Cease",
+          "3.47"
+        ],
+        [
+          "",
+          "Framber Valdez",
+          "2.91"
+        ],
+        [
+          "",
+          "Chris Sale",
+          "2.38"
+        ]
+      ],
+      "year": 2024,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=season&group=pitching&season=2024&sportIds=1&gameType=R&limit=2000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "detail": "MLB · 2024 regular season · at least 162 innings · Earned runs allowed per nine innings; lower is better.",
+      "questionNote": "Pitchers",
+      "options": [],
+      "sourceQuery": "pitching-2024",
+      "statKey": "p_era",
+      "playerIds": [
+        450203,
+        656302,
+        664285,
+        519242
+      ],
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "rankingTitle": "ERA · 2024 regular season",
+      "teamsByPlayer": {
+        "Charlie Morton": [
+          {
+            "name": "Atlanta Braves",
+            "logo": "/mlb/logos/144-1ffbddaeec01.svg"
+          }
+        ],
+        "Dylan Cease": [
+          {
+            "name": "San Diego Padres",
+            "logo": "/mlb/logos/135-8105baddadd1.svg"
+          }
+        ],
+        "Framber Valdez": [
+          {
+            "name": "Houston Astros",
+            "logo": "/sports-upcoming/mlb/logos/156a1f128fae8080059f.svg"
+          }
+        ],
+        "Chris Sale": [
+          {
+            "name": "Atlanta Braves",
+            "logo": "/mlb/logos/144-1ffbddaeec01.svg"
+          }
+        ]
+      }
+    },
+    {
+      "type": "country-board",
+      "answer": "Hits",
+      "rows": [
+        [
+          "",
+          "Bobby Witt Jr.",
+          "211",
+          1
+        ],
+        [
+          "",
+          "Luis Arraez",
+          "200",
+          2
+        ],
+        [
+          "",
+          "Vladimir Guerrero Jr.",
+          "199",
+          3
+        ],
+        [
+          "",
+          "Shohei Ohtani",
+          "197",
+          4
+        ],
+        [
+          "",
+          "Jarren Duran",
+          "191",
+          5
+        ],
+        [
+          "",
+          "Jose Altuve",
+          "185",
+          6
+        ],
+        [
+          "",
+          "Marcell Ozuna",
+          "183",
+          7
+        ],
+        [
+          "",
+          "Aaron Judge",
+          "180",
+          8
+        ]
+      ],
+      "year": 2024,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=season&group=hitting&season=2024&sportIds=1&gameType=R&limit=2000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "detail": "MLB · 2024 regular season",
+      "questionNote": "Hitters · 2024 regular season",
+      "options": [],
+      "sourceQuery": "hitting-2024",
+      "statKey": "hits",
+      "playerIds": [
+        677951,
+        650333,
+        665489,
+        660271,
+        680776,
+        514888,
+        542303,
+        592450
+      ],
+      "boardLimit": 8,
+      "boardTitle": "Top 8 MLB hitters · hits · 2024 regular season",
+      "teamsByPlayer": {
+        "Bobby Witt Jr.": [
+          {
+            "name": "Kansas City Royals",
+            "logo": "/mlb/logos/118-b79df701aabe.svg"
+          }
+        ],
+        "Luis Arraez": [
+          {
+            "name": "Miami Marlins",
+            "logo": "/mlb/logos/146-7b8e22d2aaac.svg"
+          },
+          {
+            "name": "San Diego Padres",
+            "logo": "/mlb/logos/135-8105baddadd1.svg"
+          }
+        ],
+        "Vladimir Guerrero Jr.": [
+          {
+            "name": "Toronto Blue Jays",
+            "logo": "/mlb/logos/141-96dd8cbf9a7b.svg"
+          }
+        ],
+        "Shohei Ohtani": [
+          {
+            "name": "Los Angeles Dodgers",
+            "logo": "/mlb/logos/119-da9326eb8455.svg"
+          }
+        ],
+        "Jarren Duran": [
+          {
+            "name": "Boston Red Sox",
+            "logo": "/mlb/logos/111-dd870d01c46f.svg"
+          }
+        ],
+        "Jose Altuve": [
+          {
+            "name": "Houston Astros",
+            "logo": "/sports-upcoming/mlb/logos/156a1f128fae8080059f.svg"
+          }
+        ],
+        "Marcell Ozuna": [
+          {
+            "name": "Atlanta Braves",
+            "logo": "/mlb/logos/144-1ffbddaeec01.svg"
+          }
+        ],
+        "Aaron Judge": [
+          {
+            "name": "New York Yankees",
+            "logo": "/mlb/logos/147-8eb54f40e1d7.svg"
+          }
+        ]
+      }
+    }
+  ],
+  "aliases": {
+    "ground chuck": "charlie morton",
+    "redturn2": "justin turner",
+    "tuve": "jose altuve",
+    "conductor": "chris sale",
+    "el nino": "salvador perez",
+    "big bear": "marcell ozuna",
+    "chef g": "gerrit cole",
+    "missile": "aroldis chapman",
+    "baj": "aaron judge",
+    "zilla": "blake snell",
+    "oly": "matt olson",
+    "bolly": "ozzie albies",
+    "la regadera": "luis arraez",
+    "samana": "diego castillo",
+    "cease": "dylan cease",
+    "schwarbs": "kyle schwarber",
+    "showtime": "shohei ohtani",
+    "el k": "vladimir guerrero jr",
+    "vladimir guerrero": "vladimir guerrero jr",
+    "bobby witt": "bobby witt jr"
+  },
+  "playerCatalog": "../sports-upcoming/mlb/players/mlb-062-b6e304a2bef821f62a69.json"
+}

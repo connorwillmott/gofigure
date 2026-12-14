@@ -6,7 +6,7 @@
  const track=(event,extra={})=>window.GoFigureAnalytics?.track(event,extra);
  function clear(){clearTimeout(timer);queued=[];dialog?.remove();dialog=null;owner=null;}
  function eligible(){
-  if(document.hidden||document.querySelector('.leaderboard-expanded')||document.querySelector('dialog[open]')||[...document.querySelectorAll('.leaderboard-component')].some(el=>el.shadowRoot?.querySelector('dialog[open]')))return false;
+  if(document.hidden||document.querySelector('.leaderboard-expanded,.leaderboard-score-toggle[aria-expanded=true]')||document.querySelector('dialog[open]')||[...document.querySelectorAll('.leaderboard-component')].some(el=>el.shadowRoot?.querySelector('dialog[open]')))return false;
   let focused=document.activeElement;while(focused?.shadowRoot?.activeElement)focused=focused.shadowRoot.activeElement;if(focused?.matches('input,textarea,select,[contenteditable]:not([contenteditable=false])'))return false;
   const game=document.querySelector('#game');return !game||!!game.querySelector('.welcome,.results');
  }

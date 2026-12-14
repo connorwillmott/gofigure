@@ -1,0 +1,490 @@
+{
+  "id": "MLB-067",
+  "revision": 1,
+  "theme": "The 2023 season · Stealing the show",
+  "entity": "player",
+  "questions": [
+    {
+      "type": "choice",
+      "answer": "RBIs",
+      "rows": [
+        [
+          "",
+          "Pete Alonso",
+          "118"
+        ],
+        [
+          "",
+          "Spencer Torkelson",
+          "94"
+        ],
+        [
+          "",
+          "Josh Jung",
+          "70"
+        ],
+        [
+          "",
+          "Steven Kwan",
+          "54"
+        ]
+      ],
+      "year": 2023,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=season&group=hitting&season=2023&sportIds=1&gameType=R&limit=2000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "detail": "MLB · 2023 regular season · Runs a hitter brings home, usually with a hit, walk or sacrifice.",
+      "questionNote": "Hitters · 2023 regular season",
+      "options": [
+        "RBIs",
+        "Hits",
+        "Runs scored",
+        "Walks"
+      ],
+      "sourceQuery": "hitting-2023",
+      "statKey": "rbi",
+      "playerIds": [
+        624413,
+        679529,
+        673962,
+        680757
+      ],
+      "alternativeStats": {
+        "hits": [
+          123,
+          141,
+          127,
+          171
+        ],
+        "runs": [
+          92,
+          88,
+          75,
+          93
+        ],
+        "baseOnBalls": [
+          65,
+          67,
+          30,
+          70
+        ]
+      },
+      "teamsByPlayer": {
+        "Pete Alonso": [
+          {
+            "name": "New York Mets",
+            "logo": "/mlb/logos/121-f094dc950ef2.svg"
+          }
+        ],
+        "Spencer Torkelson": [
+          {
+            "name": "Detroit Tigers",
+            "logo": "/mlb/logos/116-d1883e2ca948.svg"
+          }
+        ],
+        "Josh Jung": [
+          {
+            "name": "Texas Rangers",
+            "logo": "/mlb/logos/140-3ef78837a192.svg"
+          }
+        ],
+        "Steven Kwan": [
+          {
+            "name": "Cleveland Guardians",
+            "logo": "/mlb/logos/114-ac47d3d36e0e.svg"
+          }
+        ]
+      }
+    },
+    {
+      "type": "choice",
+      "answer": "Losses",
+      "rows": [
+        [
+          "",
+          "Patrick Corbin",
+          "15"
+        ],
+        [
+          "",
+          "Charlie Morton",
+          "12"
+        ],
+        [
+          "",
+          "Aaron Nola",
+          "9"
+        ],
+        [
+          "",
+          "Gerrit Cole",
+          "4"
+        ]
+      ],
+      "year": 2023,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=season&group=pitching&season=2023&sportIds=1&gameType=R&limit=2000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "detail": "MLB · 2023 regular season",
+      "questionNote": "Pitchers · 2023 regular season",
+      "options": [
+        "Losses",
+        "Wins",
+        "Starts",
+        "Home runs allowed"
+      ],
+      "sourceQuery": "pitching-2023",
+      "statKey": "p_losses",
+      "playerIds": [
+        571578,
+        450203,
+        605400,
+        543037
+      ],
+      "alternativeStats": {
+        "p_wins": [
+          10,
+          14,
+          12,
+          15
+        ],
+        "p_gamesStarted": [
+          32,
+          30,
+          32,
+          33
+        ],
+        "p_homeRuns": [
+          33,
+          14,
+          32,
+          20
+        ]
+      },
+      "teamsByPlayer": {
+        "Patrick Corbin": [
+          {
+            "name": "Washington Nationals",
+            "logo": "/sports-upcoming/mlb/logos/0327a298af803d346235.svg"
+          }
+        ],
+        "Charlie Morton": [
+          {
+            "name": "Atlanta Braves",
+            "logo": "/mlb/logos/144-1ffbddaeec01.svg"
+          }
+        ],
+        "Aaron Nola": [
+          {
+            "name": "Philadelphia Phillies",
+            "logo": "/mlb/logos/143-f040f1bde9f3.svg"
+          }
+        ],
+        "Gerrit Cole": [
+          {
+            "name": "New York Yankees",
+            "logo": "/mlb/logos/147-8eb54f40e1d7.svg"
+          }
+        ]
+      }
+    },
+    {
+      "type": "odd-one-out",
+      "answer": "Home runs",
+      "rows": [
+        [
+          "",
+          "Shohei Ohtani",
+          "44"
+        ],
+        [
+          "",
+          "Francisco Lindor",
+          "31"
+        ],
+        [
+          "",
+          "Vladimir Guerrero Jr.",
+          "26"
+        ],
+        [
+          "",
+          "Andrew Vaughn",
+          "21"
+        ],
+        [
+          "",
+          "Javier Báez",
+          "9"
+        ]
+      ],
+      "year": 2023,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=season&group=hitting&season=2023&sportIds=1&gameType=R&limit=2000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "detail": "MLB · 2023 regular season",
+      "questionNote": "Hitters · 2023 regular season",
+      "options": [],
+      "sourceQuery": "hitting-2023",
+      "statKey": "homeRuns",
+      "playerIds": [
+        660271,
+        596019,
+        665489,
+        683734,
+        595879
+      ],
+      "oddOut": {
+        "country": "Tim Anderson",
+        "flag": "",
+        "value": "1",
+        "rank": 6
+      },
+      "oddPlayerId": 641313,
+      "oddThreshold": "9",
+      "entityPlural": "players",
+      "teamsByPlayer": {
+        "Shohei Ohtani": [
+          {
+            "name": "Los Angeles Angels",
+            "logo": "/mlb/logos/108-4a170c27f5e7.svg"
+          }
+        ],
+        "Francisco Lindor": [
+          {
+            "name": "New York Mets",
+            "logo": "/mlb/logos/121-f094dc950ef2.svg"
+          }
+        ],
+        "Vladimir Guerrero Jr.": [
+          {
+            "name": "Toronto Blue Jays",
+            "logo": "/mlb/logos/141-96dd8cbf9a7b.svg"
+          }
+        ],
+        "Andrew Vaughn": [
+          {
+            "name": "Chicago White Sox",
+            "logo": "/mlb/logos/145-7b8b99a38a24.svg"
+          }
+        ],
+        "Javier Báez": [
+          {
+            "name": "Detroit Tigers",
+            "logo": "/mlb/logos/116-d1883e2ca948.svg"
+          }
+        ],
+        "Tim Anderson": [
+          {
+            "name": "Chicago White Sox",
+            "logo": "/mlb/logos/145-7b8b99a38a24.svg"
+          }
+        ]
+      }
+    },
+    {
+      "type": "ranking",
+      "answer": "Strikeouts",
+      "rows": [
+        [
+          "",
+          "Luis Castillo",
+          "219"
+        ],
+        [
+          "",
+          "Clayton Kershaw",
+          "137"
+        ],
+        [
+          "",
+          "Devin Williams",
+          "87"
+        ],
+        [
+          "",
+          "Kenley Jansen",
+          "52"
+        ]
+      ],
+      "year": 2023,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=season&group=pitching&season=2023&sportIds=1&gameType=R&limit=2000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "detail": "MLB · 2023 regular season",
+      "questionNote": "Pitchers",
+      "options": [],
+      "sourceQuery": "pitching-2023",
+      "statKey": "p_strikeOuts",
+      "playerIds": [
+        622491,
+        477132,
+        642207,
+        445276
+      ],
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "rankingTitle": "Strikeouts · 2023 regular season",
+      "teamsByPlayer": {
+        "Luis Castillo": [
+          {
+            "name": "Seattle Mariners",
+            "logo": "/mlb/logos/136-f188c625546a.svg"
+          }
+        ],
+        "Clayton Kershaw": [
+          {
+            "name": "Los Angeles Dodgers",
+            "logo": "/mlb/logos/119-da9326eb8455.svg"
+          }
+        ],
+        "Devin Williams": [
+          {
+            "name": "Milwaukee Brewers",
+            "logo": "/mlb/logos/158-0be6d4f2ee9f.svg"
+          }
+        ],
+        "Kenley Jansen": [
+          {
+            "name": "Boston Red Sox",
+            "logo": "/mlb/logos/111-dd870d01c46f.svg"
+          }
+        ]
+      }
+    },
+    {
+      "type": "country-board",
+      "answer": "Stolen bases",
+      "rows": [
+        [
+          "",
+          "Ronald Acuña Jr.",
+          "73",
+          1
+        ],
+        [
+          "",
+          "Esteury Ruiz",
+          "67",
+          2
+        ],
+        [
+          "",
+          "Corbin Carroll",
+          "54",
+          3
+        ],
+        [
+          "",
+          "Bobby Witt Jr.",
+          "49",
+          4
+        ],
+        [
+          "",
+          "CJ Abrams",
+          "47",
+          5
+        ],
+        [
+          "",
+          "Nico Hoerner",
+          "43",
+          6
+        ],
+        [
+          "",
+          "Ha-Seong Kim",
+          "38",
+          7
+        ]
+      ],
+      "year": 2023,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=season&group=hitting&season=2023&sportIds=1&gameType=R&limit=2000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "detail": "MLB · 2023 regular season",
+      "questionNote": "Hitters · 2023 regular season",
+      "options": [],
+      "sourceQuery": "hitting-2023",
+      "statKey": "stolenBases",
+      "playerIds": [
+        660670,
+        665923,
+        682998,
+        677951,
+        682928,
+        663538,
+        673490
+      ],
+      "boardLimit": 7,
+      "boardTitle": "Top 7 MLB hitters · stolen bases · 2023 regular season",
+      "teamsByPlayer": {
+        "Ronald Acuña Jr.": [
+          {
+            "name": "Atlanta Braves",
+            "logo": "/mlb/logos/144-1ffbddaeec01.svg"
+          }
+        ],
+        "Esteury Ruiz": [
+          {
+            "name": "Oakland Athletics",
+            "logo": "/sports-upcoming/mlb/logos/897dc50be8811de3d09f.svg"
+          }
+        ],
+        "Corbin Carroll": [
+          {
+            "name": "Arizona Diamondbacks",
+            "logo": "/mlb/logos/109-7ccca0f29868.svg"
+          }
+        ],
+        "Bobby Witt Jr.": [
+          {
+            "name": "Kansas City Royals",
+            "logo": "/mlb/logos/118-b79df701aabe.svg"
+          }
+        ],
+        "CJ Abrams": [
+          {
+            "name": "Washington Nationals",
+            "logo": "/sports-upcoming/mlb/logos/0327a298af803d346235.svg"
+          }
+        ],
+        "Nico Hoerner": [
+          {
+            "name": "Chicago Cubs",
+            "logo": "/mlb/logos/112-a7d29053e4cb.svg"
+          }
+        ],
+        "Ha-Seong Kim": [
+          {
+            "name": "San Diego Padres",
+            "logo": "/mlb/logos/135-8105baddadd1.svg"
+          }
+        ]
+      }
+    }
+  ],
+  "aliases": {
+    "kenleyfornia": "kenley jansen",
+    "ground chuck": "charlie morton",
+    "amadito": "luis garcia",
+    "kersh": "clayton kershaw",
+    "chef g": "gerrit cole",
+    "corby": "patrick corbin",
+    "el mago": "javier baez",
+    "mr smile": "francisco lindor",
+    "nols": "aaron nola",
+    "la piedra": "luis castillo",
+    "polar bear": "pete alonso",
+    "ta7": "tim anderson",
+    "dave": "devin williams",
+    "samana": "diego castillo",
+    "showtime": "shohei ohtani",
+    "el de la sabana": "ronald acuna jr",
+    "ronald acuna": "ronald acuna jr",
+    "el k": "vladimir guerrero jr",
+    "vladimir guerrero": "vladimir guerrero jr",
+    "bobby witt": "bobby witt jr"
+  },
+  "playerCatalog": "../sports-upcoming/mlb/players/mlb-067-3790e9224770ea96755b.json"
+}

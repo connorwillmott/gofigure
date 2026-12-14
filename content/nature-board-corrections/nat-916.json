@@ -1,0 +1,535 @@
+{
+  "id": "NAT-916",
+  "revision": 1,
+  "gameFamily": "nature-science",
+  "theme": "The Human Body",
+  "area": "Nature & Science",
+  "entity": "food",
+  "entities": "foods",
+  "questions": [
+    {
+      "type": "choice",
+      "answer": "Bones",
+      "prompt": "What do the numbers count?",
+      "rows": [
+        [
+          "",
+          "One hand + wrist",
+          "27"
+        ],
+        [
+          "",
+          "Spine",
+          "26"
+        ],
+        [
+          "",
+          "Ribs",
+          "24"
+        ],
+        [
+          "",
+          "Skull",
+          "22"
+        ]
+      ],
+      "options": [
+        "Bones",
+        "Muscles",
+        "Joints",
+        "Tendons"
+      ],
+      "source": "https://training.seer.cancer.gov/anatomy/skeletal/divisions/appendicular.html",
+      "attribution": "NCI SEER · NIH",
+      "sourceKeys": [
+        "seer-appendicular",
+        "seer-axial",
+        "openstax-bones"
+      ],
+      "sourceVersions": {
+        "seer-appendicular": "c39d38114813b767cb2495b107af54c6d2657655603e097c2beee3775467ce0c",
+        "seer-axial": "bdef4cdfefa778cd75f5d73fedc350bba10a1fbe8657ef26be816273f2b31795",
+        "openstax-bones": "067ce72353d9c0b285f4b21450f425c78a1efb19f50eb63a64b5dc0d45d371c7"
+      },
+      "additionalSources": [
+        {
+          "url": "https://training.seer.cancer.gov/anatomy/skeletal/divisions/axial.html",
+          "label": "training.seer.cancer.gov"
+        },
+        {
+          "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/7-1-divisions-of-the-skeletal-system",
+          "label": "openstax.org"
+        }
+      ],
+      "evidenceSources": [],
+      "year": "Adult anatomy reference",
+      "detail": "These are standard adult bone counts. A hand includes the wrist; the spine counts the fused sacrum and tailbone as one each. The skull count excludes the six tiny middle-ear bones.",
+      "questionNote": "Standard adult counts",
+      "unit": "bones",
+      "hideRows": false
+    },
+    {
+      "type": "choice",
+      "answer": "Food aromas",
+      "prompt": "Which part of flavor is most affected by a blocked nose?",
+      "rows": [],
+      "options": [
+        "Food aromas",
+        "Sweetness",
+        "Saltiness",
+        "Sourness"
+      ],
+      "source": "https://www.nidcd.nih.gov/health/taste-disorders",
+      "attribution": "NIDCD · NIH",
+      "sourceKeys": [
+        "nidcd-flavor"
+      ],
+      "sourceVersions": {
+        "nidcd-flavor": "341764b1c5f66a638fb3d00910b462f5f85301f8e4eb14bb847c7c7e10d7b944"
+      },
+      "additionalSources": [],
+      "evidenceSources": [],
+      "year": "",
+      "detail": "Your tongue can still sense basic tastes such as sweet and salty. Smell helps you recognize the wider flavor of food. A blocked nose keeps many food aromas from reaching smell receptors.",
+      "questionNote": "",
+      "hideRows": true
+    },
+    {
+      "type": "odd-one-out",
+      "answer": "Cornea (clear front of eye)",
+      "prompt": "Which normally has no blood vessels?",
+      "rows": [
+        [
+          "",
+          "Heart",
+          "Has blood vessels"
+        ],
+        [
+          "",
+          "Liver",
+          "Has blood vessels"
+        ],
+        [
+          "",
+          "Kidney",
+          "Has blood vessels"
+        ],
+        [
+          "",
+          "Lung",
+          "Has blood vessels"
+        ]
+      ],
+      "options": [],
+      "source": "https://www.nei.nih.gov/sites/default/files/2021-12/NEI-StrategicPlan-VisionForTheFuture_508_edit.pdf#page=28",
+      "attribution": "National Eye Institute · NIH",
+      "sourceKeys": [
+        "nei-cornea",
+        "seer-heart",
+        "seer-liver",
+        "seer-kidney",
+        "seer-lungs"
+      ],
+      "sourceVersions": {
+        "nei-cornea": "99c94a027c999d11c86fa86e7597745bbf8b496d4bfd499e161e2db586c4cf5f",
+        "seer-heart": "66db3452b9c205c82a44a69b7fb2bb08df3a5a8fa2835521bcf6ba29be1d80ab",
+        "seer-liver": "f8bdb043d37eebb6e6306ecebab37196c922bdcbaee42bec049a25fc612e8757",
+        "seer-kidney": "524aa5097e09ddffb7b14181942ad48dbc6aa047c3aeda97a3269a21f685d0e6",
+        "seer-lungs": "caae446c14a9fb92f8416259748a81957ce197d1ba2eff76a9e0ad062e23ac37"
+      },
+      "additionalSources": [
+        {
+          "url": "https://training.seer.cancer.gov/anatomy/cardiovascular/heart/structure.html",
+          "label": "training.seer.cancer.gov"
+        },
+        {
+          "url": "https://training.seer.cancer.gov/anatomy/digestive/regions/accessory.html",
+          "label": "training.seer.cancer.gov"
+        },
+        {
+          "url": "https://training.seer.cancer.gov/anatomy/urinary/components/kidney.html",
+          "label": "training.seer.cancer.gov"
+        },
+        {
+          "url": "https://training.seer.cancer.gov/anatomy/respiratory/passages/bronchi.html",
+          "label": "training.seer.cancer.gov"
+        }
+      ],
+      "evidenceSources": [],
+      "year": "",
+      "detail": "The cornea is the clear front of your eye. It normally has no blood vessels, which helps it stay transparent.",
+      "questionNote": "",
+      "oddRule": true,
+      "comparisonPrompt": "Which normally has no blood vessels?",
+      "oddOut": {
+        "flag": "",
+        "country": "Cornea (clear front of eye)",
+        "value": "No blood vessels"
+      }
+    },
+    {
+      "type": "ranking",
+      "answer": "Body-part length",
+      "prompt": "Rank from longest to shortest",
+      "rows": [
+        [
+          "",
+          "Small intestine",
+          "600 cm"
+        ],
+        [
+          "",
+          "Large intestine",
+          "150 cm"
+        ],
+        [
+          "",
+          "Spinal cord",
+          "45 cm"
+        ],
+        [
+          "",
+          "Food pipe",
+          "25 cm"
+        ]
+      ],
+      "options": [],
+      "source": "https://training.seer.cancer.gov/ugi/anatomy/intestine.html",
+      "attribution": "NCI SEER · NIH",
+      "sourceKeys": [
+        "seer-small-intestine",
+        "seer-large-intestine",
+        "aans-spinal-cord",
+        "seer-food-pipe",
+        "seer-intestine-width"
+      ],
+      "sourceVersions": {
+        "seer-small-intestine": "3fab4619356e8471198e17687ecaa21d0cd456aa4e7efda5b1e9b67ed9c75974",
+        "seer-large-intestine": "24cb0bac7bffe7630a01ca0041dfae4aa07120a4e501a992149d98653d060046",
+        "aans-spinal-cord": "7b11b379756574830a71de9d3b0e8067d8695964a98a4c65d8c744aac11be88d",
+        "seer-food-pipe": "4dc47183cb78a82ada2ba10131e8f5acc4c4af39bd9e53a083bda128c8bae6a0",
+        "seer-intestine-width": "73c60ae6ee7c648aa77ca98c895290acf80daa52c8bd16d9467d691639fd65b9"
+      },
+      "additionalSources": [
+        {
+          "url": "https://seer.cancer.gov/seertools/glossary/view/5522db5de4b0bc5c16c067ed/",
+          "label": "seer.cancer.gov"
+        },
+        {
+          "url": "https://www.aans.org/patients/conditions-treatments/anatomy-of-the-spine-and-peripheral-nervous-system/",
+          "label": "www.aans.org"
+        },
+        {
+          "url": "https://training.seer.cancer.gov/ugi/anatomy/esophagus.html",
+          "label": "training.seer.cancer.gov"
+        },
+        {
+          "url": "https://training.seer.cancer.gov/anatomy/digestive/regions/intestine.html",
+          "label": "training.seer.cancer.gov"
+        }
+      ],
+      "evidenceSources": [],
+      "year": "Adult reference figures",
+      "detail": "These are approximate adult reference lengths, not exact lengths for every person. The small intestine is longer than the large intestine: “small” refers to its width. The food pipe is also called the esophagus.",
+      "questionNote": "Approximate adult lengths · cm",
+      "rankingTitle": "Body-part length",
+      "rankingDirection": "descending",
+      "unit": "cm",
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "type": "country-board",
+      "answer": "The 9 major US food allergens",
+      "prompt": "Find up to 5 of 9 foods",
+      "boardTitle": "The 9 major US food allergens",
+      "boardContext": "US food-labeling rules · includes sesame since 2023",
+      "rows": [
+        [
+          "",
+          "Milk",
+          ""
+        ],
+        [
+          "",
+          "Eggs",
+          ""
+        ],
+        [
+          "",
+          "Fish",
+          ""
+        ],
+        [
+          "",
+          "Crustacean shellfish",
+          ""
+        ],
+        [
+          "",
+          "Tree nuts",
+          ""
+        ],
+        [
+          "",
+          "Peanuts",
+          ""
+        ],
+        [
+          "",
+          "Wheat",
+          ""
+        ],
+        [
+          "",
+          "Soybeans",
+          ""
+        ],
+        [
+          "",
+          "Sesame",
+          ""
+        ]
+      ],
+      "boardLimit": 9,
+      "unrankedBoard": true,
+      "hideBoardValues": true,
+      "suggestions": false,
+      "closedSetReason": "The full nine foods or food groups designated as major allergens by US law. This is a legal list, not the only foods that can cause allergies.",
+      "source": "https://www.fda.gov/food/nutrition-food-labeling-and-critical-foods/food-allergies",
+      "attribution": "US Food and Drug Administration",
+      "year": "US rules · since 2023",
+      "detail": "These are the nine foods or food groups on the US major-allergen list. Crustacean shellfish means foods such as shrimp, crab and lobster; tree nuts are a separate group from peanuts. Sesame joined the list in 2023. Other foods can cause allergies too. Each group counts once.",
+      "sourceKeys": [
+        "fda-allergens"
+      ],
+      "sourceVersions": {
+        "fda-allergens": "1c8330f65e67b3ae8bed36a87750ee12a15be12cddfd67641426c937acf27156"
+      },
+      "options": []
+    }
+  ],
+  "guessNames": [
+    "Milk",
+    "Eggs",
+    "Fish",
+    "Crustacean shellfish",
+    "Tree nuts",
+    "Peanuts",
+    "Wheat",
+    "Soybeans",
+    "Sesame",
+    "Apple",
+    "Avocado",
+    "Banana",
+    "Blueberry",
+    "Blackberry",
+    "Raspberry",
+    "Strawberry",
+    "Cherry",
+    "Peach",
+    "Nectarine",
+    "Plum",
+    "Apricot",
+    "Pear",
+    "Orange",
+    "Grapefruit",
+    "Lemon",
+    "Lime",
+    "Tangerine",
+    "Clementine",
+    "Mandarin",
+    "Tangelo",
+    "Mango",
+    "Papaya",
+    "Guava",
+    "Passion fruit",
+    "Pineapple",
+    "Watermelon",
+    "Cantaloupe",
+    "Honeydew",
+    "Grape",
+    "Kiwifruit",
+    "Coconut",
+    "Pomegranate",
+    "Persimmon",
+    "Fig",
+    "Date",
+    "Lychee",
+    "Dragon fruit",
+    "Star fruit",
+    "Durian",
+    "Jackfruit",
+    "Cranberry",
+    "Gooseberry",
+    "Blackcurrant",
+    "Redcurrant",
+    "Mulberry",
+    "Quince",
+    "Breadfruit",
+    "Rambutan",
+    "Longan",
+    "Soursop",
+    "Plantain",
+    "Ugli fruit",
+    "Yuzu",
+    "Pomelo",
+    "Kumquat",
+    "Boysenberry",
+    "Loganberry",
+    "Acai",
+    "Acerola",
+    "Feijoa",
+    "Cherimoya",
+    "Salak",
+    "Loquat",
+    "Medlar",
+    "Jujube",
+    "Rose hip",
+    "Elderberry",
+    "Cloudberry",
+    "Huckleberry",
+    "Tomato",
+    "Potato",
+    "Carrot",
+    "Broccoli",
+    "Spinach",
+    "Kale",
+    "Onion",
+    "Garlic",
+    "Cucumber",
+    "Zucchini",
+    "Eggplant",
+    "Cabbage",
+    "Cauliflower",
+    "Lettuce",
+    "Pepper",
+    "Celery",
+    "Asparagus",
+    "Sweet potato",
+    "Beetroot",
+    "Corn",
+    "Oats",
+    "Rice",
+    "Barley",
+    "Rye",
+    "Quinoa",
+    "Buckwheat",
+    "Lentil",
+    "Chickpea",
+    "Kidney bean",
+    "Pea",
+    "Chicken",
+    "Beef",
+    "Pork",
+    "Lamb",
+    "Turkey",
+    "Duck",
+    "Coffee",
+    "Cocoa",
+    "Salt",
+    "Sugar",
+    "Mustard",
+    "Sunflower seed",
+    "Pumpkin seed",
+    "Poppy seed",
+    "Flaxseed",
+    "Chia seed",
+    "Mushroom",
+    "Bread",
+    "Pasta",
+    "Noodles",
+    "Chocolate",
+    "Honey",
+    "Olive",
+    "Ginger",
+    "Cinnamon",
+    "Cumin",
+    "Oregano",
+    "Basil",
+    "Mint",
+    "Parsley",
+    "Beefsteak",
+    "Oyster",
+    "Clam",
+    "Mussel",
+    "Scallop",
+    "Octopus",
+    "Squid",
+    "Gluten",
+    "Lactose"
+  ],
+  "aliases": {
+    "cow milk": "milk",
+    "dairy": "milk",
+    "egg": "eggs",
+    "fin fish": "fish",
+    "finfish": "fish",
+    "salmon": "fish",
+    "tuna": "fish",
+    "cod": "fish",
+    "bass": "fish",
+    "crustaceans": "crustacean shellfish",
+    "shrimp": "crustacean shellfish",
+    "prawns": "crustacean shellfish",
+    "crab": "crustacean shellfish",
+    "lobster": "crustacean shellfish",
+    "tree nut": "tree nuts",
+    "almonds": "tree nuts",
+    "walnuts": "tree nuts",
+    "cashews": "tree nuts",
+    "pecans": "tree nuts",
+    "pistachios": "tree nuts",
+    "hazelnuts": "tree nuts",
+    "peanut": "peanuts",
+    "groundnuts": "peanuts",
+    "wheat flour": "wheat",
+    "soy": "soybeans",
+    "soya": "soybeans",
+    "soybean": "soybeans",
+    "sesame seed": "sesame",
+    "sesame seeds": "sesame",
+    "cows milk": "milk",
+    "cowsmilk": "milk",
+    "dairy milk": "milk",
+    "chicken egg": "eggs",
+    "chicken eggs": "eggs",
+    "hens egg": "eggs",
+    "hens eggs": "eggs",
+    "groundnut": "peanuts",
+    "peanut nuts": "peanuts",
+    "almond": "tree nuts",
+    "walnut": "tree nuts",
+    "cashew": "tree nuts",
+    "pecan": "tree nuts",
+    "pistachio": "tree nuts",
+    "hazelnut": "tree nuts",
+    "filbert": "tree nuts",
+    "filberts": "tree nuts",
+    "crustacean": "crustacean shellfish",
+    "prawn": "crustacean shellfish",
+    "shrimps": "crustacean shellfish",
+    "crabs": "crustacean shellfish",
+    "lobsters": "crustacean shellfish",
+    "salmons": "fish",
+    "trout": "fish",
+    "sardine": "fish",
+    "sardines": "fish",
+    "anchovy": "fish",
+    "anchovies": "fish",
+    "flounder": "fish",
+    "halibut": "fish",
+    "haddock": "fish",
+    "tilapia": "fish",
+    "soy bean": "soybeans",
+    "soy beans": "soybeans",
+    "soya bean": "soybeans",
+    "soya beans": "soybeans"
+  },
+  "editorialNotes": "Four new body questions, followed by the complete FDA nine-allergen statutory list. Approximate length references use the same units and gaps large enough to survive normal variation. No food-board answers appear in the first four rounds. No menu of correct answers; suggestions disabled.",
+  "reviewStatus": "source/structure and alias review pending; local only"
+}

@@ -1,0 +1,187 @@
+{
+  "edition": "NAT-916",
+  "payloadSha256": "d37191bae89dd40e5fef8cffece3274af4b31994e12c02f65cd2c04765bd7a5e",
+  "status": "source/structure checked; browser and alias results separate",
+  "sourceClaimsReplayed": 28,
+  "sources": 15,
+  "sourceChecks": [
+    {
+      "source": "seer-appendicular",
+      "claim": "Both hands:16 carpals+10 metacarpals+28 phalanges; one hand including wrist=(16+10+28)/2=27.",
+      "pattern": "Carpals\\s*\\(16\\).*?Metacarpals\\s*\\(10\\).*?Phalanges\\s*\\(28\\)",
+      "rawSha256": "c39d38114813b767cb2495b107af54c6d2657655603e097c2beee3775467ce0c"
+    },
+    {
+      "source": "seer-axial",
+      "claim": "Adult spine:7+12+5+1+1=26, counting fused sacrum/coccyx as one each.",
+      "pattern": "Cervical vertebrae\\s*\\(7\\).*?Thoracic vertebrae\\s*\\(12\\).*?Lumbar vertebrae\\s*\\(5\\).*?Sacrum\\s*\\(1\\).*?Coccyx\\s*\\(1\\)",
+      "rawSha256": "bdef4cdfefa778cd75f5d73fedc350bba10a1fbe8657ef26be816273f2b31795"
+    },
+    {
+      "source": "seer-axial",
+      "claim": "24 ribs, not 24 bones in the whole rib cage.",
+      "pattern": "Ribs\\s*\\(24\\)",
+      "rawSha256": "bdef4cdfefa778cd75f5d73fedc350bba10a1fbe8657ef26be816273f2b31795"
+    },
+    {
+      "source": "openstax-bones",
+      "claim": "Skull22, excluding separately counted ear ossicles.",
+      "pattern": "skull is formed by 22 bones",
+      "rawSha256": "067ce72353d9c0b285f4b21450f425c78a1efb19f50eb63a64b5dc0d45d371c7"
+    },
+    {
+      "source": "nidcd-flavor",
+      "claim": "Basic taste qualities are sensed by taste cells.",
+      "pattern": "at least five basic taste qualities: sweet, sour, bitter, salty, and umami",
+      "rawSha256": "341764b1c5f66a638fb3d00910b462f5f85301f8e4eb14bb847c7c7e10d7b944"
+    },
+    {
+      "source": "nidcd-flavor",
+      "claim": "Blocked passage prevents food aromas reaching smell receptors; loss is not necessarily loss of basic taste.",
+      "pattern": "If this channel is blocked.*?odors can.t reach sensory cells in the nose",
+      "rawSha256": "341764b1c5f66a638fb3d00910b462f5f85301f8e4eb14bb847c7c7e10d7b944"
+    },
+    {
+      "source": "nei-cornea",
+      "claim": "Normally avascular central cornea; inspected printed page28 in PDF rendering.",
+      "pattern": "central cornea\\s+has no blood vessels",
+      "rawSha256": "99c94a027c999d11c86fa86e7597745bbf8b496d4bfd499e161e2db586c4cf5f"
+    },
+    {
+      "source": "nei-cornea",
+      "claim": "Plain-language cornea definition.",
+      "pattern": "cornea is the transparent layer at\\s+the front of the eye",
+      "rawSha256": "99c94a027c999d11c86fa86e7597745bbf8b496d4bfd499e161e2db586c4cf5f"
+    },
+    {
+      "source": "seer-heart",
+      "claim": "Heart has coronary blood vessels.",
+      "pattern": "coronary\\s+arteries.*?supply blood to the walls",
+      "rawSha256": "66db3452b9c205c82a44a69b7fb2bb08df3a5a8fa2835521bcf6ba29be1d80ab"
+    },
+    {
+      "source": "seer-liver",
+      "claim": "Liver has blood vessels.",
+      "pattern": "oxygenated blood is brought to the liver by the common hepatic artery",
+      "rawSha256": "f8bdb043d37eebb6e6306ecebab37196c922bdcbaee42bec049a25fc612e8757"
+    },
+    {
+      "source": "seer-kidney",
+      "claim": "Kidney has blood vessels.",
+      "pattern": "renal artery\\s+enters the kidney",
+      "rawSha256": "524aa5097e09ddffb7b14181942ad48dbc6aa047c3aeda97a3269a21f685d0e6"
+    },
+    {
+      "source": "seer-lungs",
+      "claim": "Lungs have blood capillaries.",
+      "pattern": "blood in the capillaries occurs across the walls of the alveolar ducts and alveoli",
+      "rawSha256": "caae446c14a9fb92f8416259748a81957ce197d1ba2eff76a9e0ad062e23ac37"
+    },
+    {
+      "source": "seer-small-intestine",
+      "claim": "Small intestine600cm is an approximate source reference, not a universal exact length.",
+      "pattern": "complete small intestine is approximately 600 cm",
+      "rawSha256": "3fab4619356e8471198e17687ecaa21d0cd456aa4e7efda5b1e9b67ed9c75974"
+    },
+    {
+      "source": "seer-large-intestine",
+      "claim": "Large intestine150cm approximate reference.",
+      "pattern": "large intestine.*?approximately five feet\\s*\\(150 cm",
+      "rawSha256": "24cb0bac7bffe7630a01ca0041dfae4aa07120a4e501a992149d98653d060046"
+    },
+    {
+      "source": "aans-spinal-cord",
+      "claim": "Spinal cord45cm approximate reference.",
+      "pattern": "spinal cord is about 18 inches\\s*\\(45 centimeters\\)",
+      "rawSha256": "7b11b379756574830a71de9d3b0e8067d8695964a98a4c65d8c744aac11be88d"
+    },
+    {
+      "source": "seer-food-pipe",
+      "claim": "Food pipe25cm approximate reference.",
+      "pattern": "esophagus is a muscular tube about ten inches\\s*\\(25 cm",
+      "rawSha256": "4dc47183cb78a82ada2ba10131e8f5acc4c4af39bd9e53a083bda128c8bae6a0"
+    },
+    {
+      "source": "seer-intestine-width",
+      "claim": "Small/large intestinal names describe diameter, not length.",
+      "pattern": "large intestine is larger in diameter than the small intestine",
+      "rawSha256": "73c60ae6ee7c648aa77ca98c895290acf80daa52c8bd16d9467d691639fd65b9"
+    },
+    {
+      "source": "fda-allergens",
+      "claim": "Complete statutory nine-food list, not merely nine words found elsewhere in the page.",
+      "pattern": "The major food allergens are milk, eggs, fish, Crustacean shellfish, tree nuts, peanuts, wheat, soybeans, and sesame",
+      "rawSha256": "1c8330f65e67b3ae8bed36a87750ee12a15be12cddfd67641426c937acf27156"
+    },
+    {
+      "source": "fda-allergens",
+      "claim": "FDA major-allergen group: Milk",
+      "pattern": "\\bmilk\\b",
+      "rawSha256": "1c8330f65e67b3ae8bed36a87750ee12a15be12cddfd67641426c937acf27156"
+    },
+    {
+      "source": "fda-allergens",
+      "claim": "FDA major-allergen group: Eggs",
+      "pattern": "\\beggs\\b",
+      "rawSha256": "1c8330f65e67b3ae8bed36a87750ee12a15be12cddfd67641426c937acf27156"
+    },
+    {
+      "source": "fda-allergens",
+      "claim": "FDA major-allergen group: Fish",
+      "pattern": "\\bfish\\b",
+      "rawSha256": "1c8330f65e67b3ae8bed36a87750ee12a15be12cddfd67641426c937acf27156"
+    },
+    {
+      "source": "fda-allergens",
+      "claim": "FDA major-allergen group: Crustacean shellfish",
+      "pattern": "Crustacean shellfish",
+      "rawSha256": "1c8330f65e67b3ae8bed36a87750ee12a15be12cddfd67641426c937acf27156"
+    },
+    {
+      "source": "fda-allergens",
+      "claim": "FDA major-allergen group: Tree nuts",
+      "pattern": "tree nuts",
+      "rawSha256": "1c8330f65e67b3ae8bed36a87750ee12a15be12cddfd67641426c937acf27156"
+    },
+    {
+      "source": "fda-allergens",
+      "claim": "FDA major-allergen group: Peanuts",
+      "pattern": "peanuts",
+      "rawSha256": "1c8330f65e67b3ae8bed36a87750ee12a15be12cddfd67641426c937acf27156"
+    },
+    {
+      "source": "fda-allergens",
+      "claim": "FDA major-allergen group: Wheat",
+      "pattern": "\\bwheat\\b",
+      "rawSha256": "1c8330f65e67b3ae8bed36a87750ee12a15be12cddfd67641426c937acf27156"
+    },
+    {
+      "source": "fda-allergens",
+      "claim": "FDA major-allergen group: Soybeans",
+      "pattern": "soybeans",
+      "rawSha256": "1c8330f65e67b3ae8bed36a87750ee12a15be12cddfd67641426c937acf27156"
+    },
+    {
+      "source": "fda-allergens",
+      "claim": "FDA major-allergen group: Sesame",
+      "pattern": "sesame",
+      "rawSha256": "1c8330f65e67b3ae8bed36a87750ee12a15be12cddfd67641426c937acf27156"
+    },
+    {
+      "source": "fda-allergens",
+      "claim": "Sesame labeling requirement effective2023.",
+      "pattern": "(January 1, 2023|January 1.*,? 2023|Jan\\. 1, 2023)",
+      "rawSha256": "1c8330f65e67b3ae8bed36a87750ee12a15be12cddfd67641426c937acf27156"
+    }
+  ],
+  "priorPayloadVersionsCompared": 37,
+  "priorDistinctEditionsCompared": 35,
+  "sameEarlierQuestions": 0,
+  "limits": [
+    "Reference anatomy counts can vary between individuals; standard adult counts and fusion conventions are explicit.",
+    "Lengths are approximate provider reference figures; no claim every adult has these lengths.",
+    "FDA board is the statutory major-allergen set, not every food that can cause an allergy.",
+    "This is educational game content; no clinical advice.",
+    "No empirical audience enjoyment claims; current UI checked separately."
+  ]
+}

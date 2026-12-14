@@ -1,6 +1,6 @@
 /* Small personal acknowledgments, separate from the achievement collection. */
 (function(root,factory){const api=factory(root);if(typeof module==='object'&&module.exports)module.exports=api;if(root)root.GoFigurePlayerMoments=api;})(typeof window==='undefined'?null:window,function(root){
- const names={country:'World',pop:'Pop Culture',history:'World History',nature:'Nature & Science',nfl:'NFL',mlb:'MLB'};let tomorrowCache,latestAwards=[],resultContext;
+ const names={country:'World',pop:'Pop Culture',history:'History',nature:'Nature & Science',nfl:'NFL',mlb:'MLB'};let tomorrowCache,latestAwards=[],resultContext;
  function personalBest(records,game,score,date,edition){
   if(!names[game]||!Number.isInteger(score)||score<0||score>15)return null;
   const previous=Object.values(records||{}).filter(r=>r&&r.game===game&&Number.isInteger(r.score)&&r.score>=0&&r.score<=15&&(r.date?r.date<date:r.edition!==edition));

@@ -66,6 +66,8 @@ def extension_outputs(sport):
                            playerCatalog=catalog_file, questionsAndAliasesUnchanged=True,
                            changes=['remove inline guessNames', 'relocate identical names to edition/hash catalog']))
     outputs[BASE / f'{sport}-publication-transforms.json'] = proofs
+    from sports_additions import outputs as added_outputs
+    outputs.update(added_outputs(sport))
     return outputs
 
 
@@ -73,6 +75,14 @@ def extend_schedule(sport, schedule):
     if not PLAN.exists():
         return schedule
     entry = validate_baseline(sport)
+    from sports_calendar_revision import POLICY, validate_current, apply_revision
+    if (ROOT / POLICY).exists():
+        try:
+            validate_current(sport, schedule)
+        except AssertionError:
+            pass  # An original publisher input still needs its archival checks below.
+        else:
+            return schedule
     baseline = entry['baselineReleases']
     assert schedule['releases'][:len(baseline)] == baseline, f'{sport}: established dates changed'
     expected = baseline + [{k: v for k, v in r.items() if k not in ('source', 'sourceSha256')}
@@ -81,7 +91,7 @@ def extend_schedule(sport, schedule):
     dates = [r['date'] for r in expected]
     assert dates == [str(date.fromisoformat(dates[0]) + timedelta(days=n)) for n in range(len(dates))]
     assert len({r['id'] for r in expected}) == len(expected)
-    return {**schedule, 'releases': expected}
+    return apply_revision(sport, {**schedule, 'releases': expected})
 
 
 def validate_assets():

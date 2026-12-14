@@ -27,6 +27,7 @@ window.GoFigureCatalog = (async () => {
     sport: "football",
     edition: release.id,
     gameDate: release.date,
+    themeLabel: release.themeLabel,
     payload,
     shareReferral: false
   };

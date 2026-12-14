@@ -1,11 +1,11 @@
 /* Shared compact preview and in-page expanded leaderboard. */
 (()=>{
  const social=window.GoFigureSocial;if(!social?.enabled)return;
- const state=window.GoFigureLeaderboardState, mounts=new Map();let active=null,moduleReady;
- const names={all:'All games',country:'World',pop:'Pop Culture',history:'World History',nature:'Nature & Science',nfl:'NFL',mlb:'MLB'};
+ const state=window.GoFigureLeaderboardState, mounts=new Map();let active=null,moduleReady,authDialog;
+ const names={all:'All games',country:'World',pop:'Pop Culture',history:'History',nature:'Nature & Science',nfl:'NFL',mlb:'MLB'};
  const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
  async function loadModule(){
-  if(!moduleReady)moduleReady=Promise.all([fetch('/friends/').then(r=>{if(!r.ok)throw Error('Could not load leaderboard.');return r.text();}),new Promise((resolve,reject)=>{if(window.GoFigureFriends)return resolve();const script=document.createElement('script');script.src='/friends/friends.js?v=four-launch-1';script.onload=resolve;script.onerror=()=>reject(Error('Could not load leaderboard.'));document.head.append(script);})]).catch(error=>{moduleReady=null;throw error;});
+  if(!moduleReady)moduleReady=Promise.all([fetch('/friends/').then(r=>{if(!r.ok)throw Error('Could not load leaderboard.');return r.text();}),new Promise((resolve,reject)=>{if(window.GoFigureFriends)return resolve();const script=document.createElement('script');script.src='/friends/friends.js?v=history-label-emojis-1';script.onload=resolve;script.onerror=()=>reject(Error('Could not load leaderboard.'));document.head.append(script);})]).catch(error=>{moduleReady=null;throw error;});
   return moduleReady;
  }
  function close(){
@@ -36,11 +36,32 @@
    const [html]=await loadModule();if(active!==current)return;
    const parsed=new DOMParser().parseFromString(html,'text/html');parsed.querySelectorAll('script').forEach(node=>node.remove());
    const root=panel.querySelector('.leaderboard-component').attachShadow({mode:'open'});
-   root.innerHTML='<link rel="stylesheet" href="/game-menu.css"><link rel="stylesheet" href="/friends/friends.css"><link rel="stylesheet" href="/achievements.css"><link rel="stylesheet" href="/players.css?v=hidden-profiles-1"><style>:host{display:block} .friends-inline-body{background:var(--paper);color:var(--ink);font:500 16px/1.4 "Avenir Next","Helvetica Neue",Arial,sans-serif}.friends-inline-body .friends-shell{padding-bottom:0}.friends-inline-body .friends-panel{padding:6px 0 12px}.friends-inline-body .friends-heading{right:0;top:5px}.friends-inline-body .friends-note{margin-inline:0}.friends-inline-body .hub-mast{display:none}</style><div class="friends-inline-body game-hub friends-embedded">'+parsed.body.innerHTML+'</div>';
+   root.innerHTML='<link rel="stylesheet" href="/game-menu.css?v=history-label-emojis-1"><link rel="stylesheet" href="/friends/friends.css"><link rel="stylesheet" href="/achievements.css"><link rel="stylesheet" href="/players.css?v=hidden-profiles-1"><style>:host{display:block} .friends-inline-body{background:var(--paper);color:var(--ink);font:500 16px/1.4 "Avenir Next","Helvetica Neue",Arial,sans-serif}.friends-inline-body .friends-shell{padding-bottom:0}.friends-inline-body .friends-panel{padding:6px 0 12px}.friends-inline-body .friends-heading{right:0;top:5px}.friends-inline-body .friends-note{margin-inline:0}.friends-inline-body .hub-mast{display:none}</style><div class="friends-inline-body game-hub friends-embedded">'+parsed.body.innerHTML+'</div>';
    await Promise.all([...root.querySelectorAll('link[rel=stylesheet]')].map(link=>new Promise(resolve=>{if(link.sheet)return resolve();link.addEventListener('load',resolve,{once:true});link.addEventListener('error',resolve,{once:true});})));if(active!==current)return;
-   await window.GoFigureFriends.mount({root,query:new URLSearchParams({embedded:'1',scope:selection.scope,game:selection.game,period:selection.period}).toString(),inline:true,onClose:close,onAccountChange:()=>{if(active===current)current.accountChanged=true;}});
+   await window.GoFigureFriends.mount({root,query:new URLSearchParams({embedded:'1',scope:selection.scope,game:selection.game,period:selection.period}).toString(),inline:true,scoreExpanded:config.scores,onClose:close,onAccountChange:()=>{if(active===current)current.accountChanged=true;}});
    if(active===current&&!current.interacted){panel.scrollIntoView({block:'start',behavior:'instant'});panel.querySelector('h2').focus({preventScroll:true});}
   }catch{if(active!==current)return;panel.querySelector('.leaderboard-component').innerHTML='<p role="status">Couldn’t load the leaderboard.</p><button type="button">Try again</button>';panel.querySelector('.leaderboard-component button').onclick=()=>{close();open({host,from});};}finally{current.stopWatching();}
+ }
+ async function openSignIn({from='header',returnTo=location.pathname,context={}}={}){
+  await social.ready;if(!social.enabled||social.identityUncertain)return;
+  if(authDialog?.isConnected){authDialog.focus();return;}
+  const opener=document.activeElement,initialUser=social.user?.id||null,dialog=document.createElement('dialog');authDialog=dialog;
+  dialog.className='guest-auth-dialog';dialog.setAttribute('aria-label','Sign in or create an account');
+  dialog.innerHTML='<header class="guest-auth-header"><span>Go Figure</span><button type="button" class="guest-auth-close" aria-label="Close sign-in">×</button></header><div class="guest-auth-component"><p class="guest-auth-loading" role="status">Loading sign-in…</p></div>';
+  const viewport=window.visualViewport,fit=()=>{const height=viewport?.height||window.innerHeight;dialog.style.maxHeight=Math.max(160,height-24)+'px';dialog.style.top=((viewport?.offsetTop||0)+height/2)+'px';};
+  const done=()=>{if(authDialog!==dialog)return;authDialog=null;viewport?.removeEventListener('resize',fit);viewport?.removeEventListener('scroll',fit);window.removeEventListener('resize',fit);document.body.classList.remove('guest-auth-open');dialog.remove();if(initialUser!==(social.user?.id||null)){location.reload();return;}if(opener?.isConnected)opener.focus({preventScroll:true});};
+  const dismiss=()=>{if(dialog.open)dialog.close();};dialog.addEventListener('close',done,{once:true});dialog.querySelector('button').onclick=dismiss;
+  let outside=false;const isOutside=e=>{const r=dialog.getBoundingClientRect();return e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom;};dialog.addEventListener('pointerdown',e=>{outside=e.target===dialog&&isOutside(e);});dialog.addEventListener('click',e=>{if(outside&&e.target===dialog&&isOutside(e))dismiss();outside=false;});
+  document.body.append(dialog);document.body.classList.add('guest-auth-open');viewport?.addEventListener('resize',fit);viewport?.addEventListener('scroll',fit);window.addEventListener('resize',fit);fit();dialog.showModal();window.GoFigureAnalytics?.track('guest_sign_in_opened',{from,intent:context.intent||'signin'});
+  try{
+   const [html]=await loadModule();if(authDialog!==dialog)return;
+   const parsed=new DOMParser().parseFromString(html,'text/html');parsed.querySelectorAll('script').forEach(n=>n.remove());
+   const component=dialog.querySelector('.guest-auth-component'),root=component.attachShadow({mode:'open'});component.replaceChildren();
+   root.innerHTML='<link rel="stylesheet" href="/friends/friends.css"><style>:host{display:block;--ink:#2339bd;--paper:#fff8e7;--accent:#ffd34b}.friends-inline-body{background:var(--paper);color:var(--ink);font:500 16px/1.4 "Avenir Next","Helvetica Neue",Arial,sans-serif}.hub-mast,.friends-heading{display:none!important}.friends-inline-body .friends-shell{padding:20px 22px 14px;width:auto;max-width:none}.friends-panel{padding:0!important}.friends-shell h2{font-size:25px;margin:0 0 10px}.friends-shell p{font-size:15px}.friends-shell #friends-status:empty{display:none}.friends-panel form{max-width:none}.friends-panel button{border-radius:0}.auth-guest-exit{margin-top:14px}.auth-outcome-actions{display:flex;gap:16px;align-items:center;flex-wrap:wrap}.friends-shell .auth-status-copy{font-size:14px}.friends-inline-body [hidden]{display:none!important}a{color:inherit}@media(max-width:500px){.friends-inline-body .friends-shell{padding:18px}.friends-panel input{font-size:18px}.friends-shell h2{font-size:24px}}</style><div class="friends-inline-body friends-embedded">'+parsed.body.innerHTML+'</div>';
+   await Promise.all([...root.querySelectorAll('link')].map(link=>new Promise(resolve=>{if(link.sheet)return resolve();link.onload=link.onerror=resolve;})));if(authDialog!==dialog)return;
+   await window.GoFigureFriends.mount({root,inline:true,authOnly:true,authContext:context,returnTo,onClose:dismiss,onAuthenticated:()=>{}});
+   if(authDialog===dialog)root.querySelector('#email')?.focus({preventScroll:true});
+  }catch{if(authDialog!==dialog)return;const host=dialog.querySelector('.guest-auth-component');host.replaceChildren();const note=document.createElement('p'),retry=document.createElement('button'),exit=document.createElement('button');note.textContent='Couldn’t load sign-in. Your scores are still on this device.';note.className='guest-auth-loading';retry.type=exit.type='button';retry.textContent='Try again';exit.textContent='Play without an account';retry.onclick=()=>{dismiss();openSignIn({from,returnTo,context});};exit.onclick=dismiss;host.append(note,retry,exit);}
  }
  async function refresh(host){
   const config=mounts.get(host);if(!config||!host.isConnected){mounts.delete(host);return;}if(active?.host===host)return;
@@ -50,8 +71,10 @@
    await social.ready;if(config.request!==request)return;
    if(scope==='friends'&&!social.user){body.innerHTML='<p class="leaderboard-note">See how you stack up with friends.</p><button type="button" data-open-board>Compare with friends</button>';return;}
    const data=scope==='world'?await social.worldLeaderboard(game):await social.api('leaderboard',{query:{game,period}});if(!host.isConnected||config.request!==request)return;
+   const focusedKey=body.contains(document.activeElement)?document.activeElement.dataset.scoreKey:null;
    const rows=data.rows||[],mine=rows.find(r=>r.isYou||(!!data.viewer&&r.id===data.viewer));let shown=rows.slice(0,3);if(mine&&!shown.includes(mine))shown=[...rows.slice(0,2),mine];
-   body.innerHTML=shown.length?'<table aria-label="'+(scope==='world'?'Global':'Friends')+' scores"><thead><tr><th>Rank</th><th>Player</th><th>Score</th></tr></thead><tbody>'+shown.map(r=>'<tr class="'+((r.isYou||(!!data.viewer&&r.id===data.viewer))?'is-you':'')+'"><td>'+esc(r.rank??'—')+'</td><td>'+(r.playerId?'<button type="button" class="player-link" data-player-id="'+esc(r.playerId)+'">'+esc(r.name)+'</button>':esc(r.name))+((r.isYou||(!!data.viewer&&r.id===data.viewer))?' <span>(you)</span>':'')+(r.experience?'<small class="player-level">'+esc(r.experience.xp.toLocaleString())+' XP</small>':'')+'</td><td><strong>'+esc(r.played?r.points+'/'+data.possible:'—')+'</strong><small>'+esc(r.played)+'/'+esc(data.available)+' played</small></td></tr>').join('')+'</tbody></table>':'<p class="leaderboard-note">'+(scope==='world'?'No Global scores yet today.':'Invite friends to compare scores.')+'</p>';
+   body.innerHTML=shown.length?'<table aria-label="'+(scope==='world'?'Global':'Friends')+' scores"><thead><tr><th>Rank</th><th>Player</th><th>Score</th></tr></thead><tbody>'+shown.map((r,i)=>{const part=window.GoFigureLeaderboardScores.score(r,{possible:data.possible,prefix:host.id||'preview',index:i,enabled:game==='all',expanded:config.scores,view:window.GoFigureLeaderboardScores.viewKey(scope,game,period,data)});return '<tr class="'+((r.isYou||(!!data.viewer&&r.id===data.viewer))?'is-you':'')+'"><td>'+esc(r.rank??'—')+'</td><td>'+(r.playerId?'<button type="button" class="player-link" data-player-id="'+esc(r.playerId)+'">'+esc(r.name)+'</button>':esc(r.name))+((r.isYou||(!!data.viewer&&r.id===data.viewer))?' <span>(you)</span>':'')+(r.experience?'<small class="player-level">'+esc(r.experience.xp.toLocaleString())+' XP</small>':'')+'</td><td>'+part.value+'<small>'+esc(r.played)+'/'+esc(data.available)+' played</small></td></tr>'+part.details;}).join('')+'</tbody></table>':'<p class="leaderboard-note">'+(scope==='world'?'No Global scores yet today.':'Invite friends to compare scores.')+'</p>';
+   window.GoFigureLeaderboardScores.bind(body,config.scores);if(focusedKey)[...body.querySelectorAll('[data-score-key]')].find(b=>b.dataset.scoreKey===focusedKey)?.focus({preventScroll:true});
    body.insertAdjacentHTML('beforeend','<button type="button" class="leaderboard-view" data-open-board>'+ (scope==='friends'&&rows.length<=1?'Invite friends':'View leaderboard')+' <span aria-hidden="true">↓</span></button>');
   }catch{if(config.request===request)body.innerHTML='<p class="leaderboard-note" role="status">Couldn’t load scores.</p><button type="button" data-retry-board>Try again</button>';}
   finally{if(config.request===request){host.removeAttribute('aria-busy');if(config.restoreFocus){config.restoreFocus=false;host.querySelector('[data-open-board],[data-retry-board]')?.focus({preventScroll:true});}}}
@@ -60,7 +83,7 @@
   const selection=state.read();host.innerHTML='<div class="leaderboard-preview-heading"><h2>Leaderboard</h2><div class="leaderboard-scope" role="group" aria-label="Leaderboard"><button type="button" data-scope="friends" aria-pressed="'+(selection.scope==='friends')+'">Friends</button><button type="button" data-scope="world" aria-pressed="'+(selection.scope==='world')+'">Global</button></div></div><p class="leaderboard-context">'+names[selection.game]+' · '+(selection.scope==='world'||selection.period==='today'?'Today':'Last 7 days')+'</p><div data-board-preview></div>';refresh(host);
  }
  function mount(host,{from='home',game='all'}={}){
-  if(!host)return;mounts.set(host,{request:0,from,game});host.classList.add('leaderboard-preview');
+  if(!host)return;mounts.set(host,{request:0,from,game,scores:new Set()});host.classList.add('leaderboard-preview');
   host.onclick=event=>{if(event.target.closest('.leaderboard-expanded'))return;const selected=event.target.closest('[data-scope]');if(selected)state.save({scope:selected.dataset.scope});else if(event.target.closest('[data-open-board]'))open({host,from});else if(event.target.closest('[data-retry-board]'))refresh(host);};render(host);
  }
  document.addEventListener('click',event=>{const a=event.target.closest('a[data-friends-link]');if(a&&!event.metaKey&&!event.ctrlKey&&!event.shiftKey&&!event.altKey){event.preventDefault();open();}});
@@ -69,5 +92,5 @@
  window.addEventListener('gf-friend-requests-updated',()=>{for(const host of mounts.keys())refresh(host);});
  window.addEventListener('pageshow',()=>{for(const host of mounts.keys())refresh(host);});window.addEventListener('focus',()=>{if(!active)for(const host of mounts.keys())refresh(host);});
  let day=new Intl.DateTimeFormat('en-CA',{timeZone:'America/Los_Angeles'}).format(new Date());setInterval(()=>{const next=new Intl.DateTimeFormat('en-CA',{timeZone:'America/Los_Angeles'}).format(new Date());if(next!==day&&!document.hidden){day=next;for(const host of mounts.keys())refresh(host);}},60000);
- window.GoFigureLeaderboardUI={mount,open,close};const home=document.querySelector('#home-leaderboard');if(home)mount(home);
+ window.GoFigureLeaderboardUI={mount,open,close,openSignIn};const home=document.querySelector('#home-leaderboard');if(home)mount(home);
 })();

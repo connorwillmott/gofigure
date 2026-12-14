@@ -1,6 +1,7 @@
+const legacyDay=require('../helpers/legacy-browser-day');
 const {test,expect}=require('@playwright/test');
 const uid='10000000-0000-4000-8000-000000000001',friend='10000000-0000-4000-8000-000000000002';
-async function setup(page,{signedIn=true,needsName=false}={}){
+async function setup(page,{signedIn=true,needsName=false}={}){await legacyDay.freeze(page);
  const user={id:uid,email:'test@example.invalid',role:'authenticated',aud:'authenticated',email_confirmed_at:new Date().toISOString()};
  const session={access_token:Buffer.from('{}').toString('base64url')+'.'+Buffer.from(JSON.stringify({sub:uid,exp:Math.floor(Date.now()/1000)+3600})).toString('base64url')+'.fixture',refresh_token:'fixture',expires_at:Math.floor(Date.now()/1000)+3600,expires_in:3600,token_type:'bearer',user};
  await page.addInitScript(({signedIn,session})=>{if(signedIn)localStorage.setItem('gf-auth-session-v1',JSON.stringify(session));for(const style of ['country-games','football','pop-culture','baseball'])localStorage.setItem('gofigure-how-to-play-seen-v1-'+style,'seen');},{signedIn,session});

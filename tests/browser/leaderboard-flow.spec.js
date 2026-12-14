@@ -1,7 +1,8 @@
+const legacyDay=require('../helpers/legacy-browser-day');
 const {test,expect}=require('@playwright/test');
 const uid='10000000-0000-4000-8000-000000000001',other='10000000-0000-4000-8000-000000000002';
-function dailyAccountScores(){const date=require('../../dist/games').pacificDate(),catalog=require('../../lib/social/catalog');return ['country','pop','nfl','mlb'].map(game=>{const r=catalog.release(game,date);return {id:r.id,game,edition:r.edition,date,points:10,acceptedAt:new Date().toISOString()};});}
-async function fixture(page,{signedIn=true}={}){
+function dailyAccountScores(){const date=legacyDay.day,catalog=require('../../lib/social/catalog');return ['country','pop','nfl','mlb'].map(game=>{const r=catalog.release(game,date);return {id:r.id,game,edition:r.edition,date,points:10,acceptedAt:legacyDay.instant};});}
+async function fixture(page,{signedIn=true}={}){await legacyDay.freeze(page);
  const user={id:uid,email:'test@example.invalid',role:'authenticated',aud:'authenticated',email_confirmed_at:new Date().toISOString()};
  const session={access_token:Buffer.from('{}').toString('base64url')+'.'+Buffer.from(JSON.stringify({sub:uid,exp:Math.floor(Date.now()/1000)+3600})).toString('base64url')+'.fixture',refresh_token:'fixture',expires_at:Math.floor(Date.now()/1000)+3600,expires_in:3600,token_type:'bearer',user};
  await page.addInitScript(({signedIn,session})=>{if(signedIn)localStorage.setItem('gf-auth-session-v1',JSON.stringify(session));for(const style of ['country-games','football','pop-culture','baseball'])localStorage.setItem('gofigure-how-to-play-seen-v1-'+style,'seen');},{signedIn,session});

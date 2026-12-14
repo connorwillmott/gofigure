@@ -1,0 +1,16 @@
+{
+  "migration": "supabase/migrations/20261214202425_leaderboard_game_scores_and_round_achievements.sql",
+  "sha256": "bfdd7ce592c440c272b756431b71860157f96773913a31a91350a1e42a3c7578",
+  "expectedBefore": {
+    "public.gf_achievement_stats": "66d05df2dcb7e4271e2dc740c066cc28",
+    "public.gf_world_leaderboard": "93ea8cd4e42e2a290fec4f7bc54fc27d"
+  },
+  "expectedAfter": {
+    "gf_private.round_achievement_counts": "de52db6fd5533f3e990d86b9b8147995",
+    "public.gf_achievement_stats": "24bd7b11aa0e1a3d08c5a1c6257d1584",
+    "public.gf_world_leaderboard": "eace28c632689184bf784f2886345904"
+  },
+  "checkedLiveReadOnlyAt": "2026-12-14",
+  "basis": "User authorized bringing release forward provided today\u2019s games are unchanged. Exact reviewed SQL applied with the hosted migration version; all three function hashes and service-only grants match. All 246 existing results and 12 selections are unchanged; 18 profile counter evaluations succeeded. No avatar migration applied.",
+  "appliedAt": "2026-12-14T20:24:25Z"
+}

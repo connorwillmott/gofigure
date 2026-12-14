@@ -1,0 +1,507 @@
+{
+  "id": "MLB-069",
+  "revision": 1,
+  "theme": "The 2023 season · Extra-base hits",
+  "entity": "player",
+  "questions": [
+    {
+      "type": "choice",
+      "answer": "Stolen bases",
+      "rows": [
+        [
+          "",
+          "Bobby Witt Jr.",
+          "49"
+        ],
+        [
+          "",
+          "Trea Turner",
+          "30"
+        ],
+        [
+          "",
+          "Tim Anderson",
+          "13"
+        ],
+        [
+          "",
+          "Pete Alonso",
+          "4"
+        ]
+      ],
+      "year": 2023,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=season&group=hitting&season=2023&sportIds=1&gameType=R&limit=2000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "detail": "MLB · 2023 regular season",
+      "questionNote": "Hitters · 2023 regular season",
+      "options": [
+        "Stolen bases",
+        "Home runs",
+        "Doubles",
+        "Walks"
+      ],
+      "sourceQuery": "hitting-2023",
+      "statKey": "stolenBases",
+      "playerIds": [
+        677951,
+        607208,
+        641313,
+        624413
+      ],
+      "alternativeStats": {
+        "homeRuns": [
+          30,
+          26,
+          1,
+          46
+        ],
+        "doubles": [
+          28,
+          35,
+          18,
+          21
+        ],
+        "baseOnBalls": [
+          40,
+          45,
+          26,
+          65
+        ]
+      },
+      "teamsByPlayer": {
+        "Bobby Witt Jr.": [
+          {
+            "name": "Kansas City Royals",
+            "logo": "/mlb/logos/118-b79df701aabe.svg"
+          }
+        ],
+        "Trea Turner": [
+          {
+            "name": "Philadelphia Phillies",
+            "logo": "/mlb/logos/143-f040f1bde9f3.svg"
+          }
+        ],
+        "Tim Anderson": [
+          {
+            "name": "Chicago White Sox",
+            "logo": "/mlb/logos/145-7b8b99a38a24.svg"
+          }
+        ],
+        "Pete Alonso": [
+          {
+            "name": "New York Mets",
+            "logo": "/mlb/logos/121-f094dc950ef2.svg"
+          }
+        ]
+      }
+    },
+    {
+      "type": "choice",
+      "answer": "Walks issued",
+      "rows": [
+        [
+          "",
+          "Blake Snell",
+          "99"
+        ],
+        [
+          "",
+          "Lucas Giolito",
+          "73"
+        ],
+        [
+          "",
+          "Shane Bieber",
+          "34"
+        ],
+        [
+          "",
+          "George Kirby",
+          "19"
+        ]
+      ],
+      "year": 2023,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=season&group=pitching&season=2023&sportIds=1&gameType=R&limit=2000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "detail": "MLB · 2023 regular season · Batters sent to first base on four balls.",
+      "questionNote": "Pitchers · 2023 regular season",
+      "options": [
+        "Walks issued",
+        "Strikeouts",
+        "Hits allowed",
+        "Earned runs allowed"
+      ],
+      "sourceQuery": "pitching-2023",
+      "statKey": "p_baseOnBalls",
+      "playerIds": [
+        605483,
+        608337,
+        669456,
+        669923
+      ],
+      "alternativeStats": {
+        "p_strikeOuts": [
+          234,
+          204,
+          107,
+          172
+        ],
+        "p_hits": [
+          115,
+          169,
+          124,
+          179
+        ],
+        "p_earnedRuns": [
+          45,
+          100,
+          54,
+          71
+        ]
+      },
+      "teamsByPlayer": {
+        "Blake Snell": [
+          {
+            "name": "San Diego Padres",
+            "logo": "/mlb/logos/135-8105baddadd1.svg"
+          }
+        ],
+        "Lucas Giolito": [
+          {
+            "name": "Chicago White Sox",
+            "logo": "/mlb/logos/145-7b8b99a38a24.svg"
+          },
+          {
+            "name": "Los Angeles Angels",
+            "logo": "/mlb/logos/108-4a170c27f5e7.svg"
+          },
+          {
+            "name": "Cleveland Guardians",
+            "logo": "/mlb/logos/114-ac47d3d36e0e.svg"
+          }
+        ],
+        "Shane Bieber": [
+          {
+            "name": "Cleveland Guardians",
+            "logo": "/mlb/logos/114-ac47d3d36e0e.svg"
+          }
+        ],
+        "George Kirby": [
+          {
+            "name": "Seattle Mariners",
+            "logo": "/mlb/logos/136-f188c625546a.svg"
+          }
+        ]
+      }
+    },
+    {
+      "type": "odd-one-out",
+      "answer": "Home runs",
+      "rows": [
+        [
+          "",
+          "Matt Olson",
+          "54"
+        ],
+        [
+          "",
+          "Rafael Devers",
+          "33"
+        ],
+        [
+          "",
+          "Adley Rutschman",
+          "20"
+        ],
+        [
+          "",
+          "Anthony Rizzo",
+          "12"
+        ],
+        [
+          "",
+          "Javier Báez",
+          "9"
+        ]
+      ],
+      "year": 2023,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=season&group=hitting&season=2023&sportIds=1&gameType=R&limit=2000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "detail": "MLB · 2023 regular season",
+      "questionNote": "Hitters · 2023 regular season",
+      "options": [],
+      "sourceQuery": "hitting-2023",
+      "statKey": "homeRuns",
+      "playerIds": [
+        621566,
+        646240,
+        668939,
+        519203,
+        595879
+      ],
+      "oddOut": {
+        "country": "Steven Kwan",
+        "flag": "",
+        "value": "5",
+        "rank": 6
+      },
+      "oddPlayerId": 680757,
+      "oddThreshold": "9",
+      "entityPlural": "players",
+      "teamsByPlayer": {
+        "Matt Olson": [
+          {
+            "name": "Atlanta Braves",
+            "logo": "/mlb/logos/144-1ffbddaeec01.svg"
+          }
+        ],
+        "Rafael Devers": [
+          {
+            "name": "Boston Red Sox",
+            "logo": "/mlb/logos/111-dd870d01c46f.svg"
+          }
+        ],
+        "Adley Rutschman": [
+          {
+            "name": "Baltimore Orioles",
+            "logo": "/sports-upcoming/mlb/logos/934dd48c50b92bd68895.svg"
+          }
+        ],
+        "Anthony Rizzo": [
+          {
+            "name": "New York Yankees",
+            "logo": "/mlb/logos/147-8eb54f40e1d7.svg"
+          }
+        ],
+        "Javier Báez": [
+          {
+            "name": "Detroit Tigers",
+            "logo": "/mlb/logos/116-d1883e2ca948.svg"
+          }
+        ],
+        "Steven Kwan": [
+          {
+            "name": "Cleveland Guardians",
+            "logo": "/mlb/logos/114-ac47d3d36e0e.svg"
+          }
+        ]
+      }
+    },
+    {
+      "type": "ranking",
+      "answer": "Strikeouts",
+      "rows": [
+        [
+          "",
+          "Spencer Strider",
+          "281"
+        ],
+        [
+          "",
+          "Lance Lynn",
+          "191"
+        ],
+        [
+          "",
+          "Tarik Skubal",
+          "102"
+        ],
+        [
+          "",
+          "Kenley Jansen",
+          "52"
+        ]
+      ],
+      "year": 2023,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=season&group=pitching&season=2023&sportIds=1&gameType=R&limit=2000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "detail": "MLB · 2023 regular season",
+      "questionNote": "Pitchers",
+      "options": [],
+      "sourceQuery": "pitching-2023",
+      "statKey": "p_strikeOuts",
+      "playerIds": [
+        675911,
+        458681,
+        669373,
+        445276
+      ],
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "rankingTitle": "Strikeouts · 2023 regular season",
+      "teamsByPlayer": {
+        "Spencer Strider": [
+          {
+            "name": "Atlanta Braves",
+            "logo": "/mlb/logos/144-1ffbddaeec01.svg"
+          }
+        ],
+        "Lance Lynn": [
+          {
+            "name": "Chicago White Sox",
+            "logo": "/mlb/logos/145-7b8b99a38a24.svg"
+          },
+          {
+            "name": "Los Angeles Dodgers",
+            "logo": "/mlb/logos/119-da9326eb8455.svg"
+          }
+        ],
+        "Tarik Skubal": [
+          {
+            "name": "Detroit Tigers",
+            "logo": "/mlb/logos/116-d1883e2ca948.svg"
+          }
+        ],
+        "Kenley Jansen": [
+          {
+            "name": "Boston Red Sox",
+            "logo": "/mlb/logos/111-dd870d01c46f.svg"
+          }
+        ]
+      }
+    },
+    {
+      "type": "country-board",
+      "answer": "Doubles",
+      "rows": [
+        [
+          "",
+          "Freddie Freeman",
+          "59",
+          1
+        ],
+        [
+          "",
+          "Corey Seager",
+          "42",
+          2
+        ],
+        [
+          "",
+          "Anthony Santander",
+          "41",
+          3
+        ],
+        [
+          "",
+          "Marcus Semien",
+          "40",
+          4
+        ],
+        [
+          "",
+          "Mookie Betts",
+          "40",
+          4
+        ],
+        [
+          "",
+          "Jeimer Candelario",
+          "39",
+          6
+        ],
+        [
+          "",
+          "Matt Chapman",
+          "39",
+          6
+        ]
+      ],
+      "year": 2023,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=season&group=hitting&season=2023&sportIds=1&gameType=R&limit=2000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "detail": "MLB · 2023 regular season",
+      "questionNote": "Hitters · 2023 regular season",
+      "options": [],
+      "sourceQuery": "hitting-2023",
+      "statKey": "doubles",
+      "playerIds": [
+        518692,
+        608369,
+        623993,
+        543760,
+        605141,
+        600869,
+        656305
+      ],
+      "boardLimit": 7,
+      "boardTitle": "Top 7 MLB hitters · doubles · 2023 regular season",
+      "boardHintNote": "Tied players share a rank.",
+      "teamsByPlayer": {
+        "Freddie Freeman": [
+          {
+            "name": "Los Angeles Dodgers",
+            "logo": "/mlb/logos/119-da9326eb8455.svg"
+          }
+        ],
+        "Corey Seager": [
+          {
+            "name": "Texas Rangers",
+            "logo": "/mlb/logos/140-3ef78837a192.svg"
+          }
+        ],
+        "Anthony Santander": [
+          {
+            "name": "Baltimore Orioles",
+            "logo": "/sports-upcoming/mlb/logos/934dd48c50b92bd68895.svg"
+          }
+        ],
+        "Marcus Semien": [
+          {
+            "name": "Texas Rangers",
+            "logo": "/mlb/logos/140-3ef78837a192.svg"
+          }
+        ],
+        "Mookie Betts": [
+          {
+            "name": "Los Angeles Dodgers",
+            "logo": "/mlb/logos/119-da9326eb8455.svg"
+          }
+        ],
+        "Jeimer Candelario": [
+          {
+            "name": "Washington Nationals",
+            "logo": "/sports-upcoming/mlb/logos/0327a298af803d346235.svg"
+          },
+          {
+            "name": "Chicago Cubs",
+            "logo": "/mlb/logos/112-a7d29053e4cb.svg"
+          }
+        ],
+        "Matt Chapman": [
+          {
+            "name": "Toronto Blue Jays",
+            "logo": "/mlb/logos/141-96dd8cbf9a7b.svg"
+          }
+        ]
+      }
+    }
+  ],
+  "aliases": {
+    "kenleyfornia": "kenley jansen",
+    "ml2": "lance lynn",
+    "amadito": "luis garcia",
+    "phillip": "freddie freeman",
+    "tony": "anthony rizzo",
+    "simmy": "marcus semien",
+    "el mago": "javier baez",
+    "candy": "jeimer candelario",
+    "zilla": "blake snell",
+    "big foot": "lucas giolito",
+    "seags": "corey seager",
+    "oly": "matt olson",
+    "agua blanca": "anthony santander",
+    "polar bear": "pete alonso",
+    "ta7": "tim anderson",
+    "carita": "rafael devers",
+    "samana": "diego castillo",
+    "hurtado": "matt chapman",
+    "not justin": "shane bieber",
+    "bobby witt": "bobby witt jr"
+  },
+  "playerCatalog": "../sports-upcoming/mlb/players/mlb-069-3790e9224770ea96755b.json"
+}

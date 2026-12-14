@@ -98,7 +98,7 @@
  setInterval(()=>{if(!document.hidden&&social.user)refresh({force:true});},60000);
  const ownObserver=new MutationObserver(()=>{showXp();const host=document.querySelector('#achievement-content');if(host?.querySelector('.achievement-profile')&&!host.dataset.playerMounted){host.dataset.playerMounted='1';mountOwn(host);}});ownObserver.observe(document.body,{childList:true,subtree:true});
  social.ready.then(async()=>{
-  if(document.querySelector('.hub-mast')&&(!document.querySelector('#friends-content')||document.querySelector('.profile-shell'))){const host=document.createElement('div');host.className='hub-shell';document.querySelector('.hub-mast').after(host);mountTools(host);}
+  if(document.querySelector('.hub-mast')&&(!document.querySelector('#friends-content')||document.querySelector('.profile-shell'))){const host=document.querySelector('.home-player-tools-placeholder')||document.createElement('div');host.replaceChildren();host.className='hub-shell';if(!host.isConnected)document.querySelector('.hub-mast').after(host);mountTools(host);}
   await Promise.all([refresh({force:true}),loadXp()]);
   resumeIntent();
  });

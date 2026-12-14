@@ -7,7 +7,7 @@ const order = require('../content/nfl-release-order.json');
 const review = require('../dist/nfl/review-schedule.json');
 const publicSchedule = require('../dist/nfl/schedule.json');
 const prepared = require('../content/prepared-120-publication/sports-release-plan.json').sports.nfl;
-const originalPublicReleases = publicSchedule.releases.slice(0, 40);
+const originalPublicReleases = require('./helpers/sports-calendars').legacy.nfl.releases.slice(0, 40);
 
 test('NFL proposed order contains every edition once and leads with fifteen editorial picks', () => {
   const ids = order.editions.map(item => item.id);
@@ -25,7 +25,7 @@ test('NFL proposed order contains every edition once and leads with fifteen edit
 });
 
 test('NFL approved positions preserve identities and already published dates', () => {
-  assert.equal(publicSchedule.releases.length, 40 + prepared.extensions.length);
+  const recency=require('./helpers/sports-calendars');assert.equal(publicSchedule.releases.length,recency.legacy.nfl.releases.filter(r=>r.date<recency.plan.effectiveFrom).length+recency.expectedFuture("nfl").length);
   assert.deepEqual(originalPublicReleases, prepared.baselineReleases);
   assert.equal(review.releases.length, 40);
   for (const [index, release] of review.releases.entries()) {
@@ -36,7 +36,7 @@ test('NFL approved positions preserve identities and already published dates', (
     assert.equal(game.theme, order.editions[index].theme);
     const expected = new Date(Date.UTC(2026, 10, 29 + index)).toISOString().slice(0, 10);
     assert.equal(release.date, expected);
-    if (index < 2) {
+    if (release.date < require('./helpers/sports-calendars').plan.effectiveFrom) {
       assert.equal(release.id, publicSchedule.releases[index].id);
       assert.equal(release.date, publicSchedule.releases[index].date);
     }

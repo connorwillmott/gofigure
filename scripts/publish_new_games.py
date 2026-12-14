@@ -27,8 +27,11 @@ def outputs():
    result[f'dist/{game}/{release["file"]}']=encoded(payload)
   for name in ['index.html','catalog.js','intro.svg','share-preview.png']:
    result[f'dist/{game}/{name}']=(folder/name).read_bytes()
+  if (folder/'intro.css').exists():result[f'dist/{game}/intro.css']=(folder/'intro.css').read_bytes()
   result[f'dist/{game}/schedule.json']=encoded(calendar)
   result[f'dist/game-icons/{game}.svg']=(folder/'icon.svg').read_bytes()
+ from nature_board_corrections import publication_outputs
+ result.update(publication_outputs())
  return result
 if __name__=='__main__':
  p=argparse.ArgumentParser();p.add_argument('--check',action='store_true');args=p.parse_args()
@@ -36,4 +39,4 @@ if __name__=='__main__':
   path=ROOT/name
   if args.check:assert path.read_bytes()==data,'Stale launch asset: '+name
   else:path.parent.mkdir(parents=True,exist_ok=True);path.write_bytes(data)
- print('History and Nature: five days each, Dec14–18 Pacific; '+('verified'if args.check else'built'))
+ print('History: Dec14–18; Nature: reviewed future revisions/additions; '+('verified'if args.check else'built'))

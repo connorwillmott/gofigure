@@ -39,3 +39,8 @@ for(const width of [320,390,1280])test(`own earned hidden badges explain their u
  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
  if(width===390)await page.screenshot({path:'outputs/hidden-profiles/own-earned-390.png',fullPage:true});
 });
+
+test('new hidden round awards stay undisclosed until earned, then show owners how they earned them',async({page})=>{
+ await page.setViewportSize({width:390,height:820});await fixture(page,{empty:true});let stats={};await page.route('**/api/social?action=achievements',r=>r.fulfill({json:stats}));await page.goto('/profile/');await page.locator('.achievement-collection > summary').click();for(const name of ['Top Billing','Other Way Round'])await expect(page.getByRole('heading',{name,exact:true})).toHaveCount(0);
+ stats={topFiveBoards:1,reverseRankings:1};await page.reload();await page.locator('.achievement-collection > summary').click();for(const id of ['top-billing','other-way-round']){const award=require('../../dist/achievements').lookup(id),row=page.locator('.achievement-item').filter({has:page.locator(`[data-badge="${id}"]`)});await expect(row.locator('small')).toHaveText(award.unlock);await expect(row.locator('p')).toHaveText(award.description);}
+});

@@ -10,5 +10,5 @@ window.GoFigureCatalog=(async()=>{
  if(!release){document.querySelector('#game').innerHTML='<section class="welcome"><h2>Today’s Baseball game is not scheduled yet</h2><p>Check back soon for the next daily puzzle.</p></section>';return {manifest,sport:'baseball',edition:null,gameDate:today,payload:null};}
  const payload=await read(release.file);if(payload.id!==release.id)throw Error('Scheduled MLB edition does not match its data.');
  payload.guessNames=await read(payload.playerCatalog);
- return {manifest,sport:'baseball',edition:payload.id,gameDate:release.date,payload,shareReferral:!!window.GoFigureUrlContext?.shareReferral};
+ return {manifest,sport:'baseball',edition:payload.id,gameDate:release.date,themeLabel:release.themeLabel,payload,shareReferral:!!window.GoFigureUrlContext?.shareReferral};
 })().catch(error=>{console.error('Go Figure Baseball could not load:',error);document.querySelector('#game').innerHTML='<p role="alert">The Baseball puzzle couldn’t load. Check your connection and reload.</p>';return {payload:null};});

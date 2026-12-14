@@ -1,0 +1,1028 @@
+{
+  "reviewedAt": "2026-12-14",
+  "edition": "NAT-912",
+  "revision": 4,
+  "status": "local proposal; not published",
+  "payloadSha256": "03399a32c49afb162e57171fe8229c57a5ae3b33fbbaab41654f26e7a5175b4f",
+  "previousPayload": {
+    "path": "dist/nature/games/nat-912.json",
+    "revision": 3,
+    "sha256": "54a9dc5623aa826e5bc774d372c764f58ebdfd1230b3326da425536669f7fcda"
+  },
+  "unchangedQuestions1Through4": true,
+  "sources": {
+    "fruit-usda-supply": {
+      "url": "https://www.ers.usda.gov/media/6509/fruit-and-tree-nut-us-supply-and-availability-fresh-canned-juice-dried-per-capita-availability-us-population.xlsx?v=46983",
+      "sha256": "6a4643377c9c4853be9eb5f2a05f9d80c12d67771f5a5778c4a81990b40db4c2",
+      "rawBytes": 876165,
+      "file": "content/nature-board-corrections/sources/fruit-usda-supply.xlsx.gz",
+      "retrievedAt": "2026-12-14",
+      "acquisition": "New primary-source retrieval. Workbook download listing updated 2026-11-05."
+    },
+    "fruit-usda-melons": {
+      "url": "https://www.ers.usda.gov/media/6505/us-per-capita-availability-of-melons-harvested-area-production-grower-price-and-trade.xlsx?v=65135",
+      "sha256": "71c97af91e2c8ced0e759eb3f99595586564af10e6579be986659079b0e32b22",
+      "rawBytes": 643329,
+      "file": "content/nature-board-corrections/sources/fruit-usda-melons.xlsx.gz",
+      "retrievedAt": "2026-12-14",
+      "acquisition": "New primary-source retrieval. Workbook download listing updated 2026-11-05."
+    },
+    "fruit-usda-documentation": {
+      "url": "https://www.ers.usda.gov/data-products/fruit-and-tree-nuts-data/documentation",
+      "sha256": "6dbf56404e5da548d7d256259668506402d9d8dfda2153cb84383c80c855de6f",
+      "rawBytes": 89853,
+      "file": "content/nature-board-corrections/sources/fruit-usda-documentation.html.gz",
+      "retrievedAt": "2026-12-14",
+      "acquisition": "New primary-source retrieval for definitions or catalog identity."
+    },
+    "fruit-usda-availability-documentation": {
+      "url": "https://www.ers.usda.gov/data-products/food-availability-per-capita-data-system/food-availability-documentation",
+      "sha256": "0cafdccfdb9536c9439b48286a0fefea886a837aad76c8f2a18f727ac474f113",
+      "rawBytes": 137525,
+      "file": "content/nature-board-corrections/sources/fruit-usda-availability-documentation.html.gz",
+      "retrievedAt": "2026-12-14",
+      "acquisition": "New primary-source retrieval for definitions or catalog identity."
+    },
+    "fruit-tamarind": {
+      "url": "https://www.nparks.gov.sg/florafaunaweb/flora/3/1/3174",
+      "sha256": "e7fcb0de767f5f5a7ceea11647ab2860ea1b6b58b7aa7d7ca08d9d2326d7cada",
+      "rawBytes": 70926,
+      "file": "content/nature-board-corrections/sources/fruit-tamarind.html.gz",
+      "retrievedAt": "2026-12-14",
+      "acquisition": "New primary-source retrieval for definitions or catalog identity."
+    }
+  },
+  "calculation": "Arithmetic mean of the three published2022,2023,2024 year-label values for each series; sort descending by fullprecision, formatone decimal. Marketing-year interpretation follows G-36 footnote2. No period values copied from the older slide.",
+  "completeNamedSeries": [
+    {
+      "name": "Bananas",
+      "sourceKey": "fruit-usda-supply",
+      "sheet": "G-36",
+      "sheetXml": "xl/worksheets/sheet37.xml",
+      "yearCells": [
+        "A45",
+        "A46",
+        "A47"
+      ],
+      "valueCells": [
+        "J45",
+        "J46",
+        "J47"
+      ],
+      "years": [
+        "2022",
+        "2023",
+        "2024"
+      ],
+      "values": [
+        26.55789,
+        26.56467,
+        26.80661
+      ],
+      "mean": 26.643056666666666,
+      "rawHeader": "Noncitrus fruit, bananas (pounds)",
+      "rank": 1,
+      "display": "26.6 lb"
+    },
+    {
+      "name": "Apples",
+      "sourceKey": "fruit-usda-supply",
+      "sheet": "G-36",
+      "sheetXml": "xl/worksheets/sheet37.xml",
+      "yearCells": [
+        "A45",
+        "A46",
+        "A47"
+      ],
+      "valueCells": [
+        "G45",
+        "G46",
+        "G47"
+      ],
+      "years": [
+        "2022",
+        "2023",
+        "2024"
+      ],
+      "values": [
+        16.045206330436777,
+        17.74124447707442,
+        16.204118702129396
+      ],
+      "mean": 16.663523169880197,
+      "rawHeader": "Noncitrus fruit, apples (pounds)",
+      "rank": 2,
+      "display": "16.7 lb"
+    },
+    {
+      "name": "Watermelon",
+      "sourceKey": "fruit-usda-melons",
+      "sheet": "E-1",
+      "sheetXml": "xl/worksheets/sheet2.xml",
+      "yearCells": [
+        "A55",
+        "A56",
+        "A57"
+      ],
+      "valueCells": [
+        "B55",
+        "B56",
+        "B57"
+      ],
+      "years": [
+        "2022",
+        "2023",
+        "2024"
+      ],
+      "values": [
+        14.914,
+        15.072,
+        14.8
+      ],
+      "mean": 14.928666666666667,
+      "rank": 3,
+      "display": "14.9 lb"
+    },
+    {
+      "name": "Avocados",
+      "sourceKey": "fruit-usda-supply",
+      "sheet": "G-36",
+      "sheetXml": "xl/worksheets/sheet37.xml",
+      "yearCells": [
+        "A45",
+        "A46",
+        "A47"
+      ],
+      "valueCells": [
+        "I45",
+        "I46",
+        "I47"
+      ],
+      "years": [
+        "2022",
+        "2023",
+        "2024"
+      ],
+      "values": [
+        9.148367158295773,
+        8.601119351501403,
+        9.475931912052088
+      ],
+      "mean": 9.075139473949754,
+      "rawHeader": "Noncitrus fruit, avocados (pounds)",
+      "rank": 4,
+      "display": "9.1 lb"
+    },
+    {
+      "name": "Grapes",
+      "sourceKey": "fruit-usda-supply",
+      "sheet": "G-36",
+      "sheetXml": "xl/worksheets/sheet37.xml",
+      "yearCells": [
+        "A45",
+        "A46",
+        "A47"
+      ],
+      "valueCells": [
+        "N45",
+        "N46",
+        "N47"
+      ],
+      "years": [
+        "2022",
+        "2023",
+        "2024"
+      ],
+      "values": [
+        8.60132,
+        8.23702,
+        9.53555
+      ],
+      "mean": 8.791296666666666,
+      "rawHeader": "Noncitrus fruit, grapes (pounds)",
+      "rank": 5,
+      "display": "8.8 lb"
+    },
+    {
+      "name": "Pineapples",
+      "sourceKey": "fruit-usda-supply",
+      "sheet": "G-36",
+      "sheetXml": "xl/worksheets/sheet37.xml",
+      "yearCells": [
+        "A45",
+        "A46",
+        "A47"
+      ],
+      "valueCells": [
+        "S45",
+        "S46",
+        "S47"
+      ],
+      "years": [
+        "2022",
+        "2023",
+        "2024"
+      ],
+      "values": [
+        8.13574,
+        8.30189,
+        8.52643
+      ],
+      "mean": 8.321353333333333,
+      "rawHeader": "Noncitrus fruit, pineapples (pounds)",
+      "rank": 6,
+      "display": "8.3 lb"
+    },
+    {
+      "name": "Strawberries",
+      "sourceKey": "fruit-usda-supply",
+      "sheet": "G-36",
+      "sheetXml": "xl/worksheets/sheet37.xml",
+      "yearCells": [
+        "A45",
+        "A46",
+        "A47"
+      ],
+      "valueCells": [
+        "V45",
+        "V46",
+        "V47"
+      ],
+      "years": [
+        "2022",
+        "2023",
+        "2024"
+      ],
+      "values": [
+        7.7509,
+        7.80064,
+        8.31559
+      ],
+      "mean": 7.95571,
+      "rawHeader": "Noncitrus fruit, strawberries (pounds)",
+      "rank": 7,
+      "display": "8.0 lb"
+    },
+    {
+      "name": "Oranges",
+      "sourceKey": "fruit-usda-supply",
+      "sheet": "G-36",
+      "sheetXml": "xl/worksheets/sheet37.xml",
+      "yearCells": [
+        "A45",
+        "A46",
+        "A47"
+      ],
+      "valueCells": [
+        "B45",
+        "B46",
+        "B47"
+      ],
+      "years": [
+        "2022",
+        "2023",
+        "2024"
+      ],
+      "values": [
+        7.672564522333794,
+        7.805703841440303,
+        6.829365410006461
+      ],
+      "mean": 7.43587792459352,
+      "rawHeader": "Citrus fruit, oranges and temples (pounds)",
+      "rank": 8,
+      "display": "7.4 lb"
+    },
+    {
+      "name": "Tangerines & tangelos",
+      "sourceKey": "fruit-usda-supply",
+      "sheet": "G-36",
+      "sheetXml": "xl/worksheets/sheet37.xml",
+      "yearCells": [
+        "A45",
+        "A46",
+        "A47"
+      ],
+      "valueCells": [
+        "C45",
+        "C46",
+        "C47"
+      ],
+      "years": [
+        "2022",
+        "2023",
+        "2024"
+      ],
+      "values": [
+        6.154814942972899,
+        6.65,
+        6.941788180538314
+      ],
+      "mean": 6.582201041170404,
+      "rawHeader": " Citrus fruit, tangerines and tangelos (pounds)",
+      "rank": 9,
+      "display": "6.6 lb"
+    },
+    {
+      "name": "Cantaloupe",
+      "sourceKey": "fruit-usda-melons",
+      "sheet": "E-1",
+      "sheetXml": "xl/worksheets/sheet2.xml",
+      "yearCells": [
+        "A55",
+        "A56",
+        "A57"
+      ],
+      "valueCells": [
+        "C55",
+        "C56",
+        "C57"
+      ],
+      "years": [
+        "2022",
+        "2023",
+        "2024"
+      ],
+      "values": [
+        5.903,
+        5.184,
+        5.096
+      ],
+      "mean": 5.394333333333333,
+      "rank": 10,
+      "display": "5.4 lb"
+    },
+    {
+      "name": "Lemons",
+      "sourceKey": "fruit-usda-supply",
+      "sheet": "G-36",
+      "sheetXml": "xl/worksheets/sheet37.xml",
+      "yearCells": [
+        "A45",
+        "A46",
+        "A47"
+      ],
+      "valueCells": [
+        "D45",
+        "D46",
+        "D47"
+      ],
+      "years": [
+        "2022",
+        "2023",
+        "2024"
+      ],
+      "values": [
+        4.77,
+        5.16,
+        5.71
+      ],
+      "mean": 5.213333333333334,
+      "rawHeader": "Citrus fruit, lemons (pounds)",
+      "rank": 11,
+      "display": "5.2 lb"
+    },
+    {
+      "name": "Limes",
+      "sourceKey": "fruit-usda-supply",
+      "sheet": "G-36",
+      "sheetXml": "xl/worksheets/sheet37.xml",
+      "yearCells": [
+        "A45",
+        "A46",
+        "A47"
+      ],
+      "valueCells": [
+        "E45",
+        "E46",
+        "E47"
+      ],
+      "years": [
+        "2022",
+        "2023",
+        "2024"
+      ],
+      "values": [
+        4.59,
+        4.37,
+        4.576636759266797
+      ],
+      "mean": 4.512212253088932,
+      "rawHeader": "Citrus fruit, limes (pounds)",
+      "rank": 12,
+      "display": "4.5 lb"
+    },
+    {
+      "name": "Mangoes",
+      "sourceKey": "fruit-usda-supply",
+      "sheet": "G-36",
+      "sheetXml": "xl/worksheets/sheet37.xml",
+      "yearCells": [
+        "A45",
+        "A46",
+        "A47"
+      ],
+      "valueCells": [
+        "P45",
+        "P46",
+        "P47"
+      ],
+      "years": [
+        "2022",
+        "2023",
+        "2024"
+      ],
+      "values": [
+        3.75353,
+        3.58927,
+        3.48382
+      ],
+      "mean": 3.6088733333333334,
+      "rawHeader": "Noncitrus fruit, mangoes (pounds)",
+      "rank": 13,
+      "display": "3.6 lb"
+    },
+    {
+      "name": "Blueberries",
+      "sourceKey": "fruit-usda-supply",
+      "sheet": "G-36",
+      "sheetXml": "xl/worksheets/sheet37.xml",
+      "yearCells": [
+        "A45",
+        "A46",
+        "A47"
+      ],
+      "valueCells": [
+        "K45",
+        "K46",
+        "K47"
+      ],
+      "years": [
+        "2022",
+        "2023",
+        "2024"
+      ],
+      "values": [
+        2.89162,
+        2.60034,
+        2.97409
+      ],
+      "mean": 2.8220166666666664,
+      "rawHeader": "Noncitrus fruit, blueberries (pounds)",
+      "rank": 14,
+      "display": "2.8 lb"
+    },
+    {
+      "name": "Pears",
+      "sourceKey": "fruit-usda-supply",
+      "sheet": "G-36",
+      "sheetXml": "xl/worksheets/sheet37.xml",
+      "yearCells": [
+        "A45",
+        "A46",
+        "A47"
+      ],
+      "valueCells": [
+        "R45",
+        "R46",
+        "R47"
+      ],
+      "years": [
+        "2022",
+        "2023",
+        "2024"
+      ],
+      "values": [
+        2.6735532930944435,
+        2.731221179686507,
+        2.568119070653429
+      ],
+      "mean": 2.6576311811447932,
+      "rawHeader": "Noncitrus fruit, pears (pounds)",
+      "rank": 15,
+      "display": "2.7 lb"
+    },
+    {
+      "name": "Peaches & nectarines",
+      "sourceKey": "fruit-usda-supply",
+      "sheet": "G-36",
+      "sheetXml": "xl/worksheets/sheet37.xml",
+      "yearCells": [
+        "A45",
+        "A46",
+        "A47"
+      ],
+      "valueCells": [
+        "Q45",
+        "Q46",
+        "Q47"
+      ],
+      "years": [
+        "2022",
+        "2023",
+        "2024"
+      ],
+      "values": [
+        2.629070175564439,
+        2.4506694891066734,
+        2.650503909643859
+      ],
+      "mean": 2.5767478581049903,
+      "rawHeader": "Noncitrus fruit, peaches and nectarines (pounds)",
+      "rank": 16,
+      "display": "2.6 lb"
+    },
+    {
+      "name": "Honeydew melons",
+      "sourceKey": "fruit-usda-melons",
+      "sheet": "E-1",
+      "sheetXml": "xl/worksheets/sheet2.xml",
+      "yearCells": [
+        "A55",
+        "A56",
+        "A57"
+      ],
+      "valueCells": [
+        "D55",
+        "D56",
+        "D57"
+      ],
+      "years": [
+        "2022",
+        "2023",
+        "2024"
+      ],
+      "values": [
+        1.574,
+        1.854,
+        1.741
+      ],
+      "mean": 1.723,
+      "rank": 17,
+      "display": "1.7 lb"
+    },
+    {
+      "name": "Papayas",
+      "sourceKey": "fruit-usda-supply",
+      "sheet": "G-36",
+      "sheetXml": "xl/worksheets/sheet37.xml",
+      "yearCells": [
+        "A45",
+        "A46",
+        "A47"
+      ],
+      "valueCells": [
+        "T45",
+        "T46",
+        "T47"
+      ],
+      "years": [
+        "2022",
+        "2023",
+        "2024"
+      ],
+      "values": [
+        1.41303,
+        1.49743,
+        1.46236
+      ],
+      "mean": 1.4576066666666667,
+      "rawHeader": "Noncitrus fruit, papayas (pounds)",
+      "rank": 18,
+      "display": "1.5 lb"
+    },
+    {
+      "name": "Grapefruit",
+      "sourceKey": "fruit-usda-supply",
+      "sheet": "G-36",
+      "sheetXml": "xl/worksheets/sheet37.xml",
+      "yearCells": [
+        "A45",
+        "A46",
+        "A47"
+      ],
+      "valueCells": [
+        "F45",
+        "F46",
+        "F47"
+      ],
+      "years": [
+        "2022",
+        "2023",
+        "2024"
+      ],
+      "values": [
+        1.0096812176856558,
+        1.3131358016776864,
+        1.2565544662835892
+      ],
+      "mean": 1.1931238285489771,
+      "rawHeader": "Citrus fruit, grapefruit (pounds)",
+      "rank": 19,
+      "display": "1.2 lb"
+    },
+    {
+      "name": "Cherry",
+      "sourceKey": "fruit-usda-supply",
+      "sheet": "G-36",
+      "sheetXml": "xl/worksheets/sheet37.xml",
+      "yearCells": [
+        "A45",
+        "A46",
+        "A47"
+      ],
+      "valueCells": [
+        "L45",
+        "L46",
+        "L47"
+      ],
+      "years": [
+        "2022",
+        "2023",
+        "2024"
+      ],
+      "values": [
+        0.95,
+        1.28,
+        1.27
+      ],
+      "mean": 1.1666666666666667,
+      "rawHeader": "Noncitrus fruit, cherries (pounds)",
+      "rank": 20,
+      "display": "1.2 lb"
+    },
+    {
+      "name": "Raspberries",
+      "sourceKey": "fruit-usda-supply",
+      "sheet": "G-13",
+      "sheetXml": "xl/worksheets/sheet14.xml",
+      "yearCells": [
+        "A33",
+        "A34",
+        "A35"
+      ],
+      "valueCells": [
+        "G33",
+        "G34",
+        "G35"
+      ],
+      "years": [
+        "2022",
+        "2023",
+        "2024"
+      ],
+      "values": [
+        0.9898812656948879,
+        0.9832814672114704,
+        0.9325562337073549
+      ],
+      "mean": 0.9685729888712377,
+      "rank": 21,
+      "display": "1.0 lb"
+    },
+    {
+      "name": "Kiwifruit",
+      "sourceKey": "fruit-usda-supply",
+      "sheet": "G-36",
+      "sheetXml": "xl/worksheets/sheet37.xml",
+      "yearCells": [
+        "A45",
+        "A46",
+        "A47"
+      ],
+      "valueCells": [
+        "O45",
+        "O46",
+        "O47"
+      ],
+      "years": [
+        "2022",
+        "2023",
+        "2024"
+      ],
+      "values": [
+        0.69304,
+        0.67457,
+        0.82928
+      ],
+      "mean": 0.7322966666666666,
+      "rawHeader": "Noncitrus fruit, kiwifruit (pounds)",
+      "rank": 22,
+      "display": "0.7 lb"
+    },
+    {
+      "name": "Plum",
+      "sourceKey": "fruit-usda-supply",
+      "sheet": "G-36",
+      "sheetXml": "xl/worksheets/sheet37.xml",
+      "yearCells": [
+        "A45",
+        "A46",
+        "A47"
+      ],
+      "valueCells": [
+        "U45",
+        "U46",
+        "U47"
+      ],
+      "years": [
+        "2022",
+        "2023",
+        "2024"
+      ],
+      "values": [
+        0.47843302623462886,
+        0.5540794770548962,
+        0.5855252128418981
+      ],
+      "mean": 0.5393459053771411,
+      "rawHeader": "Noncitrus fruit, plums and prunes (pounds)",
+      "rank": 23,
+      "display": "0.5 lb"
+    },
+    {
+      "name": "Cranberry",
+      "sourceKey": "fruit-usda-supply",
+      "sheet": "G-36",
+      "sheetXml": "xl/worksheets/sheet37.xml",
+      "yearCells": [
+        "A45",
+        "A46",
+        "A47"
+      ],
+      "valueCells": [
+        "M45",
+        "M46",
+        "M47"
+      ],
+      "years": [
+        "2022",
+        "2023",
+        "2024"
+      ],
+      "values": [
+        0.07141,
+        0.09279,
+        0.07374
+      ],
+      "mean": 0.07931333333333333,
+      "rawHeader": "Noncitrus fruit, cranberries (pounds)",
+      "rank": 24,
+      "display": "0.1 lb"
+    },
+    {
+      "name": "Apricots",
+      "sourceKey": "fruit-usda-supply",
+      "sheet": "G-36",
+      "sheetXml": "xl/worksheets/sheet37.xml",
+      "yearCells": [
+        "A45",
+        "A46",
+        "A47"
+      ],
+      "valueCells": [
+        "H45",
+        "H46",
+        "H47"
+      ],
+      "years": [
+        "2022",
+        "2023",
+        "2024"
+      ],
+      "values": [
+        0.06769007607506164,
+        0.08653425996828859,
+        0.07981268226223331
+      ],
+      "mean": 0.07801233943519452,
+      "rawHeader": "Noncitrus fruit, apricots (pounds)",
+      "rank": 25,
+      "display": "0.1 lb"
+    }
+  ],
+  "otherMelonsAggregate": {
+    "name": "Other melons (aggregate; not an answer identity)",
+    "sourceKey": "fruit-usda-melons",
+    "sheet": "E-1",
+    "sheetXml": "xl/worksheets/sheet2.xml",
+    "yearCells": [
+      "A55",
+      "A56",
+      "A57"
+    ],
+    "valueCells": [
+      "E55",
+      "E56",
+      "E57"
+    ],
+    "years": [
+      "2022",
+      "2023",
+      "2024"
+    ],
+    "values": [
+      0.071,
+      0.072,
+      0.059
+    ],
+    "mean": 0.06733333333333333
+  },
+  "cutoff": {
+    "lastIncluded": {
+      "name": "Cantaloupe",
+      "sourceKey": "fruit-usda-melons",
+      "sheet": "E-1",
+      "sheetXml": "xl/worksheets/sheet2.xml",
+      "yearCells": [
+        "A55",
+        "A56",
+        "A57"
+      ],
+      "valueCells": [
+        "C55",
+        "C56",
+        "C57"
+      ],
+      "years": [
+        "2022",
+        "2023",
+        "2024"
+      ],
+      "values": [
+        5.903,
+        5.184,
+        5.096
+      ],
+      "mean": 5.394333333333333,
+      "rank": 10,
+      "display": "5.4 lb"
+    },
+    "firstExcluded": {
+      "name": "Lemons",
+      "sourceKey": "fruit-usda-supply",
+      "sheet": "G-36",
+      "sheetXml": "xl/worksheets/sheet37.xml",
+      "yearCells": [
+        "A45",
+        "A46",
+        "A47"
+      ],
+      "valueCells": [
+        "D45",
+        "D46",
+        "D47"
+      ],
+      "years": [
+        "2022",
+        "2023",
+        "2024"
+      ],
+      "values": [
+        4.77,
+        5.16,
+        5.71
+      ],
+      "mean": 5.213333333333334,
+      "rawHeader": "Citrus fruit, lemons (pounds)",
+      "rank": 11,
+      "display": "5.2 lb"
+    }
+  },
+  "omittedFromOlderSlideNowChecked": [
+    {
+      "name": "Cherry",
+      "sourceKey": "fruit-usda-supply",
+      "sheet": "G-36",
+      "sheetXml": "xl/worksheets/sheet37.xml",
+      "yearCells": [
+        "A45",
+        "A46",
+        "A47"
+      ],
+      "valueCells": [
+        "L45",
+        "L46",
+        "L47"
+      ],
+      "years": [
+        "2022",
+        "2023",
+        "2024"
+      ],
+      "values": [
+        0.95,
+        1.28,
+        1.27
+      ],
+      "mean": 1.1666666666666667,
+      "rawHeader": "Noncitrus fruit, cherries (pounds)",
+      "rank": 20,
+      "display": "1.2 lb"
+    },
+    {
+      "name": "Plum",
+      "sourceKey": "fruit-usda-supply",
+      "sheet": "G-36",
+      "sheetXml": "xl/worksheets/sheet37.xml",
+      "yearCells": [
+        "A45",
+        "A46",
+        "A47"
+      ],
+      "valueCells": [
+        "U45",
+        "U46",
+        "U47"
+      ],
+      "years": [
+        "2022",
+        "2023",
+        "2024"
+      ],
+      "values": [
+        0.47843302623462886,
+        0.5540794770548962,
+        0.5855252128418981
+      ],
+      "mean": 0.5393459053771411,
+      "rawHeader": "Noncitrus fruit, plums and prunes (pounds)",
+      "rank": 23,
+      "display": "0.5 lb"
+    },
+    {
+      "name": "Cranberry",
+      "sourceKey": "fruit-usda-supply",
+      "sheet": "G-36",
+      "sheetXml": "xl/worksheets/sheet37.xml",
+      "yearCells": [
+        "A45",
+        "A46",
+        "A47"
+      ],
+      "valueCells": [
+        "M45",
+        "M46",
+        "M47"
+      ],
+      "years": [
+        "2022",
+        "2023",
+        "2024"
+      ],
+      "values": [
+        0.07141,
+        0.09279,
+        0.07374
+      ],
+      "mean": 0.07931333333333333,
+      "rawHeader": "Noncitrus fruit, cranberries (pounds)",
+      "rank": 24,
+      "display": "0.1 lb"
+    }
+  ],
+  "identityEvidence": {
+    "source": "fruit-usda-supply",
+    "sheet": "G-19",
+    "sheetXml": "xl/worksheets/sheet20.xml",
+    "cell": "A51",
+    "claim": "Includes all tangerine varieties, such as Fallglo, Sunburst, Honey, clementine, mandarin, and satsuma, as well as tangelos and tangors.",
+    "repair": "Remove separate Clementine candidate; aliases route to Tangerines & tangelos. Replace duplicate identity with botanical fruit Tamarind, primary National Parks botanical entry frozen."
+  },
+  "editorialJudgment": {
+    "approachable": true,
+    "cohort": "Complete USDA tracked fresh-fruit series, not handselected20. Does not claim every fruit species onEarth is tracked.",
+    "firstFourSpoilers": "Only Cantaloupe is a board winner named earlier. Lemon is first excluded; earlier berries/papaya are nonwinners. No five-answer gift.",
+    "remainingLimitations": [
+      "US grocery-supply topic is closer to food economics than pure biology; acceptable as one round of the fruit day, avoid repeated supply/production themes in Nature.",
+      "The payload explicitly requests suggestions:spelling. Root owns shared policy implementation and final browser check; should requirethree characters while permitting exactshortnames.",
+      "Not independently browser-played in this bounded content-only review; root must inspect current UI and final release rendering."
+    ]
+  },
+  "resolverChecks": {
+    "canonicalNames": 67,
+    "aliases": 108,
+    "allAliasTargetsCanonical": true,
+    "allAliasesResolve": true,
+    "allBoardNamesResolve": true,
+    "groupSynonymsAccepted": 11,
+    "ambiguousMelonBerryRejected": true,
+    "pawpawNotEquatedToPapaya": true,
+    "lemonsExcluded": true,
+    "oneDecimalAllRows": true,
+    "firstFourExact": true,
+    "currentSuggestionMode": "browse",
+    "oneLetterSuggestions": [
+      "Bananas",
+      "Blackberry",
+      "Blackcurrant",
+      "Blueberries",
+      "Boysenberry",
+      "Breadfruit",
+      "Acai",
+      "Strawberries"
+    ],
+    "requestedSuggestionPolicy": "spelling",
+    "policyIntegrationStatus": "Root implementing shared explicit policy; name/alias resolver tests passed before that runtime change. Recheck actual three-character policy in final browser."
+  }
+}

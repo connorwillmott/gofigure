@@ -1,0 +1,514 @@
+{
+  "id": "MLB-070",
+  "revision": 1,
+  "theme": "The 2004 season · Boston finally wins",
+  "entity": "player",
+  "questions": [
+    {
+      "type": "choice",
+      "answer": "Walks",
+      "rows": [
+        [
+          "",
+          "Jason Varitek",
+          "62"
+        ],
+        [
+          "",
+          "Bill Mueller",
+          "51"
+        ],
+        [
+          "",
+          "Carl Crawford",
+          "35"
+        ],
+        [
+          "",
+          "Aaron Rowand",
+          "30"
+        ]
+      ],
+      "year": 2004,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=season&group=hitting&season=2004&sportIds=1&gameType=R&limit=2000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "detail": "MLB · 2004 regular season · Times a hitter reaches first base on four balls.",
+      "questionNote": "Hitters · 2004 regular season",
+      "options": [
+        "Walks",
+        "Home runs",
+        "Doubles",
+        "Stolen bases"
+      ],
+      "sourceQuery": "hitting-2004",
+      "statKey": "baseOnBalls",
+      "playerIds": [
+        123660,
+        119482,
+        408307,
+        400023
+      ],
+      "alternativeStats": {
+        "homeRuns": [
+          18,
+          12,
+          11,
+          24
+        ],
+        "doubles": [
+          30,
+          27,
+          26,
+          38
+        ],
+        "stolenBases": [
+          10,
+          2,
+          59,
+          17
+        ]
+      },
+      "teamsByPlayer": {
+        "Jason Varitek": [
+          {
+            "name": "Boston Red Sox",
+            "logo": "/mlb/logos/111-c60ab548e0f0.svg"
+          }
+        ],
+        "Bill Mueller": [
+          {
+            "name": "Boston Red Sox",
+            "logo": "/mlb/logos/111-c60ab548e0f0.svg"
+          }
+        ],
+        "Carl Crawford": [
+          {
+            "name": "Tampa Bay Devil Rays",
+            "logo": "/sports-upcoming/mlb/logos/89720b85d706baf0d4c8.svg"
+          }
+        ],
+        "Aaron Rowand": [
+          {
+            "name": "Chicago White Sox",
+            "logo": "/sports-upcoming/mlb/logos/b0f2e87306acd024e027.svg"
+          }
+        ]
+      }
+    },
+    {
+      "type": "choice",
+      "answer": "Losses",
+      "rows": [
+        [
+          "",
+          "Zack Greinke",
+          "11"
+        ],
+        [
+          "",
+          "Tim Wakefield",
+          "10"
+        ],
+        [
+          "",
+          "Roy Halladay",
+          "8"
+        ],
+        [
+          "",
+          "Roger Clemens",
+          "4"
+        ]
+      ],
+      "year": 2004,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=season&group=pitching&season=2004&sportIds=1&gameType=R&limit=2000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "detail": "MLB · 2004 regular season",
+      "questionNote": "Pitchers · 2004 regular season",
+      "options": [
+        "Losses",
+        "Wins",
+        "Starts",
+        "Home runs allowed"
+      ],
+      "sourceQuery": "pitching-2004",
+      "statKey": "p_losses",
+      "playerIds": [
+        425844,
+        123801,
+        136880,
+        112388
+      ],
+      "alternativeStats": {
+        "p_wins": [
+          8,
+          12,
+          8,
+          18
+        ],
+        "p_gamesStarted": [
+          24,
+          30,
+          21,
+          33
+        ],
+        "p_homeRuns": [
+          26,
+          29,
+          13,
+          15
+        ]
+      },
+      "teamsByPlayer": {
+        "Zack Greinke": [
+          {
+            "name": "Kansas City Royals",
+            "logo": "/sports-upcoming/mlb/logos/805d92209644ee8b582d.svg"
+          }
+        ],
+        "Tim Wakefield": [
+          {
+            "name": "Boston Red Sox",
+            "logo": "/mlb/logos/111-c60ab548e0f0.svg"
+          }
+        ],
+        "Roy Halladay": [
+          {
+            "name": "Toronto Blue Jays",
+            "logo": "/sports-upcoming/mlb/logos/57c13e26c9bbba3863bb.svg"
+          }
+        ],
+        "Roger Clemens": [
+          {
+            "name": "Houston Astros",
+            "logo": "/sports-upcoming/mlb/logos/57317aa62a19118a71ae.svg"
+          }
+        ]
+      }
+    },
+    {
+      "type": "odd-one-out",
+      "answer": "RBIs",
+      "rows": [
+        [
+          "",
+          "Gary Sheffield",
+          "121"
+        ],
+        [
+          "",
+          "Carlos Delgado",
+          "99"
+        ],
+        [
+          "",
+          "Juan Uribe",
+          "74"
+        ],
+        [
+          "",
+          "Craig Biggio",
+          "63"
+        ],
+        [
+          "",
+          "John Olerud",
+          "48"
+        ]
+      ],
+      "year": 2004,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=season&group=hitting&season=2004&sportIds=1&gameType=R&limit=2000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "detail": "MLB · 2004 regular season · Runs a hitter brings home, usually with a hit, walk or sacrifice.",
+      "questionNote": "Hitters · 2004 regular season",
+      "options": [],
+      "sourceQuery": "hitting-2004",
+      "statKey": "rbi",
+      "playerIds": [
+        122111,
+        113232,
+        346874,
+        110987,
+        119976
+      ],
+      "oddOut": {
+        "country": "David Eckstein",
+        "flag": "",
+        "value": "35",
+        "rank": 6
+      },
+      "oddPlayerId": 275930,
+      "oddThreshold": "48",
+      "entityPlural": "players",
+      "teamsByPlayer": {
+        "Gary Sheffield": [
+          {
+            "name": "New York Yankees",
+            "logo": "/mlb/logos/147-cb75fbd861f7.svg"
+          }
+        ],
+        "Carlos Delgado": [
+          {
+            "name": "Toronto Blue Jays",
+            "logo": "/sports-upcoming/mlb/logos/57c13e26c9bbba3863bb.svg"
+          }
+        ],
+        "Juan Uribe": [
+          {
+            "name": "Chicago White Sox",
+            "logo": "/sports-upcoming/mlb/logos/b0f2e87306acd024e027.svg"
+          }
+        ],
+        "Craig Biggio": [
+          {
+            "name": "Houston Astros",
+            "logo": "/sports-upcoming/mlb/logos/57317aa62a19118a71ae.svg"
+          }
+        ],
+        "John Olerud": [
+          {
+            "name": "Seattle Mariners",
+            "logo": "/sports-upcoming/mlb/logos/c13b4ba06dde88250b67.svg"
+          },
+          {
+            "name": "New York Yankees",
+            "logo": "/mlb/logos/147-cb75fbd861f7.svg"
+          }
+        ],
+        "David Eckstein": [
+          {
+            "name": "Anaheim Angels",
+            "logo": "/mlb/logos/108-e8a7ec6db210.svg"
+          }
+        ]
+      }
+    },
+    {
+      "type": "ranking",
+      "answer": "Hits",
+      "rows": [
+        [
+          "",
+          "Ichiro Suzuki",
+          "262"
+        ],
+        [
+          "",
+          "Vladimir Guerrero",
+          "206"
+        ],
+        [
+          "",
+          "Mark Teixeira",
+          "153"
+        ],
+        [
+          "",
+          "Chipper Jones",
+          "117"
+        ]
+      ],
+      "year": 2004,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=season&group=hitting&season=2004&sportIds=1&gameType=R&limit=2000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "detail": "MLB · 2004 regular season",
+      "questionNote": "Hitters",
+      "options": [],
+      "sourceQuery": "hitting-2004",
+      "statKey": "hits",
+      "playerIds": [
+        400085,
+        115223,
+        407893,
+        116706
+      ],
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "rankingTitle": "Hits · 2004 regular season",
+      "teamsByPlayer": {
+        "Ichiro Suzuki": [
+          {
+            "name": "Seattle Mariners",
+            "logo": "/sports-upcoming/mlb/logos/c13b4ba06dde88250b67.svg"
+          }
+        ],
+        "Vladimir Guerrero": [
+          {
+            "name": "Anaheim Angels",
+            "logo": "/mlb/logos/108-e8a7ec6db210.svg"
+          }
+        ],
+        "Mark Teixeira": [
+          {
+            "name": "Texas Rangers",
+            "logo": "/sports-upcoming/mlb/logos/5e147bd4f88177e35028.svg"
+          }
+        ],
+        "Chipper Jones": [
+          {
+            "name": "Atlanta Braves",
+            "logo": "/sports-upcoming/mlb/logos/e62d06dfac7250f08c10.svg"
+          }
+        ]
+      }
+    },
+    {
+      "type": "country-board",
+      "answer": "Home runs",
+      "rows": [
+        [
+          "",
+          "Adrian Beltré",
+          "48",
+          1
+        ],
+        [
+          "",
+          "Adam Dunn",
+          "46",
+          2
+        ],
+        [
+          "",
+          "Albert Pujols",
+          "46",
+          2
+        ],
+        [
+          "",
+          "Barry Bonds",
+          "45",
+          4
+        ],
+        [
+          "",
+          "Manny Ramirez",
+          "43",
+          5
+        ],
+        [
+          "",
+          "Jim Edmonds",
+          "42",
+          6
+        ],
+        [
+          "",
+          "Jim Thome",
+          "42",
+          6
+        ],
+        [
+          "",
+          "David Ortiz",
+          "41",
+          8
+        ],
+        [
+          "",
+          "Paul Konerko",
+          "41",
+          8
+        ]
+      ],
+      "year": 2004,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=season&group=hitting&season=2004&sportIds=1&gameType=R&limit=2000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "detail": "MLB · 2004 regular season",
+      "questionNote": "Hitters · 2004 regular season",
+      "options": [],
+      "sourceQuery": "hitting-2004",
+      "statKey": "homeRuns",
+      "playerIds": [
+        134181,
+        276055,
+        405395,
+        111188,
+        120903,
+        113744,
+        123272,
+        120074,
+        117244
+      ],
+      "boardLimit": 9,
+      "boardTitle": "Top 9 MLB hitters · home runs · 2004 regular season",
+      "boardHintNote": "Tied players share a rank.",
+      "teamsByPlayer": {
+        "Adrian Beltré": [
+          {
+            "name": "Los Angeles Dodgers",
+            "logo": "/sports-upcoming/mlb/logos/611264e40bb4b4d7f7f6.svg"
+          }
+        ],
+        "Adam Dunn": [
+          {
+            "name": "Cincinnati Reds",
+            "logo": "/sports-upcoming/mlb/logos/cbb9d7a355a6ecf4f58d.svg"
+          }
+        ],
+        "Albert Pujols": [
+          {
+            "name": "St. Louis Cardinals",
+            "logo": "/sports-upcoming/mlb/logos/f7f511fb63a9815e9289.svg"
+          }
+        ],
+        "Barry Bonds": [
+          {
+            "name": "San Francisco Giants",
+            "logo": "/sports-upcoming/mlb/logos/29904e9e9813c54f3d7d.svg"
+          }
+        ],
+        "Manny Ramirez": [
+          {
+            "name": "Boston Red Sox",
+            "logo": "/mlb/logos/111-c60ab548e0f0.svg"
+          }
+        ],
+        "Jim Edmonds": [
+          {
+            "name": "St. Louis Cardinals",
+            "logo": "/sports-upcoming/mlb/logos/f7f511fb63a9815e9289.svg"
+          }
+        ],
+        "Jim Thome": [
+          {
+            "name": "Philadelphia Phillies",
+            "logo": "/mlb/logos/143-a3a49b17ceb2.svg"
+          }
+        ],
+        "David Ortiz": [
+          {
+            "name": "Boston Red Sox",
+            "logo": "/mlb/logos/111-c60ab548e0f0.svg"
+          }
+        ],
+        "Paul Konerko": [
+          {
+            "name": "Chicago White Sox",
+            "logo": "/sports-upcoming/mlb/logos/b0f2e87306acd024e027.svg"
+          }
+        ]
+      }
+    }
+  ],
+  "aliases": {
+    "rocket": "roger clemens",
+    "gonzo": "luis gonzalez",
+    "vladdy": "vladimir guerrero",
+    "big papi": "david ortiz",
+    "tek": "jason varitek",
+    "el koja": "adrian beltre",
+    "bigote": "ramon castro",
+    "sea bass": "alex gonzalez",
+    "doc": "roy halladay",
+    "big donkey": "adam dunn",
+    "ichi": "ichiro suzuki",
+    "la maquina": "albert pujols",
+    "tex": "mark teixeira"
+  },
+  "playerCatalog": "../sports-upcoming/mlb/players/mlb-070-c6f87456f85f751fae47.json"
+}

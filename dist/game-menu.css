@@ -206,3 +206,34 @@
 .format-note button{display:block;width:100%;min-height:46px;padding:10px 16px;border:1px solid #2339bd;border-radius:0;background:#ffd34b;color:#2339bd;font:800 17px/1.35 "Avenir Next","Helvetica Neue",Arial,sans-serif;cursor:pointer}
 .format-note button:focus-visible{outline:2px solid #2339bd;outline-offset:3px}
 .four-picker{display:grid;background:var(--paper);color:var(--ink);padding:0 18px}.four-choice{display:grid;grid-template-columns:54px minmax(0,1fr) 26px;align-items:center;gap:14px;width:100%;padding:16px 0;border:0;border-bottom:1px solid #2339bd44;border-radius:0;background:transparent;color:inherit;font:inherit;text-align:left;cursor:pointer;min-height:92px}.four-choice:last-child{border-bottom:0}.four-choice img{width:54px;height:48px;object-fit:contain}.four-choice strong{display:block;font-size:21px;line-height:1.15;font-weight:800;margin-bottom:5px}.four-choice span span{display:block;font-size:14px;line-height:1.4}.four-check{border:1px solid currentColor;width:25px;height:25px;text-align:center;line-height:23px;font-weight:800}.four-choice.is-selected .four-check{background:var(--accent)}.four-choice.is-selected strong{text-decoration:underline;text-underline-offset:4px}.four-choice.is-requested{border-left:3px solid var(--accent);padding-left:10px}.four-choice:disabled:not(.is-selected){opacity:.45;cursor:default}.four-choice:focus-visible{outline:2px solid var(--ink);outline-offset:3px}.four-lock{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;padding:17px 0 4px}.four-lock strong,.four-lock span{display:block}.four-lock span,.four-lock p{font-size:13px}.four-lock p{flex-basis:100%;margin:0}.four-lock-button,.four-load-error button{border:1px solid var(--paper);border-radius:0;background:var(--accent);color:var(--ink);padding:12px 15px;min-height:46px;font:inherit;font-weight:800;font-size:16px;line-height:1.3;cursor:pointer}.four-lock-button:disabled{opacity:.5;cursor:default}.is-choosing-four #daily-games{min-height:0}.is-choosing-four .hub-intro{display:block}.is-choosing-four .hub-intro p{margin-top:10px}.game-group-heading{font-size:17px;line-height:1.3;margin:2px 0 12px;font-weight:750}.for-fun-games{margin-top:20px;padding-top:18px;border-top:1px solid #2339bd66}.for-fun-label{font-size:12px}.day-complete #daily-games .for-fun-games .game-identity p{display:block;font-size:13px}.day-complete #daily-games .for-fun-games .game-tile{min-height:84px}.day-complete #daily-games .for-fun-games .game-identity h2{margin-bottom:4px}.four-load-error{padding:20px;border:1px solid currentColor}.four-load-error h2{font-size:22px}@media(max-width:400px){.four-choice strong{font-size:19px}.four-lock-button{font-size:14px}.four-choice{gap:10px}}
+
+/* Inline game totals: the score is one comfortable tap target, not a tiny icon. */
+:is(.friends-board,.leaderboard-preview) .leaderboard-score-toggle{display:inline-flex;align-items:center;justify-content:flex-end;gap:8px;min-height:44px;max-width:100%;margin:-7px 0;padding:4px 0 4px 6px;border:0;border-radius:0;background:transparent;color:inherit;font:inherit;font-weight:800;cursor:pointer;white-space:nowrap;vertical-align:middle}
+:is(.friends-board,.leaderboard-preview) .leaderboard-score-toggle:hover{background:transparent;color:inherit;text-decoration:underline;text-underline-offset:3px}
+.leaderboard-score-toggle svg{width:14px;height:14px;flex:none;stroke:currentColor;stroke-width:1.8;transition:transform 140ms ease-out}
+.leaderboard-score-toggle[aria-expanded=true] svg{transform:rotate(180deg)}
+.leaderboard-score-toggle:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+.leaderboard-game-details[hidden]{display:none!important}
+:is(.friends-board,.leaderboard-preview) .leaderboard-game-details>td{border-top:0;padding-top:0;padding-bottom:14px;text-align:left;white-space:normal}
+:is(.friends-board,.leaderboard-preview) .leaderboard-game-details>td:first-child{padding:0}
+.leaderboard-game-list{border-left:2px solid var(--accent,#ffd34b);padding:2px 0 2px 12px;font-weight:500;font-size:14px;text-align:left}
+.leaderboard-game-list>p{font-size:11px;font-weight:500;opacity:.75;margin:0 0 5px!important}
+.leaderboard-game-list ul{list-style:none;padding:0;margin:0}
+.leaderboard-game-list li{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:3px 0;line-height:1.35}
+.leaderboard-game-list li>span{min-width:0;overflow-wrap:anywhere}.leaderboard-game-list li>strong{font-size:inherit;font-weight:650;white-space:nowrap;font-variant-numeric:tabular-nums}
+@media(prefers-reduced-motion:reduce){.leaderboard-score-toggle svg{transition:none}}
+
+.leaderboard-game-icon{display:inline-block;min-width:1.2em;margin-right:.4em;line-height:1;vertical-align:baseline}
+/* Loading uses the last layout, never a cached claim about the score. */
+.home-layout-pending #daily-points .skeleton-total{height:1.05em;width:180px;max-width:100%}
+.home-layout-pending #share-day{background:transparent;border:1px solid #fff8e755;display:flex;align-items:center;justify-content:center}
+.home-layout-pending .four-choice-loading{cursor:default;min-height:92px}.four-choice-loading>span:not(.four-check){min-width:0;width:100%}.four-choice-loading .skeleton-theme{height:19.6px;margin-top:0}
+.home-layout-pending .four-lock>.skeleton-action{min-width:160px;min-height:46px;display:flex;align-items:center;justify-content:center;background:transparent;border-color:#fff8e755}
+.skeleton-picker-count{width:135px;height:42px}.home-layout-pending .four-lock p{min-height:18px}
+.day-complete.home-layout-pending #daily-games .game-status{min-height:0}.day-complete.home-layout-pending .skeleton-action{border:0}.day-complete.home-layout-pending #daily-games .game-status .skeleton-score{display:block;margin:0;width:48px;height:18px}
+.home-layout-pending #daily-games .skeleton-action>.skeleton-line{display:block}
+.home-layout-pending:not(.day-complete) #daily-points .skeleton-total{width:100px;height:1.1em}
+.home-skeleton-streak{height:18.2px;display:flex;align-items:center}.home-skeleton-streak>.skeleton-line{width:155px;height:12px}
+.home-layout-pending #daily-streak .skeleton-streak-count{width:105px;height:18px}.home-layout-pending .history-week-label>.skeleton-line{width:9px;height:11px}
+.home-tool-slot{display:flex;align-items:center;min-height:32px;width:86px}.home-tool-slot>.skeleton-line{height:13px}
+.scored-games>.game-group-heading{padding-top:12px}

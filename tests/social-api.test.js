@@ -27,3 +27,12 @@ test('private activity validates action, period and round and always uses the ve
  assert.equal((await s.run('POST','achievement-activity',{kind:'leaderboard-check'},{authorization:''})).status,401);
  assert.equal(s.calls.length,validCalls);
 });
+
+test('authenticated review identifies the exact server release without accepting a caller-supplied account or date',async()=>{
+ const calls=[],day='2026-12-14',releaseId='country:'+day,snapshot={id:releaseId,game:'country',date:day,edition:'RF-reviewed',hash:'frozen-hash'};
+ const backend=()=>({user:async()=>({id}),call:async(actor,action,data)=>{calls.push({actor,action,data});return {points:0,roundPoints:[0,0,0,0,0],transcript:{version:2,rounds:[]},acceptedAt:day+'T20:00:00Z'};},snapshot:async key=>{calls.push({snapshot:key});return snapshot;}});
+ const handler=createHandler({env:{GOFIGURE_SOCIAL_ENABLED:'true'},backend,now:()=>new Date(day+'T20:00:00Z')});
+ async function run(authorization){let body;const res={setHeader(){},end:x=>body=JSON.parse(x)};await handler({method:'GET',url:'/api/social?action=review&game=country&date=2099-01-01&user_id=stranger',headers:{authorization},body:{user_id:'stranger'}},res);return{status:res.statusCode,body};}
+ assert.equal((await run('')).status,401);assert.equal(calls.length,0);const result=await run('Bearer fixture');assert.equal(result.status,200);assert.deepEqual(calls[0],{actor:id,action:'review',data:{release:releaseId}});assert.equal(result.body.releaseId,releaseId);assert.equal(result.body.game,'country');assert.equal(result.body.date,day);assert.equal(result.body.edition,'RF-reviewed');assert.equal(result.body.points,0);assert.equal(result.body.contentHash,'frozen-hash');assert.equal('user_id'in result.body,false);
+ snapshot.date='2026-12-15';assert.equal((await run('Bearer fixture')).body.edition,null);
+});

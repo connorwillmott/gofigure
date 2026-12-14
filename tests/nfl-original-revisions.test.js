@@ -13,7 +13,7 @@ test('original NFL revisions preserve the already-published games and release da
     assert.equal(hash, expected, file);
   }
   for (const update of config.editions) assert.equal(readDay(update.day).revision, update.revision);
-  const schedule = require('../dist/nfl/schedule.json');
+  const schedule = require('./helpers/sports-calendars').legacy.nfl;
   const prepared = require('../content/prepared-120-publication/sports-release-plan.json').sports.nfl;
   assert.equal(schedule.releases.length, 40 + prepared.extensions.length);
   assert.deepEqual(schedule.releases.slice(0,40),prepared.baselineReleases);

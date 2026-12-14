@@ -13,11 +13,11 @@ window.GoFigureCatalog = (async () => {
   const manifest = {releaseSchedule: schedule.releases.map(({edition,date}) => ({edition,date})),timeZone:schedule.timeZone};
   if (!release) {
     document.querySelector('#game').innerHTML = '<section class="welcome"><h2>Today’s Nature & Science game is not scheduled yet</h2><p>Check back soon for the next daily puzzle.</p></section>';
-    return {manifest,sport:'pop-culture',gameId:'nature',gameName:'Nature & Science',introArt:'/nature/intro.svg',introAlt:'Nature & Science illustration',edition:null,gameDate:today,payload:null};
+    return {manifest,sport:'pop-culture',gameId:'nature',gameName:'Nature & Science',introArt:'/nature/intro.svg?v=leaf-lens-2',introAlt:'A leaf under a magnifying glass, showing its cells',edition:null,gameDate:today,payload:null};
   }
   const payload = await read(release.file);
   if (payload.id !== release.edition) throw new Error('The scheduled edition does not match its game data.');
-  return {manifest,sport:'pop-culture',gameId:'nature',gameName:'Nature & Science',introArt:'/nature/intro.svg',introAlt:'Nature & Science illustration',edition:payload.id,gameDate:release.date,payload,shareReferral:!!window.GoFigureUrlContext?.shareReferral};
+  return {manifest,sport:'pop-culture',gameId:'nature',gameName:'Nature & Science',introArt:'/nature/intro.svg?v=leaf-lens-2',introAlt:'A leaf under a magnifying glass, showing its cells',edition:payload.id,gameDate:release.date,payload,shareReferral:!!window.GoFigureUrlContext?.shareReferral};
 })().catch(error => {
   console.error('Go Figure Nature & Science could not load:',error);
   document.querySelector('#game').innerHTML = '<p role="alert">The Nature & Science puzzle couldn’t load. Check your connection and reload.</p>';

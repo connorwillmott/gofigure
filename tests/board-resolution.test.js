@@ -27,3 +27,40 @@ test('mistyped meaningful symbols never become a different valid answer',()=>{
  assert.equal(resolveCatalogGuess('C# (C sharp)',languages)?.name,'C# (C sharp)');
  assert.equal(resolveCatalogGuess('A -',[{name:'A negative',literalAliases:['A-']}])?.name,'A negative');
 });
+
+test('small board catalogs do not become a menu of winning answers',()=>{
+ const {boardSuggestionMode,boardSuggestions}=require('../dist/text.js');
+ const dense=Array.from({length:20},(_,i)=>({name:'Food '+i}));
+ assert.equal(boardSuggestionMode(dense,10),'recall');
+ for(const query of ['f','Food','Food 1'])assert.deepEqual(boardSuggestions(query,dense,10),[]);
+ // Suppressing a menu never suppresses exact names or unique typed prefixes.
+ assert.equal(resolveCatalogGuess('Food 1',dense).name,'Food 1');
+ const broad=[...dense,...Array.from({length:20},(_,i)=>({name:'Other '+i}))];
+ assert.equal(boardSuggestionMode(broad,10),'spelling');
+ assert.deepEqual(boardSuggestions('f',broad,10),[]);
+ assert.deepEqual(boardSuggestions('fo',broad,10),[]);
+ assert.ok(boardSuggestions('Foo',broad,10).length);
+ const large=Array.from({length:195},(_,i)=>({name:'Country '+i}));
+ assert.equal(boardSuggestionMode(large,10),'browse');
+ assert.ok(boardSuggestions('c',large,10).length);
+ assert.deepEqual(boardSuggestions('Country',large,10,false),[]);
+});
+test('spelling help confirms short real names and aliases without listing their neighbors',()=>{
+ const {boardSuggestions}=require('../dist/text.js');
+ const pool=[{name:'Oxygen',aliases:['O']},{name:'Hydrogen',aliases:['H']},{name:'Helium',aliases:['He']},...Array.from({length:30},(_,i)=>({name:'Other '+i}))];
+ assert.deepEqual(boardSuggestions('H',pool,10).map(x=>x.name),['Hydrogen']);
+ assert.deepEqual(boardSuggestions('He',pool,10).map(x=>x.name),['Helium']);
+ assert.deepEqual(boardSuggestions('o',pool,10).map(x=>x.name),['Oxygen']);
+ assert.equal(resolveCatalogGuess('Heli',pool).name,'Helium');
+});
+
+test('a topic can request spelling-only assistance without changing broad country search',()=>{
+ const {boardSuggestionMode,boardSuggestions}=require('../dist/text');
+ const catalog=[{name:'Bananas'},{name:'Blueberries'},...Array.from({length:65},(_,i)=>({name:'Fruit '+i}))];
+ assert.equal(boardSuggestionMode(catalog,10,'spelling'),'spelling');
+ assert.deepEqual(boardSuggestions('b',catalog,10,'spelling'),[]);
+ assert.deepEqual(boardSuggestions('ba',catalog,10,'spelling'),[]);
+ assert.equal(boardSuggestions('Bana',catalog,10,'spelling')[0].name,'Bananas');
+ assert.equal(boardSuggestionMode(catalog,10,true),'browse');
+ assert.ok(boardSuggestions('b',catalog,10,true).length);
+});

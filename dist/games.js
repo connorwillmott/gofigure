@@ -2,7 +2,7 @@
   const definitions=[
     {id:'country',name:'World',shareIcon:'🌍',href:'/world/',icon:'/game-icons/country.svg',calendar:'/content/manifest.json'},
     {id:'pop',name:'Pop Culture',shareIcon:'🎬',href:'/pop/',icon:'/game-icons/pop.svg',calendar:'/pop/schedule.json'},
-    {id:'history',name:'World History',shareIcon:'🏛️',href:'/history/',icon:'/game-icons/history.svg',calendar:'/history/schedule.json',launchDate:'2026-12-14'},
+    {id:'history',name:'History',shareIcon:'🏛️',href:'/history/',icon:'/game-icons/history.svg',calendar:'/history/schedule.json',launchDate:'2026-12-14'},
     {id:'nature',name:'Nature & Science',shareIcon:'🌿',href:'/nature/',icon:'/game-icons/nature.svg',calendar:'/nature/schedule.json',launchDate:'2026-12-14'},
     {id:'nfl',name:'NFL',shareIcon:'🏈',href:'/nfl/',icon:'/game-icons/nfl.svg',calendar:'/nfl/schedule.json'},
     {id:'mlb',name:'MLB',shareIcon:'⚾',href:'/mlb/',icon:'/game-icons/mlb.svg',calendar:'/mlb/schedule.json'}
@@ -21,12 +21,12 @@
   }
   function releaseFor(id,calendar,date){
     if(id==='country'){const r=calendar.releaseSchedule?.find(r=>r.date===date);const entry=[...(calendar.editions||[]),...(calendar.themeEditions||[])].find(e=>e.id===r?.edition);return entry?{edition:entry.id,file:'/content/'+entry.file}:null;}
-    const r=calendar.releases?.find(r=>r.date===date);return r?{edition:r.edition||r.id,file:(definitions.find(g=>g.id===id)?.href || '/'+id+'/')+r.file}:null;
+    const r=calendar.releases?.find(r=>r.date===date);return r?{edition:r.edition||r.id,file:(definitions.find(g=>g.id===id)?.href || '/'+id+'/')+r.file,...(r.themeLabel?{themeLabel:r.themeLabel}:{})}:null;
   }
   async function loadDailyGames(now=new Date()){
     const date=pacificDate(now);if(date===cachedDate&&cachedGames)return cachedGames;
     const read=async url=>{for(let attempt=0;attempt<2;attempt++){try{const r=await fetch(url,{cache:'no-cache'});if(!r.ok)throw Object.assign(Error('Could not load '+url),{permanent:r.status>=400&&r.status<500&&![408,429].includes(r.status)});return await r.json();}catch(error){if(attempt||error.permanent)throw error;}}};
-    cachedDate=date;cachedGames=Promise.all(definitions.filter(game=>!game.launchDate||date>=game.launchDate).map(async game=>{try{const calendar=await read(game.calendar),release=releaseFor(game.id,calendar,date);if(!release)return {...game,date,status:'unavailable'};const payload=await read(release.file);return {...game,date,edition:release.edition,theme:payload.theme||'',payload,storageKey:storageKey(game.id,release.edition,payload),status:'available'};}catch{return {...game,date,status:'error'};}}));return cachedGames;
+    cachedDate=date;cachedGames=Promise.all(definitions.filter(game=>!game.launchDate||date>=game.launchDate).map(async game=>{try{const calendar=await read(game.calendar),release=releaseFor(game.id,calendar,date);if(!release)return {...game,date,status:'unavailable'};const payload=await read(release.file);return {...game,date,edition:release.edition,theme:release.themeLabel||payload.theme||'',payload,storageKey:storageKey(game.id,release.edition,payload),status:'available'};}catch{return {...game,date,status:'error'};}}));return cachedGames;
   }
   function withProgress(game,storage){
     if(game.status!=='available')return game;
@@ -151,7 +151,7 @@
     const choice=globalThis.GoFigureDailySelection?.read(date),extras=games.filter(g=>choice?.locked&&!choice.games.includes(g.id)&&g.status!=='unavailable');
     container.hidden=complete&&!extras.length;
     document.body.classList.remove('has-other-games');
-    if(complete){container.innerHTML='<h2>Play for fun</h2><p>Your daily score is finished.</p><div class="game-menu">'+cards(extras,{exclude})+'</div>';bindTracking(container,'scorecard');return;}
+    if(complete){container.innerHTML='<h2>Play for fun</h2><p>Your daily score is finished.</p><div class="game-menu">'+cards(extras,{exclude})+'</div>';bindTracking(container,'scorecard');globalThis.GoFigureGuestScores?.mountResult(results,{game:exclude,date,score:summary.games.find(g=>g.id===exclude)?.score,games,summary});return;}
     const selected=choice?.locked?games.filter(g=>choice.games.includes(g.id)):games;
     container.innerHTML='<h2>Play next</h2><div class="game-menu">'+cards(selected,{exclude,prioritize:true})+'</div>';
     results.querySelector('.scorecard-top').after(container);
@@ -159,6 +159,7 @@
     if(alternatives.length){const more=document.createElement('details');more.className='next-game-alternatives';more.innerHTML='<summary>More games</summary><div class="game-menu"></div>';more.querySelector('.game-menu').append(...alternatives);container.append(more);}
     for(const tile of container.querySelectorAll('.game-tile')){const action=tile.querySelector('.game-action');if(action){const arrow=document.createElement('span');arrow.setAttribute('aria-hidden','true');arrow.textContent='→';action.replaceChildren(document.createTextNode(action.getAttribute('aria-label')+' '),arrow);}}
     bindTracking(container,'scorecard');
+    globalThis.GoFigureGuestScores?.mountResult(results,{game:exclude,date,score:summary.games.find(g=>g.id===exclude)?.score,games,summary});
   }
   if(typeof window!=='undefined'&&window.addEventListener){const refresh=()=>{const c=document.querySelector('#other-games');if(c&&c.dataset.exclude&&document.querySelector('#game .results'))mountRecommendations(c,c.dataset.exclude);};window.addEventListener('storage',refresh);window.addEventListener('pageshow',refresh);window.addEventListener('focus',refresh);document.addEventListener('visibilitychange',()=>{if(!document.hidden)refresh();});setInterval(()=>{const c=document.querySelector('#other-games');if(!document.hidden&&c?.dataset.date&&c.dataset.date!==pacificDate())refresh();},60000);}
   return {definitions,pacificDate,storageKey,progress,releaseFor,loadDailyGames,cards,syncHistory,dailySummary,gameShareText,dailyShareText,shareDailyScores,bindTracking,mountRecommendations};

@@ -15,8 +15,8 @@ for(const width of [390,1280])for(const g of games)test(`${g.id} ${g.theme} · $
  await expect(page.locator('.round h2')).toHaveText(g.questions[3].prompt);
  for(let pos=0;pos<4;pos++){let i=await page.locator('.sort-row').evaluateAll((r,p)=>r.map(x=>Number(x.dataset.item)).indexOf(p),pos);while(i>pos){await page.locator(`.sort-row[data-pos="${i}"] [data-step="-1"]`).click();i--;}}
  await page.getByRole('button',{name:'Submit ranking',exact:true}).click();await expect(page.locator('.points-earned')).toContainText('4 / 4');await next(page);
- const q=g.questions[4],input=page.getByRole('combobox',{name:'Guess an answer',exact:true});await expect(page.locator('.country-board>li')).toHaveCount(q.boardLimit);
- for(const row of q.rows.slice(0,5)){await input.fill(row[1]);await page.getByRole('option',{name:row[1],exact:true}).click();}
+ const q=g.questions[4],input=page.locator('input[name=guess]');await expect(page.locator('.country-board>li')).toHaveCount(q.boardLimit);
+ for(const row of q.rows.slice(0,5)){await input.fill(row[1]);const option=page.getByRole('option',{name:row[1],exact:true});if(await option.isVisible())await option.click();else await input.press('Enter');}
  await expect(page.locator('.points-earned')).toContainText('5 / 5');await expect(page.locator('.country-board>li')).toHaveCount(q.boardLimit);await page.getByRole('button',{name:'See score',exact:true}).click();await expect(page.getByRole('heading',{name:'15 / 15',exact:true})).toBeVisible();
  await page.reload();await page.evaluate(()=>window.GoFigureCatalog);await expect(page.getByRole('heading',{name:'15 / 15',exact:true})).toBeVisible();await page.getByRole('button',{name:'Review answers',exact:true}).click();await page.locator('[data-review-answer="0"]').click();await expect(page.locator('.points-earned')).toContainText('2 / 2');expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBe(width);expect(errors).toEqual([]);
 });

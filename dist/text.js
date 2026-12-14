@@ -63,6 +63,25 @@ function resolveCatalogGuess(value, catalog) {
   const prefixes = catalog.filter(item => termsFor(item).some(term => term.startsWith(q) || (!q.includes(' ') && term.split(' ').some(word => word.startsWith(q)))));
   return prefixes.length === 1 ? prefixes[0] : null;
 }
+// A small topic bank is spelling help, never a menu of the winning answers.
+// Broad country/player catalogs retain the familiar early autocomplete.
+function boardSuggestionMode(catalog, boardSize, enabled = true) {
+  const size = new Set(catalog.map(item => normalize(item.name))).size;
+  if (!enabled || (size <= 60 && size <= boardSize * 2)) return "recall";
+  return enabled === "spelling" || size <= 60 ? "spelling" : "browse";
+}
+function boardSuggestions(query, catalog, boardSize, enabled = true) {
+  const mode = boardSuggestionMode(catalog, boardSize, enabled);
+  if (mode === "recall") return [];
+  if (mode === "spelling" && normalize(query).replace(/ /g, "").length < 3) {
+    // Real short names, symbols and aliases can still confirm a known answer.
+    const q = normalize(query);
+    if (!q) return [];
+    return catalog.filter(item => [item.name, ...(item.aliases || []), ...(item.literalAliases || [])]
+      .some(term => normalize(term) === q)).slice(0, 8);
+  }
+  return countrySuggestions(query, catalog);
+}
 function countrySuggestions(query,countryCatalog) {
   const q=normalize(query);
   const literal=String(query || "").trim().normalize("NFKC").toLowerCase();
@@ -85,5 +104,5 @@ function countrySuggestions(query,countryCatalog) {
     return {country,score};
   }).filter(item=>Number.isFinite(item.score)).sort((a,b)=>a.score-b.score||a.country.name.localeCompare(b.country.name)).slice(0,8).map(item=>item.country);
 }
-  return {normalize,canonicalCountry,editDistance,countrySuggestions,resolveCatalogGuess};
+  return {normalize,canonicalCountry,editDistance,countrySuggestions,resolveCatalogGuess,boardSuggestionMode,boardSuggestions};
 });

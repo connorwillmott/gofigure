@@ -1,0 +1,529 @@
+{
+  "id": "NAT-912",
+  "revision": 4,
+  "gameFamily": "nature-science",
+  "theme": "Fruit Bowl",
+  "area": "Nature & Science",
+  "entity": "fruit",
+  "entities": "fruits",
+  "questions": [
+    {
+      "type": "choice",
+      "answer": "Calories in 100 grams",
+      "prompt": "What do the numbers show?",
+      "rows": [
+        [
+          "",
+          "Coconut flesh",
+          "354.0"
+        ],
+        [
+          "",
+          "Dates",
+          "277.0"
+        ],
+        [
+          "",
+          "Lemon",
+          "29.0"
+        ],
+        [
+          "",
+          "Cantaloupe",
+          "34.0"
+        ]
+      ],
+      "options": [
+        "Calories in 100 grams",
+        "Vitamin C (mg per 100 g)",
+        "Calcium (mg per 100 g)",
+        "Potassium (mg per 100 g)"
+      ],
+      "source": "https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_csv_2018-04.zip",
+      "attribution": "USDA FoodData Central",
+      "sourceKeys": [
+        "usda-sr-legacy-csv"
+      ],
+      "sourceVersions": {
+        "usda-sr-legacy-csv": "b80817294b8850530aaedf2e515c02593b1824f763a0ff356e5c2081643e6fd0"
+      },
+      "additionalSources": [],
+      "evidenceSources": [],
+      "year": "2018 reference",
+      "detail": "The same 100 g of edible food is compared in each row. Coconut flesh has more calories than dates in this reference. The dates are Medjool, and the other fruits are raw.",
+      "questionNote": "100 g of edible fruit · 2018 reference",
+      "hideRows": false
+    },
+    {
+      "type": "choice",
+      "answer": "Sugar (g per 100 g)",
+      "prompt": "What do the numbers show?",
+      "rows": [
+        [
+          "",
+          "Figs",
+          "16.3"
+        ],
+        [
+          "",
+          "Raspberries",
+          "4.4"
+        ],
+        [
+          "",
+          "Lemon",
+          "2.5"
+        ],
+        [
+          "",
+          "Papaya",
+          "7.8"
+        ]
+      ],
+      "options": [
+        "Sugar (g per 100 g)",
+        "Fibre (g per 100 g)",
+        "Protein (g per 100 g)",
+        "Fat (g per 100 g)"
+      ],
+      "source": "https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_csv_2018-04.zip",
+      "attribution": "USDA FoodData Central",
+      "sourceKeys": [
+        "usda-sr-legacy-csv"
+      ],
+      "sourceVersions": {
+        "usda-sr-legacy-csv": "b80817294b8850530aaedf2e515c02593b1824f763a0ff356e5c2081643e6fd0"
+      },
+      "additionalSources": [],
+      "evidenceSources": [],
+      "year": "2018 reference",
+      "detail": "These are grams of sugar in equal 100 g portions of raw edible fruit. Figs have more sugar by weight than raspberries, lemon or papaya in this reference.",
+      "questionNote": "100 g of raw fruit · 2018 reference",
+      "hideRows": false
+    },
+    {
+      "type": "odd-one-out",
+      "answer": "Dragon fruit",
+      "prompt": "Which fruit grows on a cactus?",
+      "rows": [
+        [
+          "",
+          "Kiwifruit",
+          "Woody vine"
+        ],
+        [
+          "",
+          "Passion fruit",
+          "Vine"
+        ],
+        [
+          "",
+          "Lychee",
+          "Tree"
+        ],
+        [
+          "",
+          "Pomegranate",
+          "Shrub or small tree"
+        ]
+      ],
+      "options": [],
+      "source": "https://floridafresh.ifas.ufl.edu/PlantDetails/Details/518",
+      "attribution": "floridafresh.ifas.ufl.edu",
+      "sourceKeys": [
+        "critical-dragon-observed"
+      ],
+      "sourceVersions": {
+        "critical-dragon-observed": "d3651a9587b997dd73e4a8ea1dfbf9af8be1995d1446fe7a4465b912b93299bb"
+      },
+      "additionalSources": [],
+      "evidenceSources": [],
+      "year": "",
+      "detail": "Dragon fruit grows on a climbing cactus. Despite the unusual plant, the fruit is often sold alongside other tropical fruit.",
+      "questionNote": "The plant that produces the fruit",
+      "oddRule": true,
+      "oddOut": {
+        "flag": "",
+        "country": "Dragon fruit",
+        "value": "Climbing cactus"
+      }
+    },
+    {
+      "type": "ranking",
+      "answer": "Fibre in 100 g of raw fruit",
+      "prompt": "Rank from most fibre to least",
+      "rows": [
+        [
+          "",
+          "Raspberries",
+          "6.5 g"
+        ],
+        [
+          "",
+          "Blueberries",
+          "2.4 g"
+        ],
+        [
+          "",
+          "Apricots",
+          "2.0 g"
+        ],
+        [
+          "",
+          "Papaya",
+          "1.7 g"
+        ]
+      ],
+      "options": [],
+      "source": "https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_csv_2018-04.zip",
+      "attribution": "USDA FoodData Central",
+      "sourceKeys": [
+        "usda-sr-legacy-csv"
+      ],
+      "sourceVersions": {
+        "usda-sr-legacy-csv": "b80817294b8850530aaedf2e515c02593b1824f763a0ff356e5c2081643e6fd0"
+      },
+      "additionalSources": [],
+      "evidenceSources": [],
+      "year": "2018 reference",
+      "detail": "Raspberries have the most fibre of these four. Equal-weight raw portions make this a fair comparison: a whole papaya is not being compared with a single berry.",
+      "questionNote": "2018 reference · 100 g raw fruit",
+      "rankingTitle": "Fibre in 100 g of raw fruit",
+      "rankingDirection": "descending",
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "type": "country-board",
+      "answer": "Top 10 fresh fruits available in the US",
+      "prompt": "Find up to 5 of 10 fruits",
+      "boardTitle": "Top 10 fresh fruits available in the US",
+      "boardContext": "Annual pounds per person · 2022–24 average",
+      "questionNote": "Fresh fruit only, not juice, canned or dried fruit.",
+      "rows": [
+        [
+          "",
+          "Bananas",
+          "26.6 lb"
+        ],
+        [
+          "",
+          "Apples",
+          "16.7 lb"
+        ],
+        [
+          "",
+          "Watermelon",
+          "14.9 lb"
+        ],
+        [
+          "",
+          "Avocados",
+          "9.1 lb"
+        ],
+        [
+          "",
+          "Grapes",
+          "8.8 lb"
+        ],
+        [
+          "",
+          "Pineapples",
+          "8.3 lb"
+        ],
+        [
+          "",
+          "Strawberries",
+          "8.0 lb"
+        ],
+        [
+          "",
+          "Oranges",
+          "7.4 lb"
+        ],
+        [
+          "",
+          "Tangerines & tangelos",
+          "6.6 lb"
+        ],
+        [
+          "",
+          "Cantaloupe",
+          "5.4 lb"
+        ]
+      ],
+      "boardLimit": 10,
+      "unrankedBoard": false,
+      "hideBoardValues": false,
+      "options": [],
+      "source": "https://www.ers.usda.gov/data-products/fruit-and-tree-nuts-data/fruit-and-tree-nuts-yearbook-tables",
+      "attribution": "USDA Economic Research Service · Fruit and Tree Nuts Yearbook, November 2026",
+      "year": "2022–24",
+      "detail": "Supply estimates, not measured eating: these figures include fruit later wasted. The board uses all 25 named fresh-fruit series in the USDA yearbook. Some fruits use crop seasons rather than calendar years. Mandarins, clementines and satsumas count under Tangerines & tangelos.",
+      "sourceKeys": [
+        "fruit-usda-supply",
+        "fruit-usda-melons",
+        "fruit-usda-availability-documentation"
+      ],
+      "sourceVersions": {
+        "fruit-usda-supply": "6a4643377c9c4853be9eb5f2a05f9d80c12d67771f5a5778c4a81990b40db4c2",
+        "fruit-usda-melons": "71c97af91e2c8ced0e759eb3f99595586564af10e6579be986659079b0e32b22",
+        "fruit-usda-availability-documentation": "0cafdccfdb9536c9439b48286a0fefea886a837aad76c8f2a18f727ac474f113"
+      },
+      "boardCutoffEvidence": {
+        "firstExcluded": [
+          "Lemons",
+          5.213333333333334
+        ],
+        "firstExcludedDisplay": "5.2 lb",
+        "sourceCohort": {
+          "Bananas": 26.643056666666666,
+          "Apples": 16.663523169880197,
+          "Watermelon": 14.928666666666667,
+          "Avocados": 9.075139473949754,
+          "Grapes": 8.791296666666666,
+          "Pineapples": 8.321353333333333,
+          "Strawberries": 7.95571,
+          "Oranges": 7.43587792459352,
+          "Tangerines & tangelos": 6.582201041170404,
+          "Cantaloupe": 5.394333333333333,
+          "Lemons": 5.213333333333334,
+          "Limes": 4.512212253088932,
+          "Mangoes": 3.6088733333333334,
+          "Blueberries": 2.8220166666666664,
+          "Pears": 2.6576311811447932,
+          "Peaches & nectarines": 2.5767478581049903,
+          "Honeydew melons": 1.723,
+          "Papayas": 1.4576066666666667,
+          "Grapefruit": 1.1931238285489771,
+          "Cherry": 1.1666666666666667,
+          "Raspberries": 0.9685729888712377,
+          "Kiwifruit": 0.7322966666666666,
+          "Plum": 0.5393459053771411,
+          "Cranberry": 0.07931333333333333,
+          "Apricots": 0.07801233943519452
+        },
+        "sourceCohortSize": 25,
+        "aggregateBelowCutoff": {
+          "name": "Other melons (aggregate; not an answer identity)",
+          "sourceKey": "fruit-usda-melons",
+          "sheet": "E-1",
+          "sheetXml": "xl/worksheets/sheet2.xml",
+          "yearCells": [
+            "A55",
+            "A56",
+            "A57"
+          ],
+          "valueCells": [
+            "E55",
+            "E56",
+            "E57"
+          ],
+          "years": [
+            "2022",
+            "2023",
+            "2024"
+          ],
+          "values": [
+            0.071,
+            0.072,
+            0.059
+          ],
+          "mean": 0.06733333333333333
+        },
+        "status": "All named fresh-fruit per-capita availability series in G-36, G-13 and E-1 replayed from the frozen November 2026 workbooks; ranked by unrounded 2022–24 mean. Provider coverage, not every botanical fruit in existence."
+      },
+      "suggestions": "spelling"
+    }
+  ],
+  "guessNames": [
+    "Blueberries",
+    "Strawberries",
+    "Kiwifruit",
+    "Raspberries",
+    "Honeydew melons",
+    "Avocados",
+    "Limes",
+    "Lemons",
+    "Tangerines & tangelos",
+    "Mangoes",
+    "Papayas",
+    "Peaches & nectarines",
+    "Grapes",
+    "Pineapples",
+    "Watermelon",
+    "Bananas",
+    "Apples",
+    "Pears",
+    "Oranges",
+    "Cantaloupe",
+    "Grapefruit",
+    "Apricots",
+    "Blackberry",
+    "Cherry",
+    "Plum",
+    "Tamarind",
+    "Guava",
+    "Passion fruit",
+    "Coconut",
+    "Pomegranate",
+    "Persimmon",
+    "Fig",
+    "Date",
+    "Lychee",
+    "Dragon fruit",
+    "Star fruit",
+    "Durian",
+    "Jackfruit",
+    "Cranberry",
+    "Gooseberry",
+    "Blackcurrant",
+    "Redcurrant",
+    "Mulberry",
+    "Quince",
+    "Breadfruit",
+    "Rambutan",
+    "Longan",
+    "Soursop",
+    "Plantain",
+    "Ugli fruit",
+    "Yuzu",
+    "Pomelo",
+    "Kumquat",
+    "Boysenberry",
+    "Loganberry",
+    "Acai",
+    "Acerola",
+    "Feijoa",
+    "Cherimoya",
+    "Salak",
+    "Loquat",
+    "Medlar",
+    "Jujube",
+    "Rose hip",
+    "Elderberry",
+    "Cloudberry",
+    "Huckleberry"
+  ],
+  "aliases": {
+    "apple": "apples",
+    "avocado": "avocados",
+    "banana": "bananas",
+    "blueberry": "blueberries",
+    "raspberry": "raspberries",
+    "strawberry": "strawberries",
+    "peach": "peaches nectarines",
+    "nectarine": "peaches nectarines",
+    "apricot": "apricots",
+    "pear": "pears",
+    "orange": "oranges",
+    "lemon": "lemons",
+    "lime": "limes",
+    "tangerine": "tangerines tangelos",
+    "tangelo": "tangerines tangelos",
+    "mandarin": "tangerines tangelos",
+    "mango": "mangoes",
+    "papaya": "papayas",
+    "pineapple": "pineapples",
+    "grape": "grapes",
+    "honeydew": "honeydew melons",
+    "mandarins": "tangerines tangelos",
+    "tangerines": "tangerines tangelos",
+    "tangelos": "tangerines tangelos",
+    "honeydew melon": "honeydew melons",
+    "kiwi": "kiwifruit",
+    "kiwis": "kiwifruit",
+    "watermelons": "watermelon",
+    "cantaloupes": "cantaloupe",
+    "clementine": "tangerines tangelos",
+    "clementines": "tangerines tangelos",
+    "satsuma": "tangerines tangelos",
+    "satsumas": "tangerines tangelos",
+    "mandarin orange": "tangerines tangelos",
+    "mandarin oranges": "tangerines tangelos",
+    "tangor": "tangerines tangelos",
+    "tangors": "tangerines tangelos",
+    "blackberries": "blackberry",
+    "cherries": "cherry",
+    "plums": "plum",
+    "guavas": "guava",
+    "passion fruits": "passion fruit",
+    "coconuts": "coconut",
+    "pomegranates": "pomegranate",
+    "persimmons": "persimmon",
+    "figs": "fig",
+    "dates": "date",
+    "lychees": "lychee",
+    "litchi": "lychee",
+    "litchis": "lychee",
+    "dragonfruit": "dragon fruit",
+    "dragonfruits": "dragon fruit",
+    "dragon fruits": "dragon fruit",
+    "starfruit": "star fruit",
+    "starfruits": "star fruit",
+    "star fruits": "star fruit",
+    "durians": "durian",
+    "jackfruits": "jackfruit",
+    "cranberries": "cranberry",
+    "gooseberries": "gooseberry",
+    "blackcurrants": "blackcurrant",
+    "black currant": "blackcurrant",
+    "black currants": "blackcurrant",
+    "redcurrants": "redcurrant",
+    "red currant": "redcurrant",
+    "red currants": "redcurrant",
+    "mulberries": "mulberry",
+    "quinces": "quince",
+    "breadfruits": "breadfruit",
+    "rambutans": "rambutan",
+    "longans": "longan",
+    "soursops": "soursop",
+    "plantains": "plantain",
+    "ugli fruits": "ugli fruit",
+    "yuzus": "yuzu",
+    "pomelos": "pomelo",
+    "kumquats": "kumquat",
+    "boysenberries": "boysenberry",
+    "loganberries": "loganberry",
+    "acai berry": "acai",
+    "acai berries": "acai",
+    "acerola cherry": "acerola",
+    "acerola cherries": "acerola",
+    "feijoas": "feijoa",
+    "cherimoyas": "cherimoya",
+    "loquats": "loquat",
+    "medlars": "medlar",
+    "jujubes": "jujube",
+    "rose hips": "rose hip",
+    "rosehip": "rose hip",
+    "rosehips": "rose hip",
+    "elderberries": "elderberry",
+    "cloudberries": "cloudberry",
+    "huckleberries": "huckleberry",
+    "tamarinds": "tamarind",
+    "peaches": "peaches nectarines",
+    "nectarines": "peaches nectarines",
+    "kiwi fruit": "kiwifruit",
+    "kiwi fruits": "kiwifruit",
+    "kiwifruits": "kiwifruit",
+    "mangos": "mangoes",
+    "water melon": "watermelon",
+    "water melons": "watermelon",
+    "cantaloupe melon": "cantaloupe",
+    "cantaloupe melons": "cantaloupe",
+    "black berry": "blackberry",
+    "blue berry": "blueberries",
+    "straw berry": "strawberries"
+  },
+  "editorialNotes": "First four published NAT-912 revision3 questions preserved exactly. Round5 replaces the narrow vitamin-C fruit menu with the complete top10 among all25 named fresh-fruit availability series in the frozen November2026 USDA yearbook. All winners are familiar grocery fruits; 57 nonwinning entries prevent a winner-only suggestion list. Supply is not actual eating. Tangerine/mandarin/clementine/satsuma names share one scoring identity. No calendar or published payload changed.",
+  "reviewStatus": "Local revision4 proposal: primary-source cells, complete tracked cohort, aliases and structure reviewed; final current-UI playthrough and release approval pending.",
+  "editorialIntent": [
+    "Familiar fruits, surprising comparisons; most players can name several plausible grocery-fruit answers without knowing nutrition trivia.",
+    "Round5 is a broad US fresh-fruit supply comparison, not an author-picked20-fruit menu or a claim about fruit eaten worldwide.",
+    "Cantaloupe is the tenth answer. Lemons are the first excluded fruit. Rank and display values are calculated from current frozen source cells, not copied from the older researcher slide."
+  ]
+}

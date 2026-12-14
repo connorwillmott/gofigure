@@ -1,0 +1,510 @@
+{
+  "id": "MLB-066",
+  "revision": 1,
+  "theme": "The 2020 season · Sixty games",
+  "entity": "player",
+  "questions": [
+    {
+      "type": "choice",
+      "answer": "Hits",
+      "rows": [
+        [
+          "",
+          "Ketel Marte",
+          "52"
+        ],
+        [
+          "",
+          "Max Muncy",
+          "39"
+        ],
+        [
+          "",
+          "Alex Bregman",
+          "37"
+        ],
+        [
+          "",
+          "Shohei Ohtani",
+          "29"
+        ]
+      ],
+      "year": 2020,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=season&group=hitting&season=2020&sportIds=1&gameType=R&limit=2000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "detail": "MLB · 2020 regular season · Shortened 60-game season.",
+      "questionNote": "Hitters · 2020 regular season",
+      "options": [
+        "Hits",
+        "Runs scored",
+        "RBIs",
+        "Walks"
+      ],
+      "sourceQuery": "hitting-2020",
+      "statKey": "hits",
+      "playerIds": [
+        606466,
+        571970,
+        608324,
+        660271
+      ],
+      "alternativeStats": {
+        "runs": [
+          19,
+          36,
+          19,
+          23
+        ],
+        "rbi": [
+          17,
+          27,
+          22,
+          24
+        ],
+        "baseOnBalls": [
+          7,
+          39,
+          24,
+          22
+        ]
+      },
+      "teamsByPlayer": {
+        "Ketel Marte": [
+          {
+            "name": "Arizona Diamondbacks",
+            "logo": "/mlb/logos/109-7ccca0f29868.svg"
+          }
+        ],
+        "Max Muncy": [
+          {
+            "name": "Los Angeles Dodgers",
+            "logo": "/mlb/logos/119-da9326eb8455.svg"
+          }
+        ],
+        "Alex Bregman": [
+          {
+            "name": "Houston Astros",
+            "logo": "/mlb/logos/117-156a1f128fae.svg"
+          }
+        ],
+        "Shohei Ohtani": [
+          {
+            "name": "Los Angeles Angels",
+            "logo": "/sports-upcoming/mlb/logos/4a170c27f5e768076f45.svg"
+          }
+        ]
+      }
+    },
+    {
+      "type": "choice",
+      "answer": "Walks issued",
+      "rows": [
+        [
+          "",
+          "Dylan Cease",
+          "34"
+        ],
+        [
+          "",
+          "Corbin Burnes",
+          "24"
+        ],
+        [
+          "",
+          "Edwin Díaz",
+          "14"
+        ],
+        [
+          "",
+          "Zack Greinke",
+          "9"
+        ]
+      ],
+      "year": 2020,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=season&group=pitching&season=2020&sportIds=1&gameType=R&limit=2000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "detail": "MLB · 2020 regular season · Batters sent to first base on four balls. · Shortened 60-game season.",
+      "questionNote": "Pitchers · 2020 regular season",
+      "options": [
+        "Walks issued",
+        "Strikeouts",
+        "Hits allowed",
+        "Earned runs allowed"
+      ],
+      "sourceQuery": "pitching-2020",
+      "statKey": "p_baseOnBalls",
+      "playerIds": [
+        656302,
+        669203,
+        621242,
+        425844
+      ],
+      "alternativeStats": {
+        "p_strikeOuts": [
+          44,
+          88,
+          50,
+          67
+        ],
+        "p_hits": [
+          50,
+          37,
+          18,
+          67
+        ],
+        "p_earnedRuns": [
+          26,
+          14,
+          5,
+          30
+        ]
+      },
+      "teamsByPlayer": {
+        "Dylan Cease": [
+          {
+            "name": "Chicago White Sox",
+            "logo": "/mlb/logos/145-7b8b99a38a24.svg"
+          }
+        ],
+        "Corbin Burnes": [
+          {
+            "name": "Milwaukee Brewers",
+            "logo": "/sports-upcoming/mlb/logos/0be6d4f2ee9fcc3b2725.svg"
+          }
+        ],
+        "Edwin Díaz": [
+          {
+            "name": "New York Mets",
+            "logo": "/mlb/logos/121-f094dc950ef2.svg"
+          }
+        ],
+        "Zack Greinke": [
+          {
+            "name": "Houston Astros",
+            "logo": "/mlb/logos/117-156a1f128fae.svg"
+          }
+        ]
+      }
+    },
+    {
+      "type": "odd-one-out",
+      "answer": "Home runs",
+      "rows": [
+        [
+          "",
+          "AJ Pollock",
+          "16"
+        ],
+        [
+          "",
+          "Freddie Freeman",
+          "13"
+        ],
+        [
+          "",
+          "Andrew McCutchen",
+          "10"
+        ],
+        [
+          "",
+          "Austin Riley",
+          "8"
+        ],
+        [
+          "",
+          "Tommy Edman",
+          "5"
+        ]
+      ],
+      "year": 2020,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=season&group=hitting&season=2020&sportIds=1&gameType=R&limit=2000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "detail": "MLB · 2020 regular season · Shortened 60-game season.",
+      "questionNote": "Hitters · 2020 regular season",
+      "options": [],
+      "sourceQuery": "hitting-2020",
+      "statKey": "homeRuns",
+      "playerIds": [
+        572041,
+        518692,
+        457705,
+        663586,
+        669242
+      ],
+      "oddOut": {
+        "country": "Josh Reddick",
+        "flag": "",
+        "value": "4",
+        "rank": 6
+      },
+      "oddPlayerId": 502210,
+      "oddThreshold": "5",
+      "entityPlural": "players",
+      "teamsByPlayer": {
+        "AJ Pollock": [
+          {
+            "name": "Los Angeles Dodgers",
+            "logo": "/mlb/logos/119-da9326eb8455.svg"
+          }
+        ],
+        "Freddie Freeman": [
+          {
+            "name": "Atlanta Braves",
+            "logo": "/mlb/logos/144-1ffbddaeec01.svg"
+          }
+        ],
+        "Andrew McCutchen": [
+          {
+            "name": "Philadelphia Phillies",
+            "logo": "/mlb/logos/143-f040f1bde9f3.svg"
+          }
+        ],
+        "Austin Riley": [
+          {
+            "name": "Atlanta Braves",
+            "logo": "/mlb/logos/144-1ffbddaeec01.svg"
+          }
+        ],
+        "Tommy Edman": [
+          {
+            "name": "St. Louis Cardinals",
+            "logo": "/sports-upcoming/mlb/logos/70eef10d96b5d2c14c73.svg"
+          }
+        ],
+        "Josh Reddick": [
+          {
+            "name": "Houston Astros",
+            "logo": "/mlb/logos/117-156a1f128fae.svg"
+          }
+        ]
+      }
+    },
+    {
+      "type": "ranking",
+      "answer": "Batting average",
+      "rows": [
+        [
+          "",
+          "Juan Soto",
+          ".351"
+        ],
+        [
+          "",
+          "José Ramírez",
+          ".292"
+        ],
+        [
+          "",
+          "Cody Bellinger",
+          ".239"
+        ],
+        [
+          "",
+          "Kyle Schwarber",
+          ".188"
+        ]
+      ],
+      "year": 2020,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=season&group=hitting&season=2020&sportIds=1&gameType=R&limit=2000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "detail": "MLB · 2020 regular season · at least 186 plate appearances · Shortened 60-game season.",
+      "questionNote": "Hitters",
+      "options": [],
+      "sourceQuery": "hitting-2020",
+      "statKey": "avg",
+      "playerIds": [
+        665742,
+        608070,
+        641355,
+        656941
+      ],
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "rankingTitle": "Batting average · 2020 regular season",
+      "teamsByPlayer": {
+        "Juan Soto": [
+          {
+            "name": "Washington Nationals",
+            "logo": "/sports-upcoming/mlb/logos/0327a298af803d346235.svg"
+          }
+        ],
+        "José Ramírez": [
+          {
+            "name": "Cleveland Indians",
+            "logo": "/mlb/logos/114-ac47d3d36e0e.svg"
+          }
+        ],
+        "Cody Bellinger": [
+          {
+            "name": "Los Angeles Dodgers",
+            "logo": "/mlb/logos/119-da9326eb8455.svg"
+          }
+        ],
+        "Kyle Schwarber": [
+          {
+            "name": "Chicago Cubs",
+            "logo": "/mlb/logos/112-a7d29053e4cb.svg"
+          }
+        ]
+      }
+    },
+    {
+      "type": "country-board",
+      "answer": "Strikeouts",
+      "rows": [
+        [
+          "",
+          "Shane Bieber",
+          "122",
+          1
+        ],
+        [
+          "",
+          "Jacob deGrom",
+          "104",
+          2
+        ],
+        [
+          "",
+          "Trevor Bauer",
+          "100",
+          3
+        ],
+        [
+          "",
+          "Lucas Giolito",
+          "97",
+          4
+        ],
+        [
+          "",
+          "Aaron Nola",
+          "96",
+          5
+        ],
+        [
+          "",
+          "Gerrit Cole",
+          "94",
+          6
+        ],
+        [
+          "",
+          "Dinelson Lamet",
+          "93",
+          7
+        ],
+        [
+          "",
+          "Yu Darvish",
+          "93",
+          7
+        ]
+      ],
+      "year": 2020,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=season&group=pitching&season=2020&sportIds=1&gameType=R&limit=2000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "detail": "MLB · 2020 regular season · Shortened 60-game season.",
+      "questionNote": "Pitchers · 2020 regular season",
+      "options": [],
+      "sourceQuery": "pitching-2020",
+      "statKey": "p_strikeOuts",
+      "playerIds": [
+        669456,
+        594798,
+        545333,
+        608337,
+        605400,
+        543037,
+        659275,
+        506433
+      ],
+      "boardLimit": 8,
+      "boardTitle": "Top 8 MLB pitchers · strikeouts · 2020 regular season",
+      "teamsByPlayer": {
+        "Shane Bieber": [
+          {
+            "name": "Cleveland Indians",
+            "logo": "/mlb/logos/114-ac47d3d36e0e.svg"
+          }
+        ],
+        "Jacob deGrom": [
+          {
+            "name": "New York Mets",
+            "logo": "/mlb/logos/121-f094dc950ef2.svg"
+          }
+        ],
+        "Trevor Bauer": [
+          {
+            "name": "Cincinnati Reds",
+            "logo": "/sports-upcoming/mlb/logos/703396cd16046559b1f2.svg"
+          }
+        ],
+        "Lucas Giolito": [
+          {
+            "name": "Chicago White Sox",
+            "logo": "/mlb/logos/145-7b8b99a38a24.svg"
+          }
+        ],
+        "Aaron Nola": [
+          {
+            "name": "Philadelphia Phillies",
+            "logo": "/mlb/logos/143-f040f1bde9f3.svg"
+          }
+        ],
+        "Gerrit Cole": [
+          {
+            "name": "New York Yankees",
+            "logo": "/sports-upcoming/mlb/logos/8eb54f40e1d7a997ea39.svg"
+          }
+        ],
+        "Dinelson Lamet": [
+          {
+            "name": "San Diego Padres",
+            "logo": "/sports-upcoming/mlb/logos/8105baddadd1b9b4a019.svg"
+          }
+        ],
+        "Yu Darvish": [
+          {
+            "name": "Chicago Cubs",
+            "logo": "/mlb/logos/112-a7d29053e4cb.svg"
+          }
+        ]
+      },
+      "boardHintNote": "Tied players share a rank."
+    }
+  ],
+  "aliases": {
+    "drusneeze": "andrew mccutchen",
+    "amadito": "luis garcia texas rangers",
+    "mr irrelevant": "josh reddick",
+    "yu san": "yu darvish",
+    "phillip": "freddie freeman",
+    "chef g": "gerrit cole",
+    "j ochart": "trevor bauer",
+    "funky muncy": "max muncy",
+    "pollo": "aj pollock",
+    "jake": "jacob degrom",
+    "nols": "aaron nola",
+    "el nino": "ketel marte",
+    "enriquito": "jose ramirez",
+    "a breg": "alex bregman",
+    "big foot": "lucas giolito",
+    "sugar": "edwin diaz",
+    "belli": "cody bellinger",
+    "cease": "dylan cease",
+    "schwarbs": "kyle schwarber",
+    "el flaco": "dinelson lamet",
+    "showtime": "shohei ohtani",
+    "ocho": "austin riley",
+    "soto pacheco": "juan soto",
+    "burnesy": "corbin burnes",
+    "eddie": "tommy edman",
+    "not justin": "shane bieber"
+  },
+  "playerCatalog": "../sports-upcoming/mlb/players/mlb-066-1bb976b64014fc822876.json"
+}

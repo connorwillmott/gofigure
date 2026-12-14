@@ -100,7 +100,12 @@ function createHandler({env=process.env,backend=service,now=()=>new Date(),catal
     result=await api.call(user.id,'history_page',before?{before,beforeId}:{});
    }else if(action==='review'&&req.method==='GET'){
     const game=query.get('game');if(!games.definitions.some(g=>g.id===game))fail('Invalid game.');
-    result=await api.call(user.id,'review',{release:game+':'+today});if(result&&api.snapshot){const saved=await api.snapshot(game+':'+today);result.contentHash=saved?.hash;}
+    const releaseId=game+':'+today;
+    result=await api.call(user.id,'review',{release:releaseId});
+    if(result){
+     result={...result,releaseId,game,date:today,edition:null};
+     if(api.snapshot){const saved=await api.snapshot(releaseId);result.contentHash=saved?.hash;if(saved?.id===releaseId&&saved.game===game&&saved.date===today&&typeof saved.edition==='string')result.edition=saved.edition;}
+    }
    }else if(action==='blocks'&&req.method==='GET')result=await api.call(user.id,'blocks');
    else if(action==='imports'&&req.method==='GET')result=await api.call(user.id,'imports');
    else if(action==='imports'&&req.method==='POST'){

@@ -1,4 +1,4 @@
-// World History has its own immutable, Pacific-midnight daily calendar.
+// History has its own immutable, Pacific-midnight daily calendar.
 window.GoFigureCatalog = (async () => {
   const read = async file => {
     const response = await fetch(`/history/${file}`, {cache: 'no-cache'});
@@ -12,14 +12,14 @@ window.GoFigureCatalog = (async () => {
   const release = schedule.releases.find(item => item.date === today);
   const manifest = {releaseSchedule: schedule.releases.map(({edition,date}) => ({edition,date})),timeZone:schedule.timeZone};
   if (!release) {
-    document.querySelector('#game').innerHTML = '<section class="welcome"><h2>Today’s World History game is not scheduled yet</h2><p>Check back soon for the next daily puzzle.</p></section>';
-    return {manifest,sport:'pop-culture',gameId:'history',gameName:'World History',introArt:'/history/intro.svg',introAlt:'World History illustration',edition:null,gameDate:today,payload:null};
+    document.querySelector('#game').innerHTML = '<section class="welcome"><h2>Today’s History game is not scheduled yet</h2><p>Check back soon for the next daily puzzle.</p></section>';
+    return {manifest,sport:'pop-culture',gameId:'history',gameName:'History',introArt:'/history/intro.svg',introAlt:'History illustration',edition:null,gameDate:today,payload:null};
   }
   const payload = await read(release.file);
   if (payload.id !== release.edition) throw new Error('The scheduled edition does not match its game data.');
-  return {manifest,sport:'pop-culture',gameId:'history',gameName:'World History',introArt:'/history/intro.svg',introAlt:'World History illustration',edition:payload.id,gameDate:release.date,payload,shareReferral:!!window.GoFigureUrlContext?.shareReferral};
+  return {manifest,sport:'pop-culture',gameId:'history',gameName:'History',introArt:'/history/intro.svg',introAlt:'History illustration',edition:payload.id,gameDate:release.date,payload,shareReferral:!!window.GoFigureUrlContext?.shareReferral};
 })().catch(error => {
-  console.error('Go Figure World History could not load:',error);
-  document.querySelector('#game').innerHTML = '<p role="alert">The World History puzzle couldn’t load. Check your connection and reload.</p>';
+  console.error('Go Figure History could not load:',error);
+  document.querySelector('#game').innerHTML = '<p role="alert">The History puzzle couldn’t load. Check your connection and reload.</p>';
   return {payload:null};
 });
