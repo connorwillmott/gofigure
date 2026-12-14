@@ -1,0 +1,473 @@
+{
+  "id": "MLB-052",
+  "revision": 1,
+  "theme": "The 1999 season",
+  "entity": "player",
+  "questions": [
+    {
+      "type": "choice",
+      "answer": "Doubles",
+      "rows": [
+        [
+          "",
+          "Jason Varitek",
+          "39"
+        ],
+        [
+          "",
+          "Alex Rodriguez",
+          "25"
+        ],
+        [
+          "",
+          "Luis Castillo",
+          "23"
+        ],
+        [
+          "",
+          "Gary Sheffield",
+          "20"
+        ]
+      ],
+      "year": 1999,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=season&group=hitting&season=1999&sportIds=1&gameType=R&limit=2000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "detail": "MLB · 1999 regular season",
+      "questionNote": "Hitters · 1999 regular season",
+      "options": [
+        "Doubles",
+        "Home runs",
+        "Stolen bases",
+        "Walks"
+      ],
+      "sourceQuery": "hitting-1999",
+      "statKey": "doubles",
+      "playerIds": [
+        123660,
+        121347,
+        112116,
+        122111
+      ],
+      "alternativeStats": {
+        "homeRuns": [
+          20,
+          42,
+          0,
+          34
+        ],
+        "stolenBases": [
+          1,
+          21,
+          50,
+          11
+        ],
+        "baseOnBalls": [
+          46,
+          56,
+          67,
+          101
+        ]
+      },
+      "teamsByPlayer": {
+        "Jason Varitek": [
+          {
+            "name": "Boston Red Sox",
+            "logo": "/mlb/logos/extra-c60ab548e0f0841fdbb0.svg"
+          }
+        ],
+        "Alex Rodriguez": [
+          {
+            "name": "Seattle Mariners",
+            "logo": "/mlb/logos/extra-c13b4ba06dde88250b67.svg"
+          }
+        ],
+        "Luis Castillo": [
+          {
+            "name": "Florida Marlins",
+            "logo": "/mlb/logos/extra-c4b58d86b17acd41d775.svg"
+          }
+        ],
+        "Gary Sheffield": [
+          {
+            "name": "Los Angeles Dodgers",
+            "logo": "/mlb/logos/extra-611264e40bb4b4d7f7f6.svg"
+          }
+        ]
+      }
+    },
+    {
+      "type": "choice",
+      "answer": "Saves",
+      "rows": [
+        [
+          "",
+          "Billy Wagner",
+          "39"
+        ],
+        [
+          "",
+          "Mike Timlin",
+          "27"
+        ],
+        [
+          "",
+          "Derek Lowe",
+          "15"
+        ],
+        [
+          "",
+          "Keith Foulke",
+          "9"
+        ]
+      ],
+      "year": 1999,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=season&group=pitching&season=1999&sportIds=1&gameType=R&limit=2000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "detail": "MLB · 1999 regular season · Games finished by protecting a lead in a qualifying relief appearance.",
+      "questionNote": "Pitchers · 1999 regular season",
+      "options": [
+        "Saves",
+        "Wins",
+        "Losses",
+        "Home runs allowed"
+      ],
+      "sourceQuery": "pitching-1999",
+      "statKey": "p_saves",
+      "playerIds": [
+        123790,
+        123348,
+        117955,
+        114342
+      ],
+      "alternativeStats": {
+        "p_wins": [
+          4,
+          3,
+          6,
+          3
+        ],
+        "p_losses": [
+          1,
+          9,
+          3,
+          3
+        ],
+        "p_homeRuns": [
+          5,
+          9,
+          7,
+          11
+        ]
+      },
+      "teamsByPlayer": {
+        "Billy Wagner": [
+          {
+            "name": "Houston Astros",
+            "logo": "/mlb/logos/extra-93a7931fb094f85888e3.svg"
+          }
+        ],
+        "Mike Timlin": [
+          {
+            "name": "Baltimore Orioles",
+            "logo": "/mlb/logos/extra-acf1cf781970ed7d981e.svg"
+          }
+        ],
+        "Derek Lowe": [
+          {
+            "name": "Boston Red Sox",
+            "logo": "/mlb/logos/extra-c60ab548e0f0841fdbb0.svg"
+          }
+        ],
+        "Keith Foulke": [
+          {
+            "name": "Chicago White Sox",
+            "logo": "/mlb/logos/extra-b0f2e87306acd024e027.svg"
+          }
+        ]
+      }
+    },
+    {
+      "type": "odd-one-out",
+      "answer": "RBIs",
+      "rows": [
+        [
+          "",
+          "Manny Ramirez",
+          "165"
+        ],
+        [
+          "",
+          "Carlos Delgado",
+          "134"
+        ],
+        [
+          "",
+          "José Canseco",
+          "95"
+        ],
+        [
+          "",
+          "Al Martin",
+          "63"
+        ],
+        [
+          "",
+          "Eric Chavez",
+          "50"
+        ]
+      ],
+      "year": 1999,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=season&group=hitting&season=1999&sportIds=1&gameType=R&limit=2000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "detail": "MLB · 1999 regular season · Runs a hitter brings home, usually with a hit, walk or sacrifice.",
+      "questionNote": "Hitters · 1999 regular season",
+      "options": [],
+      "sourceQuery": "hitting-1999",
+      "statKey": "rbi",
+      "playerIds": [
+        120903,
+        113232,
+        111962,
+        118329,
+        136767
+      ],
+      "oddOut": {
+        "country": "Bill Mueller",
+        "flag": "",
+        "value": "36",
+        "rank": 6
+      },
+      "oddPlayerId": 119482,
+      "oddThreshold": "50",
+      "entityPlural": "players",
+      "teamsByPlayer": {
+        "Manny Ramirez": [
+          {
+            "name": "Cleveland Indians",
+            "logo": "/mlb/logos/extra-ef4af7706b670ab1dad5.svg"
+          }
+        ],
+        "Carlos Delgado": [
+          {
+            "name": "Toronto Blue Jays",
+            "logo": "/mlb/logos/extra-d5cf3bc4dfdd424f7b5a.svg"
+          }
+        ],
+        "José Canseco": [
+          {
+            "name": "Tampa Bay Devil Rays",
+            "logo": "/mlb/logos/extra-e09fdf6558dcb411eb88.svg"
+          }
+        ],
+        "Al Martin": [
+          {
+            "name": "Pittsburgh Pirates",
+            "logo": "/mlb/logos/extra-fc503a2c8cf10251425a.svg"
+          }
+        ],
+        "Eric Chavez": [
+          {
+            "name": "Oakland Athletics",
+            "logo": "/mlb/logos/extra-f9c1b7de23480ec66a17.svg"
+          }
+        ],
+        "Bill Mueller": [
+          {
+            "name": "San Francisco Giants",
+            "logo": "/mlb/logos/extra-58d558422ed81d5523a3.svg"
+          }
+        ]
+      }
+    },
+    {
+      "type": "ranking",
+      "answer": "Home runs",
+      "rows": [
+        [
+          "",
+          "Sammy Sosa",
+          "63"
+        ],
+        [
+          "",
+          "Bret Boone",
+          "20"
+        ],
+        [
+          "",
+          "Orlando Cabrera",
+          "8"
+        ],
+        [
+          "",
+          "Stan Javier",
+          "3"
+        ]
+      ],
+      "year": 1999,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=season&group=hitting&season=1999&sportIds=1&gameType=R&limit=2000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "detail": "MLB · 1999 regular season",
+      "questionNote": "Hitters",
+      "options": [],
+      "sourceQuery": "hitting-1999",
+      "statKey": "homeRuns",
+      "playerIds": [
+        122544,
+        111214,
+        111851,
+        116506
+      ],
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "rankingTitle": "Home runs · 1999 regular season",
+      "teamsByPlayer": {
+        "Sammy Sosa": [
+          {
+            "name": "Chicago Cubs",
+            "logo": "/mlb/logos/extra-46b1b2a85fce57c09ad2.svg"
+          }
+        ],
+        "Bret Boone": [
+          {
+            "name": "Atlanta Braves",
+            "logo": "/mlb/logos/extra-e62d06dfac7250f08c10.svg"
+          }
+        ],
+        "Orlando Cabrera": [
+          {
+            "name": "Montreal Expos",
+            "logo": "/mlb/logos/extra-371ff6de26734af63f01.svg"
+          }
+        ],
+        "Stan Javier": [
+          {
+            "name": "San Francisco Giants",
+            "logo": "/mlb/logos/extra-58d558422ed81d5523a3.svg"
+          },
+          {
+            "name": "Houston Astros",
+            "logo": "/mlb/logos/extra-93a7931fb094f85888e3.svg"
+          }
+        ]
+      }
+    },
+    {
+      "type": "country-board",
+      "answer": "Strikeouts",
+      "rows": [
+        [
+          "",
+          "Randy Johnson",
+          "364",
+          1
+        ],
+        [
+          "",
+          "Pedro Martínez",
+          "313",
+          2
+        ],
+        [
+          "",
+          "Kevin Brown",
+          "221",
+          3
+        ],
+        [
+          "",
+          "Pedro Astacio",
+          "210",
+          4
+        ],
+        [
+          "",
+          "Kevin Millwood",
+          "205",
+          5
+        ],
+        [
+          "",
+          "Chuck Finley",
+          "200",
+          6
+        ],
+        [
+          "",
+          "Shane Reynolds",
+          "197",
+          7
+        ]
+      ],
+      "year": 1999,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=season&group=pitching&season=1999&sportIds=1&gameType=R&limit=2000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "detail": "MLB · 1999 regular season",
+      "questionNote": "Pitchers · 1999 regular season",
+      "options": [],
+      "sourceQuery": "pitching-1999",
+      "statKey": "p_strikeOuts",
+      "playerIds": [
+        116615,
+        118377,
+        111554,
+        110359,
+        119154,
+        114133,
+        121110
+      ],
+      "boardLimit": 7,
+      "boardTitle": "Top 7 MLB pitchers · strikeouts · 1999 regular season",
+      "teamsByPlayer": {
+        "Randy Johnson": [
+          {
+            "name": "Arizona Diamondbacks",
+            "logo": "/mlb/logos/extra-bb528847bad2b555ad0f.svg"
+          }
+        ],
+        "Pedro Martínez": [
+          {
+            "name": "Boston Red Sox",
+            "logo": "/mlb/logos/extra-c60ab548e0f0841fdbb0.svg"
+          }
+        ],
+        "Kevin Brown": [
+          {
+            "name": "Los Angeles Dodgers",
+            "logo": "/mlb/logos/extra-611264e40bb4b4d7f7f6.svg"
+          }
+        ],
+        "Pedro Astacio": [
+          {
+            "name": "Colorado Rockies",
+            "logo": "/mlb/logos/extra-1be6e1499fbe23d09818.svg"
+          }
+        ],
+        "Kevin Millwood": [
+          {
+            "name": "Atlanta Braves",
+            "logo": "/mlb/logos/extra-e62d06dfac7250f08c10.svg"
+          }
+        ],
+        "Chuck Finley": [
+          {
+            "name": "Anaheim Angels",
+            "logo": "/mlb/logos/extra-889229544370814bb8aa.svg"
+          }
+        ],
+        "Shane Reynolds": [
+          {
+            "name": "Houston Astros",
+            "logo": "/mlb/logos/extra-93a7931fb094f85888e3.svg"
+          }
+        ]
+      }
+    }
+  ],
+  "aliases": {},
+  "playerCatalog": "../prepared/mlb/players/mlb-052-41c0bca80210205cdf64.json"
+}

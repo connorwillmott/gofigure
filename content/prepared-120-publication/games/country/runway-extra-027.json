@@ -1,0 +1,704 @@
+{
+  "schemaVersion": 1,
+  "revision": 1,
+  "id": "RUNWAY-extra-027",
+  "themeId": "runway-extra-027",
+  "theme": "Wild Spaces of Africa",
+  "status": "playable-editorial-draft; current-UI playtest pending",
+  "scoringVersion": 2,
+  "questions": [
+    {
+      "answer": "Protected land (%)",
+      "aliases": [
+        "Protected land (%)"
+      ],
+      "hot": [],
+      "warm": [],
+      "level": "Easy",
+      "type": "choice",
+      "source": "https://api.worldbank.org/v2/country/all/indicator/ER.LND.PTLD.ZS?date=2024&format=json&per_page=400",
+      "sourceApi": "https://api.worldbank.org/v2/country/all/indicator/ER.LND.PTLD.ZS?date=2024&format=json&per_page=400",
+      "attribution": "World Bank World Development Indicators",
+      "year": "2024",
+      "indicatorCode": "ER.LND.PTLD.ZS",
+      "metricFamily": "protected",
+      "questionNote": "Africa · 2024",
+      "detail": "Nationally designated terrestrial protected areas, excluding marine areas. Scope: Africa; 54 countries reporting this exact period. Countries supported by the shared picker; territories excluded. Source values retained at full precision; displays use one decimal place.",
+      "unitFormat": {
+        "prefix": "",
+        "suffix": "%",
+        "hideInQuestion": true
+      },
+      "rows": [
+        [
+          "🇳🇦",
+          "Namibia",
+          "39.9",
+          4
+        ],
+        [
+          "🇨🇩",
+          "DR Congo (Congo-Kinshasa)",
+          "14.9",
+          28
+        ],
+        [
+          "🇪🇬",
+          "Egypt",
+          "13.2",
+          33
+        ],
+        [
+          "🇦🇴",
+          "Angola",
+          "10.8",
+          37
+        ],
+        [
+          "🇲🇦",
+          "Morocco",
+          "2.1",
+          49
+        ]
+      ],
+      "options": [
+        "Protected land (%)",
+        "Land covered by forests (%)",
+        "People living in cities (%)",
+        "Land used for farming (%)"
+      ],
+      "clueSample": true
+    },
+    {
+      "answer": "People per square kilometre",
+      "aliases": [
+        "People per square kilometre"
+      ],
+      "hot": [],
+      "warm": [],
+      "level": "Moderate",
+      "type": "choice",
+      "source": "https://api.worldbank.org/v2/country/all/indicator/EN.POP.DNST?date=2023&format=json&per_page=400",
+      "sourceApi": "https://api.worldbank.org/v2/country/all/indicator/EN.POP.DNST?date=2023&format=json&per_page=400",
+      "attribution": "World Bank World Development Indicators",
+      "year": "2023",
+      "indicatorCode": "EN.POP.DNST",
+      "metricFamily": "density",
+      "questionNote": "Africa · 2023",
+      "detail": "Total population divided by land area. Scope: Africa; 54 countries reporting this exact period. Countries supported by the shared picker; territories excluded. Source values retained at full precision; displays use one decimal place.",
+      "unitFormat": {
+        "prefix": "",
+        "suffix": " people/km²",
+        "hideInQuestion": true
+      },
+      "rows": [
+        [
+          "🇳🇬",
+          "Nigeria",
+          "250.2",
+          7
+        ],
+        [
+          "🇨🇮",
+          "Ivory Coast (Côte d’Ivoire)",
+          "98.0",
+          18
+        ],
+        [
+          "🇨🇩",
+          "DR Congo (Congo-Kinshasa)",
+          "46.7",
+          35
+        ],
+        [
+          "🇦🇴",
+          "Angola",
+          "29.5",
+          38
+        ],
+        [
+          "🇱🇾",
+          "Libya",
+          "4.2",
+          53
+        ]
+      ],
+      "options": [
+        "People per square kilometre",
+        "Rain and snow per year",
+        "Size of the economy per person",
+        "Electricity used per person"
+      ],
+      "clueSample": true
+    },
+    {
+      "answer": "Total population",
+      "aliases": [
+        "Total population"
+      ],
+      "hot": [],
+      "warm": [],
+      "level": "Easy",
+      "type": "odd-one-out",
+      "source": "https://api.worldbank.org/v2/country/all/indicator/SP.POP.TOTL?date=2024&format=json&per_page=400",
+      "sourceApi": "https://api.worldbank.org/v2/country/all/indicator/SP.POP.TOTL?date=2024&format=json&per_page=400",
+      "attribution": "World Bank World Development Indicators",
+      "year": "2024",
+      "indicatorCode": "SP.POP.TOTL",
+      "metricFamily": "pop",
+      "questionNote": "Pick the country with the fewest residents among these countries · Africa · 2024",
+      "detail": "All residents, total population; not per person. Scope: Africa; 54 countries reporting this exact period. Countries supported by the shared picker; territories excluded. Source values retained at full precision; displays use one decimal place.",
+      "unitFormat": {
+        "prefix": "",
+        "suffix": " people",
+        "hideInQuestion": true
+      },
+      "rows": [
+        [
+          "🇳🇬",
+          "Nigeria",
+          "232.7M",
+          1
+        ],
+        [
+          "🇪🇬",
+          "Egypt",
+          "116.5M",
+          3
+        ],
+        [
+          "🇿🇦",
+          "South Africa",
+          "64.0M",
+          6
+        ],
+        [
+          "🇰🇪",
+          "Kenya",
+          "56.4M",
+          7
+        ],
+        [
+          "🇲🇦",
+          "Morocco",
+          "38.1M",
+          11
+        ]
+      ],
+      "options": [
+        "Total population"
+      ],
+      "oddOut": {
+        "flag": "🇳🇦",
+        "country": "Namibia",
+        "value": "3.0M",
+        "rank": 41
+      },
+      "oddThreshold": true
+    },
+    {
+      "answer": "Forest area",
+      "aliases": [
+        "Forest area"
+      ],
+      "hot": [],
+      "warm": [],
+      "level": "Expert",
+      "type": "free",
+      "source": "https://api.worldbank.org/v2/country/all/indicator/AG.LND.FRST.K2?date=2023&format=json&per_page=400",
+      "sourceApi": "https://api.worldbank.org/v2/country/all/indicator/AG.LND.FRST.K2?date=2023&format=json&per_page=400",
+      "attribution": "World Bank World Development Indicators",
+      "year": "2023",
+      "indicatorCode": "AG.LND.FRST.K2",
+      "metricFamily": "forest_area",
+      "questionNote": "Africa · 2023",
+      "detail": "Total forest area, excluding agricultural and urban tree stands. Scope: Africa; 54 countries reporting this exact period. Countries supported by the shared picker; territories excluded. Source values retained at full precision; displays use one decimal place.",
+      "unitFormat": {
+        "prefix": "",
+        "suffix": " km²",
+        "hideInQuestion": true
+      },
+      "rows": [
+        [
+          "🇨🇩",
+          "DR Congo (Congo-Kinshasa)",
+          "1.4M",
+          1
+        ],
+        [
+          "🇦🇴",
+          "Angola",
+          "642.8K",
+          2
+        ],
+        [
+          "🇨🇫",
+          "Central African Republic",
+          "451.9K",
+          3
+        ],
+        [
+          "🇿🇲",
+          "Zambia",
+          "450.7K",
+          4
+        ],
+        [
+          "🇹🇿",
+          "Tanzania",
+          "443.4K",
+          5
+        ],
+        [
+          "🇲🇿",
+          "Mozambique",
+          "327.8K",
+          6
+        ],
+        [
+          "🇪🇹",
+          "Ethiopia",
+          "267.5K",
+          7
+        ],
+        [
+          "🇬🇦",
+          "Gabon",
+          "235.7K",
+          8
+        ],
+        [
+          "🇿🇦",
+          "South Africa",
+          "227.1K",
+          9
+        ],
+        [
+          "🇸🇩",
+          "Sudan",
+          "223.3K",
+          10
+        ]
+      ],
+      "options": [
+        "Forest area"
+      ],
+      "boardLimit": 10,
+      "clueSample": false,
+      "boardScopeNote": "Africa; countries with reported data, territories excluded.",
+      "rankingScope": "countries-with-data",
+      "boardHintNote": "",
+      "assistData": {
+        "source": "https://api.worldbank.org/v2/country/all/indicator/AG.LND.FRST.K2?date=2023&format=json&per_page=400",
+        "year": "2023",
+        "geographySource": "https://unstats.un.org/unsd/methodology/m49/overview/",
+        "countries": {
+          "CD": {
+            "name": "DR Congo (Congo-Kinshasa)",
+            "rank": 1,
+            "continent": "Africa"
+          },
+          "AO": {
+            "name": "Angola",
+            "rank": 2,
+            "continent": "Africa"
+          },
+          "CF": {
+            "name": "Central African Republic",
+            "rank": 3,
+            "continent": "Africa"
+          },
+          "ZM": {
+            "name": "Zambia",
+            "rank": 4,
+            "continent": "Africa"
+          },
+          "TZ": {
+            "name": "Tanzania",
+            "rank": 5,
+            "continent": "Africa"
+          },
+          "MZ": {
+            "name": "Mozambique",
+            "rank": 6,
+            "continent": "Africa"
+          },
+          "ET": {
+            "name": "Ethiopia",
+            "rank": 7,
+            "continent": "Africa"
+          },
+          "GA": {
+            "name": "Gabon",
+            "rank": 8,
+            "continent": "Africa"
+          },
+          "ZA": {
+            "name": "South Africa",
+            "rank": 9,
+            "continent": "Africa"
+          },
+          "SD": {
+            "name": "Sudan",
+            "rank": 10,
+            "continent": "Africa"
+          },
+          "CG": {
+            "name": "Republic of the Congo (Congo-Brazzaville)",
+            "rank": 11,
+            "continent": "Africa"
+          },
+          "CM": {
+            "name": "Cameroon",
+            "rank": 12,
+            "continent": "Africa"
+          },
+          "NG": {
+            "name": "Nigeria",
+            "rank": 13,
+            "continent": "Africa"
+          },
+          "BW": {
+            "name": "Botswana",
+            "rank": 14,
+            "continent": "Africa"
+          },
+          "ZW": {
+            "name": "Zimbabwe",
+            "rank": 15,
+            "continent": "Africa"
+          },
+          "ML": {
+            "name": "Mali",
+            "rank": 16,
+            "continent": "Africa"
+          },
+          "MG": {
+            "name": "Madagascar",
+            "rank": 17,
+            "continent": "Africa"
+          },
+          "SN": {
+            "name": "Senegal",
+            "rank": 18,
+            "continent": "Africa"
+          },
+          "NA": {
+            "name": "Namibia",
+            "rank": 19,
+            "continent": "Africa"
+          },
+          "SS": {
+            "name": "South Sudan",
+            "rank": 20,
+            "continent": "Africa"
+          },
+          "GH": {
+            "name": "Ghana",
+            "rank": 21,
+            "continent": "Africa"
+          },
+          "LR": {
+            "name": "Liberia",
+            "rank": 22,
+            "continent": "Africa"
+          },
+          "MA": {
+            "name": "Morocco",
+            "rank": 23,
+            "continent": "Africa"
+          },
+          "GN": {
+            "name": "Guinea",
+            "rank": 24,
+            "continent": "Africa"
+          },
+          "SO": {
+            "name": "Somalia",
+            "rank": 25,
+            "continent": "Africa"
+          },
+          "CI": {
+            "name": "Ivory Coast (Côte d’Ivoire)",
+            "rank": 26,
+            "continent": "Africa"
+          },
+          "TD": {
+            "name": "Chad",
+            "rank": 27,
+            "continent": "Africa"
+          },
+          "KE": {
+            "name": "Kenya",
+            "rank": 28,
+            "continent": "Africa"
+          },
+          "BF": {
+            "name": "Burkina Faso",
+            "rank": 29,
+            "continent": "Africa"
+          },
+          "BJ": {
+            "name": "Benin",
+            "rank": 30,
+            "continent": "Africa"
+          },
+          "SL": {
+            "name": "Sierra Leone",
+            "rank": 31,
+            "continent": "Africa"
+          },
+          "UG": {
+            "name": "Uganda",
+            "rank": 32,
+            "continent": "Africa"
+          },
+          "GQ": {
+            "name": "Equatorial Guinea",
+            "rank": 33,
+            "continent": "Africa"
+          },
+          "MW": {
+            "name": "Malawi",
+            "rank": 34,
+            "continent": "Africa"
+          },
+          "GW": {
+            "name": "Guinea-Bissau",
+            "rank": 35,
+            "continent": "Africa"
+          },
+          "DZ": {
+            "name": "Algeria",
+            "rank": 36,
+            "continent": "Africa"
+          },
+          "ER": {
+            "name": "Eritrea",
+            "rank": 37,
+            "continent": "Africa"
+          },
+          "TG": {
+            "name": "Togo",
+            "rank": 38,
+            "continent": "Africa"
+          },
+          "NE": {
+            "name": "Niger",
+            "rank": 39,
+            "continent": "Africa"
+          },
+          "MR": {
+            "name": "Mauritania",
+            "rank": 40,
+            "continent": "Africa"
+          },
+          "TN": {
+            "name": "Tunisia",
+            "rank": 41,
+            "continent": "Africa"
+          },
+          "RW": {
+            "name": "Rwanda",
+            "rank": 42,
+            "continent": "Africa"
+          },
+          "SZ": {
+            "name": "Eswatini",
+            "rank": 43,
+            "continent": "Africa"
+          },
+          "BI": {
+            "name": "Burundi",
+            "rank": 44,
+            "continent": "Africa"
+          },
+          "GM": {
+            "name": "The Gambia",
+            "rank": 45,
+            "continent": "Africa"
+          },
+          "LY": {
+            "name": "Libya",
+            "rank": 46,
+            "continent": "Africa"
+          },
+          "ST": {
+            "name": "Sao Tome and Principe",
+            "rank": 47,
+            "continent": "Africa"
+          },
+          "CV": {
+            "name": "Cape Verde (Cabo Verde)",
+            "rank": 48,
+            "continent": "Africa"
+          },
+          "MU": {
+            "name": "Mauritius",
+            "rank": 49,
+            "continent": "Africa"
+          },
+          "LS": {
+            "name": "Lesotho",
+            "rank": 50,
+            "continent": "Africa"
+          },
+          "KM": {
+            "name": "Comoros",
+            "rank": 51,
+            "continent": "Africa"
+          },
+          "SC": {
+            "name": "Seychelles",
+            "rank": 52,
+            "continent": "Africa"
+          },
+          "DJ": {
+            "name": "Djibouti",
+            "rank": 53,
+            "continent": "Africa"
+          },
+          "EG": {
+            "name": "Egypt",
+            "rank": 54,
+            "continent": "Africa"
+          }
+        }
+      },
+      "sourceScope": "Africa"
+    },
+    {
+      "answer": "Land area",
+      "aliases": [
+        "Land area"
+      ],
+      "hot": [],
+      "warm": [],
+      "level": "Medium",
+      "type": "ranking",
+      "source": "https://api.worldbank.org/v2/country/all/indicator/AG.LND.TOTL.K2?date=2024&format=json&per_page=400",
+      "sourceApi": "https://api.worldbank.org/v2/country/all/indicator/AG.LND.TOTL.K2?date=2024&format=json&per_page=400",
+      "attribution": "World Bank World Development Indicators",
+      "year": "2024",
+      "indicatorCode": "AG.LND.TOTL.K2",
+      "metricFamily": "land",
+      "questionNote": "Most to least · Africa · 2024",
+      "detail": "Land area excludes inland water bodies, continental shelf claims and exclusive economic zones. Scope: Africa; 54 countries reporting this exact period. Countries supported by the shared picker; territories excluded. Source values retained at full precision; displays use one decimal place.",
+      "unitFormat": {
+        "prefix": "",
+        "suffix": " km²",
+        "hideInQuestion": true
+      },
+      "rows": [
+        [
+          "🇩🇿",
+          "Algeria",
+          "2.4M",
+          1
+        ],
+        [
+          "🇦🇴",
+          "Angola",
+          "1.2M",
+          7
+        ],
+        [
+          "🇳🇦",
+          "Namibia",
+          "823.3K",
+          15
+        ],
+        [
+          "🇨🇮",
+          "Ivory Coast (Côte d’Ivoire)",
+          "318.0K",
+          28
+        ]
+      ],
+      "options": [
+        "Land area"
+      ],
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "rankingTitle": "Land area"
+    }
+  ],
+  "countryGames": {
+    "oddOneOut": {
+      "answer": "Total population",
+      "aliases": [
+        "Total population"
+      ],
+      "hot": [],
+      "warm": [],
+      "level": "Easy",
+      "type": "odd-one-out",
+      "source": "https://api.worldbank.org/v2/country/all/indicator/SP.POP.TOTL?date=2024&format=json&per_page=400",
+      "sourceApi": "https://api.worldbank.org/v2/country/all/indicator/SP.POP.TOTL?date=2024&format=json&per_page=400",
+      "attribution": "World Bank World Development Indicators",
+      "year": "2024",
+      "indicatorCode": "SP.POP.TOTL",
+      "metricFamily": "pop",
+      "questionNote": "Pick the country with the fewest residents among these countries · Africa · 2024",
+      "detail": "All residents, total population; not per person. Scope: Africa; 54 countries reporting this exact period. Countries supported by the shared picker; territories excluded. Source values retained at full precision; displays use one decimal place.",
+      "unitFormat": {
+        "prefix": "",
+        "suffix": " people",
+        "hideInQuestion": true
+      },
+      "rows": [
+        [
+          "🇳🇬",
+          "Nigeria",
+          "232.7M",
+          1
+        ],
+        [
+          "🇪🇬",
+          "Egypt",
+          "116.5M",
+          3
+        ],
+        [
+          "🇿🇦",
+          "South Africa",
+          "64.0M",
+          6
+        ],
+        [
+          "🇰🇪",
+          "Kenya",
+          "56.4M",
+          7
+        ],
+        [
+          "🇲🇦",
+          "Morocco",
+          "38.1M",
+          11
+        ]
+      ],
+      "options": [
+        "Total population"
+      ],
+      "oddOut": {
+        "flag": "🇳🇦",
+        "country": "Namibia",
+        "value": "3.0M",
+        "rank": 41
+      },
+      "oddThreshold": true
+    }
+  },
+  "sourceDatasets": [
+    "extra/world/protected/2024/africa",
+    "extra/world/density/2023/africa",
+    "extra/world/pop/2024/africa",
+    "extra/world/land/2024/africa",
+    "extra/world/forest_area/2023/africa"
+  ]
+}

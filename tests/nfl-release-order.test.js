@@ -6,6 +6,8 @@ const root = path.join(__dirname, '..');
 const order = require('../content/nfl-release-order.json');
 const review = require('../dist/nfl/review-schedule.json');
 const publicSchedule = require('../dist/nfl/schedule.json');
+const prepared = require('../content/prepared-120-publication/sports-release-plan.json').sports.nfl;
+const originalPublicReleases = publicSchedule.releases.slice(0, 40);
 
 test('NFL proposed order contains every edition once and leads with fifteen editorial picks', () => {
   const ids = order.editions.map(item => item.id);
@@ -23,7 +25,8 @@ test('NFL proposed order contains every edition once and leads with fifteen edit
 });
 
 test('NFL approved positions preserve identities and already published dates', () => {
-  assert.equal(publicSchedule.releases.length, 40);
+  assert.equal(publicSchedule.releases.length, 40 + prepared.extensions.length);
+  assert.deepEqual(originalPublicReleases, prepared.baselineReleases);
   assert.equal(review.releases.length, 40);
   for (const [index, release] of review.releases.entries()) {
     assert.equal(release.id, order.editions[index].id);
@@ -38,7 +41,7 @@ test('NFL approved positions preserve identities and already published dates', (
       assert.equal(release.date, publicSchedule.releases[index].date);
     }
   }
-  assert.deepEqual(publicSchedule.releases.map(r=>r.id), order.editions.map(r=>r.id));
+  assert.deepEqual(originalPublicReleases.map(r=>r.id), order.editions.map(r=>r.id));
   assert.equal(review.releases[2].file, 'day-9.json');
   assert.equal(review.releases[2].date, '2026-12-01');
   assert.equal(publicSchedule.releases[2].file, 'day-9.json');

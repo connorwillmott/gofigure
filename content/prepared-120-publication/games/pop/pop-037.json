@@ -1,0 +1,270 @@
+{
+  "id": "POP-037",
+  "revision": 1,
+  "theme": "Adele · 21",
+  "area": "Music",
+  "hook": "Familiar clues, surprising numbers and a five-guess finish.",
+  "entity": "answer",
+  "entities": "answers",
+  "questions": [
+    {
+      "type": "choice",
+      "answer": "Hello",
+      "prompt": "Which song opens 25?",
+      "rows": [],
+      "options": [
+        "Hello",
+        "Send My Love (To Your New Lover)",
+        "When We Were Young",
+        "Water Under the Bridge"
+      ],
+      "year": "Source snapshot · December 9, 2026",
+      "source": "https://itunes.apple.com/lookup?id=1544494115&entity=song&country=us&limit=200",
+      "attribution": "Apple Music / iTunes",
+      "additionalSources": [],
+      "sourceKeys": [
+        "tracks-adele-1.json"
+      ],
+      "detail": "The cited Apple album edition lists Hello as disc 1, track 1. Album sequencing is intended, not single release order.",
+      "questionNote": "Opening track · cited album edition",
+      "hideRows": true
+    },
+    {
+      "type": "choice",
+      "answer": "25",
+      "prompt": "Which of these albums includes When We Were Young?",
+      "rows": [],
+      "options": [
+        "25",
+        "21",
+        "30",
+        "19"
+      ],
+      "year": "Source snapshot · December 9, 2026",
+      "source": "https://itunes.apple.com/lookup?id=1544494115&entity=song&country=us&limit=200",
+      "attribution": "Apple Music / iTunes",
+      "additionalSources": [
+        {
+          "url": "https://itunes.apple.com/lookup?id=1544491232&entity=song&country=us&limit=200",
+          "label": "tracks-adele-0.json"
+        },
+        {
+          "url": "https://itunes.apple.com/lookup?id=1590035691&entity=song&country=us&limit=200",
+          "label": "tracks-adele-2.json"
+        }
+      ],
+      "sourceKeys": [
+        "tracks-adele-1.json",
+        "tracks-adele-0.json",
+        "tracks-adele-2.json"
+      ],
+      "detail": "When We Were Young appears on the cited 25 edition. The choices refer to the named album editions, not later greatest-hits collections.",
+      "questionNote": "Studio album · cited edition",
+      "hideRows": true
+    },
+    {
+      "type": "odd-one-out",
+      "answer": "Sweetest Devotion",
+      "prompt": "Which song is not on 30?",
+      "rows": [
+        [
+          "",
+          "Strangers By Nature",
+          "30"
+        ],
+        [
+          "",
+          "Easy On Me",
+          "30"
+        ],
+        [
+          "",
+          "My Little Love",
+          "30"
+        ]
+      ],
+      "options": [],
+      "year": "Source snapshot · December 9, 2026",
+      "source": "https://itunes.apple.com/lookup?id=1590035691&entity=song&country=us&limit=200",
+      "attribution": "Apple Music / iTunes",
+      "additionalSources": [
+        {
+          "url": "https://itunes.apple.com/lookup?id=1544494115&entity=song&country=us&limit=200",
+          "label": "tracks-adele-1.json"
+        }
+      ],
+      "sourceKeys": [
+        "tracks-adele-2.json",
+        "tracks-adele-1.json"
+      ],
+      "detail": "The three matching songs are on 30; Sweetest Devotion is on 25. Only these cited editions are being compared.",
+      "questionNote": "",
+      "oddRule": true,
+      "oddOut": {
+        "flag": "",
+        "country": "Sweetest Devotion",
+        "value": "25"
+      }
+    },
+    {
+      "type": "ranking",
+      "answer": "25 · song length",
+      "prompt": "Rank from longest to shortest",
+      "rows": [
+        [
+          "",
+          "I Miss You",
+          "5:49"
+        ],
+        [
+          "",
+          "Love in the Dark",
+          "4:46"
+        ],
+        [
+          "",
+          "Water Under the Bridge",
+          "4:00"
+        ],
+        [
+          "",
+          "Send My Love (To Your New Lover)",
+          "3:43"
+        ]
+      ],
+      "options": [],
+      "year": "Source snapshot · December 9, 2026",
+      "source": "https://itunes.apple.com/lookup?id=1544494115&entity=song&country=us&limit=200",
+      "attribution": "Apple Music / iTunes",
+      "additionalSources": [],
+      "sourceKeys": [
+        "tracks-adele-1.json"
+      ],
+      "detail": "Longest to shortest using the exact trackTimeMillis values in the cited Apple edition; displayed lengths are rounded to the nearest second. Remixes and live versions are excluded unless named in the track title.",
+      "questionNote": "",
+      "rankingTitle": "25 · song length",
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "rankingDirection": "descending"
+    },
+    {
+      "type": "country-board",
+      "answer": "First 10 tracks · 21",
+      "prompt": "Name any five",
+      "rows": [
+        [
+          "",
+          "Rolling in the Deep",
+          "1"
+        ],
+        [
+          "",
+          "Rumour Has It",
+          "2"
+        ],
+        [
+          "",
+          "Turning Tables",
+          "3"
+        ],
+        [
+          "",
+          "Don't You Remember",
+          "4"
+        ],
+        [
+          "",
+          "Set Fire to the Rain",
+          "5"
+        ],
+        [
+          "",
+          "He Won't Go",
+          "6"
+        ],
+        [
+          "",
+          "Take It All",
+          "7"
+        ],
+        [
+          "",
+          "I'll Be Waiting",
+          "8"
+        ],
+        [
+          "",
+          "One and Only",
+          "9"
+        ],
+        [
+          "",
+          "Lovesong",
+          "10"
+        ]
+      ],
+      "options": [],
+      "year": "Source snapshot · December 9, 2026",
+      "source": "https://itunes.apple.com/lookup?id=1544491232&entity=song&country=us&limit=200",
+      "attribution": "Apple Music / iTunes",
+      "additionalSources": [],
+      "sourceKeys": [
+        "tracks-adele-0.json"
+      ],
+      "detail": "The board is the contiguous first 10 songs on disc 1 of 21. Track positions define this set; it is not a popularity ranking. Later album tracks are outside the board.",
+      "questionNote": "",
+      "boardTitle": "First 10 tracks · 21",
+      "boardLimit": 10,
+      "unrankedBoard": false,
+      "hideBoardValues": false,
+      "boardClues": [],
+      "boardHintNote": "Disc 1 · track-list order · later tracks do not count"
+    }
+  ],
+  "guessNames": [
+    "Love Is A Game",
+    "To Be Loved",
+    "Hold On",
+    "Woman Like Me",
+    "All Night Parking (with Erroll Garner) Interlude",
+    "I Drink Wine",
+    "Can I Get It",
+    "Oh My God",
+    "Cry Your Heart Out",
+    "My Little Love",
+    "Easy On Me",
+    "Strangers By Nature",
+    "Sweetest Devotion",
+    "All I Ask",
+    "Million Years Ago",
+    "Love in the Dark",
+    "River Lea",
+    "Water Under the Bridge",
+    "Remedy",
+    "When We Were Young",
+    "I Miss You",
+    "Send My Love (To Your New Lover)",
+    "Hello",
+    "I Found a Boy",
+    "Someone Like You",
+    "Lovesong",
+    "One and Only",
+    "I'll Be Waiting",
+    "Take It All",
+    "He Won't Go",
+    "Set Fire to the Rain",
+    "Don't You Remember",
+    "Turning Tables",
+    "Rumour Has It",
+    "Rolling in the Deep"
+  ],
+  "aliases": {
+    "love song": "lovesong",
+    "rumor has it": "rumour has it"
+  },
+  "editorialNotes": "Album identities and track-order boundary are explicit. Questions 1–4 use supporting albums to prevent revealing the board. No popularity or chart ranking is inferred from an album list. Track counts are not trusted blindly: contiguous returned tracks are checked."
+}

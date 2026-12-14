@@ -1,0 +1,299 @@
+{
+  "id": "POP-036",
+  "revision": 1,
+  "theme": "Batman · The Dark Knight",
+  "area": "Movies",
+  "hook": "Familiar clues, surprising numbers and a five-guess finish.",
+  "entity": "answer",
+  "entities": "answers",
+  "questions": [
+    {
+      "type": "choice",
+      "answer": "Worldwide box office in millions of dollars",
+      "prompt": "What do the numbers show?",
+      "rows": [
+        [
+          "",
+          "Batman",
+          "411"
+        ],
+        [
+          "",
+          "Batman Returns",
+          "267"
+        ],
+        [
+          "",
+          "Batman Begins",
+          "357"
+        ],
+        [
+          "",
+          "The Dark Knight",
+          "1010"
+        ]
+      ],
+      "options": [
+        "Running time in minutes",
+        "Reported budget in millions of dollars",
+        "Worldwide box office in millions of dollars",
+        "US cinemas at first opening"
+      ],
+      "year": "Source snapshot · December 9, 2026",
+      "source": "https://www.the-numbers.com/movies/franchise/Batman",
+      "attribution": "The Numbers · Nash Information Services",
+      "additionalSources": [
+        {
+          "url": "https://www.the-numbers.com/movie/Batman-Returns",
+          "label": "runtime-batman-0.html"
+        }
+      ],
+      "sourceKeys": [
+        "tn-batman.html",
+        "runtime-batman-0.html"
+      ],
+      "detail": "These are worldwide ticket-sale totals in millions of US dollars, rounded to the nearest million. Worldwide totals include the releases counted by The Numbers in this frozen snapshot; they are not adjusted for inflation.",
+      "questionNote": "Four films · numbers rounded where needed",
+      "hideRows": false
+    },
+    {
+      "type": "choice",
+      "answer": "Christopher Nolan",
+      "prompt": "Who directed The Dark Knight (2008)?",
+      "rows": [],
+      "options": [
+        "Christopher Nolan",
+        "Steven Spielberg",
+        "Tim Burton",
+        "James Cameron"
+      ],
+      "year": "Source snapshot · December 9, 2026",
+      "source": "https://www.the-numbers.com/movie/Dark-Knight-The",
+      "attribution": "The Numbers · Nash Information Services",
+      "additionalSources": [],
+      "sourceKeys": [
+        "cast-batman.html"
+      ],
+      "detail": "The original theatrical film credits Christopher Nolan as director.",
+      "questionNote": "Director · original theatrical film",
+      "hideRows": true
+    },
+    {
+      "type": "odd-one-out",
+      "answer": "Batman Returns",
+      "prompt": "Which film was not directed by Christopher Nolan?",
+      "rows": [
+        [
+          "",
+          "Batman Begins",
+          "Christopher Nolan"
+        ],
+        [
+          "",
+          "The Dark Knight",
+          "Christopher Nolan"
+        ],
+        [
+          "",
+          "The Dark Knight Rises",
+          "Christopher Nolan"
+        ]
+      ],
+      "options": [],
+      "year": "Source snapshot · December 9, 2026",
+      "source": "https://www.the-numbers.com/movie/Batman-Begins",
+      "attribution": "The Numbers · Nash Information Services",
+      "additionalSources": [
+        {
+          "url": "https://www.the-numbers.com/movie/Dark-Knight-The",
+          "label": "cast-batman.html"
+        },
+        {
+          "url": "https://www.the-numbers.com/movie/Dark-Knight-Rises-The",
+          "label": "director-rises.html"
+        },
+        {
+          "url": "https://www.the-numbers.com/movie/Batman-Returns",
+          "label": "runtime-batman-0.html"
+        }
+      ],
+      "sourceKeys": [
+        "runtime-batman-1.html",
+        "cast-batman.html",
+        "director-rises.html",
+        "runtime-batman-0.html"
+      ],
+      "detail": "The three matching films credit Christopher Nolan as director. Batman Returns credits another director. Producer, writer and executive-producer credits do not count as directing.",
+      "questionNote": "",
+      "oddRule": true,
+      "oddOut": {
+        "flag": "",
+        "country": "Batman Returns",
+        "value": "Different set"
+      }
+    },
+    {
+      "type": "ranking",
+      "answer": "Theatrical films · running time in minutes",
+      "prompt": "Rank from longest to shortest",
+      "rows": [
+        [
+          "",
+          "The Dark Knight Rises",
+          "164"
+        ],
+        [
+          "",
+          "The Dark Knight",
+          "152"
+        ],
+        [
+          "",
+          "Batman Begins",
+          "140"
+        ],
+        [
+          "",
+          "Batman Returns",
+          "126"
+        ]
+      ],
+      "options": [],
+      "year": "Source snapshot · December 9, 2026",
+      "source": "https://en.wikipedia.org/wiki/Batman_Returns",
+      "attribution": "Wikipedia · cited film runtime references",
+      "additionalSources": [
+        {
+          "url": "https://en.wikipedia.org/wiki/Batman_Begins",
+          "label": "wr-batman-1.html"
+        },
+        {
+          "url": "https://en.wikipedia.org/wiki/The_Dark_Knight",
+          "label": "wr-batman-2.html"
+        },
+        {
+          "url": "https://en.wikipedia.org/wiki/The_Dark_Knight_Rises",
+          "label": "wr-batman-3.html"
+        }
+      ],
+      "sourceKeys": [
+        "wr-batman-0.html",
+        "wr-batman-1.html",
+        "wr-batman-2.html",
+        "wr-batman-3.html"
+      ],
+      "detail": "Longest to shortest. Whole-minute theatrical runtimes are taken from the cited film references, which identify their classification/catalogue sources. Extended editions and director’s cuts are excluded. Rocky IV, where present, uses its 91-minute theatrical cut.",
+      "questionNote": "Theatrical films · no extended cuts",
+      "rankingTitle": "Theatrical films · running time in minutes",
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "rankingDirection": "descending"
+    },
+    {
+      "type": "country-board",
+      "answer": "Characters behind these 7 actors",
+      "prompt": "Name any five",
+      "rows": [
+        [
+          "",
+          "Bruce Wayne",
+          ""
+        ],
+        [
+          "",
+          "Alfred Pennyworth",
+          ""
+        ],
+        [
+          "",
+          "The Joker",
+          ""
+        ],
+        [
+          "",
+          "Jim Gordon",
+          ""
+        ],
+        [
+          "",
+          "Harvey Dent",
+          ""
+        ],
+        [
+          "",
+          "Rachel Dawes",
+          ""
+        ],
+        [
+          "",
+          "Lucius Fox",
+          ""
+        ]
+      ],
+      "options": [],
+      "year": "Source snapshot · December 9, 2026",
+      "source": "https://www.the-numbers.com/movie/Dark-Knight-The",
+      "attribution": "The Numbers · Nash Information Services",
+      "additionalSources": [
+        {
+          "url": "https://en.wikipedia.org/wiki/The_Dark_Knight",
+          "label": "wiki-batman.html"
+        }
+      ],
+      "sourceKeys": [
+        "cast-batman.html",
+        "wiki-batman.html"
+      ],
+      "detail": "The Dark Knight (2008). Each gray clue identifies exactly one answer in this explicitly stated 7-pair puzzle. This is not a claim that these are the entire cast. Original English-language credits are intended.",
+      "questionNote": "The Dark Knight · 2008 film",
+      "boardTitle": "Characters behind these 7 actors",
+      "boardLimit": 7,
+      "unrankedBoard": true,
+      "hideBoardValues": true,
+      "boardClues": [
+        "Christian Bale",
+        "Michael Caine",
+        "Heath Ledger",
+        "Gary Oldman",
+        "Aaron Eckhart",
+        "Maggie Gyllenhaal",
+        "Morgan Freeman"
+      ],
+      "boardHintNote": "Use the gray clues beside the hidden answers."
+    }
+  ],
+  "guessNames": [
+    "Bruce Wayne",
+    "Alfred Pennyworth",
+    "The Joker",
+    "Jim Gordon",
+    "Harvey Dent",
+    "Rachel Dawes",
+    "Lucius Fox",
+    "Ramirez",
+    "Wuertz",
+    "Lau",
+    "Maroni",
+    "Gambol",
+    "Barbara Gordon",
+    "Scarecrow",
+    "Loeb"
+  ],
+  "aliases": {
+    "wayne": "bruce wayne",
+    "pennyworth": "alfred pennyworth",
+    "joker": "joker",
+    "gordon": "jim gordon",
+    "dent": "harvey dent",
+    "dawes": "rachel dawes",
+    "fox": "lucius fox",
+    "batman": "bruce wayne",
+    "alfred": "alfred pennyworth",
+    "rachel": "rachel dawes"
+  },
+  "editorialNotes": "Board has an explicit clue for every target, rather than an unexplained subset of a cast. Earlier rounds expose at most a small number of board identities; the full answer set stays hidden. Numeric quantities have distinct meanings, and source snapshots do not imply projected future totals."
+}

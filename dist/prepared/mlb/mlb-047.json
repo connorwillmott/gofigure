@@ -1,0 +1,454 @@
+{
+  "id": "MLB-047",
+  "revision": 1,
+  "theme": "2019 season · Nationals",
+  "entity": "player",
+  "questions": [
+    {
+      "type": "choice",
+      "answer": "Walks",
+      "rows": [
+        [
+          "",
+          "Adam Eaton",
+          "65"
+        ],
+        [
+          "",
+          "Trea Turner",
+          "43"
+        ],
+        [
+          "",
+          "Victor Robles",
+          "35"
+        ]
+      ],
+      "year": 2019,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=season&group=hitting&season=2019&sportIds=1&gameType=R&limit=2000&playerPool=ALL&teamId=120",
+      "attribution": "MLB Stats API",
+      "detail": "Nationals · 2019 regular season · Times a hitter reaches first base on four balls. · Stats with this club only; other teams are excluded.",
+      "questionNote": "Nationals · 2019 regular season",
+      "options": [
+        "Walks",
+        "Home runs",
+        "Doubles",
+        "Stolen bases"
+      ],
+      "sourceQuery": "hitting-2019-team-120",
+      "statKey": "baseOnBalls",
+      "playerIds": [
+        594809,
+        607208,
+        645302
+      ],
+      "teamsByPlayer": {
+        "Adam Eaton": [
+          {
+            "name": "Washington Nationals",
+            "logo": "/mlb/logos/120-cd38602a9d93.svg"
+          }
+        ],
+        "Trea Turner": [
+          {
+            "name": "Washington Nationals",
+            "logo": "/mlb/logos/120-cd38602a9d93.svg"
+          }
+        ],
+        "Victor Robles": [
+          {
+            "name": "Washington Nationals",
+            "logo": "/mlb/logos/120-cd38602a9d93.svg"
+          }
+        ]
+      },
+      "alternativeStats": {
+        "homeRuns": [
+          15,
+          19,
+          17
+        ],
+        "doubles": [
+          25,
+          37,
+          33
+        ],
+        "stolenBases": [
+          15,
+          35,
+          28
+        ]
+      }
+    },
+    {
+      "type": "choice",
+      "answer": "Wins",
+      "rows": [
+        [
+          "",
+          "Max Fried",
+          "17"
+        ],
+        [
+          "",
+          "Lance Lynn",
+          "16"
+        ],
+        [
+          "",
+          "Dallas Keuchel",
+          "8"
+        ],
+        [
+          "",
+          "Félix Hernández",
+          "1"
+        ]
+      ],
+      "year": 2019,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=season&group=pitching&season=2019&sportIds=1&gameType=R&limit=2000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "detail": "MLB · 2019 regular season",
+      "questionNote": "Pitchers · 2019 regular season",
+      "options": [
+        "Wins",
+        "Losses",
+        "Home runs allowed",
+        "Starts"
+      ],
+      "sourceQuery": "pitching-2019",
+      "statKey": "p_wins",
+      "playerIds": [
+        608331,
+        458681,
+        572971,
+        433587
+      ],
+      "alternativeStats": {
+        "p_losses": [
+          6,
+          11,
+          8,
+          8
+        ],
+        "p_homeRuns": [
+          21,
+          21,
+          16,
+          17
+        ],
+        "p_gamesStarted": [
+          30,
+          33,
+          19,
+          15
+        ]
+      },
+      "teamsByPlayer": {
+        "Max Fried": [
+          {
+            "name": "Atlanta Braves",
+            "logo": "/mlb/logos/144-bf7b48529b4e.svg"
+          }
+        ],
+        "Lance Lynn": [
+          {
+            "name": "Texas Rangers",
+            "logo": "/mlb/logos/extra-00f04855f751b1db923a.svg"
+          }
+        ],
+        "Dallas Keuchel": [
+          {
+            "name": "Atlanta Braves",
+            "logo": "/mlb/logos/144-bf7b48529b4e.svg"
+          }
+        ],
+        "Félix Hernández": [
+          {
+            "name": "Seattle Mariners",
+            "logo": "/mlb/logos/136-d5cf5124e7a1.svg"
+          }
+        ]
+      }
+    },
+    {
+      "type": "odd-one-out",
+      "answer": "RBIs",
+      "rows": [
+        [
+          "",
+          "Nolan Arenado",
+          "118"
+        ],
+        [
+          "",
+          "Max Kepler",
+          "90"
+        ],
+        [
+          "",
+          "Miguel Sanó",
+          "79"
+        ],
+        [
+          "",
+          "Domingo Santana",
+          "69"
+        ],
+        [
+          "",
+          "Marwin Gonzalez",
+          "55"
+        ]
+      ],
+      "year": 2019,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=season&group=hitting&season=2019&sportIds=1&gameType=R&limit=2000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "detail": "MLB · 2019 regular season · Runs a hitter brings home, usually with a hit, walk or sacrifice.",
+      "questionNote": "Hitters · 2019 regular season",
+      "options": [],
+      "sourceQuery": "hitting-2019",
+      "statKey": "rbi",
+      "playerIds": [
+        571448,
+        596146,
+        593934,
+        570267,
+        503556
+      ],
+      "oddOut": {
+        "country": "Buster Posey",
+        "flag": "",
+        "value": "38",
+        "rank": 6
+      },
+      "oddPlayerId": 457763,
+      "oddThreshold": "55",
+      "entityPlural": "players",
+      "teamsByPlayer": {
+        "Nolan Arenado": [
+          {
+            "name": "Colorado Rockies",
+            "logo": "/mlb/logos/115-87f0dcd98bbc.svg"
+          }
+        ],
+        "Max Kepler": [
+          {
+            "name": "Minnesota Twins",
+            "logo": "/mlb/logos/extra-0e1e81b814746d540088.svg"
+          }
+        ],
+        "Miguel Sanó": [
+          {
+            "name": "Minnesota Twins",
+            "logo": "/mlb/logos/extra-0e1e81b814746d540088.svg"
+          }
+        ],
+        "Domingo Santana": [
+          {
+            "name": "Seattle Mariners",
+            "logo": "/mlb/logos/136-d5cf5124e7a1.svg"
+          }
+        ],
+        "Marwin Gonzalez": [
+          {
+            "name": "Minnesota Twins",
+            "logo": "/mlb/logos/extra-0e1e81b814746d540088.svg"
+          }
+        ],
+        "Buster Posey": [
+          {
+            "name": "San Francisco Giants",
+            "logo": "/mlb/logos/extra-68f992cbd377d4f8dae3.svg"
+          }
+        ]
+      }
+    },
+    {
+      "type": "ranking",
+      "answer": "Hits",
+      "rows": [
+        [
+          "",
+          "Rafael Devers",
+          "201"
+        ],
+        [
+          "",
+          "Jose Altuve",
+          "149"
+        ],
+        [
+          "",
+          "Brett Gardner",
+          "123"
+        ],
+        [
+          "",
+          "Justin Smoak",
+          "86"
+        ]
+      ],
+      "year": 2019,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=season&group=hitting&season=2019&sportIds=1&gameType=R&limit=2000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "detail": "MLB · 2019 regular season",
+      "questionNote": "Hitters",
+      "options": [],
+      "sourceQuery": "hitting-2019",
+      "statKey": "hits",
+      "playerIds": [
+        646240,
+        514888,
+        458731,
+        475253
+      ],
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "rankingTitle": "Hits · 2019 regular season",
+      "teamsByPlayer": {
+        "Rafael Devers": [
+          {
+            "name": "Boston Red Sox",
+            "logo": "/mlb/logos/111-36343bec7a2d.svg"
+          }
+        ],
+        "Jose Altuve": [
+          {
+            "name": "Houston Astros",
+            "logo": "/mlb/logos/117-ba7fe5f16880.svg"
+          }
+        ],
+        "Brett Gardner": [
+          {
+            "name": "New York Yankees",
+            "logo": "/mlb/logos/extra-8d62046514e1429c12c1.svg"
+          }
+        ],
+        "Justin Smoak": [
+          {
+            "name": "Toronto Blue Jays",
+            "logo": "/mlb/logos/extra-e5d93de4e855e8999213.svg"
+          }
+        ]
+      }
+    },
+    {
+      "type": "country-board",
+      "answer": "Runs scored",
+      "rows": [
+        [
+          "",
+          "Anthony Rendon",
+          "117",
+          1
+        ],
+        [
+          "",
+          "Juan Soto",
+          "110",
+          2
+        ],
+        [
+          "",
+          "Adam Eaton",
+          "103",
+          3
+        ],
+        [
+          "",
+          "Trea Turner",
+          "96",
+          4
+        ],
+        [
+          "",
+          "Victor Robles",
+          "86",
+          5
+        ],
+        [
+          "",
+          "Howie Kendrick",
+          "61",
+          6
+        ],
+        [
+          "",
+          "Brian Dozier",
+          "54",
+          7
+        ]
+      ],
+      "year": 2019,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=season&group=hitting&season=2019&sportIds=1&gameType=R&limit=2000&playerPool=ALL&teamId=120",
+      "attribution": "MLB Stats API",
+      "detail": "Nationals · 2019 regular season · Stats with this club only; other teams are excluded.",
+      "questionNote": "Nationals · 2019 regular season",
+      "options": [],
+      "sourceQuery": "hitting-2019-team-120",
+      "statKey": "runs",
+      "playerIds": [
+        543685,
+        665742,
+        594809,
+        607208,
+        645302,
+        435062,
+        572821
+      ],
+      "boardLimit": 7,
+      "boardTitle": "Top 7 Nationals hitters · runs scored · 2019 regular season",
+      "teamsByPlayer": {
+        "Anthony Rendon": [
+          {
+            "name": "Washington Nationals",
+            "logo": "/mlb/logos/120-cd38602a9d93.svg"
+          }
+        ],
+        "Juan Soto": [
+          {
+            "name": "Washington Nationals",
+            "logo": "/mlb/logos/120-cd38602a9d93.svg"
+          }
+        ],
+        "Adam Eaton": [
+          {
+            "name": "Washington Nationals",
+            "logo": "/mlb/logos/120-cd38602a9d93.svg"
+          }
+        ],
+        "Trea Turner": [
+          {
+            "name": "Washington Nationals",
+            "logo": "/mlb/logos/120-cd38602a9d93.svg"
+          }
+        ],
+        "Victor Robles": [
+          {
+            "name": "Washington Nationals",
+            "logo": "/mlb/logos/120-cd38602a9d93.svg"
+          }
+        ],
+        "Howie Kendrick": [
+          {
+            "name": "Washington Nationals",
+            "logo": "/mlb/logos/120-cd38602a9d93.svg"
+          }
+        ],
+        "Brian Dozier": [
+          {
+            "name": "Washington Nationals",
+            "logo": "/mlb/logos/120-cd38602a9d93.svg"
+          }
+        ]
+      }
+    }
+  ],
+  "aliases": {},
+  "playerCatalog": "../prepared/mlb/players/mlb-047-ef78c302f46d70e07dfb.json"
+}

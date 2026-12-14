@@ -1,0 +1,1082 @@
+{
+  "schemaVersion": 1,
+  "revision": 1,
+  "id": "RUNWAY-extra-020",
+  "themeId": "runway-extra-020",
+  "theme": "From Trees to Tables",
+  "status": "playable-editorial-draft; current-UI playtest pending",
+  "scoringVersion": 2,
+  "questions": [
+    {
+      "answer": "Lemons and limes harvested",
+      "aliases": [
+        "Lemons and limes harvested"
+      ],
+      "hot": [],
+      "warm": [],
+      "level": "Easy",
+      "type": "choice",
+      "source": "https://bulks-faostat.fao.org/production/Production_Crops_Livestock_E_All_Data_(Normalized).zip",
+      "sourceApi": "https://bulks-faostat.fao.org/production/Production_Crops_Livestock_E_All_Data_(Normalized).zip",
+      "attribution": "FAO FAOSTAT",
+      "year": "2024",
+      "indicatorCode": "FAO:497",
+      "metricFamily": "497",
+      "questionNote": "world · 2024",
+      "detail": "Total production by weight of lemons and limes; not exports or consumption. FAO official, estimated and imputed observations are retained. Scope: world; 121 countries reporting this exact period. Countries supported by the shared picker; territories excluded. Source values retained at full precision; displays use one decimal place.",
+      "unitFormat": {
+        "prefix": "",
+        "suffix": " metric tons",
+        "hideInQuestion": true
+      },
+      "rows": [
+        [
+          "🇲🇽",
+          "Mexico",
+          "3.3M",
+          2
+        ],
+        [
+          "🇵🇪",
+          "Peru",
+          "419.1K",
+          13
+        ],
+        [
+          "🇮🇱",
+          "Israel",
+          "63.8K",
+          32
+        ],
+        [
+          "🇨🇷",
+          "Costa Rica",
+          "36.3K",
+          41
+        ],
+        [
+          "🇱🇰",
+          "Sri Lanka",
+          "10.1K",
+          54
+        ]
+      ],
+      "options": [
+        "Lemons and limes harvested",
+        "Coffee beans harvested",
+        "Apples harvested",
+        "Olives harvested"
+      ],
+      "clueSample": true
+    },
+    {
+      "answer": "Land covered by forests (%)",
+      "aliases": [
+        "Land covered by forests (%)"
+      ],
+      "hot": [],
+      "warm": [],
+      "level": "Moderate",
+      "type": "choice",
+      "source": "https://api.worldbank.org/v2/country/all/indicator/AG.LND.FRST.ZS?date=2023&format=json&per_page=400",
+      "sourceApi": "https://api.worldbank.org/v2/country/all/indicator/AG.LND.FRST.ZS?date=2023&format=json&per_page=400",
+      "attribution": "World Bank World Development Indicators",
+      "year": "2023",
+      "indicatorCode": "AG.LND.FRST.ZS",
+      "metricFamily": "forest",
+      "questionNote": "world · 2023",
+      "detail": "Forest area as a share of land area; not tree cover in cities. Scope: world; 194 countries reporting this exact period. Countries supported by the shared picker; territories excluded. Source values retained at full precision; displays use one decimal place.",
+      "unitFormat": {
+        "prefix": "",
+        "suffix": "%",
+        "hideInQuestion": true
+      },
+      "rows": [
+        [
+          "🇫🇮",
+          "Finland",
+          "74.2",
+          12
+        ],
+        [
+          "🇵🇪",
+          "Peru",
+          "52.9",
+          46
+        ],
+        [
+          "🇨🇭",
+          "Switzerland",
+          "32.0",
+          99
+        ],
+        [
+          "🇭🇺",
+          "Hungary",
+          "22.7",
+          115
+        ],
+        [
+          "🇺🇾",
+          "Uruguay",
+          "11.4",
+          151
+        ]
+      ],
+      "options": [
+        "Land covered by forests (%)",
+        "People living in cities (%)",
+        "Land used for farming (%)",
+        "People under 15 (%)"
+      ],
+      "clueSample": true
+    },
+    {
+      "answer": "Rain and snow per year",
+      "aliases": [
+        "Rain and snow per year"
+      ],
+      "hot": [],
+      "warm": [],
+      "level": "Easy",
+      "type": "odd-one-out",
+      "source": "https://cckpapi.worldbank.org/cckp/v1/cru-x0.5_climatology_pr_climatology_annual_1991-2020_mean_historical_cru_ts4.08_mean/all_countries?_format=json",
+      "sourceApi": "https://cckpapi.worldbank.org/cckp/v1/cru-x0.5_climatology_pr_climatology_annual_1991-2020_mean_historical_cru_ts4.08_mean/all_countries?_format=json",
+      "attribution": "World Bank Climate Change Knowledge Portal · CRU TS4.08",
+      "year": "1991–2020",
+      "indicatorCode": "CCKP:rain",
+      "metricFamily": "rain",
+      "questionNote": "Americas · 1991–2020",
+      "detail": "Country land-area average for 1991–2020, observed CRU TS4.08 climate normal. Precipitation includes the water equivalent of snow; temperature is not the weather in a capital city. Scope: Americas; 35 countries reporting this exact period. Countries supported by the shared picker; territories excluded. Source values retained at full precision; displays use one decimal place.",
+      "unitFormat": {
+        "prefix": "",
+        "suffix": " mm/year",
+        "hideInQuestion": true
+      },
+      "rows": [
+        [
+          "🇨🇷",
+          "Costa Rica",
+          "2,964.2",
+          1
+        ],
+        [
+          "🇨🇴",
+          "Colombia",
+          "2,566.6",
+          2
+        ],
+        [
+          "🇻🇨",
+          "St. Vincent and the Grenadines",
+          "2,452.0",
+          3
+        ],
+        [
+          "🇵🇦",
+          "Panama",
+          "2,432.5",
+          4
+        ],
+        [
+          "🇬🇾",
+          "Guyana",
+          "2,408.6",
+          5
+        ]
+      ],
+      "options": [
+        "Rain and snow per year"
+      ],
+      "oddOut": {
+        "flag": "🇪🇨",
+        "country": "Ecuador",
+        "value": "2,125.0",
+        "rank": 10
+      }
+    },
+    {
+      "answer": "Oranges harvested",
+      "aliases": [
+        "Oranges harvested"
+      ],
+      "hot": [],
+      "warm": [],
+      "level": "Expert",
+      "type": "free",
+      "source": "https://bulks-faostat.fao.org/production/Production_Crops_Livestock_E_All_Data_(Normalized).zip",
+      "sourceApi": "https://bulks-faostat.fao.org/production/Production_Crops_Livestock_E_All_Data_(Normalized).zip",
+      "attribution": "FAO FAOSTAT",
+      "year": "2024",
+      "indicatorCode": "FAO:490",
+      "metricFamily": "490",
+      "questionNote": "world · 2024",
+      "detail": "Total production by weight of oranges; not exports or consumption. FAO official, estimated and imputed observations are retained. Scope: world; 130 countries reporting this exact period. Countries supported by the shared picker; territories excluded. Source values retained at full precision; displays use one decimal place.",
+      "unitFormat": {
+        "prefix": "",
+        "suffix": " metric tons",
+        "hideInQuestion": true
+      },
+      "rows": [
+        [
+          "🇧🇷",
+          "Brazil",
+          "15.7M",
+          1
+        ],
+        [
+          "🇨🇳",
+          "China",
+          "7.6M",
+          2
+        ],
+        [
+          "🇲🇽",
+          "Mexico",
+          "4.8M",
+          3
+        ],
+        [
+          "🇪🇬",
+          "Egypt",
+          "4.2M",
+          4
+        ],
+        [
+          "🇮🇳",
+          "India",
+          "3.9M",
+          5
+        ],
+        [
+          "🇪🇸",
+          "Spain",
+          "2.9M",
+          6
+        ],
+        [
+          "🇮🇩",
+          "Indonesia",
+          "2.6M",
+          7
+        ],
+        [
+          "🇺🇸",
+          "United States",
+          "2.5M",
+          8
+        ],
+        [
+          "🇮🇷",
+          "Iran",
+          "2.2M",
+          9
+        ],
+        [
+          "🇻🇳",
+          "Vietnam",
+          "1.9M",
+          10
+        ]
+      ],
+      "options": [
+        "Oranges harvested"
+      ],
+      "boardLimit": 10,
+      "clueSample": false,
+      "boardScopeNote": "world; countries with reported data, territories excluded.",
+      "rankingScope": "countries-with-data",
+      "boardHintNote": "",
+      "assistData": {
+        "source": "https://bulks-faostat.fao.org/production/Production_Crops_Livestock_E_All_Data_(Normalized).zip",
+        "year": "2024",
+        "geographySource": "https://unstats.un.org/unsd/methodology/m49/overview/",
+        "countries": {
+          "BR": {
+            "name": "Brazil",
+            "rank": 1,
+            "continent": "South America"
+          },
+          "CN": {
+            "name": "China",
+            "rank": 2,
+            "continent": "Asia"
+          },
+          "MX": {
+            "name": "Mexico",
+            "rank": 3,
+            "continent": "North America"
+          },
+          "EG": {
+            "name": "Egypt",
+            "rank": 4,
+            "continent": "Africa"
+          },
+          "IN": {
+            "name": "India",
+            "rank": 5,
+            "continent": "Asia"
+          },
+          "ES": {
+            "name": "Spain",
+            "rank": 6,
+            "continent": "Europe"
+          },
+          "ID": {
+            "name": "Indonesia",
+            "rank": 7,
+            "continent": "Asia"
+          },
+          "US": {
+            "name": "United States",
+            "rank": 8,
+            "continent": "North America"
+          },
+          "IR": {
+            "name": "Iran",
+            "rank": 9,
+            "continent": "Asia"
+          },
+          "VN": {
+            "name": "Vietnam",
+            "rank": 10,
+            "continent": "Asia"
+          },
+          "IT": {
+            "name": "Italy",
+            "rank": 11,
+            "continent": "Europe"
+          },
+          "ZA": {
+            "name": "South Africa",
+            "rank": 12,
+            "continent": "Africa"
+          },
+          "TR": {
+            "name": "Turkey (Türkiye)",
+            "rank": 13,
+            "continent": "Asia"
+          },
+          "DZ": {
+            "name": "Algeria",
+            "rank": 14,
+            "continent": "Africa"
+          },
+          "AR": {
+            "name": "Argentina",
+            "rank": 15,
+            "continent": "South America"
+          },
+          "GR": {
+            "name": "Greece",
+            "rank": 16,
+            "continent": "Europe"
+          },
+          "CO": {
+            "name": "Colombia",
+            "rank": 17,
+            "continent": "South America"
+          },
+          "MA": {
+            "name": "Morocco",
+            "rank": 18,
+            "continent": "Africa"
+          },
+          "GH": {
+            "name": "Ghana",
+            "rank": 19,
+            "continent": "Africa"
+          },
+          "AU": {
+            "name": "Australia",
+            "rank": 20,
+            "continent": "Oceania"
+          },
+          "PE": {
+            "name": "Peru",
+            "rank": 21,
+            "continent": "South America"
+          },
+          "TH": {
+            "name": "Thailand",
+            "rank": 22,
+            "continent": "Asia"
+          },
+          "ML": {
+            "name": "Mali",
+            "rank": 23,
+            "continent": "Africa"
+          },
+          "SY": {
+            "name": "Syria",
+            "rank": 24,
+            "continent": "Asia"
+          },
+          "TN": {
+            "name": "Tunisia",
+            "rank": 25,
+            "continent": "Africa"
+          },
+          "TZ": {
+            "name": "Tanzania",
+            "rank": 26,
+            "continent": "Africa"
+          },
+          "PT": {
+            "name": "Portugal",
+            "rank": 27,
+            "continent": "Europe"
+          },
+          "VE": {
+            "name": "Venezuela",
+            "rank": 28,
+            "continent": "South America"
+          },
+          "HN": {
+            "name": "Honduras",
+            "rank": 29,
+            "continent": "North America"
+          },
+          "PY": {
+            "name": "Paraguay",
+            "rank": 30,
+            "continent": "South America"
+          },
+          "ZW": {
+            "name": "Zimbabwe",
+            "rank": 31,
+            "continent": "Africa"
+          },
+          "BO": {
+            "name": "Bolivia",
+            "rank": 32,
+            "continent": "South America"
+          },
+          "SD": {
+            "name": "Sudan",
+            "rank": 33,
+            "continent": "Africa"
+          },
+          "CR": {
+            "name": "Costa Rica",
+            "rank": 34,
+            "continent": "North America"
+          },
+          "CD": {
+            "name": "DR Congo (Congo-Kinshasa)",
+            "rank": 35,
+            "continent": "Africa"
+          },
+          "CL": {
+            "name": "Chile",
+            "rank": 36,
+            "continent": "South America"
+          },
+          "GN": {
+            "name": "Guinea",
+            "rank": 37,
+            "continent": "Africa"
+          },
+          "IQ": {
+            "name": "Iraq",
+            "rank": 38,
+            "continent": "Asia"
+          },
+          "KE": {
+            "name": "Kenya",
+            "rank": 39,
+            "continent": "Africa"
+          },
+          "YE": {
+            "name": "Yemen",
+            "rank": 40,
+            "continent": "Asia"
+          },
+          "DO": {
+            "name": "Dominican Republic",
+            "rank": 41,
+            "continent": "North America"
+          },
+          "EC": {
+            "name": "Ecuador",
+            "rank": 42,
+            "continent": "South America"
+          },
+          "UY": {
+            "name": "Uruguay",
+            "rank": 43,
+            "continent": "South America"
+          },
+          "GT": {
+            "name": "Guatemala",
+            "rank": 44,
+            "continent": "North America"
+          },
+          "IL": {
+            "name": "Israel",
+            "rank": 45,
+            "continent": "Asia"
+          },
+          "MW": {
+            "name": "Malawi",
+            "rank": 46,
+            "continent": "Africa"
+          },
+          "HT": {
+            "name": "Haiti",
+            "rank": 47,
+            "continent": "North America"
+          },
+          "MG": {
+            "name": "Madagascar",
+            "rank": 48,
+            "continent": "Africa"
+          },
+          "LB": {
+            "name": "Lebanon",
+            "rank": 49,
+            "continent": "Asia"
+          },
+          "JM": {
+            "name": "Jamaica",
+            "rank": 50,
+            "continent": "North America"
+          },
+          "MZ": {
+            "name": "Mozambique",
+            "rank": 51,
+            "continent": "Africa"
+          },
+          "KH": {
+            "name": "Cambodia",
+            "rank": 52,
+            "continent": "Asia"
+          },
+          "SN": {
+            "name": "Senegal",
+            "rank": 53,
+            "continent": "Africa"
+          },
+          "SV": {
+            "name": "El Salvador",
+            "rank": 54,
+            "continent": "North America"
+          },
+          "JO": {
+            "name": "Jordan",
+            "rank": 55,
+            "continent": "Asia"
+          },
+          "ET": {
+            "name": "Ethiopia",
+            "rank": 56,
+            "continent": "Africa"
+          },
+          "LY": {
+            "name": "Libya",
+            "rank": 57,
+            "continent": "Africa"
+          },
+          "PK": {
+            "name": "Pakistan",
+            "rank": 58,
+            "continent": "Asia"
+          },
+          "SZ": {
+            "name": "Eswatini",
+            "rank": 59,
+            "continent": "Africa"
+          },
+          "NP": {
+            "name": "Nepal",
+            "rank": 60,
+            "continent": "Asia"
+          },
+          "LA": {
+            "name": "Laos",
+            "rank": 61,
+            "continent": "Asia"
+          },
+          "PA": {
+            "name": "Panama",
+            "rank": 62,
+            "continent": "North America"
+          },
+          "CI": {
+            "name": "Ivory Coast (Côte d’Ivoire)",
+            "rank": 63,
+            "continent": "Africa"
+          },
+          "CF": {
+            "name": "Central African Republic",
+            "rank": 64,
+            "continent": "Africa"
+          },
+          "JP": {
+            "name": "Japan",
+            "rank": 65,
+            "continent": "Asia"
+          },
+          "GY": {
+            "name": "Guyana",
+            "rank": 66,
+            "continent": "South America"
+          },
+          "BT": {
+            "name": "Bhutan",
+            "rank": 67,
+            "continent": "Asia"
+          },
+          "CY": {
+            "name": "Cyprus",
+            "rank": 68,
+            "continent": "Asia"
+          },
+          "BJ": {
+            "name": "Benin",
+            "rank": 69,
+            "continent": "Africa"
+          },
+          "AL": {
+            "name": "Albania",
+            "rank": 70,
+            "continent": "Europe"
+          },
+          "TG": {
+            "name": "Togo",
+            "rank": 71,
+            "continent": "Africa"
+          },
+          "SR": {
+            "name": "Suriname",
+            "rank": 72,
+            "continent": "South America"
+          },
+          "BZ": {
+            "name": "Belize",
+            "rank": 73,
+            "continent": "North America"
+          },
+          "SO": {
+            "name": "Somalia",
+            "rank": 74,
+            "continent": "Africa"
+          },
+          "ME": {
+            "name": "Montenegro",
+            "rank": 75,
+            "continent": "Europe"
+          },
+          "FR": {
+            "name": "France",
+            "rank": 76,
+            "continent": "Europe"
+          },
+          "LR": {
+            "name": "Liberia",
+            "rank": 77,
+            "continent": "Africa"
+          },
+          "NZ": {
+            "name": "New Zealand",
+            "rank": 78,
+            "continent": "Oceania"
+          },
+          "LK": {
+            "name": "Sri Lanka",
+            "rank": 79,
+            "continent": "Asia"
+          },
+          "AF": {
+            "name": "Afghanistan",
+            "rank": 80,
+            "continent": "Asia"
+          },
+          "GW": {
+            "name": "Guinea-Bissau",
+            "rank": 81,
+            "continent": "Africa"
+          },
+          "AZ": {
+            "name": "Azerbaijan",
+            "rank": 82,
+            "continent": "Asia"
+          },
+          "MY": {
+            "name": "Malaysia",
+            "rank": 83,
+            "continent": "Asia"
+          },
+          "TT": {
+            "name": "Trinidad and Tobago",
+            "rank": 84,
+            "continent": "North America"
+          },
+          "CU": {
+            "name": "Cuba",
+            "rank": 85,
+            "continent": "North America"
+          },
+          "DM": {
+            "name": "Dominica",
+            "rank": 86,
+            "continent": "North America"
+          },
+          "FJ": {
+            "name": "Fiji",
+            "rank": 87,
+            "continent": "Oceania"
+          },
+          "ZM": {
+            "name": "Zambia",
+            "rank": 88,
+            "continent": "Africa"
+          },
+          "BD": {
+            "name": "Bangladesh",
+            "rank": 89,
+            "continent": "Asia"
+          },
+          "BW": {
+            "name": "Botswana",
+            "rank": 90,
+            "continent": "Africa"
+          },
+          "BS": {
+            "name": "Bahamas",
+            "rank": 91,
+            "continent": "North America"
+          },
+          "RW": {
+            "name": "Rwanda",
+            "rank": 92,
+            "continent": "Africa"
+          },
+          "GE": {
+            "name": "Georgia",
+            "rank": 93,
+            "continent": "Asia"
+          },
+          "CG": {
+            "name": "Republic of the Congo (Congo-Brazzaville)",
+            "rank": 94,
+            "continent": "Africa"
+          },
+          "NA": {
+            "name": "Namibia",
+            "rank": 95,
+            "continent": "Africa"
+          },
+          "TL": {
+            "name": "Timor-Leste",
+            "rank": 96,
+            "continent": "Asia"
+          },
+          "TJ": {
+            "name": "Tajikistan",
+            "rank": 97,
+            "continent": "Asia"
+          },
+          "PH": {
+            "name": "Philippines",
+            "rank": 98,
+            "continent": "Asia"
+          },
+          "TO": {
+            "name": "Tonga",
+            "rank": 99,
+            "continent": "Oceania"
+          },
+          "BF": {
+            "name": "Burkina Faso",
+            "rank": 100,
+            "continent": "Africa"
+          },
+          "HR": {
+            "name": "Croatia",
+            "rank": 101,
+            "continent": "Europe"
+          },
+          "BN": {
+            "name": "Brunei",
+            "rank": 102,
+            "continent": "Asia"
+          },
+          "MT": {
+            "name": "Malta",
+            "rank": 103,
+            "continent": "Europe"
+          },
+          "KW": {
+            "name": "Kuwait",
+            "rank": 104,
+            "continent": "Asia"
+          },
+          "GD": {
+            "name": "Grenada",
+            "rank": 105,
+            "continent": "North America"
+          },
+          "LC": {
+            "name": "St. Lucia",
+            "rank": 106,
+            "continent": "North America"
+          },
+          "BA": {
+            "name": "Bosnia and Herzegovina",
+            "rank": 107,
+            "continent": "Europe"
+          },
+          "RU": {
+            "name": "Russia",
+            "rank": 108,
+            "continent": "Europe"
+          },
+          "SC": {
+            "name": "Seychelles",
+            "rank": 109,
+            "continent": "Africa"
+          },
+          "VC": {
+            "name": "St. Vincent and the Grenadines",
+            "rank": 110,
+            "continent": "North America"
+          },
+          "DJ": {
+            "name": "Djibouti",
+            "rank": 111,
+            "continent": "Africa"
+          },
+          "AT": {
+            "name": "Austria",
+            "rank": 112,
+            "continent": "Europe"
+          },
+          "BE": {
+            "name": "Belgium",
+            "rank": 112,
+            "continent": "Europe"
+          },
+          "BG": {
+            "name": "Bulgaria",
+            "rank": 112,
+            "continent": "Europe"
+          },
+          "CZ": {
+            "name": "Czech Republic (Czechia)",
+            "rank": 112,
+            "continent": "Europe"
+          },
+          "DE": {
+            "name": "Germany",
+            "rank": 112,
+            "continent": "Europe"
+          },
+          "DK": {
+            "name": "Denmark",
+            "rank": 112,
+            "continent": "Europe"
+          },
+          "EE": {
+            "name": "Estonia",
+            "rank": 112,
+            "continent": "Europe"
+          },
+          "FI": {
+            "name": "Finland",
+            "rank": 112,
+            "continent": "Europe"
+          },
+          "HU": {
+            "name": "Hungary",
+            "rank": 112,
+            "continent": "Europe"
+          },
+          "IE": {
+            "name": "Ireland",
+            "rank": 112,
+            "continent": "Europe"
+          },
+          "LT": {
+            "name": "Lithuania",
+            "rank": 112,
+            "continent": "Europe"
+          },
+          "LU": {
+            "name": "Luxembourg",
+            "rank": 112,
+            "continent": "Europe"
+          },
+          "LV": {
+            "name": "Latvia",
+            "rank": 112,
+            "continent": "Europe"
+          },
+          "NL": {
+            "name": "Netherlands",
+            "rank": 112,
+            "continent": "Europe"
+          },
+          "PL": {
+            "name": "Poland",
+            "rank": 112,
+            "continent": "Europe"
+          },
+          "RO": {
+            "name": "Romania",
+            "rank": 112,
+            "continent": "Europe"
+          },
+          "SK": {
+            "name": "Slovakia",
+            "rank": 112,
+            "continent": "Europe"
+          },
+          "SI": {
+            "name": "Slovenia",
+            "rank": 112,
+            "continent": "Europe"
+          },
+          "SE": {
+            "name": "Sweden",
+            "rank": 112,
+            "continent": "Europe"
+          }
+        }
+      },
+      "sourceScope": "world"
+    },
+    {
+      "answer": "Apples harvested",
+      "aliases": [
+        "Apples harvested"
+      ],
+      "hot": [],
+      "warm": [],
+      "level": "Medium",
+      "type": "ranking",
+      "source": "https://bulks-faostat.fao.org/production/Production_Crops_Livestock_E_All_Data_(Normalized).zip",
+      "sourceApi": "https://bulks-faostat.fao.org/production/Production_Crops_Livestock_E_All_Data_(Normalized).zip",
+      "attribution": "FAO FAOSTAT",
+      "year": "2024",
+      "indicatorCode": "FAO:515",
+      "metricFamily": "515",
+      "questionNote": "Most to least · world · 2024",
+      "detail": "Total production by weight of apples; not exports or consumption. FAO official, estimated and imputed observations are retained. Scope: world; 93 countries reporting this exact period. Countries supported by the shared picker; territories excluded. Source values retained at full precision; displays use one decimal place.",
+      "unitFormat": {
+        "prefix": "",
+        "suffix": " metric tons",
+        "hideInQuestion": true
+      },
+      "rows": [
+        [
+          "🇨🇳",
+          "China",
+          "51.3M",
+          1
+        ],
+        [
+          "🇩🇪",
+          "Germany",
+          "872.0K",
+          16
+        ],
+        [
+          "🇬🇷",
+          "Greece",
+          "263.2K",
+          39
+        ],
+        [
+          "🇨🇴",
+          "Colombia",
+          "13.8K",
+          75
+        ]
+      ],
+      "options": [
+        "Apples harvested"
+      ],
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "rankingTitle": "Apples harvested"
+    }
+  ],
+  "countryGames": {
+    "oddOneOut": {
+      "answer": "Rain and snow per year",
+      "aliases": [
+        "Rain and snow per year"
+      ],
+      "hot": [],
+      "warm": [],
+      "level": "Easy",
+      "type": "odd-one-out",
+      "source": "https://cckpapi.worldbank.org/cckp/v1/cru-x0.5_climatology_pr_climatology_annual_1991-2020_mean_historical_cru_ts4.08_mean/all_countries?_format=json",
+      "sourceApi": "https://cckpapi.worldbank.org/cckp/v1/cru-x0.5_climatology_pr_climatology_annual_1991-2020_mean_historical_cru_ts4.08_mean/all_countries?_format=json",
+      "attribution": "World Bank Climate Change Knowledge Portal · CRU TS4.08",
+      "year": "1991–2020",
+      "indicatorCode": "CCKP:rain",
+      "metricFamily": "rain",
+      "questionNote": "Americas · 1991–2020",
+      "detail": "Country land-area average for 1991–2020, observed CRU TS4.08 climate normal. Precipitation includes the water equivalent of snow; temperature is not the weather in a capital city. Scope: Americas; 35 countries reporting this exact period. Countries supported by the shared picker; territories excluded. Source values retained at full precision; displays use one decimal place.",
+      "unitFormat": {
+        "prefix": "",
+        "suffix": " mm/year",
+        "hideInQuestion": true
+      },
+      "rows": [
+        [
+          "🇨🇷",
+          "Costa Rica",
+          "2,964.2",
+          1
+        ],
+        [
+          "🇨🇴",
+          "Colombia",
+          "2,566.6",
+          2
+        ],
+        [
+          "🇻🇨",
+          "St. Vincent and the Grenadines",
+          "2,452.0",
+          3
+        ],
+        [
+          "🇵🇦",
+          "Panama",
+          "2,432.5",
+          4
+        ],
+        [
+          "🇬🇾",
+          "Guyana",
+          "2,408.6",
+          5
+        ]
+      ],
+      "options": [
+        "Rain and snow per year"
+      ],
+      "oddOut": {
+        "flag": "🇪🇨",
+        "country": "Ecuador",
+        "value": "2,125.0",
+        "rank": 10
+      }
+    }
+  },
+  "sourceDatasets": [
+    "extra/world/497/2024/world",
+    "extra/world/forest/2023/world",
+    "extra/world/rain/1991-2020/americas",
+    "extra/world/515/2024/world",
+    "extra/world/490/2024/world"
+  ]
+}

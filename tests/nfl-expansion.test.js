@@ -5,6 +5,7 @@ const path = require('node:path');
 const vm = require('node:vm');
 const root = path.join(__dirname, '..');
 const read = file => JSON.parse(fs.readFileSync(path.join(root, 'dist/nfl', file), 'utf8'));
+const preparedPlan = require('../content/prepared-120-publication/sports-release-plan.json').sports.nfl;
 
 async function loadCatalog(hostname, search, instant) {
   const requested = [];
@@ -21,8 +22,9 @@ async function loadCatalog(hostname, search, instant) {
 test('approved NFL expansion is complete and scheduled in the reviewed order', () => {
   const publicSchedule = read('schedule.json');
   const reviewSchedule = read('review-schedule.json');
-  assert.equal(publicSchedule.releases.length, 40);
-  for (const release of publicSchedule.releases) {
+  assert.equal(publicSchedule.releases.length, 40 + preparedPlan.extensions.length);
+  assert.deepEqual(publicSchedule.releases.slice(0, 40), preparedPlan.baselineReleases);
+  for (const release of publicSchedule.releases.slice(0, 40)) {
     const review = reviewSchedule.releases.find(r => r.id === release.id);
     assert.equal(review.file, release.file);
     assert.equal(review.day, release.day);
@@ -59,7 +61,7 @@ test('local NFL review loads the new day and its separate full player catalog', 
 });
 
 test('NFL calendar stops after the final approved release', async () => {
-  const {catalog} = await loadCatalog('www.playgofigure.com', '', '2027-01-08T20:00:00Z');
+  const {catalog} = await loadCatalog('www.playgofigure.com', '', new Date(Date.parse(read('schedule.json').releases.at(-1).date+'T20:00:00Z')+86400000).toISOString());
   assert.equal(catalog.payload, null);
 });
 
@@ -107,4 +109,38 @@ test('Super Bowl Champions covers four winning teams and a seven-team final boar
   assert.equal(board.boardLimit,7);
   assert.ok(board.rows.some(r=>r[1]==='Seahawks'));
   assert.match(board.answer,/2013–2021/);
+});
+
+// Additive publication has separate gates; the original forty checks above
+// retain every original clue, lineup, source-repair and variety assertion.
+test('prepared NFL games append a dated contiguous reviewed extension and preserve every original payload',()=>{
+ const crypto=require('node:crypto'),schedule=read('schedule.json'),readRoot=f=>JSON.parse(fs.readFileSync(path.join(root,f)));
+ const review=new Map(readRoot('content/prepared-120-publication/sports-current-review.json').editions.filter(e=>e.game==='nfl').map(e=>[e.id,e]));
+ assert.equal(preparedPlan.baselineCount,40);assert.equal(preparedPlan.extensions.length,26);assert.equal(schedule.releases[40].date,'2027-01-08');assert.equal(schedule.releases.at(-1).date,'2027-02-02');
+ const fields=['date','day','id','file'];assert.deepEqual(schedule.releases.slice(40),preparedPlan.extensions.map(r=>Object.fromEntries(fields.map(k=>[k,r[k]]))));
+ for(const [f,sha]of Object.entries(preparedPlan.baselineFiles))assert.equal(crypto.createHash('sha256').update(fs.readFileSync(path.join(root,f))).digest('hex'),sha,f);
+ const metrics=new Set(),ids=new Set();
+ for(const [i,release]of preparedPlan.extensions.entries()){
+  assert.equal(release.date,new Date(Date.UTC(2027,0,8+i)).toISOString().slice(0,10));assert.ok(!ids.has(release.id));ids.add(release.id);
+  const g=read(release.file),original=readRoot(release.source),names=read(g.playerCatalog);assert.equal(review.get(g.id).status,'pass');
+  assert.equal(crypto.createHash('sha256').update(fs.readFileSync(path.join(root,release.source))).digest('hex'),release.sourceSha256);
+  assert.equal(g.id,release.id);assert.ok(!Object.hasOwn(g,'guessNames'));assert.deepEqual(names,original.guessNames);assert.deepEqual(g.questions,original.questions);assert.deepEqual(g.aliases,original.aliases);
+  assert.deepEqual(g.questions.map(q=>q.type),['choice','choice','odd-one-out','ranking','country-board']);assert.notEqual(g.questions[0].answer,g.questions[1].answer);
+  const prior=new Set();
+  for(const [round,q]of g.questions.entries()){
+   assert.equal(q.rows.length,q.playerIds.length);assert.ok(Number.isInteger(q.year));assert.match(q.detail,new RegExp(q.year+' regular season'));
+   for(const id of [...q.playerIds,...(q.oddPlayerId?[q.oddPlayerId]:[])])assert.match(q.officialEvidence[id],/^https:\/\/(www\.nfl\.com|www\.espn\.com|sports\.core\.api\.espn\.com)\//);
+   if(round<2){metrics.add(q.answer);assert.equal(new Set(q.options).size,4);assert.ok(q.options.includes(q.answer));}
+   if(round<4){q.rows.forEach(r=>prior.add(r[1]));if(q.oddOut)prior.add(q.oddOut.country);}
+   if(round===3)assert.deepEqual([...q.order].sort(),[0,1,2,3]);
+  }
+  const board=g.questions[4];assert.ok(board.rows.length>=7&&board.rows.length<=10);assert.equal(board.rows.length,board.boardLimit);assert.ok(board.rows.filter(r=>prior.has(r[1])).length<=3);
+  for(const row of board.rows)assert.ok(names.includes(row[1]));assert.ok(!board.teamsByPlayer);
+  const hydrated={...g,guessNames:names};delete hydrated.guessNames;assert.equal(JSON.stringify(hydrated),JSON.stringify(g));
+  const fromServer=require('../lib/social/catalog').release('nfl',release.date);assert.equal(fromServer.edition,g.id);assert.deepEqual(fromServer.payload,g);
+ }
+ assert.ok(metrics.size>=10);for(const r of review.values())if(r.status==='hold')assert.ok(!schedule.releases.some(x=>x.id===r.id));
+});
+test('unchanged public NFL loader loads a prepared game and its independent complete catalog',async()=>{
+ const {catalog,requested}=await loadCatalog('www.playgofigure.com','','2027-01-08T20:00:00Z');assert.equal(catalog.edition,preparedPlan.extensions[0].id);assert.ok(catalog.payload.guessNames.length>500);assert.ok(requested.some(p=>p.includes('/prepared/nfl/players/')));
 });

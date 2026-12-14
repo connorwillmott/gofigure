@@ -42,7 +42,7 @@ test('all fifteen approved country themes have consecutive dates, complete conte
     const board=game.payload.questions[3];
     assert.ok(Object.keys(board.assistData.countries).length>=board.boardLimit);
   }
-  const after=await load('2026-12-19T20:00:00Z');
+  const last=new Date(manifest.releaseSchedule.at(-1).date+'T12:00:00Z');const after=await load(new Date(+last+86400000).toISOString());
   assert.equal(after.game.payload,null,'no repeats after the approved runway');
 });
 

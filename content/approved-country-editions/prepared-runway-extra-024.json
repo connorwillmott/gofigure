@@ -1,0 +1,607 @@
+{
+  "schemaVersion": 1,
+  "revision": 1,
+  "id": "RUNWAY-extra-024",
+  "themeId": "runway-extra-024",
+  "theme": "The Americas in 1995",
+  "status": "approved",
+  "scoringVersion": 2,
+  "questions": [
+    {
+      "answer": "Life expectancy",
+      "aliases": [
+        "Life expectancy"
+      ],
+      "hot": [],
+      "warm": [],
+      "level": "Easy",
+      "type": "choice",
+      "source": "https://api.worldbank.org/v2/country/all/indicator/SP.DYN.LE00.IN?date=1995&format=json&per_page=400",
+      "sourceApi": "https://api.worldbank.org/v2/country/all/indicator/SP.DYN.LE00.IN?date=1995&format=json&per_page=400",
+      "attribution": "World Bank World Development Indicators",
+      "year": "1995",
+      "indicatorCode": "SP.DYN.LE00.IN",
+      "metricFamily": "life",
+      "questionNote": "Americas · 1995",
+      "detail": "Years a newborn would live if current age-specific mortality patterns remained constant; both sexes. Scope: Americas; 35 countries reporting this exact period. Countries supported by the shared picker; territories excluded. Source values retained at full precision; displays use one decimal place.",
+      "unitFormat": {
+        "prefix": "",
+        "suffix": " years",
+        "hideInQuestion": true
+      },
+      "rows": [
+        [
+          "🇨🇦",
+          "Canada",
+          "78.0",
+          1
+        ],
+        [
+          "🇨🇺",
+          "Cuba",
+          "74.3",
+          5
+        ],
+        [
+          "🇭🇳",
+          "Honduras",
+          "66.9",
+          28
+        ],
+        [
+          "🇸🇻",
+          "El Salvador",
+          "64.9",
+          29
+        ],
+        [
+          "🇬🇹",
+          "Guatemala",
+          "63.7",
+          31
+        ]
+      ],
+      "options": [
+        "Life expectancy",
+        "Retirement age",
+        "People living in cities (%)",
+        "People under 15 (%)"
+      ],
+      "clueSample": true
+    },
+    {
+      "answer": "People living in cities (%)",
+      "aliases": [
+        "People living in cities (%)"
+      ],
+      "hot": [],
+      "warm": [],
+      "level": "Moderate",
+      "type": "choice",
+      "source": "https://api.worldbank.org/v2/country/all/indicator/SP.URB.TOTL.IN.ZS?date=1995&format=json&per_page=400",
+      "sourceApi": "https://api.worldbank.org/v2/country/all/indicator/SP.URB.TOTL.IN.ZS?date=1995&format=json&per_page=400",
+      "attribution": "World Bank World Development Indicators",
+      "year": "1995",
+      "indicatorCode": "SP.URB.TOTL.IN.ZS",
+      "metricFamily": "urban",
+      "questionNote": "Americas · 1995",
+      "detail": "Share of residents in urban areas, using national definitions. Scope: Americas; 35 countries reporting this exact period. Countries supported by the shared picker; territories excluded. Source values retained at full precision; displays use one decimal place.",
+      "unitFormat": {
+        "prefix": "",
+        "suffix": "%",
+        "hideInQuestion": true
+      },
+      "rows": [
+        [
+          "🇺🇾",
+          "Uruguay",
+          "90.6",
+          1
+        ],
+        [
+          "🇺🇸",
+          "United States",
+          "77.2",
+          8
+        ],
+        [
+          "🇳🇮",
+          "Nicaragua",
+          "54.4",
+          21
+        ],
+        [
+          "🇨🇷",
+          "Costa Rica",
+          "53.6",
+          23
+        ],
+        [
+          "🇭🇳",
+          "Honduras",
+          "42.9",
+          28
+        ]
+      ],
+      "options": [
+        "People living in cities (%)",
+        "People under 15 (%)",
+        "People aged 65 or older (%)",
+        "Land covered by forests (%)"
+      ],
+      "clueSample": true
+    },
+    {
+      "answer": "People aged 65 or older (%)",
+      "aliases": [
+        "People aged 65 or older (%)"
+      ],
+      "hot": [],
+      "warm": [],
+      "level": "Easy",
+      "type": "odd-one-out",
+      "source": "https://api.worldbank.org/v2/country/all/indicator/SP.POP.65UP.TO.ZS?date=1995&format=json&per_page=400",
+      "sourceApi": "https://api.worldbank.org/v2/country/all/indicator/SP.POP.65UP.TO.ZS?date=1995&format=json&per_page=400",
+      "attribution": "World Bank World Development Indicators",
+      "year": "1995",
+      "indicatorCode": "SP.POP.65UP.TO.ZS",
+      "metricFamily": "old",
+      "questionNote": "Americas · 1995",
+      "detail": "Share of the total population aged at least 65. Scope: Americas; 35 countries reporting this exact period. Countries supported by the shared picker; territories excluded. Source values retained at full precision; displays use one decimal place.",
+      "unitFormat": {
+        "prefix": "",
+        "suffix": "%",
+        "hideInQuestion": true
+      },
+      "rows": [
+        [
+          "🇺🇾",
+          "Uruguay",
+          "12.4",
+          1
+        ],
+        [
+          "🇺🇸",
+          "United States",
+          "12.4",
+          2
+        ],
+        [
+          "🇨🇦",
+          "Canada",
+          "12.0",
+          3
+        ],
+        [
+          "🇧🇧",
+          "Barbados",
+          "11.0",
+          4
+        ],
+        [
+          "🇦🇷",
+          "Argentina",
+          "9.2",
+          5
+        ]
+      ],
+      "options": [
+        "People aged 65 or older (%)"
+      ],
+      "oddOut": {
+        "flag": "🇧🇴",
+        "country": "Bolivia",
+        "value": "4.6",
+        "rank": 19
+      }
+    },
+    {
+      "answer": "Total population",
+      "aliases": [
+        "Total population"
+      ],
+      "hot": [],
+      "warm": [],
+      "level": "Expert",
+      "type": "free",
+      "source": "https://api.worldbank.org/v2/country/all/indicator/SP.POP.TOTL?date=1995&format=json&per_page=400",
+      "sourceApi": "https://api.worldbank.org/v2/country/all/indicator/SP.POP.TOTL?date=1995&format=json&per_page=400",
+      "attribution": "World Bank World Development Indicators",
+      "year": "1995",
+      "indicatorCode": "SP.POP.TOTL",
+      "metricFamily": "pop",
+      "questionNote": "Americas · 1995",
+      "detail": "All residents, total population; not per person. Scope: Americas; 35 countries reporting this exact period. Countries supported by the shared picker; territories excluded. Source values retained at full precision; displays use one decimal place.",
+      "unitFormat": {
+        "prefix": "",
+        "suffix": " people",
+        "hideInQuestion": true
+      },
+      "rows": [
+        [
+          "🇺🇸",
+          "United States",
+          "266.3M",
+          1
+        ],
+        [
+          "🇧🇷",
+          "Brazil",
+          "161.7M",
+          2
+        ],
+        [
+          "🇲🇽",
+          "Mexico",
+          "90.9M",
+          3
+        ],
+        [
+          "🇨🇴",
+          "Colombia",
+          "35.8M",
+          4
+        ],
+        [
+          "🇦🇷",
+          "Argentina",
+          "35.1M",
+          5
+        ],
+        [
+          "🇨🇦",
+          "Canada",
+          "29.3M",
+          6
+        ],
+        [
+          "🇵🇪",
+          "Peru",
+          "24.3M",
+          7
+        ],
+        [
+          "🇻🇪",
+          "Venezuela",
+          "22.2M",
+          8
+        ],
+        [
+          "🇨🇱",
+          "Chile",
+          "14.5M",
+          9
+        ],
+        [
+          "🇪🇨",
+          "Ecuador",
+          "11.6M",
+          10
+        ]
+      ],
+      "options": [
+        "Total population"
+      ],
+      "boardLimit": 10,
+      "clueSample": false,
+      "boardScopeNote": "Americas; countries with reported data, territories excluded.",
+      "rankingScope": "countries-with-data",
+      "boardHintNote": "",
+      "assistData": {
+        "source": "https://api.worldbank.org/v2/country/all/indicator/SP.POP.TOTL?date=1995&format=json&per_page=400",
+        "year": "1995",
+        "geographySource": "https://unstats.un.org/unsd/methodology/m49/overview/",
+        "countries": {
+          "US": {
+            "name": "United States",
+            "rank": 1,
+            "continent": "North America"
+          },
+          "BR": {
+            "name": "Brazil",
+            "rank": 2,
+            "continent": "South America"
+          },
+          "MX": {
+            "name": "Mexico",
+            "rank": 3,
+            "continent": "North America"
+          },
+          "CO": {
+            "name": "Colombia",
+            "rank": 4,
+            "continent": "South America"
+          },
+          "AR": {
+            "name": "Argentina",
+            "rank": 5,
+            "continent": "South America"
+          },
+          "CA": {
+            "name": "Canada",
+            "rank": 6,
+            "continent": "North America"
+          },
+          "PE": {
+            "name": "Peru",
+            "rank": 7,
+            "continent": "South America"
+          },
+          "VE": {
+            "name": "Venezuela",
+            "rank": 8,
+            "continent": "South America"
+          },
+          "CL": {
+            "name": "Chile",
+            "rank": 9,
+            "continent": "South America"
+          },
+          "EC": {
+            "name": "Ecuador",
+            "rank": 10,
+            "continent": "South America"
+          },
+          "CU": {
+            "name": "Cuba",
+            "rank": 11,
+            "continent": "North America"
+          },
+          "GT": {
+            "name": "Guatemala",
+            "rank": 12,
+            "continent": "North America"
+          },
+          "DO": {
+            "name": "Dominican Republic",
+            "rank": 13,
+            "continent": "North America"
+          },
+          "BO": {
+            "name": "Bolivia",
+            "rank": 14,
+            "continent": "South America"
+          },
+          "HT": {
+            "name": "Haiti",
+            "rank": 15,
+            "continent": "North America"
+          },
+          "SV": {
+            "name": "El Salvador",
+            "rank": 16,
+            "continent": "North America"
+          },
+          "HN": {
+            "name": "Honduras",
+            "rank": 17,
+            "continent": "North America"
+          },
+          "NI": {
+            "name": "Nicaragua",
+            "rank": 18,
+            "continent": "North America"
+          },
+          "PY": {
+            "name": "Paraguay",
+            "rank": 19,
+            "continent": "South America"
+          },
+          "CR": {
+            "name": "Costa Rica",
+            "rank": 20,
+            "continent": "North America"
+          },
+          "UY": {
+            "name": "Uruguay",
+            "rank": 21,
+            "continent": "South America"
+          },
+          "PA": {
+            "name": "Panama",
+            "rank": 22,
+            "continent": "North America"
+          },
+          "JM": {
+            "name": "Jamaica",
+            "rank": 23,
+            "continent": "North America"
+          },
+          "TT": {
+            "name": "Trinidad and Tobago",
+            "rank": 24,
+            "continent": "North America"
+          },
+          "GY": {
+            "name": "Guyana",
+            "rank": 25,
+            "continent": "South America"
+          },
+          "SR": {
+            "name": "Suriname",
+            "rank": 26,
+            "continent": "South America"
+          },
+          "BS": {
+            "name": "Bahamas",
+            "rank": 27,
+            "continent": "North America"
+          },
+          "BB": {
+            "name": "Barbados",
+            "rank": 28,
+            "continent": "North America"
+          },
+          "BZ": {
+            "name": "Belize",
+            "rank": 29,
+            "continent": "North America"
+          },
+          "LC": {
+            "name": "St. Lucia",
+            "rank": 30,
+            "continent": "North America"
+          },
+          "VC": {
+            "name": "St. Vincent and the Grenadines",
+            "rank": 31,
+            "continent": "North America"
+          },
+          "GD": {
+            "name": "Grenada",
+            "rank": 32,
+            "continent": "North America"
+          },
+          "DM": {
+            "name": "Dominica",
+            "rank": 33,
+            "continent": "North America"
+          },
+          "AG": {
+            "name": "Antigua and Barbuda",
+            "rank": 34,
+            "continent": "North America"
+          },
+          "KN": {
+            "name": "St. Kitts and Nevis",
+            "rank": 35,
+            "continent": "North America"
+          }
+        }
+      },
+      "sourceScope": "Americas"
+    },
+    {
+      "answer": "Size of the economy per person",
+      "aliases": [
+        "Size of the economy per person"
+      ],
+      "hot": [],
+      "warm": [],
+      "level": "Medium",
+      "type": "ranking",
+      "source": "https://api.worldbank.org/v2/country/all/indicator/NY.GDP.PCAP.CD?date=1995&format=json&per_page=400",
+      "sourceApi": "https://api.worldbank.org/v2/country/all/indicator/NY.GDP.PCAP.CD?date=1995&format=json&per_page=400",
+      "attribution": "World Bank World Development Indicators",
+      "year": "1995",
+      "indicatorCode": "NY.GDP.PCAP.CD",
+      "metricFamily": "income",
+      "questionNote": "Most to least · Americas · 1995",
+      "detail": "GDP divided by midyear population, in current US dollars; not personal wages. Scope: Americas; 35 countries reporting this exact period. Countries supported by the shared picker; territories excluded. Source values retained at full precision; displays use one decimal place.",
+      "unitFormat": {
+        "prefix": "US$",
+        "suffix": "/person",
+        "hideInQuestion": true
+      },
+      "rows": [
+        [
+          "🇺🇸",
+          "United States",
+          "28.7K",
+          1
+        ],
+        [
+          "🇺🇾",
+          "Uruguay",
+          "6.1K",
+          8
+        ],
+        [
+          "🇸🇻",
+          "El Salvador",
+          "1.5K",
+          29
+        ],
+        [
+          "🇧🇴",
+          "Bolivia",
+          "852.8",
+          32
+        ]
+      ],
+      "options": [
+        "Size of the economy per person"
+      ],
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "rankingTitle": "Size of the economy per person"
+    }
+  ],
+  "countryGames": {
+    "oddOneOut": {
+      "answer": "People aged 65 or older (%)",
+      "aliases": [
+        "People aged 65 or older (%)"
+      ],
+      "hot": [],
+      "warm": [],
+      "level": "Easy",
+      "type": "odd-one-out",
+      "source": "https://api.worldbank.org/v2/country/all/indicator/SP.POP.65UP.TO.ZS?date=1995&format=json&per_page=400",
+      "sourceApi": "https://api.worldbank.org/v2/country/all/indicator/SP.POP.65UP.TO.ZS?date=1995&format=json&per_page=400",
+      "attribution": "World Bank World Development Indicators",
+      "year": "1995",
+      "indicatorCode": "SP.POP.65UP.TO.ZS",
+      "metricFamily": "old",
+      "questionNote": "Americas · 1995",
+      "detail": "Share of the total population aged at least 65. Scope: Americas; 35 countries reporting this exact period. Countries supported by the shared picker; territories excluded. Source values retained at full precision; displays use one decimal place.",
+      "unitFormat": {
+        "prefix": "",
+        "suffix": "%",
+        "hideInQuestion": true
+      },
+      "rows": [
+        [
+          "🇺🇾",
+          "Uruguay",
+          "12.4",
+          1
+        ],
+        [
+          "🇺🇸",
+          "United States",
+          "12.4",
+          2
+        ],
+        [
+          "🇨🇦",
+          "Canada",
+          "12.0",
+          3
+        ],
+        [
+          "🇧🇧",
+          "Barbados",
+          "11.0",
+          4
+        ],
+        [
+          "🇦🇷",
+          "Argentina",
+          "9.2",
+          5
+        ]
+      ],
+      "options": [
+        "People aged 65 or older (%)"
+      ],
+      "oddOut": {
+        "flag": "🇧🇴",
+        "country": "Bolivia",
+        "value": "4.6",
+        "rank": 19
+      }
+    }
+  },
+  "sourceDatasets": [
+    "extra/world/life/1995/americas",
+    "extra/world/urban/1995/americas",
+    "extra/world/old/1995/americas",
+    "extra/world/income/1995/americas",
+    "extra/world/pop/1995/americas"
+  ]
+}

@@ -1,0 +1,591 @@
+{
+  "schemaVersion": 1,
+  "revision": 1,
+  "id": "RUNWAY-extra-013",
+  "themeId": "runway-extra-013",
+  "theme": "A Spoonful of Sugar",
+  "status": "playable-editorial-draft; current-UI playtest pending",
+  "scoringVersion": 2,
+  "questions": [
+    {
+      "answer": "Sugar cane harvested",
+      "aliases": [
+        "Sugar cane harvested"
+      ],
+      "hot": [],
+      "warm": [],
+      "level": "Easy",
+      "type": "choice",
+      "source": "https://bulks-faostat.fao.org/production/Production_Crops_Livestock_E_All_Data_(Normalized).zip",
+      "sourceApi": "https://bulks-faostat.fao.org/production/Production_Crops_Livestock_E_All_Data_(Normalized).zip",
+      "attribution": "FAO FAOSTAT",
+      "year": "2024",
+      "indicatorCode": "FAO:156",
+      "metricFamily": "156",
+      "questionNote": "world · 2024",
+      "detail": "Total production by weight of sugar cane; not exports or consumption. FAO official, estimated and imputed observations are retained. Scope: world; 92 countries reporting this exact period. Countries supported by the shared picker; territories excluded. Source values retained at full precision; displays use one decimal place.",
+      "unitFormat": {
+        "prefix": "",
+        "suffix": " metric tons",
+        "hideInQuestion": true
+      },
+      "rows": [
+        [
+          "🇧🇷",
+          "Brazil",
+          "759.7M",
+          1
+        ],
+        [
+          "🇺🇸",
+          "United States",
+          "31.6M",
+          9
+        ],
+        [
+          "🇨🇺",
+          "Cuba",
+          "9.1M",
+          22
+        ],
+        [
+          "🇨🇷",
+          "Costa Rica",
+          "4.1M",
+          33
+        ],
+        [
+          "🇯🇵",
+          "Japan",
+          "1.2M",
+          52
+        ]
+      ],
+      "options": [
+        "Sugar cane harvested",
+        "Wheat harvested",
+        "Sugar beet harvested",
+        "Bananas harvested"
+      ],
+      "clueSample": true
+    },
+    {
+      "answer": "Sugar beet harvested",
+      "aliases": [
+        "Sugar beet harvested"
+      ],
+      "hot": [],
+      "warm": [],
+      "level": "Moderate",
+      "type": "choice",
+      "source": "https://bulks-faostat.fao.org/production/Production_Crops_Livestock_E_All_Data_(Normalized).zip",
+      "sourceApi": "https://bulks-faostat.fao.org/production/Production_Crops_Livestock_E_All_Data_(Normalized).zip",
+      "attribution": "FAO FAOSTAT",
+      "year": "2024",
+      "indicatorCode": "FAO:157",
+      "metricFamily": "157",
+      "questionNote": "world · 2024",
+      "detail": "Total production by weight of sugar beet; not exports or consumption. FAO official, estimated and imputed observations are retained. Scope: world; 62 countries reporting this exact period. Countries supported by the shared picker; territories excluded. Source values retained at full precision; displays use one decimal place.",
+      "unitFormat": {
+        "prefix": "",
+        "suffix": " metric tons",
+        "hideInQuestion": true
+      },
+      "rows": [
+        [
+          "🇷🇺",
+          "Russia",
+          "46.7M",
+          1
+        ],
+        [
+          "🇬🇧",
+          "United Kingdom",
+          "7.8M",
+          10
+        ],
+        [
+          "🇩🇰",
+          "Denmark",
+          "2.6M",
+          19
+        ],
+        [
+          "🇨🇭",
+          "Switzerland",
+          "1.1M",
+          27
+        ],
+        [
+          "🇨🇴",
+          "Colombia",
+          "30.8K",
+          42
+        ]
+      ],
+      "options": [
+        "Sugar beet harvested",
+        "Sugar cane harvested",
+        "Rice harvested",
+        "Coffee beans harvested"
+      ],
+      "clueSample": true
+    },
+    {
+      "answer": "Bananas harvested",
+      "aliases": [
+        "Bananas harvested"
+      ],
+      "hot": [],
+      "warm": [],
+      "level": "Easy",
+      "type": "odd-one-out",
+      "source": "https://bulks-faostat.fao.org/production/Production_Crops_Livestock_E_All_Data_(Normalized).zip",
+      "sourceApi": "https://bulks-faostat.fao.org/production/Production_Crops_Livestock_E_All_Data_(Normalized).zip",
+      "attribution": "FAO FAOSTAT",
+      "year": "2024",
+      "indicatorCode": "FAO:486",
+      "metricFamily": "486",
+      "questionNote": "world · 2024",
+      "detail": "Total production by weight of bananas; not exports or consumption. FAO official, estimated and imputed observations are retained. Scope: world; 134 countries reporting this exact period. Countries supported by the shared picker; territories excluded. Source values retained at full precision; displays use one decimal place.",
+      "unitFormat": {
+        "prefix": "",
+        "suffix": " metric tons",
+        "hideInQuestion": true
+      },
+      "rows": [
+        [
+          "🇮🇳",
+          "India",
+          "37.6M",
+          1
+        ],
+        [
+          "🇨🇳",
+          "China",
+          "11.8M",
+          2
+        ],
+        [
+          "🇮🇩",
+          "Indonesia",
+          "9.3M",
+          3
+        ],
+        [
+          "🇪🇨",
+          "Ecuador",
+          "7.6M",
+          4
+        ],
+        [
+          "🇧🇷",
+          "Brazil",
+          "7.0M",
+          5
+        ]
+      ],
+      "options": [
+        "Bananas harvested"
+      ],
+      "oddOut": {
+        "flag": "🇦🇴",
+        "country": "Angola",
+        "value": "5.2M",
+        "rank": 8
+      }
+    },
+    {
+      "answer": "Honey produced",
+      "aliases": [
+        "Honey produced"
+      ],
+      "hot": [],
+      "warm": [],
+      "level": "Expert",
+      "type": "free",
+      "source": "https://bulks-faostat.fao.org/production/Production_Crops_Livestock_E_All_Data_(Normalized).zip",
+      "sourceApi": "https://bulks-faostat.fao.org/production/Production_Crops_Livestock_E_All_Data_(Normalized).zip",
+      "attribution": "FAO FAOSTAT",
+      "year": "2019",
+      "indicatorCode": "FAO:1182",
+      "metricFamily": "1182",
+      "questionNote": "Europe · 2019",
+      "detail": "Total production by weight of natural honey; not exports or consumption. FAO official, estimated and imputed observations are retained. Scope: Europe; 32 countries reporting this exact period. Countries supported by the shared picker; territories excluded. Source values retained at full precision; displays use one decimal place.",
+      "unitFormat": {
+        "prefix": "",
+        "suffix": " metric tons",
+        "hideInQuestion": true
+      },
+      "rows": [
+        [
+          "🇺🇦",
+          "Ukraine",
+          "69.9K",
+          1
+        ],
+        [
+          "🇷🇺",
+          "Russia",
+          "63.5K",
+          2
+        ],
+        [
+          "🇪🇸",
+          "Spain",
+          "31.2K",
+          3
+        ],
+        [
+          "🇷🇴",
+          "Romania",
+          "25.3K",
+          4
+        ],
+        [
+          "🇩🇪",
+          "Germany",
+          "24.1K",
+          5
+        ],
+        [
+          "🇬🇷",
+          "Greece",
+          "22.6K",
+          6
+        ],
+        [
+          "🇵🇱",
+          "Poland",
+          "19.0K",
+          7
+        ],
+        [
+          "🇭🇺",
+          "Hungary",
+          "18.0K",
+          8
+        ],
+        [
+          "🇫🇷",
+          "France",
+          "15.8K",
+          9
+        ],
+        [
+          "🇮🇹",
+          "Italy",
+          "15.4K",
+          10
+        ]
+      ],
+      "options": [
+        "Honey produced"
+      ],
+      "boardLimit": 10,
+      "clueSample": false,
+      "boardScopeNote": "Europe; countries with reported data, territories excluded.",
+      "rankingScope": "countries-with-data",
+      "boardHintNote": "",
+      "assistData": {
+        "source": "https://bulks-faostat.fao.org/production/Production_Crops_Livestock_E_All_Data_(Normalized).zip",
+        "year": "2019",
+        "geographySource": "https://unstats.un.org/unsd/methodology/m49/overview/",
+        "countries": {
+          "UA": {
+            "name": "Ukraine",
+            "rank": 1,
+            "continent": "Europe"
+          },
+          "RU": {
+            "name": "Russia",
+            "rank": 2,
+            "continent": "Europe"
+          },
+          "ES": {
+            "name": "Spain",
+            "rank": 3,
+            "continent": "Europe"
+          },
+          "RO": {
+            "name": "Romania",
+            "rank": 4,
+            "continent": "Europe"
+          },
+          "DE": {
+            "name": "Germany",
+            "rank": 5,
+            "continent": "Europe"
+          },
+          "GR": {
+            "name": "Greece",
+            "rank": 6,
+            "continent": "Europe"
+          },
+          "PL": {
+            "name": "Poland",
+            "rank": 7,
+            "continent": "Europe"
+          },
+          "HU": {
+            "name": "Hungary",
+            "rank": 8,
+            "continent": "Europe"
+          },
+          "FR": {
+            "name": "France",
+            "rank": 9,
+            "continent": "Europe"
+          },
+          "IT": {
+            "name": "Italy",
+            "rank": 10,
+            "continent": "Europe"
+          },
+          "BG": {
+            "name": "Bulgaria",
+            "rank": 11,
+            "continent": "Europe"
+          },
+          "PT": {
+            "name": "Portugal",
+            "rank": 12,
+            "continent": "Europe"
+          },
+          "GB": {
+            "name": "United Kingdom",
+            "rank": 13,
+            "continent": "Europe"
+          },
+          "CZ": {
+            "name": "Czech Republic (Czechia)",
+            "rank": 14,
+            "continent": "Europe"
+          },
+          "RS": {
+            "name": "Serbia",
+            "rank": 15,
+            "continent": "Europe"
+          },
+          "LT": {
+            "name": "Lithuania",
+            "rank": 16,
+            "continent": "Europe"
+          },
+          "HR": {
+            "name": "Croatia",
+            "rank": 17,
+            "continent": "Europe"
+          },
+          "AL": {
+            "name": "Albania",
+            "rank": 18,
+            "continent": "Europe"
+          },
+          "AT": {
+            "name": "Austria",
+            "rank": 19,
+            "continent": "Europe"
+          },
+          "MD": {
+            "name": "Moldova",
+            "rank": 20,
+            "continent": "Europe"
+          },
+          "BA": {
+            "name": "Bosnia and Herzegovina",
+            "rank": 21,
+            "continent": "Europe"
+          },
+          "FI": {
+            "name": "Finland",
+            "rank": 22,
+            "continent": "Europe"
+          },
+          "BY": {
+            "name": "Belarus",
+            "rank": 23,
+            "continent": "Europe"
+          },
+          "MK": {
+            "name": "North Macedonia",
+            "rank": 24,
+            "continent": "Europe"
+          },
+          "CH": {
+            "name": "Switzerland",
+            "rank": 25,
+            "continent": "Europe"
+          },
+          "LV": {
+            "name": "Latvia",
+            "rank": 26,
+            "continent": "Europe"
+          },
+          "NO": {
+            "name": "Norway",
+            "rank": 27,
+            "continent": "Europe"
+          },
+          "DK": {
+            "name": "Denmark",
+            "rank": 28,
+            "continent": "Europe"
+          },
+          "EE": {
+            "name": "Estonia",
+            "rank": 29,
+            "continent": "Europe"
+          },
+          "SI": {
+            "name": "Slovenia",
+            "rank": 30,
+            "continent": "Europe"
+          },
+          "ME": {
+            "name": "Montenegro",
+            "rank": 31,
+            "continent": "Europe"
+          },
+          "LU": {
+            "name": "Luxembourg",
+            "rank": 32,
+            "continent": "Europe"
+          }
+        }
+      }
+    },
+    {
+      "answer": "Oranges harvested",
+      "aliases": [
+        "Oranges harvested"
+      ],
+      "hot": [],
+      "warm": [],
+      "level": "Medium",
+      "type": "ranking",
+      "source": "https://bulks-faostat.fao.org/production/Production_Crops_Livestock_E_All_Data_(Normalized).zip",
+      "sourceApi": "https://bulks-faostat.fao.org/production/Production_Crops_Livestock_E_All_Data_(Normalized).zip",
+      "attribution": "FAO FAOSTAT",
+      "year": "2024",
+      "indicatorCode": "FAO:490",
+      "metricFamily": "490",
+      "questionNote": "Most to least · world · 2024",
+      "detail": "Total production by weight of oranges; not exports or consumption. FAO official, estimated and imputed observations are retained. Scope: world; 130 countries reporting this exact period. Countries supported by the shared picker; territories excluded. Source values retained at full precision; displays use one decimal place.",
+      "unitFormat": {
+        "prefix": "",
+        "suffix": " metric tons",
+        "hideInQuestion": true
+      },
+      "rows": [
+        [
+          "🇧🇷",
+          "Brazil",
+          "15.7M",
+          1
+        ],
+        [
+          "🇿🇦",
+          "South Africa",
+          "1.7M",
+          12
+        ],
+        [
+          "🇸🇩",
+          "Sudan",
+          "185.8K",
+          33
+        ],
+        [
+          "🇲🇾",
+          "Malaysia",
+          "5.7K",
+          83
+        ]
+      ],
+      "options": [
+        "Oranges harvested"
+      ],
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "rankingTitle": "Oranges harvested"
+    }
+  ],
+  "countryGames": {
+    "oddOneOut": {
+      "answer": "Bananas harvested",
+      "aliases": [
+        "Bananas harvested"
+      ],
+      "hot": [],
+      "warm": [],
+      "level": "Easy",
+      "type": "odd-one-out",
+      "source": "https://bulks-faostat.fao.org/production/Production_Crops_Livestock_E_All_Data_(Normalized).zip",
+      "sourceApi": "https://bulks-faostat.fao.org/production/Production_Crops_Livestock_E_All_Data_(Normalized).zip",
+      "attribution": "FAO FAOSTAT",
+      "year": "2024",
+      "indicatorCode": "FAO:486",
+      "metricFamily": "486",
+      "questionNote": "world · 2024",
+      "detail": "Total production by weight of bananas; not exports or consumption. FAO official, estimated and imputed observations are retained. Scope: world; 134 countries reporting this exact period. Countries supported by the shared picker; territories excluded. Source values retained at full precision; displays use one decimal place.",
+      "unitFormat": {
+        "prefix": "",
+        "suffix": " metric tons",
+        "hideInQuestion": true
+      },
+      "rows": [
+        [
+          "🇮🇳",
+          "India",
+          "37.6M",
+          1
+        ],
+        [
+          "🇨🇳",
+          "China",
+          "11.8M",
+          2
+        ],
+        [
+          "🇮🇩",
+          "Indonesia",
+          "9.3M",
+          3
+        ],
+        [
+          "🇪🇨",
+          "Ecuador",
+          "7.6M",
+          4
+        ],
+        [
+          "🇧🇷",
+          "Brazil",
+          "7.0M",
+          5
+        ]
+      ],
+      "options": [
+        "Bananas harvested"
+      ],
+      "oddOut": {
+        "flag": "🇦🇴",
+        "country": "Angola",
+        "value": "5.2M",
+        "rank": 8
+      }
+    }
+  },
+  "sourceDatasets": [
+    "extra/world/156/2024/world",
+    "extra/world/157/2024/world",
+    "extra/world/486/2024/world",
+    "extra/world/490/2024/world",
+    "extra/world/1182/2019/europe"
+  ]
+}

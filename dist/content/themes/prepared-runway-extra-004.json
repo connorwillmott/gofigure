@@ -1,0 +1,464 @@
+{
+  "schemaVersion": 1,
+  "revision": 1,
+  "id": "RUNWAY-extra-004",
+  "themeId": "runway-extra-004",
+  "theme": "South American Summer",
+  "status": "approved",
+  "scoringVersion": 2,
+  "questions": [
+    {
+      "answer": "People per square kilometre",
+      "aliases": [
+        "People per square kilometre"
+      ],
+      "hot": [],
+      "warm": [],
+      "level": "Easy",
+      "type": "choice",
+      "source": "https://api.worldbank.org/v2/country/all/indicator/EN.POP.DNST?date=2023&format=json&per_page=400",
+      "sourceApi": "https://api.worldbank.org/v2/country/all/indicator/EN.POP.DNST?date=2023&format=json&per_page=400",
+      "attribution": "World Bank World Development Indicators",
+      "year": "2023",
+      "indicatorCode": "EN.POP.DNST",
+      "metricFamily": "density",
+      "questionNote": "South America · 2023",
+      "detail": "Total population divided by land area. Scope: South America; 12 countries reporting this exact period. Countries supported by the shared picker; territories excluded. Source values retained at full precision; displays use one decimal place.",
+      "unitFormat": {
+        "prefix": "",
+        "suffix": " people/km²",
+        "hideInQuestion": true
+      },
+      "rows": [
+        [
+          "🇨🇴",
+          "Colombia",
+          "47.2",
+          2
+        ],
+        [
+          "🇻🇪",
+          "Venezuela",
+          "32.1",
+          3
+        ],
+        [
+          "🇨🇱",
+          "Chile",
+          "26.5",
+          4
+        ],
+        [
+          "🇧🇷",
+          "Brazil",
+          "25.3",
+          6
+        ],
+        [
+          "🇺🇾",
+          "Uruguay",
+          "19.4",
+          7
+        ]
+      ],
+      "options": [
+        "People per square kilometre",
+        "People living in cities (%)",
+        "Land covered by forests (%)",
+        "Average yearly temperature"
+      ],
+      "clueSample": true
+    },
+    {
+      "answer": "People living in cities (%)",
+      "aliases": [
+        "People living in cities (%)"
+      ],
+      "hot": [],
+      "warm": [],
+      "level": "Moderate",
+      "type": "choice",
+      "source": "https://api.worldbank.org/v2/country/all/indicator/SP.URB.TOTL.IN.ZS?date=2024&format=json&per_page=400",
+      "sourceApi": "https://api.worldbank.org/v2/country/all/indicator/SP.URB.TOTL.IN.ZS?date=2024&format=json&per_page=400",
+      "attribution": "World Bank World Development Indicators",
+      "year": "2024",
+      "indicatorCode": "SP.URB.TOTL.IN.ZS",
+      "metricFamily": "urban",
+      "questionNote": "South America · 2024",
+      "detail": "Share of residents in urban areas, using national definitions. Scope: South America; 12 countries reporting this exact period. Countries supported by the shared picker; territories excluded. Source values retained at full precision; displays use one decimal place.",
+      "unitFormat": {
+        "prefix": "",
+        "suffix": "%",
+        "hideInQuestion": true
+      },
+      "rows": [
+        [
+          "🇺🇾",
+          "Uruguay",
+          "95.6",
+          1
+        ],
+        [
+          "🇻🇪",
+          "Venezuela",
+          "89.3",
+          3
+        ],
+        [
+          "🇨🇱",
+          "Chile",
+          "89.0",
+          4
+        ],
+        [
+          "🇧🇷",
+          "Brazil",
+          "87.9",
+          5
+        ],
+        [
+          "🇨🇴",
+          "Colombia",
+          "78.5",
+          7
+        ]
+      ],
+      "options": [
+        "People living in cities (%)",
+        "People under 15 (%)",
+        "Land covered by forests (%)",
+        "Workers in farming (%)"
+      ],
+      "clueSample": true
+    },
+    {
+      "answer": "Land covered by forests (%)",
+      "aliases": [
+        "Land covered by forests (%)"
+      ],
+      "hot": [],
+      "warm": [],
+      "level": "Easy",
+      "type": "odd-one-out",
+      "source": "https://api.worldbank.org/v2/country/all/indicator/AG.LND.FRST.ZS?date=2023&format=json&per_page=400",
+      "sourceApi": "https://api.worldbank.org/v2/country/all/indicator/AG.LND.FRST.ZS?date=2023&format=json&per_page=400",
+      "attribution": "World Bank World Development Indicators",
+      "year": "2023",
+      "indicatorCode": "AG.LND.FRST.ZS",
+      "metricFamily": "forest",
+      "questionNote": "South America · 2023",
+      "detail": "Forest area as a share of land area; not tree cover in cities. Scope: South America; 12 countries reporting this exact period. Countries supported by the shared picker; territories excluded. Source values retained at full precision; displays use one decimal place.",
+      "unitFormat": {
+        "prefix": "",
+        "suffix": "%",
+        "hideInQuestion": true
+      },
+      "rows": [
+        [
+          "🇸🇷",
+          "Suriname",
+          "91.7",
+          1
+        ],
+        [
+          "🇬🇾",
+          "Guyana",
+          "87.1",
+          2
+        ],
+        [
+          "🇧🇷",
+          "Brazil",
+          "58.9",
+          3
+        ],
+        [
+          "🇨🇴",
+          "Colombia",
+          "53.8",
+          4
+        ],
+        [
+          "🇻🇪",
+          "Venezuela",
+          "53.5",
+          5
+        ]
+      ],
+      "options": [
+        "Land covered by forests (%)"
+      ],
+      "oddOut": {
+        "flag": "🇺🇾",
+        "country": "Uruguay",
+        "value": "11.4",
+        "rank": 12
+      }
+    },
+    {
+      "answer": "Bananas harvested",
+      "aliases": [
+        "Bananas harvested"
+      ],
+      "hot": [],
+      "warm": [],
+      "level": "Expert",
+      "type": "free",
+      "source": "https://bulks-faostat.fao.org/production/Production_Crops_Livestock_E_All_Data_(Normalized).zip",
+      "sourceApi": "https://bulks-faostat.fao.org/production/Production_Crops_Livestock_E_All_Data_(Normalized).zip",
+      "attribution": "FAO FAOSTAT",
+      "year": "2024",
+      "indicatorCode": "FAO:486",
+      "metricFamily": "486",
+      "questionNote": "South America · 2024",
+      "detail": "Total production by weight of bananas; not exports or consumption. FAO official, estimated and imputed observations are retained. Scope: South America; 10 countries reporting this exact period. Countries supported by the shared picker; territories excluded. Source values retained at full precision; displays use one decimal place.",
+      "unitFormat": {
+        "prefix": "",
+        "suffix": " metric tons",
+        "hideInQuestion": true
+      },
+      "rows": [
+        [
+          "🇪🇨",
+          "Ecuador",
+          "7.6M",
+          1
+        ],
+        [
+          "🇧🇷",
+          "Brazil",
+          "7.0M",
+          2
+        ],
+        [
+          "🇨🇴",
+          "Colombia",
+          "2.6M",
+          3
+        ],
+        [
+          "🇵🇪",
+          "Peru",
+          "2.3M",
+          4
+        ],
+        [
+          "🇻🇪",
+          "Venezuela",
+          "533.9K",
+          5
+        ],
+        [
+          "🇧🇴",
+          "Bolivia",
+          "301.6K",
+          6
+        ],
+        [
+          "🇦🇷",
+          "Argentina",
+          "177.1K",
+          7
+        ]
+      ],
+      "options": [
+        "Bananas harvested"
+      ],
+      "boardLimit": 7,
+      "clueSample": false,
+      "boardScopeNote": "South America; countries with reported data, territories excluded.",
+      "rankingScope": "countries-with-data",
+      "boardHintNote": "",
+      "assistData": {
+        "source": "https://bulks-faostat.fao.org/production/Production_Crops_Livestock_E_All_Data_(Normalized).zip",
+        "year": "2024",
+        "geographySource": "https://unstats.un.org/unsd/methodology/m49/overview/",
+        "countries": {
+          "EC": {
+            "name": "Ecuador",
+            "rank": 1,
+            "continent": "South America"
+          },
+          "BR": {
+            "name": "Brazil",
+            "rank": 2,
+            "continent": "South America"
+          },
+          "CO": {
+            "name": "Colombia",
+            "rank": 3,
+            "continent": "South America"
+          },
+          "PE": {
+            "name": "Peru",
+            "rank": 4,
+            "continent": "South America"
+          },
+          "VE": {
+            "name": "Venezuela",
+            "rank": 5,
+            "continent": "South America"
+          },
+          "BO": {
+            "name": "Bolivia",
+            "rank": 6,
+            "continent": "South America"
+          },
+          "AR": {
+            "name": "Argentina",
+            "rank": 7,
+            "continent": "South America"
+          },
+          "PY": {
+            "name": "Paraguay",
+            "rank": 8,
+            "continent": "South America"
+          },
+          "GY": {
+            "name": "Guyana",
+            "rank": 9,
+            "continent": "South America"
+          },
+          "SR": {
+            "name": "Suriname",
+            "rank": 10,
+            "continent": "South America"
+          }
+        }
+      },
+      "sourceScope": "South America"
+    },
+    {
+      "answer": "Average yearly temperature",
+      "aliases": [
+        "Average yearly temperature"
+      ],
+      "hot": [],
+      "warm": [],
+      "level": "Medium",
+      "type": "ranking",
+      "source": "https://cckpapi.worldbank.org/cckp/v1/cru-x0.5_climatology_tas_climatology_annual_1991-2020_mean_historical_cru_ts4.08_mean/all_countries?_format=json",
+      "sourceApi": "https://cckpapi.worldbank.org/cckp/v1/cru-x0.5_climatology_tas_climatology_annual_1991-2020_mean_historical_cru_ts4.08_mean/all_countries?_format=json",
+      "attribution": "World Bank Climate Change Knowledge Portal · CRU TS4.08",
+      "year": "1991–2020",
+      "indicatorCode": "CCKP:temp",
+      "metricFamily": "temp",
+      "questionNote": "Most to least · South America · 1991–2020",
+      "detail": "Country land-area average for 1991–2020, observed CRU TS4.08 climate normal. Precipitation includes the water equivalent of snow; temperature is not the weather in a capital city. Scope: South America; 12 countries reporting this exact period. Countries supported by the shared picker; territories excluded. Source values retained at full precision; displays use one decimal place.",
+      "unitFormat": {
+        "prefix": "",
+        "suffix": " °C",
+        "hideInQuestion": true
+      },
+      "rows": [
+        [
+          "🇻🇪",
+          "Venezuela",
+          "25.8",
+          3
+        ],
+        [
+          "🇨🇴",
+          "Colombia",
+          "25.1",
+          5
+        ],
+        [
+          "🇺🇾",
+          "Uruguay",
+          "18.0",
+          10
+        ],
+        [
+          "🇨🇱",
+          "Chile",
+          "9.4",
+          12
+        ]
+      ],
+      "options": [
+        "Average yearly temperature"
+      ],
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "rankingTitle": "Average yearly temperature"
+    }
+  ],
+  "countryGames": {
+    "oddOneOut": {
+      "answer": "Land covered by forests (%)",
+      "aliases": [
+        "Land covered by forests (%)"
+      ],
+      "hot": [],
+      "warm": [],
+      "level": "Easy",
+      "type": "odd-one-out",
+      "source": "https://api.worldbank.org/v2/country/all/indicator/AG.LND.FRST.ZS?date=2023&format=json&per_page=400",
+      "sourceApi": "https://api.worldbank.org/v2/country/all/indicator/AG.LND.FRST.ZS?date=2023&format=json&per_page=400",
+      "attribution": "World Bank World Development Indicators",
+      "year": "2023",
+      "indicatorCode": "AG.LND.FRST.ZS",
+      "metricFamily": "forest",
+      "questionNote": "South America · 2023",
+      "detail": "Forest area as a share of land area; not tree cover in cities. Scope: South America; 12 countries reporting this exact period. Countries supported by the shared picker; territories excluded. Source values retained at full precision; displays use one decimal place.",
+      "unitFormat": {
+        "prefix": "",
+        "suffix": "%",
+        "hideInQuestion": true
+      },
+      "rows": [
+        [
+          "🇸🇷",
+          "Suriname",
+          "91.7",
+          1
+        ],
+        [
+          "🇬🇾",
+          "Guyana",
+          "87.1",
+          2
+        ],
+        [
+          "🇧🇷",
+          "Brazil",
+          "58.9",
+          3
+        ],
+        [
+          "🇨🇴",
+          "Colombia",
+          "53.8",
+          4
+        ],
+        [
+          "🇻🇪",
+          "Venezuela",
+          "53.5",
+          5
+        ]
+      ],
+      "options": [
+        "Land covered by forests (%)"
+      ],
+      "oddOut": {
+        "flag": "🇺🇾",
+        "country": "Uruguay",
+        "value": "11.4",
+        "rank": 12
+      }
+    }
+  },
+  "sourceDatasets": [
+    "extra/world/density/2023/south-america",
+    "extra/world/urban/2024/south-america",
+    "extra/world/forest/2023/south-america",
+    "extra/world/temp/1991-2020/south-america",
+    "extra/world/486/2024/south-america"
+  ]
+}

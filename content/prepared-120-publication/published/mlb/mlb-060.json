@@ -1,0 +1,469 @@
+{
+  "id": "MLB-060",
+  "revision": 1,
+  "theme": "The 1994 season",
+  "entity": "player",
+  "questions": [
+    {
+      "type": "choice",
+      "answer": "Home runs",
+      "rows": [
+        [
+          "",
+          "Matt Williams",
+          "43"
+        ],
+        [
+          "",
+          "Sammy Sosa",
+          "25"
+        ],
+        [
+          "",
+          "Paul Molitor",
+          "14"
+        ],
+        [
+          "",
+          "Craig Biggio",
+          "6"
+        ]
+      ],
+      "year": 1994,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=season&group=hitting&season=1994&sportIds=1&gameType=R&limit=2000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "detail": "MLB · 1994 regular season · Strike-shortened season; regular-season totals only.",
+      "questionNote": "Hitters · 1994 regular season",
+      "options": [
+        "Home runs",
+        "Doubles",
+        "Stolen bases",
+        "Walks"
+      ],
+      "sourceQuery": "hitting-1994",
+      "statKey": "homeRuns",
+      "playerIds": [
+        124326,
+        122544,
+        119236,
+        110987
+      ],
+      "alternativeStats": {
+        "doubles": [
+          16,
+          17,
+          30,
+          44
+        ],
+        "stolenBases": [
+          1,
+          22,
+          20,
+          39
+        ],
+        "baseOnBalls": [
+          33,
+          25,
+          55,
+          62
+        ]
+      },
+      "teamsByPlayer": {
+        "Matt Williams": [
+          {
+            "name": "San Francisco Giants",
+            "logo": "/mlb/logos/extra-58d558422ed81d5523a3.svg"
+          }
+        ],
+        "Sammy Sosa": [
+          {
+            "name": "Chicago Cubs",
+            "logo": "/mlb/logos/extra-46b1b2a85fce57c09ad2.svg"
+          }
+        ],
+        "Paul Molitor": [
+          {
+            "name": "Toronto Blue Jays",
+            "logo": "/mlb/logos/extra-f88f3ea1cee661bbed3c.svg"
+          }
+        ],
+        "Craig Biggio": [
+          {
+            "name": "Houston Astros",
+            "logo": "/mlb/logos/extra-93a7931fb094f85888e3.svg"
+          }
+        ]
+      }
+    },
+    {
+      "type": "choice",
+      "answer": "Starts",
+      "rows": [
+        [
+          "",
+          "Jimmy Key",
+          "25"
+        ],
+        [
+          "",
+          "Greg Maddux",
+          "25"
+        ],
+        [
+          "",
+          "Curt Schilling",
+          "13"
+        ],
+        [
+          "",
+          "Bob Welch",
+          "8"
+        ]
+      ],
+      "year": 1994,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=season&group=pitching&season=1994&sportIds=1&gameType=R&limit=2000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "detail": "MLB · 1994 regular season · Strike-shortened season; regular-season totals only.",
+      "questionNote": "Pitchers · 1994 regular season",
+      "options": [
+        "Starts",
+        "Wins",
+        "Losses",
+        "Home runs allowed"
+      ],
+      "sourceQuery": "pitching-1994",
+      "statKey": "p_gamesStarted",
+      "playerIds": [
+        117032,
+        118120,
+        121811,
+        124064
+      ],
+      "alternativeStats": {
+        "p_wins": [
+          17,
+          16,
+          2,
+          3
+        ],
+        "p_losses": [
+          4,
+          6,
+          8,
+          6
+        ],
+        "p_homeRuns": [
+          10,
+          4,
+          10,
+          10
+        ]
+      },
+      "teamsByPlayer": {
+        "Jimmy Key": [
+          {
+            "name": "New York Yankees",
+            "logo": "/mlb/logos/extra-cb75fbd861f7631fe058.svg"
+          }
+        ],
+        "Greg Maddux": [
+          {
+            "name": "Atlanta Braves",
+            "logo": "/mlb/logos/extra-e62d06dfac7250f08c10.svg"
+          }
+        ],
+        "Curt Schilling": [
+          {
+            "name": "Philadelphia Phillies",
+            "logo": "/mlb/logos/extra-a3a49b17ceb297e4534b.svg"
+          }
+        ],
+        "Bob Welch": [
+          {
+            "name": "Oakland Athletics",
+            "logo": "/mlb/logos/extra-f9c1b7de23480ec66a17.svg"
+          }
+        ]
+      }
+    },
+    {
+      "type": "odd-one-out",
+      "answer": "RBIs",
+      "rows": [
+        [
+          "",
+          "Kirby Puckett",
+          "112"
+        ],
+        [
+          "",
+          "Ken Griffey Jr.",
+          "90"
+        ],
+        [
+          "",
+          "Cal Ripken Jr.",
+          "75"
+        ],
+        [
+          "",
+          "Don Mattingly",
+          "51"
+        ],
+        [
+          "",
+          "Roberto Alomar",
+          "38"
+        ]
+      ],
+      "year": 1994,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=season&group=hitting&season=1994&sportIds=1&gameType=R&limit=2000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "detail": "MLB · 1994 regular season · Runs a hitter brings home, usually with a hit, walk or sacrifice. · Strike-shortened season; regular-season totals only.",
+      "questionNote": "Hitters · 1994 regular season",
+      "options": [],
+      "sourceQuery": "hitting-1994",
+      "statKey": "rbi",
+      "playerIds": [
+        120790,
+        115135,
+        121222,
+        118443,
+        110183
+      ],
+      "oddOut": {
+        "country": "Ozzie Smith",
+        "flag": "",
+        "value": "30",
+        "rank": 6
+      },
+      "oddPlayerId": 122439,
+      "oddThreshold": "38",
+      "entityPlural": "players",
+      "teamsByPlayer": {
+        "Kirby Puckett": [
+          {
+            "name": "Minnesota Twins",
+            "logo": "/mlb/logos/extra-aa8a696e970404c51c1e.svg"
+          }
+        ],
+        "Ken Griffey Jr.": [
+          {
+            "name": "Seattle Mariners",
+            "logo": "/mlb/logos/extra-c13b4ba06dde88250b67.svg"
+          }
+        ],
+        "Cal Ripken Jr.": [
+          {
+            "name": "Baltimore Orioles",
+            "logo": "/mlb/logos/extra-fb7a487a23ba1b50f0cf.svg"
+          }
+        ],
+        "Don Mattingly": [
+          {
+            "name": "New York Yankees",
+            "logo": "/mlb/logos/extra-cb75fbd861f7631fe058.svg"
+          }
+        ],
+        "Roberto Alomar": [
+          {
+            "name": "Toronto Blue Jays",
+            "logo": "/mlb/logos/extra-f88f3ea1cee661bbed3c.svg"
+          }
+        ],
+        "Ozzie Smith": [
+          {
+            "name": "St. Louis Cardinals",
+            "logo": "/mlb/logos/extra-f7f511fb63a9815e9289.svg"
+          }
+        ]
+      }
+    },
+    {
+      "type": "ranking",
+      "answer": "Strikeouts",
+      "rows": [
+        [
+          "",
+          "Randy Johnson",
+          "204"
+        ],
+        [
+          "",
+          "Dave Stewart",
+          "111"
+        ],
+        [
+          "",
+          "Mike Moore",
+          "62"
+        ],
+        [
+          "",
+          "Mike Hampton",
+          "24"
+        ]
+      ],
+      "year": 1994,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=season&group=pitching&season=1994&sportIds=1&gameType=R&limit=2000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "detail": "MLB · 1994 regular season · Strike-shortened season; regular-season totals only.",
+      "questionNote": "Pitchers",
+      "options": [],
+      "sourceQuery": "pitching-1994",
+      "statKey": "p_strikeOuts",
+      "playerIds": [
+        116615,
+        122775,
+        119313,
+        115399
+      ],
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "rankingTitle": "Strikeouts · 1994 regular season",
+      "teamsByPlayer": {
+        "Randy Johnson": [
+          {
+            "name": "Seattle Mariners",
+            "logo": "/mlb/logos/extra-c13b4ba06dde88250b67.svg"
+          }
+        ],
+        "Dave Stewart": [
+          {
+            "name": "Toronto Blue Jays",
+            "logo": "/mlb/logos/extra-f88f3ea1cee661bbed3c.svg"
+          }
+        ],
+        "Mike Moore": [
+          {
+            "name": "Detroit Tigers",
+            "logo": "/mlb/logos/extra-4c6c0aec006cf9a5a328.svg"
+          }
+        ],
+        "Mike Hampton": [
+          {
+            "name": "Houston Astros",
+            "logo": "/mlb/logos/extra-93a7931fb094f85888e3.svg"
+          }
+        ]
+      }
+    },
+    {
+      "type": "country-board",
+      "answer": "Hits",
+      "rows": [
+        [
+          "",
+          "Tony Gwynn",
+          "165",
+          1
+        ],
+        [
+          "",
+          "Kenny Lofton",
+          "160",
+          2
+        ],
+        [
+          "",
+          "Paul Molitor",
+          "155",
+          3
+        ],
+        [
+          "",
+          "Albert Belle",
+          "147",
+          4
+        ],
+        [
+          "",
+          "Dante Bichette",
+          "147",
+          4
+        ],
+        [
+          "",
+          "Jeff Bagwell",
+          "147",
+          4
+        ],
+        [
+          "",
+          "Hal Morris",
+          "146",
+          7
+        ]
+      ],
+      "year": 1994,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=season&group=hitting&season=1994&sportIds=1&gameType=R&limit=2000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "detail": "MLB · 1994 regular season · Strike-shortened season; regular-season totals only.",
+      "questionNote": "Hitters · 1994 regular season",
+      "options": [],
+      "sourceQuery": "hitting-1994",
+      "statKey": "hits",
+      "playerIds": [
+        115270,
+        117863,
+        119236,
+        110839,
+        110974,
+        110432,
+        119406
+      ],
+      "boardLimit": 7,
+      "boardTitle": "Top 7 MLB hitters · hits · 1994 regular season",
+      "teamsByPlayer": {
+        "Tony Gwynn": [
+          {
+            "name": "San Diego Padres",
+            "logo": "/mlb/logos/extra-a9733b64d6150124cde2.svg"
+          }
+        ],
+        "Kenny Lofton": [
+          {
+            "name": "Cleveland Indians",
+            "logo": "/mlb/logos/extra-ef4af7706b670ab1dad5.svg"
+          }
+        ],
+        "Paul Molitor": [
+          {
+            "name": "Toronto Blue Jays",
+            "logo": "/mlb/logos/extra-f88f3ea1cee661bbed3c.svg"
+          }
+        ],
+        "Albert Belle": [
+          {
+            "name": "Cleveland Indians",
+            "logo": "/mlb/logos/extra-ef4af7706b670ab1dad5.svg"
+          }
+        ],
+        "Dante Bichette": [
+          {
+            "name": "Colorado Rockies",
+            "logo": "/mlb/logos/extra-1be6e1499fbe23d09818.svg"
+          }
+        ],
+        "Jeff Bagwell": [
+          {
+            "name": "Houston Astros",
+            "logo": "/mlb/logos/extra-93a7931fb094f85888e3.svg"
+          }
+        ],
+        "Hal Morris": [
+          {
+            "name": "Cincinnati Reds",
+            "logo": "/mlb/logos/extra-757171794a111be7a803.svg"
+          }
+        ]
+      }
+    }
+  ],
+  "aliases": {},
+  "playerCatalog": "../prepared/mlb/players/mlb-060-6c12e26bca43dcc726bb.json"
+}

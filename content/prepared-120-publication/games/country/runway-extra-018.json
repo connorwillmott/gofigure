@@ -1,0 +1,716 @@
+{
+  "schemaVersion": 1,
+  "revision": 1,
+  "id": "RUNWAY-extra-018",
+  "themeId": "runway-extra-018",
+  "theme": "Forests and Chocolate",
+  "status": "playable-editorial-draft; current-UI playtest pending",
+  "scoringVersion": 2,
+  "questions": [
+    {
+      "answer": "Land covered by forests (%)",
+      "aliases": [
+        "Land covered by forests (%)"
+      ],
+      "hot": [],
+      "warm": [],
+      "level": "Easy",
+      "type": "choice",
+      "source": "https://api.worldbank.org/v2/country/all/indicator/AG.LND.FRST.ZS?date=2023&format=json&per_page=400",
+      "sourceApi": "https://api.worldbank.org/v2/country/all/indicator/AG.LND.FRST.ZS?date=2023&format=json&per_page=400",
+      "attribution": "World Bank World Development Indicators",
+      "year": "2023",
+      "indicatorCode": "AG.LND.FRST.ZS",
+      "metricFamily": "forest",
+      "questionNote": "world · 2023",
+      "detail": "Forest area as a share of land area; not tree cover in cities. Scope: world; 194 countries reporting this exact period. Countries supported by the shared picker; territories excluded. Source values retained at full precision; displays use one decimal place.",
+      "unitFormat": {
+        "prefix": "",
+        "suffix": "%",
+        "hideInQuestion": true
+      },
+      "rows": [
+        [
+          "🇫🇮",
+          "Finland",
+          "74.2",
+          12
+        ],
+        [
+          "🇮🇩",
+          "Indonesia",
+          "50.6",
+          51
+        ],
+        [
+          "🇮🇹",
+          "Italy",
+          "31.8",
+          100
+        ],
+        [
+          "🇭🇺",
+          "Hungary",
+          "22.7",
+          115
+        ],
+        [
+          "🇳🇱",
+          "Netherlands",
+          "10.9",
+          154
+        ]
+      ],
+      "options": [
+        "Land covered by forests (%)",
+        "People living in cities (%)",
+        "Land used for farming (%)",
+        "Electricity from hydropower (%)"
+      ],
+      "clueSample": true
+    },
+    {
+      "answer": "Average yearly temperature",
+      "aliases": [
+        "Average yearly temperature"
+      ],
+      "hot": [],
+      "warm": [],
+      "level": "Moderate",
+      "type": "choice",
+      "source": "https://cckpapi.worldbank.org/cckp/v1/cru-x0.5_climatology_tas_climatology_annual_1991-2020_mean_historical_cru_ts4.08_mean/all_countries?_format=json",
+      "sourceApi": "https://cckpapi.worldbank.org/cckp/v1/cru-x0.5_climatology_tas_climatology_annual_1991-2020_mean_historical_cru_ts4.08_mean/all_countries?_format=json",
+      "attribution": "World Bank Climate Change Knowledge Portal · CRU TS4.08",
+      "year": "1991–2020",
+      "indicatorCode": "CCKP:temp",
+      "metricFamily": "temp",
+      "questionNote": "world · 1991–2020",
+      "detail": "Country land-area average for 1991–2020, observed CRU TS4.08 climate normal. Precipitation includes the water equivalent of snow; temperature is not the weather in a capital city. Scope: world; 194 countries reporting this exact period. Countries supported by the shared picker; territories excluded. Source values retained at full precision; displays use one decimal place.",
+      "unitFormat": {
+        "prefix": "",
+        "suffix": " °C",
+        "hideInQuestion": true
+      },
+      "rows": [
+        [
+          "🇸🇩",
+          "Sudan",
+          "28.0",
+          15
+        ],
+        [
+          "🇸🇻",
+          "El Salvador",
+          "25.2",
+          67
+        ],
+        [
+          "🇮🇷",
+          "Iran",
+          "18.4",
+          125
+        ],
+        [
+          "🇫🇷",
+          "France",
+          "11.7",
+          148
+        ],
+        [
+          "🇨🇳",
+          "China",
+          "7.6",
+          177
+        ]
+      ],
+      "options": [
+        "Average yearly temperature",
+        "Rain and snow per year",
+        "People under 15 (%)",
+        "People living in cities (%)"
+      ],
+      "clueSample": true
+    },
+    {
+      "answer": "Summer–winter temperature difference",
+      "aliases": [
+        "Summer–winter temperature difference"
+      ],
+      "hot": [],
+      "warm": [],
+      "level": "Easy",
+      "type": "odd-one-out",
+      "source": "https://cckpapi.worldbank.org/cckp/v1/cru-x0.5_climatology_tas_climatology_seasonal_1991-2020_mean_historical_cru_ts4.08_mean/all_countries?_format=json",
+      "sourceApi": "https://cckpapi.worldbank.org/cckp/v1/cru-x0.5_climatology_tas_climatology_seasonal_1991-2020_mean_historical_cru_ts4.08_mean/all_countries?_format=json",
+      "attribution": "World Bank Climate Change Knowledge Portal · CRU TS4.08",
+      "year": "1991–2020",
+      "indicatorCode": "CCKP:season",
+      "metricFamily": "season",
+      "questionNote": "world · 1991–2020",
+      "detail": "Difference between the warmest and coolest seasonal country land-area averages in 1991–2020; not a single-day temperature range. Scope: world; 194 countries reporting this exact period. Countries supported by the shared picker; territories excluded. Source values retained at full precision; displays use one decimal place.",
+      "unitFormat": {
+        "prefix": "",
+        "suffix": " °C",
+        "hideInQuestion": true
+      },
+      "rows": [
+        [
+          "🇷🇺",
+          "Russia",
+          "36.0",
+          1
+        ],
+        [
+          "🇲🇳",
+          "Mongolia",
+          "35.0",
+          2
+        ],
+        [
+          "🇰🇿",
+          "Kazakhstan",
+          "32.1",
+          3
+        ],
+        [
+          "🇨🇦",
+          "Canada",
+          "31.1",
+          4
+        ],
+        [
+          "🇰🇵",
+          "North Korea",
+          "28.3",
+          5
+        ]
+      ],
+      "options": [
+        "Summer–winter temperature difference"
+      ],
+      "oddOut": {
+        "flag": "🇫🇮",
+        "country": "Finland",
+        "value": "22.9",
+        "rank": 14
+      }
+    },
+    {
+      "answer": "Cocoa beans harvested",
+      "aliases": [
+        "Cocoa beans harvested"
+      ],
+      "hot": [],
+      "warm": [],
+      "level": "Expert",
+      "type": "free",
+      "source": "https://bulks-faostat.fao.org/production/Production_Crops_Livestock_E_All_Data_(Normalized).zip",
+      "sourceApi": "https://bulks-faostat.fao.org/production/Production_Crops_Livestock_E_All_Data_(Normalized).zip",
+      "attribution": "FAO FAOSTAT",
+      "year": "2024",
+      "indicatorCode": "FAO:661",
+      "metricFamily": "661",
+      "questionNote": "world · 2024",
+      "detail": "Total production by weight of cocoa beans; not exports or consumption. FAO official, estimated and imputed observations are retained. Scope: world; 57 countries reporting this exact period. Countries supported by the shared picker; territories excluded. Source values retained at full precision; displays use one decimal place.",
+      "unitFormat": {
+        "prefix": "",
+        "suffix": " metric tons",
+        "hideInQuestion": true
+      },
+      "rows": [
+        [
+          "🇨🇮",
+          "Ivory Coast (Côte d’Ivoire)",
+          "1.9M",
+          1
+        ],
+        [
+          "🇮🇩",
+          "Indonesia",
+          "632.7K",
+          2
+        ],
+        [
+          "🇬🇭",
+          "Ghana",
+          "530.0K",
+          3
+        ],
+        [
+          "🇪🇨",
+          "Ecuador",
+          "403.7K",
+          4
+        ],
+        [
+          "🇳🇬",
+          "Nigeria",
+          "350.0K",
+          5
+        ],
+        [
+          "🇨🇲",
+          "Cameroon",
+          "320.0K",
+          6
+        ],
+        [
+          "🇧🇷",
+          "Brazil",
+          "297.5K",
+          7
+        ],
+        [
+          "🇵🇪",
+          "Peru",
+          "157.3K",
+          8
+        ],
+        [
+          "🇸🇱",
+          "Sierra Leone",
+          "93.7K",
+          9
+        ],
+        [
+          "🇨🇴",
+          "Colombia",
+          "67.7K",
+          10
+        ]
+      ],
+      "options": [
+        "Cocoa beans harvested"
+      ],
+      "boardLimit": 10,
+      "clueSample": false,
+      "boardScopeNote": "world; countries with reported data, territories excluded.",
+      "rankingScope": "countries-with-data",
+      "boardHintNote": "",
+      "assistData": {
+        "source": "https://bulks-faostat.fao.org/production/Production_Crops_Livestock_E_All_Data_(Normalized).zip",
+        "year": "2024",
+        "geographySource": "https://unstats.un.org/unsd/methodology/m49/overview/",
+        "countries": {
+          "CI": {
+            "name": "Ivory Coast (Côte d’Ivoire)",
+            "rank": 1,
+            "continent": "Africa"
+          },
+          "ID": {
+            "name": "Indonesia",
+            "rank": 2,
+            "continent": "Asia"
+          },
+          "GH": {
+            "name": "Ghana",
+            "rank": 3,
+            "continent": "Africa"
+          },
+          "EC": {
+            "name": "Ecuador",
+            "rank": 4,
+            "continent": "South America"
+          },
+          "NG": {
+            "name": "Nigeria",
+            "rank": 5,
+            "continent": "Africa"
+          },
+          "CM": {
+            "name": "Cameroon",
+            "rank": 6,
+            "continent": "Africa"
+          },
+          "BR": {
+            "name": "Brazil",
+            "rank": 7,
+            "continent": "South America"
+          },
+          "PE": {
+            "name": "Peru",
+            "rank": 8,
+            "continent": "South America"
+          },
+          "SL": {
+            "name": "Sierra Leone",
+            "rank": 9,
+            "continent": "Africa"
+          },
+          "CO": {
+            "name": "Colombia",
+            "rank": 10,
+            "continent": "South America"
+          },
+          "DO": {
+            "name": "Dominican Republic",
+            "rank": 11,
+            "continent": "North America"
+          },
+          "UG": {
+            "name": "Uganda",
+            "rank": 12,
+            "continent": "Africa"
+          },
+          "CD": {
+            "name": "DR Congo (Congo-Kinshasa)",
+            "rank": 13,
+            "continent": "Africa"
+          },
+          "PG": {
+            "name": "Papua New Guinea",
+            "rank": 14,
+            "continent": "Oceania"
+          },
+          "IN": {
+            "name": "India",
+            "rank": 15,
+            "continent": "Asia"
+          },
+          "LR": {
+            "name": "Liberia",
+            "rank": 16,
+            "continent": "Africa"
+          },
+          "VE": {
+            "name": "Venezuela",
+            "rank": 17,
+            "continent": "South America"
+          },
+          "MX": {
+            "name": "Mexico",
+            "rank": 18,
+            "continent": "North America"
+          },
+          "TG": {
+            "name": "Togo",
+            "rank": 19,
+            "continent": "Africa"
+          },
+          "GN": {
+            "name": "Guinea",
+            "rank": 20,
+            "continent": "Africa"
+          },
+          "MG": {
+            "name": "Madagascar",
+            "rank": 21,
+            "continent": "Africa"
+          },
+          "CG": {
+            "name": "Republic of the Congo (Congo-Brazzaville)",
+            "rank": 22,
+            "continent": "Africa"
+          },
+          "TZ": {
+            "name": "Tanzania",
+            "rank": 22,
+            "continent": "Africa"
+          },
+          "GT": {
+            "name": "Guatemala",
+            "rank": 24,
+            "continent": "North America"
+          },
+          "PH": {
+            "name": "Philippines",
+            "rank": 25,
+            "continent": "Asia"
+          },
+          "BO": {
+            "name": "Bolivia",
+            "rank": 26,
+            "continent": "South America"
+          },
+          "SB": {
+            "name": "Solomon Islands",
+            "rank": 27,
+            "continent": "Oceania"
+          },
+          "ST": {
+            "name": "Sao Tome and Principe",
+            "rank": 28,
+            "continent": "Africa"
+          },
+          "HT": {
+            "name": "Haiti",
+            "rank": 29,
+            "continent": "North America"
+          },
+          "HN": {
+            "name": "Honduras",
+            "rank": 30,
+            "continent": "North America"
+          },
+          "VN": {
+            "name": "Vietnam",
+            "rank": 31,
+            "continent": "Asia"
+          },
+          "VU": {
+            "name": "Vanuatu",
+            "rank": 31,
+            "continent": "Oceania"
+          },
+          "CU": {
+            "name": "Cuba",
+            "rank": 33,
+            "continent": "North America"
+          },
+          "LK": {
+            "name": "Sri Lanka",
+            "rank": 34,
+            "continent": "Asia"
+          },
+          "CR": {
+            "name": "Costa Rica",
+            "rank": 35,
+            "continent": "North America"
+          },
+          "DM": {
+            "name": "Dominica",
+            "rank": 35,
+            "continent": "North America"
+          },
+          "GQ": {
+            "name": "Equatorial Guinea",
+            "rank": 37,
+            "continent": "Africa"
+          },
+          "GY": {
+            "name": "Guyana",
+            "rank": 38,
+            "continent": "South America"
+          },
+          "WS": {
+            "name": "Samoa",
+            "rank": 39,
+            "continent": "Oceania"
+          },
+          "AO": {
+            "name": "Angola",
+            "rank": 40,
+            "continent": "Africa"
+          },
+          "MY": {
+            "name": "Malaysia",
+            "rank": 41,
+            "continent": "Asia"
+          },
+          "SV": {
+            "name": "El Salvador",
+            "rank": 42,
+            "continent": "North America"
+          },
+          "PA": {
+            "name": "Panama",
+            "rank": 43,
+            "continent": "North America"
+          },
+          "TT": {
+            "name": "Trinidad and Tobago",
+            "rank": 44,
+            "continent": "North America"
+          },
+          "VC": {
+            "name": "St. Vincent and the Grenadines",
+            "rank": 45,
+            "continent": "North America"
+          },
+          "BZ": {
+            "name": "Belize",
+            "rank": 46,
+            "continent": "North America"
+          },
+          "FJ": {
+            "name": "Fiji",
+            "rank": 47,
+            "continent": "Oceania"
+          },
+          "GD": {
+            "name": "Grenada",
+            "rank": 48,
+            "continent": "North America"
+          },
+          "JM": {
+            "name": "Jamaica",
+            "rank": 49,
+            "continent": "North America"
+          },
+          "TL": {
+            "name": "Timor-Leste",
+            "rank": 50,
+            "continent": "Asia"
+          },
+          "CF": {
+            "name": "Central African Republic",
+            "rank": 51,
+            "continent": "Africa"
+          },
+          "TH": {
+            "name": "Thailand",
+            "rank": 52,
+            "continent": "Asia"
+          },
+          "GA": {
+            "name": "Gabon",
+            "rank": 53,
+            "continent": "Africa"
+          },
+          "KM": {
+            "name": "Comoros",
+            "rank": 54,
+            "continent": "Africa"
+          },
+          "FM": {
+            "name": "Micronesia",
+            "rank": 55,
+            "continent": "Oceania"
+          },
+          "LC": {
+            "name": "St. Lucia",
+            "rank": 56,
+            "continent": "North America"
+          },
+          "SR": {
+            "name": "Suriname",
+            "rank": 57,
+            "continent": "South America"
+          }
+        }
+      }
+    },
+    {
+      "answer": "Forest area",
+      "aliases": [
+        "Forest area"
+      ],
+      "hot": [],
+      "warm": [],
+      "level": "Medium",
+      "type": "ranking",
+      "source": "https://api.worldbank.org/v2/country/all/indicator/AG.LND.FRST.K2?date=2023&format=json&per_page=400",
+      "sourceApi": "https://api.worldbank.org/v2/country/all/indicator/AG.LND.FRST.K2?date=2023&format=json&per_page=400",
+      "attribution": "World Bank World Development Indicators",
+      "year": "2023",
+      "indicatorCode": "AG.LND.FRST.K2",
+      "metricFamily": "forest_area",
+      "questionNote": "Most to least · South America · 2023",
+      "detail": "Total forest area, excluding agricultural and urban tree stands. Scope: South America; 12 countries reporting this exact period. Countries supported by the shared picker; territories excluded. Source values retained at full precision; displays use one decimal place.",
+      "unitFormat": {
+        "prefix": "",
+        "suffix": " km²",
+        "hideInQuestion": true
+      },
+      "rows": [
+        [
+          "🇧🇴",
+          "Bolivia",
+          "548.5K",
+          4
+        ],
+        [
+          "🇦🇷",
+          "Argentina",
+          "469.6K",
+          6
+        ],
+        [
+          "🇨🇱",
+          "Chile",
+          "181.7K",
+          8
+        ],
+        [
+          "🇺🇾",
+          "Uruguay",
+          "19.9K",
+          12
+        ]
+      ],
+      "options": [
+        "Forest area"
+      ],
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "rankingTitle": "Forest area"
+    }
+  ],
+  "countryGames": {
+    "oddOneOut": {
+      "answer": "Summer–winter temperature difference",
+      "aliases": [
+        "Summer–winter temperature difference"
+      ],
+      "hot": [],
+      "warm": [],
+      "level": "Easy",
+      "type": "odd-one-out",
+      "source": "https://cckpapi.worldbank.org/cckp/v1/cru-x0.5_climatology_tas_climatology_seasonal_1991-2020_mean_historical_cru_ts4.08_mean/all_countries?_format=json",
+      "sourceApi": "https://cckpapi.worldbank.org/cckp/v1/cru-x0.5_climatology_tas_climatology_seasonal_1991-2020_mean_historical_cru_ts4.08_mean/all_countries?_format=json",
+      "attribution": "World Bank Climate Change Knowledge Portal · CRU TS4.08",
+      "year": "1991–2020",
+      "indicatorCode": "CCKP:season",
+      "metricFamily": "season",
+      "questionNote": "world · 1991–2020",
+      "detail": "Difference between the warmest and coolest seasonal country land-area averages in 1991–2020; not a single-day temperature range. Scope: world; 194 countries reporting this exact period. Countries supported by the shared picker; territories excluded. Source values retained at full precision; displays use one decimal place.",
+      "unitFormat": {
+        "prefix": "",
+        "suffix": " °C",
+        "hideInQuestion": true
+      },
+      "rows": [
+        [
+          "🇷🇺",
+          "Russia",
+          "36.0",
+          1
+        ],
+        [
+          "🇲🇳",
+          "Mongolia",
+          "35.0",
+          2
+        ],
+        [
+          "🇰🇿",
+          "Kazakhstan",
+          "32.1",
+          3
+        ],
+        [
+          "🇨🇦",
+          "Canada",
+          "31.1",
+          4
+        ],
+        [
+          "🇰🇵",
+          "North Korea",
+          "28.3",
+          5
+        ]
+      ],
+      "options": [
+        "Summer–winter temperature difference"
+      ],
+      "oddOut": {
+        "flag": "🇫🇮",
+        "country": "Finland",
+        "value": "22.9",
+        "rank": 14
+      }
+    }
+  },
+  "sourceDatasets": [
+    "extra/world/forest/2023/world",
+    "extra/world/temp/1991-2020/world",
+    "extra/world/season/1991-2020/world",
+    "extra/world/forest_area/2023/south-america",
+    "extra/world/661/2024/world"
+  ]
+}

@@ -1,0 +1,296 @@
+{
+  "id": "POP-035",
+  "revision": 1,
+  "theme": "Jurassic Park · Welcome to the Park",
+  "area": "Movies",
+  "hook": "Familiar clues, surprising numbers and a five-guess finish.",
+  "entity": "answer",
+  "entities": "answers",
+  "questions": [
+    {
+      "type": "choice",
+      "answer": "Reported budget in millions of dollars",
+      "prompt": "What do the numbers show?",
+      "rows": [
+        [
+          "",
+          "Jurassic Park",
+          "63"
+        ],
+        [
+          "",
+          "The Lost World: Jurassic Park",
+          "75"
+        ],
+        [
+          "",
+          "Jurassic Park III",
+          "93"
+        ],
+        [
+          "",
+          "Jurassic World",
+          "215"
+        ]
+      ],
+      "options": [
+        "Running time in minutes",
+        "Reported budget in millions of dollars",
+        "Worldwide box office in millions of dollars",
+        "US cinemas at first opening"
+      ],
+      "year": "Source snapshot · December 9, 2026",
+      "source": "https://www.the-numbers.com/movies/franchise/Jurassic-Park",
+      "attribution": "The Numbers · Nash Information Services",
+      "additionalSources": [
+        {
+          "url": "https://www.the-numbers.com/movie/Jurassic-Park-(1993)",
+          "label": "runtime-jurassic-0.html"
+        }
+      ],
+      "sourceKeys": [
+        "tn-jurassic.html",
+        "runtime-jurassic-0.html"
+      ],
+      "detail": "These are reported production-budget estimates in millions of US dollars, rounded to the nearest million. Budget estimates are not a film’s eventual ticket sales. The Numbers is the provider; estimates can differ elsewhere.",
+      "questionNote": "Four films · numbers rounded where needed",
+      "hideRows": false
+    },
+    {
+      "type": "choice",
+      "answer": "Steven Spielberg",
+      "prompt": "Who directed Jurassic Park (1993)?",
+      "rows": [],
+      "options": [
+        "Steven Spielberg",
+        "Christopher Nolan",
+        "Tim Burton",
+        "James Cameron"
+      ],
+      "year": "Source snapshot · December 9, 2026",
+      "source": "https://www.the-numbers.com/movie/Jurassic-Park-(1993)",
+      "attribution": "The Numbers · Nash Information Services",
+      "additionalSources": [],
+      "sourceKeys": [
+        "cast-jurassic.html"
+      ],
+      "detail": "The original theatrical film credits Steven Spielberg as director.",
+      "questionNote": "Director · original theatrical film",
+      "hideRows": true
+    },
+    {
+      "type": "odd-one-out",
+      "answer": "Back to the Future",
+      "prompt": "Which film was not directed by Steven Spielberg?",
+      "rows": [
+        [
+          "",
+          "Jurassic Park",
+          "Steven Spielberg"
+        ],
+        [
+          "",
+          "Jaws",
+          "Steven Spielberg"
+        ],
+        [
+          "",
+          "E.T. the Extra-Terrestrial",
+          "Steven Spielberg"
+        ]
+      ],
+      "options": [],
+      "year": "Source snapshot · December 9, 2026",
+      "source": "https://www.the-numbers.com/movie/Jurassic-Park-(1993)",
+      "attribution": "The Numbers · Nash Information Services",
+      "additionalSources": [
+        {
+          "url": "https://www.the-numbers.com/movie/Jaws-(1975)",
+          "label": "jaws.html"
+        },
+        {
+          "url": "https://www.the-numbers.com/movie/ET-The-Extra-Terrestrial-(1982)",
+          "label": "director-et.html"
+        },
+        {
+          "url": "https://www.the-numbers.com/movie/Back-to-the-Future-(1985)",
+          "label": "cast-back.html"
+        }
+      ],
+      "sourceKeys": [
+        "cast-jurassic.html",
+        "jaws.html",
+        "director-et.html",
+        "cast-back.html"
+      ],
+      "detail": "The three matching films credit Steven Spielberg as director. Back to the Future credits another director. Producer, writer and executive-producer credits do not count as directing.",
+      "questionNote": "",
+      "oddRule": true,
+      "oddOut": {
+        "flag": "",
+        "country": "Back to the Future",
+        "value": "Different set"
+      }
+    },
+    {
+      "type": "ranking",
+      "answer": "Theatrical films · running time in minutes",
+      "prompt": "Rank from longest to shortest",
+      "rows": [
+        [
+          "",
+          "Jurassic World Dominion",
+          "147"
+        ],
+        [
+          "",
+          "Jurassic World Rebirth",
+          "134"
+        ],
+        [
+          "",
+          "Jurassic World",
+          "124"
+        ],
+        [
+          "",
+          "Jurassic Park III",
+          "92"
+        ]
+      ],
+      "options": [],
+      "year": "Source snapshot · December 9, 2026",
+      "source": "https://en.wikipedia.org/wiki/Jurassic_Park_III",
+      "attribution": "Wikipedia · cited film runtime references",
+      "additionalSources": [
+        {
+          "url": "https://en.wikipedia.org/wiki/Jurassic_World",
+          "label": "wr-jurassic-3.html"
+        },
+        {
+          "url": "https://en.wikipedia.org/wiki/Jurassic_World_Rebirth",
+          "label": "wr-jurassic-rebirth.html"
+        },
+        {
+          "url": "https://en.wikipedia.org/wiki/Jurassic_World_Dominion",
+          "label": "wr-jurassic-dominion.html"
+        }
+      ],
+      "sourceKeys": [
+        "wr-jurassic-2.html",
+        "wr-jurassic-3.html",
+        "wr-jurassic-rebirth.html",
+        "wr-jurassic-dominion.html"
+      ],
+      "detail": "Longest to shortest. Whole-minute theatrical runtimes are taken from the cited film references, which identify their classification/catalogue sources. Extended editions and director’s cuts are excluded. Rocky IV, where present, uses its 91-minute theatrical cut.",
+      "questionNote": "Theatrical films · no extended cuts",
+      "rankingTitle": "Theatrical films · running time in minutes",
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "rankingDirection": "descending"
+    },
+    {
+      "type": "country-board",
+      "answer": "Characters behind these 7 actors",
+      "prompt": "Name any five",
+      "rows": [
+        [
+          "",
+          "Alan Grant",
+          ""
+        ],
+        [
+          "",
+          "Ellie Sattler",
+          ""
+        ],
+        [
+          "",
+          "Ian Malcolm",
+          ""
+        ],
+        [
+          "",
+          "John Hammond",
+          ""
+        ],
+        [
+          "",
+          "Dennis Nedry",
+          ""
+        ],
+        [
+          "",
+          "Tim Murphy",
+          ""
+        ],
+        [
+          "",
+          "Lex Murphy",
+          ""
+        ]
+      ],
+      "options": [],
+      "year": "Source snapshot · December 9, 2026",
+      "source": "https://www.the-numbers.com/movie/Jurassic-Park-(1993)",
+      "attribution": "The Numbers · Nash Information Services",
+      "additionalSources": [
+        {
+          "url": "https://en.wikipedia.org/wiki/Jurassic_Park_(film)",
+          "label": "wiki-jurassic.html"
+        }
+      ],
+      "sourceKeys": [
+        "cast-jurassic.html",
+        "wiki-jurassic.html"
+      ],
+      "detail": "Jurassic Park (1993). Each gray clue identifies exactly one answer in this explicitly stated 7-pair puzzle. This is not a claim that these are the entire cast. Original English-language credits are intended.",
+      "questionNote": "Jurassic Park · 1993 film",
+      "boardTitle": "Characters behind these 7 actors",
+      "boardLimit": 7,
+      "unrankedBoard": true,
+      "hideBoardValues": true,
+      "boardClues": [
+        "Sam Neill",
+        "Laura Dern",
+        "Jeff Goldblum",
+        "Richard Attenborough",
+        "Wayne Knight",
+        "Joseph Mazzello",
+        "Ariana Richards"
+      ],
+      "boardHintNote": "Use the gray clues beside the hidden answers."
+    }
+  ],
+  "guessNames": [
+    "Alan Grant",
+    "Ellie Sattler",
+    "Ian Malcolm",
+    "John Hammond",
+    "Dennis Nedry",
+    "Tim Murphy",
+    "Lex Murphy",
+    "Robert Muldoon",
+    "Donald Gennaro",
+    "Dr. Wu",
+    "Arnold",
+    "Harding",
+    "Rostagno",
+    "Dodgson"
+  ],
+  "aliases": {
+    "grant": "alan grant",
+    "sattler": "ellie sattler",
+    "malcolm": "ian malcolm",
+    "hammond": "john hammond",
+    "nedry": "dennis nedry",
+    "dr alan grant": "alan grant",
+    "tim": "tim murphy",
+    "lex": "lex murphy"
+  },
+  "editorialNotes": "Board has an explicit clue for every target, rather than an unexplained subset of a cast. Earlier rounds expose at most a small number of board identities; the full answer set stays hidden. Numeric quantities have distinct meanings, and source snapshots do not imply projected future totals."
+}

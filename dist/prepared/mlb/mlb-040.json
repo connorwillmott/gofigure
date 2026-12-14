@@ -1,0 +1,477 @@
+{
+  "id": "MLB-040",
+  "revision": 1,
+  "theme": "The 2000 season",
+  "entity": "player",
+  "questions": [
+    {
+      "type": "choice",
+      "answer": "Walks",
+      "rows": [
+        [
+          "",
+          "Andruw Jones",
+          "59"
+        ],
+        [
+          "",
+          "Tony Womack",
+          "30"
+        ],
+        [
+          "",
+          "Orlando Cabrera",
+          "25"
+        ],
+        [
+          "",
+          "Garret Anderson",
+          "24"
+        ]
+      ],
+      "year": 2000,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=season&group=hitting&season=2000&sportIds=1&gameType=R&limit=2000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "detail": "MLB · 2000 regular season · Times a hitter reaches first base on four balls.",
+      "questionNote": "Hitters · 2000 regular season",
+      "options": [
+        "Walks",
+        "Home runs",
+        "Doubles",
+        "Stolen bases"
+      ],
+      "sourceQuery": "hitting-2000",
+      "statKey": "baseOnBalls",
+      "playerIds": [
+        116662,
+        124523,
+        111851,
+        110236
+      ],
+      "alternativeStats": {
+        "homeRuns": [
+          36,
+          7,
+          13,
+          35
+        ],
+        "doubles": [
+          36,
+          21,
+          25,
+          40
+        ],
+        "stolenBases": [
+          21,
+          45,
+          4,
+          7
+        ]
+      },
+      "teamsByPlayer": {
+        "Andruw Jones": [
+          {
+            "name": "Atlanta Braves",
+            "logo": "/mlb/logos/extra-e62d06dfac7250f08c10.svg"
+          }
+        ],
+        "Tony Womack": [
+          {
+            "name": "Arizona Diamondbacks",
+            "logo": "/mlb/logos/extra-bb528847bad2b555ad0f.svg"
+          }
+        ],
+        "Orlando Cabrera": [
+          {
+            "name": "Montreal Expos",
+            "logo": "/mlb/logos/extra-371ff6de26734af63f01.svg"
+          }
+        ],
+        "Garret Anderson": [
+          {
+            "name": "Anaheim Angels",
+            "logo": "/mlb/logos/extra-889229544370814bb8aa.svg"
+          }
+        ]
+      }
+    },
+    {
+      "type": "choice",
+      "answer": "Wins",
+      "rows": [
+        [
+          "",
+          "Andy Pettitte",
+          "19"
+        ],
+        [
+          "",
+          "Mike Hampton",
+          "15"
+        ],
+        [
+          "",
+          "Freddy Garcia",
+          "9"
+        ],
+        [
+          "",
+          "David Cone",
+          "4"
+        ]
+      ],
+      "year": 2000,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=season&group=pitching&season=2000&sportIds=1&gameType=R&limit=2000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "detail": "MLB · 2000 regular season",
+      "questionNote": "Pitchers · 2000 regular season",
+      "options": [
+        "Wins",
+        "Losses",
+        "Home runs allowed",
+        "Starts"
+      ],
+      "sourceQuery": "pitching-2000",
+      "statKey": "p_wins",
+      "playerIds": [
+        120485,
+        115399,
+        150119,
+        112552
+      ],
+      "alternativeStats": {
+        "p_losses": [
+          9,
+          10,
+          5,
+          14
+        ],
+        "p_homeRuns": [
+          17,
+          10,
+          16,
+          25
+        ],
+        "p_gamesStarted": [
+          32,
+          33,
+          20,
+          29
+        ]
+      },
+      "teamsByPlayer": {
+        "Andy Pettitte": [
+          {
+            "name": "New York Yankees",
+            "logo": "/mlb/logos/extra-cb75fbd861f7631fe058.svg"
+          }
+        ],
+        "Mike Hampton": [
+          {
+            "name": "New York Mets",
+            "logo": "/mlb/logos/extra-369b0a535f88c07abada.svg"
+          }
+        ],
+        "Freddy Garcia": [
+          {
+            "name": "Seattle Mariners",
+            "logo": "/mlb/logos/extra-c13b4ba06dde88250b67.svg"
+          }
+        ],
+        "David Cone": [
+          {
+            "name": "New York Yankees",
+            "logo": "/mlb/logos/extra-cb75fbd861f7631fe058.svg"
+          }
+        ]
+      }
+    },
+    {
+      "type": "odd-one-out",
+      "answer": "Hits",
+      "rows": [
+        [
+          "",
+          "Todd Helton",
+          "216"
+        ],
+        [
+          "",
+          "Gary Sheffield",
+          "163"
+        ],
+        [
+          "",
+          "Will Clark",
+          "136"
+        ],
+        [
+          "",
+          "Trot Nixon",
+          "118"
+        ],
+        [
+          "",
+          "Craig Biggio",
+          "101"
+        ]
+      ],
+      "year": 2000,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=season&group=hitting&season=2000&sportIds=1&gameType=R&limit=2000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "detail": "MLB · 2000 regular season",
+      "questionNote": "Hitters · 2000 regular season",
+      "options": [],
+      "sourceQuery": "hitting-2000",
+      "statKey": "hits",
+      "playerIds": [
+        115732,
+        122111,
+        112345,
+        119811,
+        110987
+      ],
+      "oddOut": {
+        "country": "José Canseco",
+        "flag": "",
+        "value": "83",
+        "rank": 6
+      },
+      "oddPlayerId": 111962,
+      "oddThreshold": "101",
+      "entityPlural": "players",
+      "teamsByPlayer": {
+        "Todd Helton": [
+          {
+            "name": "Colorado Rockies",
+            "logo": "/mlb/logos/extra-1be6e1499fbe23d09818.svg"
+          }
+        ],
+        "Gary Sheffield": [
+          {
+            "name": "Los Angeles Dodgers",
+            "logo": "/mlb/logos/extra-611264e40bb4b4d7f7f6.svg"
+          }
+        ],
+        "Will Clark": [
+          {
+            "name": "Baltimore Orioles",
+            "logo": "/mlb/logos/extra-acf1cf781970ed7d981e.svg"
+          },
+          {
+            "name": "St. Louis Cardinals",
+            "logo": "/mlb/logos/extra-f7f511fb63a9815e9289.svg"
+          }
+        ],
+        "Trot Nixon": [
+          {
+            "name": "Boston Red Sox",
+            "logo": "/mlb/logos/extra-c60ab548e0f0841fdbb0.svg"
+          }
+        ],
+        "Craig Biggio": [
+          {
+            "name": "Houston Astros",
+            "logo": "/mlb/logos/extra-57317aa62a19118a71ae.svg"
+          }
+        ],
+        "José Canseco": [
+          {
+            "name": "Tampa Bay Devil Rays",
+            "logo": "/mlb/logos/extra-e09fdf6558dcb411eb88.svg"
+          },
+          {
+            "name": "New York Yankees",
+            "logo": "/mlb/logos/extra-cb75fbd861f7631fe058.svg"
+          }
+        ]
+      }
+    },
+    {
+      "type": "ranking",
+      "answer": "Home runs",
+      "rows": [
+        [
+          "",
+          "Barry Bonds",
+          "49"
+        ],
+        [
+          "",
+          "Adrian Beltré",
+          "20"
+        ],
+        [
+          "",
+          "Adam Kennedy",
+          "9"
+        ],
+        [
+          "",
+          "Mark McLemore",
+          "3"
+        ]
+      ],
+      "year": 2000,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=season&group=hitting&season=2000&sportIds=1&gameType=R&limit=2000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "detail": "MLB · 2000 regular season",
+      "questionNote": "Hitters",
+      "options": [],
+      "sourceQuery": "hitting-2000",
+      "statKey": "homeRuns",
+      "playerIds": [
+        111188,
+        134181,
+        150456,
+        118808
+      ],
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "rankingTitle": "Home runs · 2000 regular season",
+      "teamsByPlayer": {
+        "Barry Bonds": [
+          {
+            "name": "San Francisco Giants",
+            "logo": "/mlb/logos/extra-29904e9e9813c54f3d7d.svg"
+          }
+        ],
+        "Adrian Beltré": [
+          {
+            "name": "Los Angeles Dodgers",
+            "logo": "/mlb/logos/extra-611264e40bb4b4d7f7f6.svg"
+          }
+        ],
+        "Adam Kennedy": [
+          {
+            "name": "Anaheim Angels",
+            "logo": "/mlb/logos/extra-889229544370814bb8aa.svg"
+          }
+        ],
+        "Mark McLemore": [
+          {
+            "name": "Seattle Mariners",
+            "logo": "/mlb/logos/extra-c13b4ba06dde88250b67.svg"
+          }
+        ]
+      }
+    },
+    {
+      "type": "country-board",
+      "answer": "Strikeouts",
+      "rows": [
+        [
+          "",
+          "Randy Johnson",
+          "347",
+          1
+        ],
+        [
+          "",
+          "Pedro Martínez",
+          "284",
+          2
+        ],
+        [
+          "",
+          "Chan Ho Park",
+          "217",
+          3
+        ],
+        [
+          "",
+          "Kevin Brown",
+          "216",
+          4
+        ],
+        [
+          "",
+          "Bartolo Colon",
+          "212",
+          5
+        ],
+        [
+          "",
+          "Mike Mussina",
+          "210",
+          6
+        ],
+        [
+          "",
+          "Ryan Dempster",
+          "209",
+          7
+        ]
+      ],
+      "year": 2000,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=season&group=pitching&season=2000&sportIds=1&gameType=R&limit=2000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "detail": "MLB · 2000 regular season",
+      "questionNote": "Pitchers · 2000 regular season",
+      "options": [],
+      "sourceQuery": "pitching-2000",
+      "statKey": "p_strikeOuts",
+      "playerIds": [
+        116615,
+        118377,
+        120221,
+        111554,
+        112526,
+        119608,
+        133225
+      ],
+      "boardLimit": 7,
+      "boardTitle": "Top 7 MLB pitchers · strikeouts · 2000 regular season",
+      "teamsByPlayer": {
+        "Randy Johnson": [
+          {
+            "name": "Arizona Diamondbacks",
+            "logo": "/mlb/logos/extra-bb528847bad2b555ad0f.svg"
+          }
+        ],
+        "Pedro Martínez": [
+          {
+            "name": "Boston Red Sox",
+            "logo": "/mlb/logos/extra-c60ab548e0f0841fdbb0.svg"
+          }
+        ],
+        "Chan Ho Park": [
+          {
+            "name": "Los Angeles Dodgers",
+            "logo": "/mlb/logos/extra-611264e40bb4b4d7f7f6.svg"
+          }
+        ],
+        "Kevin Brown": [
+          {
+            "name": "Los Angeles Dodgers",
+            "logo": "/mlb/logos/extra-611264e40bb4b4d7f7f6.svg"
+          }
+        ],
+        "Bartolo Colon": [
+          {
+            "name": "Cleveland Indians",
+            "logo": "/mlb/logos/extra-ef4af7706b670ab1dad5.svg"
+          }
+        ],
+        "Mike Mussina": [
+          {
+            "name": "Baltimore Orioles",
+            "logo": "/mlb/logos/extra-acf1cf781970ed7d981e.svg"
+          }
+        ],
+        "Ryan Dempster": [
+          {
+            "name": "Florida Marlins",
+            "logo": "/mlb/logos/extra-c4b58d86b17acd41d775.svg"
+          }
+        ]
+      }
+    }
+  ],
+  "aliases": {},
+  "playerCatalog": "../prepared/mlb/players/mlb-040-5010332285b5f4f331f6.json"
+}

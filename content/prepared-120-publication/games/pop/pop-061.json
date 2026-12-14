@@ -1,0 +1,277 @@
+{
+  "id": "POP-061",
+  "revision": 1,
+  "theme": "Daft Punk · Discovery",
+  "area": "Music",
+  "hook": "Familiar clues, surprising numbers and a five-guess finish.",
+  "entity": "answer",
+  "entities": "answers",
+  "questions": [
+    {
+      "type": "choice",
+      "answer": "Give Life Back to Music",
+      "prompt": "Which song opens Random Access Memories?",
+      "rows": [],
+      "options": [
+        "Give Life Back to Music",
+        "The Game of Love",
+        "Within",
+        "Lose Yourself to Dance"
+      ],
+      "year": "Source snapshot · December 9, 2026",
+      "source": "https://itunes.apple.com/lookup?id=617154241&entity=song&country=us&limit=200",
+      "attribution": "Apple Music / iTunes",
+      "additionalSources": [],
+      "sourceKeys": [
+        "tracks-daft-1.json"
+      ],
+      "detail": "The cited Apple album edition lists Give Life Back to Music as disc 1, track 1. Album sequencing is intended, not single release order.",
+      "questionNote": "Opening track · cited album edition",
+      "hideRows": true
+    },
+    {
+      "type": "choice",
+      "answer": "Random Access Memories",
+      "prompt": "Which of these albums includes Get Lucky?",
+      "rows": [],
+      "options": [
+        "Random Access Memories",
+        "Discovery",
+        "Homework",
+        "Human After All"
+      ],
+      "year": "Source snapshot · December 9, 2026",
+      "source": "https://itunes.apple.com/lookup?id=617154241&entity=song&country=us&limit=200",
+      "attribution": "Apple Music / iTunes",
+      "additionalSources": [
+        {
+          "url": "https://itunes.apple.com/lookup?id=697194953&entity=song&country=us&limit=200",
+          "label": "tracks-daft-0.json"
+        },
+        {
+          "url": "https://itunes.apple.com/lookup?id=696884422&entity=song&country=us&limit=200",
+          "label": "tracks-daft-2.json"
+        }
+      ],
+      "sourceKeys": [
+        "tracks-daft-1.json",
+        "tracks-daft-0.json",
+        "tracks-daft-2.json"
+      ],
+      "detail": "Get Lucky appears on the cited Random Access Memories edition. The choices refer to the named album editions, not later greatest-hits collections.",
+      "questionNote": "Studio album · cited edition",
+      "hideRows": true
+    },
+    {
+      "type": "odd-one-out",
+      "answer": "Contact",
+      "prompt": "Which song is not on Homework?",
+      "rows": [
+        [
+          "",
+          "Daftendirekt",
+          "Homework"
+        ],
+        [
+          "",
+          "Wdpk 837 FM",
+          "Homework"
+        ],
+        [
+          "",
+          "Revolution 909",
+          "Homework"
+        ]
+      ],
+      "options": [],
+      "year": "Source snapshot · December 9, 2026",
+      "source": "https://itunes.apple.com/lookup?id=696884422&entity=song&country=us&limit=200",
+      "attribution": "Apple Music / iTunes",
+      "additionalSources": [
+        {
+          "url": "https://itunes.apple.com/lookup?id=617154241&entity=song&country=us&limit=200",
+          "label": "tracks-daft-1.json"
+        }
+      ],
+      "sourceKeys": [
+        "tracks-daft-2.json",
+        "tracks-daft-1.json"
+      ],
+      "detail": "The three matching songs are on Homework; Contact is on Random Access Memories. Only these cited editions are being compared.",
+      "questionNote": "",
+      "oddRule": true,
+      "oddOut": {
+        "flag": "",
+        "country": "Contact",
+        "value": "Random Access Memories"
+      }
+    },
+    {
+      "type": "ranking",
+      "answer": "Random Access Memories · song length",
+      "prompt": "Rank from longest to shortest",
+      "rows": [
+        [
+          "",
+          "Giorgio by Moroder",
+          "9:05"
+        ],
+        [
+          "",
+          "Lose Yourself to Dance",
+          "5:54"
+        ],
+        [
+          "",
+          "Beyond",
+          "4:50"
+        ],
+        [
+          "",
+          "Within",
+          "3:49"
+        ]
+      ],
+      "options": [],
+      "year": "Source snapshot · December 9, 2026",
+      "source": "https://itunes.apple.com/lookup?id=617154241&entity=song&country=us&limit=200",
+      "attribution": "Apple Music / iTunes",
+      "additionalSources": [],
+      "sourceKeys": [
+        "tracks-daft-1.json"
+      ],
+      "detail": "Longest to shortest using the exact trackTimeMillis values in the cited Apple edition; displayed lengths are rounded to the nearest second. Remixes and live versions are excluded unless named in the track title.",
+      "questionNote": "",
+      "rankingTitle": "Random Access Memories · song length",
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "rankingDirection": "descending"
+    },
+    {
+      "type": "country-board",
+      "answer": "First 10 tracks · Discovery",
+      "prompt": "Name any five",
+      "rows": [
+        [
+          "",
+          "One More Time",
+          "1"
+        ],
+        [
+          "",
+          "Aerodynamic",
+          "2"
+        ],
+        [
+          "",
+          "Digital Love",
+          "3"
+        ],
+        [
+          "",
+          "Harder Better Faster Stronger",
+          "4"
+        ],
+        [
+          "",
+          "Crescendolls",
+          "5"
+        ],
+        [
+          "",
+          "Nightvision",
+          "6"
+        ],
+        [
+          "",
+          "Superheroes",
+          "7"
+        ],
+        [
+          "",
+          "High Life",
+          "8"
+        ],
+        [
+          "",
+          "Something About Us",
+          "9"
+        ],
+        [
+          "",
+          "Voyager",
+          "10"
+        ]
+      ],
+      "options": [],
+      "year": "Source snapshot · December 9, 2026",
+      "source": "https://itunes.apple.com/lookup?id=697194953&entity=song&country=us&limit=200",
+      "attribution": "Apple Music / iTunes",
+      "additionalSources": [],
+      "sourceKeys": [
+        "tracks-daft-0.json"
+      ],
+      "detail": "The board is the contiguous first 10 songs on disc 1 of Discovery. Track positions define this set; it is not a popularity ranking. Later album tracks are outside the board.",
+      "questionNote": "",
+      "boardTitle": "First 10 tracks · Discovery",
+      "boardLimit": 10,
+      "unrankedBoard": false,
+      "hideBoardValues": false,
+      "boardClues": [],
+      "boardHintNote": "Disc 1 · track-list order · later tracks do not count"
+    }
+  ],
+  "guessNames": [
+    "Funk Ad",
+    "Alive",
+    "Indo Silver Club",
+    "Burnin'",
+    "Oh Yeah",
+    "Rock'n Roll",
+    "High Fidelity",
+    "Teachers",
+    "Rollin' & Scratchin'",
+    "Around the World",
+    "Fresh",
+    "Phoenix",
+    "Da Funk",
+    "Revolution 909",
+    "Wdpk 837 FM",
+    "Daftendirekt",
+    "Contact",
+    "Doin' it Right",
+    "Fragments of Time",
+    "Motherboard",
+    "Beyond",
+    "Get Lucky",
+    "Touch",
+    "Lose Yourself to Dance",
+    "Instant Crush",
+    "Within",
+    "Giorgio by Moroder",
+    "The Game of Love",
+    "Give Life Back to Music",
+    "Too Long",
+    "Face to Face",
+    "Short Circuit",
+    "Veridis Quo",
+    "Voyager",
+    "Something About Us",
+    "High Life",
+    "Superheroes",
+    "Nightvision",
+    "Crescendolls",
+    "Harder Better Faster Stronger",
+    "Digital Love",
+    "Aerodynamic",
+    "One More Time"
+  ],
+  "aliases": {
+    "harder better faster stronger": "harder better faster stronger"
+  },
+  "editorialNotes": "Album identities and track-order boundary are explicit. Questions 1–4 use supporting albums to prevent revealing the board. No popularity or chart ranking is inferred from an album list. Track counts are not trusted blindly: contiguous returned tracks are checked."
+}

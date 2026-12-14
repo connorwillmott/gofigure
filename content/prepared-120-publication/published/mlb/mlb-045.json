@@ -1,0 +1,466 @@
+{
+  "id": "MLB-045",
+  "revision": 1,
+  "theme": "2019 season · Twins",
+  "entity": "player",
+  "questions": [
+    {
+      "type": "choice",
+      "answer": "Doubles",
+      "rows": [
+        [
+          "",
+          "Eddie Rosario",
+          "28"
+        ],
+        [
+          "",
+          "C.J. Cron",
+          "24"
+        ],
+        [
+          "",
+          "Miguel Sanó",
+          "19"
+        ]
+      ],
+      "year": 2019,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=season&group=hitting&season=2019&sportIds=1&gameType=R&limit=2000&playerPool=ALL&teamId=142",
+      "attribution": "MLB Stats API",
+      "detail": "Twins · 2019 regular season · Stats with this club only; other teams are excluded.",
+      "questionNote": "Twins · 2019 regular season",
+      "options": [
+        "Doubles",
+        "Home runs",
+        "Stolen bases",
+        "Walks"
+      ],
+      "sourceQuery": "hitting-2019-team-142",
+      "statKey": "doubles",
+      "playerIds": [
+        592696,
+        543068,
+        593934
+      ],
+      "teamsByPlayer": {
+        "Eddie Rosario": [
+          {
+            "name": "Minnesota Twins",
+            "logo": "/mlb/logos/extra-0e1e81b814746d540088.svg"
+          }
+        ],
+        "C.J. Cron": [
+          {
+            "name": "Minnesota Twins",
+            "logo": "/mlb/logos/extra-0e1e81b814746d540088.svg"
+          }
+        ],
+        "Miguel Sanó": [
+          {
+            "name": "Minnesota Twins",
+            "logo": "/mlb/logos/extra-0e1e81b814746d540088.svg"
+          }
+        ]
+      },
+      "alternativeStats": {
+        "homeRuns": [
+          32,
+          25,
+          34
+        ],
+        "stolenBases": [
+          3,
+          0,
+          0
+        ],
+        "baseOnBalls": [
+          22,
+          29,
+          55
+        ]
+      }
+    },
+    {
+      "type": "choice",
+      "answer": "Walks issued",
+      "rows": [
+        [
+          "",
+          "Nathan Eovaldi",
+          "35"
+        ],
+        [
+          "",
+          "Zack Greinke",
+          "30"
+        ],
+        [
+          "",
+          "Aroldis Chapman",
+          "25"
+        ],
+        [
+          "",
+          "Will Smith",
+          "21"
+        ]
+      ],
+      "year": 2019,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=season&group=pitching&season=2019&sportIds=1&gameType=R&limit=2000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "detail": "MLB · 2019 regular season · Batters sent to first base on four balls.",
+      "questionNote": "Pitchers · 2019 regular season",
+      "options": [
+        "Walks issued",
+        "Strikeouts",
+        "Hits allowed",
+        "Earned runs allowed"
+      ],
+      "sourceQuery": "pitching-2019",
+      "statKey": "p_baseOnBalls",
+      "playerIds": [
+        543135,
+        425844,
+        547973,
+        519293
+      ],
+      "alternativeStats": {
+        "p_strikeOuts": [
+          70,
+          187,
+          85,
+          96
+        ],
+        "p_hits": [
+          72,
+          175,
+          38,
+          46
+        ],
+        "p_earnedRuns": [
+          45,
+          68,
+          14,
+          20
+        ]
+      },
+      "teamsByPlayer": {
+        "Nathan Eovaldi": [
+          {
+            "name": "Boston Red Sox",
+            "logo": "/mlb/logos/111-36343bec7a2d.svg"
+          }
+        ],
+        "Zack Greinke": [
+          {
+            "name": "Arizona Diamondbacks",
+            "logo": "/mlb/logos/109-918232286d03.svg"
+          },
+          {
+            "name": "Houston Astros",
+            "logo": "/mlb/logos/117-ba7fe5f16880.svg"
+          }
+        ],
+        "Aroldis Chapman": [
+          {
+            "name": "New York Yankees",
+            "logo": "/mlb/logos/extra-8d62046514e1429c12c1.svg"
+          }
+        ],
+        "Will Smith": [
+          {
+            "name": "San Francisco Giants",
+            "logo": "/mlb/logos/extra-68f992cbd377d4f8dae3.svg"
+          }
+        ]
+      }
+    },
+    {
+      "type": "odd-one-out",
+      "answer": "Hits",
+      "rows": [
+        [
+          "",
+          "Ozzie Albies",
+          "189"
+        ],
+        [
+          "",
+          "Alex Bregman",
+          "164"
+        ],
+        [
+          "",
+          "Yasiel Puig",
+          "148"
+        ],
+        [
+          "",
+          "Mike Moustakas",
+          "133"
+        ],
+        [
+          "",
+          "Willson Contreras",
+          "98"
+        ]
+      ],
+      "year": 2019,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=season&group=hitting&season=2019&sportIds=1&gameType=R&limit=2000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "detail": "MLB · 2019 regular season",
+      "questionNote": "Hitters · 2019 regular season",
+      "options": [],
+      "sourceQuery": "hitting-2019",
+      "statKey": "hits",
+      "playerIds": [
+        645277,
+        608324,
+        624577,
+        519058,
+        575929
+      ],
+      "oddOut": {
+        "country": "Justin Smoak",
+        "flag": "",
+        "value": "86",
+        "rank": 6
+      },
+      "oddPlayerId": 475253,
+      "oddThreshold": "98",
+      "entityPlural": "players",
+      "teamsByPlayer": {
+        "Ozzie Albies": [
+          {
+            "name": "Atlanta Braves",
+            "logo": "/mlb/logos/144-bf7b48529b4e.svg"
+          }
+        ],
+        "Alex Bregman": [
+          {
+            "name": "Houston Astros",
+            "logo": "/mlb/logos/117-ba7fe5f16880.svg"
+          }
+        ],
+        "Yasiel Puig": [
+          {
+            "name": "Cincinnati Reds",
+            "logo": "/mlb/logos/113-72b5792e18c3.svg"
+          },
+          {
+            "name": "Cleveland Indians",
+            "logo": "/mlb/logos/114-8f78db0aa15a.svg"
+          }
+        ],
+        "Mike Moustakas": [
+          {
+            "name": "Milwaukee Brewers",
+            "logo": "/mlb/logos/158-40ab102ff023.svg"
+          }
+        ],
+        "Willson Contreras": [
+          {
+            "name": "Chicago Cubs",
+            "logo": "/mlb/logos/extra-526de506066870ae21f5.svg"
+          }
+        ],
+        "Justin Smoak": [
+          {
+            "name": "Toronto Blue Jays",
+            "logo": "/mlb/logos/extra-e5d93de4e855e8999213.svg"
+          }
+        ]
+      }
+    },
+    {
+      "type": "ranking",
+      "answer": "Home runs",
+      "rows": [
+        [
+          "",
+          "Pete Alonso",
+          "53"
+        ],
+        [
+          "",
+          "Edwin Encarnación",
+          "34"
+        ],
+        [
+          "",
+          "Tim Anderson",
+          "18"
+        ],
+        [
+          "",
+          "Yadier Molina",
+          "10"
+        ]
+      ],
+      "year": 2019,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=season&group=hitting&season=2019&sportIds=1&gameType=R&limit=2000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "detail": "MLB · 2019 regular season",
+      "questionNote": "Hitters",
+      "options": [],
+      "sourceQuery": "hitting-2019",
+      "statKey": "homeRuns",
+      "playerIds": [
+        624413,
+        429665,
+        641313,
+        425877
+      ],
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "rankingTitle": "Home runs · 2019 regular season",
+      "teamsByPlayer": {
+        "Pete Alonso": [
+          {
+            "name": "New York Mets",
+            "logo": "/mlb/logos/121-6b93013b5788.svg"
+          }
+        ],
+        "Edwin Encarnación": [
+          {
+            "name": "Seattle Mariners",
+            "logo": "/mlb/logos/136-d5cf5124e7a1.svg"
+          },
+          {
+            "name": "New York Yankees",
+            "logo": "/mlb/logos/extra-8d62046514e1429c12c1.svg"
+          }
+        ],
+        "Tim Anderson": [
+          {
+            "name": "Chicago White Sox",
+            "logo": "/mlb/logos/145-fdbcaadc8d49.svg"
+          }
+        ],
+        "Yadier Molina": [
+          {
+            "name": "St. Louis Cardinals",
+            "logo": "/mlb/logos/extra-163ba0e9cf044540e191.svg"
+          }
+        ]
+      }
+    },
+    {
+      "type": "country-board",
+      "answer": "Total bases",
+      "rows": [
+        [
+          "",
+          "Jorge Polanco",
+          "306",
+          1
+        ],
+        [
+          "",
+          "Nelson Cruz",
+          "290",
+          2
+        ],
+        [
+          "",
+          "Eddie Rosario",
+          "281",
+          3
+        ],
+        [
+          "",
+          "Max Kepler",
+          "272",
+          4
+        ],
+        [
+          "",
+          "Miguel Sanó",
+          "219",
+          5
+        ],
+        [
+          "",
+          "C.J. Cron",
+          "215",
+          6
+        ],
+        [
+          "",
+          "Jonathan Schoop",
+          "205",
+          7
+        ]
+      ],
+      "year": 2019,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=season&group=hitting&season=2019&sportIds=1&gameType=R&limit=2000&playerPool=ALL&teamId=142",
+      "attribution": "MLB Stats API",
+      "detail": "Twins · 2019 regular season · A single counts one base, a double two, a triple three and a home run four. · Stats with this club only; other teams are excluded.",
+      "questionNote": "Twins · 2019 regular season",
+      "options": [],
+      "sourceQuery": "hitting-2019-team-142",
+      "statKey": "totalBases",
+      "playerIds": [
+        593871,
+        443558,
+        592696,
+        596146,
+        593934,
+        543068,
+        570731
+      ],
+      "boardLimit": 7,
+      "boardTitle": "Top 7 Twins hitters · total bases · 2019 regular season",
+      "teamsByPlayer": {
+        "Jorge Polanco": [
+          {
+            "name": "Minnesota Twins",
+            "logo": "/mlb/logos/extra-0e1e81b814746d540088.svg"
+          }
+        ],
+        "Nelson Cruz": [
+          {
+            "name": "Minnesota Twins",
+            "logo": "/mlb/logos/extra-0e1e81b814746d540088.svg"
+          }
+        ],
+        "Eddie Rosario": [
+          {
+            "name": "Minnesota Twins",
+            "logo": "/mlb/logos/extra-0e1e81b814746d540088.svg"
+          }
+        ],
+        "Max Kepler": [
+          {
+            "name": "Minnesota Twins",
+            "logo": "/mlb/logos/extra-0e1e81b814746d540088.svg"
+          }
+        ],
+        "Miguel Sanó": [
+          {
+            "name": "Minnesota Twins",
+            "logo": "/mlb/logos/extra-0e1e81b814746d540088.svg"
+          }
+        ],
+        "C.J. Cron": [
+          {
+            "name": "Minnesota Twins",
+            "logo": "/mlb/logos/extra-0e1e81b814746d540088.svg"
+          }
+        ],
+        "Jonathan Schoop": [
+          {
+            "name": "Minnesota Twins",
+            "logo": "/mlb/logos/extra-0e1e81b814746d540088.svg"
+          }
+        ]
+      }
+    }
+  ],
+  "aliases": {},
+  "playerCatalog": "../prepared/mlb/players/mlb-045-ef78c302f46d70e07dfb.json"
+}

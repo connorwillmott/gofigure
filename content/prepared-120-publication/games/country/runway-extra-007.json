@@ -1,0 +1,856 @@
+{
+  "schemaVersion": 1,
+  "revision": 1,
+  "id": "RUNWAY-extra-007",
+  "themeId": "runway-extra-007",
+  "theme": "In the Orchard",
+  "status": "playable-editorial-draft; current-UI playtest pending",
+  "scoringVersion": 2,
+  "questions": [
+    {
+      "answer": "Apples harvested",
+      "aliases": [
+        "Apples harvested"
+      ],
+      "hot": [],
+      "warm": [],
+      "level": "Easy",
+      "type": "choice",
+      "source": "https://bulks-faostat.fao.org/production/Production_Crops_Livestock_E_All_Data_(Normalized).zip",
+      "sourceApi": "https://bulks-faostat.fao.org/production/Production_Crops_Livestock_E_All_Data_(Normalized).zip",
+      "attribution": "FAO FAOSTAT",
+      "year": "2024",
+      "indicatorCode": "FAO:515",
+      "metricFamily": "515",
+      "questionNote": "world · 2024",
+      "detail": "Total production by weight of apples; not exports or consumption. FAO official, estimated and imputed observations are retained. Scope: world; 93 countries reporting this exact period. Countries supported by the shared picker; territories excluded. Source values retained at full precision; displays use one decimal place.",
+      "unitFormat": {
+        "prefix": "",
+        "suffix": " metric tons",
+        "hideInQuestion": true
+      },
+      "rows": [
+        [
+          "🇨🇳",
+          "China",
+          "51.3M",
+          1
+        ],
+        [
+          "🇪🇬",
+          "Egypt",
+          "959.1K",
+          15
+        ],
+        [
+          "🇦🇺",
+          "Australia",
+          "293.7K",
+          37
+        ],
+        [
+          "🇸🇻",
+          "El Salvador",
+          "44.6K",
+          62
+        ],
+        [
+          "🇨🇴",
+          "Colombia",
+          "13.8K",
+          75
+        ]
+      ],
+      "options": [
+        "Apples harvested",
+        "Oranges harvested",
+        "Bananas harvested",
+        "Olives harvested"
+      ],
+      "clueSample": true
+    },
+    {
+      "answer": "Cherries harvested",
+      "aliases": [
+        "Cherries harvested"
+      ],
+      "hot": [],
+      "warm": [],
+      "level": "Moderate",
+      "type": "choice",
+      "source": "https://bulks-faostat.fao.org/production/Production_Crops_Livestock_E_All_Data_(Normalized).zip",
+      "sourceApi": "https://bulks-faostat.fao.org/production/Production_Crops_Livestock_E_All_Data_(Normalized).zip",
+      "attribution": "FAO FAOSTAT",
+      "year": "2024",
+      "indicatorCode": "FAO:531",
+      "metricFamily": "531",
+      "questionNote": "world · 2024",
+      "detail": "Total production by weight of cherries; not exports or consumption. FAO official, estimated and imputed observations are retained. Scope: world; 66 countries reporting this exact period. Countries supported by the shared picker; territories excluded. Source values retained at full precision; displays use one decimal place.",
+      "unitFormat": {
+        "prefix": "",
+        "suffix": " metric tons",
+        "hideInQuestion": true
+      },
+      "rows": [
+        [
+          "🇹🇷",
+          "Turkey (Türkiye)",
+          "726.5K",
+          1
+        ],
+        [
+          "🇵🇱",
+          "Poland",
+          "51.0K",
+          12
+        ],
+        [
+          "🇦🇹",
+          "Austria",
+          "8.0K",
+          33
+        ],
+        [
+          "🇬🇧",
+          "United Kingdom",
+          "5.9K",
+          39
+        ],
+        [
+          "🇩🇰",
+          "Denmark",
+          "660.0",
+          57
+        ]
+      ],
+      "options": [
+        "Cherries harvested",
+        "Coffee beans harvested",
+        "Cashew nuts harvested",
+        "Honey produced"
+      ],
+      "clueSample": true
+    },
+    {
+      "answer": "Summer–winter temperature difference",
+      "aliases": [
+        "Summer–winter temperature difference"
+      ],
+      "hot": [],
+      "warm": [],
+      "level": "Easy",
+      "type": "odd-one-out",
+      "source": "https://cckpapi.worldbank.org/cckp/v1/cru-x0.5_climatology_tas_climatology_seasonal_1991-2020_mean_historical_cru_ts4.08_mean/all_countries?_format=json",
+      "sourceApi": "https://cckpapi.worldbank.org/cckp/v1/cru-x0.5_climatology_tas_climatology_seasonal_1991-2020_mean_historical_cru_ts4.08_mean/all_countries?_format=json",
+      "attribution": "World Bank Climate Change Knowledge Portal · CRU TS4.08",
+      "year": "1991–2020",
+      "indicatorCode": "CCKP:season",
+      "metricFamily": "season",
+      "questionNote": "Europe · 1991–2020",
+      "detail": "Difference between the warmest and coolest seasonal country land-area averages in 1991–2020; not a single-day temperature range. Scope: Europe; 43 countries reporting this exact period. Countries supported by the shared picker; territories excluded. Source values retained at full precision; displays use one decimal place.",
+      "unitFormat": {
+        "prefix": "",
+        "suffix": " °C",
+        "hideInQuestion": true
+      },
+      "rows": [
+        [
+          "🇷🇺",
+          "Russia",
+          "36.0",
+          1
+        ],
+        [
+          "🇫🇮",
+          "Finland",
+          "22.9",
+          2
+        ],
+        [
+          "🇺🇦",
+          "Ukraine",
+          "22.8",
+          3
+        ],
+        [
+          "🇲🇩",
+          "Moldova",
+          "22.6",
+          4
+        ],
+        [
+          "🇧🇾",
+          "Belarus",
+          "21.9",
+          5
+        ]
+      ],
+      "options": [
+        "Summer–winter temperature difference"
+      ],
+      "oddOut": {
+        "flag": "🇵🇱",
+        "country": "Poland",
+        "value": "20.3",
+        "rank": 9
+      }
+    },
+    {
+      "answer": "Pears harvested",
+      "aliases": [
+        "Pears harvested"
+      ],
+      "hot": [],
+      "warm": [],
+      "level": "Expert",
+      "type": "free",
+      "source": "https://bulks-faostat.fao.org/production/Production_Crops_Livestock_E_All_Data_(Normalized).zip",
+      "sourceApi": "https://bulks-faostat.fao.org/production/Production_Crops_Livestock_E_All_Data_(Normalized).zip",
+      "attribution": "FAO FAOSTAT",
+      "year": "2024",
+      "indicatorCode": "FAO:521",
+      "metricFamily": "521",
+      "questionNote": "world · 2024",
+      "detail": "Total production by weight of pears; not exports or consumption. FAO official, estimated and imputed observations are retained. Scope: world; 85 countries reporting this exact period. Countries supported by the shared picker; territories excluded. Source values retained at full precision; displays use one decimal place.",
+      "unitFormat": {
+        "prefix": "",
+        "suffix": " metric tons",
+        "hideInQuestion": true
+      },
+      "rows": [
+        [
+          "🇨🇳",
+          "China",
+          "21.0M",
+          1
+        ],
+        [
+          "🇦🇷",
+          "Argentina",
+          "670.6K",
+          2
+        ],
+        [
+          "🇹🇷",
+          "Turkey (Türkiye)",
+          "630.5K",
+          3
+        ],
+        [
+          "🇿🇦",
+          "South Africa",
+          "465.4K",
+          4
+        ],
+        [
+          "🇺🇸",
+          "United States",
+          "463.1K",
+          5
+        ],
+        [
+          "🇮🇹",
+          "Italy",
+          "436.6K",
+          6
+        ],
+        [
+          "🇳🇱",
+          "Netherlands",
+          "323.0K",
+          7
+        ],
+        [
+          "🇮🇳",
+          "India",
+          "274.3K",
+          8
+        ],
+        [
+          "🇧🇪",
+          "Belgium",
+          "268.8K",
+          9
+        ],
+        [
+          "🇪🇸",
+          "Spain",
+          "222.0K",
+          10
+        ]
+      ],
+      "options": [
+        "Pears harvested"
+      ],
+      "boardLimit": 10,
+      "clueSample": false,
+      "boardScopeNote": "world; countries with reported data, territories excluded.",
+      "rankingScope": "countries-with-data",
+      "boardHintNote": "",
+      "assistData": {
+        "source": "https://bulks-faostat.fao.org/production/Production_Crops_Livestock_E_All_Data_(Normalized).zip",
+        "year": "2024",
+        "geographySource": "https://unstats.un.org/unsd/methodology/m49/overview/",
+        "countries": {
+          "CN": {
+            "name": "China",
+            "rank": 1,
+            "continent": "Asia"
+          },
+          "AR": {
+            "name": "Argentina",
+            "rank": 2,
+            "continent": "South America"
+          },
+          "TR": {
+            "name": "Turkey (Türkiye)",
+            "rank": 3,
+            "continent": "Asia"
+          },
+          "ZA": {
+            "name": "South Africa",
+            "rank": 4,
+            "continent": "Africa"
+          },
+          "US": {
+            "name": "United States",
+            "rank": 5,
+            "continent": "North America"
+          },
+          "IT": {
+            "name": "Italy",
+            "rank": 6,
+            "continent": "Europe"
+          },
+          "NL": {
+            "name": "Netherlands",
+            "rank": 7,
+            "continent": "Europe"
+          },
+          "IN": {
+            "name": "India",
+            "rank": 8,
+            "continent": "Asia"
+          },
+          "BE": {
+            "name": "Belgium",
+            "rank": 9,
+            "continent": "Europe"
+          },
+          "ES": {
+            "name": "Spain",
+            "rank": 10,
+            "continent": "Europe"
+          },
+          "JP": {
+            "name": "Japan",
+            "rank": 11,
+            "continent": "Asia"
+          },
+          "CL": {
+            "name": "Chile",
+            "rank": 12,
+            "continent": "South America"
+          },
+          "KR": {
+            "name": "South Korea",
+            "rank": 13,
+            "continent": "Asia"
+          },
+          "DZ": {
+            "name": "Algeria",
+            "rank": 14,
+            "continent": "Africa"
+          },
+          "FR": {
+            "name": "France",
+            "rank": 15,
+            "continent": "Europe"
+          },
+          "KP": {
+            "name": "North Korea",
+            "rank": 16,
+            "continent": "Asia"
+          },
+          "UA": {
+            "name": "Ukraine",
+            "rank": 17,
+            "continent": "Europe"
+          },
+          "UZ": {
+            "name": "Uzbekistan",
+            "rank": 18,
+            "continent": "Asia"
+          },
+          "PT": {
+            "name": "Portugal",
+            "rank": 19,
+            "continent": "Europe"
+          },
+          "IR": {
+            "name": "Iran",
+            "rank": 20,
+            "continent": "Asia"
+          },
+          "BA": {
+            "name": "Bosnia and Herzegovina",
+            "rank": 21,
+            "continent": "Europe"
+          },
+          "AU": {
+            "name": "Australia",
+            "rank": 22,
+            "continent": "Oceania"
+          },
+          "EG": {
+            "name": "Egypt",
+            "rank": 23,
+            "continent": "Africa"
+          },
+          "PL": {
+            "name": "Poland",
+            "rank": 24,
+            "continent": "Europe"
+          },
+          "GR": {
+            "name": "Greece",
+            "rank": 25,
+            "continent": "Europe"
+          },
+          "RU": {
+            "name": "Russia",
+            "rank": 26,
+            "continent": "Europe"
+          },
+          "AZ": {
+            "name": "Azerbaijan",
+            "rank": 27,
+            "continent": "Asia"
+          },
+          "AT": {
+            "name": "Austria",
+            "rank": 28,
+            "continent": "Europe"
+          },
+          "CH": {
+            "name": "Switzerland",
+            "rank": 29,
+            "continent": "Europe"
+          },
+          "RS": {
+            "name": "Serbia",
+            "rank": 30,
+            "continent": "Europe"
+          },
+          "RO": {
+            "name": "Romania",
+            "rank": 31,
+            "continent": "Europe"
+          },
+          "DE": {
+            "name": "Germany",
+            "rank": 32,
+            "continent": "Europe"
+          },
+          "LB": {
+            "name": "Lebanon",
+            "rank": 33,
+            "continent": "Asia"
+          },
+          "IL": {
+            "name": "Israel",
+            "rank": 34,
+            "continent": "Asia"
+          },
+          "CO": {
+            "name": "Colombia",
+            "rank": 35,
+            "continent": "South America"
+          },
+          "BY": {
+            "name": "Belarus",
+            "rank": 36,
+            "continent": "Europe"
+          },
+          "MA": {
+            "name": "Morocco",
+            "rank": 37,
+            "continent": "Africa"
+          },
+          "NP": {
+            "name": "Nepal",
+            "rank": 38,
+            "continent": "Asia"
+          },
+          "MX": {
+            "name": "Mexico",
+            "rank": 39,
+            "continent": "North America"
+          },
+          "AF": {
+            "name": "Afghanistan",
+            "rank": 40,
+            "continent": "Asia"
+          },
+          "SY": {
+            "name": "Syria",
+            "rank": 41,
+            "continent": "Asia"
+          },
+          "NZ": {
+            "name": "New Zealand",
+            "rank": 42,
+            "continent": "Oceania"
+          },
+          "GB": {
+            "name": "United Kingdom",
+            "rank": 43,
+            "continent": "Europe"
+          },
+          "HU": {
+            "name": "Hungary",
+            "rank": 44,
+            "continent": "Europe"
+          },
+          "TN": {
+            "name": "Tunisia",
+            "rank": 45,
+            "continent": "Africa"
+          },
+          "AL": {
+            "name": "Albania",
+            "rank": 46,
+            "continent": "Europe"
+          },
+          "BR": {
+            "name": "Brazil",
+            "rank": 47,
+            "continent": "South America"
+          },
+          "AM": {
+            "name": "Armenia",
+            "rank": 48,
+            "continent": "Asia"
+          },
+          "GE": {
+            "name": "Georgia",
+            "rank": 49,
+            "continent": "Asia"
+          },
+          "KG": {
+            "name": "Kyrgyzstan",
+            "rank": 50,
+            "continent": "Asia"
+          },
+          "KZ": {
+            "name": "Kazakhstan",
+            "rank": 51,
+            "continent": "Asia"
+          },
+          "UY": {
+            "name": "Uruguay",
+            "rank": 52,
+            "continent": "South America"
+          },
+          "IQ": {
+            "name": "Iraq",
+            "rank": 53,
+            "continent": "Asia"
+          },
+          "PK": {
+            "name": "Pakistan",
+            "rank": 54,
+            "continent": "Asia"
+          },
+          "CA": {
+            "name": "Canada",
+            "rank": 55,
+            "continent": "North America"
+          },
+          "MK": {
+            "name": "North Macedonia",
+            "rank": 56,
+            "continent": "Europe"
+          },
+          "EC": {
+            "name": "Ecuador",
+            "rank": 57,
+            "continent": "South America"
+          },
+          "DK": {
+            "name": "Denmark",
+            "rank": 58,
+            "continent": "Europe"
+          },
+          "CZ": {
+            "name": "Czech Republic (Czechia)",
+            "rank": 59,
+            "continent": "Europe"
+          },
+          "TZ": {
+            "name": "Tanzania",
+            "rank": 60,
+            "continent": "Africa"
+          },
+          "SI": {
+            "name": "Slovenia",
+            "rank": 61,
+            "continent": "Europe"
+          },
+          "PE": {
+            "name": "Peru",
+            "rank": 62,
+            "continent": "South America"
+          },
+          "ZW": {
+            "name": "Zimbabwe",
+            "rank": 63,
+            "continent": "Africa"
+          },
+          "MD": {
+            "name": "Moldova",
+            "rank": 64,
+            "continent": "Europe"
+          },
+          "BG": {
+            "name": "Bulgaria",
+            "rank": 65,
+            "continent": "Europe"
+          },
+          "ME": {
+            "name": "Montenegro",
+            "rank": 66,
+            "continent": "Europe"
+          },
+          "HR": {
+            "name": "Croatia",
+            "rank": 67,
+            "continent": "Europe"
+          },
+          "BO": {
+            "name": "Bolivia",
+            "rank": 68,
+            "continent": "South America"
+          },
+          "SE": {
+            "name": "Sweden",
+            "rank": 69,
+            "continent": "Europe"
+          },
+          "KE": {
+            "name": "Kenya",
+            "rank": 70,
+            "continent": "Africa"
+          },
+          "JO": {
+            "name": "Jordan",
+            "rank": 71,
+            "continent": "Asia"
+          },
+          "LY": {
+            "name": "Libya",
+            "rank": 72,
+            "continent": "Africa"
+          },
+          "MG": {
+            "name": "Madagascar",
+            "rank": 73,
+            "continent": "Africa"
+          },
+          "SK": {
+            "name": "Slovakia",
+            "rank": 74,
+            "continent": "Europe"
+          },
+          "LT": {
+            "name": "Lithuania",
+            "rank": 75,
+            "continent": "Europe"
+          },
+          "BT": {
+            "name": "Bhutan",
+            "rank": 76,
+            "continent": "Asia"
+          },
+          "FI": {
+            "name": "Finland",
+            "rank": 77,
+            "continent": "Europe"
+          },
+          "NO": {
+            "name": "Norway",
+            "rank": 78,
+            "continent": "Europe"
+          },
+          "VC": {
+            "name": "St. Vincent and the Grenadines",
+            "rank": 79,
+            "continent": "North America"
+          },
+          "CY": {
+            "name": "Cyprus",
+            "rank": 80,
+            "continent": "Asia"
+          },
+          "LV": {
+            "name": "Latvia",
+            "rank": 81,
+            "continent": "Europe"
+          },
+          "PY": {
+            "name": "Paraguay",
+            "rank": 82,
+            "continent": "South America"
+          },
+          "LU": {
+            "name": "Luxembourg",
+            "rank": 83,
+            "continent": "Europe"
+          },
+          "MT": {
+            "name": "Malta",
+            "rank": 84,
+            "continent": "Europe"
+          },
+          "DJ": {
+            "name": "Djibouti",
+            "rank": 85,
+            "continent": "Africa"
+          }
+        }
+      }
+    },
+    {
+      "answer": "Peaches and nectarines harvested",
+      "aliases": [
+        "Peaches and nectarines harvested"
+      ],
+      "hot": [],
+      "warm": [],
+      "level": "Medium",
+      "type": "ranking",
+      "source": "https://bulks-faostat.fao.org/production/Production_Crops_Livestock_E_All_Data_(Normalized).zip",
+      "sourceApi": "https://bulks-faostat.fao.org/production/Production_Crops_Livestock_E_All_Data_(Normalized).zip",
+      "attribution": "FAO FAOSTAT",
+      "year": "2024",
+      "indicatorCode": "FAO:534",
+      "metricFamily": "534",
+      "questionNote": "Most to least · world · 2024",
+      "detail": "Total production by weight of peaches and nectarines; not exports or consumption. FAO official, estimated and imputed observations are retained. Scope: world; 89 countries reporting this exact period. Countries supported by the shared picker; territories excluded. Source values retained at full precision; displays use one decimal place.",
+      "unitFormat": {
+        "prefix": "",
+        "suffix": " metric tons",
+        "hideInQuestion": true
+      },
+      "rows": [
+        [
+          "🇨🇳",
+          "China",
+          "17.6M",
+          1
+        ],
+        [
+          "🇪🇬",
+          "Egypt",
+          "227.0K",
+          13
+        ],
+        [
+          "🇬🇹",
+          "Guatemala",
+          "49.2K",
+          33
+        ],
+        [
+          "🇦🇹",
+          "Austria",
+          "2.4K",
+          68
+        ]
+      ],
+      "options": [
+        "Peaches and nectarines harvested"
+      ],
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "rankingTitle": "Peaches and nectarines harvested"
+    }
+  ],
+  "countryGames": {
+    "oddOneOut": {
+      "answer": "Summer–winter temperature difference",
+      "aliases": [
+        "Summer–winter temperature difference"
+      ],
+      "hot": [],
+      "warm": [],
+      "level": "Easy",
+      "type": "odd-one-out",
+      "source": "https://cckpapi.worldbank.org/cckp/v1/cru-x0.5_climatology_tas_climatology_seasonal_1991-2020_mean_historical_cru_ts4.08_mean/all_countries?_format=json",
+      "sourceApi": "https://cckpapi.worldbank.org/cckp/v1/cru-x0.5_climatology_tas_climatology_seasonal_1991-2020_mean_historical_cru_ts4.08_mean/all_countries?_format=json",
+      "attribution": "World Bank Climate Change Knowledge Portal · CRU TS4.08",
+      "year": "1991–2020",
+      "indicatorCode": "CCKP:season",
+      "metricFamily": "season",
+      "questionNote": "Europe · 1991–2020",
+      "detail": "Difference between the warmest and coolest seasonal country land-area averages in 1991–2020; not a single-day temperature range. Scope: Europe; 43 countries reporting this exact period. Countries supported by the shared picker; territories excluded. Source values retained at full precision; displays use one decimal place.",
+      "unitFormat": {
+        "prefix": "",
+        "suffix": " °C",
+        "hideInQuestion": true
+      },
+      "rows": [
+        [
+          "🇷🇺",
+          "Russia",
+          "36.0",
+          1
+        ],
+        [
+          "🇫🇮",
+          "Finland",
+          "22.9",
+          2
+        ],
+        [
+          "🇺🇦",
+          "Ukraine",
+          "22.8",
+          3
+        ],
+        [
+          "🇲🇩",
+          "Moldova",
+          "22.6",
+          4
+        ],
+        [
+          "🇧🇾",
+          "Belarus",
+          "21.9",
+          5
+        ]
+      ],
+      "options": [
+        "Summer–winter temperature difference"
+      ],
+      "oddOut": {
+        "flag": "🇵🇱",
+        "country": "Poland",
+        "value": "20.3",
+        "rank": 9
+      }
+    }
+  },
+  "sourceDatasets": [
+    "extra/world/515/2024/world",
+    "extra/world/531/2024/world",
+    "extra/world/season/1991-2020/europe",
+    "extra/world/534/2024/world",
+    "extra/world/521/2024/world"
+  ]
+}

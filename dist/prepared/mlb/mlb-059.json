@@ -1,0 +1,458 @@
+{
+  "id": "MLB-059",
+  "revision": 1,
+  "theme": "2008 season · Rays",
+  "entity": "player",
+  "questions": [
+    {
+      "type": "choice",
+      "answer": "Walks",
+      "rows": [
+        [
+          "",
+          "Carlos Pena",
+          "96"
+        ],
+        [
+          "",
+          "Evan Longoria",
+          "46"
+        ],
+        [
+          "",
+          "Jason Bartlett",
+          "22"
+        ]
+      ],
+      "year": 2008,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=season&group=hitting&season=2008&sportIds=1&gameType=R&limit=2000&playerPool=ALL&teamId=139",
+      "attribution": "MLB Stats API",
+      "detail": "Rays · 2008 regular season · Times a hitter reaches first base on four balls. · Stats with this club only; other teams are excluded.",
+      "questionNote": "Rays · 2008 regular season",
+      "options": [
+        "Walks",
+        "Home runs",
+        "Doubles",
+        "Stolen bases"
+      ],
+      "sourceQuery": "hitting-2008-team-139",
+      "statKey": "baseOnBalls",
+      "playerIds": [
+        150289,
+        446334,
+        430583
+      ],
+      "teamsByPlayer": {
+        "Carlos Pena": [
+          {
+            "name": "Tampa Bay Rays",
+            "logo": "/mlb/logos/139-5ddbd5212331.svg"
+          }
+        ],
+        "Evan Longoria": [
+          {
+            "name": "Tampa Bay Rays",
+            "logo": "/mlb/logos/139-5ddbd5212331.svg"
+          }
+        ],
+        "Jason Bartlett": [
+          {
+            "name": "Tampa Bay Rays",
+            "logo": "/mlb/logos/139-5ddbd5212331.svg"
+          }
+        ]
+      },
+      "alternativeStats": {
+        "homeRuns": [
+          31,
+          27,
+          1
+        ],
+        "doubles": [
+          24,
+          31,
+          25
+        ],
+        "stolenBases": [
+          1,
+          7,
+          20
+        ]
+      }
+    },
+    {
+      "type": "choice",
+      "answer": "Losses",
+      "rows": [
+        [
+          "",
+          "Barry Zito",
+          "17"
+        ],
+        [
+          "",
+          "Brandon Backe",
+          "14"
+        ],
+        [
+          "",
+          "Tim Hudson",
+          "7"
+        ],
+        [
+          "",
+          "Cliff Lee",
+          "3"
+        ]
+      ],
+      "year": 2008,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=season&group=pitching&season=2008&sportIds=1&gameType=R&limit=2000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "detail": "MLB · 2008 regular season",
+      "questionNote": "Pitchers · 2008 regular season",
+      "options": [
+        "Losses",
+        "Wins",
+        "Home runs allowed",
+        "Starts"
+      ],
+      "sourceQuery": "pitching-2008",
+      "statKey": "p_losses",
+      "playerIds": [
+        217096,
+        407840,
+        218596,
+        424324
+      ],
+      "alternativeStats": {
+        "p_wins": [
+          10,
+          9,
+          11,
+          22
+        ],
+        "p_homeRuns": [
+          16,
+          36,
+          11,
+          12
+        ],
+        "p_gamesStarted": [
+          32,
+          31,
+          22,
+          31
+        ]
+      },
+      "teamsByPlayer": {
+        "Barry Zito": [
+          {
+            "name": "San Francisco Giants",
+            "logo": "/mlb/logos/137-29904e9e9813.svg"
+          }
+        ],
+        "Brandon Backe": [
+          {
+            "name": "Houston Astros",
+            "logo": "/mlb/logos/extra-57317aa62a19118a71ae.svg"
+          }
+        ],
+        "Tim Hudson": [
+          {
+            "name": "Atlanta Braves",
+            "logo": "/mlb/logos/144-e62d06dfac72.svg"
+          }
+        ],
+        "Cliff Lee": [
+          {
+            "name": "Cleveland Indians",
+            "logo": "/mlb/logos/extra-ef4af7706b670ab1dad5.svg"
+          }
+        ]
+      }
+    },
+    {
+      "type": "odd-one-out",
+      "answer": "Hits",
+      "rows": [
+        [
+          "",
+          "Dustin Pedroia",
+          "213"
+        ],
+        [
+          "",
+          "Josh Hamilton",
+          "190"
+        ],
+        [
+          "",
+          "Russell Martin",
+          "155"
+        ],
+        [
+          "",
+          "Edwin Encarnación",
+          "127"
+        ],
+        [
+          "",
+          "Jayson Werth",
+          "114"
+        ]
+      ],
+      "year": 2008,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=season&group=hitting&season=2008&sportIds=1&gameType=R&limit=2000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "detail": "MLB · 2008 regular season",
+      "questionNote": "Hitters · 2008 regular season",
+      "options": [],
+      "sourceQuery": "hitting-2008",
+      "statKey": "hits",
+      "playerIds": [
+        456030,
+        285078,
+        431145,
+        429665,
+        150029
+      ],
+      "oddOut": {
+        "country": "Chris Iannetta",
+        "flag": "",
+        "value": "88",
+        "rank": 6
+      },
+      "oddPlayerId": 455104,
+      "oddThreshold": "114",
+      "entityPlural": "players",
+      "teamsByPlayer": {
+        "Dustin Pedroia": [
+          {
+            "name": "Boston Red Sox",
+            "logo": "/mlb/logos/111-c60ab548e0f0.svg"
+          }
+        ],
+        "Josh Hamilton": [
+          {
+            "name": "Texas Rangers",
+            "logo": "/mlb/logos/extra-5e147bd4f88177e35028.svg"
+          }
+        ],
+        "Russell Martin": [
+          {
+            "name": "Los Angeles Dodgers",
+            "logo": "/mlb/logos/119-611264e40bb4.svg"
+          }
+        ],
+        "Edwin Encarnación": [
+          {
+            "name": "Cincinnati Reds",
+            "logo": "/mlb/logos/extra-cbb9d7a355a6ecf4f58d.svg"
+          }
+        ],
+        "Jayson Werth": [
+          {
+            "name": "Philadelphia Phillies",
+            "logo": "/mlb/logos/143-a3a49b17ceb2.svg"
+          }
+        ],
+        "Chris Iannetta": [
+          {
+            "name": "Colorado Rockies",
+            "logo": "/mlb/logos/extra-1be6e1499fbe23d09818.svg"
+          }
+        ]
+      }
+    },
+    {
+      "type": "ranking",
+      "answer": "RBIs",
+      "rows": [
+        [
+          "",
+          "Ryan Howard",
+          "146"
+        ],
+        [
+          "",
+          "Jhonny Peralta",
+          "89"
+        ],
+        [
+          "",
+          "Carlos Gómez",
+          "59"
+        ],
+        [
+          "",
+          "Ivan Rodriguez",
+          "35"
+        ]
+      ],
+      "year": 2008,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=season&group=hitting&season=2008&sportIds=1&gameType=R&limit=2000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "detail": "MLB · 2008 regular season · Runs a hitter brings home, usually with a hit, walk or sacrifice.",
+      "questionNote": "Hitters",
+      "options": [],
+      "sourceQuery": "hitting-2008",
+      "statKey": "rbi",
+      "playerIds": [
+        429667,
+        425509,
+        460576,
+        121358
+      ],
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "rankingTitle": "RBIs · 2008 regular season",
+      "teamsByPlayer": {
+        "Ryan Howard": [
+          {
+            "name": "Philadelphia Phillies",
+            "logo": "/mlb/logos/143-a3a49b17ceb2.svg"
+          }
+        ],
+        "Jhonny Peralta": [
+          {
+            "name": "Cleveland Indians",
+            "logo": "/mlb/logos/extra-ef4af7706b670ab1dad5.svg"
+          }
+        ],
+        "Carlos Gómez": [
+          {
+            "name": "Minnesota Twins",
+            "logo": "/mlb/logos/142-121474d6ca85.svg"
+          }
+        ],
+        "Ivan Rodriguez": [
+          {
+            "name": "Detroit Tigers",
+            "logo": "/mlb/logos/extra-4c6c0aec006cf9a5a328.svg"
+          },
+          {
+            "name": "New York Yankees",
+            "logo": "/mlb/logos/147-cb75fbd861f7.svg"
+          }
+        ]
+      }
+    },
+    {
+      "type": "country-board",
+      "answer": "Total bases",
+      "rows": [
+        [
+          "",
+          "Carlos Pena",
+          "242",
+          1
+        ],
+        [
+          "",
+          "Akinori Iwamura",
+          "238",
+          2
+        ],
+        [
+          "",
+          "Evan Longoria",
+          "238",
+          2
+        ],
+        [
+          "",
+          "B.J. Upton",
+          "213",
+          4
+        ],
+        [
+          "",
+          "Carl Crawford",
+          "177",
+          5
+        ],
+        [
+          "",
+          "Eric Hinske",
+          "177",
+          5
+        ],
+        [
+          "",
+          "Dioner Navarro",
+          "174",
+          7
+        ]
+      ],
+      "year": 2008,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=season&group=hitting&season=2008&sportIds=1&gameType=R&limit=2000&playerPool=ALL&teamId=139",
+      "attribution": "MLB Stats API",
+      "detail": "Rays · 2008 regular season · A single counts one base, a double two, a triple three and a home run four. · Stats with this club only; other teams are excluded.",
+      "questionNote": "Rays · 2008 regular season",
+      "options": [],
+      "sourceQuery": "hitting-2008-team-139",
+      "statKey": "totalBases",
+      "playerIds": [
+        150289,
+        493127,
+        446334,
+        425834,
+        408307,
+        400134,
+        425900
+      ],
+      "boardLimit": 7,
+      "boardTitle": "Top 7 Rays hitters · total bases · 2008 regular season",
+      "teamsByPlayer": {
+        "Carlos Pena": [
+          {
+            "name": "Tampa Bay Rays",
+            "logo": "/mlb/logos/139-5ddbd5212331.svg"
+          }
+        ],
+        "Akinori Iwamura": [
+          {
+            "name": "Tampa Bay Rays",
+            "logo": "/mlb/logos/139-5ddbd5212331.svg"
+          }
+        ],
+        "Evan Longoria": [
+          {
+            "name": "Tampa Bay Rays",
+            "logo": "/mlb/logos/139-5ddbd5212331.svg"
+          }
+        ],
+        "B.J. Upton": [
+          {
+            "name": "Tampa Bay Rays",
+            "logo": "/mlb/logos/139-5ddbd5212331.svg"
+          }
+        ],
+        "Carl Crawford": [
+          {
+            "name": "Tampa Bay Rays",
+            "logo": "/mlb/logos/139-5ddbd5212331.svg"
+          }
+        ],
+        "Eric Hinske": [
+          {
+            "name": "Tampa Bay Rays",
+            "logo": "/mlb/logos/139-5ddbd5212331.svg"
+          }
+        ],
+        "Dioner Navarro": [
+          {
+            "name": "Tampa Bay Rays",
+            "logo": "/mlb/logos/139-5ddbd5212331.svg"
+          }
+        ]
+      }
+    }
+  ],
+  "aliases": {},
+  "playerCatalog": "../prepared/mlb/players/mlb-059-d5b89192df9a33c7226f.json"
+}

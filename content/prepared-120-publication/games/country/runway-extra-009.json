@@ -1,0 +1,962 @@
+{
+  "schemaVersion": 1,
+  "revision": 1,
+  "id": "RUNWAY-extra-009",
+  "themeId": "runway-extra-009",
+  "theme": "The World in 1970",
+  "status": "playable-editorial-draft; current-UI playtest pending",
+  "scoringVersion": 2,
+  "questions": [
+    {
+      "answer": "Cow’s milk produced",
+      "aliases": [
+        "Cow’s milk produced"
+      ],
+      "hot": [],
+      "warm": [],
+      "level": "Easy",
+      "type": "choice",
+      "source": "https://bulks-faostat.fao.org/production/Production_Crops_Livestock_E_All_Data_(Normalized).zip",
+      "sourceApi": "https://bulks-faostat.fao.org/production/Production_Crops_Livestock_E_All_Data_(Normalized).zip",
+      "attribution": "FAO FAOSTAT",
+      "year": "1970",
+      "indicatorCode": "FAO:882",
+      "metricFamily": "882",
+      "questionNote": "world · 1970",
+      "detail": "Total production by weight of raw milk of cattle; not exports or consumption. FAO official, estimated and imputed observations are retained. Scope: world; 148 countries reporting this exact period. Countries supported by the shared picker; territories excluded. Source values retained at full precision; displays use one decimal place.",
+      "unitFormat": {
+        "prefix": "",
+        "suffix": " metric tons",
+        "hideInQuestion": true
+      },
+      "rows": [
+        [
+          "🇺🇸",
+          "United States",
+          "53.1M",
+          1
+        ],
+        [
+          "🇩🇰",
+          "Denmark",
+          "4.5M",
+          15
+        ],
+        [
+          "🇺🇾",
+          "Uruguay",
+          "762.9K",
+          36
+        ],
+        [
+          "🇹🇿",
+          "Tanzania",
+          "346.9K",
+          50
+        ],
+        [
+          "🇰🇷",
+          "South Korea",
+          "51.9K",
+          83
+        ]
+      ],
+      "options": [
+        "Cow’s milk produced",
+        "Rice harvested",
+        "Sugar cane harvested",
+        "Wheat harvested"
+      ],
+      "clueSample": true
+    },
+    {
+      "answer": "People living in cities (%)",
+      "aliases": [
+        "People living in cities (%)"
+      ],
+      "hot": [],
+      "warm": [],
+      "level": "Moderate",
+      "type": "choice",
+      "source": "https://api.worldbank.org/v2/country/all/indicator/SP.URB.TOTL.IN.ZS?date=1970&format=json&per_page=400",
+      "sourceApi": "https://api.worldbank.org/v2/country/all/indicator/SP.URB.TOTL.IN.ZS?date=1970&format=json&per_page=400",
+      "attribution": "World Bank World Development Indicators",
+      "year": "1970",
+      "indicatorCode": "SP.URB.TOTL.IN.ZS",
+      "metricFamily": "urban",
+      "questionNote": "world · 1970",
+      "detail": "Share of residents in urban areas, using national definitions. Scope: world; 194 countries reporting this exact period. Countries supported by the shared picker; territories excluded. Source values retained at full precision; displays use one decimal place.",
+      "unitFormat": {
+        "prefix": "",
+        "suffix": "%",
+        "hideInQuestion": true
+      },
+      "rows": [
+        [
+          "🇸🇬",
+          "Singapore",
+          "100.0",
+          1
+        ],
+        [
+          "🇻🇪",
+          "Venezuela",
+          "71.9",
+          24
+        ],
+        [
+          "🇱🇹",
+          "Lithuania",
+          "50.6",
+          64
+        ],
+        [
+          "🇪🇨",
+          "Ecuador",
+          "39.3",
+          94
+        ],
+        [
+          "🇨🇩",
+          "DR Congo (Congo-Kinshasa)",
+          "24.0",
+          137
+        ]
+      ],
+      "options": [
+        "People living in cities (%)",
+        "People aged 65 or older (%)",
+        "Land covered by forests (%)",
+        "People under 15 (%)"
+      ],
+      "clueSample": true
+    },
+    {
+      "answer": "People aged 65 or older (%)",
+      "aliases": [
+        "People aged 65 or older (%)"
+      ],
+      "hot": [],
+      "warm": [],
+      "level": "Easy",
+      "type": "odd-one-out",
+      "source": "https://api.worldbank.org/v2/country/all/indicator/SP.POP.65UP.TO.ZS?date=1970&format=json&per_page=400",
+      "sourceApi": "https://api.worldbank.org/v2/country/all/indicator/SP.POP.65UP.TO.ZS?date=1970&format=json&per_page=400",
+      "attribution": "World Bank World Development Indicators",
+      "year": "1970",
+      "indicatorCode": "SP.POP.65UP.TO.ZS",
+      "metricFamily": "old",
+      "questionNote": "world · 1970",
+      "detail": "Share of the total population aged at least 65. Scope: world; 194 countries reporting this exact period. Countries supported by the shared picker; territories excluded. Source values retained at full precision; displays use one decimal place.",
+      "unitFormat": {
+        "prefix": "",
+        "suffix": "%",
+        "hideInQuestion": true
+      },
+      "rows": [
+        [
+          "🇲🇨",
+          "Monaco",
+          "21.9",
+          1
+        ],
+        [
+          "🇦🇹",
+          "Austria",
+          "14.1",
+          2
+        ],
+        [
+          "🇸🇪",
+          "Sweden",
+          "13.7",
+          3
+        ],
+        [
+          "🇩🇪",
+          "Germany",
+          "13.7",
+          4
+        ],
+        [
+          "🇧🇪",
+          "Belgium",
+          "13.4",
+          5
+        ]
+      ],
+      "options": [
+        "People aged 65 or older (%)"
+      ],
+      "oddOut": {
+        "flag": "🇫🇷",
+        "country": "France",
+        "value": "12.9",
+        "rank": 8
+      }
+    },
+    {
+      "answer": "Rice harvested",
+      "aliases": [
+        "Rice harvested"
+      ],
+      "hot": [],
+      "warm": [],
+      "level": "Expert",
+      "type": "free",
+      "source": "https://bulks-faostat.fao.org/production/Production_Crops_Livestock_E_All_Data_(Normalized).zip",
+      "sourceApi": "https://bulks-faostat.fao.org/production/Production_Crops_Livestock_E_All_Data_(Normalized).zip",
+      "attribution": "FAO FAOSTAT",
+      "year": "1970",
+      "indicatorCode": "FAO:27",
+      "metricFamily": "27",
+      "questionNote": "world · 1970",
+      "detail": "Total production by weight of rice; not exports or consumption. FAO official, estimated and imputed observations are retained. Scope: world; 106 countries reporting this exact period. Countries supported by the shared picker; territories excluded. Source values retained at full precision; displays use one decimal place.",
+      "unitFormat": {
+        "prefix": "",
+        "suffix": " metric tons",
+        "hideInQuestion": true
+      },
+      "rows": [
+        [
+          "🇨🇳",
+          "China",
+          "110.0M",
+          1
+        ],
+        [
+          "🇮🇳",
+          "India",
+          "63.3M",
+          2
+        ],
+        [
+          "🇮🇩",
+          "Indonesia",
+          "19.3M",
+          3
+        ],
+        [
+          "🇧🇩",
+          "Bangladesh",
+          "16.7M",
+          4
+        ],
+        [
+          "🇯🇵",
+          "Japan",
+          "16.5M",
+          5
+        ],
+        [
+          "🇹🇭",
+          "Thailand",
+          "13.8M",
+          6
+        ],
+        [
+          "🇻🇳",
+          "Vietnam",
+          "10.2M",
+          7
+        ],
+        [
+          "🇲🇲",
+          "Myanmar",
+          "8.2M",
+          8
+        ],
+        [
+          "🇧🇷",
+          "Brazil",
+          "7.6M",
+          9
+        ],
+        [
+          "🇵🇭",
+          "Philippines",
+          "5.6M",
+          10
+        ]
+      ],
+      "options": [
+        "Rice harvested"
+      ],
+      "boardLimit": 10,
+      "clueSample": false,
+      "boardScopeNote": "world; countries with reported data, territories excluded.",
+      "rankingScope": "countries-with-data",
+      "boardHintNote": "",
+      "assistData": {
+        "source": "https://bulks-faostat.fao.org/production/Production_Crops_Livestock_E_All_Data_(Normalized).zip",
+        "year": "1970",
+        "geographySource": "https://unstats.un.org/unsd/methodology/m49/overview/",
+        "countries": {
+          "CN": {
+            "name": "China",
+            "rank": 1,
+            "continent": "Asia"
+          },
+          "IN": {
+            "name": "India",
+            "rank": 2,
+            "continent": "Asia"
+          },
+          "ID": {
+            "name": "Indonesia",
+            "rank": 3,
+            "continent": "Asia"
+          },
+          "BD": {
+            "name": "Bangladesh",
+            "rank": 4,
+            "continent": "Asia"
+          },
+          "JP": {
+            "name": "Japan",
+            "rank": 5,
+            "continent": "Asia"
+          },
+          "TH": {
+            "name": "Thailand",
+            "rank": 6,
+            "continent": "Asia"
+          },
+          "VN": {
+            "name": "Vietnam",
+            "rank": 7,
+            "continent": "Asia"
+          },
+          "MM": {
+            "name": "Myanmar",
+            "rank": 8,
+            "continent": "Asia"
+          },
+          "BR": {
+            "name": "Brazil",
+            "rank": 9,
+            "continent": "South America"
+          },
+          "PH": {
+            "name": "Philippines",
+            "rank": 10,
+            "continent": "Asia"
+          },
+          "KR": {
+            "name": "South Korea",
+            "rank": 11,
+            "continent": "Asia"
+          },
+          "KH": {
+            "name": "Cambodia",
+            "rank": 12,
+            "continent": "Asia"
+          },
+          "US": {
+            "name": "United States",
+            "rank": 13,
+            "continent": "North America"
+          },
+          "PK": {
+            "name": "Pakistan",
+            "rank": 14,
+            "continent": "Asia"
+          },
+          "EG": {
+            "name": "Egypt",
+            "rank": 15,
+            "continent": "Africa"
+          },
+          "KP": {
+            "name": "North Korea",
+            "rank": 16,
+            "continent": "Asia"
+          },
+          "NP": {
+            "name": "Nepal",
+            "rank": 17,
+            "continent": "Asia"
+          },
+          "MG": {
+            "name": "Madagascar",
+            "rank": 18,
+            "continent": "Africa"
+          },
+          "MY": {
+            "name": "Malaysia",
+            "rank": 19,
+            "continent": "Asia"
+          },
+          "LK": {
+            "name": "Sri Lanka",
+            "rank": 20,
+            "continent": "Asia"
+          },
+          "IR": {
+            "name": "Iran",
+            "rank": 21,
+            "continent": "Asia"
+          },
+          "LA": {
+            "name": "Laos",
+            "rank": 22,
+            "continent": "Asia"
+          },
+          "IT": {
+            "name": "Italy",
+            "rank": 23,
+            "continent": "Europe"
+          },
+          "CO": {
+            "name": "Colombia",
+            "rank": 24,
+            "continent": "South America"
+          },
+          "PE": {
+            "name": "Peru",
+            "rank": 25,
+            "continent": "South America"
+          },
+          "SL": {
+            "name": "Sierra Leone",
+            "rank": 26,
+            "continent": "Africa"
+          },
+          "AR": {
+            "name": "Argentina",
+            "rank": 27,
+            "continent": "South America"
+          },
+          "MX": {
+            "name": "Mexico",
+            "rank": 28,
+            "continent": "North America"
+          },
+          "ES": {
+            "name": "Spain",
+            "rank": 29,
+            "continent": "Europe"
+          },
+          "CU": {
+            "name": "Cuba",
+            "rank": 30,
+            "continent": "North America"
+          },
+          "AF": {
+            "name": "Afghanistan",
+            "rank": 31,
+            "continent": "Asia"
+          },
+          "NG": {
+            "name": "Nigeria",
+            "rank": 32,
+            "continent": "Africa"
+          },
+          "CI": {
+            "name": "Ivory Coast (Côte d’Ivoire)",
+            "rank": 33,
+            "continent": "Africa"
+          },
+          "GN": {
+            "name": "Guinea",
+            "rank": 34,
+            "continent": "Africa"
+          },
+          "TR": {
+            "name": "Turkey (Türkiye)",
+            "rank": 35,
+            "continent": "Asia"
+          },
+          "AU": {
+            "name": "Australia",
+            "rank": 36,
+            "continent": "Oceania"
+          },
+          "EC": {
+            "name": "Ecuador",
+            "rank": 37,
+            "continent": "South America"
+          },
+          "VE": {
+            "name": "Venezuela",
+            "rank": 38,
+            "continent": "South America"
+          },
+          "DO": {
+            "name": "Dominican Republic",
+            "rank": 39,
+            "continent": "North America"
+          },
+          "GY": {
+            "name": "Guyana",
+            "rank": 40,
+            "continent": "South America"
+          },
+          "PT": {
+            "name": "Portugal",
+            "rank": 41,
+            "continent": "Europe"
+          },
+          "LR": {
+            "name": "Liberia",
+            "rank": 42,
+            "continent": "Africa"
+          },
+          "IQ": {
+            "name": "Iraq",
+            "rank": 43,
+            "continent": "Asia"
+          },
+          "CD": {
+            "name": "DR Congo (Congo-Kinshasa)",
+            "rank": 44,
+            "continent": "Africa"
+          },
+          "ML": {
+            "name": "Mali",
+            "rank": 45,
+            "continent": "Africa"
+          },
+          "SR": {
+            "name": "Suriname",
+            "rank": 46,
+            "continent": "South America"
+          },
+          "UY": {
+            "name": "Uruguay",
+            "rank": 47,
+            "continent": "South America"
+          },
+          "TZ": {
+            "name": "Tanzania",
+            "rank": 48,
+            "continent": "Africa"
+          },
+          "PA": {
+            "name": "Panama",
+            "rank": 49,
+            "continent": "North America"
+          },
+          "MZ": {
+            "name": "Mozambique",
+            "rank": 50,
+            "continent": "Africa"
+          },
+          "FR": {
+            "name": "France",
+            "rank": 51,
+            "continent": "Europe"
+          },
+          "SN": {
+            "name": "Senegal",
+            "rank": 52,
+            "continent": "Africa"
+          },
+          "NI": {
+            "name": "Nicaragua",
+            "rank": 53,
+            "continent": "North America"
+          },
+          "HT": {
+            "name": "Haiti",
+            "rank": 54,
+            "continent": "North America"
+          },
+          "CR": {
+            "name": "Costa Rica",
+            "rank": 55,
+            "continent": "North America"
+          },
+          "GR": {
+            "name": "Greece",
+            "rank": 56,
+            "continent": "Europe"
+          },
+          "CL": {
+            "name": "Chile",
+            "rank": 57,
+            "continent": "South America"
+          },
+          "BO": {
+            "name": "Bolivia",
+            "rank": 58,
+            "continent": "South America"
+          },
+          "BG": {
+            "name": "Bulgaria",
+            "rank": 59,
+            "continent": "Europe"
+          },
+          "RO": {
+            "name": "Romania",
+            "rank": 60,
+            "continent": "Europe"
+          },
+          "GH": {
+            "name": "Ghana",
+            "rank": 61,
+            "continent": "Africa"
+          },
+          "BT": {
+            "name": "Bhutan",
+            "rank": 62,
+            "continent": "Asia"
+          },
+          "PY": {
+            "name": "Paraguay",
+            "rank": 63,
+            "continent": "South America"
+          },
+          "HU": {
+            "name": "Hungary",
+            "rank": 64,
+            "continent": "Europe"
+          },
+          "SV": {
+            "name": "El Salvador",
+            "rank": 65,
+            "continent": "North America"
+          },
+          "GM": {
+            "name": "The Gambia",
+            "rank": 66,
+            "continent": "Africa"
+          },
+          "MA": {
+            "name": "Morocco",
+            "rank": 67,
+            "continent": "Africa"
+          },
+          "TD": {
+            "name": "Chad",
+            "rank": 68,
+            "continent": "Africa"
+          },
+          "NE": {
+            "name": "Niger",
+            "rank": 69,
+            "continent": "Africa"
+          },
+          "BF": {
+            "name": "Burkina Faso",
+            "rank": 70,
+            "continent": "Africa"
+          },
+          "GW": {
+            "name": "Guinea-Bissau",
+            "rank": 71,
+            "continent": "Africa"
+          },
+          "AO": {
+            "name": "Angola",
+            "rank": 72,
+            "continent": "Africa"
+          },
+          "KE": {
+            "name": "Kenya",
+            "rank": 73,
+            "continent": "Africa"
+          },
+          "GT": {
+            "name": "Guatemala",
+            "rank": 74,
+            "continent": "North America"
+          },
+          "MW": {
+            "name": "Malawi",
+            "rank": 75,
+            "continent": "Africa"
+          },
+          "FJ": {
+            "name": "Fiji",
+            "rank": 76,
+            "continent": "Oceania"
+          },
+          "AL": {
+            "name": "Albania",
+            "rank": 77,
+            "continent": "Europe"
+          },
+          "HN": {
+            "name": "Honduras",
+            "rank": 78,
+            "continent": "North America"
+          },
+          "TG": {
+            "name": "Togo",
+            "rank": 79,
+            "continent": "Africa"
+          },
+          "CM": {
+            "name": "Cameroon",
+            "rank": 80,
+            "continent": "Africa"
+          },
+          "TL": {
+            "name": "Timor-Leste",
+            "rank": 81,
+            "continent": "Asia"
+          },
+          "UG": {
+            "name": "Uganda",
+            "rank": 82,
+            "continent": "Africa"
+          },
+          "TT": {
+            "name": "Trinidad and Tobago",
+            "rank": 83,
+            "continent": "North America"
+          },
+          "KM": {
+            "name": "Comoros",
+            "rank": 84,
+            "continent": "Africa"
+          },
+          "SZ": {
+            "name": "Eswatini",
+            "rank": 85,
+            "continent": "Africa"
+          },
+          "CF": {
+            "name": "Central African Republic",
+            "rank": 86,
+            "continent": "Africa"
+          },
+          "BN": {
+            "name": "Brunei",
+            "rank": 87,
+            "continent": "Asia"
+          },
+          "BI": {
+            "name": "Burundi",
+            "rank": 88,
+            "continent": "Africa"
+          },
+          "BJ": {
+            "name": "Benin",
+            "rank": 89,
+            "continent": "Africa"
+          },
+          "ZW": {
+            "name": "Zimbabwe",
+            "rank": 90,
+            "continent": "Africa"
+          },
+          "CG": {
+            "name": "Republic of the Congo (Congo-Brazzaville)",
+            "rank": 91,
+            "continent": "Africa"
+          },
+          "BZ": {
+            "name": "Belize",
+            "rank": 92,
+            "continent": "North America"
+          },
+          "SA": {
+            "name": "Saudi Arabia",
+            "rank": 93,
+            "continent": "Asia"
+          },
+          "DZ": {
+            "name": "Algeria",
+            "rank": 94,
+            "continent": "Africa"
+          },
+          "ZA": {
+            "name": "South Africa",
+            "rank": 95,
+            "continent": "Africa"
+          },
+          "SB": {
+            "name": "Solomon Islands",
+            "rank": 96,
+            "continent": "Oceania"
+          },
+          "PG": {
+            "name": "Papua New Guinea",
+            "rank": 97,
+            "continent": "Oceania"
+          },
+          "MR": {
+            "name": "Mauritania",
+            "rank": 98,
+            "continent": "Africa"
+          },
+          "RW": {
+            "name": "Rwanda",
+            "rank": 99,
+            "continent": "Africa"
+          },
+          "SY": {
+            "name": "Syria",
+            "rank": 100,
+            "continent": "Asia"
+          },
+          "SO": {
+            "name": "Somalia",
+            "rank": 101,
+            "continent": "Africa"
+          },
+          "MU": {
+            "name": "Mauritius",
+            "rank": 102,
+            "continent": "Africa"
+          },
+          "JM": {
+            "name": "Jamaica",
+            "rank": 103,
+            "continent": "North America"
+          },
+          "GA": {
+            "name": "Gabon",
+            "rank": 104,
+            "continent": "Africa"
+          },
+          "ZM": {
+            "name": "Zambia",
+            "rank": 105,
+            "continent": "Africa"
+          },
+          "VC": {
+            "name": "St. Vincent and the Grenadines",
+            "rank": 106,
+            "continent": "North America"
+          }
+        }
+      },
+      "sourceScope": "world"
+    },
+    {
+      "answer": "Size of the economy per person",
+      "aliases": [
+        "Size of the economy per person"
+      ],
+      "hot": [],
+      "warm": [],
+      "level": "Medium",
+      "type": "ranking",
+      "source": "https://api.worldbank.org/v2/country/all/indicator/NY.GDP.PCAP.CD?date=1970&format=json&per_page=400",
+      "sourceApi": "https://api.worldbank.org/v2/country/all/indicator/NY.GDP.PCAP.CD?date=1970&format=json&per_page=400",
+      "attribution": "World Bank World Development Indicators",
+      "year": "1970",
+      "indicatorCode": "NY.GDP.PCAP.CD",
+      "metricFamily": "income",
+      "questionNote": "Most to least · world · 1970",
+      "detail": "GDP divided by midyear population, in current US dollars; not personal wages. Scope: world; 139 countries reporting this exact period. Countries supported by the shared picker; territories excluded. Source values retained at full precision; displays use one decimal place.",
+      "unitFormat": {
+        "prefix": "US$",
+        "suffix": "/person",
+        "hideInQuestion": true
+      },
+      "rows": [
+        [
+          "🇺🇸",
+          "United States",
+          "5.2K",
+          2
+        ],
+        [
+          "🇮🇱",
+          "Israel",
+          "2.5K",
+          21
+        ],
+        [
+          "🇭🇺",
+          "Hungary",
+          "559.2",
+          53
+        ],
+        [
+          "🇹🇿",
+          "Tanzania",
+          "217.2",
+          102
+        ]
+      ],
+      "options": [
+        "Size of the economy per person"
+      ],
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "rankingTitle": "Size of the economy per person"
+    }
+  ],
+  "countryGames": {
+    "oddOneOut": {
+      "answer": "People aged 65 or older (%)",
+      "aliases": [
+        "People aged 65 or older (%)"
+      ],
+      "hot": [],
+      "warm": [],
+      "level": "Easy",
+      "type": "odd-one-out",
+      "source": "https://api.worldbank.org/v2/country/all/indicator/SP.POP.65UP.TO.ZS?date=1970&format=json&per_page=400",
+      "sourceApi": "https://api.worldbank.org/v2/country/all/indicator/SP.POP.65UP.TO.ZS?date=1970&format=json&per_page=400",
+      "attribution": "World Bank World Development Indicators",
+      "year": "1970",
+      "indicatorCode": "SP.POP.65UP.TO.ZS",
+      "metricFamily": "old",
+      "questionNote": "world · 1970",
+      "detail": "Share of the total population aged at least 65. Scope: world; 194 countries reporting this exact period. Countries supported by the shared picker; territories excluded. Source values retained at full precision; displays use one decimal place.",
+      "unitFormat": {
+        "prefix": "",
+        "suffix": "%",
+        "hideInQuestion": true
+      },
+      "rows": [
+        [
+          "🇲🇨",
+          "Monaco",
+          "21.9",
+          1
+        ],
+        [
+          "🇦🇹",
+          "Austria",
+          "14.1",
+          2
+        ],
+        [
+          "🇸🇪",
+          "Sweden",
+          "13.7",
+          3
+        ],
+        [
+          "🇩🇪",
+          "Germany",
+          "13.7",
+          4
+        ],
+        [
+          "🇧🇪",
+          "Belgium",
+          "13.4",
+          5
+        ]
+      ],
+      "options": [
+        "People aged 65 or older (%)"
+      ],
+      "oddOut": {
+        "flag": "🇫🇷",
+        "country": "France",
+        "value": "12.9",
+        "rank": 8
+      }
+    }
+  },
+  "sourceDatasets": [
+    "extra/world/882/1970/world",
+    "extra/world/urban/1970/world",
+    "extra/world/old/1970/world",
+    "extra/world/income/1970/world",
+    "extra/world/27/1970/world"
+  ]
+}

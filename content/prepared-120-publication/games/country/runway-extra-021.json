@@ -1,0 +1,589 @@
+{
+  "schemaVersion": 1,
+  "revision": 1,
+  "id": "RUNWAY-extra-021",
+  "themeId": "runway-extra-021",
+  "theme": "Electric Evenings",
+  "status": "playable-editorial-draft; current-UI playtest pending",
+  "scoringVersion": 2,
+  "questions": [
+    {
+      "answer": "Electricity used per person",
+      "aliases": [
+        "Electricity used per person"
+      ],
+      "hot": [],
+      "warm": [],
+      "level": "Easy",
+      "type": "choice",
+      "source": "https://api.worldbank.org/v2/country/all/indicator/EG.USE.ELEC.KH.PC?date=2023&format=json&per_page=400",
+      "sourceApi": "https://api.worldbank.org/v2/country/all/indicator/EG.USE.ELEC.KH.PC?date=2023&format=json&per_page=400",
+      "attribution": "World Bank World Development Indicators",
+      "year": "2023",
+      "indicatorCode": "EG.USE.ELEC.KH.PC",
+      "metricFamily": "electricity",
+      "questionNote": "world · 2023",
+      "detail": "Electric power consumption per person, not electricity generated. Scope: world; 146 countries reporting this exact period. Countries supported by the shared picker; territories excluded. Source values retained at full precision; displays use one decimal place.",
+      "unitFormat": {
+        "prefix": "",
+        "suffix": " kWh/person",
+        "hideInQuestion": true
+      },
+      "rows": [
+        [
+          "🇮🇸",
+          "Iceland",
+          "50,951.2",
+          1
+        ],
+        [
+          "🇨🇳",
+          "China",
+          "6,585.7",
+          26
+        ],
+        [
+          "🇧🇷",
+          "Brazil",
+          "2,916.5",
+          65
+        ],
+        [
+          "🇵🇪",
+          "Peru",
+          "1,619.1",
+          90
+        ],
+        [
+          "🇱🇰",
+          "Sri Lanka",
+          "636.7",
+          116
+        ]
+      ],
+      "options": [
+        "Electricity used per person",
+        "Size of the economy per person",
+        "People per square kilometre",
+        "International travel spending per person"
+      ],
+      "clueSample": true
+    },
+    {
+      "answer": "Electricity from hydropower (%)",
+      "aliases": [
+        "Electricity from hydropower (%)"
+      ],
+      "hot": [],
+      "warm": [],
+      "level": "Moderate",
+      "type": "choice",
+      "source": "https://api.worldbank.org/v2/country/all/indicator/EG.ELC.HYRO.ZS?date=2023&format=json&per_page=400",
+      "sourceApi": "https://api.worldbank.org/v2/country/all/indicator/EG.ELC.HYRO.ZS?date=2023&format=json&per_page=400",
+      "attribution": "World Bank World Development Indicators",
+      "year": "2023",
+      "indicatorCode": "EG.ELC.HYRO.ZS",
+      "metricFamily": "hydro",
+      "questionNote": "world · 2023",
+      "detail": "Hydropower as a share of electricity production. Scope: world; 127 countries reporting this exact period. Countries supported by the shared picker; territories excluded. Source values retained at full precision; displays use one decimal place.",
+      "unitFormat": {
+        "prefix": "",
+        "suffix": "%",
+        "hideInQuestion": true
+      },
+      "rows": [
+        [
+          "🇨🇩",
+          "DR Congo (Congo-Kinshasa)",
+          "99.5",
+          2
+        ],
+        [
+          "🇳🇿",
+          "New Zealand",
+          "59.5",
+          26
+        ],
+        [
+          "🇹🇷",
+          "Turkey (Türkiye)",
+          "19.3",
+          66
+        ],
+        [
+          "🇵🇭",
+          "Philippines",
+          "8.7",
+          83
+        ],
+        [
+          "🇬🇧",
+          "United Kingdom",
+          "2.5",
+          107
+        ]
+      ],
+      "options": [
+        "Electricity from hydropower (%)",
+        "Land covered by forests (%)",
+        "People living in cities (%)",
+        "Electricity from nuclear power (%)"
+      ],
+      "clueSample": true
+    },
+    {
+      "answer": "Land covered by forests (%)",
+      "aliases": [
+        "Land covered by forests (%)"
+      ],
+      "hot": [],
+      "warm": [],
+      "level": "Easy",
+      "type": "odd-one-out",
+      "source": "https://api.worldbank.org/v2/country/all/indicator/AG.LND.FRST.ZS?date=2023&format=json&per_page=400",
+      "sourceApi": "https://api.worldbank.org/v2/country/all/indicator/AG.LND.FRST.ZS?date=2023&format=json&per_page=400",
+      "attribution": "World Bank World Development Indicators",
+      "year": "2023",
+      "indicatorCode": "AG.LND.FRST.ZS",
+      "metricFamily": "forest",
+      "questionNote": "world · 2023",
+      "detail": "Forest area as a share of land area; not tree cover in cities. Scope: world; 194 countries reporting this exact period. Countries supported by the shared picker; territories excluded. Source values retained at full precision; displays use one decimal place.",
+      "unitFormat": {
+        "prefix": "",
+        "suffix": "%",
+        "hideInQuestion": true
+      },
+      "rows": [
+        [
+          "🇫🇲",
+          "Micronesia",
+          "92.0",
+          1
+        ],
+        [
+          "🇸🇷",
+          "Suriname",
+          "91.7",
+          2
+        ],
+        [
+          "🇬🇦",
+          "Gabon",
+          "91.5",
+          3
+        ],
+        [
+          "🇵🇼",
+          "Palau",
+          "90.8",
+          4
+        ],
+        [
+          "🇸🇧",
+          "Solomon Islands",
+          "89.9",
+          5
+        ]
+      ],
+      "options": [
+        "Land covered by forests (%)"
+      ],
+      "oddOut": {
+        "flag": "🇦🇺",
+        "country": "Australia",
+        "value": "17.3",
+        "rank": 129
+      }
+    },
+    {
+      "answer": "Electricity from nuclear power, total",
+      "aliases": [
+        "Electricity from nuclear power, total"
+      ],
+      "hot": [],
+      "warm": [],
+      "level": "Expert",
+      "type": "free",
+      "source": "https://world-nuclear.org/information-library/charts/nuclear-generation-by-country",
+      "sourceApi": "https://hub.world-nuclear.info/data/4faa5b6a6c4d/indicators/900031.json?c=26",
+      "attribution": "World Nuclear Association / IAEA PRIS",
+      "year": "2025",
+      "indicatorCode": "WNA:900031",
+      "metricFamily": "nuclear_total",
+      "questionNote": "world · 2025",
+      "detail": "Total electricity supplied to the grid by nuclear reactors in 2025, for whole countries. B kWh means billion kilowatt-hours; 1 TWh = 1 billion kWh. All 35 source countries have complete 2025 observations. China and France are estimated. Source data as of December 7, 2026; values retain the provider’s one-decimal precision.",
+      "unitFormat": {
+        "prefix": "",
+        "suffix": " B kWh",
+        "hideInQuestion": true
+      },
+      "rows": [
+        [
+          "🇺🇸",
+          "United States",
+          "785.6",
+          1
+        ],
+        [
+          "🇨🇳",
+          "China",
+          "449.9",
+          2
+        ],
+        [
+          "🇫🇷",
+          "France",
+          "375.7",
+          3
+        ],
+        [
+          "🇷🇺",
+          "Russia",
+          "204.9",
+          4
+        ],
+        [
+          "🇰🇷",
+          "South Korea",
+          "175.5",
+          5
+        ],
+        [
+          "🇯🇵",
+          "Japan",
+          "94.7",
+          6
+        ],
+        [
+          "🇨🇦",
+          "Canada",
+          "81.1",
+          7
+        ]
+      ],
+      "options": [
+        "Electricity from nuclear power, total"
+      ],
+      "boardLimit": 7,
+      "clueSample": false,
+      "boardScopeNote": "Worldwide total supplied to the grid in 2025; includes estimates. 1 TWh = 1 billion kWh.",
+      "rankingScope": "countries-with-data",
+      "boardHintNote": "Total output · includes WNA estimates",
+      "assistData": {
+        "source": "https://world-nuclear.org/information-library/charts/nuclear-generation-by-country",
+        "year": "2025",
+        "geographySource": "https://unstats.un.org/unsd/methodology/m49/overview/",
+        "countries": {
+          "US": {
+            "name": "United States",
+            "rank": 1,
+            "continent": "North America"
+          },
+          "CN": {
+            "name": "China",
+            "rank": 2,
+            "continent": "Asia"
+          },
+          "FR": {
+            "name": "France",
+            "rank": 3,
+            "continent": "Europe"
+          },
+          "RU": {
+            "name": "Russia",
+            "rank": 4,
+            "continent": "Europe"
+          },
+          "KR": {
+            "name": "South Korea",
+            "rank": 5,
+            "continent": "Asia"
+          },
+          "JP": {
+            "name": "Japan",
+            "rank": 6,
+            "continent": "Asia"
+          },
+          "CA": {
+            "name": "Canada",
+            "rank": 7,
+            "continent": "North America"
+          },
+          "ES": {
+            "name": "Spain",
+            "rank": 8,
+            "continent": "Europe"
+          },
+          "UA": {
+            "name": "Ukraine",
+            "rank": 9,
+            "continent": "Europe"
+          },
+          "IN": {
+            "name": "India",
+            "rank": 10,
+            "continent": "Asia"
+          },
+          "SE": {
+            "name": "Sweden",
+            "rank": 11,
+            "continent": "Europe"
+          },
+          "AE": {
+            "name": "United Arab Emirates",
+            "rank": 12,
+            "continent": "Asia"
+          },
+          "GB": {
+            "name": "United Kingdom",
+            "rank": 13,
+            "continent": "Europe"
+          },
+          "FI": {
+            "name": "Finland",
+            "rank": 14,
+            "continent": "Europe"
+          },
+          "CZ": {
+            "name": "Czech Republic (Czechia)",
+            "rank": 15,
+            "continent": "Europe"
+          },
+          "PK": {
+            "name": "Pakistan",
+            "rank": 16,
+            "continent": "Asia"
+          },
+          "BE": {
+            "name": "Belgium",
+            "rank": 17,
+            "continent": "Europe"
+          },
+          "CH": {
+            "name": "Switzerland",
+            "rank": 18,
+            "continent": "Europe"
+          },
+          "SK": {
+            "name": "Slovakia",
+            "rank": 19,
+            "continent": "Europe"
+          },
+          "BY": {
+            "name": "Belarus",
+            "rank": 20,
+            "continent": "Europe"
+          },
+          "HU": {
+            "name": "Hungary",
+            "rank": 21,
+            "continent": "Europe"
+          },
+          "BR": {
+            "name": "Brazil",
+            "rank": 22,
+            "continent": "South America"
+          },
+          "BG": {
+            "name": "Bulgaria",
+            "rank": 23,
+            "continent": "Europe"
+          },
+          "AR": {
+            "name": "Argentina",
+            "rank": 24,
+            "continent": "South America"
+          },
+          "ZA": {
+            "name": "South Africa",
+            "rank": 25,
+            "continent": "Africa"
+          },
+          "RO": {
+            "name": "Romania",
+            "rank": 26,
+            "continent": "Europe"
+          },
+          "MX": {
+            "name": "Mexico",
+            "rank": 27,
+            "continent": "North America"
+          },
+          "SI": {
+            "name": "Slovenia",
+            "rank": 28,
+            "continent": "Europe"
+          },
+          "IR": {
+            "name": "Iran",
+            "rank": 29,
+            "continent": "Asia"
+          },
+          "NL": {
+            "name": "Netherlands",
+            "rank": 30,
+            "continent": "Europe"
+          },
+          "AM": {
+            "name": "Armenia",
+            "rank": 31,
+            "continent": "Asia"
+          },
+          "DE": {
+            "name": "Germany",
+            "rank": 32,
+            "continent": "Europe"
+          },
+          "IT": {
+            "name": "Italy",
+            "rank": 32,
+            "continent": "Europe"
+          },
+          "KZ": {
+            "name": "Kazakhstan",
+            "rank": 32,
+            "continent": "Asia"
+          },
+          "LT": {
+            "name": "Lithuania",
+            "rank": 32,
+            "continent": "Europe"
+          }
+        }
+      },
+      "sourceScope": "world"
+    },
+    {
+      "answer": "People using the internet (%)",
+      "aliases": [
+        "People using the internet (%)"
+      ],
+      "hot": [],
+      "warm": [],
+      "level": "Medium",
+      "type": "ranking",
+      "source": "https://api.worldbank.org/v2/country/all/indicator/IT.NET.USER.ZS?date=2024&format=json&per_page=400",
+      "sourceApi": "https://api.worldbank.org/v2/country/all/indicator/IT.NET.USER.ZS?date=2024&format=json&per_page=400",
+      "attribution": "World Bank World Development Indicators",
+      "year": "2024",
+      "indicatorCode": "IT.NET.USER.ZS",
+      "metricFamily": "internet",
+      "questionNote": "Most to least · world · 2024",
+      "detail": "Share using the internet from any location in the last three months. Scope: world; 180 countries reporting this exact period. Countries supported by the shared picker; territories excluded. Source values retained at full precision; displays use one decimal place.",
+      "unitFormat": {
+        "prefix": "",
+        "suffix": "%",
+        "hideInQuestion": true
+      },
+      "rows": [
+        [
+          "🇸🇦",
+          "Saudi Arabia",
+          "100.0",
+          1
+        ],
+        [
+          "🇺🇸",
+          "United States",
+          "94.7",
+          28
+        ],
+        [
+          "🇯🇵",
+          "Japan",
+          "85.5",
+          75
+        ],
+        [
+          "🇧🇼",
+          "Botswana",
+          "57.5",
+          137
+        ]
+      ],
+      "options": [
+        "People using the internet (%)"
+      ],
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "rankingTitle": "People using the internet (%)"
+    }
+  ],
+  "countryGames": {
+    "oddOneOut": {
+      "answer": "Land covered by forests (%)",
+      "aliases": [
+        "Land covered by forests (%)"
+      ],
+      "hot": [],
+      "warm": [],
+      "level": "Easy",
+      "type": "odd-one-out",
+      "source": "https://api.worldbank.org/v2/country/all/indicator/AG.LND.FRST.ZS?date=2023&format=json&per_page=400",
+      "sourceApi": "https://api.worldbank.org/v2/country/all/indicator/AG.LND.FRST.ZS?date=2023&format=json&per_page=400",
+      "attribution": "World Bank World Development Indicators",
+      "year": "2023",
+      "indicatorCode": "AG.LND.FRST.ZS",
+      "metricFamily": "forest",
+      "questionNote": "world · 2023",
+      "detail": "Forest area as a share of land area; not tree cover in cities. Scope: world; 194 countries reporting this exact period. Countries supported by the shared picker; territories excluded. Source values retained at full precision; displays use one decimal place.",
+      "unitFormat": {
+        "prefix": "",
+        "suffix": "%",
+        "hideInQuestion": true
+      },
+      "rows": [
+        [
+          "🇫🇲",
+          "Micronesia",
+          "92.0",
+          1
+        ],
+        [
+          "🇸🇷",
+          "Suriname",
+          "91.7",
+          2
+        ],
+        [
+          "🇬🇦",
+          "Gabon",
+          "91.5",
+          3
+        ],
+        [
+          "🇵🇼",
+          "Palau",
+          "90.8",
+          4
+        ],
+        [
+          "🇸🇧",
+          "Solomon Islands",
+          "89.9",
+          5
+        ]
+      ],
+      "options": [
+        "Land covered by forests (%)"
+      ],
+      "oddOut": {
+        "flag": "🇦🇺",
+        "country": "Australia",
+        "value": "17.3",
+        "rank": 129
+      }
+    }
+  },
+  "sourceDatasets": [
+    "extra/world/electricity/2023/world",
+    "extra/world/hydro/2023/world",
+    "extra/world/forest/2023/world",
+    "extra/world/internet/2024/world",
+    "wna/electricity-supplied/2025/countries"
+  ]
+}

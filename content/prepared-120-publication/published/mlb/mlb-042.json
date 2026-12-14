@@ -1,0 +1,473 @@
+{
+  "id": "MLB-042",
+  "revision": 1,
+  "theme": "The 1996 season",
+  "entity": "player",
+  "questions": [
+    {
+      "type": "choice",
+      "answer": "Doubles",
+      "rows": [
+        [
+          "",
+          "Steve Finley",
+          "45"
+        ],
+        [
+          "",
+          "Johnny Damon",
+          "22"
+        ],
+        [
+          "",
+          "Sammy Sosa",
+          "21"
+        ],
+        [
+          "",
+          "Rickey Henderson",
+          "17"
+        ]
+      ],
+      "year": 1996,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=season&group=hitting&season=1996&sportIds=1&gameType=R&limit=2000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "detail": "MLB · 1996 regular season",
+      "questionNote": "Hitters · 1996 regular season",
+      "options": [
+        "Doubles",
+        "Home runs",
+        "Stolen bases",
+        "Walks"
+      ],
+      "sourceQuery": "hitting-1996",
+      "statKey": "doubles",
+      "playerIds": [
+        114135,
+        113028,
+        122544,
+        115749
+      ],
+      "alternativeStats": {
+        "homeRuns": [
+          30,
+          6,
+          40,
+          9
+        ],
+        "stolenBases": [
+          22,
+          25,
+          18,
+          37
+        ],
+        "baseOnBalls": [
+          56,
+          31,
+          34,
+          125
+        ]
+      },
+      "teamsByPlayer": {
+        "Steve Finley": [
+          {
+            "name": "San Diego Padres",
+            "logo": "/mlb/logos/extra-a9733b64d6150124cde2.svg"
+          }
+        ],
+        "Johnny Damon": [
+          {
+            "name": "Kansas City Royals",
+            "logo": "/mlb/logos/extra-8295485b141c65ce5bc8.svg"
+          }
+        ],
+        "Sammy Sosa": [
+          {
+            "name": "Chicago Cubs",
+            "logo": "/mlb/logos/extra-46b1b2a85fce57c09ad2.svg"
+          }
+        ],
+        "Rickey Henderson": [
+          {
+            "name": "San Diego Padres",
+            "logo": "/mlb/logos/extra-a9733b64d6150124cde2.svg"
+          }
+        ]
+      }
+    },
+    {
+      "type": "choice",
+      "answer": "Saves",
+      "rows": [
+        [
+          "",
+          "Troy Percival",
+          "36"
+        ],
+        [
+          "",
+          "Billy Wagner",
+          "9"
+        ],
+        [
+          "",
+          "Mariano Rivera",
+          "5"
+        ],
+        [
+          "",
+          "Roger McDowell",
+          "4"
+        ]
+      ],
+      "year": 1996,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=season&group=pitching&season=1996&sportIds=1&gameType=R&limit=2000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "detail": "MLB · 1996 regular season · Games finished by protecting a lead in a qualifying relief appearance.",
+      "questionNote": "Pitchers · 1996 regular season",
+      "options": [
+        "Saves",
+        "Wins",
+        "Losses",
+        "Home runs allowed"
+      ],
+      "sourceQuery": "pitching-1996",
+      "statKey": "p_saves",
+      "playerIds": [
+        120401,
+        123790,
+        121250,
+        118658
+      ],
+      "alternativeStats": {
+        "p_wins": [
+          0,
+          2,
+          8,
+          1
+        ],
+        "p_losses": [
+          2,
+          2,
+          3,
+          1
+        ],
+        "p_homeRuns": [
+          8,
+          6,
+          1,
+          7
+        ]
+      },
+      "teamsByPlayer": {
+        "Troy Percival": [
+          {
+            "name": "California Angels",
+            "logo": "/mlb/logos/extra-412ff2743c320a3d815f.svg"
+          }
+        ],
+        "Billy Wagner": [
+          {
+            "name": "Houston Astros",
+            "logo": "/mlb/logos/extra-93a7931fb094f85888e3.svg"
+          }
+        ],
+        "Mariano Rivera": [
+          {
+            "name": "New York Yankees",
+            "logo": "/mlb/logos/extra-cb75fbd861f7631fe058.svg"
+          }
+        ],
+        "Roger McDowell": [
+          {
+            "name": "Baltimore Orioles",
+            "logo": "/mlb/logos/extra-fb7a487a23ba1b50f0cf.svg"
+          }
+        ]
+      }
+    },
+    {
+      "type": "odd-one-out",
+      "answer": "Stolen bases",
+      "rows": [
+        [
+          "",
+          "Al Martin",
+          "38"
+        ],
+        [
+          "",
+          "Bernie Williams",
+          "17"
+        ],
+        [
+          "",
+          "Manny Ramirez",
+          "8"
+        ],
+        [
+          "",
+          "Jim Edmonds",
+          "4"
+        ],
+        [
+          "",
+          "Cecil Fielder",
+          "2"
+        ]
+      ],
+      "year": 1996,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=season&group=hitting&season=1996&sportIds=1&gameType=R&limit=2000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "detail": "MLB · 1996 regular season",
+      "questionNote": "Hitters · 1996 regular season",
+      "options": [],
+      "sourceQuery": "hitting-1996",
+      "statKey": "stolenBases",
+      "playerIds": [
+        118329,
+        124288,
+        120903,
+        113744,
+        114106
+      ],
+      "oddOut": {
+        "country": "Bobby Bonilla",
+        "flag": "",
+        "value": "1",
+        "rank": 6
+      },
+      "oddPlayerId": 111199,
+      "oddThreshold": "2",
+      "entityPlural": "players",
+      "teamsByPlayer": {
+        "Al Martin": [
+          {
+            "name": "Pittsburgh Pirates",
+            "logo": "/mlb/logos/extra-fc503a2c8cf10251425a.svg"
+          }
+        ],
+        "Bernie Williams": [
+          {
+            "name": "New York Yankees",
+            "logo": "/mlb/logos/extra-cb75fbd861f7631fe058.svg"
+          }
+        ],
+        "Manny Ramirez": [
+          {
+            "name": "Cleveland Indians",
+            "logo": "/mlb/logos/extra-ef4af7706b670ab1dad5.svg"
+          }
+        ],
+        "Jim Edmonds": [
+          {
+            "name": "California Angels",
+            "logo": "/mlb/logos/extra-412ff2743c320a3d815f.svg"
+          }
+        ],
+        "Cecil Fielder": [
+          {
+            "name": "Detroit Tigers",
+            "logo": "/mlb/logos/extra-4c6c0aec006cf9a5a328.svg"
+          },
+          {
+            "name": "New York Yankees",
+            "logo": "/mlb/logos/extra-cb75fbd861f7631fe058.svg"
+          }
+        ],
+        "Bobby Bonilla": [
+          {
+            "name": "Baltimore Orioles",
+            "logo": "/mlb/logos/extra-fb7a487a23ba1b50f0cf.svg"
+          }
+        ]
+      }
+    },
+    {
+      "type": "ranking",
+      "answer": "Strikeouts",
+      "rows": [
+        [
+          "",
+          "John Smoltz",
+          "276"
+        ],
+        [
+          "",
+          "Jack McDowell",
+          "141"
+        ],
+        [
+          "",
+          "Randy Johnson",
+          "85"
+        ],
+        [
+          "",
+          "Dennis Eckersley",
+          "49"
+        ]
+      ],
+      "year": 1996,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=season&group=pitching&season=1996&sportIds=1&gameType=R&limit=2000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "detail": "MLB · 1996 regular season",
+      "questionNote": "Pitchers",
+      "options": [],
+      "sourceQuery": "pitching-1996",
+      "statKey": "p_strikeOuts",
+      "playerIds": [
+        122477,
+        118656,
+        116615,
+        113726
+      ],
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "rankingTitle": "Strikeouts · 1996 regular season",
+      "teamsByPlayer": {
+        "John Smoltz": [
+          {
+            "name": "Atlanta Braves",
+            "logo": "/mlb/logos/extra-e62d06dfac7250f08c10.svg"
+          }
+        ],
+        "Jack McDowell": [
+          {
+            "name": "Cleveland Indians",
+            "logo": "/mlb/logos/extra-ef4af7706b670ab1dad5.svg"
+          }
+        ],
+        "Randy Johnson": [
+          {
+            "name": "Seattle Mariners",
+            "logo": "/mlb/logos/extra-c13b4ba06dde88250b67.svg"
+          }
+        ],
+        "Dennis Eckersley": [
+          {
+            "name": "St. Louis Cardinals",
+            "logo": "/mlb/logos/extra-f7f511fb63a9815e9289.svg"
+          }
+        ]
+      }
+    },
+    {
+      "type": "country-board",
+      "answer": "Runs scored",
+      "rows": [
+        [
+          "",
+          "Ellis Burks",
+          "142",
+          1
+        ],
+        [
+          "",
+          "Alex Rodriguez",
+          "141",
+          2
+        ],
+        [
+          "",
+          "Chuck Knoblauch",
+          "140",
+          3
+        ],
+        [
+          "",
+          "Kenny Lofton",
+          "132",
+          4
+        ],
+        [
+          "",
+          "Roberto Alomar",
+          "132",
+          4
+        ],
+        [
+          "",
+          "Steve Finley",
+          "126",
+          6
+        ],
+        [
+          "",
+          "Ken Griffey Jr.",
+          "125",
+          7
+        ]
+      ],
+      "year": 1996,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=season&group=hitting&season=1996&sportIds=1&gameType=R&limit=2000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "detail": "MLB · 1996 regular season",
+      "questionNote": "Hitters · 1996 regular season",
+      "options": [],
+      "sourceQuery": "hitting-1996",
+      "statKey": "runs",
+      "playerIds": [
+        111736,
+        121347,
+        117197,
+        117863,
+        110183,
+        114135,
+        115135
+      ],
+      "boardLimit": 7,
+      "boardTitle": "Top 7 MLB hitters · runs scored · 1996 regular season",
+      "teamsByPlayer": {
+        "Ellis Burks": [
+          {
+            "name": "Colorado Rockies",
+            "logo": "/mlb/logos/extra-1be6e1499fbe23d09818.svg"
+          }
+        ],
+        "Alex Rodriguez": [
+          {
+            "name": "Seattle Mariners",
+            "logo": "/mlb/logos/extra-c13b4ba06dde88250b67.svg"
+          }
+        ],
+        "Chuck Knoblauch": [
+          {
+            "name": "Minnesota Twins",
+            "logo": "/mlb/logos/extra-aa8a696e970404c51c1e.svg"
+          }
+        ],
+        "Kenny Lofton": [
+          {
+            "name": "Cleveland Indians",
+            "logo": "/mlb/logos/extra-ef4af7706b670ab1dad5.svg"
+          }
+        ],
+        "Roberto Alomar": [
+          {
+            "name": "Baltimore Orioles",
+            "logo": "/mlb/logos/extra-fb7a487a23ba1b50f0cf.svg"
+          }
+        ],
+        "Steve Finley": [
+          {
+            "name": "San Diego Padres",
+            "logo": "/mlb/logos/extra-a9733b64d6150124cde2.svg"
+          }
+        ],
+        "Ken Griffey Jr.": [
+          {
+            "name": "Seattle Mariners",
+            "logo": "/mlb/logos/extra-c13b4ba06dde88250b67.svg"
+          }
+        ]
+      }
+    }
+  ],
+  "aliases": {},
+  "playerCatalog": "../prepared/mlb/players/mlb-042-610544f70eb73a08e581.json"
+}

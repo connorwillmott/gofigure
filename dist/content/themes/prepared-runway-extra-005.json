@@ -1,0 +1,822 @@
+{
+  "schemaVersion": 1,
+  "revision": 1,
+  "id": "RUNWAY-extra-005",
+  "themeId": "runway-extra-005",
+  "theme": "A Day at the Beach",
+  "status": "approved",
+  "scoringVersion": 2,
+  "questions": [
+    {
+      "answer": "Average yearly temperature",
+      "aliases": [
+        "Average yearly temperature"
+      ],
+      "hot": [],
+      "warm": [],
+      "level": "Easy",
+      "type": "choice",
+      "source": "https://cckpapi.worldbank.org/cckp/v1/cru-x0.5_climatology_tas_climatology_annual_1991-2020_mean_historical_cru_ts4.08_mean/all_countries?_format=json",
+      "sourceApi": "https://cckpapi.worldbank.org/cckp/v1/cru-x0.5_climatology_tas_climatology_annual_1991-2020_mean_historical_cru_ts4.08_mean/all_countries?_format=json",
+      "attribution": "World Bank Climate Change Knowledge Portal · CRU TS4.08",
+      "year": "1991–2020",
+      "indicatorCode": "CCKP:temp",
+      "metricFamily": "temp",
+      "questionNote": "Islands · 1991–2020",
+      "detail": "Country land-area average for 1991–2020, observed CRU TS4.08 climate normal. Precipitation includes the water equivalent of snow; temperature is not the weather in a capital city. Scope: Islands; 46 countries reporting this exact period. Countries supported by the shared picker; territories excluded. Source values retained at full precision; displays use one decimal place.",
+      "unitFormat": {
+        "prefix": "",
+        "suffix": " °C",
+        "hideInQuestion": true
+      },
+      "rows": [
+        [
+          "🇸🇬",
+          "Singapore",
+          "27.8",
+          7
+        ],
+        [
+          "🇮🇩",
+          "Indonesia",
+          "26.0",
+          23
+        ],
+        [
+          "🇳🇿",
+          "New Zealand",
+          "10.5",
+          43
+        ],
+        [
+          "🇮🇪",
+          "Ireland",
+          "9.8",
+          44
+        ],
+        [
+          "🇬🇧",
+          "United Kingdom",
+          "9.3",
+          45
+        ]
+      ],
+      "options": [
+        "Average yearly temperature",
+        "Rain and snow per year",
+        "People living in cities (%)",
+        "Land covered by forests (%)"
+      ],
+      "clueSample": true
+    },
+    {
+      "answer": "Passengers carried by the country’s airlines",
+      "aliases": [
+        "Passengers carried by the country’s airlines"
+      ],
+      "hot": [],
+      "warm": [],
+      "level": "Moderate",
+      "type": "choice",
+      "source": "https://api.worldbank.org/v2/country/all/indicator/IS.AIR.PSGR?date=2019&format=json&per_page=400",
+      "sourceApi": "https://api.worldbank.org/v2/country/all/indicator/IS.AIR.PSGR?date=2019&format=json&per_page=400",
+      "attribution": "World Bank World Development Indicators",
+      "year": "2019",
+      "indicatorCode": "IS.AIR.PSGR",
+      "metricFamily": "passengers",
+      "questionNote": "Islands · 2019",
+      "detail": "Passengers on airlines registered in the country, on domestic and international flights; not all airport passengers. Scope: Islands; 32 countries reporting this exact period. Countries supported by the shared picker; territories excluded. Source values retained at full precision; displays use one decimal place.",
+      "unitFormat": {
+        "prefix": "",
+        "suffix": " passengers",
+        "hideInQuestion": true
+      },
+      "rows": [
+        [
+          "🇮🇪",
+          "Ireland",
+          "170.2M",
+          1
+        ],
+        [
+          "🇯🇵",
+          "Japan",
+          "130.2M",
+          3
+        ],
+        [
+          "🇸🇬",
+          "Singapore",
+          "43.1M",
+          6
+        ],
+        [
+          "🇳🇿",
+          "New Zealand",
+          "17.8M",
+          7
+        ],
+        [
+          "🇮🇸",
+          "Iceland",
+          "4.7M",
+          10
+        ]
+      ],
+      "options": [
+        "Passengers carried by the country’s airlines",
+        "International visitor arrivals",
+        "Total population",
+        "People using the internet, total (estimated)"
+      ],
+      "clueSample": true
+    },
+    {
+      "answer": "Rain and snow per year",
+      "aliases": [
+        "Rain and snow per year"
+      ],
+      "hot": [],
+      "warm": [],
+      "level": "Easy",
+      "type": "odd-one-out",
+      "source": "https://cckpapi.worldbank.org/cckp/v1/cru-x0.5_climatology_pr_climatology_annual_1991-2020_mean_historical_cru_ts4.08_mean/all_countries?_format=json",
+      "sourceApi": "https://cckpapi.worldbank.org/cckp/v1/cru-x0.5_climatology_pr_climatology_annual_1991-2020_mean_historical_cru_ts4.08_mean/all_countries?_format=json",
+      "attribution": "World Bank Climate Change Knowledge Portal · CRU TS4.08",
+      "year": "1991–2020",
+      "indicatorCode": "CCKP:rain",
+      "metricFamily": "rain",
+      "questionNote": "Islands · 1991–2020",
+      "detail": "Country land-area average for 1991–2020, observed CRU TS4.08 climate normal. Precipitation includes the water equivalent of snow; temperature is not the weather in a capital city. Scope: Islands; 46 countries reporting this exact period. Countries supported by the shared picker; territories excluded. Source values retained at full precision; displays use one decimal place.",
+      "unitFormat": {
+        "prefix": "",
+        "suffix": " mm/year",
+        "hideInQuestion": true
+      },
+      "rows": [
+        [
+          "🇫🇲",
+          "Micronesia",
+          "3,929.9",
+          1
+        ],
+        [
+          "🇵🇼",
+          "Palau",
+          "3,410.7",
+          2
+        ],
+        [
+          "🇧🇳",
+          "Brunei",
+          "3,262.2",
+          3
+        ],
+        [
+          "🇸🇧",
+          "Solomon Islands",
+          "3,178.8",
+          4
+        ],
+        [
+          "🇼🇸",
+          "Samoa",
+          "3,175.3",
+          5
+        ]
+      ],
+      "options": [
+        "Rain and snow per year"
+      ],
+      "oddOut": {
+        "flag": "🇳🇿",
+        "country": "New Zealand",
+        "value": "1,591.9",
+        "rank": 29
+      }
+    },
+    {
+      "answer": "Coconuts harvested",
+      "aliases": [
+        "Coconuts harvested"
+      ],
+      "hot": [],
+      "warm": [],
+      "level": "Expert",
+      "type": "free",
+      "source": "https://bulks-faostat.fao.org/production/Production_Crops_Livestock_E_All_Data_(Normalized).zip",
+      "sourceApi": "https://bulks-faostat.fao.org/production/Production_Crops_Livestock_E_All_Data_(Normalized).zip",
+      "attribution": "FAO FAOSTAT",
+      "year": "2024",
+      "indicatorCode": "FAO:249",
+      "metricFamily": "249",
+      "questionNote": "world · 2024",
+      "detail": "Total production by weight of coconuts, in shell; not exports or consumption. FAO official, estimated and imputed observations are retained. Scope: world; 78 countries reporting this exact period. Countries supported by the shared picker; territories excluded. Source values retained at full precision; displays use one decimal place.",
+      "unitFormat": {
+        "prefix": "",
+        "suffix": " metric tons",
+        "hideInQuestion": true
+      },
+      "rows": [
+        [
+          "🇮🇩",
+          "Indonesia",
+          "18.0M",
+          1
+        ],
+        [
+          "🇮🇳",
+          "India",
+          "14.7M",
+          2
+        ],
+        [
+          "🇵🇭",
+          "Philippines",
+          "14.5M",
+          3
+        ],
+        [
+          "🇧🇷",
+          "Brazil",
+          "3.2M",
+          4
+        ],
+        [
+          "🇻🇳",
+          "Vietnam",
+          "2.3M",
+          5
+        ],
+        [
+          "🇱🇰",
+          "Sri Lanka",
+          "1.8M",
+          6
+        ],
+        [
+          "🇲🇲",
+          "Myanmar",
+          "1.3M",
+          7
+        ],
+        [
+          "🇵🇬",
+          "Papua New Guinea",
+          "1.3M",
+          8
+        ],
+        [
+          "🇲🇽",
+          "Mexico",
+          "1.1M",
+          9
+        ],
+        [
+          "🇹🇭",
+          "Thailand",
+          "975.2K",
+          10
+        ]
+      ],
+      "options": [
+        "Coconuts harvested"
+      ],
+      "boardLimit": 10,
+      "clueSample": false,
+      "boardScopeNote": "world; countries with reported data, territories excluded.",
+      "rankingScope": "countries-with-data",
+      "boardHintNote": "",
+      "assistData": {
+        "source": "https://bulks-faostat.fao.org/production/Production_Crops_Livestock_E_All_Data_(Normalized).zip",
+        "year": "2024",
+        "geographySource": "https://unstats.un.org/unsd/methodology/m49/overview/",
+        "countries": {
+          "ID": {
+            "name": "Indonesia",
+            "rank": 1,
+            "continent": "Asia"
+          },
+          "IN": {
+            "name": "India",
+            "rank": 2,
+            "continent": "Asia"
+          },
+          "PH": {
+            "name": "Philippines",
+            "rank": 3,
+            "continent": "Asia"
+          },
+          "BR": {
+            "name": "Brazil",
+            "rank": 4,
+            "continent": "South America"
+          },
+          "VN": {
+            "name": "Vietnam",
+            "rank": 5,
+            "continent": "Asia"
+          },
+          "LK": {
+            "name": "Sri Lanka",
+            "rank": 6,
+            "continent": "Asia"
+          },
+          "MM": {
+            "name": "Myanmar",
+            "rank": 7,
+            "continent": "Asia"
+          },
+          "PG": {
+            "name": "Papua New Guinea",
+            "rank": 8,
+            "continent": "Oceania"
+          },
+          "MX": {
+            "name": "Mexico",
+            "rank": 9,
+            "continent": "North America"
+          },
+          "TH": {
+            "name": "Thailand",
+            "rank": 10,
+            "continent": "Asia"
+          },
+          "MY": {
+            "name": "Malaysia",
+            "rank": 11,
+            "continent": "Asia"
+          },
+          "DO": {
+            "name": "Dominican Republic",
+            "rank": 12,
+            "continent": "North America"
+          },
+          "GH": {
+            "name": "Ghana",
+            "rank": 13,
+            "continent": "Africa"
+          },
+          "TZ": {
+            "name": "Tanzania",
+            "rank": 14,
+            "continent": "Africa"
+          },
+          "BD": {
+            "name": "Bangladesh",
+            "rank": 15,
+            "continent": "Asia"
+          },
+          "CN": {
+            "name": "China",
+            "rank": 16,
+            "continent": "Asia"
+          },
+          "VU": {
+            "name": "Vanuatu",
+            "rank": 17,
+            "continent": "Oceania"
+          },
+          "MZ": {
+            "name": "Mozambique",
+            "rank": 18,
+            "continent": "Africa"
+          },
+          "NG": {
+            "name": "Nigeria",
+            "rank": 19,
+            "continent": "Africa"
+          },
+          "KI": {
+            "name": "Kiribati",
+            "rank": 20,
+            "continent": "Oceania"
+          },
+          "CI": {
+            "name": "Ivory Coast (Côte d’Ivoire)",
+            "rank": 21,
+            "continent": "Africa"
+          },
+          "JM": {
+            "name": "Jamaica",
+            "rank": 22,
+            "continent": "North America"
+          },
+          "VE": {
+            "name": "Venezuela",
+            "rank": 23,
+            "continent": "South America"
+          },
+          "SB": {
+            "name": "Solomon Islands",
+            "rank": 24,
+            "continent": "Oceania"
+          },
+          "CO": {
+            "name": "Colombia",
+            "rank": 25,
+            "continent": "South America"
+          },
+          "KM": {
+            "name": "Comoros",
+            "rank": 26,
+            "continent": "Africa"
+          },
+          "KH": {
+            "name": "Cambodia",
+            "rank": 27,
+            "continent": "Asia"
+          },
+          "FM": {
+            "name": "Micronesia",
+            "rank": 28,
+            "continent": "Oceania"
+          },
+          "KE": {
+            "name": "Kenya",
+            "rank": 29,
+            "continent": "Africa"
+          },
+          "SV": {
+            "name": "El Salvador",
+            "rank": 30,
+            "continent": "North America"
+          },
+          "GN": {
+            "name": "Guinea",
+            "rank": 31,
+            "continent": "Africa"
+          },
+          "TO": {
+            "name": "Tonga",
+            "rank": 32,
+            "continent": "Oceania"
+          },
+          "MG": {
+            "name": "Madagascar",
+            "rank": 33,
+            "continent": "Africa"
+          },
+          "WS": {
+            "name": "Samoa",
+            "rank": 34,
+            "continent": "Oceania"
+          },
+          "GW": {
+            "name": "Guinea-Bissau",
+            "rank": 35,
+            "continent": "Africa"
+          },
+          "GY": {
+            "name": "Guyana",
+            "rank": 36,
+            "continent": "South America"
+          },
+          "PE": {
+            "name": "Peru",
+            "rank": 37,
+            "continent": "South America"
+          },
+          "MH": {
+            "name": "Marshall Islands",
+            "rank": 38,
+            "continent": "Oceania"
+          },
+          "HT": {
+            "name": "Haiti",
+            "rank": 39,
+            "continent": "North America"
+          },
+          "CU": {
+            "name": "Cuba",
+            "rank": 40,
+            "continent": "North America"
+          },
+          "TL": {
+            "name": "Timor-Leste",
+            "rank": 41,
+            "continent": "Asia"
+          },
+          "FJ": {
+            "name": "Fiji",
+            "rank": 42,
+            "continent": "Oceania"
+          },
+          "CR": {
+            "name": "Costa Rica",
+            "rank": 43,
+            "continent": "North America"
+          },
+          "PA": {
+            "name": "Panama",
+            "rank": 44,
+            "continent": "North America"
+          },
+          "TT": {
+            "name": "Trinidad and Tobago",
+            "rank": 45,
+            "continent": "North America"
+          },
+          "SO": {
+            "name": "Somalia",
+            "rank": 46,
+            "continent": "Africa"
+          },
+          "BJ": {
+            "name": "Benin",
+            "rank": 47,
+            "continent": "Africa"
+          },
+          "EC": {
+            "name": "Ecuador",
+            "rank": 48,
+            "continent": "South America"
+          },
+          "TG": {
+            "name": "Togo",
+            "rank": 49,
+            "continent": "Africa"
+          },
+          "GT": {
+            "name": "Guatemala",
+            "rank": 50,
+            "continent": "North America"
+          },
+          "HN": {
+            "name": "Honduras",
+            "rank": 51,
+            "continent": "North America"
+          },
+          "LC": {
+            "name": "St. Lucia",
+            "rank": 52,
+            "continent": "North America"
+          },
+          "PK": {
+            "name": "Pakistan",
+            "rank": 53,
+            "continent": "Asia"
+          },
+          "LR": {
+            "name": "Liberia",
+            "rank": 54,
+            "continent": "Africa"
+          },
+          "DM": {
+            "name": "Dominica",
+            "rank": 55,
+            "continent": "North America"
+          },
+          "SL": {
+            "name": "Sierra Leone",
+            "rank": 56,
+            "continent": "Africa"
+          },
+          "OM": {
+            "name": "Oman",
+            "rank": 57,
+            "continent": "Asia"
+          },
+          "CV": {
+            "name": "Cape Verde (Cabo Verde)",
+            "rank": 58,
+            "continent": "Africa"
+          },
+          "SN": {
+            "name": "Senegal",
+            "rank": 59,
+            "continent": "Africa"
+          },
+          "SC": {
+            "name": "Seychelles",
+            "rank": 60,
+            "continent": "Africa"
+          },
+          "CM": {
+            "name": "Cameroon",
+            "rank": 61,
+            "continent": "Africa"
+          },
+          "CG": {
+            "name": "Republic of the Congo (Congo-Brazzaville)",
+            "rank": 62,
+            "continent": "Africa"
+          },
+          "GD": {
+            "name": "Grenada",
+            "rank": 63,
+            "continent": "North America"
+          },
+          "KN": {
+            "name": "St. Kitts and Nevis",
+            "rank": 64,
+            "continent": "North America"
+          },
+          "BS": {
+            "name": "Bahamas",
+            "rank": 65,
+            "continent": "North America"
+          },
+          "BZ": {
+            "name": "Belize",
+            "rank": 66,
+            "continent": "North America"
+          },
+          "NP": {
+            "name": "Nepal",
+            "rank": 67,
+            "continent": "Asia"
+          },
+          "BB": {
+            "name": "Barbados",
+            "rank": 68,
+            "continent": "North America"
+          },
+          "SR": {
+            "name": "Suriname",
+            "rank": 69,
+            "continent": "South America"
+          },
+          "NR": {
+            "name": "Nauru",
+            "rank": 70,
+            "continent": "Oceania"
+          },
+          "TV": {
+            "name": "Tuvalu",
+            "rank": 71,
+            "continent": "Oceania"
+          },
+          "GQ": {
+            "name": "Equatorial Guinea",
+            "rank": 72,
+            "continent": "Africa"
+          },
+          "VC": {
+            "name": "St. Vincent and the Grenadines",
+            "rank": 73,
+            "continent": "North America"
+          },
+          "ST": {
+            "name": "Sao Tome and Principe",
+            "rank": 74,
+            "continent": "Africa"
+          },
+          "MU": {
+            "name": "Mauritius",
+            "rank": 75,
+            "continent": "Africa"
+          },
+          "MV": {
+            "name": "Maldives",
+            "rank": 76,
+            "continent": "Asia"
+          },
+          "BN": {
+            "name": "Brunei",
+            "rank": 77,
+            "continent": "Asia"
+          },
+          "SG": {
+            "name": "Singapore",
+            "rank": 78,
+            "continent": "Asia"
+          }
+        }
+      },
+      "sourceScope": "world"
+    },
+    {
+      "answer": "Total population",
+      "aliases": [
+        "Total population"
+      ],
+      "hot": [],
+      "warm": [],
+      "level": "Medium",
+      "type": "ranking",
+      "source": "https://api.worldbank.org/v2/country/all/indicator/SP.POP.TOTL?date=2024&format=json&per_page=400",
+      "sourceApi": "https://api.worldbank.org/v2/country/all/indicator/SP.POP.TOTL?date=2024&format=json&per_page=400",
+      "attribution": "World Bank World Development Indicators",
+      "year": "2024",
+      "indicatorCode": "SP.POP.TOTL",
+      "metricFamily": "pop",
+      "questionNote": "Most to least · Islands · 2024",
+      "detail": "All residents, total population; not per person. Scope: Islands; 46 countries reporting this exact period. Countries supported by the shared picker; territories excluded. Source values retained at full precision; displays use one decimal place.",
+      "unitFormat": {
+        "prefix": "",
+        "suffix": " people",
+        "hideInQuestion": true
+      },
+      "rows": [
+        [
+          "🇮🇩",
+          "Indonesia",
+          "283.5M",
+          1
+        ],
+        [
+          "🇵🇭",
+          "Philippines",
+          "115.8M",
+          3
+        ],
+        [
+          "🇸🇬",
+          "Singapore",
+          "6.0M",
+          11
+        ],
+        [
+          "🇳🇿",
+          "New Zealand",
+          "5.3M",
+          13
+        ]
+      ],
+      "options": [
+        "Total population"
+      ],
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "rankingTitle": "Total population"
+    }
+  ],
+  "countryGames": {
+    "oddOneOut": {
+      "answer": "Rain and snow per year",
+      "aliases": [
+        "Rain and snow per year"
+      ],
+      "hot": [],
+      "warm": [],
+      "level": "Easy",
+      "type": "odd-one-out",
+      "source": "https://cckpapi.worldbank.org/cckp/v1/cru-x0.5_climatology_pr_climatology_annual_1991-2020_mean_historical_cru_ts4.08_mean/all_countries?_format=json",
+      "sourceApi": "https://cckpapi.worldbank.org/cckp/v1/cru-x0.5_climatology_pr_climatology_annual_1991-2020_mean_historical_cru_ts4.08_mean/all_countries?_format=json",
+      "attribution": "World Bank Climate Change Knowledge Portal · CRU TS4.08",
+      "year": "1991–2020",
+      "indicatorCode": "CCKP:rain",
+      "metricFamily": "rain",
+      "questionNote": "Islands · 1991–2020",
+      "detail": "Country land-area average for 1991–2020, observed CRU TS4.08 climate normal. Precipitation includes the water equivalent of snow; temperature is not the weather in a capital city. Scope: Islands; 46 countries reporting this exact period. Countries supported by the shared picker; territories excluded. Source values retained at full precision; displays use one decimal place.",
+      "unitFormat": {
+        "prefix": "",
+        "suffix": " mm/year",
+        "hideInQuestion": true
+      },
+      "rows": [
+        [
+          "🇫🇲",
+          "Micronesia",
+          "3,929.9",
+          1
+        ],
+        [
+          "🇵🇼",
+          "Palau",
+          "3,410.7",
+          2
+        ],
+        [
+          "🇧🇳",
+          "Brunei",
+          "3,262.2",
+          3
+        ],
+        [
+          "🇸🇧",
+          "Solomon Islands",
+          "3,178.8",
+          4
+        ],
+        [
+          "🇼🇸",
+          "Samoa",
+          "3,175.3",
+          5
+        ]
+      ],
+      "options": [
+        "Rain and snow per year"
+      ],
+      "oddOut": {
+        "flag": "🇳🇿",
+        "country": "New Zealand",
+        "value": "1,591.9",
+        "rank": 29
+      }
+    }
+  },
+  "sourceDatasets": [
+    "extra/world/temp/1991-2020/islands",
+    "extra/world/passengers/2019/islands",
+    "extra/world/rain/1991-2020/islands",
+    "extra/world/pop/2024/islands",
+    "extra/world/249/2024/world"
+  ]
+}

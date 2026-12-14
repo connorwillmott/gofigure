@@ -1,0 +1,458 @@
+{
+  "id": "MLB-041",
+  "revision": 1,
+  "theme": "2015 season · Blue Jays",
+  "entity": "player",
+  "questions": [
+    {
+      "type": "choice",
+      "answer": "Home runs",
+      "rows": [
+        [
+          "",
+          "Josh Donaldson",
+          "41"
+        ],
+        [
+          "",
+          "José Bautista",
+          "40"
+        ],
+        [
+          "",
+          "Kevin Pillar",
+          "12"
+        ]
+      ],
+      "year": 2015,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=season&group=hitting&season=2015&sportIds=1&gameType=R&limit=2000&playerPool=ALL&teamId=141",
+      "attribution": "MLB Stats API",
+      "detail": "Blue Jays · 2015 regular season · Stats with this club only; other teams are excluded.",
+      "questionNote": "Blue Jays · 2015 regular season",
+      "options": [
+        "Home runs",
+        "Doubles",
+        "Stolen bases",
+        "Walks"
+      ],
+      "sourceQuery": "hitting-2015-team-141",
+      "statKey": "homeRuns",
+      "playerIds": [
+        518626,
+        430832,
+        607680
+      ],
+      "teamsByPlayer": {
+        "Josh Donaldson": [
+          {
+            "name": "Toronto Blue Jays",
+            "logo": "/mlb/logos/extra-355e586ed3d8cd63652a.svg"
+          }
+        ],
+        "José Bautista": [
+          {
+            "name": "Toronto Blue Jays",
+            "logo": "/mlb/logos/extra-355e586ed3d8cd63652a.svg"
+          }
+        ],
+        "Kevin Pillar": [
+          {
+            "name": "Toronto Blue Jays",
+            "logo": "/mlb/logos/extra-355e586ed3d8cd63652a.svg"
+          }
+        ]
+      },
+      "alternativeStats": {
+        "doubles": [
+          41,
+          29,
+          31
+        ],
+        "stolenBases": [
+          6,
+          8,
+          25
+        ],
+        "baseOnBalls": [
+          73,
+          110,
+          28
+        ]
+      }
+    },
+    {
+      "type": "choice",
+      "answer": "Losses",
+      "rows": [
+        [
+          "",
+          "Matt Garza",
+          "14"
+        ],
+        [
+          "",
+          "Bartolo Colon",
+          "13"
+        ],
+        [
+          "",
+          "Lance McCullers Jr.",
+          "7"
+        ],
+        [
+          "",
+          "Zack Greinke",
+          "3"
+        ]
+      ],
+      "year": 2015,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=season&group=pitching&season=2015&sportIds=1&gameType=R&limit=2000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "detail": "MLB · 2015 regular season",
+      "questionNote": "Pitchers · 2015 regular season",
+      "options": [
+        "Losses",
+        "Wins",
+        "Home runs allowed",
+        "Starts"
+      ],
+      "sourceQuery": "pitching-2015",
+      "statKey": "p_losses",
+      "playerIds": [
+        490063,
+        112526,
+        621121,
+        425844
+      ],
+      "alternativeStats": {
+        "p_wins": [
+          6,
+          14,
+          6,
+          19
+        ],
+        "p_homeRuns": [
+          23,
+          25,
+          10,
+          14
+        ],
+        "p_gamesStarted": [
+          25,
+          31,
+          22,
+          32
+        ]
+      },
+      "teamsByPlayer": {
+        "Matt Garza": [
+          {
+            "name": "Milwaukee Brewers",
+            "logo": "/mlb/logos/extra-ec6df9c3225f2df9d348.svg"
+          }
+        ],
+        "Bartolo Colon": [
+          {
+            "name": "New York Mets",
+            "logo": "/mlb/logos/121-369b0a535f88.svg"
+          }
+        ],
+        "Lance McCullers Jr.": [
+          {
+            "name": "Houston Astros",
+            "logo": "/mlb/logos/extra-5800261766a79c69ec96.svg"
+          }
+        ],
+        "Zack Greinke": [
+          {
+            "name": "Los Angeles Dodgers",
+            "logo": "/mlb/logos/119-68ab1d9d3259.svg"
+          }
+        ]
+      }
+    },
+    {
+      "type": "odd-one-out",
+      "answer": "RBIs",
+      "rows": [
+        [
+          "",
+          "Nolan Arenado",
+          "130"
+        ],
+        [
+          "",
+          "Kris Bryant",
+          "99"
+        ],
+        [
+          "",
+          "Joey Votto",
+          "80"
+        ],
+        [
+          "",
+          "Joe Mauer",
+          "66"
+        ],
+        [
+          "",
+          "A.J. Pierzynski",
+          "49"
+        ]
+      ],
+      "year": 2015,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=season&group=hitting&season=2015&sportIds=1&gameType=R&limit=2000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "detail": "MLB · 2015 regular season · Runs a hitter brings home, usually with a hit, walk or sacrifice.",
+      "questionNote": "Hitters · 2015 regular season",
+      "options": [],
+      "sourceQuery": "hitting-2015",
+      "statKey": "rbi",
+      "playerIds": [
+        571448,
+        592178,
+        458015,
+        408045,
+        150229
+      ],
+      "oddOut": {
+        "country": "Jordy Mercer",
+        "flag": "",
+        "value": "34",
+        "rank": 6
+      },
+      "oddPlayerId": 474568,
+      "oddThreshold": "49",
+      "entityPlural": "players",
+      "teamsByPlayer": {
+        "Nolan Arenado": [
+          {
+            "name": "Colorado Rockies",
+            "logo": "/mlb/logos/extra-1be6e1499fbe23d09818.svg"
+          }
+        ],
+        "Kris Bryant": [
+          {
+            "name": "Chicago Cubs",
+            "logo": "/mlb/logos/112-46b1b2a85fce.svg"
+          }
+        ],
+        "Joey Votto": [
+          {
+            "name": "Cincinnati Reds",
+            "logo": "/mlb/logos/113-9ac55bb4d778.svg"
+          }
+        ],
+        "Joe Mauer": [
+          {
+            "name": "Minnesota Twins",
+            "logo": "/mlb/logos/extra-121474d6ca85c54798fa.svg"
+          }
+        ],
+        "A.J. Pierzynski": [
+          {
+            "name": "Atlanta Braves",
+            "logo": "/mlb/logos/extra-e62d06dfac7250f08c10.svg"
+          }
+        ],
+        "Jordy Mercer": [
+          {
+            "name": "Pittsburgh Pirates",
+            "logo": "/mlb/logos/134-fc503a2c8cf1.svg"
+          }
+        ]
+      }
+    },
+    {
+      "type": "ranking",
+      "answer": "Hits",
+      "rows": [
+        [
+          "",
+          "Jose Altuve",
+          "200"
+        ],
+        [
+          "",
+          "Marcus Semien",
+          "143"
+        ],
+        [
+          "",
+          "Joc Pederson",
+          "101"
+        ],
+        [
+          "",
+          "Chase Utley",
+          "79"
+        ]
+      ],
+      "year": 2015,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=season&group=hitting&season=2015&sportIds=1&gameType=R&limit=2000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "detail": "MLB · 2015 regular season",
+      "questionNote": "Hitters",
+      "options": [],
+      "sourceQuery": "hitting-2015",
+      "statKey": "hits",
+      "playerIds": [
+        514888,
+        543760,
+        592626,
+        400284
+      ],
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "rankingTitle": "Hits · 2015 regular season",
+      "teamsByPlayer": {
+        "Jose Altuve": [
+          {
+            "name": "Houston Astros",
+            "logo": "/mlb/logos/extra-5800261766a79c69ec96.svg"
+          }
+        ],
+        "Marcus Semien": [
+          {
+            "name": "Oakland Athletics",
+            "logo": "/mlb/logos/133-f9c1b7de2348.svg"
+          }
+        ],
+        "Joc Pederson": [
+          {
+            "name": "Los Angeles Dodgers",
+            "logo": "/mlb/logos/119-68ab1d9d3259.svg"
+          }
+        ],
+        "Chase Utley": [
+          {
+            "name": "Philadelphia Phillies",
+            "logo": "/mlb/logos/143-a3a49b17ceb2.svg"
+          },
+          {
+            "name": "Los Angeles Dodgers",
+            "logo": "/mlb/logos/119-68ab1d9d3259.svg"
+          }
+        ]
+      }
+    },
+    {
+      "type": "country-board",
+      "answer": "Total bases",
+      "rows": [
+        [
+          "",
+          "Josh Donaldson",
+          "352",
+          1
+        ],
+        [
+          "",
+          "Edwin Encarnación",
+          "294",
+          2
+        ],
+        [
+          "",
+          "José Bautista",
+          "291",
+          3
+        ],
+        [
+          "",
+          "Kevin Pillar",
+          "234",
+          4
+        ],
+        [
+          "",
+          "Russell Martin",
+          "202",
+          5
+        ],
+        [
+          "",
+          "Chris Colabello",
+          "173",
+          6
+        ],
+        [
+          "",
+          "Justin Smoak",
+          "139",
+          7
+        ]
+      ],
+      "year": 2015,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=season&group=hitting&season=2015&sportIds=1&gameType=R&limit=2000&playerPool=ALL&teamId=141",
+      "attribution": "MLB Stats API",
+      "detail": "Blue Jays · 2015 regular season · A single counts one base, a double two, a triple three and a home run four. · Stats with this club only; other teams are excluded.",
+      "questionNote": "Blue Jays · 2015 regular season",
+      "options": [],
+      "sourceQuery": "hitting-2015-team-141",
+      "statKey": "totalBases",
+      "playerIds": [
+        518626,
+        429665,
+        430832,
+        607680,
+        431145,
+        499624,
+        475253
+      ],
+      "boardLimit": 7,
+      "boardTitle": "Top 7 Blue Jays hitters · total bases · 2015 regular season",
+      "teamsByPlayer": {
+        "Josh Donaldson": [
+          {
+            "name": "Toronto Blue Jays",
+            "logo": "/mlb/logos/extra-355e586ed3d8cd63652a.svg"
+          }
+        ],
+        "Edwin Encarnación": [
+          {
+            "name": "Toronto Blue Jays",
+            "logo": "/mlb/logos/extra-355e586ed3d8cd63652a.svg"
+          }
+        ],
+        "José Bautista": [
+          {
+            "name": "Toronto Blue Jays",
+            "logo": "/mlb/logos/extra-355e586ed3d8cd63652a.svg"
+          }
+        ],
+        "Kevin Pillar": [
+          {
+            "name": "Toronto Blue Jays",
+            "logo": "/mlb/logos/extra-355e586ed3d8cd63652a.svg"
+          }
+        ],
+        "Russell Martin": [
+          {
+            "name": "Toronto Blue Jays",
+            "logo": "/mlb/logos/extra-355e586ed3d8cd63652a.svg"
+          }
+        ],
+        "Chris Colabello": [
+          {
+            "name": "Toronto Blue Jays",
+            "logo": "/mlb/logos/extra-355e586ed3d8cd63652a.svg"
+          }
+        ],
+        "Justin Smoak": [
+          {
+            "name": "Toronto Blue Jays",
+            "logo": "/mlb/logos/extra-355e586ed3d8cd63652a.svg"
+          }
+        ]
+      }
+    }
+  ],
+  "aliases": {},
+  "playerCatalog": "../prepared/mlb/players/mlb-041-b210e3a8fa5d4a0e5643.json"
+}

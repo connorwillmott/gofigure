@@ -1,0 +1,458 @@
+{
+  "id": "MLB-033",
+  "revision": 1,
+  "theme": "2011 season · Cardinals",
+  "entity": "player",
+  "questions": [
+    {
+      "type": "choice",
+      "answer": "Home runs",
+      "rows": [
+        [
+          "",
+          "Albert Pujols",
+          "37"
+        ],
+        [
+          "",
+          "Matt Holliday",
+          "22"
+        ],
+        [
+          "",
+          "David Freese",
+          "10"
+        ]
+      ],
+      "year": 2011,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=season&group=hitting&season=2011&sportIds=1&gameType=R&limit=2000&playerPool=ALL&teamId=138",
+      "attribution": "MLB Stats API",
+      "detail": "Cardinals · 2011 regular season · Stats with this club only; other teams are excluded.",
+      "questionNote": "Cardinals · 2011 regular season",
+      "options": [
+        "Home runs",
+        "Doubles",
+        "Stolen bases",
+        "Walks"
+      ],
+      "sourceQuery": "hitting-2011-team-138",
+      "statKey": "homeRuns",
+      "playerIds": [
+        405395,
+        407812,
+        501896
+      ],
+      "teamsByPlayer": {
+        "Albert Pujols": [
+          {
+            "name": "St. Louis Cardinals",
+            "logo": "/mlb/logos/extra-f7f511fb63a9815e9289.svg"
+          }
+        ],
+        "Matt Holliday": [
+          {
+            "name": "St. Louis Cardinals",
+            "logo": "/mlb/logos/extra-f7f511fb63a9815e9289.svg"
+          }
+        ],
+        "David Freese": [
+          {
+            "name": "St. Louis Cardinals",
+            "logo": "/mlb/logos/extra-f7f511fb63a9815e9289.svg"
+          }
+        ]
+      },
+      "alternativeStats": {
+        "doubles": [
+          29,
+          36,
+          16
+        ],
+        "stolenBases": [
+          9,
+          2,
+          1
+        ],
+        "baseOnBalls": [
+          61,
+          60,
+          24
+        ]
+      }
+    },
+    {
+      "type": "choice",
+      "answer": "Saves",
+      "rows": [
+        [
+          "",
+          "Francisco Rodríguez",
+          "23"
+        ],
+        [
+          "",
+          "Jason Motte",
+          "9"
+        ],
+        [
+          "",
+          "Chris Sale",
+          "8"
+        ],
+        [
+          "",
+          "Alfredo Aceves",
+          "2"
+        ]
+      ],
+      "year": 2011,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=season&group=pitching&season=2011&sportIds=1&gameType=R&limit=2000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "detail": "MLB · 2011 regular season · Games finished by protecting a lead in a qualifying relief appearance.",
+      "questionNote": "Pitchers · 2011 regular season",
+      "options": [
+        "Saves",
+        "Wins",
+        "Losses",
+        "Home runs allowed"
+      ],
+      "sourceQuery": "pitching-2011",
+      "statKey": "p_saves",
+      "playerIds": [
+        408061,
+        435400,
+        519242,
+        469686
+      ],
+      "alternativeStats": {
+        "p_wins": [
+          6,
+          5,
+          2,
+          10
+        ],
+        "p_losses": [
+          2,
+          2,
+          2,
+          2
+        ],
+        "p_homeRuns": [
+          4,
+          2,
+          6,
+          8
+        ]
+      },
+      "teamsByPlayer": {
+        "Francisco Rodríguez": [
+          {
+            "name": "New York Mets",
+            "logo": "/mlb/logos/extra-369b0a535f88c07abada.svg"
+          },
+          {
+            "name": "Milwaukee Brewers",
+            "logo": "/mlb/logos/extra-ec6df9c3225f2df9d348.svg"
+          }
+        ],
+        "Jason Motte": [
+          {
+            "name": "St. Louis Cardinals",
+            "logo": "/mlb/logos/extra-f7f511fb63a9815e9289.svg"
+          }
+        ],
+        "Chris Sale": [
+          {
+            "name": "Chicago White Sox",
+            "logo": "/mlb/logos/extra-b0f2e87306acd024e027.svg"
+          }
+        ],
+        "Alfredo Aceves": [
+          {
+            "name": "Boston Red Sox",
+            "logo": "/mlb/logos/extra-c60ab548e0f0841fdbb0.svg"
+          }
+        ]
+      }
+    },
+    {
+      "type": "odd-one-out",
+      "answer": "RBIs",
+      "rows": [
+        [
+          "",
+          "Matt Kemp",
+          "126"
+        ],
+        [
+          "",
+          "Carlos González",
+          "92"
+        ],
+        [
+          "",
+          "Hideki Matsui",
+          "72"
+        ],
+        [
+          "",
+          "Chris Iannetta",
+          "55"
+        ],
+        [
+          "",
+          "Adam Kennedy",
+          "38"
+        ]
+      ],
+      "year": 2011,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=season&group=hitting&season=2011&sportIds=1&gameType=R&limit=2000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "detail": "MLB · 2011 regular season · Runs a hitter brings home, usually with a hit, walk or sacrifice.",
+      "questionNote": "Hitters · 2011 regular season",
+      "options": [],
+      "sourceQuery": "hitting-2011",
+      "statKey": "rbi",
+      "playerIds": [
+        461314,
+        471865,
+        425686,
+        455104,
+        150456
+      ],
+      "oddOut": {
+        "country": "Ben Revere",
+        "flag": "",
+        "value": "30",
+        "rank": 6
+      },
+      "oddPlayerId": 519184,
+      "oddThreshold": "38",
+      "entityPlural": "players",
+      "teamsByPlayer": {
+        "Matt Kemp": [
+          {
+            "name": "Los Angeles Dodgers",
+            "logo": "/mlb/logos/extra-611264e40bb4b4d7f7f6.svg"
+          }
+        ],
+        "Carlos González": [
+          {
+            "name": "Colorado Rockies",
+            "logo": "/mlb/logos/extra-1be6e1499fbe23d09818.svg"
+          }
+        ],
+        "Hideki Matsui": [
+          {
+            "name": "Oakland Athletics",
+            "logo": "/mlb/logos/extra-f9c1b7de23480ec66a17.svg"
+          }
+        ],
+        "Chris Iannetta": [
+          {
+            "name": "Colorado Rockies",
+            "logo": "/mlb/logos/extra-1be6e1499fbe23d09818.svg"
+          }
+        ],
+        "Adam Kennedy": [
+          {
+            "name": "Seattle Mariners",
+            "logo": "/mlb/logos/extra-c13b4ba06dde88250b67.svg"
+          }
+        ],
+        "Ben Revere": [
+          {
+            "name": "Minnesota Twins",
+            "logo": "/mlb/logos/extra-121474d6ca85c54798fa.svg"
+          }
+        ]
+      }
+    },
+    {
+      "type": "ranking",
+      "answer": "Hits",
+      "rows": [
+        [
+          "",
+          "Michael Young",
+          "213"
+        ],
+        [
+          "",
+          "Asdrúbal Cabrera",
+          "165"
+        ],
+        [
+          "",
+          "Gerardo Parra",
+          "130"
+        ],
+        [
+          "",
+          "Jason Heyward",
+          "90"
+        ]
+      ],
+      "year": 2011,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=season&group=hitting&season=2011&sportIds=1&gameType=R&limit=2000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "detail": "MLB · 2011 regular season",
+      "questionNote": "Hitters",
+      "options": [],
+      "sourceQuery": "hitting-2011",
+      "statKey": "hits",
+      "playerIds": [
+        276545,
+        452678,
+        467827,
+        518792
+      ],
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "rankingTitle": "Hits · 2011 regular season",
+      "teamsByPlayer": {
+        "Michael Young": [
+          {
+            "name": "Texas Rangers",
+            "logo": "/mlb/logos/extra-5e147bd4f88177e35028.svg"
+          }
+        ],
+        "Asdrúbal Cabrera": [
+          {
+            "name": "Cleveland Indians",
+            "logo": "/mlb/logos/extra-ef4af7706b670ab1dad5.svg"
+          }
+        ],
+        "Gerardo Parra": [
+          {
+            "name": "Arizona Diamondbacks",
+            "logo": "/mlb/logos/extra-c8dd1d6aac173501c259.svg"
+          }
+        ],
+        "Jason Heyward": [
+          {
+            "name": "Atlanta Braves",
+            "logo": "/mlb/logos/extra-e62d06dfac7250f08c10.svg"
+          }
+        ]
+      }
+    },
+    {
+      "type": "country-board",
+      "answer": "Total bases",
+      "rows": [
+        [
+          "",
+          "Albert Pujols",
+          "313",
+          1
+        ],
+        [
+          "",
+          "Lance Berkman",
+          "267",
+          2
+        ],
+        [
+          "",
+          "Matt Holliday",
+          "234",
+          3
+        ],
+        [
+          "",
+          "Yadier Molina",
+          "221",
+          4
+        ],
+        [
+          "",
+          "Jon Jay",
+          "193",
+          5
+        ],
+        [
+          "",
+          "Ryan Theriot",
+          "151",
+          6
+        ],
+        [
+          "",
+          "David Freese",
+          "147",
+          7
+        ]
+      ],
+      "year": 2011,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=season&group=hitting&season=2011&sportIds=1&gameType=R&limit=2000&playerPool=ALL&teamId=138",
+      "attribution": "MLB Stats API",
+      "detail": "Cardinals · 2011 regular season · A single counts one base, a double two, a triple three and a home run four. · Stats with this club only; other teams are excluded.",
+      "questionNote": "Cardinals · 2011 regular season",
+      "options": [],
+      "sourceQuery": "hitting-2011-team-138",
+      "statKey": "totalBases",
+      "playerIds": [
+        405395,
+        204020,
+        407812,
+        425877,
+        445055,
+        444135,
+        501896
+      ],
+      "boardLimit": 7,
+      "boardTitle": "Top 7 Cardinals hitters · total bases · 2011 regular season",
+      "teamsByPlayer": {
+        "Albert Pujols": [
+          {
+            "name": "St. Louis Cardinals",
+            "logo": "/mlb/logos/extra-f7f511fb63a9815e9289.svg"
+          }
+        ],
+        "Lance Berkman": [
+          {
+            "name": "St. Louis Cardinals",
+            "logo": "/mlb/logos/extra-f7f511fb63a9815e9289.svg"
+          }
+        ],
+        "Matt Holliday": [
+          {
+            "name": "St. Louis Cardinals",
+            "logo": "/mlb/logos/extra-f7f511fb63a9815e9289.svg"
+          }
+        ],
+        "Yadier Molina": [
+          {
+            "name": "St. Louis Cardinals",
+            "logo": "/mlb/logos/extra-f7f511fb63a9815e9289.svg"
+          }
+        ],
+        "Jon Jay": [
+          {
+            "name": "St. Louis Cardinals",
+            "logo": "/mlb/logos/extra-f7f511fb63a9815e9289.svg"
+          }
+        ],
+        "Ryan Theriot": [
+          {
+            "name": "St. Louis Cardinals",
+            "logo": "/mlb/logos/extra-f7f511fb63a9815e9289.svg"
+          }
+        ],
+        "David Freese": [
+          {
+            "name": "St. Louis Cardinals",
+            "logo": "/mlb/logos/extra-f7f511fb63a9815e9289.svg"
+          }
+        ]
+      }
+    }
+  ],
+  "aliases": {},
+  "playerCatalog": "../prepared/mlb/players/mlb-033-e66695de243c2281d37f.json"
+}

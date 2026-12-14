@@ -1,0 +1,616 @@
+{
+  "schemaVersion": 1,
+  "revision": 1,
+  "id": "RUNWAY-extra-025",
+  "themeId": "runway-extra-025",
+  "theme": "A Picnic in the Park",
+  "status": "playable-editorial-draft; current-UI playtest pending",
+  "scoringVersion": 2,
+  "questions": [
+    {
+      "answer": "Apples harvested",
+      "aliases": [
+        "Apples harvested"
+      ],
+      "hot": [],
+      "warm": [],
+      "level": "Easy",
+      "type": "choice",
+      "source": "https://bulks-faostat.fao.org/production/Production_Crops_Livestock_E_All_Data_(Normalized).zip",
+      "sourceApi": "https://bulks-faostat.fao.org/production/Production_Crops_Livestock_E_All_Data_(Normalized).zip",
+      "attribution": "FAO FAOSTAT",
+      "year": "2024",
+      "indicatorCode": "FAO:515",
+      "metricFamily": "515",
+      "questionNote": "Europe · 2024",
+      "detail": "Total production by weight of apples; not exports or consumption. FAO official, estimated and imputed observations are retained. Scope: Europe; 38 countries reporting this exact period. Countries supported by the shared picker; territories excluded. Source values retained at full precision; displays use one decimal place.",
+      "unitFormat": {
+        "prefix": "",
+        "suffix": " metric tons",
+        "hideInQuestion": true
+      },
+      "rows": [
+        [
+          "🇵🇱",
+          "Poland",
+          "3.4M",
+          1
+        ],
+        [
+          "🇷🇴",
+          "Romania",
+          "487.1K",
+          8
+        ],
+        [
+          "🇱🇹",
+          "Lithuania",
+          "61.4K",
+          24
+        ],
+        [
+          "🇸🇪",
+          "Sweden",
+          "30.9K",
+          29
+        ],
+        [
+          "🇱🇻",
+          "Latvia",
+          "14.5K",
+          33
+        ]
+      ],
+      "options": [
+        "Apples harvested",
+        "Olives harvested",
+        "Oranges harvested",
+        "Bananas harvested"
+      ],
+      "clueSample": true
+    },
+    {
+      "answer": "Grapes harvested",
+      "aliases": [
+        "Grapes harvested"
+      ],
+      "hot": [],
+      "warm": [],
+      "level": "Moderate",
+      "type": "choice",
+      "source": "https://bulks-faostat.fao.org/production/Production_Crops_Livestock_E_All_Data_(Normalized).zip",
+      "sourceApi": "https://bulks-faostat.fao.org/production/Production_Crops_Livestock_E_All_Data_(Normalized).zip",
+      "attribution": "FAO FAOSTAT",
+      "year": "2024",
+      "indicatorCode": "FAO:560",
+      "metricFamily": "560",
+      "questionNote": "Europe · 2024",
+      "detail": "Total production by weight of grapes; not exports or consumption. FAO official, estimated and imputed observations are retained. Scope: Europe; 34 countries reporting this exact period. Countries supported by the shared picker; territories excluded. Source values retained at full precision; displays use one decimal place.",
+      "unitFormat": {
+        "prefix": "",
+        "suffix": " metric tons",
+        "hideInQuestion": true
+      },
+      "rows": [
+        [
+          "🇪🇸",
+          "Spain",
+          "5.4M",
+          2
+        ],
+        [
+          "🇷🇴",
+          "Romania",
+          "704.2K",
+          8
+        ],
+        [
+          "🇦🇹",
+          "Austria",
+          "249.4K",
+          12
+        ],
+        [
+          "🇨🇿",
+          "Czech Republic (Czechia)",
+          "69.3K",
+          19
+        ],
+        [
+          "🇸🇪",
+          "Sweden",
+          "220.0",
+          30
+        ]
+      ],
+      "options": [
+        "Grapes harvested",
+        "Wheat harvested",
+        "Cow’s milk produced",
+        "Sugar beet harvested"
+      ],
+      "clueSample": true
+    },
+    {
+      "answer": "Land covered by forests (%)",
+      "aliases": [
+        "Land covered by forests (%)"
+      ],
+      "hot": [],
+      "warm": [],
+      "level": "Easy",
+      "type": "odd-one-out",
+      "source": "https://api.worldbank.org/v2/country/all/indicator/AG.LND.FRST.ZS?date=2023&format=json&per_page=400",
+      "sourceApi": "https://api.worldbank.org/v2/country/all/indicator/AG.LND.FRST.ZS?date=2023&format=json&per_page=400",
+      "attribution": "World Bank World Development Indicators",
+      "year": "2023",
+      "indicatorCode": "AG.LND.FRST.ZS",
+      "metricFamily": "forest",
+      "questionNote": "Europe · 2023",
+      "detail": "Forest area as a share of land area; not tree cover in cities. Scope: Europe; 43 countries reporting this exact period. Countries supported by the shared picker; territories excluded. Source values retained at full precision; displays use one decimal place.",
+      "unitFormat": {
+        "prefix": "",
+        "suffix": "%",
+        "hideInQuestion": true
+      },
+      "rows": [
+        [
+          "🇫🇮",
+          "Finland",
+          "74.2",
+          1
+        ],
+        [
+          "🇸🇪",
+          "Sweden",
+          "68.6",
+          2
+        ],
+        [
+          "🇸🇮",
+          "Slovenia",
+          "61.8",
+          3
+        ],
+        [
+          "🇲🇪",
+          "Montenegro",
+          "61.5",
+          4
+        ],
+        [
+          "🇪🇪",
+          "Estonia",
+          "57.2",
+          5
+        ]
+      ],
+      "options": [
+        "Land covered by forests (%)"
+      ],
+      "oddOut": {
+        "flag": "🇨🇿",
+        "country": "Czech Republic (Czechia)",
+        "value": "38.2",
+        "rank": 15
+      }
+    },
+    {
+      "answer": "Strawberries harvested",
+      "aliases": [
+        "Strawberries harvested"
+      ],
+      "hot": [],
+      "warm": [],
+      "level": "Expert",
+      "type": "free",
+      "source": "https://bulks-faostat.fao.org/production/Production_Crops_Livestock_E_All_Data_(Normalized).zip",
+      "sourceApi": "https://bulks-faostat.fao.org/production/Production_Crops_Livestock_E_All_Data_(Normalized).zip",
+      "attribution": "FAO FAOSTAT",
+      "year": "2024",
+      "indicatorCode": "FAO:544",
+      "metricFamily": "544",
+      "questionNote": "Europe · 2024",
+      "detail": "Total production by weight of strawberries; not exports or consumption. FAO official, estimated and imputed observations are retained. Scope: Europe; 37 countries reporting this exact period. Countries supported by the shared picker; territories excluded. Source values retained at full precision; displays use one decimal place.",
+      "unitFormat": {
+        "prefix": "",
+        "suffix": " metric tons",
+        "hideInQuestion": true
+      },
+      "rows": [
+        [
+          "🇪🇸",
+          "Spain",
+          "323.5K",
+          1
+        ],
+        [
+          "🇷🇺",
+          "Russia",
+          "253.6K",
+          2
+        ],
+        [
+          "🇵🇱",
+          "Poland",
+          "173.4K",
+          3
+        ],
+        [
+          "🇬🇷",
+          "Greece",
+          "135.7K",
+          4
+        ],
+        [
+          "🇮🇹",
+          "Italy",
+          "123.8K",
+          5
+        ],
+        [
+          "🇩🇪",
+          "Germany",
+          "120.3K",
+          6
+        ],
+        [
+          "🇬🇧",
+          "United Kingdom",
+          "98.7K",
+          7
+        ],
+        [
+          "🇳🇱",
+          "Netherlands",
+          "86.4K",
+          8
+        ],
+        [
+          "🇧🇾",
+          "Belarus",
+          "77.9K",
+          9
+        ],
+        [
+          "🇫🇷",
+          "France",
+          "76.2K",
+          10
+        ]
+      ],
+      "options": [
+        "Strawberries harvested"
+      ],
+      "boardLimit": 10,
+      "clueSample": false,
+      "boardScopeNote": "Europe; countries with reported data, territories excluded.",
+      "rankingScope": "countries-with-data",
+      "boardHintNote": "",
+      "assistData": {
+        "source": "https://bulks-faostat.fao.org/production/Production_Crops_Livestock_E_All_Data_(Normalized).zip",
+        "year": "2024",
+        "geographySource": "https://unstats.un.org/unsd/methodology/m49/overview/",
+        "countries": {
+          "ES": {
+            "name": "Spain",
+            "rank": 1,
+            "continent": "Europe"
+          },
+          "RU": {
+            "name": "Russia",
+            "rank": 2,
+            "continent": "Europe"
+          },
+          "PL": {
+            "name": "Poland",
+            "rank": 3,
+            "continent": "Europe"
+          },
+          "GR": {
+            "name": "Greece",
+            "rank": 4,
+            "continent": "Europe"
+          },
+          "IT": {
+            "name": "Italy",
+            "rank": 5,
+            "continent": "Europe"
+          },
+          "DE": {
+            "name": "Germany",
+            "rank": 6,
+            "continent": "Europe"
+          },
+          "GB": {
+            "name": "United Kingdom",
+            "rank": 7,
+            "continent": "Europe"
+          },
+          "NL": {
+            "name": "Netherlands",
+            "rank": 8,
+            "continent": "Europe"
+          },
+          "BY": {
+            "name": "Belarus",
+            "rank": 9,
+            "continent": "Europe"
+          },
+          "FR": {
+            "name": "France",
+            "rank": 10,
+            "continent": "Europe"
+          },
+          "UA": {
+            "name": "Ukraine",
+            "rank": 11,
+            "continent": "Europe"
+          },
+          "BE": {
+            "name": "Belgium",
+            "rank": 12,
+            "continent": "Europe"
+          },
+          "RS": {
+            "name": "Serbia",
+            "rank": 13,
+            "continent": "Europe"
+          },
+          "RO": {
+            "name": "Romania",
+            "rank": 14,
+            "continent": "Europe"
+          },
+          "AT": {
+            "name": "Austria",
+            "rank": 15,
+            "continent": "Europe"
+          },
+          "SE": {
+            "name": "Sweden",
+            "rank": 16,
+            "continent": "Europe"
+          },
+          "FI": {
+            "name": "Finland",
+            "rank": 17,
+            "continent": "Europe"
+          },
+          "MD": {
+            "name": "Moldova",
+            "rank": 18,
+            "continent": "Europe"
+          },
+          "PT": {
+            "name": "Portugal",
+            "rank": 19,
+            "continent": "Europe"
+          },
+          "CH": {
+            "name": "Switzerland",
+            "rank": 20,
+            "continent": "Europe"
+          },
+          "NO": {
+            "name": "Norway",
+            "rank": 21,
+            "continent": "Europe"
+          },
+          "HU": {
+            "name": "Hungary",
+            "rank": 22,
+            "continent": "Europe"
+          },
+          "IE": {
+            "name": "Ireland",
+            "rank": 23,
+            "continent": "Europe"
+          },
+          "AL": {
+            "name": "Albania",
+            "rank": 24,
+            "continent": "Europe"
+          },
+          "BA": {
+            "name": "Bosnia and Herzegovina",
+            "rank": 25,
+            "continent": "Europe"
+          },
+          "MK": {
+            "name": "North Macedonia",
+            "rank": 26,
+            "continent": "Europe"
+          },
+          "DK": {
+            "name": "Denmark",
+            "rank": 27,
+            "continent": "Europe"
+          },
+          "BG": {
+            "name": "Bulgaria",
+            "rank": 28,
+            "continent": "Europe"
+          },
+          "LT": {
+            "name": "Lithuania",
+            "rank": 29,
+            "continent": "Europe"
+          },
+          "HR": {
+            "name": "Croatia",
+            "rank": 30,
+            "continent": "Europe"
+          },
+          "SI": {
+            "name": "Slovenia",
+            "rank": 31,
+            "continent": "Europe"
+          },
+          "EE": {
+            "name": "Estonia",
+            "rank": 32,
+            "continent": "Europe"
+          },
+          "SK": {
+            "name": "Slovakia",
+            "rank": 33,
+            "continent": "Europe"
+          },
+          "MT": {
+            "name": "Malta",
+            "rank": 34,
+            "continent": "Europe"
+          },
+          "CZ": {
+            "name": "Czech Republic (Czechia)",
+            "rank": 35,
+            "continent": "Europe"
+          },
+          "LV": {
+            "name": "Latvia",
+            "rank": 36,
+            "continent": "Europe"
+          },
+          "LU": {
+            "name": "Luxembourg",
+            "rank": 37,
+            "continent": "Europe"
+          }
+        }
+      }
+    },
+    {
+      "answer": "People living in cities (%)",
+      "aliases": [
+        "People living in cities (%)"
+      ],
+      "hot": [],
+      "warm": [],
+      "level": "Medium",
+      "type": "ranking",
+      "source": "https://api.worldbank.org/v2/country/all/indicator/SP.URB.TOTL.IN.ZS?date=2024&format=json&per_page=400",
+      "sourceApi": "https://api.worldbank.org/v2/country/all/indicator/SP.URB.TOTL.IN.ZS?date=2024&format=json&per_page=400",
+      "attribution": "World Bank World Development Indicators",
+      "year": "2024",
+      "indicatorCode": "SP.URB.TOTL.IN.ZS",
+      "metricFamily": "urban",
+      "questionNote": "Most to least · Europe · 2024",
+      "detail": "Share of residents in urban areas, using national definitions. Scope: Europe; 43 countries reporting this exact period. Countries supported by the shared picker; territories excluded. Source values retained at full precision; displays use one decimal place.",
+      "unitFormat": {
+        "prefix": "",
+        "suffix": "%",
+        "hideInQuestion": true
+      },
+      "rows": [
+        [
+          "🇮🇸",
+          "Iceland",
+          "94.2",
+          6
+        ],
+        [
+          "🇨🇭",
+          "Switzerland",
+          "85.5",
+          11
+        ],
+        [
+          "🇪🇪",
+          "Estonia",
+          "70.7",
+          23
+        ],
+        [
+          "🇵🇹",
+          "Portugal",
+          "61.3",
+          34
+        ]
+      ],
+      "options": [
+        "People living in cities (%)"
+      ],
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "rankingTitle": "People living in cities (%)"
+    }
+  ],
+  "countryGames": {
+    "oddOneOut": {
+      "answer": "Land covered by forests (%)",
+      "aliases": [
+        "Land covered by forests (%)"
+      ],
+      "hot": [],
+      "warm": [],
+      "level": "Easy",
+      "type": "odd-one-out",
+      "source": "https://api.worldbank.org/v2/country/all/indicator/AG.LND.FRST.ZS?date=2023&format=json&per_page=400",
+      "sourceApi": "https://api.worldbank.org/v2/country/all/indicator/AG.LND.FRST.ZS?date=2023&format=json&per_page=400",
+      "attribution": "World Bank World Development Indicators",
+      "year": "2023",
+      "indicatorCode": "AG.LND.FRST.ZS",
+      "metricFamily": "forest",
+      "questionNote": "Europe · 2023",
+      "detail": "Forest area as a share of land area; not tree cover in cities. Scope: Europe; 43 countries reporting this exact period. Countries supported by the shared picker; territories excluded. Source values retained at full precision; displays use one decimal place.",
+      "unitFormat": {
+        "prefix": "",
+        "suffix": "%",
+        "hideInQuestion": true
+      },
+      "rows": [
+        [
+          "🇫🇮",
+          "Finland",
+          "74.2",
+          1
+        ],
+        [
+          "🇸🇪",
+          "Sweden",
+          "68.6",
+          2
+        ],
+        [
+          "🇸🇮",
+          "Slovenia",
+          "61.8",
+          3
+        ],
+        [
+          "🇲🇪",
+          "Montenegro",
+          "61.5",
+          4
+        ],
+        [
+          "🇪🇪",
+          "Estonia",
+          "57.2",
+          5
+        ]
+      ],
+      "options": [
+        "Land covered by forests (%)"
+      ],
+      "oddOut": {
+        "flag": "🇨🇿",
+        "country": "Czech Republic (Czechia)",
+        "value": "38.2",
+        "rank": 15
+      }
+    }
+  },
+  "sourceDatasets": [
+    "extra/world/515/2024/europe",
+    "extra/world/560/2024/europe",
+    "extra/world/forest/2023/europe",
+    "extra/world/urban/2024/europe",
+    "extra/world/544/2024/europe"
+  ]
+}

@@ -1,0 +1,464 @@
+{
+  "schemaVersion": 1,
+  "revision": 1,
+  "id": "RUNWAY-extra-008",
+  "themeId": "runway-extra-008",
+  "theme": "Northern Skies",
+  "status": "approved",
+  "scoringVersion": 2,
+  "questions": [
+    {
+      "answer": "People aged 65 or older (%)",
+      "aliases": [
+        "People aged 65 or older (%)"
+      ],
+      "hot": [],
+      "warm": [],
+      "level": "Easy",
+      "type": "choice",
+      "source": "https://api.worldbank.org/v2/country/all/indicator/SP.POP.65UP.TO.ZS?date=2024&format=json&per_page=400",
+      "sourceApi": "https://api.worldbank.org/v2/country/all/indicator/SP.POP.65UP.TO.ZS?date=2024&format=json&per_page=400",
+      "attribution": "World Bank World Development Indicators",
+      "year": "2024",
+      "indicatorCode": "SP.POP.65UP.TO.ZS",
+      "metricFamily": "old",
+      "questionNote": "Northern Europe · 2024",
+      "detail": "Share of the total population aged at least 65. Scope: Northern Europe; 10 countries reporting this exact period. Countries supported by the shared picker; territories excluded. Source values retained at full precision; displays use one decimal place.",
+      "unitFormat": {
+        "prefix": "",
+        "suffix": "%",
+        "hideInQuestion": true
+      },
+      "rows": [
+        [
+          "🇫🇮",
+          "Finland",
+          "23.9",
+          1
+        ],
+        [
+          "🇸🇪",
+          "Sweden",
+          "20.7",
+          5
+        ],
+        [
+          "🇳🇴",
+          "Norway",
+          "18.8",
+          8
+        ],
+        [
+          "🇮🇪",
+          "Ireland",
+          "15.9",
+          9
+        ],
+        [
+          "🇮🇸",
+          "Iceland",
+          "15.6",
+          10
+        ]
+      ],
+      "options": [
+        "People aged 65 or older (%)",
+        "People under 15 (%)",
+        "Land covered by forests (%)",
+        "Workers in farming (%)"
+      ],
+      "clueSample": true
+    },
+    {
+      "answer": "Rain and snow per year",
+      "aliases": [
+        "Rain and snow per year"
+      ],
+      "hot": [],
+      "warm": [],
+      "level": "Moderate",
+      "type": "choice",
+      "source": "https://cckpapi.worldbank.org/cckp/v1/cru-x0.5_climatology_pr_climatology_annual_1991-2020_mean_historical_cru_ts4.08_mean/all_countries?_format=json",
+      "sourceApi": "https://cckpapi.worldbank.org/cckp/v1/cru-x0.5_climatology_pr_climatology_annual_1991-2020_mean_historical_cru_ts4.08_mean/all_countries?_format=json",
+      "attribution": "World Bank Climate Change Knowledge Portal · CRU TS4.08",
+      "year": "1991–2020",
+      "indicatorCode": "CCKP:rain",
+      "metricFamily": "rain",
+      "questionNote": "Northern Europe · 1991–2020",
+      "detail": "Country land-area average for 1991–2020, observed CRU TS4.08 climate normal. Precipitation includes the water equivalent of snow; temperature is not the weather in a capital city. Scope: Northern Europe; 10 countries reporting this exact period. Countries supported by the shared picker; territories excluded. Source values retained at full precision; displays use one decimal place.",
+      "unitFormat": {
+        "prefix": "",
+        "suffix": " mm/year",
+        "hideInQuestion": true
+      },
+      "rows": [
+        [
+          "🇮🇪",
+          "Ireland",
+          "1,211.2",
+          1
+        ],
+        [
+          "🇳🇴",
+          "Norway",
+          "1,121.3",
+          4
+        ],
+        [
+          "🇩🇰",
+          "Denmark",
+          "734.5",
+          5
+        ],
+        [
+          "🇸🇪",
+          "Sweden",
+          "653.3",
+          9
+        ],
+        [
+          "🇫🇮",
+          "Finland",
+          "602.7",
+          10
+        ]
+      ],
+      "options": [
+        "Rain and snow per year",
+        "People per square kilometre",
+        "Forest area",
+        "Land area"
+      ],
+      "clueSample": true
+    },
+    {
+      "answer": "People per square kilometre",
+      "aliases": [
+        "People per square kilometre"
+      ],
+      "hot": [],
+      "warm": [],
+      "level": "Easy",
+      "type": "odd-one-out",
+      "source": "https://api.worldbank.org/v2/country/all/indicator/EN.POP.DNST?date=2023&format=json&per_page=400",
+      "sourceApi": "https://api.worldbank.org/v2/country/all/indicator/EN.POP.DNST?date=2023&format=json&per_page=400",
+      "attribution": "World Bank World Development Indicators",
+      "year": "2023",
+      "indicatorCode": "EN.POP.DNST",
+      "metricFamily": "density",
+      "questionNote": "Europe · 2023",
+      "detail": "Total population divided by land area. Scope: Europe; 43 countries reporting this exact period. Countries supported by the shared picker; territories excluded. Source values retained at full precision; displays use one decimal place.",
+      "unitFormat": {
+        "prefix": "",
+        "suffix": " people/km²",
+        "hideInQuestion": true
+      },
+      "rows": [
+        [
+          "🇲🇨",
+          "Monaco",
+          "18,692.9",
+          1
+        ],
+        [
+          "🇲🇹",
+          "Malta",
+          "1,753.9",
+          2
+        ],
+        [
+          "🇸🇲",
+          "San Marino",
+          "553.3",
+          3
+        ],
+        [
+          "🇳🇱",
+          "Netherlands",
+          "531.0",
+          4
+        ],
+        [
+          "🇧🇪",
+          "Belgium",
+          "386.3",
+          5
+        ]
+      ],
+      "options": [
+        "People per square kilometre"
+      ],
+      "oddOut": {
+        "flag": "🇮🇹",
+        "country": "Italy",
+        "value": "199.5",
+        "rank": 11
+      }
+    },
+    {
+      "answer": "Forest area",
+      "aliases": [
+        "Forest area"
+      ],
+      "hot": [],
+      "warm": [],
+      "level": "Expert",
+      "type": "free",
+      "source": "https://api.worldbank.org/v2/country/all/indicator/AG.LND.FRST.K2?date=2023&format=json&per_page=400",
+      "sourceApi": "https://api.worldbank.org/v2/country/all/indicator/AG.LND.FRST.K2?date=2023&format=json&per_page=400",
+      "attribution": "World Bank World Development Indicators",
+      "year": "2023",
+      "indicatorCode": "AG.LND.FRST.K2",
+      "metricFamily": "forest_area",
+      "questionNote": "Northern Europe · 2023",
+      "detail": "Total forest area, excluding agricultural and urban tree stands. Scope: Northern Europe; 10 countries reporting this exact period. Countries supported by the shared picker; territories excluded. Source values retained at full precision; displays use one decimal place.",
+      "unitFormat": {
+        "prefix": "",
+        "suffix": " km²",
+        "hideInQuestion": true
+      },
+      "rows": [
+        [
+          "🇸🇪",
+          "Sweden",
+          "279.3K",
+          1
+        ],
+        [
+          "🇫🇮",
+          "Finland",
+          "225.4K",
+          2
+        ],
+        [
+          "🇳🇴",
+          "Norway",
+          "121.1K",
+          3
+        ],
+        [
+          "🇱🇻",
+          "Latvia",
+          "34.5K",
+          4
+        ],
+        [
+          "🇬🇧",
+          "United Kingdom",
+          "32.5K",
+          5
+        ],
+        [
+          "🇪🇪",
+          "Estonia",
+          "24.5K",
+          6
+        ],
+        [
+          "🇱🇹",
+          "Lithuania",
+          "22.1K",
+          7
+        ]
+      ],
+      "options": [
+        "Forest area"
+      ],
+      "boardLimit": 7,
+      "clueSample": false,
+      "boardScopeNote": "Northern Europe; countries with reported data, territories excluded.",
+      "rankingScope": "countries-with-data",
+      "boardHintNote": "",
+      "assistData": {
+        "source": "https://api.worldbank.org/v2/country/all/indicator/AG.LND.FRST.K2?date=2023&format=json&per_page=400",
+        "year": "2023",
+        "geographySource": "https://unstats.un.org/unsd/methodology/m49/overview/",
+        "countries": {
+          "SE": {
+            "name": "Sweden",
+            "rank": 1,
+            "continent": "Europe"
+          },
+          "FI": {
+            "name": "Finland",
+            "rank": 2,
+            "continent": "Europe"
+          },
+          "NO": {
+            "name": "Norway",
+            "rank": 3,
+            "continent": "Europe"
+          },
+          "LV": {
+            "name": "Latvia",
+            "rank": 4,
+            "continent": "Europe"
+          },
+          "GB": {
+            "name": "United Kingdom",
+            "rank": 5,
+            "continent": "Europe"
+          },
+          "EE": {
+            "name": "Estonia",
+            "rank": 6,
+            "continent": "Europe"
+          },
+          "LT": {
+            "name": "Lithuania",
+            "rank": 7,
+            "continent": "Europe"
+          },
+          "IE": {
+            "name": "Ireland",
+            "rank": 8,
+            "continent": "Europe"
+          },
+          "DK": {
+            "name": "Denmark",
+            "rank": 9,
+            "continent": "Europe"
+          },
+          "IS": {
+            "name": "Iceland",
+            "rank": 10,
+            "continent": "Europe"
+          }
+        }
+      },
+      "sourceScope": "Northern Europe"
+    },
+    {
+      "answer": "Average yearly temperature",
+      "aliases": [
+        "Average yearly temperature"
+      ],
+      "hot": [],
+      "warm": [],
+      "level": "Medium",
+      "type": "ranking",
+      "source": "https://cckpapi.worldbank.org/cckp/v1/cru-x0.5_climatology_tas_climatology_annual_1991-2020_mean_historical_cru_ts4.08_mean/all_countries?_format=json",
+      "sourceApi": "https://cckpapi.worldbank.org/cckp/v1/cru-x0.5_climatology_tas_climatology_annual_1991-2020_mean_historical_cru_ts4.08_mean/all_countries?_format=json",
+      "attribution": "World Bank Climate Change Knowledge Portal · CRU TS4.08",
+      "year": "1991–2020",
+      "indicatorCode": "CCKP:temp",
+      "metricFamily": "temp",
+      "questionNote": "Most to least · Northern Europe · 1991–2020",
+      "detail": "Country land-area average for 1991–2020, observed CRU TS4.08 climate normal. Precipitation includes the water equivalent of snow; temperature is not the weather in a capital city. Scope: Northern Europe; 10 countries reporting this exact period. Countries supported by the shared picker; territories excluded. Source values retained at full precision; displays use one decimal place.",
+      "unitFormat": {
+        "prefix": "",
+        "suffix": " °C",
+        "hideInQuestion": true
+      },
+      "rows": [
+        [
+          "🇮🇪",
+          "Ireland",
+          "9.8",
+          1
+        ],
+        [
+          "🇸🇪",
+          "Sweden",
+          "3.2",
+          7
+        ],
+        [
+          "🇫🇮",
+          "Finland",
+          "2.5",
+          8
+        ],
+        [
+          "🇮🇸",
+          "Iceland",
+          "1.9",
+          10
+        ]
+      ],
+      "options": [
+        "Average yearly temperature"
+      ],
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "rankingTitle": "Average yearly temperature"
+    }
+  ],
+  "countryGames": {
+    "oddOneOut": {
+      "answer": "People per square kilometre",
+      "aliases": [
+        "People per square kilometre"
+      ],
+      "hot": [],
+      "warm": [],
+      "level": "Easy",
+      "type": "odd-one-out",
+      "source": "https://api.worldbank.org/v2/country/all/indicator/EN.POP.DNST?date=2023&format=json&per_page=400",
+      "sourceApi": "https://api.worldbank.org/v2/country/all/indicator/EN.POP.DNST?date=2023&format=json&per_page=400",
+      "attribution": "World Bank World Development Indicators",
+      "year": "2023",
+      "indicatorCode": "EN.POP.DNST",
+      "metricFamily": "density",
+      "questionNote": "Europe · 2023",
+      "detail": "Total population divided by land area. Scope: Europe; 43 countries reporting this exact period. Countries supported by the shared picker; territories excluded. Source values retained at full precision; displays use one decimal place.",
+      "unitFormat": {
+        "prefix": "",
+        "suffix": " people/km²",
+        "hideInQuestion": true
+      },
+      "rows": [
+        [
+          "🇲🇨",
+          "Monaco",
+          "18,692.9",
+          1
+        ],
+        [
+          "🇲🇹",
+          "Malta",
+          "1,753.9",
+          2
+        ],
+        [
+          "🇸🇲",
+          "San Marino",
+          "553.3",
+          3
+        ],
+        [
+          "🇳🇱",
+          "Netherlands",
+          "531.0",
+          4
+        ],
+        [
+          "🇧🇪",
+          "Belgium",
+          "386.3",
+          5
+        ]
+      ],
+      "options": [
+        "People per square kilometre"
+      ],
+      "oddOut": {
+        "flag": "🇮🇹",
+        "country": "Italy",
+        "value": "199.5",
+        "rank": 11
+      }
+    }
+  },
+  "sourceDatasets": [
+    "extra/world/old/2024/northern-europe",
+    "extra/world/rain/1991-2020/northern-europe",
+    "extra/world/density/2023/europe",
+    "extra/world/temp/1991-2020/northern-europe",
+    "extra/world/forest_area/2023/northern-europe"
+  ]
+}

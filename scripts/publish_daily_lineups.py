@@ -75,7 +75,9 @@ def outputs():
     historical = {r['date']: r for r in old['releases'] if r['date'] < start.isoformat()}
     releases = [{k:v for k,v in r.items() if k not in ('reviewOnly','tier')} for r in review['releases']]
     assert all(next(r for r in releases if r['date'] == day)['id'] == old_release['id'] for day, old_release in historical.items())
-    pending['dist/nfl/schedule.json'] = dict(timeZone=old['timeZone'], startDate=old['startDate'], status='approved', releases=releases)
+    from prepared_sports_publication import extend_schedule, extension_outputs
+    pending['dist/nfl/schedule.json'] = extend_schedule('nfl', dict(timeZone=old['timeZone'], startDate=old['startDate'], status='approved', releases=releases))
+    pending.update({str(path.relative_to(ROOT)): payload for path, payload in extension_outputs('nfl').items()})
     return pending
 
 def main():

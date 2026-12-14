@@ -1,0 +1,454 @@
+{
+  "id": "MLB-049",
+  "revision": 1,
+  "theme": "2001 season · Mariners",
+  "entity": "player",
+  "questions": [
+    {
+      "type": "choice",
+      "answer": "Stolen bases",
+      "rows": [
+        [
+          "",
+          "Ichiro Suzuki",
+          "56"
+        ],
+        [
+          "",
+          "Mike Cameron",
+          "34"
+        ],
+        [
+          "",
+          "Bret Boone",
+          "5"
+        ]
+      ],
+      "year": 2001,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=season&group=hitting&season=2001&sportIds=1&gameType=R&limit=2000&playerPool=ALL&teamId=136",
+      "attribution": "MLB Stats API",
+      "detail": "Mariners · 2001 regular season · Stats with this club only; other teams are excluded.",
+      "questionNote": "Mariners · 2001 regular season",
+      "options": [
+        "Stolen bases",
+        "Home runs",
+        "Doubles",
+        "Walks"
+      ],
+      "sourceQuery": "hitting-2001-team-136",
+      "statKey": "stolenBases",
+      "playerIds": [
+        400085,
+        111904,
+        111214
+      ],
+      "teamsByPlayer": {
+        "Ichiro Suzuki": [
+          {
+            "name": "Seattle Mariners",
+            "logo": "/mlb/logos/136-c13b4ba06dde.svg"
+          }
+        ],
+        "Mike Cameron": [
+          {
+            "name": "Seattle Mariners",
+            "logo": "/mlb/logos/136-c13b4ba06dde.svg"
+          }
+        ],
+        "Bret Boone": [
+          {
+            "name": "Seattle Mariners",
+            "logo": "/mlb/logos/136-c13b4ba06dde.svg"
+          }
+        ]
+      },
+      "alternativeStats": {
+        "homeRuns": [
+          8,
+          25,
+          37
+        ],
+        "doubles": [
+          34,
+          30,
+          37
+        ],
+        "baseOnBalls": [
+          30,
+          69,
+          40
+        ]
+      }
+    },
+    {
+      "type": "choice",
+      "answer": "Walks issued",
+      "rows": [
+        [
+          "",
+          "Jon Garland",
+          "55"
+        ],
+        [
+          "",
+          "Mark Mulder",
+          "51"
+        ],
+        [
+          "",
+          "Norm Charlton",
+          "11"
+        ],
+        [
+          "",
+          "John Smoltz",
+          "10"
+        ]
+      ],
+      "year": 2001,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=season&group=pitching&season=2001&sportIds=1&gameType=R&limit=2000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "detail": "MLB · 2001 regular season · Batters sent to first base on four balls.",
+      "questionNote": "Pitchers · 2001 regular season",
+      "options": [
+        "Walks issued",
+        "Strikeouts",
+        "Hits allowed",
+        "Earned runs allowed"
+      ],
+      "sourceQuery": "pitching-2001",
+      "statKey": "p_baseOnBalls",
+      "playerIds": [
+        279782,
+        150426,
+        112213,
+        122477
+      ],
+      "alternativeStats": {
+        "p_strikeOuts": [
+          61,
+          153,
+          48,
+          57
+        ],
+        "p_hits": [
+          123,
+          214,
+          36,
+          53
+        ],
+        "p_earnedRuns": [
+          48,
+          88,
+          16,
+          22
+        ]
+      },
+      "teamsByPlayer": {
+        "Jon Garland": [
+          {
+            "name": "Chicago White Sox",
+            "logo": "/mlb/logos/extra-b0f2e87306acd024e027.svg"
+          }
+        ],
+        "Mark Mulder": [
+          {
+            "name": "Oakland Athletics",
+            "logo": "/mlb/logos/133-f9c1b7de2348.svg"
+          }
+        ],
+        "Norm Charlton": [
+          {
+            "name": "Seattle Mariners",
+            "logo": "/mlb/logos/136-c13b4ba06dde.svg"
+          }
+        ],
+        "John Smoltz": [
+          {
+            "name": "Atlanta Braves",
+            "logo": "/mlb/logos/extra-e62d06dfac7250f08c10.svg"
+          }
+        ]
+      }
+    },
+    {
+      "type": "odd-one-out",
+      "answer": "RBIs",
+      "rows": [
+        [
+          "",
+          "Manny Ramirez",
+          "125"
+        ],
+        [
+          "",
+          "Brad Fullmer",
+          "83"
+        ],
+        [
+          "",
+          "Cal Ripken Jr.",
+          "68"
+        ],
+        [
+          "",
+          "Jimmy Rollins",
+          "54"
+        ],
+        [
+          "",
+          "Rickey Henderson",
+          "42"
+        ]
+      ],
+      "year": 2001,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=season&group=hitting&season=2001&sportIds=1&gameType=R&limit=2000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "detail": "MLB · 2001 regular season · Runs a hitter brings home, usually with a hit, walk or sacrifice.",
+      "questionNote": "Hitters · 2001 regular season",
+      "options": [],
+      "sourceQuery": "hitting-2001",
+      "statKey": "rbi",
+      "playerIds": [
+        120903,
+        114485,
+        121222,
+        276519,
+        115749
+      ],
+      "oddOut": {
+        "country": "Tony Womack",
+        "flag": "",
+        "value": "30",
+        "rank": 6
+      },
+      "oddPlayerId": 124523,
+      "oddThreshold": "42",
+      "entityPlural": "players",
+      "teamsByPlayer": {
+        "Manny Ramirez": [
+          {
+            "name": "Boston Red Sox",
+            "logo": "/mlb/logos/111-c60ab548e0f0.svg"
+          }
+        ],
+        "Brad Fullmer": [
+          {
+            "name": "Toronto Blue Jays",
+            "logo": "/mlb/logos/141-d5cf3bc4dfdd.svg"
+          }
+        ],
+        "Cal Ripken Jr.": [
+          {
+            "name": "Baltimore Orioles",
+            "logo": "/mlb/logos/extra-acf1cf781970ed7d981e.svg"
+          }
+        ],
+        "Jimmy Rollins": [
+          {
+            "name": "Philadelphia Phillies",
+            "logo": "/mlb/logos/143-a3a49b17ceb2.svg"
+          }
+        ],
+        "Rickey Henderson": [
+          {
+            "name": "San Diego Padres",
+            "logo": "/mlb/logos/135-f6a3f080b2d0.svg"
+          }
+        ],
+        "Tony Womack": [
+          {
+            "name": "Arizona Diamondbacks",
+            "logo": "/mlb/logos/109-bb528847bad2.svg"
+          }
+        ]
+      }
+    },
+    {
+      "type": "ranking",
+      "answer": "Hits",
+      "rows": [
+        [
+          "",
+          "Alex Rodriguez",
+          "201"
+        ],
+        [
+          "",
+          "Andruw Jones",
+          "157"
+        ],
+        [
+          "",
+          "Scott Spiezio",
+          "124"
+        ],
+        [
+          "",
+          "David Justice",
+          "92"
+        ]
+      ],
+      "year": 2001,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=season&group=hitting&season=2001&sportIds=1&gameType=R&limit=2000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "detail": "MLB · 2001 regular season",
+      "questionNote": "Hitters",
+      "options": [],
+      "sourceQuery": "hitting-2001",
+      "statKey": "hits",
+      "playerIds": [
+        121347,
+        116662,
+        122596,
+        116798
+      ],
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "rankingTitle": "Hits · 2001 regular season",
+      "teamsByPlayer": {
+        "Alex Rodriguez": [
+          {
+            "name": "Texas Rangers",
+            "logo": "/mlb/logos/140-5e147bd4f881.svg"
+          }
+        ],
+        "Andruw Jones": [
+          {
+            "name": "Atlanta Braves",
+            "logo": "/mlb/logos/extra-e62d06dfac7250f08c10.svg"
+          }
+        ],
+        "Scott Spiezio": [
+          {
+            "name": "Anaheim Angels",
+            "logo": "/mlb/logos/108-889229544370.svg"
+          }
+        ],
+        "David Justice": [
+          {
+            "name": "New York Yankees",
+            "logo": "/mlb/logos/147-cb75fbd861f7.svg"
+          }
+        ]
+      }
+    },
+    {
+      "type": "country-board",
+      "answer": "Runs scored",
+      "rows": [
+        [
+          "",
+          "Ichiro Suzuki",
+          "127",
+          1
+        ],
+        [
+          "",
+          "Bret Boone",
+          "118",
+          2
+        ],
+        [
+          "",
+          "Mike Cameron",
+          "99",
+          3
+        ],
+        [
+          "",
+          "John Olerud",
+          "91",
+          4
+        ],
+        [
+          "",
+          "Edgar Martinez",
+          "80",
+          5
+        ],
+        [
+          "",
+          "Mark McLemore",
+          "78",
+          6
+        ],
+        [
+          "",
+          "Carlos Guillén",
+          "72",
+          7
+        ]
+      ],
+      "year": 2001,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=season&group=hitting&season=2001&sportIds=1&gameType=R&limit=2000&playerPool=ALL&teamId=136",
+      "attribution": "MLB Stats API",
+      "detail": "Mariners · 2001 regular season · Stats with this club only; other teams are excluded.",
+      "questionNote": "Mariners · 2001 regular season",
+      "options": [],
+      "sourceQuery": "hitting-2001-team-136",
+      "statKey": "runs",
+      "playerIds": [
+        400085,
+        111214,
+        111904,
+        119976,
+        118365,
+        118808,
+        136722
+      ],
+      "boardLimit": 7,
+      "boardTitle": "Top 7 Mariners hitters · runs scored · 2001 regular season",
+      "teamsByPlayer": {
+        "Ichiro Suzuki": [
+          {
+            "name": "Seattle Mariners",
+            "logo": "/mlb/logos/136-c13b4ba06dde.svg"
+          }
+        ],
+        "Bret Boone": [
+          {
+            "name": "Seattle Mariners",
+            "logo": "/mlb/logos/136-c13b4ba06dde.svg"
+          }
+        ],
+        "Mike Cameron": [
+          {
+            "name": "Seattle Mariners",
+            "logo": "/mlb/logos/136-c13b4ba06dde.svg"
+          }
+        ],
+        "John Olerud": [
+          {
+            "name": "Seattle Mariners",
+            "logo": "/mlb/logos/136-c13b4ba06dde.svg"
+          }
+        ],
+        "Edgar Martinez": [
+          {
+            "name": "Seattle Mariners",
+            "logo": "/mlb/logos/136-c13b4ba06dde.svg"
+          }
+        ],
+        "Mark McLemore": [
+          {
+            "name": "Seattle Mariners",
+            "logo": "/mlb/logos/136-c13b4ba06dde.svg"
+          }
+        ],
+        "Carlos Guillén": [
+          {
+            "name": "Seattle Mariners",
+            "logo": "/mlb/logos/136-c13b4ba06dde.svg"
+          }
+        ]
+      }
+    }
+  ],
+  "aliases": {},
+  "playerCatalog": "../prepared/mlb/players/mlb-049-166837308619111877d7.json"
+}

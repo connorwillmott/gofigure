@@ -1,0 +1,267 @@
+{
+  "id": "POP-043",
+  "revision": 1,
+  "theme": "Sabrina Carpenter · Short n’ Sweet",
+  "area": "Music",
+  "hook": "Familiar clues, surprising numbers and a five-guess finish.",
+  "entity": "answer",
+  "entities": "answers",
+  "questions": [
+    {
+      "type": "choice",
+      "answer": "emails i can't send",
+      "prompt": "Which song opens emails i can't send?",
+      "rows": [],
+      "options": [
+        "emails i can't send",
+        "Vicious",
+        "Tornado Warnings",
+        "Already Over"
+      ],
+      "year": "Source snapshot · December 9, 2026",
+      "source": "https://itunes.apple.com/lookup?id=1631586213&entity=song&country=us&limit=200",
+      "attribution": "Apple Music / iTunes",
+      "additionalSources": [],
+      "sourceKeys": [
+        "tracks-sabrina-1.json"
+      ],
+      "detail": "The cited Apple album edition lists emails i can't send as disc 1, track 1. Album sequencing is intended, not single release order.",
+      "questionNote": "Opening track · cited album edition",
+      "hideRows": true
+    },
+    {
+      "type": "choice",
+      "answer": "emails i can't send",
+      "prompt": "Which of these albums includes Nonsense?",
+      "rows": [],
+      "options": [
+        "emails i can't send",
+        "Short n' Sweet",
+        "Singular Act I",
+        "EVOLution"
+      ],
+      "year": "Source snapshot · December 9, 2026",
+      "source": "https://itunes.apple.com/lookup?id=1631586213&entity=song&country=us&limit=200",
+      "attribution": "Apple Music / iTunes",
+      "additionalSources": [
+        {
+          "url": "https://itunes.apple.com/lookup?id=1752214909&entity=song&country=us&limit=200",
+          "label": "tracks-sabrina-0.json"
+        },
+        {
+          "url": "https://itunes.apple.com/lookup?id=1438671104&entity=song&country=us&limit=200",
+          "label": "tracks-sabrina-2.json"
+        }
+      ],
+      "sourceKeys": [
+        "tracks-sabrina-1.json",
+        "tracks-sabrina-0.json",
+        "tracks-sabrina-2.json"
+      ],
+      "detail": "Nonsense appears on the cited emails i can't send edition. The choices refer to the named album editions, not later greatest-hits collections.",
+      "questionNote": "Studio album · cited edition",
+      "hideRows": true
+    },
+    {
+      "type": "odd-one-out",
+      "answer": "decode",
+      "prompt": "Which song is not on Singular Act I?",
+      "rows": [
+        [
+          "",
+          "Almost Love",
+          "Singular Act I"
+        ],
+        [
+          "",
+          "Paris",
+          "Singular Act I"
+        ],
+        [
+          "",
+          "Hold Tight (feat. Uhmeer)",
+          "Singular Act I"
+        ]
+      ],
+      "options": [],
+      "year": "Source snapshot · December 9, 2026",
+      "source": "https://itunes.apple.com/lookup?id=1438671104&entity=song&country=us&limit=200",
+      "attribution": "Apple Music / iTunes",
+      "additionalSources": [
+        {
+          "url": "https://itunes.apple.com/lookup?id=1631586213&entity=song&country=us&limit=200",
+          "label": "tracks-sabrina-1.json"
+        }
+      ],
+      "sourceKeys": [
+        "tracks-sabrina-2.json",
+        "tracks-sabrina-1.json"
+      ],
+      "detail": "The three matching songs are on Singular Act I; decode is on emails i can't send. Only these cited editions are being compared.",
+      "questionNote": "",
+      "oddRule": true,
+      "oddOut": {
+        "flag": "",
+        "country": "decode",
+        "value": "emails i can't send"
+      }
+    },
+    {
+      "type": "ranking",
+      "answer": "emails i can't send · song length",
+      "prompt": "Rank from longest to shortest",
+      "rows": [
+        [
+          "",
+          "how many things",
+          "4:04"
+        ],
+        [
+          "",
+          "bet u wanna",
+          "3:11"
+        ],
+        [
+          "",
+          "Fast Times",
+          "2:55"
+        ],
+        [
+          "",
+          "emails i can't send",
+          "1:44"
+        ]
+      ],
+      "options": [],
+      "year": "Source snapshot · December 9, 2026",
+      "source": "https://itunes.apple.com/lookup?id=1631586213&entity=song&country=us&limit=200",
+      "attribution": "Apple Music / iTunes",
+      "additionalSources": [],
+      "sourceKeys": [
+        "tracks-sabrina-1.json"
+      ],
+      "detail": "Longest to shortest using the exact trackTimeMillis values in the cited Apple edition; displayed lengths are rounded to the nearest second. Remixes and live versions are excluded unless named in the track title.",
+      "questionNote": "",
+      "rankingTitle": "emails i can't send · song length",
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "rankingDirection": "descending"
+    },
+    {
+      "type": "country-board",
+      "answer": "First 10 tracks · Short n' Sweet",
+      "prompt": "Name any five",
+      "rows": [
+        [
+          "",
+          "Taste",
+          "1"
+        ],
+        [
+          "",
+          "Please Please Please",
+          "2"
+        ],
+        [
+          "",
+          "Good Graces",
+          "3"
+        ],
+        [
+          "",
+          "Sharpest Tool",
+          "4"
+        ],
+        [
+          "",
+          "Coincidence",
+          "5"
+        ],
+        [
+          "",
+          "Bed Chem",
+          "6"
+        ],
+        [
+          "",
+          "Espresso",
+          "7"
+        ],
+        [
+          "",
+          "Dumb & Poetic",
+          "8"
+        ],
+        [
+          "",
+          "Slim Pickins",
+          "9"
+        ],
+        [
+          "",
+          "Juno",
+          "10"
+        ]
+      ],
+      "options": [],
+      "year": "Source snapshot · December 9, 2026",
+      "source": "https://itunes.apple.com/lookup?id=1752214909&entity=song&country=us&limit=200",
+      "attribution": "Apple Music / iTunes",
+      "additionalSources": [],
+      "sourceKeys": [
+        "tracks-sabrina-0.json"
+      ],
+      "detail": "The board is the contiguous first 10 songs on disc 1 of Short n' Sweet. Track positions define this set; it is not a popularity ranking. Later album tracks are outside the board.",
+      "questionNote": "",
+      "boardTitle": "First 10 tracks · Short n' Sweet",
+      "boardLimit": 10,
+      "unrankedBoard": false,
+      "hideBoardValues": false,
+      "boardClues": [],
+      "boardHintNote": "Disc 1 · track-list order · later tracks do not count"
+    }
+  ],
+  "guessNames": [
+    "Diamonds Are Forever",
+    "Mona Lisa",
+    "Bad Time",
+    "prfct",
+    "Sue Me",
+    "Hold Tight (feat. Uhmeer)",
+    "Paris",
+    "Almost Love",
+    "decode",
+    "Bad for Business",
+    "skinny dipping",
+    "Fast Times",
+    "Nonsense",
+    "bet u wanna",
+    "how many things",
+    "Already Over",
+    "because i liked a boy",
+    "Tornado Warnings",
+    "Read your Mind",
+    "Vicious",
+    "emails i can't send",
+    "Don’t Smile",
+    "Lie To Girls",
+    "Juno",
+    "Slim Pickins",
+    "Dumb & Poetic",
+    "Espresso",
+    "Bed Chem",
+    "Coincidence",
+    "Sharpest Tool",
+    "Good Graces",
+    "Please Please Please",
+    "Taste"
+  ],
+  "aliases": {
+    "hold tight": "hold tight feat uhmeer"
+  },
+  "editorialNotes": "Album identities and track-order boundary are explicit. Questions 1–4 use supporting albums to prevent revealing the board. No popularity or chart ranking is inferred from an album list. Track counts are not trusted blindly: contiguous returned tracks are checked."
+}

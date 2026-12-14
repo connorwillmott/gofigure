@@ -1,0 +1,532 @@
+{
+  "schemaVersion": 1,
+  "revision": 1,
+  "id": "RUNWAY-extra-010",
+  "themeId": "runway-extra-010",
+  "theme": "The Mediterranean Menu",
+  "status": "playable-editorial-draft; current-UI playtest pending",
+  "scoringVersion": 2,
+  "questions": [
+    {
+      "answer": "Olives harvested",
+      "aliases": [
+        "Olives harvested"
+      ],
+      "hot": [],
+      "warm": [],
+      "level": "Easy",
+      "type": "choice",
+      "source": "https://bulks-faostat.fao.org/production/Production_Crops_Livestock_E_All_Data_(Normalized).zip",
+      "sourceApi": "https://bulks-faostat.fao.org/production/Production_Crops_Livestock_E_All_Data_(Normalized).zip",
+      "attribution": "FAO FAOSTAT",
+      "year": "2024",
+      "indicatorCode": "FAO:260",
+      "metricFamily": "260",
+      "questionNote": "Mediterranean · 2024",
+      "detail": "Total production by weight of olives; not exports or consumption. FAO official, estimated and imputed observations are retained. Scope: Mediterranean; 19 countries reporting this exact period. Countries supported by the shared picker; territories excluded. Source values retained at full precision; displays use one decimal place.",
+      "unitFormat": {
+        "prefix": "",
+        "suffix": " metric tons",
+        "hideInQuestion": true
+      },
+      "rows": [
+        [
+          "🇪🇸",
+          "Spain",
+          "8.3M",
+          1
+        ],
+        [
+          "🇦🇱",
+          "Albania",
+          "146.7K",
+          9
+        ],
+        [
+          "🇮🇱",
+          "Israel",
+          "29.0K",
+          13
+        ],
+        [
+          "🇨🇾",
+          "Cyprus",
+          "20.9K",
+          15
+        ],
+        [
+          "🇧🇦",
+          "Bosnia and Herzegovina",
+          "564.0",
+          18
+        ]
+      ],
+      "options": [
+        "Olives harvested",
+        "Wheat harvested",
+        "Tomatoes harvested",
+        "Grapes harvested"
+      ],
+      "clueSample": true
+    },
+    {
+      "answer": "Tomatoes harvested",
+      "aliases": [
+        "Tomatoes harvested"
+      ],
+      "hot": [],
+      "warm": [],
+      "level": "Moderate",
+      "type": "choice",
+      "source": "https://bulks-faostat.fao.org/production/Production_Crops_Livestock_E_All_Data_(Normalized).zip",
+      "sourceApi": "https://bulks-faostat.fao.org/production/Production_Crops_Livestock_E_All_Data_(Normalized).zip",
+      "attribution": "FAO FAOSTAT",
+      "year": "2024",
+      "indicatorCode": "FAO:388",
+      "metricFamily": "388",
+      "questionNote": "Mediterranean · 2024",
+      "detail": "Total production by weight of tomatoes; not exports or consumption. FAO official, estimated and imputed observations are retained. Scope: Mediterranean; 20 countries reporting this exact period. Countries supported by the shared picker; territories excluded. Source values retained at full precision; displays use one decimal place.",
+      "unitFormat": {
+        "prefix": "",
+        "suffix": " metric tons",
+        "hideInQuestion": true
+      },
+      "rows": [
+        [
+          "🇮🇹",
+          "Italy",
+          "6.0M",
+          3
+        ],
+        [
+          "🇮🇱",
+          "Israel",
+          "315.9K",
+          11
+        ],
+        [
+          "🇧🇦",
+          "Bosnia and Herzegovina",
+          "61.8K",
+          15
+        ],
+        [
+          "🇭🇷",
+          "Croatia",
+          "40.1K",
+          16
+        ],
+        [
+          "🇲🇹",
+          "Malta",
+          "8.6K",
+          19
+        ]
+      ],
+      "options": [
+        "Tomatoes harvested",
+        "Oranges harvested",
+        "Sugar beet harvested",
+        "Cow’s milk produced"
+      ],
+      "clueSample": true
+    },
+    {
+      "answer": "Rain and snow per year",
+      "aliases": [
+        "Rain and snow per year"
+      ],
+      "hot": [],
+      "warm": [],
+      "level": "Easy",
+      "type": "odd-one-out",
+      "source": "https://cckpapi.worldbank.org/cckp/v1/cru-x0.5_climatology_pr_climatology_annual_1991-2020_mean_historical_cru_ts4.08_mean/all_countries?_format=json",
+      "sourceApi": "https://cckpapi.worldbank.org/cckp/v1/cru-x0.5_climatology_pr_climatology_annual_1991-2020_mean_historical_cru_ts4.08_mean/all_countries?_format=json",
+      "attribution": "World Bank Climate Change Knowledge Portal · CRU TS4.08",
+      "year": "1991–2020",
+      "indicatorCode": "CCKP:rain",
+      "metricFamily": "rain",
+      "questionNote": "Mediterranean · 1991–2020",
+      "detail": "Country land-area average for 1991–2020, observed CRU TS4.08 climate normal. Precipitation includes the water equivalent of snow; temperature is not the weather in a capital city. Scope: Mediterranean; 22 countries reporting this exact period. Countries supported by the shared picker; territories excluded. Source values retained at full precision; displays use one decimal place.",
+      "unitFormat": {
+        "prefix": "",
+        "suffix": " mm/year",
+        "hideInQuestion": true
+      },
+      "rows": [
+        [
+          "🇸🇮",
+          "Slovenia",
+          "1,419.6",
+          1
+        ],
+        [
+          "🇲🇪",
+          "Montenegro",
+          "1,283.6",
+          2
+        ],
+        [
+          "🇦🇱",
+          "Albania",
+          "1,120.2",
+          3
+        ],
+        [
+          "🇧🇦",
+          "Bosnia and Herzegovina",
+          "1,103.7",
+          4
+        ],
+        [
+          "🇭🇷",
+          "Croatia",
+          "1,103.3",
+          5
+        ]
+      ],
+      "options": [
+        "Rain and snow per year"
+      ],
+      "oddOut": {
+        "flag": "🇱🇾",
+        "country": "Libya",
+        "value": "38.3",
+        "rank": 21
+      }
+    },
+    {
+      "answer": "Grapes harvested",
+      "aliases": [
+        "Grapes harvested"
+      ],
+      "hot": [],
+      "warm": [],
+      "level": "Expert",
+      "type": "free",
+      "source": "https://bulks-faostat.fao.org/production/Production_Crops_Livestock_E_All_Data_(Normalized).zip",
+      "sourceApi": "https://bulks-faostat.fao.org/production/Production_Crops_Livestock_E_All_Data_(Normalized).zip",
+      "attribution": "FAO FAOSTAT",
+      "year": "2024",
+      "indicatorCode": "FAO:560",
+      "metricFamily": "560",
+      "questionNote": "Mediterranean · 2024",
+      "detail": "Total production by weight of grapes; not exports or consumption. FAO official, estimated and imputed observations are retained. Scope: Mediterranean; 20 countries reporting this exact period. Countries supported by the shared picker; territories excluded. Source values retained at full precision; displays use one decimal place.",
+      "unitFormat": {
+        "prefix": "",
+        "suffix": " metric tons",
+        "hideInQuestion": true
+      },
+      "rows": [
+        [
+          "🇮🇹",
+          "Italy",
+          "7.6M",
+          1
+        ],
+        [
+          "🇪🇸",
+          "Spain",
+          "5.4M",
+          2
+        ],
+        [
+          "🇫🇷",
+          "France",
+          "4.7M",
+          3
+        ],
+        [
+          "🇹🇷",
+          "Turkey (Türkiye)",
+          "3.5M",
+          4
+        ],
+        [
+          "🇪🇬",
+          "Egypt",
+          "1.7M",
+          5
+        ],
+        [
+          "🇬🇷",
+          "Greece",
+          "777.2K",
+          6
+        ],
+        [
+          "🇩🇿",
+          "Algeria",
+          "605.3K",
+          7
+        ],
+        [
+          "🇲🇦",
+          "Morocco",
+          "339.7K",
+          8
+        ],
+        [
+          "🇸🇾",
+          "Syria",
+          "236.0K",
+          9
+        ],
+        [
+          "🇦🇱",
+          "Albania",
+          "183.4K",
+          10
+        ]
+      ],
+      "options": [
+        "Grapes harvested"
+      ],
+      "boardLimit": 10,
+      "clueSample": false,
+      "boardScopeNote": "Mediterranean; countries with reported data, territories excluded.",
+      "rankingScope": "countries-with-data",
+      "boardHintNote": "",
+      "assistData": {
+        "source": "https://bulks-faostat.fao.org/production/Production_Crops_Livestock_E_All_Data_(Normalized).zip",
+        "year": "2024",
+        "geographySource": "https://unstats.un.org/unsd/methodology/m49/overview/",
+        "countries": {
+          "IT": {
+            "name": "Italy",
+            "rank": 1,
+            "continent": "Europe"
+          },
+          "ES": {
+            "name": "Spain",
+            "rank": 2,
+            "continent": "Europe"
+          },
+          "FR": {
+            "name": "France",
+            "rank": 3,
+            "continent": "Europe"
+          },
+          "TR": {
+            "name": "Turkey (Türkiye)",
+            "rank": 4,
+            "continent": "Asia"
+          },
+          "EG": {
+            "name": "Egypt",
+            "rank": 5,
+            "continent": "Africa"
+          },
+          "GR": {
+            "name": "Greece",
+            "rank": 6,
+            "continent": "Europe"
+          },
+          "DZ": {
+            "name": "Algeria",
+            "rank": 7,
+            "continent": "Africa"
+          },
+          "MA": {
+            "name": "Morocco",
+            "rank": 8,
+            "continent": "Africa"
+          },
+          "SY": {
+            "name": "Syria",
+            "rank": 9,
+            "continent": "Asia"
+          },
+          "AL": {
+            "name": "Albania",
+            "rank": 10,
+            "continent": "Europe"
+          },
+          "LB": {
+            "name": "Lebanon",
+            "rank": 11,
+            "continent": "Asia"
+          },
+          "TN": {
+            "name": "Tunisia",
+            "rank": 12,
+            "continent": "Africa"
+          },
+          "HR": {
+            "name": "Croatia",
+            "rank": 13,
+            "continent": "Europe"
+          },
+          "SI": {
+            "name": "Slovenia",
+            "rank": 14,
+            "continent": "Europe"
+          },
+          "IL": {
+            "name": "Israel",
+            "rank": 15,
+            "continent": "Asia"
+          },
+          "LY": {
+            "name": "Libya",
+            "rank": 16,
+            "continent": "Africa"
+          },
+          "BA": {
+            "name": "Bosnia and Herzegovina",
+            "rank": 17,
+            "continent": "Europe"
+          },
+          "CY": {
+            "name": "Cyprus",
+            "rank": 18,
+            "continent": "Asia"
+          },
+          "ME": {
+            "name": "Montenegro",
+            "rank": 19,
+            "continent": "Europe"
+          },
+          "MT": {
+            "name": "Malta",
+            "rank": 20,
+            "continent": "Europe"
+          }
+        }
+      },
+      "sourceScope": "Mediterranean"
+    },
+    {
+      "answer": "People per square kilometre",
+      "aliases": [
+        "People per square kilometre"
+      ],
+      "hot": [],
+      "warm": [],
+      "level": "Medium",
+      "type": "ranking",
+      "source": "https://api.worldbank.org/v2/country/all/indicator/EN.POP.DNST?date=2023&format=json&per_page=400",
+      "sourceApi": "https://api.worldbank.org/v2/country/all/indicator/EN.POP.DNST?date=2023&format=json&per_page=400",
+      "attribution": "World Bank World Development Indicators",
+      "year": "2023",
+      "indicatorCode": "EN.POP.DNST",
+      "metricFamily": "density",
+      "questionNote": "Most to least · Mediterranean · 2023",
+      "detail": "Total population divided by land area. Scope: Mediterranean; 22 countries reporting this exact period. Countries supported by the shared picker; territories excluded. Source values retained at full precision; displays use one decimal place.",
+      "unitFormat": {
+        "prefix": "",
+        "suffix": " people/km²",
+        "hideInQuestion": true
+      },
+      "rows": [
+        [
+          "🇮🇱",
+          "Israel",
+          "455.1",
+          5
+        ],
+        [
+          "🇮🇹",
+          "Italy",
+          "199.5",
+          6
+        ],
+        [
+          "🇪🇸",
+          "Spain",
+          "96.8",
+          13
+        ],
+        [
+          "🇱🇾",
+          "Libya",
+          "4.2",
+          22
+        ]
+      ],
+      "options": [
+        "People per square kilometre"
+      ],
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "rankingTitle": "People per square kilometre"
+    }
+  ],
+  "countryGames": {
+    "oddOneOut": {
+      "answer": "Rain and snow per year",
+      "aliases": [
+        "Rain and snow per year"
+      ],
+      "hot": [],
+      "warm": [],
+      "level": "Easy",
+      "type": "odd-one-out",
+      "source": "https://cckpapi.worldbank.org/cckp/v1/cru-x0.5_climatology_pr_climatology_annual_1991-2020_mean_historical_cru_ts4.08_mean/all_countries?_format=json",
+      "sourceApi": "https://cckpapi.worldbank.org/cckp/v1/cru-x0.5_climatology_pr_climatology_annual_1991-2020_mean_historical_cru_ts4.08_mean/all_countries?_format=json",
+      "attribution": "World Bank Climate Change Knowledge Portal · CRU TS4.08",
+      "year": "1991–2020",
+      "indicatorCode": "CCKP:rain",
+      "metricFamily": "rain",
+      "questionNote": "Mediterranean · 1991–2020",
+      "detail": "Country land-area average for 1991–2020, observed CRU TS4.08 climate normal. Precipitation includes the water equivalent of snow; temperature is not the weather in a capital city. Scope: Mediterranean; 22 countries reporting this exact period. Countries supported by the shared picker; territories excluded. Source values retained at full precision; displays use one decimal place.",
+      "unitFormat": {
+        "prefix": "",
+        "suffix": " mm/year",
+        "hideInQuestion": true
+      },
+      "rows": [
+        [
+          "🇸🇮",
+          "Slovenia",
+          "1,419.6",
+          1
+        ],
+        [
+          "🇲🇪",
+          "Montenegro",
+          "1,283.6",
+          2
+        ],
+        [
+          "🇦🇱",
+          "Albania",
+          "1,120.2",
+          3
+        ],
+        [
+          "🇧🇦",
+          "Bosnia and Herzegovina",
+          "1,103.7",
+          4
+        ],
+        [
+          "🇭🇷",
+          "Croatia",
+          "1,103.3",
+          5
+        ]
+      ],
+      "options": [
+        "Rain and snow per year"
+      ],
+      "oddOut": {
+        "flag": "🇱🇾",
+        "country": "Libya",
+        "value": "38.3",
+        "rank": 21
+      }
+    }
+  },
+  "sourceDatasets": [
+    "extra/world/260/2024/mediterranean",
+    "extra/world/388/2024/mediterranean",
+    "extra/world/rain/1991-2020/mediterranean",
+    "extra/world/density/2023/mediterranean",
+    "extra/world/560/2024/mediterranean"
+  ]
+}

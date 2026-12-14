@@ -1,0 +1,69 @@
+[
+  {
+    "edition": "POP-036",
+    "field": "aliases.joker",
+    "before": "the joker",
+    "after": "joker",
+    "basis": "Canonical normalization matches shipped GoFigureText.normalize(\"The Joker\") and the unchanged board/catalog identity. Runtime acceptance already matched this identity; this fixes serialized alias convention without changing a fact.",
+    "currentPayloadSHA256": "1f9801b3b25a73c2ef1a31c66f94cdd8aa269602e326d9d975af9cec03558036",
+    "afterPayloadSHA256": "1f9801b3b25a73c2ef1a31c66f94cdd8aa269602e326d9d975af9cec03558036",
+    "beforePayloadSHA256": "b8b5365537191b1ef452d1ec836307c0b7d1c94d9ddf4902ed6b6bcc9562d2a5",
+    "hashBasis": "Reconstructed exact pre-repair serialized payload by reversing this sole recorded target change; question facts unchanged."
+  },
+  {
+    "edition": "POP-049",
+    "field": "aliases.the other side",
+    "before": "the other side feat ceelo green and b o b",
+    "after": "other side feat ceelo green and b o b",
+    "basis": "Only serialized alias target normalization with the current shipped GoFigureText.normalize. Canonical picker and board identity are unchanged; no fact, accepted human spelling or question changes.",
+    "beforePayloadSHA256": "f1ee27a86bf14b46154a2df65d22883f09d64d614d90087459cd6521a44de943",
+    "afterPayloadSHA256": "927b9ebfacb003d3db06c45fa62fb9c6a218b57ee4df0780e298d290e510b2c8",
+    "currentPayloadSHA256": "30f5ef4886c923ced6ccc7e9887fa1c87c9804fc0d0001a265358fd6f9c4dff5"
+  },
+  {
+    "edition": "POP-058",
+    "field": "aliases.the light is coming",
+    "before": "the light is coming feat nicki minaj",
+    "after": "light is coming feat nicki minaj",
+    "basis": "Only serialized alias target normalization with the current shipped GoFigureText.normalize. Canonical picker and board identity are unchanged; no fact, accepted human spelling or question changes.",
+    "beforePayloadSHA256": "5e83a1274bb497138613bfcec2d342ad70600eedee6576571438a396eb9f4eff",
+    "afterPayloadSHA256": "454b98e40dff1c90f1d438d273e224e75a4a8852f6082d3a4490e348ce252f31",
+    "currentPayloadSHA256": "bd81247800036a357c3e837c75b643f8a3cc761266c61ce907b71d0af70d8f71"
+  },
+  {
+    "edition": "POP-049",
+    "kind": "alias-key-normalization",
+    "field": "aliases",
+    "before": "the other side",
+    "after": "other side",
+    "target": "other side feat ceelo green and b o b",
+    "basis": "Serialized alias key matches shipped normalize. User inputs including the leading article normalize to the same canonical key; identity, facts and accepted human spellings are preserved.",
+    "beforePayloadSHA256": "927b9ebfacb003d3db06c45fa62fb9c6a218b57ee4df0780e298d290e510b2c8",
+    "afterPayloadSHA256": "30f5ef4886c923ced6ccc7e9887fa1c87c9804fc0d0001a265358fd6f9c4dff5",
+    "currentPayloadSHA256": "30f5ef4886c923ced6ccc7e9887fa1c87c9804fc0d0001a265358fd6f9c4dff5"
+  },
+  {
+    "edition": "POP-058",
+    "kind": "alias-key-normalization",
+    "field": "aliases",
+    "before": "the light is coming",
+    "after": "light is coming",
+    "target": "light is coming feat nicki minaj",
+    "basis": "Serialized alias key matches shipped normalize. User inputs including the leading article normalize to the same canonical key; identity, facts and accepted human spellings are preserved.",
+    "beforePayloadSHA256": "454b98e40dff1c90f1d438d273e224e75a4a8852f6082d3a4490e348ce252f31",
+    "afterPayloadSHA256": "bd81247800036a357c3e837c75b643f8a3cc761266c61ce907b71d0af70d8f71",
+    "currentPayloadSHA256": "bd81247800036a357c3e837c75b643f8a3cc761266c61ce907b71d0af70d8f71"
+  },
+  {
+    "edition": "POP-060",
+    "kind": "alias-key-normalization",
+    "field": "aliases",
+    "before": "the great gonzo",
+    "after": "great gonzo",
+    "target": "gonzo",
+    "basis": "Serialized alias key matches shipped normalize. User inputs including the leading article normalize to the same canonical key; identity, facts and accepted human spellings are preserved.",
+    "beforePayloadSHA256": "e703d97966ae654ba2f0362a8e66310b0f3dbc3197d75103047d9f2ddbc81fd2",
+    "afterPayloadSHA256": "fd5cf811bde5e962df9fd3359be01143d0a9da876d10dc991c79fadfbf43ac4b",
+    "currentPayloadSHA256": "fd5cf811bde5e962df9fd3359be01143d0a9da876d10dc991c79fadfbf43ac4b"
+  }
+]

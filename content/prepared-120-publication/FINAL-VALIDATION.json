@@ -1,0 +1,106 @@
+{
+  "reviewedOn": "2026-12-13",
+  "selected": 80,
+  "held": 40,
+  "currentUiBrowserProofs": {
+    "browser-chrome-country-nfl-mlb-current-ui.json": {
+      "passed": 180,
+      "failures": 0,
+      "sha256": "a34a1a671e54b04771c83b6c993c1bd3585948c1333aa828ad63333ae3d18931"
+    },
+    "browser-chrome-pop-current-ui.json": {
+      "passed": 60,
+      "failures": 0,
+      "sha256": "3f9f1c73446877cdca69a089e342d25595f8b62a30eed518c483439b7473eac8"
+    },
+    "browser-public-chrome-country-nfl-mlb-final.json": {
+      "passed": 138,
+      "failures": 0,
+      "sha256": "fbc337e486ebd5d28ce5e76c1d3554af836b2e6ec55f6593fffa1165e027bc1f"
+    },
+    "browser-public-chrome-pop-final.json": {
+      "passed": 22,
+      "failures": 0,
+      "sha256": "6135d5894adf2c54d10c25f6211d6d31d4995b660c62f4a5fad0c616d0a59c9c"
+    },
+    "browser-public-chrome-country-pop-nfl-mlb-give-up-final.json": {
+      "passed": 16,
+      "failures": 0,
+      "sha256": "1669db940f0c5aa528a9691d04b87c1d78c5e29ff425b978c2f9dcd0d3d7463b"
+    },
+    "browser-public-chrome-country-pop-nfl-mlb-mixed-final.json": {
+      "passed": 16,
+      "failures": 0,
+      "sha256": "0fdd9e022506560778e0069d5a19cd59df0f37b11ebe86bfdec7a7f3762f8774"
+    }
+  },
+  "publicRouteChecks": "160/160 real dated phone/desktop playthroughs with browser/server hash agreement, transcript grading, reload, review, expansion and correct category share URLs. Plus16give-up and16mixed results; no live account submissions.",
+  "regression": {
+    "total": 565,
+    "initialPassed": 563,
+    "initialFailed": 2,
+    "initialFailureTitles": [
+      "country no-preference: hits keep focus, reveals can be left, reviews stay still",
+      "nfl no-preference: hits keep focus, reveals can be left, reviews stay still"
+    ],
+    "reason": "Short-animation timing assertions inspected after animations ended under load. Tests now observe real starts; no runtime changes.",
+    "correctedMotionPassed": 12,
+    "correctedMotionFailed": 0
+  },
+  "nodeUnitsPassed": 245,
+  "sourceAndPublisherChecks": [
+    {
+      "command": "python3 scripts/audit_country_theme_games.py",
+      "code": 0,
+      "output": "PASS: 15 themes, 75 source mappings, all values/years/scopes, 30 MC answer keys, 15 odd-one-out groups, 15 rankings, and 15 complete boards with fair cutoffs.\n"
+    },
+    {
+      "command": "python3 scripts/publish_daily_lineups.py --check",
+      "code": 0,
+      "output": "Approved daily lineups verified.\n"
+    },
+    {
+      "command": "python3 scripts/audit_approved_country_editions.py",
+      "code": 0,
+      "output": "Approved Country overrides verified: 13 games, 65 rounds, 8547 source observations.\n"
+    },
+    {
+      "command": "python3 scripts/publish_pop_culture.py --check",
+      "code": 0,
+      "output": "Pop Culture: 27 approved editions, 2026-12-03–2026-12-29, Pacific midnight; verified.\n"
+    },
+    {
+      "command": "python3 scripts/publish_new_games.py --check",
+      "code": 0,
+      "output": "History and Nature: five days each, Dec14–18 Pacific; verified\n"
+    },
+    {
+      "command": "python3 scripts/build_mlb_games.py --check",
+      "code": 0,
+      "output": "MLB: 30 frozen baseline + 29 reviewed extensions / 295 rounds; 74 baseline official queries; replay verified\n"
+    },
+    {
+      "command": "python3 scripts/audit_mlb_games.py",
+      "code": 0,
+      "output": "{\n  \"games\": 59,\n  \"rounds\": 295,\n  \"frozenBaselineGames\": 30,\n  \"reviewedExtensions\": 29,\n  \"verifiedTeamAssignments\": 698,\n  \"seasonTeamLogos\": 404,\n  \"frozenOfficialQueries\": 122,\n  \"observations\": 71692,\n  \"displayAndDistractorValuesReplayed\": 2738,\n  \"distinctCorrectMCStats\": 16,\n  \"correctMCStats\": {\n    \"Stolen bases\": 16,\n    \"Hits\": 6,\n    \"Saves\": 8,\n    \"Doubles\": 15,\n    \"Runs scored\": 4,\n    \"Walks\": 13,\n    \"Strikeouts\": 4,\n    \"Home runs\": 15,\n    \"Wins\": 9,\n    \"RBIs\": 5,\n    \"Walks issued\": 6,\n    \"Starts\": 8,\n    \"Losses\": 6,\n    \"Home runs allowed\": 1,\n    \"Hits allowed\": 1,\n    \"Earned runs allowed\": 1\n  },\n  \"oddOneOutStats\": {\n    \"Innings pitched\": 1,\n    \"ERA\": 9,\n    \"Home runs\": 11,\n    \"Hits\": 9,\n    \"Wins\": 3,\n    \"Stolen bases\": 7,\n    \"Strikeouts\": 2,\n    \"Batting average\": 1,\n    \"Pitching appearances\": 1,\n    \"Starts\": 1,\n    \"Doubles\": 1,\n    \"RBIs\": 13\n  },\n  \"exactRepeatedDatasets\": 0,\n  \"maxEarlierBoardAnswers\": 3,\n  \"firstDate\": \"2026-12-06\",\n  \"lastDate\": \"2027-02-02\"\n}\n"
+    },
+    {
+      "command": "python3 scripts/catalog.py validate",
+      "code": 0,
+      "output": "Catalog checks passed\n"
+    },
+    {
+      "command": "python3 scripts/release_schedule.py check --warning-days 0",
+      "code": 0,
+      "output": "Daily game runway: 20 days (through 2027-01-01)\n"
+    }
+  ],
+  "selectedExactDataRepeats": 0,
+  "evidenceLimit": "Unchanged factual claims reuse exact frozen December9reviews; current pass is editorial, overlap, integrity and UI review, not new provider research or measured enjoyment.",
+  "publicationMutationChecksPassed": 15,
+  "releaseLock": {
+    "protectedExistingPayloads": 116,
+    "protectedAppAssets": 216,
+    "existingHistoryNatureCalendarsUnchanged": true
+  }
+}

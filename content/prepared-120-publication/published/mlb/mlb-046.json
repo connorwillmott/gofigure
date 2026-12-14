@@ -1,0 +1,473 @@
+{
+  "id": "MLB-046",
+  "revision": 1,
+  "theme": "The 1992 season",
+  "entity": "player",
+  "questions": [
+    {
+      "type": "choice",
+      "answer": "Home runs",
+      "rows": [
+        [
+          "",
+          "Mark McGwire",
+          "42"
+        ],
+        [
+          "",
+          "Barry Bonds",
+          "34"
+        ],
+        [
+          "",
+          "Ruben Sierra",
+          "17"
+        ],
+        [
+          "",
+          "Craig Biggio",
+          "6"
+        ]
+      ],
+      "year": 1992,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=season&group=hitting&season=1992&sportIds=1&gameType=R&limit=2000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "detail": "MLB · 1992 regular season",
+      "questionNote": "Hitters · 1992 regular season",
+      "options": [
+        "Home runs",
+        "Doubles",
+        "Stolen bases",
+        "Walks"
+      ],
+      "sourceQuery": "hitting-1992",
+      "statKey": "homeRuns",
+      "playerIds": [
+        118743,
+        111188,
+        122218,
+        110987
+      ],
+      "alternativeStats": {
+        "doubles": [
+          22,
+          36,
+          34,
+          32
+        ],
+        "stolenBases": [
+          0,
+          39,
+          14,
+          38
+        ],
+        "baseOnBalls": [
+          90,
+          127,
+          45,
+          94
+        ]
+      },
+      "teamsByPlayer": {
+        "Mark McGwire": [
+          {
+            "name": "Oakland Athletics",
+            "logo": "/mlb/logos/extra-1f583a0b8ad857e34be0.svg"
+          }
+        ],
+        "Barry Bonds": [
+          {
+            "name": "Pittsburgh Pirates",
+            "logo": "/mlb/logos/extra-fc503a2c8cf10251425a.svg"
+          }
+        ],
+        "Ruben Sierra": [
+          {
+            "name": "Texas Rangers",
+            "logo": "/mlb/logos/extra-708fc65fc4e84a0de878.svg"
+          },
+          {
+            "name": "Oakland Athletics",
+            "logo": "/mlb/logos/extra-1f583a0b8ad857e34be0.svg"
+          }
+        ],
+        "Craig Biggio": [
+          {
+            "name": "Houston Astros",
+            "logo": "/mlb/logos/extra-451b8eb6912ec52ed39f.svg"
+          }
+        ]
+      }
+    },
+    {
+      "type": "choice",
+      "answer": "Saves",
+      "rows": [
+        [
+          "",
+          "Randy Myers",
+          "38"
+        ],
+        [
+          "",
+          "Norm Charlton",
+          "26"
+        ],
+        [
+          "",
+          "Rob Dibble",
+          "25"
+        ],
+        [
+          "",
+          "Roger McDowell",
+          "14"
+        ]
+      ],
+      "year": 1992,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=season&group=pitching&season=1992&sportIds=1&gameType=R&limit=2000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "detail": "MLB · 1992 regular season · Games finished by protecting a lead in a qualifying relief appearance.",
+      "questionNote": "Pitchers · 1992 regular season",
+      "options": [
+        "Saves",
+        "Wins",
+        "Losses",
+        "Home runs allowed"
+      ],
+      "sourceQuery": "pitching-1992",
+      "statKey": "p_saves",
+      "playerIds": [
+        119626,
+        112213,
+        113333,
+        118658
+      ],
+      "alternativeStats": {
+        "p_wins": [
+          3,
+          4,
+          3,
+          6
+        ],
+        "p_losses": [
+          6,
+          2,
+          5,
+          10
+        ],
+        "p_homeRuns": [
+          7,
+          7,
+          3,
+          3
+        ]
+      },
+      "teamsByPlayer": {
+        "Randy Myers": [
+          {
+            "name": "San Diego Padres",
+            "logo": "/mlb/logos/extra-a9733b64d6150124cde2.svg"
+          }
+        ],
+        "Norm Charlton": [
+          {
+            "name": "Cincinnati Reds",
+            "logo": "/mlb/logos/extra-371216f8c3562bcfb7dc.svg"
+          }
+        ],
+        "Rob Dibble": [
+          {
+            "name": "Cincinnati Reds",
+            "logo": "/mlb/logos/extra-371216f8c3562bcfb7dc.svg"
+          }
+        ],
+        "Roger McDowell": [
+          {
+            "name": "Los Angeles Dodgers",
+            "logo": "/mlb/logos/extra-611264e40bb4b4d7f7f6.svg"
+          }
+        ]
+      }
+    },
+    {
+      "type": "odd-one-out",
+      "answer": "RBIs",
+      "rows": [
+        [
+          "",
+          "Cecil Fielder",
+          "124"
+        ],
+        [
+          "",
+          "Ryne Sandberg",
+          "87"
+        ],
+        [
+          "",
+          "Matt Williams",
+          "66"
+        ],
+        [
+          "",
+          "Jay Bell",
+          "55"
+        ],
+        [
+          "",
+          "Howard Johnson",
+          "43"
+        ]
+      ],
+      "year": 1992,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=season&group=hitting&season=1992&sportIds=1&gameType=R&limit=2000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "detail": "MLB · 1992 regular season · Runs a hitter brings home, usually with a hit, walk or sacrifice.",
+      "questionNote": "Hitters · 1992 regular season",
+      "options": [],
+      "sourceQuery": "hitting-1992",
+      "statKey": "rbi",
+      "playerIds": [
+        114106,
+        121665,
+        124326,
+        110826,
+        116593
+      ],
+      "oddOut": {
+        "country": "Ozzie Smith",
+        "flag": "",
+        "value": "31",
+        "rank": 6
+      },
+      "oddPlayerId": 122439,
+      "oddThreshold": "43",
+      "entityPlural": "players",
+      "teamsByPlayer": {
+        "Cecil Fielder": [
+          {
+            "name": "Detroit Tigers",
+            "logo": "/mlb/logos/extra-4c6c0aec006cf9a5a328.svg"
+          }
+        ],
+        "Ryne Sandberg": [
+          {
+            "name": "Chicago Cubs",
+            "logo": "/mlb/logos/extra-46b1b2a85fce57c09ad2.svg"
+          }
+        ],
+        "Matt Williams": [
+          {
+            "name": "San Francisco Giants",
+            "logo": "/mlb/logos/extra-3576bc5f828aa47d6d36.svg"
+          }
+        ],
+        "Jay Bell": [
+          {
+            "name": "Pittsburgh Pirates",
+            "logo": "/mlb/logos/extra-fc503a2c8cf10251425a.svg"
+          }
+        ],
+        "Howard Johnson": [
+          {
+            "name": "New York Mets",
+            "logo": "/mlb/logos/extra-36e89f075e1690e3c1c4.svg"
+          }
+        ],
+        "Ozzie Smith": [
+          {
+            "name": "St. Louis Cardinals",
+            "logo": "/mlb/logos/extra-f7f511fb63a9815e9289.svg"
+          }
+        ]
+      }
+    },
+    {
+      "type": "ranking",
+      "answer": "Strikeouts",
+      "rows": [
+        [
+          "",
+          "Randy Johnson",
+          "241"
+        ],
+        [
+          "",
+          "Mike Mussina",
+          "130"
+        ],
+        [
+          "",
+          "David Wells",
+          "62"
+        ],
+        [
+          "",
+          "Tom Browning",
+          "33"
+        ]
+      ],
+      "year": 1992,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=season&group=pitching&season=1992&sportIds=1&gameType=R&limit=2000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "detail": "MLB · 1992 regular season",
+      "questionNote": "Pitchers",
+      "options": [],
+      "sourceQuery": "pitching-1992",
+      "statKey": "p_strikeOuts",
+      "playerIds": [
+        116615,
+        119608,
+        124071,
+        111611
+      ],
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "rankingTitle": "Strikeouts · 1992 regular season",
+      "teamsByPlayer": {
+        "Randy Johnson": [
+          {
+            "name": "Seattle Mariners",
+            "logo": "/mlb/logos/extra-f49532e31054cfb3f935.svg"
+          }
+        ],
+        "Mike Mussina": [
+          {
+            "name": "Baltimore Orioles",
+            "logo": "/mlb/logos/extra-fb7a487a23ba1b50f0cf.svg"
+          }
+        ],
+        "David Wells": [
+          {
+            "name": "Toronto Blue Jays",
+            "logo": "/mlb/logos/extra-ea28a4e0bb0416e3f554.svg"
+          }
+        ],
+        "Tom Browning": [
+          {
+            "name": "Cincinnati Reds",
+            "logo": "/mlb/logos/extra-371216f8c3562bcfb7dc.svg"
+          }
+        ]
+      }
+    },
+    {
+      "type": "country-board",
+      "answer": "Stolen bases",
+      "rows": [
+        [
+          "",
+          "Marquis Grissom",
+          "78",
+          1
+        ],
+        [
+          "",
+          "Kenny Lofton",
+          "66",
+          2
+        ],
+        [
+          "",
+          "Pat Listach",
+          "54",
+          3
+        ],
+        [
+          "",
+          "Brady Anderson",
+          "53",
+          4
+        ],
+        [
+          "",
+          "Luis Polonia",
+          "51",
+          5
+        ],
+        [
+          "",
+          "Roberto Alomar",
+          "49",
+          6
+        ],
+        [
+          "",
+          "Rickey Henderson",
+          "48",
+          7
+        ]
+      ],
+      "year": 1992,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=season&group=hitting&season=1992&sportIds=1&gameType=R&limit=2000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "detail": "MLB · 1992 regular season",
+      "questionNote": "Hitters · 1992 regular season",
+      "options": [],
+      "sourceQuery": "hitting-1992",
+      "statKey": "stolenBases",
+      "playerIds": [
+        115174,
+        117863,
+        117815,
+        110229,
+        120658,
+        110183,
+        115749
+      ],
+      "boardLimit": 7,
+      "boardTitle": "Top 7 MLB hitters · stolen bases · 1992 regular season",
+      "teamsByPlayer": {
+        "Marquis Grissom": [
+          {
+            "name": "Montreal Expos",
+            "logo": "/mlb/logos/extra-371ff6de26734af63f01.svg"
+          }
+        ],
+        "Kenny Lofton": [
+          {
+            "name": "Cleveland Indians",
+            "logo": "/mlb/logos/extra-ef4af7706b670ab1dad5.svg"
+          }
+        ],
+        "Pat Listach": [
+          {
+            "name": "Milwaukee Brewers",
+            "logo": "/mlb/logos/extra-d009350fb1e2a7ea0b08.svg"
+          }
+        ],
+        "Brady Anderson": [
+          {
+            "name": "Baltimore Orioles",
+            "logo": "/mlb/logos/extra-fb7a487a23ba1b50f0cf.svg"
+          }
+        ],
+        "Luis Polonia": [
+          {
+            "name": "California Angels",
+            "logo": "/mlb/logos/extra-f3c9a7b0b06b2ddcf7d3.svg"
+          }
+        ],
+        "Roberto Alomar": [
+          {
+            "name": "Toronto Blue Jays",
+            "logo": "/mlb/logos/extra-ea28a4e0bb0416e3f554.svg"
+          }
+        ],
+        "Rickey Henderson": [
+          {
+            "name": "Oakland Athletics",
+            "logo": "/mlb/logos/extra-1f583a0b8ad857e34be0.svg"
+          }
+        ]
+      }
+    }
+  ],
+  "aliases": {},
+  "playerCatalog": "../prepared/mlb/players/mlb-046-7d7ab0526d7de9a0e6ac.json"
+}

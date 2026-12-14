@@ -1,0 +1,264 @@
+{
+  "id": "POP-049",
+  "revision": 1,
+  "theme": "Bruno Mars",
+  "area": "Music",
+  "hook": "Familiar clues, surprising numbers and a five-guess finish.",
+  "entity": "answer",
+  "entities": "answers",
+  "questions": [
+    {
+      "type": "choice",
+      "answer": "Unorthodox Jukebox",
+      "prompt": "Which of these albums includes Treasure?",
+      "rows": [],
+      "options": [
+        "Unorthodox Jukebox",
+        "Doo-Wops & Hooligans",
+        "24K Magic",
+        "An Evening with Silk Sonic"
+      ],
+      "year": "Source snapshot · December 9, 2026",
+      "source": "https://itunes.apple.com/lookup?id=581806371&entity=song&country=us&limit=200",
+      "attribution": "Apple Music / iTunes",
+      "additionalSources": [
+        {
+          "url": "https://itunes.apple.com/lookup?id=576654788&entity=song&country=us&limit=200",
+          "label": "tracks-bruno-0.json"
+        },
+        {
+          "url": "https://itunes.apple.com/lookup?id=1161503945&entity=song&country=us&limit=200",
+          "label": "tracks-bruno-2.json"
+        }
+      ],
+      "sourceKeys": [
+        "tracks-bruno-1.json",
+        "tracks-bruno-0.json",
+        "tracks-bruno-2.json"
+      ],
+      "detail": "Treasure appears on the cited Unorthodox Jukebox edition. The choices refer to the named album editions, not later greatest-hits collections.",
+      "questionNote": "Studio album · cited edition",
+      "hideRows": true
+    },
+    {
+      "type": "choice",
+      "answer": "Young Girls",
+      "prompt": "Which song opens Unorthodox Jukebox?",
+      "rows": [],
+      "options": [
+        "Young Girls",
+        "Locked Out of Heaven",
+        "Treasure",
+        "When I Was Your Man"
+      ],
+      "year": "Source snapshot · December 9, 2026",
+      "source": "https://itunes.apple.com/lookup?id=581806371&entity=song&country=us&limit=200",
+      "attribution": "Apple Music / iTunes",
+      "additionalSources": [],
+      "sourceKeys": [
+        "tracks-bruno-1.json"
+      ],
+      "detail": "The cited Apple album edition lists Young Girls as disc 1, track 1. Album sequencing is intended, not single release order.",
+      "questionNote": "Opening track · cited album edition",
+      "hideRows": true
+    },
+    {
+      "type": "odd-one-out",
+      "answer": "If I Knew",
+      "prompt": "Which song is not on 24K Magic?",
+      "rows": [
+        [
+          "",
+          "24K Magic",
+          "24K Magic"
+        ],
+        [
+          "",
+          "Chunky",
+          "24K Magic"
+        ],
+        [
+          "",
+          "Perm",
+          "24K Magic"
+        ]
+      ],
+      "options": [],
+      "year": "Source snapshot · December 9, 2026",
+      "source": "https://itunes.apple.com/lookup?id=1161503945&entity=song&country=us&limit=200",
+      "attribution": "Apple Music / iTunes",
+      "additionalSources": [
+        {
+          "url": "https://itunes.apple.com/lookup?id=581806371&entity=song&country=us&limit=200",
+          "label": "tracks-bruno-1.json"
+        }
+      ],
+      "sourceKeys": [
+        "tracks-bruno-2.json",
+        "tracks-bruno-1.json"
+      ],
+      "detail": "The three matching songs are on 24K Magic; If I Knew is on Unorthodox Jukebox. Only these cited editions are being compared.",
+      "questionNote": "",
+      "oddRule": true,
+      "oddOut": {
+        "flag": "",
+        "country": "If I Knew",
+        "value": "Unorthodox Jukebox"
+      }
+    },
+    {
+      "type": "ranking",
+      "answer": "Unorthodox Jukebox · song length",
+      "prompt": "Rank from longest to shortest",
+      "rows": [
+        [
+          "",
+          "Gorilla",
+          "4:04"
+        ],
+        [
+          "",
+          "Moonshine",
+          "3:49"
+        ],
+        [
+          "",
+          "Show Me",
+          "3:28"
+        ],
+        [
+          "",
+          "If I Knew",
+          "2:13"
+        ]
+      ],
+      "options": [],
+      "year": "Source snapshot · December 9, 2026",
+      "source": "https://itunes.apple.com/lookup?id=581806371&entity=song&country=us&limit=200",
+      "attribution": "Apple Music / iTunes",
+      "additionalSources": [],
+      "sourceKeys": [
+        "tracks-bruno-1.json"
+      ],
+      "detail": "Longest to shortest using the exact trackTimeMillis values in the cited Apple edition; displayed lengths are rounded to the nearest second. Remixes and live versions are excluded unless named in the track title.",
+      "questionNote": "",
+      "rankingTitle": "Unorthodox Jukebox · song length",
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "rankingDirection": "descending"
+    },
+    {
+      "type": "country-board",
+      "answer": "All 10 tracks · Doo-Wops & Hooligans",
+      "prompt": "Name any five",
+      "rows": [
+        [
+          "",
+          "Grenade",
+          "1"
+        ],
+        [
+          "",
+          "Just the Way You Are",
+          "2"
+        ],
+        [
+          "",
+          "Our First Time",
+          "3"
+        ],
+        [
+          "",
+          "Runaway Baby",
+          "4"
+        ],
+        [
+          "",
+          "The Lazy Song",
+          "5"
+        ],
+        [
+          "",
+          "Marry You",
+          "6"
+        ],
+        [
+          "",
+          "Talking to the Moon",
+          "7"
+        ],
+        [
+          "",
+          "Liquor Store Blues (feat. Damian \"Jr. Gong\" Marley)",
+          "8"
+        ],
+        [
+          "",
+          "Count on Me",
+          "9"
+        ],
+        [
+          "",
+          "The Other Side (feat. CeeLo Green and B.o.B)",
+          "10"
+        ]
+      ],
+      "options": [],
+      "year": "Source snapshot · December 9, 2026",
+      "source": "https://itunes.apple.com/lookup?id=576654788&entity=song&country=us&limit=200",
+      "attribution": "Apple Music / iTunes",
+      "additionalSources": [],
+      "sourceKeys": [
+        "tracks-bruno-0.json"
+      ],
+      "detail": "The board is the contiguous first 10 songs on disc 1 of Doo-Wops & Hooligans. Track positions define this set; it is not a popularity ranking. This is the complete song list of the cited edition.",
+      "questionNote": "",
+      "boardTitle": "All 10 tracks · Doo-Wops & Hooligans",
+      "boardLimit": 10,
+      "unrankedBoard": false,
+      "hideBoardValues": false,
+      "boardClues": [],
+      "boardHintNote": "Complete cited edition · track-list order"
+    }
+  ],
+  "guessNames": [
+    "Too Good to Say Goodbye",
+    "Finesse",
+    "Calling All My Lovelies",
+    "Straight Up & Down",
+    "Versace On The Floor",
+    "That's What I Like",
+    "Perm",
+    "Chunky",
+    "24K Magic",
+    "If I Knew",
+    "Money Make Her Smile",
+    "Show Me",
+    "Natalie",
+    "When I Was Your Man",
+    "Moonshine",
+    "Treasure",
+    "Gorilla",
+    "Locked Out of Heaven",
+    "Young Girls",
+    "The Other Side (feat. CeeLo Green and B.o.B)",
+    "Count on Me",
+    "Liquor Store Blues (feat. Damian \"Jr. Gong\" Marley)",
+    "Talking to the Moon",
+    "Marry You",
+    "The Lazy Song",
+    "Runaway Baby",
+    "Our First Time",
+    "Just the Way You Are",
+    "Grenade"
+  ],
+  "aliases": {
+    "liquor store blues": "liquor store blues feat damian jr gong marley",
+    "other side": "other side feat ceelo green and b o b"
+  },
+  "editorialNotes": "Album identities and track-order boundary are explicit. Questions 1–4 use supporting albums to prevent revealing the board. No popularity or chart ranking is inferred from an album list. Track counts are not trusted blindly: contiguous returned tracks are checked."
+}

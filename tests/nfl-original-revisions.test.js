@@ -14,9 +14,11 @@ test('original NFL revisions preserve the already-published games and release da
   }
   for (const update of config.editions) assert.equal(readDay(update.day).revision, update.revision);
   const schedule = require('../dist/nfl/schedule.json');
-  assert.equal(schedule.releases.length, 40);
+  const prepared = require('../content/prepared-120-publication/sports-release-plan.json').sports.nfl;
+  assert.equal(schedule.releases.length, 40 + prepared.extensions.length);
+  assert.deepEqual(schedule.releases.slice(0,40),prepared.baselineReleases);
   assert.equal(schedule.releases[0].date, '2026-11-29');
-  assert.equal(schedule.releases.at(-1).date, '2027-01-07');
+  assert.equal(schedule.releases[39].date, '2027-01-07');
 });
 
 test('every player in the rebuilt Hall of Famers rounds belongs to the verified eligibility list', () => {

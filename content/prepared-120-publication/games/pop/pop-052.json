@@ -1,0 +1,263 @@
+{
+  "id": "POP-052",
+  "revision": 1,
+  "theme": "Lady Gaga",
+  "area": "Music",
+  "hook": "Familiar clues, surprising numbers and a five-guess finish.",
+  "entity": "answer",
+  "entities": "answers",
+  "questions": [
+    {
+      "type": "choice",
+      "answer": "Born This Way",
+      "prompt": "Which of these albums includes Judas?",
+      "rows": [],
+      "options": [
+        "Born This Way",
+        "The Fame Monster",
+        "Chromatica",
+        "ARTPOP"
+      ],
+      "year": "Source snapshot · December 9, 2026",
+      "source": "https://itunes.apple.com/lookup?id=1440824019&entity=song&country=us&limit=200",
+      "attribution": "Apple Music / iTunes",
+      "additionalSources": [
+        {
+          "url": "https://itunes.apple.com/lookup?id=1440814077&entity=song&country=us&limit=200",
+          "label": "tracks-gaga-0.json"
+        },
+        {
+          "url": "https://itunes.apple.com/lookup?id=1500951604&entity=song&country=us&limit=200",
+          "label": "tracks-gaga-2.json"
+        }
+      ],
+      "sourceKeys": [
+        "tracks-gaga-1.json",
+        "tracks-gaga-0.json",
+        "tracks-gaga-2.json"
+      ],
+      "detail": "Judas appears on the cited Born This Way edition. The choices refer to the named album editions, not later greatest-hits collections.",
+      "questionNote": "Studio album · cited edition",
+      "hideRows": true
+    },
+    {
+      "type": "choice",
+      "answer": "Elton John",
+      "prompt": "Who joins Lady Gaga on Sine From Above?",
+      "rows": [],
+      "options": [
+        "Elton John",
+        "Tony Bennett",
+        "Bruno Mars",
+        "Bradley Cooper"
+      ],
+      "year": "Source snapshot · December 9, 2026",
+      "source": "https://itunes.apple.com/lookup?id=1500951604&entity=song&country=us&limit=200",
+      "attribution": "Apple Music / iTunes",
+      "additionalSources": [],
+      "sourceKeys": [
+        "tracks-gaga-2.json"
+      ],
+      "detail": "The Chromatica track title and credit name Elton John. The question asks for this recording’s credited featured artist.",
+      "questionNote": "Featured artist · cited studio recording",
+      "hideRows": true
+    },
+    {
+      "type": "odd-one-out",
+      "answer": "The Edge Of Glory",
+      "prompt": "Which song is not on Chromatica?",
+      "rows": [
+        [
+          "",
+          "Chromatica I",
+          "Chromatica"
+        ],
+        [
+          "",
+          "Alice",
+          "Chromatica"
+        ],
+        [
+          "",
+          "Stupid Love",
+          "Chromatica"
+        ]
+      ],
+      "options": [],
+      "year": "Source snapshot · December 9, 2026",
+      "source": "https://itunes.apple.com/lookup?id=1500951604&entity=song&country=us&limit=200",
+      "attribution": "Apple Music / iTunes",
+      "additionalSources": [
+        {
+          "url": "https://itunes.apple.com/lookup?id=1440824019&entity=song&country=us&limit=200",
+          "label": "tracks-gaga-1.json"
+        }
+      ],
+      "sourceKeys": [
+        "tracks-gaga-2.json",
+        "tracks-gaga-1.json"
+      ],
+      "detail": "The three matching songs are on Chromatica; The Edge Of Glory is on Born This Way. Only these cited editions are being compared.",
+      "questionNote": "",
+      "oddRule": true,
+      "oddOut": {
+        "flag": "",
+        "country": "The Edge Of Glory",
+        "value": "Born This Way"
+      }
+    },
+    {
+      "type": "ranking",
+      "answer": "Born This Way · song length",
+      "prompt": "Rank from longest to shortest",
+      "rows": [
+        [
+          "",
+          "The Edge Of Glory",
+          "5:22"
+        ],
+        [
+          "",
+          "Hair",
+          "5:08"
+        ],
+        [
+          "",
+          "Born This Way",
+          "4:20"
+        ],
+        [
+          "",
+          "Scheiße",
+          "3:45"
+        ]
+      ],
+      "options": [],
+      "year": "Source snapshot · December 9, 2026",
+      "source": "https://itunes.apple.com/lookup?id=1440824019&entity=song&country=us&limit=200",
+      "attribution": "Apple Music / iTunes",
+      "additionalSources": [],
+      "sourceKeys": [
+        "tracks-gaga-1.json"
+      ],
+      "detail": "Longest to shortest using the exact trackTimeMillis values in the cited Apple edition; displayed lengths are rounded to the nearest second. Remixes and live versions are excluded unless named in the track title.",
+      "questionNote": "",
+      "rankingTitle": "Born This Way · song length",
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "rankingDirection": "descending"
+    },
+    {
+      "type": "country-board",
+      "answer": "The Fame Monster · 8 songs, no bonus remix",
+      "prompt": "Name any five",
+      "rows": [
+        [
+          "",
+          "Bad Romance",
+          "1"
+        ],
+        [
+          "",
+          "Alejandro",
+          "2"
+        ],
+        [
+          "",
+          "Monster",
+          "3"
+        ],
+        [
+          "",
+          "Speechless",
+          "4"
+        ],
+        [
+          "",
+          "Dance In The Dark",
+          "5"
+        ],
+        [
+          "",
+          "Telephone (feat. Beyoncé)",
+          "6"
+        ],
+        [
+          "",
+          "So Happy I Could Die",
+          "7"
+        ],
+        [
+          "",
+          "Teeth",
+          "8"
+        ]
+      ],
+      "options": [],
+      "year": "Source snapshot · December 9, 2026",
+      "source": "https://itunes.apple.com/lookup?id=1440814077&entity=song&country=us&limit=200",
+      "attribution": "Apple Music / iTunes",
+      "additionalSources": [],
+      "sourceKeys": [
+        "tracks-gaga-0.json"
+      ],
+      "detail": "All eight non-remix songs on disc 1 of the cited edition of The Fame Monster. The bonus Bad Romance (Starsmith Remix) is excluded. This is an album track list, not a popularity ranking.",
+      "questionNote": "",
+      "boardTitle": "The Fame Monster · 8 songs, no bonus remix",
+      "boardLimit": 8,
+      "unrankedBoard": false,
+      "hideBoardValues": false,
+      "boardClues": [],
+      "boardHintNote": "Disc 1 · track-list order · later tracks do not count"
+    }
+  ],
+  "guessNames": [
+    "Babylon",
+    "1000 Doves",
+    "Sine From Above",
+    "Chromatica III",
+    "Replay",
+    "Enigma",
+    "Sour Candy",
+    "Plastic Doll",
+    "911",
+    "Chromatica II",
+    "Fun Tonight",
+    "Free Woman",
+    "Rain On Me",
+    "Stupid Love",
+    "Alice",
+    "Chromatica I",
+    "The Edge Of Glory",
+    "Yoü And I",
+    "Electric Chapel",
+    "Heavy Metal Lover",
+    "Highway Unicorn (Road To Love)",
+    "Bad Kids",
+    "Bloody Mary",
+    "Scheiße",
+    "Hair",
+    "Americano",
+    "Judas",
+    "Government Hooker",
+    "Born This Way",
+    "Marry The Night",
+    "Bad Romance (Starsmith Remix)",
+    "Teeth",
+    "So Happy I Could Die",
+    "Telephone (feat. Beyoncé)",
+    "Dance In The Dark",
+    "Speechless",
+    "Monster",
+    "Alejandro",
+    "Bad Romance"
+  ],
+  "aliases": {
+    "telephone": "telephone feat beyonce"
+  },
+  "editorialNotes": "Album identities and track-order boundary are explicit. Questions 1–4 use supporting albums to prevent revealing the board. No popularity or chart ranking is inferred from an album list. Track counts are not trusted blindly: contiguous returned tracks are checked."
+}

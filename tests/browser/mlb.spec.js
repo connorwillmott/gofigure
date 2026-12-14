@@ -3,7 +3,8 @@ const fs=require('fs'),path=require('path');
 const schedule=require('../../dist/mlb/schedule.json');
 const {storageKey}=require('../../dist/games.js');
 const out=path.resolve(__dirname,'../../../../outputs');
-const game=day=>JSON.parse(fs.readFileSync(path.join(__dirname,`../../dist/mlb/day-${day}.json`)));
+const game=day=>{const release=schedule.releases.find(r=>r.day===day);if(!release)throw Error('Unscheduled MLB day '+day);return JSON.parse(fs.readFileSync(path.join(__dirname,'../../dist/mlb',release.file)));};
+const afterLastMLB=new Date(Date.parse(schedule.releases.at(-1).date+'T08:00:00Z')+86400000).toISOString();
 async function setup(page,instant='2026-12-06T20:00:00Z',reduce=true){
  await page.addInitScript(instant=>{const Real=Date;window.Date=class extends Real{constructor(...a){super(...(a.length?a:[instant]));}static now(){return new Real(instant).getTime();}};window.__events=[];window.__shares=[];Object.defineProperty(navigator,'clipboard',{configurable:true,value:{writeText:async text=>window.__copied=text}});Object.defineProperty(navigator,'share',{configurable:true,value:async data=>window.__shares.push(data)});},instant);
  await page.route(/posthog\.com/,r=>r.abort());
@@ -47,7 +48,7 @@ test('MLB second chances, two misses, ranking pairs, board duplicates, give-up a
  expect((await page.evaluate(()=>window.__events)).filter(e=>e.name==='question_completed')).toHaveLength(5);expect((await page.evaluate(()=>window.__events)).filter(e=>e.name==='question_completed').every(e=>e.properties.edition==='MLB-001'&&e.properties.question_style==='baseball')).toBe(true);
  await page.getByRole('link',{name:'Go Figure home',exact:true}).click();await expect(page.locator('#daily-points')).toHaveText('4 / 60');await expect(page.locator('[data-game="mlb"]')).toContainText('4/15');await page.getByRole('button',{name:'Share all scores',exact:true}).click();expect(await page.evaluate(()=>window.__copied)).toContain('⚾ MLB: 4/15');expect(await page.evaluate(()=>window.__copied)).toContain('Total: 4/60');
 });
-for(const [instant,theme]of[['2026-12-06T07:59:59Z',null],['2026-12-06T08:00:00Z','The 2026 season'],['2026-12-07T07:59:59Z','The 2026 season'],['2026-12-07T08:00:00Z','Red Sox, 2004'],['2027-01-04T08:00:00Z','Back to 1986'],['2027-01-05T08:00:00Z',null]])test(`MLB Pacific calendar ${instant}`,async({page})=>{
+for(const [instant,theme]of[['2026-12-06T07:59:59Z',null],['2026-12-06T08:00:00Z','The 2026 season'],['2026-12-07T07:59:59Z','The 2026 season'],['2026-12-07T08:00:00Z','Red Sox, 2004'],['2027-01-04T08:00:00Z','Back to 1986'],['2027-01-05T08:00:00Z',game(31).theme],[schedule.releases.at(-1).date+'T08:00:00Z',game(schedule.releases.at(-1).day).theme],[afterLastMLB,null]])test(`MLB Pacific calendar ${instant}`,async({page})=>{
  await setup(page,instant);await page.goto('/mlb/?day=30&game=MLB-030');await expect(page).toHaveURL(/\/mlb\/$/);if(theme)await expect(page.locator('.daily-theme')).toContainText(theme);else await expect(page.locator('#game')).toContainText('not scheduled yet');
 });
 test('MLB missing data is explicit and does not break other games',async({page})=>{await setup(page);await page.route('**/mlb/day-1.json',r=>r.fulfill({status:503,body:'unavailable'}));await page.goto('/mlb/');await expect(page.getByRole('alert')).toContainText('couldn’t load');await page.goto('/');await expect(page.locator('#daily-points')).toHaveText('—');await expect(page.getByRole('link',{name:'Play NFL',exact:true})).toBeVisible();});

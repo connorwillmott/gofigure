@@ -1,0 +1,283 @@
+{
+  "id": "POP-040",
+  "revision": 1,
+  "theme": "Dua Lipa · Future Nostalgia",
+  "area": "Music",
+  "hook": "Familiar clues, surprising numbers and a five-guess finish.",
+  "entity": "answer",
+  "entities": "answers",
+  "questions": [
+    {
+      "type": "choice",
+      "answer": "Miguel",
+      "prompt": "Who joins Dua Lipa on Lost in Your Light?",
+      "rows": [],
+      "options": [
+        "Miguel",
+        "Bruno Mars",
+        "The Weeknd",
+        "Khalid"
+      ],
+      "year": "Source snapshot · December 9, 2026",
+      "source": "https://itunes.apple.com/lookup?id=1228741898&entity=song&country=us&limit=200",
+      "attribution": "Apple Music / iTunes",
+      "additionalSources": [],
+      "sourceKeys": [
+        "tracks-dua-1.json"
+      ],
+      "detail": "The track title and credit name Miguel as the featured performer on the cited Dua Lipa (Deluxe) recording.",
+      "questionNote": "Featured artist · cited studio recording",
+      "hideRows": true
+    },
+    {
+      "type": "choice",
+      "answer": "Dua Lipa (Deluxe)",
+      "prompt": "Which of these albums includes New Rules?",
+      "rows": [],
+      "options": [
+        "Dua Lipa (Deluxe)",
+        "Future Nostalgia (The Moonlight Edition)",
+        "Radical Optimism",
+        "Club Future Nostalgia"
+      ],
+      "year": "Source snapshot · December 9, 2026",
+      "source": "https://itunes.apple.com/lookup?id=1228741898&entity=song&country=us&limit=200",
+      "attribution": "Apple Music / iTunes",
+      "additionalSources": [
+        {
+          "url": "https://itunes.apple.com/lookup?id=1551178998&entity=song&country=us&limit=200",
+          "label": "tracks-dua-moonlight.json"
+        },
+        {
+          "url": "https://itunes.apple.com/lookup?id=1745741774&entity=song&country=us&limit=200",
+          "label": "tracks-dua-2.json"
+        }
+      ],
+      "sourceKeys": [
+        "tracks-dua-1.json",
+        "tracks-dua-moonlight.json",
+        "tracks-dua-2.json"
+      ],
+      "detail": "New Rules appears on the cited Dua Lipa (Deluxe) edition. The choices refer to the named album editions, not later greatest-hits collections.",
+      "questionNote": "Studio album · cited edition",
+      "hideRows": true
+    },
+    {
+      "type": "odd-one-out",
+      "answer": "Last Dance",
+      "prompt": "Which song is not on Radical Optimism?",
+      "rows": [
+        [
+          "",
+          "End Of An Era",
+          "Radical Optimism"
+        ],
+        [
+          "",
+          "Houdini",
+          "Radical Optimism"
+        ],
+        [
+          "",
+          "Training Season",
+          "Radical Optimism"
+        ]
+      ],
+      "options": [],
+      "year": "Source snapshot · December 9, 2026",
+      "source": "https://itunes.apple.com/lookup?id=1745741774&entity=song&country=us&limit=200",
+      "attribution": "Apple Music / iTunes",
+      "additionalSources": [
+        {
+          "url": "https://itunes.apple.com/lookup?id=1228741898&entity=song&country=us&limit=200",
+          "label": "tracks-dua-1.json"
+        }
+      ],
+      "sourceKeys": [
+        "tracks-dua-2.json",
+        "tracks-dua-1.json"
+      ],
+      "detail": "The three matching songs are on Radical Optimism; Last Dance is on Dua Lipa (Deluxe). Only these cited editions are being compared.",
+      "questionNote": "",
+      "oddRule": true,
+      "oddOut": {
+        "flag": "",
+        "country": "Last Dance",
+        "value": "Dua Lipa (Deluxe)"
+      }
+    },
+    {
+      "type": "ranking",
+      "answer": "Dua Lipa (Deluxe) · song length",
+      "prompt": "Rank from longest to shortest",
+      "rows": [
+        [
+          "",
+          "New Love",
+          "4:32"
+        ],
+        [
+          "",
+          "Dreams",
+          "3:40"
+        ],
+        [
+          "",
+          "Room for 2",
+          "3:29"
+        ],
+        [
+          "",
+          "Blow Your Mind (Mwah)",
+          "2:59"
+        ]
+      ],
+      "options": [],
+      "year": "Source snapshot · December 9, 2026",
+      "source": "https://itunes.apple.com/lookup?id=1228741898&entity=song&country=us&limit=200",
+      "attribution": "Apple Music / iTunes",
+      "additionalSources": [],
+      "sourceKeys": [
+        "tracks-dua-1.json"
+      ],
+      "detail": "Longest to shortest using the exact trackTimeMillis values in the cited Apple edition; displayed lengths are rounded to the nearest second. Remixes and live versions are excluded unless named in the track title.",
+      "questionNote": "",
+      "rankingTitle": "Dua Lipa (Deluxe) · song length",
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "rankingDirection": "descending"
+    },
+    {
+      "type": "country-board",
+      "answer": "First 10 tracks · Future Nostalgia (The Moonlight Edition)",
+      "prompt": "Name any five",
+      "rows": [
+        [
+          "",
+          "Future Nostalgia",
+          "1"
+        ],
+        [
+          "",
+          "Don't Start Now",
+          "2"
+        ],
+        [
+          "",
+          "Cool",
+          "3"
+        ],
+        [
+          "",
+          "Physical",
+          "4"
+        ],
+        [
+          "",
+          "Levitating",
+          "5"
+        ],
+        [
+          "",
+          "Pretty Please",
+          "6"
+        ],
+        [
+          "",
+          "Hallucinate",
+          "7"
+        ],
+        [
+          "",
+          "Love Again",
+          "8"
+        ],
+        [
+          "",
+          "Break My Heart",
+          "9"
+        ],
+        [
+          "",
+          "Good in Bed",
+          "10"
+        ]
+      ],
+      "options": [],
+      "year": "Source snapshot · December 9, 2026",
+      "source": "https://itunes.apple.com/lookup?id=1551178998&entity=song&country=us&limit=200",
+      "attribution": "Apple Music / iTunes",
+      "additionalSources": [],
+      "sourceKeys": [
+        "tracks-dua-moonlight.json"
+      ],
+      "detail": "The board is the contiguous first 10 songs on disc 1 of Future Nostalgia (The Moonlight Edition). Track positions define this set; it is not a popularity ranking. Later album tracks are outside the board.",
+      "questionNote": "",
+      "boardTitle": "First 10 tracks · Future Nostalgia (The Moonlight Edition)",
+      "boardLimit": 10,
+      "unrankedBoard": false,
+      "hideBoardValues": false,
+      "boardClues": [],
+      "boardHintNote": "Disc 1 · track-list order · later tracks do not count"
+    }
+  ],
+  "guessNames": [
+    "Happy For You",
+    "Maria",
+    "Anything For Love",
+    "Falling Forever",
+    "Illusion",
+    "French Exit",
+    "Whatcha Doing",
+    "These Walls",
+    "Training Season",
+    "Houdini",
+    "End Of An Era",
+    "Last Dance",
+    "Bad Together",
+    "New Love",
+    "Room for 2",
+    "Dreams",
+    "Homesick",
+    "Begging",
+    "New Rules",
+    "Thinking 'Bout You",
+    "No Goodbyes",
+    "Garden",
+    "Blow Your Mind (Mwah)",
+    "IDGAF",
+    "Be the One",
+    "Hotter Than Hell",
+    "Lost in Your Light (feat. Miguel)",
+    "Genesis",
+    "Un Día (One Day)",
+    "Levitating (feat. DaBaby)",
+    "Not My Problem (feat. JID)",
+    "That Kind of Woman",
+    "If It Ain't Me",
+    "Prisoner (feat. Dua Lipa)",
+    "We're Good",
+    "Fever",
+    "Boys Will Be Boys",
+    "Good in Bed",
+    "Break My Heart",
+    "Love Again",
+    "Hallucinate",
+    "Pretty Please",
+    "Levitating",
+    "Physical",
+    "Cool",
+    "Don't Start Now",
+    "Future Nostalgia"
+  ],
+  "aliases": {
+    "prisoner": "prisoner feat dua lipa",
+    "not my problem": "not my problem feat jid",
+    "lost in your light": "lost in your light feat miguel"
+  },
+  "editorialNotes": "Album identities and track-order boundary are explicit. Questions 1–4 use supporting albums to prevent revealing the board. No popularity or chart ranking is inferred from an album list. Track counts are not trusted blindly: contiguous returned tracks are checked."
+}

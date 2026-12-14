@@ -1,0 +1,261 @@
+{
+  "id": "POP-062",
+  "revision": 1,
+  "theme": "Gravity Falls · Mystery Shack",
+  "area": "Television",
+  "hook": "Familiar clues, surprising numbers and a five-guess finish.",
+  "entity": "answer",
+  "entities": "answers",
+  "questions": [
+    {
+      "type": "choice",
+      "answer": "32",
+      "prompt": "How old was Jason Ritter when Gravity Falls premiered in 2012?",
+      "rows": [],
+      "options": [
+        "22",
+        "27",
+        "32",
+        "37"
+      ],
+      "year": "Source snapshot · December 9, 2026",
+      "source": "https://api.tvmaze.com/shows/396?embed[]=episodes&embed[]=cast",
+      "attribution": "TVMaze · CC BY-SA",
+      "additionalSources": [],
+      "sourceKeys": [
+        "tv-gravity.json"
+      ],
+      "detail": "Jason Ritter was born 1980-02-17. On the original premiere date 2012-06-15, their completed age was 32.",
+      "questionNote": "Actor’s age · completed years",
+      "hideRows": true
+    },
+    {
+      "type": "choice",
+      "answer": "Oregon",
+      "prompt": "In which US state is Gravity Falls?",
+      "rows": [],
+      "options": [
+        "Oregon",
+        "Washington",
+        "California",
+        "Colorado"
+      ],
+      "year": "Source snapshot · December 9, 2026",
+      "source": "https://api.tvmaze.com/shows/396?embed[]=episodes&embed[]=cast",
+      "attribution": "TVMaze · CC BY-SA",
+      "additionalSources": [],
+      "sourceKeys": [
+        "tv-gravity.json"
+      ],
+      "detail": "The archived show synopsis states this part of the series’ setting or original premise.",
+      "questionNote": "Original series premise",
+      "hideRows": true
+    },
+    {
+      "type": "odd-one-out",
+      "answer": "Ed O’Neill",
+      "prompt": "Who is not one of this show’s regular cast?",
+      "rows": [
+        [
+          "",
+          "Jason Ritter",
+          "Regular cast"
+        ],
+        [
+          "",
+          "Kristen Schaal",
+          "Regular cast"
+        ],
+        [
+          "",
+          "Alex Hirsch",
+          "Regular cast"
+        ]
+      ],
+      "options": [],
+      "year": "Source snapshot · December 9, 2026",
+      "source": "https://api.tvmaze.com/shows/396?embed[]=episodes&embed[]=cast",
+      "attribution": "TVMaze · CC BY-SA",
+      "additionalSources": [
+        {
+          "url": "https://api.tvmaze.com/shows/80?embed[]=episodes&embed[]=cast",
+          "label": "tv-modern.json"
+        }
+      ],
+      "sourceKeys": [
+        "tv-gravity.json",
+        "tv-modern.json"
+      ],
+      "detail": "Three names are listed in this show’s regular-cast record. The exception is a regular of Modern Family. Guest appearances are outside the stated regular-cast group.",
+      "questionNote": "",
+      "oddRule": true,
+      "oddOut": {
+        "flag": "",
+        "country": "Ed O’Neill",
+        "value": "Modern Family"
+      }
+    },
+    {
+      "type": "ranking",
+      "answer": "TV premieres · earliest first",
+      "prompt": "Rank from oldest to newest",
+      "rows": [
+        [
+          "",
+          "The Simpsons",
+          "1989-12-17"
+        ],
+        [
+          "",
+          "Parks and Recreation",
+          "2009-04-09"
+        ],
+        [
+          "",
+          "Gravity Falls",
+          "2012-06-15"
+        ],
+        [
+          "",
+          "Schitt's Creek",
+          "2015-01-13"
+        ]
+      ],
+      "options": [],
+      "year": "Source snapshot · December 9, 2026",
+      "source": "https://api.tvmaze.com/shows/83?embed[]=episodes&embed[]=cast",
+      "attribution": "TVMaze · CC BY-SA",
+      "additionalSources": [
+        {
+          "url": "https://api.tvmaze.com/singlesearch/shows?q=parks%20and%20recreation&embed[]=episodes&embed[]=cast",
+          "label": "tv-parks.json"
+        },
+        {
+          "url": "https://api.tvmaze.com/shows/396?embed[]=episodes&embed[]=cast",
+          "label": "tv-gravity.json"
+        },
+        {
+          "url": "https://api.tvmaze.com/shows/1775?embed[]=episodes&embed[]=cast",
+          "label": "tv-schitts.json"
+        }
+      ],
+      "sourceKeys": [
+        "tv-simpsons.json",
+        "tv-parks.json",
+        "tv-gravity.json",
+        "tv-schitts.json"
+      ],
+      "detail": "Dates are the original first premieres listed by TVMaze; streaming-library arrival dates are excluded. Full dates make any same-year order explicit.",
+      "questionNote": "",
+      "rankingTitle": "TV premieres · earliest first",
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "rankingDirection": "ascending"
+    },
+    {
+      "type": "country-board",
+      "answer": "Characters behind these 7 cast clues",
+      "prompt": "Name any five",
+      "rows": [
+        [
+          "",
+          "Dipper Pines",
+          ""
+        ],
+        [
+          "",
+          "Mabel Pines",
+          ""
+        ],
+        [
+          "",
+          "Grunkle Stan",
+          ""
+        ],
+        [
+          "",
+          "Soos",
+          ""
+        ],
+        [
+          "",
+          "Wendy Corduroy",
+          ""
+        ],
+        [
+          "",
+          "Old Man McGucket",
+          ""
+        ],
+        [
+          "",
+          "Ford Pines",
+          ""
+        ]
+      ],
+      "options": [],
+      "year": "Source snapshot · December 9, 2026",
+      "source": "https://api.tvmaze.com/shows/396?embed[]=episodes&embed[]=cast",
+      "attribution": "TVMaze · CC BY-SA",
+      "additionalSources": [
+        {
+          "url": "https://en.wikipedia.org/wiki/List_of_Gravity_Falls_characters",
+          "label": "wiki-gravity.html"
+        }
+      ],
+      "sourceKeys": [
+        "tv-gravity.json",
+        "wiki-gravity.html"
+      ],
+      "detail": "An explicitly bounded cast-and-character matching puzzle: every target has a gray actor clue. Voice actors who play several roles also have a role description to remove ambiguity. This is not an assertion that the whole show has only these characters.",
+      "questionNote": "",
+      "boardTitle": "Characters behind these 7 cast clues",
+      "boardLimit": 7,
+      "unrankedBoard": true,
+      "hideBoardValues": true,
+      "boardClues": [
+        "Jason Ritter",
+        "Kristen Schaal",
+        "Alex Hirsch · great-uncle",
+        "Alex Hirsch · handyman",
+        "Linda Cardellini",
+        "Alex Hirsch · inventor",
+        "J.K. Simmons · Stan’s twin"
+      ],
+      "boardHintNote": "English voices · extra role clues distinguish actors with several parts."
+    }
+  ],
+  "guessNames": [
+    "Joey Tribbiani",
+    "Gus Fring",
+    "Walter White",
+    "Sheldon Cooper",
+    "Michael Scott",
+    "Rachel Green",
+    "Ford Pines",
+    "Old Man McGucket",
+    "Wendy Corduroy",
+    "Soos",
+    "Grunkle Stan",
+    "Mabel Pines",
+    "Dipper Pines",
+    "Quentin Trembley"
+  ],
+  "aliases": {
+    "stan": "grunkle stan",
+    "corduroy": "wendy corduroy",
+    "mcgucket": "old man mcgucket",
+    "dipper": "dipper pines",
+    "mabel": "mabel pines",
+    "stanley pines": "grunkle stan",
+    "wendy": "wendy corduroy",
+    "fiddleford mcgucket": "old man mcgucket",
+    "ford": "ford pines",
+    "stanford pines": "ford pines"
+  },
+  "editorialNotes": "Cast clues deliberately assist the board without showing any target character in earlier rounds. Ages are computed on the original premiere date. TVMaze is credited under its CC BY-SA terms; cached evidence is included for replay."
+}

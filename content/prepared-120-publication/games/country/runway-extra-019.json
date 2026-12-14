@@ -1,0 +1,1026 @@
+{
+  "schemaVersion": 1,
+  "revision": 1,
+  "id": "RUNWAY-extra-019",
+  "themeId": "runway-extra-019",
+  "theme": "Made and Invented",
+  "status": "playable-editorial-draft; current-UI playtest pending",
+  "scoringVersion": 2,
+  "questions": [
+    {
+      "answer": "Factory output, total",
+      "aliases": [
+        "Factory output, total"
+      ],
+      "hot": [],
+      "warm": [],
+      "level": "Easy",
+      "type": "choice",
+      "source": "https://api.worldbank.org/v2/country/all/indicator/NV.IND.MANF.CD?date=2024&format=json&per_page=400",
+      "sourceApi": "https://api.worldbank.org/v2/country/all/indicator/NV.IND.MANF.CD?date=2024&format=json&per_page=400",
+      "attribution": "World Bank World Development Indicators",
+      "year": "2024",
+      "indicatorCode": "NV.IND.MANF.CD",
+      "metricFamily": "factory",
+      "questionNote": "world · 2024",
+      "detail": "Manufacturing value added, in current US dollars; not the gross value of every manufactured good sold. Scope: world; 168 countries reporting this exact period. Countries supported by the shared picker; territories excluded. Source values retained at full precision; displays use one decimal place.",
+      "unitFormat": {
+        "prefix": "US$",
+        "suffix": "",
+        "hideInQuestion": true
+      },
+      "rows": [
+        [
+          "🇯🇵",
+          "Japan",
+          "788.5B",
+          3
+        ],
+        [
+          "🇳🇱",
+          "Netherlands",
+          "122.3B",
+          20
+        ],
+        [
+          "🇫🇮",
+          "Finland",
+          "42.5B",
+          41
+        ],
+        [
+          "🇪🇨",
+          "Ecuador",
+          "16.1B",
+          58
+        ],
+        [
+          "🇭🇳",
+          "Honduras",
+          "5.5B",
+          86
+        ]
+      ],
+      "options": [
+        "Factory output, total",
+        "Size of the economy, total",
+        "Value of goods sold abroad",
+        "Total spending on research"
+      ],
+      "clueSample": true
+    },
+    {
+      "answer": "Workers in industry (%)",
+      "aliases": [
+        "Workers in industry (%)"
+      ],
+      "hot": [],
+      "warm": [],
+      "level": "Moderate",
+      "type": "choice",
+      "source": "https://api.worldbank.org/v2/country/all/indicator/SL.IND.EMPL.ZS?date=2024&format=json&per_page=400",
+      "sourceApi": "https://api.worldbank.org/v2/country/all/indicator/SL.IND.EMPL.ZS?date=2024&format=json&per_page=400",
+      "attribution": "World Bank World Development Indicators",
+      "year": "2024",
+      "indicatorCode": "SL.IND.EMPL.ZS",
+      "metricFamily": "industry_jobs",
+      "questionNote": "world · 2024",
+      "detail": "Employment in mining, manufacturing, construction and utilities as a share of employment; modelled ILO estimate. Scope: world; 174 countries reporting this exact period. Countries supported by the shared picker; territories excluded. Source values retained at full precision; displays use one decimal place.",
+      "unitFormat": {
+        "prefix": "",
+        "suffix": "%",
+        "hideInQuestion": true
+      },
+      "rows": [
+        [
+          "🇨🇿",
+          "Czech Republic (Czechia)",
+          "35.3",
+          3
+        ],
+        [
+          "🇦🇹",
+          "Austria",
+          "24.8",
+          43
+        ],
+        [
+          "🇧🇴",
+          "Bolivia",
+          "20.0",
+          78
+        ],
+        [
+          "🇮🇸",
+          "Iceland",
+          "18.4",
+          97
+        ],
+        [
+          "🇧🇼",
+          "Botswana",
+          "15.7",
+          129
+        ]
+      ],
+      "options": [
+        "Workers in industry (%)",
+        "Workers in farming (%)",
+        "Workers in service jobs (%)",
+        "Workers who are self-employed (%)"
+      ],
+      "clueSample": true
+    },
+    {
+      "answer": "Research spending (% of economy)",
+      "aliases": [
+        "Research spending (% of economy)"
+      ],
+      "hot": [],
+      "warm": [],
+      "level": "Easy",
+      "type": "odd-one-out",
+      "source": "https://api.worldbank.org/v2/country/all/indicator/GB.XPD.RSDV.GD.ZS?date=2022&format=json&per_page=400",
+      "sourceApi": "https://api.worldbank.org/v2/country/all/indicator/GB.XPD.RSDV.GD.ZS?date=2022&format=json&per_page=400",
+      "attribution": "World Bank World Development Indicators",
+      "year": "2022",
+      "indicatorCode": "GB.XPD.RSDV.GD.ZS",
+      "metricFamily": "research",
+      "questionNote": "world · 2022",
+      "detail": "Gross domestic spending on research and development as a share of GDP, public and private sectors. Scope: world; 82 countries reporting this exact period. Countries supported by the shared picker; territories excluded. Source values retained at full precision; displays use one decimal place.",
+      "unitFormat": {
+        "prefix": "",
+        "suffix": " % of GDP",
+        "hideInQuestion": true
+      },
+      "rows": [
+        [
+          "🇮🇱",
+          "Israel",
+          "6.2",
+          1
+        ],
+        [
+          "🇰🇷",
+          "South Korea",
+          "4.8",
+          2
+        ],
+        [
+          "🇺🇸",
+          "United States",
+          "3.5",
+          3
+        ],
+        [
+          "🇸🇪",
+          "Sweden",
+          "3.5",
+          4
+        ],
+        [
+          "🇯🇵",
+          "Japan",
+          "3.4",
+          5
+        ]
+      ],
+      "options": [
+        "Research spending (% of economy)"
+      ],
+      "oddOut": {
+        "flag": "🇫🇮",
+        "country": "Finland",
+        "value": "3.0",
+        "rank": 9
+      }
+    },
+    {
+      "answer": "Resident patent applications",
+      "aliases": [
+        "Resident patent applications"
+      ],
+      "hot": [],
+      "warm": [],
+      "level": "Expert",
+      "type": "free",
+      "source": "https://api.worldbank.org/v2/country/all/indicator/IP.PAT.RESD?date=2023&format=json&per_page=400",
+      "sourceApi": "https://api.worldbank.org/v2/country/all/indicator/IP.PAT.RESD?date=2023&format=json&per_page=400",
+      "attribution": "World Bank World Development Indicators",
+      "year": "2023",
+      "indicatorCode": "IP.PAT.RESD",
+      "metricFamily": "patents",
+      "questionNote": "world · 2023",
+      "detail": "Applications filed by residents at their national patent office; not patents granted or international patent totals. Scope: world; 119 countries reporting this exact period. Countries supported by the shared picker; territories excluded. Source values retained at full precision; displays use one decimal place.",
+      "unitFormat": {
+        "prefix": "",
+        "suffix": " applications",
+        "hideInQuestion": true
+      },
+      "rows": [
+        [
+          "🇨🇳",
+          "China",
+          "1.5M",
+          1
+        ],
+        [
+          "🇺🇸",
+          "United States",
+          "278.4K",
+          2
+        ],
+        [
+          "🇯🇵",
+          "Japan",
+          "228.9K",
+          3
+        ],
+        [
+          "🇰🇷",
+          "South Korea",
+          "191.1K",
+          4
+        ],
+        [
+          "🇮🇳",
+          "India",
+          "49.9K",
+          5
+        ],
+        [
+          "🇩🇪",
+          "Germany",
+          "38.5K",
+          6
+        ],
+        [
+          "🇷🇺",
+          "Russia",
+          "20.6K",
+          7
+        ],
+        [
+          "🇫🇷",
+          "France",
+          "13.6K",
+          8
+        ],
+        [
+          "🇬🇧",
+          "United Kingdom",
+          "11.5K",
+          9
+        ],
+        [
+          "🇮🇷",
+          "Iran",
+          "8.5K",
+          10
+        ]
+      ],
+      "options": [
+        "Resident patent applications"
+      ],
+      "boardLimit": 10,
+      "clueSample": false,
+      "boardScopeNote": "world; countries with reported data, territories excluded.",
+      "rankingScope": "countries-with-data",
+      "boardHintNote": "",
+      "assistData": {
+        "source": "https://api.worldbank.org/v2/country/all/indicator/IP.PAT.RESD?date=2023&format=json&per_page=400",
+        "year": "2023",
+        "geographySource": "https://unstats.un.org/unsd/methodology/m49/overview/",
+        "countries": {
+          "CN": {
+            "name": "China",
+            "rank": 1,
+            "continent": "Asia"
+          },
+          "US": {
+            "name": "United States",
+            "rank": 2,
+            "continent": "North America"
+          },
+          "JP": {
+            "name": "Japan",
+            "rank": 3,
+            "continent": "Asia"
+          },
+          "KR": {
+            "name": "South Korea",
+            "rank": 4,
+            "continent": "Asia"
+          },
+          "IN": {
+            "name": "India",
+            "rank": 5,
+            "continent": "Asia"
+          },
+          "DE": {
+            "name": "Germany",
+            "rank": 6,
+            "continent": "Europe"
+          },
+          "RU": {
+            "name": "Russia",
+            "rank": 7,
+            "continent": "Europe"
+          },
+          "FR": {
+            "name": "France",
+            "rank": 8,
+            "continent": "Europe"
+          },
+          "GB": {
+            "name": "United Kingdom",
+            "rank": 9,
+            "continent": "Europe"
+          },
+          "IR": {
+            "name": "Iran",
+            "rank": 10,
+            "continent": "Asia"
+          },
+          "IT": {
+            "name": "Italy",
+            "rank": 11,
+            "continent": "Europe"
+          },
+          "TR": {
+            "name": "Turkey (Türkiye)",
+            "rank": 12,
+            "continent": "Asia"
+          },
+          "KP": {
+            "name": "North Korea",
+            "rank": 13,
+            "continent": "Asia"
+          },
+          "BR": {
+            "name": "Brazil",
+            "rank": 14,
+            "continent": "South America"
+          },
+          "CA": {
+            "name": "Canada",
+            "rank": 15,
+            "continent": "North America"
+          },
+          "PL": {
+            "name": "Poland",
+            "rank": 16,
+            "continent": "Europe"
+          },
+          "SA": {
+            "name": "Saudi Arabia",
+            "rank": 17,
+            "continent": "Asia"
+          },
+          "AU": {
+            "name": "Australia",
+            "rank": 18,
+            "continent": "Oceania"
+          },
+          "SE": {
+            "name": "Sweden",
+            "rank": 19,
+            "continent": "Europe"
+          },
+          "NL": {
+            "name": "Netherlands",
+            "rank": 20,
+            "continent": "Europe"
+          },
+          "AT": {
+            "name": "Austria",
+            "rank": 21,
+            "continent": "Europe"
+          },
+          "ID": {
+            "name": "Indonesia",
+            "rank": 22,
+            "continent": "Asia"
+          },
+          "FI": {
+            "name": "Finland",
+            "rank": 23,
+            "continent": "Europe"
+          },
+          "SG": {
+            "name": "Singapore",
+            "rank": 24,
+            "continent": "Asia"
+          },
+          "IL": {
+            "name": "Israel",
+            "rank": 25,
+            "continent": "Asia"
+          },
+          "DZ": {
+            "name": "Algeria",
+            "rank": 26,
+            "continent": "Africa"
+          },
+          "CH": {
+            "name": "Switzerland",
+            "rank": 27,
+            "continent": "Europe"
+          },
+          "ES": {
+            "name": "Spain",
+            "rank": 28,
+            "continent": "Europe"
+          },
+          "DK": {
+            "name": "Denmark",
+            "rank": 29,
+            "continent": "Europe"
+          },
+          "UA": {
+            "name": "Ukraine",
+            "rank": 30,
+            "continent": "Europe"
+          },
+          "VN": {
+            "name": "Vietnam",
+            "rank": 31,
+            "continent": "Asia"
+          },
+          "MX": {
+            "name": "Mexico",
+            "rank": 32,
+            "continent": "North America"
+          },
+          "MY": {
+            "name": "Malaysia",
+            "rank": 33,
+            "continent": "Asia"
+          },
+          "RO": {
+            "name": "Romania",
+            "rank": 34,
+            "continent": "Europe"
+          },
+          "NO": {
+            "name": "Norway",
+            "rank": 35,
+            "continent": "Europe"
+          },
+          "PH": {
+            "name": "Philippines",
+            "rank": 36,
+            "continent": "Asia"
+          },
+          "TH": {
+            "name": "Thailand",
+            "rank": 37,
+            "continent": "Asia"
+          },
+          "IQ": {
+            "name": "Iraq",
+            "rank": 38,
+            "continent": "Asia"
+          },
+          "PT": {
+            "name": "Portugal",
+            "rank": 39,
+            "continent": "Europe"
+          },
+          "BE": {
+            "name": "Belgium",
+            "rank": 40,
+            "continent": "Europe"
+          },
+          "EG": {
+            "name": "Egypt",
+            "rank": 41,
+            "continent": "Africa"
+          },
+          "KZ": {
+            "name": "Kazakhstan",
+            "rank": 42,
+            "continent": "Asia"
+          },
+          "UZ": {
+            "name": "Uzbekistan",
+            "rank": 43,
+            "continent": "Asia"
+          },
+          "GR": {
+            "name": "Greece",
+            "rank": 44,
+            "continent": "Europe"
+          },
+          "CZ": {
+            "name": "Czech Republic (Czechia)",
+            "rank": 45,
+            "continent": "Europe"
+          },
+          "PK": {
+            "name": "Pakistan",
+            "rank": 46,
+            "continent": "Asia"
+          },
+          "AR": {
+            "name": "Argentina",
+            "rank": 47,
+            "continent": "South America"
+          },
+          "ZA": {
+            "name": "South Africa",
+            "rank": 48,
+            "continent": "Africa"
+          },
+          "CL": {
+            "name": "Chile",
+            "rank": 49,
+            "continent": "South America"
+          },
+          "HU": {
+            "name": "Hungary",
+            "rank": 50,
+            "continent": "Europe"
+          },
+          "KE": {
+            "name": "Kenya",
+            "rank": 51,
+            "continent": "Africa"
+          },
+          "NZ": {
+            "name": "New Zealand",
+            "rank": 52,
+            "continent": "Oceania"
+          },
+          "MA": {
+            "name": "Morocco",
+            "rank": 53,
+            "continent": "Africa"
+          },
+          "BY": {
+            "name": "Belarus",
+            "rank": 54,
+            "continent": "Europe"
+          },
+          "CO": {
+            "name": "Colombia",
+            "rank": 55,
+            "continent": "South America"
+          },
+          "SK": {
+            "name": "Slovakia",
+            "rank": 56,
+            "continent": "Europe"
+          },
+          "AZ": {
+            "name": "Azerbaijan",
+            "rank": 57,
+            "continent": "Asia"
+          },
+          "PE": {
+            "name": "Peru",
+            "rank": 58,
+            "continent": "South America"
+          },
+          "BG": {
+            "name": "Bulgaria",
+            "rank": 59,
+            "continent": "Europe"
+          },
+          "LK": {
+            "name": "Sri Lanka",
+            "rank": 59,
+            "continent": "Asia"
+          },
+          "HR": {
+            "name": "Croatia",
+            "rank": 61,
+            "continent": "Europe"
+          },
+          "TN": {
+            "name": "Tunisia",
+            "rank": 62,
+            "continent": "Africa"
+          },
+          "AE": {
+            "name": "United Arab Emirates",
+            "rank": 63,
+            "continent": "Asia"
+          },
+          "LV": {
+            "name": "Latvia",
+            "rank": 64,
+            "continent": "Europe"
+          },
+          "SI": {
+            "name": "Slovenia",
+            "rank": 65,
+            "continent": "Europe"
+          },
+          "RS": {
+            "name": "Serbia",
+            "rank": 66,
+            "continent": "Europe"
+          },
+          "LU": {
+            "name": "Luxembourg",
+            "rank": 67,
+            "continent": "Europe"
+          },
+          "GE": {
+            "name": "Georgia",
+            "rank": 68,
+            "continent": "Asia"
+          },
+          "IE": {
+            "name": "Ireland",
+            "rank": 69,
+            "continent": "Europe"
+          },
+          "SY": {
+            "name": "Syria",
+            "rank": 70,
+            "continent": "Asia"
+          },
+          "MN": {
+            "name": "Mongolia",
+            "rank": 71,
+            "continent": "Asia"
+          },
+          "BD": {
+            "name": "Bangladesh",
+            "rank": 72,
+            "continent": "Asia"
+          },
+          "KG": {
+            "name": "Kyrgyzstan",
+            "rank": 72,
+            "continent": "Asia"
+          },
+          "LT": {
+            "name": "Lithuania",
+            "rank": 74,
+            "continent": "Europe"
+          },
+          "QA": {
+            "name": "Qatar",
+            "rank": 75,
+            "continent": "Asia"
+          },
+          "OM": {
+            "name": "Oman",
+            "rank": 76,
+            "continent": "Asia"
+          },
+          "BA": {
+            "name": "Bosnia and Herzegovina",
+            "rank": 77,
+            "continent": "Europe"
+          },
+          "ET": {
+            "name": "Ethiopia",
+            "rank": 77,
+            "continent": "Africa"
+          },
+          "EC": {
+            "name": "Ecuador",
+            "rank": 79,
+            "continent": "South America"
+          },
+          "KW": {
+            "name": "Kuwait",
+            "rank": 80,
+            "continent": "Asia"
+          },
+          "MD": {
+            "name": "Moldova",
+            "rank": 81,
+            "continent": "Europe"
+          },
+          "UG": {
+            "name": "Uganda",
+            "rank": 82,
+            "continent": "Africa"
+          },
+          "ZW": {
+            "name": "Zimbabwe",
+            "rank": 83,
+            "continent": "Africa"
+          },
+          "EE": {
+            "name": "Estonia",
+            "rank": 84,
+            "continent": "Europe"
+          },
+          "IS": {
+            "name": "Iceland",
+            "rank": 85,
+            "continent": "Europe"
+          },
+          "JO": {
+            "name": "Jordan",
+            "rank": 85,
+            "continent": "Asia"
+          },
+          "MK": {
+            "name": "North Macedonia",
+            "rank": 87,
+            "continent": "Europe"
+          },
+          "CR": {
+            "name": "Costa Rica",
+            "rank": 88,
+            "continent": "North America"
+          },
+          "MZ": {
+            "name": "Mozambique",
+            "rank": 88,
+            "continent": "Africa"
+          },
+          "CU": {
+            "name": "Cuba",
+            "rank": 90,
+            "continent": "North America"
+          },
+          "UY": {
+            "name": "Uruguay",
+            "rank": 91,
+            "continent": "South America"
+          },
+          "RW": {
+            "name": "Rwanda",
+            "rank": 92,
+            "continent": "Africa"
+          },
+          "AM": {
+            "name": "Armenia",
+            "rank": 93,
+            "continent": "Asia"
+          },
+          "YE": {
+            "name": "Yemen",
+            "rank": 93,
+            "continent": "Asia"
+          },
+          "BW": {
+            "name": "Botswana",
+            "rank": 95,
+            "continent": "Africa"
+          },
+          "AL": {
+            "name": "Albania",
+            "rank": 96,
+            "continent": "Europe"
+          },
+          "SV": {
+            "name": "El Salvador",
+            "rank": 96,
+            "continent": "North America"
+          },
+          "VE": {
+            "name": "Venezuela",
+            "rank": 96,
+            "continent": "South America"
+          },
+          "BH": {
+            "name": "Bahrain",
+            "rank": 99,
+            "continent": "Asia"
+          },
+          "ME": {
+            "name": "Montenegro",
+            "rank": 99,
+            "continent": "Europe"
+          },
+          "PY": {
+            "name": "Paraguay",
+            "rank": 99,
+            "continent": "South America"
+          },
+          "MT": {
+            "name": "Malta",
+            "rank": 102,
+            "continent": "Europe"
+          },
+          "SM": {
+            "name": "San Marino",
+            "rank": 102,
+            "continent": "Europe"
+          },
+          "GH": {
+            "name": "Ghana",
+            "rank": 104,
+            "continent": "Africa"
+          },
+          "NA": {
+            "name": "Namibia",
+            "rank": 104,
+            "continent": "Africa"
+          },
+          "MC": {
+            "name": "Monaco",
+            "rank": 106,
+            "continent": "Europe"
+          },
+          "ZM": {
+            "name": "Zambia",
+            "rank": 106,
+            "continent": "Africa"
+          },
+          "DO": {
+            "name": "Dominican Republic",
+            "rank": 108,
+            "continent": "North America"
+          },
+          "GT": {
+            "name": "Guatemala",
+            "rank": 108,
+            "continent": "North America"
+          },
+          "CY": {
+            "name": "Cyprus",
+            "rank": 110,
+            "continent": "Asia"
+          },
+          "MU": {
+            "name": "Mauritius",
+            "rank": 110,
+            "continent": "Africa"
+          },
+          "JM": {
+            "name": "Jamaica",
+            "rank": 112,
+            "continent": "North America"
+          },
+          "MG": {
+            "name": "Madagascar",
+            "rank": 112,
+            "continent": "Africa"
+          },
+          "BT": {
+            "name": "Bhutan",
+            "rank": 114,
+            "continent": "Asia"
+          },
+          "CV": {
+            "name": "Cape Verde (Cabo Verde)",
+            "rank": 114,
+            "continent": "Africa"
+          },
+          "KH": {
+            "name": "Cambodia",
+            "rank": 114,
+            "continent": "Asia"
+          },
+          "LA": {
+            "name": "Laos",
+            "rank": 114,
+            "continent": "Asia"
+          },
+          "SC": {
+            "name": "Seychelles",
+            "rank": 114,
+            "continent": "Africa"
+          },
+          "TT": {
+            "name": "Trinidad and Tobago",
+            "rank": 114,
+            "continent": "North America"
+          }
+        }
+      }
+    },
+    {
+      "answer": "Public education spending (% of economy)",
+      "aliases": [
+        "Public education spending (% of economy)"
+      ],
+      "hot": [],
+      "warm": [],
+      "level": "Medium",
+      "type": "ranking",
+      "source": "https://api.worldbank.org/v2/country/all/indicator/SE.XPD.TOTL.GD.ZS?date=2022&format=json&per_page=400",
+      "sourceApi": "https://api.worldbank.org/v2/country/all/indicator/SE.XPD.TOTL.GD.ZS?date=2022&format=json&per_page=400",
+      "attribution": "World Bank World Development Indicators",
+      "year": "2022",
+      "indicatorCode": "SE.XPD.TOTL.GD.ZS",
+      "metricFamily": "education",
+      "questionNote": "Most to least · world · 2022",
+      "detail": "Public expenditure on education as a share of GDP. Scope: world; 155 countries reporting this exact period. Countries supported by the shared picker; territories excluded. Source values retained at full precision; displays use one decimal place.",
+      "unitFormat": {
+        "prefix": "",
+        "suffix": " % of GDP",
+        "hideInQuestion": true
+      },
+      "rows": [
+        [
+          "🇳🇦",
+          "Namibia",
+          "9.4",
+          4
+        ],
+        [
+          "🇨🇷",
+          "Costa Rica",
+          "5.5",
+          30
+        ],
+        [
+          "🇱🇻",
+          "Latvia",
+          "4.3",
+          71
+        ],
+        [
+          "🇨🇩",
+          "DR Congo (Congo-Kinshasa)",
+          "2.8",
+          121
+        ]
+      ],
+      "options": [
+        "Public education spending (% of economy)"
+      ],
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "rankingTitle": "Public education spending (% of economy)"
+    }
+  ],
+  "countryGames": {
+    "oddOneOut": {
+      "answer": "Research spending (% of economy)",
+      "aliases": [
+        "Research spending (% of economy)"
+      ],
+      "hot": [],
+      "warm": [],
+      "level": "Easy",
+      "type": "odd-one-out",
+      "source": "https://api.worldbank.org/v2/country/all/indicator/GB.XPD.RSDV.GD.ZS?date=2022&format=json&per_page=400",
+      "sourceApi": "https://api.worldbank.org/v2/country/all/indicator/GB.XPD.RSDV.GD.ZS?date=2022&format=json&per_page=400",
+      "attribution": "World Bank World Development Indicators",
+      "year": "2022",
+      "indicatorCode": "GB.XPD.RSDV.GD.ZS",
+      "metricFamily": "research",
+      "questionNote": "world · 2022",
+      "detail": "Gross domestic spending on research and development as a share of GDP, public and private sectors. Scope: world; 82 countries reporting this exact period. Countries supported by the shared picker; territories excluded. Source values retained at full precision; displays use one decimal place.",
+      "unitFormat": {
+        "prefix": "",
+        "suffix": " % of GDP",
+        "hideInQuestion": true
+      },
+      "rows": [
+        [
+          "🇮🇱",
+          "Israel",
+          "6.2",
+          1
+        ],
+        [
+          "🇰🇷",
+          "South Korea",
+          "4.8",
+          2
+        ],
+        [
+          "🇺🇸",
+          "United States",
+          "3.5",
+          3
+        ],
+        [
+          "🇸🇪",
+          "Sweden",
+          "3.5",
+          4
+        ],
+        [
+          "🇯🇵",
+          "Japan",
+          "3.4",
+          5
+        ]
+      ],
+      "options": [
+        "Research spending (% of economy)"
+      ],
+      "oddOut": {
+        "flag": "🇫🇮",
+        "country": "Finland",
+        "value": "3.0",
+        "rank": 9
+      }
+    }
+  },
+  "sourceDatasets": [
+    "extra/world/factory/2024/world",
+    "extra/world/industry_jobs/2024/world",
+    "extra/world/research/2022/world",
+    "extra/world/education/2022/world",
+    "extra/world/patents/2023/world"
+  ]
+}

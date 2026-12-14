@@ -31,6 +31,10 @@ jobs:
           python3 scripts/publish_new_games.py --check
           python3 scripts/build_mlb_games.py --check
           python3 scripts/audit_mlb_games.py
+      - name: Audit reviewed future-content publication
+        run: |
+          python3 scripts/audit_prepared_120_publication.py
+          python3 -m unittest discover -s tests -p test_prepared_120_publication.py -v
       - name: Install pinned dependencies
         run: npm ci --no-audit --no-fund
       - name: Run unit tests

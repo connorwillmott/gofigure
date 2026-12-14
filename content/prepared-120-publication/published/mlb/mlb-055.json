@@ -1,0 +1,458 @@
+{
+  "id": "MLB-055",
+  "revision": 1,
+  "theme": "2002 season · Athletics",
+  "entity": "player",
+  "questions": [
+    {
+      "type": "choice",
+      "answer": "Doubles",
+      "rows": [
+        [
+          "",
+          "Terrence Long",
+          "32"
+        ],
+        [
+          "",
+          "Eric Chavez",
+          "31"
+        ],
+        [
+          "",
+          "Miguel Tejada",
+          "30"
+        ]
+      ],
+      "year": 2002,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=season&group=hitting&season=2002&sportIds=1&gameType=R&limit=2000&playerPool=ALL&teamId=133",
+      "attribution": "MLB Stats API",
+      "detail": "Athletics · 2002 regular season · Stats with this club only; other teams are excluded.",
+      "questionNote": "Athletics · 2002 regular season",
+      "options": [
+        "Doubles",
+        "Home runs",
+        "Stolen bases",
+        "Walks"
+      ],
+      "sourceQuery": "hitting-2002-team-133",
+      "statKey": "doubles",
+      "playerIds": [
+        150239,
+        136767,
+        123173
+      ],
+      "teamsByPlayer": {
+        "Terrence Long": [
+          {
+            "name": "Oakland Athletics",
+            "logo": "/mlb/logos/extra-f9c1b7de23480ec66a17.svg"
+          }
+        ],
+        "Eric Chavez": [
+          {
+            "name": "Oakland Athletics",
+            "logo": "/mlb/logos/extra-f9c1b7de23480ec66a17.svg"
+          }
+        ],
+        "Miguel Tejada": [
+          {
+            "name": "Oakland Athletics",
+            "logo": "/mlb/logos/extra-f9c1b7de23480ec66a17.svg"
+          }
+        ]
+      },
+      "alternativeStats": {
+        "homeRuns": [
+          16,
+          34,
+          34
+        ],
+        "stolenBases": [
+          3,
+          8,
+          7
+        ],
+        "baseOnBalls": [
+          48,
+          65,
+          38
+        ]
+      }
+    },
+    {
+      "type": "choice",
+      "answer": "Walks issued",
+      "rows": [
+        [
+          "",
+          "Russ Ortiz",
+          "94"
+        ],
+        [
+          "",
+          "Jon Garland",
+          "83"
+        ],
+        [
+          "",
+          "Al Leiter",
+          "69"
+        ],
+        [
+          "",
+          "Curt Schilling",
+          "33"
+        ]
+      ],
+      "year": 2002,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=season&group=pitching&season=2002&sportIds=1&gameType=R&limit=2000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "detail": "MLB · 2002 regular season · Batters sent to first base on four balls.",
+      "questionNote": "Pitchers · 2002 regular season",
+      "options": [
+        "Walks issued",
+        "Strikeouts",
+        "Hits allowed",
+        "Earned runs allowed"
+      ],
+      "sourceQuery": "pitching-2002",
+      "statKey": "p_baseOnBalls",
+      "playerIds": [
+        133460,
+        279782,
+        117652,
+        121811
+      ],
+      "alternativeStats": {
+        "p_strikeOuts": [
+          137,
+          112,
+          172,
+          316
+        ],
+        "p_hits": [
+          191,
+          188,
+          194,
+          218
+        ],
+        "p_earnedRuns": [
+          86,
+          98,
+          79,
+          93
+        ]
+      },
+      "teamsByPlayer": {
+        "Russ Ortiz": [
+          {
+            "name": "San Francisco Giants",
+            "logo": "/mlb/logos/137-29904e9e9813.svg"
+          }
+        ],
+        "Jon Garland": [
+          {
+            "name": "Chicago White Sox",
+            "logo": "/mlb/logos/extra-b0f2e87306acd024e027.svg"
+          }
+        ],
+        "Al Leiter": [
+          {
+            "name": "New York Mets",
+            "logo": "/mlb/logos/extra-369b0a535f88c07abada.svg"
+          }
+        ],
+        "Curt Schilling": [
+          {
+            "name": "Arizona Diamondbacks",
+            "logo": "/mlb/logos/109-bb528847bad2.svg"
+          }
+        ]
+      }
+    },
+    {
+      "type": "odd-one-out",
+      "answer": "RBIs",
+      "rows": [
+        [
+          "",
+          "Alex Rodriguez",
+          "142"
+        ],
+        [
+          "",
+          "Fred McGriff",
+          "103"
+        ],
+        [
+          "",
+          "Adrian Beltré",
+          "75"
+        ],
+        [
+          "",
+          "Michael Young",
+          "62"
+        ],
+        [
+          "",
+          "Juan Uribe",
+          "49"
+        ]
+      ],
+      "year": 2002,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=season&group=hitting&season=2002&sportIds=1&gameType=R&limit=2000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "detail": "MLB · 2002 regular season · Runs a hitter brings home, usually with a hit, walk or sacrifice.",
+      "questionNote": "Hitters · 2002 regular season",
+      "options": [],
+      "sourceQuery": "hitting-2002",
+      "statKey": "rbi",
+      "playerIds": [
+        121347,
+        118730,
+        134181,
+        276545,
+        346874
+      ],
+      "oddOut": {
+        "country": "Mark McLemore",
+        "flag": "",
+        "value": "41",
+        "rank": 6
+      },
+      "oddPlayerId": 118808,
+      "oddThreshold": "49",
+      "entityPlural": "players",
+      "teamsByPlayer": {
+        "Alex Rodriguez": [
+          {
+            "name": "Texas Rangers",
+            "logo": "/mlb/logos/140-5e147bd4f881.svg"
+          }
+        ],
+        "Fred McGriff": [
+          {
+            "name": "Chicago Cubs",
+            "logo": "/mlb/logos/112-46b1b2a85fce.svg"
+          }
+        ],
+        "Adrian Beltré": [
+          {
+            "name": "Los Angeles Dodgers",
+            "logo": "/mlb/logos/extra-611264e40bb4b4d7f7f6.svg"
+          }
+        ],
+        "Michael Young": [
+          {
+            "name": "Texas Rangers",
+            "logo": "/mlb/logos/140-5e147bd4f881.svg"
+          }
+        ],
+        "Juan Uribe": [
+          {
+            "name": "Colorado Rockies",
+            "logo": "/mlb/logos/115-1be6e1499fbe.svg"
+          }
+        ],
+        "Mark McLemore": [
+          {
+            "name": "Seattle Mariners",
+            "logo": "/mlb/logos/extra-c13b4ba06dde88250b67.svg"
+          }
+        ]
+      }
+    },
+    {
+      "type": "ranking",
+      "answer": "Strikeouts",
+      "rows": [
+        [
+          "",
+          "Randy Johnson",
+          "334"
+        ],
+        [
+          "",
+          "Chuck Finley",
+          "174"
+        ],
+        [
+          "",
+          "Aaron Sele",
+          "82"
+        ],
+        [
+          "",
+          "Rafael Soriano",
+          "32"
+        ]
+      ],
+      "year": 2002,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=season&group=pitching&season=2002&sportIds=1&gameType=R&limit=2000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "detail": "MLB · 2002 regular season",
+      "questionNote": "Pitchers",
+      "options": [],
+      "sourceQuery": "pitching-2002",
+      "statKey": "p_strikeOuts",
+      "playerIds": [
+        116615,
+        114133,
+        121986,
+        400089
+      ],
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "rankingTitle": "Strikeouts · 2002 regular season",
+      "teamsByPlayer": {
+        "Randy Johnson": [
+          {
+            "name": "Arizona Diamondbacks",
+            "logo": "/mlb/logos/109-bb528847bad2.svg"
+          }
+        ],
+        "Chuck Finley": [
+          {
+            "name": "Cleveland Indians",
+            "logo": "/mlb/logos/extra-ef4af7706b670ab1dad5.svg"
+          },
+          {
+            "name": "St. Louis Cardinals",
+            "logo": "/mlb/logos/138-f7f511fb63a9.svg"
+          }
+        ],
+        "Aaron Sele": [
+          {
+            "name": "Anaheim Angels",
+            "logo": "/mlb/logos/108-e8a7ec6db210.svg"
+          }
+        ],
+        "Rafael Soriano": [
+          {
+            "name": "Seattle Mariners",
+            "logo": "/mlb/logos/extra-c13b4ba06dde88250b67.svg"
+          }
+        ]
+      }
+    },
+    {
+      "type": "country-board",
+      "answer": "Total bases",
+      "rows": [
+        [
+          "",
+          "Miguel Tejada",
+          "336",
+          1
+        ],
+        [
+          "",
+          "Eric Chavez",
+          "300",
+          2
+        ],
+        [
+          "",
+          "Terrence Long",
+          "229",
+          3
+        ],
+        [
+          "",
+          "Jermaine Dye",
+          "224",
+          4
+        ],
+        [
+          "",
+          "Scott Hatteberg",
+          "213",
+          5
+        ],
+        [
+          "",
+          "David Justice",
+          "163",
+          6
+        ],
+        [
+          "",
+          "Mark Ellis",
+          "136",
+          7
+        ]
+      ],
+      "year": 2002,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=season&group=hitting&season=2002&sportIds=1&gameType=R&limit=2000&playerPool=ALL&teamId=133",
+      "attribution": "MLB Stats API",
+      "detail": "Athletics · 2002 regular season · A single counts one base, a double two, a triple three and a home run four. · Stats with this club only; other teams are excluded.",
+      "questionNote": "Athletics · 2002 regular season",
+      "options": [],
+      "sourceQuery": "hitting-2002-team-133",
+      "statKey": "totalBases",
+      "playerIds": [
+        123173,
+        136767,
+        150239,
+        113679,
+        115608,
+        116798,
+        407885
+      ],
+      "boardLimit": 7,
+      "boardTitle": "Top 7 Athletics hitters · total bases · 2002 regular season",
+      "teamsByPlayer": {
+        "Miguel Tejada": [
+          {
+            "name": "Oakland Athletics",
+            "logo": "/mlb/logos/extra-f9c1b7de23480ec66a17.svg"
+          }
+        ],
+        "Eric Chavez": [
+          {
+            "name": "Oakland Athletics",
+            "logo": "/mlb/logos/extra-f9c1b7de23480ec66a17.svg"
+          }
+        ],
+        "Terrence Long": [
+          {
+            "name": "Oakland Athletics",
+            "logo": "/mlb/logos/extra-f9c1b7de23480ec66a17.svg"
+          }
+        ],
+        "Jermaine Dye": [
+          {
+            "name": "Oakland Athletics",
+            "logo": "/mlb/logos/extra-f9c1b7de23480ec66a17.svg"
+          }
+        ],
+        "Scott Hatteberg": [
+          {
+            "name": "Oakland Athletics",
+            "logo": "/mlb/logos/extra-f9c1b7de23480ec66a17.svg"
+          }
+        ],
+        "David Justice": [
+          {
+            "name": "Oakland Athletics",
+            "logo": "/mlb/logos/extra-f9c1b7de23480ec66a17.svg"
+          }
+        ],
+        "Mark Ellis": [
+          {
+            "name": "Oakland Athletics",
+            "logo": "/mlb/logos/extra-f9c1b7de23480ec66a17.svg"
+          }
+        ]
+      }
+    }
+  ],
+  "aliases": {},
+  "playerCatalog": "../prepared/mlb/players/mlb-055-51b6d9fa08a747b9cfdb.json"
+}

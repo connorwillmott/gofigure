@@ -1,0 +1,554 @@
+{
+  "schemaVersion": 1,
+  "revision": 1,
+  "id": "RUNWAY-extra-001",
+  "themeId": "runway-extra-001",
+  "theme": "Sunshine in Europe",
+  "status": "playable-editorial-draft; current-UI playtest pending",
+  "scoringVersion": 2,
+  "questions": [
+    {
+      "answer": "Grapes harvested",
+      "aliases": [
+        "Grapes harvested"
+      ],
+      "hot": [],
+      "warm": [],
+      "level": "Easy",
+      "type": "choice",
+      "source": "https://bulks-faostat.fao.org/production/Production_Crops_Livestock_E_All_Data_(Normalized).zip",
+      "sourceApi": "https://bulks-faostat.fao.org/production/Production_Crops_Livestock_E_All_Data_(Normalized).zip",
+      "attribution": "FAO FAOSTAT",
+      "year": "2024",
+      "indicatorCode": "FAO:560",
+      "metricFamily": "560",
+      "questionNote": "European Union · 2024",
+      "detail": "Total production by weight of grapes; not exports or consumption. FAO official, estimated and imputed observations are retained. Scope: European Union; 24 countries reporting this exact period. Countries supported by the shared picker; territories excluded. Source values retained at full precision; displays use one decimal place. EU membership is frozen at December 9, 2026 (27 members), while the climate period remains 1991–2020.",
+      "unitFormat": {
+        "prefix": "",
+        "suffix": " metric tons",
+        "hideInQuestion": true
+      },
+      "rows": [
+        [
+          "🇮🇹",
+          "Italy",
+          "7.6M",
+          1
+        ],
+        [
+          "🇷🇴",
+          "Romania",
+          "704.2K",
+          7
+        ],
+        [
+          "🇨🇿",
+          "Czech Republic (Czechia)",
+          "69.3K",
+          12
+        ],
+        [
+          "🇵🇱",
+          "Poland",
+          "6.5K",
+          17
+        ],
+        [
+          "🇸🇪",
+          "Sweden",
+          "220.0",
+          20
+        ]
+      ],
+      "options": [
+        "Grapes harvested",
+        "Olives harvested",
+        "Wheat harvested",
+        "Coffee beans harvested"
+      ],
+      "clueSample": true
+    },
+    {
+      "answer": "Land covered by forests (%)",
+      "aliases": [
+        "Land covered by forests (%)"
+      ],
+      "hot": [],
+      "warm": [],
+      "level": "Moderate",
+      "type": "choice",
+      "source": "https://api.worldbank.org/v2/country/all/indicator/AG.LND.FRST.ZS?date=2023&format=json&per_page=400",
+      "sourceApi": "https://api.worldbank.org/v2/country/all/indicator/AG.LND.FRST.ZS?date=2023&format=json&per_page=400",
+      "attribution": "World Bank World Development Indicators",
+      "year": "2023",
+      "indicatorCode": "AG.LND.FRST.ZS",
+      "metricFamily": "forest",
+      "questionNote": "European Union · 2023",
+      "detail": "Forest area as a share of land area; not tree cover in cities. Scope: European Union; 27 countries reporting this exact period. Countries supported by the shared picker; territories excluded. Source values retained at full precision; displays use one decimal place. EU membership is frozen at December 9, 2026 (27 members), while the climate period remains 1991–2020.",
+      "unitFormat": {
+        "prefix": "",
+        "suffix": "%",
+        "hideInQuestion": true
+      },
+      "rows": [
+        [
+          "🇫🇮",
+          "Finland",
+          "74.2",
+          1
+        ],
+        [
+          "🇦🇹",
+          "Austria",
+          "47.2",
+          6
+        ],
+        [
+          "🇮🇹",
+          "Italy",
+          "31.8",
+          18
+        ],
+        [
+          "🇷🇴",
+          "Romania",
+          "30.2",
+          20
+        ],
+        [
+          "🇩🇰",
+          "Denmark",
+          "16.0",
+          24
+        ]
+      ],
+      "options": [
+        "Land covered by forests (%)",
+        "People living in cities (%)",
+        "Land used for farming (%)",
+        "Electricity from hydropower (%)"
+      ],
+      "clueSample": true
+    },
+    {
+      "answer": "Rain and snow per year",
+      "aliases": [
+        "Rain and snow per year"
+      ],
+      "hot": [],
+      "warm": [],
+      "level": "Easy",
+      "type": "odd-one-out",
+      "source": "https://cckpapi.worldbank.org/cckp/v1/cru-x0.5_climatology_pr_climatology_annual_1991-2020_mean_historical_cru_ts4.08_mean/all_countries?_format=json",
+      "sourceApi": "https://cckpapi.worldbank.org/cckp/v1/cru-x0.5_climatology_pr_climatology_annual_1991-2020_mean_historical_cru_ts4.08_mean/all_countries?_format=json",
+      "attribution": "World Bank Climate Change Knowledge Portal · CRU TS4.08",
+      "year": "1991–2020",
+      "indicatorCode": "CCKP:rain",
+      "metricFamily": "rain",
+      "questionNote": "European Union · 1991–2020",
+      "detail": "Country land-area average for 1991–2020, observed CRU TS4.08 climate normal. Precipitation includes the water equivalent of snow; temperature is not the weather in a capital city. Scope: European Union; 27 countries reporting this exact period. Countries supported by the shared picker; territories excluded. Source values retained at full precision; displays use one decimal place. EU membership is frozen at December 9, 2026 (27 members), while the climate period remains 1991–2020.",
+      "unitFormat": {
+        "prefix": "",
+        "suffix": " mm/year",
+        "hideInQuestion": true
+      },
+      "rows": [
+        [
+          "🇸🇮",
+          "Slovenia",
+          "1,419.6",
+          1
+        ],
+        [
+          "🇮🇪",
+          "Ireland",
+          "1,211.2",
+          2
+        ],
+        [
+          "🇦🇹",
+          "Austria",
+          "1,121.0",
+          3
+        ],
+        [
+          "🇭🇷",
+          "Croatia",
+          "1,103.3",
+          4
+        ],
+        [
+          "🇱🇺",
+          "Luxembourg",
+          "950.8",
+          5
+        ]
+      ],
+      "options": [
+        "Rain and snow per year"
+      ],
+      "oddOut": {
+        "flag": "🇩🇰",
+        "country": "Denmark",
+        "value": "734.5",
+        "rank": 12
+      }
+    },
+    {
+      "answer": "Oranges harvested",
+      "aliases": [
+        "Oranges harvested"
+      ],
+      "hot": [],
+      "warm": [],
+      "level": "Expert",
+      "type": "free",
+      "source": "https://bulks-faostat.fao.org/production/Production_Crops_Livestock_E_All_Data_(Normalized).zip",
+      "sourceApi": "https://bulks-faostat.fao.org/production/Production_Crops_Livestock_E_All_Data_(Normalized).zip",
+      "attribution": "FAO FAOSTAT",
+      "year": "2024",
+      "indicatorCode": "FAO:490",
+      "metricFamily": "490",
+      "questionNote": "European Union · 2024",
+      "detail": "Total production by weight of oranges; not exports or consumption. FAO official, estimated and imputed observations are retained. Scope: European Union; 27 countries reporting this exact period. Countries supported by the shared picker; territories excluded. Source values retained at full precision; displays use one decimal place. EU membership is frozen at December 9, 2026 (27 members), while the climate period remains 1991–2020.",
+      "unitFormat": {
+        "prefix": "",
+        "suffix": " metric tons",
+        "hideInQuestion": true
+      },
+      "rows": [
+        [
+          "🇪🇸",
+          "Spain",
+          "2.9M",
+          1
+        ],
+        [
+          "🇮🇹",
+          "Italy",
+          "1.8M",
+          2
+        ],
+        [
+          "🇬🇷",
+          "Greece",
+          "880.2K",
+          3
+        ],
+        [
+          "🇵🇹",
+          "Portugal",
+          "353.7K",
+          4
+        ],
+        [
+          "🇨🇾",
+          "Cyprus",
+          "16.0K",
+          5
+        ],
+        [
+          "🇫🇷",
+          "France",
+          "8.1K",
+          6
+        ],
+        [
+          "🇭🇷",
+          "Croatia",
+          "550.0",
+          7
+        ],
+        [
+          "🇲🇹",
+          "Malta",
+          "400.0",
+          8
+        ]
+      ],
+      "options": [
+        "Oranges harvested"
+      ],
+      "boardLimit": 8,
+      "clueSample": false,
+      "boardScopeNote": "European Union; countries with reported data, territories excluded.",
+      "rankingScope": "countries-with-data",
+      "boardHintNote": "",
+      "assistData": {
+        "source": "https://bulks-faostat.fao.org/production/Production_Crops_Livestock_E_All_Data_(Normalized).zip",
+        "year": "2024",
+        "geographySource": "https://unstats.un.org/unsd/methodology/m49/overview/",
+        "countries": {
+          "ES": {
+            "name": "Spain",
+            "rank": 1,
+            "continent": "Europe"
+          },
+          "IT": {
+            "name": "Italy",
+            "rank": 2,
+            "continent": "Europe"
+          },
+          "GR": {
+            "name": "Greece",
+            "rank": 3,
+            "continent": "Europe"
+          },
+          "PT": {
+            "name": "Portugal",
+            "rank": 4,
+            "continent": "Europe"
+          },
+          "CY": {
+            "name": "Cyprus",
+            "rank": 5,
+            "continent": "Asia"
+          },
+          "FR": {
+            "name": "France",
+            "rank": 6,
+            "continent": "Europe"
+          },
+          "HR": {
+            "name": "Croatia",
+            "rank": 7,
+            "continent": "Europe"
+          },
+          "MT": {
+            "name": "Malta",
+            "rank": 8,
+            "continent": "Europe"
+          },
+          "AT": {
+            "name": "Austria",
+            "rank": 9,
+            "continent": "Europe"
+          },
+          "BE": {
+            "name": "Belgium",
+            "rank": 9,
+            "continent": "Europe"
+          },
+          "BG": {
+            "name": "Bulgaria",
+            "rank": 9,
+            "continent": "Europe"
+          },
+          "CZ": {
+            "name": "Czech Republic (Czechia)",
+            "rank": 9,
+            "continent": "Europe"
+          },
+          "DE": {
+            "name": "Germany",
+            "rank": 9,
+            "continent": "Europe"
+          },
+          "DK": {
+            "name": "Denmark",
+            "rank": 9,
+            "continent": "Europe"
+          },
+          "EE": {
+            "name": "Estonia",
+            "rank": 9,
+            "continent": "Europe"
+          },
+          "FI": {
+            "name": "Finland",
+            "rank": 9,
+            "continent": "Europe"
+          },
+          "HU": {
+            "name": "Hungary",
+            "rank": 9,
+            "continent": "Europe"
+          },
+          "IE": {
+            "name": "Ireland",
+            "rank": 9,
+            "continent": "Europe"
+          },
+          "LT": {
+            "name": "Lithuania",
+            "rank": 9,
+            "continent": "Europe"
+          },
+          "LU": {
+            "name": "Luxembourg",
+            "rank": 9,
+            "continent": "Europe"
+          },
+          "LV": {
+            "name": "Latvia",
+            "rank": 9,
+            "continent": "Europe"
+          },
+          "NL": {
+            "name": "Netherlands",
+            "rank": 9,
+            "continent": "Europe"
+          },
+          "PL": {
+            "name": "Poland",
+            "rank": 9,
+            "continent": "Europe"
+          },
+          "RO": {
+            "name": "Romania",
+            "rank": 9,
+            "continent": "Europe"
+          },
+          "SK": {
+            "name": "Slovakia",
+            "rank": 9,
+            "continent": "Europe"
+          },
+          "SI": {
+            "name": "Slovenia",
+            "rank": 9,
+            "continent": "Europe"
+          },
+          "SE": {
+            "name": "Sweden",
+            "rank": 9,
+            "continent": "Europe"
+          }
+        }
+      }
+    },
+    {
+      "answer": "People per square kilometre",
+      "aliases": [
+        "People per square kilometre"
+      ],
+      "hot": [],
+      "warm": [],
+      "level": "Medium",
+      "type": "ranking",
+      "source": "https://api.worldbank.org/v2/country/all/indicator/EN.POP.DNST?date=2023&format=json&per_page=400",
+      "sourceApi": "https://api.worldbank.org/v2/country/all/indicator/EN.POP.DNST?date=2023&format=json&per_page=400",
+      "attribution": "World Bank World Development Indicators",
+      "year": "2023",
+      "indicatorCode": "EN.POP.DNST",
+      "metricFamily": "density",
+      "questionNote": "Most to least · European Union · 2023",
+      "detail": "Total population divided by land area. Scope: European Union; 27 countries reporting this exact period. Countries supported by the shared picker; territories excluded. Source values retained at full precision; displays use one decimal place. EU membership is frozen at December 9, 2026 (27 members), while the climate period remains 1991–2020.",
+      "unitFormat": {
+        "prefix": "",
+        "suffix": " people/km²",
+        "hideInQuestion": true
+      },
+      "rows": [
+        [
+          "🇳🇱",
+          "Netherlands",
+          "531.0",
+          2
+        ],
+        [
+          "🇩🇰",
+          "Denmark",
+          "148.7",
+          7
+        ],
+        [
+          "🇪🇸",
+          "Spain",
+          "96.8",
+          17
+        ],
+        [
+          "🇱🇻",
+          "Latvia",
+          "30.3",
+          25
+        ]
+      ],
+      "options": [
+        "People per square kilometre"
+      ],
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "rankingTitle": "People per square kilometre"
+    }
+  ],
+  "countryGames": {
+    "oddOneOut": {
+      "answer": "Rain and snow per year",
+      "aliases": [
+        "Rain and snow per year"
+      ],
+      "hot": [],
+      "warm": [],
+      "level": "Easy",
+      "type": "odd-one-out",
+      "source": "https://cckpapi.worldbank.org/cckp/v1/cru-x0.5_climatology_pr_climatology_annual_1991-2020_mean_historical_cru_ts4.08_mean/all_countries?_format=json",
+      "sourceApi": "https://cckpapi.worldbank.org/cckp/v1/cru-x0.5_climatology_pr_climatology_annual_1991-2020_mean_historical_cru_ts4.08_mean/all_countries?_format=json",
+      "attribution": "World Bank Climate Change Knowledge Portal · CRU TS4.08",
+      "year": "1991–2020",
+      "indicatorCode": "CCKP:rain",
+      "metricFamily": "rain",
+      "questionNote": "European Union · 1991–2020",
+      "detail": "Country land-area average for 1991–2020, observed CRU TS4.08 climate normal. Precipitation includes the water equivalent of snow; temperature is not the weather in a capital city. Scope: European Union; 27 countries reporting this exact period. Countries supported by the shared picker; territories excluded. Source values retained at full precision; displays use one decimal place. EU membership is frozen at December 9, 2026 (27 members), while the climate period remains 1991–2020.",
+      "unitFormat": {
+        "prefix": "",
+        "suffix": " mm/year",
+        "hideInQuestion": true
+      },
+      "rows": [
+        [
+          "🇸🇮",
+          "Slovenia",
+          "1,419.6",
+          1
+        ],
+        [
+          "🇮🇪",
+          "Ireland",
+          "1,211.2",
+          2
+        ],
+        [
+          "🇦🇹",
+          "Austria",
+          "1,121.0",
+          3
+        ],
+        [
+          "🇭🇷",
+          "Croatia",
+          "1,103.3",
+          4
+        ],
+        [
+          "🇱🇺",
+          "Luxembourg",
+          "950.8",
+          5
+        ]
+      ],
+      "options": [
+        "Rain and snow per year"
+      ],
+      "oddOut": {
+        "flag": "🇩🇰",
+        "country": "Denmark",
+        "value": "734.5",
+        "rank": 12
+      }
+    }
+  },
+  "sourceDatasets": [
+    "extra/world/560/2024/european-union",
+    "extra/world/forest/2023/european-union",
+    "extra/world/rain/1991-2020/european-union",
+    "extra/world/density/2023/european-union",
+    "extra/world/490/2024/european-union"
+  ]
+}

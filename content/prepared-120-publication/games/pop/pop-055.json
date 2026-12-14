@@ -1,0 +1,266 @@
+{
+  "id": "POP-055",
+  "revision": 1,
+  "theme": "Coldplay · A Rush of Blood to the Head",
+  "area": "Music",
+  "hook": "Familiar clues, surprising numbers and a five-guess finish.",
+  "entity": "answer",
+  "entities": "answers",
+  "questions": [
+    {
+      "type": "choice",
+      "answer": "Don't Panic",
+      "prompt": "Which song opens Parachutes?",
+      "rows": [],
+      "options": [
+        "Don't Panic",
+        "Shiver",
+        "Sparks",
+        "Trouble"
+      ],
+      "year": "Source snapshot · December 9, 2026",
+      "source": "https://itunes.apple.com/lookup?id=1122782080&entity=song&country=us&limit=200",
+      "attribution": "Apple Music / iTunes",
+      "additionalSources": [],
+      "sourceKeys": [
+        "tracks-coldplay-1.json"
+      ],
+      "detail": "The cited Apple album edition lists Don't Panic as disc 1, track 1. Album sequencing is intended, not single release order.",
+      "questionNote": "Opening track · cited album edition",
+      "hideRows": true
+    },
+    {
+      "type": "choice",
+      "answer": "Parachutes",
+      "prompt": "Which of these albums includes Yellow?",
+      "rows": [],
+      "options": [
+        "Parachutes",
+        "A Rush of Blood to the Head",
+        "X&Y",
+        "Ghost Stories"
+      ],
+      "year": "Source snapshot · December 9, 2026",
+      "source": "https://itunes.apple.com/lookup?id=1122782080&entity=song&country=us&limit=200",
+      "attribution": "Apple Music / iTunes",
+      "additionalSources": [
+        {
+          "url": "https://itunes.apple.com/lookup?id=1122775993&entity=song&country=us&limit=200",
+          "label": "tracks-coldplay-0.json"
+        },
+        {
+          "url": "https://itunes.apple.com/lookup?id=1123076757&entity=song&country=us&limit=200",
+          "label": "tracks-coldplay-2.json"
+        }
+      ],
+      "sourceKeys": [
+        "tracks-coldplay-1.json",
+        "tracks-coldplay-0.json",
+        "tracks-coldplay-2.json"
+      ],
+      "detail": "Yellow appears on the cited Parachutes edition. The choices refer to the named album editions, not later greatest-hits collections.",
+      "questionNote": "Studio album · cited edition",
+      "hideRows": true
+    },
+    {
+      "type": "odd-one-out",
+      "answer": "Everything's Not Lost",
+      "prompt": "Which song is not on X&Y?",
+      "rows": [
+        [
+          "",
+          "Square One",
+          "X&Y"
+        ],
+        [
+          "",
+          "What If",
+          "X&Y"
+        ],
+        [
+          "",
+          "White Shadows",
+          "X&Y"
+        ]
+      ],
+      "options": [],
+      "year": "Source snapshot · December 9, 2026",
+      "source": "https://itunes.apple.com/lookup?id=1123076757&entity=song&country=us&limit=200",
+      "attribution": "Apple Music / iTunes",
+      "additionalSources": [
+        {
+          "url": "https://itunes.apple.com/lookup?id=1122782080&entity=song&country=us&limit=200",
+          "label": "tracks-coldplay-1.json"
+        }
+      ],
+      "sourceKeys": [
+        "tracks-coldplay-2.json",
+        "tracks-coldplay-1.json"
+      ],
+      "detail": "The three matching songs are on X&Y; Everything's Not Lost is on Parachutes. Only these cited editions are being compared.",
+      "questionNote": "",
+      "oddRule": true,
+      "oddOut": {
+        "flag": "",
+        "country": "Everything's Not Lost",
+        "value": "Parachutes"
+      }
+    },
+    {
+      "type": "ranking",
+      "answer": "Parachutes · song length",
+      "prompt": "Rank from longest to shortest",
+      "rows": [
+        [
+          "",
+          "Everything's Not Lost",
+          "7:15"
+        ],
+        [
+          "",
+          "Trouble",
+          "4:31"
+        ],
+        [
+          "",
+          "We Never Change",
+          "4:09"
+        ],
+        [
+          "",
+          "Parachutes",
+          "0:46"
+        ]
+      ],
+      "options": [],
+      "year": "Source snapshot · December 9, 2026",
+      "source": "https://itunes.apple.com/lookup?id=1122782080&entity=song&country=us&limit=200",
+      "attribution": "Apple Music / iTunes",
+      "additionalSources": [],
+      "sourceKeys": [
+        "tracks-coldplay-1.json"
+      ],
+      "detail": "Longest to shortest using the exact trackTimeMillis values in the cited Apple edition; displayed lengths are rounded to the nearest second. Remixes and live versions are excluded unless named in the track title.",
+      "questionNote": "",
+      "rankingTitle": "Parachutes · song length",
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "rankingDirection": "descending"
+    },
+    {
+      "type": "country-board",
+      "answer": "First 10 tracks · A Rush of Blood to the Head",
+      "prompt": "Name any five",
+      "rows": [
+        [
+          "",
+          "Politik",
+          "1"
+        ],
+        [
+          "",
+          "In My Place",
+          "2"
+        ],
+        [
+          "",
+          "God Put a Smile Upon Your Face",
+          "3"
+        ],
+        [
+          "",
+          "The Scientist",
+          "4"
+        ],
+        [
+          "",
+          "Clocks",
+          "5"
+        ],
+        [
+          "",
+          "Daylight",
+          "6"
+        ],
+        [
+          "",
+          "Green Eyes",
+          "7"
+        ],
+        [
+          "",
+          "Warning Sign",
+          "8"
+        ],
+        [
+          "",
+          "A Whisper",
+          "9"
+        ],
+        [
+          "",
+          "A Rush of Blood to the Head",
+          "10"
+        ]
+      ],
+      "options": [],
+      "year": "Source snapshot · December 9, 2026",
+      "source": "https://itunes.apple.com/lookup?id=1122775993&entity=song&country=us&limit=200",
+      "attribution": "Apple Music / iTunes",
+      "additionalSources": [],
+      "sourceKeys": [
+        "tracks-coldplay-0.json"
+      ],
+      "detail": "The board is the contiguous first 10 songs on disc 1 of A Rush of Blood to the Head. Track positions define this set; it is not a popularity ranking. Later album tracks are outside the board.",
+      "questionNote": "",
+      "boardTitle": "First 10 tracks · A Rush of Blood to the Head",
+      "boardLimit": 10,
+      "unrankedBoard": false,
+      "hideBoardValues": false,
+      "boardClues": [],
+      "boardHintNote": "Disc 1 · track-list order · later tracks do not count"
+    }
+  ],
+  "guessNames": [
+    "Til Kingdom Come",
+    "Twisted Logic",
+    "Swallowed in the Sea",
+    "The Hardest Part",
+    "Low",
+    "A Message",
+    "Speed of Sound",
+    "X&Y",
+    "Talk",
+    "Fix You",
+    "White Shadows",
+    "What If",
+    "Square One",
+    "Everything's Not Lost",
+    "We Never Change",
+    "High Speed",
+    "Parachutes",
+    "Trouble",
+    "Yellow",
+    "Sparks",
+    "Spies",
+    "Shiver",
+    "Don't Panic",
+    "Amsterdam",
+    "A Rush of Blood to the Head",
+    "A Whisper",
+    "Warning Sign",
+    "Green Eyes",
+    "Daylight",
+    "Clocks",
+    "The Scientist",
+    "God Put a Smile Upon Your Face",
+    "In My Place",
+    "Politik"
+  ],
+  "aliases": {},
+  "editorialNotes": "Album identities and track-order boundary are explicit. Questions 1–4 use supporting albums to prevent revealing the board. No popularity or chart ranking is inferred from an album list. Track counts are not trusted blindly: contiguous returned tracks are checked."
+}

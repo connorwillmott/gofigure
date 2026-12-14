@@ -1,0 +1,671 @@
+{
+  "schemaVersion": 1,
+  "revision": 1,
+  "id": "RUNWAY-extra-012",
+  "themeId": "runway-extra-012",
+  "theme": "Asia’s Wide Open Spaces",
+  "status": "playable-editorial-draft; current-UI playtest pending",
+  "scoringVersion": 2,
+  "questions": [
+    {
+      "answer": "Land area",
+      "aliases": [
+        "Land area"
+      ],
+      "hot": [],
+      "warm": [],
+      "level": "Easy",
+      "type": "choice",
+      "source": "https://api.worldbank.org/v2/country/all/indicator/AG.LND.TOTL.K2?date=2024&format=json&per_page=400",
+      "sourceApi": "https://api.worldbank.org/v2/country/all/indicator/AG.LND.TOTL.K2?date=2024&format=json&per_page=400",
+      "attribution": "World Bank World Development Indicators",
+      "year": "2024",
+      "indicatorCode": "AG.LND.TOTL.K2",
+      "metricFamily": "land",
+      "questionNote": "Asia · 2024",
+      "detail": "Land area excludes inland water bodies, continental shelf claims and exclusive economic zones. Scope: Asia; 48 countries reporting this exact period. Countries supported by the shared picker; territories excluded. Source values retained at full precision; displays use one decimal place.",
+      "unitFormat": {
+        "prefix": "",
+        "suffix": " km²",
+        "hideInQuestion": true
+      },
+      "rows": [
+        [
+          "🇨🇳",
+          "China",
+          "9.4M",
+          1
+        ],
+        [
+          "🇮🇷",
+          "Iran",
+          "1.6M",
+          6
+        ],
+        [
+          "🇵🇭",
+          "Philippines",
+          "298.2K",
+          21
+        ],
+        [
+          "🇰🇷",
+          "South Korea",
+          "97.6K",
+          30
+        ],
+        [
+          "🇮🇱",
+          "Israel",
+          "21.6K",
+          38
+        ]
+      ],
+      "options": [
+        "Land area",
+        "Forest area",
+        "Land used for farming",
+        "Protected land area"
+      ],
+      "clueSample": true
+    },
+    {
+      "answer": "People per square kilometre",
+      "aliases": [
+        "People per square kilometre"
+      ],
+      "hot": [],
+      "warm": [],
+      "level": "Moderate",
+      "type": "choice",
+      "source": "https://api.worldbank.org/v2/country/all/indicator/EN.POP.DNST?date=2023&format=json&per_page=400",
+      "sourceApi": "https://api.worldbank.org/v2/country/all/indicator/EN.POP.DNST?date=2023&format=json&per_page=400",
+      "attribution": "World Bank World Development Indicators",
+      "year": "2023",
+      "indicatorCode": "EN.POP.DNST",
+      "metricFamily": "density",
+      "questionNote": "Asia · 2023",
+      "detail": "Total population divided by land area. Scope: Asia; 48 countries reporting this exact period. Countries supported by the shared picker; territories excluded. Source values retained at full precision; displays use one decimal place.",
+      "unitFormat": {
+        "prefix": "",
+        "suffix": " people/km²",
+        "hideInQuestion": true
+      },
+      "rows": [
+        [
+          "🇸🇬",
+          "Singapore",
+          "8,178.1",
+          1
+        ],
+        [
+          "🇮🇱",
+          "Israel",
+          "455.1",
+          9
+        ],
+        [
+          "🇵🇰",
+          "Pakistan",
+          "321.1",
+          13
+        ],
+        [
+          "🇮🇩",
+          "Indonesia",
+          "148.6",
+          20
+        ],
+        [
+          "🇮🇷",
+          "Iran",
+          "55.8",
+          40
+        ]
+      ],
+      "options": [
+        "People per square kilometre",
+        "People living in cities (%)",
+        "Electricity used per person",
+        "Rain and snow per year"
+      ],
+      "clueSample": true
+    },
+    {
+      "answer": "Rain and snow per year",
+      "aliases": [
+        "Rain and snow per year"
+      ],
+      "hot": [],
+      "warm": [],
+      "level": "Easy",
+      "type": "odd-one-out",
+      "source": "https://cckpapi.worldbank.org/cckp/v1/cru-x0.5_climatology_pr_climatology_annual_1991-2020_mean_historical_cru_ts4.08_mean/all_countries?_format=json",
+      "sourceApi": "https://cckpapi.worldbank.org/cckp/v1/cru-x0.5_climatology_pr_climatology_annual_1991-2020_mean_historical_cru_ts4.08_mean/all_countries?_format=json",
+      "attribution": "World Bank Climate Change Knowledge Portal · CRU TS4.08",
+      "year": "1991–2020",
+      "indicatorCode": "CCKP:rain",
+      "metricFamily": "rain",
+      "questionNote": "Asia · 1991–2020",
+      "detail": "Country land-area average for 1991–2020, observed CRU TS4.08 climate normal. Precipitation includes the water equivalent of snow; temperature is not the weather in a capital city. Scope: Asia; 48 countries reporting this exact period. Countries supported by the shared picker; territories excluded. Source values retained at full precision; displays use one decimal place.",
+      "unitFormat": {
+        "prefix": "",
+        "suffix": " mm/year",
+        "hideInQuestion": true
+      },
+      "rows": [
+        [
+          "🇧🇳",
+          "Brunei",
+          "3,262.2",
+          1
+        ],
+        [
+          "🇲🇾",
+          "Malaysia",
+          "2,996.4",
+          2
+        ],
+        [
+          "🇮🇩",
+          "Indonesia",
+          "2,767.1",
+          3
+        ],
+        [
+          "🇵🇭",
+          "Philippines",
+          "2,625.8",
+          4
+        ],
+        [
+          "🇸🇬",
+          "Singapore",
+          "2,441.7",
+          5
+        ]
+      ],
+      "options": [
+        "Rain and snow per year"
+      ],
+      "oddOut": {
+        "flag": "🇰🇷",
+        "country": "South Korea",
+        "value": "1,369.8",
+        "rank": 16
+      }
+    },
+    {
+      "answer": "Forest area",
+      "aliases": [
+        "Forest area"
+      ],
+      "hot": [],
+      "warm": [],
+      "level": "Expert",
+      "type": "free",
+      "source": "https://api.worldbank.org/v2/country/all/indicator/AG.LND.FRST.K2?date=2023&format=json&per_page=400",
+      "sourceApi": "https://api.worldbank.org/v2/country/all/indicator/AG.LND.FRST.K2?date=2023&format=json&per_page=400",
+      "attribution": "World Bank World Development Indicators",
+      "year": "2023",
+      "indicatorCode": "AG.LND.FRST.K2",
+      "metricFamily": "forest_area",
+      "questionNote": "Asia · 2023",
+      "detail": "Total forest area, excluding agricultural and urban tree stands. Scope: Asia; 48 countries reporting this exact period. Countries supported by the shared picker; territories excluded. Source values retained at full precision; displays use one decimal place.",
+      "unitFormat": {
+        "prefix": "",
+        "suffix": " km²",
+        "hideInQuestion": true
+      },
+      "rows": [
+        [
+          "🇨🇳",
+          "China",
+          "2.2M",
+          1
+        ],
+        [
+          "🇮🇩",
+          "Indonesia",
+          "958.1K",
+          2
+        ],
+        [
+          "🇮🇳",
+          "India",
+          "725.7K",
+          3
+        ],
+        [
+          "🇲🇲",
+          "Myanmar",
+          "276.7K",
+          4
+        ],
+        [
+          "🇯🇵",
+          "Japan",
+          "249.1K",
+          5
+        ],
+        [
+          "🇹🇷",
+          "Turkey (Türkiye)",
+          "225.7K",
+          6
+        ],
+        [
+          "🇹🇭",
+          "Thailand",
+          "199.2K",
+          7
+        ],
+        [
+          "🇲🇾",
+          "Malaysia",
+          "190.0K",
+          8
+        ],
+        [
+          "🇻🇳",
+          "Vietnam",
+          "147.4K",
+          9
+        ],
+        [
+          "🇲🇳",
+          "Mongolia",
+          "141.8K",
+          10
+        ]
+      ],
+      "options": [
+        "Forest area"
+      ],
+      "boardLimit": 10,
+      "clueSample": false,
+      "boardScopeNote": "Asia; countries with reported data, territories excluded.",
+      "rankingScope": "countries-with-data",
+      "boardHintNote": "",
+      "assistData": {
+        "source": "https://api.worldbank.org/v2/country/all/indicator/AG.LND.FRST.K2?date=2023&format=json&per_page=400",
+        "year": "2023",
+        "geographySource": "https://unstats.un.org/unsd/methodology/m49/overview/",
+        "countries": {
+          "CN": {
+            "name": "China",
+            "rank": 1,
+            "continent": "Asia"
+          },
+          "ID": {
+            "name": "Indonesia",
+            "rank": 2,
+            "continent": "Asia"
+          },
+          "IN": {
+            "name": "India",
+            "rank": 3,
+            "continent": "Asia"
+          },
+          "MM": {
+            "name": "Myanmar",
+            "rank": 4,
+            "continent": "Asia"
+          },
+          "JP": {
+            "name": "Japan",
+            "rank": 5,
+            "continent": "Asia"
+          },
+          "TR": {
+            "name": "Turkey (Türkiye)",
+            "rank": 6,
+            "continent": "Asia"
+          },
+          "TH": {
+            "name": "Thailand",
+            "rank": 7,
+            "continent": "Asia"
+          },
+          "MY": {
+            "name": "Malaysia",
+            "rank": 8,
+            "continent": "Asia"
+          },
+          "VN": {
+            "name": "Vietnam",
+            "rank": 9,
+            "continent": "Asia"
+          },
+          "MN": {
+            "name": "Mongolia",
+            "rank": 10,
+            "continent": "Asia"
+          },
+          "LA": {
+            "name": "Laos",
+            "rank": 11,
+            "continent": "Asia"
+          },
+          "IR": {
+            "name": "Iran",
+            "rank": 12,
+            "continent": "Asia"
+          },
+          "KP": {
+            "name": "North Korea",
+            "rank": 13,
+            "continent": "Asia"
+          },
+          "PH": {
+            "name": "Philippines",
+            "rank": 14,
+            "continent": "Asia"
+          },
+          "KH": {
+            "name": "Cambodia",
+            "rank": 15,
+            "continent": "Asia"
+          },
+          "KR": {
+            "name": "South Korea",
+            "rank": 16,
+            "continent": "Asia"
+          },
+          "NP": {
+            "name": "Nepal",
+            "rank": 17,
+            "continent": "Asia"
+          },
+          "UZ": {
+            "name": "Uzbekistan",
+            "rank": 18,
+            "continent": "Asia"
+          },
+          "KZ": {
+            "name": "Kazakhstan",
+            "rank": 19,
+            "continent": "Asia"
+          },
+          "PK": {
+            "name": "Pakistan",
+            "rank": 20,
+            "continent": "Asia"
+          },
+          "GE": {
+            "name": "Georgia",
+            "rank": 21,
+            "continent": "Asia"
+          },
+          "SA": {
+            "name": "Saudi Arabia",
+            "rank": 22,
+            "continent": "Asia"
+          },
+          "BT": {
+            "name": "Bhutan",
+            "rank": 23,
+            "continent": "Asia"
+          },
+          "TM": {
+            "name": "Turkmenistan",
+            "rank": 24,
+            "continent": "Asia"
+          },
+          "LK": {
+            "name": "Sri Lanka",
+            "rank": 25,
+            "continent": "Asia"
+          },
+          "BD": {
+            "name": "Bangladesh",
+            "rank": 26,
+            "continent": "Asia"
+          },
+          "KG": {
+            "name": "Kyrgyzstan",
+            "rank": 27,
+            "continent": "Asia"
+          },
+          "AF": {
+            "name": "Afghanistan",
+            "rank": 28,
+            "continent": "Asia"
+          },
+          "AZ": {
+            "name": "Azerbaijan",
+            "rank": 29,
+            "continent": "Asia"
+          },
+          "TL": {
+            "name": "Timor-Leste",
+            "rank": 30,
+            "continent": "Asia"
+          },
+          "IQ": {
+            "name": "Iraq",
+            "rank": 31,
+            "continent": "Asia"
+          },
+          "YE": {
+            "name": "Yemen",
+            "rank": 32,
+            "continent": "Asia"
+          },
+          "SY": {
+            "name": "Syria",
+            "rank": 33,
+            "continent": "Asia"
+          },
+          "TJ": {
+            "name": "Tajikistan",
+            "rank": 34,
+            "continent": "Asia"
+          },
+          "BN": {
+            "name": "Brunei",
+            "rank": 35,
+            "continent": "Asia"
+          },
+          "AM": {
+            "name": "Armenia",
+            "rank": 36,
+            "continent": "Asia"
+          },
+          "AE": {
+            "name": "United Arab Emirates",
+            "rank": 37,
+            "continent": "Asia"
+          },
+          "CY": {
+            "name": "Cyprus",
+            "rank": 38,
+            "continent": "Asia"
+          },
+          "IL": {
+            "name": "Israel",
+            "rank": 39,
+            "continent": "Asia"
+          },
+          "LB": {
+            "name": "Lebanon",
+            "rank": 40,
+            "continent": "Asia"
+          },
+          "JO": {
+            "name": "Jordan",
+            "rank": 41,
+            "continent": "Asia"
+          },
+          "SG": {
+            "name": "Singapore",
+            "rank": 42,
+            "continent": "Asia"
+          },
+          "PS": {
+            "name": "Palestine",
+            "rank": 43,
+            "continent": "Asia"
+          },
+          "KW": {
+            "name": "Kuwait",
+            "rank": 44,
+            "continent": "Asia"
+          },
+          "MV": {
+            "name": "Maldives",
+            "rank": 45,
+            "continent": "Asia"
+          },
+          "BH": {
+            "name": "Bahrain",
+            "rank": 46,
+            "continent": "Asia"
+          },
+          "OM": {
+            "name": "Oman",
+            "rank": 47,
+            "continent": "Asia"
+          },
+          "QA": {
+            "name": "Qatar",
+            "rank": 48,
+            "continent": "Asia"
+          }
+        }
+      }
+    },
+    {
+      "answer": "Life expectancy",
+      "aliases": [
+        "Life expectancy"
+      ],
+      "hot": [],
+      "warm": [],
+      "level": "Medium",
+      "type": "ranking",
+      "source": "https://api.worldbank.org/v2/country/all/indicator/SP.DYN.LE00.IN?date=2024&format=json&per_page=400",
+      "sourceApi": "https://api.worldbank.org/v2/country/all/indicator/SP.DYN.LE00.IN?date=2024&format=json&per_page=400",
+      "attribution": "World Bank World Development Indicators",
+      "year": "2024",
+      "indicatorCode": "SP.DYN.LE00.IN",
+      "metricFamily": "life",
+      "questionNote": "Most to least · Asia · 2024",
+      "detail": "Years a newborn would live if current age-specific mortality patterns remained constant; both sexes. Scope: Asia; 48 countries reporting this exact period. Countries supported by the shared picker; territories excluded. Source values retained at full precision; displays use one decimal place.",
+      "unitFormat": {
+        "prefix": "",
+        "suffix": " years",
+        "hideInQuestion": true
+      },
+      "rows": [
+        [
+          "🇰🇷",
+          "South Korea",
+          "83.6",
+          3
+        ],
+        [
+          "🇸🇦",
+          "Saudi Arabia",
+          "79.0",
+          12
+        ],
+        [
+          "🇱🇰",
+          "Sri Lanka",
+          "77.7",
+          18
+        ],
+        [
+          "🇵🇭",
+          "Philippines",
+          "69.9",
+          41
+        ]
+      ],
+      "options": [
+        "Life expectancy"
+      ],
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "rankingTitle": "Life expectancy"
+    }
+  ],
+  "countryGames": {
+    "oddOneOut": {
+      "answer": "Rain and snow per year",
+      "aliases": [
+        "Rain and snow per year"
+      ],
+      "hot": [],
+      "warm": [],
+      "level": "Easy",
+      "type": "odd-one-out",
+      "source": "https://cckpapi.worldbank.org/cckp/v1/cru-x0.5_climatology_pr_climatology_annual_1991-2020_mean_historical_cru_ts4.08_mean/all_countries?_format=json",
+      "sourceApi": "https://cckpapi.worldbank.org/cckp/v1/cru-x0.5_climatology_pr_climatology_annual_1991-2020_mean_historical_cru_ts4.08_mean/all_countries?_format=json",
+      "attribution": "World Bank Climate Change Knowledge Portal · CRU TS4.08",
+      "year": "1991–2020",
+      "indicatorCode": "CCKP:rain",
+      "metricFamily": "rain",
+      "questionNote": "Asia · 1991–2020",
+      "detail": "Country land-area average for 1991–2020, observed CRU TS4.08 climate normal. Precipitation includes the water equivalent of snow; temperature is not the weather in a capital city. Scope: Asia; 48 countries reporting this exact period. Countries supported by the shared picker; territories excluded. Source values retained at full precision; displays use one decimal place.",
+      "unitFormat": {
+        "prefix": "",
+        "suffix": " mm/year",
+        "hideInQuestion": true
+      },
+      "rows": [
+        [
+          "🇧🇳",
+          "Brunei",
+          "3,262.2",
+          1
+        ],
+        [
+          "🇲🇾",
+          "Malaysia",
+          "2,996.4",
+          2
+        ],
+        [
+          "🇮🇩",
+          "Indonesia",
+          "2,767.1",
+          3
+        ],
+        [
+          "🇵🇭",
+          "Philippines",
+          "2,625.8",
+          4
+        ],
+        [
+          "🇸🇬",
+          "Singapore",
+          "2,441.7",
+          5
+        ]
+      ],
+      "options": [
+        "Rain and snow per year"
+      ],
+      "oddOut": {
+        "flag": "🇰🇷",
+        "country": "South Korea",
+        "value": "1,369.8",
+        "rank": 16
+      }
+    }
+  },
+  "sourceDatasets": [
+    "extra/world/land/2024/asia",
+    "extra/world/density/2023/asia",
+    "extra/world/rain/1991-2020/asia",
+    "extra/world/life/2024/asia",
+    "extra/world/forest_area/2023/asia"
+  ]
+}

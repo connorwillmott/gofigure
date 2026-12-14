@@ -1,0 +1,477 @@
+{
+  "id": "MLB-034",
+  "revision": 1,
+  "theme": "The 2007 season",
+  "entity": "player",
+  "questions": [
+    {
+      "type": "choice",
+      "answer": "Stolen bases",
+      "rows": [
+        [
+          "",
+          "Ichiro Suzuki",
+          "37"
+        ],
+        [
+          "",
+          "Kazuo Matsui",
+          "32"
+        ],
+        [
+          "",
+          "Ryan Braun",
+          "15"
+        ],
+        [
+          "",
+          "Justin Morneau",
+          "1"
+        ]
+      ],
+      "year": 2007,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=season&group=hitting&season=2007&sportIds=1&gameType=R&limit=2000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "detail": "MLB · 2007 regular season",
+      "questionNote": "Hitters · 2007 regular season",
+      "options": [
+        "Stolen bases",
+        "Home runs",
+        "Doubles",
+        "Walks"
+      ],
+      "sourceQuery": "hitting-2007",
+      "statKey": "stolenBases",
+      "playerIds": [
+        400085,
+        430565,
+        460075,
+        408047
+      ],
+      "alternativeStats": {
+        "homeRuns": [
+          6,
+          4,
+          34,
+          31
+        ],
+        "doubles": [
+          22,
+          24,
+          26,
+          31
+        ],
+        "baseOnBalls": [
+          49,
+          34,
+          29,
+          64
+        ]
+      },
+      "teamsByPlayer": {
+        "Ichiro Suzuki": [
+          {
+            "name": "Seattle Mariners",
+            "logo": "/mlb/logos/extra-c13b4ba06dde88250b67.svg"
+          }
+        ],
+        "Kazuo Matsui": [
+          {
+            "name": "Colorado Rockies",
+            "logo": "/mlb/logos/extra-1be6e1499fbe23d09818.svg"
+          }
+        ],
+        "Ryan Braun": [
+          {
+            "name": "Milwaukee Brewers",
+            "logo": "/mlb/logos/extra-ec6df9c3225f2df9d348.svg"
+          }
+        ],
+        "Justin Morneau": [
+          {
+            "name": "Minnesota Twins",
+            "logo": "/mlb/logos/extra-121474d6ca85c54798fa.svg"
+          }
+        ]
+      }
+    },
+    {
+      "type": "choice",
+      "answer": "Starts",
+      "rows": [
+        [
+          "",
+          "Justin Verlander",
+          "32"
+        ],
+        [
+          "",
+          "Cliff Lee",
+          "16"
+        ],
+        [
+          "",
+          "Jon Lester",
+          "11"
+        ],
+        [
+          "",
+          "Ramón Ortiz",
+          "10"
+        ]
+      ],
+      "year": 2007,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=season&group=pitching&season=2007&sportIds=1&gameType=R&limit=2000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "detail": "MLB · 2007 regular season",
+      "questionNote": "Pitchers · 2007 regular season",
+      "options": [
+        "Starts",
+        "Wins",
+        "Losses",
+        "Home runs allowed"
+      ],
+      "sourceQuery": "pitching-2007",
+      "statKey": "p_gamesStarted",
+      "playerIds": [
+        434378,
+        424324,
+        452657,
+        150009
+      ],
+      "alternativeStats": {
+        "p_wins": [
+          18,
+          5,
+          4,
+          5
+        ],
+        "p_losses": [
+          6,
+          8,
+          0,
+          4
+        ],
+        "p_homeRuns": [
+          20,
+          17,
+          10,
+          16
+        ]
+      },
+      "teamsByPlayer": {
+        "Justin Verlander": [
+          {
+            "name": "Detroit Tigers",
+            "logo": "/mlb/logos/extra-4c6c0aec006cf9a5a328.svg"
+          }
+        ],
+        "Cliff Lee": [
+          {
+            "name": "Cleveland Indians",
+            "logo": "/mlb/logos/extra-5c92798cb38c9534e158.svg"
+          }
+        ],
+        "Jon Lester": [
+          {
+            "name": "Boston Red Sox",
+            "logo": "/mlb/logos/extra-c60ab548e0f0841fdbb0.svg"
+          }
+        ],
+        "Ramón Ortiz": [
+          {
+            "name": "Minnesota Twins",
+            "logo": "/mlb/logos/extra-121474d6ca85c54798fa.svg"
+          },
+          {
+            "name": "Colorado Rockies",
+            "logo": "/mlb/logos/extra-1be6e1499fbe23d09818.svg"
+          }
+        ]
+      }
+    },
+    {
+      "type": "odd-one-out",
+      "answer": "RBIs",
+      "rows": [
+        [
+          "",
+          "Ryan Howard",
+          "136"
+        ],
+        [
+          "",
+          "Brad Hawpe",
+          "116"
+        ],
+        [
+          "",
+          "Hunter Pence",
+          "69"
+        ],
+        [
+          "",
+          "Scott Hatteberg",
+          "47"
+        ],
+        [
+          "",
+          "Luis Castillo",
+          "38"
+        ]
+      ],
+      "year": 2007,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=season&group=hitting&season=2007&sportIds=1&gameType=R&limit=2000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "detail": "MLB · 2007 regular season · Runs a hitter brings home, usually with a hit, walk or sacrifice.",
+      "questionNote": "Hitters · 2007 regular season",
+      "options": [],
+      "sourceQuery": "hitting-2007",
+      "statKey": "rbi",
+      "playerIds": [
+        429667,
+        425547,
+        452254,
+        115608,
+        112116
+      ],
+      "oddOut": {
+        "country": "Willy Taveras",
+        "flag": "",
+        "value": "24",
+        "rank": 6
+      },
+      "oddPlayerId": 430838,
+      "oddThreshold": "38",
+      "entityPlural": "players",
+      "teamsByPlayer": {
+        "Ryan Howard": [
+          {
+            "name": "Philadelphia Phillies",
+            "logo": "/mlb/logos/extra-a3a49b17ceb297e4534b.svg"
+          }
+        ],
+        "Brad Hawpe": [
+          {
+            "name": "Colorado Rockies",
+            "logo": "/mlb/logos/extra-1be6e1499fbe23d09818.svg"
+          }
+        ],
+        "Hunter Pence": [
+          {
+            "name": "Houston Astros",
+            "logo": "/mlb/logos/extra-57317aa62a19118a71ae.svg"
+          }
+        ],
+        "Scott Hatteberg": [
+          {
+            "name": "Cincinnati Reds",
+            "logo": "/mlb/logos/extra-cbb9d7a355a6ecf4f58d.svg"
+          }
+        ],
+        "Luis Castillo": [
+          {
+            "name": "Minnesota Twins",
+            "logo": "/mlb/logos/extra-121474d6ca85c54798fa.svg"
+          },
+          {
+            "name": "New York Mets",
+            "logo": "/mlb/logos/extra-369b0a535f88c07abada.svg"
+          }
+        ],
+        "Willy Taveras": [
+          {
+            "name": "Colorado Rockies",
+            "logo": "/mlb/logos/extra-1be6e1499fbe23d09818.svg"
+          }
+        ]
+      }
+    },
+    {
+      "type": "ranking",
+      "answer": "Strikeouts",
+      "rows": [
+        [
+          "",
+          "Dan Haren",
+          "192"
+        ],
+        [
+          "",
+          "Zack Greinke",
+          "106"
+        ],
+        [
+          "",
+          "Freddy Garcia",
+          "50"
+        ],
+        [
+          "",
+          "Russ Ortiz",
+          "27"
+        ]
+      ],
+      "year": 2007,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=season&group=pitching&season=2007&sportIds=1&gameType=R&limit=2000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "detail": "MLB · 2007 regular season",
+      "questionNote": "Pitchers",
+      "options": [],
+      "sourceQuery": "pitching-2007",
+      "statKey": "p_strikeOuts",
+      "playerIds": [
+        429717,
+        425844,
+        150119,
+        133460
+      ],
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "rankingTitle": "Strikeouts · 2007 regular season",
+      "teamsByPlayer": {
+        "Dan Haren": [
+          {
+            "name": "Oakland Athletics",
+            "logo": "/mlb/logos/extra-f9c1b7de23480ec66a17.svg"
+          }
+        ],
+        "Zack Greinke": [
+          {
+            "name": "Kansas City Royals",
+            "logo": "/mlb/logos/extra-805d92209644ee8b582d.svg"
+          }
+        ],
+        "Freddy Garcia": [
+          {
+            "name": "Philadelphia Phillies",
+            "logo": "/mlb/logos/extra-a3a49b17ceb297e4534b.svg"
+          }
+        ],
+        "Russ Ortiz": [
+          {
+            "name": "San Francisco Giants",
+            "logo": "/mlb/logos/extra-29904e9e9813c54f3d7d.svg"
+          }
+        ]
+      }
+    },
+    {
+      "type": "country-board",
+      "answer": "Hits",
+      "rows": [
+        [
+          "",
+          "Ichiro Suzuki",
+          "238",
+          1
+        ],
+        [
+          "",
+          "Magglio Ordonez",
+          "216",
+          2
+        ],
+        [
+          "",
+          "Matt Holliday",
+          "216",
+          2
+        ],
+        [
+          "",
+          "Hanley Ramirez",
+          "212",
+          4
+        ],
+        [
+          "",
+          "Jimmy Rollins",
+          "212",
+          4
+        ],
+        [
+          "",
+          "Derek Jeter",
+          "206",
+          6
+        ],
+        [
+          "",
+          "Michael Young",
+          "201",
+          7
+        ]
+      ],
+      "year": 2007,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=season&group=hitting&season=2007&sportIds=1&gameType=R&limit=2000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "detail": "MLB · 2007 regular season",
+      "questionNote": "Hitters · 2007 regular season",
+      "options": [],
+      "sourceQuery": "hitting-2007",
+      "statKey": "hits",
+      "playerIds": [
+        400085,
+        120044,
+        407812,
+        434670,
+        276519,
+        116539,
+        276545
+      ],
+      "boardLimit": 7,
+      "boardTitle": "Top 7 MLB hitters · hits · 2007 regular season",
+      "teamsByPlayer": {
+        "Ichiro Suzuki": [
+          {
+            "name": "Seattle Mariners",
+            "logo": "/mlb/logos/extra-c13b4ba06dde88250b67.svg"
+          }
+        ],
+        "Magglio Ordonez": [
+          {
+            "name": "Detroit Tigers",
+            "logo": "/mlb/logos/extra-4c6c0aec006cf9a5a328.svg"
+          }
+        ],
+        "Matt Holliday": [
+          {
+            "name": "Colorado Rockies",
+            "logo": "/mlb/logos/extra-1be6e1499fbe23d09818.svg"
+          }
+        ],
+        "Hanley Ramirez": [
+          {
+            "name": "Florida Marlins",
+            "logo": "/mlb/logos/extra-c4b58d86b17acd41d775.svg"
+          }
+        ],
+        "Jimmy Rollins": [
+          {
+            "name": "Philadelphia Phillies",
+            "logo": "/mlb/logos/extra-a3a49b17ceb297e4534b.svg"
+          }
+        ],
+        "Derek Jeter": [
+          {
+            "name": "New York Yankees",
+            "logo": "/mlb/logos/extra-cb75fbd861f7631fe058.svg"
+          }
+        ],
+        "Michael Young": [
+          {
+            "name": "Texas Rangers",
+            "logo": "/mlb/logos/extra-5e147bd4f88177e35028.svg"
+          }
+        ]
+      }
+    }
+  ],
+  "aliases": {},
+  "playerCatalog": "../prepared/mlb/players/mlb-034-6a623c76b3e93a50fa88.json"
+}

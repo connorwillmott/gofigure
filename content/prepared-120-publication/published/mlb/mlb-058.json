@@ -1,0 +1,482 @@
+{
+  "id": "MLB-058",
+  "revision": 1,
+  "theme": "The 1987 season",
+  "entity": "player",
+  "questions": [
+    {
+      "type": "choice",
+      "answer": "Doubles",
+      "rows": [
+        [
+          "",
+          "Lenny Dykstra",
+          "37"
+        ],
+        [
+          "",
+          "Eddie Murray",
+          "28"
+        ],
+        [
+          "",
+          "Joe Carter",
+          "27"
+        ],
+        [
+          "",
+          "Andre Dawson",
+          "24"
+        ]
+      ],
+      "year": 1987,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=season&group=hitting&season=1987&sportIds=1&gameType=R&limit=2000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "detail": "MLB · 1987 regular season",
+      "questionNote": "Hitters · 1987 regular season",
+      "options": [
+        "Doubles",
+        "Home runs",
+        "Stolen bases",
+        "Walks"
+      ],
+      "sourceQuery": "hitting-1987",
+      "statKey": "doubles",
+      "playerIds": [
+        113686,
+        119579,
+        112064,
+        113151
+      ],
+      "alternativeStats": {
+        "homeRuns": [
+          10,
+          30,
+          32,
+          49
+        ],
+        "stolenBases": [
+          27,
+          1,
+          31,
+          11
+        ],
+        "baseOnBalls": [
+          40,
+          73,
+          27,
+          32
+        ]
+      },
+      "teamsByPlayer": {
+        "Lenny Dykstra": [
+          {
+            "name": "New York Mets",
+            "logo": "/mlb/logos/extra-36e89f075e1690e3c1c4.svg"
+          }
+        ],
+        "Eddie Murray": [
+          {
+            "name": "Baltimore Orioles",
+            "logo": "/mlb/logos/extra-a691190daf79c3b4a480.svg"
+          }
+        ],
+        "Joe Carter": [
+          {
+            "name": "Cleveland Indians",
+            "logo": "/mlb/logos/extra-ef4af7706b670ab1dad5.svg"
+          }
+        ],
+        "Andre Dawson": [
+          {
+            "name": "Chicago Cubs",
+            "logo": "/mlb/logos/extra-46b1b2a85fce57c09ad2.svg"
+          }
+        ]
+      }
+    },
+    {
+      "type": "choice",
+      "answer": "Wins",
+      "rows": [
+        [
+          "",
+          "Roger Clemens",
+          "20"
+        ],
+        [
+          "",
+          "Jimmy Key",
+          "17"
+        ],
+        [
+          "",
+          "Dwight Gooden",
+          "15"
+        ],
+        [
+          "",
+          "Greg Maddux",
+          "6"
+        ]
+      ],
+      "year": 1987,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=season&group=pitching&season=1987&sportIds=1&gameType=R&limit=2000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "detail": "MLB · 1987 regular season",
+      "questionNote": "Pitchers · 1987 regular season",
+      "options": [
+        "Wins",
+        "Losses",
+        "Home runs allowed",
+        "Starts"
+      ],
+      "sourceQuery": "pitching-1987",
+      "statKey": "p_wins",
+      "playerIds": [
+        112388,
+        117032,
+        114947,
+        118120
+      ],
+      "alternativeStats": {
+        "p_losses": [
+          9,
+          8,
+          7,
+          14
+        ],
+        "p_homeRuns": [
+          19,
+          24,
+          11,
+          17
+        ],
+        "p_gamesStarted": [
+          36,
+          36,
+          25,
+          27
+        ]
+      },
+      "teamsByPlayer": {
+        "Roger Clemens": [
+          {
+            "name": "Boston Red Sox",
+            "logo": "/mlb/logos/extra-86f9687464f32b599e5b.svg"
+          }
+        ],
+        "Jimmy Key": [
+          {
+            "name": "Toronto Blue Jays",
+            "logo": "/mlb/logos/extra-af06ad6ca9b5c0741f26.svg"
+          }
+        ],
+        "Dwight Gooden": [
+          {
+            "name": "New York Mets",
+            "logo": "/mlb/logos/extra-36e89f075e1690e3c1c4.svg"
+          }
+        ],
+        "Greg Maddux": [
+          {
+            "name": "Chicago Cubs",
+            "logo": "/mlb/logos/extra-46b1b2a85fce57c09ad2.svg"
+          }
+        ]
+      }
+    },
+    {
+      "type": "odd-one-out",
+      "answer": "Home runs",
+      "rows": [
+        [
+          "",
+          "Dale Murphy",
+          "44"
+        ],
+        [
+          "",
+          "Will Clark",
+          "35"
+        ],
+        [
+          "",
+          "Keith Hernandez",
+          "18"
+        ],
+        [
+          "",
+          "Barry Larkin",
+          "12"
+        ],
+        [
+          "",
+          "Mookie Wilson",
+          "9"
+        ]
+      ],
+      "year": 1987,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=season&group=hitting&season=1987&sportIds=1&gameType=R&limit=2000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "detail": "MLB · 1987 regular season",
+      "questionNote": "Hitters · 1987 regular season",
+      "options": [],
+      "sourceQuery": "hitting-1987",
+      "statKey": "homeRuns",
+      "playerIds": [
+        119545,
+        112345,
+        115826,
+        117501,
+        124434
+      ],
+      "oddOut": {
+        "country": "Mark McLemore",
+        "flag": "",
+        "value": "3",
+        "rank": 6
+      },
+      "oddPlayerId": 118808,
+      "oddThreshold": "9",
+      "entityPlural": "players",
+      "teamsByPlayer": {
+        "Dale Murphy": [
+          {
+            "name": "Atlanta Braves",
+            "logo": "/mlb/logos/extra-e62d06dfac7250f08c10.svg"
+          }
+        ],
+        "Will Clark": [
+          {
+            "name": "San Francisco Giants",
+            "logo": "/mlb/logos/extra-3576bc5f828aa47d6d36.svg"
+          }
+        ],
+        "Keith Hernandez": [
+          {
+            "name": "New York Mets",
+            "logo": "/mlb/logos/extra-36e89f075e1690e3c1c4.svg"
+          }
+        ],
+        "Barry Larkin": [
+          {
+            "name": "Cincinnati Reds",
+            "logo": "/mlb/logos/extra-371216f8c3562bcfb7dc.svg"
+          }
+        ],
+        "Mookie Wilson": [
+          {
+            "name": "New York Mets",
+            "logo": "/mlb/logos/extra-36e89f075e1690e3c1c4.svg"
+          }
+        ],
+        "Mark McLemore": [
+          {
+            "name": "California Angels",
+            "logo": "/mlb/logos/extra-0a57847d0a7f271ef364.svg"
+          }
+        ]
+      }
+    },
+    {
+      "type": "ranking",
+      "answer": "Strikeouts",
+      "rows": [
+        [
+          "",
+          "Jack Morris",
+          "208"
+        ],
+        [
+          "",
+          "Randy Myers",
+          "92"
+        ],
+        [
+          "",
+          "Roger McDowell",
+          "32"
+        ],
+        [
+          "",
+          "Dan Quisenberry",
+          "17"
+        ]
+      ],
+      "year": 1987,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=season&group=pitching&season=1987&sportIds=1&gameType=R&limit=2000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "detail": "MLB · 1987 regular season",
+      "questionNote": "Pitchers",
+      "options": [],
+      "sourceQuery": "pitching-1987",
+      "statKey": "p_strikeOuts",
+      "playerIds": [
+        119399,
+        119626,
+        118658,
+        120858
+      ],
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "rankingTitle": "Strikeouts · 1987 regular season",
+      "teamsByPlayer": {
+        "Jack Morris": [
+          {
+            "name": "Detroit Tigers",
+            "logo": "/mlb/logos/extra-4c6c0aec006cf9a5a328.svg"
+          }
+        ],
+        "Randy Myers": [
+          {
+            "name": "New York Mets",
+            "logo": "/mlb/logos/extra-36e89f075e1690e3c1c4.svg"
+          }
+        ],
+        "Roger McDowell": [
+          {
+            "name": "New York Mets",
+            "logo": "/mlb/logos/extra-36e89f075e1690e3c1c4.svg"
+          }
+        ],
+        "Dan Quisenberry": [
+          {
+            "name": "Kansas City Royals",
+            "logo": "/mlb/logos/extra-8295485b141c65ce5bc8.svg"
+          }
+        ]
+      }
+    },
+    {
+      "type": "country-board",
+      "answer": "Stolen bases",
+      "rows": [
+        [
+          "",
+          "Vince Coleman",
+          "109",
+          1
+        ],
+        [
+          "",
+          "Harold Reynolds",
+          "60",
+          2
+        ],
+        [
+          "",
+          "Willie Wilson",
+          "59",
+          3
+        ],
+        [
+          "",
+          "Tony Gwynn",
+          "56",
+          4
+        ],
+        [
+          "",
+          "Billy Hatcher",
+          "53",
+          5
+        ],
+        [
+          "",
+          "Gary Redus",
+          "52",
+          6
+        ],
+        [
+          "",
+          "Eric Davis",
+          "50",
+          7
+        ],
+        [
+          "",
+          "Tim Raines Sr.",
+          "50",
+          7
+        ]
+      ],
+      "year": 1987,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=season&group=hitting&season=1987&sportIds=1&gameType=R&limit=2000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "detail": "MLB · 1987 regular season",
+      "questionNote": "Hitters · 1987 regular season",
+      "options": [],
+      "sourceQuery": "hitting-1987",
+      "statKey": "stolenBases",
+      "playerIds": [
+        112487,
+        121108,
+        124435,
+        115270,
+        115602,
+        120988,
+        113102,
+        120891
+      ],
+      "boardLimit": 8,
+      "boardTitle": "Top 8 MLB hitters · stolen bases · 1987 regular season",
+      "teamsByPlayer": {
+        "Vince Coleman": [
+          {
+            "name": "St. Louis Cardinals",
+            "logo": "/mlb/logos/extra-f7f511fb63a9815e9289.svg"
+          }
+        ],
+        "Harold Reynolds": [
+          {
+            "name": "Seattle Mariners",
+            "logo": "/mlb/logos/extra-f49532e31054cfb3f935.svg"
+          }
+        ],
+        "Willie Wilson": [
+          {
+            "name": "Kansas City Royals",
+            "logo": "/mlb/logos/extra-8295485b141c65ce5bc8.svg"
+          }
+        ],
+        "Tony Gwynn": [
+          {
+            "name": "San Diego Padres",
+            "logo": "/mlb/logos/extra-45fc727ca104312972e6.svg"
+          }
+        ],
+        "Billy Hatcher": [
+          {
+            "name": "Houston Astros",
+            "logo": "/mlb/logos/extra-451b8eb6912ec52ed39f.svg"
+          }
+        ],
+        "Gary Redus": [
+          {
+            "name": "Chicago White Sox",
+            "logo": "/mlb/logos/extra-f17f3790beb2a07fa51d.svg"
+          }
+        ],
+        "Eric Davis": [
+          {
+            "name": "Cincinnati Reds",
+            "logo": "/mlb/logos/extra-371216f8c3562bcfb7dc.svg"
+          }
+        ],
+        "Tim Raines Sr.": [
+          {
+            "name": "Montreal Expos",
+            "logo": "/mlb/logos/extra-0662fa652bfa202b28cf.svg"
+          }
+        ]
+      }
+    }
+  ],
+  "aliases": {},
+  "playerCatalog": "../prepared/mlb/players/mlb-058-ae9a335a60b248afa01b.json"
+}

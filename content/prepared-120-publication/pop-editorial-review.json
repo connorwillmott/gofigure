@@ -1,0 +1,2709 @@
+{
+  "reviewedAt": "2026-12-09",
+  "basis": "All 150 authored questions read and revised after independent cross-review; immutable source replay passes. This records completed editorial/source work, not a human enjoyment test or shared-browser approval.",
+  "games": [
+    {
+      "id": "POP-035",
+      "theme": "Jurassic Park · Welcome to the Park",
+      "criticalChangesAndPlayerRisk": "Replaced a 129-versus-128-minute ranking with four films at 92/124/134/147 minutes. Seven original-film character clues stay separate from later-film data. Final film-MC revision: Reported-budget pattern replaces the near-scope financial choices. Estimates63/75/93/215 grow across four recognizable films; the alternatives are runtime, worldwide ticket sales and cinema count. Spielberg remains an accessible famous-director question. Budget estimates, not asserted audited costs. The Numbers source and rounding are explicit in the reveal.",
+      "questions": [
+        {
+          "round": 1,
+          "prompt": "What do the numbers show?",
+          "answer": "Reported budget in millions of dollars",
+          "editorialAssessment": "Reported-budget pattern replaces the near-scope financial choices. Estimates63/75/93/215 grow across four recognizable films; the alternatives are runtime, worldwide ticket sales and cinema count. Spielberg remains an accessible famous-director question. Budget estimates, not asserted audited costs. The Numbers source and rounding are explicit in the reveal. Four alternatives were read for plausible scale/category and exact answer scope. Changed facts were independently replayed from the cached source responses; no browser approval is implied.",
+          "sourceFiles": [
+            "tn-jurassic.html",
+            "runtime-jurassic-0.html"
+          ],
+          "status": "Changed MC source/editorial replay complete; shared current-UI review pending",
+          "payloadSha256": "5a9d4b301e2cfca49a187014fada1d358c105499abfd9caf6423bacc40ab1fce",
+          "evidenceSha256": {
+            "tn-jurassic.html": "58e3595249f90e34df693064c77f6763bd4c7974ca080b0737afa1a5e1bca084",
+            "runtime-jurassic-0.html": "6adccbcf0d3fa207707505d805b3c507fe466fd15f0cbf01da91cd2b5b58657d"
+          }
+        },
+        {
+          "round": 2,
+          "prompt": "Who directed Jurassic Park (1993)?",
+          "answer": "Steven Spielberg",
+          "editorialAssessment": "Reported-budget pattern replaces the near-scope financial choices. Estimates63/75/93/215 grow across four recognizable films; the alternatives are runtime, worldwide ticket sales and cinema count. Spielberg remains an accessible famous-director question. Budget estimates, not asserted audited costs. The Numbers source and rounding are explicit in the reveal. Four alternatives were read for plausible scale/category and exact answer scope. Changed facts were independently replayed from the cached source responses; no browser approval is implied.",
+          "sourceFiles": [
+            "cast-jurassic.html"
+          ],
+          "status": "Changed MC source/editorial replay complete; shared current-UI review pending",
+          "payloadSha256": "864ef497a5ab1546888d94cd8298289df55a8610d7994b21ef70e502d3ac655d",
+          "evidenceSha256": {
+            "cast-jurassic.html": "6adccbcf0d3fa207707505d805b3c507fe466fd15f0cbf01da91cd2b5b58657d"
+          }
+        },
+        {
+          "round": 3,
+          "prompt": "Which film was not directed by Steven Spielberg?",
+          "answer": "Back to the Future",
+          "editorialAssessment": "All three matching entries and the named exception were source-replayed. The rule is stated directly, so players do not have to invent a hidden category.",
+          "sourceFiles": [
+            "cast-jurassic.html",
+            "jaws.html",
+            "director-et.html",
+            "cast-back.html"
+          ],
+          "status": "offline source/editorial review complete; shared UI review pending",
+          "payloadSha256": "5c1159f57f6882b5f36371e37213f0fa759e9acc8c698be5028c54f718f8cb18",
+          "evidenceSha256": {
+            "cast-jurassic.html": "6adccbcf0d3fa207707505d805b3c507fe466fd15f0cbf01da91cd2b5b58657d",
+            "jaws.html": "f1dcb9a4548145cda62694b45e4b24b728c451cd0737d71de00862b46720451b",
+            "director-et.html": "082629d84d815cebc49f0fb9e5dfa347d83f8ddf09fd9fae8d492c5e4cbe2794",
+            "cast-back.html": "932e2a784c1c5dbc6c608023dcdc410f18042584bc6903bbed724ee1b4d0503c"
+          }
+        },
+        {
+          "round": 4,
+          "prompt": "Rank from longest to shortest",
+          "answer": "Theatrical films · running time in minutes",
+          "editorialAssessment": "All four values are strictly ordered. Runtime gaps are at least seven minutes, and the film version is identified.",
+          "sourceFiles": [
+            "wr-jurassic-2.html",
+            "wr-jurassic-3.html",
+            "wr-jurassic-rebirth.html",
+            "wr-jurassic-dominion.html"
+          ],
+          "status": "offline source/editorial review complete; shared UI review pending",
+          "payloadSha256": "dab8173c7494282bc082bd250bdc78c9be7901db86d7a331a7b5abc463cc57a2",
+          "evidenceSha256": {
+            "wr-jurassic-2.html": "33984ca6e1cc87267a009fb8475f02e15628bf9e28407584c504f7895deeb76a",
+            "wr-jurassic-3.html": "9fcc941da2e16748507731c2103e9b0448870b559aa895af250dc28bc3ea3a16",
+            "wr-jurassic-rebirth.html": "e4c8f1acdba49ee8388ace5b5dc75ae02693613658a5c2c489204da66297d3b1",
+            "wr-jurassic-dominion.html": "7b847cd0484538bd0e6734053d8197a8774aeaa4ae3c3cd16057b58189ce4186"
+          }
+        },
+        {
+          "round": 5,
+          "prompt": "Name any five",
+          "answer": "Characters behind these 7 actors",
+          "editorialAssessment": "The target set is bounded before guessing, every target is in the picker, and aliases have valid targets. Gray clues define each answer; this is an explicitly stated matching puzzle, not an unexplained partial cast list.",
+          "sourceFiles": [
+            "cast-jurassic.html",
+            "wiki-jurassic.html"
+          ],
+          "status": "offline source/editorial review complete; shared UI review pending",
+          "payloadSha256": "7a45b94611d6be0e67839d85857325d196600fe47f5f4c9d869d7a6c35162da6",
+          "evidenceSha256": {
+            "cast-jurassic.html": "6adccbcf0d3fa207707505d805b3c507fe466fd15f0cbf01da91cd2b5b58657d",
+            "wiki-jurassic.html": "d58240242bfa8b2107c28eec7db31776094b30520e4a074f7fe7cd4defca3613"
+          }
+        }
+      ],
+      "publication": "Local draft only; no release approval implied",
+      "payloadSha256": "8fac002f8f07f71731845e15f9dd4f1a962f7ad8ca084415a802305cfa523f09",
+      "catalogSha256": "bbdb30e322084eb50c97fcbad80c1bbbeab6abb52b41a0c0891981c689653941"
+    },
+    {
+      "id": "POP-036",
+      "theme": "Batman · The Dark Knight",
+      "criticalChangesAndPlayerRisk": "Director exception is Batman Returns, a plausible Batman film by Tim Burton; four runtime steps are at least 12 minutes. Batman/Alfred/Joker/Gordon variants are accepted. Final film-MC revision: The billion-dollar Dark Knight gives a recognizable clue to worldwide ticket sales. US-versus-worldwide memorization is no longer asked; budget/runtime/cinema-count alternatives have different meanings. Nolan remains the second and last director-identification MC in this group. Worldwide totals are the frozen provider snapshot, nominal and including the releases it counts.",
+      "questions": [
+        {
+          "round": 1,
+          "prompt": "What do the numbers show?",
+          "answer": "Worldwide box office in millions of dollars",
+          "editorialAssessment": "The billion-dollar Dark Knight gives a recognizable clue to worldwide ticket sales. US-versus-worldwide memorization is no longer asked; budget/runtime/cinema-count alternatives have different meanings. Nolan remains the second and last director-identification MC in this group. Worldwide totals are the frozen provider snapshot, nominal and including the releases it counts. Four alternatives were read for plausible scale/category and exact answer scope. Changed facts were independently replayed from the cached source responses; no browser approval is implied.",
+          "sourceFiles": [
+            "tn-batman.html",
+            "runtime-batman-0.html"
+          ],
+          "status": "Changed MC source/editorial replay complete; shared current-UI review pending",
+          "payloadSha256": "5fe9886f28e0e632c3daff15af21ecb5e9cb349d7a50fd3b086dd4241d63a907",
+          "evidenceSha256": {
+            "tn-batman.html": "a7bddf92cc5e4887cdb063ed84756086f93d0655b1926786b9f1b2abd628aa14",
+            "runtime-batman-0.html": "2a3fe5ccc20ceeced80a4d0b502ffefc264248c71de0a24020d32b340373f4c3"
+          }
+        },
+        {
+          "round": 2,
+          "prompt": "Who directed The Dark Knight (2008)?",
+          "answer": "Christopher Nolan",
+          "editorialAssessment": "The billion-dollar Dark Knight gives a recognizable clue to worldwide ticket sales. US-versus-worldwide memorization is no longer asked; budget/runtime/cinema-count alternatives have different meanings. Nolan remains the second and last director-identification MC in this group. Worldwide totals are the frozen provider snapshot, nominal and including the releases it counts. Four alternatives were read for plausible scale/category and exact answer scope. Changed facts were independently replayed from the cached source responses; no browser approval is implied.",
+          "sourceFiles": [
+            "cast-batman.html"
+          ],
+          "status": "Changed MC source/editorial replay complete; shared current-UI review pending",
+          "payloadSha256": "b264781ff53f9664d8f3d3c6d9f31f5d9b3abc24d8e6479b0ca6667381fae5ba",
+          "evidenceSha256": {
+            "cast-batman.html": "0dcb26dde6a43b4a0499805036c60b55994bdb3be91da78909d7375d15cd2091"
+          }
+        },
+        {
+          "round": 3,
+          "prompt": "Which film was not directed by Christopher Nolan?",
+          "answer": "Batman Returns",
+          "editorialAssessment": "All three matching entries and the named exception were source-replayed. The rule is stated directly, so players do not have to invent a hidden category.",
+          "sourceFiles": [
+            "runtime-batman-1.html",
+            "cast-batman.html",
+            "director-rises.html",
+            "runtime-batman-0.html"
+          ],
+          "status": "offline source/editorial review complete; shared UI review pending",
+          "payloadSha256": "13277dec7c02b532fe2e70aae74fc9537c9f8bb6bf9621d2f45ee390fe9e9a44",
+          "evidenceSha256": {
+            "runtime-batman-1.html": "70256ccfa6bd503d091383718012ab50c2aa30d4db29bbd21a0bf911c108a48b",
+            "cast-batman.html": "0dcb26dde6a43b4a0499805036c60b55994bdb3be91da78909d7375d15cd2091",
+            "director-rises.html": "1b289088b5f984db1543d4e07c71e842b5676fc1b74bfe06203da97f29f5012a",
+            "runtime-batman-0.html": "2a3fe5ccc20ceeced80a4d0b502ffefc264248c71de0a24020d32b340373f4c3"
+          }
+        },
+        {
+          "round": 4,
+          "prompt": "Rank from longest to shortest",
+          "answer": "Theatrical films · running time in minutes",
+          "editorialAssessment": "All four values are strictly ordered. Runtime gaps are at least seven minutes, and the film version is identified.",
+          "sourceFiles": [
+            "wr-batman-0.html",
+            "wr-batman-1.html",
+            "wr-batman-2.html",
+            "wr-batman-3.html"
+          ],
+          "status": "offline source/editorial review complete; shared UI review pending",
+          "payloadSha256": "9b1bc7f64c337972c3119d48a4fd582add0bc928d47f971df079d6788e058209",
+          "evidenceSha256": {
+            "wr-batman-0.html": "688b04e1e191bfc12020846edb6eae470c02b10eb3dcec0f10954f1dd5a8347a",
+            "wr-batman-1.html": "158a8ca4c1ec5dde1e438d4e6c96e2129a0c52e56dc72bb78cea14c9c164ae5e",
+            "wr-batman-2.html": "97530cd6252ebc4b617ed766f362417df7b008b2636bc3034932353defc64b4f",
+            "wr-batman-3.html": "b19e0be3d552301e844e72d256f8fcb61c8aff38616d05be679e19685098b661"
+          }
+        },
+        {
+          "round": 5,
+          "prompt": "Name any five",
+          "answer": "Characters behind these 7 actors",
+          "editorialAssessment": "The target set is bounded before guessing, every target is in the picker, and aliases have valid targets. Gray clues define each answer; this is an explicitly stated matching puzzle, not an unexplained partial cast list.",
+          "sourceFiles": [
+            "cast-batman.html",
+            "wiki-batman.html"
+          ],
+          "status": "offline source/editorial review complete; shared UI review pending",
+          "payloadSha256": "bbae01a395df46d71eb2dbd3d8122f9e80ac36cb575a1d21625bf4556b9e5781",
+          "evidenceSha256": {
+            "cast-batman.html": "0dcb26dde6a43b4a0499805036c60b55994bdb3be91da78909d7375d15cd2091",
+            "wiki-batman.html": "97530cd6252ebc4b617ed766f362417df7b008b2636bc3034932353defc64b4f"
+          }
+        }
+      ],
+      "publication": "Local draft only; no release approval implied",
+      "payloadSha256": "7d7c1a170bee5e9be825d016bde4ea6e37a005d4487023353ead874f2e58c65f",
+      "catalogSha256": "434eeb55ac831a6787f30c6ab444c67f8550613ab5cb25ae5e59d2720fdb725d"
+    },
+    {
+      "id": "POP-037",
+      "theme": "Adele · 21",
+      "criticalChangesAndPlayerRisk": "Changed the album-membership question to When We Were Young so the opening-track answer Hello is not asked twice. First-ten boundary explicitly excludes Someone Like You; this may surprise fans, so the boundary must remain conspicuous.",
+      "questions": [
+        {
+          "round": 1,
+          "prompt": "Which song opens 25?",
+          "answer": "Hello",
+          "editorialAssessment": "Four distinct choices and one source-supported answer. The named recording, album, film or series premise defines the answer; no unsupported popularity claim.",
+          "sourceFiles": [
+            "tracks-adele-1.json"
+          ],
+          "status": "offline source/editorial review complete; shared UI review pending",
+          "payloadSha256": "6dab628d3c03d8a45d6179ab77a6cb9ae445fc5f3e0d637219fa288702a94f3a",
+          "evidenceSha256": {
+            "tracks-adele-1.json": "0a40bdbde4f8de41e33ba653c1a5d796b1f19bd892c4f76453ec85881a22f66c"
+          }
+        },
+        {
+          "round": 2,
+          "prompt": "Which of these albums includes When We Were Young?",
+          "answer": "25",
+          "editorialAssessment": "Four distinct choices and one source-supported answer. The named recording, album, film or series premise defines the answer; no unsupported popularity claim.",
+          "sourceFiles": [
+            "tracks-adele-1.json",
+            "tracks-adele-0.json",
+            "tracks-adele-2.json"
+          ],
+          "status": "offline source/editorial review complete; shared UI review pending",
+          "payloadSha256": "9c1a685a8698bfbbbfdbd0c16d64f59bb2a644b5c325ac55d3f00925c11fbe88",
+          "evidenceSha256": {
+            "tracks-adele-1.json": "0a40bdbde4f8de41e33ba653c1a5d796b1f19bd892c4f76453ec85881a22f66c",
+            "tracks-adele-0.json": "ef2f3b8cc296fd595803d648682f0ca38868ffe86d8b49a3f30281f998c16ece",
+            "tracks-adele-2.json": "ca9c7e6293e0d6e716c68c3becff2089afe1974fda7bd9d78be965d04ec424f2"
+          }
+        },
+        {
+          "round": 3,
+          "prompt": "Which song is not on 30?",
+          "answer": "Sweetest Devotion",
+          "editorialAssessment": "All three matching entries and the named exception were source-replayed. The rule is stated directly, so players do not have to invent a hidden category.",
+          "sourceFiles": [
+            "tracks-adele-2.json",
+            "tracks-adele-1.json"
+          ],
+          "status": "offline source/editorial review complete; shared UI review pending",
+          "payloadSha256": "a33a1dbdcc9ca270ddf28749d7127f168b255cb762a276dcc0080161dabb1b4a",
+          "evidenceSha256": {
+            "tracks-adele-2.json": "ca9c7e6293e0d6e716c68c3becff2089afe1974fda7bd9d78be965d04ec424f2",
+            "tracks-adele-1.json": "0a40bdbde4f8de41e33ba653c1a5d796b1f19bd892c4f76453ec85881a22f66c"
+          }
+        },
+        {
+          "round": 4,
+          "prompt": "Rank from longest to shortest",
+          "answer": "25 · song length",
+          "editorialAssessment": "All four values are strictly ordered. Exact source milliseconds establish order; display seconds are consistent. Some song-length knowledge remains a fan-level challenge.",
+          "sourceFiles": [
+            "tracks-adele-1.json"
+          ],
+          "status": "offline source/editorial review complete; shared UI review pending",
+          "payloadSha256": "71564944cbcdd8f83d1fabc5d1f4504c32c6d97a376272b18a5415f3e825d121",
+          "evidenceSha256": {
+            "tracks-adele-1.json": "0a40bdbde4f8de41e33ba653c1a5d796b1f19bd892c4f76453ec85881a22f66c"
+          }
+        },
+        {
+          "round": 5,
+          "prompt": "Name any five",
+          "answer": "First 10 tracks · 21",
+          "editorialAssessment": "The target set is bounded before guessing, every target is in the picker, and aliases have valid targets. This is a contiguous first-track set from an exact named album edition; later tracks are outside the stated board.",
+          "sourceFiles": [
+            "tracks-adele-0.json"
+          ],
+          "status": "offline source/editorial review complete; shared UI review pending",
+          "payloadSha256": "4a96bed83c8a94256e1b1d24a7214a8199a159152cda9591578f3ee7ae162f64",
+          "evidenceSha256": {
+            "tracks-adele-0.json": "ef2f3b8cc296fd595803d648682f0ca38868ffe86d8b49a3f30281f998c16ece"
+          }
+        }
+      ],
+      "publication": "Local draft only; no release approval implied",
+      "payloadSha256": "3e73396048d422494a924124db964654aaf5f5803e52edcf4500cb389864da7b",
+      "catalogSha256": "8f775453b09b6455cf53540e04f4ac8e411bce4fbb043724a9dd1d1628bd6c2a"
+    },
+    {
+      "id": "POP-038",
+      "theme": "Parks and Recreation · Pawnee",
+      "criticalChangesAndPlayerRisk": "Actor-age comparison offers Aubrey Plaza versus Aziz Ansari as plausible younger choices. Board uses eight exact actor clues and accepts familiar first names.",
+      "questions": [
+        {
+          "round": 1,
+          "prompt": "Who was youngest when Parks and Recreation first premiered?",
+          "answer": "Aubrey Plaza",
+          "editorialAssessment": "Four distinct choices and one source-supported answer. A real numerical comparison or fact is asked; no birth-year-versus-age magnitude trick.",
+          "sourceFiles": [
+            "tv-parks.json"
+          ],
+          "status": "offline source/editorial review complete; shared UI review pending",
+          "payloadSha256": "1ae5c0bdac061ef4a2105390eb95ec9f88907ce87a314e667b62f10cbdb109be",
+          "evidenceSha256": {
+            "tv-parks.json": "4be4f6018475fc662840bfe95ba959dc67edf48fb3971cf08b23457b874f190c"
+          }
+        },
+        {
+          "round": 2,
+          "prompt": "What town is the parks department based in?",
+          "answer": "Pawnee",
+          "editorialAssessment": "Four distinct choices and one source-supported answer. The named recording, album, film or series premise defines the answer; no unsupported popularity claim.",
+          "sourceFiles": [
+            "tv-parks.json"
+          ],
+          "status": "offline source/editorial review complete; shared UI review pending",
+          "payloadSha256": "58f6710512d24e9863a1725cfcaa6d9b76d171a0ade6c4d2561f61f159e3d11a",
+          "evidenceSha256": {
+            "tv-parks.json": "4be4f6018475fc662840bfe95ba959dc67edf48fb3971cf08b23457b874f190c"
+          }
+        },
+        {
+          "round": 3,
+          "prompt": "Who is not one of this show’s regular cast?",
+          "answer": "Jason Alexander",
+          "editorialAssessment": "All three matching entries and the named exception were source-replayed. The rule is stated directly, so players do not have to invent a hidden category.",
+          "sourceFiles": [
+            "tv-parks.json",
+            "tv-seinfeld.json"
+          ],
+          "status": "offline source/editorial review complete; shared UI review pending",
+          "payloadSha256": "84a1736ff7f8d8afe1ee690c96d5b75c3bcd5581b9487bd658c06399fc47a7c4",
+          "evidenceSha256": {
+            "tv-parks.json": "4be4f6018475fc662840bfe95ba959dc67edf48fb3971cf08b23457b874f190c",
+            "tv-seinfeld.json": "730ca0c8fe620182dc78c594b425aeb8e090e66fd8ea4dcc1dc57c0a4b7914d7"
+          }
+        },
+        {
+          "round": 4,
+          "prompt": "Rank from oldest to newest",
+          "answer": "TV premieres · earliest first",
+          "editorialAssessment": "All four values are strictly ordered. Full dates distinguish same-year TV premieres; character answers are not exposed.",
+          "sourceFiles": [
+            "tv-simpsons.json",
+            "tv-gilmore.json",
+            "tv-parks.json",
+            "tv-schitts.json"
+          ],
+          "status": "offline source/editorial review complete; shared UI review pending",
+          "payloadSha256": "9f41618cc1a0e501660bc5f099b10e078db9b722896db8d75573b1c32c2dac59",
+          "evidenceSha256": {
+            "tv-simpsons.json": "e86303d9cf26ef2334a656d1c2e2c7249ccabdc24417fb1e9c3d83dc9ebb1ede",
+            "tv-gilmore.json": "3a3ee5b5cd58a2a1ad5bdee0a962cbbebee65eb7ab3aade4e99af168d03def6a",
+            "tv-parks.json": "4be4f6018475fc662840bfe95ba959dc67edf48fb3971cf08b23457b874f190c",
+            "tv-schitts.json": "0f24f58ce164e641f62c9d811777d45351ba108856db9f37e458eea776d03a05"
+          }
+        },
+        {
+          "round": 5,
+          "prompt": "Name any five",
+          "answer": "Characters behind these 8 cast clues",
+          "editorialAssessment": "The target set is bounded before guessing, every target is in the picker, and aliases have valid targets. Gray clues define each answer; this is an explicitly stated matching puzzle, not an unexplained partial cast list.",
+          "sourceFiles": [
+            "tv-parks.json"
+          ],
+          "status": "offline source/editorial review complete; shared UI review pending",
+          "payloadSha256": "2f492f3defd162c875255d34260aef14050e1a2d5b2c06948fc13dc9161967e5",
+          "evidenceSha256": {
+            "tv-parks.json": "4be4f6018475fc662840bfe95ba959dc67edf48fb3971cf08b23457b874f190c"
+          }
+        }
+      ],
+      "publication": "Local draft only; no release approval implied",
+      "payloadSha256": "995a9acca7231c160b379826b1a34f5068d2955cdea2ddd340a05a4f0df5313f",
+      "catalogSha256": "7239f328f858e3d631181e5ddbdc9c123628ac11d5c86f37c4cb4232ac510eb3"
+    },
+    {
+      "id": "POP-039",
+      "theme": "Mission: Impossible · The First Mission",
+      "criticalChangesAndPlayerRisk": "Opening-weekend numbers explicitly identify Ghost Protocol’s initial limited rollout. Replaced numbered-sequel chronology with broadly separated 110/131/147/170-minute films. Final film-MC revision: Four original-film runtimes replace the initial-limited-opening comparison. Ethan Hunt versus three recognizable action heroes is more approachable than identifying Brian De Palma. Only the first Mission film overlaps the later runtime ranking, so the ranking is not copied from the MC sample. Ethan Hunt is the only directly supplied board answer.",
+      "questions": [
+        {
+          "round": 1,
+          "prompt": "What do the numbers show?",
+          "answer": "Running time in minutes",
+          "editorialAssessment": "Four original-film runtimes replace the initial-limited-opening comparison. Ethan Hunt versus three recognizable action heroes is more approachable than identifying Brian De Palma. Only the first Mission film overlaps the later runtime ranking, so the ranking is not copied from the MC sample. Ethan Hunt is the only directly supplied board answer. Four alternatives were read for plausible scale/category and exact answer scope. Changed facts were independently replayed from the cached source responses; no browser approval is implied.",
+          "sourceFiles": [
+            "wr-mission-0.html",
+            "wr-mission-1.html",
+            "wr-mission-2.html",
+            "wr-mission-3.html",
+            "tn-mission.html",
+            "runtime-mission-0.html"
+          ],
+          "status": "Changed MC source/editorial replay complete; shared current-UI review pending",
+          "payloadSha256": "ab9fa4a9ed5d33ef35300ecf92b52028a34c11995f65506f979beb0977de367a",
+          "evidenceSha256": {
+            "wr-mission-0.html": "b3a6b733ff67d9c1a94c40ced9d8c77e309e2c71ff45048c7e24da502e2a9af3",
+            "wr-mission-1.html": "3d96469395ec9b21fb07c28582ee6be28c55a36ff199ac8928d753b392d90480",
+            "wr-mission-2.html": "8eebb71c5ec368402844ceb518859a79cbaea516e604b464dd63dca97cc70fd5",
+            "wr-mission-3.html": "39111d844e5ae8251e2005190b88609bad7662e1ddb9aec7d2a579a6077e6a06",
+            "tn-mission.html": "4ebf8c5f2c0f55d2943e1173635a6f04a878265634030a5aba2d3ec31acba812",
+            "runtime-mission-0.html": "b2896d7e0aba0a476a484f0c10bc5d9a265a12df1f95ac54639f1577f4c3378a"
+          }
+        },
+        {
+          "round": 2,
+          "prompt": "Who does Tom Cruise play in Mission: Impossible?",
+          "answer": "Ethan Hunt",
+          "editorialAssessment": "Four original-film runtimes replace the initial-limited-opening comparison. Ethan Hunt versus three recognizable action heroes is more approachable than identifying Brian De Palma. Only the first Mission film overlaps the later runtime ranking, so the ranking is not copied from the MC sample. Ethan Hunt is the only directly supplied board answer. Four alternatives were read for plausible scale/category and exact answer scope. Changed facts were independently replayed from the cached source responses; no browser approval is implied.",
+          "sourceFiles": [
+            "cast-mission.html"
+          ],
+          "status": "Changed MC source/editorial replay complete; shared current-UI review pending",
+          "payloadSha256": "31512f6110f57ef28f5635599c52fb34d51cb7e6f4942bb70f76e47eac94ab17",
+          "evidenceSha256": {
+            "cast-mission.html": "b2896d7e0aba0a476a484f0c10bc5d9a265a12df1f95ac54639f1577f4c3378a"
+          }
+        },
+        {
+          "round": 3,
+          "prompt": "Which film was not directed by Brian De Palma?",
+          "answer": "The Bourne Identity",
+          "editorialAssessment": "All three matching entries and the named exception were source-replayed. The rule is stated directly, so players do not have to invent a hidden category.",
+          "sourceFiles": [
+            "cast-mission.html",
+            "director-scarface.html",
+            "director-untouchables.html",
+            "cast-bourne.html"
+          ],
+          "status": "offline source/editorial review complete; shared UI review pending",
+          "payloadSha256": "5f244445c45641f92c7eecb7bec25597d487b333ef623ea0b515e3d2fcb12cf0",
+          "evidenceSha256": {
+            "cast-mission.html": "b2896d7e0aba0a476a484f0c10bc5d9a265a12df1f95ac54639f1577f4c3378a",
+            "director-scarface.html": "09cede082a53eb5baa004bd4fb2fd61472499c39792ada34ad92b0d8d7375d5e",
+            "director-untouchables.html": "b44cb7800e0429aac2719753ea3977649cd4970579d76b8d95a1ed7ad79e1446",
+            "cast-bourne.html": "93e8f6fc091b2bb7d9179c16676230534f39643fedbdec9b66dd0a04c17e76a9"
+          }
+        },
+        {
+          "round": 4,
+          "prompt": "Rank from longest to shortest",
+          "answer": "Theatrical films · running time in minutes",
+          "editorialAssessment": "All four values are strictly ordered. Runtime gaps are at least seven minutes, and the film version is identified.",
+          "sourceFiles": [
+            "wr-mission-0.html",
+            "wr-mission-rogue.html",
+            "wr-mission-fallout.html",
+            "wr-mission-final.html"
+          ],
+          "status": "offline source/editorial review complete; shared UI review pending",
+          "payloadSha256": "ab0590116e94a86051603fee14c45b95fb7e3b2cd9730c5ee42300778195f9a0",
+          "evidenceSha256": {
+            "wr-mission-0.html": "b3a6b733ff67d9c1a94c40ced9d8c77e309e2c71ff45048c7e24da502e2a9af3",
+            "wr-mission-rogue.html": "531ca76e190e7049e156bcff816a569a0225266c7cda546b980ae90cd90f5974",
+            "wr-mission-fallout.html": "ec8eced9a14a0575afe6616eddb6facbffa9ccc6714ee0b2056d094fd752c134",
+            "wr-mission-final.html": "0ead04af840a028ea62ce491586d46b943df5d4307a15a94aaff132054d18851"
+          }
+        },
+        {
+          "round": 5,
+          "prompt": "Name any five",
+          "answer": "Characters behind these 7 actors",
+          "editorialAssessment": "The target set is bounded before guessing, every target is in the picker, and aliases have valid targets. Gray clues define each answer; this is an explicitly stated matching puzzle, not an unexplained partial cast list.",
+          "sourceFiles": [
+            "cast-mission.html",
+            "wiki-mission.html"
+          ],
+          "status": "offline source/editorial review complete; shared UI review pending",
+          "payloadSha256": "6e82f16c2a193fd93e24a3ed0aae48c2148b3e2994bb2ae92e430338d14fb3d0",
+          "evidenceSha256": {
+            "cast-mission.html": "b2896d7e0aba0a476a484f0c10bc5d9a265a12df1f95ac54639f1577f4c3378a",
+            "wiki-mission.html": "b3a6b733ff67d9c1a94c40ced9d8c77e309e2c71ff45048c7e24da502e2a9af3"
+          }
+        }
+      ],
+      "publication": "Local draft only; no release approval implied",
+      "payloadSha256": "dad5f00438dcf84ba2dda39ec903b343dcad7615392a1bdb6fd92b3a34e83d1e",
+      "catalogSha256": "36077eec56422d84515b318112097a5ce5b39dbce2b9c28fd89ab3620319bdfc"
+    },
+    {
+      "id": "POP-040",
+      "theme": "Dua Lipa · Future Nostalgia",
+      "criticalChangesAndPlayerRisk": "Featured-performer question about Miguel replaces a forced track-position pattern. Board explicitly names the available Future Nostalgia Moonlight edition and first-ten boundary.",
+      "questions": [
+        {
+          "round": 1,
+          "prompt": "Who joins Dua Lipa on Lost in Your Light?",
+          "answer": "Miguel",
+          "editorialAssessment": "Four distinct choices and one source-supported answer. The named recording, album, film or series premise defines the answer; no unsupported popularity claim.",
+          "sourceFiles": [
+            "tracks-dua-1.json"
+          ],
+          "status": "offline source/editorial review complete; shared UI review pending",
+          "payloadSha256": "2a94d4076353bb151892239086ca4e66115ae767435c3b005fe49a3505908fc2",
+          "evidenceSha256": {
+            "tracks-dua-1.json": "1add96ccea9b8038fee439eb7da70a2167990958c8c812f6dafaadc03b856296"
+          }
+        },
+        {
+          "round": 2,
+          "prompt": "Which of these albums includes New Rules?",
+          "answer": "Dua Lipa (Deluxe)",
+          "editorialAssessment": "Four distinct choices and one source-supported answer. The named recording, album, film or series premise defines the answer; no unsupported popularity claim.",
+          "sourceFiles": [
+            "tracks-dua-1.json",
+            "tracks-dua-moonlight.json",
+            "tracks-dua-2.json"
+          ],
+          "status": "offline source/editorial review complete; shared UI review pending",
+          "payloadSha256": "42afe93520b709d9e248b3d8a49b496c85d3dabf2065aa3b5cfadad414396ea3",
+          "evidenceSha256": {
+            "tracks-dua-1.json": "1add96ccea9b8038fee439eb7da70a2167990958c8c812f6dafaadc03b856296",
+            "tracks-dua-moonlight.json": "9786b595c0f4238bab725420c81dff527a49be2fc88d70517701edcca2343011",
+            "tracks-dua-2.json": "dcf305cdb925d2694b08dddcee296bc7ea8f15a1bc909b90437afcbbebaeabb4"
+          }
+        },
+        {
+          "round": 3,
+          "prompt": "Which song is not on Radical Optimism?",
+          "answer": "Last Dance",
+          "editorialAssessment": "All three matching entries and the named exception were source-replayed. The rule is stated directly, so players do not have to invent a hidden category.",
+          "sourceFiles": [
+            "tracks-dua-2.json",
+            "tracks-dua-1.json"
+          ],
+          "status": "offline source/editorial review complete; shared UI review pending",
+          "payloadSha256": "784bea23feceb76fdc38707503aee1eccc48386230e9810d37d1579b55ca7cc4",
+          "evidenceSha256": {
+            "tracks-dua-2.json": "dcf305cdb925d2694b08dddcee296bc7ea8f15a1bc909b90437afcbbebaeabb4",
+            "tracks-dua-1.json": "1add96ccea9b8038fee439eb7da70a2167990958c8c812f6dafaadc03b856296"
+          }
+        },
+        {
+          "round": 4,
+          "prompt": "Rank from longest to shortest",
+          "answer": "Dua Lipa (Deluxe) · song length",
+          "editorialAssessment": "All four values are strictly ordered. Exact source milliseconds establish order; display seconds are consistent. Some song-length knowledge remains a fan-level challenge.",
+          "sourceFiles": [
+            "tracks-dua-1.json"
+          ],
+          "status": "offline source/editorial review complete; shared UI review pending",
+          "payloadSha256": "11d93eaf329761c13670b8f9278056e86b0cebe07f46a8695ee26b417a669d0f",
+          "evidenceSha256": {
+            "tracks-dua-1.json": "1add96ccea9b8038fee439eb7da70a2167990958c8c812f6dafaadc03b856296"
+          }
+        },
+        {
+          "round": 5,
+          "prompt": "Name any five",
+          "answer": "First 10 tracks · Future Nostalgia (The Moonlight Edition)",
+          "editorialAssessment": "The target set is bounded before guessing, every target is in the picker, and aliases have valid targets. This is a contiguous first-track set from an exact named album edition; later tracks are outside the stated board.",
+          "sourceFiles": [
+            "tracks-dua-moonlight.json"
+          ],
+          "status": "offline source/editorial review complete; shared UI review pending",
+          "payloadSha256": "649ef84a8d149c55d19af34ec693a51f3f1de023baccc052a5c9cc9e4afd7b89",
+          "evidenceSha256": {
+            "tracks-dua-moonlight.json": "9786b595c0f4238bab725420c81dff527a49be2fc88d70517701edcca2343011"
+          }
+        }
+      ],
+      "publication": "Local draft only; no release approval implied",
+      "payloadSha256": "70510d8e05776c855c396e4d216e0e8248ba26a4481edb0a12866ccdfc7acad4",
+      "catalogSha256": "b0b0290802b166f82ba4ad40185bde8a6235eb288d4b34f9943b74fa538ee2a0"
+    },
+    {
+      "id": "POP-041",
+      "theme": "The Simpsons · Springfield",
+      "criticalChangesAndPlayerRisk": "Added Ned Flanders to make a seven-clue board. Repeated voice actors receive role descriptions, so Harry Shearer is not an ambiguous clue for Burns versus Flanders. Catalog repair: Charles Montgomery Burns resolves to Mr. Burns. The alias-only spelling was removed as a separate exact-match candidate, while the alias-to-canonical identity was preserved. The actual shipped resolver now accepts all 245 Pop board names and all 207 aliases.",
+      "questions": [
+        {
+          "round": 1,
+          "prompt": "Who was oldest when The Simpsons first premiered?",
+          "answer": "Julie Kavner",
+          "editorialAssessment": "Four distinct choices and one source-supported answer. A real numerical comparison or fact is asked; no birth-year-versus-age magnitude trick.",
+          "sourceFiles": [
+            "tv-simpsons.json",
+            "wiki-simpsons.html"
+          ],
+          "status": "offline source/editorial review complete; shared UI review pending",
+          "payloadSha256": "fe95f8bf65941d3cf2295e1a91abd447aa18ed88718ab4eb0ae007c06d30aa82",
+          "evidenceSha256": {
+            "tv-simpsons.json": "e86303d9cf26ef2334a656d1c2e2c7249ccabdc24417fb1e9c3d83dc9ebb1ede",
+            "wiki-simpsons.html": "38639f4e4e87846b9d810c5f211924b9c2bc184876adcf68a8171772f00fe217"
+          }
+        },
+        {
+          "round": 2,
+          "prompt": "What town is the Simpsons’ home?",
+          "answer": "Springfield",
+          "editorialAssessment": "Four distinct choices and one source-supported answer. The named recording, album, film or series premise defines the answer; no unsupported popularity claim.",
+          "sourceFiles": [
+            "tv-simpsons.json",
+            "wiki-simpsons.html"
+          ],
+          "status": "offline source/editorial review complete; shared UI review pending",
+          "payloadSha256": "d3031e4b022c5d6d01202311420b3998c5f510bf5067e60a230d5fde64730a0b",
+          "evidenceSha256": {
+            "tv-simpsons.json": "e86303d9cf26ef2334a656d1c2e2c7249ccabdc24417fb1e9c3d83dc9ebb1ede",
+            "wiki-simpsons.html": "38639f4e4e87846b9d810c5f211924b9c2bc184876adcf68a8171772f00fe217"
+          }
+        },
+        {
+          "round": 3,
+          "prompt": "Who is not one of this show’s regular cast?",
+          "answer": "Amy Poehler",
+          "editorialAssessment": "All three matching entries and the named exception were source-replayed. The rule is stated directly, so players do not have to invent a hidden category.",
+          "sourceFiles": [
+            "tv-simpsons.json",
+            "wiki-simpsons.html",
+            "tv-parks.json"
+          ],
+          "status": "offline source/editorial review complete; shared UI review pending",
+          "payloadSha256": "bdd268932edcf926517b76f762e99c4626c93e59a781568b58ba991ea898b675",
+          "evidenceSha256": {
+            "tv-simpsons.json": "e86303d9cf26ef2334a656d1c2e2c7249ccabdc24417fb1e9c3d83dc9ebb1ede",
+            "wiki-simpsons.html": "38639f4e4e87846b9d810c5f211924b9c2bc184876adcf68a8171772f00fe217",
+            "tv-parks.json": "4be4f6018475fc662840bfe95ba959dc67edf48fb3971cf08b23457b874f190c"
+          }
+        },
+        {
+          "round": 4,
+          "prompt": "Rank from oldest to newest",
+          "answer": "TV premieres · earliest first",
+          "editorialAssessment": "All four values are strictly ordered. Full dates distinguish same-year TV premieres; character answers are not exposed.",
+          "sourceFiles": [
+            "tv-simpsons.json",
+            "tv-spongebob.json",
+            "tv-gilmore.json",
+            "tv-schitts.json"
+          ],
+          "status": "offline source/editorial review complete; shared UI review pending",
+          "payloadSha256": "47b6a56997165c762c7f448db003dc197e741c65c27b5692e6063bf57caf85b3",
+          "evidenceSha256": {
+            "tv-simpsons.json": "e86303d9cf26ef2334a656d1c2e2c7249ccabdc24417fb1e9c3d83dc9ebb1ede",
+            "tv-spongebob.json": "3ed202c2cd12b304451641865f42b18df736a9d9c86101c1d7c2f5104c522609",
+            "tv-gilmore.json": "3a3ee5b5cd58a2a1ad5bdee0a962cbbebee65eb7ab3aade4e99af168d03def6a",
+            "tv-schitts.json": "0f24f58ce164e641f62c9d811777d45351ba108856db9f37e458eea776d03a05"
+          }
+        },
+        {
+          "round": 5,
+          "prompt": "Name any five",
+          "answer": "Characters behind these 7 cast clues",
+          "editorialAssessment": "The target set is bounded before guessing, every target is in the picker, and aliases have valid targets. Gray clues define each answer; this is an explicitly stated matching puzzle, not an unexplained partial cast list. Catalog repair: Charles Montgomery Burns resolves to Mr. Burns. The alias-only spelling was removed as a separate exact-match candidate, while the alias-to-canonical identity was preserved. The actual shipped resolver now accepts all 245 Pop board names and all 207 aliases.",
+          "sourceFiles": [
+            "tv-simpsons.json",
+            "wiki-simpsons.html",
+            "wiki-simpsons.html"
+          ],
+          "status": "offline source/editorial review complete; shared UI review pending",
+          "payloadSha256": "d7598ace2132d768778eb7c79db26ae3cb89ce3f0ad3388528991d13b8e2503a",
+          "evidenceSha256": {
+            "tv-simpsons.json": "e86303d9cf26ef2334a656d1c2e2c7249ccabdc24417fb1e9c3d83dc9ebb1ede",
+            "wiki-simpsons.html": "38639f4e4e87846b9d810c5f211924b9c2bc184876adcf68a8171772f00fe217"
+          }
+        }
+      ],
+      "publication": "Local draft only; no release approval implied",
+      "payloadSha256": "2142aca5b993c728f5bb302faae62271e515d7a75d15c8e72c883895240e99ac",
+      "catalogSha256": "2ec4da4347283fbc2e4d74aeed1c981537d081dae30c2a748f664e023415a0d4"
+    },
+    {
+      "id": "POP-042",
+      "theme": "Star Trek · A New Crew",
+      "criticalChangesAndPlayerRisk": "Used unnumbered subtitles for a four-decade release chronology rather than a two-minute runtime distinction. Kirk/Bones/Uhura/Sulu/Chekov aliases are accepted. Final film-MC revision: The iconic NCC-1701 registry is sourced to the official Star Trek reference, with the classic/original ship boundary explicit. Vulcan asks familiar story knowledge rather than another director credit. Later letter-suffixed Enterprises are outside the registry question. Spock is the single named hidden character exposed by the lore prompt.",
+      "questions": [
+        {
+          "round": 1,
+          "prompt": "Which registry is painted on the classic U.S.S. Enterprise?",
+          "answer": "NCC-1701",
+          "editorialAssessment": "The iconic NCC-1701 registry is sourced to the official Star Trek reference, with the classic/original ship boundary explicit. Vulcan asks familiar story knowledge rather than another director credit. Later letter-suffixed Enterprises are outside the registry question. Spock is the single named hidden character exposed by the lore prompt. Four alternatives were read for plausible scale/category and exact answer scope. Changed facts were independently replayed from the cached source responses; no browser approval is implied.",
+          "sourceFiles": [
+            "official-enterprise.html",
+            "wiki-enterprise.html"
+          ],
+          "status": "Changed MC source/editorial replay complete; shared current-UI review pending",
+          "payloadSha256": "5ca9763dd51a733f359f5396255e1a95fb859c67130e09f0b2cfab683c4d9f08",
+          "evidenceSha256": {
+            "official-enterprise.html": "7101cb42188fdf82f4e19858f20c0c18ae0187daa1bcdbfd3a2488a0a154549c",
+            "wiki-enterprise.html": "2ac23c8b9274e9bd487af40013000e2b0b8fce94208caab51c1d6124a74d67b6"
+          }
+        },
+        {
+          "round": 2,
+          "prompt": "Which planet is Spock from?",
+          "answer": "Vulcan",
+          "editorialAssessment": "The iconic NCC-1701 registry is sourced to the official Star Trek reference, with the classic/original ship boundary explicit. Vulcan asks familiar story knowledge rather than another director credit. Later letter-suffixed Enterprises are outside the registry question. Spock is the single named hidden character exposed by the lore prompt. Four alternatives were read for plausible scale/category and exact answer scope. Changed facts were independently replayed from the cached source responses; no browser approval is implied.",
+          "sourceFiles": [
+            "wr-trek-2009.html"
+          ],
+          "status": "Changed MC source/editorial replay complete; shared current-UI review pending",
+          "payloadSha256": "0a30daf4e4ae0f61d8c8183b53f731adc4d1445f26081bf5ef76801aacdee747",
+          "evidenceSha256": {
+            "wr-trek-2009.html": "274cc97da812f6af03c9ee37f7487af776b04a6bff895435d6827ff9298bbb06"
+          }
+        },
+        {
+          "round": 3,
+          "prompt": "Which film was not directed by J.J. Abrams?",
+          "answer": "Star Trek Beyond",
+          "editorialAssessment": "All three matching entries and the named exception were source-replayed. The rule is stated directly, so players do not have to invent a hidden category.",
+          "sourceFiles": [
+            "cast-trek.html",
+            "director-into-darkness.html",
+            "director-force-awakens.html",
+            "director-beyond.html"
+          ],
+          "status": "offline source/editorial review complete; shared UI review pending",
+          "payloadSha256": "4f8c574fd7b7f5c966cd1b2101fd5028f4c465677ccc31324094805823b3a997",
+          "evidenceSha256": {
+            "cast-trek.html": "822019dab3c8bd2b5e28abf19d07b6149a3a52cb6474a93a1b9ae8fd9dde09b7",
+            "director-into-darkness.html": "4f4e8d404ac9f8478f7c3dc4f56932d19137a2034f82f9199542c04624d1392d",
+            "director-force-awakens.html": "514c59e53492b1b736f28ef1edc363bf9e48735da147a563a31327b31e85a2a3",
+            "director-beyond.html": "8786cfcdc776b06349caa34e17ecb9e6c6bd8a2ad61f7ccaa99d4d2adaa1b614"
+          }
+        },
+        {
+          "round": 4,
+          "prompt": "Rank from oldest to newest",
+          "answer": "Star Trek films · first release",
+          "editorialAssessment": "All four values are strictly ordered. Original release years are used with year-free labels.",
+          "sourceFiles": [
+            "tn-trek.html"
+          ],
+          "status": "offline source/editorial review complete; shared UI review pending",
+          "payloadSha256": "8bd741d79d800b2f344af0ed7c90ddfde8240f6c278aebb3c3c59951e6d6d299",
+          "evidenceSha256": {
+            "tn-trek.html": "a4a3c8beaa2f04fdfb24a2f09b25445fe45aec50a4539e64ee9933d56bb94740"
+          }
+        },
+        {
+          "round": 5,
+          "prompt": "Name any five",
+          "answer": "Characters behind these 7 actors",
+          "editorialAssessment": "The target set is bounded before guessing, every target is in the picker, and aliases have valid targets. Gray clues define each answer; this is an explicitly stated matching puzzle, not an unexplained partial cast list.",
+          "sourceFiles": [
+            "cast-trek.html",
+            "wiki-trek.html"
+          ],
+          "status": "offline source/editorial review complete; shared UI review pending",
+          "payloadSha256": "2c95e037d08beb69f29804e1b8dbf32c7b315be28f32451550f72c9459db2aef",
+          "evidenceSha256": {
+            "cast-trek.html": "822019dab3c8bd2b5e28abf19d07b6149a3a52cb6474a93a1b9ae8fd9dde09b7",
+            "wiki-trek.html": "1e64a3fcf2e953fa2d014247aaf77665bf5e6fe9798b2d6d9dc4d06babea5f8e"
+          }
+        }
+      ],
+      "publication": "Local draft only; no release approval implied",
+      "payloadSha256": "01143103edde59245afca700b771187e0078d582af7bcb1cd85e667040d1f7cf",
+      "catalogSha256": "99ac8d963e5197bb9eb0aef9b764de3199991c15d4cb9cdad013432868bcc9d8"
+    },
+    {
+      "id": "POP-043",
+      "theme": "Sabrina Carpenter · Short n’ Sweet",
+      "criticalChangesAndPlayerRisk": "Supporting albums supply all early song questions. The first-ten Short n’ Sweet boundary excludes its two later tracks; the game never claims these are the artist’s top ten hits.",
+      "questions": [
+        {
+          "round": 1,
+          "prompt": "Which song opens emails i can't send?",
+          "answer": "emails i can't send",
+          "editorialAssessment": "Four distinct choices and one source-supported answer. The named recording, album, film or series premise defines the answer; no unsupported popularity claim.",
+          "sourceFiles": [
+            "tracks-sabrina-1.json"
+          ],
+          "status": "offline source/editorial review complete; shared UI review pending",
+          "payloadSha256": "4c3a3fb3bea9d2260d4ceed30caa2c47a830142008540394f4f427cf446a5f5f",
+          "evidenceSha256": {
+            "tracks-sabrina-1.json": "03ee435359c0ebb8da2b9a092d5c8e4f8ebeec27aacf753c365822c734b986d0"
+          }
+        },
+        {
+          "round": 2,
+          "prompt": "Which of these albums includes Nonsense?",
+          "answer": "emails i can't send",
+          "editorialAssessment": "Four distinct choices and one source-supported answer. The named recording, album, film or series premise defines the answer; no unsupported popularity claim.",
+          "sourceFiles": [
+            "tracks-sabrina-1.json",
+            "tracks-sabrina-0.json",
+            "tracks-sabrina-2.json"
+          ],
+          "status": "offline source/editorial review complete; shared UI review pending",
+          "payloadSha256": "efafc1d218ba814cefddb4ab83936337a27bc700f7355864af6098417c918396",
+          "evidenceSha256": {
+            "tracks-sabrina-1.json": "03ee435359c0ebb8da2b9a092d5c8e4f8ebeec27aacf753c365822c734b986d0",
+            "tracks-sabrina-0.json": "2f8162f06d580e78c74946d3f94b7a0c7833e71241518ef52c87c087fbab0f8a",
+            "tracks-sabrina-2.json": "aee8254665600a71ab6a9f3f6cd6e1886868b58909ba080dfe6acc85019cb05a"
+          }
+        },
+        {
+          "round": 3,
+          "prompt": "Which song is not on Singular Act I?",
+          "answer": "decode",
+          "editorialAssessment": "All three matching entries and the named exception were source-replayed. The rule is stated directly, so players do not have to invent a hidden category.",
+          "sourceFiles": [
+            "tracks-sabrina-2.json",
+            "tracks-sabrina-1.json"
+          ],
+          "status": "offline source/editorial review complete; shared UI review pending",
+          "payloadSha256": "2f0dd78960b4405bef01a2902c941b1fc40cdbdc8e72e3818530308b69e23460",
+          "evidenceSha256": {
+            "tracks-sabrina-2.json": "aee8254665600a71ab6a9f3f6cd6e1886868b58909ba080dfe6acc85019cb05a",
+            "tracks-sabrina-1.json": "03ee435359c0ebb8da2b9a092d5c8e4f8ebeec27aacf753c365822c734b986d0"
+          }
+        },
+        {
+          "round": 4,
+          "prompt": "Rank from longest to shortest",
+          "answer": "emails i can't send · song length",
+          "editorialAssessment": "All four values are strictly ordered. Exact source milliseconds establish order; display seconds are consistent. Some song-length knowledge remains a fan-level challenge.",
+          "sourceFiles": [
+            "tracks-sabrina-1.json"
+          ],
+          "status": "offline source/editorial review complete; shared UI review pending",
+          "payloadSha256": "141d19e671876ba91e273e013604349ebc0a578befb0e64b45da74928471c352",
+          "evidenceSha256": {
+            "tracks-sabrina-1.json": "03ee435359c0ebb8da2b9a092d5c8e4f8ebeec27aacf753c365822c734b986d0"
+          }
+        },
+        {
+          "round": 5,
+          "prompt": "Name any five",
+          "answer": "First 10 tracks · Short n' Sweet",
+          "editorialAssessment": "The target set is bounded before guessing, every target is in the picker, and aliases have valid targets. This is a contiguous first-track set from an exact named album edition; later tracks are outside the stated board.",
+          "sourceFiles": [
+            "tracks-sabrina-0.json"
+          ],
+          "status": "offline source/editorial review complete; shared UI review pending",
+          "payloadSha256": "cda80e1b3a6e874ba2790cf5824336b3169ff90f5e9d4f22c6383c5adcc61bda",
+          "evidenceSha256": {
+            "tracks-sabrina-0.json": "2f8162f06d580e78c74946d3f94b7a0c7833e71241518ef52c87c087fbab0f8a"
+          }
+        }
+      ],
+      "publication": "Local draft only; no release approval implied",
+      "payloadSha256": "8fb4bcd623d1c7cf845944c526cbd86df5a6d40d329d4af7283f8e3c683ed684",
+      "catalogSha256": "e3fd4fb39992c49220a2f0e68604c4fb65d8101f62a2af974a72d1e1499ddb80"
+    },
+    {
+      "id": "POP-044",
+      "theme": "Schitt’s Creek · The Rose Family",
+      "criticalChangesAndPlayerRisk": "Direct age choices for Eugene Levy all sit on a plausible older-adult scale. Eight familiar character targets include accepted first names; no one is expected to infer an unexplained cast cutoff.",
+      "questions": [
+        {
+          "round": 1,
+          "prompt": "How old was Eugene Levy when Schitt's Creek premiered in 2015?",
+          "answer": "68",
+          "editorialAssessment": "Four distinct choices and one source-supported answer. A real numerical comparison or fact is asked; no birth-year-versus-age magnitude trick.",
+          "sourceFiles": [
+            "tv-schitts.json"
+          ],
+          "status": "offline source/editorial review complete; shared UI review pending",
+          "payloadSha256": "c70c4505177830df4f1e0b1b9a04af1201559c385eced0ecffe23918ed303c43",
+          "evidenceSha256": {
+            "tv-schitts.json": "0f24f58ce164e641f62c9d811777d45351ba108856db9f37e458eea776d03a05"
+          }
+        },
+        {
+          "round": 2,
+          "prompt": "What business made Johnny Rose rich?",
+          "answer": "Video rental stores",
+          "editorialAssessment": "Four distinct choices and one source-supported answer. The named recording, album, film or series premise defines the answer; no unsupported popularity claim.",
+          "sourceFiles": [
+            "tv-schitts.json"
+          ],
+          "status": "offline source/editorial review complete; shared UI review pending",
+          "payloadSha256": "93c0dc3f6f79ca328afa4e9c2765897cf8fee98dd7e4f0cfc008e0c6f162396d",
+          "evidenceSha256": {
+            "tv-schitts.json": "0f24f58ce164e641f62c9d811777d45351ba108856db9f37e458eea776d03a05"
+          }
+        },
+        {
+          "round": 3,
+          "prompt": "Who is not one of this show’s regular cast?",
+          "answer": "Ty Burrell",
+          "editorialAssessment": "All three matching entries and the named exception were source-replayed. The rule is stated directly, so players do not have to invent a hidden category.",
+          "sourceFiles": [
+            "tv-schitts.json",
+            "tv-modern.json"
+          ],
+          "status": "offline source/editorial review complete; shared UI review pending",
+          "payloadSha256": "927078f9d84f6a2f83d3206221ea351543f5beb0863a77c75821799b3f7a760e",
+          "evidenceSha256": {
+            "tv-schitts.json": "0f24f58ce164e641f62c9d811777d45351ba108856db9f37e458eea776d03a05",
+            "tv-modern.json": "fc7c0b41d7501c2cf75570874c733d5e1996b2e15cd121f5fae16ec0aa88e9ed"
+          }
+        },
+        {
+          "round": 4,
+          "prompt": "Rank from oldest to newest",
+          "answer": "TV premieres · earliest first",
+          "editorialAssessment": "All four values are strictly ordered. Full dates distinguish same-year TV premieres; character answers are not exposed.",
+          "sourceFiles": [
+            "tv-spongebob.json",
+            "tv-gilmore.json",
+            "tv-modern.json",
+            "tv-schitts.json"
+          ],
+          "status": "offline source/editorial review complete; shared UI review pending",
+          "payloadSha256": "56d8fd8f9672c080f0dd4ec5dcb935d36a47e32797b87eb5b7577c5d0416e8a4",
+          "evidenceSha256": {
+            "tv-spongebob.json": "3ed202c2cd12b304451641865f42b18df736a9d9c86101c1d7c2f5104c522609",
+            "tv-gilmore.json": "3a3ee5b5cd58a2a1ad5bdee0a962cbbebee65eb7ab3aade4e99af168d03def6a",
+            "tv-modern.json": "fc7c0b41d7501c2cf75570874c733d5e1996b2e15cd121f5fae16ec0aa88e9ed",
+            "tv-schitts.json": "0f24f58ce164e641f62c9d811777d45351ba108856db9f37e458eea776d03a05"
+          }
+        },
+        {
+          "round": 5,
+          "prompt": "Name any five",
+          "answer": "Characters behind these 8 cast clues",
+          "editorialAssessment": "The target set is bounded before guessing, every target is in the picker, and aliases have valid targets. Gray clues define each answer; this is an explicitly stated matching puzzle, not an unexplained partial cast list.",
+          "sourceFiles": [
+            "tv-schitts.json"
+          ],
+          "status": "offline source/editorial review complete; shared UI review pending",
+          "payloadSha256": "952ca0d3560ff380abd03aee989a7833d1e376e181f87bbee9e5b0d4e89b0bdb",
+          "evidenceSha256": {
+            "tv-schitts.json": "0f24f58ce164e641f62c9d811777d45351ba108856db9f37e458eea776d03a05"
+          }
+        }
+      ],
+      "publication": "Local draft only; no release approval implied",
+      "payloadSha256": "71e5ce3bc72adc93e4e17d7548ac732f4e9662901376c0e013e287530537f24b",
+      "catalogSha256": "ea72697919ab714176e4bcbe2daf47baae1d34213d77ae360630fbd83c1171f9"
+    },
+    {
+      "id": "POP-045",
+      "theme": "James Bond · Skyfall",
+      "criticalChangesAndPlayerRisk": "Replaced Casino Royale/Skyfall’s one-minute gap with 106/130/143/163-minute Bond films. Casino Royale’s 2006 identity is explicit in the financial context; a 1967 link collision was rejected. Final film-MC revision: Budget estimates replace the distinction between domestic/worldwide/opening grosses. The lead-actor question offers four actors who have played Bond, with Skyfall’s 2012 identity explicit. Reported budgets can differ across providers. The answer is pinned to The Numbers; only James Bond is exposed as a final-board character.",
+      "questions": [
+        {
+          "round": 1,
+          "prompt": "What do the numbers show?",
+          "answer": "Reported budget in millions of dollars",
+          "editorialAssessment": "Budget estimates replace the distinction between domestic/worldwide/opening grosses. The lead-actor question offers four actors who have played Bond, with Skyfall’s 2012 identity explicit. Reported budgets can differ across providers. The answer is pinned to The Numbers; only James Bond is exposed as a final-board character. Four alternatives were read for plausible scale/category and exact answer scope. Changed facts were independently replayed from the cached source responses; no browser approval is implied.",
+          "sourceFiles": [
+            "tn-bond.html",
+            "runtime-bond-1.html"
+          ],
+          "status": "Changed MC source/editorial replay complete; shared current-UI review pending",
+          "payloadSha256": "02096361c432cd7116540b9db1b309ed1aa917e55a7810833732c70e31e73960",
+          "evidenceSha256": {
+            "tn-bond.html": "f548f7a463878216340dbe8e5b144779ddb1fb1218d21347fac27cd5fd149a97",
+            "runtime-bond-1.html": "7cd3586eb79f963096a9c2666e8b7814f889fdd7158e1c0a2127c53d99716491"
+          }
+        },
+        {
+          "round": 2,
+          "prompt": "Who plays James Bond in Skyfall?",
+          "answer": "Daniel Craig",
+          "editorialAssessment": "Budget estimates replace the distinction between domestic/worldwide/opening grosses. The lead-actor question offers four actors who have played Bond, with Skyfall’s 2012 identity explicit. Reported budgets can differ across providers. The answer is pinned to The Numbers; only James Bond is exposed as a final-board character. Four alternatives were read for plausible scale/category and exact answer scope. Changed facts were independently replayed from the cached source responses; no browser approval is implied.",
+          "sourceFiles": [
+            "cast-bond.html"
+          ],
+          "status": "Changed MC source/editorial replay complete; shared current-UI review pending",
+          "payloadSha256": "49306e450738086fe31695deb20c492ae66b3e4af9f1d38d390faa0112eb6162",
+          "evidenceSha256": {
+            "cast-bond.html": "7d93068146c72ce5bd079d36dbb1e2fec8e1b02b3811ae8dc0fe6429da5ad126"
+          }
+        },
+        {
+          "round": 3,
+          "prompt": "Which film was not directed by Sam Mendes?",
+          "answer": "Casino Royale (2006)",
+          "editorialAssessment": "All three matching entries and the named exception were source-replayed. The rule is stated directly, so players do not have to invent a hidden category.",
+          "sourceFiles": [
+            "cast-bond.html",
+            "director-spectre.html",
+            "director-1917.html",
+            "wr-bond-0.html"
+          ],
+          "status": "offline source/editorial review complete; shared UI review pending",
+          "payloadSha256": "4c6c38c0eedf3b3cfc3f62d86a0d1433fff96f1e881b09d7bd85136a4c79f129",
+          "evidenceSha256": {
+            "cast-bond.html": "7d93068146c72ce5bd079d36dbb1e2fec8e1b02b3811ae8dc0fe6429da5ad126",
+            "director-spectre.html": "51c1f7f7b5eb412eed0f9725f49636163d0829debb110d80f1c941469cac9912",
+            "director-1917.html": "eaa10e6d0c2df559b6a8490b453cdc3bdb889d5066cd72be5d716e7086c212fb",
+            "wr-bond-0.html": "6560be71f6a8f4edbf94dee4489f89ec57f21749f701819243ec7785c37665cb"
+          }
+        },
+        {
+          "round": 4,
+          "prompt": "Rank from longest to shortest",
+          "answer": "Theatrical films · running time in minutes",
+          "editorialAssessment": "All four values are strictly ordered. Runtime gaps are at least seven minutes, and the film version is identified.",
+          "sourceFiles": [
+            "wr-bond-1.html",
+            "wr-bond-goldeneye.html",
+            "wr-bond-2.html",
+            "wr-bond-notime.html"
+          ],
+          "status": "offline source/editorial review complete; shared UI review pending",
+          "payloadSha256": "fdb3ce93ad75b8350a1426c0796e20d00da45ad79ce285c5c1db4efa71c88dec",
+          "evidenceSha256": {
+            "wr-bond-1.html": "78077e5ce84f0c61172b6d980b8d683d09e345974d42d99bf8dce097dd65143a",
+            "wr-bond-goldeneye.html": "3861ea738104ff581d3c559c13977180392516164884a29a133d4c4b50fe48eb",
+            "wr-bond-2.html": "f71105a164312d8edc94ed1f2129ab5b60a8ad0560519ac72dad26a34eb9a2f7",
+            "wr-bond-notime.html": "79a75386308d14b15f53b3822401a4aab1a04740548ba919c628aeedc10f2d5d"
+          }
+        },
+        {
+          "round": 5,
+          "prompt": "Name any five",
+          "answer": "Characters behind these 7 actors",
+          "editorialAssessment": "The target set is bounded before guessing, every target is in the picker, and aliases have valid targets. Gray clues define each answer; this is an explicitly stated matching puzzle, not an unexplained partial cast list.",
+          "sourceFiles": [
+            "cast-bond.html",
+            "wiki-bond.html"
+          ],
+          "status": "offline source/editorial review complete; shared UI review pending",
+          "payloadSha256": "cbdc0924ef5c16c83f4492797e6c0fd2386099e9d407b9c04e3ca2b82120acd8",
+          "evidenceSha256": {
+            "cast-bond.html": "7d93068146c72ce5bd079d36dbb1e2fec8e1b02b3811ae8dc0fe6429da5ad126",
+            "wiki-bond.html": "f71105a164312d8edc94ed1f2129ab5b60a8ad0560519ac72dad26a34eb9a2f7"
+          }
+        }
+      ],
+      "publication": "Local draft only; no release approval implied",
+      "payloadSha256": "5f4be2ce519c4e60ce607bf71d3b41b82c725146b761f3cf096ee56bf9ce50da",
+      "catalogSha256": "2642578d8109279575c46a114b8618ccd04b1b119c59c0aa69f10632fa35547f"
+    },
+    {
+      "id": "POP-046",
+      "theme": "Fleetwood Mac · Rumours",
+      "criticalChangesAndPlayerRisk": "Only this day and Mamma Mia retain a longest-recording opener, rather than repeating it across five music days. Fleetwood Mac 1975 and Tusk support early rounds; Rumours first ten stays unrevealed.",
+      "questions": [
+        {
+          "round": 1,
+          "prompt": "Which of these songs is longest on Fleetwood Mac?",
+          "answer": "World Turning",
+          "editorialAssessment": "Four distinct choices and one source-supported answer. The named recording, album, film or series premise defines the answer; no unsupported popularity claim.",
+          "sourceFiles": [
+            "tracks-fleetwood-1.json"
+          ],
+          "status": "offline source/editorial review complete; shared UI review pending",
+          "payloadSha256": "b768073cdc1230f346a8f6ca65e2630bbe1d4847c6d59b4aaa0e740164fa77bf",
+          "evidenceSha256": {
+            "tracks-fleetwood-1.json": "c209c6dc1958e84a245c4094b94ef1b3f94d9333f5b7da4db87a4a1ebb304842"
+          }
+        },
+        {
+          "round": 2,
+          "prompt": "Which of these albums includes Rhiannon?",
+          "answer": "Fleetwood Mac",
+          "editorialAssessment": "Four distinct choices and one source-supported answer. The named recording, album, film or series premise defines the answer; no unsupported popularity claim.",
+          "sourceFiles": [
+            "tracks-fleetwood-1.json",
+            "tracks-fleetwood-0.json",
+            "tracks-fleetwood-2.json"
+          ],
+          "status": "offline source/editorial review complete; shared UI review pending",
+          "payloadSha256": "e07d23e18feda70ab8fa612fa31ec892fa00c292e7e0e383b97a524131e312a7",
+          "evidenceSha256": {
+            "tracks-fleetwood-1.json": "c209c6dc1958e84a245c4094b94ef1b3f94d9333f5b7da4db87a4a1ebb304842",
+            "tracks-fleetwood-0.json": "115bdc530bc930e45efa265110e018fd056aa9a9eaec7ca2bae65f41ced24233",
+            "tracks-fleetwood-2.json": "3c237d88136bb5888a6b145a6e54ccde261236e1e0c5c56e48ff7e8f91d8ea37"
+          }
+        },
+        {
+          "round": 3,
+          "prompt": "Which song is not on Tusk (Remastered)?",
+          "answer": "I'm So Afraid",
+          "editorialAssessment": "All three matching entries and the named exception were source-replayed. The rule is stated directly, so players do not have to invent a hidden category.",
+          "sourceFiles": [
+            "tracks-fleetwood-2.json",
+            "tracks-fleetwood-1.json"
+          ],
+          "status": "offline source/editorial review complete; shared UI review pending",
+          "payloadSha256": "12c1001038e50226eea35321e0f1bb634129b12019a55555a37e6e21599504cf",
+          "evidenceSha256": {
+            "tracks-fleetwood-2.json": "3c237d88136bb5888a6b145a6e54ccde261236e1e0c5c56e48ff7e8f91d8ea37",
+            "tracks-fleetwood-1.json": "c209c6dc1958e84a245c4094b94ef1b3f94d9333f5b7da4db87a4a1ebb304842"
+          }
+        },
+        {
+          "round": 4,
+          "prompt": "Rank from longest to shortest",
+          "answer": "Fleetwood Mac · song length",
+          "editorialAssessment": "All four values are strictly ordered. Exact source milliseconds establish order; display seconds are consistent. Some song-length knowledge remains a fan-level challenge.",
+          "sourceFiles": [
+            "tracks-fleetwood-1.json"
+          ],
+          "status": "offline source/editorial review complete; shared UI review pending",
+          "payloadSha256": "3b3050219f4480dd90a7bc5861e4beea1cb2a69c8089b049efd72dbd7adc0d53",
+          "evidenceSha256": {
+            "tracks-fleetwood-1.json": "c209c6dc1958e84a245c4094b94ef1b3f94d9333f5b7da4db87a4a1ebb304842"
+          }
+        },
+        {
+          "round": 5,
+          "prompt": "Name any five",
+          "answer": "First 10 tracks · Rumours",
+          "editorialAssessment": "The target set is bounded before guessing, every target is in the picker, and aliases have valid targets. This is a contiguous first-track set from an exact named album edition; later tracks are outside the stated board.",
+          "sourceFiles": [
+            "tracks-fleetwood-0.json"
+          ],
+          "status": "offline source/editorial review complete; shared UI review pending",
+          "payloadSha256": "548c217d8bb1896965db912df8222b8716fe7974a077c34d637db0f25312d8c6",
+          "evidenceSha256": {
+            "tracks-fleetwood-0.json": "115bdc530bc930e45efa265110e018fd056aa9a9eaec7ca2bae65f41ced24233"
+          }
+        }
+      ],
+      "publication": "Local draft only; no release approval implied",
+      "payloadSha256": "4bc13d1af5b17b55375b44f4b29314220cd6e33bbb274d133f5604c3e1149b69",
+      "catalogSha256": "96517427ba5bf7d9bb7cddee589fc70338046645ed17fdfc718acbab9b168988"
+    },
+    {
+      "id": "POP-047",
+      "theme": "Gilmore Girls · Stars Hollow",
+      "criticalChangesAndPlayerRisk": "Oldest/youngest actor comparison and TV-premiere ranking use different entities. Lorelai/Rory/Emily/Richard remain distinct, with no ambiguous Gilmore-surname shortcut.",
+      "questions": [
+        {
+          "round": 1,
+          "prompt": "Who was youngest when Gilmore Girls first premiered?",
+          "answer": "Alexis Bledel",
+          "editorialAssessment": "Four distinct choices and one source-supported answer. A real numerical comparison or fact is asked; no birth-year-versus-age magnitude trick.",
+          "sourceFiles": [
+            "tv-gilmore.json"
+          ],
+          "status": "offline source/editorial review complete; shared UI review pending",
+          "payloadSha256": "b650fe1d6352efb4ff6bceb3a3e3490ca1d4a699efd8c1b66102291735571df7",
+          "evidenceSha256": {
+            "tv-gilmore.json": "3a3ee5b5cd58a2a1ad5bdee0a962cbbebee65eb7ab3aade4e99af168d03def6a"
+          }
+        },
+        {
+          "round": 2,
+          "prompt": "What is Lorelai and Rory’s town called?",
+          "answer": "Stars Hollow",
+          "editorialAssessment": "Four distinct choices and one source-supported answer. The named recording, album, film or series premise defines the answer; no unsupported popularity claim.",
+          "sourceFiles": [
+            "tv-gilmore.json"
+          ],
+          "status": "offline source/editorial review complete; shared UI review pending",
+          "payloadSha256": "9f8f886f455f1ac5aa794feb7bed968b4d3620d9ac72b3217e56c893875921e1",
+          "evidenceSha256": {
+            "tv-gilmore.json": "3a3ee5b5cd58a2a1ad5bdee0a962cbbebee65eb7ab3aade4e99af168d03def6a"
+          }
+        },
+        {
+          "round": 3,
+          "prompt": "Who is not one of this show’s regular cast?",
+          "answer": "Nick Offerman",
+          "editorialAssessment": "All three matching entries and the named exception were source-replayed. The rule is stated directly, so players do not have to invent a hidden category.",
+          "sourceFiles": [
+            "tv-gilmore.json",
+            "tv-parks.json"
+          ],
+          "status": "offline source/editorial review complete; shared UI review pending",
+          "payloadSha256": "9ca5ec08c0056aca6b33af475aa39ae21c59b54d8a5fe1267f7f5f7b29ab2421",
+          "evidenceSha256": {
+            "tv-gilmore.json": "3a3ee5b5cd58a2a1ad5bdee0a962cbbebee65eb7ab3aade4e99af168d03def6a",
+            "tv-parks.json": "4be4f6018475fc662840bfe95ba959dc67edf48fb3971cf08b23457b874f190c"
+          }
+        },
+        {
+          "round": 4,
+          "prompt": "Rank from oldest to newest",
+          "answer": "TV premieres · earliest first",
+          "editorialAssessment": "All four values are strictly ordered. Full dates distinguish same-year TV premieres; character answers are not exposed.",
+          "sourceFiles": [
+            "tv-spongebob.json",
+            "tv-gilmore.json",
+            "tv-modern.json",
+            "tv-ted.json"
+          ],
+          "status": "offline source/editorial review complete; shared UI review pending",
+          "payloadSha256": "e3a7491d1ead034847268192256a72a1d21cd160e129f65f77aa5edef5f5d844",
+          "evidenceSha256": {
+            "tv-spongebob.json": "3ed202c2cd12b304451641865f42b18df736a9d9c86101c1d7c2f5104c522609",
+            "tv-gilmore.json": "3a3ee5b5cd58a2a1ad5bdee0a962cbbebee65eb7ab3aade4e99af168d03def6a",
+            "tv-modern.json": "fc7c0b41d7501c2cf75570874c733d5e1996b2e15cd121f5fae16ec0aa88e9ed",
+            "tv-ted.json": "9dc322233f42c2adbbd9bba672823c822f239148a9faccc5fbda248223d74348"
+          }
+        },
+        {
+          "round": 5,
+          "prompt": "Name any five",
+          "answer": "Characters behind these 8 cast clues",
+          "editorialAssessment": "The target set is bounded before guessing, every target is in the picker, and aliases have valid targets. Gray clues define each answer; this is an explicitly stated matching puzzle, not an unexplained partial cast list.",
+          "sourceFiles": [
+            "tv-gilmore.json"
+          ],
+          "status": "offline source/editorial review complete; shared UI review pending",
+          "payloadSha256": "d207ff2f90b55dac867168fee0e77cfa0d1cef94a1d8b2125d3fe40564c78044",
+          "evidenceSha256": {
+            "tv-gilmore.json": "3a3ee5b5cd58a2a1ad5bdee0a962cbbebee65eb7ab3aade4e99af168d03def6a"
+          }
+        }
+      ],
+      "publication": "Local draft only; no release approval implied",
+      "payloadSha256": "64820089a8e1a234557b12fad093c23e04e4c860eae15a4119288009948cea4a",
+      "catalogSha256": "90b87c3ec6777d869183ee1e2aa78f145c9bf233d5e9f2c5dff998509b3b2193"
+    },
+    {
+      "id": "POP-048",
+      "theme": "The Hunger Games · The First Arena",
+      "criticalChangesAndPlayerRisk": "Director exception Catching Fire is a plausible same-series distractor. Four runtime values now span 123–157 minutes with minimum nine-minute gaps. Final film-MC revision: District12 is a familiar numeric story fact. Katniss’s bow is approachable film lore, with four distinct weapon choices, instead of asking an ordinary player to know Gary Ross. Both questions mention the same one character; neither supplies a second hidden board identity.",
+      "questions": [
+        {
+          "round": 1,
+          "prompt": "Which district is Katniss from?",
+          "answer": "12",
+          "editorialAssessment": "District12 is a familiar numeric story fact. Katniss’s bow is approachable film lore, with four distinct weapon choices, instead of asking an ordinary player to know Gary Ross. Both questions mention the same one character; neither supplies a second hidden board identity. Four alternatives were read for plausible scale/category and exact answer scope. Changed facts were independently replayed from the cached source responses; no browser approval is implied.",
+          "sourceFiles": [
+            "wiki-hunger.html"
+          ],
+          "status": "Changed MC source/editorial replay complete; shared current-UI review pending",
+          "payloadSha256": "884eeb15f5b77f2314f42cde00c56be3becbbab264ef121d3bd132829d3fae0d",
+          "evidenceSha256": {
+            "wiki-hunger.html": "6ea342928851a54edf29aaeb7fc179b9be6dc10c525d4266c995ab8afb0031c9"
+          }
+        },
+        {
+          "round": 2,
+          "prompt": "What is Katniss’s signature weapon?",
+          "answer": "A bow and arrows",
+          "editorialAssessment": "District12 is a familiar numeric story fact. Katniss’s bow is approachable film lore, with four distinct weapon choices, instead of asking an ordinary player to know Gary Ross. Both questions mention the same one character; neither supplies a second hidden board identity. Four alternatives were read for plausible scale/category and exact answer scope. Changed facts were independently replayed from the cached source responses; no browser approval is implied.",
+          "sourceFiles": [
+            "wiki-hunger.html"
+          ],
+          "status": "Changed MC source/editorial replay complete; shared current-UI review pending",
+          "payloadSha256": "71a5f794aea0235dcfc5fde5deb7e8b3c32587fb5fe9e5e74109721a5619c0b6",
+          "evidenceSha256": {
+            "wiki-hunger.html": "6ea342928851a54edf29aaeb7fc179b9be6dc10c525d4266c995ab8afb0031c9"
+          }
+        },
+        {
+          "round": 3,
+          "prompt": "Which film was not directed by Gary Ross?",
+          "answer": "Catching Fire",
+          "editorialAssessment": "All three matching entries and the named exception were source-replayed. The rule is stated directly, so players do not have to invent a hidden category.",
+          "sourceFiles": [
+            "cast-hunger.html",
+            "director-pleasantville.html",
+            "director-seabiscuit.html",
+            "runtime-hunger-1.html"
+          ],
+          "status": "offline source/editorial review complete; shared UI review pending",
+          "payloadSha256": "addb19d4ae039de32cc4d4b82d94d5504343b88ef12bcfa394c79d413bdde91a",
+          "evidenceSha256": {
+            "cast-hunger.html": "bccbb8732546d37d3a1713aefaedd19b5c3e5d9ce90731ee76d7782786db4c1e",
+            "director-pleasantville.html": "14392af9be7d93a98cbe2ae17cb71072e02c7e41f8943d85f8a649870a1ce1bb",
+            "director-seabiscuit.html": "eb1f7891c9cdfb2295c60f57b3bff80f05b6d6cceaa933b1090cb7a3f96f0a68",
+            "runtime-hunger-1.html": "531762a26ea4d00fa7d4de41244fcc637c637baf5615a4bdf999d396bb16c501"
+          }
+        },
+        {
+          "round": 4,
+          "prompt": "Rank from longest to shortest",
+          "answer": "Theatrical films · running time in minutes",
+          "editorialAssessment": "All four values are strictly ordered. Runtime gaps are at least seven minutes, and the film version is identified.",
+          "sourceFiles": [
+            "wr-hunger-ballad.html",
+            "wr-hunger-1.html",
+            "wr-hunger-2.html",
+            "wr-hunger-3.html"
+          ],
+          "status": "offline source/editorial review complete; shared UI review pending",
+          "payloadSha256": "39c02167e9e01f6d19f8601a2df7577697427c8a7308aca52017a1ad8756186d",
+          "evidenceSha256": {
+            "wr-hunger-ballad.html": "40dbb2265fa0d198f3c5d7bd454366ac0c51cf183989aef04120400e2c67e3e1",
+            "wr-hunger-1.html": "525073309de8e0addb898cc724a9d6fcb6411c0940b025f80adf44463b05d8f0",
+            "wr-hunger-2.html": "77740a7cf05459a7ca48653c6eb0c6ef2c12855986b46a81eb6078915fcabcdf",
+            "wr-hunger-3.html": "344c03337906c1ec492cc6cd4f0eb6dc3b0fcaf1f28e3f02d1965ec4d921acae"
+          }
+        },
+        {
+          "round": 5,
+          "prompt": "Name any five",
+          "answer": "Characters behind these 8 actors",
+          "editorialAssessment": "The target set is bounded before guessing, every target is in the picker, and aliases have valid targets. Gray clues define each answer; this is an explicitly stated matching puzzle, not an unexplained partial cast list.",
+          "sourceFiles": [
+            "cast-hunger.html",
+            "wiki-hunger.html"
+          ],
+          "status": "offline source/editorial review complete; shared UI review pending",
+          "payloadSha256": "01a5a7d27fe77e6ed75fb87944d85317525066f9163c1b55b264369a4c809e84",
+          "evidenceSha256": {
+            "cast-hunger.html": "bccbb8732546d37d3a1713aefaedd19b5c3e5d9ce90731ee76d7782786db4c1e",
+            "wiki-hunger.html": "6ea342928851a54edf29aaeb7fc179b9be6dc10c525d4266c995ab8afb0031c9"
+          }
+        }
+      ],
+      "publication": "Local draft only; no release approval implied",
+      "payloadSha256": "a664bd915ea3d31b22d3d8eeb7e4bf3ad3e6dcc0410bb1d57475047c08810e14",
+      "catalogSha256": "e7e860478301c20e4333cd4203a76f53cfe53f266660cdbc83f7d8d3dbbe76a2"
+    },
+    {
+      "id": "POP-049",
+      "theme": "Bruno Mars · Doo-Wops & Hooligans",
+      "criticalChangesAndPlayerRisk": "Board is the complete ten-track cited Doo-Wops & Hooligans edition. Short aliases accept The Other Side and Liquor Store Blues without requiring featured-artist suffixes.",
+      "questions": [
+        {
+          "round": 1,
+          "prompt": "Which song opens Unorthodox Jukebox?",
+          "answer": "Young Girls",
+          "editorialAssessment": "Four distinct choices and one source-supported answer. The named recording, album, film or series premise defines the answer; no unsupported popularity claim.",
+          "sourceFiles": [
+            "tracks-bruno-1.json"
+          ],
+          "status": "offline source/editorial review complete; shared UI review pending",
+          "payloadSha256": "6eadc89acff68bc8e6656b103ae31f524e60b9735bd6add54699787b7e6f93c9",
+          "evidenceSha256": {
+            "tracks-bruno-1.json": "de5c3f01e9dd7937af2c734104d8893d8458c86d55c0585af3a362804a41ddc9"
+          }
+        },
+        {
+          "round": 2,
+          "prompt": "Which of these albums includes Treasure?",
+          "answer": "Unorthodox Jukebox",
+          "editorialAssessment": "Four distinct choices and one source-supported answer. The named recording, album, film or series premise defines the answer; no unsupported popularity claim.",
+          "sourceFiles": [
+            "tracks-bruno-1.json",
+            "tracks-bruno-0.json",
+            "tracks-bruno-2.json"
+          ],
+          "status": "offline source/editorial review complete; shared UI review pending",
+          "payloadSha256": "0d684ecfb6585923a2666838ea80075ad8faee858ab6cc3e8cb60e6cd3c22bb5",
+          "evidenceSha256": {
+            "tracks-bruno-1.json": "de5c3f01e9dd7937af2c734104d8893d8458c86d55c0585af3a362804a41ddc9",
+            "tracks-bruno-0.json": "3292f5d997758795ef407c6d3bd0eb91211735ed12ba36dc30efc4516f0ab3de",
+            "tracks-bruno-2.json": "e1ae411fd5a60ccce6e5e4a8ca4f521a226a1fc0c8d98a6bd123c11368974b66"
+          }
+        },
+        {
+          "round": 3,
+          "prompt": "Which song is not on 24K Magic?",
+          "answer": "If I Knew",
+          "editorialAssessment": "All three matching entries and the named exception were source-replayed. The rule is stated directly, so players do not have to invent a hidden category.",
+          "sourceFiles": [
+            "tracks-bruno-2.json",
+            "tracks-bruno-1.json"
+          ],
+          "status": "offline source/editorial review complete; shared UI review pending",
+          "payloadSha256": "3373ff73a52e5f08927c0812759615d0a5288f070f36f1e8e8f2a42543710ed0",
+          "evidenceSha256": {
+            "tracks-bruno-2.json": "e1ae411fd5a60ccce6e5e4a8ca4f521a226a1fc0c8d98a6bd123c11368974b66",
+            "tracks-bruno-1.json": "de5c3f01e9dd7937af2c734104d8893d8458c86d55c0585af3a362804a41ddc9"
+          }
+        },
+        {
+          "round": 4,
+          "prompt": "Rank from longest to shortest",
+          "answer": "Unorthodox Jukebox · song length",
+          "editorialAssessment": "All four values are strictly ordered. Exact source milliseconds establish order; display seconds are consistent. Some song-length knowledge remains a fan-level challenge.",
+          "sourceFiles": [
+            "tracks-bruno-1.json"
+          ],
+          "status": "offline source/editorial review complete; shared UI review pending",
+          "payloadSha256": "96b41c71e11391feb07fd3d9b4cea365c80a212ab18a44ff3a81630c8fd2e7b0",
+          "evidenceSha256": {
+            "tracks-bruno-1.json": "de5c3f01e9dd7937af2c734104d8893d8458c86d55c0585af3a362804a41ddc9"
+          }
+        },
+        {
+          "round": 5,
+          "prompt": "Name any five",
+          "answer": "All 10 tracks · Doo-Wops & Hooligans",
+          "editorialAssessment": "The target set is bounded before guessing, every target is in the picker, and aliases have valid targets. This is a contiguous first-track set from an exact named album edition; later tracks are outside the stated board.",
+          "sourceFiles": [
+            "tracks-bruno-0.json"
+          ],
+          "status": "offline source/editorial review complete; shared UI review pending",
+          "payloadSha256": "d335cbb8212e55120abe3459f51df66556e9ed502f1eee9f651b66b16f71c494",
+          "evidenceSha256": {
+            "tracks-bruno-0.json": "3292f5d997758795ef407c6d3bd0eb91211735ed12ba36dc30efc4516f0ab3de"
+          }
+        }
+      ],
+      "publication": "Local draft only; no release approval implied",
+      "payloadSha256": "17f520a412f47a816fa13d164c66fbca45b37221cf87f9474e8be0fb1888493b",
+      "catalogSha256": "dac2955bd875418aabfc939e44406fd6c8619be9b6a68377d0a9697c9371941d"
+    },
+    {
+      "id": "POP-050",
+      "theme": "SpongeBob · Bikini Bottom",
+      "criticalChangesAndPlayerRisk": "Oldest-cast comparison replaces a birth-year magnitude giveaway. Tom Kenny’s clue is not reused ambiguously for Gary or the narrator; only SpongeBob is a target.",
+      "questions": [
+        {
+          "round": 1,
+          "prompt": "Who was oldest when SpongeBob SquarePants first premiered?",
+          "answer": "Rodger Bumpass",
+          "editorialAssessment": "Four distinct choices and one source-supported answer. A real numerical comparison or fact is asked; no birth-year-versus-age magnitude trick.",
+          "sourceFiles": [
+            "tv-spongebob.json"
+          ],
+          "status": "offline source/editorial review complete; shared UI review pending",
+          "payloadSha256": "62762160fc50abb94bb2c54da3db9ea331ff817a15d3eefb7a90c4da34f970f9",
+          "evidenceSha256": {
+            "tv-spongebob.json": "3ed202c2cd12b304451641865f42b18df736a9d9c86101c1d7c2f5104c522609"
+          }
+        },
+        {
+          "round": 2,
+          "prompt": "Where does SpongeBob work as a cook?",
+          "answer": "The Krusty Krab",
+          "editorialAssessment": "Four distinct choices and one source-supported answer. The named recording, album, film or series premise defines the answer; no unsupported popularity claim.",
+          "sourceFiles": [
+            "tv-spongebob.json"
+          ],
+          "status": "offline source/editorial review complete; shared UI review pending",
+          "payloadSha256": "be7e690a7e169bed43bfa8a94cefd7cdc072a2d8adfa7c5e88c3164ab042e96d",
+          "evidenceSha256": {
+            "tv-spongebob.json": "3ed202c2cd12b304451641865f42b18df736a9d9c86101c1d7c2f5104c522609"
+          }
+        },
+        {
+          "round": 3,
+          "prompt": "Who is not one of this show’s regular cast?",
+          "answer": "Julia Louis-Dreyfus",
+          "editorialAssessment": "All three matching entries and the named exception were source-replayed. The rule is stated directly, so players do not have to invent a hidden category.",
+          "sourceFiles": [
+            "tv-spongebob.json",
+            "tv-seinfeld.json"
+          ],
+          "status": "offline source/editorial review complete; shared UI review pending",
+          "payloadSha256": "7e376422866360bf47ddab2c4eb9bc9d69294e319ebeb65a94f91183188977c3",
+          "evidenceSha256": {
+            "tv-spongebob.json": "3ed202c2cd12b304451641865f42b18df736a9d9c86101c1d7c2f5104c522609",
+            "tv-seinfeld.json": "730ca0c8fe620182dc78c594b425aeb8e090e66fd8ea4dcc1dc57c0a4b7914d7"
+          }
+        },
+        {
+          "round": 4,
+          "prompt": "Rank from oldest to newest",
+          "answer": "TV premieres · earliest first",
+          "editorialAssessment": "All four values are strictly ordered. Full dates distinguish same-year TV premieres; character answers are not exposed.",
+          "sourceFiles": [
+            "tv-seinfeld.json",
+            "tv-spongebob.json",
+            "tv-modern.json",
+            "tv-ted.json"
+          ],
+          "status": "offline source/editorial review complete; shared UI review pending",
+          "payloadSha256": "2310302f8bcfce557d3dce754d6f461e8da1d9c56249a91b9841ac84f93c9e4b",
+          "evidenceSha256": {
+            "tv-seinfeld.json": "730ca0c8fe620182dc78c594b425aeb8e090e66fd8ea4dcc1dc57c0a4b7914d7",
+            "tv-spongebob.json": "3ed202c2cd12b304451641865f42b18df736a9d9c86101c1d7c2f5104c522609",
+            "tv-modern.json": "fc7c0b41d7501c2cf75570874c733d5e1996b2e15cd121f5fae16ec0aa88e9ed",
+            "tv-ted.json": "9dc322233f42c2adbbd9bba672823c822f239148a9faccc5fbda248223d74348"
+          }
+        },
+        {
+          "round": 5,
+          "prompt": "Name any five",
+          "answer": "Characters behind these 7 cast clues",
+          "editorialAssessment": "The target set is bounded before guessing, every target is in the picker, and aliases have valid targets. Gray clues define each answer; this is an explicitly stated matching puzzle, not an unexplained partial cast list.",
+          "sourceFiles": [
+            "tv-spongebob.json"
+          ],
+          "status": "offline source/editorial review complete; shared UI review pending",
+          "payloadSha256": "8163a4007c7f6fc9984f4224be00de340b8dd96f9cf9070642d52b73ca9f59a6",
+          "evidenceSha256": {
+            "tv-spongebob.json": "3ed202c2cd12b304451641865f42b18df736a9d9c86101c1d7c2f5104c522609"
+          }
+        }
+      ],
+      "publication": "Local draft only; no release approval implied",
+      "payloadSha256": "4cf6b1035d5ff4219db4ebeba248fe999d3e8e0d51a2684e4ed241c106679b4e",
+      "catalogSha256": "e95b907d4ab52ba7ca48342db0ae217881ace3794f76939f72f07e21a009ff62"
+    },
+    {
+      "id": "POP-051",
+      "theme": "Pirates · The Black Pearl",
+      "criticalChangesAndPlayerRisk": "On Stranger Tides is a plausible directorial exception. Source typos in actor names were not copied into the explicit board clues; Barbossa/Gibbs/Norrington variants are accepted. Final film-MC revision: The chest’s heart is a familiar plot reveal, distinct from a compass/map/coin. Johnny Depp’s role is a stronger invitation than identifying Gore Verbinski. The opener explicitly names the 2006 sequel; the cast question explicitly names the 2003 film. Jack Sparrow is the one supplied board character.",
+      "questions": [
+        {
+          "round": 1,
+          "prompt": "What does Davy Jones hide in the Dead Man’s Chest?",
+          "answer": "His heart",
+          "editorialAssessment": "The chest’s heart is a familiar plot reveal, distinct from a compass/map/coin. Johnny Depp’s role is a stronger invitation than identifying Gore Verbinski. The opener explicitly names the 2006 sequel; the cast question explicitly names the 2003 film. Jack Sparrow is the one supplied board character. Four alternatives were read for plausible scale/category and exact answer scope. Changed facts were independently replayed from the cached source responses; no browser approval is implied.",
+          "sourceFiles": [
+            "wr-pirates-1.html"
+          ],
+          "status": "Changed MC source/editorial replay complete; shared current-UI review pending",
+          "payloadSha256": "be48e19bc7bfc31925325c7bfeb3abcefd07acce77e8751b5fdf46a65cb3010c",
+          "evidenceSha256": {
+            "wr-pirates-1.html": "8cb4b4bd763400879701a29453d9f4fed58d9120ea08e17585d48dbdec37c9dd"
+          }
+        },
+        {
+          "round": 2,
+          "prompt": "Who plays Captain Jack Sparrow?",
+          "answer": "Johnny Depp",
+          "editorialAssessment": "The chest’s heart is a familiar plot reveal, distinct from a compass/map/coin. Johnny Depp’s role is a stronger invitation than identifying Gore Verbinski. The opener explicitly names the 2006 sequel; the cast question explicitly names the 2003 film. Jack Sparrow is the one supplied board character. Four alternatives were read for plausible scale/category and exact answer scope. Changed facts were independently replayed from the cached source responses; no browser approval is implied.",
+          "sourceFiles": [
+            "cast-pirates.html"
+          ],
+          "status": "Changed MC source/editorial replay complete; shared current-UI review pending",
+          "payloadSha256": "b47a840c336d173fc617446a4297cf654eddecbca5431c5fc28cab465d38779a",
+          "evidenceSha256": {
+            "cast-pirates.html": "8970660ba213978b35f91e1fa1703115afe8fa49192c51c747e077acfc5023e9"
+          }
+        },
+        {
+          "round": 3,
+          "prompt": "Which film was not directed by Gore Verbinski?",
+          "answer": "On Stranger Tides",
+          "editorialAssessment": "All three matching entries and the named exception were source-replayed. The rule is stated directly, so players do not have to invent a hidden category.",
+          "sourceFiles": [
+            "cast-pirates.html",
+            "director-dead-mans.html",
+            "director-worlds-end.html",
+            "runtime-pirates-3.html"
+          ],
+          "status": "offline source/editorial review complete; shared UI review pending",
+          "payloadSha256": "6f9691f48db7767285859e2accd33023421690ad0148c4258a70071cc216b121",
+          "evidenceSha256": {
+            "cast-pirates.html": "8970660ba213978b35f91e1fa1703115afe8fa49192c51c747e077acfc5023e9",
+            "director-dead-mans.html": "94562be68a335deb4b3ad20e5c32c9e1d451390e039d0a721efcdc2e1450b809",
+            "director-worlds-end.html": "4873e5b6e27bab9f767c438215cd46449de3c3e9fe5aa506549b12743f6c1764",
+            "runtime-pirates-3.html": "fa053e7051784a7e2cf658660208b71317b4b274455b7151b732918366371a22"
+          }
+        },
+        {
+          "round": 4,
+          "prompt": "Rank from longest to shortest",
+          "answer": "Theatrical films · running time in minutes",
+          "editorialAssessment": "All four values are strictly ordered. Runtime gaps are at least seven minutes, and the film version is identified.",
+          "sourceFiles": [
+            "wr-pirates-0.html",
+            "wr-pirates-1.html",
+            "wr-pirates-2.html",
+            "wr-pirates-3.html"
+          ],
+          "status": "offline source/editorial review complete; shared UI review pending",
+          "payloadSha256": "10e811ee0196334aab999ff7484983368d55c7e046317b8e32916e094dc791fb",
+          "evidenceSha256": {
+            "wr-pirates-0.html": "2253f197208e1e21f20614f8d1eb01901c0a5e3da8e94c0f1a7892b95271c9ee",
+            "wr-pirates-1.html": "8cb4b4bd763400879701a29453d9f4fed58d9120ea08e17585d48dbdec37c9dd",
+            "wr-pirates-2.html": "4f3b0fc2d3c0f3d80a83bdebd92b0d009ad097915e3e2378bcb5979b72b3c978",
+            "wr-pirates-3.html": "bebb8a5a66063836a7efa2a84e783aa5ca11b4714d480525f49c9a030bd45180"
+          }
+        },
+        {
+          "round": 5,
+          "prompt": "Name any five",
+          "answer": "Characters behind these 7 actors",
+          "editorialAssessment": "The target set is bounded before guessing, every target is in the picker, and aliases have valid targets. Gray clues define each answer; this is an explicitly stated matching puzzle, not an unexplained partial cast list.",
+          "sourceFiles": [
+            "cast-pirates.html",
+            "wiki-pirates.html"
+          ],
+          "status": "offline source/editorial review complete; shared UI review pending",
+          "payloadSha256": "726511e47428d8b4721bba2aaea1ebac27d8e136e19b078641dfd27da25dad4b",
+          "evidenceSha256": {
+            "cast-pirates.html": "8970660ba213978b35f91e1fa1703115afe8fa49192c51c747e077acfc5023e9",
+            "wiki-pirates.html": "2253f197208e1e21f20614f8d1eb01901c0a5e3da8e94c0f1a7892b95271c9ee"
+          }
+        }
+      ],
+      "publication": "Local draft only; no release approval implied",
+      "payloadSha256": "d34c221caf0935681d9f14e913d7638eeb958cde18c5e35a2cd921b9c397b34a",
+      "catalogSha256": "c9fe142a044a8b6277a6e26e9e097887d209f86472457b86f52c04844509b281"
+    },
+    {
+      "id": "POP-052",
+      "theme": "Lady Gaga · The Fame Monster",
+      "criticalChangesAndPlayerRisk": "Elton John feature trivia replaces forced track numbers. Board is first eight Fame Monster tracks, explicitly excluding the bonus Bad Romance remix. Ranking changed to Edge/Hair/Born This Way/Scheiße to remove 7–8-second mid-track comparisons.",
+      "questions": [
+        {
+          "round": 1,
+          "prompt": "Who joins Lady Gaga on Sine From Above?",
+          "answer": "Elton John",
+          "editorialAssessment": "Four distinct choices and one source-supported answer. The named recording, album, film or series premise defines the answer; no unsupported popularity claim.",
+          "sourceFiles": [
+            "tracks-gaga-2.json"
+          ],
+          "status": "offline source/editorial review complete; shared UI review pending",
+          "payloadSha256": "03fd286c325588db1166d505001bb6e5dd70b90db7598c2878b67a76764a056b",
+          "evidenceSha256": {
+            "tracks-gaga-2.json": "27242360a0d05d0d744d4fc2a6f46abb0a4620198e348d82867c78a9c3b868db"
+          }
+        },
+        {
+          "round": 2,
+          "prompt": "Which of these albums includes Judas?",
+          "answer": "Born This Way",
+          "editorialAssessment": "Four distinct choices and one source-supported answer. The named recording, album, film or series premise defines the answer; no unsupported popularity claim.",
+          "sourceFiles": [
+            "tracks-gaga-1.json",
+            "tracks-gaga-0.json",
+            "tracks-gaga-2.json"
+          ],
+          "status": "offline source/editorial review complete; shared UI review pending",
+          "payloadSha256": "86cb27cd1b340addf713adeb302ab978a88c0d4a505db4be12a007baa5f3d0ec",
+          "evidenceSha256": {
+            "tracks-gaga-1.json": "6945145cd22d50b3ed33ad3116ecb0399c8ae40b2ff2be821fb033eec1322448",
+            "tracks-gaga-0.json": "f07bd6ddb78661ef149a785e5cf765b4b37fd17d13555691795d1824fe029dde",
+            "tracks-gaga-2.json": "27242360a0d05d0d744d4fc2a6f46abb0a4620198e348d82867c78a9c3b868db"
+          }
+        },
+        {
+          "round": 3,
+          "prompt": "Which song is not on Chromatica?",
+          "answer": "The Edge Of Glory",
+          "editorialAssessment": "All three matching entries and the named exception were source-replayed. The rule is stated directly, so players do not have to invent a hidden category.",
+          "sourceFiles": [
+            "tracks-gaga-2.json",
+            "tracks-gaga-1.json"
+          ],
+          "status": "offline source/editorial review complete; shared UI review pending",
+          "payloadSha256": "8f5ec2f69b13f9f1b221949b5ee1d094e1535cd0832623119fdd6038dc82e917",
+          "evidenceSha256": {
+            "tracks-gaga-2.json": "27242360a0d05d0d744d4fc2a6f46abb0a4620198e348d82867c78a9c3b868db",
+            "tracks-gaga-1.json": "6945145cd22d50b3ed33ad3116ecb0399c8ae40b2ff2be821fb033eec1322448"
+          }
+        },
+        {
+          "round": 4,
+          "prompt": "Rank from longest to shortest",
+          "answer": "Born This Way · song length",
+          "editorialAssessment": "All four values are strictly ordered. Exact source milliseconds establish order; display seconds are consistent. Some song-length knowledge remains a fan-level challenge.",
+          "sourceFiles": [
+            "tracks-gaga-1.json"
+          ],
+          "status": "offline source/editorial review complete; shared UI review pending",
+          "payloadSha256": "d6671ab5b8c5d372ed8b487c28ef97b541d4f097cf4e7e7ab963bb957174fedc",
+          "evidenceSha256": {
+            "tracks-gaga-1.json": "6945145cd22d50b3ed33ad3116ecb0399c8ae40b2ff2be821fb033eec1322448"
+          }
+        },
+        {
+          "round": 5,
+          "prompt": "Name any five",
+          "answer": "First 8 tracks · The Fame Monster",
+          "editorialAssessment": "The target set is bounded before guessing, every target is in the picker, and aliases have valid targets. This is a contiguous first-track set from an exact named album edition; later tracks are outside the stated board.",
+          "sourceFiles": [
+            "tracks-gaga-0.json"
+          ],
+          "status": "offline source/editorial review complete; shared UI review pending",
+          "payloadSha256": "c6e0c40426fdd237a2b3f6d0d20dea1a786c8adf5bffb9845a8236ee5b259673",
+          "evidenceSha256": {
+            "tracks-gaga-0.json": "f07bd6ddb78661ef149a785e5cf765b4b37fd17d13555691795d1824fe029dde"
+          }
+        }
+      ],
+      "publication": "Local draft only; no release approval implied",
+      "payloadSha256": "375262f96c648cdaa6b35ba123c7eb121f9ef60939bbaf6564ff38973a210f18",
+      "catalogSha256": "34333caf591ca86ccd8ca8a819a31adf14b2eda6db5a06b0dcbf05d3f68c7656"
+    },
+    {
+      "id": "POP-053",
+      "theme": "Modern Family · All in the Family",
+      "criticalChangesAndPlayerRisk": "Ten gray cast clues define the target set without claiming to list all family members. First-name aliases make the family board approachable; actor age and TV-show chronology are separate tasks.",
+      "questions": [
+        {
+          "round": 1,
+          "prompt": "How old was Ed O'Neill when Modern Family premiered in 2009?",
+          "answer": "63",
+          "editorialAssessment": "Four distinct choices and one source-supported answer. A real numerical comparison or fact is asked; no birth-year-versus-age magnitude trick.",
+          "sourceFiles": [
+            "tv-modern.json"
+          ],
+          "status": "offline source/editorial review complete; shared UI review pending",
+          "payloadSha256": "33d0532fceb8c57c8587df5909a33dcfd2fea713b4687743173c8cfc93ac9443",
+          "evidenceSha256": {
+            "tv-modern.json": "fc7c0b41d7501c2cf75570874c733d5e1996b2e15cd121f5fae16ec0aa88e9ed"
+          }
+        },
+        {
+          "round": 2,
+          "prompt": "Which city’s area do these families live in?",
+          "answer": "Los Angeles",
+          "editorialAssessment": "Four distinct choices and one source-supported answer. The named recording, album, film or series premise defines the answer; no unsupported popularity claim.",
+          "sourceFiles": [
+            "tv-modern.json"
+          ],
+          "status": "offline source/editorial review complete; shared UI review pending",
+          "payloadSha256": "d415c30137d2a9ef120dd78e7504f06cdd69d1d945290aa9c9d3e89d44fe4883",
+          "evidenceSha256": {
+            "tv-modern.json": "fc7c0b41d7501c2cf75570874c733d5e1996b2e15cd121f5fae16ec0aa88e9ed"
+          }
+        },
+        {
+          "round": 3,
+          "prompt": "Who is not one of this show’s regular cast?",
+          "answer": "Eugene Levy",
+          "editorialAssessment": "All three matching entries and the named exception were source-replayed. The rule is stated directly, so players do not have to invent a hidden category.",
+          "sourceFiles": [
+            "tv-modern.json",
+            "tv-schitts.json"
+          ],
+          "status": "offline source/editorial review complete; shared UI review pending",
+          "payloadSha256": "feb84e8ec2b2cdae040f87bf5e48baa65b08d80419cb0e9d60e3326e80b2294a",
+          "evidenceSha256": {
+            "tv-modern.json": "fc7c0b41d7501c2cf75570874c733d5e1996b2e15cd121f5fae16ec0aa88e9ed",
+            "tv-schitts.json": "0f24f58ce164e641f62c9d811777d45351ba108856db9f37e458eea776d03a05"
+          }
+        },
+        {
+          "round": 4,
+          "prompt": "Rank from oldest to newest",
+          "answer": "TV premieres · earliest first",
+          "editorialAssessment": "All four values are strictly ordered. Full dates distinguish same-year TV premieres; character answers are not exposed.",
+          "sourceFiles": [
+            "tv-seinfeld.json",
+            "tv-modern.json",
+            "tv-gravity.json",
+            "tv-ted.json"
+          ],
+          "status": "offline source/editorial review complete; shared UI review pending",
+          "payloadSha256": "8a564f85aa1b186822819820127a17d608b1be218d31b162a8175e2293d2cca2",
+          "evidenceSha256": {
+            "tv-seinfeld.json": "730ca0c8fe620182dc78c594b425aeb8e090e66fd8ea4dcc1dc57c0a4b7914d7",
+            "tv-modern.json": "fc7c0b41d7501c2cf75570874c733d5e1996b2e15cd121f5fae16ec0aa88e9ed",
+            "tv-gravity.json": "804bcb9b7baf678257af4b5835bab8de11147438e116a1ddd06a51e778914510",
+            "tv-ted.json": "9dc322233f42c2adbbd9bba672823c822f239148a9faccc5fbda248223d74348"
+          }
+        },
+        {
+          "round": 5,
+          "prompt": "Name any five",
+          "answer": "Characters behind these 10 cast clues",
+          "editorialAssessment": "The target set is bounded before guessing, every target is in the picker, and aliases have valid targets. Gray clues define each answer; this is an explicitly stated matching puzzle, not an unexplained partial cast list.",
+          "sourceFiles": [
+            "tv-modern.json"
+          ],
+          "status": "offline source/editorial review complete; shared UI review pending",
+          "payloadSha256": "180f09d698b4a2fade4375d6577f852fd94ba1a7203b16a0b4562304c5706754",
+          "evidenceSha256": {
+            "tv-modern.json": "fc7c0b41d7501c2cf75570874c733d5e1996b2e15cd121f5fae16ec0aa88e9ed"
+          }
+        }
+      ],
+      "publication": "Local draft only; no release approval implied",
+      "payloadSha256": "f617b0eb7e51715d3bbaf5b93c1f4c3b46bfa89768b5350b100aaae8ab71984b",
+      "catalogSha256": "c041e2b6159ab2507f307249a4cf712bc2b4ca3852d220353c2de1c8c448b279"
+    },
+    {
+      "id": "POP-054",
+      "theme": "Bourne · Who Is He?",
+      "criticalChangesAndPlayerRisk": "Final board asks for actors from role clues because several secondary Bourne character names are too obscure for a fair unassisted finish. Corrected Marie’s clue to Marie Kreutz using the film reference; rejected the conflicting imported label. Final film-MC revision: 119/108/115/135 are theatrical runtimes, with budget/gross/cinema-count alternatives rather than competing financial scopes. Four plausible action actors make Matt Damon’s starring credit accessible. The ranking asks release chronology, so the duration sample does not print its answers. Matt Damon is one directly supplied actor on the reverse cast board.",
+      "questions": [
+        {
+          "round": 1,
+          "prompt": "What do the numbers show?",
+          "answer": "Running time in minutes",
+          "editorialAssessment": "119/108/115/135 are theatrical runtimes, with budget/gross/cinema-count alternatives rather than competing financial scopes. Four plausible action actors make Matt Damon’s starring credit accessible. The ranking asks release chronology, so the duration sample does not print its answers. Matt Damon is one directly supplied actor on the reverse cast board. Four alternatives were read for plausible scale/category and exact answer scope. Changed facts were independently replayed from the cached source responses; no browser approval is implied.",
+          "sourceFiles": [
+            "wr-bourne-0.html",
+            "wr-bourne-1.html",
+            "wr-bourne-2.html",
+            "wr-bourne-3.html",
+            "tn-bourne.html",
+            "runtime-bourne-0.html"
+          ],
+          "status": "Changed MC source/editorial replay complete; shared current-UI review pending",
+          "payloadSha256": "a787b292de637fae1d4dc0fb0d0ef9077133a9962ae131dc0228a22d0745d221",
+          "evidenceSha256": {
+            "wr-bourne-0.html": "9f0f16af5f50fc05f2966a4a6f7e5b42d66c2bc37209954165798c771d928a9d",
+            "wr-bourne-1.html": "c653907e5dbe6e6d20a061e278d1adee81003ee6eb4ef7d42ef6384e793c838a",
+            "wr-bourne-2.html": "3f4aabf1de591b6dbf88e74cfb704a8ebecbe867ae1091528e42d49b3b299483",
+            "wr-bourne-3.html": "285ee2abe46f9432cd02164b5077f48204d37d0b975d63ffd3f39338567e32d2",
+            "tn-bourne.html": "063d2dcecdb181215725a8fe16711cf07f652f59bd0fb2b2274f272b257099ea",
+            "runtime-bourne-0.html": "93e8f6fc091b2bb7d9179c16676230534f39643fedbdec9b66dd0a04c17e76a9"
+          }
+        },
+        {
+          "round": 2,
+          "prompt": "Who stars as Jason Bourne in the 2002 Bourne Identity film?",
+          "answer": "Matt Damon",
+          "editorialAssessment": "119/108/115/135 are theatrical runtimes, with budget/gross/cinema-count alternatives rather than competing financial scopes. Four plausible action actors make Matt Damon’s starring credit accessible. The ranking asks release chronology, so the duration sample does not print its answers. Matt Damon is one directly supplied actor on the reverse cast board. Four alternatives were read for plausible scale/category and exact answer scope. Changed facts were independently replayed from the cached source responses; no browser approval is implied.",
+          "sourceFiles": [
+            "cast-bourne.html",
+            "runtime-bourne-3.html"
+          ],
+          "status": "Changed MC source/editorial replay complete; shared current-UI review pending",
+          "payloadSha256": "b5989b983b405bdaf125d7548101ef7d196cd594993208be734b74ff9c432c51",
+          "evidenceSha256": {
+            "cast-bourne.html": "93e8f6fc091b2bb7d9179c16676230534f39643fedbdec9b66dd0a04c17e76a9",
+            "runtime-bourne-3.html": "3e521bdf318972cfb0e4939b03304007ac03a373f9057d46713327c259385038"
+          }
+        },
+        {
+          "round": 3,
+          "prompt": "Which film was not directed by Doug Liman?",
+          "answer": "The Bourne Supremacy",
+          "editorialAssessment": "All three matching entries and the named exception were source-replayed. The rule is stated directly, so players do not have to invent a hidden category.",
+          "sourceFiles": [
+            "cast-bourne.html",
+            "director-edge.html",
+            "director-mr-mrs.html",
+            "runtime-bourne-1.html"
+          ],
+          "status": "offline source/editorial review complete; shared UI review pending",
+          "payloadSha256": "8c0105919a3eacc1c545f61266e0c85f482ef8253545f4b89be556e430583a17",
+          "evidenceSha256": {
+            "cast-bourne.html": "93e8f6fc091b2bb7d9179c16676230534f39643fedbdec9b66dd0a04c17e76a9",
+            "director-edge.html": "8e7eff3b68dcae6a1d40677604982a717e9e4757c2e7e63028621ed8eb9494d2",
+            "director-mr-mrs.html": "a9f2d57b1acaee5863684f81c7822fedbaea5fbd9a2ec6efe43eec9a33357afb",
+            "runtime-bourne-1.html": "f8f5261ebaecadb2ec910880e8f0b5a615b50c098a7e84162ad671d458135cce"
+          }
+        },
+        {
+          "round": 4,
+          "prompt": "Rank from oldest to newest",
+          "answer": "Bourne films · first release",
+          "editorialAssessment": "All four values are strictly ordered. Original release years are used with year-free labels.",
+          "sourceFiles": [
+            "tn-bourne.html"
+          ],
+          "status": "offline source/editorial review complete; shared UI review pending",
+          "payloadSha256": "72a85f543702473fb5fcc4698c477b107d3cf13bf63aad8dca9cacb09aa84fc9",
+          "evidenceSha256": {
+            "tn-bourne.html": "063d2dcecdb181215725a8fe16711cf07f652f59bd0fb2b2274f272b257099ea"
+          }
+        },
+        {
+          "round": 5,
+          "prompt": "Name any five",
+          "answer": "Actors behind these seven Bourne roles",
+          "editorialAssessment": "The target set is bounded before guessing, every target is in the picker, and aliases have valid targets. Gray clues define each answer; this is an explicitly stated matching puzzle, not an unexplained partial cast list.",
+          "sourceFiles": [
+            "cast-bourne.html",
+            "wiki-bourne.html"
+          ],
+          "status": "offline source/editorial review complete; shared UI review pending",
+          "payloadSha256": "a175b5ad6954c9db0d37dd63ed93252b9dc74ee108ab90a17d49666ff9fc764b",
+          "evidenceSha256": {
+            "cast-bourne.html": "93e8f6fc091b2bb7d9179c16676230534f39643fedbdec9b66dd0a04c17e76a9",
+            "wiki-bourne.html": "9f0f16af5f50fc05f2966a4a6f7e5b42d66c2bc37209954165798c771d928a9d"
+          }
+        }
+      ],
+      "publication": "Local draft only; no release approval implied",
+      "payloadSha256": "9700ede7bfee441478d434c98454ce98d74a68ad13814397b0688b7cfef46b95",
+      "catalogSha256": "666ae747b8b70b9aafb1b83a7d14ce45874a138520b3a8b138287f49bd0b2e2c"
+    },
+    {
+      "id": "POP-055",
+      "theme": "Coldplay · A Rush of Blood to the Head",
+      "criticalChangesAndPlayerRisk": "Parachutes and X&Y questions preserve A Rush of Blood to the Head’s first-ten board. Everything’s Not Lost uses Apple’s full 7:15 album track, including its hidden-song material, not a shorter standalone edit.",
+      "questions": [
+        {
+          "round": 1,
+          "prompt": "Which song opens Parachutes?",
+          "answer": "Don't Panic",
+          "editorialAssessment": "Four distinct choices and one source-supported answer. The named recording, album, film or series premise defines the answer; no unsupported popularity claim.",
+          "sourceFiles": [
+            "tracks-coldplay-1.json"
+          ],
+          "status": "offline source/editorial review complete; shared UI review pending",
+          "payloadSha256": "68a97b44af52fa0c0307a2accce4315b257073b1b477437a5b4de0e7905409d3",
+          "evidenceSha256": {
+            "tracks-coldplay-1.json": "51721da5a1c66b2bf315f20134e91960b9d23ae5a844ef7d3c5f3bdcf97a5e56"
+          }
+        },
+        {
+          "round": 2,
+          "prompt": "Which of these albums includes Yellow?",
+          "answer": "Parachutes",
+          "editorialAssessment": "Four distinct choices and one source-supported answer. The named recording, album, film or series premise defines the answer; no unsupported popularity claim.",
+          "sourceFiles": [
+            "tracks-coldplay-1.json",
+            "tracks-coldplay-0.json",
+            "tracks-coldplay-2.json"
+          ],
+          "status": "offline source/editorial review complete; shared UI review pending",
+          "payloadSha256": "2fc4e09542cc6c69af5909848d3318dbdd79ac89488c71f9def13b7e6ff051ee",
+          "evidenceSha256": {
+            "tracks-coldplay-1.json": "51721da5a1c66b2bf315f20134e91960b9d23ae5a844ef7d3c5f3bdcf97a5e56",
+            "tracks-coldplay-0.json": "605113035431b7f2eb63a816a14de3b28de50fc8c42dcb4c942ed6f0e9336d6e",
+            "tracks-coldplay-2.json": "a19131f7e322ce3cda01dc98d251d522bd3b3c3b9361935484cced6afa593e96"
+          }
+        },
+        {
+          "round": 3,
+          "prompt": "Which song is not on X&Y?",
+          "answer": "Everything's Not Lost",
+          "editorialAssessment": "All three matching entries and the named exception were source-replayed. The rule is stated directly, so players do not have to invent a hidden category.",
+          "sourceFiles": [
+            "tracks-coldplay-2.json",
+            "tracks-coldplay-1.json"
+          ],
+          "status": "offline source/editorial review complete; shared UI review pending",
+          "payloadSha256": "530a40b0ba4ae2637f58d17181d79b45c15e8571d5aac173dd7a51d74dc61019",
+          "evidenceSha256": {
+            "tracks-coldplay-2.json": "a19131f7e322ce3cda01dc98d251d522bd3b3c3b9361935484cced6afa593e96",
+            "tracks-coldplay-1.json": "51721da5a1c66b2bf315f20134e91960b9d23ae5a844ef7d3c5f3bdcf97a5e56"
+          }
+        },
+        {
+          "round": 4,
+          "prompt": "Rank from longest to shortest",
+          "answer": "Parachutes · song length",
+          "editorialAssessment": "All four values are strictly ordered. Exact source milliseconds establish order; display seconds are consistent. Some song-length knowledge remains a fan-level challenge.",
+          "sourceFiles": [
+            "tracks-coldplay-1.json"
+          ],
+          "status": "offline source/editorial review complete; shared UI review pending",
+          "payloadSha256": "24ff34830beaac80d7e599ea2a69598241fe03adb49d2d6aab13b6c570cda987",
+          "evidenceSha256": {
+            "tracks-coldplay-1.json": "51721da5a1c66b2bf315f20134e91960b9d23ae5a844ef7d3c5f3bdcf97a5e56"
+          }
+        },
+        {
+          "round": 5,
+          "prompt": "Name any five",
+          "answer": "First 10 tracks · A Rush of Blood to the Head",
+          "editorialAssessment": "The target set is bounded before guessing, every target is in the picker, and aliases have valid targets. This is a contiguous first-track set from an exact named album edition; later tracks are outside the stated board.",
+          "sourceFiles": [
+            "tracks-coldplay-0.json"
+          ],
+          "status": "offline source/editorial review complete; shared UI review pending",
+          "payloadSha256": "cfe799e34a1e3a397f976e67d8952088346c66782b864ecb74c6d1fabecf9376",
+          "evidenceSha256": {
+            "tracks-coldplay-0.json": "605113035431b7f2eb63a816a14de3b28de50fc8c42dcb4c942ed6f0e9336d6e"
+          }
+        }
+      ],
+      "publication": "Local draft only; no release approval implied",
+      "payloadSha256": "384a3da4ef7ee91aee972ea2fe20f72d17a99cca8c00daed31bb167e0b6f646e",
+      "catalogSha256": "60d552724a5fad5d94773b3591283c0f1765d22973d2fd565978290bbb0e64b0"
+    },
+    {
+      "id": "POP-056",
+      "theme": "Ted Lasso · Believe",
+      "criticalChangesAndPlayerRisk": "Age comparison concerns actors at the 2020 premiere, not the characters’ ages. Board uses nine familiar original-run characters, and accepts Nate/Nathan Shelley. Original premise wording avoids later-season changes. Catalog repair: Nathan Shelley resolves to Nate Shelley. The alias-only spelling was removed as a separate exact-match candidate, while the alias-to-canonical identity was preserved. The actual shipped resolver now accepts all 245 Pop board names and all 207 aliases.",
+      "questions": [
+        {
+          "round": 1,
+          "prompt": "Who was youngest when Ted Lasso first premiered?",
+          "answer": "Jason Sudeikis",
+          "editorialAssessment": "Four distinct choices and one source-supported answer. A real numerical comparison or fact is asked; no birth-year-versus-age magnitude trick.",
+          "sourceFiles": [
+            "tv-ted.json"
+          ],
+          "status": "offline source/editorial review complete; shared UI review pending",
+          "payloadSha256": "20740827a83a4c41c348f87dd481018761a6cd86ff65dad782a7996a0829b570",
+          "evidenceSha256": {
+            "tv-ted.json": "9dc322233f42c2adbbd9bba672823c822f239148a9faccc5fbda248223d74348"
+          }
+        },
+        {
+          "round": 2,
+          "prompt": "What sport did Ted coach before his move to England?",
+          "answer": "American football",
+          "editorialAssessment": "Four distinct choices and one source-supported answer. The named recording, album, film or series premise defines the answer; no unsupported popularity claim.",
+          "sourceFiles": [
+            "tv-ted.json"
+          ],
+          "status": "offline source/editorial review complete; shared UI review pending",
+          "payloadSha256": "4ba04d09a46b468dd7089b8438670b9e8d30d5ffde2f41ad9be0fb5acc552562",
+          "evidenceSha256": {
+            "tv-ted.json": "9dc322233f42c2adbbd9bba672823c822f239148a9faccc5fbda248223d74348"
+          }
+        },
+        {
+          "round": 3,
+          "prompt": "Who is not one of this show’s regular cast?",
+          "answer": "Lauren Graham",
+          "editorialAssessment": "All three matching entries and the named exception were source-replayed. The rule is stated directly, so players do not have to invent a hidden category.",
+          "sourceFiles": [
+            "tv-ted.json",
+            "tv-gilmore.json"
+          ],
+          "status": "offline source/editorial review complete; shared UI review pending",
+          "payloadSha256": "18c14846e55f4a700046b747b99de3d7583c694712a05fbf61b1871724f33b3b",
+          "evidenceSha256": {
+            "tv-ted.json": "9dc322233f42c2adbbd9bba672823c822f239148a9faccc5fbda248223d74348",
+            "tv-gilmore.json": "3a3ee5b5cd58a2a1ad5bdee0a962cbbebee65eb7ab3aade4e99af168d03def6a"
+          }
+        },
+        {
+          "round": 4,
+          "prompt": "Rank from oldest to newest",
+          "answer": "TV premieres · earliest first",
+          "editorialAssessment": "All four values are strictly ordered. Full dates distinguish same-year TV premieres; character answers are not exposed.",
+          "sourceFiles": [
+            "tv-seinfeld.json",
+            "tv-parks.json",
+            "tv-gravity.json",
+            "tv-ted.json"
+          ],
+          "status": "offline source/editorial review complete; shared UI review pending",
+          "payloadSha256": "fea037eafa9ec7276005391faa1df3a93e9c0620b4a016fdca5332740232dff5",
+          "evidenceSha256": {
+            "tv-seinfeld.json": "730ca0c8fe620182dc78c594b425aeb8e090e66fd8ea4dcc1dc57c0a4b7914d7",
+            "tv-parks.json": "4be4f6018475fc662840bfe95ba959dc67edf48fb3971cf08b23457b874f190c",
+            "tv-gravity.json": "804bcb9b7baf678257af4b5835bab8de11147438e116a1ddd06a51e778914510",
+            "tv-ted.json": "9dc322233f42c2adbbd9bba672823c822f239148a9faccc5fbda248223d74348"
+          }
+        },
+        {
+          "round": 5,
+          "prompt": "Name any five",
+          "answer": "Characters behind these 9 cast clues",
+          "editorialAssessment": "The target set is bounded before guessing, every target is in the picker, and aliases have valid targets. Gray clues define each answer; this is an explicitly stated matching puzzle, not an unexplained partial cast list. Catalog repair: Nathan Shelley resolves to Nate Shelley. The alias-only spelling was removed as a separate exact-match candidate, while the alias-to-canonical identity was preserved. The actual shipped resolver now accepts all 245 Pop board names and all 207 aliases.",
+          "sourceFiles": [
+            "tv-ted.json"
+          ],
+          "status": "offline source/editorial review complete; shared UI review pending",
+          "payloadSha256": "1f9f6bdb1d4f5880843b1fc87195149f9fa6dcf97e6b9454581b4747df9b164d",
+          "evidenceSha256": {
+            "tv-ted.json": "9dc322233f42c2adbbd9bba672823c822f239148a9faccc5fbda248223d74348"
+          }
+        }
+      ],
+      "publication": "Local draft only; no release approval implied",
+      "payloadSha256": "2db81a776fff6aae437fc4565f4b02d3ac3692ae43390744b03099825e709adc",
+      "catalogSha256": "dcf40ed5e3bf212c1eef50b936dc7a7017ef1772b3efe39567b109d14b99ffc7"
+    },
+    {
+      "id": "POP-057",
+      "theme": "Back to the Future · Hill Valley",
+      "criticalChangesAndPlayerRisk": "Replaced a third queued Harry Potter theme with Back to the Future. Zemeckis filmography chronology uses four unnumbered titles across 1985–2000; Marty and George cannot both receive an ambiguous McFly alias. Final film-MC revision: 88 mph and 1955 are recognizable, differently scaled time-travel facts. An initial car-identification draft was rejected because the preceding speed question already named the DeLorean. The 1955 story year differs from the 1985 release year; both scopes are explicit. Marty is the only named board identity supplied.",
+      "questions": [
+        {
+          "round": 1,
+          "prompt": "What speed must the DeLorean reach to travel through time?",
+          "answer": "88 mph",
+          "editorialAssessment": "88 mph and 1955 are recognizable, differently scaled time-travel facts. An initial car-identification draft was rejected because the preceding speed question already named the DeLorean. The 1955 story year differs from the 1985 release year; both scopes are explicit. Marty is the only named board identity supplied. Four alternatives were read for plausible scale/category and exact answer scope. Changed facts were independently replayed from the cached source responses; no browser approval is implied.",
+          "sourceFiles": [
+            "wiki-back.html"
+          ],
+          "status": "Changed MC source/editorial replay complete; shared current-UI review pending",
+          "payloadSha256": "c8a739b94230b0313f38b5b4564b6d61c93d5e61c453be90b819eaffa486070c",
+          "evidenceSha256": {
+            "wiki-back.html": "c3cd132a6d41ee540933216158fc3dc17da2394bb323c778e31e0c3a0b0efe7f"
+          }
+        },
+        {
+          "round": 2,
+          "prompt": "What year does Marty travel back to in the first film?",
+          "answer": "1955",
+          "editorialAssessment": "88 mph and 1955 are recognizable, differently scaled time-travel facts. An initial car-identification draft was rejected because the preceding speed question already named the DeLorean. The 1955 story year differs from the 1985 release year; both scopes are explicit. Marty is the only named board identity supplied. Four alternatives were read for plausible scale/category and exact answer scope. Changed facts were independently replayed from the cached source responses; no browser approval is implied.",
+          "sourceFiles": [
+            "wiki-back.html"
+          ],
+          "status": "Changed MC source/editorial replay complete; shared current-UI review pending",
+          "payloadSha256": "96014ad9e198eb28ca3cee1860cd69ca610b831d2368a053f0fac3f8be5294a1",
+          "evidenceSha256": {
+            "wiki-back.html": "c3cd132a6d41ee540933216158fc3dc17da2394bb323c778e31e0c3a0b0efe7f"
+          }
+        },
+        {
+          "round": 3,
+          "prompt": "Which film was not directed by Robert Zemeckis?",
+          "answer": "E.T. the Extra-Terrestrial",
+          "editorialAssessment": "All three matching entries and the named exception were source-replayed. The rule is stated directly, so players do not have to invent a hidden category.",
+          "sourceFiles": [
+            "cast-back.html",
+            "roger.html",
+            "director-forrest.html",
+            "director-et.html"
+          ],
+          "status": "offline source/editorial review complete; shared UI review pending",
+          "payloadSha256": "50f834c18d39d4bdba7e46b9d6d2a22edfdbc1f3dedc34507e2684635840c862",
+          "evidenceSha256": {
+            "cast-back.html": "932e2a784c1c5dbc6c608023dcdc410f18042584bc6903bbed724ee1b4d0503c",
+            "roger.html": "63bb2d9ed4d81a6843a43423f42460641f32f33157bfdf0c9e95495067748b26",
+            "director-forrest.html": "23a1f208d85e36a122fa947aa9bec09aa1aa29acc3072dbda072d4c6a1a4c421",
+            "director-et.html": "082629d84d815cebc49f0fb9e5dfa347d83f8ddf09fd9fae8d492c5e4cbe2794"
+          }
+        },
+        {
+          "round": 4,
+          "prompt": "Rank from oldest to newest",
+          "answer": "Robert Zemeckis films · first release",
+          "editorialAssessment": "All four values are strictly ordered. Original release years are used with year-free labels.",
+          "sourceFiles": [
+            "cast-back.html",
+            "roger.html",
+            "director-forrest.html",
+            "wiki-castaway.html"
+          ],
+          "status": "offline source/editorial review complete; shared UI review pending",
+          "payloadSha256": "c44d102cb19e1d2abac07e4c4af631acda150f3c4a913979ae918ba04bc29ef7",
+          "evidenceSha256": {
+            "cast-back.html": "932e2a784c1c5dbc6c608023dcdc410f18042584bc6903bbed724ee1b4d0503c",
+            "roger.html": "63bb2d9ed4d81a6843a43423f42460641f32f33157bfdf0c9e95495067748b26",
+            "director-forrest.html": "23a1f208d85e36a122fa947aa9bec09aa1aa29acc3072dbda072d4c6a1a4c421",
+            "wiki-castaway.html": "e25c69f8175893e7dd845181fca2983e3f580caf027d1ae4d4955ea46df51c6a"
+          }
+        },
+        {
+          "round": 5,
+          "prompt": "Name any five",
+          "answer": "Characters behind these 7 actors",
+          "editorialAssessment": "The target set is bounded before guessing, every target is in the picker, and aliases have valid targets. Gray clues define each answer; this is an explicitly stated matching puzzle, not an unexplained partial cast list.",
+          "sourceFiles": [
+            "cast-back.html",
+            "wiki-back.html"
+          ],
+          "status": "offline source/editorial review complete; shared UI review pending",
+          "payloadSha256": "5010be9848f2ae563621b78c062eddcfb65b331370612798fb7f14de35b1a09f",
+          "evidenceSha256": {
+            "cast-back.html": "932e2a784c1c5dbc6c608023dcdc410f18042584bc6903bbed724ee1b4d0503c",
+            "wiki-back.html": "c3cd132a6d41ee540933216158fc3dc17da2394bb323c778e31e0c3a0b0efe7f"
+          }
+        }
+      ],
+      "publication": "Local draft only; no release approval implied",
+      "payloadSha256": "ebf8dddb1e8ffa38ca962b16033884a581c8c27bd0e5ccc59cf151a599aac9f2",
+      "catalogSha256": "e103e1a28611c892138ab27f6922a56fbb753ca12b9ca4e811ad3f5888fb26c3"
+    },
+    {
+      "id": "POP-058",
+      "theme": "Ariana Grande · thank u, next",
+      "criticalChangesAndPlayerRisk": "Pharrell feature trivia replaces forced track numbers. The first-ten board visibly excludes the title song thank u, next and the album closer; this boundary is necessary and should be checked on phone.",
+      "questions": [
+        {
+          "round": 1,
+          "prompt": "Who is featured on blazed from Sweetener?",
+          "answer": "Pharrell Williams",
+          "editorialAssessment": "Four distinct choices and one source-supported answer. The named recording, album, film or series premise defines the answer; no unsupported popularity claim.",
+          "sourceFiles": [
+            "tracks-ariana-1.json"
+          ],
+          "status": "offline source/editorial review complete; shared UI review pending",
+          "payloadSha256": "4d556493f35739b6d0633d9e2d18ede354cadb97f63cefb23439394a4e4e55c7",
+          "evidenceSha256": {
+            "tracks-ariana-1.json": "afbc81590fa7afcc0a949df4f5a94fd3cf758d968f399f7782425b1535e13b00"
+          }
+        },
+        {
+          "round": 2,
+          "prompt": "Which of these albums includes no tears left to cry?",
+          "answer": "Sweetener",
+          "editorialAssessment": "Four distinct choices and one source-supported answer. The named recording, album, film or series premise defines the answer; no unsupported popularity claim.",
+          "sourceFiles": [
+            "tracks-ariana-1.json",
+            "tracks-ariana-0.json",
+            "tracks-ariana-2.json"
+          ],
+          "status": "offline source/editorial review complete; shared UI review pending",
+          "payloadSha256": "f71ef64d4179160b9926e967326be88b33b6c981cb2a75ff92422cb653d8afe1",
+          "evidenceSha256": {
+            "tracks-ariana-1.json": "afbc81590fa7afcc0a949df4f5a94fd3cf758d968f399f7782425b1535e13b00",
+            "tracks-ariana-0.json": "763670e6ab071595ca857db5228c12ee64321bf4b0905e79139ec0e24110e5a1",
+            "tracks-ariana-2.json": "ff99bb1c57cd26f32e209e55a074e7510a9e7996e661d2a2a9a081c1023546ed"
+          }
+        },
+        {
+          "round": 3,
+          "prompt": "Which song is not on Positions?",
+          "answer": "get well soon",
+          "editorialAssessment": "All three matching entries and the named exception were source-replayed. The rule is stated directly, so players do not have to invent a hidden category.",
+          "sourceFiles": [
+            "tracks-ariana-2.json",
+            "tracks-ariana-1.json"
+          ],
+          "status": "offline source/editorial review complete; shared UI review pending",
+          "payloadSha256": "d165c99e6cb4d060834509ee67a1d55f8a3e0af70550092eac17cdbac8f8f8db",
+          "evidenceSha256": {
+            "tracks-ariana-2.json": "ff99bb1c57cd26f32e209e55a074e7510a9e7996e661d2a2a9a081c1023546ed",
+            "tracks-ariana-1.json": "afbc81590fa7afcc0a949df4f5a94fd3cf758d968f399f7782425b1535e13b00"
+          }
+        },
+        {
+          "round": 4,
+          "prompt": "Rank from longest to shortest",
+          "answer": "Sweetener · song length",
+          "editorialAssessment": "All four values are strictly ordered. Exact source milliseconds establish order; display seconds are consistent. Some song-length knowledge remains a fan-level challenge.",
+          "sourceFiles": [
+            "tracks-ariana-1.json"
+          ],
+          "status": "offline source/editorial review complete; shared UI review pending",
+          "payloadSha256": "4a8d9f31ff3f82eaf647010613e6b0b53594c18150a2c047b407bcec44884dde",
+          "evidenceSha256": {
+            "tracks-ariana-1.json": "afbc81590fa7afcc0a949df4f5a94fd3cf758d968f399f7782425b1535e13b00"
+          }
+        },
+        {
+          "round": 5,
+          "prompt": "Name any five",
+          "answer": "First 10 tracks · thank u, next",
+          "editorialAssessment": "The target set is bounded before guessing, every target is in the picker, and aliases have valid targets. This is a contiguous first-track set from an exact named album edition; later tracks are outside the stated board.",
+          "sourceFiles": [
+            "tracks-ariana-0.json"
+          ],
+          "status": "offline source/editorial review complete; shared UI review pending",
+          "payloadSha256": "659d69960e20207af0fd810be401cd129f5f2b3bc48a0bbfa55870ba8344c17c",
+          "evidenceSha256": {
+            "tracks-ariana-0.json": "763670e6ab071595ca857db5228c12ee64321bf4b0905e79139ec0e24110e5a1"
+          }
+        }
+      ],
+      "publication": "Local draft only; no release approval implied",
+      "payloadSha256": "5e83a1274bb497138613bfcec2d342ad70600eedee6576571438a396eb9f4eff",
+      "catalogSha256": "b243a1f4a34a986e733934b68cbedc32c6994b125f9db1f8e0ad6f3bc7bdb460"
+    },
+    {
+      "id": "POP-059",
+      "theme": "Seinfeld · The Big Apple",
+      "criticalChangesAndPlayerRisk": "Added four recurring characters from an independent character reference because the TVMaze regular-cast endpoint alone is incomplete. George/Frank/Estelle are distinct and no ambiguous Costanza alias is accepted.",
+      "questions": [
+        {
+          "round": 1,
+          "prompt": "Who was oldest when Seinfeld first premiered?",
+          "answer": "Michael Richards",
+          "editorialAssessment": "Four distinct choices and one source-supported answer. A real numerical comparison or fact is asked; no birth-year-versus-age magnitude trick.",
+          "sourceFiles": [
+            "tv-seinfeld.json"
+          ],
+          "status": "offline source/editorial review complete; shared UI review pending",
+          "payloadSha256": "da6850588f4835c201542daf08add5502edb2e44601df692bdbdccf8faa2a6e0",
+          "evidenceSha256": {
+            "tv-seinfeld.json": "730ca0c8fe620182dc78c594b425aeb8e090e66fd8ea4dcc1dc57c0a4b7914d7"
+          }
+        },
+        {
+          "round": 2,
+          "prompt": "Which city is the show set in?",
+          "answer": "New York City",
+          "editorialAssessment": "Four distinct choices and one source-supported answer. The named recording, album, film or series premise defines the answer; no unsupported popularity claim.",
+          "sourceFiles": [
+            "tv-seinfeld.json"
+          ],
+          "status": "offline source/editorial review complete; shared UI review pending",
+          "payloadSha256": "74d9fe6c1ec4af76a87a77b623c077f6d4c240af696b52886d1424b49987aed4",
+          "evidenceSha256": {
+            "tv-seinfeld.json": "730ca0c8fe620182dc78c594b425aeb8e090e66fd8ea4dcc1dc57c0a4b7914d7"
+          }
+        },
+        {
+          "round": 3,
+          "prompt": "Who is not one of this show’s regular cast?",
+          "answer": "Jason Sudeikis",
+          "editorialAssessment": "All three matching entries and the named exception were source-replayed. The rule is stated directly, so players do not have to invent a hidden category.",
+          "sourceFiles": [
+            "tv-seinfeld.json",
+            "tv-ted.json"
+          ],
+          "status": "offline source/editorial review complete; shared UI review pending",
+          "payloadSha256": "9d61836cdd4e802dd8f613173ea257cdce46c1211ea5dff6045a4814fd565623",
+          "evidenceSha256": {
+            "tv-seinfeld.json": "730ca0c8fe620182dc78c594b425aeb8e090e66fd8ea4dcc1dc57c0a4b7914d7",
+            "tv-ted.json": "9dc322233f42c2adbbd9bba672823c822f239148a9faccc5fbda248223d74348"
+          }
+        },
+        {
+          "round": 4,
+          "prompt": "Rank from oldest to newest",
+          "answer": "TV premieres · earliest first",
+          "editorialAssessment": "All four values are strictly ordered. Full dates distinguish same-year TV premieres; character answers are not exposed.",
+          "sourceFiles": [
+            "tv-seinfeld.json",
+            "tv-simpsons.json",
+            "tv-parks.json",
+            "tv-gravity.json"
+          ],
+          "status": "offline source/editorial review complete; shared UI review pending",
+          "payloadSha256": "4ac5b6e1f2485c61cf2d33f40bdb5e17c0bf8b62b62339c5e9ab00f78b658bd5",
+          "evidenceSha256": {
+            "tv-seinfeld.json": "730ca0c8fe620182dc78c594b425aeb8e090e66fd8ea4dcc1dc57c0a4b7914d7",
+            "tv-simpsons.json": "e86303d9cf26ef2334a656d1c2e2c7249ccabdc24417fb1e9c3d83dc9ebb1ede",
+            "tv-parks.json": "4be4f6018475fc662840bfe95ba959dc67edf48fb3971cf08b23457b874f190c",
+            "tv-gravity.json": "804bcb9b7baf678257af4b5835bab8de11147438e116a1ddd06a51e778914510"
+          }
+        },
+        {
+          "round": 5,
+          "prompt": "Name any five",
+          "answer": "Characters behind these 8 cast clues",
+          "editorialAssessment": "The target set is bounded before guessing, every target is in the picker, and aliases have valid targets. Gray clues define each answer; this is an explicitly stated matching puzzle, not an unexplained partial cast list.",
+          "sourceFiles": [
+            "tv-seinfeld.json",
+            "wiki-seinfeld.html"
+          ],
+          "status": "offline source/editorial review complete; shared UI review pending",
+          "payloadSha256": "16cd7979a6e4bde15ccd802a805464021f291c52fac559b3942272f89ef954ec",
+          "evidenceSha256": {
+            "tv-seinfeld.json": "730ca0c8fe620182dc78c594b425aeb8e090e66fd8ea4dcc1dc57c0a4b7914d7",
+            "wiki-seinfeld.html": "5ba8457e6fab7901b5007b6996f916de6fe69af00d85b2858488e20f044e4aa2"
+          }
+        }
+      ],
+      "publication": "Local draft only; no release approval implied",
+      "payloadSha256": "d461488aef9f856075b38e1636af3328e4cda096c9d74eddcaa290ec52d9d2d2",
+      "catalogSha256": "3c3bf7a6a85d0c84b6ba18ea717e043e063a91c187d435283c93c5e661960943"
+    },
+    {
+      "id": "POP-060",
+      "theme": "The Muppets · A Christmas Carol",
+      "criticalChangesAndPlayerRisk": "Board maps seven explicit Dickens-role clues to Muppets; no one must identify a character from a performer who voices several Muppets. Unnumbered-title release chronology avoids nearly identical runtimes. Final film-MC revision: The three named Ghosts of Christmas give a familiar numeric opening, with the two Marley brothers explicitly separated in the reveal. Michael Caine is an approachable credit; Brian Henson is no longer a required director answer. The prompt says Ghosts of Christmas, not all ghosts. Neither question supplies a Muppet target from the Dickens-role board.",
+      "questions": [
+        {
+          "round": 1,
+          "prompt": "How many Ghosts of Christmas visit Scrooge?",
+          "answer": "3",
+          "editorialAssessment": "The three named Ghosts of Christmas give a familiar numeric opening, with the two Marley brothers explicitly separated in the reveal. Michael Caine is an approachable credit; Brian Henson is no longer a required director answer. The prompt says Ghosts of Christmas, not all ghosts. Neither question supplies a Muppet target from the Dickens-role board. Four alternatives were read for plausible scale/category and exact answer scope. Changed facts were independently replayed from the cached source responses; no browser approval is implied.",
+          "sourceFiles": [
+            "wiki-muppets.html"
+          ],
+          "status": "Changed MC source/editorial replay complete; shared current-UI review pending",
+          "payloadSha256": "1a9364d70402aaad305014c92e80a7e8b6d8677786e5c916ebd53ac06e3d5f9e",
+          "evidenceSha256": {
+            "wiki-muppets.html": "f585959ad94079fb112d5fcc280cae60deb0507a0481472cf5d8461872c89433"
+          }
+        },
+        {
+          "round": 2,
+          "prompt": "Who plays Ebenezer Scrooge in The Muppet Christmas Carol?",
+          "answer": "Michael Caine",
+          "editorialAssessment": "The three named Ghosts of Christmas give a familiar numeric opening, with the two Marley brothers explicitly separated in the reveal. Michael Caine is an approachable credit; Brian Henson is no longer a required director answer. The prompt says Ghosts of Christmas, not all ghosts. Neither question supplies a Muppet target from the Dickens-role board. Four alternatives were read for plausible scale/category and exact answer scope. Changed facts were independently replayed from the cached source responses; no browser approval is implied.",
+          "sourceFiles": [
+            "cast-muppets.html"
+          ],
+          "status": "Changed MC source/editorial replay complete; shared current-UI review pending",
+          "payloadSha256": "8596b28b607ec8eb40919f55e2073987c0161c15015af0542b9e37d9590aeb5e",
+          "evidenceSha256": {
+            "cast-muppets.html": "942255220762f0f1da7e09ffbef0cb64669e5bc56f1e1ad33e5e67a36abb3b8b"
+          }
+        },
+        {
+          "round": 3,
+          "prompt": "Which Muppet film first came out in the 21st century?",
+          "answer": "Muppets Most Wanted",
+          "editorialAssessment": "All three matching entries and the named exception were source-replayed. The rule is stated directly, so players do not have to invent a hidden category.",
+          "sourceFiles": [
+            "tn-muppets.html"
+          ],
+          "status": "offline source/editorial review complete; shared UI review pending",
+          "payloadSha256": "a60f64d315611bd9ebaf1ee963cff4fe0c7760b6b0bd1747d7c0758979a5e00e",
+          "evidenceSha256": {
+            "tn-muppets.html": "83c1d4233f03e5f7c2e77035cbdf8dde32ec5e052d32ce04efa2da374b940df1"
+          }
+        },
+        {
+          "round": 4,
+          "prompt": "Rank from oldest to newest",
+          "answer": "Muppet films · first release",
+          "editorialAssessment": "All four values are strictly ordered. Original release years are used with year-free labels.",
+          "sourceFiles": [
+            "tn-muppets.html"
+          ],
+          "status": "offline source/editorial review complete; shared UI review pending",
+          "payloadSha256": "1d85c3f2f4f55cbb9bf7ff9e7c961084c71e9a48c629d5c2c5ba625a9d26563c",
+          "evidenceSha256": {
+            "tn-muppets.html": "83c1d4233f03e5f7c2e77035cbdf8dde32ec5e052d32ce04efa2da374b940df1"
+          }
+        },
+        {
+          "round": 5,
+          "prompt": "Name any five",
+          "answer": "Muppets behind these seven Dickens roles",
+          "editorialAssessment": "The target set is bounded before guessing, every target is in the picker, and aliases have valid targets. Gray clues define each answer; this is an explicitly stated matching puzzle, not an unexplained partial cast list.",
+          "sourceFiles": [
+            "wiki-muppets.html"
+          ],
+          "status": "offline source/editorial review complete; shared UI review pending",
+          "payloadSha256": "a9f5f31bb676a14d40f18c55a73ed024168276f45dd5665083c4b18683f61c0c",
+          "evidenceSha256": {
+            "wiki-muppets.html": "f585959ad94079fb112d5fcc280cae60deb0507a0481472cf5d8461872c89433"
+          }
+        }
+      ],
+      "publication": "Local draft only; no release approval implied",
+      "payloadSha256": "a53a6e7816be6de9c7534fb23ff6400adab3f6c53f5a6b9073e5199e52309462",
+      "catalogSha256": "e3c0bfdecf3221d17ac63bc69236a4ddafb1bd99fe755a9001003291142de9e7"
+    },
+    {
+      "id": "POP-061",
+      "theme": "Daft Punk · Discovery",
+      "criticalChangesAndPlayerRisk": "Discovery board is first ten, not an asserted popularity top ten. Random Access Memories provides opener, album, length and exception clues; score/bonus-track count discrepancies are not treated as full album coverage.",
+      "questions": [
+        {
+          "round": 1,
+          "prompt": "Which song opens Random Access Memories?",
+          "answer": "Give Life Back to Music",
+          "editorialAssessment": "Four distinct choices and one source-supported answer. The named recording, album, film or series premise defines the answer; no unsupported popularity claim.",
+          "sourceFiles": [
+            "tracks-daft-1.json"
+          ],
+          "status": "offline source/editorial review complete; shared UI review pending",
+          "payloadSha256": "d84baded1a3832a29ed9ebff0e744a0951dd05b291d32f15b9c3a80b92762274",
+          "evidenceSha256": {
+            "tracks-daft-1.json": "b6f2c5b103d21b199d0277a9ef702b306cc87f40ccff8922c749f5ee33307e8b"
+          }
+        },
+        {
+          "round": 2,
+          "prompt": "Which of these albums includes Get Lucky?",
+          "answer": "Random Access Memories",
+          "editorialAssessment": "Four distinct choices and one source-supported answer. The named recording, album, film or series premise defines the answer; no unsupported popularity claim.",
+          "sourceFiles": [
+            "tracks-daft-1.json",
+            "tracks-daft-0.json",
+            "tracks-daft-2.json"
+          ],
+          "status": "offline source/editorial review complete; shared UI review pending",
+          "payloadSha256": "edde79b29965f8ce23dd6f930506240446d641427f5a7f81bf00445c113dcd40",
+          "evidenceSha256": {
+            "tracks-daft-1.json": "b6f2c5b103d21b199d0277a9ef702b306cc87f40ccff8922c749f5ee33307e8b",
+            "tracks-daft-0.json": "00d88711b1548ae4061a3c81b56223f8107aeec351f82b1265448ce8a2f44e47",
+            "tracks-daft-2.json": "c267c637b2387656428406e4e76d6a1326330fb894c4c147879db2db309237e0"
+          }
+        },
+        {
+          "round": 3,
+          "prompt": "Which song is not on Homework?",
+          "answer": "Contact",
+          "editorialAssessment": "All three matching entries and the named exception were source-replayed. The rule is stated directly, so players do not have to invent a hidden category.",
+          "sourceFiles": [
+            "tracks-daft-2.json",
+            "tracks-daft-1.json"
+          ],
+          "status": "offline source/editorial review complete; shared UI review pending",
+          "payloadSha256": "56c531196e4339bd1bd2f8850e5fa38436e0fb248243ad95c2c117c0970d8c32",
+          "evidenceSha256": {
+            "tracks-daft-2.json": "c267c637b2387656428406e4e76d6a1326330fb894c4c147879db2db309237e0",
+            "tracks-daft-1.json": "b6f2c5b103d21b199d0277a9ef702b306cc87f40ccff8922c749f5ee33307e8b"
+          }
+        },
+        {
+          "round": 4,
+          "prompt": "Rank from longest to shortest",
+          "answer": "Random Access Memories · song length",
+          "editorialAssessment": "All four values are strictly ordered. Exact source milliseconds establish order; display seconds are consistent. Some song-length knowledge remains a fan-level challenge.",
+          "sourceFiles": [
+            "tracks-daft-1.json"
+          ],
+          "status": "offline source/editorial review complete; shared UI review pending",
+          "payloadSha256": "38d8d7ec9bad460b23162bd2123dbf1845dddbe6521ed9faeb1873570b3d1669",
+          "evidenceSha256": {
+            "tracks-daft-1.json": "b6f2c5b103d21b199d0277a9ef702b306cc87f40ccff8922c749f5ee33307e8b"
+          }
+        },
+        {
+          "round": 5,
+          "prompt": "Name any five",
+          "answer": "First 10 tracks · Discovery",
+          "editorialAssessment": "The target set is bounded before guessing, every target is in the picker, and aliases have valid targets. This is a contiguous first-track set from an exact named album edition; later tracks are outside the stated board.",
+          "sourceFiles": [
+            "tracks-daft-0.json"
+          ],
+          "status": "offline source/editorial review complete; shared UI review pending",
+          "payloadSha256": "2fb6a6cbe7212f7a1863205d7e2ea999031fe292c3f68de1701cbcad6eaccf60",
+          "evidenceSha256": {
+            "tracks-daft-0.json": "00d88711b1548ae4061a3c81b56223f8107aeec351f82b1265448ce8a2f44e47"
+          }
+        }
+      ],
+      "publication": "Local draft only; no release approval implied",
+      "payloadSha256": "f20e2fa50a5b0cb110138d95e96f2baaa90d861bab95c77739314012353b3c38",
+      "catalogSha256": "785ac832886e13ae6bd9b2d0dc0af1235ee5a88056305acb971db06ec9605685"
+    },
+    {
+      "id": "POP-062",
+      "theme": "Gravity Falls · Mystery Shack",
+      "criticalChangesAndPlayerRisk": "Added Ford for a seven-clue board. Alex Hirsch’s three character clues contain a role description; J.K. Simmons’s clue explicitly identifies Stan’s twin. No ambiguous Pines-surname alias is accepted. Catalog repair: Wendy resolves to Wendy Corduroy. The alias-only spelling was removed as a separate exact-match candidate, while the alias-to-canonical identity was preserved. The actual shipped resolver now accepts all 245 Pop board names and all 207 aliases.",
+      "questions": [
+        {
+          "round": 1,
+          "prompt": "How old was Jason Ritter when Gravity Falls premiered in 2012?",
+          "answer": "32",
+          "editorialAssessment": "Four distinct choices and one source-supported answer. A real numerical comparison or fact is asked; no birth-year-versus-age magnitude trick.",
+          "sourceFiles": [
+            "tv-gravity.json"
+          ],
+          "status": "offline source/editorial review complete; shared UI review pending",
+          "payloadSha256": "1b0ccc276f8c3833a7c110cd1c7b6205f7f72a7b5e4519f6296664a42f6e77c6",
+          "evidenceSha256": {
+            "tv-gravity.json": "804bcb9b7baf678257af4b5835bab8de11147438e116a1ddd06a51e778914510"
+          }
+        },
+        {
+          "round": 2,
+          "prompt": "In which US state is Gravity Falls?",
+          "answer": "Oregon",
+          "editorialAssessment": "Four distinct choices and one source-supported answer. The named recording, album, film or series premise defines the answer; no unsupported popularity claim.",
+          "sourceFiles": [
+            "tv-gravity.json"
+          ],
+          "status": "offline source/editorial review complete; shared UI review pending",
+          "payloadSha256": "cecb9bd2a616129ed0f30e4c23c9ae377ab28506cb588448eabe76251cd83fd9",
+          "evidenceSha256": {
+            "tv-gravity.json": "804bcb9b7baf678257af4b5835bab8de11147438e116a1ddd06a51e778914510"
+          }
+        },
+        {
+          "round": 3,
+          "prompt": "Who is not one of this show’s regular cast?",
+          "answer": "Ed O’Neill",
+          "editorialAssessment": "All three matching entries and the named exception were source-replayed. The rule is stated directly, so players do not have to invent a hidden category.",
+          "sourceFiles": [
+            "tv-gravity.json",
+            "tv-modern.json"
+          ],
+          "status": "offline source/editorial review complete; shared UI review pending",
+          "payloadSha256": "6f6f39f91c050761a544c61d6d4a6de7b81f730d7eb1c1de5a4ff1f8238f9201",
+          "evidenceSha256": {
+            "tv-gravity.json": "804bcb9b7baf678257af4b5835bab8de11147438e116a1ddd06a51e778914510",
+            "tv-modern.json": "fc7c0b41d7501c2cf75570874c733d5e1996b2e15cd121f5fae16ec0aa88e9ed"
+          }
+        },
+        {
+          "round": 4,
+          "prompt": "Rank from oldest to newest",
+          "answer": "TV premieres · earliest first",
+          "editorialAssessment": "All four values are strictly ordered. Full dates distinguish same-year TV premieres; character answers are not exposed.",
+          "sourceFiles": [
+            "tv-simpsons.json",
+            "tv-parks.json",
+            "tv-gravity.json",
+            "tv-schitts.json"
+          ],
+          "status": "offline source/editorial review complete; shared UI review pending",
+          "payloadSha256": "003c8cac6b30e01453403331a05c9ff8e8f1d3c7351e8b9eea95af22f02bb6e9",
+          "evidenceSha256": {
+            "tv-simpsons.json": "e86303d9cf26ef2334a656d1c2e2c7249ccabdc24417fb1e9c3d83dc9ebb1ede",
+            "tv-parks.json": "4be4f6018475fc662840bfe95ba959dc67edf48fb3971cf08b23457b874f190c",
+            "tv-gravity.json": "804bcb9b7baf678257af4b5835bab8de11147438e116a1ddd06a51e778914510",
+            "tv-schitts.json": "0f24f58ce164e641f62c9d811777d45351ba108856db9f37e458eea776d03a05"
+          }
+        },
+        {
+          "round": 5,
+          "prompt": "Name any five",
+          "answer": "Characters behind these 7 cast clues",
+          "editorialAssessment": "The target set is bounded before guessing, every target is in the picker, and aliases have valid targets. Gray clues define each answer; this is an explicitly stated matching puzzle, not an unexplained partial cast list. Catalog repair: Wendy resolves to Wendy Corduroy. The alias-only spelling was removed as a separate exact-match candidate, while the alias-to-canonical identity was preserved. The actual shipped resolver now accepts all 245 Pop board names and all 207 aliases.",
+          "sourceFiles": [
+            "tv-gravity.json",
+            "wiki-gravity.html"
+          ],
+          "status": "offline source/editorial review complete; shared UI review pending",
+          "payloadSha256": "a588ddb2d78c2e2f32004b9f6d5fc8f201bca4d961b182b50463c26859197e55",
+          "evidenceSha256": {
+            "tv-gravity.json": "804bcb9b7baf678257af4b5835bab8de11147438e116a1ddd06a51e778914510",
+            "wiki-gravity.html": "20f956dc2a8eb4b3070fb58e49372928b76799753b56bd87a506e0f1110de619"
+          }
+        }
+      ],
+      "publication": "Local draft only; no release approval implied",
+      "payloadSha256": "781fda46bf245a47d07c9ee7600682c9e10c82dbf3f326e75d01e8d8237241ce",
+      "catalogSha256": "635286c98f2e763742167a322c95bb63b6cc9c9e9543531f97c56959e4e76990"
+    },
+    {
+      "id": "POP-063",
+      "theme": "Rocky and Creed · In Your Corner",
+      "criticalChangesAndPlayerRisk": "Four runtime steps are at least nine minutes. Rocky IV’s theatrical cut is explicit. Adrian/Paulie/Duke/Gazzo short names are accepted, and crew/background-performer roles are not used as targets. Final film-MC revision: Fifteen rounds is a memorable original-Rocky numeric fact, with the 1976 film scope visible. Michael B. Jordan’s Adonis credit has three plausible contemporary male-actor alternatives. The original fifteen-round fight is not confused with later twelve-round boxing. Rocky and Apollo are the only board identities exposed, including reveal prose.",
+      "questions": [
+        {
+          "round": 1,
+          "prompt": "How many rounds does Rocky’s first fight with Apollo Creed last?",
+          "answer": "15",
+          "editorialAssessment": "Fifteen rounds is a memorable original-Rocky numeric fact, with the 1976 film scope visible. Michael B. Jordan’s Adonis credit has three plausible contemporary male-actor alternatives. The original fifteen-round fight is not confused with later twelve-round boxing. Rocky and Apollo are the only board identities exposed, including reveal prose. Four alternatives were read for plausible scale/category and exact answer scope. Changed facts were independently replayed from the cached source responses; no browser approval is implied.",
+          "sourceFiles": [
+            "wiki-rocky.html"
+          ],
+          "status": "Changed MC source/editorial replay complete; shared current-UI review pending",
+          "payloadSha256": "017a6b7640f2111691e82aa9e3b2c2646c5710acc3dec6a967bbbc219e276c54",
+          "evidenceSha256": {
+            "wiki-rocky.html": "fdae2f3565afdfac0dbfcbab1368d375535be45827366fa861ba2dfe042c85fc"
+          }
+        },
+        {
+          "round": 2,
+          "prompt": "Who plays Adonis Creed in Creed?",
+          "answer": "Michael B. Jordan",
+          "editorialAssessment": "Fifteen rounds is a memorable original-Rocky numeric fact, with the 1976 film scope visible. Michael B. Jordan’s Adonis credit has three plausible contemporary male-actor alternatives. The original fifteen-round fight is not confused with later twelve-round boxing. Rocky and Apollo are the only board identities exposed, including reveal prose. Four alternatives were read for plausible scale/category and exact answer scope. Changed facts were independently replayed from the cached source responses; no browser approval is implied.",
+          "sourceFiles": [
+            "wr-rocky-3.html"
+          ],
+          "status": "Changed MC source/editorial replay complete; shared current-UI review pending",
+          "payloadSha256": "87f2a42c7f2080fbd95b1d2bcdf651c9c1b88a4ed209ade945dfafd973f401a9",
+          "evidenceSha256": {
+            "wr-rocky-3.html": "f35f078d0ed1851bee6fedbe8c4623c12c907e3925a60f7c88ce2d931836aa04"
+          }
+        },
+        {
+          "round": 3,
+          "prompt": "Which film was not directed by John G. Avildsen?",
+          "answer": "Creed",
+          "editorialAssessment": "All three matching entries and the named exception were source-replayed. The rule is stated directly, so players do not have to invent a hidden category.",
+          "sourceFiles": [
+            "cast-rocky.html",
+            "director-karate.html",
+            "director-lean.html",
+            "runtime-rocky-3.html"
+          ],
+          "status": "offline source/editorial review complete; shared UI review pending",
+          "payloadSha256": "76c0b4b8d7cb58a8955f5a7bf374ab77a778f2a0b0a05ef89397cf39fa093910",
+          "evidenceSha256": {
+            "cast-rocky.html": "911210b367f960d1d52d3b13d287921abee771629bbfe2aa556d39708aedc06c",
+            "director-karate.html": "e34414a23a253eb702af30aa2adbbf4b9705ee9054e6eb527fce0d3eabf214d1",
+            "director-lean.html": "8f5b77cf0660ea21af0af569ce753477330729fa846db6bb8f2ee1b6edab1277",
+            "runtime-rocky-3.html": "3b3646d6220c8713f5d4aba48178f403d7f4c47c2425e759568f3bf39f13195a"
+          }
+        },
+        {
+          "round": 4,
+          "prompt": "Rank from longest to shortest",
+          "answer": "Theatrical films · running time in minutes",
+          "editorialAssessment": "All four values are strictly ordered. Runtime gaps are at least seven minutes, and the film version is identified.",
+          "sourceFiles": [
+            "wr-rocky-0.html",
+            "wr-rocky-1.html",
+            "wr-rocky-2.html",
+            "wr-rocky-3.html"
+          ],
+          "status": "offline source/editorial review complete; shared UI review pending",
+          "payloadSha256": "3fc02dfa605b8447bf8ce0a36574586806c444239ba2d2468d8c886cd60d085c",
+          "evidenceSha256": {
+            "wr-rocky-0.html": "fdae2f3565afdfac0dbfcbab1368d375535be45827366fa861ba2dfe042c85fc",
+            "wr-rocky-1.html": "b41817935deb3a00bae4b096854f26651564f956af50d7aa71e11e79c8fd12ce",
+            "wr-rocky-2.html": "ebb2fae73b0aa689c6b358f2b8a205d246c7e4d2f33517d1165070899e73d615",
+            "wr-rocky-3.html": "f35f078d0ed1851bee6fedbe8c4623c12c907e3925a60f7c88ce2d931836aa04"
+          }
+        },
+        {
+          "round": 5,
+          "prompt": "Name any five",
+          "answer": "Characters behind these 7 actors",
+          "editorialAssessment": "The target set is bounded before guessing, every target is in the picker, and aliases have valid targets. Gray clues define each answer; this is an explicitly stated matching puzzle, not an unexplained partial cast list.",
+          "sourceFiles": [
+            "cast-rocky.html",
+            "wiki-rocky.html"
+          ],
+          "status": "offline source/editorial review complete; shared UI review pending",
+          "payloadSha256": "bc9d490b2d177b11912d04a087def3cb7e6af09b17cb9177958aa66b3c92f807",
+          "evidenceSha256": {
+            "cast-rocky.html": "911210b367f960d1d52d3b13d287921abee771629bbfe2aa556d39708aedc06c",
+            "wiki-rocky.html": "fdae2f3565afdfac0dbfcbab1368d375535be45827366fa861ba2dfe042c85fc"
+          }
+        }
+      ],
+      "publication": "Local draft only; no release approval implied",
+      "payloadSha256": "796963d856b266d3c49f03ea96a4174bcf4a8962d6dd1647ba0c30beea2c42e5",
+      "catalogSha256": "7b8bf1576b13ad814812c7b1435eacebeb0c2e89c01717648132fd5c977d5952"
+    },
+    {
+      "id": "POP-064",
+      "theme": "Mamma Mia! · At the Movies",
+      "criticalChangesAndPlayerRisk": "Replaced a soundtrack first-ten board that shared four old ABBA board answers with seven 2008 actor-to-character clues. Early questions still cover movie recordings and cast credits; familiar character first names avoid film-versus-stage surname discrepancies. Final microcopy: the2018 soundtrack prompt is shortened; the exact edition remains in the source reveal.",
+      "questions": [
+        {
+          "round": 1,
+          "prompt": "Which song is longest on the 2018 Mamma Mia! soundtrack?",
+          "answer": "The Name of the Game",
+          "editorialAssessment": "Four distinct choices and one source-supported answer. The named recording, album, film or series premise defines the answer; no unsupported popularity claim. Microcopy review: the prompt now names the2018 movie soundtrack briefly. The full Apple edition title is retained in the source reveal; song choices, answer, durations and evidence are unchanged.",
+          "sourceFiles": [
+            "tracks-abba-1.json"
+          ],
+          "status": "offline source/editorial review complete; shared UI review pending",
+          "payloadSha256": "dbe567e0cc19c7f980e922b3bcb5e72ac166d7a96d0f3923bffdb8ed1abd2486",
+          "evidenceSha256": {
+            "tracks-abba-1.json": "79336f51a1c53ef008f857895bbffeab74d36d9bab14e00fb7f10fb9d173093f"
+          }
+        },
+        {
+          "round": 2,
+          "prompt": "Who sings Fernando on the 2018 Mamma Mia! sequel soundtrack?",
+          "answer": "Cher",
+          "editorialAssessment": "Four distinct choices and one source-supported answer. The named recording, album, film or series premise defines the answer; no unsupported popularity claim.",
+          "sourceFiles": [
+            "tracks-abba-1.json"
+          ],
+          "status": "offline source/editorial review complete; shared UI review pending",
+          "payloadSha256": "435a0ae8ca1f8056eb1dda53664746587367e69ec2576986fbf4254c809d51cc",
+          "evidenceSha256": {
+            "tracks-abba-1.json": "79336f51a1c53ef008f857895bbffeab74d36d9bab14e00fb7f10fb9d173093f"
+          }
+        },
+        {
+          "round": 3,
+          "prompt": "Which song is not on Mamma Mia! (Original Cast Recording)?",
+          "answer": "The Day Before You Came",
+          "editorialAssessment": "All three matching entries and the named exception were source-replayed. The rule is stated directly, so players do not have to invent a hidden category.",
+          "sourceFiles": [
+            "tracks-abba-2.json",
+            "tracks-abba-1.json"
+          ],
+          "status": "offline source/editorial review complete; shared UI review pending",
+          "payloadSha256": "079f0ab1305e6aa8cfd23ba7a8561c6611f5ab710f655d84b17778b7d9b7849f",
+          "evidenceSha256": {
+            "tracks-abba-2.json": "7321ea4f610291147b8abdc69495b853bf0bc0e2cde7e10e648a145e9522e603",
+            "tracks-abba-1.json": "79336f51a1c53ef008f857895bbffeab74d36d9bab14e00fb7f10fb9d173093f"
+          }
+        },
+        {
+          "round": 4,
+          "prompt": "Rank from longest to shortest",
+          "answer": "Mamma Mia! Here We Go Again (The Movie Soundtrack feat. the Songs of ABBA) · song length",
+          "editorialAssessment": "All four values are strictly ordered. Exact source milliseconds establish order; display seconds are consistent. Some song-length knowledge remains a fan-level challenge.",
+          "sourceFiles": [
+            "tracks-abba-1.json"
+          ],
+          "status": "offline source/editorial review complete; shared UI review pending",
+          "payloadSha256": "846ca8388a7f58921b15b4a10078f860ed8aeb66f8b865d4f33246c0bb535ec3",
+          "evidenceSha256": {
+            "tracks-abba-1.json": "79336f51a1c53ef008f857895bbffeab74d36d9bab14e00fb7f10fb9d173093f"
+          }
+        },
+        {
+          "round": 5,
+          "prompt": "Name any five",
+          "answer": "Characters behind these seven actors",
+          "editorialAssessment": "The target set is bounded before guessing, every target is in the picker, and aliases have valid targets. Gray clues define each answer; this is an explicitly stated matching puzzle, not an unexplained partial cast list.",
+          "sourceFiles": [
+            "cast-mamma.html",
+            "wiki-mamma.html"
+          ],
+          "status": "offline source/editorial review complete; shared UI review pending",
+          "payloadSha256": "32346eb771645547ada7a04cfc3a4fdfc86a3d9349620136af8c5c3d4303b550",
+          "evidenceSha256": {
+            "cast-mamma.html": "d5a902fc031c046921f74a9060d5ab1ba214e43e09e4774170a729aa37d4d011",
+            "wiki-mamma.html": "8aaf462932ef538feab141e9077c68ab2db575ddac4d79c1e45d2535919f0b47"
+          }
+        }
+      ],
+      "publication": "Local draft only; no release approval implied",
+      "payloadSha256": "7ab8565a6d1226b5b4eb167e82458fce365374002dafbe31c94a04c2308c5446",
+      "catalogSha256": "ace50b7306f1794690407d3416194dafba5665d449fe43c082082ad2365586df"
+    }
+  ],
+  "latestRevisionBasis": "Film MC final pass: 22 changed rounds source-replayed and manually read after root player-view review. The 128 unchanged question/evidence hashes retain their completed earlier reviews. The current shared-UI browser pass remains separate.",
+  "catalogReviewBasis": "Actual shipped dist/text.js resolver replay:245 board names and207 aliases accepted, zero errors. Three alias-only picker duplicates were folded into their canonical identities; all question/source hashes remain unchanged."
+}

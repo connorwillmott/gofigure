@@ -1,0 +1,626 @@
+{
+  "schemaVersion": 1,
+  "revision": 1,
+  "id": "RUNWAY-extra-028",
+  "themeId": "runway-extra-028",
+  "theme": "The Great European Bake-Off",
+  "status": "playable-editorial-draft; current-UI playtest pending",
+  "scoringVersion": 2,
+  "questions": [
+    {
+      "answer": "Wheat harvested",
+      "aliases": [
+        "Wheat harvested"
+      ],
+      "hot": [],
+      "warm": [],
+      "level": "Easy",
+      "type": "choice",
+      "source": "https://bulks-faostat.fao.org/production/Production_Crops_Livestock_E_All_Data_(Normalized).zip",
+      "sourceApi": "https://bulks-faostat.fao.org/production/Production_Crops_Livestock_E_All_Data_(Normalized).zip",
+      "attribution": "FAO FAOSTAT",
+      "year": "2024",
+      "indicatorCode": "FAO:15",
+      "metricFamily": "15",
+      "questionNote": "Europe · 2024",
+      "detail": "Total production by weight of wheat; not exports or consumption. FAO official, estimated and imputed observations are retained. Scope: Europe; 38 countries reporting this exact period. Countries supported by the shared picker; territories excluded. Source values retained at full precision; displays use one decimal place.",
+      "unitFormat": {
+        "prefix": "",
+        "suffix": " metric tons",
+        "hideInQuestion": true
+      },
+      "rows": [
+        [
+          "🇷🇺",
+          "Russia",
+          "82.6M",
+          1
+        ],
+        [
+          "🇷🇴",
+          "Romania",
+          "9.3M",
+          7
+        ],
+        [
+          "🇸🇪",
+          "Sweden",
+          "2.9M",
+          15
+        ],
+        [
+          "🇦🇹",
+          "Austria",
+          "1.6M",
+          20
+        ],
+        [
+          "🇨🇭",
+          "Switzerland",
+          "311.8K",
+          29
+        ]
+      ],
+      "options": [
+        "Wheat harvested",
+        "Sugar beet harvested",
+        "Potatoes harvested",
+        "Cow’s milk produced"
+      ],
+      "clueSample": true
+    },
+    {
+      "answer": "Chicken eggs produced",
+      "aliases": [
+        "Chicken eggs produced"
+      ],
+      "hot": [],
+      "warm": [],
+      "level": "Moderate",
+      "type": "choice",
+      "source": "https://bulks-faostat.fao.org/production/Production_Crops_Livestock_E_All_Data_(Normalized).zip",
+      "sourceApi": "https://bulks-faostat.fao.org/production/Production_Crops_Livestock_E_All_Data_(Normalized).zip",
+      "attribution": "FAO FAOSTAT",
+      "year": "2024",
+      "indicatorCode": "FAO:1062",
+      "metricFamily": "1062",
+      "questionNote": "Europe · 2024",
+      "detail": "Total production by weight of hen eggs in shell, fresh; not exports or consumption. FAO official, estimated and imputed observations are retained. Scope: Europe; 21 countries reporting this exact period. Countries supported by the shared picker; territories excluded. Source values retained at full precision; displays use one decimal place.",
+      "unitFormat": {
+        "prefix": "",
+        "suffix": " metric tons",
+        "hideInQuestion": true
+      },
+      "rows": [
+        [
+          "🇷🇺",
+          "Russia",
+          "2.6M",
+          1
+        ],
+        [
+          "🇺🇦",
+          "Ukraine",
+          "666.1K",
+          5
+        ],
+        [
+          "🇫🇮",
+          "Finland",
+          "80.0K",
+          10
+        ],
+        [
+          "🇳🇴",
+          "Norway",
+          "74.9K",
+          12
+        ],
+        [
+          "🇪🇪",
+          "Estonia",
+          "11.8K",
+          17
+        ]
+      ],
+      "options": [
+        "Chicken eggs produced",
+        "Honey produced",
+        "Butter produced from cow’s milk",
+        "Cherries harvested"
+      ],
+      "clueSample": true
+    },
+    {
+      "answer": "Oats harvested",
+      "aliases": [
+        "Oats harvested"
+      ],
+      "hot": [],
+      "warm": [],
+      "level": "Easy",
+      "type": "odd-one-out",
+      "source": "https://bulks-faostat.fao.org/production/Production_Crops_Livestock_E_All_Data_(Normalized).zip",
+      "sourceApi": "https://bulks-faostat.fao.org/production/Production_Crops_Livestock_E_All_Data_(Normalized).zip",
+      "attribution": "FAO FAOSTAT",
+      "year": "2024",
+      "indicatorCode": "FAO:75",
+      "metricFamily": "75",
+      "questionNote": "Europe · 2024",
+      "detail": "Total production by weight of oats; not exports or consumption. FAO official, estimated and imputed observations are retained. Scope: Europe; 38 countries reporting this exact period. Countries supported by the shared picker; territories excluded. Source values retained at full precision; displays use one decimal place.",
+      "unitFormat": {
+        "prefix": "",
+        "suffix": " metric tons",
+        "hideInQuestion": true
+      },
+      "rows": [
+        [
+          "🇷🇺",
+          "Russia",
+          "3.0M",
+          1
+        ],
+        [
+          "🇵🇱",
+          "Poland",
+          "1.6M",
+          2
+        ],
+        [
+          "🇫🇮",
+          "Finland",
+          "1.2M",
+          3
+        ],
+        [
+          "🇪🇸",
+          "Spain",
+          "1.2M",
+          4
+        ],
+        [
+          "🇬🇧",
+          "United Kingdom",
+          "986.0K",
+          5
+        ]
+      ],
+      "options": [
+        "Oats harvested"
+      ],
+      "oddOut": {
+        "flag": "🇳🇴",
+        "country": "Norway",
+        "value": "283.0K",
+        "rank": 11
+      }
+    },
+    {
+      "answer": "Butter produced from cow’s milk",
+      "aliases": [
+        "Butter produced from cow’s milk"
+      ],
+      "hot": [],
+      "warm": [],
+      "level": "Expert",
+      "type": "free",
+      "source": "https://bulks-faostat.fao.org/production/Production_Crops_Livestock_E_All_Data_(Normalized).zip",
+      "sourceApi": "https://bulks-faostat.fao.org/production/Production_Crops_Livestock_E_All_Data_(Normalized).zip",
+      "attribution": "FAO FAOSTAT",
+      "year": "2023",
+      "indicatorCode": "FAO:886",
+      "metricFamily": "886",
+      "questionNote": "Europe · 2023",
+      "detail": "Total production by weight of butter of cow milk; not exports or consumption. FAO official, estimated and imputed observations are retained. Scope: Europe; 39 countries reporting this exact period. Countries supported by the shared picker; territories excluded. Source values retained at full precision; displays use one decimal place.",
+      "unitFormat": {
+        "prefix": "",
+        "suffix": " metric tons",
+        "hideInQuestion": true
+      },
+      "rows": [
+        [
+          "🇩🇪",
+          "Germany",
+          "468.9K",
+          1
+        ],
+        [
+          "🇫🇷",
+          "France",
+          "404.0K",
+          2
+        ],
+        [
+          "🇷🇺",
+          "Russia",
+          "301.2K",
+          3
+        ],
+        [
+          "🇮🇪",
+          "Ireland",
+          "299.3K",
+          4
+        ],
+        [
+          "🇵🇱",
+          "Poland",
+          "264.9K",
+          5
+        ],
+        [
+          "🇳🇱",
+          "Netherlands",
+          "206.7K",
+          6
+        ],
+        [
+          "🇬🇧",
+          "United Kingdom",
+          "200.9K",
+          7
+        ],
+        [
+          "🇧🇾",
+          "Belarus",
+          "130.4K",
+          8
+        ],
+        [
+          "🇧🇪",
+          "Belgium",
+          "119.9K",
+          9
+        ],
+        [
+          "🇩🇰",
+          "Denmark",
+          "95.8K",
+          10
+        ]
+      ],
+      "options": [
+        "Butter produced from cow’s milk"
+      ],
+      "boardLimit": 10,
+      "clueSample": false,
+      "boardScopeNote": "Europe; countries with reported data, territories excluded.",
+      "rankingScope": "countries-with-data",
+      "boardHintNote": "",
+      "assistData": {
+        "source": "https://bulks-faostat.fao.org/production/Production_Crops_Livestock_E_All_Data_(Normalized).zip",
+        "year": "2023",
+        "geographySource": "https://unstats.un.org/unsd/methodology/m49/overview/",
+        "countries": {
+          "DE": {
+            "name": "Germany",
+            "rank": 1,
+            "continent": "Europe"
+          },
+          "FR": {
+            "name": "France",
+            "rank": 2,
+            "continent": "Europe"
+          },
+          "RU": {
+            "name": "Russia",
+            "rank": 3,
+            "continent": "Europe"
+          },
+          "IE": {
+            "name": "Ireland",
+            "rank": 4,
+            "continent": "Europe"
+          },
+          "PL": {
+            "name": "Poland",
+            "rank": 5,
+            "continent": "Europe"
+          },
+          "NL": {
+            "name": "Netherlands",
+            "rank": 6,
+            "continent": "Europe"
+          },
+          "GB": {
+            "name": "United Kingdom",
+            "rank": 7,
+            "continent": "Europe"
+          },
+          "BY": {
+            "name": "Belarus",
+            "rank": 8,
+            "continent": "Europe"
+          },
+          "BE": {
+            "name": "Belgium",
+            "rank": 9,
+            "continent": "Europe"
+          },
+          "DK": {
+            "name": "Denmark",
+            "rank": 10,
+            "continent": "Europe"
+          },
+          "IT": {
+            "name": "Italy",
+            "rank": 11,
+            "continent": "Europe"
+          },
+          "FI": {
+            "name": "Finland",
+            "rank": 12,
+            "continent": "Europe"
+          },
+          "UA": {
+            "name": "Ukraine",
+            "rank": 13,
+            "continent": "Europe"
+          },
+          "ES": {
+            "name": "Spain",
+            "rank": 14,
+            "continent": "Europe"
+          },
+          "CH": {
+            "name": "Switzerland",
+            "rank": 15,
+            "continent": "Europe"
+          },
+          "SE": {
+            "name": "Sweden",
+            "rank": 16,
+            "continent": "Europe"
+          },
+          "AT": {
+            "name": "Austria",
+            "rank": 17,
+            "continent": "Europe"
+          },
+          "PT": {
+            "name": "Portugal",
+            "rank": 18,
+            "continent": "Europe"
+          },
+          "CZ": {
+            "name": "Czech Republic (Czechia)",
+            "rank": 19,
+            "continent": "Europe"
+          },
+          "NO": {
+            "name": "Norway",
+            "rank": 20,
+            "continent": "Europe"
+          },
+          "LT": {
+            "name": "Lithuania",
+            "rank": 21,
+            "continent": "Europe"
+          },
+          "RO": {
+            "name": "Romania",
+            "rank": 22,
+            "continent": "Europe"
+          },
+          "SK": {
+            "name": "Slovakia",
+            "rank": 23,
+            "continent": "Europe"
+          },
+          "HU": {
+            "name": "Hungary",
+            "rank": 24,
+            "continent": "Europe"
+          },
+          "EE": {
+            "name": "Estonia",
+            "rank": 25,
+            "continent": "Europe"
+          },
+          "HR": {
+            "name": "Croatia",
+            "rank": 26,
+            "continent": "Europe"
+          },
+          "MK": {
+            "name": "North Macedonia",
+            "rank": 27,
+            "continent": "Europe"
+          },
+          "LV": {
+            "name": "Latvia",
+            "rank": 28,
+            "continent": "Europe"
+          },
+          "MD": {
+            "name": "Moldova",
+            "rank": 29,
+            "continent": "Europe"
+          },
+          "AL": {
+            "name": "Albania",
+            "rank": 30,
+            "continent": "Europe"
+          },
+          "SI": {
+            "name": "Slovenia",
+            "rank": 31,
+            "continent": "Europe"
+          },
+          "IS": {
+            "name": "Iceland",
+            "rank": 32,
+            "continent": "Europe"
+          },
+          "GR": {
+            "name": "Greece",
+            "rank": 33,
+            "continent": "Europe"
+          },
+          "RS": {
+            "name": "Serbia",
+            "rank": 34,
+            "continent": "Europe"
+          },
+          "BG": {
+            "name": "Bulgaria",
+            "rank": 35,
+            "continent": "Europe"
+          },
+          "LU": {
+            "name": "Luxembourg",
+            "rank": 36,
+            "continent": "Europe"
+          },
+          "ME": {
+            "name": "Montenegro",
+            "rank": 37,
+            "continent": "Europe"
+          },
+          "BA": {
+            "name": "Bosnia and Herzegovina",
+            "rank": 38,
+            "continent": "Europe"
+          },
+          "MT": {
+            "name": "Malta",
+            "rank": 39,
+            "continent": "Europe"
+          }
+        }
+      }
+    },
+    {
+      "answer": "Cow’s milk produced",
+      "aliases": [
+        "Cow’s milk produced"
+      ],
+      "hot": [],
+      "warm": [],
+      "level": "Medium",
+      "type": "ranking",
+      "source": "https://bulks-faostat.fao.org/production/Production_Crops_Livestock_E_All_Data_(Normalized).zip",
+      "sourceApi": "https://bulks-faostat.fao.org/production/Production_Crops_Livestock_E_All_Data_(Normalized).zip",
+      "attribution": "FAO FAOSTAT",
+      "year": "2024",
+      "indicatorCode": "FAO:882",
+      "metricFamily": "882",
+      "questionNote": "Most to least · Europe · 2024",
+      "detail": "Total production by weight of raw milk of cattle; not exports or consumption. FAO official, estimated and imputed observations are retained. Scope: Europe; 38 countries reporting this exact period. Countries supported by the shared picker; territories excluded. Source values retained at full precision; displays use one decimal place.",
+      "unitFormat": {
+        "prefix": "",
+        "suffix": " metric tons",
+        "hideInQuestion": true
+      },
+      "rows": [
+        [
+          "🇷🇺",
+          "Russia",
+          "32.8M",
+          2
+        ],
+        [
+          "🇪🇸",
+          "Spain",
+          "7.6M",
+          9
+        ],
+        [
+          "🇸🇪",
+          "Sweden",
+          "2.8M",
+          17
+        ],
+        [
+          "🇪🇪",
+          "Estonia",
+          "940.6K",
+          25
+        ]
+      ],
+      "options": [
+        "Cow’s milk produced"
+      ],
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "rankingTitle": "Cow’s milk produced"
+    }
+  ],
+  "countryGames": {
+    "oddOneOut": {
+      "answer": "Oats harvested",
+      "aliases": [
+        "Oats harvested"
+      ],
+      "hot": [],
+      "warm": [],
+      "level": "Easy",
+      "type": "odd-one-out",
+      "source": "https://bulks-faostat.fao.org/production/Production_Crops_Livestock_E_All_Data_(Normalized).zip",
+      "sourceApi": "https://bulks-faostat.fao.org/production/Production_Crops_Livestock_E_All_Data_(Normalized).zip",
+      "attribution": "FAO FAOSTAT",
+      "year": "2024",
+      "indicatorCode": "FAO:75",
+      "metricFamily": "75",
+      "questionNote": "Europe · 2024",
+      "detail": "Total production by weight of oats; not exports or consumption. FAO official, estimated and imputed observations are retained. Scope: Europe; 38 countries reporting this exact period. Countries supported by the shared picker; territories excluded. Source values retained at full precision; displays use one decimal place.",
+      "unitFormat": {
+        "prefix": "",
+        "suffix": " metric tons",
+        "hideInQuestion": true
+      },
+      "rows": [
+        [
+          "🇷🇺",
+          "Russia",
+          "3.0M",
+          1
+        ],
+        [
+          "🇵🇱",
+          "Poland",
+          "1.6M",
+          2
+        ],
+        [
+          "🇫🇮",
+          "Finland",
+          "1.2M",
+          3
+        ],
+        [
+          "🇪🇸",
+          "Spain",
+          "1.2M",
+          4
+        ],
+        [
+          "🇬🇧",
+          "United Kingdom",
+          "986.0K",
+          5
+        ]
+      ],
+      "options": [
+        "Oats harvested"
+      ],
+      "oddOut": {
+        "flag": "🇳🇴",
+        "country": "Norway",
+        "value": "283.0K",
+        "rank": 11
+      }
+    }
+  },
+  "sourceDatasets": [
+    "extra/world/15/2024/europe",
+    "extra/world/1062/2024/europe",
+    "extra/world/75/2024/europe",
+    "extra/world/882/2024/europe",
+    "extra/world/886/2023/europe"
+  ]
+}

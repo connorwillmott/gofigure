@@ -1,0 +1,473 @@
+{
+  "id": "MLB-036",
+  "revision": 1,
+  "theme": "The 1997 season",
+  "entity": "player",
+  "questions": [
+    {
+      "type": "choice",
+      "answer": "Walks",
+      "rows": [
+        [
+          "",
+          "Stan Javier",
+          "56"
+        ],
+        [
+          "",
+          "Alex Rodriguez",
+          "41"
+        ],
+        [
+          "",
+          "Dan Wilson",
+          "39"
+        ],
+        [
+          "",
+          "Matt Williams",
+          "34"
+        ]
+      ],
+      "year": 1997,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=season&group=hitting&season=1997&sportIds=1&gameType=R&limit=2000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "detail": "MLB · 1997 regular season · Times a hitter reaches first base on four balls.",
+      "questionNote": "Hitters · 1997 regular season",
+      "options": [
+        "Walks",
+        "Home runs",
+        "Doubles",
+        "Stolen bases"
+      ],
+      "sourceQuery": "hitting-1997",
+      "statKey": "baseOnBalls",
+      "playerIds": [
+        116506,
+        121347,
+        124383,
+        124326
+      ],
+      "alternativeStats": {
+        "homeRuns": [
+          8,
+          23,
+          15,
+          32
+        ],
+        "doubles": [
+          16,
+          40,
+          31,
+          32
+        ],
+        "stolenBases": [
+          25,
+          29,
+          7,
+          12
+        ]
+      },
+      "teamsByPlayer": {
+        "Stan Javier": [
+          {
+            "name": "San Francisco Giants",
+            "logo": "/mlb/logos/extra-58d558422ed81d5523a3.svg"
+          }
+        ],
+        "Alex Rodriguez": [
+          {
+            "name": "Seattle Mariners",
+            "logo": "/mlb/logos/extra-c13b4ba06dde88250b67.svg"
+          }
+        ],
+        "Dan Wilson": [
+          {
+            "name": "Seattle Mariners",
+            "logo": "/mlb/logos/extra-c13b4ba06dde88250b67.svg"
+          }
+        ],
+        "Matt Williams": [
+          {
+            "name": "Cleveland Indians",
+            "logo": "/mlb/logos/extra-ef4af7706b670ab1dad5.svg"
+          }
+        ]
+      }
+    },
+    {
+      "type": "choice",
+      "answer": "Losses",
+      "rows": [
+        [
+          "",
+          "Tim Wakefield",
+          "15"
+        ],
+        [
+          "",
+          "Aaron Sele",
+          "12"
+        ],
+        [
+          "",
+          "Chris Carpenter",
+          "7"
+        ],
+        [
+          "",
+          "Greg Maddux",
+          "4"
+        ]
+      ],
+      "year": 1997,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=season&group=pitching&season=1997&sportIds=1&gameType=R&limit=2000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "detail": "MLB · 1997 regular season",
+      "questionNote": "Pitchers · 1997 regular season",
+      "options": [
+        "Losses",
+        "Wins",
+        "Home runs allowed",
+        "Starts"
+      ],
+      "sourceQuery": "pitching-1997",
+      "statKey": "p_losses",
+      "playerIds": [
+        123801,
+        121986,
+        112020,
+        118120
+      ],
+      "alternativeStats": {
+        "p_wins": [
+          12,
+          13,
+          3,
+          19
+        ],
+        "p_homeRuns": [
+          24,
+          25,
+          7,
+          9
+        ],
+        "p_gamesStarted": [
+          29,
+          33,
+          13,
+          33
+        ]
+      },
+      "teamsByPlayer": {
+        "Tim Wakefield": [
+          {
+            "name": "Boston Red Sox",
+            "logo": "/mlb/logos/extra-c60ab548e0f0841fdbb0.svg"
+          }
+        ],
+        "Aaron Sele": [
+          {
+            "name": "Boston Red Sox",
+            "logo": "/mlb/logos/extra-c60ab548e0f0841fdbb0.svg"
+          }
+        ],
+        "Chris Carpenter": [
+          {
+            "name": "Toronto Blue Jays",
+            "logo": "/mlb/logos/extra-d5cf3bc4dfdd424f7b5a.svg"
+          }
+        ],
+        "Greg Maddux": [
+          {
+            "name": "Atlanta Braves",
+            "logo": "/mlb/logos/extra-e62d06dfac7250f08c10.svg"
+          }
+        ]
+      }
+    },
+    {
+      "type": "odd-one-out",
+      "answer": "Stolen bases",
+      "rows": [
+        [
+          "",
+          "Craig Biggio",
+          "47"
+        ],
+        [
+          "",
+          "Darin Erstad",
+          "23"
+        ],
+        [
+          "",
+          "Garret Anderson",
+          "10"
+        ],
+        [
+          "",
+          "Bret Boone",
+          "5"
+        ],
+        [
+          "",
+          "Mo Vaughn",
+          "2"
+        ]
+      ],
+      "year": 1997,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=season&group=hitting&season=1997&sportIds=1&gameType=R&limit=2000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "detail": "MLB · 1997 regular season",
+      "questionNote": "Hitters · 1997 regular season",
+      "options": [],
+      "sourceQuery": "hitting-1997",
+      "statKey": "stolenBases",
+      "playerIds": [
+        110987,
+        113889,
+        110236,
+        111214,
+        123678
+      ],
+      "oddOut": {
+        "country": "Frank Thomas",
+        "flag": "",
+        "value": "1",
+        "rank": 6
+      },
+      "oddPlayerId": 123245,
+      "oddThreshold": "2",
+      "entityPlural": "players",
+      "teamsByPlayer": {
+        "Craig Biggio": [
+          {
+            "name": "Houston Astros",
+            "logo": "/mlb/logos/extra-93a7931fb094f85888e3.svg"
+          }
+        ],
+        "Darin Erstad": [
+          {
+            "name": "Anaheim Angels",
+            "logo": "/mlb/logos/extra-889229544370814bb8aa.svg"
+          }
+        ],
+        "Garret Anderson": [
+          {
+            "name": "Anaheim Angels",
+            "logo": "/mlb/logos/extra-889229544370814bb8aa.svg"
+          }
+        ],
+        "Bret Boone": [
+          {
+            "name": "Cincinnati Reds",
+            "logo": "/mlb/logos/extra-757171794a111be7a803.svg"
+          }
+        ],
+        "Mo Vaughn": [
+          {
+            "name": "Boston Red Sox",
+            "logo": "/mlb/logos/extra-c60ab548e0f0841fdbb0.svg"
+          }
+        ],
+        "Frank Thomas": [
+          {
+            "name": "Chicago White Sox",
+            "logo": "/mlb/logos/extra-b0f2e87306acd024e027.svg"
+          }
+        ]
+      }
+    },
+    {
+      "type": "ranking",
+      "answer": "Home runs",
+      "rows": [
+        [
+          "",
+          "Mark McGwire",
+          "58"
+        ],
+        [
+          "",
+          "Paul O'Neill",
+          "21"
+        ],
+        [
+          "",
+          "Paul Molitor",
+          "10"
+        ],
+        [
+          "",
+          "Wade Boggs",
+          "4"
+        ]
+      ],
+      "year": 1997,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=season&group=hitting&season=1997&sportIds=1&gameType=R&limit=2000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "detail": "MLB · 1997 regular season",
+      "questionNote": "Hitters",
+      "options": [],
+      "sourceQuery": "hitting-1997",
+      "statKey": "homeRuns",
+      "playerIds": [
+        118743,
+        120028,
+        119236,
+        111153
+      ],
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "rankingTitle": "Home runs · 1997 regular season",
+      "teamsByPlayer": {
+        "Mark McGwire": [
+          {
+            "name": "Oakland Athletics",
+            "logo": "/mlb/logos/extra-f9c1b7de23480ec66a17.svg"
+          },
+          {
+            "name": "St. Louis Cardinals",
+            "logo": "/mlb/logos/extra-f7f511fb63a9815e9289.svg"
+          }
+        ],
+        "Paul O'Neill": [
+          {
+            "name": "New York Yankees",
+            "logo": "/mlb/logos/extra-cb75fbd861f7631fe058.svg"
+          }
+        ],
+        "Paul Molitor": [
+          {
+            "name": "Minnesota Twins",
+            "logo": "/mlb/logos/extra-aa8a696e970404c51c1e.svg"
+          }
+        ],
+        "Wade Boggs": [
+          {
+            "name": "New York Yankees",
+            "logo": "/mlb/logos/extra-cb75fbd861f7631fe058.svg"
+          }
+        ]
+      }
+    },
+    {
+      "type": "country-board",
+      "answer": "RBIs",
+      "rows": [
+        [
+          "",
+          "Ken Griffey Jr.",
+          "147",
+          1
+        ],
+        [
+          "",
+          "Tino Martinez",
+          "141",
+          2
+        ],
+        [
+          "",
+          "Andres Galarraga",
+          "140",
+          3
+        ],
+        [
+          "",
+          "Jeff Bagwell",
+          "135",
+          4
+        ],
+        [
+          "",
+          "Juan Gonzalez",
+          "131",
+          5
+        ],
+        [
+          "",
+          "Larry Walker",
+          "130",
+          6
+        ],
+        [
+          "",
+          "Tim Salmon",
+          "129",
+          7
+        ]
+      ],
+      "year": 1997,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=season&group=hitting&season=1997&sportIds=1&gameType=R&limit=2000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "detail": "MLB · 1997 regular season · Runs a hitter brings home, usually with a hit, walk or sacrifice.",
+      "questionNote": "Hitters · 1997 regular season",
+      "options": [],
+      "sourceQuery": "hitting-1997",
+      "statKey": "rbi",
+      "playerIds": [
+        115135,
+        118362,
+        114526,
+        110432,
+        114932,
+        123833,
+        121640
+      ],
+      "boardLimit": 7,
+      "boardTitle": "Top 7 MLB hitters · rbis · 1997 regular season",
+      "teamsByPlayer": {
+        "Ken Griffey Jr.": [
+          {
+            "name": "Seattle Mariners",
+            "logo": "/mlb/logos/extra-c13b4ba06dde88250b67.svg"
+          }
+        ],
+        "Tino Martinez": [
+          {
+            "name": "New York Yankees",
+            "logo": "/mlb/logos/extra-cb75fbd861f7631fe058.svg"
+          }
+        ],
+        "Andres Galarraga": [
+          {
+            "name": "Colorado Rockies",
+            "logo": "/mlb/logos/extra-1be6e1499fbe23d09818.svg"
+          }
+        ],
+        "Jeff Bagwell": [
+          {
+            "name": "Houston Astros",
+            "logo": "/mlb/logos/extra-93a7931fb094f85888e3.svg"
+          }
+        ],
+        "Juan Gonzalez": [
+          {
+            "name": "Texas Rangers",
+            "logo": "/mlb/logos/extra-0ea0f8d3475fca309996.svg"
+          }
+        ],
+        "Larry Walker": [
+          {
+            "name": "Colorado Rockies",
+            "logo": "/mlb/logos/extra-1be6e1499fbe23d09818.svg"
+          }
+        ],
+        "Tim Salmon": [
+          {
+            "name": "Anaheim Angels",
+            "logo": "/mlb/logos/extra-889229544370814bb8aa.svg"
+          }
+        ]
+      }
+    }
+  ],
+  "aliases": {},
+  "playerCatalog": "../prepared/mlb/players/mlb-036-1f9351ed879e30fac784.json"
+}

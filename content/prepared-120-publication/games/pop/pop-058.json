@@ -1,0 +1,278 @@
+{
+  "id": "POP-058",
+  "revision": 1,
+  "theme": "Ariana Grande · thank u, next",
+  "area": "Music",
+  "hook": "Familiar clues, surprising numbers and a five-guess finish.",
+  "entity": "answer",
+  "entities": "answers",
+  "questions": [
+    {
+      "type": "choice",
+      "answer": "Pharrell Williams",
+      "prompt": "Who is featured on blazed from Sweetener?",
+      "rows": [],
+      "options": [
+        "Pharrell Williams",
+        "Nicki Minaj",
+        "Missy Elliott",
+        "Childish Gambino"
+      ],
+      "year": "Source snapshot · December 9, 2026",
+      "source": "https://itunes.apple.com/lookup?id=1399202900&entity=song&country=us&limit=200",
+      "attribution": "Apple Music / iTunes",
+      "additionalSources": [],
+      "sourceKeys": [
+        "tracks-ariana-1.json"
+      ],
+      "detail": "The cited Sweetener track lists blazed (feat. Pharrell Williams). Featured artist, rather than songwriter or producer, is the requested credit.",
+      "questionNote": "Featured artist · cited studio recording",
+      "hideRows": true
+    },
+    {
+      "type": "choice",
+      "answer": "Sweetener",
+      "prompt": "Which of these albums includes no tears left to cry?",
+      "rows": [],
+      "options": [
+        "Sweetener",
+        "thank u, next",
+        "Positions",
+        "Yours Truly"
+      ],
+      "year": "Source snapshot · December 9, 2026",
+      "source": "https://itunes.apple.com/lookup?id=1399202900&entity=song&country=us&limit=200",
+      "attribution": "Apple Music / iTunes",
+      "additionalSources": [
+        {
+          "url": "https://itunes.apple.com/lookup?id=1450333975&entity=song&country=us&limit=200",
+          "label": "tracks-ariana-0.json"
+        },
+        {
+          "url": "https://itunes.apple.com/lookup?id=1537486662&entity=song&country=us&limit=200",
+          "label": "tracks-ariana-2.json"
+        }
+      ],
+      "sourceKeys": [
+        "tracks-ariana-1.json",
+        "tracks-ariana-0.json",
+        "tracks-ariana-2.json"
+      ],
+      "detail": "no tears left to cry appears on the cited Sweetener edition. The choices refer to the named album editions, not later greatest-hits collections.",
+      "questionNote": "Studio album · cited edition",
+      "hideRows": true
+    },
+    {
+      "type": "odd-one-out",
+      "answer": "get well soon",
+      "prompt": "Which song is not on Positions?",
+      "rows": [
+        [
+          "",
+          "shut up",
+          "Positions"
+        ],
+        [
+          "",
+          "34+35",
+          "Positions"
+        ],
+        [
+          "",
+          "motive",
+          "Positions"
+        ]
+      ],
+      "options": [],
+      "year": "Source snapshot · December 9, 2026",
+      "source": "https://itunes.apple.com/lookup?id=1537486662&entity=song&country=us&limit=200",
+      "attribution": "Apple Music / iTunes",
+      "additionalSources": [
+        {
+          "url": "https://itunes.apple.com/lookup?id=1399202900&entity=song&country=us&limit=200",
+          "label": "tracks-ariana-1.json"
+        }
+      ],
+      "sourceKeys": [
+        "tracks-ariana-2.json",
+        "tracks-ariana-1.json"
+      ],
+      "detail": "The three matching songs are on Positions; get well soon is on Sweetener. Only these cited editions are being compared.",
+      "questionNote": "",
+      "oddRule": true,
+      "oddOut": {
+        "flag": "",
+        "country": "get well soon",
+        "value": "Sweetener"
+      }
+    },
+    {
+      "type": "ranking",
+      "answer": "Sweetener · song length",
+      "prompt": "Rank from longest to shortest",
+      "rows": [
+        [
+          "",
+          "get well soon",
+          "5:22"
+        ],
+        [
+          "",
+          "no tears left to cry",
+          "3:26"
+        ],
+        [
+          "",
+          "borderline (feat. Missy Elliott)",
+          "2:58"
+        ],
+        [
+          "",
+          "pete davidson",
+          "1:14"
+        ]
+      ],
+      "options": [],
+      "year": "Source snapshot · December 9, 2026",
+      "source": "https://itunes.apple.com/lookup?id=1399202900&entity=song&country=us&limit=200",
+      "attribution": "Apple Music / iTunes",
+      "additionalSources": [],
+      "sourceKeys": [
+        "tracks-ariana-1.json"
+      ],
+      "detail": "Longest to shortest using the exact trackTimeMillis values in the cited Apple edition; displayed lengths are rounded to the nearest second. Remixes and live versions are excluded unless named in the track title.",
+      "questionNote": "",
+      "rankingTitle": "Sweetener · song length",
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "rankingDirection": "descending"
+    },
+    {
+      "type": "country-board",
+      "answer": "First 10 tracks · thank u, next",
+      "prompt": "Name any five",
+      "rows": [
+        [
+          "",
+          "imagine",
+          "1"
+        ],
+        [
+          "",
+          "needy",
+          "2"
+        ],
+        [
+          "",
+          "NASA",
+          "3"
+        ],
+        [
+          "",
+          "bloodline",
+          "4"
+        ],
+        [
+          "",
+          "fake smile",
+          "5"
+        ],
+        [
+          "",
+          "bad idea",
+          "6"
+        ],
+        [
+          "",
+          "make up",
+          "7"
+        ],
+        [
+          "",
+          "ghostin",
+          "8"
+        ],
+        [
+          "",
+          "in my head",
+          "9"
+        ],
+        [
+          "",
+          "7 rings",
+          "10"
+        ]
+      ],
+      "options": [],
+      "year": "Source snapshot · December 9, 2026",
+      "source": "https://itunes.apple.com/lookup?id=1450333975&entity=song&country=us&limit=200",
+      "attribution": "Apple Music / iTunes",
+      "additionalSources": [],
+      "sourceKeys": [
+        "tracks-ariana-0.json"
+      ],
+      "detail": "The board is the contiguous first 10 songs on disc 1 of thank u, next. Track positions define this set; it is not a popularity ranking. Later album tracks are outside the board.",
+      "questionNote": "",
+      "boardTitle": "First 10 tracks · thank u, next",
+      "boardLimit": 10,
+      "unrankedBoard": false,
+      "hideBoardValues": false,
+      "boardClues": [],
+      "boardHintNote": "Disc 1 · track-list order · later tracks do not count"
+    }
+  ],
+  "guessNames": [
+    "pov",
+    "obvious",
+    "positions",
+    "love language",
+    "west side",
+    "nasty",
+    "my hair",
+    "safety net (feat. Ty Dolla $ign)",
+    "six thirty",
+    "off the table",
+    "just like magic",
+    "motive",
+    "34+35",
+    "shut up",
+    "get well soon",
+    "pete davidson",
+    "goodnight n go",
+    "better off",
+    "borderline (feat. Missy Elliott)",
+    "no tears left to cry",
+    "breathin",
+    "everytime",
+    "successful",
+    "sweetener",
+    "God is a woman",
+    "R.E.M",
+    "the light is coming (feat. Nicki Minaj)",
+    "blazed (feat. Pharrell Williams)",
+    "raindrops (an angel cried)",
+    "break up with your girlfriend, i'm bored",
+    "thank u, next",
+    "7 rings",
+    "in my head",
+    "ghostin",
+    "make up",
+    "bad idea",
+    "fake smile",
+    "bloodline",
+    "NASA",
+    "needy",
+    "imagine"
+  ],
+  "aliases": {
+    "blazed": "blazed feat pharrell williams",
+    "light is coming": "light is coming feat nicki minaj",
+    "borderline": "borderline feat missy elliott",
+    "safety net": "safety net feat ty dolla ign"
+  },
+  "editorialNotes": "Album identities and track-order boundary are explicit. Questions 1–4 use supporting albums to prevent revealing the board. No popularity or chart ranking is inferred from an album list. Track counts are not trusted blindly: contiguous returned tracks are checked."
+}

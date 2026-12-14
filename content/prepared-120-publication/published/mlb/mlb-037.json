@@ -1,0 +1,458 @@
+{
+  "id": "MLB-037",
+  "revision": 1,
+  "theme": "2002 season · Angels",
+  "entity": "player",
+  "questions": [
+    {
+      "type": "choice",
+      "answer": "Home runs",
+      "rows": [
+        [
+          "",
+          "Troy Glaus",
+          "30"
+        ],
+        [
+          "",
+          "Garret Anderson",
+          "29"
+        ],
+        [
+          "",
+          "Adam Kennedy",
+          "7"
+        ]
+      ],
+      "year": 2002,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=season&group=hitting&season=2002&sportIds=1&gameType=R&limit=2000&playerPool=ALL&teamId=108",
+      "attribution": "MLB Stats API",
+      "detail": "Angels · 2002 regular season · Stats with this club only; other teams are excluded.",
+      "questionNote": "Angels · 2002 regular season",
+      "options": [
+        "Home runs",
+        "Doubles",
+        "Stolen bases",
+        "Walks"
+      ],
+      "sourceQuery": "hitting-2002-team-108",
+      "statKey": "homeRuns",
+      "playerIds": [
+        136267,
+        110236,
+        150456
+      ],
+      "teamsByPlayer": {
+        "Troy Glaus": [
+          {
+            "name": "Anaheim Angels",
+            "logo": "/mlb/logos/108-e8a7ec6db210.svg"
+          }
+        ],
+        "Garret Anderson": [
+          {
+            "name": "Anaheim Angels",
+            "logo": "/mlb/logos/108-e8a7ec6db210.svg"
+          }
+        ],
+        "Adam Kennedy": [
+          {
+            "name": "Anaheim Angels",
+            "logo": "/mlb/logos/108-e8a7ec6db210.svg"
+          }
+        ]
+      },
+      "alternativeStats": {
+        "doubles": [
+          24,
+          56,
+          32
+        ],
+        "stolenBases": [
+          10,
+          6,
+          17
+        ],
+        "baseOnBalls": [
+          88,
+          30,
+          19
+        ]
+      }
+    },
+    {
+      "type": "choice",
+      "answer": "Walks issued",
+      "rows": [
+        [
+          "",
+          "Russ Ortiz",
+          "94"
+        ],
+        [
+          "",
+          "Mike Hampton",
+          "91"
+        ],
+        [
+          "",
+          "Tim Hudson",
+          "62"
+        ],
+        [
+          "",
+          "Rick Reed",
+          "26"
+        ]
+      ],
+      "year": 2002,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=season&group=pitching&season=2002&sportIds=1&gameType=R&limit=2000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "detail": "MLB · 2002 regular season · Batters sent to first base on four balls.",
+      "questionNote": "Pitchers · 2002 regular season",
+      "options": [
+        "Walks issued",
+        "Strikeouts",
+        "Hits allowed",
+        "Earned runs allowed"
+      ],
+      "sourceQuery": "pitching-2002",
+      "statKey": "p_baseOnBalls",
+      "playerIds": [
+        133460,
+        115399,
+        218596,
+        120999
+      ],
+      "alternativeStats": {
+        "p_strikeOuts": [
+          137,
+          74,
+          152,
+          121
+        ],
+        "p_hits": [
+          191,
+          228,
+          237,
+          192
+        ],
+        "p_earnedRuns": [
+          86,
+          122,
+          79,
+          79
+        ]
+      },
+      "teamsByPlayer": {
+        "Russ Ortiz": [
+          {
+            "name": "San Francisco Giants",
+            "logo": "/mlb/logos/137-29904e9e9813.svg"
+          }
+        ],
+        "Mike Hampton": [
+          {
+            "name": "Colorado Rockies",
+            "logo": "/mlb/logos/115-1be6e1499fbe.svg"
+          }
+        ],
+        "Tim Hudson": [
+          {
+            "name": "Oakland Athletics",
+            "logo": "/mlb/logos/extra-f9c1b7de23480ec66a17.svg"
+          }
+        ],
+        "Rick Reed": [
+          {
+            "name": "Minnesota Twins",
+            "logo": "/mlb/logos/142-121474d6ca85.svg"
+          }
+        ]
+      }
+    },
+    {
+      "type": "odd-one-out",
+      "answer": "RBIs",
+      "rows": [
+        [
+          "",
+          "Alex Rodriguez",
+          "142"
+        ],
+        [
+          "",
+          "Bret Boone",
+          "107"
+        ],
+        [
+          "",
+          "Eric Hinske",
+          "84"
+        ],
+        [
+          "",
+          "Tony Womack",
+          "57"
+        ],
+        [
+          "",
+          "Barry Larkin",
+          "47"
+        ]
+      ],
+      "year": 2002,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=season&group=hitting&season=2002&sportIds=1&gameType=R&limit=2000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "detail": "MLB · 2002 regular season · Runs a hitter brings home, usually with a hit, walk or sacrifice.",
+      "questionNote": "Hitters · 2002 regular season",
+      "options": [],
+      "sourceQuery": "hitting-2002",
+      "statKey": "rbi",
+      "playerIds": [
+        121347,
+        111214,
+        400134,
+        124523,
+        117501
+      ],
+      "oddOut": {
+        "country": "Mark Ellis",
+        "flag": "",
+        "value": "35",
+        "rank": 6
+      },
+      "oddPlayerId": 407885,
+      "oddThreshold": "47",
+      "entityPlural": "players",
+      "teamsByPlayer": {
+        "Alex Rodriguez": [
+          {
+            "name": "Texas Rangers",
+            "logo": "/mlb/logos/140-5e147bd4f881.svg"
+          }
+        ],
+        "Bret Boone": [
+          {
+            "name": "Seattle Mariners",
+            "logo": "/mlb/logos/extra-c13b4ba06dde88250b67.svg"
+          }
+        ],
+        "Eric Hinske": [
+          {
+            "name": "Toronto Blue Jays",
+            "logo": "/mlb/logos/141-d5cf3bc4dfdd.svg"
+          }
+        ],
+        "Tony Womack": [
+          {
+            "name": "Arizona Diamondbacks",
+            "logo": "/mlb/logos/109-bb528847bad2.svg"
+          }
+        ],
+        "Barry Larkin": [
+          {
+            "name": "Cincinnati Reds",
+            "logo": "/mlb/logos/extra-cbb9d7a355a6ecf4f58d.svg"
+          }
+        ],
+        "Mark Ellis": [
+          {
+            "name": "Oakland Athletics",
+            "logo": "/mlb/logos/extra-f9c1b7de23480ec66a17.svg"
+          }
+        ]
+      }
+    },
+    {
+      "type": "ranking",
+      "answer": "Hits",
+      "rows": [
+        [
+          "",
+          "Vladimir Guerrero",
+          "206"
+        ],
+        [
+          "",
+          "Paul Lo Duca",
+          "163"
+        ],
+        [
+          "",
+          "Carlos Guillén",
+          "124"
+        ],
+        [
+          "",
+          "Carlos Pena",
+          "96"
+        ]
+      ],
+      "year": 2002,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=season&group=hitting&season=2002&sportIds=1&gameType=R&limit=2000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "detail": "MLB · 2002 regular season",
+      "questionNote": "Hitters",
+      "options": [],
+      "sourceQuery": "hitting-2002",
+      "statKey": "hits",
+      "playerIds": [
+        115223,
+        134001,
+        136722,
+        150289
+      ],
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "rankingTitle": "Hits · 2002 regular season",
+      "teamsByPlayer": {
+        "Vladimir Guerrero": [
+          {
+            "name": "Montreal Expos",
+            "logo": "/mlb/logos/120-371ff6de2673.svg"
+          }
+        ],
+        "Paul Lo Duca": [
+          {
+            "name": "Los Angeles Dodgers",
+            "logo": "/mlb/logos/extra-611264e40bb4b4d7f7f6.svg"
+          }
+        ],
+        "Carlos Guillén": [
+          {
+            "name": "Seattle Mariners",
+            "logo": "/mlb/logos/extra-c13b4ba06dde88250b67.svg"
+          }
+        ],
+        "Carlos Pena": [
+          {
+            "name": "Oakland Athletics",
+            "logo": "/mlb/logos/extra-f9c1b7de23480ec66a17.svg"
+          },
+          {
+            "name": "Detroit Tigers",
+            "logo": "/mlb/logos/extra-4c6c0aec006cf9a5a328.svg"
+          }
+        ]
+      }
+    },
+    {
+      "type": "country-board",
+      "answer": "Runs scored",
+      "rows": [
+        [
+          "",
+          "David Eckstein",
+          "107",
+          1
+        ],
+        [
+          "",
+          "Darin Erstad",
+          "99",
+          2
+        ],
+        [
+          "",
+          "Troy Glaus",
+          "99",
+          2
+        ],
+        [
+          "",
+          "Garret Anderson",
+          "93",
+          4
+        ],
+        [
+          "",
+          "Tim Salmon",
+          "84",
+          5
+        ],
+        [
+          "",
+          "Scott Spiezio",
+          "80",
+          6
+        ],
+        [
+          "",
+          "Brad Fullmer",
+          "75",
+          7
+        ]
+      ],
+      "year": 2002,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=season&group=hitting&season=2002&sportIds=1&gameType=R&limit=2000&playerPool=ALL&teamId=108",
+      "attribution": "MLB Stats API",
+      "detail": "Angels · 2002 regular season · Stats with this club only; other teams are excluded.",
+      "questionNote": "Angels · 2002 regular season",
+      "options": [],
+      "sourceQuery": "hitting-2002-team-108",
+      "statKey": "runs",
+      "playerIds": [
+        275930,
+        113889,
+        136267,
+        110236,
+        121640,
+        122596,
+        114485
+      ],
+      "boardLimit": 7,
+      "boardTitle": "Top 7 Angels hitters · runs scored · 2002 regular season",
+      "teamsByPlayer": {
+        "David Eckstein": [
+          {
+            "name": "Anaheim Angels",
+            "logo": "/mlb/logos/108-e8a7ec6db210.svg"
+          }
+        ],
+        "Darin Erstad": [
+          {
+            "name": "Anaheim Angels",
+            "logo": "/mlb/logos/108-e8a7ec6db210.svg"
+          }
+        ],
+        "Troy Glaus": [
+          {
+            "name": "Anaheim Angels",
+            "logo": "/mlb/logos/108-e8a7ec6db210.svg"
+          }
+        ],
+        "Garret Anderson": [
+          {
+            "name": "Anaheim Angels",
+            "logo": "/mlb/logos/108-e8a7ec6db210.svg"
+          }
+        ],
+        "Tim Salmon": [
+          {
+            "name": "Anaheim Angels",
+            "logo": "/mlb/logos/108-e8a7ec6db210.svg"
+          }
+        ],
+        "Scott Spiezio": [
+          {
+            "name": "Anaheim Angels",
+            "logo": "/mlb/logos/108-e8a7ec6db210.svg"
+          }
+        ],
+        "Brad Fullmer": [
+          {
+            "name": "Anaheim Angels",
+            "logo": "/mlb/logos/108-e8a7ec6db210.svg"
+          }
+        ]
+      }
+    }
+  ],
+  "aliases": {},
+  "playerCatalog": "../prepared/mlb/players/mlb-037-51b6d9fa08a747b9cfdb.json"
+}

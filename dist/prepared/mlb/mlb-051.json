@@ -1,0 +1,454 @@
+{
+  "id": "MLB-051",
+  "revision": 1,
+  "theme": "2007 season · Rockies",
+  "entity": "player",
+  "questions": [
+    {
+      "type": "choice",
+      "answer": "Home runs",
+      "rows": [
+        [
+          "",
+          "Matt Holliday",
+          "36"
+        ],
+        [
+          "",
+          "Todd Helton",
+          "17"
+        ],
+        [
+          "",
+          "Kazuo Matsui",
+          "4"
+        ]
+      ],
+      "year": 2007,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=season&group=hitting&season=2007&sportIds=1&gameType=R&limit=2000&playerPool=ALL&teamId=115",
+      "attribution": "MLB Stats API",
+      "detail": "Rockies · 2007 regular season · Stats with this club only; other teams are excluded.",
+      "questionNote": "Rockies · 2007 regular season",
+      "options": [
+        "Home runs",
+        "Doubles",
+        "Stolen bases",
+        "Walks"
+      ],
+      "sourceQuery": "hitting-2007-team-115",
+      "statKey": "homeRuns",
+      "playerIds": [
+        407812,
+        115732,
+        430565
+      ],
+      "teamsByPlayer": {
+        "Matt Holliday": [
+          {
+            "name": "Colorado Rockies",
+            "logo": "/mlb/logos/extra-1be6e1499fbe23d09818.svg"
+          }
+        ],
+        "Todd Helton": [
+          {
+            "name": "Colorado Rockies",
+            "logo": "/mlb/logos/extra-1be6e1499fbe23d09818.svg"
+          }
+        ],
+        "Kazuo Matsui": [
+          {
+            "name": "Colorado Rockies",
+            "logo": "/mlb/logos/extra-1be6e1499fbe23d09818.svg"
+          }
+        ]
+      },
+      "alternativeStats": {
+        "doubles": [
+          50,
+          42,
+          24
+        ],
+        "stolenBases": [
+          11,
+          0,
+          32
+        ],
+        "baseOnBalls": [
+          63,
+          116,
+          34
+        ]
+      }
+    },
+    {
+      "type": "choice",
+      "answer": "Wins",
+      "rows": [
+        [
+          "",
+          "Josh Beckett",
+          "20"
+        ],
+        [
+          "",
+          "CC Sabathia",
+          "19"
+        ],
+        [
+          "",
+          "Jon Lester",
+          "4"
+        ],
+        [
+          "",
+          "Freddy Garcia",
+          "1"
+        ]
+      ],
+      "year": 2007,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=season&group=pitching&season=2007&sportIds=1&gameType=R&limit=2000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "detail": "MLB · 2007 regular season",
+      "questionNote": "Pitchers · 2007 regular season",
+      "options": [
+        "Wins",
+        "Losses",
+        "Home runs allowed",
+        "Starts"
+      ],
+      "sourceQuery": "pitching-2007",
+      "statKey": "p_wins",
+      "playerIds": [
+        277417,
+        282332,
+        452657,
+        150119
+      ],
+      "alternativeStats": {
+        "p_losses": [
+          7,
+          7,
+          0,
+          5
+        ],
+        "p_homeRuns": [
+          17,
+          20,
+          10,
+          12
+        ],
+        "p_gamesStarted": [
+          30,
+          34,
+          11,
+          11
+        ]
+      },
+      "teamsByPlayer": {
+        "Josh Beckett": [
+          {
+            "name": "Boston Red Sox",
+            "logo": "/mlb/logos/extra-c60ab548e0f0841fdbb0.svg"
+          }
+        ],
+        "CC Sabathia": [
+          {
+            "name": "Cleveland Indians",
+            "logo": "/mlb/logos/extra-5c92798cb38c9534e158.svg"
+          }
+        ],
+        "Jon Lester": [
+          {
+            "name": "Boston Red Sox",
+            "logo": "/mlb/logos/extra-c60ab548e0f0841fdbb0.svg"
+          }
+        ],
+        "Freddy Garcia": [
+          {
+            "name": "Philadelphia Phillies",
+            "logo": "/mlb/logos/extra-a3a49b17ceb297e4534b.svg"
+          }
+        ]
+      }
+    },
+    {
+      "type": "odd-one-out",
+      "answer": "Hits",
+      "rows": [
+        [
+          "",
+          "Ichiro Suzuki",
+          "238"
+        ],
+        [
+          "",
+          "Orlando Cabrera",
+          "192"
+        ],
+        [
+          "",
+          "Chipper Jones",
+          "173"
+        ],
+        [
+          "",
+          "Jim Thome",
+          "119"
+        ],
+        [
+          "",
+          "Troy Glaus",
+          "101"
+        ]
+      ],
+      "year": 2007,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=season&group=hitting&season=2007&sportIds=1&gameType=R&limit=2000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "detail": "MLB · 2007 regular season",
+      "questionNote": "Hitters · 2007 regular season",
+      "options": [],
+      "sourceQuery": "hitting-2007",
+      "statKey": "hits",
+      "playerIds": [
+        400085,
+        111851,
+        116706,
+        123272,
+        136267
+      ],
+      "oddOut": {
+        "country": "Dioner Navarro",
+        "flag": "",
+        "value": "88",
+        "rank": 6
+      },
+      "oddPlayerId": 425900,
+      "oddThreshold": "101",
+      "entityPlural": "players",
+      "teamsByPlayer": {
+        "Ichiro Suzuki": [
+          {
+            "name": "Seattle Mariners",
+            "logo": "/mlb/logos/extra-c13b4ba06dde88250b67.svg"
+          }
+        ],
+        "Orlando Cabrera": [
+          {
+            "name": "Los Angeles Angels",
+            "logo": "/mlb/logos/extra-cf8bbcb6098565f7aa59.svg"
+          }
+        ],
+        "Chipper Jones": [
+          {
+            "name": "Atlanta Braves",
+            "logo": "/mlb/logos/extra-e62d06dfac7250f08c10.svg"
+          }
+        ],
+        "Jim Thome": [
+          {
+            "name": "Chicago White Sox",
+            "logo": "/mlb/logos/extra-b0f2e87306acd024e027.svg"
+          }
+        ],
+        "Troy Glaus": [
+          {
+            "name": "Toronto Blue Jays",
+            "logo": "/mlb/logos/extra-ae918a3876bad20fa634.svg"
+          }
+        ],
+        "Dioner Navarro": [
+          {
+            "name": "Tampa Bay Devil Rays",
+            "logo": "/mlb/logos/extra-696e31179e24cb154027.svg"
+          }
+        ]
+      }
+    },
+    {
+      "type": "ranking",
+      "answer": "RBIs",
+      "rows": [
+        [
+          "",
+          "Vladimir Guerrero",
+          "125"
+        ],
+        [
+          "",
+          "Gary Sheffield",
+          "75"
+        ],
+        [
+          "",
+          "Ryan Theriot",
+          "45"
+        ],
+        [
+          "",
+          "Willy Taveras",
+          "24"
+        ]
+      ],
+      "year": 2007,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=season&group=hitting&season=2007&sportIds=1&gameType=R&limit=2000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "detail": "MLB · 2007 regular season · Runs a hitter brings home, usually with a hit, walk or sacrifice.",
+      "questionNote": "Hitters",
+      "options": [],
+      "sourceQuery": "hitting-2007",
+      "statKey": "rbi",
+      "playerIds": [
+        115223,
+        122111,
+        444135,
+        430838
+      ],
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "rankingTitle": "RBIs · 2007 regular season",
+      "teamsByPlayer": {
+        "Vladimir Guerrero": [
+          {
+            "name": "Los Angeles Angels",
+            "logo": "/mlb/logos/extra-cf8bbcb6098565f7aa59.svg"
+          }
+        ],
+        "Gary Sheffield": [
+          {
+            "name": "Detroit Tigers",
+            "logo": "/mlb/logos/extra-4c6c0aec006cf9a5a328.svg"
+          }
+        ],
+        "Ryan Theriot": [
+          {
+            "name": "Chicago Cubs",
+            "logo": "/mlb/logos/extra-46b1b2a85fce57c09ad2.svg"
+          }
+        ],
+        "Willy Taveras": [
+          {
+            "name": "Colorado Rockies",
+            "logo": "/mlb/logos/extra-1be6e1499fbe23d09818.svg"
+          }
+        ]
+      }
+    },
+    {
+      "type": "country-board",
+      "answer": "Total bases",
+      "rows": [
+        [
+          "",
+          "Matt Holliday",
+          "386",
+          1
+        ],
+        [
+          "",
+          "Garrett Atkins",
+          "294",
+          2
+        ],
+        [
+          "",
+          "Troy Tulowitzki",
+          "292",
+          3
+        ],
+        [
+          "",
+          "Brad Hawpe",
+          "278",
+          4
+        ],
+        [
+          "",
+          "Todd Helton",
+          "275",
+          5
+        ],
+        [
+          "",
+          "Kazuo Matsui",
+          "166",
+          6
+        ],
+        [
+          "",
+          "Yorvit Torrealba",
+          "149",
+          7
+        ]
+      ],
+      "year": 2007,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=season&group=hitting&season=2007&sportIds=1&gameType=R&limit=2000&playerPool=ALL&teamId=115",
+      "attribution": "MLB Stats API",
+      "detail": "Rockies · 2007 regular season · A single counts one base, a double two, a triple three and a home run four. · Stats with this club only; other teams are excluded.",
+      "questionNote": "Rockies · 2007 regular season",
+      "options": [],
+      "sourceQuery": "hitting-2007-team-115",
+      "statKey": "totalBases",
+      "playerIds": [
+        407812,
+        425548,
+        453064,
+        425547,
+        115732,
+        430565,
+        150275
+      ],
+      "boardLimit": 7,
+      "boardTitle": "Top 7 Rockies hitters · total bases · 2007 regular season",
+      "teamsByPlayer": {
+        "Matt Holliday": [
+          {
+            "name": "Colorado Rockies",
+            "logo": "/mlb/logos/extra-1be6e1499fbe23d09818.svg"
+          }
+        ],
+        "Garrett Atkins": [
+          {
+            "name": "Colorado Rockies",
+            "logo": "/mlb/logos/extra-1be6e1499fbe23d09818.svg"
+          }
+        ],
+        "Troy Tulowitzki": [
+          {
+            "name": "Colorado Rockies",
+            "logo": "/mlb/logos/extra-1be6e1499fbe23d09818.svg"
+          }
+        ],
+        "Brad Hawpe": [
+          {
+            "name": "Colorado Rockies",
+            "logo": "/mlb/logos/extra-1be6e1499fbe23d09818.svg"
+          }
+        ],
+        "Todd Helton": [
+          {
+            "name": "Colorado Rockies",
+            "logo": "/mlb/logos/extra-1be6e1499fbe23d09818.svg"
+          }
+        ],
+        "Kazuo Matsui": [
+          {
+            "name": "Colorado Rockies",
+            "logo": "/mlb/logos/extra-1be6e1499fbe23d09818.svg"
+          }
+        ],
+        "Yorvit Torrealba": [
+          {
+            "name": "Colorado Rockies",
+            "logo": "/mlb/logos/extra-1be6e1499fbe23d09818.svg"
+          }
+        ]
+      }
+    }
+  ],
+  "aliases": {},
+  "playerCatalog": "../prepared/mlb/players/mlb-051-6a623c76b3e93a50fa88.json"
+}

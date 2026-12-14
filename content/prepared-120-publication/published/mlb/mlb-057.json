@@ -1,0 +1,458 @@
+{
+  "id": "MLB-057",
+  "revision": 1,
+  "theme": "2013 season · Pirates",
+  "entity": "player",
+  "questions": [
+    {
+      "type": "choice",
+      "answer": "Stolen bases",
+      "rows": [
+        [
+          "",
+          "Starling Marte",
+          "41"
+        ],
+        [
+          "",
+          "Andrew McCutchen",
+          "27"
+        ],
+        [
+          "",
+          "Garrett Jones",
+          "2"
+        ]
+      ],
+      "year": 2013,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=season&group=hitting&season=2013&sportIds=1&gameType=R&limit=2000&playerPool=ALL&teamId=134",
+      "attribution": "MLB Stats API",
+      "detail": "Pirates · 2013 regular season · Stats with this club only; other teams are excluded.",
+      "questionNote": "Pirates · 2013 regular season",
+      "options": [
+        "Stolen bases",
+        "Home runs",
+        "Doubles",
+        "Walks"
+      ],
+      "sourceQuery": "hitting-2013-team-134",
+      "statKey": "stolenBases",
+      "playerIds": [
+        516782,
+        457705,
+        434540
+      ],
+      "teamsByPlayer": {
+        "Starling Marte": [
+          {
+            "name": "Pittsburgh Pirates",
+            "logo": "/mlb/logos/extra-fc503a2c8cf10251425a.svg"
+          }
+        ],
+        "Andrew McCutchen": [
+          {
+            "name": "Pittsburgh Pirates",
+            "logo": "/mlb/logos/extra-fc503a2c8cf10251425a.svg"
+          }
+        ],
+        "Garrett Jones": [
+          {
+            "name": "Pittsburgh Pirates",
+            "logo": "/mlb/logos/extra-fc503a2c8cf10251425a.svg"
+          }
+        ]
+      },
+      "alternativeStats": {
+        "homeRuns": [
+          12,
+          21,
+          15
+        ],
+        "doubles": [
+          26,
+          38,
+          26
+        ],
+        "baseOnBalls": [
+          25,
+          78,
+          31
+        ]
+      }
+    },
+    {
+      "type": "choice",
+      "answer": "Saves",
+      "rows": [
+        [
+          "",
+          "Aroldis Chapman",
+          "38"
+        ],
+        [
+          "",
+          "Huston Street",
+          "33"
+        ],
+        [
+          "",
+          "Kenley Jansen",
+          "28"
+        ],
+        [
+          "",
+          "Carlos Marmol",
+          "2"
+        ]
+      ],
+      "year": 2013,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=season&group=pitching&season=2013&sportIds=1&gameType=R&limit=2000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "detail": "MLB · 2013 regular season · Games finished by protecting a lead in a qualifying relief appearance.",
+      "questionNote": "Pitchers · 2013 regular season",
+      "options": [
+        "Saves",
+        "Wins",
+        "Losses",
+        "Home runs allowed"
+      ],
+      "sourceQuery": "pitching-2013",
+      "statKey": "p_saves",
+      "playerIds": [
+        547973,
+        434718,
+        445276,
+        461791
+      ],
+      "alternativeStats": {
+        "p_wins": [
+          4,
+          2,
+          4,
+          2
+        ],
+        "p_losses": [
+          5,
+          5,
+          3,
+          4
+        ],
+        "p_homeRuns": [
+          7,
+          12,
+          6,
+          7
+        ]
+      },
+      "teamsByPlayer": {
+        "Aroldis Chapman": [
+          {
+            "name": "Cincinnati Reds",
+            "logo": "/mlb/logos/extra-9ac55bb4d7783f662abf.svg"
+          }
+        ],
+        "Huston Street": [
+          {
+            "name": "San Diego Padres",
+            "logo": "/mlb/logos/extra-718b8b462ba9f4dd0126.svg"
+          }
+        ],
+        "Kenley Jansen": [
+          {
+            "name": "Los Angeles Dodgers",
+            "logo": "/mlb/logos/extra-68ab1d9d325992a6272b.svg"
+          }
+        ],
+        "Carlos Marmol": [
+          {
+            "name": "Chicago Cubs",
+            "logo": "/mlb/logos/extra-46b1b2a85fce57c09ad2.svg"
+          },
+          {
+            "name": "Los Angeles Dodgers",
+            "logo": "/mlb/logos/extra-68ab1d9d325992a6272b.svg"
+          }
+        ]
+      }
+    },
+    {
+      "type": "odd-one-out",
+      "answer": "RBIs",
+      "rows": [
+        [
+          "",
+          "Paul Goldschmidt",
+          "125"
+        ],
+        [
+          "",
+          "Edwin Encarnación",
+          "104"
+        ],
+        [
+          "",
+          "Brandon Belt",
+          "67"
+        ],
+        [
+          "",
+          "Paul Konerko",
+          "54"
+        ],
+        [
+          "",
+          "José Reyes",
+          "37"
+        ]
+      ],
+      "year": 2013,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=season&group=hitting&season=2013&sportIds=1&gameType=R&limit=2000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "detail": "MLB · 2013 regular season · Runs a hitter brings home, usually with a hit, walk or sacrifice.",
+      "questionNote": "Hitters · 2013 regular season",
+      "options": [],
+      "sourceQuery": "hitting-2013",
+      "statKey": "rbi",
+      "playerIds": [
+        502671,
+        429665,
+        474832,
+        117244,
+        408314
+      ],
+      "oddOut": {
+        "country": "B.J. Upton",
+        "flag": "",
+        "value": "26",
+        "rank": 6
+      },
+      "oddPlayerId": 425834,
+      "oddThreshold": "37",
+      "entityPlural": "players",
+      "teamsByPlayer": {
+        "Paul Goldschmidt": [
+          {
+            "name": "Arizona Diamondbacks",
+            "logo": "/mlb/logos/extra-c8dd1d6aac173501c259.svg"
+          }
+        ],
+        "Edwin Encarnación": [
+          {
+            "name": "Toronto Blue Jays",
+            "logo": "/mlb/logos/extra-355e586ed3d8cd63652a.svg"
+          }
+        ],
+        "Brandon Belt": [
+          {
+            "name": "San Francisco Giants",
+            "logo": "/mlb/logos/extra-29904e9e9813c54f3d7d.svg"
+          }
+        ],
+        "Paul Konerko": [
+          {
+            "name": "Chicago White Sox",
+            "logo": "/mlb/logos/extra-b0f2e87306acd024e027.svg"
+          }
+        ],
+        "José Reyes": [
+          {
+            "name": "Toronto Blue Jays",
+            "logo": "/mlb/logos/extra-355e586ed3d8cd63652a.svg"
+          }
+        ],
+        "B.J. Upton": [
+          {
+            "name": "Atlanta Braves",
+            "logo": "/mlb/logos/extra-e62d06dfac7250f08c10.svg"
+          }
+        ]
+      }
+    },
+    {
+      "type": "ranking",
+      "answer": "Hits",
+      "rows": [
+        [
+          "",
+          "Miguel Cabrera",
+          "193"
+        ],
+        [
+          "",
+          "Jayson Werth",
+          "147"
+        ],
+        [
+          "",
+          "Andy Dirks",
+          "112"
+        ],
+        [
+          "",
+          "Josh Reddick",
+          "87"
+        ]
+      ],
+      "year": 2013,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=season&group=hitting&season=2013&sportIds=1&gameType=R&limit=2000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "detail": "MLB · 2013 regular season",
+      "questionNote": "Hitters",
+      "options": [],
+      "sourceQuery": "hitting-2013",
+      "statKey": "hits",
+      "playerIds": [
+        408234,
+        150029,
+        543108,
+        502210
+      ],
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "rankingTitle": "Hits · 2013 regular season",
+      "teamsByPlayer": {
+        "Miguel Cabrera": [
+          {
+            "name": "Detroit Tigers",
+            "logo": "/mlb/logos/extra-4c6c0aec006cf9a5a328.svg"
+          }
+        ],
+        "Jayson Werth": [
+          {
+            "name": "Washington Nationals",
+            "logo": "/mlb/logos/extra-4bdf055118c28c17b609.svg"
+          }
+        ],
+        "Andy Dirks": [
+          {
+            "name": "Detroit Tigers",
+            "logo": "/mlb/logos/extra-4c6c0aec006cf9a5a328.svg"
+          }
+        ],
+        "Josh Reddick": [
+          {
+            "name": "Oakland Athletics",
+            "logo": "/mlb/logos/extra-f9c1b7de23480ec66a17.svg"
+          }
+        ]
+      }
+    },
+    {
+      "type": "country-board",
+      "answer": "Runs scored",
+      "rows": [
+        [
+          "",
+          "Andrew McCutchen",
+          "97",
+          1
+        ],
+        [
+          "",
+          "Starling Marte",
+          "83",
+          2
+        ],
+        [
+          "",
+          "Pedro Álvarez",
+          "70",
+          3
+        ],
+        [
+          "",
+          "Neil Walker",
+          "62",
+          4
+        ],
+        [
+          "",
+          "Russell Martin",
+          "51",
+          5
+        ],
+        [
+          "",
+          "Garrett Jones",
+          "41",
+          6
+        ],
+        [
+          "",
+          "Jose Tabata",
+          "35",
+          7
+        ]
+      ],
+      "year": 2013,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=season&group=hitting&season=2013&sportIds=1&gameType=R&limit=2000&playerPool=ALL&teamId=134",
+      "attribution": "MLB Stats API",
+      "detail": "Pirates · 2013 regular season · Stats with this club only; other teams are excluded.",
+      "questionNote": "Pirates · 2013 regular season",
+      "options": [],
+      "sourceQuery": "hitting-2013-team-134",
+      "statKey": "runs",
+      "playerIds": [
+        457705,
+        516782,
+        476883,
+        435522,
+        431145,
+        434540,
+        467798
+      ],
+      "boardLimit": 7,
+      "boardTitle": "Top 7 Pirates hitters · runs scored · 2013 regular season",
+      "teamsByPlayer": {
+        "Andrew McCutchen": [
+          {
+            "name": "Pittsburgh Pirates",
+            "logo": "/mlb/logos/extra-fc503a2c8cf10251425a.svg"
+          }
+        ],
+        "Starling Marte": [
+          {
+            "name": "Pittsburgh Pirates",
+            "logo": "/mlb/logos/extra-fc503a2c8cf10251425a.svg"
+          }
+        ],
+        "Pedro Álvarez": [
+          {
+            "name": "Pittsburgh Pirates",
+            "logo": "/mlb/logos/extra-fc503a2c8cf10251425a.svg"
+          }
+        ],
+        "Neil Walker": [
+          {
+            "name": "Pittsburgh Pirates",
+            "logo": "/mlb/logos/extra-fc503a2c8cf10251425a.svg"
+          }
+        ],
+        "Russell Martin": [
+          {
+            "name": "Pittsburgh Pirates",
+            "logo": "/mlb/logos/extra-fc503a2c8cf10251425a.svg"
+          }
+        ],
+        "Garrett Jones": [
+          {
+            "name": "Pittsburgh Pirates",
+            "logo": "/mlb/logos/extra-fc503a2c8cf10251425a.svg"
+          }
+        ],
+        "Jose Tabata": [
+          {
+            "name": "Pittsburgh Pirates",
+            "logo": "/mlb/logos/extra-fc503a2c8cf10251425a.svg"
+          }
+        ]
+      }
+    }
+  ],
+  "aliases": {},
+  "playerCatalog": "../prepared/mlb/players/mlb-057-a4acd20c17b6564dfdaf.json"
+}

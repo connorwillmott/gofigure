@@ -260,7 +260,9 @@ def outputs(bank):
  for i,(g,names)in enumerate(games,1):
   files[OUT/f'day-{i}.json']=json_text(g);files[OUT/g['playerCatalog']]=json_text(names)
  schedule={'timeZone':'America/Los_Angeles','startDate':str(START),'status':'approved','releases':[{'date':str(START+dt.timedelta(days=i-1)),'day':i,'id':g['id'],'file':f'day-{i}.json'}for i,(g,_)in enumerate(games,1)]}
- files[OUT/'schedule.json']=json_text(schedule)
+ from prepared_sports_publication import extend_schedule, extension_outputs
+ files[OUT/'schedule.json']=json_text(extend_schedule('mlb',schedule))
+ files.update({path:json_text(value)for path,value in extension_outputs('mlb').items()})
  files[SOURCE/'generated-review.json']=json_text(review)
  return files
 
@@ -271,5 +273,7 @@ def main():
    if not file.exists()or file.read_text()!=text:errors.append(str(file.relative_to(ROOT)))
   else:file.parent.mkdir(parents=True,exist_ok=True);file.write_text(text)
  if errors:raise SystemExit('MLB generated files differ: '+', '.join(errors))
- print(f'MLB: 30 editions / 150 rounds, {len(bank["queries"])} frozen official queries; '+('replay verified'if a.check else 'built'))
+ from prepared_sports_publication import PLAN
+ extra=len(json.loads(PLAN.read_text())['sports']['mlb']['extensions'])if PLAN.exists()else 0
+ print(f'MLB: 30 frozen baseline + {extra} reviewed extensions / {(30+extra)*5} rounds; {len(bank["queries"])} baseline official queries; '+('replay verified'if a.check else 'built'))
 if __name__=='__main__':main()
