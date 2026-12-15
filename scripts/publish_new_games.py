@@ -32,6 +32,10 @@ def outputs():
   result[f'dist/game-icons/{game}.svg']=(folder/'icon.svg').read_bytes()
  from nature_board_corrections import publication_outputs
  result.update(publication_outputs())
+ from handoff_publication import extend_calendar,publication_outputs as handoff_outputs
+ for game in ['history','nature']:
+  key=f'dist/{game}/schedule.json';result[key]=encoded(extend_calendar(game,json.loads(result[key])))
+  result.update(handoff_outputs(game))
  return result
 if __name__=='__main__':
  p=argparse.ArgumentParser();p.add_argument('--check',action='store_true');args=p.parse_args()
@@ -39,4 +43,5 @@ if __name__=='__main__':
   path=ROOT/name
   if args.check:assert path.read_bytes()==data,'Stale launch asset: '+name
   else:path.parent.mkdir(parents=True,exist_ok=True);path.write_bytes(data)
- print('History: Dec14–18; Nature: reviewed future revisions/additions; '+('verified'if args.check else'built'))
+ for game in ['history','nature']:
+  calendar=json.loads((ROOT/f'dist/{game}/schedule.json').read_bytes());print(f'{game.title()}: {len(calendar["releases"])} editions through {calendar["releases"][-1]["date"]}; '+('verified'if args.check else'built'))

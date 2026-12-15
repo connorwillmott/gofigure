@@ -1,0 +1,358 @@
+{
+  "id": "GF60-MLB-09",
+  "reviewKey": "mlb-09",
+  "revision": 1,
+  "theme": "2024 · Two bags at a time",
+  "entity": "player",
+  "questions": [
+    {
+      "type": "choice",
+      "answer": "RBIs",
+      "rows": [
+        [
+          "",
+          "Aaron Judge",
+          "144"
+        ],
+        [
+          "",
+          "Shohei Ohtani",
+          "130"
+        ],
+        [
+          "",
+          "Jose Altuve",
+          "65"
+        ],
+        [
+          "",
+          "Anthony Rizzo",
+          "35"
+        ]
+      ],
+      "year": 2024,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=season&group=hitting&season=2024&sportIds=1&gameType=R&limit=2000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "sourceQuery": "hitting-2024",
+      "statKey": "rbi",
+      "playerIds": [
+        592450,
+        660271,
+        514888,
+        519203
+      ],
+      "questionNote": "MLB · 2024 regular season",
+      "detail": "MLB · 2024 regular season.",
+      "options": [
+        "RBIs",
+        "Hits",
+        "Walks",
+        "Strikeouts"
+      ],
+      "entityPlural": "players",
+      "prompt": "What do the numbers show?",
+      "alternativeStats": {
+        "hits": [
+          180,
+          197,
+          185,
+          77
+        ],
+        "baseOnBalls": [
+          133,
+          81,
+          47,
+          27
+        ],
+        "strikeOuts": [
+          171,
+          162,
+          119,
+          65
+        ]
+      },
+      "sourceKeys": [
+        "gf60-mlb-09-q1"
+      ],
+      "sourceVersions": {
+        "gf60-mlb-09-q1": "a341b2565b5c5976ffacda579b2b724d5d42f63f9a8747ea9d0ee589b8e41c0e"
+      }
+    },
+    {
+      "type": "choice",
+      "answer": "Strikeouts",
+      "rows": [
+        [
+          "",
+          "Blake Snell",
+          "145"
+        ],
+        [
+          "",
+          "Gerrit Cole",
+          "99"
+        ],
+        [
+          "",
+          "Clayton Kershaw",
+          "24"
+        ],
+        [
+          "",
+          "Justin Verlander",
+          "74"
+        ]
+      ],
+      "year": 2024,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=season&group=pitching&season=2024&sportIds=1&gameType=R&limit=2000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "sourceQuery": "pitching-2024",
+      "statKey": "p_strikeOuts",
+      "playerIds": [
+        605483,
+        543037,
+        477132,
+        434378
+      ],
+      "questionNote": "MLB · 2024 regular season",
+      "detail": "MLB · 2024 regular season.",
+      "options": [
+        "Strikeouts",
+        "Hits allowed",
+        "Innings pitched",
+        "Walks issued"
+      ],
+      "entityPlural": "players",
+      "prompt": "What do the numbers show?",
+      "alternativeStats": {
+        "p_hits": [
+          65,
+          78,
+          36,
+          98
+        ],
+        "p_inningsPitched": [
+          "104.0",
+          "95.0",
+          "30.0",
+          "90.1"
+        ],
+        "p_baseOnBalls": [
+          44,
+          29,
+          9,
+          27
+        ]
+      },
+      "sourceKeys": [
+        "gf60-mlb-09-q2"
+      ],
+      "sourceVersions": {
+        "gf60-mlb-09-q2": "b31d221be52bcbaa3ff3b9ed71aaf2d9b02c47da37e47a894ed1a78980914012"
+      }
+    },
+    {
+      "type": "odd-one-out",
+      "answer": "Total bases",
+      "rows": [
+        [
+          "",
+          "Jackson Chourio",
+          "245"
+        ],
+        [
+          "",
+          "Francisco Lindor",
+          "309"
+        ],
+        [
+          "",
+          "George Springer",
+          "202"
+        ],
+        [
+          "",
+          "Nolan Arenado",
+          "228"
+        ]
+      ],
+      "year": 2024,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=season&group=hitting&season=2024&sportIds=1&gameType=R&limit=2000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "sourceQuery": "hitting-2024",
+      "statKey": "totalBases",
+      "playerIds": [
+        694192,
+        596019,
+        543807,
+        571448
+      ],
+      "questionNote": "MLB · 2024 regular season",
+      "detail": "MLB · 2024 regular season. Christian Yelich had 136; each other player had at least 202.",
+      "options": [],
+      "entityPlural": "players",
+      "prompt": "Which player had the fewest total bases?",
+      "oddRule": "Fewest total bases",
+      "oddOut": {
+        "country": "Christian Yelich",
+        "flag": "",
+        "value": "136"
+      },
+      "oddPlayerId": 592885,
+      "oddThreshold": 202,
+      "comparisonPrompt": "Who had the fewest?",
+      "comparisonLabel": "Total bases · MLB · 2024 regular season",
+      "comparisonOrderLabel": "Highest to lowest",
+      "comparisonResult": "Fewest",
+      "sourceKeys": [
+        "gf60-mlb-09-q3"
+      ],
+      "sourceVersions": {
+        "gf60-mlb-09-q3": "a341b2565b5c5976ffacda579b2b724d5d42f63f9a8747ea9d0ee589b8e41c0e"
+      }
+    },
+    {
+      "type": "ranking",
+      "answer": "Innings pitched",
+      "rows": [
+        [
+          "",
+          "Logan Webb",
+          "204.2"
+        ],
+        [
+          "",
+          "Zack Wheeler",
+          "200.0"
+        ],
+        [
+          "",
+          "Chris Sale",
+          "177.2"
+        ],
+        [
+          "",
+          "Paul Skenes",
+          "133.0"
+        ]
+      ],
+      "year": 2024,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=season&group=pitching&season=2024&sportIds=1&gameType=R&limit=2000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "sourceQuery": "pitching-2024",
+      "statKey": "p_inningsPitched",
+      "playerIds": [
+        657277,
+        554430,
+        519242,
+        694973
+      ],
+      "questionNote": "Most to fewest",
+      "detail": "MLB · 2024 regular season. .1 and .2 mean one and two outs.",
+      "options": [],
+      "entityPlural": "players",
+      "rankingTitle": "Innings pitched · 2024 regular season",
+      "prompt": "Rank from most to fewest innings pitched",
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "sourceKeys": [
+        "gf60-mlb-09-q4"
+      ],
+      "sourceVersions": {
+        "gf60-mlb-09-q4": "b31d221be52bcbaa3ff3b9ed71aaf2d9b02c47da37e47a894ed1a78980914012"
+      }
+    },
+    {
+      "type": "country-board",
+      "answer": "Doubles",
+      "rows": [
+        [
+          "",
+          "Jarren Duran",
+          "48",
+          1
+        ],
+        [
+          "",
+          "Bobby Witt Jr.",
+          "45",
+          2
+        ],
+        [
+          "",
+          "Ezequiel Tovar",
+          "45",
+          2
+        ],
+        [
+          "",
+          "Alec Bohm",
+          "44",
+          4
+        ],
+        [
+          "",
+          "Vladimir Guerrero Jr.",
+          "44",
+          4
+        ],
+        [
+          "",
+          "JJ Bleday",
+          "43",
+          6
+        ],
+        [
+          "",
+          "Bryce Harper",
+          "42",
+          7
+        ]
+      ],
+      "year": 2024,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=season&group=hitting&season=2024&sportIds=1&gameType=R&limit=2000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "sourceQuery": "hitting-2024",
+      "statKey": "doubles",
+      "playerIds": [
+        680776,
+        677951,
+        678662,
+        664761,
+        665489,
+        668709,
+        547180
+      ],
+      "questionNote": "MLB · 2024 regular season",
+      "detail": "MLB · 2024 regular season. Complete league-wide board, including every tie at the cutoff. Equal ranks mean a tie.",
+      "options": [],
+      "entityPlural": "players",
+      "boardLimit": 7,
+      "prompt": "Name the 7 MLB players with the most doubles in 2024.",
+      "boardTitle": "Top 7 MLB hitters · doubles · 2024 regular season",
+      "boardHintNote": "All ties at the cutoff are included.",
+      "sourceKeys": [
+        "gf60-mlb-09-q5"
+      ],
+      "sourceVersions": {
+        "gf60-mlb-09-q5": "a341b2565b5c5976ffacda579b2b724d5d42f63f9a8747ea9d0ee589b8e41c0e"
+      }
+    }
+  ],
+  "aliases": {
+    "javy baez": "javier baez",
+    "vlad guerrero jr": "vladimir guerrero jr",
+    "bobby witt": "bobby witt jr",
+    "oneil cruz": "oneil cruz",
+    "jose ramirez": "jose ramirez",
+    "ronald acuna": "ronald acuna jr",
+    "jose abreu": "jose abreu"
+  },
+  "entities": "players",
+  "literalAliases": {},
+  "playerCatalog": "players/gf60-mlb-09.json"
+}

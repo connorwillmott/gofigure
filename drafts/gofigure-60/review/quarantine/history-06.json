@@ -1,0 +1,89 @@
+{
+  "key": "history-06",
+  "theme": "The Second World War",
+  "candidateSha256": "a46aaf243c9d3368c2b05f06a53d52111455362827061881693a73b65ed1b13d",
+  "reasons": [
+    "Mostproduced WWII aircraft list mixes total lifetime and wartime production; likely omissions e.g. C47/Po2 and wrong cohort.",
+    "Mobilized totals and battle-length conventions need authoritative consistent scope.",
+    "No complete sourceproof for displayed rows and firstexcluded aircraft."
+  ],
+  "sourceEditorial": {
+    "reviewKey": "history-06",
+    "id": "GF60-HISTORY-06",
+    "originalDraftId": "DRAFT-HIS-06",
+    "theme": "The Second World War",
+    "status": "HOLD",
+    "sourceEditorialStatus": "HOLD",
+    "uiStatus": "PENDING_ROOT",
+    "overlapStatus": "PENDING_ROOT",
+    "candidatePath": "drafts/gofigure-60/review/candidates/history/history-06.json",
+    "changes": [
+      "Removed answer-revealing MC questionNote metadata.",
+      "Normalized alias keys/targets with shipped normalizer; replayed every boardname and alias against actual resolver."
+    ],
+    "issues": [
+      "Mostproduced WWII aircraft list mixes total lifetime and wartime production; likely omissions e.g. C47/Po2 and wrong cohort.",
+      "Mobilized totals and battle-length conventions need authoritative consistent scope.",
+      "No complete sourceproof for displayed rows and firstexcluded aircraft."
+    ],
+    "questions": [
+      {
+        "round": 1,
+        "type": "choice",
+        "status": "NOT_CERTIFIED",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Siege_of_Leningrad",
+        "claimScope": "1940-1944",
+        "evidence": null
+      },
+      {
+        "round": 2,
+        "type": "choice",
+        "status": "NOT_CERTIFIED",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Military_production_during_World_War_II",
+        "claimScope": "1939-1945",
+        "evidence": null
+      },
+      {
+        "round": 3,
+        "type": "odd-one-out",
+        "status": "NOT_CERTIFIED",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Battle_of_Moscow",
+        "claimScope": "1939-1941",
+        "evidence": null
+      },
+      {
+        "round": 4,
+        "type": "ranking",
+        "status": "NOT_CERTIFIED",
+        "sourceUrl": "https://en.wikipedia.org/wiki/World_War_II",
+        "claimScope": "1939-1944",
+        "evidence": null
+      },
+      {
+        "round": 5,
+        "type": "country-board",
+        "status": "NOT_CERTIFIED",
+        "sourceUrl": "https://en.wikipedia.org/wiki/List_of_most-produced_aircraft",
+        "claimScope": "1939-1945 production runs",
+        "evidence": null
+      }
+    ],
+    "picker": {
+      "size": 29,
+      "provenance": "Original handoff picker, no independent complete-provenance claim yet",
+      "status": "UNVERIFIED"
+    },
+    "uncertainty": [
+      "Original handoff asserted checks but supplied no saved raw evidence. Linked sources alone do not establish correctness."
+    ],
+    "structureStatus": "PASS",
+    "resolverReplay": {
+      "evidence": "drafts/gofigure-60/review/evidence/pop/shared-resolver-structural-replay.json",
+      "boardNames": "PASS",
+      "aliases": "PASS",
+      "pickerCount": 29,
+      "aliasCount": 17
+    }
+  },
+  "published": false
+}

@@ -2,6 +2,7 @@
 (()=>{
  const social=window.GoFigureSocial,awards=window.GoFigureAchievements;if(!social?.enabled||!awards||window.GoFigureUrlContext?.reviewMode)return;
  let inFlight=null,queued=[],dialog=null,timer=0,lastCheck=0,owner=null,recheck=false;
+ window.GoFigureAchievementNotices={get busy(){return !!inFlight||queued.length>0||!!dialog;}};
  const known=ids=>awards.notices(ids);
  const track=(event,extra={})=>window.GoFigureAnalytics?.track(event,extra);
  function clear(){clearTimeout(timer);queued=[];dialog?.remove();dialog=null;owner=null;}

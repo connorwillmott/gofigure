@@ -78,6 +78,14 @@ def outputs():
     from prepared_sports_publication import extend_schedule, extension_outputs
     pending['dist/nfl/schedule.json'] = extend_schedule('nfl', dict(timeZone=old['timeZone'], startDate=old['startDate'], status='approved', releases=releases))
     pending.update({str(path.relative_to(ROOT)): payload for path, payload in extension_outputs('nfl').items()})
+    from handoff_publication import extend_calendar,publication_outputs
+    pending['dist/content/manifest.json']=extend_calendar('country',pending['dist/content/manifest.json'])
+    pending.update({name:json.loads(data)for name,data in publication_outputs('country').items()})
+    all_releases=pending['dist/content/manifest.json']['releaseSchedule']
+    pending['content/release-queue.json']['editions']=[r['edition']for r in manifest.get('releaseHistory',[])+all_releases]
+    for r in all_releases:
+        if r['edition'].startswith('GF60-'):
+            pending['content/review-status.json']['games'][r['edition']]=dict(approved=True,approvalBasis='explicit-release-request',approvedAt='2026-12-14',automatedValidation=True)
     return pending
 
 def main():

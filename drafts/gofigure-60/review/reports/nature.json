@@ -1,0 +1,1578 @@
+{
+  "reviewedAt": "2026-12-14",
+  "scope": "Source and editorial decisions only. Final admission also requires root overlap, alias resolution and actual phone/desktop UI; a PASS here does not certify those gates.",
+  "editions": [
+    {
+      "reviewKey": "nature-01",
+      "id": "GF60-NATURE-01",
+      "theme": "Mountains",
+      "status": "PASS",
+      "issues": [],
+      "changes": [
+        "Replaced leaked/numerically trivial MCs with plate collision and mountain-boiling questions.",
+        "Replaced obscure Alps set with familiar US/Japan contrast.",
+        "Rebuilt ranking from four Smithsonian records; source-consistent Mauna Kea value4,205m.",
+        "Replaced Himalayan top7 with explicit mainland-Australia Seven Summits closed set; display continents rather than historical height estimates.",
+        "Mechanical alias admission: replaced guessAliases metadata with supported normalized aliases; alternate spellings removed as separate picker entries; canonical board display names retained.",
+        "Q3 format repair: added a sourced familiar fourth ordinary entry (Mount St. Helens) while preserving the same outsider and rule."
+      ],
+      "questions": [
+        {
+          "round": 1,
+          "verification": "AMNH explains two continental plates collide and crumple into mountains; Himalayas given as example.",
+          "sources": [
+            {
+              "artifact": "drafts/gofigure-60/review/evidence/nature/amnh-mountains.web.json",
+              "url": "https://www.amnh.org/explore/ology/earth/power-of-plate-tectonics/mountains",
+              "sha256": "6e4e483f54955742c83785934a6270ab59d85eb04a52cdee431d90439f35c9be",
+              "basis": "Saved provider extraction"
+            }
+          ],
+          "questionContentSha256": "08cb3d96783ffaaf9bfc81168bfc0dff28bf50e1df107d11b800832c2ced983f"
+        },
+        {
+          "round": 2,
+          "verification": "USDA PDF p1 explicitly links lower pressure at altitude with lower boiling temperature.",
+          "sources": [
+            {
+              "artifact": "drafts/gofigure-60/review/evidence/nature/usda-altitude.pdf",
+              "url": "https://www.govinfo.gov/content/pkg/GOVPUB-A110-PURL-gpo62705/pdf/GOVPUB-A110-PURL-gpo62705.pdf",
+              "sha256": "f4a9bc2abd0c4a3ab51682b77cff2d60d8e329a21e2e3a51289bd8b5421a62d5",
+              "basis": "Saved raw provider response"
+            }
+          ],
+          "questionContentSha256": "51188c7c2b34f2d9be21e21f67f471cc91ff5117454a2d500e113f3a4af2a3b0"
+        },
+        {
+          "round": 3,
+          "verification": "Smithsonian pages locate Fuji in Japan, Rainier/Mauna Kea inUS; NPS Whitney page identifies lower48 location. Added fourth ordinary choice Mount St. Helens, independently checked against saved primary-provider location extraction. Four ordinary entries plus odd outsider now make five choices.",
+          "sources": [
+            {
+              "artifact": "drafts/gofigure-60/review/evidence/nature/smithsonian-fuji.web.json",
+              "url": "https://volcano.si.edu/volcano.cfm?vn=283030",
+              "sha256": "328eba8e9554f7573dbdef1b7aefa06cfbb0785b1672cb75e0721cb4caee978e",
+              "basis": "Saved provider extraction"
+            },
+            {
+              "artifact": "drafts/gofigure-60/review/evidence/nature/smithsonian-rainier.web.json",
+              "url": "https://volcano.si.edu/volcano.cfm?lang=en&vn=321030",
+              "sha256": "3988d0c7981d22dc8b468f8c1e7141de7aef750f15a6822df0f54d363ee075e2",
+              "basis": "Saved provider extraction"
+            },
+            {
+              "artifact": "drafts/gofigure-60/review/evidence/nature/smithsonian-mauna-kea.web.json",
+              "url": "https://volcano.si.edu/volcano.cfm?vn=332030&vtab=Photos",
+              "sha256": "53084853f9ebb381d5466bc51a5dca3e78ffb306750877084ef34fe94eba2da9",
+              "basis": "Saved provider extraction"
+            },
+            {
+              "artifact": "drafts/gofigure-60/review/evidence/nature/nps-whitney.html",
+              "url": "https://www.nps.gov/seki/planyourvisit/whitney.htm",
+              "sha256": "4034c60c58f6b444deb9601f34d66d2bb187f5f88dc56429105f093b75b55f70",
+              "basis": "Saved raw provider response"
+            },
+            {
+              "artifact": "drafts/gofigure-60/review/evidence/nature/smithsonian-st-helens-indexed.web.json",
+              "url": "https://volcano.si.edu/volcano.cfm?vn=321050",
+              "sha256": "2f333e8ed65a511fb2ef19a82f1777a7ec6bb35077098f49199a682ed0503b9e",
+              "basis": "Saved indexed primary-provider extraction"
+            }
+          ],
+          "questionContentSha256": "c2bef3e10eed70020f1d076ad9d7d0710bfdaee4b72df4e60b35211b59ae3965"
+        },
+        {
+          "round": 4,
+          "verification": "Four saved Smithsonian extractions give4,392>4,205>3,776>1,281m.",
+          "sources": [
+            {
+              "artifact": "drafts/gofigure-60/review/evidence/nature/smithsonian-rainier.web.json",
+              "url": "https://volcano.si.edu/volcano.cfm?lang=en&vn=321030",
+              "sha256": "3988d0c7981d22dc8b468f8c1e7141de7aef750f15a6822df0f54d363ee075e2",
+              "basis": "Saved provider extraction"
+            },
+            {
+              "artifact": "drafts/gofigure-60/review/evidence/nature/smithsonian-mauna-kea.web.json",
+              "url": "https://volcano.si.edu/volcano.cfm?vn=332030&vtab=Photos",
+              "sha256": "53084853f9ebb381d5466bc51a5dca3e78ffb306750877084ef34fe94eba2da9",
+              "basis": "Saved provider extraction"
+            },
+            {
+              "artifact": "drafts/gofigure-60/review/evidence/nature/smithsonian-fuji.web.json",
+              "url": "https://volcano.si.edu/volcano.cfm?vn=283030",
+              "sha256": "328eba8e9554f7573dbdef1b7aefa06cfbb0785b1672cb75e0721cb4caee978e",
+              "basis": "Saved provider extraction"
+            },
+            {
+              "artifact": "drafts/gofigure-60/review/evidence/nature/smithsonian-vesuvius.web.json",
+              "url": "https://volcano.si.edu/volcano.cfm?vn=211020",
+              "sha256": "b848c44565d67d25a5998357c637b2aab093c908aeed04ea04b4b7387a3af3a4",
+              "basis": "Saved provider extraction"
+            }
+          ],
+          "questionContentSha256": "cfe5456f15e626dad39efe58bd6cfbe6993af3b416ffbd26625d7007cc2ef000"
+        },
+        {
+          "round": 5,
+          "verification": "USGS PDF p2/Table1 visually inspected: exactly7 continents/peaks under mainland-Australia convention. Alternative Australasia note excluded explicitly.",
+          "sources": [
+            {
+              "artifact": "drafts/gofigure-60/review/evidence/nature/usgs-seven-summits.pdf",
+              "url": "https://pubs.usgs.gov/of/2007/1047/srp/srp069/of2007-1047srp069.pdf",
+              "sha256": "839e470d70083c96e0f9f5bfd0fec0451d64547f39672f80f799c1402833bf1f",
+              "basis": "Saved raw provider response"
+            }
+          ],
+          "questionContentSha256": "6462caaadbb547ec36659015dd4db98802da6162c5eb61f7ce4435798a83aee1"
+        }
+      ],
+      "remainingUncertainties": [
+        "Root must complete overlap, shipped aliases and phone/desktop UI admission.",
+        "Mountain published heights can differ from later surveys; the displayed ranking states its Smithsonian reference."
+      ],
+      "candidatePoolProvenance": {
+        "basis": "Original broad handoff mountain-name catalog plus USGS Seven Summits names and conventional aliases; natural seven-member final set explicitly scoped.",
+        "names": [
+          "Aconcagua",
+          "Ama Dablam",
+          "Annapurna",
+          "Annapurna II",
+          "Baruntse",
+          "Broad Peak",
+          "Chimborazo",
+          "Cho Oyu",
+          "Chomolungma",
+          "Denali",
+          "Dhaulagiri",
+          "Elbrus",
+          "Everest",
+          "Gasherbrum",
+          "Gasherbrum I",
+          "Gasherbrum II",
+          "Gyachung Kang",
+          "Himalchuli",
+          "K2",
+          "Kamet",
+          "Kangchenjunga",
+          "Kilimanjaro",
+          "Kosciusko",
+          "Kosciuszko",
+          "Lhotse",
+          "Lhotse Shar",
+          "Makalu",
+          "Manaslu",
+          "Masherbrum",
+          "Matterhorn",
+          "McKinley",
+          "Mont Blanc",
+          "Mount Everest",
+          "Mount Fuji",
+          "Mount Kenya",
+          "Mount Kosciusko",
+          "Mount Kosciuszko",
+          "Mount Logan",
+          "Mount McKinley",
+          "Mount Vinson",
+          "Nanga Parbat",
+          "Ngadi Chuli",
+          "Nuptse",
+          "Pumori",
+          "Puncak Jaya",
+          "Rakaposhi",
+          "Sagarmatha",
+          "Shishapangma",
+          "Vinson",
+          "Vinson Massif"
+        ],
+        "runtimePicker": {
+          "size": 40,
+          "aliases": {
+            "everest": "mount everest",
+            "sagarmatha": "mount everest",
+            "chomolungma": "mount everest",
+            "mount mckinley": "denali",
+            "mckinley": "denali",
+            "vinson": "vinson massif",
+            "mount vinson": "vinson massif",
+            "kosciuszko": "mount kosciuszko",
+            "kosciusko": "mount kosciuszko",
+            "mount kosciusko": "mount kosciuszko"
+          }
+        }
+      },
+      "candidatePath": "drafts/gofigure-60/review/candidates/nature/nature-01.json",
+      "candidateSha256": "c4829864fc24f31ec8368bde80bf2b64ef044fb7a0851d3b8ed6e773691ae65f",
+      "runtimePickerAliasVerification": {
+        "status": "PASS",
+        "catalogSize": 40,
+        "aliases": {
+          "everest": "mount everest",
+          "sagarmatha": "mount everest",
+          "chomolungma": "mount everest",
+          "mount mckinley": "denali",
+          "mckinley": "denali",
+          "vinson": "vinson massif",
+          "mount vinson": "vinson massif",
+          "kosciuszko": "mount kosciuszko",
+          "kosciusko": "mount kosciuszko",
+          "mount kosciusko": "mount kosciuszko"
+        },
+        "checks": [
+          {
+            "guess": "Mount Everest",
+            "target": "Mount Everest"
+          },
+          {
+            "guess": "Aconcagua",
+            "target": "Aconcagua"
+          },
+          {
+            "guess": "Denali",
+            "target": "Denali"
+          },
+          {
+            "guess": "Kilimanjaro",
+            "target": "Kilimanjaro"
+          },
+          {
+            "guess": "Elbrus",
+            "target": "Elbrus"
+          },
+          {
+            "guess": "Vinson Massif",
+            "target": "Vinson Massif"
+          },
+          {
+            "guess": "Mount Kosciuszko",
+            "target": "Mount Kosciuszko"
+          },
+          {
+            "guess": "everest",
+            "target": "Mount Everest"
+          },
+          {
+            "guess": "sagarmatha",
+            "target": "Mount Everest"
+          },
+          {
+            "guess": "chomolungma",
+            "target": "Mount Everest"
+          },
+          {
+            "guess": "mount mckinley",
+            "target": "Denali"
+          },
+          {
+            "guess": "mckinley",
+            "target": "Denali"
+          },
+          {
+            "guess": "vinson",
+            "target": "Vinson Massif"
+          },
+          {
+            "guess": "mount vinson",
+            "target": "Vinson Massif"
+          },
+          {
+            "guess": "kosciuszko",
+            "target": "Mount Kosciuszko"
+          },
+          {
+            "guess": "kosciusko",
+            "target": "Mount Kosciuszko"
+          },
+          {
+            "guess": "mount kosciusko",
+            "target": "Mount Kosciuszko"
+          }
+        ],
+        "factsChanged": false
+      }
+    },
+    {
+      "reviewKey": "nature-02",
+      "id": "GF60-NATURE-02",
+      "theme": "Rivers and Falls",
+      "status": "PASS",
+      "issues": [],
+      "changes": [
+        "Replaced uncertain mixed-gauge flow/length MCs with water physics and Niagara color.",
+        "Rebuilt familiar waterfall ranking from park/UNESCO references; corrected Niagara from generic51m to specifically Canadian Horseshoe57m.",
+        "Replaced disputed world-length top7 with complete frozen USGS US-river top7, including both1,900mi ties and explicitly stated cross-border/headwater conventions.",
+        "Mechanical alias admission: replaced guessAliases metadata with supported normalized aliases; alternate spellings removed as separate picker entries; canonical board display names retained.",
+        "Q3 format repair: added a sourced familiar fourth ordinary entry (Angel Falls) while preserving the same outsider and rule."
+      ],
+      "questions": [
+        {
+          "round": 1,
+          "verification": "USGS water-cycle extraction states gravity drives downward flow on land.",
+          "sources": [
+            {
+              "artifact": "drafts/gofigure-60/review/evidence/nature/usgs-watercycle.web.json",
+              "url": "https://www.usgs.gov/special-topics/water-science-school/science/water-cycle",
+              "sha256": "5ba5647253090cfa3f9becb6f01e8c6efab25d5a10e951259c51670ec3f3756a",
+              "basis": "Saved provider extraction"
+            }
+          ],
+          "questionContentSha256": "6f59e1fe25e4d60b61b1b1b835d9f2305b93a63a5e734f0ebd1ec83f8c3a1e7d"
+        },
+        {
+          "round": 2,
+          "verification": "Niagara Falls Tourism primary reference attributes green to dissolved salts and rock flour.",
+          "sources": [
+            {
+              "artifact": "drafts/gofigure-60/review/evidence/nature/niagara-facts.html",
+              "url": "https://www.niagarafallstourism.com/niagara-region/city-of-niagara-falls/the-falls/",
+              "sha256": "48636c552d16a5ead599603d91d6f5c59cbcd858389f982156ef4198dead80d0",
+              "basis": "Saved raw provider response"
+            }
+          ],
+          "questionContentSha256": "34896a90030e6269940b89de7ba75ee4adb8e98eb054cf2c939634291eb5161d"
+        },
+        {
+          "round": 3,
+          "verification": "UNESCO confirms Victoria Zambia/Zimbabwe and Iguazu Argentina/Brazil; NPS Yosemite and Niagara Parks locate other3 in Americas. Added fourth ordinary choice Angel Falls, independently checked against saved primary-provider location extraction. Four ordinary entries plus odd outsider now make five choices.",
+          "sources": [
+            {
+              "artifact": "drafts/gofigure-60/review/evidence/nature/unesco-victoria-indexed.web.json",
+              "url": "https://whc.unesco.org/en/list/509",
+              "sha256": "064df7dc894d1309e7b1d114654f7e0112d1e039b81494e0da7ae2e9b1f68ff6",
+              "basis": "Saved provider extraction"
+            },
+            {
+              "artifact": "drafts/gofigure-60/review/evidence/nature/unesco-iguazu-indexed.web.json",
+              "url": "https://whc.unesco.org/en/list/303",
+              "sha256": "00f60bd04eb4ef7350bf70fe17f96c931709371370513f9cf6a010a374bc5c8a",
+              "basis": "Saved provider extraction"
+            },
+            {
+              "artifact": "drafts/gofigure-60/review/evidence/nature/nps-yosemite.html",
+              "url": "https://www.nps.gov/yose/planyourvisit/yosemitefallstrail.htm",
+              "sha256": "b5f10d452e38a0ca22f63ceab0ad4c8146a94be7b3b89c49d80f73538ace6dc3",
+              "basis": "Saved raw provider response"
+            },
+            {
+              "artifact": "drafts/gofigure-60/review/evidence/nature/niagara-parks.pdf",
+              "url": "https://www.niagaraparks.com/wp-content/uploads/2026/11/2026-27_NP_Study-Guide_EN_Digital.pdf",
+              "sha256": "8eca5784d0b0a4b34efbb1e6b103e2b2d59b8a8c6d1497a8a27dfd45249293a2",
+              "basis": "Saved raw provider response"
+            },
+            {
+              "artifact": "drafts/gofigure-60/review/evidence/nature/unesco-angel-falls-indexed.web.json",
+              "url": "https://whc.unesco.org/en/documents/6425",
+              "sha256": "b011d5d98640c5300e85f76def712a65f7cdddfbe2b89f04378fff9e3275c10a",
+              "basis": "Saved indexed primary-provider extraction"
+            }
+          ],
+          "questionContentSha256": "57b566d103b2217173f1de28e115d2706bacd4b10cbae72e761ea13db94b8018"
+        },
+        {
+          "round": 4,
+          "verification": "Saved references give739>108>about80>57m; latest official Niagara Parks study guide p5 confirms57m for Canadian Horseshoe Falls.",
+          "sources": [
+            {
+              "artifact": "drafts/gofigure-60/review/evidence/nature/nps-yosemite.html",
+              "url": "https://www.nps.gov/yose/planyourvisit/yosemitefallstrail.htm",
+              "sha256": "b5f10d452e38a0ca22f63ceab0ad4c8146a94be7b3b89c49d80f73538ace6dc3",
+              "basis": "Saved raw provider response"
+            },
+            {
+              "artifact": "drafts/gofigure-60/review/evidence/nature/unesco-victoria-indexed.web.json",
+              "url": "https://whc.unesco.org/en/list/509",
+              "sha256": "064df7dc894d1309e7b1d114654f7e0112d1e039b81494e0da7ae2e9b1f68ff6",
+              "basis": "Saved provider extraction"
+            },
+            {
+              "artifact": "drafts/gofigure-60/review/evidence/nature/unesco-iguazu-indexed.web.json",
+              "url": "https://whc.unesco.org/en/list/303",
+              "sha256": "00f60bd04eb4ef7350bf70fe17f96c931709371370513f9cf6a010a374bc5c8a",
+              "basis": "Saved provider extraction"
+            },
+            {
+              "artifact": "drafts/gofigure-60/review/evidence/nature/niagara-parks.pdf",
+              "url": "https://www.niagaraparks.com/wp-content/uploads/2026/11/2026-27_NP_Study-Guide_EN_Digital.pdf",
+              "sha256": "8eca5784d0b0a4b34efbb1e6b103e2b2d59b8a8c6d1497a8a27dfd45249293a2",
+              "basis": "Saved raw provider response"
+            }
+          ],
+          "questionContentSha256": "9e3e65a70c5b1f6117cc118d15203f9900f54b94a79522f84d902f99b2536d46"
+        },
+        {
+          "round": 5,
+          "verification": "USGS PDF p2 table visually inspected: ranks1–7 are2,540;2,340;1,980;1,900 tied;1,460;1,450. Next Atchafalaya1,420mi at rank8. All32 table rivers saved in picker.",
+          "sources": [
+            {
+              "artifact": "drafts/gofigure-60/review/evidence/nature/usgs-largest-rivers.pdf",
+              "url": "https://pubs.usgs.gov/of/1987/ofr87-242/pdf/ofr87242.pdf",
+              "sha256": "3cd2b9bcf3eddbfd8729f10d206defa4962249be1cdeb4aa798f0ab3dba7d12c",
+              "basis": "Saved raw provider response"
+            }
+          ],
+          "questionContentSha256": "7818cc55e70b7116f9ac991d4a48a996d442e26ef7754f9ee4de15262642cdba"
+        }
+      ],
+      "remainingUncertainties": [
+        "Root must complete overlap, shipped aliases and phone/desktop UI admission.",
+        "USGS historical route convention deliberately preserved; current cartographic river lengths can differ."
+      ],
+      "candidatePoolProvenance": {
+        "basis": "All32 rivers in the official USGS table (chosen byUSGS to contain each category’s top20) plus conventional River-name variants.",
+        "names": [
+          "Arkansas",
+          "Atchafalaya",
+          "Brazos",
+          "Canadian",
+          "Colorado",
+          "Colorado of Texas",
+          "Columbia",
+          "Copper",
+          "Gila",
+          "Kansas",
+          "Kuskokwim",
+          "Mississippi",
+          "Missouri",
+          "Mobile",
+          "North Canadian",
+          "Nushagak",
+          "Ohio",
+          "Pecos",
+          "Platte",
+          "Porcupine",
+          "Red River",
+          "Rio Grande",
+          "St. Lawrence",
+          "Snake",
+          "Stikine",
+          "Susitna",
+          "Susquehanna",
+          "Tanana",
+          "Tennessee",
+          "Willamette",
+          "Yellowstone",
+          "Yukon"
+        ],
+        "runtimePicker": {
+          "size": 57,
+          "aliases": {
+            "missouri river": "missouri",
+            "mississippi river": "mississippi",
+            "yukon river": "yukon",
+            "rio grande river": "rio grande",
+            "rio bravo": "rio grande",
+            "st lawrence river": "st lawrence",
+            "saint lawrence": "st lawrence",
+            "saint lawrence river": "st lawrence",
+            "arkansas river": "arkansas",
+            "colorado river": "colorado"
+          }
+        }
+      },
+      "candidatePath": "drafts/gofigure-60/review/candidates/nature/nature-02.json",
+      "candidateSha256": "d93504693d770d60c7b4f52f09fde3e53fe2989a5c95b8cd1c11eb83ac49f969",
+      "runtimePickerAliasVerification": {
+        "status": "PASS",
+        "catalogSize": 57,
+        "aliases": {
+          "missouri river": "missouri",
+          "mississippi river": "mississippi",
+          "yukon river": "yukon",
+          "rio grande river": "rio grande",
+          "rio bravo": "rio grande",
+          "st lawrence river": "st lawrence",
+          "saint lawrence": "st lawrence",
+          "saint lawrence river": "st lawrence",
+          "arkansas river": "arkansas",
+          "colorado river": "colorado"
+        },
+        "checks": [
+          {
+            "guess": "Missouri",
+            "target": "Missouri"
+          },
+          {
+            "guess": "Mississippi",
+            "target": "Mississippi"
+          },
+          {
+            "guess": "Yukon",
+            "target": "Yukon"
+          },
+          {
+            "guess": "Rio Grande",
+            "target": "Rio Grande"
+          },
+          {
+            "guess": "St. Lawrence",
+            "target": "St. Lawrence"
+          },
+          {
+            "guess": "Arkansas",
+            "target": "Arkansas"
+          },
+          {
+            "guess": "Colorado",
+            "target": "Colorado"
+          },
+          {
+            "guess": "missouri river",
+            "target": "Missouri"
+          },
+          {
+            "guess": "mississippi river",
+            "target": "Mississippi"
+          },
+          {
+            "guess": "yukon river",
+            "target": "Yukon"
+          },
+          {
+            "guess": "rio grande river",
+            "target": "Rio Grande"
+          },
+          {
+            "guess": "rio bravo",
+            "target": "Rio Grande"
+          },
+          {
+            "guess": "st lawrence river",
+            "target": "St. Lawrence"
+          },
+          {
+            "guess": "saint lawrence",
+            "target": "St. Lawrence"
+          },
+          {
+            "guess": "saint lawrence river",
+            "target": "St. Lawrence"
+          },
+          {
+            "guess": "arkansas river",
+            "target": "Arkansas"
+          },
+          {
+            "guess": "colorado river",
+            "target": "Colorado"
+          }
+        ],
+        "factsChanged": false
+      }
+    },
+    {
+      "reviewKey": "nature-03",
+      "id": "GF60-NATURE-03",
+      "theme": "Islands and Lakes",
+      "status": "PASS",
+      "issues": [],
+      "changes": [
+        "Replaced numerically obvious, inconsistent area/elevation MCs with island animal questions.",
+        "Replaced mixed/variable depths with four familiar Great Lake water volumes from one primary table.",
+        "Rebuilt island board from one complete archived CIA top10 with cutoff checked; all values match that reference.",
+        "Mechanical alias admission: replaced guessAliases metadata with supported normalized aliases; alternate spellings removed as separate picker entries; canonical board display names retained."
+      ],
+      "questions": [
+        {
+          "round": 1,
+          "verification": "Duke Lemur Center primary research/outreach reference identifies Madagascar as native lemur home. All four alternatives are large familiar islands.",
+          "sources": [
+            {
+              "artifact": "drafts/gofigure-60/review/evidence/nature/duke-lemurs.web.json",
+              "url": "https://lemur.duke.edu/conserving-vital-links-in-the-habitat-of-lemurs-northeast-madagascar/",
+              "sha256": "7b4bf45a0a5cf4aabc93406a77319f0f2ba276736eca2bf970f5f64393cd7e4c",
+              "basis": "Saved provider extraction"
+            }
+          ],
+          "questionContentSha256": "2c79167851dfa3336b52767421cf1462ad1680130ba8e59554d83369d9f093b7"
+        },
+        {
+          "round": 2,
+          "verification": "Natural Science Institute of Iceland primary mammals page states Arctic fox only native land mammal; other alternatives explicitly distinguished.",
+          "sources": [
+            {
+              "artifact": "drafts/gofigure-60/review/evidence/nature/natt-mammals.web.json",
+              "url": "https://www.natt.is/en/fauna/mammals",
+              "sha256": "e552b0caea51d0c49905ee2080efad9813e5c9711f0ee6b21c7ff82c9e13561e",
+              "basis": "Saved provider extraction"
+            }
+          ],
+          "questionContentSha256": "740c092cd4e7c1e6bfb1f4844844450f9b6d259c15f3e101b8a41f8f7db6c620"
+        },
+        {
+          "round": 3,
+          "verification": "EPA/Environment Canada1995 atlas names exactly5 Great Lakes; Tahoe excluded from this natural closed set.",
+          "sources": [
+            {
+              "artifact": "drafts/gofigure-60/review/evidence/nature/epa-atlas.pdf",
+              "url": "https://www.epa.gov/system/files/documents/2025-03/p1004icu.pdf",
+              "sha256": "36b00aa7c594343b92fef9aa8764537d1b0a431a6cca2cb0c0d154b346798c66",
+              "basis": "Saved raw provider response"
+            }
+          ],
+          "questionContentSha256": "97c415e05b211b6d7612113195e9863a2235bd83dac2ccd308913c828cf8af4e"
+        },
+        {
+          "round": 4,
+          "verification": "EPA atlas PDFp8/reference table:12,100>4,920>3,540>484km³, measured at Low Water Datum. This is a new volume measure, not prior freshwater-area board.",
+          "sources": [
+            {
+              "artifact": "drafts/gofigure-60/review/evidence/nature/epa-atlas.pdf",
+              "url": "https://www.epa.gov/system/files/documents/2025-03/p1004icu.pdf",
+              "sha256": "36b00aa7c594343b92fef9aa8764537d1b0a431a6cca2cb0c0d154b346798c66",
+              "basis": "Saved raw provider response"
+            }
+          ],
+          "questionContentSha256": "847aadfe71382ac1e41d0a0397716fa2fbf9e46578bb6c10a170ca9ec018513b"
+        },
+        {
+          "round": 5,
+          "verification": "Saved CIA-authored field listing (MIT mirror) contains complete top10: first7 reproduced; Victoria217,291sqkm at8 establishes cutoff. Earlier Madagascar animal clue gives no area/rank fact.",
+          "sources": [
+            {
+              "artifact": "drafts/gofigure-60/review/evidence/nature/cia-islands-mit.html",
+              "url": "https://start.csail.mit.edu/mirror/cia.gov/library/publications/the-world-factbook/fields/2023.html?countryCode=&countryName=&regionCode=",
+              "sha256": "2cedc499896f29da53b47d3d6e089135cf15e1ec3f5fe56ff5f374fe32ee3892",
+              "basis": "Saved raw provider response"
+            }
+          ],
+          "questionContentSha256": "8e9771c3bc228f0de1edb95e0f8f95dccb9a8d23aff9ac1705c16fe8404847ae"
+        }
+      ],
+      "remainingUncertainties": [
+        "Root must complete overlap, shipped aliases and phone/desktop UI admission.",
+        "Island areas are explicitly archival CIA estimates rather than2026 geographic measurements; membership and cutoff independently compared with the handoff list."
+      ],
+      "candidatePoolProvenance": {
+        "basis": "Broad original handoff island catalog (53 unique forms), supplemented by full authoritative top10 and conventional island aliases; not an answer-only pool.",
+        "names": [
+          "Baffin Island",
+          "Bali",
+          "Banks Island",
+          "Borneo",
+          "Borneo (Kalimantan)",
+          "Corsica",
+          "Crete",
+          "Cuba",
+          "Cyprus",
+          "Devon Island",
+          "Ellesmere Island",
+          "Great Britain",
+          "Greenland",
+          "Hainan",
+          "Hawaii",
+          "Hispaniola",
+          "Hokkaido",
+          "Honshu",
+          "Honshu Island",
+          "Iceland",
+          "Ireland",
+          "Jamaica",
+          "Java",
+          "Kalimantan",
+          "Kyushu",
+          "Long Island",
+          "Luzon",
+          "Madagascar",
+          "Madagascar Island",
+          "Manhattan",
+          "Mindanao",
+          "New Guinea",
+          "Newfoundland",
+          "North Island",
+          "Novaya Zemlya",
+          "Puerto Rico",
+          "Sakhalin",
+          "Sardinia",
+          "Shikoku",
+          "Sicily",
+          "South Island",
+          "Spitsbergen",
+          "Sri Lanka",
+          "Sulawesi",
+          "Sumatra",
+          "Svalbard",
+          "Taiwan",
+          "Tasmania",
+          "Tierra del Fuego",
+          "Timor",
+          "Vancouver Island",
+          "Victoria Island",
+          "Zealand"
+        ],
+        "runtimePicker": {
+          "size": 49,
+          "aliases": {
+            "kalimantan": "borneo",
+            "borneo kalimantan": "borneo",
+            "honshu island": "honshu",
+            "madagascar island": "madagascar"
+          }
+        }
+      },
+      "candidatePath": "drafts/gofigure-60/review/candidates/nature/nature-03.json",
+      "candidateSha256": "5494d20e6a1f6cddc9126b270bbdaa27652d67d3399a2a097f03ec272dff85b9",
+      "runtimePickerAliasVerification": {
+        "status": "PASS",
+        "catalogSize": 49,
+        "aliases": {
+          "kalimantan": "borneo",
+          "borneo kalimantan": "borneo",
+          "honshu island": "honshu",
+          "madagascar island": "madagascar"
+        },
+        "checks": [
+          {
+            "guess": "Greenland",
+            "target": "Greenland"
+          },
+          {
+            "guess": "New Guinea",
+            "target": "New Guinea"
+          },
+          {
+            "guess": "Borneo",
+            "target": "Borneo"
+          },
+          {
+            "guess": "Madagascar",
+            "target": "Madagascar"
+          },
+          {
+            "guess": "Baffin Island",
+            "target": "Baffin Island"
+          },
+          {
+            "guess": "Sumatra",
+            "target": "Sumatra"
+          },
+          {
+            "guess": "Honshu",
+            "target": "Honshu"
+          },
+          {
+            "guess": "kalimantan",
+            "target": "Borneo"
+          },
+          {
+            "guess": "borneo kalimantan",
+            "target": "Borneo"
+          },
+          {
+            "guess": "honshu island",
+            "target": "Honshu"
+          },
+          {
+            "guess": "madagascar island",
+            "target": "Madagascar"
+          }
+        ],
+        "factsChanged": false
+      }
+    },
+    {
+      "reviewKey": "nature-04",
+      "id": "GF60-NATURE-04",
+      "theme": "The Elements",
+      "status": "PASS",
+      "issues": [],
+      "changes": [
+        "Replaced leaked atomic-number and melting MCs with two approachable direct element questions.",
+        "Replaced density comparison with four familiar solid metals and consistent room-temperature RSC definitions.",
+        "Replaced Wikipedia crust numbers with one complete USGS average-crust table; corrected potassium/magnesium ordering.",
+        "Expanded picker to all118 chemical elements plus spelling variants.",
+        "Mechanical alias admission: replaced guessAliases metadata with supported normalized aliases; alternate spellings removed as separate picker entries; canonical board display names retained.",
+        "Q4 precision repair: padded source densities consistently to two decimal places; quantities and ordering unchanged."
+      ],
+      "questions": [
+        {
+          "round": 1,
+          "verification": "RSC Fact boxes: Mercury liquid at20°C; Gold/Silver/Copper solid. Exactly one correct option.",
+          "sources": [
+            {
+              "artifact": "drafts/gofigure-60/review/evidence/nature/rsc-mercury.html",
+              "receipt": "drafts/gofigure-60/review/evidence/nature/rsc-mercury.receipt.json",
+              "url": "https://periodic-table.rsc.org/element/80/mercury",
+              "retrievedAt": "2026-12-14T22:34:44.144924+00:00",
+              "status": 0,
+              "sha256": "6078e536509dc0ea54d5092a4a453a7ebb89c04aec1099aa88acee6e45ed49dc",
+              "bytes": 159507,
+              "error": ""
+            },
+            {
+              "artifact": "drafts/gofigure-60/review/evidence/nature/rsc-gold.html",
+              "receipt": "drafts/gofigure-60/review/evidence/nature/rsc-gold.receipt.json",
+              "url": "https://periodic-table.rsc.org/element/79/gold",
+              "retrievedAt": "2026-12-14T22:34:44.019065+00:00",
+              "status": 0,
+              "sha256": "6db0169689b2cbc392ed85e2cff3eee0162a306e13c7a94334e3555e68f811cf",
+              "bytes": 155359,
+              "error": ""
+            },
+            {
+              "artifact": "drafts/gofigure-60/review/evidence/nature/rsc-silver.html",
+              "receipt": "drafts/gofigure-60/review/evidence/nature/rsc-silver.receipt.json",
+              "url": "https://periodic-table.rsc.org/element/47/silver",
+              "retrievedAt": "2026-12-14T22:34:44.018592+00:00",
+              "status": 0,
+              "sha256": "bffc7ecaa4b1e5a83654d602f881e2b955bf10929d72119108e04a962db81c21",
+              "bytes": 153819,
+              "error": ""
+            },
+            {
+              "artifact": "drafts/gofigure-60/review/evidence/nature/rsc-copper.html",
+              "receipt": "drafts/gofigure-60/review/evidence/nature/rsc-copper.receipt.json",
+              "url": "https://periodic-table.rsc.org/element/29/copper",
+              "retrievedAt": "2026-12-14T22:34:44.019016+00:00",
+              "status": 0,
+              "sha256": "503c99821f78ef9202e050d39080529f41eed04034304870485cb747236831aa",
+              "bytes": 155125,
+              "error": ""
+            }
+          ],
+          "questionContentSha256": "c600490f2175250ef6dc6b308222f4b5a5bd79cca20ae9e41995bb11179f52a1"
+        },
+        {
+          "round": 2,
+          "verification": "RSC Neon Uses section explicitly says pure neon in a discharge tube glows reddish orange.",
+          "sources": [
+            {
+              "artifact": "drafts/gofigure-60/review/evidence/nature/rsc-neon.html",
+              "receipt": "drafts/gofigure-60/review/evidence/nature/rsc-neon.receipt.json",
+              "url": "https://periodic-table.rsc.org/element/10/neon",
+              "retrievedAt": "2026-12-14T22:34:45.484880+00:00",
+              "status": 0,
+              "sha256": "97a1e248a76928860e11609eb24dfb179ffddbb4b1560aa6842db77e30996d8c",
+              "bytes": 155785,
+              "error": ""
+            }
+          ],
+          "questionContentSha256": "e4707bffdc9495c86a6a32698620f70fa2964d087425007d09a3f2ea3c2fb116"
+        },
+        {
+          "round": 3,
+          "verification": "RSC Fact boxes: nitrogen group15; all four other gases group18; RSC table labels family Noble Gases.",
+          "sources": [
+            {
+              "artifact": "drafts/gofigure-60/review/evidence/nature/rsc-nitrogen.html",
+              "receipt": "drafts/gofigure-60/review/evidence/nature/rsc-nitrogen.receipt.json",
+              "url": "https://periodic-table.rsc.org/element/7/nitrogen",
+              "retrievedAt": "2026-12-14T22:34:45.489926+00:00",
+              "status": 0,
+              "sha256": "e27b062d5b1acbb77b4c54e66d5e2a5395a989f00e5667f7617a2180e2cd9331",
+              "bytes": 163925,
+              "error": ""
+            },
+            {
+              "artifact": "drafts/gofigure-60/review/evidence/nature/rsc-helium.html",
+              "receipt": "drafts/gofigure-60/review/evidence/nature/rsc-helium.receipt.json",
+              "url": "https://periodic-table.rsc.org/element/2/helium",
+              "retrievedAt": "2026-12-14T22:34:45.594260+00:00",
+              "status": 0,
+              "sha256": "76f33e3503e4cadc253fc7f69ac1cb233c41c9d046fa0782fb1647951f520373",
+              "bytes": 157272,
+              "error": ""
+            },
+            {
+              "artifact": "drafts/gofigure-60/review/evidence/nature/rsc-neon.html",
+              "receipt": "drafts/gofigure-60/review/evidence/nature/rsc-neon.receipt.json",
+              "url": "https://periodic-table.rsc.org/element/10/neon",
+              "retrievedAt": "2026-12-14T22:34:45.484880+00:00",
+              "status": 0,
+              "sha256": "97a1e248a76928860e11609eb24dfb179ffddbb4b1560aa6842db77e30996d8c",
+              "bytes": 155785,
+              "error": ""
+            },
+            {
+              "artifact": "drafts/gofigure-60/review/evidence/nature/rsc-argon.html",
+              "receipt": "drafts/gofigure-60/review/evidence/nature/rsc-argon.receipt.json",
+              "url": "https://periodic-table.rsc.org/element/18/argon",
+              "retrievedAt": "2026-12-14T22:34:45.557146+00:00",
+              "status": 0,
+              "sha256": "b64ab1b96e368ab6f7f9339a65d6a5f7a62e68ebe66cc6c8f7ad184dcc27ef75",
+              "bytes": 155488,
+              "error": ""
+            },
+            {
+              "artifact": "drafts/gofigure-60/review/evidence/nature/rsc-xenon.html",
+              "receipt": "drafts/gofigure-60/review/evidence/nature/rsc-xenon.receipt.json",
+              "url": "https://periodic-table.rsc.org/element/54/xenon",
+              "retrievedAt": "2026-12-14T22:34:46.613901+00:00",
+              "status": 0,
+              "sha256": "25f7a28f07f7c255ee65afeddc62bd6c80b75cdbd77184439b658b450f2ecaca",
+              "bytes": 162819,
+              "error": ""
+            }
+          ],
+          "questionContentSha256": "7bdaf4c23dc05b5acbf23b74231849033d9166990c5382c71b552d079ad4c716"
+        },
+        {
+          "round": 4,
+          "verification": "Four RSC room-temperature densities checked;21.5>19.3>10.5>8.96. Familiar distinct metals; no board facts revealed.",
+          "sources": [
+            {
+              "artifact": "drafts/gofigure-60/review/evidence/nature/rsc-platinum.html",
+              "receipt": "drafts/gofigure-60/review/evidence/nature/rsc-platinum.receipt.json",
+              "url": "https://periodic-table.rsc.org/element/78/platinum",
+              "retrievedAt": "2026-12-14T22:34:46.652029+00:00",
+              "status": 0,
+              "sha256": "d2e0e9829212015d21c8dc0fb6d814b83e93fadaebc8e527d87cebb8b45d9531",
+              "bytes": 160842,
+              "error": ""
+            },
+            {
+              "artifact": "drafts/gofigure-60/review/evidence/nature/rsc-gold.html",
+              "receipt": "drafts/gofigure-60/review/evidence/nature/rsc-gold.receipt.json",
+              "url": "https://periodic-table.rsc.org/element/79/gold",
+              "retrievedAt": "2026-12-14T22:34:44.019065+00:00",
+              "status": 0,
+              "sha256": "6db0169689b2cbc392ed85e2cff3eee0162a306e13c7a94334e3555e68f811cf",
+              "bytes": 155359,
+              "error": ""
+            },
+            {
+              "artifact": "drafts/gofigure-60/review/evidence/nature/rsc-silver.html",
+              "receipt": "drafts/gofigure-60/review/evidence/nature/rsc-silver.receipt.json",
+              "url": "https://periodic-table.rsc.org/element/47/silver",
+              "retrievedAt": "2026-12-14T22:34:44.018592+00:00",
+              "status": 0,
+              "sha256": "bffc7ecaa4b1e5a83654d602f881e2b955bf10929d72119108e04a962db81c21",
+              "bytes": 153819,
+              "error": ""
+            },
+            {
+              "artifact": "drafts/gofigure-60/review/evidence/nature/rsc-copper.html",
+              "receipt": "drafts/gofigure-60/review/evidence/nature/rsc-copper.receipt.json",
+              "url": "https://periodic-table.rsc.org/element/29/copper",
+              "retrievedAt": "2026-12-14T22:34:44.019016+00:00",
+              "status": 0,
+              "sha256": "503c99821f78ef9202e050d39080529f41eed04034304870485cb747236831aa",
+              "bytes": 155125,
+              "error": ""
+            }
+          ],
+          "questionContentSha256": "d25c6f7da02f807f62da259b53c7e706a8bbbf1132965bcb0e9d5afedecc5e11"
+        },
+        {
+          "round": 5,
+          "verification": "USGS PDF page9, printed page3 Table1 transcribed all8 values. All others total1.5%, proving no omitted element reaches cutoff2.1%. Full picker118 names from official RSC table plus spelling variants.",
+          "sources": [
+            {
+              "artifact": "drafts/gofigure-60/review/evidence/nature/usgs-crust.pdf",
+              "receipt": "drafts/gofigure-60/review/evidence/nature/usgs-crust.receipt.json",
+              "url": "https://store.usgs.gov/assets/yimages/PDF/205945.pdf",
+              "retrievedAt": "2026-12-14T22:34:45.607956+00:00",
+              "status": 0,
+              "sha256": "d0a3b06606378733a2ec96cfa01e3b12c111d13059d070e3e039b751347a4529",
+              "bytes": 4478406,
+              "error": ""
+            },
+            {
+              "artifact": "drafts/gofigure-60/review/evidence/nature/rsc-periodic-table.html",
+              "receipt": "drafts/gofigure-60/review/evidence/nature/rsc-periodic-table.receipt.json",
+              "url": "https://periodic-table.rsc.org/",
+              "retrievedAt": "2026-12-14T22:34:45.956489+00:00",
+              "status": 0,
+              "sha256": "04dbf897ea5d9433faf2082a7ca118f48a43a6f9a69859d017e76cab3ac1b511",
+              "bytes": 2064084,
+              "error": ""
+            }
+          ],
+          "questionContentSha256": "f446f03547818893a69e01969af4b5796ec37fe052e389591dd070f0e4b96293"
+        }
+      ],
+      "remainingUncertainties": [
+        "Root must complete published/queued overlap, shipped aliases and current phone/desktop UI."
+      ],
+      "candidatePoolProvenance": {
+        "source": "https://periodic-table.rsc.org/",
+        "canonicalElements": [
+          "Actinium",
+          "Aluminium",
+          "Americium",
+          "Antimony",
+          "Argon",
+          "Arsenic",
+          "Astatine",
+          "Barium",
+          "Berkelium",
+          "Beryllium",
+          "Bismuth",
+          "Bohrium",
+          "Boron",
+          "Bromine",
+          "Cadmium",
+          "Caesium",
+          "Calcium",
+          "Californium",
+          "Carbon",
+          "Cerium",
+          "Chlorine",
+          "Chromium",
+          "Cobalt",
+          "Copernicium",
+          "Copper",
+          "Curium",
+          "Darmstadtium",
+          "Dubnium",
+          "Dysprosium",
+          "Einsteinium",
+          "Erbium",
+          "Europium",
+          "Fermium",
+          "Flerovium",
+          "Fluorine",
+          "Francium",
+          "Gadolinium",
+          "Gallium",
+          "Germanium",
+          "Gold",
+          "Hafnium",
+          "Hassium",
+          "Helium",
+          "Holmium",
+          "Hydrogen",
+          "Indium",
+          "Iodine",
+          "Iridium",
+          "Iron",
+          "Krypton",
+          "Lanthanum",
+          "Lawrencium",
+          "Lead",
+          "Lithium",
+          "Livermorium",
+          "Lutetium",
+          "Magnesium",
+          "Manganese",
+          "Meitnerium",
+          "Mendelevium",
+          "Mercury",
+          "Molybdenum",
+          "Moscovium",
+          "Neodymium",
+          "Neon",
+          "Neptunium",
+          "Nickel",
+          "Nihonium",
+          "Niobium",
+          "Nitrogen",
+          "Nobelium",
+          "Oganesson",
+          "Osmium",
+          "Oxygen",
+          "Palladium",
+          "Phosphorus",
+          "Platinum",
+          "Plutonium",
+          "Polonium",
+          "Potassium",
+          "Praseodymium",
+          "Promethium",
+          "Protactinium",
+          "Radium",
+          "Radon",
+          "Rhenium",
+          "Rhodium",
+          "Roentgenium",
+          "Rubidium",
+          "Ruthenium",
+          "Rutherfordium",
+          "Samarium",
+          "Scandium",
+          "Seaborgium",
+          "Selenium",
+          "Silicon",
+          "Silver",
+          "Sodium",
+          "Strontium",
+          "Sulfur",
+          "Tantalum",
+          "Technetium",
+          "Tellurium",
+          "Tennessine",
+          "Terbium",
+          "Thallium",
+          "Thorium",
+          "Thulium",
+          "Tin",
+          "Titanium",
+          "Tungsten",
+          "Uranium",
+          "Vanadium",
+          "Xenon",
+          "Ytterbium",
+          "Yttrium",
+          "Zinc",
+          "Zirconium"
+        ],
+        "size": 118,
+        "aliases": {
+          "Aluminum": [
+            "Aluminium"
+          ],
+          "Sulfur": [
+            "Sulphur"
+          ]
+        },
+        "runtimePicker": {
+          "size": 118,
+          "aliases": {
+            "aluminium": "aluminum",
+            "sulphur": "sulfur"
+          }
+        }
+      },
+      "candidatePath": "drafts/gofigure-60/review/candidates/nature/nature-04.json",
+      "candidateSha256": "0383774cae2b0af60f012f7277d7f3b3d7dce1a339b90fd7d91992305cd3615c",
+      "runtimePickerAliasVerification": {
+        "status": "PASS",
+        "catalogSize": 118,
+        "aliases": {
+          "aluminium": "aluminum",
+          "sulphur": "sulfur"
+        },
+        "checks": [
+          {
+            "guess": "Oxygen",
+            "target": "Oxygen"
+          },
+          {
+            "guess": "Silicon",
+            "target": "Silicon"
+          },
+          {
+            "guess": "Aluminum",
+            "target": "Aluminum"
+          },
+          {
+            "guess": "Iron",
+            "target": "Iron"
+          },
+          {
+            "guess": "Calcium",
+            "target": "Calcium"
+          },
+          {
+            "guess": "Sodium",
+            "target": "Sodium"
+          },
+          {
+            "guess": "Potassium",
+            "target": "Potassium"
+          },
+          {
+            "guess": "Magnesium",
+            "target": "Magnesium"
+          },
+          {
+            "guess": "aluminium",
+            "target": "Aluminum"
+          },
+          {
+            "guess": "sulphur",
+            "target": "Sulfur"
+          }
+        ],
+        "factsChanged": false
+      }
+    },
+    {
+      "reviewKey": "nature-05",
+      "id": "GF60-NATURE-05",
+      "theme": "Volcanoes",
+      "status": "HOLD",
+      "issues": [
+        "Death-toll board is grim and obscure; whole edition held rather than certify it.",
+        "Elevation MC contains scale giveaways and broad Wikipedia source does not establish all4 values."
+      ],
+      "changes": [
+        "Q1: removed questionNote answer/units leak.",
+        "Q2: removed questionNote answer/units leak.",
+        "Mechanical held-board repair: deduplicated accent-equivalent picker entries and mapped Mount Pelee/Pelee/Pelée→Mount Pelée, Santa Maria→Santa María, plus existing Krakatau/Tambora variants to canonical board targets. Source facts/editorial HOLD unchanged.",
+        "Mechanical alias admission: replaced guessAliases metadata with supported normalized aliases; alternate spellings removed as separate picker entries; canonical board display names retained."
+      ],
+      "questions": [
+        {
+          "round": 1,
+          "source": "https://en.wikipedia.org/wiki/Mauna_Loa",
+          "verification": "NOT independently verified; original source URL alone is insufficient evidence.",
+          "candidatePoolProvenance": null,
+          "questionContentSha256": "947561c6b28372982455c08a682dbb886edb35fc5c6eabc43a1f2deac55cf6a6"
+        },
+        {
+          "round": 2,
+          "source": "https://en.wikipedia.org/wiki/Mount_Pinatubo",
+          "verification": "NOT independently verified; original source URL alone is insufficient evidence.",
+          "candidatePoolProvenance": null,
+          "questionContentSha256": "ac3a36eb8ef001ff2a9b4ff06ff17ad6476a285b94d1816e25bcd5bde9bc327c"
+        },
+        {
+          "round": 3,
+          "source": "https://en.wikipedia.org/wiki/Mount_Whitney",
+          "verification": "NOT independently verified; original source URL alone is insufficient evidence.",
+          "candidatePoolProvenance": null,
+          "questionContentSha256": "dea18d9c4a5fbfcae9dd87180e84ac71e74bfc6d3f9668a1ce9f3c325ab02f84"
+        },
+        {
+          "round": 4,
+          "source": "https://en.wikipedia.org/wiki/Cotopaxi",
+          "verification": "NOT independently verified; original source URL alone is insufficient evidence.",
+          "candidatePoolProvenance": null,
+          "questionContentSha256": "3e6052777319f596f6276064efcb670323b20c9d85a4f559e8ef0242b4098d47"
+        },
+        {
+          "round": 5,
+          "source": "https://en.wikipedia.org/wiki/List_of_volcanic_eruptions_by_death_toll",
+          "verification": "NOT independently verified; original source URL alone is insufficient evidence.",
+          "candidatePoolProvenance": "Original handoff list; no independently established complete universe.",
+          "questionContentSha256": "9dbbbbb8c891361f40992fb2ea0395758ae9635c0ec3858d88ad88e0fad8ccf5"
+        }
+      ],
+      "remainingUncertainties": [
+        "Source/editorial HOLD is independent of upcoming UI success."
+      ],
+      "candidatePath": "drafts/gofigure-60/review/candidates/nature/nature-05.json",
+      "candidateSha256": "d858d78e9f140b9c29d41c5182436fb531866d177e3cc14da5a047962ef1ce9e",
+      "runtimePickerAliasVerification": {
+        "status": "PASS",
+        "catalogSize": 51,
+        "aliases": {
+          "mount pelee": "mount pelee",
+          "pelee": "mount pelee",
+          "santa maria": "santa maria",
+          "krakatau": "krakatoa",
+          "tambora": "mount tambora"
+        },
+        "checks": [
+          {
+            "guess": "Mount Tambora",
+            "target": "Mount Tambora"
+          },
+          {
+            "guess": "Krakatoa",
+            "target": "Krakatoa"
+          },
+          {
+            "guess": "Mount Pelée",
+            "target": "Mount Pelée"
+          },
+          {
+            "guess": "Nevado del Ruiz",
+            "target": "Nevado del Ruiz"
+          },
+          {
+            "guess": "Santa María",
+            "target": "Santa María"
+          },
+          {
+            "guess": "Kelud",
+            "target": "Kelud"
+          },
+          {
+            "guess": "Galunggung",
+            "target": "Galunggung"
+          },
+          {
+            "guess": "mount pelee",
+            "target": "Mount Pelée"
+          },
+          {
+            "guess": "pelee",
+            "target": "Mount Pelée"
+          },
+          {
+            "guess": "santa maria",
+            "target": "Santa María"
+          },
+          {
+            "guess": "krakatau",
+            "target": "Krakatoa"
+          },
+          {
+            "guess": "tambora",
+            "target": "Mount Tambora"
+          }
+        ],
+        "factsChanged": false
+      }
+    },
+    {
+      "reviewKey": "nature-06",
+      "id": "GF60-NATURE-06",
+      "theme": "Deserts and Extremes",
+      "status": "HOLD",
+      "issues": [
+        "Three ranking entities are obscure; desert board mixes combined Australian deserts with individual deserts.",
+        "MC scale alternatives are weak; several measures only attributed to individual Wikipedia page."
+      ],
+      "changes": [
+        "Q1: removed questionNote answer/units leak.",
+        "Q2: removed questionNote answer/units leak."
+      ],
+      "questions": [
+        {
+          "round": 1,
+          "source": "https://en.wikipedia.org/wiki/Vostok_Station",
+          "verification": "NOT independently verified; original source URL alone is insufficient evidence.",
+          "candidatePoolProvenance": null,
+          "questionContentSha256": "5a85ccab1113721f816c82467b195d1d437ca9f043ac7b8f29e7e67decf3a264"
+        },
+        {
+          "round": 2,
+          "source": "https://en.wikipedia.org/wiki/Great_Rift_Valley",
+          "verification": "NOT independently verified; original source URL alone is insufficient evidence.",
+          "candidatePoolProvenance": null,
+          "questionContentSha256": "0adec03cf5c5ddaff9f7c8c2e835700ecf69bcd37a43000b65f49f0c947cd67a"
+        },
+        {
+          "round": 3,
+          "source": "https://en.wikipedia.org/wiki/Serengeti",
+          "verification": "NOT independently verified; original source URL alone is insufficient evidence.",
+          "candidatePoolProvenance": null,
+          "questionContentSha256": "b97b88b24ddbba4b6719dab9e2b57b2ce2531951ac0f96543912c961622c9106"
+        },
+        {
+          "round": 4,
+          "source": "https://en.wikipedia.org/wiki/Qattara_Depression",
+          "verification": "NOT independently verified; original source URL alone is insufficient evidence.",
+          "candidatePoolProvenance": null,
+          "questionContentSha256": "b02c2ae4675af258684db2eb877c8284776d7f510486a96c4e92870882d79f6d"
+        },
+        {
+          "round": 5,
+          "source": "https://en.wikipedia.org/wiki/List_of_deserts_by_area",
+          "verification": "NOT independently verified; original source URL alone is insufficient evidence.",
+          "candidatePoolProvenance": "Original handoff list; no independently established complete universe.",
+          "questionContentSha256": "7bcfa78fe354c88b16a845a1e082ea6e29623071dcb9b5873e21328fa09a4256"
+        }
+      ],
+      "remainingUncertainties": [
+        "Source/editorial HOLD is independent of upcoming UI success."
+      ],
+      "candidatePath": "drafts/gofigure-60/review/candidates/nature/nature-06.json",
+      "candidateSha256": "49d92436d13d2e351fcefbc7f6910a507840e618230f3834d98938719183ff4c"
+    },
+    {
+      "reviewKey": "nature-07",
+      "id": "GF60-NATURE-07",
+      "theme": "Trees",
+      "status": "HOLD",
+      "issues": [
+        "Tree species and ranking entities are too obscure for an average player; record-tree claims vary over time.",
+        "Maximum ages/heights/diameters need individually pinned verified trees, dates, and measurement criteria."
+      ],
+      "changes": [
+        "Q1: removed questionNote answer/units leak.",
+        "Q2: removed questionNote answer/units leak."
+      ],
+      "questions": [
+        {
+          "round": 1,
+          "source": "https://en.wikipedia.org/wiki/List_of_superlative_trees",
+          "verification": "NOT independently verified; original source URL alone is insufficient evidence.",
+          "candidatePoolProvenance": null,
+          "questionContentSha256": "4c46b1eda0ce8ed4c59e7d8a3971eeb5b74cb36b8c6506c0b637d372e0bdcad8"
+        },
+        {
+          "round": 2,
+          "source": "https://en.wikipedia.org/wiki/List_of_superlative_trees",
+          "verification": "NOT independently verified; original source URL alone is insufficient evidence.",
+          "candidatePoolProvenance": null,
+          "questionContentSha256": "bff0588823e5d7fdafe5006a0ebd1eac240b67597d21eee65ecad6626da7bbf9"
+        },
+        {
+          "round": 3,
+          "source": "https://en.wikipedia.org/wiki/Conifer",
+          "verification": "NOT independently verified; original source URL alone is insufficient evidence.",
+          "candidatePoolProvenance": null,
+          "questionContentSha256": "52048b86e59f00a2336b4409219003e2ecda9c8a35c8ba48938a9af403e87efd"
+        },
+        {
+          "round": 4,
+          "source": "https://en.wikipedia.org/wiki/List_of_superlative_trees",
+          "verification": "NOT independently verified; original source URL alone is insufficient evidence.",
+          "candidatePoolProvenance": null,
+          "questionContentSha256": "0de70d3abb073a292fb96868c7fdae7c8c652bb85cb72b7b525609cf8a95e4f4"
+        },
+        {
+          "round": 5,
+          "source": "https://en.wikipedia.org/wiki/List_of_superlative_trees",
+          "verification": "NOT independently verified; original source URL alone is insufficient evidence.",
+          "candidatePoolProvenance": "Original handoff list; no independently established complete universe.",
+          "questionContentSha256": "5011f92f7782c510caa2f0b91a6bd233ed9e8468c18ed1b3eb2e36ea236f1182"
+        }
+      ],
+      "remainingUncertainties": [
+        "Source/editorial HOLD is independent of upcoming UI success."
+      ],
+      "candidatePath": "drafts/gofigure-60/review/candidates/nature/nature-07.json",
+      "candidateSha256": "64bcc9870e4370826ae6c6fcdd566303d66b0fbc689c9a80933e34c463ed74f0"
+    },
+    {
+      "reviewKey": "nature-08",
+      "id": "GF60-NATURE-08",
+      "theme": "Hurricanes",
+      "status": "HOLD",
+      "issues": [
+        "Fatality MC is upsetting; numerical options reveal answer immediately.",
+        "Costliest-hurricane board requires current consistent NHC damage definition and cutoff; Wikipedia list does not establish whole candidate universe."
+      ],
+      "changes": [
+        "Q1: removed questionNote answer/units leak.",
+        "Q2: removed questionNote answer/units leak."
+      ],
+      "questions": [
+        {
+          "round": 1,
+          "source": "https://en.wikipedia.org/wiki/Hurricane_Dorian",
+          "verification": "NOT independently verified; original source URL alone is insufficient evidence.",
+          "candidatePoolProvenance": null,
+          "questionContentSha256": "1a1abaa2bdb40503587994a310e5ff907d0784db614d829624a07ee94c0f4371"
+        },
+        {
+          "round": 2,
+          "source": "https://en.wikipedia.org/wiki/Hurricane_Mitch",
+          "verification": "NOT independently verified; original source URL alone is insufficient evidence.",
+          "candidatePoolProvenance": null,
+          "questionContentSha256": "db1d0532dc4b1376c95dde7bec4a715003ce5be8edb5711841c5ae7811d4da58"
+        },
+        {
+          "round": 3,
+          "source": "https://en.wikipedia.org/wiki/Derecho",
+          "verification": "NOT independently verified; original source URL alone is insufficient evidence.",
+          "candidatePoolProvenance": null,
+          "questionContentSha256": "04364e9792cbd28f7300bde1ca4729d025a8750b03fa72a05e303bb44ea8bde4"
+        },
+        {
+          "round": 4,
+          "source": "https://en.wikipedia.org/wiki/Hurricane_Gilbert",
+          "verification": "NOT independently verified; original source URL alone is insufficient evidence.",
+          "candidatePoolProvenance": null,
+          "questionContentSha256": "ad4d8096b5fc1988deb14def680fcb657858625034f3b7f3afa137c128997176"
+        },
+        {
+          "round": 5,
+          "source": "https://en.wikipedia.org/wiki/List_of_costliest_Atlantic_hurricanes",
+          "verification": "NOT independently verified; original source URL alone is insufficient evidence.",
+          "candidatePoolProvenance": "Original handoff list; no independently established complete universe.",
+          "questionContentSha256": "6dae697f3403a7f0e18b79b036c12fbad9ee31d7cd39a8bfd2794c0dfd60d22f"
+        }
+      ],
+      "remainingUncertainties": [
+        "Source/editorial HOLD is independent of upcoming UI success."
+      ],
+      "candidatePath": "drafts/gofigure-60/review/candidates/nature/nature-08.json",
+      "candidateSha256": "6bd29f7bfc7700ebef1ffb7fb584c1583253a27f0612199bf14bdd3ecfe75649"
+    },
+    {
+      "reviewKey": "nature-09",
+      "id": "GF60-NATURE-09",
+      "theme": "Seas",
+      "status": "HOLD",
+      "issues": [
+        "Largest-seas board excludes combined American Mediterranean ad hoc; inconsistent named-sea scope.",
+        "Ocean maximum depths mix surveys and values; per-page source does not establish all four."
+      ],
+      "changes": [
+        "Q1: removed questionNote answer/units leak.",
+        "Q2: removed questionNote answer/units leak."
+      ],
+      "questions": [
+        {
+          "round": 1,
+          "source": "https://en.wikipedia.org/wiki/Red_Sea",
+          "verification": "NOT independently verified; original source URL alone is insufficient evidence.",
+          "candidatePoolProvenance": null,
+          "questionContentSha256": "0c6b286f29dd116313ce5c430ef87dc2adda7d233b26f2f3027ccdb52353ec74"
+        },
+        {
+          "round": 2,
+          "source": "https://en.wikipedia.org/wiki/Baltic_Sea",
+          "verification": "NOT independently verified; original source URL alone is insufficient evidence.",
+          "candidatePoolProvenance": null,
+          "questionContentSha256": "374fbaa6225dc67e5e86cc6acbc929d4041f625bb549b4d2de893ca7379097a3"
+        },
+        {
+          "round": 3,
+          "source": "https://en.wikipedia.org/wiki/Sea_of_Galilee",
+          "verification": "NOT independently verified; original source URL alone is insufficient evidence.",
+          "candidatePoolProvenance": null,
+          "questionContentSha256": "0e4e3f85f8cee2a0106a485c77f9c26f2386d7acf506b6e7ad4d3b440623df3c"
+        },
+        {
+          "round": 4,
+          "source": "https://en.wikipedia.org/wiki/Pacific_Ocean",
+          "verification": "NOT independently verified; original source URL alone is insufficient evidence.",
+          "candidatePoolProvenance": null,
+          "questionContentSha256": "e7c3b5ba9db4d3a47befe2df21cef62a1bcfe81e2c3880a06c89225f57aa055b"
+        },
+        {
+          "round": 5,
+          "source": "https://en.wikipedia.org/wiki/List_of_seas",
+          "verification": "NOT independently verified; original source URL alone is insufficient evidence.",
+          "candidatePoolProvenance": "Original handoff list; no independently established complete universe.",
+          "questionContentSha256": "0d5d5db4762eb73e47b2d1ec58d591591f152014f3c7804d2671b1666c3c9bd9"
+        }
+      ],
+      "remainingUncertainties": [
+        "Source/editorial HOLD is independent of upcoming UI success."
+      ],
+      "candidatePath": "drafts/gofigure-60/review/candidates/nature/nature-09.json",
+      "candidateSha256": "a6900ed16e5f02914f5ebabf74532d21645ff6aa421ee5c524d3e609b5565786"
+    },
+    {
+      "reviewKey": "nature-10",
+      "id": "GF60-NATURE-10",
+      "theme": "Forests and Wildlife",
+      "status": "HOLD",
+      "issues": [
+        "World-style country forest/protection statistics do not fit distinct Nature & Science game.",
+        "Needs genuinely new sourced Nature edition; original retained in HOLD."
+      ],
+      "changes": [
+        "Q1: removed questionNote answer/units leak.",
+        "Q2: removed questionNote answer/units leak."
+      ],
+      "questions": [
+        {
+          "round": 1,
+          "source": "https://data.worldbank.org/indicator/AG.LND.FRST.ZS?end=2024&start=2024",
+          "verification": "NOT independently verified; original source URL alone is insufficient evidence.",
+          "candidatePoolProvenance": null,
+          "questionContentSha256": "62580a5368af29d20340f611ed4ff7f92b30f6e6bbb0b7187f25539b11aaaace"
+        },
+        {
+          "round": 2,
+          "source": "https://data.worldbank.org/indicator/ER.LND.PTLD.ZS?end=2024&start=2024",
+          "verification": "NOT independently verified; original source URL alone is insufficient evidence.",
+          "candidatePoolProvenance": null,
+          "questionContentSha256": "a93a3e90215d3c7d18175f765623ca91328c832d62fed19cbba4c0e5f055f555"
+        },
+        {
+          "round": 3,
+          "source": "https://data.worldbank.org/indicator/EN.MAM.THRD.NO?end=2022&start=2022",
+          "verification": "NOT independently verified; original source URL alone is insufficient evidence.",
+          "candidatePoolProvenance": null,
+          "questionContentSha256": "3ae49b9ab11a6b70c33e47b12fabfbd379239cba55c39b493023dbd040f4024c"
+        },
+        {
+          "round": 4,
+          "source": "https://data.worldbank.org/indicator/EN.BIR.THRD.NO?end=2022&start=2022",
+          "verification": "NOT independently verified; original source URL alone is insufficient evidence.",
+          "candidatePoolProvenance": null,
+          "questionContentSha256": "4ef29e365ecae5161af7095839d827f48de8b8a3cb83df043ad93a51b73a1d78"
+        },
+        {
+          "round": 5,
+          "source": "https://data.worldbank.org/indicator/AG.LND.FRST.K2?end=2024&start=2024",
+          "verification": "NOT independently verified; original source URL alone is insufficient evidence.",
+          "candidatePoolProvenance": "Original handoff list; no independently established complete universe.",
+          "questionContentSha256": "f150254c9c7449d0a5791459984cbb47032842683ef50aa2afdd897eb4db2605"
+        }
+      ],
+      "remainingUncertainties": [
+        "Source/editorial HOLD is independent of upcoming UI success."
+      ],
+      "candidatePath": "drafts/gofigure-60/review/candidates/nature/nature-10.json",
+      "candidateSha256": "64e3d8307dafda1beac2a6ba558696cb8467a06ff9e2e41e4bfcd2973f5a7d70"
+    }
+  ]
+}

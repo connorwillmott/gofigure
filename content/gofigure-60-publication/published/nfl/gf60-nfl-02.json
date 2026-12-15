@@ -1,0 +1,453 @@
+{
+  "id": "GF60-NFL-02",
+  "reviewKey": "nfl-02",
+  "revision": 1,
+  "theme": "2018 · Punching it in",
+  "entity": "player",
+  "questions": [
+    {
+      "type": "choice",
+      "answer": "Times sacked",
+      "rows": [
+        [
+          "",
+          "Case Keenum",
+          "34"
+        ],
+        [
+          "",
+          "Marcus Mariota",
+          "42"
+        ],
+        [
+          "",
+          "Kirk Cousins",
+          "40"
+        ],
+        [
+          "",
+          "Andrew Luck",
+          "18"
+        ]
+      ],
+      "year": 2018,
+      "sourceMetric": "sacks_suffered",
+      "sourceScope": "QB",
+      "playerIds": [
+        "00-0028986",
+        "00-0032268",
+        "00-0029604",
+        "00-0029668"
+      ],
+      "questionNote": "Quarterbacks · 2018 regular season",
+      "detail": "NFL · 2018 regular season.",
+      "options": [
+        "Times sacked",
+        "Passing touchdowns",
+        "Passing interceptions",
+        "Completions of 20+ yards"
+      ],
+      "entityPlural": "players",
+      "prompt": "What do the numbers show?",
+      "alternativeStats": {
+        "passing_tds": [
+          18,
+          11,
+          30,
+          39
+        ],
+        "passing_interceptions": [
+          15,
+          8,
+          10,
+          15
+        ],
+        "passing_20": [
+          52,
+          31,
+          47,
+          53
+        ]
+      },
+      "source": "https://www.nfl.com/stats/player-stats/category/passing/2018/REG/all/passingyards/DESC",
+      "attribution": "NFL official regular-season statistics",
+      "additionalSources": [
+        {
+          "label": "Official NFL statistics",
+          "url": "https://www.nfl.com/players/marcus-mariota/stats/career"
+        }
+      ],
+      "officialEvidence": {
+        "00-0028986": "https://www.nfl.com/stats/player-stats/category/passing/2018/REG/all/passingyards/DESC",
+        "00-0032268": "https://www.nfl.com/players/marcus-mariota/stats/career",
+        "00-0029604": "https://www.nfl.com/stats/player-stats/category/passing/2018/REG/all/passingyards/DESC",
+        "00-0029668": "https://www.nfl.com/stats/player-stats/category/passing/2018/REG/all/passingyards/DESC"
+      },
+      "sourceKeys": [
+        "gf60-nfl-02-q1"
+      ],
+      "sourceVersions": {
+        "gf60-nfl-02-q1": "6c2cf533d8c134b4588a38a91ed172de74e6deaaeff457bc3dd8b33bd5d22d66"
+      }
+    },
+    {
+      "type": "choice",
+      "answer": "Receiving touchdowns",
+      "rows": [
+        [
+          "",
+          "James White",
+          "7"
+        ],
+        [
+          "",
+          "Tarik Cohen",
+          "5"
+        ],
+        [
+          "",
+          "Duke Johnson",
+          "3"
+        ],
+        [
+          "",
+          "Christian McCaffrey",
+          "6"
+        ]
+      ],
+      "year": 2018,
+      "sourceMetric": "receiving_tds",
+      "sourceScope": "RB",
+      "playerIds": [
+        "00-0031062",
+        "00-0033556",
+        "00-0032257",
+        "00-0033280"
+      ],
+      "questionNote": "Running backs · 2018 regular season",
+      "detail": "NFL · 2018 regular season.",
+      "options": [
+        "Receiving touchdowns",
+        "Rushing touchdowns",
+        "Catches of 40+ yards",
+        "Runs of 20+ yards"
+      ],
+      "entityPlural": "players",
+      "prompt": "What do the numbers show?",
+      "alternativeStats": {
+        "rushing_tds": [
+          5,
+          3,
+          0,
+          7
+        ],
+        "receiving_40": [
+          1,
+          3,
+          0,
+          0
+        ],
+        "rushing_20": [
+          5,
+          7,
+          1,
+          6
+        ]
+      },
+      "source": "https://www.nfl.com/players/james-white/stats/career",
+      "attribution": "NFL official regular-season statistics",
+      "additionalSources": [
+        {
+          "label": "Official NFL statistics",
+          "url": "https://www.nfl.com/players/tarik-cohen/stats/career"
+        },
+        {
+          "label": "Official NFL statistics",
+          "url": "https://www.nfl.com/players/duke-johnson/stats/career"
+        },
+        {
+          "label": "Official NFL statistics",
+          "url": "https://www.nfl.com/players/christian-mccaffrey/stats/career"
+        }
+      ],
+      "officialEvidence": {
+        "00-0031062": "https://www.nfl.com/players/james-white/stats/career",
+        "00-0033556": "https://www.nfl.com/players/tarik-cohen/stats/career",
+        "00-0032257": "https://www.nfl.com/players/duke-johnson/stats/career",
+        "00-0033280": "https://www.nfl.com/players/christian-mccaffrey/stats/career"
+      },
+      "sourceKeys": [
+        "gf60-nfl-02-q2"
+      ],
+      "sourceVersions": {
+        "gf60-nfl-02-q2": "28ba4c7f86a79084a75a1e50e6025d737531a7dbcf3f995f4da62a78c5c9521e"
+      }
+    },
+    {
+      "type": "odd-one-out",
+      "answer": "Receptions",
+      "rows": [
+        [
+          "",
+          "Jimmy Graham",
+          "55"
+        ],
+        [
+          "",
+          "Zach Ertz",
+          "116"
+        ],
+        [
+          "",
+          "Travis Kelce",
+          "103"
+        ],
+        [
+          "",
+          "George Kittle",
+          "88"
+        ]
+      ],
+      "year": 2018,
+      "sourceMetric": "receptions",
+      "sourceScope": "TE",
+      "playerIds": [
+        "00-0027696",
+        "00-0030061",
+        "00-0030506",
+        "00-0033288"
+      ],
+      "questionNote": "Tight ends · 2018 regular season",
+      "detail": "NFL · 2018 regular season. Rob Gronkowski had 47; every other player had at least 55.",
+      "options": [],
+      "entityPlural": "players",
+      "prompt": "Which player had the fewest receptions?",
+      "oddRule": "Fewest receptions",
+      "oddPlayerId": "00-0027656",
+      "oddOut": {
+        "country": "Rob Gronkowski",
+        "flag": "",
+        "value": "47"
+      },
+      "oddThreshold": 55,
+      "source": "https://www.nfl.com/players/jimmy-graham/stats/career",
+      "attribution": "NFL official regular-season statistics",
+      "additionalSources": [
+        {
+          "label": "Official NFL statistics",
+          "url": "https://www.nfl.com/stats/player-stats/category/receiving/2018/REG/all/receivingyards/DESC"
+        }
+      ],
+      "officialEvidence": {
+        "00-0027696": "https://www.nfl.com/players/jimmy-graham/stats/career",
+        "00-0030061": "https://www.nfl.com/stats/player-stats/category/receiving/2018/REG/all/receivingyards/DESC",
+        "00-0030506": "https://www.nfl.com/stats/player-stats/category/receiving/2018/REG/all/receivingyards/DESC",
+        "00-0033288": "https://www.nfl.com/stats/player-stats/category/receiving/2018/REG/all/receivingyards/DESC"
+      },
+      "comparisonPrompt": "Who had the fewest?",
+      "comparisonLabel": "Receptions · Tight ends · 2018 regular season",
+      "comparisonOrderLabel": "Highest to lowest",
+      "comparisonResult": "Fewest",
+      "sourceKeys": [
+        "gf60-nfl-02-q3"
+      ],
+      "sourceVersions": {
+        "gf60-nfl-02-q3": "61fd42e4bfdaf37f038228e33bb79d5864029c1891a2aae8cd9a2ead68c5235e"
+      }
+    },
+    {
+      "type": "ranking",
+      "answer": "Rushing yards",
+      "rows": [
+        [
+          "",
+          "Lamar Jackson",
+          "695"
+        ],
+        [
+          "",
+          "Josh Allen",
+          "631"
+        ],
+        [
+          "",
+          "Deshaun Watson",
+          "551"
+        ],
+        [
+          "",
+          "Cam Newton",
+          "488"
+        ]
+      ],
+      "year": 2018,
+      "sourceMetric": "rushing_yards",
+      "sourceScope": "QB",
+      "playerIds": [
+        "00-0034796",
+        "00-0034857",
+        "00-0033537",
+        "00-0027939"
+      ],
+      "questionNote": "Most to fewest",
+      "detail": "NFL · 2018 regular season.",
+      "options": [],
+      "entityPlural": "players",
+      "prompt": "Rank from most to fewest rushing yards",
+      "rankingTitle": "Rushing yards · 2018 regular season",
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "source": "https://www.nfl.com/players/lamar-jackson/stats/career",
+      "attribution": "NFL official regular-season statistics",
+      "additionalSources": [
+        {
+          "label": "Official NFL statistics",
+          "url": "https://www.nfl.com/players/josh-allen/stats/career"
+        },
+        {
+          "label": "Official NFL statistics",
+          "url": "https://www.nfl.com/players/deshaun-watson/stats/career"
+        },
+        {
+          "label": "Official NFL statistics",
+          "url": "https://www.nfl.com/players/cam-newton/stats/career"
+        }
+      ],
+      "officialEvidence": {
+        "00-0034796": "https://www.nfl.com/players/lamar-jackson/stats/career",
+        "00-0034857": "https://www.nfl.com/players/josh-allen/stats/career",
+        "00-0033537": "https://www.nfl.com/players/deshaun-watson/stats/career",
+        "00-0027939": "https://www.nfl.com/players/cam-newton/stats/career"
+      },
+      "sourceKeys": [
+        "gf60-nfl-02-q4"
+      ],
+      "sourceVersions": {
+        "gf60-nfl-02-q4": "02f424c1580aaba0ac7a8c0f79c90c89ed11548d3fd05784459e9ec7cdba1b68"
+      }
+    },
+    {
+      "type": "country-board",
+      "answer": "Rushing touchdowns",
+      "rows": [
+        [
+          "",
+          "Todd Gurley",
+          "17",
+          1
+        ],
+        [
+          "",
+          "Alvin Kamara",
+          "14",
+          2
+        ],
+        [
+          "",
+          "Derrick Henry",
+          "12",
+          3
+        ],
+        [
+          "",
+          "James Conner",
+          "12",
+          3
+        ],
+        [
+          "",
+          "Saquon Barkley",
+          "11",
+          5
+        ],
+        [
+          "",
+          "Melvin Gordon",
+          "10",
+          6
+        ],
+        [
+          "",
+          "Chris Carson",
+          "9",
+          7
+        ],
+        [
+          "",
+          "Jordan Howard",
+          "9",
+          7
+        ],
+        [
+          "",
+          "Marlon Mack",
+          "9",
+          7
+        ],
+        [
+          "",
+          "Phillip Lindsay",
+          "9",
+          7
+        ]
+      ],
+      "year": 2018,
+      "sourceMetric": "rushing_tds",
+      "sourceScope": "NFL",
+      "playerIds": [
+        "00-0032241",
+        "00-0033906",
+        "00-0032764",
+        "00-0033553",
+        "00-0034844",
+        "00-0032144",
+        "00-0033594",
+        "00-0032780",
+        "00-0033951",
+        "00-0034109"
+      ],
+      "questionNote": "Running backs · 2018 regular season",
+      "detail": "NFL · 2018 regular season. Complete league-wide board for the stated position; every tie at the cutoff is included. Equal ranks mean a tie.",
+      "options": [],
+      "entityPlural": "players",
+      "boardLimit": 10,
+      "prompt": "Name the 10 NFL players with the most rushing touchdowns in 2018.",
+      "boardTitle": "Top 10 players · rushing touchdowns · 2018 regular season",
+      "boardHintNote": "All ties at the cutoff are included.",
+      "source": "https://www.nfl.com/stats/player-stats/category/rushing/2018/REG/all/rushingyards/DESC",
+      "attribution": "NFL official regular-season statistics",
+      "additionalSources": [],
+      "officialEvidence": {
+        "00-0032144": "https://www.nfl.com/stats/player-stats/category/rushing/2018/REG/all/rushingyards/DESC",
+        "00-0032241": "https://www.nfl.com/stats/player-stats/category/rushing/2018/REG/all/rushingyards/DESC",
+        "00-0032764": "https://www.nfl.com/stats/player-stats/category/rushing/2018/REG/all/rushingyards/DESC",
+        "00-0032780": "https://www.nfl.com/stats/player-stats/category/rushing/2018/REG/all/rushingyards/DESC",
+        "00-0033553": "https://www.nfl.com/stats/player-stats/category/rushing/2018/REG/all/rushingyards/DESC",
+        "00-0033594": "https://www.nfl.com/stats/player-stats/category/rushing/2018/REG/all/rushingyards/DESC",
+        "00-0033906": "https://www.nfl.com/stats/player-stats/category/rushing/2018/REG/all/rushingyards/DESC",
+        "00-0033951": "https://www.nfl.com/stats/player-stats/category/rushing/2018/REG/all/rushingyards/DESC",
+        "00-0034109": "https://www.nfl.com/stats/player-stats/category/rushing/2018/REG/all/rushingyards/DESC",
+        "00-0034844": "https://www.nfl.com/stats/player-stats/category/rushing/2018/REG/all/rushingyards/DESC"
+      },
+      "sourceKeys": [
+        "gf60-nfl-02-q5"
+      ],
+      "sourceVersions": {
+        "gf60-nfl-02-q5": "649013baca9bc4a47600a25ae3b8f08453953ea6f739fc2a56aaf84a5c190b77"
+      }
+    }
+  ],
+  "aliases": {
+    "gronk": "rob gronkowski",
+    "big ben": "ben roethlisberger",
+    "pat mahomes": "patrick mahomes",
+    "william fuller": "will fuller"
+  },
+  "entities": "players",
+  "literalAliases": {},
+  "playerCatalog": "players/gf60-nfl-02.json"
+}

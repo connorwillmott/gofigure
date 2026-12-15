@@ -1,0 +1,357 @@
+{
+  "id": "GF60-MLB-05",
+  "reviewKey": "mlb-05",
+  "revision": 1,
+  "theme": "2020 · Sixty-game sprint",
+  "entity": "player",
+  "questions": [
+    {
+      "type": "choice",
+      "answer": "Doubles",
+      "rows": [
+        [
+          "",
+          "Mike Trout",
+          "9"
+        ],
+        [
+          "",
+          "Mookie Betts",
+          "9"
+        ],
+        [
+          "",
+          "Alex Bregman",
+          "12"
+        ],
+        [
+          "",
+          "Albert Pujols",
+          "8"
+        ]
+      ],
+      "year": 2020,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=season&group=hitting&season=2020&sportIds=1&gameType=R&limit=2000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "sourceQuery": "hitting-2020",
+      "statKey": "doubles",
+      "playerIds": [
+        545361,
+        605141,
+        608324,
+        405395
+      ],
+      "questionNote": "MLB · 2020 regular season",
+      "detail": "MLB · 2020 regular season. The scheduled regular season was 60 games.",
+      "options": [
+        "Doubles",
+        "Home runs",
+        "Walks",
+        "Stolen bases"
+      ],
+      "entityPlural": "players",
+      "prompt": "What do the numbers show?",
+      "alternativeStats": {
+        "homeRuns": [
+          17,
+          16,
+          6,
+          6
+        ],
+        "baseOnBalls": [
+          35,
+          24,
+          24,
+          9
+        ],
+        "stolenBases": [
+          1,
+          10,
+          0,
+          0
+        ]
+      },
+      "sourceKeys": [
+        "gf60-mlb-05-q1"
+      ],
+      "sourceVersions": {
+        "gf60-mlb-05-q1": "ec13267ce119a75e987a5bd0433abd5bcc7e8d9dd45726f834c760c1c1c1c9f8"
+      }
+    },
+    {
+      "type": "choice",
+      "answer": "Losses",
+      "rows": [
+        [
+          "",
+          "Clayton Kershaw",
+          "2"
+        ],
+        [
+          "",
+          "Max Scherzer",
+          "4"
+        ],
+        [
+          "",
+          "Jon Lester",
+          "3"
+        ],
+        [
+          "",
+          "Kenley Jansen",
+          "1"
+        ]
+      ],
+      "year": 2020,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=season&group=pitching&season=2020&sportIds=1&gameType=R&limit=2000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "sourceQuery": "pitching-2020",
+      "statKey": "p_losses",
+      "playerIds": [
+        477132,
+        453286,
+        452657,
+        445276
+      ],
+      "questionNote": "MLB · 2020 regular season",
+      "detail": "MLB · 2020 regular season. The scheduled regular season was 60 games.",
+      "options": [
+        "Losses",
+        "Wins",
+        "Saves",
+        "Home runs allowed"
+      ],
+      "entityPlural": "players",
+      "prompt": "What do the numbers show?",
+      "alternativeStats": {
+        "p_wins": [
+          6,
+          5,
+          3,
+          3
+        ],
+        "p_saves": [
+          0,
+          0,
+          0,
+          11
+        ],
+        "p_homeRuns": [
+          8,
+          10,
+          11,
+          2
+        ]
+      },
+      "sourceKeys": [
+        "gf60-mlb-05-q2"
+      ],
+      "sourceVersions": {
+        "gf60-mlb-05-q2": "c33ecfaa96e8455b46fb80dbb58249e18bd055b0f4b20106d5234e41f81a42a6"
+      }
+    },
+    {
+      "type": "odd-one-out",
+      "answer": "Stolen bases",
+      "rows": [
+        [
+          "",
+          "Bryce Harper",
+          "8"
+        ],
+        [
+          "",
+          "Shohei Ohtani",
+          "7"
+        ],
+        [
+          "",
+          "Christian Yelich",
+          "4"
+        ],
+        [
+          "",
+          "Cody Bellinger",
+          "6"
+        ]
+      ],
+      "year": 2020,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=season&group=hitting&season=2020&sportIds=1&gameType=R&limit=2000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "sourceQuery": "hitting-2020",
+      "statKey": "stolenBases",
+      "playerIds": [
+        547180,
+        660271,
+        592885,
+        641355
+      ],
+      "questionNote": "MLB · 2020 regular season",
+      "detail": "MLB · 2020 regular season. The scheduled regular season was 60 games. Carlos Correa had 0; each other player had at least 4.",
+      "options": [],
+      "entityPlural": "players",
+      "prompt": "Which player had the fewest stolen bases?",
+      "oddRule": "Fewest stolen bases",
+      "oddOut": {
+        "country": "Carlos Correa",
+        "flag": "",
+        "value": "0"
+      },
+      "oddPlayerId": 621043,
+      "oddThreshold": 4,
+      "comparisonPrompt": "Who had the fewest?",
+      "comparisonLabel": "Stolen bases · MLB · 2020 regular season",
+      "comparisonOrderLabel": "Highest to lowest",
+      "comparisonResult": "Fewest",
+      "sourceKeys": [
+        "gf60-mlb-05-q3"
+      ],
+      "sourceVersions": {
+        "gf60-mlb-05-q3": "ec13267ce119a75e987a5bd0433abd5bcc7e8d9dd45726f834c760c1c1c1c9f8"
+      }
+    },
+    {
+      "type": "ranking",
+      "answer": "Innings pitched",
+      "rows": [
+        [
+          "",
+          "Gerrit Cole",
+          "73.0"
+        ],
+        [
+          "",
+          "Aaron Nola",
+          "71.1"
+        ],
+        [
+          "",
+          "Zack Greinke",
+          "67.0"
+        ],
+        [
+          "",
+          "Blake Snell",
+          "50.0"
+        ]
+      ],
+      "year": 2020,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=season&group=pitching&season=2020&sportIds=1&gameType=R&limit=2000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "sourceQuery": "pitching-2020",
+      "statKey": "p_inningsPitched",
+      "playerIds": [
+        543037,
+        605400,
+        425844,
+        605483
+      ],
+      "questionNote": "Most to fewest",
+      "detail": "MLB · 2020 regular season. The scheduled regular season was 60 games. .1 and .2 mean one and two outs.",
+      "options": [],
+      "entityPlural": "players",
+      "rankingTitle": "Innings pitched · 2020 regular season",
+      "prompt": "Rank from most to fewest innings pitched",
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "sourceKeys": [
+        "gf60-mlb-05-q4"
+      ],
+      "sourceVersions": {
+        "gf60-mlb-05-q4": "c33ecfaa96e8455b46fb80dbb58249e18bd055b0f4b20106d5234e41f81a42a6"
+      }
+    },
+    {
+      "type": "country-board",
+      "answer": "Total bases",
+      "rows": [
+        [
+          "",
+          "José Abreu",
+          "148",
+          1
+        ],
+        [
+          "",
+          "Marcell Ozuna",
+          "145",
+          2
+        ],
+        [
+          "",
+          "Freddie Freeman",
+          "137",
+          3
+        ],
+        [
+          "",
+          "Trea Turner",
+          "137",
+          3
+        ],
+        [
+          "",
+          "José Ramírez",
+          "133",
+          5
+        ],
+        [
+          "",
+          "Luke Voit",
+          "130",
+          6
+        ],
+        [
+          "",
+          "Manny Machado",
+          "130",
+          6
+        ]
+      ],
+      "year": 2020,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=season&group=hitting&season=2020&sportIds=1&gameType=R&limit=2000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "sourceQuery": "hitting-2020",
+      "statKey": "totalBases",
+      "playerIds": [
+        547989,
+        542303,
+        518692,
+        607208,
+        608070,
+        572228,
+        592518
+      ],
+      "questionNote": "MLB · 2020 regular season",
+      "detail": "MLB · 2020 regular season. The scheduled regular season was 60 games. Complete league-wide board, including every tie at the cutoff. Equal ranks mean a tie. A single counts one base, a double two, a triple three and a home run four.",
+      "options": [],
+      "entityPlural": "players",
+      "boardLimit": 7,
+      "prompt": "Name the 7 MLB players with the most total bases in 2020.",
+      "boardTitle": "Top 7 MLB hitters · total bases · 2020 regular season",
+      "boardHintNote": "All ties at the cutoff are included.",
+      "sourceKeys": [
+        "gf60-mlb-05-q5"
+      ],
+      "sourceVersions": {
+        "gf60-mlb-05-q5": "ec13267ce119a75e987a5bd0433abd5bcc7e8d9dd45726f834c760c1c1c1c9f8"
+      }
+    }
+  ],
+  "aliases": {
+    "dee gordon": "dee strange gordon",
+    "javy baez": "javier baez",
+    "vlad guerrero jr": "vladimir guerrero jr",
+    "jose ramirez": "jose ramirez",
+    "ronald acuna": "ronald acuna jr",
+    "jose abreu": "jose abreu"
+  },
+  "entities": "players",
+  "literalAliases": {},
+  "playerCatalog": "players/gf60-mlb-05.json"
+}

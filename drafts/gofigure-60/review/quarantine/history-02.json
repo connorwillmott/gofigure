@@ -1,0 +1,89 @@
+{
+  "key": "history-02",
+  "theme": "Ancient Egypt · Pharaohs",
+  "candidateSha256": "3e153da8048ff74ee70056390cb4646be7db68f0326f8d31be12a00b3065a7ec",
+  "reasons": [
+    "Pharaoh top7 completeness fails without reconciling PepiII traditional94 vs contemporary regnal evidence and omitted longreigning candidates (e.g. ShoshenqIII).",
+    "Cairo distance Q2 is geography rather than meaningful historical clue, computed from unspecified coordinates.",
+    "Chronology dates uncertain; every displayed row still lacks authoritative snapshot proof."
+  ],
+  "sourceEditorial": {
+    "reviewKey": "history-02",
+    "id": "GF60-HISTORY-02",
+    "originalDraftId": "DRAFT-HIS-02",
+    "theme": "Ancient Egypt · Pharaohs",
+    "status": "HOLD",
+    "sourceEditorialStatus": "HOLD",
+    "uiStatus": "PENDING_ROOT",
+    "overlapStatus": "PENDING_ROOT",
+    "candidatePath": "drafts/gofigure-60/review/candidates/history/history-02.json",
+    "changes": [
+      "Removed answer-revealing MC questionNote metadata.",
+      "Normalized alias keys/targets with shipped normalizer; replayed every boardname and alias against actual resolver."
+    ],
+    "issues": [
+      "Pharaoh top7 completeness fails without reconciling PepiII traditional94 vs contemporary regnal evidence and omitted longreigning candidates (e.g. ShoshenqIII).",
+      "Cairo distance Q2 is geography rather than meaningful historical clue, computed from unspecified coordinates.",
+      "Chronology dates uncertain; every displayed row still lacks authoritative snapshot proof."
+    ],
+    "questions": [
+      {
+        "round": 1,
+        "type": "choice",
+        "status": "NOT_CERTIFIED",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Djoser",
+        "claimScope": "2686-51 BC",
+        "evidence": null
+      },
+      {
+        "round": 2,
+        "type": "choice",
+        "status": "NOT_CERTIFIED",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Great-circle_distance",
+        "claimScope": "Ancient sites, modern map",
+        "evidence": null
+      },
+      {
+        "round": 3,
+        "type": "odd-one-out",
+        "status": "NOT_CERTIFIED",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Khufu",
+        "claimScope": "c. 2600-1292 BC",
+        "evidence": null
+      },
+      {
+        "round": 4,
+        "type": "ranking",
+        "status": "NOT_CERTIFIED",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Great_Pyramid_of_Giza",
+        "claimScope": "c. 2600-30 BC",
+        "evidence": null
+      },
+      {
+        "round": 5,
+        "type": "country-board",
+        "status": "NOT_CERTIFIED",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Ramesses_II",
+        "claimScope": "c. 2284-1154 BC",
+        "evidence": null
+      }
+    ],
+    "picker": {
+      "size": 31,
+      "provenance": "Original handoff picker, no independent complete-provenance claim yet",
+      "status": "UNVERIFIED"
+    },
+    "uncertainty": [
+      "Original handoff asserted checks but supplied no saved raw evidence. Linked sources alone do not establish correctness."
+    ],
+    "structureStatus": "PASS",
+    "resolverReplay": {
+      "evidence": "drafts/gofigure-60/review/evidence/pop/shared-resolver-structural-replay.json",
+      "boardNames": "PASS",
+      "aliases": "PASS",
+      "pickerCount": 31,
+      "aliasCount": 10
+    }
+  },
+  "published": false
+}

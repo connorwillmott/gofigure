@@ -1,0 +1,359 @@
+{
+  "id": "GF60-MLB-07",
+  "reviewKey": "mlb-07",
+  "revision": 1,
+  "theme": "2022 · Hit parade",
+  "entity": "player",
+  "questions": [
+    {
+      "type": "choice",
+      "answer": "Walks",
+      "rows": [
+        [
+          "",
+          "Juan Soto",
+          "135"
+        ],
+        [
+          "",
+          "Christian Yelich",
+          "88"
+        ],
+        [
+          "",
+          "Andrew McCutchen",
+          "57"
+        ],
+        [
+          "",
+          "Salvador Perez",
+          "18"
+        ]
+      ],
+      "year": 2022,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=season&group=hitting&season=2022&sportIds=1&gameType=R&limit=2000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "sourceQuery": "hitting-2022",
+      "statKey": "baseOnBalls",
+      "playerIds": [
+        665742,
+        592885,
+        457705,
+        521692
+      ],
+      "questionNote": "MLB · 2022 regular season",
+      "detail": "MLB · 2022 regular season.",
+      "options": [
+        "Walks",
+        "Hits",
+        "RBIs",
+        "Strikeouts"
+      ],
+      "entityPlural": "players",
+      "prompt": "What do the numbers show?",
+      "alternativeStats": {
+        "hits": [
+          127,
+          145,
+          122,
+          113
+        ],
+        "rbi": [
+          62,
+          57,
+          69,
+          76
+        ],
+        "strikeOuts": [
+          96,
+          162,
+          124,
+          109
+        ]
+      },
+      "sourceKeys": [
+        "gf60-mlb-07-q1"
+      ],
+      "sourceVersions": {
+        "gf60-mlb-07-q1": "e174ef3dced2e39429d3e2a2b84f63c9fe49d57ab4580ed433b598b74cb9f9e6"
+      }
+    },
+    {
+      "type": "choice",
+      "answer": "Hits allowed",
+      "rows": [
+        [
+          "",
+          "Jacob deGrom",
+          "40"
+        ],
+        [
+          "",
+          "Clayton Kershaw",
+          "96"
+        ],
+        [
+          "",
+          "Blake Snell",
+          "103"
+        ],
+        [
+          "",
+          "Tarik Skubal",
+          "104"
+        ]
+      ],
+      "year": 2022,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=season&group=pitching&season=2022&sportIds=1&gameType=R&limit=2000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "sourceQuery": "pitching-2022",
+      "statKey": "p_hits",
+      "playerIds": [
+        594798,
+        477132,
+        605483,
+        669373
+      ],
+      "questionNote": "MLB · 2022 regular season",
+      "detail": "MLB · 2022 regular season.",
+      "options": [
+        "Hits allowed",
+        "Strikeouts",
+        "Innings pitched",
+        "Walks issued"
+      ],
+      "entityPlural": "players",
+      "prompt": "What do the numbers show?",
+      "alternativeStats": {
+        "p_strikeOuts": [
+          102,
+          137,
+          171,
+          117
+        ],
+        "p_inningsPitched": [
+          "64.1",
+          "126.1",
+          "128.0",
+          "117.2"
+        ],
+        "p_baseOnBalls": [
+          8,
+          23,
+          51,
+          32
+        ]
+      },
+      "sourceKeys": [
+        "gf60-mlb-07-q2"
+      ],
+      "sourceVersions": {
+        "gf60-mlb-07-q2": "06568b5f02ec731b3eef0bc7652db30f6ae3b8aa7bdcfb13a284bca081bc80f0"
+      }
+    },
+    {
+      "type": "odd-one-out",
+      "answer": "RBIs",
+      "rows": [
+        [
+          "",
+          "Carlos Correa",
+          "64"
+        ],
+        [
+          "",
+          "Julio Rodríguez",
+          "75"
+        ],
+        [
+          "",
+          "Bobby Witt Jr.",
+          "80"
+        ],
+        [
+          "",
+          "Anthony Rizzo",
+          "75"
+        ]
+      ],
+      "year": 2022,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=season&group=hitting&season=2022&sportIds=1&gameType=R&limit=2000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "sourceQuery": "hitting-2022",
+      "statKey": "rbi",
+      "playerIds": [
+        621043,
+        677594,
+        677951,
+        519203
+      ],
+      "questionNote": "MLB · 2022 regular season",
+      "detail": "MLB · 2022 regular season. Ronald Acuña Jr. had 50; each other player had at least 64.",
+      "options": [],
+      "entityPlural": "players",
+      "prompt": "Which player had the fewest RBIs?",
+      "oddRule": "Fewest RBIs",
+      "oddOut": {
+        "country": "Ronald Acuña Jr.",
+        "flag": "",
+        "value": "50"
+      },
+      "oddPlayerId": 660670,
+      "oddThreshold": 64,
+      "comparisonPrompt": "Who had the fewest?",
+      "comparisonLabel": "RBIs · MLB · 2022 regular season",
+      "comparisonOrderLabel": "Highest to lowest",
+      "comparisonResult": "Fewest",
+      "sourceKeys": [
+        "gf60-mlb-07-q3"
+      ],
+      "sourceVersions": {
+        "gf60-mlb-07-q3": "e174ef3dced2e39429d3e2a2b84f63c9fe49d57ab4580ed433b598b74cb9f9e6"
+      }
+    },
+    {
+      "type": "ranking",
+      "answer": "Wins",
+      "rows": [
+        [
+          "",
+          "Justin Verlander",
+          "18"
+        ],
+        [
+          "",
+          "Logan Webb",
+          "15"
+        ],
+        [
+          "",
+          "Clayton Kershaw",
+          "12"
+        ],
+        [
+          "",
+          "Blake Snell",
+          "8"
+        ]
+      ],
+      "year": 2022,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=season&group=pitching&season=2022&sportIds=1&gameType=R&limit=2000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "sourceQuery": "pitching-2022",
+      "statKey": "p_wins",
+      "playerIds": [
+        434378,
+        657277,
+        477132,
+        605483
+      ],
+      "questionNote": "Most to fewest",
+      "detail": "MLB · 2022 regular season.",
+      "options": [],
+      "entityPlural": "players",
+      "rankingTitle": "Wins · 2022 regular season",
+      "prompt": "Rank from most to fewest wins",
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "sourceKeys": [
+        "gf60-mlb-07-q4"
+      ],
+      "sourceVersions": {
+        "gf60-mlb-07-q4": "06568b5f02ec731b3eef0bc7652db30f6ae3b8aa7bdcfb13a284bca081bc80f0"
+      }
+    },
+    {
+      "type": "country-board",
+      "answer": "Hits",
+      "rows": [
+        [
+          "",
+          "Freddie Freeman",
+          "199",
+          1
+        ],
+        [
+          "",
+          "Trea Turner",
+          "194",
+          2
+        ],
+        [
+          "",
+          "Bo Bichette",
+          "189",
+          3
+        ],
+        [
+          "",
+          "José Abreu",
+          "183",
+          4
+        ],
+        [
+          "",
+          "Amed Rosario",
+          "180",
+          5
+        ],
+        [
+          "",
+          "Nathaniel Lowe",
+          "179",
+          6
+        ],
+        [
+          "",
+          "Paul Goldschmidt",
+          "178",
+          7
+        ]
+      ],
+      "year": 2022,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=season&group=hitting&season=2022&sportIds=1&gameType=R&limit=2000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "sourceQuery": "hitting-2022",
+      "statKey": "hits",
+      "playerIds": [
+        518692,
+        607208,
+        666182,
+        547989,
+        642708,
+        663993,
+        502671
+      ],
+      "questionNote": "MLB · 2022 regular season",
+      "detail": "MLB · 2022 regular season. Complete league-wide board, including every tie at the cutoff. Equal ranks mean a tie.",
+      "options": [],
+      "entityPlural": "players",
+      "boardLimit": 7,
+      "prompt": "Name the 7 MLB players with the most hits in 2022.",
+      "boardTitle": "Top 7 MLB hitters · hits · 2022 regular season",
+      "boardHintNote": "All ties at the cutoff are included.",
+      "sourceKeys": [
+        "gf60-mlb-07-q5"
+      ],
+      "sourceVersions": {
+        "gf60-mlb-07-q5": "e174ef3dced2e39429d3e2a2b84f63c9fe49d57ab4580ed433b598b74cb9f9e6"
+      }
+    }
+  ],
+  "aliases": {
+    "dee gordon": "dee strange gordon",
+    "javy baez": "javier baez",
+    "vlad guerrero jr": "vladimir guerrero jr",
+    "bobby witt": "bobby witt jr",
+    "oneil cruz": "oneil cruz",
+    "jose ramirez": "jose ramirez",
+    "ronald acuna": "ronald acuna jr",
+    "jose abreu": "jose abreu"
+  },
+  "entities": "players",
+  "literalAliases": {},
+  "playerCatalog": "players/gf60-mlb-07.json"
+}

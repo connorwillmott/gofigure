@@ -1,0 +1,5 @@
+// Exercise admitted editions through normal dated catalogs, never test-only data.
+const {spawn}=require('node:child_process'),path=require('node:path');
+const root=path.resolve(__dirname,'..'),plan=require('../content/gofigure-60-publication/release.json'),server=spawn(process.execPath,['drafts/gofigure-60/review/harness/server.cjs'],{cwd:root,stdio:['ignore','pipe','inherit']});
+const run=(file,env)=>new Promise((resolve,reject)=>{const child=spawn(process.execPath,[file],{cwd:root,env:{...process.env,...env},stdio:'inherit'});child.on('error',reject);child.on('exit',code=>code===0?resolve():reject(Error('Reviewed-content browser checks failed ('+code+')')));});
+(async()=>{try{await new Promise((resolve,reject)=>{server.stdout.once('data',resolve);server.once('error',reject);server.once('exit',code=>reject(Error('Review server stopped '+code)));});for(const mode of ['correct','mixed'])await run('drafts/gofigure-60/review/harness/browser.cjs',{GF60_KEYS:plan.editions.map(e=>e.key).join(','),GF60_PUBLIC:'1',GF60_MODE:mode,GF60_LABEL:'public-final'});}finally{server.kill();}})().catch(error=>{console.error(error);process.exitCode=1;});

@@ -1,0 +1,978 @@
+{
+  "game": "pop",
+  "reviewedAt": "2026-12-14",
+  "basis": "Originals preserved at pinned b54e8d75f8c673a8b9741f32be15d64e1188aced. Independent source/editorial review; UI and full past/queued overlap explicitly delegated to root.",
+  "editions": [
+    {
+      "reviewKey": "pop-01",
+      "id": "GF60-POP-01",
+      "originalDraftId": "POP-065",
+      "theme": "Michael Jackson · King of Pop",
+      "status": "PASS",
+      "sourceEditorialStatus": "PASS",
+      "uiStatus": "PENDING_ROOT",
+      "overlapStatus": "PASS_CURRENT_CALENDARS",
+      "candidatePath": "drafts/gofigure-60/review/candidates/pop/pop-01.json",
+      "changes": [
+        "Removed answer-revealing MC questionNote metadata.",
+        "Replaced weak age/chart MCs with Motown25 and eight1984Grammys.",
+        "Replaced Thriller oddround with Badtrack exception to preventboardspoilers.",
+        "Replaced chartpeak ranking with officialalbum chronology.",
+        "Board naturalcomplete9Thrillertracks, official50trackpicker and aliases.",
+        "Normalized alias keys/targets with shipped normalizer; replayed every boardname and alias against actual resolver."
+      ],
+      "issues": [],
+      "questions": [
+        {
+          "round": 1,
+          "type": "choice",
+          "status": "VERIFIED",
+          "sourceUrl": "https://interviews.televisionacademy.com/news/the-backstory-how-michael-jackson-almost-didnt-make-tv-history-in-1983",
+          "claimScope": "1983",
+          "evidence": "drafts/gofigure-60/review/evidence/pop/pop-01-evidence.json"
+        },
+        {
+          "round": 2,
+          "type": "choice",
+          "status": "VERIFIED",
+          "sourceUrl": "https://www.grammy.com/artists/michael-jackson/13202/",
+          "claimScope": "1984 ceremony",
+          "evidence": "drafts/gofigure-60/review/evidence/pop/pop-01-evidence.json"
+        },
+        {
+          "round": 3,
+          "type": "odd-one-out",
+          "status": "VERIFIED",
+          "sourceUrl": "https://www.michaeljackson.com/albums/bad/",
+          "claimScope": "1987 and 1991 original albums",
+          "evidence": "drafts/gofigure-60/review/evidence/pop/pop-01-evidence.json"
+        },
+        {
+          "round": 4,
+          "type": "ranking",
+          "status": "VERIFIED",
+          "sourceUrl": "https://www.michaeljackson.com/albums/bad/",
+          "claimScope": "1987–2001",
+          "evidence": "drafts/gofigure-60/review/evidence/pop/pop-01-evidence.json"
+        },
+        {
+          "round": 5,
+          "type": "country-board",
+          "status": "VERIFIED",
+          "sourceUrl": "https://www.michaeljackson.com/albums/thriller/",
+          "claimScope": "1982 original standard album",
+          "evidence": "drafts/gofigure-60/review/evidence/pop/pop-01-evidence.json"
+        }
+      ],
+      "picker": {
+        "status": "VERIFIED",
+        "size": 50,
+        "provenance": "FourofficialEstate/Sony albumtracklists"
+      },
+      "uncertainty": [],
+      "originalIssues": [
+        "Q1 age43 makes album-track/No1/worldwide-single distractors implausible; needs replacement.",
+        "Q2 Grammy/world-tour alternatives impossible at37; chart context may identify metric.",
+        "Fresh row-by-row source review incomplete, including complete first10 Hot100No1 board/cutoff."
+      ],
+      "evidencePath": "drafts/gofigure-60/review/evidence/pop/pop-01-evidence.json",
+      "structureStatus": "PASS",
+      "resolverReplay": {
+        "evidence": "drafts/gofigure-60/review/evidence/pop/shared-resolver-structural-replay.json",
+        "boardNames": "PASS",
+        "aliases": "PASS",
+        "pickerCount": 50,
+        "aliasCount": 8
+      },
+      "semanticOverlap": {
+        "evidence": "drafts/gofigure-60/review/evidence/pop/semantic-overlap-current.json",
+        "sha256": "c3bafc6ddc5ae869237c613f3c16577b6b1b1a006e49b519dd777d3e048ef17c",
+        "candidateSha256": "f7963dad734b8a65cfc1534aece0dbd950810bd6d6ef6c2100a9cc813f3b9a81",
+        "scope": "Current161calendar-resolved releases; rootall60candidateoverlap+UI remainseparate.",
+        "questions": [
+          {
+            "round": 1,
+            "status": "PASS",
+            "finding": "Motown25 moonwalk special absent from current161. CurrentPOP021 Grammyedition has different artists/totals/awardfacts; noMichaelJackson question."
+          },
+          {
+            "round": 2,
+            "status": "PASS",
+            "finding": "Eight1984Grammys not asked by currentPOP021, whose Q1 is career totals for Beyonce/Adele/Swift/Eilish."
+          },
+          {
+            "round": 3,
+            "status": "PASS",
+            "finding": "Bad versus Dangerous trackmembership absent."
+          },
+          {
+            "round": 4,
+            "status": "PASS",
+            "finding": "FourMichaelJackson albumreleaseyears absent."
+          },
+          {
+            "round": 5,
+            "status": "PASS",
+            "finding": "OriginalThriller9songset absent. Currentmusicboards are Swiftalbums, Beyoncealbums, Beatlesalbums, BrunoDooWops, GagaFameMonster; no samealbum ortracks."
+          }
+        ]
+      }
+    },
+    {
+      "reviewKey": "pop-02",
+      "id": "GF60-POP-02",
+      "originalDraftId": "POP-066",
+      "theme": "Spider-Man · Every Web-Slinger",
+      "status": "PASS",
+      "sourceEditorialStatus": "PASS",
+      "uiStatus": "PENDING_ROOT",
+      "overlapStatus": "PASS_CURRENT_CALENDARS",
+      "candidatePath": "drafts/gofigure-60/review/candidates/pop/pop-02.json",
+      "changes": [
+        "Removed answer-revealing MC questionNote metadata.",
+        "Repaired duplicate Q2 option and made all alternatives year-based; facts and remaining quality still HOLD.",
+        "Normalized alias keys/targets with shipped normalizer; replayed every boardname and alias against actual resolver.",
+        "Bounded repair: MCs now Maguire’s role and DocOck’s fourmechanicaltentacles, with coherent plausibleoptions.",
+        "Q3 exactRaimitrilogy villainexception Vulture, fully officialSonyproof.",
+        "Q4 orders Sonyspinoffreleaseyears, replacing directorbirthdays.",
+        "Complete top7SpiderManleadfeatures with preciseNumberssnapshot and firstexcluded; broad42realmoviepicker."
+      ],
+      "issues": [],
+      "questions": [
+        {
+          "round": 1,
+          "type": "choice",
+          "status": "VERIFIED",
+          "sourceUrl": "https://www.sonypictures.com/movies/spiderman",
+          "claimScope": "2002–2007 Raimi trilogy",
+          "evidence": "drafts/gofigure-60/review/evidence/pop/pop-02-evidence.json"
+        },
+        {
+          "round": 2,
+          "type": "choice",
+          "status": "VERIFIED",
+          "sourceUrl": "https://www.sonypictures.com/movies/spiderman2",
+          "claimScope": "Raimi’s 2004 film",
+          "evidence": "drafts/gofigure-60/review/evidence/pop/pop-02-evidence.json"
+        },
+        {
+          "round": 3,
+          "type": "odd-one-out",
+          "status": "VERIFIED",
+          "sourceUrl": "https://www.sonypictures.com/movies/spiderman",
+          "claimScope": "Raimi trilogy 2002–2007; Holland’s 2017 film",
+          "evidence": "drafts/gofigure-60/review/evidence/pop/pop-02-evidence.json"
+        },
+        {
+          "round": 4,
+          "type": "ranking",
+          "status": "VERIFIED",
+          "sourceUrl": "https://www.sonypictures.com/movies/venom",
+          "claimScope": "2018–2024 original theatrical releases",
+          "evidence": "drafts/gofigure-60/review/evidence/pop/pop-02-evidence.json"
+        },
+        {
+          "round": 5,
+          "type": "country-board",
+          "status": "VERIFIED",
+          "sourceUrl": "https://www.the-numbers.com/movies/franchise/Spider-Man",
+          "claimScope": "Saved snapshot Dec. 14, 2026 · worldwide lifetime grosses",
+          "evidence": "drafts/gofigure-60/review/evidence/pop/pop-02-evidence.json"
+        }
+      ],
+      "picker": {
+        "status": "VERIFIED",
+        "size": 42,
+        "provenance": "CompletefrozenNumbersfranchise, frozenMojo global200 and freshSonyfilm catalogs"
+      },
+      "uncertainty": [],
+      "structureStatus": "PASS",
+      "resolverReplay": {
+        "evidence": "drafts/gofigure-60/review/evidence/pop/pop-02-resolver-replay.json",
+        "boardNames": "PASS",
+        "aliases": "PASS",
+        "pickerCount": 42,
+        "aliasCount": 13
+      },
+      "originalIssues": [
+        "Original Q2 duplicate options repaired structurally, but release/appearance vector still requires authoritative verification.",
+        "Q1 age/height/count options are weak at displayed scale; ranking directors by birthdays lacks film insight.",
+        "Current The Numbers table freshly retrieved DOES support Brand New Day $2,536,426,272 and board membership; other questions remain unverified."
+      ],
+      "evidencePath": "drafts/gofigure-60/review/evidence/pop/pop-02-evidence.json",
+      "semanticOverlap": {
+        "evidence": "drafts/gofigure-60/review/evidence/pop/semantic-overlap-current.json",
+        "sha256": "c3bafc6ddc5ae869237c613f3c16577b6b1b1a006e49b519dd777d3e048ef17c",
+        "candidateSha256": "c6eb7c961cfdc81ccdd1787668b6a1735966f95bae77411c840aeb361c45ef40",
+        "scope": "Current161calendar-resolved releases; rootall60candidateoverlap+UI remainseparate.",
+        "questions": [
+          {
+            "round": 1,
+            "status": "PASS",
+            "finding": "TobeyMaguire/RaimiPeterParker role absent; activeMarvel edition concerns Avengers2012 andPhaseOne. AllthreecinematicPeteractors plusJakeGyllenhaal(Mysterio) are plausible actor choices."
+          },
+          {
+            "round": 2,
+            "status": "PASS",
+            "finding": "DocOck fourmechanicaltentacles absent. Wording separateshumanlimbs;4/6/8/10 are distinct plausible same-scale counts."
+          },
+          {
+            "round": 3,
+            "status": "PASS",
+            "finding": "OriginalRaimivillains vsVulture absent; explicit2002–2007continuity preventsNoWayHomecameo ambiguity."
+          },
+          {
+            "round": 4,
+            "status": "PASS",
+            "finding": "Sonyspinoff releaseyears absent. FamiliarVenom anchors chronology; sequeltitle supplies some accessible order without revealingfouryears."
+          },
+          {
+            "round": 5,
+            "status": "PASS",
+            "finding": "SpiderMan-led worldwide top7set absent. Broad42real-superherofilm picker; modernSpiderManfilms vs MCUensemble/villainspinoffs explicitly scoped."
+          }
+        ]
+      }
+    },
+    {
+      "reviewKey": "pop-03",
+      "id": "GF60-POP-03",
+      "originalDraftId": "POP-067",
+      "theme": "Drake · Certified",
+      "status": "HOLD",
+      "sourceEditorialStatus": "HOLD",
+      "uiStatus": "PENDING_ROOT",
+      "overlapStatus": "PENDING_ROOT",
+      "candidatePath": "drafts/gofigure-60/review/candidates/pop/pop-03.json",
+      "changes": [
+        "Removed answer-revealing MC questionNote metadata.",
+        "Normalized alias keys/targets with shipped normalizer; replayed every boardname and alias against actual resolver."
+      ],
+      "issues": [
+        "Board labels solo studio albums but counts Iceman and Habibti with unresolved release classification; claimed Billboard URL inaccessible in fresh retrieval.",
+        "Some Q1/Q2 metric alternatives and displayed-scale interpretation remain weak.",
+        "Full chart vector and board scope/cutoff not independently verified."
+      ],
+      "questions": [
+        {
+          "round": 1,
+          "type": "choice",
+          "status": "NOT_CERTIFIED",
+          "sourceUrl": "https://en.wikipedia.org/wiki/God%27s_Plan_(song)",
+          "claimScope": "2016–2020",
+          "evidence": null
+        },
+        {
+          "round": 2,
+          "type": "choice",
+          "status": "NOT_CERTIFIED",
+          "sourceUrl": "https://en.wikipedia.org/wiki/Drake_singles_discography",
+          "claimScope": "Checked December 2026",
+          "evidence": null
+        },
+        {
+          "round": 3,
+          "type": "odd-one-out",
+          "status": "NOT_CERTIFIED",
+          "sourceUrl": "https://en.wikipedia.org/wiki/Drake_singles_discography",
+          "claimScope": "Checked December 2026",
+          "evidence": null
+        },
+        {
+          "round": 4,
+          "type": "ranking",
+          "status": "NOT_CERTIFIED",
+          "sourceUrl": "https://en.wikipedia.org/wiki/Drake_albums_discography",
+          "claimScope": "2007–2020",
+          "evidence": null
+        },
+        {
+          "round": 5,
+          "type": "country-board",
+          "status": "NOT_CERTIFIED",
+          "sourceUrl": "https://www.billboard.com/lists/drake-iceman-habibti-maid-of-honour-top-billboard-200-chart/",
+          "claimScope": "Checked December 2026",
+          "evidence": null
+        }
+      ],
+      "picker": {
+        "size": 21,
+        "provenance": "Original handoff picker, no independent complete-provenance claim yet",
+        "status": "UNVERIFIED"
+      },
+      "uncertainty": [
+        "Original handoff asserted checks but supplied no saved raw evidence. Linked sources alone do not establish correctness."
+      ],
+      "structureStatus": "PASS",
+      "resolverReplay": {
+        "evidence": "drafts/gofigure-60/review/evidence/pop/shared-resolver-structural-replay.json",
+        "boardNames": "PASS",
+        "aliases": "PASS",
+        "pickerCount": 21,
+        "aliasCount": 16
+      }
+    },
+    {
+      "reviewKey": "pop-04",
+      "id": "GF60-POP-04",
+      "originalDraftId": "POP-068",
+      "theme": "Box Office · 2015 at the Movies",
+      "status": "PASS",
+      "sourceEditorialStatus": "PASS",
+      "uiStatus": "PENDING_ROOT",
+      "overlapStatus": "PASS_CURRENT_CALENDARS",
+      "candidatePath": "drafts/gofigure-60/review/candidates/pop/pop-04.json",
+      "changes": [
+        "Removed answer-revealing MC questionNote metadata.",
+        "Replaced recordtimeline questions and BirthofaNation with accessible releaseyears/billionclub.",
+        "Fixed Frozen gross to1.31billion in current frozen provider.",
+        "Replaced near-tied ranking with clearly separated fourfilms.",
+        "Complete2015top8 from one provider; fullcohort and firstexcluded proven.",
+        "Normalized alias keys/targets with shipped normalizer; replayed every boardname and alias against actual resolver.",
+        "Repairedsemanticreuse: replacedactivePOP036DarkKnightgross withverifiedIncredibles2$1.24B.",
+        "RepairedMCplausibility: TopGun1986/ToyStory1995 replaceE.T./SixthSense; all4nowhaverealsequels."
+      ],
+      "issues": [],
+      "questions": [
+        {
+          "round": 1,
+          "type": "choice",
+          "status": "VERIFIED",
+          "sourceUrl": "https://movies.disney.com/toy-story",
+          "claimScope": "1986–2003 original releases",
+          "evidence": "drafts/gofigure-60/review/evidence/pop/pop-04-evidence.json"
+        },
+        {
+          "round": 2,
+          "type": "choice",
+          "status": "VERIFIED",
+          "sourceUrl": "https://www.boxofficemojo.com/chart/top_lifetime_gross/?area=XWW",
+          "claimScope": "Worldwide lifetime grosses · Dec. 14, 2026",
+          "evidence": "drafts/gofigure-60/review/evidence/pop/pop-04-evidence.json"
+        },
+        {
+          "round": 3,
+          "type": "odd-one-out",
+          "status": "VERIFIED",
+          "sourceUrl": "https://www.boxofficemojo.com/chart/top_lifetime_gross/?area=XWW",
+          "claimScope": "2009–2023 releases · Dec. 14, 2026 snapshot",
+          "evidence": "drafts/gofigure-60/review/evidence/pop/pop-04-evidence.json"
+        },
+        {
+          "round": 4,
+          "type": "ranking",
+          "status": "VERIFIED",
+          "sourceUrl": "https://www.boxofficemojo.com/chart/top_lifetime_gross/?area=XWW",
+          "claimScope": "2022–2023 releases · Dec. 14, 2026 snapshot",
+          "evidence": "drafts/gofigure-60/review/evidence/pop/pop-04-evidence.json"
+        },
+        {
+          "round": 5,
+          "type": "country-board",
+          "status": "VERIFIED",
+          "sourceUrl": "https://www.boxofficemojo.com/chart/top_lifetime_gross/?area=XWW",
+          "claimScope": "2015 releases · lifetime totals frozen Dec. 14, 2026",
+          "evidence": "drafts/gofigure-60/review/evidence/pop/pop-04-evidence.json"
+        }
+      ],
+      "picker": {
+        "status": "VERIFIED",
+        "size": 51,
+        "provenance": "Saved worldwideMojo200 and Numbers2015 catalogs, plus GonewithWindrecord"
+      },
+      "uncertainty": [],
+      "evidencePath": "drafts/gofigure-60/review/evidence/pop/pop-04-evidence.json",
+      "structureStatus": "PASS",
+      "resolverReplay": {
+        "evidence": "drafts/gofigure-60/review/evidence/pop/shared-resolver-structural-replay.json",
+        "boardNames": "PASS",
+        "aliases": "PASS",
+        "pickerCount": 51,
+        "aliasCount": 27
+      },
+      "semanticOverlap": {
+        "evidence": "drafts/gofigure-60/review/evidence/pop/semantic-overlap-current.json",
+        "sha256": "c3bafc6ddc5ae869237c613f3c16577b6b1b1a006e49b519dd777d3e048ef17c",
+        "candidateSha256": "b4ebe86727dd92e38f7bd2e1b54830b54e25c336dda64d570f302a20885a043d",
+        "scope": "Current161calendar-resolved releases; rootall60candidateoverlap+UI remainseparate.",
+        "questions": [
+          {
+            "round": 1,
+            "status": "PASS",
+            "finding": "REPAIRED: TopGun1986/ToyStory1995/IndependenceDay1996/Nemo2003 absentasreleaseyearfacts. CurrentPOP002 showsToyStory/Nemoruntimes, nottheiryears. All4 have real releasedsequels so sequel-year distractor is no longer impossible for2rows."
+          },
+          {
+            "round": 2,
+            "status": "PASS",
+            "finding": "REPAIRED: DarkKnightgross removed because currentPOP036R1 already givesworldwide$1010M. Incredibles2$1.24B replacementabsentfromactivefacts. Avengers/Frozen/DeathlyHallows2 shareactivefranchise names but no samegross claim."
+          },
+          {
+            "round": 3,
+            "status": "PASS",
+            "finding": "Billionclubmembership andWonkaexception absent. LionKing2019 isalreadyBeyoncefilmreleaseyear, but2019here distinguishesremake; assertiontested isgross, notyear."
+          },
+          {
+            "round": 4,
+            "status": "PASS",
+            "finding": "Four2022/2023film worldwidegrosses absent."
+          },
+          {
+            "round": 5,
+            "status": "PASS",
+            "finding": "2015worldwide top8board absent. ForceAwakenstitle appearsactiveStarWarsstoryepisodenumber+all9titlesboard; JurassicWorld activeproductionbudget; Spectreactivebudget/runtime; InsideOutactiveOscarwin. Those are distinctclaims, notthiscohortgross ranking."
+          }
+        ],
+        "repairValidation": {
+          "path": "drafts/gofigure-60/review/evidence/pop/pop-04-history-10-repair-validation.json",
+          "sha256": "51a4856c1bc1e6c60bea4b6a58a87a2adcb8e17ca50f345abc1ae5bb841c229e"
+        }
+      }
+    },
+    {
+      "reviewKey": "pop-05",
+      "id": "GF60-POP-05",
+      "originalDraftId": "POP-069",
+      "theme": "Shrek & Friends · DreamWorks Animation",
+      "status": "PASS",
+      "sourceEditorialStatus": "PASS",
+      "uiStatus": "PENDING_ROOT",
+      "overlapStatus": "PASS_CURRENT_CALENDARS",
+      "candidatePath": "drafts/gofigure-60/review/candidates/pop/pop-05.json",
+      "changes": [
+        "Removed answer-revealing MC questionNote metadata.",
+        "Replaced weak openingweekend MC with official Shifu animal question.",
+        "Allgross values now frozen singleprovider exacttable; removed ambiguous ranges.",
+        "Verified all50studio titles and firstexcluded to establish complete top7.",
+        "Removed unverifiedfuture/liveaction picker entries; broad30sourcednames.",
+        "Normalized alias keys/targets with shipped normalizer; replayed every boardname and alias against actual resolver."
+      ],
+      "issues": [],
+      "questions": [
+        {
+          "round": 1,
+          "type": "choice",
+          "status": "VERIFIED",
+          "sourceUrl": "https://www.boxofficemojo.com/brand/bn3614636546/?area=XWW",
+          "claimScope": "2001–2012",
+          "evidence": "drafts/gofigure-60/review/evidence/pop/pop-05-evidence.json"
+        },
+        {
+          "round": 2,
+          "type": "choice",
+          "status": "VERIFIED",
+          "sourceUrl": "https://www.nbcuniversal.com/article/dreamworks-kung-fu-panda-4-and-world-wildlife-fund-team-protect-wildlife",
+          "claimScope": "2013–2022",
+          "evidence": "drafts/gofigure-60/review/evidence/pop/pop-05-evidence.json"
+        },
+        {
+          "round": 3,
+          "type": "odd-one-out",
+          "status": "VERIFIED",
+          "sourceUrl": "https://www.boxofficemojo.com/brand/bn3430087170/",
+          "claimScope": "Checked December 2026",
+          "evidence": "drafts/gofigure-60/review/evidence/pop/pop-05-evidence.json"
+        },
+        {
+          "round": 4,
+          "type": "ranking",
+          "status": "VERIFIED",
+          "sourceUrl": "https://www.boxofficemojo.com/brand/bn3614636546/",
+          "claimScope": "2007–2024",
+          "evidence": "drafts/gofigure-60/review/evidence/pop/pop-05-evidence.json"
+        },
+        {
+          "round": 5,
+          "type": "country-board",
+          "status": "VERIFIED",
+          "sourceUrl": "https://www.boxofficemojo.com/brand/bn3614636546/?area=XWW",
+          "claimScope": "Checked December 14, 2026",
+          "evidence": "drafts/gofigure-60/review/evidence/pop/pop-05-evidence.json"
+        }
+      ],
+      "picker": {
+        "status": "VERIFIED",
+        "size": 30,
+        "provenance": "Allchoices occur in saved BoxOfficeMojo DWA brandtable"
+      },
+      "uncertainty": [],
+      "evidencePath": "drafts/gofigure-60/review/evidence/pop/pop-05-evidence.json",
+      "structureStatus": "PASS",
+      "resolverReplay": {
+        "evidence": "drafts/gofigure-60/review/evidence/pop/shared-resolver-structural-replay.json",
+        "boardNames": "PASS",
+        "aliases": "PASS",
+        "pickerCount": 30,
+        "aliasCount": 19
+      },
+      "semanticOverlap": {
+        "evidence": "drafts/gofigure-60/review/evidence/pop/semantic-overlap-current.json",
+        "sha256": "c3bafc6ddc5ae869237c613f3c16577b6b1b1a006e49b519dd777d3e048ef17c",
+        "candidateSha256": "2034ca1389d3ae494f025e5d92c0d9bbd31d55008e896fb87698cbe876e45f11",
+        "scope": "Current161calendar-resolved releases; rootall60candidateoverlap+UI remainseparate.",
+        "questions": [
+          {
+            "round": 1,
+            "status": "PASS",
+            "finding": "FourDWAworldwidegross values absent. Shrek identifiedasDWAin currentPOP002Q3, butitsgross notused there."
+          },
+          {
+            "round": 2,
+            "status": "PASS",
+            "finding": "Shifuredpanda fact absent. Raccoon/fox/lemur are plausible visual animalconfusions."
+          },
+          {
+            "round": 3,
+            "status": "PASS",
+            "finding": "IceAgeBlueSky vsnamedDWAfilm identities absent. CurrentPixarexception Shrek is adifferentfivefilm comparison."
+          },
+          {
+            "round": 4,
+            "status": "PASS",
+            "finding": "BeeMovie/animatedDragon/Home/KFP4releaseyears absent."
+          },
+          {
+            "round": 5,
+            "status": "PASS",
+            "finding": "CompleteDWAglobaltop7board absent; noprevious exactwinningfilmtitles exposed. GenericDWA/Shrektheme alone doesnot duplicateclaim."
+          }
+        ]
+      }
+    },
+    {
+      "reviewKey": "pop-06",
+      "id": "GF60-POP-06",
+      "originalDraftId": "POP-070",
+      "theme": "Elvis Presley · The King",
+      "status": "HOLD",
+      "sourceEditorialStatus": "HOLD",
+      "uiStatus": "PENDING_ROOT",
+      "overlapStatus": "PENDING_ROOT",
+      "candidatePath": "drafts/gofigure-60/review/candidates/pop/pop-06.json",
+      "changes": [
+        "Removed answer-revealing MC questionNote metadata.",
+        "Normalized alias keys/targets with shipped normalizer; replayed every boardname and alias against actual resolver."
+      ],
+      "issues": [
+        "Elvis first8 feature-film board and film release-order ranking are too obscure for average player; need approachable replacement.",
+        "Q2 event-years alternatives include age/viewers/rehearsal days and are trivially eliminated by four-digit values.",
+        "Film-song chart vectors not independently verified."
+      ],
+      "questions": [
+        {
+          "round": 1,
+          "type": "choice",
+          "status": "NOT_CERTIFIED",
+          "sourceUrl": "https://en.wikipedia.org/wiki/Elvis_Presley_singles_discography",
+          "claimScope": "1962–1969",
+          "evidence": null
+        },
+        {
+          "round": 2,
+          "type": "choice",
+          "status": "NOT_CERTIFIED",
+          "sourceUrl": "https://en.wikipedia.org/wiki/Elvis_Presley_singles_discography",
+          "claimScope": "1956–1973",
+          "evidence": null
+        },
+        {
+          "round": 3,
+          "type": "odd-one-out",
+          "status": "NOT_CERTIFIED",
+          "sourceUrl": "https://en.wikipedia.org/wiki/Elvis_Presley_on_film_and_television",
+          "claimScope": "1963–1965",
+          "evidence": null
+        },
+        {
+          "round": 4,
+          "type": "ranking",
+          "status": "NOT_CERTIFIED",
+          "sourceUrl": "https://www.elvisthemusic.com/films/",
+          "claimScope": "1962-1966",
+          "evidence": null
+        },
+        {
+          "round": 5,
+          "type": "country-board",
+          "status": "NOT_CERTIFIED",
+          "sourceUrl": "https://www.elvisthemusic.com/films/",
+          "claimScope": "Checked December 14, 2026",
+          "evidence": null
+        }
+      ],
+      "picker": {
+        "size": 26,
+        "provenance": "Original handoff picker, no independent complete-provenance claim yet",
+        "status": "UNVERIFIED"
+      },
+      "uncertainty": [
+        "Original handoff asserted checks but supplied no saved raw evidence. Linked sources alone do not establish correctness."
+      ],
+      "structureStatus": "PASS",
+      "resolverReplay": {
+        "evidence": "drafts/gofigure-60/review/evidence/pop/shared-resolver-structural-replay.json",
+        "boardNames": "PASS",
+        "aliases": "PASS",
+        "pickerCount": 26,
+        "aliasCount": 3
+      }
+    },
+    {
+      "reviewKey": "pop-07",
+      "id": "GF60-POP-07",
+      "originalDraftId": "POP-071",
+      "theme": "The Simpsons · Springfield on Air",
+      "status": "HOLD",
+      "sourceEditorialStatus": "HOLD",
+      "uiStatus": "PENDING_ROOT",
+      "overlapStatus": "PENDING_ROOT",
+      "candidatePath": "drafts/gofigure-60/review/candidates/pop/pop-07.json",
+      "changes": [
+        "Removed answer-revealing MC questionNote metadata.",
+        "Normalized alias keys/targets with shipped normalizer; replayed every boardname and alias against actual resolver."
+      ],
+      "issues": [
+        "Top-viewed early episode-title board is obscure; needs character-based or other approachable replacement.",
+        "Episode800 milestone requires fresh current official evidence; old seasons1–20 URL cannot support it.",
+        "Q1 count alternatives and Q2 milestone scale make answer too easy; original viewer vector lacks raw proof."
+      ],
+      "questions": [
+        {
+          "round": 1,
+          "type": "choice",
+          "status": "NOT_CERTIFIED",
+          "sourceUrl": "https://en.wikipedia.org/wiki/List_of_The_Simpsons_episodes_(seasons_1%E2%80%9320)",
+          "claimScope": "1989-1999",
+          "evidence": null
+        },
+        {
+          "round": 2,
+          "type": "choice",
+          "status": "NOT_CERTIFIED",
+          "sourceUrl": "https://en.wikipedia.org/wiki/List_of_The_Simpsons_episodes_(seasons_1%E2%80%9320)",
+          "claimScope": "1994-2026",
+          "evidence": null
+        },
+        {
+          "round": 3,
+          "type": "odd-one-out",
+          "status": "NOT_CERTIFIED",
+          "sourceUrl": "https://en.wikipedia.org/wiki/List_of_The_Simpsons_cast_members",
+          "claimScope": "Checked December 14, 2026",
+          "evidence": null
+        },
+        {
+          "round": 4,
+          "type": "ranking",
+          "status": "NOT_CERTIFIED",
+          "sourceUrl": "https://en.wikipedia.org/wiki/List_of_The_Simpsons_episodes_(seasons_1%E2%80%9320)",
+          "claimScope": "1992-1996",
+          "evidence": null
+        },
+        {
+          "round": 5,
+          "type": "country-board",
+          "status": "NOT_CERTIFIED",
+          "sourceUrl": "https://en.wikipedia.org/wiki/List_of_The_Simpsons_episodes_(seasons_1%E2%80%9320)",
+          "claimScope": "1989-1991 broadcasts; checked Dec. 14, 2026",
+          "evidence": null
+        }
+      ],
+      "picker": {
+        "size": 29,
+        "provenance": "Original handoff picker, no independent complete-provenance claim yet",
+        "status": "UNVERIFIED"
+      },
+      "uncertainty": [
+        "Original handoff asserted checks but supplied no saved raw evidence. Linked sources alone do not establish correctness."
+      ],
+      "structureStatus": "PASS",
+      "resolverReplay": {
+        "evidence": "drafts/gofigure-60/review/evidence/pop/shared-resolver-structural-replay.json",
+        "boardNames": "PASS",
+        "aliases": "PASS",
+        "pickerCount": 29,
+        "aliasCount": 6
+      }
+    },
+    {
+      "reviewKey": "pop-08",
+      "id": "GF60-POP-08",
+      "originalDraftId": "POP-072",
+      "theme": "Game of Thrones · The Long Game",
+      "status": "HOLD",
+      "sourceEditorialStatus": "HOLD",
+      "uiStatus": "PENDING_ROOT",
+      "overlapStatus": "PENDING_ROOT",
+      "candidatePath": "drafts/gofigure-60/review/candidates/pop/pop-08.json",
+      "changes": [
+        "Removed answer-revealing MC questionNote metadata.",
+        "Normalized alias keys/targets with shipped normalizer; replayed every boardname and alias against actual resolver."
+      ],
+      "issues": [
+        "Board episode appearances mixes62–63 ranges and ambiguous cameo/credit definitions; not an exact complete top8.",
+        "Q2 episode-number clues and GRRM-screenplay odd round assume obscure episode names; improve familiarity.",
+        "All rows/credits/viewer averages need independent source verification."
+      ],
+      "questions": [
+        {
+          "round": 1,
+          "type": "choice",
+          "status": "NOT_CERTIFIED",
+          "sourceUrl": "https://en.wikipedia.org/wiki/List_of_Game_of_Thrones_episodes",
+          "claimScope": "2011-2019",
+          "evidence": null
+        },
+        {
+          "round": 2,
+          "type": "choice",
+          "status": "NOT_CERTIFIED",
+          "sourceUrl": "https://en.wikipedia.org/wiki/List_of_Game_of_Thrones_episodes",
+          "claimScope": "2014-2015",
+          "evidence": null
+        },
+        {
+          "round": 3,
+          "type": "odd-one-out",
+          "status": "NOT_CERTIFIED",
+          "sourceUrl": "https://en.wikipedia.org/wiki/List_of_Game_of_Thrones_episodes",
+          "claimScope": "2011-2016",
+          "evidence": null
+        },
+        {
+          "round": 4,
+          "type": "ranking",
+          "status": "NOT_CERTIFIED",
+          "sourceUrl": "https://en.wikipedia.org/wiki/List_of_Game_of_Thrones_episodes",
+          "claimScope": "2011-2016",
+          "evidence": null
+        },
+        {
+          "round": 5,
+          "type": "country-board",
+          "status": "NOT_CERTIFIED",
+          "sourceUrl": "https://www.cinemablend.com/television/the-game-of-thrones-characters-that-appeared-in-the-most-episodes",
+          "claimScope": "Complete HBO series, 2011-2019; checked Dec. 14, 2026",
+          "evidence": null
+        }
+      ],
+      "picker": {
+        "size": 33,
+        "provenance": "Original handoff picker, no independent complete-provenance claim yet",
+        "status": "UNVERIFIED"
+      },
+      "uncertainty": [
+        "Original handoff asserted checks but supplied no saved raw evidence. Linked sources alone do not establish correctness."
+      ],
+      "structureStatus": "PASS",
+      "resolverReplay": {
+        "evidence": "drafts/gofigure-60/review/evidence/pop/shared-resolver-structural-replay.json",
+        "boardNames": "PASS",
+        "aliases": "PASS",
+        "pickerCount": 33,
+        "aliasCount": 14
+      }
+    },
+    {
+      "reviewKey": "pop-09",
+      "id": "GF60-POP-09",
+      "originalDraftId": "POP-073",
+      "theme": "Stranger Things · Back to Hawkins",
+      "status": "HOLD",
+      "sourceEditorialStatus": "HOLD",
+      "uiStatus": "PENDING_ROOT",
+      "overlapStatus": "PENDING_ROOT",
+      "candidatePath": "drafts/gofigure-60/review/candidates/pop/pop-09.json",
+      "changes": [
+        "Removed answer-revealing MC questionNote metadata.",
+        "Normalized alias keys/targets with shipped normalizer; replayed every boardname and alias against actual resolver."
+      ],
+      "issues": [
+        "S5 episode-title board is a full natural8 set but remains obscure and needs official title-list proof; media-center page only establishes synopsis/1987 and cast.",
+        "Q2 TVGuide runtimes must be verified against displayed version; no proof yet.",
+        "OpeningD&D and chapter ranking lack inspected official source evidence."
+      ],
+      "questions": [
+        {
+          "round": 1,
+          "type": "choice",
+          "status": "NOT_CERTIFIED",
+          "sourceUrl": "https://www.netflix.com/tudum/articles/stranger-things-season-1-recap",
+          "claimScope": "2016-2025 releases",
+          "evidence": null
+        },
+        {
+          "round": 2,
+          "type": "choice",
+          "status": "NOT_CERTIFIED",
+          "sourceUrl": "https://www.tvguide.com/tvshows/stranger-things/episodes-season-4/1030459291/",
+          "claimScope": "Season 4, 2022",
+          "evidence": null
+        },
+        {
+          "round": 3,
+          "type": "odd-one-out",
+          "status": "NOT_CERTIFIED",
+          "sourceUrl": "https://www.youtube.com/watch?v=CKtq-bZgS8I",
+          "claimScope": "Series premiere, 2016",
+          "evidence": null
+        },
+        {
+          "round": 4,
+          "type": "ranking",
+          "status": "NOT_CERTIFIED",
+          "sourceUrl": "https://www.netflix.com/tudum/articles/stranger-things-most-talked-about-episodes",
+          "claimScope": "2016-2022",
+          "evidence": null
+        },
+        {
+          "round": 5,
+          "type": "country-board",
+          "status": "NOT_CERTIFIED",
+          "sourceUrl": "https://media.netflix.com/en/only-on-netflix/80057281",
+          "claimScope": "2025 U.S. releases; checked Dec. 14, 2026",
+          "evidence": null
+        }
+      ],
+      "picker": {
+        "size": 27,
+        "provenance": "Original handoff picker, no independent complete-provenance claim yet",
+        "status": "UNVERIFIED"
+      },
+      "uncertainty": [
+        "Original handoff asserted checks but supplied no saved raw evidence. Linked sources alone do not establish correctness."
+      ],
+      "structureStatus": "PASS",
+      "resolverReplay": {
+        "evidence": "drafts/gofigure-60/review/evidence/pop/shared-resolver-structural-replay.json",
+        "boardNames": "PASS",
+        "aliases": "PASS",
+        "pickerCount": 27,
+        "aliasCount": 7
+      }
+    },
+    {
+      "reviewKey": "pop-10",
+      "id": "GF60-POP-10",
+      "originalDraftId": "POP-074",
+      "theme": "The Legend of Zelda · From Cartridge to Switch",
+      "status": "PASS",
+      "sourceEditorialStatus": "PASS",
+      "uiStatus": "PENDING_ROOT",
+      "overlapStatus": "PASS_CURRENT_CALENDARS",
+      "candidatePath": "drafts/gofigure-60/review/candidates/pop/pop-10.json",
+      "changes": [
+        "Removed answer-revealing MC questionNote metadata.",
+        "Replaced mixed-period sales MC with officially sourced100year sleep question.",
+        "Replaced leadcharacter oddround with official-platform distinction.",
+        "Removed unsourced picker spinoffs; all21 retained titles appear in official catalog.",
+        "Improved plausible year alternatives; retained exact first8cutoff with Oracle tie.",
+        "Normalized alias keys/targets with shipped normalizer; replayed every boardname and alias against actual resolver."
+      ],
+      "issues": [],
+      "questions": [
+        {
+          "round": 1,
+          "type": "choice",
+          "status": "VERIFIED",
+          "sourceUrl": "https://press.nintendo.com/CompanyHistory",
+          "claimScope": "1996-2011",
+          "evidence": "drafts/gofigure-60/review/evidence/pop/pop-10-evidence.json"
+        },
+        {
+          "round": 2,
+          "type": "choice",
+          "status": "VERIFIED",
+          "sourceUrl": "https://www.nintendo.com/us/store/products/the-legend-of-zelda-breath-of-the-wild-switch/",
+          "claimScope": "2017 original game",
+          "evidence": "drafts/gofigure-60/review/evidence/pop/pop-10-evidence.json"
+        },
+        {
+          "round": 3,
+          "type": "odd-one-out",
+          "status": "VERIFIED",
+          "sourceUrl": "https://www.nintendo.com/us/explore/characters/zelda/history/",
+          "claimScope": "2003–2024 North American original releases",
+          "evidence": "drafts/gofigure-60/review/evidence/pop/pop-10-evidence.json"
+        },
+        {
+          "round": 4,
+          "type": "ranking",
+          "status": "VERIFIED",
+          "sourceUrl": "https://www.nintendo.com/us/explore/characters/zelda/history/",
+          "claimScope": "2004-2015",
+          "evidence": "drafts/gofigure-60/review/evidence/pop/pop-10-evidence.json"
+        },
+        {
+          "round": 5,
+          "type": "country-board",
+          "status": "VERIFIED",
+          "sourceUrl": "https://www.nintendo.com/us/explore/characters/zelda/history/",
+          "claimScope": "1987-2001 North American release years; checked Dec. 14, 2026",
+          "evidence": "drafts/gofigure-60/review/evidence/pop/pop-10-evidence.json"
+        }
+      ],
+      "picker": {
+        "size": 21,
+        "provenance": "Official Nintendo catalog snapshot",
+        "status": "VERIFIED"
+      },
+      "uncertainty": [],
+      "evidencePath": "drafts/gofigure-60/review/evidence/pop/pop-10-evidence.json",
+      "structureStatus": "PASS",
+      "resolverReplay": {
+        "evidence": "drafts/gofigure-60/review/evidence/pop/shared-resolver-structural-replay.json",
+        "boardNames": "PASS",
+        "aliases": "PASS",
+        "pickerCount": 21,
+        "aliasCount": 12
+      },
+      "semanticOverlap": {
+        "evidence": "drafts/gofigure-60/review/evidence/pop/semantic-overlap-current.json",
+        "sha256": "c3bafc6ddc5ae869237c613f3c16577b6b1b1a006e49b519dd777d3e048ef17c",
+        "candidateSha256": "867b6d93ce817f2ba708b9c518d871c6ca1112457f4a33f27073f8733713bd66",
+        "scope": "Current161calendar-resolved releases; rootall60candidateoverlap+UI remainseparate.",
+        "questions": [
+          {
+            "round": 1,
+            "status": "PASS",
+            "finding": "NintendoNAhardwarelaunchyears absent. CurrentMarioKartedition uses differentgamesreleaseyears, notthesehardwareclaims."
+          },
+          {
+            "round": 2,
+            "status": "PASS",
+            "finding": "BOTW100yearsleep absent; numericanswers allsameunit."
+          },
+          {
+            "round": 3,
+            "status": "PASS",
+            "finding": "SpiritTracksoriginalDSplatform absent. Originals explicitlyspecified."
+          },
+          {
+            "round": 4,
+            "status": "PASS",
+            "finding": "FourZeldaNAreleaseyears absent."
+          },
+          {
+            "round": 5,
+            "status": "PASS",
+            "finding": "NintendoNAfirst8Zeldagameset absent; Oraclegamesco-release bothinsidecut; notstorytimeline."
+          }
+        ]
+      }
+    }
+  ],
+  "counts": {
+    "sourceEditorialPass": 5,
+    "hold": 5,
+    "currentSharedUiPending": 10,
+    "resolverStructurePass": 10,
+    "currentCalendarSemanticPass": 5,
+    "currentCalendarSemanticPending": 5
+  },
+  "originalIntegrity": {
+    "pinnedCommit": "b54e8d75f8c673a8b9741f32be15d64e1188aced",
+    "unchanged": true,
+    "sha256": "6b09d5e4bc6f8c83291fac24ce46ac031cce05ee6a2c989957f0b3e39bdae0c3",
+    "meaning": "Originaldraftintegrity only; this is not sourceproof."
+  }
+}

@@ -1,0 +1,17 @@
+const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),{audit}=require('../tools/audit-gofigure60.cjs');
+const root=path.resolve(__dirname,'..'),read=f=>JSON.parse(fs.readFileSync(path.join(root,f))),planPath='content/gofigure-60-publication/release.json';
+function changed(file,mutate){const value=read(file);mutate(value);return {[file]:JSON.stringify(value)};}
+test('handoff admits only reviewed source-backed editions and preserves every old schedule',()=>{const r=audit();assert.equal(r.admitted+r.quarantined,60);assert.equal(r.rounds,r.admitted*5);});
+test('changing a published value invalidates admission',()=>{const e=read(planPath).editions[0];assert.throws(()=>audit({overrides:changed(e.payload.public,p=>p.questions[0].rows[0][2]='999999')}),/Existing public payload|Publication differs/);});
+test('changed source provenance cannot retain its review',()=>{const file='content/gofigure-60-publication/sources.json';assert.throws(()=>audit({overrides:changed(file,p=>p.sources[Object.keys(p.sources)[0]].version='0'.repeat(64))}),/strictly equal|Source bundle|Expected values/);});
+test('a stale browser signoff cannot admit an edition',()=>{assert.throws(()=>audit({overrides:changed(planPath,p=>p.editions[0].uiTests=[])}),/Missing current UI approval/);});
+test('an already scheduled date cannot be reassigned',()=>{assert.throws(()=>audit({overrides:changed('dist/history/schedule.json',p=>p.releases[0].date='2026-12-13')}),/Established dates changed/);});
+test('a quarantined edition must retain its reason',()=>{assert.throws(()=>audit({overrides:changed(planPath,p=>p.quarantine[0].reasons=[])}));});
+test('a candidate approval hash cannot be silently replaced',()=>{assert.throws(()=>audit({overrides:changed(planPath,p=>p.editions[0].candidateSha256='0'.repeat(64))}),/Reviewed candidate changed/);});
+
+test('a stale runtime transform cannot reuse browser approval',()=>{assert.throws(()=>audit({overrides:changed(planPath,p=>p.editions[0].reviewRuntimeHash='0'.repeat(64))}),/Reviewed runtime transform changed/);});
+test('initial release locks every loaded HTML, JS and CSS dependency',()=>{assert.throws(()=>audit({releaseLock:true,overrides:changed(planPath,p=>{p.uiHash=require('../drafts/gofigure-60/review/harness/common.cjs').uiHash();p.uiDependencies={};})}),/Loaded UI dependencies changed/);});
+test('a changed root editorial verdict cannot authorize a new candidate',()=>{assert.throws(()=>audit({overrides:changed(planPath,p=>p.editions[0].rootReview.candidateSha256='0'.repeat(64))}),/Stale root verdict/);});
+test('new World manifest routing must match the reviewed file and index',()=>{const entry=read(planPath).editions.find(e=>e.game==='country');assert.throws(()=>audit({overrides:changed('dist/content/manifest.json',p=>p.themeEditions.find(e=>e.id===entry.id).file='other.json')}),/New World manifest routing changed/);});
+
+test('updating output hashes cannot conceal changed question facts',()=>{const crypto=require('node:crypto'),plan=read(planPath),entry=plan.editions[0],payload=read(entry.payload.public);payload.questions[0].rows[0][2]='999999';const body=JSON.stringify(payload)+'\n',sha=crypto.createHash('sha256').update(body).digest('hex');entry.payload.sha256=sha;entry.payload.contentHash=crypto.createHash('sha256').update(JSON.stringify(payload)).digest('hex');assert.throws(()=>audit({overrides:{[planPath]:JSON.stringify(plan),[entry.payload.public]:body,[entry.payload.source]:body}}),/Published facts or runtime fields differ/);});

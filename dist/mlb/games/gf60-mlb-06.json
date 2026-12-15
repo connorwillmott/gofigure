@@ -1,0 +1,357 @@
+{
+  "id": "GF60-MLB-06",
+  "reviewKey": "mlb-06",
+  "revision": 1,
+  "theme": "2021 · Run producers",
+  "entity": "player",
+  "questions": [
+    {
+      "type": "choice",
+      "answer": "Strikeouts",
+      "rows": [
+        [
+          "",
+          "Shohei Ohtani",
+          "189"
+        ],
+        [
+          "",
+          "Aaron Judge",
+          "158"
+        ],
+        [
+          "",
+          "Bryce Harper",
+          "134"
+        ],
+        [
+          "",
+          "Buster Posey",
+          "87"
+        ]
+      ],
+      "year": 2021,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=season&group=hitting&season=2021&sportIds=1&gameType=R&limit=2000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "sourceQuery": "hitting-2021",
+      "statKey": "strikeOuts",
+      "playerIds": [
+        660271,
+        592450,
+        547180,
+        457763
+      ],
+      "questionNote": "MLB · 2021 regular season",
+      "detail": "MLB · 2021 regular season.",
+      "options": [
+        "Strikeouts",
+        "Hits",
+        "RBIs",
+        "Walks"
+      ],
+      "entityPlural": "players",
+      "prompt": "What do the numbers show?",
+      "alternativeStats": {
+        "hits": [
+          138,
+          158,
+          151,
+          120
+        ],
+        "rbi": [
+          100,
+          98,
+          84,
+          56
+        ],
+        "baseOnBalls": [
+          96,
+          75,
+          100,
+          56
+        ]
+      },
+      "sourceKeys": [
+        "gf60-mlb-06-q1"
+      ],
+      "sourceVersions": {
+        "gf60-mlb-06-q1": "250a7d4be5298d5e69a26fc8e755e41306357fa1160ba1807e977b7b24c53306"
+      }
+    },
+    {
+      "type": "choice",
+      "answer": "Walks issued",
+      "rows": [
+        [
+          "",
+          "Clayton Kershaw",
+          "21"
+        ],
+        [
+          "",
+          "David Price",
+          "26"
+        ],
+        [
+          "",
+          "Craig Kimbrel",
+          "23"
+        ],
+        [
+          "",
+          "Josh Hader",
+          "24"
+        ]
+      ],
+      "year": 2021,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=season&group=pitching&season=2021&sportIds=1&gameType=R&limit=2000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "sourceQuery": "pitching-2021",
+      "statKey": "p_baseOnBalls",
+      "playerIds": [
+        477132,
+        456034,
+        518886,
+        623352
+      ],
+      "questionNote": "MLB · 2021 regular season",
+      "detail": "MLB · 2021 regular season.",
+      "options": [
+        "Walks issued",
+        "Home runs allowed",
+        "Saves",
+        "Wins"
+      ],
+      "entityPlural": "players",
+      "prompt": "What do the numbers show?",
+      "alternativeStats": {
+        "p_homeRuns": [
+          15,
+          8,
+          6,
+          3
+        ],
+        "p_saves": [
+          0,
+          1,
+          24,
+          34
+        ],
+        "p_wins": [
+          10,
+          5,
+          4,
+          4
+        ]
+      },
+      "sourceKeys": [
+        "gf60-mlb-06-q2"
+      ],
+      "sourceVersions": {
+        "gf60-mlb-06-q2": "28b3ca3cb0da7de5ad7395dd613aa0d46bcec0da9b9d9f3cb0cbf7bd948f8c98"
+      }
+    },
+    {
+      "type": "odd-one-out",
+      "answer": "Walks",
+      "rows": [
+        [
+          "",
+          "Joey Votto",
+          "77"
+        ],
+        [
+          "",
+          "Giancarlo Stanton",
+          "63"
+        ],
+        [
+          "",
+          "Andrew McCutchen",
+          "81"
+        ],
+        [
+          "",
+          "Christian Yelich",
+          "70"
+        ]
+      ],
+      "year": 2021,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=season&group=hitting&season=2021&sportIds=1&gameType=R&limit=2000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "sourceQuery": "hitting-2021",
+      "statKey": "baseOnBalls",
+      "playerIds": [
+        458015,
+        519317,
+        457705,
+        592885
+      ],
+      "questionNote": "MLB · 2021 regular season",
+      "detail": "MLB · 2021 regular season. Cody Bellinger had 31; each other player had at least 63.",
+      "options": [],
+      "entityPlural": "players",
+      "prompt": "Which player had the fewest walks?",
+      "oddRule": "Fewest walks",
+      "oddOut": {
+        "country": "Cody Bellinger",
+        "flag": "",
+        "value": "31"
+      },
+      "oddPlayerId": 641355,
+      "oddThreshold": 63,
+      "comparisonPrompt": "Who had the fewest?",
+      "comparisonLabel": "Walks · MLB · 2021 regular season",
+      "comparisonOrderLabel": "Highest to lowest",
+      "comparisonResult": "Fewest",
+      "sourceKeys": [
+        "gf60-mlb-06-q3"
+      ],
+      "sourceVersions": {
+        "gf60-mlb-06-q3": "250a7d4be5298d5e69a26fc8e755e41306357fa1160ba1807e977b7b24c53306"
+      }
+    },
+    {
+      "type": "ranking",
+      "answer": "Innings pitched",
+      "rows": [
+        [
+          "",
+          "Gerrit Cole",
+          "181.1"
+        ],
+        [
+          "",
+          "Max Scherzer",
+          "179.1"
+        ],
+        [
+          "",
+          "Zack Greinke",
+          "171.0"
+        ],
+        [
+          "",
+          "David Price",
+          "73.2"
+        ]
+      ],
+      "year": 2021,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=season&group=pitching&season=2021&sportIds=1&gameType=R&limit=2000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "sourceQuery": "pitching-2021",
+      "statKey": "p_inningsPitched",
+      "playerIds": [
+        543037,
+        453286,
+        425844,
+        456034
+      ],
+      "questionNote": "Most to fewest",
+      "detail": "MLB · 2021 regular season. .1 and .2 mean one and two outs.",
+      "options": [],
+      "entityPlural": "players",
+      "rankingTitle": "Innings pitched · 2021 regular season",
+      "prompt": "Rank from most to fewest innings pitched",
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "sourceKeys": [
+        "gf60-mlb-06-q4"
+      ],
+      "sourceVersions": {
+        "gf60-mlb-06-q4": "28b3ca3cb0da7de5ad7395dd613aa0d46bcec0da9b9d9f3cb0cbf7bd948f8c98"
+      }
+    },
+    {
+      "type": "country-board",
+      "answer": "RBIs",
+      "rows": [
+        [
+          "",
+          "Salvador Perez",
+          "121",
+          1
+        ],
+        [
+          "",
+          "José Abreu",
+          "117",
+          2
+        ],
+        [
+          "",
+          "Teoscar Hernández",
+          "116",
+          3
+        ],
+        [
+          "",
+          "Adam Duvall",
+          "113",
+          4
+        ],
+        [
+          "",
+          "Rafael Devers",
+          "113",
+          4
+        ],
+        [
+          "",
+          "Matt Olson",
+          "111",
+          6
+        ],
+        [
+          "",
+          "Vladimir Guerrero Jr.",
+          "111",
+          6
+        ]
+      ],
+      "year": 2021,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=season&group=hitting&season=2021&sportIds=1&gameType=R&limit=2000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "sourceQuery": "hitting-2021",
+      "statKey": "rbi",
+      "playerIds": [
+        521692,
+        547989,
+        606192,
+        594807,
+        646240,
+        621566,
+        665489
+      ],
+      "questionNote": "MLB · 2021 regular season",
+      "detail": "MLB · 2021 regular season. Complete league-wide board, including every tie at the cutoff. Equal ranks mean a tie.",
+      "options": [],
+      "entityPlural": "players",
+      "boardLimit": 7,
+      "prompt": "Name the 7 MLB players with the most RBIs in 2021.",
+      "boardTitle": "Top 7 MLB hitters · RBIs · 2021 regular season",
+      "boardHintNote": "All ties at the cutoff are included.",
+      "sourceKeys": [
+        "gf60-mlb-06-q5"
+      ],
+      "sourceVersions": {
+        "gf60-mlb-06-q5": "250a7d4be5298d5e69a26fc8e755e41306357fa1160ba1807e977b7b24c53306"
+      }
+    }
+  ],
+  "aliases": {
+    "javy baez": "javier baez",
+    "vlad guerrero jr": "vladimir guerrero jr",
+    "oneil cruz": "oneil cruz",
+    "jose ramirez": "jose ramirez",
+    "ronald acuna": "ronald acuna jr",
+    "jose abreu": "jose abreu"
+  },
+  "entities": "players",
+  "literalAliases": {},
+  "playerCatalog": "players/gf60-mlb-06.json"
+}

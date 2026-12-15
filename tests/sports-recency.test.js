@@ -1,6 +1,6 @@
 const {test}=require('node:test'),assert=require('node:assert/strict'),fs=require('fs'),path=require('path');
 const root=path.resolve(__dirname,'..'),read=file=>JSON.parse(fs.readFileSync(path.join(root,file)));
-const {legacy,plan,current,additions,expectedFuture}=require('./helpers/sports-calendars');
+const {legacy,plan,current,additions,expectedFuture,handoff}=require('./helpers/sports-calendars');
 const {release}=require('../lib/social/catalog');
 const {releaseFor}=require('../dist/games.js');
 for(const sport of ['nfl','mlb']){
@@ -11,7 +11,7 @@ for(const sport of ['nfl','mlb']){
   const old=new Map(legacy[sport].releases.map(r=>[r.id,r]));
   for(const [index,r]of calendar.releases.entries()){
    assert.equal(r.date,new Date(Date.parse(calendar.startDate+'T00:00:00Z')+index*86400000).toISOString().slice(0,10));
-   assert.equal(r.file,(old.get(r.id)||additions.sports[sport].find(x=>x.id===r.id)).file);
+   assert.equal(r.file,(old.get(r.id)||additions.sports[sport].find(x=>x.id===r.id)||handoff.editions.find(x=>x.id===r.id)?.release).file);
    const playable=release(sport,r.date);assert.equal(playable.edition,r.id);
    assert.deepEqual(playable.payload,read('dist/'+sport+'/'+r.file));
    assert.equal(releaseFor(sport,calendar,r.date).edition,r.id);

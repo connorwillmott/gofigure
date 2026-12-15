@@ -1,0 +1,89 @@
+{
+  "key": "pop-06",
+  "theme": "Elvis Presley · The King",
+  "candidateSha256": "a23d7e326d4e7252d49abd2dc125bcacb9cc6e27de072117f24172dfcff616cb",
+  "reasons": [
+    "Elvis first8 feature-film board and film release-order ranking are too obscure for average player; need approachable replacement.",
+    "Q2 event-years alternatives include age/viewers/rehearsal days and are trivially eliminated by four-digit values.",
+    "Film-song chart vectors not independently verified."
+  ],
+  "sourceEditorial": {
+    "reviewKey": "pop-06",
+    "id": "GF60-POP-06",
+    "originalDraftId": "POP-070",
+    "theme": "Elvis Presley · The King",
+    "status": "HOLD",
+    "sourceEditorialStatus": "HOLD",
+    "uiStatus": "PENDING_ROOT",
+    "overlapStatus": "PENDING_ROOT",
+    "candidatePath": "drafts/gofigure-60/review/candidates/pop/pop-06.json",
+    "changes": [
+      "Removed answer-revealing MC questionNote metadata.",
+      "Normalized alias keys/targets with shipped normalizer; replayed every boardname and alias against actual resolver."
+    ],
+    "issues": [
+      "Elvis first8 feature-film board and film release-order ranking are too obscure for average player; need approachable replacement.",
+      "Q2 event-years alternatives include age/viewers/rehearsal days and are trivially eliminated by four-digit values.",
+      "Film-song chart vectors not independently verified."
+    ],
+    "questions": [
+      {
+        "round": 1,
+        "type": "choice",
+        "status": "NOT_CERTIFIED",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Elvis_Presley_singles_discography",
+        "claimScope": "1962–1969",
+        "evidence": null
+      },
+      {
+        "round": 2,
+        "type": "choice",
+        "status": "NOT_CERTIFIED",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Elvis_Presley_singles_discography",
+        "claimScope": "1956–1973",
+        "evidence": null
+      },
+      {
+        "round": 3,
+        "type": "odd-one-out",
+        "status": "NOT_CERTIFIED",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Elvis_Presley_on_film_and_television",
+        "claimScope": "1963–1965",
+        "evidence": null
+      },
+      {
+        "round": 4,
+        "type": "ranking",
+        "status": "NOT_CERTIFIED",
+        "sourceUrl": "https://www.elvisthemusic.com/films/",
+        "claimScope": "1962-1966",
+        "evidence": null
+      },
+      {
+        "round": 5,
+        "type": "country-board",
+        "status": "NOT_CERTIFIED",
+        "sourceUrl": "https://www.elvisthemusic.com/films/",
+        "claimScope": "Checked December 14, 2026",
+        "evidence": null
+      }
+    ],
+    "picker": {
+      "size": 26,
+      "provenance": "Original handoff picker, no independent complete-provenance claim yet",
+      "status": "UNVERIFIED"
+    },
+    "uncertainty": [
+      "Original handoff asserted checks but supplied no saved raw evidence. Linked sources alone do not establish correctness."
+    ],
+    "structureStatus": "PASS",
+    "resolverReplay": {
+      "evidence": "drafts/gofigure-60/review/evidence/pop/shared-resolver-structural-replay.json",
+      "boardNames": "PASS",
+      "aliases": "PASS",
+      "pickerCount": 26,
+      "aliasCount": 3
+    }
+  },
+  "published": false
+}

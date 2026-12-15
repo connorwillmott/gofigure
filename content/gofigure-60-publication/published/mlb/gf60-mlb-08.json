@@ -1,0 +1,358 @@
+{
+  "id": "GF60-MLB-08",
+  "reviewKey": "mlb-08",
+  "revision": 1,
+  "theme": "2023 · Crossing home plate",
+  "entity": "player",
+  "questions": [
+    {
+      "type": "choice",
+      "answer": "Hits",
+      "rows": [
+        [
+          "",
+          "Juan Soto",
+          "156"
+        ],
+        [
+          "",
+          "Kyle Schwarber",
+          "115"
+        ],
+        [
+          "",
+          "Carlos Correa",
+          "118"
+        ],
+        [
+          "",
+          "Pete Alonso",
+          "123"
+        ]
+      ],
+      "year": 2023,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=season&group=hitting&season=2023&sportIds=1&gameType=R&limit=2000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "sourceQuery": "hitting-2023",
+      "statKey": "hits",
+      "playerIds": [
+        665742,
+        656941,
+        621043,
+        624413
+      ],
+      "questionNote": "MLB · 2023 regular season",
+      "detail": "MLB · 2023 regular season.",
+      "options": [
+        "Hits",
+        "Walks",
+        "RBIs",
+        "Strikeouts"
+      ],
+      "entityPlural": "players",
+      "prompt": "What do the numbers show?",
+      "alternativeStats": {
+        "baseOnBalls": [
+          132,
+          126,
+          59,
+          65
+        ],
+        "rbi": [
+          109,
+          104,
+          65,
+          118
+        ],
+        "strikeOuts": [
+          129,
+          215,
+          131,
+          151
+        ]
+      },
+      "sourceKeys": [
+        "gf60-mlb-08-q1"
+      ],
+      "sourceVersions": {
+        "gf60-mlb-08-q1": "e4c806ba54ec249d6b4e3d9f1c7a6a5acbe611406755b9674d990b5195d4a645"
+      }
+    },
+    {
+      "type": "choice",
+      "answer": "Pitching appearances",
+      "rows": [
+        [
+          "",
+          "Gerrit Cole",
+          "33"
+        ],
+        [
+          "",
+          "Max Scherzer",
+          "27"
+        ],
+        [
+          "",
+          "Chris Sale",
+          "20"
+        ],
+        [
+          "",
+          "Josh Hader",
+          "61"
+        ]
+      ],
+      "year": 2023,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=season&group=pitching&season=2023&sportIds=1&gameType=R&limit=2000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "sourceQuery": "pitching-2023",
+      "statKey": "p_gamesPlayed",
+      "playerIds": [
+        543037,
+        453286,
+        519242,
+        623352
+      ],
+      "questionNote": "MLB · 2023 regular season",
+      "detail": "MLB · 2023 regular season.",
+      "options": [
+        "Pitching appearances",
+        "Starts",
+        "Strikeouts",
+        "Walks issued"
+      ],
+      "entityPlural": "players",
+      "prompt": "What do the numbers show?",
+      "alternativeStats": {
+        "p_gamesStarted": [
+          33,
+          27,
+          20,
+          0
+        ],
+        "p_strikeOuts": [
+          222,
+          174,
+          125,
+          85
+        ],
+        "p_baseOnBalls": [
+          48,
+          45,
+          29,
+          30
+        ]
+      },
+      "sourceKeys": [
+        "gf60-mlb-08-q2"
+      ],
+      "sourceVersions": {
+        "gf60-mlb-08-q2": "56c4ee1c2e0f1a7fd69bbfe090a6fdb8675341839d164863eb465bc282bf64f1"
+      }
+    },
+    {
+      "type": "odd-one-out",
+      "answer": "Triples",
+      "rows": [
+        [
+          "",
+          "Fernando Tatis Jr.",
+          "1"
+        ],
+        [
+          "",
+          "Christian Yelich",
+          "1"
+        ],
+        [
+          "",
+          "Julio Rodríguez",
+          "2"
+        ],
+        [
+          "",
+          "Trea Turner",
+          "5"
+        ]
+      ],
+      "year": 2023,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=season&group=hitting&season=2023&sportIds=1&gameType=R&limit=2000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "sourceQuery": "hitting-2023",
+      "statKey": "triples",
+      "playerIds": [
+        665487,
+        592885,
+        677594,
+        607208
+      ],
+      "questionNote": "MLB · 2023 regular season",
+      "detail": "MLB · 2023 regular season. Giancarlo Stanton had 0; each other player had at least 1.",
+      "options": [],
+      "entityPlural": "players",
+      "prompt": "Which player had the fewest triples?",
+      "oddRule": "Fewest triples",
+      "oddOut": {
+        "country": "Giancarlo Stanton",
+        "flag": "",
+        "value": "0"
+      },
+      "oddPlayerId": 519317,
+      "oddThreshold": 1,
+      "comparisonPrompt": "Who had the fewest?",
+      "comparisonLabel": "Triples · MLB · 2023 regular season",
+      "comparisonOrderLabel": "Highest to lowest",
+      "comparisonResult": "Fewest",
+      "sourceKeys": [
+        "gf60-mlb-08-q3"
+      ],
+      "sourceVersions": {
+        "gf60-mlb-08-q3": "e4c806ba54ec249d6b4e3d9f1c7a6a5acbe611406755b9674d990b5195d4a645"
+      }
+    },
+    {
+      "type": "ranking",
+      "answer": "Home runs allowed",
+      "rows": [
+        [
+          "",
+          "Aaron Nola",
+          "32"
+        ],
+        [
+          "",
+          "Logan Webb",
+          "20"
+        ],
+        [
+          "",
+          "Justin Verlander",
+          "18"
+        ],
+        [
+          "",
+          "Blake Snell",
+          "15"
+        ]
+      ],
+      "year": 2023,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=season&group=pitching&season=2023&sportIds=1&gameType=R&limit=2000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "sourceQuery": "pitching-2023",
+      "statKey": "p_homeRuns",
+      "playerIds": [
+        605400,
+        657277,
+        434378,
+        605483
+      ],
+      "questionNote": "Most to fewest",
+      "detail": "MLB · 2023 regular season.",
+      "options": [],
+      "entityPlural": "players",
+      "rankingTitle": "Home runs allowed · 2023 regular season",
+      "prompt": "Rank from most to fewest home runs allowed",
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "sourceKeys": [
+        "gf60-mlb-08-q4"
+      ],
+      "sourceVersions": {
+        "gf60-mlb-08-q4": "56c4ee1c2e0f1a7fd69bbfe090a6fdb8675341839d164863eb465bc282bf64f1"
+      }
+    },
+    {
+      "type": "country-board",
+      "answer": "Runs scored",
+      "rows": [
+        [
+          "",
+          "Ronald Acuña Jr.",
+          "149",
+          1
+        ],
+        [
+          "",
+          "Freddie Freeman",
+          "131",
+          2
+        ],
+        [
+          "",
+          "Matt Olson",
+          "127",
+          3
+        ],
+        [
+          "",
+          "Mookie Betts",
+          "126",
+          4
+        ],
+        [
+          "",
+          "Marcus Semien",
+          "122",
+          5
+        ],
+        [
+          "",
+          "Austin Riley",
+          "117",
+          6
+        ],
+        [
+          "",
+          "Corbin Carroll",
+          "116",
+          7
+        ]
+      ],
+      "year": 2023,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=season&group=hitting&season=2023&sportIds=1&gameType=R&limit=2000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "sourceQuery": "hitting-2023",
+      "statKey": "runs",
+      "playerIds": [
+        660670,
+        518692,
+        621566,
+        605141,
+        543760,
+        663586,
+        682998
+      ],
+      "questionNote": "MLB · 2023 regular season",
+      "detail": "MLB · 2023 regular season. Complete league-wide board, including every tie at the cutoff. Equal ranks mean a tie.",
+      "options": [],
+      "entityPlural": "players",
+      "boardLimit": 7,
+      "prompt": "Name the 7 MLB players with the most runs scored in 2023.",
+      "boardTitle": "Top 7 MLB hitters · runs scored · 2023 regular season",
+      "boardHintNote": "All ties at the cutoff are included.",
+      "sourceKeys": [
+        "gf60-mlb-08-q5"
+      ],
+      "sourceVersions": {
+        "gf60-mlb-08-q5": "e4c806ba54ec249d6b4e3d9f1c7a6a5acbe611406755b9674d990b5195d4a645"
+      }
+    }
+  ],
+  "aliases": {
+    "javy baez": "javier baez",
+    "vlad guerrero jr": "vladimir guerrero jr",
+    "bobby witt": "bobby witt jr",
+    "oneil cruz": "oneil cruz",
+    "jose ramirez": "jose ramirez",
+    "ronald acuna": "ronald acuna jr",
+    "jose abreu": "jose abreu"
+  },
+  "entities": "players",
+  "literalAliases": {},
+  "playerCatalog": "players/gf60-mlb-08.json"
+}

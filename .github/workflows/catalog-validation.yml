@@ -39,6 +39,9 @@ jobs:
           node tools/check-imported-sports-picker.cjs
       - name: Audit reviewed future-content publication
         run: |
+          python3 scripts/handoff_publication.py --hydrate-evidence
+          node tools/audit-gofigure60.cjs
+          python3 -m unittest discover -s tests -p test_handoff_publication.py -v
           python3 scripts/audit_prepared_120_publication.py
           python3 -m unittest discover -s tests -p test_prepared_120_publication.py -v
           python3 -m unittest discover -s tests -p test_sports_calendar_revision.py -v
@@ -57,10 +60,13 @@ jobs:
           node tools/test-extra-game-achievements-db.cjs
           node tools/test-leaderboard-round-achievements-db.cjs
           node tools/test-avatars-db.cjs
+          node tools/test-avatar-notice-db.cjs
       - name: Install Chromium for browser tests
         run: npx playwright install --with-deps chromium
       - name: Run full browser session tests
         run: npm run test:browser
+      - name: Play reviewed handoff editions through dated public catalogs
+        run: GF60_BROWSER=chromium node tools/test-gofigure60.cjs
       - name: Check profile pictures with isolated accounts
         run: node tools/test-avatar-session.cjs
       - name: Validate source catalog

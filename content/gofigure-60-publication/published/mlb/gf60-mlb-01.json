@@ -1,0 +1,361 @@
+{
+  "id": "GF60-MLB-01",
+  "reviewKey": "mlb-01",
+  "revision": 1,
+  "theme": "2016 · Every base counts",
+  "entity": "player",
+  "questions": [
+    {
+      "type": "choice",
+      "answer": "Hits",
+      "rows": [
+        [
+          "",
+          "Buster Posey",
+          "155"
+        ],
+        [
+          "",
+          "Albert Pujols",
+          "159"
+        ],
+        [
+          "",
+          "José Bautista",
+          "99"
+        ],
+        [
+          "",
+          "Andrew McCutchen",
+          "153"
+        ]
+      ],
+      "year": 2016,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=season&group=hitting&season=2016&sportIds=1&gameType=R&limit=2000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "sourceQuery": "hitting-2016",
+      "statKey": "hits",
+      "playerIds": [
+        457763,
+        405395,
+        430832,
+        457705
+      ],
+      "questionNote": "MLB · 2016 regular season",
+      "detail": "MLB · 2016 regular season.",
+      "options": [
+        "Hits",
+        "RBIs",
+        "Walks",
+        "Strikeouts"
+      ],
+      "entityPlural": "players",
+      "prompt": "What do the numbers show?",
+      "alternativeStats": {
+        "rbi": [
+          80,
+          119,
+          69,
+          79
+        ],
+        "baseOnBalls": [
+          64,
+          49,
+          87,
+          69
+        ],
+        "strikeOuts": [
+          68,
+          75,
+          103,
+          143
+        ]
+      },
+      "sourceKeys": [
+        "gf60-mlb-01-q1"
+      ],
+      "sourceVersions": {
+        "gf60-mlb-01-q1": "41d56904a5c20a9722d2f272ce30cfd61a7d4a9119fa74e616d0ce725e84a050"
+      }
+    },
+    {
+      "type": "choice",
+      "answer": "Home runs allowed",
+      "rows": [
+        [
+          "",
+          "Clayton Kershaw",
+          "8"
+        ],
+        [
+          "",
+          "Blake Snell",
+          "5"
+        ],
+        [
+          "",
+          "Aroldis Chapman",
+          "2"
+        ],
+        [
+          "",
+          "Craig Kimbrel",
+          "4"
+        ]
+      ],
+      "year": 2016,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=season&group=pitching&season=2016&sportIds=1&gameType=R&limit=2000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "sourceQuery": "pitching-2016",
+      "statKey": "p_homeRuns",
+      "playerIds": [
+        477132,
+        605483,
+        547973,
+        518886
+      ],
+      "questionNote": "MLB · 2016 regular season",
+      "detail": "MLB · 2016 regular season.",
+      "options": [
+        "Home runs allowed",
+        "Wins",
+        "Losses",
+        "Saves"
+      ],
+      "entityPlural": "players",
+      "prompt": "What do the numbers show?",
+      "alternativeStats": {
+        "p_wins": [
+          12,
+          6,
+          4,
+          2
+        ],
+        "p_losses": [
+          4,
+          8,
+          1,
+          6
+        ],
+        "p_saves": [
+          0,
+          0,
+          36,
+          31
+        ]
+      },
+      "sourceKeys": [
+        "gf60-mlb-01-q2"
+      ],
+      "sourceVersions": {
+        "gf60-mlb-01-q2": "305b5466ad532bfc01bed215a024e090550171dfdbe8dd684a0fdb71db763eb5"
+      }
+    },
+    {
+      "type": "odd-one-out",
+      "answer": "Saves",
+      "rows": [
+        [
+          "",
+          "Zack Britton",
+          "47"
+        ],
+        [
+          "",
+          "Kenley Jansen",
+          "47"
+        ],
+        [
+          "",
+          "David Robertson",
+          "37"
+        ],
+        [
+          "",
+          "Cody Allen",
+          "32"
+        ]
+      ],
+      "year": 2016,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=season&group=pitching&season=2016&sportIds=1&gameType=R&limit=2000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "sourceQuery": "pitching-2016",
+      "statKey": "p_saves",
+      "playerIds": [
+        502154,
+        445276,
+        502085,
+        592102
+      ],
+      "questionNote": "MLB · 2016 regular season",
+      "detail": "MLB · 2016 regular season. Andrew Miller had 12; each other player had at least 32.",
+      "options": [],
+      "entityPlural": "players",
+      "prompt": "Which player had the fewest saves?",
+      "oddRule": "Fewest saves",
+      "oddOut": {
+        "country": "Andrew Miller",
+        "flag": "",
+        "value": "12"
+      },
+      "oddPlayerId": 453192,
+      "oddThreshold": 32,
+      "comparisonPrompt": "Who had the fewest?",
+      "comparisonLabel": "Saves · MLB · 2016 regular season",
+      "comparisonOrderLabel": "Highest to lowest",
+      "comparisonResult": "Fewest",
+      "sourceKeys": [
+        "gf60-mlb-01-q3"
+      ],
+      "sourceVersions": {
+        "gf60-mlb-01-q3": "305b5466ad532bfc01bed215a024e090550171dfdbe8dd684a0fdb71db763eb5"
+      }
+    },
+    {
+      "type": "ranking",
+      "answer": "Walks issued",
+      "rows": [
+        [
+          "",
+          "Max Scherzer",
+          "56"
+        ],
+        [
+          "",
+          "Jon Lester",
+          "52"
+        ],
+        [
+          "",
+          "Chris Sale",
+          "45"
+        ],
+        [
+          "",
+          "Jacob deGrom",
+          "36"
+        ]
+      ],
+      "year": 2016,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=season&group=pitching&season=2016&sportIds=1&gameType=R&limit=2000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "sourceQuery": "pitching-2016",
+      "statKey": "p_baseOnBalls",
+      "playerIds": [
+        453286,
+        452657,
+        519242,
+        594798
+      ],
+      "questionNote": "Most to fewest",
+      "detail": "MLB · 2016 regular season.",
+      "options": [],
+      "entityPlural": "players",
+      "rankingTitle": "Walks issued · 2016 regular season",
+      "prompt": "Rank from most to fewest walks issued",
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "sourceKeys": [
+        "gf60-mlb-01-q4"
+      ],
+      "sourceVersions": {
+        "gf60-mlb-01-q4": "305b5466ad532bfc01bed215a024e090550171dfdbe8dd684a0fdb71db763eb5"
+      }
+    },
+    {
+      "type": "country-board",
+      "answer": "Total bases",
+      "rows": [
+        [
+          "",
+          "Mookie Betts",
+          "359",
+          1
+        ],
+        [
+          "",
+          "Nolan Arenado",
+          "352",
+          2
+        ],
+        [
+          "",
+          "Robinson Canó",
+          "349",
+          3
+        ],
+        [
+          "",
+          "Manny Machado",
+          "341",
+          4
+        ],
+        [
+          "",
+          "Jose Altuve",
+          "340",
+          5
+        ],
+        [
+          "",
+          "Brian Dozier",
+          "336",
+          6
+        ],
+        [
+          "",
+          "Freddie Freeman",
+          "335",
+          7
+        ],
+        [
+          "",
+          "Miguel Cabrera",
+          "335",
+          7
+        ]
+      ],
+      "year": 2016,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=season&group=hitting&season=2016&sportIds=1&gameType=R&limit=2000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "sourceQuery": "hitting-2016",
+      "statKey": "totalBases",
+      "playerIds": [
+        605141,
+        571448,
+        429664,
+        592518,
+        514888,
+        572821,
+        518692,
+        408234
+      ],
+      "questionNote": "MLB · 2016 regular season",
+      "detail": "MLB · 2016 regular season. Complete league-wide board, including every tie at the cutoff. Equal ranks mean a tie. A single counts one base, a double two, a triple three and a home run four.",
+      "options": [],
+      "entityPlural": "players",
+      "boardLimit": 8,
+      "prompt": "Name the 8 MLB players with the most total bases in 2016.",
+      "boardTitle": "Top 8 MLB hitters · total bases · 2016 regular season",
+      "boardHintNote": "All ties at the cutoff are included.",
+      "sourceKeys": [
+        "gf60-mlb-01-q5"
+      ],
+      "sourceVersions": {
+        "gf60-mlb-01-q5": "41d56904a5c20a9722d2f272ce30cfd61a7d4a9119fa74e616d0ce725e84a050"
+      }
+    }
+  ],
+  "aliases": {
+    "dee gordon": "dee strange gordon",
+    "javy baez": "javier baez",
+    "jose abreu": "jose abreu"
+  },
+  "entities": "players",
+  "literalAliases": {},
+  "playerCatalog": "players/gf60-mlb-01.json"
+}

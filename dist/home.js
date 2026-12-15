@@ -86,6 +86,7 @@
         timeZone: 'America/Los_Angeles', weekday: 'long', month: 'short', day: 'numeric'
       }).format(new Date());
       showTotal(summary);
+      window.GoFigureAvatarNotice?.consider({date,complete:summary.allComplete,checking:historyPending||historyFailed});
       if(!summary.incomplete)loading?.remember({date,games:games.filter(g=>g.status!=='unavailable'),selected,extras,complete:summary.allComplete});
       window.GoFigureGuestScores?.mountHome({games,date,summary});
       window.GoFigureFormatNote?.consider({date,historyPending,historyFailed,available:games.filter(g=>g.status==='available').length});

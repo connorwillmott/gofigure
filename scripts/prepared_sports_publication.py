@@ -68,6 +68,8 @@ def extension_outputs(sport):
     outputs[BASE / f'{sport}-publication-transforms.json'] = proofs
     from sports_additions import outputs as added_outputs
     outputs.update(added_outputs(sport))
+    from handoff_publication import publication_outputs
+    outputs.update({ROOT/name:json.loads(data) for name,data in publication_outputs(sport).items()})
     return outputs
 
 
@@ -82,7 +84,8 @@ def extend_schedule(sport, schedule):
         except AssertionError:
             pass  # An original publisher input still needs its archival checks below.
         else:
-            return schedule
+            from handoff_publication import extend_calendar
+            return extend_calendar(sport,schedule)
     baseline = entry['baselineReleases']
     assert schedule['releases'][:len(baseline)] == baseline, f'{sport}: established dates changed'
     expected = baseline + [{k: v for k, v in r.items() if k not in ('source', 'sourceSha256')}
@@ -91,7 +94,8 @@ def extend_schedule(sport, schedule):
     dates = [r['date'] for r in expected]
     assert dates == [str(date.fromisoformat(dates[0]) + timedelta(days=n)) for n in range(len(dates))]
     assert len({r['id'] for r in expected}) == len(expected)
-    return apply_revision(sport, {**schedule, 'releases': expected})
+    from handoff_publication import extend_calendar
+    return extend_calendar(sport,apply_revision(sport, {**schedule, 'releases': expected}))
 
 
 def validate_assets():

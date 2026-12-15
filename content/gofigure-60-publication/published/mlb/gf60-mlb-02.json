@@ -1,0 +1,354 @@
+{
+  "id": "GF60-MLB-02",
+  "reviewKey": "mlb-02",
+  "revision": 1,
+  "theme": "2017 · Bringing them home",
+  "entity": "player",
+  "questions": [
+    {
+      "type": "choice",
+      "answer": "Runs scored",
+      "rows": [
+        [
+          "",
+          "Joey Votto",
+          "106"
+        ],
+        [
+          "",
+          "Mookie Betts",
+          "101"
+        ],
+        [
+          "",
+          "Cody Bellinger",
+          "87"
+        ],
+        [
+          "",
+          "Albert Pujols",
+          "53"
+        ]
+      ],
+      "year": 2017,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=season&group=hitting&season=2017&sportIds=1&gameType=R&limit=2000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "sourceQuery": "hitting-2017",
+      "statKey": "runs",
+      "playerIds": [
+        458015,
+        605141,
+        641355,
+        405395
+      ],
+      "questionNote": "MLB · 2017 regular season",
+      "detail": "MLB · 2017 regular season.",
+      "options": [
+        "Runs scored",
+        "Hits",
+        "Walks",
+        "RBIs"
+      ],
+      "entityPlural": "players",
+      "prompt": "What do the numbers show?",
+      "alternativeStats": {
+        "hits": [
+          179,
+          166,
+          128,
+          143
+        ],
+        "baseOnBalls": [
+          134,
+          77,
+          64,
+          37
+        ],
+        "rbi": [
+          100,
+          102,
+          97,
+          101
+        ]
+      },
+      "sourceKeys": [
+        "gf60-mlb-02-q1"
+      ],
+      "sourceVersions": {
+        "gf60-mlb-02-q1": "87e3f4dc544be48d6c4c6f6019672144ad60dd877ef344f0d82a1f3b2fa03c04"
+      }
+    },
+    {
+      "type": "choice",
+      "answer": "Wins",
+      "rows": [
+        [
+          "",
+          "David Price",
+          "6"
+        ],
+        [
+          "",
+          "Madison Bumgarner",
+          "4"
+        ],
+        [
+          "",
+          "Aroldis Chapman",
+          "4"
+        ],
+        [
+          "",
+          "Craig Kimbrel",
+          "5"
+        ]
+      ],
+      "year": 2017,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=season&group=pitching&season=2017&sportIds=1&gameType=R&limit=2000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "sourceQuery": "pitching-2017",
+      "statKey": "p_wins",
+      "playerIds": [
+        456034,
+        518516,
+        547973,
+        518886
+      ],
+      "questionNote": "MLB · 2017 regular season",
+      "detail": "MLB · 2017 regular season.",
+      "options": [
+        "Wins",
+        "Losses",
+        "Home runs allowed",
+        "Saves"
+      ],
+      "entityPlural": "players",
+      "prompt": "What do the numbers show?",
+      "alternativeStats": {
+        "p_losses": [
+          3,
+          9,
+          3,
+          0
+        ],
+        "p_homeRuns": [
+          8,
+          17,
+          3,
+          6
+        ],
+        "p_saves": [
+          0,
+          0,
+          22,
+          35
+        ]
+      },
+      "sourceKeys": [
+        "gf60-mlb-02-q2"
+      ],
+      "sourceVersions": {
+        "gf60-mlb-02-q2": "497c8b4dfa4e5ef7fe94439a89a5a8a01c71bcc50f1486da0521b1bd352b885e"
+      }
+    },
+    {
+      "type": "odd-one-out",
+      "answer": "Triples",
+      "rows": [
+        [
+          "",
+          "Mike Trout",
+          "3"
+        ],
+        [
+          "",
+          "Anthony Rizzo",
+          "3"
+        ],
+        [
+          "",
+          "Freddie Freeman",
+          "2"
+        ],
+        [
+          "",
+          "Bryce Harper",
+          "1"
+        ]
+      ],
+      "year": 2017,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=season&group=hitting&season=2017&sportIds=1&gameType=R&limit=2000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "sourceQuery": "hitting-2017",
+      "statKey": "triples",
+      "playerIds": [
+        545361,
+        519203,
+        518692,
+        547180
+      ],
+      "questionNote": "MLB · 2017 regular season",
+      "detail": "MLB · 2017 regular season. Dustin Pedroia had 0; each other player had at least 1.",
+      "options": [],
+      "entityPlural": "players",
+      "prompt": "Which player had the fewest triples?",
+      "oddRule": "Fewest triples",
+      "oddOut": {
+        "country": "Dustin Pedroia",
+        "flag": "",
+        "value": "0"
+      },
+      "oddPlayerId": 456030,
+      "oddThreshold": 1,
+      "comparisonPrompt": "Who had the fewest?",
+      "comparisonLabel": "Triples · MLB · 2017 regular season",
+      "comparisonOrderLabel": "Highest to lowest",
+      "comparisonResult": "Fewest",
+      "sourceKeys": [
+        "gf60-mlb-02-q3"
+      ],
+      "sourceVersions": {
+        "gf60-mlb-02-q3": "87e3f4dc544be48d6c4c6f6019672144ad60dd877ef344f0d82a1f3b2fa03c04"
+      }
+    },
+    {
+      "type": "ranking",
+      "answer": "Walks issued",
+      "rows": [
+        [
+          "",
+          "Blake Snell",
+          "59"
+        ],
+        [
+          "",
+          "Stephen Strasburg",
+          "47"
+        ],
+        [
+          "",
+          "Chris Sale",
+          "43"
+        ],
+        [
+          "",
+          "Zack Wheeler",
+          "40"
+        ]
+      ],
+      "year": 2017,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=season&group=pitching&season=2017&sportIds=1&gameType=R&limit=2000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "sourceQuery": "pitching-2017",
+      "statKey": "p_baseOnBalls",
+      "playerIds": [
+        605483,
+        544931,
+        519242,
+        554430
+      ],
+      "questionNote": "Most to fewest",
+      "detail": "MLB · 2017 regular season.",
+      "options": [],
+      "entityPlural": "players",
+      "rankingTitle": "Walks issued · 2017 regular season",
+      "prompt": "Rank from most to fewest walks issued",
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "sourceKeys": [
+        "gf60-mlb-02-q4"
+      ],
+      "sourceVersions": {
+        "gf60-mlb-02-q4": "497c8b4dfa4e5ef7fe94439a89a5a8a01c71bcc50f1486da0521b1bd352b885e"
+      }
+    },
+    {
+      "type": "country-board",
+      "answer": "RBIs",
+      "rows": [
+        [
+          "",
+          "Giancarlo Stanton",
+          "132",
+          1
+        ],
+        [
+          "",
+          "Nolan Arenado",
+          "130",
+          2
+        ],
+        [
+          "",
+          "Marcell Ozuna",
+          "124",
+          3
+        ],
+        [
+          "",
+          "Paul Goldschmidt",
+          "120",
+          4
+        ],
+        [
+          "",
+          "Nelson Cruz",
+          "119",
+          5
+        ],
+        [
+          "",
+          "Aaron Judge",
+          "114",
+          6
+        ],
+        [
+          "",
+          "Khris Davis",
+          "110",
+          7
+        ]
+      ],
+      "year": 2017,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=season&group=hitting&season=2017&sportIds=1&gameType=R&limit=2000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "sourceQuery": "hitting-2017",
+      "statKey": "rbi",
+      "playerIds": [
+        519317,
+        571448,
+        542303,
+        502671,
+        443558,
+        592450,
+        501981
+      ],
+      "questionNote": "MLB · 2017 regular season",
+      "detail": "MLB · 2017 regular season. Complete league-wide board, including every tie at the cutoff. Equal ranks mean a tie.",
+      "options": [],
+      "entityPlural": "players",
+      "boardLimit": 7,
+      "prompt": "Name the 7 MLB players with the most RBIs in 2017.",
+      "boardTitle": "Top 7 MLB hitters · RBIs · 2017 regular season",
+      "boardHintNote": "All ties at the cutoff are included.",
+      "sourceKeys": [
+        "gf60-mlb-02-q5"
+      ],
+      "sourceVersions": {
+        "gf60-mlb-02-q5": "87e3f4dc544be48d6c4c6f6019672144ad60dd877ef344f0d82a1f3b2fa03c04"
+      }
+    }
+  ],
+  "aliases": {
+    "dee gordon": "dee strange gordon",
+    "javy baez": "javier baez",
+    "jose abreu": "jose abreu"
+  },
+  "entities": "players",
+  "literalAliases": {},
+  "playerCatalog": "players/gf60-mlb-02.json"
+}

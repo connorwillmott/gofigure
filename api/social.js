@@ -50,6 +50,8 @@ function createHandler({env=process.env,backend=service,now=()=>new Date(),catal
    let result;
    if(action==='avatar'&&['GET','POST'].includes(req.method)){
     result=req.method==='GET'?await api.avatarSettings(user.id):await api.saveAvatar(user.id,require('../lib/social/avatars').input(data));
+   }else if(action==='avatar-notice'&&['GET','POST'].includes(req.method)){
+    result=await api.avatarNotice(user.id,req.method==='POST',today);
    }else if(action==='daily-selection'&&['GET','POST'].includes(req.method)){
     const date=(req.method==='POST'?data.date:query.get('date'))||today;
     if(typeof date!=='string'||!/^\d{4}-\d{2}-\d{2}$/.test(date)||!Number.isFinite(Date.parse(date+'T12:00:00Z'))||new Date(date+'T12:00:00Z').toISOString().slice(0,10)!==date||date>today||req.method==='POST'&&date!==today)fail('Invalid selection date.');

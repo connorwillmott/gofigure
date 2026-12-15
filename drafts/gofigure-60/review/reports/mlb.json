@@ -1,0 +1,536 @@
+{
+  "reviewedAt": "2026-12-14",
+  "reviewer": "sports_60",
+  "skillLibraryUnavailable": "content/library/README.md and scripts/data_library.py are absent in this checkout; searched and replayed the existing provider artifacts directly.",
+  "factCheckBasis": "Reused frozen complete MLB Stats API responses/extractions. No current-season assumptions; all replacement seasons are finished 2016–2025 regular seasons. Source IDs, URL, original response digest, source-artifact digest, replay snapshot and cutoff boundaries are saved.",
+  "passSourceEditorialCount": 10,
+  "holdCount": 0,
+  "games": [
+    {
+      "reviewKey": "mlb-01",
+      "id": "GF60-MLB-01",
+      "verdict": "PASS_SOURCE_EDITORIAL_RESOLVER_AND_ROOT_UI",
+      "originalTheme": "Back to 1996",
+      "issues": [
+        "Original uses a random pre-2016 season without a notable audience story.",
+        "Original pitching MC alternatives often differ by an order of magnitude.",
+        "Original draft provides URLs but no underlying provider extraction or stable player IDs."
+      ],
+      "changes": [
+        "Replaced all five questions with hand-curated, actual modern regular-season comparisons.",
+        "Fresh contiguous league-wide final board; cutoff ties use competition ranks.",
+        "Distinct same-scale MC alternatives, no earlier board-player leak, familiar ranking comparisons.",
+        "Complete season hitter/pitcher population catalog with stable-ID collision disambiguation.",
+        "Final current-calendar semantic repair and MC answer-variety cap of3/20 applied; see final semantic and variety reports."
+      ],
+      "questionLevelVerification": "drafts/gofigure-60/review/evidence/mlb/mlb-01-verification.json",
+      "sourceReplay": "pass (frozen extraction reuse, not fresh network research)",
+      "structure": "pass",
+      "pickerCatalogProvenance": "Complete MLB Stats API 2016 regular-season hitting and pitching populations, 1353 unique stable player IDs.",
+      "uncertainties": [],
+      "editorialFamiliarBoardNames": [
+        "Mookie Betts",
+        "Nolan Arenado",
+        "Robinson Canó",
+        "Manny Machado",
+        "Jose Altuve",
+        "Brian Dozier",
+        "Freddie Freeman",
+        "Miguel Cabrera"
+      ],
+      "finalSHA256": "9c33e520c0628326e4a2be2e3fc12754967f9f58d2a129ce83bfd8e94f64907e",
+      "currentSemanticOverlap": "pass; zero same-year/stat/population collisions vs current resolved calendars",
+      "shippedResolver": "pass",
+      "scoring": "pass [2,2,2,4,5]",
+      "browserReview": "Root reported current phone/desktop correct+mixed play passed."
+    },
+    {
+      "reviewKey": "mlb-02",
+      "id": "GF60-MLB-02",
+      "verdict": "PASS_SOURCE_EDITORIAL_RESOLVER_AND_ROOT_UI",
+      "originalTheme": "Back to 1999",
+      "issues": [
+        "Original uses a random pre-2016 season without a notable audience story.",
+        "Original pitching MC alternatives often differ by an order of magnitude.",
+        "Original draft provides URLs but no underlying provider extraction or stable player IDs."
+      ],
+      "changes": [
+        "Replaced all five questions with hand-curated, actual modern regular-season comparisons.",
+        "Fresh contiguous league-wide final board; cutoff ties use competition ranks.",
+        "Distinct same-scale MC alternatives, no earlier board-player leak, familiar ranking comparisons.",
+        "Complete season hitter/pitcher population catalog with stable-ID collision disambiguation.",
+        "Final current-calendar semantic repair and MC answer-variety cap of3/20 applied; see final semantic and variety reports."
+      ],
+      "questionLevelVerification": "drafts/gofigure-60/review/evidence/mlb/mlb-02-verification.json",
+      "sourceReplay": "pass (frozen extraction reuse, not fresh network research)",
+      "structure": "pass",
+      "pickerCatalogProvenance": "Complete MLB Stats API 2017 regular-season hitting and pitching populations, 1358 unique stable player IDs.",
+      "uncertainties": [],
+      "editorialFamiliarBoardNames": [
+        "Giancarlo Stanton",
+        "Nolan Arenado",
+        "Marcell Ozuna",
+        "Paul Goldschmidt",
+        "Nelson Cruz",
+        "Aaron Judge",
+        "Khris Davis"
+      ],
+      "finalSHA256": "f22d6d7d4396d8f21cbbe7219ba69694e69b58dfb35214df38ace590adfb7645",
+      "currentSemanticOverlap": "pass; zero same-year/stat/population collisions vs current resolved calendars",
+      "shippedResolver": "pass",
+      "scoring": "pass [2,2,2,4,5]",
+      "browserReview": "Root reported current phone/desktop correct+mixed play passed."
+    },
+    {
+      "reviewKey": "mlb-03",
+      "id": "GF60-MLB-03",
+      "verdict": "PASS_SOURCE_EDITORIAL_RESOLVER_AND_ROOT_UI",
+      "originalTheme": "Back to 2003",
+      "issues": [
+        "Original uses a random pre-2016 season without a notable audience story.",
+        "Original pitching MC alternatives often differ by an order of magnitude.",
+        "Original draft provides URLs but no underlying provider extraction or stable player IDs."
+      ],
+      "changes": [
+        "Replaced all five questions with hand-curated, actual modern regular-season comparisons.",
+        "Fresh contiguous league-wide final board; cutoff ties use competition ranks.",
+        "Distinct same-scale MC alternatives, no earlier board-player leak, familiar ranking comparisons.",
+        "Complete season hitter/pitcher population catalog with stable-ID collision disambiguation.",
+        "Final current-calendar semantic repair and MC answer-variety cap of3/20 applied; see final semantic and variety reports."
+      ],
+      "questionLevelVerification": "drafts/gofigure-60/review/evidence/mlb/mlb-03-verification.json",
+      "sourceReplay": "pass (frozen extraction reuse, not fresh network research)",
+      "structure": "pass",
+      "pickerCatalogProvenance": "Complete MLB Stats API 2018 regular-season hitting and pitching populations, 1379 unique stable player IDs.",
+      "uncertainties": [],
+      "editorialFamiliarBoardNames": [
+        "Francisco Lindor",
+        "Mookie Betts",
+        "Charlie Blackmon",
+        "Christian Yelich",
+        "J.D. Martinez",
+        "Matt Carpenter",
+        "José Ramírez"
+      ],
+      "finalSHA256": "535143b513a7d47a2ffe54b0fb827cf901a68476ff88ff6e8f1ef90e99631328",
+      "currentSemanticOverlap": "pass; zero same-year/stat/population collisions vs current resolved calendars",
+      "shippedResolver": "pass",
+      "scoring": "pass [2,2,2,4,5]",
+      "browserReview": "Root reported current phone/desktop correct+mixed play passed."
+    },
+    {
+      "reviewKey": "mlb-04",
+      "id": "GF60-MLB-04",
+      "verdict": "PASS_SOURCE_EDITORIAL_RESOLVER_AND_ROOT_UI",
+      "originalTheme": "Back to 2007",
+      "issues": [
+        "Original uses a random pre-2016 season without a notable audience story.",
+        "Original pitching MC alternatives often differ by an order of magnitude.",
+        "Original draft provides URLs but no underlying provider extraction or stable player IDs."
+      ],
+      "changes": [
+        "Replaced all five questions with hand-curated, actual modern regular-season comparisons.",
+        "Fresh contiguous league-wide final board; cutoff ties use competition ranks.",
+        "Distinct same-scale MC alternatives, no earlier board-player leak, familiar ranking comparisons.",
+        "Complete season hitter/pitcher population catalog with stable-ID collision disambiguation.",
+        "Final current-calendar semantic repair and MC answer-variety cap of3/20 applied; see final semantic and variety reports."
+      ],
+      "questionLevelVerification": "drafts/gofigure-60/review/evidence/mlb/mlb-04-verification.json",
+      "sourceReplay": "pass (frozen extraction reuse, not fresh network research)",
+      "structure": "pass",
+      "pickerCatalogProvenance": "Complete MLB Stats API 2019 regular-season hitting and pitching populations, 1410 unique stable player IDs.",
+      "uncertainties": [],
+      "editorialFamiliarBoardNames": [
+        "Gerrit Cole",
+        "Justin Verlander",
+        "Shane Bieber",
+        "Jacob deGrom",
+        "Trevor Bauer",
+        "Stephen Strasburg",
+        "Lance Lynn"
+      ],
+      "finalSHA256": "011e09ddc8b20f5f405273c0920d0961772f1808579c0d23af71749085dbd652",
+      "currentSemanticOverlap": "pass; zero same-year/stat/population collisions vs current resolved calendars",
+      "shippedResolver": "pass",
+      "scoring": "pass [2,2,2,4,5]",
+      "browserReview": "Root reported current phone/desktop correct+mixed play passed."
+    },
+    {
+      "reviewKey": "mlb-05",
+      "id": "GF60-MLB-05",
+      "verdict": "PASS_SOURCE_EDITORIAL_RESOLVER_AND_ROOT_UI",
+      "originalTheme": "Back to 2010",
+      "issues": [
+        "Original uses a random pre-2016 season without a notable audience story.",
+        "Original pitching MC alternatives often differ by an order of magnitude.",
+        "Original draft provides URLs but no underlying provider extraction or stable player IDs."
+      ],
+      "changes": [
+        "Replaced all five questions with hand-curated, actual modern regular-season comparisons.",
+        "Fresh contiguous league-wide final board; cutoff ties use competition ranks.",
+        "Distinct same-scale MC alternatives, no earlier board-player leak, familiar ranking comparisons.",
+        "Complete season hitter/pitcher population catalog with stable-ID collision disambiguation.",
+        "Final current-calendar semantic repair and MC answer-variety cap of3/20 applied; see final semantic and variety reports."
+      ],
+      "questionLevelVerification": "drafts/gofigure-60/review/evidence/mlb/mlb-05-verification.json",
+      "sourceReplay": "pass (frozen extraction reuse, not fresh network research)",
+      "structure": "pass",
+      "pickerCatalogProvenance": "Complete MLB Stats API 2020 regular-season hitting and pitching populations, 1289 unique stable player IDs.",
+      "uncertainties": [],
+      "editorialFamiliarBoardNames": [
+        "José Abreu",
+        "Marcell Ozuna",
+        "Freddie Freeman",
+        "Trea Turner",
+        "José Ramírez",
+        "Luke Voit",
+        "Manny Machado"
+      ],
+      "finalSHA256": "685f7d2777e43a873b3ed19dd46203b9bdc03edd4902493bdb292d95d463cbc8",
+      "currentSemanticOverlap": "pass; zero same-year/stat/population collisions vs current resolved calendars",
+      "shippedResolver": "pass",
+      "scoring": "pass [2,2,2,4,5]",
+      "browserReview": "Root reported current phone/desktop correct+mixed play passed."
+    },
+    {
+      "reviewKey": "mlb-06",
+      "id": "GF60-MLB-06",
+      "verdict": "PASS_SOURCE_EDITORIAL_RESOLVER_AND_ROOT_UI",
+      "originalTheme": "Back to 2005",
+      "issues": [
+        "Original uses a random pre-2016 season without a notable audience story.",
+        "Original pitching MC alternatives often differ by an order of magnitude.",
+        "Original draft provides URLs but no underlying provider extraction or stable player IDs."
+      ],
+      "changes": [
+        "Replaced all five questions with hand-curated, actual modern regular-season comparisons.",
+        "Fresh contiguous league-wide final board; cutoff ties use competition ranks.",
+        "Distinct same-scale MC alternatives, no earlier board-player leak, familiar ranking comparisons.",
+        "Complete season hitter/pitcher population catalog with stable-ID collision disambiguation.",
+        "Final current-calendar semantic repair and MC answer-variety cap of3/20 applied; see final semantic and variety reports."
+      ],
+      "questionLevelVerification": "drafts/gofigure-60/review/evidence/mlb/mlb-06-verification.json",
+      "sourceReplay": "pass (frozen extraction reuse, not fresh network research)",
+      "structure": "pass",
+      "pickerCatalogProvenance": "Complete MLB Stats API 2021 regular-season hitting and pitching populations, 1508 unique stable player IDs.",
+      "uncertainties": [],
+      "editorialFamiliarBoardNames": [
+        "Salvador Perez",
+        "José Abreu",
+        "Teoscar Hernández",
+        "Adam Duvall",
+        "Rafael Devers",
+        "Matt Olson",
+        "Vladimir Guerrero Jr."
+      ],
+      "finalSHA256": "a00195d81c02dbea135425d615856564cff0bcd3fde0e9750ec4baa6f46b2a39",
+      "currentSemanticOverlap": "pass; zero same-year/stat/population collisions vs current resolved calendars",
+      "shippedResolver": "pass",
+      "scoring": "pass [2,2,2,4,5]",
+      "browserReview": "Root reported current phone/desktop correct+mixed play passed."
+    },
+    {
+      "reviewKey": "mlb-07",
+      "id": "GF60-MLB-07",
+      "verdict": "PASS_SOURCE_EDITORIAL_RESOLVER_AND_ROOT_UI",
+      "originalTheme": "Back to 2006",
+      "issues": [
+        "Original uses a random pre-2016 season without a notable audience story.",
+        "Original pitching MC alternatives often differ by an order of magnitude.",
+        "Original draft provides URLs but no underlying provider extraction or stable player IDs."
+      ],
+      "changes": [
+        "Replaced all five questions with hand-curated, actual modern regular-season comparisons.",
+        "Fresh contiguous league-wide final board; cutoff ties use competition ranks.",
+        "Distinct same-scale MC alternatives, no earlier board-player leak, familiar ranking comparisons.",
+        "Complete season hitter/pitcher population catalog with stable-ID collision disambiguation.",
+        "Final current-calendar semantic repair and MC answer-variety cap of3/20 applied; see final semantic and variety reports."
+      ],
+      "questionLevelVerification": "drafts/gofigure-60/review/evidence/mlb/mlb-07-verification.json",
+      "sourceReplay": "pass (frozen extraction reuse, not fresh network research)",
+      "structure": "pass",
+      "pickerCatalogProvenance": "Complete MLB Stats API 2022 regular-season hitting and pitching populations, 1495 unique stable player IDs.",
+      "uncertainties": [],
+      "editorialFamiliarBoardNames": [
+        "Freddie Freeman",
+        "Trea Turner",
+        "Bo Bichette",
+        "José Abreu",
+        "Amed Rosario",
+        "Nathaniel Lowe",
+        "Paul Goldschmidt"
+      ],
+      "finalSHA256": "ae86c2f8ab43e8a23049455e2c667a35716cd2e8f5291d3c6e49d67dfb50123d",
+      "currentSemanticOverlap": "pass; zero same-year/stat/population collisions vs current resolved calendars",
+      "shippedResolver": "pass",
+      "scoring": "pass [2,2,2,4,5]",
+      "browserReview": "Root reported current phone/desktop correct+mixed play passed."
+    },
+    {
+      "reviewKey": "mlb-08",
+      "id": "GF60-MLB-08",
+      "verdict": "PASS_SOURCE_EDITORIAL_RESOLVER_AND_ROOT_UI",
+      "originalTheme": "Back to 2009",
+      "issues": [
+        "Original uses a random pre-2016 season without a notable audience story.",
+        "Original pitching MC alternatives often differ by an order of magnitude.",
+        "Original draft provides URLs but no underlying provider extraction or stable player IDs."
+      ],
+      "changes": [
+        "Replaced all five questions with hand-curated, actual modern regular-season comparisons.",
+        "Fresh contiguous league-wide final board; cutoff ties use competition ranks.",
+        "Distinct same-scale MC alternatives, no earlier board-player leak, familiar ranking comparisons.",
+        "Complete season hitter/pitcher population catalog with stable-ID collision disambiguation.",
+        "Final current-calendar semantic repair and MC answer-variety cap of3/20 applied; see final semantic and variety reports."
+      ],
+      "questionLevelVerification": "drafts/gofigure-60/review/evidence/mlb/mlb-08-verification.json",
+      "sourceReplay": "pass (frozen extraction reuse, not fresh network research)",
+      "structure": "pass",
+      "pickerCatalogProvenance": "Complete MLB Stats API 2023 regular-season hitting and pitching populations, 1457 unique stable player IDs.",
+      "uncertainties": [],
+      "editorialFamiliarBoardNames": [
+        "Ronald Acuña Jr.",
+        "Freddie Freeman",
+        "Matt Olson",
+        "Mookie Betts",
+        "Marcus Semien",
+        "Austin Riley",
+        "Corbin Carroll"
+      ],
+      "finalSHA256": "5bc7ef1db5a2863904d50487dcde38defe034ac58612e4a28e0469c56cf3aef7",
+      "currentSemanticOverlap": "pass; zero same-year/stat/population collisions vs current resolved calendars",
+      "shippedResolver": "pass",
+      "scoring": "pass [2,2,2,4,5]",
+      "browserReview": "Root reported current phone/desktop correct+mixed play passed."
+    },
+    {
+      "reviewKey": "mlb-09",
+      "id": "GF60-MLB-09",
+      "verdict": "PASS_SOURCE_EDITORIAL_RESOLVER_AND_ROOT_UI",
+      "originalTheme": "Back to 2014",
+      "issues": [
+        "Original uses a random pre-2016 season without a notable audience story.",
+        "Original pitching MC alternatives often differ by an order of magnitude.",
+        "Original draft provides URLs but no underlying provider extraction or stable player IDs."
+      ],
+      "changes": [
+        "Replaced all five questions with hand-curated, actual modern regular-season comparisons.",
+        "Fresh contiguous league-wide final board; cutoff ties use competition ranks.",
+        "Distinct same-scale MC alternatives, no earlier board-player leak, familiar ranking comparisons.",
+        "Complete season hitter/pitcher population catalog with stable-ID collision disambiguation.",
+        "Final current-calendar semantic repair and MC answer-variety cap of3/20 applied; see final semantic and variety reports."
+      ],
+      "questionLevelVerification": "drafts/gofigure-60/review/evidence/mlb/mlb-09-verification.json",
+      "sourceReplay": "pass (frozen extraction reuse, not fresh network research)",
+      "structure": "pass",
+      "pickerCatalogProvenance": "Complete MLB Stats API 2024 regular-season hitting and pitching populations, 1454 unique stable player IDs.",
+      "uncertainties": [],
+      "editorialFamiliarBoardNames": [
+        "Jarren Duran",
+        "Bobby Witt Jr.",
+        "Ezequiel Tovar",
+        "Alec Bohm",
+        "Vladimir Guerrero Jr.",
+        "JJ Bleday",
+        "Bryce Harper"
+      ],
+      "finalSHA256": "8a296a9a4bb7c152daa43af996440a8a4c30769556b88e4a8e18fe792863897d",
+      "currentSemanticOverlap": "pass; zero same-year/stat/population collisions vs current resolved calendars",
+      "shippedResolver": "pass",
+      "scoring": "pass [2,2,2,4,5]",
+      "browserReview": "Root reported current phone/desktop correct+mixed play passed."
+    },
+    {
+      "reviewKey": "mlb-10",
+      "id": "GF60-MLB-10",
+      "verdict": "PASS_SOURCE_EDITORIAL_RESOLVER_AND_ROOT_UI",
+      "originalTheme": "Back to 2015",
+      "issues": [
+        "Original uses a random pre-2016 season without a notable audience story.",
+        "Original pitching MC alternatives often differ by an order of magnitude.",
+        "Original draft provides URLs but no underlying provider extraction or stable player IDs."
+      ],
+      "changes": [
+        "Replaced all five questions with hand-curated, actual modern regular-season comparisons.",
+        "Fresh contiguous league-wide final board; cutoff ties use competition ranks.",
+        "Distinct same-scale MC alternatives, no earlier board-player leak, familiar ranking comparisons.",
+        "Complete season hitter/pitcher population catalog with stable-ID collision disambiguation.",
+        "Final current-calendar semantic repair and MC answer-variety cap of3/20 applied; see final semantic and variety reports."
+      ],
+      "questionLevelVerification": "drafts/gofigure-60/review/evidence/mlb/mlb-10-verification.json",
+      "sourceReplay": "pass (frozen extraction reuse, not fresh network research)",
+      "structure": "pass",
+      "pickerCatalogProvenance": "Complete MLB Stats API 2025 regular-season hitting and pitching populations, 1470 unique stable player IDs.",
+      "uncertainties": [],
+      "editorialFamiliarBoardNames": [
+        "José Caballero",
+        "Chandler Simpson",
+        "José Ramírez",
+        "Bobby Witt Jr.",
+        "Juan Soto",
+        "Oneil Cruz",
+        "Elly De La Cruz"
+      ],
+      "finalSHA256": "3132a9f96f3f0c73bc49380e14fba66b7b353c2919cba1877aa478500d105a41",
+      "currentSemanticOverlap": "pass; zero same-year/stat/population collisions vs current resolved calendars",
+      "shippedResolver": "pass",
+      "scoring": "pass [2,2,2,4,5]",
+      "browserReview": "Root reported current phone/desktop correct+mixed play passed."
+    }
+  ],
+  "semanticOverlapReview": {
+    "status": "pass",
+    "basis": "CURRENT dist schedules resolved through harness/common.cjs active(), not frozen prior snapshots. Same year/stat/population is a semantic collision even with changed visible names, values or formatting. Team and league populations, position groups and rookies are kept explicit.",
+    "currentReleaseCount": 34,
+    "calendarHashes": {
+      "nfl": "89dc786be2444fa00e98903ec24f9f42c114df82664abbe33be44de337feb87a",
+      "mlb": "6845c5a46926735479f1967820f85bcb39aad9db34c4a2c57f4dd6c37cb79a7e"
+    },
+    "evidence": "drafts/gofigure-60/review/evidence/mlb/semantic-overlap-current.json",
+    "collisions": 0,
+    "withinBatchCollisions": 0,
+    "changes": "Replaced5 board populations and reused earlier-round datasets with unused current-calendar metrics. Changed names or formatting alone did not clear a collision."
+  },
+  "mcApproachabilityAndVarietyReview": {
+    "status": "pass",
+    "correctAnswerCounts": {
+      "Hits": 2,
+      "Home runs allowed": 1,
+      "Runs scored": 1,
+      "Wins": 1,
+      "Doubles": 3,
+      "Hits allowed": 3,
+      "Losses": 2,
+      "Strikeouts": 2,
+      "Walks issued": 1,
+      "Walks": 2,
+      "Pitching appearances": 1,
+      "RBIs": 1
+    },
+    "maximumRepeatedCorrectLabel": 3,
+    "oddOutMetricCounts": {
+      "Saves": 1,
+      "Triples": 2,
+      "Walks": 3,
+      "Stolen bases": 1,
+      "RBIs": 1,
+      "Total bases": 1,
+      "Doubles": 1
+    },
+    "basis": "Familiar named players and mixed workloads; all distractor totals independently verified and no second complete option vector matches. Avoided original order-of-magnitude giveaways. NFL choices include passing/catching/running comparisons; MLB mixes counting stats, wins/losses, homeruns allowed, pitching appearances and lighter workloads. Ranking and board populations remain source-complete.",
+    "limitations": [
+      "Editorial approachability is a reasoned review, not a claim of external user enjoyment testing. Root owns actual phone/desktop play and final admission."
+    ]
+  },
+  "checks": {
+    "sourceReplayAudit": "drafts/gofigure-60/review/evidence/mlb/source-replay-audit.json",
+    "sourceManifest": "drafts/gofigure-60/review/evidence/mlb/source-manifest.json",
+    "semanticOverlapCurrent": "drafts/gofigure-60/review/evidence/mlb/semantic-overlap-current.json",
+    "mcVarietyFinal": "drafts/gofigure-60/review/evidence/mlb/mc-variety-final.json",
+    "resolverAndScoring": "drafts/gofigure-60/review/evidence/mlb/resolver-scoring.json",
+    "browserReview": "PASS by root attestation: all20 sports editions, phone/desktop correct+mixed,80/80 complete sessions."
+  },
+  "finalCandidateHashes": [
+    {
+      "reviewKey": "mlb-01",
+      "sha256": "9c33e520c0628326e4a2be2e3fc12754967f9f58d2a129ce83bfd8e94f64907e"
+    },
+    {
+      "reviewKey": "mlb-02",
+      "sha256": "f22d6d7d4396d8f21cbbe7219ba69694e69b58dfb35214df38ace590adfb7645"
+    },
+    {
+      "reviewKey": "mlb-03",
+      "sha256": "535143b513a7d47a2ffe54b0fb827cf901a68476ff88ff6e8f1ef90e99631328"
+    },
+    {
+      "reviewKey": "mlb-04",
+      "sha256": "011e09ddc8b20f5f405273c0920d0961772f1808579c0d23af71749085dbd652"
+    },
+    {
+      "reviewKey": "mlb-05",
+      "sha256": "685f7d2777e43a873b3ed19dd46203b9bdc03edd4902493bdb292d95d463cbc8"
+    },
+    {
+      "reviewKey": "mlb-06",
+      "sha256": "a00195d81c02dbea135425d615856564cff0bcd3fde0e9750ec4baa6f46b2a39"
+    },
+    {
+      "reviewKey": "mlb-07",
+      "sha256": "ae86c2f8ab43e8a23049455e2c667a35716cd2e8f5291d3c6e49d67dfb50123d"
+    },
+    {
+      "reviewKey": "mlb-08",
+      "sha256": "5bc7ef1db5a2863904d50487dcde38defe034ac58612e4a28e0469c56cf3aef7"
+    },
+    {
+      "reviewKey": "mlb-09",
+      "sha256": "8a296a9a4bb7c152daa43af996440a8a4c30769556b88e4a8e18fe792863897d"
+    },
+    {
+      "reviewKey": "mlb-10",
+      "sha256": "3132a9f96f3f0c73bc49380e14fba66b7b353c2919cba1877aa478500d105a41"
+    }
+  ],
+  "sourceReplayCounts": {
+    "displayedValues": 241,
+    "alternativeValues": 240
+  },
+  "status": "Final source, semantic-overlap, editorial-variety and shipped-resolver checks pass. Root reported all20 sports phone/desktop correct+mixed sessions80/80 passed; final admission and staging remain root-owned.",
+  "rootBrowserAttestation": {
+    "status": "pass",
+    "reportedBy": "root agent",
+    "scope": "All20 sports editions: phone and desktop, correct and mixed transcripts,80/80 full sessions passed. Root owns full browser evidence artifacts and final admission.",
+    "candidateHashes": "Current finalCandidateHashes in reports and mc-variety-final.json; every source/replay/resolver hash was checked against these exact candidate bytes."
+  },
+  "resolverCatalogFinalNote": {
+    "resolverSHA256": "6fc522abf3108e45f097a813741fc4d0227eb654a1cdcceb95a303acc0e54690",
+    "scorerSHA256": "2ee554e49af22942841fbd58cc5be8bc210ad633d3e050394a54e3b1bb653c77",
+    "uiHash": "a42744ae5ee8c692c8fcf02e0de18f83b8a47dfa40b2027a890f2703bb5ee1d6",
+    "catalogs": "Full per-season stable-ID populations; root guessNames preserved; names, saved aliases and qualified duplicate people all resolve correctly.",
+    "boardNamesChecked": 71,
+    "aliasesChecked": 57,
+    "finalCandidateHashes": [
+      {
+        "reviewKey": "mlb-01",
+        "sha256": "9c33e520c0628326e4a2be2e3fc12754967f9f58d2a129ce83bfd8e94f64907e"
+      },
+      {
+        "reviewKey": "mlb-02",
+        "sha256": "f22d6d7d4396d8f21cbbe7219ba69694e69b58dfb35214df38ace590adfb7645"
+      },
+      {
+        "reviewKey": "mlb-03",
+        "sha256": "535143b513a7d47a2ffe54b0fb827cf901a68476ff88ff6e8f1ef90e99631328"
+      },
+      {
+        "reviewKey": "mlb-04",
+        "sha256": "011e09ddc8b20f5f405273c0920d0961772f1808579c0d23af71749085dbd652"
+      },
+      {
+        "reviewKey": "mlb-05",
+        "sha256": "685f7d2777e43a873b3ed19dd46203b9bdc03edd4902493bdb292d95d463cbc8"
+      },
+      {
+        "reviewKey": "mlb-06",
+        "sha256": "a00195d81c02dbea135425d615856564cff0bcd3fde0e9750ec4baa6f46b2a39"
+      },
+      {
+        "reviewKey": "mlb-07",
+        "sha256": "ae86c2f8ab43e8a23049455e2c667a35716cd2e8f5291d3c6e49d67dfb50123d"
+      },
+      {
+        "reviewKey": "mlb-08",
+        "sha256": "5bc7ef1db5a2863904d50487dcde38defe034ac58612e4a28e0469c56cf3aef7"
+      },
+      {
+        "reviewKey": "mlb-09",
+        "sha256": "8a296a9a4bb7c152daa43af996440a8a4c30769556b88e4a8e18fe792863897d"
+      },
+      {
+        "reviewKey": "mlb-10",
+        "sha256": "3132a9f96f3f0c73bc49380e14fba66b7b353c2919cba1877aa478500d105a41"
+      }
+    ]
+  }
+}

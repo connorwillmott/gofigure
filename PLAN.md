@@ -1,5 +1,14 @@
 # Go Figure roadmap
 
+## December 14 · 60-edition handoff intake
+- Reviewed the pinned `gofigure-60-handoff` archive without merging its unverified payloads. Admit 38 editions: World 6, Pop Culture 5, History 3, Nature & Science 4, NFL 10 and MLB 10. Quarantine 22 with explicit reasons; original 13 handoff files are unchanged. Existing 437 public JSON payloads and every assigned date are protected by hashes/prefix checks.
+- Passing editions append after the existing queues: World through January 7, Pop Culture January 3, History December 21, Nature & Science December 23, NFL February 1 and MLB January 18. No current puzzle, score, save key, account or database change. Full review and exact shortfall: `content/gofigure-60-publication/REVIEW.md`.
+- All 60 final drafts have 240 phone/desktop correct/mixed playthroughs. Admitted editions also run through normal dated catalogs, choose-four flow and client/server hash/score checks. Sources are pinned per round; unchanged factual reviews carry forward while CI checks current UI. Source archives hydrate offline; hashes and stale-review guards reject altered evidence, candidates, runtime transforms and schedule assignments. Final results:328 unit/API,617 shared browser cases,152 admitted public-catalog sessions,22 catalog commands, and698 offline source files cleanly extracted. Results are saved with the review.
+
+## Picture announcement — December15 Pacific
+- Approved one-time prompt appears after the four scored games, on the final scorecard or home. Only signed-in players who have never set a photo/avatar qualify. Choose picture opens the existing picker directly; Not now, close, Escape and outside tap dismiss. Account-wide atomic offers and a per-account browser marker prevent repeat prompts across devices.
+- Waits behind achievements and open dialogs, respects account/day changes, and stays optional when offline. No scoring or daily-content changes. Hosted additive migration `20261215002913_avatar_announcement` preserves all18 profiles,248 results and12 selections byte-for-byte; no real notice was claimed during testing.
+
 ## Avatar follow-up — approved release
 - Added the ten approved illustrations, including the simplified Top banana, to the shared twenty-avatar catalog and picker. Original artwork/IDs are unchanged. A narrow constraint migration accepts the new IDs while retaining photo ownership, UUID, file-extension and version checks. Hosted version `20261214221636_more_player_avatars` is applied; hashes confirm all 18 profiles, 248 results and 12 game selections are preserved.
 - Initials now use a centered capital-letter baseline with no extra tracking. The account sharing-info control uses one SVG instead of separately positioned type and a CSS circle. Public pages, inline leaderboards and source templates use fresh asset versions.

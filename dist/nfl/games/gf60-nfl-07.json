@@ -1,0 +1,428 @@
+{
+  "id": "GF60-NFL-07",
+  "reviewKey": "nfl-07",
+  "revision": 1,
+  "theme": "2024 · Ground game",
+  "entity": "player",
+  "questions": [
+    {
+      "type": "choice",
+      "answer": "Completions of 20+ yards",
+      "rows": [
+        [
+          "",
+          "Patrick Mahomes",
+          "40"
+        ],
+        [
+          "",
+          "Dak Prescott",
+          "23"
+        ],
+        [
+          "",
+          "Anthony Richardson",
+          "28"
+        ],
+        [
+          "",
+          "Russell Wilson",
+          "40"
+        ]
+      ],
+      "year": 2024,
+      "sourceMetric": "passing_20",
+      "sourceScope": "QB",
+      "playerIds": [
+        "00-0033873",
+        "00-0033077",
+        "00-0039164",
+        "00-0029263"
+      ],
+      "questionNote": "Quarterbacks · 2024 regular season",
+      "detail": "NFL · 2024 regular season.",
+      "options": [
+        "Completions of 20+ yards",
+        "Passing touchdowns",
+        "Passing interceptions",
+        "Times sacked"
+      ],
+      "entityPlural": "players",
+      "prompt": "What do the numbers show?",
+      "alternativeStats": {
+        "passing_tds": [
+          26,
+          11,
+          8,
+          16
+        ],
+        "passing_interceptions": [
+          11,
+          8,
+          12,
+          5
+        ],
+        "sacks_suffered": [
+          36,
+          21,
+          14,
+          33
+        ]
+      },
+      "source": "https://www.nfl.com/stats/player-stats/category/passing/2024/REG/all/passingtouchdowns/DESC",
+      "attribution": "NFL official regular-season statistics",
+      "additionalSources": [
+        {
+          "label": "Official NFL statistics",
+          "url": "https://www.nfl.com/players/dak-prescott/stats/career"
+        },
+        {
+          "label": "Official NFL statistics",
+          "url": "https://www.nfl.com/players/anthony-richardson/stats/career"
+        }
+      ],
+      "officialEvidence": {
+        "00-0033873": "https://www.nfl.com/stats/player-stats/category/passing/2024/REG/all/passingtouchdowns/DESC",
+        "00-0033077": "https://www.nfl.com/players/dak-prescott/stats/career",
+        "00-0039164": "https://www.nfl.com/players/anthony-richardson/stats/career",
+        "00-0029263": "https://www.nfl.com/stats/player-stats/category/passing/2024/REG/all/passingtouchdowns/DESC"
+      },
+      "sourceKeys": [
+        "gf60-nfl-07-q1"
+      ],
+      "sourceVersions": {
+        "gf60-nfl-07-q1": "393a938d2076f74f0d62ff624a0e1d76deb827928c62d530c094bebdee9ef9b1"
+      }
+    },
+    {
+      "type": "choice",
+      "answer": "Receiving touchdowns",
+      "rows": [
+        [
+          "",
+          "Tony Pollard",
+          "0"
+        ],
+        [
+          "",
+          "James Cook",
+          "2"
+        ],
+        [
+          "",
+          "Travis Etienne",
+          "0"
+        ],
+        [
+          "",
+          "Rachaad White",
+          "6"
+        ]
+      ],
+      "year": 2024,
+      "sourceMetric": "receiving_tds",
+      "sourceScope": "RB",
+      "playerIds": [
+        "00-0035261",
+        "00-0037248",
+        "00-0036973",
+        "00-0037256"
+      ],
+      "questionNote": "Running backs · 2024 regular season",
+      "detail": "NFL · 2024 regular season.",
+      "options": [
+        "Receiving touchdowns",
+        "Rushing touchdowns",
+        "Catches of 40+ yards",
+        "Runs of 20+ yards"
+      ],
+      "entityPlural": "players",
+      "prompt": "What do the numbers show?",
+      "alternativeStats": {
+        "rushing_tds": [
+          5,
+          16,
+          2,
+          3
+        ],
+        "receiving_40": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "rushing_20": [
+          6,
+          6,
+          2,
+          2
+        ]
+      },
+      "source": "https://www.nfl.com/players/tony-pollard/stats/career",
+      "attribution": "NFL official regular-season statistics",
+      "additionalSources": [
+        {
+          "label": "Official NFL statistics",
+          "url": "https://www.nfl.com/players/james-cook/stats/career"
+        },
+        {
+          "label": "Official NFL statistics",
+          "url": "https://www.nfl.com/players/travis-etienne/stats/career"
+        },
+        {
+          "label": "Official NFL statistics",
+          "url": "https://www.nfl.com/players/rachaad-white/stats/career"
+        }
+      ],
+      "officialEvidence": {
+        "00-0035261": "https://www.nfl.com/players/tony-pollard/stats/career",
+        "00-0037248": "https://www.nfl.com/players/james-cook/stats/career",
+        "00-0036973": "https://www.nfl.com/players/travis-etienne/stats/career",
+        "00-0037256": "https://www.nfl.com/players/rachaad-white/stats/career"
+      },
+      "sourceKeys": [
+        "gf60-nfl-07-q2"
+      ],
+      "sourceVersions": {
+        "gf60-nfl-07-q2": "7ae5c8de61afc0c8f44d0874c160489ac5d81ac6a0541efe3bba35247803f856"
+      }
+    },
+    {
+      "type": "odd-one-out",
+      "answer": "Carries",
+      "rows": [
+        [
+          "",
+          "Jalen Hurts",
+          "150"
+        ],
+        [
+          "",
+          "Josh Allen",
+          "102"
+        ],
+        [
+          "",
+          "Jayden Daniels",
+          "148"
+        ],
+        [
+          "",
+          "Lamar Jackson",
+          "139"
+        ]
+      ],
+      "year": 2024,
+      "sourceMetric": "carries",
+      "sourceScope": "QB",
+      "playerIds": [
+        "00-0036389",
+        "00-0034857",
+        "00-0039910",
+        "00-0034796"
+      ],
+      "questionNote": "Quarterbacks · 2024 regular season",
+      "detail": "NFL · 2024 regular season. Aaron Rodgers had 22; every other player had at least 102.",
+      "options": [],
+      "entityPlural": "players",
+      "prompt": "Which player had the fewest carries?",
+      "oddRule": "Fewest carries",
+      "oddPlayerId": "00-0023459",
+      "oddOut": {
+        "country": "Aaron Rodgers",
+        "flag": "",
+        "value": "22"
+      },
+      "oddThreshold": 102,
+      "source": "https://www.nfl.com/players/jalen-hurts/stats/career",
+      "attribution": "NFL official regular-season statistics",
+      "additionalSources": [
+        {
+          "label": "Official NFL statistics",
+          "url": "https://www.nfl.com/players/josh-allen/stats/career"
+        },
+        {
+          "label": "Official NFL statistics",
+          "url": "https://www.nfl.com/stats/player-stats/category/rushing/2024/REG/all/rushingyards/DESC"
+        }
+      ],
+      "officialEvidence": {
+        "00-0036389": "https://www.nfl.com/players/jalen-hurts/stats/career",
+        "00-0034857": "https://www.nfl.com/players/josh-allen/stats/career",
+        "00-0039910": "https://www.nfl.com/stats/player-stats/category/rushing/2024/REG/all/rushingyards/DESC",
+        "00-0034796": "https://www.nfl.com/stats/player-stats/category/rushing/2024/REG/all/rushingyards/DESC"
+      },
+      "comparisonPrompt": "Who had the fewest?",
+      "comparisonLabel": "Carries · Quarterbacks · 2024 regular season",
+      "comparisonOrderLabel": "Highest to lowest",
+      "comparisonResult": "Fewest",
+      "sourceKeys": [
+        "gf60-nfl-07-q3"
+      ],
+      "sourceVersions": {
+        "gf60-nfl-07-q3": "f751123f8e279643a368edc0ebca911b2620e7b5fc14e7e1cba32d3e8d1f8865"
+      }
+    },
+    {
+      "type": "ranking",
+      "answer": "Receiving touchdowns",
+      "rows": [
+        [
+          "",
+          "George Kittle",
+          "8"
+        ],
+        [
+          "",
+          "Sam LaPorta",
+          "7"
+        ],
+        [
+          "",
+          "Brock Bowers",
+          "5"
+        ],
+        [
+          "",
+          "Trey McBride",
+          "2"
+        ]
+      ],
+      "year": 2024,
+      "sourceMetric": "receiving_tds",
+      "sourceScope": "TE",
+      "playerIds": [
+        "00-0033288",
+        "00-0039065",
+        "00-0039338",
+        "00-0037744"
+      ],
+      "questionNote": "Most to fewest",
+      "detail": "NFL · 2024 regular season.",
+      "options": [],
+      "entityPlural": "players",
+      "prompt": "Rank from most to fewest receiving touchdowns",
+      "rankingTitle": "Receiving touchdowns · 2024 regular season",
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "source": "https://www.nfl.com/stats/player-stats/category/receiving/2024/REG/all/receivingreceptions/DESC",
+      "attribution": "NFL official regular-season statistics",
+      "additionalSources": [
+        {
+          "label": "Official NFL statistics",
+          "url": "https://www.nfl.com/players/sam-laporta/stats/career"
+        }
+      ],
+      "officialEvidence": {
+        "00-0039338": "https://www.nfl.com/stats/player-stats/category/receiving/2024/REG/all/receivingreceptions/DESC",
+        "00-0037744": "https://www.nfl.com/stats/player-stats/category/receiving/2024/REG/all/receivingreceptions/DESC",
+        "00-0033288": "https://www.nfl.com/stats/player-stats/category/receiving/2024/REG/all/receivingreceptions/DESC",
+        "00-0039065": "https://www.nfl.com/players/sam-laporta/stats/career"
+      },
+      "sourceKeys": [
+        "gf60-nfl-07-q4"
+      ],
+      "sourceVersions": {
+        "gf60-nfl-07-q4": "9b4c6f0c42febe2d2f5762bd14a421c806254632cd8e9e20fdcdd68748171918"
+      }
+    },
+    {
+      "type": "country-board",
+      "answer": "Rushing yards",
+      "rows": [
+        [
+          "",
+          "Saquon Barkley",
+          "2,005",
+          1
+        ],
+        [
+          "",
+          "Derrick Henry",
+          "1,921",
+          2
+        ],
+        [
+          "",
+          "Bijan Robinson",
+          "1,456",
+          3
+        ],
+        [
+          "",
+          "Jonathan Taylor",
+          "1,431",
+          4
+        ],
+        [
+          "",
+          "Jahmyr Gibbs",
+          "1,412",
+          5
+        ],
+        [
+          "",
+          "Josh Jacobs",
+          "1,329",
+          6
+        ],
+        [
+          "",
+          "Kyren Williams",
+          "1,299",
+          7
+        ]
+      ],
+      "year": 2024,
+      "sourceMetric": "rushing_yards",
+      "sourceScope": "NFL",
+      "playerIds": [
+        "00-0034844",
+        "00-0032764",
+        "00-0038542",
+        "00-0036223",
+        "00-0039139",
+        "00-0035700",
+        "00-0037840"
+      ],
+      "questionNote": "Running backs · 2024 regular season",
+      "detail": "NFL · 2024 regular season. Complete league-wide board for the stated position; every tie at the cutoff is included. Equal ranks mean a tie.",
+      "options": [],
+      "entityPlural": "players",
+      "boardLimit": 7,
+      "prompt": "Name the 7 NFL players with the most rushing yards in 2024.",
+      "boardTitle": "Top 7 players · rushing yards · 2024 regular season",
+      "boardHintNote": "All ties at the cutoff are included.",
+      "source": "https://www.nfl.com/stats/player-stats/category/rushing/2024/REG/all/rushingyards/DESC",
+      "attribution": "NFL official regular-season statistics",
+      "additionalSources": [],
+      "officialEvidence": {
+        "00-0032764": "https://www.nfl.com/stats/player-stats/category/rushing/2024/REG/all/rushingyards/DESC",
+        "00-0034844": "https://www.nfl.com/stats/player-stats/category/rushing/2024/REG/all/rushingyards/DESC",
+        "00-0035700": "https://www.nfl.com/stats/player-stats/category/rushing/2024/REG/all/rushingyards/DESC",
+        "00-0036223": "https://www.nfl.com/stats/player-stats/category/rushing/2024/REG/all/rushingyards/DESC",
+        "00-0037840": "https://www.nfl.com/stats/player-stats/category/rushing/2024/REG/all/rushingyards/DESC",
+        "00-0038542": "https://www.nfl.com/stats/player-stats/category/rushing/2024/REG/all/rushingyards/DESC",
+        "00-0039139": "https://www.nfl.com/stats/player-stats/category/rushing/2024/REG/all/rushingyards/DESC"
+      },
+      "sourceKeys": [
+        "gf60-nfl-07-q5"
+      ],
+      "sourceVersions": {
+        "gf60-nfl-07-q5": "42f199f9e3efdc2a558916c0304892d08d49682e0b7f8852b4fc1034ddfcb334"
+      }
+    }
+  ],
+  "aliases": {
+    "pat mahomes": "patrick mahomes",
+    "aj brown": "a j brown",
+    "tj hockenson": "t j hockenson"
+  },
+  "entities": "players",
+  "literalAliases": {},
+  "playerCatalog": "players/gf60-nfl-07.json"
+}

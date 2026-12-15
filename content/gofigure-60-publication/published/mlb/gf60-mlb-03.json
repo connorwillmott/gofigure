@@ -1,0 +1,356 @@
+{
+  "id": "GF60-MLB-03",
+  "reviewKey": "mlb-03",
+  "revision": 1,
+  "theme": "2018 · Crossing home plate",
+  "entity": "player",
+  "questions": [
+    {
+      "type": "choice",
+      "answer": "Doubles",
+      "rows": [
+        [
+          "",
+          "Freddie Freeman",
+          "44"
+        ],
+        [
+          "",
+          "Bryce Harper",
+          "34"
+        ],
+        [
+          "",
+          "Shohei Ohtani",
+          "21"
+        ],
+        [
+          "",
+          "Albert Pujols",
+          "20"
+        ]
+      ],
+      "year": 2018,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=season&group=hitting&season=2018&sportIds=1&gameType=R&limit=2000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "sourceQuery": "hitting-2018",
+      "statKey": "doubles",
+      "playerIds": [
+        518692,
+        547180,
+        660271,
+        405395
+      ],
+      "questionNote": "MLB · 2018 regular season",
+      "detail": "MLB · 2018 regular season.",
+      "options": [
+        "Doubles",
+        "Home runs",
+        "Walks",
+        "Stolen bases"
+      ],
+      "entityPlural": "players",
+      "prompt": "What do the numbers show?",
+      "alternativeStats": {
+        "homeRuns": [
+          23,
+          34,
+          22,
+          19
+        ],
+        "baseOnBalls": [
+          76,
+          130,
+          37,
+          28
+        ],
+        "stolenBases": [
+          10,
+          13,
+          10,
+          1
+        ]
+      },
+      "sourceKeys": [
+        "gf60-mlb-03-q1"
+      ],
+      "sourceVersions": {
+        "gf60-mlb-03-q1": "4c8ddd9412f590cb4124471cd598ea1e4570d2b0644eda61c0343263b6885d71"
+      }
+    },
+    {
+      "type": "choice",
+      "answer": "Hits allowed",
+      "rows": [
+        [
+          "",
+          "Chris Sale",
+          "102"
+        ],
+        [
+          "",
+          "Michael Wacha",
+          "68"
+        ],
+        [
+          "",
+          "Shohei Ohtani",
+          "38"
+        ],
+        [
+          "",
+          "Craig Kimbrel",
+          "31"
+        ]
+      ],
+      "year": 2018,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=season&group=pitching&season=2018&sportIds=1&gameType=R&limit=2000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "sourceQuery": "pitching-2018",
+      "statKey": "p_hits",
+      "playerIds": [
+        519242,
+        608379,
+        660271,
+        518886
+      ],
+      "questionNote": "MLB · 2018 regular season",
+      "detail": "MLB · 2018 regular season.",
+      "options": [
+        "Hits allowed",
+        "Strikeouts",
+        "Innings pitched",
+        "Walks issued"
+      ],
+      "entityPlural": "players",
+      "prompt": "What do the numbers show?",
+      "alternativeStats": {
+        "p_strikeOuts": [
+          237,
+          71,
+          63,
+          96
+        ],
+        "p_inningsPitched": [
+          "158.0",
+          "84.1",
+          "51.2",
+          "62.1"
+        ],
+        "p_baseOnBalls": [
+          34,
+          36,
+          22,
+          31
+        ]
+      },
+      "sourceKeys": [
+        "gf60-mlb-03-q2"
+      ],
+      "sourceVersions": {
+        "gf60-mlb-03-q2": "9dfdfc2bb0c6b51052ff6f27ce7298f36f2136e83c248639efd8fee6ca15a536"
+      }
+    },
+    {
+      "type": "odd-one-out",
+      "answer": "Walks",
+      "rows": [
+        [
+          "",
+          "Mike Trout",
+          "122"
+        ],
+        [
+          "",
+          "Jose Altuve",
+          "55"
+        ],
+        [
+          "",
+          "Trea Turner",
+          "69"
+        ],
+        [
+          "",
+          "Andrew McCutchen",
+          "95"
+        ]
+      ],
+      "year": 2018,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=season&group=hitting&season=2018&sportIds=1&gameType=R&limit=2000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "sourceQuery": "hitting-2018",
+      "statKey": "baseOnBalls",
+      "playerIds": [
+        545361,
+        514888,
+        607208,
+        457705
+      ],
+      "questionNote": "MLB · 2018 regular season",
+      "detail": "MLB · 2018 regular season. Miguel Cabrera had 22; each other player had at least 55.",
+      "options": [],
+      "entityPlural": "players",
+      "prompt": "Which player had the fewest walks?",
+      "oddRule": "Fewest walks",
+      "oddOut": {
+        "country": "Miguel Cabrera",
+        "flag": "",
+        "value": "22"
+      },
+      "oddPlayerId": 408234,
+      "oddThreshold": 55,
+      "comparisonPrompt": "Who had the fewest?",
+      "comparisonLabel": "Walks · MLB · 2018 regular season",
+      "comparisonOrderLabel": "Highest to lowest",
+      "comparisonResult": "Fewest",
+      "sourceKeys": [
+        "gf60-mlb-03-q3"
+      ],
+      "sourceVersions": {
+        "gf60-mlb-03-q3": "4c8ddd9412f590cb4124471cd598ea1e4570d2b0644eda61c0343263b6885d71"
+      }
+    },
+    {
+      "type": "ranking",
+      "answer": "Innings pitched",
+      "rows": [
+        [
+          "",
+          "Max Scherzer",
+          "220.2"
+        ],
+        [
+          "",
+          "Zack Greinke",
+          "207.2"
+        ],
+        [
+          "",
+          "Jon Lester",
+          "181.2"
+        ],
+        [
+          "",
+          "Corbin Burnes",
+          "38.0"
+        ]
+      ],
+      "year": 2018,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=season&group=pitching&season=2018&sportIds=1&gameType=R&limit=2000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "sourceQuery": "pitching-2018",
+      "statKey": "p_inningsPitched",
+      "playerIds": [
+        453286,
+        425844,
+        452657,
+        669203
+      ],
+      "questionNote": "Most to fewest",
+      "detail": "MLB · 2018 regular season. .1 and .2 mean one and two outs.",
+      "options": [],
+      "entityPlural": "players",
+      "rankingTitle": "Innings pitched · 2018 regular season",
+      "prompt": "Rank from most to fewest innings pitched",
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "sourceKeys": [
+        "gf60-mlb-03-q4"
+      ],
+      "sourceVersions": {
+        "gf60-mlb-03-q4": "9dfdfc2bb0c6b51052ff6f27ce7298f36f2136e83c248639efd8fee6ca15a536"
+      }
+    },
+    {
+      "type": "country-board",
+      "answer": "Runs scored",
+      "rows": [
+        [
+          "",
+          "Francisco Lindor",
+          "129",
+          1
+        ],
+        [
+          "",
+          "Mookie Betts",
+          "129",
+          1
+        ],
+        [
+          "",
+          "Charlie Blackmon",
+          "119",
+          3
+        ],
+        [
+          "",
+          "Christian Yelich",
+          "118",
+          4
+        ],
+        [
+          "",
+          "J.D. Martinez",
+          "111",
+          5
+        ],
+        [
+          "",
+          "Matt Carpenter",
+          "111",
+          5
+        ],
+        [
+          "",
+          "José Ramírez",
+          "110",
+          7
+        ]
+      ],
+      "year": 2018,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=season&group=hitting&season=2018&sportIds=1&gameType=R&limit=2000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "sourceQuery": "hitting-2018",
+      "statKey": "runs",
+      "playerIds": [
+        596019,
+        605141,
+        453568,
+        592885,
+        502110,
+        572761,
+        608070
+      ],
+      "questionNote": "MLB · 2018 regular season",
+      "detail": "MLB · 2018 regular season. Complete league-wide board, including every tie at the cutoff. Equal ranks mean a tie.",
+      "options": [],
+      "entityPlural": "players",
+      "boardLimit": 7,
+      "prompt": "Name the 7 MLB players with the most runs scored in 2018.",
+      "boardTitle": "Top 7 MLB hitters · runs scored · 2018 regular season",
+      "boardHintNote": "All ties at the cutoff are included.",
+      "sourceKeys": [
+        "gf60-mlb-03-q5"
+      ],
+      "sourceVersions": {
+        "gf60-mlb-03-q5": "4c8ddd9412f590cb4124471cd598ea1e4570d2b0644eda61c0343263b6885d71"
+      }
+    }
+  ],
+  "aliases": {
+    "dee gordon": "dee strange gordon",
+    "javy baez": "javier baez",
+    "jose ramirez": "jose ramirez",
+    "ronald acuna": "ronald acuna jr",
+    "jose abreu": "jose abreu"
+  },
+  "entities": "players",
+  "literalAliases": {},
+  "playerCatalog": "players/gf60-mlb-03.json"
+}

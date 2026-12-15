@@ -1,0 +1,4108 @@
+{
+  "reviewedAt": "2026-12-14",
+  "scope": "Source and editorial decisions only. Final admission also requires root overlap, alias resolution and actual phone/desktop UI; a PASS here does not certify those gates.",
+  "editions": [
+    {
+      "reviewKey": "world-01",
+      "id": "GF60-WORLD-01",
+      "theme": "Doctors and Hospitals",
+      "status": "PASS",
+      "changes": [
+        "Removed literal MC answer from questionNote; years remain visible.",
+        "Rebuilt displayed values from full official same-year responses; one decimal throughout.",
+        "Expanded both MC samples to ten diverse reporting countries and set clueSample=true.",
+        "Final header pass: Q3 answer field contains compared metric, with correct country retained solely in oddOut.country.",
+        "Final distractor pass: all MC options now fit the edition’s theme using distinct familiar interpretations on plausible numeric scales. Source facts, years, values and correct answers unchanged."
+      ],
+      "issues": [],
+      "questions": [
+        {
+          "round": 1,
+          "indicatorCode": "SH.MED.BEDS.ZS",
+          "year": 2022,
+          "rawResponse": "drafts/gofigure-60/review/evidence/world/SH.MED.BEDS.ZS-2022.json",
+          "receipt": "drafts/gofigure-60/review/evidence/world/SH.MED.BEDS.ZS-2022.receipt.json",
+          "sha256": "f43672d69e2f92d2ef328ad0f4951b6b62d501a276defd5aa7b0680f92c17057",
+          "eligibleReportingCountriesAndTerritories": 111,
+          "verification": [
+            "All ten sample rows replay against saved same-year official observations."
+          ],
+          "displayedObservations": [
+            {
+              "name": "South Korea",
+              "iso3": "KOR",
+              "iso2": "KR",
+              "rawValue": 12.81,
+              "footnote": ""
+            },
+            {
+              "name": "China",
+              "iso3": "CHN",
+              "iso2": "CN",
+              "rawValue": 5.38,
+              "footnote": ""
+            },
+            {
+              "name": "Italy",
+              "iso3": "ITA",
+              "iso2": "IT",
+              "rawValue": 3.06,
+              "footnote": ""
+            },
+            {
+              "name": "United Kingdom",
+              "iso3": "GBR",
+              "iso2": "GB",
+              "rawValue": 2.42,
+              "footnote": ""
+            },
+            {
+              "name": "United States",
+              "iso3": "USA",
+              "iso2": "US",
+              "rawValue": 2.68,
+              "footnote": ""
+            },
+            {
+              "name": "Japan",
+              "iso3": "JPN",
+              "iso2": "JP",
+              "rawValue": 12.59,
+              "footnote": ""
+            },
+            {
+              "name": "Germany",
+              "iso3": "DEU",
+              "iso2": "DE",
+              "rawValue": 7.64,
+              "footnote": ""
+            },
+            {
+              "name": "Mexico",
+              "iso3": "MEX",
+              "iso2": "MX",
+              "rawValue": 1.01,
+              "footnote": ""
+            },
+            {
+              "name": "France",
+              "iso3": "FRA",
+              "iso2": "FR",
+              "rawValue": 5.65,
+              "footnote": ""
+            },
+            {
+              "name": "Canada",
+              "iso3": "CAN",
+              "iso2": "CA",
+              "rawValue": 2.54,
+              "footnote": ""
+            }
+          ],
+          "questionContentSha256": "c6faf6bd300be2f1cc72e1cf9b190f247d43984a2dd5f79d97963e7b3d80607c",
+          "distractorEditorialVerification": {
+            "options": [
+              "Hospital beds per 1,000 people",
+              "Nurses and midwives per 1,000 people",
+              "Hospital admissions per 100 people",
+              "Health spending as a share of the economy (%)"
+            ],
+            "factsChanged": false,
+            "basis": "All options concern the same theme and can use the displayed scale; incorrect interpretations are not assertions of those countries’ actual alternate statistics. Options have different substantive numerators/entities and do not reveal the metric through a unit header."
+          }
+        },
+        {
+          "round": 2,
+          "indicatorCode": "SH.XPD.CHEX.GD.ZS",
+          "year": 2023,
+          "rawResponse": "drafts/gofigure-60/review/evidence/world/SH.XPD.CHEX.GD.ZS-2023.json",
+          "receipt": "drafts/gofigure-60/review/evidence/world/SH.XPD.CHEX.GD.ZS-2023.receipt.json",
+          "sha256": "03a3bc1a2054b1a8f77384e9f08febc657f16897a9737dd40b40712a242a31e9",
+          "eligibleReportingCountriesAndTerritories": 192,
+          "verification": [
+            "All ten sample rows replay against saved same-year official observations."
+          ],
+          "displayedObservations": [
+            {
+              "name": "India",
+              "iso3": "IND",
+              "iso2": "IN",
+              "rawValue": 3.33944035,
+              "footnote": ""
+            },
+            {
+              "name": "Japan",
+              "iso3": "JPN",
+              "iso2": "JP",
+              "rawValue": 10.73979473,
+              "footnote": ""
+            },
+            {
+              "name": "Turkey",
+              "iso3": "TUR",
+              "iso2": "TR",
+              "rawValue": 4.27524424,
+              "footnote": ""
+            },
+            {
+              "name": "Russia",
+              "iso3": "RUS",
+              "iso2": "RU",
+              "rawValue": 7.04438496,
+              "footnote": ""
+            },
+            {
+              "name": "United States",
+              "iso3": "USA",
+              "iso2": "US",
+              "rawValue": 16.69414902,
+              "footnote": ""
+            },
+            {
+              "name": "Germany",
+              "iso3": "DEU",
+              "iso2": "DE",
+              "rawValue": 11.74428654,
+              "footnote": ""
+            },
+            {
+              "name": "Brazil",
+              "iso3": "BRA",
+              "iso2": "BR",
+              "rawValue": 9.73092747,
+              "footnote": ""
+            },
+            {
+              "name": "China",
+              "iso3": "CHN",
+              "iso2": "CN",
+              "rawValue": 5.94388866,
+              "footnote": ""
+            },
+            {
+              "name": "South Africa",
+              "iso3": "ZAF",
+              "iso2": "ZA",
+              "rawValue": 8.90966797,
+              "footnote": ""
+            },
+            {
+              "name": "Kenya",
+              "iso3": "KEN",
+              "iso2": "KE",
+              "rawValue": 4.35172892,
+              "footnote": ""
+            }
+          ],
+          "questionContentSha256": "3c8f57a19e50170e5b2a43237d3c9591f926f81ac5741780f3895fc831cb99c2",
+          "distractorEditorialVerification": {
+            "options": [
+              "Health spending as a share of the economy (%)",
+              "Adults with diabetes (%)",
+              "Adults who smoke (%)",
+              "Babies born early (%)"
+            ],
+            "factsChanged": false,
+            "basis": "All options concern the same theme and can use the displayed scale; incorrect interpretations are not assertions of those countries’ actual alternate statistics. Options have different substantive numerators/entities and do not reveal the metric through a unit header."
+          }
+        },
+        {
+          "round": 3,
+          "indicatorCode": "SH.MED.NUMW.P3",
+          "year": 2022,
+          "rawResponse": "drafts/gofigure-60/review/evidence/world/SH.MED.NUMW.P3-2022.json",
+          "receipt": "drafts/gofigure-60/review/evidence/world/SH.MED.NUMW.P3-2022.receipt.json",
+          "sha256": "a4595e344e64a3fa6ed24f5ba53748b0ddd5b684e8b77167290b3e5671bfd1a1",
+          "eligibleReportingCountriesAndTerritories": 126,
+          "verification": [
+            "All five values replay; outsider is strictly lowest."
+          ],
+          "displayedObservations": [
+            {
+              "name": "Ireland",
+              "iso3": "IRL",
+              "iso2": "IE",
+              "rawValue": 14.09,
+              "footnote": ""
+            },
+            {
+              "name": "Australia",
+              "iso3": "AUS",
+              "iso2": "AU",
+              "rawValue": 13.45,
+              "footnote": ""
+            },
+            {
+              "name": "Germany",
+              "iso3": "DEU",
+              "iso2": "DE",
+              "rawValue": 12.25,
+              "footnote": ""
+            },
+            {
+              "name": "New Zealand",
+              "iso3": "NZL",
+              "iso2": "NZ",
+              "rawValue": 11.86,
+              "footnote": ""
+            },
+            {
+              "name": "Bangladesh",
+              "iso3": "BGD",
+              "iso2": "BD",
+              "rawValue": 0.622,
+              "footnote": ""
+            }
+          ],
+          "questionContentSha256": "3d6c989b0395ca7fe62bc39e7f2a7d91ad4ec6e92636f4e6bd28ab5df0fb31c6",
+          "visibleMetricHeader": "Nurses and midwives per 1,000 people",
+          "correctCountryKeptInOddOut": "Bangladesh"
+        },
+        {
+          "round": 4,
+          "indicatorCode": "SP.DYN.LE00.MA.IN",
+          "year": 2024,
+          "rawResponse": "drafts/gofigure-60/review/evidence/world/SP.DYN.LE00.MA.IN-2024.json",
+          "receipt": "drafts/gofigure-60/review/evidence/world/SP.DYN.LE00.MA.IN-2024.receipt.json",
+          "sha256": "25bcc5e9b42cf85d8374e7c7cf8d36d4cd7d9ea9cf8a8124b70e078a8805935c",
+          "eligibleReportingCountriesAndTerritories": 217,
+          "verification": [
+            "All four values replay; descending order is strict."
+          ],
+          "displayedObservations": [
+            {
+              "name": "Israel",
+              "iso3": "ISR",
+              "iso2": "IL",
+              "rawValue": 81.1,
+              "footnote": ""
+            },
+            {
+              "name": "Saudi Arabia",
+              "iso3": "SAU",
+              "iso2": "SA",
+              "rawValue": 77.329,
+              "footnote": ""
+            },
+            {
+              "name": "Brazil",
+              "iso3": "BRA",
+              "iso2": "BR",
+              "rawValue": 72.95,
+              "footnote": ""
+            },
+            {
+              "name": "Indonesia",
+              "iso3": "IDN",
+              "iso2": "ID",
+              "rawValue": 69.16,
+              "footnote": ""
+            }
+          ],
+          "questionContentSha256": "71222de98c4ed1685c09815aeb1e001bf9869aeb7c58b861357e10e0fd691787"
+        },
+        {
+          "round": 5,
+          "indicatorCode": "SH.XPD.CHEX.PC.CD",
+          "year": 2023,
+          "rawResponse": "drafts/gofigure-60/review/evidence/world/SH.XPD.CHEX.PC.CD-2023.json",
+          "receipt": "drafts/gofigure-60/review/evidence/world/SH.XPD.CHEX.PC.CD-2023.receipt.json",
+          "sha256": "26b0b05b256b17172a838d74c09a0876f130a73ac6c2938c6ac8281a8bedcdff",
+          "eligibleReportingCountriesAndTerritories": 191,
+          "verification": [
+            "Displayed first10 rows replay against complete eligible same-year WDI observations.",
+            "UN-country eligibility follows shipped ISO list; aggregate groups and territories excluded.",
+            "Top7 plus cutoff checked; complete eligible rank/continent lookup remains in assistData for truthful miss feedback."
+          ],
+          "topAndCutoff": [
+            {
+              "name": "United States",
+              "iso3": "USA",
+              "iso2": "US",
+              "rawValue": 13473.19335938,
+              "footnote": ""
+            },
+            {
+              "name": "Switzerland",
+              "iso3": "CHE",
+              "iso2": "CH",
+              "rawValue": 11783.66992188,
+              "footnote": ""
+            },
+            {
+              "name": "Liechtenstein",
+              "iso3": "LIE",
+              "iso2": "LI",
+              "rawValue": 11494.95898438,
+              "footnote": ""
+            },
+            {
+              "name": "Norway",
+              "iso3": "NOR",
+              "iso2": "NO",
+              "rawValue": 8296.35546875,
+              "footnote": ""
+            },
+            {
+              "name": "Monaco",
+              "iso3": "MCO",
+              "iso2": "MC",
+              "rawValue": 8004.16845703,
+              "footnote": ""
+            },
+            {
+              "name": "Luxembourg",
+              "iso3": "LUX",
+              "iso2": "LU",
+              "rawValue": 7510.99414063,
+              "footnote": ""
+            },
+            {
+              "name": "Iceland",
+              "iso3": "ISL",
+              "iso2": "IS",
+              "rawValue": 7064.62402344,
+              "footnote": ""
+            },
+            {
+              "name": "Australia",
+              "iso3": "AUS",
+              "iso2": "AU",
+              "rawValue": 6980.38525391,
+              "footnote": ""
+            },
+            {
+              "name": "Ireland",
+              "iso3": "IRL",
+              "iso2": "IE",
+              "rawValue": 6877.9375,
+              "footnote": ""
+            },
+            {
+              "name": "Denmark",
+              "iso3": "DNK",
+              "iso2": "DK",
+              "rawValue": 6510.625,
+              "footnote": ""
+            },
+            {
+              "name": "Germany",
+              "iso3": "DEU",
+              "iso2": "DE",
+              "rawValue": 6394.62255859,
+              "footnote": ""
+            }
+          ],
+          "candidatePoolProvenance": "Full existing country-picker universe; eligible countries filtered using shipped ISO list, plus source observations and established aliases. Territories excluded from rankings. Source raw includes all countries/territories.",
+          "assistVerification": "Each ISO2 continent reuses saved UN M49 geography; rank follows full eligible same-year source order.",
+          "questionContentSha256": "a998b3762d0cbb32df2c249d205aa5f881993d705b99b4c9fb1faef86e13745e"
+        }
+      ],
+      "remainingUncertainties": [
+        "Root must complete published+queued overlap and actual phone/desktop UI review.",
+        "WDI reporting coverage is explicitly preserved; missing data is not a claim about zero."
+      ],
+      "candidatePoolProvenance": "The actual shipped country picker is the gameplay universe. Full WDI eligible-country observations and source ranks are in assistData; displayed board list is top10 only. Raw provider response retains all countries/territories, but territories are excluded from board ranks.",
+      "candidatePath": "drafts/gofigure-60/review/candidates/world/world-01.json",
+      "candidateSha256": "36909bec467ad92f5f455c7f156d4830a2d0a6dc0ae2d2caabfcd312ff2a0337"
+    },
+    {
+      "reviewKey": "world-02",
+      "id": "GF60-WORLD-02",
+      "theme": "Making a Living",
+      "status": "PASS",
+      "changes": [
+        "Removed literal MC answer from questionNote; years remain visible.",
+        "Rebuilt displayed values from full official same-year responses; one decimal throughout.",
+        "Expanded both MC samples to ten diverse reporting countries and set clueSample=true.",
+        "Final header pass: Q3 answer field contains compared metric, with correct country retained solely in oddOut.country.",
+        "Final distractor pass: all MC options now fit the edition’s theme using distinct familiar interpretations on plausible numeric scales. Source facts, years, values and correct answers unchanged."
+      ],
+      "issues": [],
+      "questions": [
+        {
+          "round": 1,
+          "indicatorCode": "SL.UEM.TOTL.ZS",
+          "year": 2024,
+          "rawResponse": "drafts/gofigure-60/review/evidence/world/SL.UEM.TOTL.ZS-2024.json",
+          "receipt": "drafts/gofigure-60/review/evidence/world/SL.UEM.TOTL.ZS-2024.receipt.json",
+          "sha256": "be933ee059ee0d03c3471c4db81fb3cbbe4dbc3ef8062e0e3aa8b8549f221a34",
+          "eligibleReportingCountriesAndTerritories": 182,
+          "verification": [
+            "All ten sample rows replay against saved same-year official observations."
+          ],
+          "displayedObservations": [
+            {
+              "name": "United Kingdom",
+              "iso3": "GBR",
+              "iso2": "GB",
+              "rawValue": 4.361,
+              "footnote": ""
+            },
+            {
+              "name": "Turkey",
+              "iso3": "TUR",
+              "iso2": "TR",
+              "rawValue": 8.8,
+              "footnote": ""
+            },
+            {
+              "name": "Canada",
+              "iso3": "CAN",
+              "iso2": "CA",
+              "rawValue": 6.351,
+              "footnote": ""
+            },
+            {
+              "name": "Japan",
+              "iso3": "JPN",
+              "iso2": "JP",
+              "rawValue": 2.5,
+              "footnote": ""
+            },
+            {
+              "name": "United States",
+              "iso3": "USA",
+              "iso2": "US",
+              "rawValue": 4.022,
+              "footnote": ""
+            },
+            {
+              "name": "Germany",
+              "iso3": "DEU",
+              "iso2": "DE",
+              "rawValue": 3.4,
+              "footnote": ""
+            },
+            {
+              "name": "Brazil",
+              "iso3": "BRA",
+              "iso2": "BR",
+              "rawValue": 6.801,
+              "footnote": ""
+            },
+            {
+              "name": "India",
+              "iso3": "IND",
+              "iso2": "IN",
+              "rawValue": 4.173,
+              "footnote": ""
+            },
+            {
+              "name": "China",
+              "iso3": "CHN",
+              "iso2": "CN",
+              "rawValue": 4.59,
+              "footnote": ""
+            },
+            {
+              "name": "South Africa",
+              "iso3": "ZAF",
+              "iso2": "ZA",
+              "rawValue": 32.279,
+              "footnote": ""
+            }
+          ],
+          "questionContentSha256": "62cd6bc485d2e705c6952007ba95997e96ef501c57b04dfa9cfba5989d1b569e",
+          "distractorEditorialVerification": {
+            "options": [
+              "Unemployment (% of labor force)",
+              "Share of jobs in farming (%)",
+              "Workers with part-time jobs (%)",
+              "Workers with a second job (%)"
+            ],
+            "factsChanged": false,
+            "basis": "All options concern the same theme and can use the displayed scale; incorrect interpretations are not assertions of those countries’ actual alternate statistics. Options have different substantive numerators/entities and do not reveal the metric through a unit header."
+          }
+        },
+        {
+          "round": 2,
+          "indicatorCode": "SL.AGR.EMPL.ZS",
+          "year": 2024,
+          "rawResponse": "drafts/gofigure-60/review/evidence/world/SL.AGR.EMPL.ZS-2024.json",
+          "receipt": "drafts/gofigure-60/review/evidence/world/SL.AGR.EMPL.ZS-2024.receipt.json",
+          "sha256": "10d37ab3d976ea4bb16786de2a7184be3d472d13ee5cf4bb778d23ab53290aec",
+          "eligibleReportingCountriesAndTerritories": 182,
+          "verification": [
+            "All ten sample rows replay against saved same-year official observations."
+          ],
+          "displayedObservations": [
+            {
+              "name": "Germany",
+              "iso3": "DEU",
+              "iso2": "DE",
+              "rawValue": 1.09309527721912,
+              "footnote": ""
+            },
+            {
+              "name": "Mexico",
+              "iso3": "MEX",
+              "iso2": "MX",
+              "rawValue": 11.6058237945043,
+              "footnote": ""
+            },
+            {
+              "name": "Italy",
+              "iso3": "ITA",
+              "iso2": "IT",
+              "rawValue": 3.42591242403986,
+              "footnote": ""
+            },
+            {
+              "name": "Australia",
+              "iso3": "AUS",
+              "iso2": "AU",
+              "rawValue": 2.2305246861444,
+              "footnote": ""
+            },
+            {
+              "name": "United States",
+              "iso3": "USA",
+              "iso2": "US",
+              "rawValue": 1.5689918084039,
+              "footnote": ""
+            },
+            {
+              "name": "Japan",
+              "iso3": "JPN",
+              "iso2": "JP",
+              "rawValue": 2.88245007613386,
+              "footnote": ""
+            },
+            {
+              "name": "Brazil",
+              "iso3": "BRA",
+              "iso2": "BR",
+              "rawValue": 7.71565234574918,
+              "footnote": ""
+            },
+            {
+              "name": "India",
+              "iso3": "IND",
+              "iso2": "IN",
+              "rawValue": 42.3547738876441,
+              "footnote": ""
+            },
+            {
+              "name": "China",
+              "iso3": "CHN",
+              "iso2": "CN",
+              "rawValue": 22.216498294765,
+              "footnote": ""
+            },
+            {
+              "name": "South Africa",
+              "iso3": "ZAF",
+              "iso2": "ZA",
+              "rawValue": 5.43899753090845,
+              "footnote": ""
+            }
+          ],
+          "questionContentSha256": "9569d2fb62f82cdcac90dd8ddef77a3c56d8259c307443d957eb3a00ab8a25be",
+          "distractorEditorialVerification": {
+            "options": [
+              "Share of jobs in farming (%)",
+              "Workers with part-time jobs (%)",
+              "Workers running their own business (%)",
+              "Share of jobs in construction (%)"
+            ],
+            "factsChanged": false,
+            "basis": "All options concern the same theme and can use the displayed scale; incorrect interpretations are not assertions of those countries’ actual alternate statistics. Options have different substantive numerators/entities and do not reveal the metric through a unit header."
+          }
+        },
+        {
+          "round": 3,
+          "indicatorCode": "SL.EMP.SELF.ZS",
+          "year": 2024,
+          "rawResponse": "drafts/gofigure-60/review/evidence/world/SL.EMP.SELF.ZS-2024.json",
+          "receipt": "drafts/gofigure-60/review/evidence/world/SL.EMP.SELF.ZS-2024.receipt.json",
+          "sha256": "a6de7653b3718974e8df85a03f2b2bf716a9dbd4354058531ff53304aa3f95a8",
+          "eligibleReportingCountriesAndTerritories": 182,
+          "verification": [
+            "All five values replay; outsider is strictly lowest."
+          ],
+          "displayedObservations": [
+            {
+              "name": "Kenya",
+              "iso3": "KEN",
+              "iso2": "KE",
+              "rawValue": 64.9453158138004,
+              "footnote": ""
+            },
+            {
+              "name": "Bangladesh",
+              "iso3": "BGD",
+              "iso2": "BD",
+              "rawValue": 61.4253013127452,
+              "footnote": ""
+            },
+            {
+              "name": "Peru",
+              "iso3": "PER",
+              "iso2": "PE",
+              "rawValue": 51.7147859636148,
+              "footnote": "Adjusted"
+            },
+            {
+              "name": "Thailand",
+              "iso3": "THA",
+              "iso2": "TH",
+              "rawValue": 50.8337580944829,
+              "footnote": "Adjusted"
+            },
+            {
+              "name": "Norway",
+              "iso3": "NOR",
+              "iso2": "NO",
+              "rawValue": 4.93816670108433,
+              "footnote": ""
+            }
+          ],
+          "questionContentSha256": "d657a71618b0593a4a6aef73cb7d40647d87173a01e2213bcbbaf86608e584a2",
+          "visibleMetricHeader": "Self-employed share of jobs (%)",
+          "correctCountryKeptInOddOut": "Norway"
+        },
+        {
+          "round": 4,
+          "indicatorCode": "SL.IND.EMPL.ZS",
+          "year": 2024,
+          "rawResponse": "drafts/gofigure-60/review/evidence/world/SL.IND.EMPL.ZS-2024.json",
+          "receipt": "drafts/gofigure-60/review/evidence/world/SL.IND.EMPL.ZS-2024.receipt.json",
+          "sha256": "e9ff5397cba939086b9723c5e351b417826a9f7e9ba9ed9b4f5d3d06a7d6fdde",
+          "eligibleReportingCountriesAndTerritories": 182,
+          "verification": [
+            "All four values replay; descending order is strict."
+          ],
+          "displayedObservations": [
+            {
+              "name": "Poland",
+              "iso3": "POL",
+              "iso2": "PL",
+              "rawValue": 30.1998893468924,
+              "footnote": ""
+            },
+            {
+              "name": "Russia",
+              "iso3": "RUS",
+              "iso2": "RU",
+              "rawValue": 25.9666861088131,
+              "footnote": ""
+            },
+            {
+              "name": "France",
+              "iso3": "FRA",
+              "iso2": "FR",
+              "rawValue": 19.5436001329131,
+              "footnote": ""
+            },
+            {
+              "name": "Netherlands",
+              "iso3": "NLD",
+              "iso2": "NL",
+              "rawValue": 14.0210093089947,
+              "footnote": ""
+            }
+          ],
+          "questionContentSha256": "9d4414747e643a465ddc854e1b4fddf9f0aa719b750387aa0f631b9e45bac4e1"
+        },
+        {
+          "round": 5,
+          "indicatorCode": "SL.TLF.TOTL.IN",
+          "year": 2024,
+          "rawResponse": "drafts/gofigure-60/review/evidence/world/SL.TLF.TOTL.IN-2024.json",
+          "receipt": "drafts/gofigure-60/review/evidence/world/SL.TLF.TOTL.IN-2024.receipt.json",
+          "sha256": "b7d4aecb97b58cddef3bc2b9b603fafea2d830c94431ccc903892d420e854450",
+          "eligibleReportingCountriesAndTerritories": 174,
+          "verification": [
+            "Displayed first10 rows replay against complete eligible same-year WDI observations.",
+            "UN-country eligibility follows shipped ISO list; aggregate groups and territories excluded.",
+            "Top7 plus cutoff checked; complete eligible rank/continent lookup remains in assistData for truthful miss feedback."
+          ],
+          "topAndCutoff": [
+            {
+              "name": "China",
+              "iso3": "CHN",
+              "iso2": "CN",
+              "rawValue": 768163717,
+              "footnote": ""
+            },
+            {
+              "name": "India",
+              "iso3": "IND",
+              "iso2": "IN",
+              "rawValue": 608500805,
+              "footnote": ""
+            },
+            {
+              "name": "United States",
+              "iso3": "USA",
+              "iso2": "US",
+              "rawValue": 174166487,
+              "footnote": ""
+            },
+            {
+              "name": "Indonesia",
+              "iso3": "IDN",
+              "iso2": "ID",
+              "rawValue": 145198137,
+              "footnote": ""
+            },
+            {
+              "name": "Nigeria",
+              "iso3": "NGA",
+              "iso2": "NG",
+              "rawValue": 113320742,
+              "footnote": ""
+            },
+            {
+              "name": "Brazil",
+              "iso3": "BRA",
+              "iso2": "BR",
+              "rawValue": 107871864,
+              "footnote": ""
+            },
+            {
+              "name": "Pakistan",
+              "iso3": "PAK",
+              "iso2": "PK",
+              "rawValue": 83217450,
+              "footnote": ""
+            },
+            {
+              "name": "Bangladesh",
+              "iso3": "BGD",
+              "iso2": "BD",
+              "rawValue": 73619393,
+              "footnote": ""
+            },
+            {
+              "name": "Russia",
+              "iso3": "RUS",
+              "iso2": "RU",
+              "rawValue": 73475298,
+              "footnote": ""
+            },
+            {
+              "name": "Japan",
+              "iso3": "JPN",
+              "iso2": "JP",
+              "rawValue": 69501768,
+              "footnote": ""
+            },
+            {
+              "name": "Mexico",
+              "iso3": "MEX",
+              "iso2": "MX",
+              "rawValue": 60887761,
+              "footnote": ""
+            }
+          ],
+          "candidatePoolProvenance": "Full existing country-picker universe; eligible countries filtered using shipped ISO list, plus source observations and established aliases. Territories excluded from rankings. Source raw includes all countries/territories.",
+          "assistVerification": "Each ISO2 continent reuses saved UN M49 geography; rank follows full eligible same-year source order.",
+          "questionContentSha256": "b343868873df8ed7609e4a1035b0d7f94b5208b2de4c71a1885e7cafa15d7fcc"
+        }
+      ],
+      "remainingUncertainties": [
+        "Root must complete published+queued overlap and actual phone/desktop UI review.",
+        "WDI reporting coverage is explicitly preserved; missing data is not a claim about zero."
+      ],
+      "candidatePoolProvenance": "The actual shipped country picker is the gameplay universe. Full WDI eligible-country observations and source ranks are in assistData; displayed board list is top10 only. Raw provider response retains all countries/territories, but territories are excluded from board ranks.",
+      "candidatePath": "drafts/gofigure-60/review/candidates/world/world-02.json",
+      "candidateSha256": "c0cc870644c1aeb1584209e58afe6ac456b006a660b0eb553edb925482631848"
+    },
+    {
+      "reviewKey": "world-03",
+      "id": "GF60-WORLD-03",
+      "theme": "Science Around the World",
+      "status": "PASS",
+      "changes": [
+        "Removed literal MC answer from questionNote; years remain visible.",
+        "Rebuilt displayed values from full official same-year responses; one decimal throughout.",
+        "Expanded both MC samples to ten diverse reporting countries and set clueSample=true.",
+        "Replaced niche secure-server odd round with resident patent applications.",
+        "Final header pass: Q3 answer field contains compared metric, with correct country retained solely in oddOut.country.",
+        "Final distractor pass: all MC options now fit the edition’s theme using distinct familiar interpretations on plausible numeric scales. Source facts, years, values and correct answers unchanged."
+      ],
+      "issues": [],
+      "questions": [
+        {
+          "round": 1,
+          "indicatorCode": "GB.XPD.RSDV.GD.ZS",
+          "year": 2019,
+          "rawResponse": "drafts/gofigure-60/review/evidence/world/GB.XPD.RSDV.GD.ZS-2019.json",
+          "receipt": "drafts/gofigure-60/review/evidence/world/GB.XPD.RSDV.GD.ZS-2019.receipt.json",
+          "sha256": "f7b707decefd2fda94d6cf90060e235bb27068497b14b006df710db7c2b1ae94",
+          "eligibleReportingCountriesAndTerritories": 98,
+          "verification": [
+            "All ten sample rows replay against saved same-year official observations."
+          ],
+          "displayedObservations": [
+            {
+              "name": "Brazil",
+              "iso3": "BRA",
+              "iso2": "BR",
+              "rawValue": 1.15115,
+              "footnote": ""
+            },
+            {
+              "name": "South Korea",
+              "iso3": "KOR",
+              "iso2": "KR",
+              "rawValue": 4.36379,
+              "footnote": ""
+            },
+            {
+              "name": "Mexico",
+              "iso3": "MEX",
+              "iso2": "MX",
+              "rawValue": 0.27629,
+              "footnote": ""
+            },
+            {
+              "name": "France",
+              "iso3": "FRA",
+              "iso2": "FR",
+              "rawValue": 2.19668,
+              "footnote": ""
+            },
+            {
+              "name": "United States",
+              "iso3": "USA",
+              "iso2": "US",
+              "rawValue": 3.14297,
+              "footnote": ""
+            },
+            {
+              "name": "Japan",
+              "iso3": "JPN",
+              "iso2": "JP",
+              "rawValue": 3.21824,
+              "footnote": ""
+            },
+            {
+              "name": "Germany",
+              "iso3": "DEU",
+              "iso2": "DE",
+              "rawValue": 3.11256,
+              "footnote": ""
+            },
+            {
+              "name": "India",
+              "iso3": "IND",
+              "iso2": "IN",
+              "rawValue": 0.65942,
+              "footnote": ""
+            },
+            {
+              "name": "China",
+              "iso3": "CHN",
+              "iso2": "CN",
+              "rawValue": 2.20144,
+              "footnote": ""
+            },
+            {
+              "name": "South Africa",
+              "iso3": "ZAF",
+              "iso2": "ZA",
+              "rawValue": 0.61304,
+              "footnote": ""
+            }
+          ],
+          "questionContentSha256": "f7f924b80d33fd1ebec947cf9cf715c07d1aab04dd28a82dfa77871a0b1632db",
+          "distractorEditorialVerification": {
+            "options": [
+              "Research spending as a share of the economy (%)",
+              "Researchers per 1,000 people",
+              "Patent applications per 1,000 people",
+              "Science graduates per 1,000 people each year"
+            ],
+            "factsChanged": false,
+            "basis": "All options concern the same theme and can use the displayed scale; incorrect interpretations are not assertions of those countries’ actual alternate statistics. Options have different substantive numerators/entities and do not reveal the metric through a unit header."
+          }
+        },
+        {
+          "round": 2,
+          "indicatorCode": "SP.POP.SCIE.RD.P6",
+          "year": 2015,
+          "rawResponse": "drafts/gofigure-60/review/evidence/world/SP.POP.SCIE.RD.P6-2015.json",
+          "receipt": "drafts/gofigure-60/review/evidence/world/SP.POP.SCIE.RD.P6-2015.receipt.json",
+          "sha256": "64583e657f27e3129444e0427f3a105a7e8c3c9df39ddfa46c958881f6b8a6ae",
+          "eligibleReportingCountriesAndTerritories": 90,
+          "verification": [
+            "All ten sample rows replay against saved same-year official observations."
+          ],
+          "displayedObservations": [
+            {
+              "name": "Spain",
+              "iso3": "ESP",
+              "iso2": "ES",
+              "rawValue": 2622.53289,
+              "footnote": ""
+            },
+            {
+              "name": "Italy",
+              "iso3": "ITA",
+              "iso2": "IT",
+              "rawValue": 2075.80841,
+              "footnote": ""
+            },
+            {
+              "name": "Netherlands",
+              "iso3": "NLD",
+              "iso2": "NL",
+              "rawValue": 4891.78146,
+              "footnote": ""
+            },
+            {
+              "name": "Turkey",
+              "iso3": "TUR",
+              "iso2": "TR",
+              "rawValue": 1136.18026,
+              "footnote": ""
+            },
+            {
+              "name": "United States",
+              "iso3": "USA",
+              "iso2": "US",
+              "rawValue": 3949.66371,
+              "footnote": ""
+            },
+            {
+              "name": "Japan",
+              "iso3": "JPN",
+              "iso2": "JP",
+              "rawValue": 5198.48902,
+              "footnote": ""
+            },
+            {
+              "name": "Germany",
+              "iso3": "DEU",
+              "iso2": "DE",
+              "rawValue": 4755.29531,
+              "footnote": ""
+            },
+            {
+              "name": "India",
+              "iso3": "IND",
+              "iso2": "IN",
+              "rawValue": 214.34935,
+              "footnote": ""
+            },
+            {
+              "name": "China",
+              "iso3": "CHN",
+              "iso2": "CN",
+              "rawValue": 1162.7108,
+              "footnote": ""
+            },
+            {
+              "name": "South Africa",
+              "iso3": "ZAF",
+              "iso2": "ZA",
+              "rawValue": 466.56084,
+              "footnote": ""
+            }
+          ],
+          "questionContentSha256": "0ae6273b04c514d813206c357f708547a2db2db8144ca934fa6a097cb98de2ea",
+          "distractorEditorialVerification": {
+            "options": [
+              "Researchers per million people",
+              "Patent applications per million people",
+              "Scientific papers per million people",
+              "Science graduates per million people each year"
+            ],
+            "factsChanged": false,
+            "basis": "All options concern the same theme and can use the displayed scale; incorrect interpretations are not assertions of those countries’ actual alternate statistics. Options have different substantive numerators/entities and do not reveal the metric through a unit header."
+          }
+        },
+        {
+          "round": 3,
+          "indicatorCode": "IP.PAT.RESD",
+          "year": 2023,
+          "rawResponse": "drafts/gofigure-60/review/evidence/world/IP.PAT.RESD-2023.json",
+          "receipt": "drafts/gofigure-60/review/evidence/world/IP.PAT.RESD-2023.receipt.json",
+          "sha256": "0ccdc34f8ea0fe0f44a74943320ffb91faa33ea564fe5a26ec254aa8e5c5ebc6",
+          "eligibleReportingCountriesAndTerritories": 121,
+          "verification": [
+            "All five values replay; outsider is strictly lowest."
+          ],
+          "displayedObservations": [
+            {
+              "name": "China",
+              "iso3": "CHN",
+              "iso2": "CN",
+              "rawValue": 1522292,
+              "footnote": ""
+            },
+            {
+              "name": "United States",
+              "iso3": "USA",
+              "iso2": "US",
+              "rawValue": 278446,
+              "footnote": ""
+            },
+            {
+              "name": "Japan",
+              "iso3": "JPN",
+              "iso2": "JP",
+              "rawValue": 228936,
+              "footnote": ""
+            },
+            {
+              "name": "South Korea",
+              "iso3": "KOR",
+              "iso2": "KR",
+              "rawValue": 191142,
+              "footnote": ""
+            },
+            {
+              "name": "Egypt",
+              "iso3": "EGY",
+              "iso2": "EG",
+              "rawValue": 695,
+              "footnote": ""
+            }
+          ],
+          "questionContentSha256": "4edb990fc4247e3934e41144ff39bfa9e5355f00975db3f44f44629ee287675f",
+          "visibleMetricHeader": "Resident patent applications",
+          "correctCountryKeptInOddOut": "Egypt"
+        },
+        {
+          "round": 4,
+          "indicatorCode": "TX.VAL.TECH.MF.ZS",
+          "year": 2024,
+          "rawResponse": "drafts/gofigure-60/review/evidence/world/TX.VAL.TECH.MF.ZS-2024.json",
+          "receipt": "drafts/gofigure-60/review/evidence/world/TX.VAL.TECH.MF.ZS-2024.receipt.json",
+          "sha256": "6fb8ede72da47cef14113f605b2583003ed72eefdf54c41fdb68abaff3067d8f",
+          "eligibleReportingCountriesAndTerritories": 125,
+          "verification": [
+            "All four values replay; descending order is strict."
+          ],
+          "displayedObservations": [
+            {
+              "name": "Australia",
+              "iso3": "AUS",
+              "iso2": "AU",
+              "rawValue": 25.1586416457084,
+              "footnote": ""
+            },
+            {
+              "name": "Belgium",
+              "iso3": "BEL",
+              "iso2": "BE",
+              "rawValue": 19.8280639799919,
+              "footnote": ""
+            },
+            {
+              "name": "Canada",
+              "iso3": "CAN",
+              "iso2": "CA",
+              "rawValue": 16.136976827953,
+              "footnote": ""
+            },
+            {
+              "name": "Indonesia",
+              "iso3": "IDN",
+              "iso2": "ID",
+              "rawValue": 8.7110437578916,
+              "footnote": ""
+            }
+          ],
+          "questionContentSha256": "44175e331eb271eb033769e4dbfb180d7c47a7831f643acaf746974382de9091"
+        },
+        {
+          "round": 5,
+          "indicatorCode": "IP.JRN.ARTC.SC",
+          "year": 2023,
+          "rawResponse": "drafts/gofigure-60/review/evidence/world/IP.JRN.ARTC.SC-2023.json",
+          "receipt": "drafts/gofigure-60/review/evidence/world/IP.JRN.ARTC.SC-2023.receipt.json",
+          "sha256": "5ee5ab10d4f74521e76d468fef65f75b485e8fbbd54da51bb99aab99f0eb9087",
+          "eligibleReportingCountriesAndTerritories": 194,
+          "verification": [
+            "Displayed first10 rows replay against complete eligible same-year WDI observations.",
+            "UN-country eligibility follows shipped ISO list; aggregate groups and territories excluded.",
+            "Top7 plus cutoff checked; complete eligible rank/continent lookup remains in assistData for truthful miss feedback."
+          ],
+          "topAndCutoff": [
+            {
+              "name": "China",
+              "iso3": "CHN",
+              "iso2": "CN",
+              "rawValue": 932711.93,
+              "footnote": ""
+            },
+            {
+              "name": "United States",
+              "iso3": "USA",
+              "iso2": "US",
+              "rawValue": 430843.27,
+              "footnote": ""
+            },
+            {
+              "name": "India",
+              "iso3": "IND",
+              "iso2": "IN",
+              "rawValue": 228174.31,
+              "footnote": ""
+            },
+            {
+              "name": "Germany",
+              "iso3": "DEU",
+              "iso2": "DE",
+              "rawValue": 108782.34,
+              "footnote": ""
+            },
+            {
+              "name": "United Kingdom",
+              "iso3": "GBR",
+              "iso2": "GB",
+              "rawValue": 97535.98,
+              "footnote": ""
+            },
+            {
+              "name": "Japan",
+              "iso3": "JPN",
+              "iso2": "JP",
+              "rawValue": 96543.44,
+              "footnote": ""
+            },
+            {
+              "name": "Russia",
+              "iso3": "RUS",
+              "iso2": "RU",
+              "rawValue": 85558.11,
+              "footnote": ""
+            },
+            {
+              "name": "Italy",
+              "iso3": "ITA",
+              "iso2": "IT",
+              "rawValue": 82770.89,
+              "footnote": ""
+            },
+            {
+              "name": "South Korea",
+              "iso3": "KOR",
+              "iso2": "KR",
+              "rawValue": 71724.33,
+              "footnote": ""
+            },
+            {
+              "name": "Canada",
+              "iso3": "CAN",
+              "iso2": "CA",
+              "rawValue": 63719.9,
+              "footnote": ""
+            },
+            {
+              "name": "France",
+              "iso3": "FRA",
+              "iso2": "FR",
+              "rawValue": 62180.46,
+              "footnote": ""
+            }
+          ],
+          "candidatePoolProvenance": "Full existing country-picker universe; eligible countries filtered using shipped ISO list, plus source observations and established aliases. Territories excluded from rankings. Source raw includes all countries/territories.",
+          "assistVerification": "Each ISO2 continent reuses saved UN M49 geography; rank follows full eligible same-year source order.",
+          "questionContentSha256": "e827e83405d04c496858ac083be9b9b37b08be9aae733cc307078a839383d028"
+        }
+      ],
+      "remainingUncertainties": [
+        "Root must complete published+queued overlap and actual phone/desktop UI review.",
+        "WDI reporting coverage is explicitly preserved; missing data is not a claim about zero."
+      ],
+      "candidatePoolProvenance": "The actual shipped country picker is the gameplay universe. Full WDI eligible-country observations and source ranks are in assistData; displayed board list is top10 only. Raw provider response retains all countries/territories, but territories are excluded from board ranks.",
+      "candidatePath": "drafts/gofigure-60/review/candidates/world/world-03.json",
+      "candidateSha256": "504d0e7197dddbdbf6b0e0aca50bdd261e2584a9b597f6bdd1890ffda4f1880b"
+    },
+    {
+      "reviewKey": "world-04",
+      "id": "GF60-WORLD-04",
+      "theme": "Tax and Spend",
+      "status": "PASS",
+      "changes": [
+        "Removed literal MC answer from questionNote; years remain visible.",
+        "Rebuilt displayed values from full official same-year responses; one decimal throughout.",
+        "Expanded both MC samples to ten diverse reporting countries and set clueSample=true.",
+        "Final header pass: Q3 answer field contains compared metric, with correct country retained solely in oddOut.country.",
+        "Final distractor pass: all MC options now fit the edition’s theme using distinct familiar interpretations on plausible numeric scales. Source facts, years, values and correct answers unchanged."
+      ],
+      "issues": [],
+      "questions": [
+        {
+          "round": 1,
+          "indicatorCode": "GC.TAX.TOTL.GD.ZS",
+          "year": 2024,
+          "rawResponse": "drafts/gofigure-60/review/evidence/world/GC.TAX.TOTL.GD.ZS-2024.json",
+          "receipt": "drafts/gofigure-60/review/evidence/world/GC.TAX.TOTL.GD.ZS-2024.receipt.json",
+          "sha256": "ac226ad31c94547917620c8e59685e15a4ebd6b99ea834da0e47ad8656d1bfc4",
+          "eligibleReportingCountriesAndTerritories": 93,
+          "verification": [
+            "All ten sample rows replay against saved same-year official observations."
+          ],
+          "displayedObservations": [
+            {
+              "name": "South Korea",
+              "iso3": "KOR",
+              "iso2": "KR",
+              "rawValue": 13.2937188380388,
+              "footnote": ""
+            },
+            {
+              "name": "France",
+              "iso3": "FRA",
+              "iso2": "FR",
+              "rawValue": 22.778486344686,
+              "footnote": ""
+            },
+            {
+              "name": "Poland",
+              "iso3": "POL",
+              "iso2": "PL",
+              "rawValue": 17.389703708732,
+              "footnote": ""
+            },
+            {
+              "name": "Sweden",
+              "iso3": "SWE",
+              "iso2": "SE",
+              "rawValue": 27.2263453447308,
+              "footnote": ""
+            },
+            {
+              "name": "United States",
+              "iso3": "USA",
+              "iso2": "US",
+              "rawValue": 10.7694743667429,
+              "footnote": ""
+            },
+            {
+              "name": "Germany",
+              "iso3": "DEU",
+              "iso2": "DE",
+              "rawValue": 10.890812364142,
+              "footnote": ""
+            },
+            {
+              "name": "Brazil",
+              "iso3": "BRA",
+              "iso2": "BR",
+              "rawValue": 15.4102340832552,
+              "footnote": ""
+            },
+            {
+              "name": "China",
+              "iso3": "CHN",
+              "iso2": "CN",
+              "rawValue": 7.01806095279297,
+              "footnote": ""
+            },
+            {
+              "name": "South Africa",
+              "iso3": "ZAF",
+              "iso2": "ZA",
+              "rawValue": 25.8775949092475,
+              "footnote": ""
+            },
+            {
+              "name": "Mexico",
+              "iso3": "MEX",
+              "iso2": "MX",
+              "rawValue": 14.8241106773063,
+              "footnote": ""
+            }
+          ],
+          "questionContentSha256": "6bd3134255e26cbf70223ef7901bc3f2c5a898753b94584bd4a3a4142bff179c",
+          "distractorEditorialVerification": {
+            "options": [
+              "Tax revenue as a share of the economy (%)",
+              "Education spending as a share of government spending (%)",
+              "Health spending as a share of government spending (%)",
+              "Interest payments as a share of government spending (%)"
+            ],
+            "factsChanged": false,
+            "basis": "All options concern the same theme and can use the displayed scale; incorrect interpretations are not assertions of those countries’ actual alternate statistics. Options have different substantive numerators/entities and do not reveal the metric through a unit header."
+          }
+        },
+        {
+          "round": 2,
+          "indicatorCode": "MS.MIL.XPND.GD.ZS",
+          "year": 2024,
+          "rawResponse": "drafts/gofigure-60/review/evidence/world/MS.MIL.XPND.GD.ZS-2024.json",
+          "receipt": "drafts/gofigure-60/review/evidence/world/MS.MIL.XPND.GD.ZS-2024.receipt.json",
+          "sha256": "22a7e4dca12663ed7f229156e634c263e7ca6e533aa560fd8a368372932fe01a",
+          "eligibleReportingCountriesAndTerritories": 152,
+          "verification": [
+            "All ten sample rows replay against saved same-year official observations."
+          ],
+          "displayedObservations": [
+            {
+              "name": "Canada",
+              "iso3": "CAN",
+              "iso2": "CA",
+              "rawValue": 1.3487460223,
+              "footnote": ""
+            },
+            {
+              "name": "Mexico",
+              "iso3": "MEX",
+              "iso2": "MX",
+              "rawValue": 1.1251061645,
+              "footnote": ""
+            },
+            {
+              "name": "Netherlands",
+              "iso3": "NLD",
+              "iso2": "NL",
+              "rawValue": 1.940649948,
+              "footnote": ""
+            },
+            {
+              "name": "Brazil",
+              "iso3": "BRA",
+              "iso2": "BR",
+              "rawValue": 0.9590737136,
+              "footnote": ""
+            },
+            {
+              "name": "United States",
+              "iso3": "USA",
+              "iso2": "US",
+              "rawValue": 3.4299288722,
+              "footnote": ""
+            },
+            {
+              "name": "Japan",
+              "iso3": "JPN",
+              "iso2": "JP",
+              "rawValue": 1.2946292016,
+              "footnote": ""
+            },
+            {
+              "name": "Germany",
+              "iso3": "DEU",
+              "iso2": "DE",
+              "rawValue": 1.8385782299,
+              "footnote": ""
+            },
+            {
+              "name": "India",
+              "iso3": "IND",
+              "iso2": "IN",
+              "rawValue": 2.2233765419,
+              "footnote": ""
+            },
+            {
+              "name": "China",
+              "iso3": "CHN",
+              "iso2": "CN",
+              "rawValue": 1.6640184493,
+              "footnote": "SIPRI estimate"
+            },
+            {
+              "name": "South Africa",
+              "iso3": "ZAF",
+              "iso2": "ZA",
+              "rawValue": 0.7561482907,
+              "footnote": ""
+            }
+          ],
+          "questionContentSha256": "e5a316a16aaede31d0ef8e19153bf8d4a7f9d1349d1459ce4730f60f3c9e0e06",
+          "distractorEditorialVerification": {
+            "options": [
+              "Military spending as a share of the economy (%)",
+              "Research spending as a share of the economy (%)",
+              "Public infrastructure spending as a share of the economy (%)",
+              "Interest on national debt as a share of the economy (%)"
+            ],
+            "factsChanged": false,
+            "basis": "All options concern the same theme and can use the displayed scale; incorrect interpretations are not assertions of those countries’ actual alternate statistics. Options have different substantive numerators/entities and do not reveal the metric through a unit header."
+          }
+        },
+        {
+          "round": 3,
+          "indicatorCode": "NY.GNS.ICTR.ZS",
+          "year": 2024,
+          "rawResponse": "drafts/gofigure-60/review/evidence/world/NY.GNS.ICTR.ZS-2024.json",
+          "receipt": "drafts/gofigure-60/review/evidence/world/NY.GNS.ICTR.ZS-2024.receipt.json",
+          "sha256": "097c9081d43ecedc960115d264e56e16574091eac725fb74b17a93450b63ae9d",
+          "eligibleReportingCountriesAndTerritories": 149,
+          "verification": [
+            "All five values replay; outsider is strictly lowest."
+          ],
+          "displayedObservations": [
+            {
+              "name": "Singapore",
+              "iso3": "SGP",
+              "iso2": "SG",
+              "rawValue": 40.4512885852667,
+              "footnote": ""
+            },
+            {
+              "name": "Norway",
+              "iso3": "NOR",
+              "iso2": "NO",
+              "rawValue": 38.6515761148103,
+              "footnote": ""
+            },
+            {
+              "name": "Denmark",
+              "iso3": "DNK",
+              "iso2": "DK",
+              "rawValue": 35.4423284124966,
+              "footnote": ""
+            },
+            {
+              "name": "Ireland",
+              "iso3": "IRL",
+              "iso2": "IE",
+              "rawValue": 34.8116578403691,
+              "footnote": ""
+            },
+            {
+              "name": "Egypt",
+              "iso3": "EGY",
+              "iso2": "EG",
+              "rawValue": 9.26037363894771,
+              "footnote": ""
+            }
+          ],
+          "questionContentSha256": "b1f5aea9ee58a0f84d88497875889a79bc4886c1e559ef55e2ef937a1e4b7775",
+          "visibleMetricHeader": "Savings as a share of the economy (%)",
+          "correctCountryKeptInOddOut": "Egypt"
+        },
+        {
+          "round": 4,
+          "indicatorCode": "SH.XPD.CHEX.GD.ZS",
+          "year": 2023,
+          "rawResponse": "drafts/gofigure-60/review/evidence/world/SH.XPD.CHEX.GD.ZS-2023.json",
+          "receipt": "drafts/gofigure-60/review/evidence/world/SH.XPD.CHEX.GD.ZS-2023.receipt.json",
+          "sha256": "03a3bc1a2054b1a8f77384e9f08febc657f16897a9737dd40b40712a242a31e9",
+          "eligibleReportingCountriesAndTerritories": 192,
+          "verification": [
+            "All four values replay; descending order is strict."
+          ],
+          "displayedObservations": [
+            {
+              "name": "Switzerland",
+              "iso3": "CHE",
+              "iso2": "CH",
+              "rawValue": 11.69096088,
+              "footnote": ""
+            },
+            {
+              "name": "Italy",
+              "iso3": "ITA",
+              "iso2": "IT",
+              "rawValue": 8.40559483,
+              "footnote": ""
+            },
+            {
+              "name": "Turkey",
+              "iso3": "TUR",
+              "iso2": "TR",
+              "rawValue": 4.27524424,
+              "footnote": ""
+            },
+            {
+              "name": "Indonesia",
+              "iso3": "IDN",
+              "iso2": "ID",
+              "rawValue": 2.70239949,
+              "footnote": ""
+            }
+          ],
+          "questionContentSha256": "38429e903e03cacf2adcd635a93c14b3f411e0ab7f706ef5d2c48f8f1ae647e5"
+        },
+        {
+          "round": 5,
+          "indicatorCode": "MS.MIL.XPND.CD",
+          "year": 2024,
+          "rawResponse": "drafts/gofigure-60/review/evidence/world/MS.MIL.XPND.CD-2024.json",
+          "receipt": "drafts/gofigure-60/review/evidence/world/MS.MIL.XPND.CD-2024.receipt.json",
+          "sha256": "d8c7091b3f3ed1886c759c2f144f272def2789308c836a0820f695008cb0494a",
+          "eligibleReportingCountriesAndTerritories": 151,
+          "verification": [
+            "Displayed first10 rows replay against complete eligible same-year WDI observations.",
+            "UN-country eligibility follows shipped ISO list; aggregate groups and territories excluded.",
+            "Top7 plus cutoff checked; complete eligible rank/continent lookup remains in assistData for truthful miss feedback."
+          ],
+          "topAndCutoff": [
+            {
+              "name": "United States",
+              "iso3": "USA",
+              "iso2": "US",
+              "rawValue": 1004901000000,
+              "footnote": ""
+            },
+            {
+              "name": "China",
+              "iso3": "CHN",
+              "iso2": "CN",
+              "rawValue": 311900350600.815,
+              "footnote": "SIPRI estimate"
+            },
+            {
+              "name": "Russia",
+              "iso3": "RUS",
+              "iso2": "RU",
+              "rawValue": 149401873965.451,
+              "footnote": "SIPRI estimate"
+            },
+            {
+              "name": "United Kingdom",
+              "iso3": "GBR",
+              "iso2": "GB",
+              "rawValue": 89814565861.936,
+              "footnote": ""
+            },
+            {
+              "name": "Germany",
+              "iso3": "DEU",
+              "iso2": "DE",
+              "rawValue": 86148285078.5157,
+              "footnote": ""
+            },
+            {
+              "name": "India",
+              "iso3": "IND",
+              "iso2": "IN",
+              "rawValue": 85597083119.1097,
+              "footnote": ""
+            },
+            {
+              "name": "Saudi Arabia",
+              "iso3": "SAU",
+              "iso2": "SA",
+              "rawValue": 80330666666.6667,
+              "footnote": "SIPRI estimate"
+            },
+            {
+              "name": "Ukraine",
+              "iso3": "UKR",
+              "iso2": "UA",
+              "rawValue": 64768188591.1108,
+              "footnote": "SIPRI estimate"
+            },
+            {
+              "name": "France",
+              "iso3": "FRA",
+              "iso2": "FR",
+              "rawValue": 63574699212.5,
+              "footnote": ""
+            },
+            {
+              "name": "Japan",
+              "iso3": "JPN",
+              "iso2": "JP",
+              "rawValue": 54245069554.9992,
+              "footnote": ""
+            },
+            {
+              "name": "South Korea",
+              "iso3": "KOR",
+              "iso2": "KR",
+              "rawValue": 47604584211.974,
+              "footnote": ""
+            }
+          ],
+          "candidatePoolProvenance": "Full existing country-picker universe; eligible countries filtered using shipped ISO list, plus source observations and established aliases. Territories excluded from rankings. Source raw includes all countries/territories.",
+          "assistVerification": "Each ISO2 continent reuses saved UN M49 geography; rank follows full eligible same-year source order.",
+          "questionContentSha256": "20fd04db5d6062fab591fee2638bb7077b715beed340a52969534c2fe5710995"
+        }
+      ],
+      "remainingUncertainties": [
+        "Root must complete published+queued overlap and actual phone/desktop UI review.",
+        "WDI reporting coverage is explicitly preserved; missing data is not a claim about zero."
+      ],
+      "candidatePoolProvenance": "The actual shipped country picker is the gameplay universe. Full WDI eligible-country observations and source ranks are in assistData; displayed board list is top10 only. Raw provider response retains all countries/territories, but territories are excluded from board ranks.",
+      "candidatePath": "drafts/gofigure-60/review/candidates/world/world-04.json",
+      "candidateSha256": "07f70c94ec8c6b3975fff5496ac643022682a0eff1157cb6cbe53f3ac9e93108"
+    },
+    {
+      "reviewKey": "world-05",
+      "id": "GF60-WORLD-05",
+      "theme": "How Countries Earn",
+      "status": "HOLD",
+      "changes": [
+        "Removed literal MC answer from questionNote; years remain visible.",
+        "Rebuilt displayed values from full official same-year responses; one decimal throughout.",
+        "Expanded both MC samples to ten diverse reporting countries and set clueSample=true.",
+        "Final header pass: Q3 answer field contains compared metric, with correct country retained solely in oddOut.country."
+      ],
+      "issues": [
+        "Manufacturing board is incomplete globally: United States missing from 2022–2024 WDI source responses. No defensible complete board; HOLD.",
+        "Closely related industry/services/economy percentages make this an economics-heavy edition."
+      ],
+      "questions": [
+        {
+          "round": 1,
+          "indicatorCode": "NV.IND.TOTL.ZS",
+          "year": 2024,
+          "rawResponse": "drafts/gofigure-60/review/evidence/world/NV.IND.TOTL.ZS-2024.json",
+          "receipt": "drafts/gofigure-60/review/evidence/world/NV.IND.TOTL.ZS-2024.receipt.json",
+          "sha256": "405bc93b11ff9a88e3f28cd4c4a19d2055ccf5308521acc0f8f4bff0acb12571",
+          "eligibleReportingCountriesAndTerritories": 189,
+          "verification": [
+            "All ten sample rows replay against saved same-year official observations."
+          ],
+          "displayedObservations": [
+            {
+              "name": "Brazil",
+              "iso3": "BRA",
+              "iso2": "BR",
+              "rawValue": 20.9406935314976,
+              "footnote": ""
+            },
+            {
+              "name": "Poland",
+              "iso3": "POL",
+              "iso2": "PL",
+              "rawValue": 27.2480779716168,
+              "footnote": ""
+            },
+            {
+              "name": "Indonesia",
+              "iso3": "IDN",
+              "iso2": "ID",
+              "rawValue": 39.3184354184745,
+              "footnote": ""
+            },
+            {
+              "name": "France",
+              "iso3": "FRA",
+              "iso2": "FR",
+              "rawValue": 17.2101481972036,
+              "footnote": ""
+            },
+            {
+              "name": "Japan",
+              "iso3": "JPN",
+              "iso2": "JP",
+              "rawValue": 26.7781043350478,
+              "footnote": ""
+            },
+            {
+              "name": "Germany",
+              "iso3": "DEU",
+              "iso2": "DE",
+              "rawValue": 25.6229541900267,
+              "footnote": ""
+            },
+            {
+              "name": "India",
+              "iso3": "IND",
+              "iso2": "IN",
+              "rawValue": 25.1722625905927,
+              "footnote": ""
+            },
+            {
+              "name": "China",
+              "iso3": "CHN",
+              "iso2": "CN",
+              "rawValue": 36.3710179811644,
+              "footnote": ""
+            },
+            {
+              "name": "South Africa",
+              "iso3": "ZAF",
+              "iso2": "ZA",
+              "rawValue": 24.3105308888817,
+              "footnote": ""
+            },
+            {
+              "name": "Kenya",
+              "iso3": "KEN",
+              "iso2": "KE",
+              "rawValue": 16.3272229835646,
+              "footnote": ""
+            }
+          ],
+          "questionContentSha256": "9ab73dbd31e7a5b2b65dc455fe185aec3c0ebc45219b0c8e84a091436e0f1e13"
+        },
+        {
+          "round": 2,
+          "indicatorCode": "NV.SRV.TOTL.ZS",
+          "year": 2024,
+          "rawResponse": "drafts/gofigure-60/review/evidence/world/NV.SRV.TOTL.ZS-2024.json",
+          "receipt": "drafts/gofigure-60/review/evidence/world/NV.SRV.TOTL.ZS-2024.receipt.json",
+          "sha256": "81a3906f659fb7107dc546b466c86bae14aeb85ebc3eacfd8f13c34f5415db66",
+          "eligibleReportingCountriesAndTerritories": 189,
+          "verification": [
+            "All ten sample rows replay against saved same-year official observations."
+          ],
+          "displayedObservations": [
+            {
+              "name": "Argentina",
+              "iso3": "ARG",
+              "iso2": "AR",
+              "rawValue": 53.6514046050424,
+              "footnote": ""
+            },
+            {
+              "name": "Russia",
+              "iso3": "RUS",
+              "iso2": "RU",
+              "rawValue": 57.7050892731262,
+              "footnote": ""
+            },
+            {
+              "name": "United Kingdom",
+              "iso3": "GBR",
+              "iso2": "GB",
+              "rawValue": 72.5047069906939,
+              "footnote": ""
+            },
+            {
+              "name": "Saudi Arabia",
+              "iso3": "SAU",
+              "iso2": "SA",
+              "rawValue": 46.8660828725664,
+              "footnote": ""
+            },
+            {
+              "name": "Japan",
+              "iso3": "JPN",
+              "iso2": "JP",
+              "rawValue": 71.4295377357598,
+              "footnote": ""
+            },
+            {
+              "name": "Germany",
+              "iso3": "DEU",
+              "iso2": "DE",
+              "rawValue": 64.0456505820091,
+              "footnote": ""
+            },
+            {
+              "name": "Brazil",
+              "iso3": "BRA",
+              "iso2": "BR",
+              "rawValue": 59.1707527173878,
+              "footnote": ""
+            },
+            {
+              "name": "India",
+              "iso3": "IND",
+              "iso2": "IN",
+              "rawValue": 47.9706270733631,
+              "footnote": ""
+            },
+            {
+              "name": "China",
+              "iso3": "CHN",
+              "iso2": "CN",
+              "rawValue": 56.831400416389,
+              "footnote": ""
+            },
+            {
+              "name": "South Africa",
+              "iso3": "ZAF",
+              "iso2": "ZA",
+              "rawValue": 62.9921807546005,
+              "footnote": ""
+            }
+          ],
+          "questionContentSha256": "eb51c5099f1c100325b62a3c37ade5b846d4b4615e8f7a02eb47322e8bfa8db0"
+        },
+        {
+          "round": 3,
+          "indicatorCode": "NE.EXP.GNFS.ZS",
+          "year": 2024,
+          "rawResponse": "drafts/gofigure-60/review/evidence/world/NE.EXP.GNFS.ZS-2024.json",
+          "receipt": "drafts/gofigure-60/review/evidence/world/NE.EXP.GNFS.ZS-2024.receipt.json",
+          "sha256": "f547d4cefaaba94b746974131f074274ee2565c84b76893b97859842171556c3",
+          "eligibleReportingCountriesAndTerritories": 172,
+          "verification": [
+            "All five values replay; outsider is strictly lowest."
+          ],
+          "displayedObservations": [
+            {
+              "name": "Singapore",
+              "iso3": "SGP",
+              "iso2": "SG",
+              "rawValue": 174.655854525978,
+              "footnote": ""
+            },
+            {
+              "name": "Ireland",
+              "iso3": "IRL",
+              "iso2": "IE",
+              "rawValue": 143.984601661031,
+              "footnote": ""
+            },
+            {
+              "name": "Netherlands",
+              "iso3": "NLD",
+              "iso2": "NL",
+              "rawValue": 82.4976839942829,
+              "footnote": ""
+            },
+            {
+              "name": "Belgium",
+              "iso3": "BEL",
+              "iso2": "BE",
+              "rawValue": 79.3187864838737,
+              "footnote": ""
+            },
+            {
+              "name": "Pakistan",
+              "iso3": "PAK",
+              "iso2": "PK",
+              "rawValue": 10.3855031331012,
+              "footnote": ""
+            }
+          ],
+          "questionContentSha256": "028cd2d406a3cc83d38506ac4a02edf1dd5a79306532096983496be08d567cc4",
+          "visibleMetricHeader": "Exports as a share of the economy (%)",
+          "correctCountryKeptInOddOut": "Pakistan"
+        },
+        {
+          "round": 4,
+          "indicatorCode": "NV.AGR.TOTL.ZS",
+          "year": 2024,
+          "rawResponse": "drafts/gofigure-60/review/evidence/world/NV.AGR.TOTL.ZS-2024.json",
+          "receipt": "drafts/gofigure-60/review/evidence/world/NV.AGR.TOTL.ZS-2024.receipt.json",
+          "sha256": "7a5651523136b9abdc2989292a80fdc15b62af43461cd1265fc9479e5ad21abf",
+          "eligibleReportingCountriesAndTerritories": 187,
+          "verification": [
+            "All four values replay; descending order is strict."
+          ],
+          "displayedObservations": [
+            {
+              "name": "Spain",
+              "iso3": "ESP",
+              "iso2": "ES",
+              "rawValue": 2.75300596488807,
+              "footnote": ""
+            },
+            {
+              "name": "Australia",
+              "iso3": "AUS",
+              "iso2": "AU",
+              "rawValue": 2.03565265249391,
+              "footnote": ""
+            },
+            {
+              "name": "Norway",
+              "iso3": "NOR",
+              "iso2": "NO",
+              "rawValue": 1.69935908261698,
+              "footnote": ""
+            },
+            {
+              "name": "Switzerland",
+              "iso3": "CHE",
+              "iso2": "CH",
+              "rawValue": 0.609491823525514,
+              "footnote": ""
+            }
+          ],
+          "questionContentSha256": "1af3ea69ca098325e6240048fec19142ee153eb30bb091beb5d5be8afd1236f4"
+        },
+        {
+          "round": 5,
+          "indicatorCode": "NV.IND.MANF.CD",
+          "year": 2024,
+          "rawResponse": "drafts/gofigure-60/review/evidence/world/NV.IND.MANF.CD-2024.json",
+          "receipt": "drafts/gofigure-60/review/evidence/world/NV.IND.MANF.CD-2024.receipt.json",
+          "sha256": "fdcccd956dc0698b2674c21d14cc452555a944abdfdb5d1a4fea87fc67232fca",
+          "eligibleReportingCountriesAndTerritories": 168,
+          "verification": [
+            "Displayed first10 rows replay against complete eligible same-year WDI observations.",
+            "UN-country eligibility follows shipped ISO list; aggregate groups and territories excluded.",
+            "Top7 plus cutoff checked; complete eligible rank/continent lookup remains in assistData for truthful miss feedback."
+          ],
+          "topAndCutoff": [
+            {
+              "name": "China",
+              "iso3": "CHN",
+              "iso2": "CN",
+              "rawValue": 4652746352861.02,
+              "footnote": ""
+            },
+            {
+              "name": "Germany",
+              "iso3": "DEU",
+              "iso2": "DE",
+              "rawValue": 843720987292.969,
+              "footnote": ""
+            },
+            {
+              "name": "Japan",
+              "iso3": "JPN",
+              "iso2": "JP",
+              "rawValue": 788452296563.8,
+              "footnote": ""
+            },
+            {
+              "name": "South Korea",
+              "iso3": "KOR",
+              "iso2": "KR",
+              "rawValue": 499190318144.311,
+              "footnote": ""
+            },
+            {
+              "name": "India",
+              "iso3": "IND",
+              "iso2": "IN",
+              "rawValue": 494141553765.715,
+              "footnote": ""
+            },
+            {
+              "name": "Mexico",
+              "iso3": "MEX",
+              "iso2": "MX",
+              "rawValue": 368487765160.484,
+              "footnote": ""
+            },
+            {
+              "name": "Italy",
+              "iso3": "ITA",
+              "iso2": "IT",
+              "rawValue": 359511373838.75,
+              "footnote": ""
+            },
+            {
+              "name": "France",
+              "iso3": "FRA",
+              "iso2": "FR",
+              "rawValue": 302342959906.641,
+              "footnote": ""
+            },
+            {
+              "name": "United Kingdom",
+              "iso3": "GBR",
+              "iso2": "GB",
+              "rawValue": 294663475863.889,
+              "footnote": ""
+            },
+            {
+              "name": "Russia",
+              "iso3": "RUS",
+              "iso2": "RU",
+              "rawValue": 290016124335.697,
+              "footnote": ""
+            },
+            {
+              "name": "Indonesia",
+              "iso3": "IDN",
+              "iso2": "ID",
+              "rawValue": 265073987434.714,
+              "footnote": ""
+            }
+          ],
+          "candidatePoolProvenance": "Full existing country-picker universe; eligible countries filtered using shipped ISO list, plus source observations and established aliases. Territories excluded from rankings. Source raw includes all countries/territories.",
+          "assistVerification": "Each ISO2 continent reuses saved UN M49 geography; rank follows full eligible same-year source order.",
+          "questionContentSha256": "592f35f4e9e716751124171eab6d933e44da508efc12d810ea892065e197d730"
+        }
+      ],
+      "remainingUncertainties": [
+        "Root must complete published+queued overlap and actual phone/desktop UI review.",
+        "WDI reporting coverage is explicitly preserved; missing data is not a claim about zero."
+      ],
+      "candidatePoolProvenance": "The actual shipped country picker is the gameplay universe. Full WDI eligible-country observations and source ranks are in assistData; displayed board list is top10 only. Raw provider response retains all countries/territories, but territories are excluded from board ranks.",
+      "candidatePath": "drafts/gofigure-60/review/candidates/world/world-05.json",
+      "candidateSha256": "07db27420f94b9ead9c7592111b163576878739fd3cf6db91e0a151cf2317306"
+    },
+    {
+      "reviewKey": "world-06",
+      "id": "GF60-WORLD-06",
+      "theme": "Young and Old",
+      "status": "PASS",
+      "changes": [
+        "Removed literal MC answer from questionNote; years remain visible.",
+        "Rebuilt displayed values from full official same-year responses; one decimal throughout.",
+        "Expanded both MC samples to ten diverse reporting countries and set clueSample=true.",
+        "Replaced crude death-rate round with an age-share comparison.",
+        "Final header pass: Q3 answer field contains compared metric, with correct country retained solely in oddOut.country.",
+        "Final overlap pass: replaced repeated65+ share with1960 life expectancy at birth (both sexes).",
+        "Replaced repeated2024 urban-population board with complete1960 historical country-area board; Germany/UK replace Brazil/Nigeria and country patterns change materially.",
+        "Final distractor pass: all MC options now fit the edition’s theme using distinct familiar interpretations on plausible numeric scales. Source facts, years, values and correct answers unchanged."
+      ],
+      "issues": [],
+      "questions": [
+        {
+          "round": 1,
+          "indicatorCode": "SP.POP.0014.TO.ZS",
+          "year": 2024,
+          "rawResponse": "drafts/gofigure-60/review/evidence/world/SP.POP.0014.TO.ZS-2024.json",
+          "receipt": "drafts/gofigure-60/review/evidence/world/SP.POP.0014.TO.ZS-2024.receipt.json",
+          "sha256": "9665318c7c4286d21ae39a7e646eaedcc45d4cf533695f00c8726f0546f033af",
+          "eligibleReportingCountriesAndTerritories": 217,
+          "verification": [
+            "All ten sample rows replay against saved same-year official observations."
+          ],
+          "displayedObservations": [
+            {
+              "name": "Italy",
+              "iso3": "ITA",
+              "iso2": "IT",
+              "rawValue": 11.892304596608,
+              "footnote": ""
+            },
+            {
+              "name": "Germany",
+              "iso3": "DEU",
+              "iso2": "DE",
+              "rawValue": 13.9101604189277,
+              "footnote": ""
+            },
+            {
+              "name": "Argentina",
+              "iso3": "ARG",
+              "iso2": "AR",
+              "rawValue": 21.6039426858612,
+              "footnote": ""
+            },
+            {
+              "name": "Norway",
+              "iso3": "NOR",
+              "iso2": "NO",
+              "rawValue": 16.1887491796165,
+              "footnote": "Including Svalbard and Jan Mayen Islands."
+            },
+            {
+              "name": "United States",
+              "iso3": "USA",
+              "iso2": "US",
+              "rawValue": 17.3245769214436,
+              "footnote": ""
+            },
+            {
+              "name": "Japan",
+              "iso3": "JPN",
+              "iso2": "JP",
+              "rawValue": 11.4361015985054,
+              "footnote": ""
+            },
+            {
+              "name": "Brazil",
+              "iso3": "BRA",
+              "iso2": "BR",
+              "rawValue": 19.6651396335929,
+              "footnote": ""
+            },
+            {
+              "name": "India",
+              "iso3": "IND",
+              "iso2": "IN",
+              "rawValue": 24.6239027058366,
+              "footnote": ""
+            },
+            {
+              "name": "China",
+              "iso3": "CHN",
+              "iso2": "CN",
+              "rawValue": 16.0078123326803,
+              "footnote": "For statistical purposes, the data for China do not include Hong Kong SAR, China and Macao SAR, China."
+            },
+            {
+              "name": "South Africa",
+              "iso3": "ZAF",
+              "iso2": "ZA",
+              "rawValue": 25.8837591619497,
+              "footnote": ""
+            }
+          ],
+          "questionContentSha256": "9d5aad8373546e6437f993d88611185beef67b4244bbf81a3e3b602c1070bb6c",
+          "distractorEditorialVerification": {
+            "options": [
+              "Share of people under 15 (%)",
+              "Share of people aged 65 or older (%)",
+              "Share of people born abroad (%)",
+              "Share of people living alone (%)"
+            ],
+            "factsChanged": false,
+            "basis": "All options concern the same theme and can use the displayed scale; incorrect interpretations are not assertions of those countries’ actual alternate statistics. Options have different substantive numerators/entities and do not reveal the metric through a unit header."
+          }
+        },
+        {
+          "round": 2,
+          "indicatorCode": "SP.POP.1564.TO.ZS",
+          "year": 2024,
+          "rawResponse": "drafts/gofigure-60/review/evidence/world/SP.POP.1564.TO.ZS-2024.json",
+          "receipt": "drafts/gofigure-60/review/evidence/world/SP.POP.1564.TO.ZS-2024.receipt.json",
+          "sha256": "14ad100bb9fd015282e96389d87c18173d6d0dfc4f14a940d31290a385b1c9c4",
+          "eligibleReportingCountriesAndTerritories": 217,
+          "verification": [
+            "All ten sample rows replay against saved same-year official observations."
+          ],
+          "displayedObservations": [
+            {
+              "name": "United Arab Emirates",
+              "iso3": "ARE",
+              "iso2": "AE",
+              "rawValue": 82.1220600575181,
+              "footnote": ""
+            },
+            {
+              "name": "France",
+              "iso3": "FRA",
+              "iso2": "FR",
+              "rawValue": 61.3483170751607,
+              "footnote": ""
+            },
+            {
+              "name": "Mexico",
+              "iso3": "MEX",
+              "iso2": "MX",
+              "rawValue": 67.2419370882573,
+              "footnote": ""
+            },
+            {
+              "name": "Saudi Arabia",
+              "iso3": "SAU",
+              "iso2": "SA",
+              "rawValue": 73.2305753804171,
+              "footnote": ""
+            },
+            {
+              "name": "United States",
+              "iso3": "USA",
+              "iso2": "US",
+              "rawValue": 64.7466928651531,
+              "footnote": ""
+            },
+            {
+              "name": "Japan",
+              "iso3": "JPN",
+              "iso2": "JP",
+              "rawValue": 58.7831280041029,
+              "footnote": ""
+            },
+            {
+              "name": "Germany",
+              "iso3": "DEU",
+              "iso2": "DE",
+              "rawValue": 62.8942524078782,
+              "footnote": ""
+            },
+            {
+              "name": "Brazil",
+              "iso3": "BRA",
+              "iso2": "BR",
+              "rawValue": 69.285675877437,
+              "footnote": ""
+            },
+            {
+              "name": "India",
+              "iso3": "IND",
+              "iso2": "IN",
+              "rawValue": 68.2295801537644,
+              "footnote": ""
+            },
+            {
+              "name": "China",
+              "iso3": "CHN",
+              "iso2": "CN",
+              "rawValue": 69.3269188307508,
+              "footnote": "For statistical purposes, the data for China do not include Hong Kong SAR, China and Macao SAR, China."
+            }
+          ],
+          "questionContentSha256": "fc88c116801d015d2a02620728cc1fc5c6d36f15e76145f17d666daf907a9dce",
+          "distractorEditorialVerification": {
+            "options": [
+              "Share of people aged 15 to 64 (%)",
+              "Share of people living in cities (%)",
+              "Adults who are married (%)",
+              "Households with children (%)"
+            ],
+            "factsChanged": false,
+            "basis": "All options concern the same theme and can use the displayed scale; incorrect interpretations are not assertions of those countries’ actual alternate statistics. Options have different substantive numerators/entities and do not reveal the metric through a unit header."
+          }
+        },
+        {
+          "round": 3,
+          "indicatorCode": "SP.DYN.LE00.IN",
+          "year": 1960,
+          "rawResponse": "drafts/gofigure-60/review/evidence/world/SP.DYN.LE00.IN-1960.json",
+          "receipt": "drafts/gofigure-60/review/evidence/world/SP.DYN.LE00.IN-1960.receipt.json",
+          "sha256": "6cf065f2e2bf880cb68e6f214ca5853815040a5de184f3d02a0ca06f3c6ad456",
+          "metadata": "drafts/gofigure-60/review/evidence/world/SP.DYN.LE00.IN-metadata.json",
+          "metadataReceipt": "drafts/gofigure-60/review/evidence/world/SP.DYN.LE00.IN-metadata.receipt.json",
+          "metadataSha256": "a39cb6fddfbbb953053690366243dffe77a266c4deae79c46ce5a06da9f5fc31",
+          "eligibleReportingCountries": 192,
+          "verification": [
+            "All five values replay; India45.61 is strictly below Japan67.70, France69.87, UK71.13 and Sweden73.01.",
+            "1960 life expectancy replaces exact repeated2024 older-age shares, a different metric and a substantial historical comparison."
+          ],
+          "displayedObservations": [
+            {
+              "iso3": "SWE",
+              "iso2": "SE",
+              "name": "Sweden",
+              "rawValue": 73.0056097560976,
+              "footnote": ""
+            },
+            {
+              "iso3": "GBR",
+              "iso2": "GB",
+              "name": "United Kingdom",
+              "rawValue": 71.1268292682927,
+              "footnote": ""
+            },
+            {
+              "iso3": "FRA",
+              "iso2": "FR",
+              "name": "France",
+              "rawValue": 69.8682926829268,
+              "footnote": ""
+            },
+            {
+              "iso3": "JPN",
+              "iso2": "JP",
+              "name": "Japan",
+              "rawValue": 67.6956097560976,
+              "footnote": ""
+            },
+            {
+              "iso3": "IND",
+              "iso2": "IN",
+              "name": "India",
+              "rawValue": 45.61,
+              "footnote": ""
+            }
+          ],
+          "questionContentSha256": "2c139301cf7386ff4b2f4aff82fd32548de3233d38c4840051ec71411a008322",
+          "visibleMetricHeader": "Life expectancy at birth (years)",
+          "correctCountryKeptInOddOut": "India"
+        },
+        {
+          "round": 4,
+          "indicatorCode": "SP.POP.DPND",
+          "year": 2024,
+          "rawResponse": "drafts/gofigure-60/review/evidence/world/SP.POP.DPND-2024.json",
+          "receipt": "drafts/gofigure-60/review/evidence/world/SP.POP.DPND-2024.receipt.json",
+          "sha256": "615cbbf4179422230c1d51639ec0d66ba988924c357c99b406ee6cf45b89367c",
+          "eligibleReportingCountriesAndTerritories": 217,
+          "verification": [
+            "All four values replay; descending order is strict."
+          ],
+          "displayedObservations": [
+            {
+              "name": "Sweden",
+              "iso3": "SWE",
+              "iso2": "SE",
+              "rawValue": 60.5975578774891,
+              "footnote": ""
+            },
+            {
+              "name": "Spain",
+              "iso3": "ESP",
+              "iso2": "ES",
+              "rawValue": 51.6695519755033,
+              "footnote": ""
+            },
+            {
+              "name": "South Korea",
+              "iso3": "KOR",
+              "iso2": "KR",
+              "rawValue": 42.5346866514455,
+              "footnote": ""
+            },
+            {
+              "name": "Singapore",
+              "iso3": "SGP",
+              "iso2": "SG",
+              "rawValue": 33.9448002385635,
+              "footnote": ""
+            }
+          ],
+          "questionContentSha256": "7113f044fa97264a720a5634b02dc2ba9becb19e511ff9707eb6ea431e27875e"
+        },
+        {
+          "round": 5,
+          "indicatorCode": "SP.URB.TOTL",
+          "year": 1960,
+          "rawResponse": "drafts/gofigure-60/review/evidence/world/SP.URB.TOTL-1960.json",
+          "receipt": "drafts/gofigure-60/review/evidence/world/SP.URB.TOTL-1960.receipt.json",
+          "sha256": "a858f46e69f1dbd139f449b785b6480b5c661c72454baac9b48ec13ff4360891",
+          "metadata": "drafts/gofigure-60/review/evidence/world/SP.URB.TOTL-metadata.json",
+          "metadataReceipt": "drafts/gofigure-60/review/evidence/world/SP.URB.TOTL-metadata.receipt.json",
+          "metadataSha256": "fd016165f6393188a488dcb276fb282b0673655dc77f1433c6a8e2201113b336",
+          "eligibleReportingCountries": 193,
+          "verification": [
+            "All ten displayed values and full assistData ranks replay against the same1960 official response.",
+            "Complete eligible top7 and first excluded checked, including Germany/Russia historical country-area series.",
+            "This is a65-year demographic contrast; top7 membership and numeric pattern differ from the repeated2024 dataset."
+          ],
+          "topAndCutoff": [
+            {
+              "iso3": "CHN",
+              "iso2": "CN",
+              "name": "China",
+              "rawValue": 131717278,
+              "footnote": ""
+            },
+            {
+              "iso3": "USA",
+              "iso2": "US",
+              "name": "United States",
+              "rawValue": 126433396,
+              "footnote": ""
+            },
+            {
+              "iso3": "IND",
+              "iso2": "IN",
+              "name": "India",
+              "rawValue": 78151300,
+              "footnote": ""
+            },
+            {
+              "iso3": "RUS",
+              "iso2": "RU",
+              "name": "Russia",
+              "rawValue": 64914188,
+              "footnote": ""
+            },
+            {
+              "iso3": "JPN",
+              "iso2": "JP",
+              "name": "Japan",
+              "rawValue": 58966696,
+              "footnote": ""
+            },
+            {
+              "iso3": "DEU",
+              "iso2": "DE",
+              "name": "Germany",
+              "rawValue": 55120327,
+              "footnote": ""
+            },
+            {
+              "iso3": "GBR",
+              "iso2": "GB",
+              "name": "United Kingdom",
+              "rawValue": 41160363,
+              "footnote": ""
+            },
+            {
+              "iso3": "BRA",
+              "iso2": "BR",
+              "name": "Brazil",
+              "rawValue": 32343711,
+              "footnote": ""
+            },
+            {
+              "iso3": "ITA",
+              "iso2": "IT",
+              "name": "Italy",
+              "rawValue": 29763090,
+              "footnote": ""
+            },
+            {
+              "iso3": "FRA",
+              "iso2": "FR",
+              "name": "France",
+              "rawValue": 29244982,
+              "footnote": ""
+            },
+            {
+              "iso3": "UKR",
+              "iso2": "UA",
+              "name": "Ukraine",
+              "rawValue": 20283132,
+              "footnote": ""
+            }
+          ],
+          "candidatePoolProvenance": "The shipped full country picker remains the answer universe; source ranks cover all eligible same-year observations, not only board answers.",
+          "questionContentSha256": "c55a9182cc56202a06d113c9de10a50c3a5b3f92d67c16104895d482a7d8b104"
+        }
+      ],
+      "remainingUncertainties": [
+        "Root must rerun the final exact-overlap scan and changed phone/desktop UI/aliases.",
+        "Historical country areas follow the saved WDI country series; these are not rankings of sovereign states existing in1960."
+      ],
+      "candidatePoolProvenance": "The actual shipped country picker is the gameplay universe. Full WDI eligible-country observations and source ranks are in assistData; displayed board list is top10 only. Raw provider response retains all countries/territories, but territories are excluded from board ranks.",
+      "candidatePath": "drafts/gofigure-60/review/candidates/world/world-06.json",
+      "candidateSha256": "bddd2202dd89fd3833e7d4f94a2b21893852ae132067d6ee8ed3519ad6b556ac",
+      "overlapResolution": {
+        "originalIssues": [
+          "Q3 shared3 exact65+ observations with THEME-european-union Q2.",
+          "Q5 shared5 exact urban-population observations with THEME-cities-and-countryside Q2."
+        ],
+        "resolution": "Both repeated datasets replaced; this uses different metrics/time horizons rather than a neighboring-year cosmetic change."
+      }
+    },
+    {
+      "reviewKey": "world-07",
+      "id": "GF60-WORLD-07",
+      "theme": "People Everywhere",
+      "status": "PASS",
+      "changes": [
+        "Removed literal MC answer from questionNote; years remain visible.",
+        "Rebuilt displayed values from full official same-year responses; one decimal throughout.",
+        "Expanded both MC samples to ten diverse reporting countries and set clueSample=true.",
+        "Final header pass: Q3 answer field contains compared metric, with correct country retained solely in oddOut.country.",
+        "Final overlap pass: replaced repeated2024 urbanization MC with1960 urbanization and period-appropriate distractors.",
+        "Replaced repeated2024 population board with complete1960 historical country-area board; Russia/Japan/Germany rise in the story, Pakistan/Nigeria leave the seven.",
+        "Final distractor pass: all MC options now fit the edition’s theme using distinct familiar interpretations on plausible numeric scales. Source facts, years, values and correct answers unchanged."
+      ],
+      "issues": [],
+      "questions": [
+        {
+          "round": 1,
+          "indicatorCode": "SP.URB.TOTL.IN.ZS",
+          "year": 1960,
+          "rawResponse": "drafts/gofigure-60/review/evidence/world/SP.URB.TOTL.IN.ZS-1960.json",
+          "receipt": "drafts/gofigure-60/review/evidence/world/SP.URB.TOTL.IN.ZS-1960.receipt.json",
+          "sha256": "8de411a9a9ef71173606feff45ac5bc430a218d97f552a2b3f84eec72b063bd4",
+          "metadata": "drafts/gofigure-60/review/evidence/world/SP.URB.TOTL.IN.ZS-metadata.json",
+          "metadataReceipt": "drafts/gofigure-60/review/evidence/world/SP.URB.TOTL.IN.ZS-metadata.receipt.json",
+          "metadataSha256": "ada77d666a1469f69379933d0597cdd420299806163905af52de79d538da95e6",
+          "eligibleReportingCountries": 194,
+          "verification": [
+            "All ten sample rows replay against the same1960 response.",
+            "Correct metric is absent from visible context; all four choices are plausible1960 concepts.",
+            "65-year urbanization contrast materially changes China/India/Brazil/Japan patterns rather than slightly moving a repeated contemporary table."
+          ],
+          "displayedObservations": [
+            {
+              "iso3": "ITA",
+              "iso2": "IT",
+              "name": "Italy",
+              "rawValue": 59.2893774438496,
+              "footnote": ""
+            },
+            {
+              "iso3": "EGY",
+              "iso2": "EG",
+              "name": "Egypt",
+              "rawValue": 37.8263442369778,
+              "footnote": ""
+            },
+            {
+              "iso3": "NLD",
+              "iso2": "NL",
+              "name": "Netherlands",
+              "rawValue": 59.9400395547645,
+              "footnote": ""
+            },
+            {
+              "iso3": "DEU",
+              "iso2": "DE",
+              "name": "Germany",
+              "rawValue": 75.6992409865797,
+              "footnote": ""
+            },
+            {
+              "iso3": "USA",
+              "iso2": "US",
+              "name": "United States",
+              "rawValue": 69.9799062047416,
+              "footnote": ""
+            },
+            {
+              "iso3": "CHN",
+              "iso2": "CN",
+              "name": "China",
+              "rawValue": 19.7456455230713,
+              "footnote": ""
+            },
+            {
+              "iso3": "IND",
+              "iso2": "IN",
+              "name": "India",
+              "rawValue": 17.9250073975312,
+              "footnote": ""
+            },
+            {
+              "iso3": "BRA",
+              "iso2": "BR",
+              "name": "Brazil",
+              "rawValue": 44.6809618118226,
+              "footnote": ""
+            },
+            {
+              "iso3": "JPN",
+              "iso2": "JP",
+              "name": "Japan",
+              "rawValue": 63.2581272441637,
+              "footnote": ""
+            },
+            {
+              "iso3": "ZAF",
+              "iso2": "ZA",
+              "name": "South Africa",
+              "rawValue": 46.69271200762,
+              "footnote": ""
+            }
+          ],
+          "questionContentSha256": "7b81a8781a8f948d6fdaa16fc0211c6033717b256654d4e30d8f23a6881510e3",
+          "distractorEditorialVerification": {
+            "options": [
+              "Share of people living in cities (%)",
+              "Homes with electricity (%)",
+              "Adults able to read and write (%)",
+              "Share of people aged 15 to 64 (%)"
+            ],
+            "factsChanged": false,
+            "basis": "All options concern the same theme and can use the displayed scale; incorrect interpretations are not assertions of those countries’ actual alternate statistics. Options have different substantive numerators/entities and do not reveal the metric through a unit header."
+          }
+        },
+        {
+          "round": 2,
+          "indicatorCode": "SP.POP.GROW",
+          "year": 2024,
+          "rawResponse": "drafts/gofigure-60/review/evidence/world/SP.POP.GROW-2024.json",
+          "receipt": "drafts/gofigure-60/review/evidence/world/SP.POP.GROW-2024.receipt.json",
+          "sha256": "899e0c2af78b6917914333643519a3872242b8173925970266419755a87816e2",
+          "eligibleReportingCountriesAndTerritories": 217,
+          "verification": [
+            "All ten sample rows replay against saved same-year official observations."
+          ],
+          "displayedObservations": [
+            {
+              "name": "France",
+              "iso3": "FRA",
+              "iso2": "FR",
+              "rawValue": 0.261995241898747,
+              "footnote": ""
+            },
+            {
+              "name": "Saudi Arabia",
+              "iso3": "SAU",
+              "iso2": "SA",
+              "rawValue": 4.63120232685885,
+              "footnote": ""
+            },
+            {
+              "name": "Canada",
+              "iso3": "CAN",
+              "iso2": "CA",
+              "rawValue": 2.9844051252484,
+              "footnote": ""
+            },
+            {
+              "name": "South Korea",
+              "iso3": "KOR",
+              "iso2": "KR",
+              "rawValue": 0.0743178674548815,
+              "footnote": ""
+            },
+            {
+              "name": "United States",
+              "iso3": "USA",
+              "iso2": "US",
+              "rawValue": 0.960096778979565,
+              "footnote": ""
+            },
+            {
+              "name": "Japan",
+              "iso3": "JPN",
+              "iso2": "JP",
+              "rawValue": -0.435651699326323,
+              "footnote": ""
+            },
+            {
+              "name": "Germany",
+              "iso3": "DEU",
+              "iso2": "DE",
+              "rawValue": 0.274957829184881,
+              "footnote": ""
+            },
+            {
+              "name": "Brazil",
+              "iso3": "BRA",
+              "iso2": "BR",
+              "rawValue": 0.405467027627251,
+              "footnote": ""
+            },
+            {
+              "name": "India",
+              "iso3": "IND",
+              "iso2": "IN",
+              "rawValue": 0.890706546985984,
+              "footnote": ""
+            },
+            {
+              "name": "China",
+              "iso3": "CHN",
+              "iso2": "CN",
+              "rawValue": -0.123063407363995,
+              "footnote": ""
+            }
+          ],
+          "questionContentSha256": "ae1f30063956cb735173cc68d0f1b9bc3ee55762b9a87ed90a72db48c3dda21a",
+          "distractorEditorialVerification": {
+            "options": [
+              "Population growth (% per year)",
+              "Growth in the number of homes (% per year)",
+              "Growth in jobs (% per year)",
+              "Growth in household spending (% per year)"
+            ],
+            "factsChanged": false,
+            "basis": "All options concern the same theme and can use the displayed scale; incorrect interpretations are not assertions of those countries’ actual alternate statistics. Options have different substantive numerators/entities and do not reveal the metric through a unit header."
+          }
+        },
+        {
+          "round": 3,
+          "indicatorCode": "EN.POP.DNST",
+          "year": 2024,
+          "rawResponse": "drafts/gofigure-60/review/evidence/world/EN.POP.DNST-2024.json",
+          "receipt": "drafts/gofigure-60/review/evidence/world/EN.POP.DNST-2024.receipt.json",
+          "sha256": "af1af4675d0fb8be0386920d12ff07903f76bfec515bceca08a4c6abc4953d95",
+          "eligibleReportingCountriesAndTerritories": 214,
+          "verification": [
+            "All five values replay; outsider is strictly lowest."
+          ],
+          "displayedObservations": [
+            {
+              "name": "Singapore",
+              "iso3": "SGP",
+              "iso2": "SG",
+              "rawValue": 8329.00110375276,
+              "footnote": ""
+            },
+            {
+              "name": "Bangladesh",
+              "iso3": "BGD",
+              "iso2": "BD",
+              "rawValue": 1333.35149419989,
+              "footnote": ""
+            },
+            {
+              "name": "Israel",
+              "iso3": "ISR",
+              "iso2": "IL",
+              "rawValue": 462.20887245841,
+              "footnote": ""
+            },
+            {
+              "name": "Belgium",
+              "iso3": "BEL",
+              "iso2": "BE",
+              "rawValue": 388.880581303604,
+              "footnote": ""
+            },
+            {
+              "name": "Australia",
+              "iso3": "AUS",
+              "iso2": "AU",
+              "rawValue": 3.53710598992988,
+              "footnote": ""
+            }
+          ],
+          "questionContentSha256": "17855d09ca445303448387c92607c7d25d6c55ccc6423c75628ad88d87986e12",
+          "visibleMetricHeader": "People per square km",
+          "correctCountryKeptInOddOut": "Australia"
+        },
+        {
+          "round": 4,
+          "indicatorCode": "SP.DYN.TFRT.IN",
+          "year": 2024,
+          "rawResponse": "drafts/gofigure-60/review/evidence/world/SP.DYN.TFRT.IN-2024.json",
+          "receipt": "drafts/gofigure-60/review/evidence/world/SP.DYN.TFRT.IN-2024.receipt.json",
+          "sha256": "e303aa93840178ebf972d5213828a873a9edd7723989d35bbddcd0826683397d",
+          "eligibleReportingCountriesAndTerritories": 217,
+          "verification": [
+            "All four values replay; descending order is strict."
+          ],
+          "displayedObservations": [
+            {
+              "name": "South Africa",
+              "iso3": "ZAF",
+              "iso2": "ZA",
+              "rawValue": 2.205,
+              "footnote": ""
+            },
+            {
+              "name": "Mexico",
+              "iso3": "MEX",
+              "iso2": "MX",
+              "rawValue": 1.892,
+              "footnote": ""
+            },
+            {
+              "name": "United Kingdom",
+              "iso3": "GBR",
+              "iso2": "GB",
+              "rawValue": 1.551,
+              "footnote": ""
+            },
+            {
+              "name": "Switzerland",
+              "iso3": "CHE",
+              "iso2": "CH",
+              "rawValue": 1.29,
+              "footnote": ""
+            }
+          ],
+          "questionContentSha256": "12fa7d8c1acda0b8bbacda4820c07a82e89ea83308f40b744975e7f2de4301a8"
+        },
+        {
+          "round": 5,
+          "indicatorCode": "SP.POP.TOTL",
+          "year": 1960,
+          "rawResponse": "drafts/gofigure-60/review/evidence/world/SP.POP.TOTL-1960.json",
+          "receipt": "drafts/gofigure-60/review/evidence/world/SP.POP.TOTL-1960.receipt.json",
+          "sha256": "5c921d33235b7694c7fadfdbdd0d4223cdce1508c830088bc1d049550b237d30",
+          "metadata": "drafts/gofigure-60/review/evidence/world/SP.POP.TOTL-metadata.json",
+          "metadataReceipt": "drafts/gofigure-60/review/evidence/world/SP.POP.TOTL-metadata.receipt.json",
+          "metadataSha256": "2f8491efc00bf2c0995112ff8e87aba69e5e9d22d0880b22f7e3a4ec757ba05c",
+          "eligibleReportingCountries": 193,
+          "verification": [
+            "All ten displayed values and full assistData ranks replay against the same1960 official response.",
+            "Complete eligible top7 and first excluded checked, including Germany/Russia historical country-area series.",
+            "This is a65-year demographic contrast; top7 membership and numeric pattern differ from the repeated2024 dataset."
+          ],
+          "topAndCutoff": [
+            {
+              "iso3": "CHN",
+              "iso2": "CN",
+              "name": "China",
+              "rawValue": 667070000,
+              "footnote": ""
+            },
+            {
+              "iso3": "IND",
+              "iso2": "IN",
+              "name": "India",
+              "rawValue": 435990338,
+              "footnote": ""
+            },
+            {
+              "iso3": "USA",
+              "iso2": "US",
+              "name": "United States",
+              "rawValue": 180671000,
+              "footnote": ""
+            },
+            {
+              "iso3": "RUS",
+              "iso2": "RU",
+              "name": "Russia",
+              "rawValue": 119897000,
+              "footnote": ""
+            },
+            {
+              "iso3": "JPN",
+              "iso2": "JP",
+              "name": "Japan",
+              "rawValue": 93216000,
+              "footnote": ""
+            },
+            {
+              "iso3": "IDN",
+              "iso2": "ID",
+              "name": "Indonesia",
+              "rawValue": 88296070,
+              "footnote": ""
+            },
+            {
+              "iso3": "DEU",
+              "iso2": "DE",
+              "name": "Germany",
+              "rawValue": 72814900,
+              "footnote": ""
+            },
+            {
+              "iso3": "BRA",
+              "iso2": "BR",
+              "name": "Brazil",
+              "rawValue": 72388126,
+              "footnote": ""
+            },
+            {
+              "iso3": "GBR",
+              "iso2": "GB",
+              "name": "United Kingdom",
+              "rawValue": 52400000,
+              "footnote": ""
+            },
+            {
+              "iso3": "BGD",
+              "iso2": "BD",
+              "name": "Bangladesh",
+              "rawValue": 51828660,
+              "footnote": ""
+            },
+            {
+              "iso3": "ITA",
+              "iso2": "IT",
+              "name": "Italy",
+              "rawValue": 50199700,
+              "footnote": ""
+            }
+          ],
+          "candidatePoolProvenance": "The shipped full country picker remains the answer universe; source ranks cover all eligible same-year observations, not only board answers.",
+          "questionContentSha256": "8011ace842791b296cb521734d4f660f45227dee40dee1a8f285c65a9f4f40a2"
+        }
+      ],
+      "remainingUncertainties": [
+        "Root must rerun the final exact-overlap scan and changed phone/desktop UI/aliases.",
+        "Historical country areas follow the saved WDI country series; these are not rankings of sovereign states existing in1960."
+      ],
+      "candidatePoolProvenance": "The actual shipped country picker is the gameplay universe. Full WDI eligible-country observations and source ranks are in assistData; displayed board list is top10 only. Raw provider response retains all countries/territories, but territories are excluded from board ranks.",
+      "candidatePath": "drafts/gofigure-60/review/candidates/world/world-07.json",
+      "candidateSha256": "036fd1b256ee54dd915835718017cb1aae7df29fdfb691e1089b1f794d7438c5",
+      "overlapResolution": {
+        "originalIssues": [
+          "Q1 shared8/10 exact urbanization observations with THEME-cities-and-countryside Q1.",
+          "Q5 shared5 exact population observations with THEME-big-and-small Q1."
+        ],
+        "resolution": "Both datasets moved65 years back with visible historical country-area scope; substantial changes to country ordering, membership and clue patterns."
+      }
+    },
+    {
+      "reviewKey": "world-08",
+      "id": "GF60-WORLD-08",
+      "theme": "Staying Connected",
+      "status": "PASS",
+      "changes": [
+        "Removed literal MC answer from questionNote; years remain visible.",
+        "Rebuilt displayed values from full official same-year responses; one decimal throughout.",
+        "Expanded both MC samples to ten diverse reporting countries and set clueSample=true.",
+        "Second pass: replaced Q3 Egypt with Airline passengers carried (2021); exact primary source definitions saved, all five observations replayed.",
+        "Airline-country scope is visible before answering: registered airlines, both domestic/international flights, regardless of flight origin/destination. Pandemic year2021 stated conspicuously.",
+        "Final header pass: Q3 answer field contains compared metric, with correct country retained solely in oddOut.country.",
+        "Final distractor pass: all MC options now fit the edition’s theme using distinct familiar interpretations on plausible numeric scales. Source facts, years, values and correct answers unchanged."
+      ],
+      "issues": [],
+      "questions": [
+        {
+          "round": 1,
+          "indicatorCode": "IT.NET.USER.ZS",
+          "year": 2024,
+          "rawResponse": "drafts/gofigure-60/review/evidence/world/IT.NET.USER.ZS-2024.json",
+          "receipt": "drafts/gofigure-60/review/evidence/world/IT.NET.USER.ZS-2024.receipt.json",
+          "sha256": "da41f574b7c227e8c2a4e881aff63854b852f7213d960cb401f82dbf1ff8f657",
+          "eligibleReportingCountriesAndTerritories": 182,
+          "verification": [
+            "All ten sample rows replay against saved same-year official observations."
+          ],
+          "displayedObservations": [
+            {
+              "name": "Japan",
+              "iso3": "JPN",
+              "iso2": "JP",
+              "rawValue": 85.54153081,
+              "footnote": ""
+            },
+            {
+              "name": "Indonesia",
+              "iso3": "IDN",
+              "iso2": "ID",
+              "rawValue": 72.78075544,
+              "footnote": "Source and notes: BPS-Statistics Indonesia,"
+            },
+            {
+              "name": "Kenya",
+              "iso3": "KEN",
+              "iso2": "KE",
+              "rawValue": 34.97622513,
+              "footnote": "Source and notes: KENYA NATIONAL BUREAU OF STATISTICS,"
+            },
+            {
+              "name": "Bangladesh",
+              "iso3": "BGD",
+              "iso2": "BD",
+              "rawValue": 53.42171316,
+              "footnote": ""
+            },
+            {
+              "name": "United States",
+              "iso3": "USA",
+              "iso2": "US",
+              "rawValue": 94.69380188,
+              "footnote": ""
+            },
+            {
+              "name": "Germany",
+              "iso3": "DEU",
+              "iso2": "DE",
+              "rawValue": 93.49999579,
+              "footnote": "Source and notes: Federal Statistical Office,"
+            },
+            {
+              "name": "Brazil",
+              "iso3": "BRA",
+              "iso2": "BR",
+              "rawValue": 84.46347227,
+              "footnote": "Source and notes: NIC.br,"
+            },
+            {
+              "name": "India",
+              "iso3": "IND",
+              "iso2": "IN",
+              "rawValue": 64.9434967,
+              "footnote": ""
+            },
+            {
+              "name": "China",
+              "iso3": "CHN",
+              "iso2": "CN",
+              "rawValue": 92,
+              "footnote": "Source and notes: Ministry of Industry and Information Technology, From 2023 includes individuals reporting they have not used the Internet but have used mobile applications such as WeChat, Taobao, Douyin and others"
+            },
+            {
+              "name": "South Africa",
+              "iso3": "ZAF",
+              "iso2": "ZA",
+              "rawValue": 78.35759735,
+              "footnote": ""
+            }
+          ],
+          "questionContentSha256": "cba80ea84d349e6b32b2932c6e0dca7fba0e7da1376ce87232fc5ba422f5d13c",
+          "distractorEditorialVerification": {
+            "options": [
+              "People using the internet (%)",
+              "Households with fixed broadband (%)",
+              "Adults who bank online (%)",
+              "Internet users who shop online (%)"
+            ],
+            "factsChanged": false,
+            "basis": "All options concern the same theme and can use the displayed scale; incorrect interpretations are not assertions of those countries’ actual alternate statistics. Options have different substantive numerators/entities and do not reveal the metric through a unit header."
+          }
+        },
+        {
+          "round": 2,
+          "indicatorCode": "IT.CEL.SETS.P2",
+          "year": 2024,
+          "rawResponse": "drafts/gofigure-60/review/evidence/world/IT.CEL.SETS.P2-2024.json",
+          "receipt": "drafts/gofigure-60/review/evidence/world/IT.CEL.SETS.P2-2024.receipt.json",
+          "sha256": "92245f5a4c7b31bd593b41363122e1028f5242017ef20f548c1c2303f5a1f6cc",
+          "eligibleReportingCountriesAndTerritories": 151,
+          "verification": [
+            "All ten sample rows replay against saved same-year official observations."
+          ],
+          "displayedObservations": [
+            {
+              "name": "Israel",
+              "iso3": "ISR",
+              "iso2": "IL",
+              "rawValue": 177.393104798636,
+              "footnote": ""
+            },
+            {
+              "name": "Canada",
+              "iso3": "CAN",
+              "iso2": "CA",
+              "rawValue": 94.1059718794246,
+              "footnote": ""
+            },
+            {
+              "name": "Australia",
+              "iso3": "AUS",
+              "iso2": "AU",
+              "rawValue": 112.581025002429,
+              "footnote": ""
+            },
+            {
+              "name": "Sweden",
+              "iso3": "SWE",
+              "iso2": "SE",
+              "rawValue": 140.686673016562,
+              "footnote": ""
+            },
+            {
+              "name": "United States",
+              "iso3": "USA",
+              "iso2": "US",
+              "rawValue": 113.190481805755,
+              "footnote": ""
+            },
+            {
+              "name": "Germany",
+              "iso3": "DEU",
+              "iso2": "DE",
+              "rawValue": 129.150921864378,
+              "footnote": ""
+            },
+            {
+              "name": "Brazil",
+              "iso3": "BRA",
+              "iso2": "BR",
+              "rawValue": 101.926846460424,
+              "footnote": ""
+            },
+            {
+              "name": "India",
+              "iso3": "IND",
+              "iso2": "IN",
+              "rawValue": 79.3526921826412,
+              "footnote": ""
+            },
+            {
+              "name": "China",
+              "iso3": "CHN",
+              "iso2": "CN",
+              "rawValue": 131.753932036803,
+              "footnote": ""
+            },
+            {
+              "name": "South Africa",
+              "iso3": "ZAF",
+              "iso2": "ZA",
+              "rawValue": 179.336329840585,
+              "footnote": ""
+            }
+          ],
+          "questionContentSha256": "57b9a13dbd2307604b3487523efa1c13746f9a33a2dd6d626c49e12d8b9bb419",
+          "distractorEditorialVerification": {
+            "options": [
+              "Mobile subscriptions per 100 people",
+              "Devices connected to the internet per 100 people",
+              "Social-media accounts per 100 people",
+              "Online purchases per 100 people per month"
+            ],
+            "factsChanged": false,
+            "basis": "All options concern the same theme and can use the displayed scale; incorrect interpretations are not assertions of those countries’ actual alternate statistics. Options have different substantive numerators/entities and do not reveal the metric through a unit header."
+          }
+        },
+        {
+          "round": 3,
+          "indicatorCode": "IS.AIR.PSGR",
+          "year": 2021,
+          "rawResponse": "drafts/gofigure-60/review/evidence/world/IS.AIR.PSGR-2021.json",
+          "receipt": "drafts/gofigure-60/review/evidence/world/IS.AIR.PSGR-2021.receipt.json",
+          "sha256": "c11e2161b24869dc39c12b9de88beae0171d25393124f9f19170c86e80dc15ea",
+          "metadata": "drafts/gofigure-60/review/evidence/world/IS.AIR.PSGR-metadata.json",
+          "metadataReceipt": "drafts/gofigure-60/review/evidence/world/IS.AIR.PSGR-metadata.receipt.json",
+          "metadataSha256": "ba6f61d3e41cab23948e6db21d27a0eeebaa5c54e72cf6d67b6086a21663f36e",
+          "eligibleReportingCountries": 153,
+          "displayedObservations": [
+            {
+              "iso3": "DEU",
+              "iso2": "DE",
+              "name": "Germany",
+              "rawValue": 33073180,
+              "footnote": ""
+            },
+            {
+              "iso3": "FRA",
+              "iso2": "FR",
+              "name": "France",
+              "rawValue": 32000528,
+              "footnote": ""
+            },
+            {
+              "iso3": "JPN",
+              "iso2": "JP",
+              "name": "Japan",
+              "rawValue": 45410146,
+              "footnote": ""
+            },
+            {
+              "iso3": "CAN",
+              "iso2": "CA",
+              "name": "Canada",
+              "rawValue": 24951000,
+              "footnote": ""
+            },
+            {
+              "iso3": "KEN",
+              "iso2": "KE",
+              "name": "Kenya",
+              "rawValue": 2459106,
+              "footnote": ""
+            }
+          ],
+          "verification": [
+            "All five values replay against the saved full same-year official WDI response.",
+            "The outsider is strictly below all four comparison countries.",
+            "Visible question context names the compared metric; the correct country is only in oddOut.country."
+          ],
+          "questionContentSha256": "7c7b0c87333c48c70e425282efa1d000578f2976e7087411e2038d22ffb29d62",
+          "visibleMetricHeader": "Airline passengers carried",
+          "correctCountryKeptInOddOut": "Kenya"
+        },
+        {
+          "round": 4,
+          "indicatorCode": "IT.MLT.MAIN.P2",
+          "year": 2024,
+          "rawResponse": "drafts/gofigure-60/review/evidence/world/IT.MLT.MAIN.P2-2024.json",
+          "receipt": "drafts/gofigure-60/review/evidence/world/IT.MLT.MAIN.P2-2024.receipt.json",
+          "sha256": "adbb1767723b8d30817a96913174f2d3c9266c45a8404a35f9f8bda111e94543",
+          "eligibleReportingCountriesAndTerritories": 146,
+          "verification": [
+            "All four values replay; descending order is strict."
+          ],
+          "displayedObservations": [
+            {
+              "name": "South Korea",
+              "iso3": "KOR",
+              "iso2": "KR",
+              "rawValue": 41.1670420064044,
+              "footnote": ""
+            },
+            {
+              "name": "Italy",
+              "iso3": "ITA",
+              "iso2": "IT",
+              "rawValue": 34.2114882990065,
+              "footnote": ""
+            },
+            {
+              "name": "Saudi Arabia",
+              "iso3": "SAU",
+              "iso2": "SA",
+              "rawValue": 19.7480817001988,
+              "footnote": ""
+            },
+            {
+              "name": "Argentina",
+              "iso3": "ARG",
+              "iso2": "AR",
+              "rawValue": 14.0529010326667,
+              "footnote": ""
+            }
+          ],
+          "questionContentSha256": "1a30987ec996d81ff35b02d8593a593e0aa8db4cd4b9c7f79ddf428bfa5990ad"
+        },
+        {
+          "round": 5,
+          "indicatorCode": "IT.NET.BBND",
+          "year": 2024,
+          "rawResponse": "drafts/gofigure-60/review/evidence/world/IT.NET.BBND-2024.json",
+          "receipt": "drafts/gofigure-60/review/evidence/world/IT.NET.BBND-2024.receipt.json",
+          "sha256": "35f830f45892c51726923c98e66a134dd40c5ecc8c59469b13ee502b8b59cf4e",
+          "eligibleReportingCountriesAndTerritories": 146,
+          "verification": [
+            "Displayed first10 rows replay against complete eligible same-year WDI observations.",
+            "UN-country eligibility follows shipped ISO list; aggregate groups and territories excluded.",
+            "Top7 plus cutoff checked; complete eligible rank/continent lookup remains in assistData for truthful miss feedback."
+          ],
+          "topAndCutoff": [
+            {
+              "name": "China",
+              "iso3": "CHN",
+              "iso2": "CN",
+              "rawValue": 669825900,
+              "footnote": ""
+            },
+            {
+              "name": "United States",
+              "iso3": "USA",
+              "iso2": "US",
+              "rawValue": 134223000,
+              "footnote": ""
+            },
+            {
+              "name": "Brazil",
+              "iso3": "BRA",
+              "iso2": "BR",
+              "rawValue": 51047559,
+              "footnote": ""
+            },
+            {
+              "name": "India",
+              "iso3": "IND",
+              "iso2": "IN",
+              "rawValue": 45711188,
+              "footnote": ""
+            },
+            {
+              "name": "Russia",
+              "iso3": "RUS",
+              "iso2": "RU",
+              "rawValue": 39294634,
+              "footnote": ""
+            },
+            {
+              "name": "Germany",
+              "iso3": "DEU",
+              "iso2": "DE",
+              "rawValue": 38561677,
+              "footnote": ""
+            },
+            {
+              "name": "France",
+              "iso3": "FRA",
+              "iso2": "FR",
+              "rawValue": 32559000,
+              "footnote": ""
+            },
+            {
+              "name": "United Kingdom",
+              "iso3": "GBR",
+              "iso2": "GB",
+              "rawValue": 29152000,
+              "footnote": ""
+            },
+            {
+              "name": "Mexico",
+              "iso3": "MEX",
+              "iso2": "MX",
+              "rawValue": 28444894,
+              "footnote": ""
+            },
+            {
+              "name": "South Korea",
+              "iso3": "KOR",
+              "iso2": "KR",
+              "rawValue": 24721782,
+              "footnote": ""
+            },
+            {
+              "name": "Vietnam",
+              "iso3": "VNM",
+              "iso2": "VN",
+              "rawValue": 23945452,
+              "footnote": ""
+            }
+          ],
+          "candidatePoolProvenance": "Full existing country-picker universe; eligible countries filtered using shipped ISO list, plus source observations and established aliases. Territories excluded from rankings. Source raw includes all countries/territories.",
+          "assistVerification": "Each ISO2 continent reuses saved UN M49 geography; rank follows full eligible same-year source order.",
+          "questionContentSha256": "5e49c14e3913267bfde00d5177649be20130bff4582ec60c3ef1350736f2e51d"
+        }
+      ],
+      "remainingUncertainties": [
+        "Root must rerun published/queued overlap and changed-edition phone/desktop UI/alias admission.",
+        "Air2021 and forest2022 source-year absence was checked in a bounded scan of content/dist question payloads; root’s complete overlap gate remains authoritative."
+      ],
+      "candidatePoolProvenance": "The actual shipped country picker is the gameplay universe. Full WDI eligible-country observations and source ranks are in assistData; displayed board list is top10 only. Raw provider response retains all countries/territories, but territories are excluded from board ranks.",
+      "candidatePath": "drafts/gofigure-60/review/candidates/world/world-08.json",
+      "candidateSha256": "d7a8373138ed0755c917136f6f0f4a9c387fe4862685c69c3289c48e1dfebd7e"
+    },
+    {
+      "reviewKey": "world-09",
+      "id": "GF60-WORLD-09",
+      "theme": "Money and Prices",
+      "status": "HOLD",
+      "changes": [
+        "Removed literal MC answer from questionNote; years remain visible.",
+        "Rebuilt displayed values from full official same-year responses; one decimal throughout.",
+        "Expanded both MC samples to ten diverse reporting countries and set clueSample=true.",
+        "Replaced jargon-heavy foreign investment MC with yearly economic growth.",
+        "Final header pass: Q3 answer field contains compared metric, with correct country retained solely in oddOut.country.",
+        "Final overlap pass: placed Money and Prices on HOLD for exact GDP reuse; investigated meaningful gold alternatives but did not certify incomplete or inaccessible evidence."
+      ],
+      "issues": [
+        "Q5 repeats five exact2024 GDP observations already used by THEME-money-talks Q1.",
+        "Official WGC quarterly common-period workbook was located, but its public download returnedHTTP403; the latest monthly table mixes reporting dates and does not establish a common-period board.",
+        "Alternative USGS gold-production summaries were examined; their Other countries aggregate is not an independently established complete global country universe at the cutoff. The GDP board is retained solely for quarantined UI review."
+      ],
+      "questions": [
+        {
+          "round": 1,
+          "indicatorCode": "FP.CPI.TOTL.ZG",
+          "year": 2024,
+          "rawResponse": "drafts/gofigure-60/review/evidence/world/FP.CPI.TOTL.ZG-2024.json",
+          "receipt": "drafts/gofigure-60/review/evidence/world/FP.CPI.TOTL.ZG-2024.receipt.json",
+          "sha256": "b4820ceaecf35771d88d3acb8705a70bffccb92504c7ec5195d04e3ae8158a38",
+          "eligibleReportingCountriesAndTerritories": 176,
+          "verification": [
+            "All ten sample rows replay against saved same-year official observations."
+          ],
+          "displayedObservations": [
+            {
+              "name": "Russia",
+              "iso3": "RUS",
+              "iso2": "RU",
+              "rawValue": 8.43486410496723,
+              "footnote": ""
+            },
+            {
+              "name": "Saudi Arabia",
+              "iso3": "SAU",
+              "iso2": "SA",
+              "rawValue": 1.50098521057891,
+              "footnote": ""
+            },
+            {
+              "name": "Italy",
+              "iso3": "ITA",
+              "iso2": "IT",
+              "rawValue": 0.982375111637719,
+              "footnote": ""
+            },
+            {
+              "name": "Canada",
+              "iso3": "CAN",
+              "iso2": "CA",
+              "rawValue": 2.38158383281173,
+              "footnote": ""
+            },
+            {
+              "name": "United States",
+              "iso3": "USA",
+              "iso2": "US",
+              "rawValue": 2.94952520485207,
+              "footnote": ""
+            },
+            {
+              "name": "Japan",
+              "iso3": "JPN",
+              "iso2": "JP",
+              "rawValue": 2.7385368163524,
+              "footnote": ""
+            },
+            {
+              "name": "Germany",
+              "iso3": "DEU",
+              "iso2": "DE",
+              "rawValue": 2.2564981433876,
+              "footnote": ""
+            },
+            {
+              "name": "Brazil",
+              "iso3": "BRA",
+              "iso2": "BR",
+              "rawValue": 4.36746407652336,
+              "footnote": ""
+            },
+            {
+              "name": "India",
+              "iso3": "IND",
+              "iso2": "IN",
+              "rawValue": 4.9530355097366,
+              "footnote": ""
+            },
+            {
+              "name": "China",
+              "iso3": "CHN",
+              "iso2": "CN",
+              "rawValue": 0.218128938439177,
+              "footnote": ""
+            }
+          ],
+          "questionContentSha256": "8f8cebb748c82586df6c1ce729e662e954f71d5d0f06eca052a8670b84ba21fc"
+        },
+        {
+          "round": 2,
+          "indicatorCode": "NY.GDP.MKTP.KD.ZG",
+          "year": 2024,
+          "rawResponse": "drafts/gofigure-60/review/evidence/world/NY.GDP.MKTP.KD.ZG-2024.json",
+          "receipt": "drafts/gofigure-60/review/evidence/world/NY.GDP.MKTP.KD.ZG-2024.receipt.json",
+          "sha256": "c503286ba62719c71943097df5d5eb3cbed3118f0787f067d2562ca79d9a665c",
+          "eligibleReportingCountriesAndTerritories": 200,
+          "verification": [
+            "All ten sample rows replay against saved same-year official observations."
+          ],
+          "displayedObservations": [
+            {
+              "name": "South Korea",
+              "iso3": "KOR",
+              "iso2": "KR",
+              "rawValue": 2.00361101838986,
+              "footnote": ""
+            },
+            {
+              "name": "Australia",
+              "iso3": "AUS",
+              "iso2": "AU",
+              "rawValue": 1.37340773365975,
+              "footnote": ""
+            },
+            {
+              "name": "Mexico",
+              "iso3": "MEX",
+              "iso2": "MX",
+              "rawValue": 1.35057631384696,
+              "footnote": ""
+            },
+            {
+              "name": "Turkey",
+              "iso3": "TUR",
+              "iso2": "TR",
+              "rawValue": 3.3276230893799,
+              "footnote": ""
+            },
+            {
+              "name": "United States",
+              "iso3": "USA",
+              "iso2": "US",
+              "rawValue": 2.79318715363841,
+              "footnote": ""
+            },
+            {
+              "name": "Japan",
+              "iso3": "JPN",
+              "iso2": "JP",
+              "rawValue": -0.240084236041696,
+              "footnote": ""
+            },
+            {
+              "name": "Germany",
+              "iso3": "DEU",
+              "iso2": "DE",
+              "rawValue": -0.495851897260366,
+              "footnote": ""
+            },
+            {
+              "name": "Brazil",
+              "iso3": "BRA",
+              "iso2": "BR",
+              "rawValue": 3.41931516501906,
+              "footnote": ""
+            },
+            {
+              "name": "India",
+              "iso3": "IND",
+              "iso2": "IN",
+              "rawValue": 7.09927893176518,
+              "footnote": ""
+            },
+            {
+              "name": "China",
+              "iso3": "CHN",
+              "iso2": "CN",
+              "rawValue": 4.95830378788091,
+              "footnote": ""
+            }
+          ],
+          "questionContentSha256": "47a55834eb7c24e7bdb9b243f6c9b769ff13cc0b39c73a3984466893d1384a85"
+        },
+        {
+          "round": 3,
+          "indicatorCode": "NE.IMP.GNFS.ZS",
+          "year": 2024,
+          "rawResponse": "drafts/gofigure-60/review/evidence/world/NE.IMP.GNFS.ZS-2024.json",
+          "receipt": "drafts/gofigure-60/review/evidence/world/NE.IMP.GNFS.ZS-2024.receipt.json",
+          "sha256": "b3d8cd41ece931e3ee124056a14781230da5cb7f7e789d3ed8f10b388dc33bc3",
+          "eligibleReportingCountriesAndTerritories": 172,
+          "verification": [
+            "All five values replay; outsider is strictly lowest."
+          ],
+          "displayedObservations": [
+            {
+              "name": "Singapore",
+              "iso3": "SGP",
+              "iso2": "SG",
+              "rawValue": 138.643522676429,
+              "footnote": ""
+            },
+            {
+              "name": "Ireland",
+              "iso3": "IRL",
+              "iso2": "IE",
+              "rawValue": 102.18527319637,
+              "footnote": ""
+            },
+            {
+              "name": "Cuba",
+              "iso3": "CUB",
+              "iso2": "CU",
+              "rawValue": 82.393075562947,
+              "footnote": ""
+            },
+            {
+              "name": "Belgium",
+              "iso3": "BEL",
+              "iso2": "BE",
+              "rawValue": 79.7046946650529,
+              "footnote": ""
+            },
+            {
+              "name": "Argentina",
+              "iso3": "ARG",
+              "iso2": "AR",
+              "rawValue": 12.6800122564846,
+              "footnote": ""
+            }
+          ],
+          "questionContentSha256": "cfdde482c1694c96c769b71c2d1d38a287506662707e901e0727560aa4ac8203",
+          "visibleMetricHeader": "Imports as a share of the economy (%)",
+          "correctCountryKeptInOddOut": "Argentina"
+        },
+        {
+          "round": 4,
+          "indicatorCode": "NE.EXP.GNFS.ZS",
+          "year": 2024,
+          "rawResponse": "drafts/gofigure-60/review/evidence/world/NE.EXP.GNFS.ZS-2024.json",
+          "receipt": "drafts/gofigure-60/review/evidence/world/NE.EXP.GNFS.ZS-2024.receipt.json",
+          "sha256": "f547d4cefaaba94b746974131f074274ee2565c84b76893b97859842171556c3",
+          "eligibleReportingCountriesAndTerritories": 172,
+          "verification": [
+            "All four values replay; descending order is strict."
+          ],
+          "displayedObservations": [
+            {
+              "name": "Switzerland",
+              "iso3": "CHE",
+              "iso2": "CH",
+              "rawValue": 71.202289539209,
+              "footnote": ""
+            },
+            {
+              "name": "Norway",
+              "iso3": "NOR",
+              "iso2": "NO",
+              "rawValue": 46.3794958458439,
+              "footnote": ""
+            },
+            {
+              "name": "Spain",
+              "iso3": "ESP",
+              "iso2": "ES",
+              "rawValue": 37.0558792721708,
+              "footnote": ""
+            },
+            {
+              "name": "Brazil",
+              "iso3": "BRA",
+              "iso2": "BR",
+              "rawValue": 17.9385794398559,
+              "footnote": ""
+            }
+          ],
+          "questionContentSha256": "02554ea5add5f3b11705654614a92d71fd14190e3685677a1ad0d3df366b74cc"
+        },
+        {
+          "round": 5,
+          "indicatorCode": "NY.GDP.MKTP.CD",
+          "year": 2024,
+          "rawResponse": "drafts/gofigure-60/review/evidence/world/NY.GDP.MKTP.CD-2024.json",
+          "receipt": "drafts/gofigure-60/review/evidence/world/NY.GDP.MKTP.CD-2024.receipt.json",
+          "sha256": "bd07ebc410fc7c3347be13d70b2b30e963196d7139e23c2ee2b1f9d7997fa195",
+          "eligibleReportingCountriesAndTerritories": 187,
+          "verification": [
+            "Displayed first10 rows replay against complete eligible same-year WDI observations.",
+            "UN-country eligibility follows shipped ISO list; aggregate groups and territories excluded.",
+            "Top7 plus cutoff checked; complete eligible rank/continent lookup remains in assistData for truthful miss feedback."
+          ],
+          "topAndCutoff": [
+            {
+              "name": "United States",
+              "iso3": "USA",
+              "iso2": "US",
+              "rawValue": 29298013000000,
+              "footnote": ""
+            },
+            {
+              "name": "China",
+              "iso3": "CHN",
+              "iso2": "CN",
+              "rawValue": 18729668435848,
+              "footnote": ""
+            },
+            {
+              "name": "Germany",
+              "iso3": "DEU",
+              "iso2": "DE",
+              "rawValue": 4685592577804.69,
+              "footnote": ""
+            },
+            {
+              "name": "Japan",
+              "iso3": "JPN",
+              "iso2": "JP",
+              "rawValue": 4190008188358.57,
+              "footnote": ""
+            },
+            {
+              "name": "India",
+              "iso3": "IND",
+              "iso2": "IN",
+              "rawValue": 3760813470500.86,
+              "footnote": ""
+            },
+            {
+              "name": "United Kingdom",
+              "iso3": "GBR",
+              "iso2": "GB",
+              "rawValue": 3695539513534.15,
+              "footnote": ""
+            },
+            {
+              "name": "France",
+              "iso3": "FRA",
+              "iso2": "FR",
+              "rawValue": 3160442622465.08,
+              "footnote": ""
+            },
+            {
+              "name": "Italy",
+              "iso3": "ITA",
+              "iso2": "IT",
+              "rawValue": 2383435562458.12,
+              "footnote": ""
+            },
+            {
+              "name": "Canada",
+              "iso3": "CAN",
+              "iso2": "CA",
+              "rawValue": 2270076189683.46,
+              "footnote": ""
+            },
+            {
+              "name": "Russia",
+              "iso3": "RUS",
+              "iso2": "RU",
+              "rawValue": 2186462268813.08,
+              "footnote": ""
+            },
+            {
+              "name": "Brazil",
+              "iso3": "BRA",
+              "iso2": "BR",
+              "rawValue": 2185821610689.31,
+              "footnote": ""
+            }
+          ],
+          "candidatePoolProvenance": "Full existing country-picker universe; eligible countries filtered using shipped ISO list, plus source observations and established aliases. Territories excluded from rankings. Source raw includes all countries/territories.",
+          "assistVerification": "Each ISO2 continent reuses saved UN M49 geography; rank follows full eligible same-year source order.",
+          "questionContentSha256": "b766f920f93edf83dafc4dc9a5683145993e24ee2d2187f6f569eacdafcae85f"
+        }
+      ],
+      "remainingUncertainties": [
+        "Requires a complete pinned WGC/IMF common-period holdings table or a complete independently verified gold-mining country universe before admission."
+      ],
+      "candidatePoolProvenance": "The actual shipped country picker is the gameplay universe. Full WDI eligible-country observations and source ranks are in assistData; displayed board list is top10 only. Raw provider response retains all countries/territories, but territories are excluded from board ranks.",
+      "candidatePath": "drafts/gofigure-60/review/candidates/world/world-09.json",
+      "candidateSha256": "cd97a879cb9e50107b3bed20e3c0fab8c0e76dc5c84cb80f571ab70f1232837a",
+      "overlapResolution": {
+        "originalIssue": "Q5 shares5 exact GDP observations with THEME-money-talks Q1.",
+        "attemptedReplacements": [
+          "WGC gold held by central banks: common-quarter workbook unavailableHTTP403; mixed-date latest table not substituted.",
+          "USGS gold mine production2024: familiar top candidates and cutoff present but aggregate Other countries prevents full global completeness certification in this bounded pass."
+        ],
+        "verdict": "HOLD; no cosmetic GDP year change and no false complete-gold-board claim."
+      }
+    },
+    {
+      "reviewKey": "world-10",
+      "id": "GF60-WORLD-10",
+      "theme": "Farming",
+      "status": "HOLD",
+      "changes": [
+        "Removed literal MC answer from questionNote; years remain visible.",
+        "Rebuilt displayed values from full official same-year responses; one decimal throughout.",
+        "Expanded both MC samples to ten diverse reporting countries and set clueSample=true.",
+        "Second pass: replaced Q3 Cuba with Share of land covered by forest (%) (2022); exact primary source definitions saved, all five observations replayed.",
+        "Second pass: renamed arable-land board to plain land-used-to-grow-crops wording with visible FAO scope; converted all ten displayed source values exactly from hectares to km². Full eligible source ranks/continent assists and top7 membership unchanged.",
+        "Final header pass: Q3 answer field contains compared metric, with correct country retained solely in oddOut.country.",
+        "Final distractor pass: all MC options now fit the edition’s theme using distinct familiar interpretations on plausible numeric scales. Source facts, years, values and correct answers unchanged.",
+        "Final overlap gate: held World10 for exact published agricultural-land reuse despite prior picker/plain-language/distractor repairs."
+      ],
+      "issues": [
+        "Q1 repeats three exact2024 agricultural-land observations already used by active THEME-great-outdoors Q4 (December9).",
+        "Prior mechanical/plain-language repairs are preserved, but no substantive new replacement measure was certified during the final bounded pass. A neighboring-year or cosmetic row change would not resolve the repetition."
+      ],
+      "questions": [
+        {
+          "round": 1,
+          "indicatorCode": "AG.LND.AGRI.ZS",
+          "year": 2024,
+          "rawResponse": "drafts/gofigure-60/review/evidence/world/AG.LND.AGRI.ZS-2024.json",
+          "receipt": "drafts/gofigure-60/review/evidence/world/AG.LND.AGRI.ZS-2024.receipt.json",
+          "sha256": "1d8b75cf9a6d1ca78f91f271bfe8f922797b38011d9539c1b547b4ca183de2b9",
+          "eligibleReportingCountriesAndTerritories": 208,
+          "verification": [
+            "All ten sample rows replay against saved same-year official observations."
+          ],
+          "displayedObservations": [
+            {
+              "name": "Japan",
+              "iso3": "JPN",
+              "iso2": "JP",
+              "rawValue": 12.5706447187929,
+              "footnote": ""
+            },
+            {
+              "name": "Germany",
+              "iso3": "DEU",
+              "iso2": "DE",
+              "rawValue": 47.4172223335146,
+              "footnote": ""
+            },
+            {
+              "name": "South Korea",
+              "iso3": "KOR",
+              "iso2": "KR",
+              "rawValue": 15.9938524590164,
+              "footnote": ""
+            },
+            {
+              "name": "Indonesia",
+              "iso3": "IDN",
+              "iso2": "ID",
+              "rawValue": 28.9333744308382,
+              "footnote": ""
+            },
+            {
+              "name": "United States",
+              "iso3": "USA",
+              "iso2": "US",
+              "rawValue": 46.0829796817026,
+              "footnote": ""
+            },
+            {
+              "name": "Brazil",
+              "iso3": "BRA",
+              "iso2": "BR",
+              "rawValue": 28.3664427731529,
+              "footnote": ""
+            },
+            {
+              "name": "India",
+              "iso3": "IND",
+              "iso2": "IN",
+              "rawValue": 59.9423514810692,
+              "footnote": ""
+            },
+            {
+              "name": "China",
+              "iso3": "CHN",
+              "iso2": "CN",
+              "rawValue": 41.7356450271138,
+              "footnote": ""
+            },
+            {
+              "name": "South Africa",
+              "iso3": "ZAF",
+              "iso2": "ZA",
+              "rawValue": 79.4178502831612,
+              "footnote": ""
+            },
+            {
+              "name": "Kenya",
+              "iso3": "KEN",
+              "iso2": "KE",
+              "rawValue": 50.0384588899601,
+              "footnote": ""
+            }
+          ],
+          "questionContentSha256": "c4a6fe4b81552a5f85628010e36e278a6241d4a76c0534f1d223447dead43306",
+          "distractorEditorialVerification": {
+            "options": [
+              "Farmland as a share of land area (%)",
+              "Share of farmland with irrigation (%)",
+              "Share of jobs in farming (%)",
+              "Farming as a share of the economy (%)"
+            ],
+            "factsChanged": false,
+            "basis": "All options concern the same theme and can use the displayed scale; incorrect interpretations are not assertions of those countries’ actual alternate statistics. Options have different substantive numerators/entities and do not reveal the metric through a unit header."
+          }
+        },
+        {
+          "round": 2,
+          "indicatorCode": "NV.AGR.TOTL.ZS",
+          "year": 2024,
+          "rawResponse": "drafts/gofigure-60/review/evidence/world/NV.AGR.TOTL.ZS-2024.json",
+          "receipt": "drafts/gofigure-60/review/evidence/world/NV.AGR.TOTL.ZS-2024.receipt.json",
+          "sha256": "7a5651523136b9abdc2989292a80fdc15b62af43461cd1265fc9479e5ad21abf",
+          "eligibleReportingCountriesAndTerritories": 187,
+          "verification": [
+            "All ten sample rows replay against saved same-year official observations."
+          ],
+          "displayedObservations": [
+            {
+              "name": "Turkey",
+              "iso3": "TUR",
+              "iso2": "TR",
+              "rawValue": 5.82042467876951,
+              "footnote": ""
+            },
+            {
+              "name": "France",
+              "iso3": "FRA",
+              "iso2": "FR",
+              "rawValue": 1.29979455802577,
+              "footnote": ""
+            },
+            {
+              "name": "United Kingdom",
+              "iso3": "GBR",
+              "iso2": "GB",
+              "rawValue": 0.640268322678911,
+              "footnote": ""
+            },
+            {
+              "name": "Australia",
+              "iso3": "AUS",
+              "iso2": "AU",
+              "rawValue": 2.03565265249391,
+              "footnote": ""
+            },
+            {
+              "name": "Japan",
+              "iso3": "JPN",
+              "iso2": "JP",
+              "rawValue": 0.958270395726444,
+              "footnote": ""
+            },
+            {
+              "name": "Germany",
+              "iso3": "DEU",
+              "iso2": "DE",
+              "rawValue": 0.914397651173374,
+              "footnote": ""
+            },
+            {
+              "name": "Brazil",
+              "iso3": "BRA",
+              "iso2": "BR",
+              "rawValue": 5.75227640931944,
+              "footnote": ""
+            },
+            {
+              "name": "India",
+              "iso3": "IND",
+              "iso2": "IN",
+              "rawValue": 17.5735799524173,
+              "footnote": ""
+            },
+            {
+              "name": "China",
+              "iso3": "CHN",
+              "iso2": "CN",
+              "rawValue": 6.7975741844132,
+              "footnote": ""
+            },
+            {
+              "name": "South Africa",
+              "iso3": "ZAF",
+              "iso2": "ZA",
+              "rawValue": 2.81119526983539,
+              "footnote": ""
+            }
+          ],
+          "questionContentSha256": "b4d7755afc4ce2136a1e6d7cd8b714d760cf74d22406e89c160169b02bec351f",
+          "distractorEditorialVerification": {
+            "options": [
+              "Farming as a share of the economy (%)",
+              "Share of jobs in farming (%)",
+              "Farming as a share of exports (%)",
+              "Land used for orchards and vineyards (%)"
+            ],
+            "factsChanged": false,
+            "basis": "All options concern the same theme and can use the displayed scale; incorrect interpretations are not assertions of those countries’ actual alternate statistics. Options have different substantive numerators/entities and do not reveal the metric through a unit header."
+          }
+        },
+        {
+          "round": 3,
+          "indicatorCode": "AG.LND.FRST.ZS",
+          "year": 2022,
+          "rawResponse": "drafts/gofigure-60/review/evidence/world/AG.LND.FRST.ZS-2022.json",
+          "receipt": "drafts/gofigure-60/review/evidence/world/AG.LND.FRST.ZS-2022.receipt.json",
+          "sha256": "896963e082be19d32b550a330ae0c05f559d4feb130ebdecf327c70217a9744a",
+          "metadata": "drafts/gofigure-60/review/evidence/world/AG.LND.FRST.ZS-metadata.json",
+          "metadataReceipt": "drafts/gofigure-60/review/evidence/world/AG.LND.FRST.ZS-metadata.receipt.json",
+          "metadataSha256": "706587ee22b05b930a1e745e4f104d6c895f46b827f5209655405764b85c7145",
+          "eligibleReportingCountries": 194,
+          "displayedObservations": [
+            {
+              "iso3": "FIN",
+              "iso2": "FI",
+              "name": "Finland",
+              "rawValue": 74.1673649775932,
+              "footnote": ""
+            },
+            {
+              "iso3": "JPN",
+              "iso2": "JP",
+              "name": "Japan",
+              "rawValue": 68.3528120713306,
+              "footnote": ""
+            },
+            {
+              "iso3": "CAN",
+              "iso2": "CA",
+              "name": "Canada",
+              "rawValue": 41.9684708773766,
+              "footnote": ""
+            },
+            {
+              "iso3": "FRA",
+              "iso2": "FR",
+              "name": "France",
+              "rawValue": 32.5202708971148,
+              "footnote": ""
+            },
+            {
+              "iso3": "EGY",
+              "iso2": "EG",
+              "name": "Egypt",
+              "rawValue": 0.00410869456024913,
+              "footnote": ""
+            }
+          ],
+          "verification": [
+            "All five values replay against the saved full same-year official WDI response.",
+            "The outsider is strictly below all four comparison countries.",
+            "Visible question context names the compared metric; the correct country is only in oddOut.country."
+          ],
+          "questionContentSha256": "4f91484acabcdb5c4b3f2579c85bcc57586869b33b8925f269acdbb4b258b4f2",
+          "visibleMetricHeader": "Share of land covered by forest (%)",
+          "correctCountryKeptInOddOut": "Egypt"
+        },
+        {
+          "round": 4,
+          "indicatorCode": "SL.AGR.EMPL.ZS",
+          "year": 2024,
+          "rawResponse": "drafts/gofigure-60/review/evidence/world/SL.AGR.EMPL.ZS-2024.json",
+          "receipt": "drafts/gofigure-60/review/evidence/world/SL.AGR.EMPL.ZS-2024.receipt.json",
+          "sha256": "10d37ab3d976ea4bb16786de2a7184be3d472d13ee5cf4bb778d23ab53290aec",
+          "eligibleReportingCountriesAndTerritories": 182,
+          "verification": [
+            "All four values replay; descending order is strict."
+          ],
+          "displayedObservations": [
+            {
+              "name": "Mexico",
+              "iso3": "MEX",
+              "iso2": "MX",
+              "rawValue": 11.6058237945043,
+              "footnote": ""
+            },
+            {
+              "name": "Spain",
+              "iso3": "ESP",
+              "iso2": "ES",
+              "rawValue": 3.47329157547218,
+              "footnote": ""
+            },
+            {
+              "name": "Switzerland",
+              "iso3": "CHE",
+              "iso2": "CH",
+              "rawValue": 2.29534355215188,
+              "footnote": ""
+            },
+            {
+              "name": "Belgium",
+              "iso3": "BEL",
+              "iso2": "BE",
+              "rawValue": 1.00894917887808,
+              "footnote": ""
+            }
+          ],
+          "questionContentSha256": "e94ad3f6c74357cd0bd19d405a7dcb389e41caba60e71f72327849713459eb83"
+        },
+        {
+          "round": 5,
+          "indicatorCode": "AG.LND.ARBL.HA",
+          "year": 2024,
+          "rawResponse": "drafts/gofigure-60/review/evidence/world/AG.LND.ARBL.HA-2024.json",
+          "receipt": "drafts/gofigure-60/review/evidence/world/AG.LND.ARBL.HA-2024.receipt.json",
+          "sha256": "c0706e7a32be4857b8d35dca9f7eb94b9eb760a958c3b39b7d206962e853497b",
+          "eligibleReportingCountriesAndTerritories": 190,
+          "verification": [
+            "Displayed first10 rows replay against complete eligible same-year WDI observations.",
+            "UN-country eligibility follows shipped ISO list; aggregate groups and territories excluded.",
+            "Top7 plus cutoff checked; complete eligible rank/continent lookup remains in assistData for truthful miss feedback.",
+            "All displayed km² values replay from source hectares divided by100; full eligible-country source/rank table and top7 membership unchanged."
+          ],
+          "topAndCutoff": [
+            {
+              "iso3": "IND",
+              "iso2": "IN",
+              "name": "India",
+              "rawValue": 153809668,
+              "footnote": "",
+              "sourceHectares": 153809668,
+              "derivedSquareKilometres": "1538096.68"
+            },
+            {
+              "iso3": "USA",
+              "iso2": "US",
+              "name": "United States",
+              "rawValue": 151553420,
+              "footnote": "",
+              "sourceHectares": 151553420,
+              "derivedSquareKilometres": "1515534.2"
+            },
+            {
+              "iso3": "RUS",
+              "iso2": "RU",
+              "name": "Russia",
+              "rawValue": 121649000,
+              "footnote": "",
+              "sourceHectares": 121649000,
+              "derivedSquareKilometres": "1216490"
+            },
+            {
+              "iso3": "CHN",
+              "iso2": "CN",
+              "name": "China",
+              "rawValue": 108465620,
+              "footnote": "",
+              "sourceHectares": 108465620,
+              "derivedSquareKilometres": "1084656.2"
+            },
+            {
+              "iso3": "BRA",
+              "iso2": "BR",
+              "name": "Brazil",
+              "rawValue": 55642000,
+              "footnote": "",
+              "sourceHectares": 55642000,
+              "derivedSquareKilometres": "556420"
+            },
+            {
+              "iso3": "ARG",
+              "iso2": "AR",
+              "name": "Argentina",
+              "rawValue": 46841935,
+              "footnote": "",
+              "sourceHectares": 46841935,
+              "derivedSquareKilometres": "468419.35"
+            },
+            {
+              "iso3": "CAN",
+              "iso2": "CA",
+              "name": "Canada",
+              "rawValue": 38064000,
+              "footnote": "",
+              "sourceHectares": 38064000,
+              "derivedSquareKilometres": "380640"
+            },
+            {
+              "iso3": "NGA",
+              "iso2": "NG",
+              "name": "Nigeria",
+              "rawValue": 37184030,
+              "footnote": "",
+              "sourceHectares": 37184030,
+              "derivedSquareKilometres": "371840.3"
+            },
+            {
+              "iso3": "UKR",
+              "iso2": "UA",
+              "name": "Ukraine",
+              "rawValue": 32924000,
+              "footnote": "",
+              "sourceHectares": 32924000,
+              "derivedSquareKilometres": "329240"
+            },
+            {
+              "iso3": "AUS",
+              "iso2": "AU",
+              "name": "Australia",
+              "rawValue": 31265000,
+              "footnote": "",
+              "sourceHectares": 31265000,
+              "derivedSquareKilometres": "312650"
+            },
+            {
+              "iso3": "PAK",
+              "iso2": "PK",
+              "name": "Pakistan",
+              "rawValue": 30690000,
+              "footnote": "",
+              "sourceHectares": 30690000,
+              "derivedSquareKilometres": "306900"
+            }
+          ],
+          "candidatePoolProvenance": "Full existing country-picker universe; eligible countries filtered using shipped ISO list, plus source observations and established aliases. Territories excluded from rankings. Source raw includes all countries/territories.",
+          "assistVerification": "Each ISO2 continent reuses saved UN M49 geography; rank follows full eligible same-year source order.",
+          "questionContentSha256": "2f7fecb3a3111cd9e13e2f611c435d5b5097699a81f903a9caf1451c0d61fc03",
+          "unitConversion": {
+            "operation": "divide",
+            "divisor": 100,
+            "from": "hectares",
+            "to": "square kilometres",
+            "reason": "1 hectare=0.01 square kilometre; exact conversion, no reranking"
+          },
+          "metadata": "drafts/gofigure-60/review/evidence/world/AG.LND.ARBL.HA-metadata.json",
+          "metadataReceipt": "drafts/gofigure-60/review/evidence/world/AG.LND.ARBL.HA-metadata.receipt.json",
+          "metadataSha256": "c67126acde7af12f412e41015e8265787ba4bc743ddc36336b068ce6f6c73f9b"
+        }
+      ],
+      "remainingUncertainties": [
+        "Requires a coherent, substantively distinct farming question before admission.",
+        "Current raw-data/unit-conversion checks remain usable evidence but do not override the editorial overlap hold."
+      ],
+      "candidatePoolProvenance": "The actual shipped country picker is the gameplay universe. Full WDI eligible-country observations and source ranks are in assistData; displayed board list is top10 only. Raw provider response retains all countries/territories, but territories are excluded from board ranks.",
+      "candidatePath": "drafts/gofigure-60/review/candidates/world/world-10.json",
+      "candidateSha256": "9f98cb48b5f8488e87cf63b0f460b20d789a5fd40dc1bae55bf1ab5742e1bddc",
+      "overlapResolution": {
+        "originalIssue": "AG.LND.AGRI.ZS2024 same published dataset/cohort across round types.",
+        "verdict": "HOLD; no forced niche substitute or cosmetic year swap."
+      }
+    }
+  ]
+}

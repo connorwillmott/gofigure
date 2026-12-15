@@ -1,0 +1,357 @@
+{
+  "id": "GF60-MLB-04",
+  "reviewKey": "mlb-04",
+  "revision": 1,
+  "theme": "2019 · Power arms",
+  "entity": "player",
+  "questions": [
+    {
+      "type": "choice",
+      "answer": "Doubles",
+      "rows": [
+        [
+          "",
+          "Trea Turner",
+          "37"
+        ],
+        [
+          "",
+          "José Ramírez",
+          "33"
+        ],
+        [
+          "",
+          "Fernando Tatis Jr.",
+          "13"
+        ],
+        [
+          "",
+          "Anthony Rizzo",
+          "29"
+        ]
+      ],
+      "year": 2019,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=season&group=hitting&season=2019&sportIds=1&gameType=R&limit=2000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "sourceQuery": "hitting-2019",
+      "statKey": "doubles",
+      "playerIds": [
+        607208,
+        608070,
+        665487,
+        519203
+      ],
+      "questionNote": "MLB · 2019 regular season",
+      "detail": "MLB · 2019 regular season.",
+      "options": [
+        "Doubles",
+        "Home runs",
+        "Walks",
+        "Stolen bases"
+      ],
+      "entityPlural": "players",
+      "prompt": "What do the numbers show?",
+      "alternativeStats": {
+        "homeRuns": [
+          19,
+          23,
+          22,
+          27
+        ],
+        "baseOnBalls": [
+          43,
+          52,
+          30,
+          71
+        ],
+        "stolenBases": [
+          35,
+          24,
+          16,
+          5
+        ]
+      },
+      "sourceKeys": [
+        "gf60-mlb-04-q1"
+      ],
+      "sourceVersions": {
+        "gf60-mlb-04-q1": "2ae35235dc84ef87f6b15e085425e0c292c2661abe8c189700bfbdce8191a17b"
+      }
+    },
+    {
+      "type": "choice",
+      "answer": "Hits allowed",
+      "rows": [
+        [
+          "",
+          "Corey Kluber",
+          "44"
+        ],
+        [
+          "",
+          "David Price",
+          "109"
+        ],
+        [
+          "",
+          "Blake Snell",
+          "96"
+        ],
+        [
+          "",
+          "Aroldis Chapman",
+          "38"
+        ]
+      ],
+      "year": 2019,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=season&group=pitching&season=2019&sportIds=1&gameType=R&limit=2000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "sourceQuery": "pitching-2019",
+      "statKey": "p_hits",
+      "playerIds": [
+        446372,
+        456034,
+        605483,
+        547973
+      ],
+      "questionNote": "MLB · 2019 regular season",
+      "detail": "MLB · 2019 regular season.",
+      "options": [
+        "Hits allowed",
+        "Strikeouts",
+        "Innings pitched",
+        "Walks issued"
+      ],
+      "entityPlural": "players",
+      "prompt": "What do the numbers show?",
+      "alternativeStats": {
+        "p_strikeOuts": [
+          38,
+          128,
+          147,
+          85
+        ],
+        "p_inningsPitched": [
+          "35.2",
+          "107.1",
+          "107.0",
+          "57.0"
+        ],
+        "p_baseOnBalls": [
+          15,
+          32,
+          40,
+          25
+        ]
+      },
+      "sourceKeys": [
+        "gf60-mlb-04-q2"
+      ],
+      "sourceVersions": {
+        "gf60-mlb-04-q2": "b51dc71b653b5c0cdd0e7ecac19cba7059134ce2657e57c20c2447d38b5ca5d8"
+      }
+    },
+    {
+      "type": "odd-one-out",
+      "answer": "Walks",
+      "rows": [
+        [
+          "",
+          "Bryce Harper",
+          "99"
+        ],
+        [
+          "",
+          "Juan Soto",
+          "108"
+        ],
+        [
+          "",
+          "Freddie Freeman",
+          "87"
+        ],
+        [
+          "",
+          "Paul Goldschmidt",
+          "78"
+        ]
+      ],
+      "year": 2019,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=season&group=hitting&season=2019&sportIds=1&gameType=R&limit=2000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "sourceQuery": "hitting-2019",
+      "statKey": "baseOnBalls",
+      "playerIds": [
+        547180,
+        665742,
+        518692,
+        502671
+      ],
+      "questionNote": "MLB · 2019 regular season",
+      "detail": "MLB · 2019 regular season. Buster Posey had 34; each other player had at least 78.",
+      "options": [],
+      "entityPlural": "players",
+      "prompt": "Which player had the fewest walks?",
+      "oddRule": "Fewest walks",
+      "oddOut": {
+        "country": "Buster Posey",
+        "flag": "",
+        "value": "34"
+      },
+      "oddPlayerId": 457763,
+      "oddThreshold": 78,
+      "comparisonPrompt": "Who had the fewest?",
+      "comparisonLabel": "Walks · MLB · 2019 regular season",
+      "comparisonOrderLabel": "Highest to lowest",
+      "comparisonResult": "Fewest",
+      "sourceKeys": [
+        "gf60-mlb-04-q3"
+      ],
+      "sourceVersions": {
+        "gf60-mlb-04-q3": "2ae35235dc84ef87f6b15e085425e0c292c2661abe8c189700bfbdce8191a17b"
+      }
+    },
+    {
+      "type": "ranking",
+      "answer": "Innings pitched",
+      "rows": [
+        [
+          "",
+          "Zack Greinke",
+          "208.2"
+        ],
+        [
+          "",
+          "Clayton Kershaw",
+          "178.1"
+        ],
+        [
+          "",
+          "Chris Sale",
+          "147.1"
+        ],
+        [
+          "",
+          "CC Sabathia",
+          "107.1"
+        ]
+      ],
+      "year": 2019,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=season&group=pitching&season=2019&sportIds=1&gameType=R&limit=2000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "sourceQuery": "pitching-2019",
+      "statKey": "p_inningsPitched",
+      "playerIds": [
+        425844,
+        477132,
+        519242,
+        282332
+      ],
+      "questionNote": "Most to fewest",
+      "detail": "MLB · 2019 regular season. .1 and .2 mean one and two outs.",
+      "options": [],
+      "entityPlural": "players",
+      "rankingTitle": "Innings pitched · 2019 regular season",
+      "prompt": "Rank from most to fewest innings pitched",
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "sourceKeys": [
+        "gf60-mlb-04-q4"
+      ],
+      "sourceVersions": {
+        "gf60-mlb-04-q4": "b51dc71b653b5c0cdd0e7ecac19cba7059134ce2657e57c20c2447d38b5ca5d8"
+      }
+    },
+    {
+      "type": "country-board",
+      "answer": "Strikeouts",
+      "rows": [
+        [
+          "",
+          "Gerrit Cole",
+          "326",
+          1
+        ],
+        [
+          "",
+          "Justin Verlander",
+          "300",
+          2
+        ],
+        [
+          "",
+          "Shane Bieber",
+          "259",
+          3
+        ],
+        [
+          "",
+          "Jacob deGrom",
+          "255",
+          4
+        ],
+        [
+          "",
+          "Trevor Bauer",
+          "253",
+          5
+        ],
+        [
+          "",
+          "Stephen Strasburg",
+          "251",
+          6
+        ],
+        [
+          "",
+          "Lance Lynn",
+          "246",
+          7
+        ]
+      ],
+      "year": 2019,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=season&group=pitching&season=2019&sportIds=1&gameType=R&limit=2000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "sourceQuery": "pitching-2019",
+      "statKey": "p_strikeOuts",
+      "playerIds": [
+        543037,
+        434378,
+        669456,
+        594798,
+        545333,
+        544931,
+        458681
+      ],
+      "questionNote": "MLB · 2019 regular season",
+      "detail": "MLB · 2019 regular season. Complete league-wide board, including every tie at the cutoff. Equal ranks mean a tie.",
+      "options": [],
+      "entityPlural": "players",
+      "boardLimit": 7,
+      "prompt": "Name the 7 MLB players with the most strikeouts in 2019.",
+      "boardTitle": "Top 7 MLB pitchers · strikeouts · 2019 regular season",
+      "boardHintNote": "All ties at the cutoff are included.",
+      "sourceKeys": [
+        "gf60-mlb-04-q5"
+      ],
+      "sourceVersions": {
+        "gf60-mlb-04-q5": "b51dc71b653b5c0cdd0e7ecac19cba7059134ce2657e57c20c2447d38b5ca5d8"
+      }
+    }
+  ],
+  "aliases": {
+    "dee gordon": "dee strange gordon",
+    "javy baez": "javier baez",
+    "vlad guerrero jr": "vladimir guerrero jr",
+    "jose ramirez": "jose ramirez",
+    "ronald acuna": "ronald acuna jr",
+    "jose abreu": "jose abreu"
+  },
+  "entities": "players",
+  "literalAliases": {},
+  "playerCatalog": "players/gf60-mlb-04.json"
+}

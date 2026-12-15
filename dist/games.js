@@ -125,6 +125,7 @@
     syncHistory(games);
     window.GoFigureHistoryUI?.bindStats(container);
     const summary=dailySummary(games),complete=summary.allComplete;
+    globalThis.GoFigureAvatarNotice?.consider({date,complete,checking:false});
     let bar=results.querySelector('.day-finish-share');
     if(complete&&!bar){
       results.querySelector('.scorecard-top').insertAdjacentHTML('afterend',

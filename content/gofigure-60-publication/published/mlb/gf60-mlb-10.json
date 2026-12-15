@@ -1,0 +1,357 @@
+{
+  "id": "GF60-MLB-10",
+  "reviewKey": "mlb-10",
+  "revision": 1,
+  "theme": "2025 · On the move",
+  "entity": "player",
+  "questions": [
+    {
+      "type": "choice",
+      "answer": "Walks",
+      "rows": [
+        [
+          "",
+          "Freddie Freeman",
+          "60"
+        ],
+        [
+          "",
+          "Pete Alonso",
+          "61"
+        ],
+        [
+          "",
+          "Aaron Judge",
+          "124"
+        ],
+        [
+          "",
+          "Nolan Arenado",
+          "28"
+        ]
+      ],
+      "year": 2025,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=season&group=hitting&season=2025&sportIds=1&gameType=R&limit=2000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "sourceQuery": "hitting-2025",
+      "statKey": "baseOnBalls",
+      "playerIds": [
+        518692,
+        624413,
+        592450,
+        571448
+      ],
+      "questionNote": "MLB · 2025 regular season",
+      "detail": "MLB · 2025 regular season.",
+      "options": [
+        "Walks",
+        "Hits",
+        "RBIs",
+        "Strikeouts"
+      ],
+      "entityPlural": "players",
+      "prompt": "What do the numbers show?",
+      "alternativeStats": {
+        "hits": [
+          164,
+          170,
+          179,
+          95
+        ],
+        "rbi": [
+          90,
+          126,
+          114,
+          52
+        ],
+        "strikeOuts": [
+          128,
+          162,
+          160,
+          49
+        ]
+      },
+      "sourceKeys": [
+        "gf60-mlb-10-q1"
+      ],
+      "sourceVersions": {
+        "gf60-mlb-10-q1": "48cd2707bd19d4fdb943c02607831bb677e980ccb95624f5db9d1de503992272"
+      }
+    },
+    {
+      "type": "choice",
+      "answer": "Losses",
+      "rows": [
+        [
+          "",
+          "Justin Verlander",
+          "11"
+        ],
+        [
+          "",
+          "Chris Sale",
+          "5"
+        ],
+        [
+          "",
+          "Aaron Nola",
+          "10"
+        ],
+        [
+          "",
+          "Clayton Kershaw",
+          "2"
+        ]
+      ],
+      "year": 2025,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=season&group=pitching&season=2025&sportIds=1&gameType=R&limit=2000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "sourceQuery": "pitching-2025",
+      "statKey": "p_losses",
+      "playerIds": [
+        434378,
+        519242,
+        605400,
+        477132
+      ],
+      "questionNote": "MLB · 2025 regular season",
+      "detail": "MLB · 2025 regular season.",
+      "options": [
+        "Losses",
+        "Wins",
+        "Home runs allowed",
+        "Starts"
+      ],
+      "entityPlural": "players",
+      "prompt": "What do the numbers show?",
+      "alternativeStats": {
+        "p_wins": [
+          4,
+          7,
+          5,
+          11
+        ],
+        "p_homeRuns": [
+          16,
+          11,
+          18,
+          8
+        ],
+        "p_gamesStarted": [
+          29,
+          20,
+          17,
+          22
+        ]
+      },
+      "sourceKeys": [
+        "gf60-mlb-10-q2"
+      ],
+      "sourceVersions": {
+        "gf60-mlb-10-q2": "ec59dd452fea583d3d33a6ac65056deeef29082cc992408830eab3978baa446a"
+      }
+    },
+    {
+      "type": "odd-one-out",
+      "answer": "Doubles",
+      "rows": [
+        [
+          "",
+          "Carlos Correa",
+          "29"
+        ],
+        [
+          "",
+          "Bryce Harper",
+          "32"
+        ],
+        [
+          "",
+          "Fernando Tatis Jr.",
+          "27"
+        ],
+        [
+          "",
+          "George Springer",
+          "27"
+        ]
+      ],
+      "year": 2025,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=season&group=hitting&season=2025&sportIds=1&gameType=R&limit=2000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "sourceQuery": "hitting-2025",
+      "statKey": "doubles",
+      "playerIds": [
+        621043,
+        547180,
+        665487,
+        543807
+      ],
+      "questionNote": "MLB · 2025 regular season",
+      "detail": "MLB · 2025 regular season. Mike Trout had 14; each other player had at least 27.",
+      "options": [],
+      "entityPlural": "players",
+      "prompt": "Which player had the fewest doubles?",
+      "oddRule": "Fewest doubles",
+      "oddOut": {
+        "country": "Mike Trout",
+        "flag": "",
+        "value": "14"
+      },
+      "oddPlayerId": 545361,
+      "oddThreshold": 27,
+      "comparisonPrompt": "Who had the fewest?",
+      "comparisonLabel": "Doubles · MLB · 2025 regular season",
+      "comparisonOrderLabel": "Highest to lowest",
+      "comparisonResult": "Fewest",
+      "sourceKeys": [
+        "gf60-mlb-10-q3"
+      ],
+      "sourceVersions": {
+        "gf60-mlb-10-q3": "48cd2707bd19d4fdb943c02607831bb677e980ccb95624f5db9d1de503992272"
+      }
+    },
+    {
+      "type": "ranking",
+      "answer": "Innings pitched",
+      "rows": [
+        [
+          "",
+          "Logan Webb",
+          "207.0"
+        ],
+        [
+          "",
+          "Tarik Skubal",
+          "195.1"
+        ],
+        [
+          "",
+          "Zack Wheeler",
+          "149.2"
+        ],
+        [
+          "",
+          "Max Scherzer",
+          "85.0"
+        ]
+      ],
+      "year": 2025,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=season&group=pitching&season=2025&sportIds=1&gameType=R&limit=2000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "sourceQuery": "pitching-2025",
+      "statKey": "p_inningsPitched",
+      "playerIds": [
+        657277,
+        669373,
+        554430,
+        453286
+      ],
+      "questionNote": "Most to fewest",
+      "detail": "MLB · 2025 regular season. .1 and .2 mean one and two outs.",
+      "options": [],
+      "entityPlural": "players",
+      "rankingTitle": "Innings pitched · 2025 regular season",
+      "prompt": "Rank from most to fewest innings pitched",
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "sourceKeys": [
+        "gf60-mlb-10-q4"
+      ],
+      "sourceVersions": {
+        "gf60-mlb-10-q4": "ec59dd452fea583d3d33a6ac65056deeef29082cc992408830eab3978baa446a"
+      }
+    },
+    {
+      "type": "country-board",
+      "answer": "Stolen bases",
+      "rows": [
+        [
+          "",
+          "José Caballero",
+          "49",
+          1
+        ],
+        [
+          "",
+          "Chandler Simpson",
+          "44",
+          2
+        ],
+        [
+          "",
+          "José Ramírez",
+          "44",
+          2
+        ],
+        [
+          "",
+          "Bobby Witt Jr.",
+          "38",
+          4
+        ],
+        [
+          "",
+          "Juan Soto",
+          "38",
+          4
+        ],
+        [
+          "",
+          "Oneil Cruz",
+          "38",
+          4
+        ],
+        [
+          "",
+          "Elly De La Cruz",
+          "37",
+          7
+        ]
+      ],
+      "year": 2025,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=season&group=hitting&season=2025&sportIds=1&gameType=R&limit=2000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "sourceQuery": "hitting-2025",
+      "statKey": "stolenBases",
+      "playerIds": [
+        676609,
+        802415,
+        608070,
+        677951,
+        665742,
+        665833,
+        682829
+      ],
+      "questionNote": "MLB · 2025 regular season",
+      "detail": "MLB · 2025 regular season. Complete league-wide board, including every tie at the cutoff. Equal ranks mean a tie.",
+      "options": [],
+      "entityPlural": "players",
+      "boardLimit": 7,
+      "prompt": "Name the 7 MLB players with the most stolen bases in 2025.",
+      "boardTitle": "Top 7 MLB hitters · stolen bases · 2025 regular season",
+      "boardHintNote": "All ties at the cutoff are included.",
+      "sourceKeys": [
+        "gf60-mlb-10-q5"
+      ],
+      "sourceVersions": {
+        "gf60-mlb-10-q5": "48cd2707bd19d4fdb943c02607831bb677e980ccb95624f5db9d1de503992272"
+      }
+    }
+  ],
+  "aliases": {
+    "javy baez": "javier baez",
+    "vlad guerrero jr": "vladimir guerrero jr",
+    "bobby witt": "bobby witt jr",
+    "oneil cruz": "oneil cruz",
+    "jose ramirez": "jose ramirez",
+    "ronald acuna": "ronald acuna jr"
+  },
+  "entities": "players",
+  "literalAliases": {},
+  "playerCatalog": "players/gf60-mlb-10.json"
+}

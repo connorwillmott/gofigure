@@ -26,7 +26,7 @@ test('approved country themes are served at the Country route starting at Pacifi
 });
 test('all fifteen approved country themes have consecutive dates, complete context and matching public payloads',async()=>{
   const source=require('../content/theme-editions/manifest.json');
-  assert.equal(manifest.themeEditions.length,15+(approval.countryExtensions||[]).length);
+  assert.equal(manifest.themeEditions.length,15+(approval.countryExtensions||[]).length+require('../content/gofigure-60-publication/release.json').editions.filter(e=>e.game==='country').length);
   assert.equal(manifest.editions.length,100,'legacy editorial catalog is preserved');
   for(const [i,themeId] of approval.countryThemes.entries()){
     const day=new Date(Date.UTC(2026,11,1+i)).toISOString().slice(0,10);

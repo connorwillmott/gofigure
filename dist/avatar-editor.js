@@ -57,3 +57,62 @@
  }
  window.GoFigureAvatarEditor={open};
 })();
+
+/* A quiet, once-per-account introduction after the daily scored set. */
+(()=>{
+ const social=window.GoFigureSocial;if(!social?.enabled||!window.GoFigureAvatars||!window.GoFigureAvatarEditor)return;
+ const LAUNCH='2026-12-15',checked=new Set();let context=null,timer=0,inFlight=false,dialog=null,claimedFor=null;
+ const marker=id=>'gf-picture-notice-v1:'+id;
+ const read=id=>{try{return localStorage.getItem(marker(id))==='shown';}catch{return false;}};
+ const remember=id=>{try{localStorage.setItem(marker(id),'shown');}catch{}};
+ const track=(event,extra={})=>window.GoFigureAnalytics?.track(event,extra);
+ function blocked(){
+  if(document.hidden||document.querySelector('dialog[open],.leaderboard-expanded,.leaderboard-score-toggle[aria-expanded=true]')||window.GoFigureAchievementNotices?.busy)return true;
+  for(const host of document.querySelectorAll('.leaderboard-component'))if(host.shadowRoot?.querySelector('dialog[open]'))return true;
+  let focused=document.activeElement;while(focused?.shadowRoot?.activeElement)focused=focused.shadowRoot.activeElement;
+  return !!focused?.matches('input,textarea,select,[contenteditable]:not([contenteditable=false])');
+ }
+ function current(){
+  const date=window.GoFigureGames?.pacificDate();return context?.complete&&!context.checking&&context.date===date&&date>=LAUNCH&&social.user?.id&&!window.GoFigureUrlContext?.reviewMode&&
+   (document.body.classList.contains('day-complete')||!!document.querySelector('#game .results'));
+ }
+ function schedule(delay=1800){clearTimeout(timer);if(current()&&!dialog)timer=setTimeout(show,delay);}
+ function dismiss(action='later',restore=true){
+  const d=dialog;if(!d)return;dialog=null;d.close();d.remove();track('profile_picture_notice_action',{action});
+  if(restore&&d.previousFocus?.isConnected)d.previousFocus.focus({preventScroll:true});
+ }
+ async function show(){
+  clearTimeout(timer);if(!current()||dialog)return;const owner=social.user.id;
+  if(read(owner))return;
+  if(blocked()){schedule(700);return;}
+  if(inFlight)return;const key=owner+':'+context.date;
+  inFlight=true;
+  try{
+   if(claimedFor!==owner){
+    if(checked.has(key))return;
+    const state=await social.api('avatar-notice');if(social.user?.id!==owner||!current()||read(owner))return;
+    if(!state.eligible){checked.add(key);return;}
+    if(blocked()){schedule(700);return;}
+    const claim=await social.api('avatar-notice',{method:'POST',data:{}});
+    if(!claim.claimed){checked.add(key);return;}claimedFor=owner;
+   }
+   if(social.user?.id!==owner||!current()||read(owner))return;
+   if(blocked()){schedule(700);return;}
+   const previous=document.activeElement,d=document.createElement('dialog');dialog=d;d.previousFocus=previous;d.noticeOwner=owner;d.className='picture-announcement';d.setAttribute('aria-labelledby','picture-notice-title');d.setAttribute('aria-describedby','picture-notice-copy');
+   d.innerHTML='<div class="notice-top"><span class="new-label">New!</span><button type="button" class="notice-close" aria-label="Close picture announcement">×</button></div><h2 id="picture-notice-title" tabindex="-1">Add your picture</h2><p id="picture-notice-copy">Upload a photo or pick an avatar for the leaderboard.</p><div class="notice-avatars" aria-hidden="true">'+['good-egg','top-banana','coffee-break'].map(id=>window.GoFigureAvatars.render({kind:'preset',id},'')).join('')+'</div><p class="notice-path">Find it any time under <strong>Achievements → your picture</strong>.</p><div class="notice-actions"><button type="button" class="notice-primary">Choose picture</button><button type="button" class="notice-later">Not now</button></div>';
+   d.querySelector('.notice-close').onclick=()=>dismiss('close');d.querySelector('.notice-later').onclick=()=>dismiss('later');
+   d.querySelector('.notice-primary').onclick=()=>{dismiss('choose');window.GoFigureAvatarEditor?.open();};
+   d.addEventListener('cancel',e=>{e.preventDefault();dismiss('close');});let outside=false;
+   const isOutside=e=>{const r=d.getBoundingClientRect();return e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom;};
+   d.addEventListener('pointerdown',e=>outside=e.target===d&&isOutside(e));d.addEventListener('click',e=>{if(outside&&e.target===d&&isOutside(e))dismiss('close');outside=false;});
+   document.body.append(d);d.showModal();remember(owner);checked.add(key);d.querySelector('h2').focus({preventScroll:true});track('profile_picture_notice_shown',{from:document.querySelector('#game .results')?'scorecard':'home'});
+  }catch{/* Optional announcement never interrupts a game when offline. */}
+  finally{inFlight=false;}
+ }
+ function consider(value){context=value;clearTimeout(timer);if(!current()){if(dialog)dismiss('context_changed',false);return;}schedule();}
+ window.GoFigureAvatarNotice={consider};
+ social.subscribe?.(event=>{if(dialog&&social.user?.id!==dialog.noticeOwner)dismiss('account_changed',false);if(!event){checked.clear();if(claimedFor!==social.user?.id)claimedFor=null;}if(context)schedule();});
+ window.addEventListener('gf-avatar-changed',()=>{if(social.user)remember(social.user.id);claimedFor=null;if(dialog)dismiss('picture_changed',false);});
+ window.addEventListener('online',()=>{checked.clear();if(context)schedule();});window.addEventListener('pageshow',()=>{if(context)schedule();});window.addEventListener('focus',()=>{if(context)schedule();});
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden&&context)schedule();});
+})();

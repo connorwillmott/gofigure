@@ -1,0 +1,89 @@
+{
+  "key": "history-01",
+  "theme": "Empires at Their Peak",
+  "candidateSha256": "5d5a2da055a7ccc0b1fde86a2388110ad57275c0ac582adac3b8812b91f5ba9d",
+  "reasons": [
+    "Peak empire years and population-share estimates are obscure/uncertain; weak entry questions.",
+    "Largest-empires board includes United States but requires disputed empire definition; precise ranks/peakdates not verified.",
+    "Q4 NeoAssyrian fall612BC vs residual state609BC and Inca collapse1533 vs1572 need explicit scope."
+  ],
+  "sourceEditorial": {
+    "reviewKey": "history-01",
+    "id": "GF60-HISTORY-01",
+    "originalDraftId": "DRAFT-HIS-01",
+    "theme": "Empires at Their Peak",
+    "status": "HOLD",
+    "sourceEditorialStatus": "HOLD",
+    "uiStatus": "PENDING_ROOT",
+    "overlapStatus": "PENDING_ROOT",
+    "candidatePath": "drafts/gofigure-60/review/candidates/history/history-01.json",
+    "changes": [
+      "Removed answer-revealing MC questionNote metadata.",
+      "Normalized alias keys/targets with shipped normalizer; replayed every boardname and alias against actual resolver."
+    ],
+    "issues": [
+      "Peak empire years and population-share estimates are obscure/uncertain; weak entry questions.",
+      "Largest-empires board includes United States but requires disputed empire definition; precise ranks/peakdates not verified.",
+      "Q4 NeoAssyrian fall612BC vs residual state609BC and Inca collapse1533 vs1572 need explicit scope."
+    ],
+    "questions": [
+      {
+        "round": 1,
+        "type": "choice",
+        "status": "NOT_CERTIFIED",
+        "sourceUrl": "https://en.wikipedia.org/wiki/List_of_largest_empires",
+        "claimScope": "AD 117-1942",
+        "evidence": null
+      },
+      {
+        "round": 2,
+        "type": "choice",
+        "status": "NOT_CERTIFIED",
+        "sourceUrl": "https://en.wikipedia.org/wiki/List_of_largest_empires",
+        "claimScope": "250 BC-1600",
+        "evidence": null
+      },
+      {
+        "round": 3,
+        "type": "odd-one-out",
+        "status": "NOT_CERTIFIED",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Timur",
+        "claimScope": "525 BC-AD 1517",
+        "evidence": null
+      },
+      {
+        "round": 4,
+        "type": "ranking",
+        "status": "NOT_CERTIFIED",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Nineveh",
+        "claimScope": "612 BC-AD 1806",
+        "evidence": null
+      },
+      {
+        "round": 5,
+        "type": "country-board",
+        "status": "NOT_CERTIFIED",
+        "sourceUrl": "https://en.wikipedia.org/wiki/List_of_largest_empires",
+        "claimScope": "720-1920",
+        "evidence": null
+      }
+    ],
+    "picker": {
+      "size": 30,
+      "provenance": "Original handoff picker, no independent complete-provenance claim yet",
+      "status": "UNVERIFIED"
+    },
+    "uncertainty": [
+      "Original handoff asserted checks but supplied no saved raw evidence. Linked sources alone do not establish correctness."
+    ],
+    "structureStatus": "PASS",
+    "resolverReplay": {
+      "evidence": "drafts/gofigure-60/review/evidence/pop/shared-resolver-structural-replay.json",
+      "boardNames": "PASS",
+      "aliases": "PASS",
+      "pickerCount": 30,
+      "aliasCount": 20
+    }
+  },
+  "published": false
+}
