@@ -1,11 +1,12 @@
-// Disposable DB, with an explicit launch-date clock in the date-sensitive feature migrations.
+// Disposable DB: every migration shares the launch-date clock, including
+// the older achievement finalizer. A partial clock prematurely closes fixtures.
 // Production SQL files are never rewritten and no hosted database is contacted.
 const {PGlite}=require('@electric-sql/pglite'),fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict');
 const root=path.resolve(__dirname,'..'),clock="date '2026-12-14'";
 (async()=>{
  const db=new PGlite();await db.exec(`create role anon;create role authenticated;create role service_role bypassrls;create schema auth;create table auth.users(id uuid primary key,email text,email_confirmed_at timestamptz,is_anonymous boolean,banned_until timestamptz,created_at timestamptz default now());create table auth.sessions(id uuid primary key,user_id uuid references auth.users on delete cascade,not_after timestamptz,created_at timestamptz default now());create function auth.uid()returns uuid language sql stable as $$select nullif(current_setting('request.jwt.claim.sub',true),'')::uuid$$;grant usage on schema public,auth to anon,authenticated,service_role;grant execute on function auth.uid() to public;`);
  for(const f of fs.readdirSync(path.join(root,'supabase/migrations')).filter(f=>f.endsWith('.sql')).sort()){
-  const sql=fs.readFileSync(path.join(root,'supabase/migrations',f),'utf8');await db.exec(/_(daily_four_selection|extra_game_achievement_stats|leaderboard_game_scores_and_round_achievements)\.sql$/.test(f)?sql.replaceAll("(now() at time zone 'America/Los_Angeles')::date",clock):sql);
+  const sql=fs.readFileSync(path.join(root,'supabase/migrations',f),'utf8');await db.exec(sql.replaceAll("(now() at time zone 'America/Los_Angeles')::date",clock));
  }
  const who='10000000-0000-4000-8000-000000000001',other='10000000-0000-4000-8000-000000000002';
  const original=['country','pop','nfl','mlb'],all=[...original,'history','nature'];

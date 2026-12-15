@@ -1,11 +1,12 @@
 // Runs only in disposable PGlite. The fixture clock replaces now() expressions in
-// the new migration, never the production artifact or any hosted database.
+// every migration, including the older achievement finalizer. Production SQL
+// and hosted databases are never changed.
 const {PGlite}=require('@electric-sql/pglite'),fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict');
 const root=path.resolve(__dirname,'..');
 (async()=>{
  const db=new PGlite();await db.exec(`create role anon;create role authenticated;create role service_role bypassrls;create schema auth;create table auth.users(id uuid primary key,email text,email_confirmed_at timestamptz,is_anonymous boolean,banned_until timestamptz,created_at timestamptz default now());create table auth.sessions(id uuid primary key,user_id uuid references auth.users on delete cascade,not_after timestamptz,created_at timestamptz default now());create function auth.uid()returns uuid language sql stable as $$select nullif(current_setting('request.jwt.claim.sub',true),'')::uuid$$;grant usage on schema public,auth to anon,authenticated,service_role;grant execute on function auth.uid() to public;`);
  for(const f of fs.readdirSync(path.join(root,'supabase/migrations')).filter(f=>f.endsWith('.sql')).sort()){
-  const raw=fs.readFileSync(path.join(root,'supabase/migrations',f),'utf8');await db.exec((f.endsWith('_daily_four_selection.sql')||f.endsWith('_extra_game_achievement_stats.sql')||f.endsWith('_leaderboard_game_scores_and_round_achievements.sql'))?raw.replaceAll("(now() at time zone 'America/Los_Angeles')::date","date '2026-12-14'"):raw);
+  const raw=fs.readFileSync(path.join(root,'supabase/migrations',f),'utf8');await db.exec(raw.replaceAll("(now() at time zone 'America/Los_Angeles')::date","date '2026-12-14'"));
  }
  const ids=['10000000-0000-4000-8000-000000000001','10000000-0000-4000-8000-000000000002'];
  for(const [i,id]of ids.entries()){await db.query('insert into auth.users(id,email,email_confirmed_at,is_anonymous)values($1,$2,now(),false)',[id,`fixture${i}@example.invalid`]);await db.query('insert into public.gf_profiles(user_id,display_name,name_chosen,world_visible)values($1,$2,true,true)',[id,'Fixture '+i]);}
@@ -31,6 +32,7 @@ const root=path.resolve(__dirname,'..');
  const specific=(await db.query("select public.gf_world_leaderboard($1,'2026-12-14','history') as v",[ids[0]])).rows[0].v;assert.equal(specific.possible,15);assert.equal(specific.rows.length,1);
  const history=(await db.query("select public.gf_social($1,'history_page','{}') as v",[ids[0]])).rows[0].v;assert.equal(history.length,6);assert.equal(history.filter(x=>x.forFun).length,2);
  const stats=(await db.query('select public.gf_achievement_stats($1) as v',[ids[0]])).rows[0].v;assert.equal(stats.completedGames,6);assert.equal(stats.perfectGames,6);assert.equal(stats.totalPoints,90);assert.equal(stats.fullDays,1);assert.equal(stats.cleanSweeps,1);assert.equal(stats.extraGames,2);assert.equal(stats.allGamesDays,1);
+ assert.equal((await db.query("select finalized from gf_private.achievement_days where day='2026-12-14'")).rows[0].finalized,false,'The fixture day must remain open; finalization uses the same pinned Pacific date as scoring');
  const placements=(await db.query('select points,played from gf_private.achievement_entries where user_id=$1',[ids[0]])).rows[0];assert.deepEqual(placements,{points:60,played:4});assert.equal((await db.query("select available from gf_private.achievement_days where day='2026-12-14'")).rows[0].available,4);
  // No direct browser role gets table or function access, even with a claimed user id.
  for(const role of ['anon','authenticated']){assert.equal((await db.query("select has_table_privilege($1,'gf_private.daily_selections','INSERT') as ok",[role])).rows[0].ok,false);assert.equal((await db.query("select has_function_privilege($1,'public.gf_daily_selection(uuid,date,text[])','EXECUTE') as ok",[role])).rows[0].ok,false);}
