@@ -129,11 +129,12 @@
     let bar=results.querySelector('.day-finish-share');
     if(complete&&!bar){
       results.querySelector('.scorecard-top').insertAdjacentHTML('afterend',
-        '<section class="day-finish-share" aria-label="Daily scores"><div><span class="day-finish-label">You’re done for today</span><strong class="day-finish-points"><span data-day-points></span> <small>today</small></strong></div><button type="button" class="primary" id="share-all-scores">Share all scores</button></section>');
+        '<section class="day-finish-share" aria-label="Daily scores"><div><span class="day-finish-label">You’re done for today</span><strong class="day-finish-points"><span data-day-points></span></strong></div><button type="button" class="primary" id="share-all-scores">Share all scores</button></section>');
       bar=results.querySelector('.day-finish-share');
     }
     if(bar){
       bar.hidden=!complete;
+      bar.querySelector('.day-finish-label').textContent=summary.games.length===4?'Your four, finished':'Your games, finished';
       bar.querySelector('[data-day-points]').textContent=`${summary.points} / ${summary.possible}`;
       bar.querySelector('button').onclick=()=>{
         if(!shareDailyScores(games,date,{status:results.querySelector('#copy-status'),field:results.querySelector('#share-text'),from:'scorecard',requireComplete:true})){
@@ -143,6 +144,7 @@
       };
     }
     results.classList.toggle('is-daily-complete',complete);
+    if(bar)globalThis.GoFigureDailyStanding?.mount(bar,{games,date,from:'scorecard'});
     if(complete)window.GoFigurePlayerMoments?.decorateFinish(bar,date);
     window.GoFigurePlayerMoments?.mountResult(results,exclude,date,games.find(g=>g.id===exclude)?.edition);
     const copy=results.querySelector('#copy');

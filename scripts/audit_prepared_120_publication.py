@@ -94,6 +94,8 @@ def validate_protected(s, release_lock=False):
             require(sha(s.bytes(path)) == expected, 'Protected ' + group + ' changed: ' + path)
     for path, old in baseline['calendars'].items():
         current = s.read(path)
+        from daily_calendar_revision import historical
+        current = historical(path, current, s.read)
         from sports_calendar_revision import calendar_for_original_audit
         current = calendar_for_original_audit(s, path, current, release_lock)
         from nature_board_corrections import calendar_for_original_audit as nature_calendar_for_original_audit
@@ -261,6 +263,8 @@ def validate_publication(s, baseline, sources, release_lock=False):
         path = 'dist/content/manifest.json' if game == 'country' else f'dist/{game}/schedule.json'
         old = baseline['calendars'][path]
         current = s.read(path)
+        from daily_calendar_revision import historical
+        current = historical(path, current, s.read)
         from sports_calendar_revision import calendar_for_original_audit
         current = calendar_for_original_audit(s, path, current, release_lock)
         from nature_board_corrections import calendar_for_original_audit as nature_calendar_for_original_audit

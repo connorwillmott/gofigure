@@ -30,7 +30,7 @@ function audit({overrides={},releaseLock=false}={}){
   for(const mode of ['correct','mixed'])for(const width of [390,1280])assert.ok(entry.uiTests.some(r=>r.mode===mode&&r.viewport.width===width&&r.candidateHash===c.digest(candidate)&&r.uiHash===plan.uiHash&&r.runtimeHash===entry.reviewRuntimeHash),'Missing current UI approval');
  }
  for(const definition of c.games.definitions){
-  const game=definition.id,calendar=read('dist'+definition.calendar),before=plan.baselineCalendars[game],key=game==='country'?'releaseSchedule':'releases',additions=plan.editions.filter(e=>e.game===game);
+  const game=definition.id,calendar=require('../lib/calendar-revision').historical('dist'+definition.calendar,read('dist'+definition.calendar)),before=plan.baselineCalendars[game],key=game==='country'?'releaseSchedule':'releases',additions=plan.editions.filter(e=>e.game===game);
   assert.deepEqual(calendar[key].slice(0,before[key].length),before[key],'Established dates changed');
   assert.deepEqual(calendar[key].slice(before[key].length,before[key].length+additions.length),additions.map(e=>e.release));
   for(const [k,v]of Object.entries(before))if(![key,'themeEditions'].includes(k))assert.deepEqual(calendar[k],v,'Calendar metadata changed');

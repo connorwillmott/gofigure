@@ -63,7 +63,7 @@ def expected_revision(sport,read=read_file):
   releases.append(item)
  assert exception_count/(len(releases)-len(past))<=.15,'Sports additions create too many historical exceptions'
  return {**original,'releases':releases}
-def validate_current(sport,current,read=read_file):
+def _validate_current(sport,current,read=read_file):
  expected=expected_revision(sport,read);prefix=expected['releases'];actual=current['releases']
  assert {k:v for k,v in current.items()if k!='releases'}=={k:v for k,v in expected.items()if k!='releases'},'Sports calendar metadata changed'
  assert actual[:len(prefix)]==prefix,'Approved sports recency lineup changed: '+sport
@@ -73,6 +73,10 @@ def validate_current(sport,current,read=read_file):
   payload=read(str(Path(f'dist/{sport}')/release['file']));assert payload['id']==release['id'],'Sports calendar append identity differs'
   period=years(payload);assert period and min(period)>=2016 and max(period)<=date.today().year,'New sports append needs current-era facts or a separately reviewed historical exception'
  return expected
+def validate_current(sport,current,read=read_file):
+ from daily_calendar_revision import historical
+ return _validate_current(sport,historical(f'dist/{sport}/schedule.json',current,read),read)
+
 def apply_revision(sport,schedule,read=read_file):
  if not (ROOT/POLICY).exists():return schedule
  original=legacy_calendar(sport,read);expected=expected_revision(sport,read)

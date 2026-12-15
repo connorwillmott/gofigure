@@ -19,9 +19,15 @@ function inputFor(name,pool,game,payload,prefix=false){
 }
 async function complete(page,item,viewport){
  const initial=c.candidate(item),publication=process.env.GF60_PUBLIC==='1'?c.read(c.root+'/content/gofigure-60-publication/release.json').editions.find(r=>r.key===item.key):null;
+ // Admission receipts keep their original dates; play the edition at its
+ // current, separately validated calendar slot after an authorized reorder.
+ const definition=c.games.definitions.find(d=>d.id===item.game),calendar=publication?c.read(c.root+'/dist'+definition.calendar):null;
+ const scheduled=publication?(item.game==='country'?calendar.releaseSchedule:calendar.releases).find(r=>(r.edition||r.id)===publication.id):null;
+ const publicDate=scheduled?.date;
+ if(publication){expect(scheduled,'Published edition must remain scheduled').toBeTruthy();expect('dist'+c.games.releaseFor(item.game,calendar,publicDate).file).toBe(publication.payload.public);}
  const stored=publication?c.read(c.root+'/'+publication.payload.public):c.prepare(item,initial),payload=publication?.picker?{...stored,guessNames:c.read(c.root+'/'+publication.picker.public)}:stored,qs=c.canonical(item,payload),pool=c.catalog(payload,item.game),errors=[],external=[];
  page.on('pageerror',e=>errors.push(e.message));page.on('request',r=>{if(/^https?:/.test(r.url())&&!r.url().startsWith(base+'/'))external.push(r.url());});
- await page.addInitScript(({day})=>{localStorage.setItem('gofigure-four-format-note-v1','done');const Real=Date;window.Date=class extends Real{constructor(...args){super(...(args.length?args:[day+'T20:00:00Z']));}static now(){return Real.parse(day+'T20:00:00Z');}};for(const style of ['country-games','football','pop-culture','baseball'])localStorage.setItem('gofigure-how-to-play-seen-v1-'+style,'seen');Object.defineProperty(navigator,'clipboard',{configurable:true,value:{writeText:async text=>window.__copied=text}});Object.defineProperty(navigator,'share',{configurable:true,value:async data=>window.__native=data});Object.defineProperty(navigator,'canShare',{configurable:true,value:()=>true});},{day:publication?.release.date||'2026-12-14'});
+ await page.addInitScript(({day})=>{localStorage.setItem('gofigure-four-format-note-v1','done');const Real=Date;window.Date=class extends Real{constructor(...args){super(...(args.length?args:[day+'T20:00:00Z']));}static now(){return Real.parse(day+'T20:00:00Z');}};for(const style of ['country-games','football','pop-culture','baseball'])localStorage.setItem('gofigure-how-to-play-seen-v1-'+style,'seen');Object.defineProperty(navigator,'clipboard',{configurable:true,value:{writeText:async text=>window.__copied=text}});Object.defineProperty(navigator,'share',{configurable:true,value:async data=>window.__native=data});Object.defineProperty(navigator,'canShare',{configurable:true,value:()=>true});},{day:publicDate||'2026-12-14'});
  await page.route('https://**/*',r=>r.abort());
  const href=c.games.definitions.find(d=>d.id===item.game).href;
  if(publication){
@@ -32,7 +38,7 @@ async function complete(page,item,viewport){
   await page.goto(base+href);
  }else await page.goto(base+href+'?review=1&gf60='+item.key);
  const loaded=await page.evaluate(async({publicMode,game})=>{const x=await window.GoFigureCatalog;return{id:x.edition,date:x.gameDate,hash:publicMode?await window.GoFigureSocial.fingerprint(x.payload,game):window.__GF60RuntimeHash};},{publicMode:!!publication,game:item.game});
- const expectedHash=publication?c.digest(stored):c.digest(payload);expect(loaded).toEqual({id:payload.id,date:publication?.release.date||'2026-12-14',hash:expectedHash});
+ const expectedHash=publication?c.digest(stored):c.digest(payload);expect(loaded).toEqual({id:payload.id,date:publicDate||'2026-12-14',hash:expectedHash});
  await page.getByRole('button',{name:'Start puzzle',exact:true}).waitFor();const got=page.getByRole('button',{name:'Got it',exact:true});if(await got.isVisible())await got.click();await page.getByRole('button',{name:'Start puzzle',exact:true}).click();
  let prefixChecked=false,tapChecked=false,decoyChecked=false,duplicatesChecked=false,invalidChecked=false;
  for(let i=0;i<5;i++){
@@ -83,7 +89,7 @@ async function complete(page,item,viewport){
  for(let i=0;i<5;i++){await page.locator('#review-answers').click();await page.locator(`[data-review-answer="${i}"]`).click();await expect(page.locator('#next')).toHaveText('Back to score');await overflow(page,i+1);await page.locator('#next').click();await expect(page.locator('[data-final-score]')).toHaveText(String(expected));}
  await page.locator('#copy').click();await expect.poll(()=>page.evaluate(()=>window.__copied||'')).toContain('https://playgofigure.com'+href);expect((await page.evaluate(()=>window.__native))?.text).toContain('Go Figure:');
  expect(errors).toEqual([]);expect(external).toEqual([]);expect(c.digest(c.candidate(item)),'candidate changed during playtest').toBe(c.digest(initial));
- return {key:item.key,game:item.game,theme:payload.theme,viewport,mode,candidateHash:c.digest(initial),runtimeHash:c.digest(stored),published:!!publication,releaseDate:publication?.release.date,uiHash:report.uiHash,roundPoints:graded.roundPoints,score:expected,prefixChecked,tapChecked,decoyChecked,invalidChecked,duplicatesChecked,reviewedRounds:5,reloaded:true,shared:true};
+ return {key:item.key,game:item.game,theme:payload.theme,viewport,mode,candidateHash:c.digest(initial),runtimeHash:c.digest(stored),published:!!publication,releaseDate:publicDate,uiHash:report.uiHash,roundPoints:graded.roundPoints,score:expected,prefixChecked,tapChecked,decoyChecked,invalidChecked,duplicatesChecked,reviewedRounds:5,reloaded:true,shared:true};
 }
 (async()=>{const browser=await chromium.launch({...(process.env.GF60_BROWSER==='chromium'?{}:{channel:process.env.GF60_BROWSER||'chrome'}),headless:true});let cursor=0;const jobs=items.flatMap(item=>viewports.map(viewport=>({item,viewport})));
  async function worker(){while(cursor<jobs.length){const {item,viewport}=jobs[cursor++],context=await browser.newContext({viewport,reducedMotion:process.env.GF60_MOTION==='1'?'no-preference':'reduce',isMobile:viewport.width<500,hasTouch:viewport.width<500}),page=await context.newPage();page.setDefaultTimeout(8000);try{report.results.push(await complete(page,item,viewport));console.log('PASS',item.key,viewport.width,mode);}catch(error){report.failures.push({key:item.key,viewport,mode,error:error.stack,body:(await page.locator('body').innerText().catch(()=>'' )).slice(-1800)});await page.screenshot({path:path.join(out,`${item.key}-${viewport.width}-${mode}-failure.png`),fullPage:true}).catch(()=>{});console.error('FAIL',item.key,viewport.width,error.message);}finally{await context.close();}fs.writeFileSync(path.join(c.review,`browser-${mode}${process.env.GF60_LABEL?'-'+process.env.GF60_LABEL:''}.json`),JSON.stringify(report,null,2)+'\n');}}

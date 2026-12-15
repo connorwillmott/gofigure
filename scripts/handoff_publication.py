@@ -7,7 +7,7 @@ PLAN='content/gofigure-60-publication/release.json'
 def encoded(value):return (json.dumps(value,ensure_ascii=False,indent=2)+'\n').encode()
 def read(name):return json.loads((ROOT/name).read_bytes())
 def plan():return read(PLAN) if (ROOT/PLAN).exists() else None
-def extend_calendar(game,calendar):
+def _extend_calendar(game,calendar):
  p=plan()
  if not p:return calendar
  before=p['baselineCalendars'][game];records=[r for r in p['editions'] if r['game']==game]
@@ -27,6 +27,11 @@ def extend_calendar(game,calendar):
   return calendar
  if game=='country':assert calendar['themeEditions']==before['themeEditions'],'Old World entries changed'
  return expected
+def extend_calendar(game,calendar):
+ from daily_calendar_revision import historical,transform
+ path='dist/content/manifest.json' if game=='country' else f'dist/{game}/schedule.json'
+ return transform(path,_extend_calendar(game,historical(path,calendar)))
+
 def publication_outputs(game):
  p=plan();out={}
  if not p:return out

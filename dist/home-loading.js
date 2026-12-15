@@ -50,6 +50,7 @@
   if(mode==='complete'||mode==='games'&&day>=LAUNCH&&(saved||choice)){
    total.hidden=false;total.classList.toggle('home-day-finish',mode==='complete');total.querySelector('.daily-total-label').hidden=mode==='complete';
    root.document.querySelector('#daily-points').innerHTML=line('skeleton-total');share.textContent='Share all scores';share.disabled=true;
+   if(mode==='complete'&&owner()!=='guest'&&!total.querySelector('.home-standing-placeholder'))share.insertAdjacentHTML('beforebegin','<div class="daily-standing daily-standing-home home-standing-placeholder" aria-hidden="true"><p class="standing-pending"></p><span class="standing-control-placeholder">'+line('')+'</span></div>');
    if(mode==='complete'&&!total.querySelector('.home-skeleton-streak'))total.insertAdjacentHTML('beforeend','<div class="home-skeleton-streak" aria-hidden="true">'+line('')+'</div>');
    if(mode==='complete')root.document.querySelector('#daily-streak').hidden=true;
   }
@@ -57,7 +58,7 @@
   container.insertAdjacentHTML('afterbegin','<span class="skeleton-sr" role="status">Loading today’s games. Checking scores…</span>');container.setAttribute('aria-busy','true');container.style.setProperty('--game-count',ids.length);
  }
  function finish(){
-  if(!pending)return;pending=false;root.document.querySelector('.home-skeleton-streak')?.remove();const streak=root.document.querySelector('#daily-streak');if(streak.dataset.layoutPlaceholder){streak.replaceChildren();streak.hidden=true;delete streak.dataset.layoutPlaceholder;streak.removeAttribute('aria-busy');}root.document.body.classList.remove('home-layout-pending','day-complete','is-choosing-four');
+  if(!pending)return;pending=false;root.document.querySelector('.home-standing-placeholder')?.remove();root.document.querySelector('.home-skeleton-streak')?.remove();const streak=root.document.querySelector('#daily-streak');if(streak.dataset.layoutPlaceholder){streak.replaceChildren();streak.hidden=true;delete streak.dataset.layoutPlaceholder;streak.removeAttribute('aria-busy');}root.document.body.classList.remove('home-layout-pending','day-complete','is-choosing-four');
   const total=root.document.querySelector('#daily-total');total.hidden=true;total.classList.remove('home-day-finish');total.querySelector('.daily-total-label').hidden=false;root.document.querySelector('#share-day').textContent='Share all scores';
  }
  function remember({date:day,games,selected=[],extras=[],complete=false,picker=false}){

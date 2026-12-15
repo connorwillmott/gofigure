@@ -35,6 +35,7 @@ jobs:
           python3 scripts/build_mlb_games.py --check
           python3 scripts/audit_mlb_games.py
           python3 scripts/sports_calendar_revision.py --check
+          python3 scripts/daily_calendar_revision.py
           python3 tools/audit-imported-sports.py
           node tools/check-imported-sports-picker.cjs
       - name: Audit reviewed future-content publication
@@ -42,6 +43,7 @@ jobs:
           python3 scripts/handoff_publication.py --hydrate-evidence
           node tools/audit-gofigure60.cjs
           python3 -m unittest discover -s tests -p test_handoff_publication.py -v
+          python3 -m unittest discover -s tests -p test_daily_calendar_revision.py -v
           python3 scripts/audit_prepared_120_publication.py
           python3 -m unittest discover -s tests -p test_prepared_120_publication.py -v
           python3 -m unittest discover -s tests -p test_sports_calendar_revision.py -v

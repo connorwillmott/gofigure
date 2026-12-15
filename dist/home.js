@@ -21,6 +21,7 @@
     if(total.dataset.scoreSignature!==signature){if(status.dataset.selectionNotice!==shownDate)status.textContent='';total.dataset.scoreSignature=signature;}
     if(summary.incomplete)status.textContent='Couldn’t load all scores.';
     const complete=summary.allComplete;
+    window.GoFigureDailyStanding?.mount(total,{games:shownGames,date:shownDate,from:'home'});
     total.classList.toggle('home-day-finish',complete);
     document.body.classList.toggle('day-complete',complete);
     const intro=document.querySelector('.hub-intro');

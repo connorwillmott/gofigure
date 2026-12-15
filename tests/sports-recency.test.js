@@ -7,7 +7,7 @@ for(const sport of ['nfl','mlb']){
  test(sport+' keeps every played date and frozen payload while applying the audience review',()=>{
   const calendar=current(sport),past=legacy[sport].releases.filter(r=>r.date<plan.effectiveFrom),future=calendar.releases.filter(r=>r.date>=plan.effectiveFrom),spec=plan.sports[sport];
   assert.deepEqual(calendar.releases.slice(0,past.length),past);
-  assert.deepEqual(future.map(r=>r.id),expectedFuture(sport));
+  assert.deepEqual(require('../lib/calendar-revision').historical(`dist/${sport}/schedule.json`,calendar).releases.filter(r=>r.date>=plan.effectiveFrom).map(r=>r.id),expectedFuture(sport));
   const old=new Map(legacy[sport].releases.map(r=>[r.id,r]));
   for(const [index,r]of calendar.releases.entries()){
    assert.equal(r.date,new Date(Date.parse(calendar.startDate+'T00:00:00Z')+index*86400000).toISOString().slice(0,10));
