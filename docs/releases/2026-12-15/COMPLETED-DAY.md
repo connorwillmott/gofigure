@@ -28,3 +28,5 @@ content/schedule-review-2026-12-15/revision.json archives the original calendars
 Actual shared-UI screenshots with synthetic account data: outputs/daily-standing/. Reproducible isolated capture: tools/mock-completed-leaderboard.cjs. The user approved this implementation and future calendar order for production.
 
 The publication playthrough harness now resolves each admitted edition by its current scheduled identity/date instead of the frozen original admission date. Six correct-path and six mixed-score phone/desktop sessions pass for the three handoff editions whose dates moved. Original source receipts remain unchanged.
+
+Production assets and all six calendars were verified against9ce0e909; phone/desktop rendering passed with synthetic accounts and no account writes. The first GitHub run exposed a direct Nature archival-check caller that did not yet replay the authorized permutation. The Nature adapter now performs that same guarded normalization internally; all eight correction/mutation checks pass without changing their assertions or source data.

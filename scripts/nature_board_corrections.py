@@ -41,6 +41,8 @@ def publication_outputs():
 
 def calendar_for_original_audit(store,path,current,release_lock=False):
  if path!='dist/nature/schedule.json' or release_lock:return current
+ from daily_calendar_revision import historical
+ current=historical(path,current,store.read)
  expected,outputs=validate(store.read,store.bytes)
  assert {k:v for k,v in current.items()if k!='releases'}=={k:v for k,v in expected.items()if k!='releases'},'Nature calendar metadata changed'
  assert current['releases'][:len(expected['releases'])]==expected['releases'],'Reviewed Nature lineup changed'

@@ -374,3 +374,4 @@
 ## Approved production release — December15
 - User authorized deploying the completed-day leaderboard flow, persistent completed-game theme subtitles and the five future calendar promotions. No changes to today/past or question payloads; no database migration required.
 - Deployment preflight includes the existing publication/source gates plus correct/mixed playthroughs for all three handoff editions with revised dates. The harness now follows current calendar identity/date while retaining frozen admission/source receipts. Full production rollout and GitHub validation are checked after the push.
+- Production follow-up: normalize the authorized future calendar permutation inside the Nature archival adapter as well as at combined-audit callers. All eight Nature correction/source/past-date mutation tests pass unchanged; no runtime, score or question changes. Live pages/assets and all six today payloads verified with isolated browser account data.
