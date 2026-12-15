@@ -1,5 +1,11 @@
 # Go Figure roadmap
 
+## First-day account invitation — approved release, December 15
+- A one-time guest popup follows completion of the four scored games, on the final scorecard or home. It shows the real daily total and a validated Global rank when available. Create account opens the existing email/code/name flow with a save-today intent; Not now, X, Escape or outside tap dismiss it. The browser remembers the offer across visits; signed-in, uncertain, incomplete, linked/shared-account and review states are excluded.
+- Waits behind other dialogs and focused inputs. Sharing or manually opening sign-in defers the automatic invitation for that view. Public-rank requests reuse the inline cache and wait at most350ms, so a slow or failed lookup neither blocks sign-up nor shifts the open popup. Impressions/actions use manual analytics with no guesses or email addresses.
+- Existing inline saving, combined sharing, first-saved-score rules and all game data remain intact. No authentication or database changes. Phone320/390, short410px and desktop1280 previews: outputs/guest-signup/.
+- Verification:329 unit/API checks and103 focused guest/account, achievement/picture notice, completed-home and loading browser scenarios pass. Final eligibility and delayed-rank cases are rechecked separately. Deterministic publishers and the437-file protected-content audit pass. User approved the design and deployment. Publishing the tested shared popup across all games.
+
 ## December 14 · 60-edition handoff intake
 - Reviewed the pinned `gofigure-60-handoff` archive without merging its unverified payloads. Admit 38 editions: World 6, Pop Culture 5, History 3, Nature & Science 4, NFL 10 and MLB 10. Quarantine 22 with explicit reasons; original 13 handoff files are unchanged. Existing 437 public JSON payloads and every assigned date are protected by hashes/prefix checks.
 - Passing editions append after the existing queues: World through January 7, Pop Culture January 3, History December 21, Nature & Science December 23, NFL February 1 and MLB January 18. No current puzzle, score, save key, account or database change. Full review and exact shortfall: `content/gofigure-60-publication/REVIEW.md`.

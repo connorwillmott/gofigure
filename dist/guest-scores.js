@@ -44,13 +44,69 @@
   try{
    const name=root.GoFigureGames.definitions.find(d=>d.id===game)?.name;
    const today=root.GoFigureGames.pacificDate(),unlinked=()=>game==='all'?root.GoFigureDailySelection?.read(date)?.games?.every(id=>unlinkedGuestScore(root.localStorage,id,date)):unlinkedGuestScore(root.localStorage,game,date);if(date!==today||!unlinked())return;
-   const requestKey=date+':'+game,previous=cache.get(requestKey);let job;
-   if(previous&&Date.now()-previous.at<30000)job=previous.promise;else{job=root.GoFigureSocial.worldLeaderboard(game);cache.set(requestKey,{at:Date.now(),promise:job});job.catch(()=>cache.delete(requestKey));}
-   const data=await job;
+   const result=await rankPreview(game,date,points,possible);
    if(!node.isConnected||node.dataset.rankKey!==key||!eligible()||!unlinked()||root.GoFigureGames.pacificDate()!==date)return;
-   const result=prospectiveRank(data,points,{date,possible,game});
    line.textContent=result?`${game==='all'?'Global today':name+' · Global'}: you’d ${result.tied?'tie for':'be'} #${result.rank}`:'Sign in to see how you compare on Global';line.hidden=false;
   }catch{/* Saving remains available when the optional public comparison cannot load. */}
+ }
+ // Share the existing read-only lookup; never upload a score to preview a rank.
+ async function rankPreview(game,date,points,possible){
+  const key=date+':'+game,previous=cache.get(key);let job;
+  if(previous&&Date.now()-previous.at<30000)job=previous.promise;
+  else{job=root.GoFigureSocial.worldLeaderboard(game);cache.set(key,{at:Date.now(),promise:job});job.catch(()=>cache.delete(key));}
+  return prospectiveRank(await job,points,{date,possible,game});
+ }
+ function completedGuestDay({date,today,summary,selection,storage}={}){
+  if(!validDay(date)||date!==today||!summary?.allComplete||summary.incomplete||summary.possible!==60||!Number.isInteger(summary.points)||summary.points<0||summary.points>60||!selection?.locked||selection.date!==date||!Array.isArray(selection.games)||selection.games.length!==4||new Set(selection.games).size!==4||!selection.games.every(g=>ids.includes(g)&&g!=='all')||!Array.isArray(summary.games)||summary.games.length!==4)return false;
+  const rows=summary.games;
+  return rows.every(g=>g&&typeof g==='object')&&new Set(rows.map(g=>g.id)).size===4&&rows.every(g=>selection.games.includes(g.id)&&g.status==='played'&&Number.isInteger(g.score)&&g.score>=0&&g.score<=15&&unlinkedGuestScore(storage,g.id,date))&&rows.reduce((n,g)=>n+g.score,0)===summary.points;
+ }
+ const OFFER_KEY='gofigure-guest-signup-note-v1';let offerContext=null,offerTimer=0,offerDialog=null,offerSeen=false,offerPaused=false,offerChecking=false;
+ function offerRemembered(){try{return offerSeen||root.localStorage.getItem(OFFER_KEY)==='shown';}catch{return offerSeen;}}
+ function offerAllowed(ignoreSeen=false){
+  if(!eligible()||!offerContext||!ignoreSeen&&offerRemembered())return false;
+  try{const {date,summary}=offerContext;
+   if(!completedGuestDay({date,today:root.GoFigureGames?.pacificDate(),summary,selection:root.GoFigureDailySelection?.read(date),storage:root.localStorage}))return false;
+   return !!(root.document?.body.classList.contains('day-complete')||root.document?.querySelector('#game .results'));
+  }catch{return false;}
+ }
+ function offerBlocked(){
+  const doc=root.document;if(doc.hidden||doc.querySelector('dialog[open],.leaderboard-expanded,.leaderboard-score-toggle[aria-expanded=true]')||root.GoFigureAchievementNotices?.busy)return true;
+  for(const el of doc.querySelectorAll('.leaderboard-component'))if(el.shadowRoot?.querySelector('dialog[open]'))return true;
+  let active=doc.activeElement;while(active?.shadowRoot?.activeElement)active=active.shadowRoot.activeElement;
+  return !!active?.matches('input,textarea,select,[contenteditable]:not([contenteditable=false])');
+ }
+ function closeOffer(action='close',restore=true){
+  const d=offerDialog;if(!d)return;offerDialog=null;d.close();d.remove();root.document.body.classList.remove('guest-join-open');
+  root.GoFigureAnalytics?.track('guest_signup_prompt_action',{action,from:d.offerFrom});
+  const previous=d.previousFocus?.isConnected&&d.previousFocus!==root.document.body?d.previousFocus:root.document.querySelector('#share-all-scores,#share-day');
+  if(restore)previous?.focus({preventScroll:true});
+ }
+ function scheduleOffer(delay=2300){clearTimeout(offerTimer);if(!offerPaused&&!offerDialog&&offerAllowed())offerTimer=root.setTimeout(showOffer,delay);}
+ function considerOffer(context){offerContext=context;clearTimeout(offerTimer);if(offerDialog){if(!offerAllowed(true))closeOffer('context_changed',false);return;}scheduleOffer();}
+ async function showOffer(){
+  clearTimeout(offerTimer);if(offerChecking||offerDialog||offerPaused||root.document.hidden||!offerAllowed())return;
+  if(offerBlocked()){scheduleOffer(700);return;}
+  offerChecking=true;
+  try{
+   await root.GoFigureSocial.ready;
+   if(offerPaused||!offerAllowed())return;if(offerBlocked()){scheduleOffer(700);return;}
+   const {date,summary,from}=offerContext;let rank=null,rankTimer;
+   if(summary.points>0){rank=await Promise.race([rankPreview('all',date,summary.points,60).catch(()=>null),new Promise(resolve=>{rankTimer=root.setTimeout(()=>resolve(null),350);})]);clearTimeout(rankTimer);}
+   if(offerPaused||!offerAllowed())return;if(offerBlocked()){scheduleOffer(700);return;}
+   const doc=root.document,d=doc.createElement('dialog');if(typeof d.showModal!=='function')return;
+   d.className='guest-join-dialog';d.setAttribute('aria-labelledby','guest-join-title');d.setAttribute('aria-describedby','guest-join-copy');d.previousFocus=doc.activeElement;d.offerFrom=from;
+   d.innerHTML='<button type="button" class="guest-join-close" aria-label="Close account invitation">×</button><h2 id="guest-join-title" tabindex="-1">Join today’s leaderboard</h2><p class="guest-join-total" aria-label="'+summary.points+' out of 60 points"><strong>'+summary.points+'</strong><span>/ 60</span></p><p class="guest-join-rank" hidden></p><p id="guest-join-copy">Save your scores with a free account.</p><div class="guest-join-actions"><button type="button" class="guest-join-create">Create account</button><button type="button" class="guest-join-later">Not now</button></div>';
+   d.querySelector('.guest-join-close').onclick=()=>closeOffer();d.querySelector('.guest-join-later').onclick=()=>closeOffer('later');
+   d.querySelector('.guest-join-create').onclick=()=>{closeOffer('create_account');open({from:'daily_completion',context:{intent:'save',date}});};
+   d.addEventListener('cancel',e=>{e.preventDefault();closeOffer();});let outside=false;
+   const isOutside=e=>{const r=d.getBoundingClientRect();return e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom;};
+   d.addEventListener('pointerdown',e=>outside=e.target===d&&isOutside(e));d.addEventListener('click',e=>{if(outside&&e.target===d&&isOutside(e))closeOffer();outside=false;});
+   if(rank){const line=d.querySelector('.guest-join-rank');line.textContent='You’d '+(rank.tied?'tie for':'be')+' #'+rank.rank+' today.';line.hidden=false;}
+   doc.body.append(d);d.showModal();offerDialog=d;offerSeen=true;try{root.localStorage.setItem(OFFER_KEY,'shown');}catch{}doc.body.classList.add('guest-join-open');d.querySelector('h2').focus({preventScroll:true});
+   root.GoFigureAnalytics?.track('guest_signup_prompt_shown',{from,points:summary.points,possible:60});
+  }catch{/* The inline save action remains available if this optional prompt fails. */}
+  finally{offerChecking=false;}
  }
  function mountResult(results,{game,date,score,games,summary}={}){
   if(!results)return;date=results.dataset.gameDate||date;if(date!==root.GoFigureGames?.pacificDate()){const old=results.querySelector('.guest-score-save');if(old){old.querySelector('[data-guest-rank]').hidden=true;old.dataset.rankKey='expired';}return;}
@@ -59,6 +115,7 @@
   const node=row(results,{allComplete:complete,context:{game,date,forFun:!selected}});if(!node)return;
   const recommendation=results.querySelector('#other-games'),dailyShare=results.querySelector('.day-finish-share');
   if(!dayComplete&&recommendation)recommendation.after(node);else if(dayComplete&&dailyShare)dailyShare.after(node);else results.querySelector('.scorecard-top')?.after(node);
+  if(selected&&complete)considerOffer({date,summary,from:'scorecard'});
   if(!selected){node.querySelector('[data-guest-rank]').hidden=true;node.dataset.rankKey='for-fun';}
   else if(complete)rankLine(node,{game:'all',date,points:summary.points,possible:summary.possible});
   else rankLine(node,{game,date,points:score,possible:15});
@@ -67,22 +124,32 @@
   const intro=root.document.querySelector('.hub-intro');if(guest()){welcome(intro?.querySelector('.home-intro-title')||intro,{signIn:false});const cue=intro?.querySelector('.guest-play-note');if(cue)cue.hidden=!!summary?.hasActivity;}else intro?.querySelector('.guest-play-note')?.remove();
   const header=root.document.querySelector('.hub-actions');let signIn=header?.querySelector('[data-guest-sign-in]');
   if(eligible()&&!signIn){signIn=root.document.createElement('button');signIn.type='button';signIn.className='guest-sign-in';signIn.dataset.guestSignIn='';signIn.textContent='Sign in';signIn.onclick=()=>open({from:'home_header',context:{intent:'signin',date}});header.querySelector('#today')?.before(signIn);header.classList.add('has-guest-sign-in');}
-  if(!eligible()){signIn?.remove();header?.classList.remove('has-guest-sign-in');}
+  if(!eligible()){signIn?.remove();header?.classList.remove('has-guest-sign-in');if(offerDialog)closeOffer('signed_in',false);}
   let host=root.document.querySelector('#guest-home-save');
   const finished=(games||[]).filter(g=>{if(g.status!=='available')return false;try{return root.GoFigureGames.progress(root.localStorage.getItem(g.storageKey)).status==='played'&&JSON.parse(root.localStorage.getItem(g.storageKey)).historyEligible!==false;}catch{return false;}});
   const unclaimed=finished.filter(g=>unlinkedGuestScore(root.localStorage,g.id,date));if(!eligible()||!unclaimed.length){host?.remove();return;}
   if(!host){host=root.document.createElement('div');host.id='guest-home-save';const list=root.document.querySelector('#daily-games'),selected=list.querySelector('.scored-games');if(selected)selected.after(host);else list.append(host);}
   const complete=!!summary?.allComplete&&summary.games.every(g=>unlinkedGuestScore(root.localStorage,g.id,date));const node=row(host,{kind:'home',allComplete:complete,context:{date}});if(node&&unclaimed.length<finished.length)node.querySelector('button').textContent='Save new scores';
+  considerOffer({date,summary,from:'home'});
   if(node&&complete)rankLine(node,{game:'all',date,points:summary.points,possible:summary.possible});else if(node){node.querySelector('[data-guest-rank]').hidden=true;node.dataset.rankKey='no-daily-rank';}
  }
  function clearExpiredRanks(){
   const today=root.GoFigureGames?.pacificDate();if(!today)return;
+  if(offerDialog&&!offerAllowed(true))closeOffer('context_changed',false);
   for(const node of root.document.querySelectorAll('.guest-score-save')){const preview=node.dataset.previewGame,unlinked=preview==='all'?root.GoFigureDailySelection?.read(today)?.games?.every(id=>unlinkedGuestScore(root.localStorage,id,today)):unlinkedGuestScore(root.localStorage,preview,today);if(node.dataset.date!==today||!eligible()||!unlinked){node.querySelector('[data-guest-rank]').hidden=true;node.dataset.rankKey='expired';}}
  }
  if(root.document){
-  const start=()=>{root.addEventListener('focus',clearExpiredRanks);root.addEventListener('storage',clearExpiredRanks);root.document.addEventListener('visibilitychange',()=>{if(!root.document.hidden)clearExpiredRanks();});
+  const start=()=>{
+   root.GoFigureSocial?.subscribe?.(()=>{if(!eligible()&&offerDialog)closeOffer('signed_in',false);else if(!offerDialog)scheduleOffer();});
+   root.document.addEventListener('click',e=>{if(e.target.closest?.('#share-day,#share-all-scores,#copy,[data-guest-sign-in],.guest-save-button,.guest-play-note button')){offerPaused=true;clearTimeout(offerTimer);}},true);
+   root.document.addEventListener('pointerdown',()=>{if(!offerDialog)scheduleOffer();},true);
+   root.addEventListener('storage',e=>{if(e.key===OFFER_KEY&&e.newValue==='shown'){clearTimeout(offerTimer);if(offerDialog)closeOffer('other_tab',false);}});
+   root.addEventListener('pageshow',()=>{offerPaused=false;scheduleOffer();});
+   root.addEventListener('focus',()=>{clearExpiredRanks();scheduleOffer();});
+   root.document.addEventListener('visibilitychange',()=>{if(!root.document.hidden){clearExpiredRanks();scheduleOffer();}});
+   root.addEventListener('storage',clearExpiredRanks);
    const midnight=()=>{const now=Date.now(),today=root.GoFigureGames?.pacificDate();if(!today)return;let lo=now,hi=now+27*3600000;while(hi-lo>1000){const mid=Math.floor((hi+lo)/2);if(root.GoFigureGames.pacificDate(new Date(mid))===today)lo=mid;else hi=mid;}root.setTimeout(()=>{cache.clear();clearExpiredRanks();midnight();},Math.max(1000,hi-now+30));};midnight();};
   if(root.document.readyState==='loading')root.document.addEventListener('DOMContentLoaded',start,{once:true});else start();
  }
- return {prospectiveRank,unlinkedGuestScore,claimNotice,safeReturnTo,clearExpiredRanks,welcome,mountResult,mountHome,open};
+ return {completedGuestDay,prospectiveRank,unlinkedGuestScore,claimNotice,safeReturnTo,clearExpiredRanks,welcome,mountResult,mountHome,open};
 });
