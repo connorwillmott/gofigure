@@ -49,3 +49,23 @@
 .friends-panel #google-status:empty{display:none}
 .friends-panel #google-status{font-size:13px;margin:4px 0}
 .friends-panel .auth-method-separator{font-size:12px;opacity:.75;margin:12px 0 0}
+
+/* A dedicated date row gives the day room without crowding the Game filter. */
+.leaderboard-day{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;align-items:center;border:0;border-block:1px solid #2339bd40;margin:14px 0 16px;padding:8px 0}
+.leaderboard-day button,.friends-shell .leaderboard-day button{display:grid;place-items:center;width:44px;min-height:44px;padding:0;border:0;background:transparent;color:var(--ink);cursor:pointer}
+.leaderboard-day button:disabled,.friends-shell .leaderboard-day button:disabled{opacity:.22;cursor:default}
+.leaderboard-day button:not(:disabled):active{background:var(--ink);color:var(--paper)}
+.leaderboard-day svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:square}
+.leaderboard-day-heading{text-align:center;line-height:1.35}
+.leaderboard-day-heading strong{display:block;font-size:17px;font-weight:750}
+.leaderboard-day-heading span{display:block;font-size:12px;margin-top:2px}
+.leaderboard-day :focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.leaderboard-global-filter{display:block;margin-bottom:16px}
+.leaderboard-global-filter>div{display:flex;align-items:center;gap:10px}
+.leaderboard-global-filter select{width:auto;min-width:160px;margin:0}
+.leaderboard-global-filter label{flex:none}
+
+.friends-day-loading.friends-loading{opacity:1;pointer-events:auto}
+.friends-day-loading .friends-board{visibility:hidden;pointer-events:none}
+.friends-day-loading .world-join{opacity:.4;pointer-events:none}
+@media(prefers-reduced-motion:reduce){.friends-day-loading .friends-board{transition:none}}

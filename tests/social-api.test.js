@@ -36,3 +36,28 @@ test('authenticated review identifies the exact server release without accepting
  assert.equal((await run('')).status,401);assert.equal(calls.length,0);const result=await run('Bearer fixture');assert.equal(result.status,200);assert.deepEqual(calls[0],{actor:id,action:'review',data:{release:releaseId}});assert.equal(result.body.releaseId,releaseId);assert.equal(result.body.game,'country');assert.equal(result.body.date,day);assert.equal(result.body.edition,'RF-reviewed');assert.equal(result.body.points,0);assert.equal(result.body.contentHash,'frozen-hash');assert.equal('user_id'in result.body,false);
  snapshot.date='2026-12-15';assert.equal((await run('Bearer fixture')).body.edition,null);
 });
+
+test('Global Yesterday is a bounded Pacific-day read and never republishes past games',async()=>{
+ for(const [instant,expected]of [['2027-01-01T07:30:00Z','2026-12-30'],['2027-01-01T08:30:00Z','2026-12-31'],['2026-03-09T07:30:00Z','2026-03-08'],['2026-11-02T08:30:00Z','2026-11-01']]){
+  const calls=[];let publishes=0;const backend=()=>({publish:async()=>publishes++,worldLeaderboard:async(actor,date,game)=>{calls.push({actor,date,game});return {rows:[]};}});
+  const handler=createHandler({env:{GOFIGURE_SOCIAL_ENABLED:'true'},backend,now:()=>new Date(instant),catalog:()=>({})});
+  const run=async day=>{let result;const res={setHeader(){},end:s=>result=JSON.parse(s)};await handler({method:'GET',url:'/api/social?action=world-leaderboard&day='+day,headers:{}},res);return res.statusCode;};
+  assert.equal(await run('yesterday'),200);assert.deepEqual(calls[0],{actor:null,date:expected,game:'all'});assert.equal(publishes,0);
+  assert.equal(await run('tomorrow'),400);assert.equal(await run('2026-01-01'),400);assert.equal(calls.length,1);
+ }
+});
+
+test('Friends Last 7 days still resolves published calendars across the whole week',async()=>{
+ const published=[];let data;const backend=()=>({user:async()=>({id}),publish:async r=>published.push(r),call:async(actor,action,query)=>{data=query;return {people:[],releases:[],results:[]};}});
+ const handler=createHandler({env:{GOFIGURE_SOCIAL_ENABLED:'true'},backend,now:()=>new Date('2026-12-16T20:00:00Z'),catalog:(game,date)=>({game,date})});
+ const res={setHeader(){},end(){}};await handler({method:'GET',url:'/api/social?action=leaderboard&period=week&game=nfl',headers:{authorization:'Bearer fixture'}},res);
+ assert.equal(res.statusCode,200);assert.deepEqual(data,{start:'2026-12-10',end:'2026-12-16',game:'nfl'});assert.deepEqual(published.map(r=>r.date),['2026-12-10','2026-12-11','2026-12-12','2026-12-13','2026-12-14','2026-12-15','2026-12-16']);assert.ok(published.every(r=>r.game==='nfl'));
+});
+
+test('Global exposes exactly seven previous Pacific days and never republishes any historical release',async()=>{
+ const calls=[];let publishes=0;const backend=()=>({publish:async()=>publishes++,worldLeaderboard:async(actor,date,game)=>{calls.push({actor,date,game});return {rows:[]};}});
+ const handler=createHandler({env:{GOFIGURE_SOCIAL_ENABLED:'true'},backend,now:()=>new Date('2027-01-03T08:30:00Z'),catalog:()=>({})});
+ const run=async day=>{const res={setHeader(){},end(){}};await handler({method:'GET',url:'/api/social?action=world-leaderboard&game=nfl&day='+day,headers:{}},res);return res.statusCode;};
+ for(let n=1;n<=7;n++){assert.equal(await run(String(n)),200);assert.equal(calls.at(-1).date,new Date(Date.parse('2027-01-03T12:00:00Z')-n*86400000).toISOString().slice(0,10));assert.equal(calls.at(-1).game,'nfl');}
+ assert.equal(publishes,0);for(const bad of ['8','-1','1.5','07','tomorrow'])assert.equal(await run(bad),400);assert.equal(calls.length,7);
+});

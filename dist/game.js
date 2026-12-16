@@ -19,7 +19,7 @@ const defaultGameName = catalog.gameName || (baseball ? "MLB" : popCulture ? "Po
 // Local authoring previews reuse the live renderer without posing as Pop Culture.
 const reviewLabel = reviewMode && ["World History", "History", "Nature & Science"].includes(catalog.reviewLabel) ? catalog.reviewLabel : null;
 const gameName = reviewLabel === "World History" ? "History" : reviewLabel || defaultGameName;
-const theme = catalog.themeLabel || payload.theme || "";
+const theme = window.GoFigureGames?.themeName?.(gameId, catalog.themeLabel || payload.theme || "") ?? (catalog.themeLabel || payload.theme || "");
 const forFun = () => !reviewMode && !!gameDate && window.GoFigureDailySelection && !window.GoFigureDailySelection.isScored(gameId,gameDate);
 const forFunNote = () => forFun() ? `<p class="message for-fun-note">For fun · Your daily total stays unchanged.</p>` : "";
 const showFootballBoardHints = football && !baseball && footballBoardUsesTeamHints(edition, theme);
@@ -161,6 +161,11 @@ const questionProperties = (puzzle, round) => ({
   question_style: questionStyle,
   referral_source: state?.referralSource || (shareReferral ? "scorecard" : null)
 });
+// Navigation is session-local: reviewing an old answer never creates a new attempt.
+let revealVisit=null;
+function revealSeconds(){return revealVisit?Math.round((revealVisit.visibleMs+(revealVisit.activeAt===null?0:Date.now()-revealVisit.activeAt))/1000):0;}
+document.addEventListener('visibilitychange',()=>{if(!revealVisit)return;if(document.hidden&&revealVisit.activeAt!==null){revealVisit.visibleMs+=Date.now()-revealVisit.activeAt;revealVisit.activeAt=null;}else if(!document.hidden)revealVisit.activeAt=Date.now();});
+window.addEventListener('pagehide',event=>{if(revealVisit)analytics.track('question_reveal_left',{...revealVisit.properties,reason:'page_exit',visible_seconds:revealSeconds(),restorable:!!event.persisted});});
 function trackQuestionCompleted(puzzle, round) {
   const attempts = round.choiceAttempts?.length ?? (puzzle.type === "country-board" ? round.guesses.length
     : puzzle.type === "odd-one-out" ? (round.selected === undefined ? 0 : 1)
@@ -229,7 +234,7 @@ async function startDailyGame() {
   save();
   show("heading", undefined, true);
 }
-const {normalize, canonicalCountry, countrySuggestions, resolveCatalogGuess, boardSuggestionMode, boardSuggestions} = window.GoFigureText;
+const {normalize, canonicalCountry, countrySuggestions, resolveCatalogGuess, catalogGuessResult, boardSuggestionMode, boardSuggestions} = window.GoFigureText;
 const countryRegionNames = new Intl.DisplayNames(["en"],{type:"region"});
 const countryNameOverrides = {
   CN:"China", CV:"Cape Verde (Cabo Verde)", CG:"Republic of the Congo (Congo-Brazzaville)",
@@ -837,6 +842,7 @@ function show(focus, answerHaptic, questionTransition = false) {
     analytics.track("question_started", questionProperties(puzzle, round));
   }
   const finished = round.score !== null;
+  if(!finished||reviewIndex!==null)revealVisit=null;
   const maxPoints = maxPointsForRound(index);
   const remaining = Math.max(0, maxPoints - round.guesses.length);
   const ranking = puzzle.type === "ranking";
@@ -941,12 +947,15 @@ function show(focus, answerHaptic, questionTransition = false) {
     save();
   };
   if (finished) {
+    if(reviewIndex===null&&revealVisit?.index!==index){revealVisit={index,properties:questionProperties(puzzle,round),visibleMs:0,activeAt:document.hidden?null:Date.now()};analytics.track('question_reveal_viewed',revealVisit.properties);}
     game.querySelector("#next").onclick = () => {
       if(reviewIndex !== null) {
         reviewIndex = null;
         show("heading");
         return;
       }
+      analytics.track('question_reveal_left',{...questionProperties(puzzle,round),reason:index===puzzles.length-1?'see_score':'next_round',visible_seconds:revealSeconds()});
+      revealVisit=null;
       state.index++;
       feedback = "";
       save();
@@ -1010,8 +1019,10 @@ function show(focus, answerHaptic, questionTransition = false) {
 
       countryGuessForm.onsubmit = event => {
         event.preventDefault();
-        const entry = resolveCatalogGuess(input.value, entityGame ? footballGuessCatalog : countryCatalog);
+        const resolution = catalogGuessResult(input.value, entityGame ? footballGuessCatalog : countryCatalog);
+        const entry = resolution.entry;
         if (!entry) {
+          analytics.track("picker_submission_rejected", {...questionProperties(puzzle, round), reason: resolution.reason, guesses_used: round.guesses.length});
           input.dispatchEvent(new Event("input", {bubbles: true}));
           status.textContent = puzzle.boardCandidates ? `Choose one of the ${entities} listed for this round. No guess used.` : !suggestions ? "Type a full answer or try another spelling. No guess used." : list.children.length ? "Choose a name from the list. No guess used." : "We couldn’t find that name. Try another spelling. No guess used.";
           input.focus({preventScroll: true});
@@ -1023,6 +1034,7 @@ function show(focus, answerHaptic, questionTransition = false) {
         const code = entityGame ? null : input.dataset.countryCode || countryCodeForName(value);
         const canonicalGuess = entityGame ? footballGuess(value) : canonicalCountry(value);
         if (canonicalGuess === null) {
+          analytics.track("picker_submission_rejected", {...questionProperties(puzzle, round), reason: "ambiguous", guesses_used: round.guesses.length});
           status.textContent = "More than one player has that last name. Choose a full name.";
           input.focus({preventScroll: true});
           return;
@@ -1030,6 +1042,7 @@ function show(focus, answerHaptic, questionTransition = false) {
         const guess = code ? `iso:${code}` : canonicalGuess;
         if (!guess) return;
         if (round.guesses.includes(guess)) {
+          analytics.track("picker_submission_rejected", {...questionProperties(puzzle, round), reason: "duplicate", guesses_used: round.guesses.length});
           round.boardFeedback = `You already tried that ${entity}. It didn’t use a guess.`;
           refreshCountryGuess();
           return;

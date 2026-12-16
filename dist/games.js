@@ -9,6 +9,14 @@
   ];
   const caps=[1,2,3,4,5],secondChanceCaps=[2,2,2,4,5];let cachedDate,cachedGames,recommendationHistoryKey,recommendationHistory;
   function pacificDate(now=new Date()){return new Intl.DateTimeFormat('en-CA',{timeZone:'America/Los_Angeles',year:'numeric',month:'2-digit',day:'2-digit'}).format(now);}
+  function themeName(game,value=''){
+    const theme=String(value||'');if(game!=='pop')return theme;
+    const [name,...rest]=theme.split(' · ');
+    if(name==='The Muppets'&&rest.includes('A Christmas Carol'))return 'The Muppet Christmas Carol';
+    if(name==='Pirates')return 'Pirates of the Caribbean';
+    const year=rest.join(' ').match(/\b(?:19|20)\d{2}\b/)?.[0];
+    return year&&!name.includes(year)?name+' '+year:name;
+  }
   function storageKey(id,edition,payload){return id==='country'?`go-figure-country-v5-${edition}${payload.revision?`-r${payload.revision}`:''}`:`go-figure-${id==='nfl'?'football':id}-v${payload.revision||1}-${edition}`;}
   function progress(raw){
     try{const s=typeof raw==='string'?JSON.parse(raw):raw;if(!s||!Number.isInteger(s.index)||s.index<0||s.index>5||!Array.isArray(s.rounds)||s.rounds.length!==5)return {status:'new'};
@@ -25,8 +33,8 @@
   }
   async function loadDailyGames(now=new Date()){
     const date=pacificDate(now);if(date===cachedDate&&cachedGames)return cachedGames;
-    const read=async url=>{for(let attempt=0;attempt<2;attempt++){try{const r=await fetch(url,{cache:'no-cache'});if(!r.ok)throw Object.assign(Error('Could not load '+url),{permanent:r.status>=400&&r.status<500&&![408,429].includes(r.status)});return await r.json();}catch(error){if(attempt||error.permanent)throw error;}}};
-    cachedDate=date;cachedGames=Promise.all(definitions.filter(game=>!game.launchDate||date>=game.launchDate).map(async game=>{try{const calendar=await read(game.calendar),release=releaseFor(game.id,calendar,date);if(!release)return {...game,date,status:'unavailable'};const payload=await read(release.file);return {...game,date,edition:release.edition,theme:release.themeLabel||payload.theme||'',payload,storageKey:storageKey(game.id,release.edition,payload),status:'available'};}catch{return {...game,date,status:'error'};}}));return cachedGames;
+    const read=async (url,gameId,stage)=>{for(let attempt=0;attempt<2;attempt++){try{const r=await fetch(url,{cache:'no-cache'});if(!r.ok)throw Object.assign(Error('Could not load '+url),{permanent:r.status>=400&&r.status<500&&![408,429].includes(r.status)});const payload=await r.json();if(attempt)globalThis.GoFigureAnalytics?.track('game_load_recovered',{game_id:gameId,stage,retry_number:attempt});return payload;}catch(error){globalThis.GoFigureAnalytics?.track('game_load_failed',{game_id:gameId,stage,reason:error?.name==='TypeError'?'network':error?.permanent?'unavailable':'service',retry_number:attempt,will_retry:!attempt&&!error.permanent});if(attempt||error.permanent)throw error;}}};
+    cachedDate=date;cachedGames=Promise.all(definitions.filter(game=>!game.launchDate||date>=game.launchDate).map(async game=>{try{const calendar=await read(game.calendar,game.id,'schedule'),release=releaseFor(game.id,calendar,date);if(!release)return {...game,date,status:'unavailable'};const payload=await read(release.file,game.id,'edition');return {...game,date,edition:release.edition,theme:themeName(game.id,release.themeLabel||payload.theme||''),payload,storageKey:storageKey(game.id,release.edition,payload),status:'available'};}catch{return {...game,date,status:'error'};}}));return cachedGames;
   }
   function withProgress(game,storage){
     if(game.status!=='available')return game;
@@ -86,7 +94,7 @@
     const total=scores.reduce((sum,score)=>sum+score,0),possible=pointsByRound.reduce((sum,score)=>sum+score,0);
     const squares=scores.map((score,index)=>score===pointsByRound[index]?'🟩':score>0?'🟨':'❌').join(' ');
     const forFun=globalThis.GoFigureDailySelection?.read(date)?.locked&&!globalThis.GoFigureDailySelection.isScored(game,date);
-    return [`Go Figure: ${definition.name} · ${shareDateLabel(date)}${forFun?' · For fun':''}`,theme,`I scored ${total}/${possible}. Can you beat me?`,squares,`https://playgofigure.com${definition.href}?ref=scorecard`].filter(Boolean).join('\n');
+    return [`Go Figure: ${definition.name} · ${shareDateLabel(date)}${forFun?' · For fun':''}`,themeName(game,theme),`I scored ${total}/${possible}. Can you beat me?`,squares,`https://playgofigure.com${definition.href}?ref=scorecard`].filter(Boolean).join('\n');
   }
   function dailyShareText(summary,date=pacificDate()) {
     if(summary.incomplete||!summary.games.length)return '';
@@ -136,7 +144,7 @@
       bar.hidden=!complete;
       bar.querySelector('.day-finish-label').textContent=summary.games.length===4?'Your four, finished':'Your games, finished';
       bar.querySelector('[data-day-points]').textContent=`${summary.points} / ${summary.possible}`;
-      bar.querySelector('button').onclick=()=>{
+      bar.querySelector('#share-all-scores').onclick=()=>{
         if(!shareDailyScores(games,date,{status:results.querySelector('#copy-status'),field:results.querySelector('#share-text'),from:'scorecard',requireComplete:true})){
           results.querySelector('#copy-status').textContent='Daily scores have changed. Updating…';
           mountRecommendations(container,exclude);
@@ -165,5 +173,5 @@
     globalThis.GoFigureGuestScores?.mountResult(results,{game:exclude,date,score:summary.games.find(g=>g.id===exclude)?.score,games,summary});
   }
   if(typeof window!=='undefined'&&window.addEventListener){const refresh=()=>{const c=document.querySelector('#other-games');if(c&&c.dataset.exclude&&document.querySelector('#game .results'))mountRecommendations(c,c.dataset.exclude);};window.addEventListener('storage',refresh);window.addEventListener('pageshow',refresh);window.addEventListener('focus',refresh);document.addEventListener('visibilitychange',()=>{if(!document.hidden)refresh();});setInterval(()=>{const c=document.querySelector('#other-games');if(!document.hidden&&c?.dataset.date&&c.dataset.date!==pacificDate())refresh();},60000);}
-  return {definitions,pacificDate,storageKey,progress,releaseFor,loadDailyGames,cards,syncHistory,dailySummary,gameShareText,dailyShareText,shareDailyScores,bindTracking,mountRecommendations};
+  return {definitions,pacificDate,storageKey,progress,themeName,releaseFor,loadDailyGames,cards,syncHistory,dailySummary,gameShareText,dailyShareText,shareDailyScores,bindTracking,mountRecommendations};
 });

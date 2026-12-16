@@ -1,9 +1,23 @@
 /* Browser-local display preferences; no account data or scores. */
 (function(root,factory){const api=factory(root);if(typeof module==='object'&&module.exports)module.exports=api;if(root)root.GoFigureLeaderboardState=api;})(typeof window==='undefined'?null:window,function(root){
- const key='gofigure-leaderboard-view-v1';let current={scope:'friends',game:'all',period:'today'};
- function valid(value){return {scope:['friends','world'].includes(value?.scope)?value.scope:'friends',game:['all','country','pop','history','nature','nfl','mlb'].includes(value?.game)?value.game:'all',period:value?.period==='week'?'week':'today'};}
- function read(){try{const saved=root?.localStorage.getItem(key);if(saved)current=valid(JSON.parse(saved));}catch{}return {...current};}
- function save(change){current=valid({...read(),...change});try{root?.localStorage.setItem(key,JSON.stringify(current));}catch{}root?.dispatchEvent(new CustomEvent('gf-leaderboard-selection',{detail:{...current}}));return {...current};}
- root?.addEventListener('storage',event=>{if(event.key===key){current=valid(null);root.dispatchEvent(new CustomEvent('gf-leaderboard-selection',{detail:read()}));}});
- return {read,save};
+ const key='gofigure-leaderboard-view-v1';let current={scope:'friends',game:'all',period:'today',globalDay:'today'};
+ function valid(value){return {scope:['friends','world'].includes(value?.scope)?value.scope:'friends',game:['all','country','pop','history','nature','nfl','mlb'].includes(value?.game)?value.game:'all',period:value?.period==='week'?'week':'today',globalDay:normalizeDay(value?.globalDay)};}
+ function read(){try{const saved=root?.localStorage.getItem(key);if(saved)current=valid({...JSON.parse(saved),globalDay:current.globalDay});}catch{}return {...current};}
+ function save(change){current=valid({...read(),...change});try{const {globalDay,...preferences}=current;root?.localStorage.setItem(key,JSON.stringify(preferences));}catch{}root?.dispatchEvent(new CustomEvent('gf-leaderboard-selection',{detail:{...current}}));return {...current};}
+ root?.addEventListener('storage',event=>{if(event.key===key){current=valid({globalDay:current.globalDay});root.dispatchEvent(new CustomEvent('gf-leaderboard-selection',{detail:read()}));}});
+ // The selected date lives only in this page. Scope/game/period remain saved.
+ function offset(day='today'){if(day==='yesterday')return 1;return /^[0-7]$/.test(String(day))?Number(day):0;}
+ function normalizeDay(day){const n=offset(day);return n===0?'today':n===1?'yesterday':String(n);}
+ function date(day='today',today=new Intl.DateTimeFormat('en-CA',{timeZone:'America/Los_Angeles',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date())){return new Date(Date.parse(today+'T12:00:00Z')-offset(day)*86400000).toISOString().slice(0,10);}
+ function title(day,value){return offset(day)===0?'Today':offset(day)===1?'Yesterday':new Intl.DateTimeFormat('en-US',{timeZone:'UTC',weekday:'long'}).format(new Date(value+'T12:00:00Z'));}
+ function label(day='today',value=date(day)){const calendar=new Intl.DateTimeFormat('en-US',{timeZone:'UTC',month:'short',day:'numeric',...offset(day)<2&&{weekday:'short'}}).format(new Date(value+'T12:00:00Z'));return title(day,value)+' · '+calendar;}
+ function controls(day='today',value=date(day)){
+  const daysAgo=offset(day),calendar=new Intl.DateTimeFormat('en-US',{timeZone:'UTC',month:'short',day:'numeric',...daysAgo<2&&{weekday:'short'}}).format(new Date(value+'T12:00:00Z'));
+  return '<div class="leaderboard-day" role="group" aria-label="Global leaderboard day"><button type="button" id="global-day-previous" data-day-direction="previous" data-global-day="'+normalizeDay(Math.min(7,daysAgo+1))+'" aria-label="Previous day"'+(daysAgo===7?' disabled':'')+'><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14 6-6 6 6 6"/></svg></button><div class="leaderboard-day-heading" tabindex="-1"><strong>'+title(day,value)+'</strong> <span>'+calendar+(daysAgo?' · Final scores':'')+'</span></div><button type="button" id="global-day-next" data-day-direction="next" data-global-day="'+normalizeDay(Math.max(0,daysAgo-1))+'" aria-label="Next day"'+(daysAgo===0?' disabled':'')+'><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m10 6 6 6-6 6"/></svg></button></div>';
+ }
+
+ function skeleton(count=3){count=Math.max(1,Math.min(20,Math.trunc(count)||3));return '<div class="leaderboard-day-skeleton" role="status" aria-label="Loading scores"><div class="leaderboard-placeholder-head" aria-hidden="true"><span>Rank</span><span>Player</span><span>Score</span></div><div class="leaderboard-placeholder-rows" style="--skeleton-rows:'+count+'" aria-hidden="true">'+Array.from({length:count},()=>'<div class="leaderboard-placeholder-row"><span class="skeleton-line skeleton-rank"></span><div class="leaderboard-placeholder-person"><span class="leaderboard-placeholder-avatar"></span><div><span class="skeleton-line"></span><span class="skeleton-line leaderboard-placeholder-xp"></span></div></div><span class="skeleton-line"></span></div>').join('')+'</div></div>';}
+ function showSkeleton(host){const table=host.querySelector('table');if(!table||table.parentElement.classList.contains('leaderboard-table-loading'))return;const holder=table.ownerDocument.createElement('div');holder.className='leaderboard-table-loading';const count=table.querySelectorAll('tbody>tr:not(.leaderboard-game-details)').length;table.before(holder);holder.append(table);table.inert=true;table.setAttribute('aria-hidden','true');holder.insertAdjacentHTML('beforeend',skeleton(count));}
+
+ return {read,save,date,label,controls,offset,normalizeDay,skeleton,showSkeleton};
 });

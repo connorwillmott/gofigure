@@ -52,6 +52,7 @@ window.GoFigureCatalog = (async () => {
     shareReferral
   };
 })().catch(error => {
+  if (!window.GoFigureUrlContext?.reviewMode) window.GoFigureAnalytics?.track("game_load_failed", {game_id: "country", stage: "catalog", reason: error?.name === "TypeError" ? "network" : "service", will_retry: false});
   console.error("Go Figure catalog could not load:", error);
   const game = document.querySelector("#game");
   game.innerHTML = '<p role="alert">Today’s puzzle could not load. Check your connection and reload the page.</p>';

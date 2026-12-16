@@ -21,13 +21,13 @@ async function fixture(page,{signedIn=true}={}){await legacyDay.freeze(page);
 test('only deliberate board visits and refreshes record activity, not previews or filters',async({page})=>{
  const calls=await fixture(page);await page.goto('/');await expect(page.locator('#home-leaderboard table')).toBeVisible();
  const activity=()=>calls.filter(c=>c.action==='achievement-activity');expect(activity()).toHaveLength(0);
- await page.locator('#home-leaderboard').getByRole('button',{name:'View leaderboard'}).click();
+ await page.locator('#home-leaderboard').getByRole('button',{name:'Filters',exact:true}).click();
  await expect.poll(()=>activity().length).toBe(1);expect(activity()[0].data).toEqual({kind:'leaderboard-check'});
  const board=page.locator('.leaderboard-expanded');await board.getByLabel('Game',{exact:true}).selectOption('nfl');
  await expect(board.getByRole('table')).toContainText('Alex');expect(activity()).toHaveLength(1);
  await board.getByRole('button',{name:'Refresh',exact:true}).click();await expect.poll(()=>activity().length).toBe(2);
  await page.getByRole('button',{name:'Collapse leaderboard',exact:true}).click();
- await page.locator('#home-leaderboard').getByRole('button',{name:'View leaderboard'}).click();await expect.poll(()=>activity().length).toBe(3);
+ await page.locator('#home-leaderboard').getByRole('button',{name:'Filters',exact:true}).click();await expect.poll(()=>activity().length).toBe(3);
 });
 test('first completion is not a score revisit; reopening a saved game and reviewing rounds records only own activity',async({page})=>{
  await page.emulateMedia({reducedMotion:'reduce'});const calls=await fixture(page);await page.goto('/nfl/');await page.waitForFunction(()=>!!window.GoFigureSocialGameReady);await page.evaluate(()=>GoFigureSocialGameReady);
@@ -50,11 +50,11 @@ for(const width of [320,390,1280])test(`home leaderboard stays compact and opens
  await expect(page.locator('#daily-games .game-tile')).toHaveCount(4);const tile=await page.locator('#daily-games .game-tile').first().boundingBox();expect(tile.height).toBeLessThanOrEqual(130);
  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
  await preview.getByRole('button',{name:'Global',exact:true}).click();await expect(preview.getByRole('table')).toContainText('Riley');await expect(preview).toContainText('32/60');await expect(preview.locator('tr.is-you')).toHaveCount(1);
- await preview.getByRole('button',{name:'View leaderboard'}).click();const dialog=page.getByRole('region',{name:'Expanded leaderboard'});await expect(dialog).toBeVisible();const sheet=page.locator('.leaderboard-expanded');await expect(sheet.getByRole('table')).toContainText('Riley');await expect(sheet.locator('#leaderboard-game option[value=country]')).toHaveText('World');await expect(sheet.locator('[data-scope=world]')).toHaveText('Global');
+ await preview.getByRole('button',{name:'Filters',exact:true}).click();const dialog=page.getByRole('region',{name:'Expanded leaderboard'});await expect(dialog).toBeVisible();const sheet=page.locator('.leaderboard-expanded');await expect(sheet.getByRole('table')).toContainText('Riley');await expect(sheet.locator('#leaderboard-game option[value=country]')).toHaveText('World');await expect(sheet.locator('[data-scope=world]')).toHaveText('Global');
  await sheet.getByLabel('Game',{exact:true}).selectOption('nfl');await expect(sheet.getByRole('table')).toContainText('/15');
  await expect(sheet.getByRole('button',{name:'Join Global leaderboard',exact:true})).toBeVisible();await expect(sheet.locator('.world-join')).toContainText('Your display name and scores will be public.');
  await sheet.getByRole('button',{name:'Join Global leaderboard',exact:true}).click();await expect(sheet.getByRole('button',{name:'Leave Global leaderboard'})).toBeVisible();await sheet.getByRole('button',{name:'Leave Global leaderboard'}).click();await expect(sheet.getByRole('button',{name:'Join Global leaderboard',exact:true})).toBeVisible();
- await page.getByRole('button',{name:'Collapse leaderboard',exact:true}).click();await expect(dialog).not.toBeVisible();await expect(preview.getByRole('button',{name:'View leaderboard'})).toBeFocused();expect(new URL(page.url()).pathname).toBe('/');
+ await page.getByRole('button',{name:'Collapse leaderboard',exact:true}).click();await expect(dialog).not.toBeVisible();await expect(preview.getByRole('button',{name:'Filters',exact:true})).toBeFocused();expect(new URL(page.url()).pathname).toBe('/');
 });
 test('guest can view World without signing in and sign in within the overlay for Friends',async({page})=>{
  const calls=await fixture(page,{signedIn:false});await page.goto('/');const preview=page.locator('#home-leaderboard');await expect(preview.getByRole('button',{name:'Compare with friends'})).toBeVisible();
@@ -86,7 +86,7 @@ test('scope and filters survive inline expansion, collapse, reload and game navi
  await fixture(page);await page.setViewportSize({width:390,height:700});await page.goto('/');const preview=page.locator('#home-leaderboard');await preview.getByRole('button',{name:'Global',exact:true}).click();await expect(preview.getByRole('table')).toContainText('Riley');await page.reload();await expect(preview.getByRole('button',{name:'Global',exact:true})).toHaveAttribute('aria-pressed','true');
  await page.getByRole('link',{name:'Leaderboard',exact:true}).click();const expanded=page.locator('.leaderboard-expanded');await expect(expanded.locator('[data-scope=world]')).toHaveAttribute('aria-pressed','true');await expect(expanded.getByRole('table')).toContainText('Riley');await expect(page.locator('.leaderboard-dialog,iframe')).toHaveCount(0);
  await expanded.getByRole('button',{name:'Friends',exact:true}).click();await expanded.getByLabel('Game',{exact:true}).selectOption('nfl');await expanded.getByLabel('When',{exact:true}).selectOption('week');await expect(expanded.getByRole('table')).toContainText('Sam');await page.getByRole('button',{name:'Collapse leaderboard'}).click();await expect(preview.locator('.leaderboard-context')).toHaveText('NFL · Last 7 days');
- await page.reload();await expect(preview.locator('.leaderboard-context')).toHaveText('NFL · Last 7 days');await preview.getByRole('button',{name:'View leaderboard'}).click();await expect(expanded.getByLabel('Game',{exact:true})).toHaveValue('nfl');await expect(expanded.getByLabel('When',{exact:true})).toHaveValue('week');await expanded.getByRole('button',{name:'Global',exact:true}).click();await page.getByRole('button',{name:'Collapse leaderboard'}).click();
+ await page.reload();await expect(preview.locator('.leaderboard-context')).toHaveText('NFL · Last 7 days');await preview.getByRole('button',{name:'Filters',exact:true}).click();await expect(expanded.getByLabel('Game',{exact:true})).toHaveValue('nfl');await expect(expanded.getByLabel('When',{exact:true})).toHaveValue('week');await expanded.getByRole('button',{name:'Global',exact:true}).click();await page.getByRole('button',{name:'Collapse leaderboard'}).click();
  await page.goto('/nfl/');await page.getByRole('link',{name:'Leaderboard',exact:true}).click();await expect(expanded.locator('[data-scope=world]')).toHaveAttribute('aria-pressed','true');await expect(expanded.getByLabel('Game',{exact:true})).toHaveValue('nfl');await page.getByRole('button',{name:'Collapse leaderboard'}).click();await expect(page.getByRole('button',{name:'Start puzzle',exact:true})).toBeVisible();
 });
 
@@ -128,10 +128,10 @@ test('History and Nature filters persist between the full page and inline leader
  await expect(page.locator('#leaderboard-game')).toHaveValue('history');
  await expect.poll(()=>calls.some(c=>c.action==='world-leaderboard'&&c.game==='history')).toBe(true);
  await page.goto('/');await expect(page.locator('#home-leaderboard table')).toBeVisible();
- await page.locator('#home-leaderboard').getByRole('button',{name:'View leaderboard'}).click();
+ await page.locator('#home-leaderboard').getByRole('button',{name:'Filters',exact:true}).click();
  const board=page.locator('.leaderboard-expanded');await expect(board.locator('#leaderboard-game')).toHaveValue('history');
  await board.locator('#leaderboard-game').selectOption('nature');
  await expect.poll(()=>calls.some(c=>c.action==='world-leaderboard'&&c.game==='nature')).toBe(true);
  await page.goto('/friends/');await expect(page.locator('#leaderboard-game')).toHaveValue('nature');
- await expect(page.locator('.friends-board caption')).toHaveText('Nature & Science · Today');
+ await expect(page.locator('.friends-board caption')).toHaveText('Nature & Science · Today · Sun, Dec 13');
 });

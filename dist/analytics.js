@@ -17,7 +17,7 @@
   window.GoFigureAnalytics = {
     track(name, properties = {}) {
       if (!projectKey || !window.posthog) return;
-      window.posthog.capture(name, properties);
+      try { window.posthog.capture(name, properties); } catch {}
     },
     getFeatureFlag(name) {
       return projectKey && window.posthog ? window.posthog.getFeatureFlag(name) : null;

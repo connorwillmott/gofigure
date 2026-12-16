@@ -33,7 +33,7 @@
   node.innerHTML='<p data-standing-rank aria-live="polite"></p><button type="button" data-standing-open>View leaderboard <span aria-hidden="true">→</span></button>';
   const share=host.querySelector(from==='home'?'#share-day':'#share-all-scores');share.before(node);host.classList.add('has-daily-standing');
   if(from!=='home')share.className='text-button';
-  node.querySelector('button').onclick=()=>{if(!eligible(c)){remove(host);root.dispatchEvent(new Event('focus'));return;}root.GoFigureLeaderboardUI.open({selected:'world',game:'all',from:'daily-'+from,focusViewer:true});};
+  node.querySelector('button').onclick=()=>{if(!eligible(c)){remove(host);root.dispatchEvent(new Event('focus'));return;}root.GoFigureLeaderboardUI.open({selected:'world',game:'all',globalDay:'today',from:'daily-'+from,focusViewer:true});};
   update(host);
  }
  function refresh(){for(const [host,c]of [...contexts]){if(!eligible(c))remove(host);else update(host);}}

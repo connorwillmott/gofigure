@@ -31,12 +31,13 @@ function createHandler({env=process.env,backend=service,now=()=>new Date(),catal
    if(!['GET','POST','PATCH','DELETE'].includes(req.method))fail('Method not allowed.',405);
    const earlyQuery=new URL(req.url,'http://localhost').searchParams;
    if(earlyQuery.get('action')==='world-leaderboard'&&req.method==='GET'){
-    const game=earlyQuery.get('game')||'all';if(!['all','country','pop','history','nature','nfl','mlb'].includes(game))fail('Invalid filter.');
+    const game=earlyQuery.get('game')||'all',day=earlyQuery.get('day')||'today';if(!['today','yesterday'].includes(day)&&!(/^[0-7]$/.test(day)))fail('Invalid day.');if(!['all','country','pop','history','nature','nfl','mlb'].includes(game))fail('Invalid filter.');
     const api=backend(env),bearer=/^Bearer ([^\s]+)$/.exec(req.headers.authorization||'')?.[1];
     if(req.headers.authorization&&(!bearer||bearer.length>8192))fail('Please sign in.',401);
     const viewer=bearer?(await api.user(bearer)).id:null,today=games.pacificDate(now());
-    for(const definition of games.definitions){if(game!=='all'&&game!==definition.id)continue;let r;try{r=catalog(definition.id,today);}catch{continue;}await api.publish(r);}
-    const result=await withAvatars(api,viewer,await levels(api,viewer,await api.worldLeaderboard(viewer,today,game)));
+    const daysAgo=day==='today'?0:day==='yesterday'?1:Number(day),date=new Date(Date.parse(today+'T12:00:00Z')-daysAgo*86400000).toISOString().slice(0,10);
+    if(daysAgo===0)for(const definition of games.definitions){if(game!=='all'&&game!==definition.id)continue;let r;try{r=catalog(definition.id,today);}catch{continue;}await api.publish(r);}
+    const result=await withAvatars(api,viewer,await levels(api,viewer,await api.worldLeaderboard(viewer,date,game)));
     if(!viewer)res.setHeader('Cache-Control','public, max-age=0, s-maxage=30, stale-while-revalidate=30');
     res.statusCode=200;res.end(JSON.stringify(result));return;
    }

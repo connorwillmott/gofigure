@@ -44,25 +44,27 @@ function editDistance(a,b) {
 }
 // Only exact names/aliases or an unambiguous prefix may submit automatically.
 // Fuzzy spelling suggestions remain available for an explicit tap.
-function resolveCatalogGuess(value, catalog) {
+function catalogGuessResult(value, catalog) {
   // Explicit symbol aliases preserve distinctions ordinary name matching drops,
   // such as A+ versus A−. Never infer a match from stripped punctuation.
   const symbolKey = input => String(input || "").trim().normalize("NFKC").toLowerCase().replace(/\s*([+#−-])\s*/g,"$1");
   const literal = symbolKey(value);
   const symbolMatches = catalog.filter(item => (item.literalAliases || []).some(alias => symbolKey(alias) === literal));
-  if (symbolMatches.length) return symbolMatches.length === 1 ? symbolMatches[0] : null;
+  if (symbolMatches.length) return symbolMatches.length === 1 ? {entry:symbolMatches[0]} : {reason:'ambiguous'};
   const q = normalize(value);
-  if (!q) return null;
+  if (!q) return {reason:'empty'};
   // A mistyped symbol must not silently become another real entry (C+ → C).
-  if (/[+#−-]/.test(literal) && catalog.some(item => (item.literalAliases || []).some(alias => normalize(alias) === q))) return null;
+  if (/[+#−-]/.test(literal) && catalog.some(item => (item.literalAliases || []).some(alias => normalize(alias) === q))) return {reason:'unmatched'};
   const aliases = Object.entries(countryAliases);
   const termsFor = item => [normalize(item.name), ...(item.aliases || []).map(normalize),
     ...aliases.filter(([,target]) => target === canonicalCountry(item.name)).map(([alias]) => alias)];
   const exact = catalog.filter(item => termsFor(item).includes(q));
-  if (exact.length === 1) return exact[0];
+  if (exact.length === 1) return {entry:exact[0]};
+  if (exact.length > 1) return {reason:'ambiguous'};
   const prefixes = catalog.filter(item => termsFor(item).some(term => term.startsWith(q) || (!q.includes(' ') && term.split(' ').some(word => word.startsWith(q)))));
-  return prefixes.length === 1 ? prefixes[0] : null;
+  return prefixes.length === 1 ? {entry:prefixes[0]} : {reason:prefixes.length ? 'ambiguous' : 'unmatched'};
 }
+function resolveCatalogGuess(value,catalog){return catalogGuessResult(value,catalog).entry || null;}
 // A small topic bank is spelling help, never a menu of the winning answers.
 // Broad country/player catalogs retain the familiar early autocomplete.
 function boardSuggestionMode(catalog, boardSize, enabled = true) {
@@ -104,5 +106,5 @@ function countrySuggestions(query,countryCatalog) {
     return {country,score};
   }).filter(item=>Number.isFinite(item.score)).sort((a,b)=>a.score-b.score||a.country.name.localeCompare(b.country.name)).slice(0,8).map(item=>item.country);
 }
-  return {normalize,canonicalCountry,editDistance,countrySuggestions,resolveCatalogGuess,boardSuggestionMode,boardSuggestions};
+  return {normalize,canonicalCountry,editDistance,countrySuggestions,resolveCatalogGuess,catalogGuessResult,boardSuggestionMode,boardSuggestions};
 });

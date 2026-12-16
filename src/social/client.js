@@ -9,10 +9,19 @@ const hasCachedAuth=()=>{try{return !!localStorage.getItem('gf-auth-session-v1')
 const listeners=new Set();
 const track=(name,properties={})=>{try{window.GoFigureAnalytics?.track(name,properties);}catch{}};
 const authFailure=error=>error?.status===429?'rate_limited':error?.name==='AuthRetryableFetchError'||error?.name==='TypeError'?'network':'service';
+const requestFailures=new Map();
+async function observedRequest(action,run,details={}){
+ const operations={history:'account_history',imports:'account_imports',results:'score_sync','world-leaderboard':'global_leaderboard',leaderboard:'friends_leaderboard','daily-selection':'daily_selection'};
+ const operation=operations[action];if(!operation)return run();
+ const gen=generation,key=gen+':'+action+':'+(details.game_id||'')+':'+(details.day||''),failed=requestFailures.get(key)||0,start=Date.now();
+ if(failed)track('service_request_retried',{operation,retry_number:failed,...details});
+ try{const result=await run();if(gen!==generation)return result;if(failed)track('service_request_recovered',{operation,retries:failed,duration_ms:Date.now()-start,...details});else if(Date.now()-start>=2500)track('service_request_slow',{operation,duration_ms:Date.now()-start,...details});requestFailures.delete(key);return result;}
+ catch(error){if(gen===generation){if(![400,401,409].includes(error?.status))requestFailures.set(key,failed+1);else requestFailures.delete(key);const reason=error?.status===429?'rate_limited':error?.status===401?'authentication':[400,409].includes(error?.status)?'rejected':error?.name==='TimeoutError'?'timeout':error?.name==='TypeError'?'network':'service';track('service_request_failed',{operation,reason,retryable:![400,401,409].includes(error?.status),duration_ms:Date.now()-start,...details});}throw error;}
+}
 const emit=detail=>listeners.forEach(fn=>fn(detail));
 const safeStorage=()=>{try{return scopedStorage(localStorage,user?.id);}catch{return null;}};
 window.GoFigureStorage=safeStorage();
-const api=async(action,{method='GET',data,query={}}={})=>{
+const api=async(action,{method='GET',data,query={}}={})=>observedRequest(action,async()=>{
  if(!enabled||!sdk)throw Error('Friends is not available yet.');
  const gen=generation,{data:sessionData,error}=await sdk.auth.getSession();
  if(error||!sessionData.session||!user)throw Error('Please sign in.');
@@ -21,7 +30,7 @@ const api=async(action,{method='GET',data,query={}}={})=>{
  const result=await response.json();
  if(gen!==generation)throw Error('Account changed. Please try again.');
  if(!response.ok)throw Object.assign(Error(result.error||'Could not connect.'),{status:response.status});return result;
-};
+},data?.game&&['country','pop','history','nature','nfl','mlb'].includes(data.game)?{game_id:data.game}:{});
 function transcript(state){
  if(state?.scoringVersion!==2||!Array.isArray(state.rounds)||state.rounds.length!==5||!state.rounds.every(r=>r&&Number.isInteger(r.score)))return null;
  const rounds=[];
@@ -191,7 +200,7 @@ async function claimToday({date:requestedDate}={}){
 }
 window.GoFigureSocial={enabled,ready,api,get identityUncertain(){return identityUncertain;},subscribe(fn){listeners.add(fn);return()=>listeners.delete(fn);},get user(){return user;},get results(){return accountResults;},
  async recordActivity(kind,details={}){await ready;if(!enabled||!user||window.GoFigureUrlContext?.reviewMode)return;try{const result=await api('achievement-activity',{method:'POST',data:{kind,...details}});if(result.recorded)emit({type:'achievement_activity'});}catch{/* Optional private badges must never interrupt play. */}},
- async worldLeaderboard(game='all'){await ready;const headers={};if(user){const {data}=await sdk.auth.getSession();if(data.session)headers.Authorization='Bearer '+data.session.access_token;}const response=await fetch('/api/social?'+new URLSearchParams({action:'world-leaderboard',game}),{headers,signal:AbortSignal.timeout(15000)});const result=await response.json();if(!response.ok)throw Error(result.error||'Could not load scores.');return result;},
+ async worldLeaderboard(game='all',day='today'){return observedRequest('world-leaderboard',async()=>{await ready;const headers={};if(user){const {data}=await sdk.auth.getSession();if(data.session)headers.Authorization='Bearer '+data.session.access_token;}const response=await fetch('/api/social?'+new URLSearchParams({action:'world-leaderboard',game,day}),{headers,signal:AbortSignal.timeout(15000)});const result=await response.json();if(!response.ok)throw Object.assign(Error(result.error||'Could not load scores.'),{status:response.status});return result;},{game_id:game,day});},
  get googleEnabled(){return enabled&&config.googleEnabled===true;},
  googleSignInContext(){return google.read(sessionStorage);},
  googleSignInDestination:google.destination,

@@ -19,6 +19,7 @@ window.GoFigureCatalog = (async () => {
   if (payload.id !== release.edition) throw new Error('The scheduled edition does not match its game data.');
   return {manifest,sport:'pop-culture',gameId:'nature',gameName:'Nature & Science',introArt:'/nature/intro.svg?v=leaf-lens-2',introAlt:'A leaf under a magnifying glass, showing its cells',edition:payload.id,gameDate:release.date,payload,shareReferral:!!window.GoFigureUrlContext?.shareReferral};
 })().catch(error => {
+  if (!window.GoFigureUrlContext?.reviewMode) window.GoFigureAnalytics?.track("game_load_failed", {game_id: "nature", stage: "catalog", reason: error?.name === "TypeError" ? "network" : "service", will_retry: false});
   console.error('Go Figure Nature & Science could not load:',error);
   document.querySelector('#game').innerHTML = '<p role="alert">The Nature & Science puzzle couldn’t load. Check your connection and reload.</p>';
   return {payload:null};

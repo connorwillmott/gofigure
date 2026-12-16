@@ -1,0 +1,77 @@
+const {test,expect}=require('@playwright/test'),fs=require('node:fs'),path=require('node:path');
+const legacy=require('../helpers/legacy-browser-day');
+const output=path.resolve(__dirname,'../../outputs/friction-yesterday');
+async function fixture(page){
+ await page.clock.setFixedTime(new Date('2026-12-16T20:00:00Z'));
+ const user={id:'10000000-0000-4000-8000-000000000001',email:'fixture@example.invalid',role:'authenticated',aud:'authenticated',email_confirmed_at:'2026-12-01T20:00:00Z'};
+ const session={access_token:'eyJhbGciOiJIUzI1NiJ9.'+Buffer.from(JSON.stringify({sub:user.id,exp:1797454800})).toString('base64url')+'.fixture',refresh_token:'fixture',expires_at:1797454800,expires_in:3600,token_type:'bearer',user};
+ await page.addInitScript(session=>{localStorage.setItem('gf-auth-session-v1',JSON.stringify(session));window.__events=[];},session);
+ await page.route('**/social-config.js*',r=>r.fulfill({contentType:'text/javascript',body:`window.GoFigureSocialConfig={enabled:true,url:'${new URL(r.request().url()).origin}/mock-auth',publishableKey:'public-fixture'};`}));
+ await page.route('**/mock-auth/auth/v1/**',r=>r.fulfill({json:session}));
+ await page.route('**/analytics.js*',r=>r.fulfill({contentType:'text/javascript',body:'window.GoFigureAnalytics={track(name,properties){window.__events.push({name,properties});}};'}));
+ const calls=[];
+ await page.route('**/api/social?*',r=>{const q=new URL(r.request().url()).searchParams,action=q.get('action'),day=q.get('day'),daysAgo=day==='yesterday'?1:day==='today'||!day?0:Number(day),yesterday=daysAgo>0;calls.push({action,day,game:q.get('game')});let result={};
+ if(action==='profile')result={name:'Connor',nameChosen:true,worldVisible:true};
+ if(action==='daily-selection')result={date:'2026-12-16',locked:true,games:['country','pop','nfl','mlb']};
+ if(['history','imports','blocks','friend-requests','achievement-notices','notices'].includes(action))result=[];
+ if(action==='review')result=null;
+ if(action==='world-leaderboard'){
+ const game=q.get('game'),ids=game==='all'?['country','pop','nfl','mlb']:[game];
+ const rows=[['Andrew',yesterday?56:43,false],['Connor',yesterday?54:38,true],['Alex',yesterday?49:35,false],['Kyle C',yesterday?48:34,false],['mike',yesterday?45:30,false]].map(([name,points,isYou],i)=>{if(ids.length===1)points=15-i;points=Math.max(0,points-Math.max(0,daysAgo-1));const remaining={value:points};const games=ids.map((id,j)=>{const n=Math.min(15,remaining.value);remaining.value-=n;return {game:id,points:n,played:1,possible:15};});return {name,points,played:ids.length,rank:i+1,isYou,experience:{xp:1214-i*65,level:13-i},games};});
+ const date=new Date(Date.parse('2026-12-16T12:00:00Z')-daysAgo*86400000).toISOString().slice(0,10);result={scope:'world',start:date,end:date,possible:ids.length*15,available:ids.length,joined:true,totalPlayers:24,rows};
+ }
+ if(action==='leaderboard')result={possible:60,available:4,viewer:user.id,rows:[{name:'Connor',rank:1,points:38,played:4}]};
+ return r.fulfill({json:result});});return calls;
+}
+for(const width of [320,390,1280])test(`Global Today / Yesterday works in preview and expanded view at ${width}px`,async({page})=>{
+ await page.setViewportSize({width,height:900});const calls=await fixture(page);await page.goto('/');const preview=page.locator('#home-leaderboard');
+ await preview.getByRole('button',{name:'Global',exact:true}).click();await expect(preview.locator('tr.is-you')).toContainText('38/60');
+ await preview.getByRole('button',{name:'Previous day',exact:true}).click();await expect(preview.locator('tr.is-you')).toContainText('54/60');await expect(preview.locator('.leaderboard-day')).toContainText('Yesterday Tue, Dec 15 · Final scores');
+ const toggle=preview.locator('tr.is-you [data-score-key]');await toggle.click();await expect(preview.locator('.leaderboard-game-details:not([hidden])')).toContainText('World');
+ fs.mkdirSync(output,{recursive:true});if(width===390)await preview.screenshot({path:path.join(output,'phone-preview.png')});
+ await preview.getByRole('button',{name:'Filters',exact:true}).click();const board=page.locator('.leaderboard-expanded');await expect(board.getByRole('table')).toContainText('54/60');await expect(board.getByRole('button',{name:'Previous day',exact:true})).toBeEnabled();await expect(board.locator('.leaderboard-game-details:not([hidden])')).toContainText('World');
+ await board.locator('.mine [data-score-key]').click();
+ if(width!==320){await board.screenshot({path:path.join(output,width===390?'phone-yesterday.png':'desktop-yesterday.png')});await board.scrollIntoViewIfNeeded();await page.screenshot({path:path.join(output,width===390?'phone-context.png':'desktop-context.png')});}
+ await board.getByLabel('Game',{exact:true}).selectOption('nfl');await expect(board.getByRole('table')).toContainText('14/15');await expect(board.locator('.leaderboard-day')).toContainText('Yesterday');
+ await board.getByRole('button',{name:'Next day',exact:true}).click();await expect.poll(()=>calls.at(-1).day).toBe('today');await expect(board.locator('.leaderboard-day')).toContainText('Today Wed, Dec 16');
+ await page.getByRole('button',{name:'Collapse leaderboard'}).click();await expect(preview.getByRole('button',{name:'Next day',exact:true})).toBeDisabled();
+ await preview.getByRole('button',{name:'Previous day',exact:true}).click();await expect(preview.locator('.leaderboard-day-heading strong')).toHaveText('Yesterday');await page.reload();await expect(preview.getByRole('button',{name:'Next day',exact:true})).toBeDisabled();expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
+});
+test('board rejection and reveal navigation analytics never include typed answers',async({page})=>{
+ await legacy.freeze(page);await page.emulateMedia({reducedMotion:'reduce'});await page.route('**/social-config.js*',r=>r.fulfill({contentType:'text/javascript',body:'window.GoFigureSocialConfig={enabled:false};'}));await page.route('**/analytics.js*',r=>r.fulfill({contentType:'text/javascript',body:'window.__events=[];window.GoFigureAnalytics={track(name,properties){window.__events.push({name,properties});}};'}));
+ await page.addInitScript(()=>localStorage.setItem('gofigure-how-to-play-seen-v1-country-games','seen'));
+ await page.goto('/world/');await page.getByRole('button',{name:'Start puzzle',exact:true}).click();
+ for(let i=0;i<4;i++){await page.locator('#give-up').click();await page.locator('#next').click();}
+ const input=page.locator('#country-guess-form input');await input.fill('private invented name');await input.press('Enter');await expect(page.locator('#guess-help')).toContainText('5 guesses left');
+ let events=await page.evaluate(()=>__events);expect(events.find(e=>e.name==='picker_submission_rejected').properties.reason).toBe('unmatched');expect(JSON.stringify(events)).not.toContain('private invented name');
+ await input.fill('United Sta');await input.press('Enter');await expect(page.locator('#guess-help')).toContainText('4 guesses left');
+ await input.fill('United States');await input.press('Enter');await expect(page.locator('#guess-help')).toContainText('4 guesses left');
+ await page.locator('#give-up').click();await page.locator('#next').click();events=await page.evaluate(()=>__events);expect(events.filter(e=>e.name==='picker_submission_rejected').map(e=>e.properties.reason)).toEqual(['unmatched','duplicate']);expect(events.filter(e=>e.name==='question_reveal_viewed')).toHaveLength(5);expect(events.filter(e=>e.name==='question_reveal_left').map(e=>e.properties.reason)).toEqual(['next_round','next_round','next_round','next_round','see_score']);
+});
+
+for(const width of [320,390,1280])test(`Global browses seven days and resets to Today on return at ${width}px`,async({page})=>{
+ await page.setViewportSize({width,height:900});const calls=await fixture(page);await page.goto('/');const preview=page.locator('#home-leaderboard');await preview.getByRole('button',{name:'Global',exact:true}).click();await expect(preview.locator('tr.is-you')).toContainText('38/60');
+ for(let n=1;n<=7;n++){await preview.getByRole('button',{name:'Previous day',exact:true}).click();await expect.poll(()=>calls.filter(c=>c.action==='world-leaderboard').at(-1).day).toBe(n===1?'yesterday':String(n));await expect(preview.locator('[data-board-preview]')).not.toHaveAttribute('aria-busy','true');}
+ await expect(preview.getByRole('button',{name:'Previous day',exact:true})).toBeDisabled();await expect(preview.locator('.leaderboard-day-heading')).toContainText('Wednesday Dec 9 · Final scores');
+ await preview.getByRole('button',{name:'Filters',exact:true}).click();const board=page.locator('.leaderboard-expanded');await expect(board.locator('.leaderboard-day-heading')).toContainText('Wednesday Dec 9');await expect(board.getByRole('table')).toContainText('48/60');await expect(board.getByRole('button',{name:'Previous day',exact:true})).toBeDisabled();
+ await board.getByRole('button',{name:'Next day',exact:true}).click();await expect(board.locator('.leaderboard-day-heading')).toContainText('Thursday Dec 10');await expect(board.getByRole('table')).toContainText('49/60');
+ await page.getByRole('button',{name:'Collapse leaderboard'}).click();await expect(preview.locator('.leaderboard-day-heading')).toContainText('Thursday Dec 10');await page.reload();await expect(preview.locator('.leaderboard-day-heading strong')).toHaveText('Today');expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
+});
+test('slow day loads use skeletons, keep controls steady and ignore superseded responses',async({page})=>{
+ await page.setViewportSize({width:390,height:900});await fixture(page);let release;const gate=new Promise(r=>release=r);await page.route('**/api/social?*',async r=>{const q=new URL(r.request().url()).searchParams;if(q.get('action')==='world-leaderboard'&&q.get('day')==='2')await gate;await r.fallback();});await page.goto('/');const preview=page.locator('#home-leaderboard');await preview.getByRole('button',{name:'Global',exact:true}).click();await preview.getByRole('button',{name:'Previous day',exact:true}).click();await expect(preview.locator('tr.is-you')).toContainText('54/60');await preview.getByRole('button',{name:'Filters',exact:true}).click();const board=page.locator('.leaderboard-expanded');await expect(board.getByRole('table')).toContainText('54/60');const before=await board.locator('.leaderboard-day').boundingBox();
+ await board.getByRole('button',{name:'Previous day',exact:true}).click();await expect(board.locator('.leaderboard-day-heading strong')).toHaveText('Monday');await expect(board.getByRole('status',{name:'Loading scores'})).toBeVisible();expect(await board.getByRole('button',{name:'Previous day',exact:true}).isEnabled()).toBe(true);const during=await board.locator('.leaderboard-day').boundingBox();expect(Math.abs(before.y-during.y)).toBeLessThan(2);expect(Math.abs(before.height-during.height)).toBeLessThan(2);
+ await board.screenshot({path:path.join(output,'phone-loading.png')});await board.getByRole('button',{name:'Previous day',exact:true}).click();await expect(board.locator('.leaderboard-day-heading strong')).toHaveText('Sunday');await expect(board.getByRole('table')).toContainText('52/60');release();await expect(board.locator('.leaderboard-table-loading')).toHaveCount(0);await expect(board.locator('.leaderboard-day-heading strong')).toHaveText('Sunday');
+});
+test('a failed historical day keeps navigation and can retry in place',async({page})=>{
+ await fixture(page);let fail=true;await page.route('**/api/social?*',r=>{const q=new URL(r.request().url()).searchParams;if(fail&&q.get('action')==='world-leaderboard'&&q.get('day')==='2')return r.fulfill({status:503,json:{error:'Could not load scores.'}});return r.fallback();});await page.goto('/');const preview=page.locator('#home-leaderboard');await preview.getByRole('button',{name:'Global',exact:true}).click();await preview.getByRole('button',{name:'Previous day',exact:true}).click();await expect(preview.locator('tr.is-you')).toContainText('54/60');await preview.getByRole('button',{name:'Filters',exact:true}).click();const board=page.locator('.leaderboard-expanded');await expect(board.getByRole('table')).toBeVisible();await board.getByRole('button',{name:'Previous day',exact:true}).click();await expect(board.getByText('Couldn’t load scores for this day.')).toBeVisible();await expect(board.getByRole('button',{name:'Next day',exact:true})).toBeEnabled();fail=false;await board.getByRole('button',{name:'Try again',exact:true}).click();await expect(board.getByRole('table')).toContainText('53/60');await expect(board.locator('.leaderboard-day-heading strong')).toHaveText('Monday');
+});
+for(const width of [320,390,1280])test(`five players plus your row, with instant caret expansion at ${width}px`,async({page})=>{
+ await page.setViewportSize({width,height:900});if(width===320)await page.emulateMedia({reducedMotion:'reduce'});const calls=await fixture(page);let boardRequests=0;await page.route('**/api/social?*',r=>{const q=new URL(r.request().url()).searchParams;if(q.get('action')!=='world-leaderboard')return r.fallback();boardRequests++;return r.fulfill({json:{scope:'world',start:'2026-12-16',end:'2026-12-16',possible:60,available:4,totalPlayers:12,joined:true,rows:Array.from({length:12},(_,i)=>({name:i===9?'Connor':'Player '+(i+1),points:59-i,rank:i+1,played:4,isYou:i===9,experience:{xp:1000-i*25}}))}});});
+ await page.goto('/');const preview=page.locator('#home-leaderboard');await preview.getByRole('button',{name:'Global',exact:true}).click();const rows=preview.locator('tbody>tr:not(.leaderboard-game-details)');await expect(rows).toHaveCount(6);await expect(preview.locator('tr.is-you')).toContainText('Connor');await expect(preview.getByRole('button',{name:'Show more'})).toHaveAttribute('aria-expanded','false');const count=boardRequests;
+ if(width===390)await preview.screenshot({path:path.join(output,'phone-five-players.png')});
+ await preview.getByRole('button',{name:'Show more'}).click();await expect(rows).toHaveCount(12);await expect(preview.getByRole('button',{name:'Show less'})).toHaveAttribute('aria-expanded','true');await expect(page.locator('.leaderboard-expanded')).toHaveCount(0);await expect(preview.locator('.leaderboard-table-loading')).toHaveCount(0);expect(boardRequests).toBe(count);if(width===390)await preview.screenshot({path:path.join(output,'phone-expanded.png')});
+ await preview.getByRole('button',{name:'Show less'}).click();await expect(rows).toHaveCount(6);await expect(preview.getByRole('button',{name:'Show more'})).toBeFocused();expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
+});
+test('Pop Culture uses the short theme on home, opening screen and shared copy',async({page})=>{
+ await fixture(page);await page.addInitScript(()=>localStorage.setItem('gofigure-how-to-play-seen-v1-pop-culture','seen'));await page.goto('/');await expect(page.locator('[data-game=pop] .game-identity p')).toHaveText('Grammy Night');await page.goto('/pop/');await expect(page.locator('#daily-theme-title')).toHaveText('Grammy Night');const share=await page.evaluate(()=>GoFigureGames.gameShareText({game:'pop',date:'2026-12-16',theme:'Grammy Night · The Big Winners',rounds:Array.from({length:5},()=>({score:0}))}));expect(share).toContain('\nGrammy Night\n');expect(share).not.toContain('The Big Winners');
+});

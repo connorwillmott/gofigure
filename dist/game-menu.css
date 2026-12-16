@@ -242,3 +242,44 @@
 .daily-standing{width:100%}.daily-standing p{min-height:22px;margin:0 0 14px;font:600 15px/1.4 "Avenir Next","Helvetica Neue",Arial,sans-serif}.daily-standing button{font:800 16px/1.4 "Avenir Next","Helvetica Neue",Arial,sans-serif;cursor:pointer;border-radius:0}.daily-standing-scorecard button{display:block;width:100%;min-height:48px;background:var(--accent);color:var(--ink);border:1px solid var(--ink);padding:11px 14px}.daily-standing button:focus-visible{outline:2px solid currentColor;outline-offset:4px}.daily-standing-scorecard button:hover{background:var(--ink);color:var(--paper)}.daily-standing button:active{transform:translate(1px,1px)}.standing-pending:before{content:"";display:block;height:12px;width:132px;margin-top:5px;background:currentColor;opacity:.14}.day-complete #daily-total .daily-standing-home{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:-5px}.day-complete #daily-total .daily-standing-home p{margin:0;font-size:14px;min-height:22px}.daily-standing-home button{flex-shrink:0;background:transparent;border:0;padding:8px 0;color:inherit;text-decoration:underline;text-underline-offset:4px;font-size:14px;min-height:44px}.results.is-daily-complete .has-daily-standing #share-all-scores{width:auto;min-height:44px;margin-inline:auto;padding:6px 0;background:transparent;border:0;color:var(--ink);font-size:15px;text-decoration:underline;text-underline-offset:4px}.finish-tomorrow{width:100%;flex-basis:100%;border-top:1px solid #2339bd55;margin-top:8px;padding-top:16px;font:500 14px/1.4 "Avenir Next","Helvetica Neue",Arial,sans-serif}.finish-tomorrow summary{cursor:pointer;min-height:36px}.finish-tomorrow .tomorrow-preview{border:0;margin:0;padding-top:8px}.finish-tomorrow .tomorrow-preview h3{display:none}.finish-tomorrow[hidden]{display:none!important}@media(max-width:360px){.day-complete #daily-total .daily-standing-home{gap:8px}.day-complete #daily-total .daily-standing-home p,.daily-standing-home button{font-size:12px}}
 .standing-control-placeholder{width:145px;height:44px;display:flex;align-items:center}.standing-control-placeholder .skeleton-line{height:12px}
 .day-finish-share.has-daily-standing~.scorecard-secondary [data-friends-link]{display:none}
+
+/* A dedicated date row gives the day room without crowding the Game filter. */
+.leaderboard-day{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;align-items:center;border:0;border-block:1px solid #2339bd40;margin:14px 0 16px;padding:8px 0}
+.leaderboard-day button,.friends-shell .leaderboard-day button{display:grid;place-items:center;width:44px;min-height:44px;padding:0;border:0;background:transparent;color:var(--ink);cursor:pointer}
+.leaderboard-day button:disabled,.friends-shell .leaderboard-day button:disabled{opacity:.22;cursor:default}
+.leaderboard-day button:not(:disabled):active{background:var(--ink);color:var(--paper)}
+.leaderboard-day svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:square}
+.leaderboard-day-heading{text-align:center;line-height:1.35}
+.leaderboard-day-heading strong{display:block;font-size:17px;font-weight:750}
+.leaderboard-day-heading span{display:block;font-size:12px;margin-top:2px}
+.leaderboard-day :focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.leaderboard-global-filter{display:block;margin-bottom:16px}
+.leaderboard-global-filter>div{display:flex;align-items:center;gap:10px}
+.leaderboard-global-filter select{width:auto;min-width:160px;margin:0}
+.leaderboard-global-filter label{flex:none}
+
+[data-board-preview].is-changing-day{pointer-events:none}
+
+.leaderboard-table-loading{position:relative}
+.leaderboard-table-loading>table{visibility:hidden}
+.leaderboard-day-skeleton{min-height:210px;color:var(--ink);display:flex;flex-direction:column}
+.leaderboard-table-loading>.leaderboard-day-skeleton{position:absolute;inset:0;min-height:0}
+.leaderboard-placeholder-head{display:grid;grid-template-columns:36px minmax(0,1fr) 58px;gap:8px;padding:0 6px 9px;font-size:10px;line-height:1.4;text-transform:uppercase;border-bottom:1px solid #2339bd40}
+.leaderboard-placeholder-head>span:last-child{text-align:right}
+.leaderboard-placeholder-rows{flex:1;display:grid;grid-template-rows:repeat(var(--skeleton-rows),minmax(0,1fr))}
+.leaderboard-placeholder-row{display:grid;grid-template-columns:36px minmax(0,1fr) 58px;gap:8px;align-items:center;padding:13px 6px;border-bottom:1px solid #2339bd40;min-height:64px;box-sizing:border-box}
+.leaderboard-table-loading .leaderboard-placeholder-row{min-height:0}
+.leaderboard-placeholder-row>.skeleton-line:last-child{width:46px;justify-self:end}
+.leaderboard-placeholder-person{display:flex;gap:10px;align-items:center;min-width:0}
+.leaderboard-placeholder-person>div{flex:1;min-width:0}
+.leaderboard-placeholder-avatar{width:28px;height:28px;flex:none;border-radius:50%;background:currentColor;opacity:.12}
+.leaderboard-placeholder-xp{width:48%;height:8px;margin-top:7px}
+
+.leaderboard-preview-actions{display:flex;align-items:center;justify-content:space-between;gap:16px;border-top:1px solid #2339bd40;margin-top:12px;padding-top:4px}
+.leaderboard-preview .leaderboard-preview-actions button{min-height:44px;padding:8px 0;background:none;border:0;color:var(--ink)}
+.leaderboard-more{display:inline-flex;align-items:center;gap:10px;font-weight:700}
+.leaderboard-more svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.6;transition:transform 160ms ease-out}
+.leaderboard-more[aria-expanded=true] svg{transform:rotate(180deg)}
+.leaderboard-preview .leaderboard-options{font-size:12px;font-weight:500;text-decoration:underline;text-underline-offset:3px}
+.leaderboard-limit{font-size:12px;margin:8px 0 0}
+@media(prefers-reduced-motion:reduce){.leaderboard-more svg{transition:none}}

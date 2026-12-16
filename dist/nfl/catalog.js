@@ -32,6 +32,7 @@ window.GoFigureCatalog = (async () => {
     shareReferral: false
   };
 })().catch(error => {
+  if (!window.GoFigureUrlContext?.reviewMode) window.GoFigureAnalytics?.track("game_load_failed", {game_id: "nfl", stage: "catalog", reason: error?.name === "TypeError" ? "network" : "service", will_retry: false});
   console.error("Go Figure Football could not load:", error);
   document.querySelector("#game").innerHTML = '<p role="alert">The Football puzzle couldn’t load. Check your connection and reload.</p>';
   return {payload: null};

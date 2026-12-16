@@ -12,7 +12,7 @@
  }
  function viewKey(scope,game,period,data={}){
   const today=new Intl.DateTimeFormat('en-CA',{timeZone:'America/Los_Angeles',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
-  return JSON.stringify([scope,game,scope==='world'?'today':period,data.start||today,data.end||today]);
+  return JSON.stringify([scope,game,scope==='world'?(['yesterday','2','3','4','5','6','7'].includes(period)?period:'today'):period,data.start||today,data.end||today]);
  }
  function score(row,{possible,prefix,index,view='',expanded=new Set(),enabled=true}={}){
   const value=row.played?row.points+'/'+possible:'—',list=enabled?games(row):[];
