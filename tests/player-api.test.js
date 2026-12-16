@@ -17,11 +17,11 @@ test('large friend boards batch XP reads and reuse cached values without extendi
 test('profile summary includes only the chosen aggregates and handles tied favorites and zero',()=>{
  const {card}=require('../lib/social/players'),stats={completedByGame:{country:5,nfl:5,unknown:100},bestFourGameScore:0,bestStreak:12,completedGames:20,perfectGames:3,currentStreak:4,winStreak:2,currentWinStreak:0,privateAnswer:'secret'};
  const p=card({playerId:target,name:'Maya',relationship:'none',sharing:false,stats,earned:[]},750);
- assert.deepEqual(p.profileStats,{mostPlayed:['country','nfl'],bestDayScore:0,longestStreak:12,gamesPlayed:20,perfectGames:3});assert.deepEqual(p.experience,{xp:750,level:8});assert.deepEqual(p.achievements,[]);
+ assert.deepEqual(p.profileStats,{mostPlayed:['country','nfl'],bestDayScore:0,bestGlobalRank:null,longestStreak:12,gamesPlayed:20,perfectGames:3});assert.deepEqual(p.experience,{xp:750,level:8});assert.deepEqual(p.achievements,[]);
  assert.doesNotMatch(JSON.stringify(p),/privateAnswer|currentWinStreak|currentStreak|completedByGame|winStreak/);
 });
 test('new or malformed profile counters never invent a record or favorite',()=>{
- const {profileStats}=require('../lib/social/players');assert.deepEqual(profileStats(),{mostPlayed:[],bestDayScore:null,longestStreak:0,gamesPlayed:0,perfectGames:0});
+ const {profileStats}=require('../lib/social/players');assert.deepEqual(profileStats(),{mostPlayed:[],bestDayScore:null,bestGlobalRank:null,longestStreak:0,gamesPlayed:0,perfectGames:0});
  assert.deepEqual(profileStats({completedByGame:{country:-1,nfl:'99',mlb:NaN},bestFourGameScore:61,bestStreak:'9',completedGames:-1,perfectGames:Infinity}),profileStats());
 });
 
@@ -40,3 +40,5 @@ test('own achievement response includes normal goal tiers but never reveals lock
  await createHandler({env:{GOFIGURE_SOCIAL_ENABLED:'true'},backend,catalog:()=>{throw Error('unscheduled')}})({method:'GET',url:'/api/social?action=achievements',headers:{authorization:'Bearer session'}},res);
  assert.equal(res.statusCode,200);assert.deepEqual(args,[actor,null,['first-one-down']]);assert.equal(output.rarity.counts['full-house-level-7'],2);assert.equal(output.rarity.counts['peaked-early'],undefined);assert.deepEqual(output.unseen,['first-one-down']);assert.equal(output.completedGames,1);
 });
+
+test('profile best Global finish preserves a final rank and rejects invented or malformed ranks',()=>{const {profileStats}=require('../lib/social/players');for(const n of [1,2,51])assert.equal(profileStats({bestGlobalRank:n}).bestGlobalRank,n);for(const value of [undefined,null,0,-1,'1',1.5,Infinity,Number.MAX_SAFE_INTEGER+1])assert.equal(profileStats({bestGlobalRank:value}).bestGlobalRank,null);});

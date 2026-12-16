@@ -17,3 +17,11 @@ For rollback, set googleEnabled:false in dist/social-config.js and redeploy the 
 
 ## Branding follow-up — December 16
 The user observed Google's technical Supabase hostname. Google Verification Center explicitly confirms branding is not yet being shown. The existing G_= icon was uploaded and saved; Verify branding was started. This is a separate verification/publish step from making the OAuth client available publicly. Add the homepage Privacy/Help links before completing verification. Do not claim Google is showing the brand until verified in the live flow. No paid Supabase custom domain has been purchased.
+
+
+## Production checks and returning-player correction
+The deployed Google update matched all20 changed public assets. Both providers are enabled; the real authorization endpoint redirects to the correct Google client and Supabase callback with basic email/profile scopes. Nine isolated browser cases pass against the live pages using mocked authentication. A read-only account lookup subsequently confirmed the user's Google and email identities belong to one account. No forced sign-out or real score submission was used.
+
+Google's initial branding check identified unverified website ownership and a generic application label. With the user's explicit approval, one TXT record was added at Porkbun; Search Console visibly confirmed Ownership verified for playgofigure.com. The Google-only app label is now Go Figure – Daily Games, with the existing app icon saved. Google says to wait24 hours before retrying branding verification after domain ownership changes. Branding remains unapproved; this is a pending external review step, not a completed cosmetic fix.
+
+The existing email/Google account can now be recognized through its saved play history on a fresh browser, so ordinary instructions and the already-played choose-four announcement are not replayed. Failed history lookups leave play/manual help available and do not open new-player instructions. No new tracking identifiers or database onboarding preferences were introduced.

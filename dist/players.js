@@ -35,8 +35,9 @@
   if(!stats)return '';
   const names=Object.fromEntries((window.GoFigureGames?.definitions||[]).map(g=>[g.id,g.name])),number=v=>Number.isSafeInteger(v)&&v>=0?v:0;
   const favorite=(Array.isArray(stats.mostPlayed)?stats.mostPlayed:[]).filter(id=>names[id]).map(id=>names[id]).join(', ')||'—',best=Number.isInteger(stats.bestDayScore)&&stats.bestDayScore>=0&&stats.bestDayScore<=60?stats.bestDayScore+'/60':'—',streak=number(stats.longestStreak);
-  const rows=[['Most played',favorite],['Best day',best],['Longest streak',streak.toLocaleString()+' '+(streak===1?'day':'days')],['Games played',number(stats.gamesPlayed).toLocaleString()],['Perfect scores',number(stats.perfectGames).toLocaleString()]];
-  return '<section class="player-summary" aria-label="Player stats"><dl>'+rows.map(([label,value],i)=>'<div'+(!i?' class="player-summary-favorite"':'')+'><dt'+(label==='Best day'?' title="Best score after finishing all four scored games"':'')+'>'+label+'</dt><dd>'+esc(value)+'</dd></div>').join('')+'</dl></section>';
+  const global=Number.isSafeInteger(stats.bestGlobalRank)&&stats.bestGlobalRank>0?'#'+stats.bestGlobalRank.toLocaleString():'—';
+  const rows=[['Most played',favorite],['Best Global finish',global],['Best day',best],['Longest streak',streak.toLocaleString()+' '+(streak===1?'day':'days')],['Games played',number(stats.gamesPlayed).toLocaleString()],['Perfect scores',number(stats.perfectGames).toLocaleString()]];
+  return '<section class="player-summary" aria-label="Player stats"><dl>'+rows.map(([label,value],i)=>'<div'+(!i?' class="player-summary-favorite"':'')+'><dt'+(label==='Best day'?' title="Best score after finishing all four scored games"':label==='Best Global finish'?' title="Best final daily rank across all games"':'')+'>'+label+'</dt><dd>'+esc(value)+'</dd></div>').join('')+'</dl></section>';
  }
  async function openPlayer(id){
   if(!valid(id))return;const {d,body}=modal('Player profile');await social.ready;if(!d.isConnected)return;if(!social.user){signIn(body,'player:'+id);return;}const user=social.user.id;

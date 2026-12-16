@@ -1225,15 +1225,33 @@ try {
   firstVisit = localStorage.getItem(sharedInstructionsKey) !== "seen" && !["country-games", "football", "pop-culture", "baseball"].some(style => localStorage.getItem(`gofigure-how-to-play-seen-v1-${style}`) === "seen");
   if (!firstVisit) localStorage.setItem(sharedInstructionsKey, "seen");
 } catch {}
-if (firstVisit) {
-  try {
-    instructionsDialog.showModal();
-  } catch {}
+const account=window.GoFigureSocial?.user;
+const knownPlayer=()=>window.GoFigureFormatNote?.hasPlayed()===true;
+function showFirstInstructions(){
+  // Do not interrupt someone who has already started or opened another dialog.
+  if(state||!document.querySelector('.welcome #start')||document.querySelector('dialog[open]'))return;
+  try{instructionsDialog.showModal();}catch{}
+}
+let checkAccountInstructions=false;
+if(firstVisit){
+  if(!reviewMode&&knownPlayer()){firstVisit=false;rememberInstructions();}
+  else if(!reviewMode&&window.GoFigureSocial?.identityUncertain)firstVisit=false;
+  else if(!reviewMode&&account&&window.GoFigureSocial?.syncHistory)checkAccountInstructions=true;
+  else{try{instructionsDialog.showModal();}catch{}}
 }
 
-const account=window.GoFigureSocial?.user,officialRecord=account&&gameDate?(window.GoFigureSocial.results?.[gameId+':'+gameDate]||Object.values(window.GoFigureHistory?.read(gameStorage).records||{}).find(r=>r.release===gameId+':'+gameDate&&r.edition===edition)):null;
+const officialRecord=account&&gameDate?(window.GoFigureSocial.results?.[gameId+':'+gameDate]||Object.values(window.GoFigureHistory?.read(gameStorage).records||{}).find(r=>r.release===gameId+':'+gameDate&&r.edition===edition)):null;
 const waitingForSavedScore=!reviewMode&&!!officialRecord&&(!state||state.index!==5||!state.socialAccepted||state.rounds.reduce((sum,r)=>sum+(r.score||0),0)!==officialRecord.score);
 if(waitingForSavedScore){roundTrack.hidden=true;progress.textContent='';game.innerHTML='<section class="score-restore" aria-busy="true"><p role="status">Loading your saved score…</p></section>';}else show();
+if(checkAccountInstructions){
+  // Reuse account history sync; never block rendering or assume a failed lookup
+  // means this returning player is new. Help remains available from the header.
+  Promise.resolve().then(()=>window.GoFigureSocial.syncHistory()).then(()=>{
+    if(window.GoFigureSocial.user?.id!==account.id)return;
+    if(knownPlayer()){rememberInstructions();return;}
+    showFirstInstructions();
+  }).catch(()=>{});
+}
 const initialSocialState=JSON.stringify(state);
 if(!reviewMode && account){
   const restoreAccountScore=async()=>{try {
