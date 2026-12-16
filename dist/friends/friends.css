@@ -39,3 +39,13 @@
 .leaderboard-today{align-self:end;justify-self:end;font-size:13px;line-height:1.3;padding-bottom:12px;opacity:.8}
 
 .friends-embedded:has(.account-in-tools) .leaderboard-filters{margin-bottom:12px}
+
+/* Google's pre-approved button artwork keeps its own type and colors. */
+.friends-panel .google-sign-in{display:inline-flex;align-items:center;justify-content:center;min-height:44px;margin:4px 0 0;padding:0;border:0;background:transparent;color:inherit;border-radius:4px;max-width:100%;cursor:pointer}
+.friends-panel .google-sign-in img{display:block;width:180px;height:40px;max-width:100%;object-fit:contain}
+.friends-panel .google-sign-in:hover{background:transparent;opacity:.85}
+.friends-panel .google-sign-in:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.friends-panel .google-sign-in:disabled{cursor:wait;opacity:.6}
+.friends-panel #google-status:empty{display:none}
+.friends-panel #google-status{font-size:13px;margin:4px 0}
+.friends-panel .auth-method-separator{font-size:12px;opacity:.75;margin:12px 0 0}

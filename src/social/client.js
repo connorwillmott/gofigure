@@ -1,5 +1,7 @@
 const {createClient}=require('@supabase/supabase-js');
 const {scopedStorage}=require('./storage');
+const google=require('./google-auth'),{safeReturnTo,safeClaimDate}=google;
+let googleStarting=false;
 const config=window.GoFigureSocialConfig||{},enabled=config.enabled===true;
 let user=null,generation=0,sdk=null,inflight=null,accountResults={},authTransition=false;
 let historySync=null,identityUncertain=false,claimJob=null;
@@ -20,12 +22,6 @@ const api=async(action,{method='GET',data,query={}}={})=>{
  if(gen!==generation)throw Error('Account changed. Please try again.');
  if(!response.ok)throw Object.assign(Error(result.error||'Could not connect.'),{status:response.status});return result;
 };
-function safeReturnTo(value){
- if(typeof value!=='string')return null;
- if(value==='/')return '/';
- return /^\/(world|country|pop|nfl|mlb|history|nature)\/?$/.test(value)?value.replace(/\/$/,'')+'/':null;
-}
-function safeClaimDate(value){try{return typeof value==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(value)&&new Date(value+'T12:00:00Z').toISOString().slice(0,10)===value?value:null;}catch{return null;}}
 function transcript(state){
  if(state?.scoringVersion!==2||!Array.isArray(state.rounds)||state.rounds.length!==5||!state.rounds.every(r=>r&&Number.isInteger(r.score)))return null;
  const rounds=[];
@@ -58,12 +54,12 @@ async function retry(){
 async function payloadHash(payload,game){const copy={...payload};if(['nfl','mlb'].includes(game))delete copy.guessNames;const digest=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(JSON.stringify(copy)));return [...new Uint8Array(digest)].map(n=>n.toString(16).padStart(2,'0')).join('');}
 const ready=(async()=>{
  if(!enabled)return;
- sdk=createClient(config.url,config.publishableKey,{auth:{storageKey:'gf-auth-session-v1',detectSessionInUrl:false},global:{fetch:(url,options)=>fetch(url,{...options,signal:AbortSignal.timeout(10000)})}});
+ sdk=createClient(config.url,config.publishableKey,{auth:{storageKey:'gf-auth-session-v1',detectSessionInUrl:false,flowType:'pkce'},global:{fetch:(url,options)=>fetch(url,{...options,signal:AbortSignal.timeout(10000)})}});
  const {data,error}=await Promise.race([sdk.auth.getSession(),new Promise(resolve=>setTimeout(()=>resolve({data:{},error:true}),2500))]);
  if(error&&hasCachedAuth())identityUncertain=true;
  if(!error&&data.session){if(!data.session.user?.is_anonymous)user=data.session.user;}
  window.GoFigureStorage=safeStorage();
- sdk.auth.onAuthStateChange((event,session)=>{if(identityUncertain&&(event==='SIGNED_OUT'||['INITIAL_SESSION','SIGNED_IN','TOKEN_REFRESHED'].includes(event)&&session?.user&&session.expires_at*1000>Date.now())){identityUncertain=false;location.reload();return;}if(event==='TOKEN_REFRESHED')return;if(event==='SIGNED_IN'&&user&&session?.user.id!==user.id&&!authTransition){generation++;location.reload();return;}if(event==='SIGNED_OUT'&&user){user=null;accountResults={};generation++;window.GoFigureStorage=safeStorage();location.reload();}});
+ sdk.auth.onAuthStateChange((event,session)=>{if(identityUncertain&&!authTransition&&(event==='SIGNED_OUT'||['INITIAL_SESSION','SIGNED_IN','TOKEN_REFRESHED'].includes(event)&&session?.user&&session.expires_at*1000>Date.now())){identityUncertain=false;location.reload();return;}if(event==='TOKEN_REFRESHED')return;if(event==='SIGNED_IN'&&user&&session?.user.id!==user.id&&!authTransition){generation++;location.reload();return;}if(event==='SIGNED_OUT'&&user){user=null;accountResults={};generation++;window.GoFigureStorage=safeStorage();location.reload();}});
 })().catch(()=>{identityUncertain=hasCachedAuth();});
 async function syncHistory(){
  if(!user||!window.GoFigureHistory)return;
@@ -196,6 +192,22 @@ async function claimToday({date:requestedDate}={}){
 window.GoFigureSocial={enabled,ready,api,get identityUncertain(){return identityUncertain;},subscribe(fn){listeners.add(fn);return()=>listeners.delete(fn);},get user(){return user;},get results(){return accountResults;},
  async recordActivity(kind,details={}){await ready;if(!enabled||!user||window.GoFigureUrlContext?.reviewMode)return;try{const result=await api('achievement-activity',{method:'POST',data:{kind,...details}});if(result.recorded)emit({type:'achievement_activity'});}catch{/* Optional private badges must never interrupt play. */}},
  async worldLeaderboard(game='all'){await ready;const headers={};if(user){const {data}=await sdk.auth.getSession();if(data.session)headers.Authorization='Bearer '+data.session.access_token;}const response=await fetch('/api/social?'+new URLSearchParams({action:'world-leaderboard',game}),{headers,signal:AbortSignal.timeout(15000)});const result=await response.json();if(!response.ok)throw Error(result.error||'Could not load scores.');return result;},
+ get googleEnabled(){return enabled&&config.googleEnabled===true;},
+ googleSignInContext(){return google.read(sessionStorage);},
+ googleSignInDestination:google.destination,
+ cancelGoogleSignIn(){google.clear(sessionStorage);track('sign_in_failed',{method:'google',reason:'cancelled_or_incomplete'});},
+ async requestGoogleSignIn(options={}){
+  await ready;if(!enabled||!sdk||config.googleEnabled!==true)throw Error('Google sign-in is not available. Please use email.');if(googleStarting)return;
+  googleStarting=true;track('sign_in_requested',{method:'google'});
+  try{google.start(sessionStorage,options);const {data,error}=await sdk.auth.signInWithOAuth({provider:'google',options:{redirectTo:google.callback,skipBrowserRedirect:true,queryParams:{prompt:'select_account'}}});if(error||!data?.url)throw error||Error('Missing sign-in destination');const target=google.authorizationUrl(data.url,config.url);sessionStorage.removeItem('gf-sign-in-draft-v1');location.assign(target);}
+  catch(error){google.clear(sessionStorage);track('sign_in_failed',{method:'google',reason:authFailure(error)});throw Error('Could not open Google sign-in. Try again or use email.');}finally{googleStarting=false;}
+ },
+ async verifyGoogleCode(code){
+  await ready;const pending=google.read(sessionStorage);if(!pending||typeof code!=='string'||code.length<8||code.length>4096)throw Error('That sign-in attempt expired. Please try again.');
+  authTransition=true;
+  try{const {data,error}=await sdk.auth.exchangeCodeForSession(code);if(error||!data?.user||data.user.is_anonymous||!data.session||data.session.user?.id!==data.user.id)throw error||Error('Invalid session');user=data.user;identityUncertain=false;accountResults={};generation++;window.GoFigureStorage=safeStorage();sessionStorage.setItem('gf-claim-finished','1');google.clear(sessionStorage);track('sign_in_succeeded',{method:'google'});emit();return google.destination(pending);}
+  catch(error){google.clear(sessionStorage);track('sign_in_failed',{method:'google',reason:authFailure(error)});throw Error('Could not finish Google sign-in. Please try again or use email.');}finally{authTransition=false;}
+ },
  async requestCode(email,{resend=false,returnTo,date}={}){track('sign_in_code_requested',{resend});let result;try{const target=new URL('https://www.playgofigure.com/auth/confirm/');const params=new URLSearchParams({flow:'email'});const destination=safeReturnTo(returnTo);if(destination){params.set('returnTo',destination);const day=safeClaimDate(date);if(day)params.set('date',day);}let invite;try{invite=sessionStorage.getItem('gf-invite');}catch{}if(/^[A-Za-z0-9_-]{43}$/.test(invite||''))params.set('invite',invite);target.hash=params.toString();result=await sdk.auth.signInWithOtp({email,options:{emailRedirectTo:target.href}});if(result.error)throw result.error;}catch(error){track('sign_in_code_request_failed',{resend,reason:authFailure(error)});throw Error('Could not send a code. Please try again shortly.');}track('sign_in_code_accepted',{resend});},
  async verifyCode(email,token){track('sign_in_code_submitted');let data;try{const result=await sdk.auth.verifyOtp({email,token,type:'email'});if(result.error||!result.data.user)throw result.error||Error('Missing user');data=result.data;}catch(error){track('sign_in_failed',{reason:error?.code==='otp_expired'?'invalid_or_expired':authFailure(error)});throw Error('That code didn’t work. Check it or request a new one.');}user=data.user;identityUncertain=false;accountResults={};generation++;window.GoFigureStorage=safeStorage();try{sessionStorage.setItem('gf-claim-finished','1');}catch{}track('sign_in_succeeded');try{const profile=await api('profile');if(!profile.needsName)track('account_setup_completed',{firstTime:false});}catch(error){track('account_setup_failed',{stage:'profile'});throw error;}emit();},
  async verifyEmailLink(tokenHash){track('sign_in_link_opened');authTransition=true;try{const {data,error}=await sdk.auth.verifyOtp({token_hash:tokenHash,type:'email'});if(error||!data?.user){track('sign_in_failed',{method:'magic_link',reason:error?.code==='otp_expired'?'invalid_or_expired':authFailure(error)});throw Error('This sign-in link has expired or is invalid. Request a new email or use its code.');}user=data.user;identityUncertain=false;accountResults={};generation++;window.GoFigureStorage=safeStorage();try{sessionStorage.setItem('gf-claim-finished','1');}catch{}track('sign_in_succeeded',{method:'magic_link'});emit();}finally{authTransition=false;}},
@@ -207,4 +219,4 @@ window.GoFigureSocial={enabled,ready,api,get identityUncertain(){return identity
  fingerprint:payloadHash,submit,retry,transcript
 };
 window.addEventListener('online',retry);
-ready.then(()=>{if(!enabled||window.GoFigureEmailLinkContext)return;document.querySelectorAll('[data-friends-link]').forEach(x=>x.hidden=false);document.querySelectorAll('[data-profile-link]').forEach(x=>x.hidden=!user);retry();});
+ready.then(()=>{if(!enabled||window.GoFigureEmailLinkContext||window.GoFigureOAuthContext)return;document.querySelectorAll('[data-friends-link]').forEach(x=>x.hidden=false);document.querySelectorAll('[data-profile-link]').forEach(x=>x.hidden=!user);retry();});

@@ -393,3 +393,14 @@
 
 ## Approved copy cleanup — achievement rarity (December15)
 - Remove the “Rarest first” profile line and the full “About rarity” disclosure from public and own achievement views, including unused markup/styles. Labels, ownership calculations and rarest-first ordering remain. Update the existing copy assertions and matching runtime/publisher cache references. No API, database, points or game-content changes. Seven existing rarity unit cases, five focused phone/desktop browser cases and both publisher checks pass. User approved deploying this copy cleanup; no database changes are required.
+
+## Local review — Google sign-in and support (December15)
+- Created the approved Go Figure web sign-in OAuth client, stored its secret only in Supabase, enabled the Google provider and saved the exact canonical callback. Email sign-in, nonce checks and email verification requirements remain. Configured incoming support forwarding and the private support Google Group; no paid inbox or new dependency.
+- Shared sign-in UI now offers Google's official button, email and guest play. PKCE callback scrubs credentials before analytics and preserves safe game returns, original dates and existing guest-score claims. Added a plain privacy page and support links. New players choose a display name; no automatic public import of their Google name/photo.
+-357 unit/API checks,69 related browser cases plus two additional modal/return cases pass; final nine Google cases and both publisher checks pass. Mocked browser authentication only; real Google login still needs a final live test.
+- Public Google publication was blocked by automatic approval review pending explicit approval. User asked for screenshots first: hold both Google publication and frontend deployment. Review/setup/rollback notes: docs/auth/GOOGLE-SIGN-IN.md. Local screenshots: outputs/google-sign-in/. No game, score, database schema or calendar changes.
+
+
+## Approved release — Google sign-in (December16)
+- User approved publishing and deploying after reviewing the guest score invitation and sign-in screens. Google Auth Platform now confirms In production / External. Deploy the tested shared Google/email interface, canonical PKCE callback, privacy page and support links. No database migration or content/calendar changes.
+- Local checks pass:357 unit/API tests,71 related browser cases (69 plus two additional Google cases), both content publishers and whitespace checks. Run live checks after deployment; record real OAuth/account matching separately from mocked checks.
