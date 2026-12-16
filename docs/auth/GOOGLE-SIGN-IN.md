@@ -13,3 +13,7 @@ Google branding has the website and /privacy/ URL saved. The user approved publi
 Validation: 357 unit/API tests; 69 Google/email/Friends/guest browser cases plus the two additional shared-modal/return-to-game cases (all nine Google-specific cases pass on final run); both content publishers and whitespace checks pass. Browser tests use mocked authentication and scores, including S256 challenge/verifier matching, cancellation, failed/copied callbacks, account-scoped storage, explicit friend acceptance and email fallback. Real end-to-end Google login remains to be verified after publication approval. Phone screenshots: outputs/google-sign-in/.
 
 For rollback, set googleEnabled:false in dist/social-config.js and redeploy the frontend. Existing sessions and email sign-in are retained. Avoid deleting OAuth users/identities or changing accepted scores. If disabling the hosted Google provider is necessary, keep email enabled and leave existing user records intact.
+
+
+## Branding follow-up — December 16
+The user observed Google's technical Supabase hostname. Google Verification Center explicitly confirms branding is not yet being shown. The existing G_= icon was uploaded and saved; Verify branding was started. This is a separate verification/publish step from making the OAuth client available publicly. Add the homepage Privacy/Help links before completing verification. Do not claim Google is showing the brand until verified in the live flow. No paid Supabase custom domain has been purchased.

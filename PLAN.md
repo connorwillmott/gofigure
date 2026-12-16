@@ -404,3 +404,8 @@
 ## Approved release — Google sign-in (December16)
 - User approved publishing and deploying after reviewing the guest score invitation and sign-in screens. Google Auth Platform now confirms In production / External. Deploy the tested shared Google/email interface, canonical PKCE callback, privacy page and support links. No database migration or content/calendar changes.
 - Local checks pass:357 unit/API tests,71 related browser cases (69 plus two additional Google cases), both content publishers and whitespace checks. Run live checks after deployment; record real OAuth/account matching separately from mocked checks.
+
+
+### Google branding follow-up — December16
+- User flagged the technical Supabase hostname on Google's sign-in screen. Google confirms branding is not yet shown; uploaded the existing G_= app icon and started brand verification. Basic account access is unchanged; do not claim the displayed name is fixed until verification and publication succeed.
+- Add a quiet homepage Privacy/Help link, as required for Google's homepage/privacy-policy check. Existing sign-in/privacy page and support address already live. No paid custom domain, extra scopes or account changes.
