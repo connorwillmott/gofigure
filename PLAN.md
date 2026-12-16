@@ -465,3 +465,9 @@
 - Tightened only the completed-day game list: removed nested list gaps, reduced row minimum height from 84 to 66px, and tightened the for-fun section divider. Themes, readable type and 44px Review/Play tap targets remain. At 320px, naturally wrapped names can use a taller row.
 - Changed the finished-day heading and its loading placeholder to “Your four:”, including the shared finished-score summary label. The compact skeleton shares the real row grid and theme-line sizing; tests compare loading and finished row heights within 2px at phone and desktop sizes. Leaderboard skeleton columns also match the medal/rank column widths.
 - Validation: 379 unit/API checks and 63 focused browser checks pass. The previous release's full GitHub run 88 also passed, including all 700 browser cases, reviewed handoff playthroughs and database/content checks. No game questions, scores or account settings changed in this follow-up.
+
+
+### December 16 — tomorrow-preview theme correction
+
+- Fixed the missed tomorrow-preview path: `tomorrowThemes` now uses the same shared theme formatter as the home cards, intro and share copy, and respects scheduled scope labels. Tomorrow’s Pop Culture theme is “The Lord of the Rings”, without “The Fellowship”.
+- Added a source-level regression for the December 17 title and scheduled-label handling, plus a browser regression checking both home and completed-scorecard previews. Targeted unit checks and six browser checks pass. Daily payloads and release schedules are unchanged.

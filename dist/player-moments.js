@@ -19,7 +19,7 @@
   if(tomorrowCache?.date===date)return tomorrowCache.promise;
   const next=new Date(Date.parse(date+'T12:00:00Z')+86400000).toISOString().slice(0,10),games=root.GoFigureGames;
   const read=async url=>{const r=await fetch(url,{cache:'no-cache'});if(!r.ok)throw Error('unavailable');return r.json();};
-  const promise=Promise.all(games.definitions.map(async game=>{try{const calendar=await read(game.calendar),release=games.releaseFor(game.id,calendar,next);if(!release)return null;const payload=await read(release.file);return typeof payload.theme==='string'&&payload.theme.trim()?{name:game.name,theme:payload.theme.trim()}:null;}catch{return null;}}));
+  const promise=Promise.all(games.definitions.map(async game=>{try{const calendar=await read(game.calendar),release=games.releaseFor(game.id,calendar,next);if(!release)return null;const payload=await read(release.file),theme=games.themeName(game.id,release.themeLabel||payload.theme||'').trim();return theme?{name:game.name,theme}:null;}catch{return null;}}));
   tomorrowCache={date,promise};return promise;
  }
  async function mountTomorrow(host,date){
