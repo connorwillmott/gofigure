@@ -1,0 +1,24 @@
+# Player summary and consecutive achievement progress
+
+Prepared for review on December15, 2026 (Pacific). The user approved the combined profile, streak and rarity release. The database update is applied and verified; app deployment follows. No scores or privacy defaults changed and no emails were sent.
+
+The clickable player profile now shows Most played, Best day /60, Longest streak, Games played and Perfect scores. Level/XP stays beneath the name. Most played is a completed-game count, including For fun; ties show every tied category using the shared game definitions. Best day requires exactly four accepted competitive completions on one day, includes a genuine0, excludes extras/incomplete days, and displays a dash when no record exists. Longest streak is the existing all-time play-day record. New accounts have zero counts, no inferred favorite and no invented best day.
+
+The API whitelists those aggregate values. Raw per-game counts, answers, timestamps and achievement progress are not added to public responses. Existing target lookup/block and friend-request permissions remain in effect. The badges sharing preference continues to govern badges. No new tables, browser grants, privacy defaults or scoring rules.
+
+`bestStreak` and `winStreak` remain historical qualifying records so earned badges and XP cannot disappear. Progress for consecutive goals instead uses `currentStreak` and the new `currentWinStreak`. Play progress can end today or yesterday. Win progress must end yesterday because today's ranking is provisional; only finalized standings with at least5 participants qualify, with existing tie rules. A missing/nonwinning day resets the unfinished progress, and a new run begins from1. Inactive consecutive goals are not featured as Within reach. Cumulative achievements such as Hat Trick still count all qualifying wins across different dates.
+
+Database change: supabase/migrations/20261216060054_player_summary_and_active_streaks.sql. It replaces the existing invoker-secured, service-only statistic function with three additional aggregates/current counters; existing lifetime counters and round award calculations remain. Profile summaries are derived from the same actor-scoped accepted-result CTE using its existing indexes. The API uses the existing profile response, so no extra HTTP request is needed.
+
+Verification:
+
+-338 unit/API cases pass, including whitelisting, malformed records, tied favorites, permanent streak awards and cumulative-vs-consecutive progress.
+-113 distinct focused browser cases pass across profile/achievement/account/leaderboard flows; a final targeted rerun also captures reset/active progress and verifies0/60. Viewports320/390/1280, Chrome with existing page styling and native fonts.
+-All seven local PostgreSQL replay suites pass. The new suite has12 transaction-isolated scenarios covering partial/extra/future/unpublished/other-user results; a zero best day; tied categories; stale and restarted play/win streaks; small leaderboards; provisional ranks; Pacific date advancement; permanent badges/XP; service-only grants and security invoker. Fixtures are rolled back and no hosted project is contacted.
+-Original History/Nature and Pop publishers still pass against the updated HTML cache references. No question files or release calendars changed.
+
+Screenshots use synthetic sample accounts: outputs/player-summary/profile-{320,390,1280}.png and streak-{reset,active}-card.png. They are local captures, not production account data.
+
+The approved SQL migration is applied. Ship the API/frontend assets, then confirm fresh and existing profiles and a genuine active streak. New metadata is additive; old clients retain lifetime counters. A frontend rollback uses the previous files; restoring SQL requires only the former gf_achievement_stats definition, never replaying an entire older migration with table/function creation statements. Do not edit any accepted score or earned-award row to reset progress.
+
+Hosted checks: transactional verification passed for the new aggregate fields, category totals, best-day calculation, active streak bounds and rarity snapshot; all test writes were rolled back. Both functions use invoker rights, the cache has RLS, and browser execute/table grants are absent. Security/performance/health advisors were checked before and after. The new [RLS-without-policies notice](https://supabase.com/docs/guides/database/database-linter?lint=0008_rls_enabled_no_policy) is intentional on the private service-only cache; adding a browser policy would weaken isolation. The existing [password-protection notice](https://supabase.com/docs/guides/auth/password-security#password-strength-and-leaked-password-protection) and unused-index notices are unchanged. Sign-in uses email codes; this release does not change authentication settings.

@@ -7,3 +7,16 @@ dialog.achievement-notice{--ink:#2339bd;--paper:#fff8e7;--accent:#ffd34b;box-siz
 .achievement-notice .achievement-notice-close{position:absolute;right:7px;top:7px;display:grid;place-items:center;min-height:44px;width:44px;padding:0;background:transparent;color:var(--ink);border:0;font:500 26px/1 "Avenir Next",Arial;cursor:pointer}.achievement-notice .achievement-notice-close:hover{background:var(--ink);color:var(--paper)}
 
 .achievement-notice-list:empty{display:none}
+
+/* Rarity stays in the existing ink, paper and yellow palette. */
+.achievement-rarity{display:inline-block;vertical-align:middle;width:fit-content;margin:7px 0 2px;padding:2px 6px;border:1px solid #2339bd55;font:650 11px/1.4 "Avenir Next","Helvetica Neue",Arial,sans-serif;letter-spacing:.15px;white-space:nowrap;color:var(--ink,#2339bd);background:transparent}
+.achievement-rarity.rarity-common{border-color:transparent;padding-inline:0;opacity:.75}
+.achievement-rarity.rarity-rare{border-color:var(--ink,#2339bd)}
+.achievement-rarity.rarity-legendary{border-color:var(--ink,#2339bd);background:var(--accent,#ffdb4a)}
+.achievement-rarity-help{margin-top:18px;font-size:12px;line-height:1.5}
+.achievement-rarity-help>summary{cursor:pointer;min-height:36px;display:flex;align-items:center;gap:7px;width:fit-content;text-decoration:underline;text-underline-offset:3px;list-style:none}
+.achievement-rarity-help>summary::-webkit-details-marker{display:none}
+.achievement-rarity-help>p{max-width:58ch;margin:4px 0 0!important;opacity:.8;font-size:12px}
+.achievement-rarity-help>summary:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+.achievement-notice h2+.achievement-rarity{margin:0 0 12px}
+.achievement-notice-list .achievement-rarity{display:inline-block;font-size:11px;opacity:1}

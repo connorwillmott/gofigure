@@ -29,3 +29,8 @@
 .player-network-dialog .player-text-action:hover{background:none;color:var(--ink);text-decoration-thickness:2px}
 .player-network-dialog .player-close{border:0;width:44px;min-height:44px}
 .player-network-dialog .player-close:focus-visible{outline-offset:0}
+
+/* Compact lifetime totals; detailed achievement progress stays private. */
+.player-summary{border-block:1px solid #2339bd44;padding:16px 0 18px;margin-top:18px}.player-summary dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:17px 20px;margin:0}.player-summary dl>div{min-width:0}.player-summary .player-summary-favorite{grid-column:1/-1}.player-summary dt{font-size:12px;line-height:1.35;opacity:.8;margin:0 0 4px}.player-summary dd{font-size:20px;font-weight:750;line-height:1.25;margin:0;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}.player-summary .player-summary-favorite dd{font-size:18px}.player-summary+.player-earned{margin-top:20px}
+
+.player-earned .player-rarity-order{font-size:12px;opacity:.75;margin:-4px 0 12px}

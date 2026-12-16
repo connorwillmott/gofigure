@@ -8,7 +8,7 @@ test('starter badges reward completion and variety without requiring a high scor
  assert.ok(!api.unlockIds({bestStreak:1}).includes('back-again'));assert.ok(api.unlockIds({bestStreak:2}).includes('back-again'));
  assert.match(render(),/Starting out/);for(const id of ['first-one-down','branching-out','back-again'])assert.equal(api.evaluate().find(a=>a.id===id).hidden,false);
 });
-test('39 unique achievements start locked; threshold boundaries unlock once',()=>{assert.equal(definitions.length,39);assert.equal(new Set(definitions.map(a=>a.id)).size,39);assert.ok(evaluate().every(a=>!a.earned&&a.progress===0));for(const a of definitions){const stats=a.metric==='specialist'?{perfectByGame:{nfl:a.target-1}}:{[a.metric]:a.target-1};assert.equal(evaluate(stats).find(x=>x.id===a.id).earned,false);if(a.metric==='specialist')stats.perfectByGame.nfl++;else stats[a.metric]++;const r=evaluate(stats).find(x=>x.id===a.id);assert.equal(r.earned,true);assert.equal(r.progress,a.target);}});
+test('39 unique achievements start locked; threshold boundaries unlock once',()=>{assert.equal(definitions.length,39);assert.equal(new Set(definitions.map(a=>a.id)).size,39);assert.ok(evaluate().every(a=>!a.earned&&a.progress===0));for(const a of definitions){const stats=a.metric==='specialist'?{perfectByGame:{nfl:a.target-1}}:{[a.metric]:a.target-1};assert.equal(evaluate(stats).find(x=>x.id===a.id).earned,false);if(a.metric==='specialist')stats.perfectByGame.nfl++;else stats[a.metric]++;const active={bestStreak:'currentStreak',winStreak:'currentWinStreak'}[a.metric];if(active)stats[active]=stats[a.metric];const r=evaluate(stats).find(x=>x.id===a.id);assert.equal(r.earned,true);assert.equal(r.progress,a.target);}});
 test('long streaks stay unlimited, while badge progress caps at its target',()=>{const r=evaluate({bestStreak:1500,currentStreak:1500});assert.ok(r.filter(a=>a.group==='streaks').every(a=>a.earned));assert.equal(r.find(a=>a.id==='century-club').value,1500);assert.equal(r.find(a=>a.id==='century-club').progress,100);assert.match(render({currentStreak:1500}),/1500 days/);});
 test('specialist requires 10 in one game rather than 10 across games',()=>{assert.equal(evaluate({perfectByGame:{nfl:5,mlb:5}}).find(a=>a.id==='specialist').earned,false);assert.equal(evaluate({perfectByGame:{nfl:10}}).find(a=>a.id==='specialist').earned,true);});
 test('invalid stats cannot manufacture awards or inject profile markup',()=>{for(const value of [-1,Infinity,NaN,'100',{},null])assert.ok(evaluate(Object.fromEntries(definitions.map(a=>[a.metric,value]))).every(a=>!a.earned));const html=render({perfectByGame:{'<img src=x onerror=alert(1)>':3},wins:'<script>'});assert.ok(!html.includes('<img'));assert.ok(!html.includes('<script>'));assert.ok(!html.includes("only visible to you"));assert.equal((html.match(/class="achievement-item/g)||[]).length,25);});
@@ -43,4 +43,18 @@ test('maximum badge tiers show how the earned level was reached',()=>{const api=
 
 test('top-five and reversed ranking awards are hidden and require their own verified counters',()=>{
  const a=require('../dist/achievements');for(const id of ['top-billing','other-way-round']){const item=a.lookup(id);assert.equal(a.isHidden(id),true);assert.ok(!a.render().includes(item.name));assert.ok(!a.unlockIds({perfectBoards:3,completedGames:10}).includes(id));assert.ok(a.unlockIds({[item.metric]:1}).includes(id));assert.ok(a.render({[item.metric]:1}).includes(item.unlock));}
+});
+
+test('an old near miss resets consecutive progress without resetting cumulative wins',()=>{
+ const stats={bestStreak:2,currentStreak:0,winStreak:2,currentWinStreak:0,wins:2},items=evaluate(stats);
+ for(const id of ['getting-going','three-peat']){const a=items.find(x=>x.id===id);assert.equal(a.earned,false);assert.equal(a.progress,0);assert.equal(a.tierProgress,0);}
+ assert.equal(items.find(a=>a.id==='hat-trick').progress,2);
+ const nearby=render(stats).split('achievement-next')[1]?.split('<details')[0]||'';assert.doesNotMatch(nearby,/Three-Peat|Getting Going/);
+});
+test('active runs resume at their current length, and earned streak badges stay earned',()=>{
+ const api=require('../dist/achievements'),stats={bestStreak:400,currentStreak:1,winStreak:3,currentWinStreak:0};
+ const century=api.evaluate(stats).find(a=>a.id==='century-club');assert.equal(century.earned,true);assert.equal(century.level,2);assert.equal(century.tierProgress,1);assert.equal(century.nextTarget,1000);
+ assert.ok(api.unlockIds(stats).includes('three-peat'));assert.ok(api.unlockIds(stats).includes('century-club-level-365'));
+ assert.equal(api.evaluate({winStreak:2,currentWinStreak:2}).find(a=>a.id==='three-peat').tierProgress,2);
+ assert.equal(api.evaluate({bestStreak:2,currentStreak:1}).find(a=>a.id==='getting-going').progress,1);
 });

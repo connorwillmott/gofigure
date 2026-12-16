@@ -13,3 +13,30 @@ test('large friend boards batch XP reads and reuse cached values without extendi
  let output;const res={setHeader(){},end:s=>output=JSON.parse(s)};await createHandler({env:{GOFIGURE_SOCIAL_ENABLED:'true'},backend,catalog:()=>{throw Error('not scheduled')}})({method:'GET',url:'/api/social?action=leaderboard',headers:{authorization:'Bearer session'}},res);
  assert.equal(res.statusCode,200);assert.equal(output.rows.length,53);assert.ok(output.rows.every(r=>Number.isInteger(r.experience.xp)));assert.deepEqual(reads.map(x=>x.length),[21,21,11]);assert.ok(writes.flat().length<53);assert.ok(writes.flat().every(r=>r.xp!==1000));assert.doesNotMatch(JSON.stringify(output),/completedGames|cachedXp/);
 });
+
+test('profile summary includes only the chosen aggregates and handles tied favorites and zero',()=>{
+ const {card}=require('../lib/social/players'),stats={completedByGame:{country:5,nfl:5,unknown:100},bestFourGameScore:0,bestStreak:12,completedGames:20,perfectGames:3,currentStreak:4,winStreak:2,currentWinStreak:0,privateAnswer:'secret'};
+ const p=card({playerId:target,name:'Maya',relationship:'none',sharing:false,stats,earned:[]},750);
+ assert.deepEqual(p.profileStats,{mostPlayed:['country','nfl'],bestDayScore:0,longestStreak:12,gamesPlayed:20,perfectGames:3});assert.deepEqual(p.experience,{xp:750,level:8});assert.deepEqual(p.achievements,[]);
+ assert.doesNotMatch(JSON.stringify(p),/privateAnswer|currentWinStreak|currentStreak|completedByGame|winStreak/);
+});
+test('new or malformed profile counters never invent a record or favorite',()=>{
+ const {profileStats}=require('../lib/social/players');assert.deepEqual(profileStats(),{mostPlayed:[],bestDayScore:null,longestStreak:0,gamesPlayed:0,perfectGames:0});
+ assert.deepEqual(profileStats({completedByGame:{country:-1,nfl:'99',mlb:NaN},bestFourGameScore:61,bestStreak:'9',completedGames:-1,perfectGames:Infinity}),profileStats());
+});
+
+test('profile rarity is computed only from trusted server awards and exposes earned counts only',async()=>{
+ const seen=[],backend=()=>({user:async()=>({id:actor}),players:async(owner,action,data)=>action==='profile'?{playerId:target,name:'Maya',sharing:true,relationship:'none',stats:{completedGames:1,fullDays:8},earned:['fake','full-house-level-7']}:{xp:data.xp},achievementRarity:async(owner,id,ids)=>{seen.push({owner,id,ids});return {population:100,counts:{'first-one-down':100,'full-house':50,'full-house-level-7':3,'peaked-early':2,fake:100},updatedAt:'2026-12-15T21:00:00Z',user_id:'private'};}});
+ let output;const res={setHeader(){},end:s=>output=JSON.parse(s)};await createHandler({env:{GOFIGURE_SOCIAL_ENABLED:'true'},backend})({method:'GET',url:'/api/social?action=player-profile&id='+target,body:{earned:['peaked-early'],actor:'attacker'},headers:{authorization:'Bearer session'}},res);
+ assert.equal(res.statusCode,200);assert.deepEqual(seen[0],{owner:actor,id:target,ids:['first-one-down','full-house','full-house-level-7']});assert.deepEqual(output.achievementRarity.counts,{'first-one-down':100,'full-house-level-7':3});assert.doesNotMatch(JSON.stringify(output),/peaked-early|fake|private/);
+});
+test('rarity failure does not block a profile; private badges never request public rarity',async()=>{
+ for(const sharing of [true,false]){let queries=0,output;const backend=()=>({user:async()=>({id:actor}),players:async(_,action,data)=>action==='profile'?{playerId:target,name:'Maya',sharing,stats:{completedGames:1}}:{xp:data.xp},achievementRarity:async()=>{queries++;throw Error('offline')},avatars:async()=>{throw Error('offline')}}),res={setHeader(){},end:s=>output=JSON.parse(s)};
+ await createHandler({env:{GOFIGURE_SOCIAL_ENABLED:'true'},backend})({method:'GET',url:'/api/social?action=player-profile&id='+target,headers:{authorization:'Bearer session'}},res);assert.equal(res.statusCode,200);assert.equal(queries,Number(sharing));assert.equal(output.achievementRarity,undefined);
+ }
+});
+test('own achievement response includes normal goal tiers but never reveals locked hidden awards',async()=>{
+ let args,output;const stats={completedGames:1},backend=()=>({user:async()=>({id:actor}),publish:async()=>{},achievements:async()=>stats,achievementNotices:async()=>['first-one-down'],achievementRarity:async(...a)=>{args=a;return {population:50,counts:{'first-one-down':50,'full-house-level-7':2,'peaked-early':1},updatedAt:null}}}),res={setHeader(){},end:s=>output=JSON.parse(s)};
+ await createHandler({env:{GOFIGURE_SOCIAL_ENABLED:'true'},backend,catalog:()=>{throw Error('unscheduled')}})({method:'GET',url:'/api/social?action=achievements',headers:{authorization:'Bearer session'}},res);
+ assert.equal(res.statusCode,200);assert.deepEqual(args,[actor,null,['first-one-down']]);assert.equal(output.rarity.counts['full-house-level-7'],2);assert.equal(output.rarity.counts['peaked-early'],undefined);assert.deepEqual(output.unseen,['first-one-down']);assert.equal(output.completedGames,1);
+});

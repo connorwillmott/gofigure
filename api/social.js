@@ -70,7 +70,11 @@ function createHandler({env=process.env,backend=service,now=()=>new Date(),catal
     const id=query.get('id');if(!UUID.test(id||''))fail('Invalid player.');
     const raw=await api.players(user.id,'profile',{id});const calculated=players.experience(raw.stats,raw.earned);
     const saved=await api.players(user.id,'experience',{id,xp:calculated.xp});result=players.card(raw,saved.xp);
-    if(api.avatars)try{result.avatar=(await api.avatars(user.id,[id]))[id];}catch{/* Picture failure never blocks a profile. */}
+    await Promise.allSettled([
+     (async()=>{if(result.sharing&&api.achievementRarity){const snapshot=await api.achievementRarity(user.id,id,players.qualifiedIds(raw.stats,raw.earned));result.achievementRarity=players.raritySnapshot(snapshot,result.achievements);}})(),
+     (async()=>{if(api.avatars)result.avatar=(await api.avatars(user.id,[id]))[id];})()
+    ]); // Optional picture / rarity failures never block the profile.
+
    }else if(action==='friend-inbox'&&req.method==='GET'){
     result=await api.players(user.id,'inbox');if(result.emailPending&&api.deliverFriendMail)await api.deliverFriendMail(user.id).catch(()=>{});
    }else if(action==='friend-request'&&req.method==='POST'){
@@ -83,6 +87,7 @@ function createHandler({env=process.env,backend=service,now=()=>new Date(),catal
     const stats=await api.achievements(user.id);
     const unseen=await api.achievementNotices(user.id,achievements.unlockIds(stats),[]);
     result={...stats,unseen};
+    if(api.achievementRarity)try{const snapshot=await api.achievementRarity(user.id,null,achievements.unlockIds(stats));result.rarity=players.raritySnapshot(snapshot,players.visibleIds(stats));}catch{/* Keep badges usable while rarity is unavailable. */}
    }else if(action==='achievement-activity'&&req.method==='POST'){
     if(!['score-revisit','leaderboard-check','answer-review'].includes(data.kind))fail('Invalid activity.');
     let releaseId=null;

@@ -63,6 +63,8 @@ jobs:
           node tools/test-leaderboard-round-achievements-db.cjs
           node tools/test-avatars-db.cjs
           node tools/test-avatar-notice-db.cjs
+          node tools/test-player-summary-db.cjs
+          node tools/test-achievement-rarity-db.cjs
       - name: Install Chromium for browser tests
         run: npx playwright install --with-deps chromium
       - name: Run full browser session tests

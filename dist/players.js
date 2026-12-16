@@ -31,12 +31,19 @@
   updateCounts();}
  async function respond(id,decision){await social.api('friend-respond',{method:'POST',data:{id,decision}});await refresh({force:true});notify();}
  async function request(id){const result=await social.api('friend-request',{method:'POST',data:{id}});await refresh({force:true});notify();return result;}
+ function profileStats(stats){
+  if(!stats)return '';
+  const names=Object.fromEntries((window.GoFigureGames?.definitions||[]).map(g=>[g.id,g.name])),number=v=>Number.isSafeInteger(v)&&v>=0?v:0;
+  const favorite=(Array.isArray(stats.mostPlayed)?stats.mostPlayed:[]).filter(id=>names[id]).map(id=>names[id]).join(', ')||'—',best=Number.isInteger(stats.bestDayScore)&&stats.bestDayScore>=0&&stats.bestDayScore<=60?stats.bestDayScore+'/60':'—',streak=number(stats.longestStreak);
+  const rows=[['Most played',favorite],['Best day',best],['Longest streak',streak.toLocaleString()+' '+(streak===1?'day':'days')],['Games played',number(stats.gamesPlayed).toLocaleString()],['Perfect scores',number(stats.perfectGames).toLocaleString()]];
+  return '<section class="player-summary" aria-label="Player stats"><dl>'+rows.map(([label,value],i)=>'<div'+(!i?' class="player-summary-favorite"':'')+'><dt'+(label==='Best day'?' title="Best score after finishing all four scored games"':'')+'>'+label+'</dt><dd>'+esc(value)+'</dd></div>').join('')+'</dl></section>';
+ }
  async function openPlayer(id){
   if(!valid(id))return;const {d,body}=modal('Player profile');await social.ready;if(!d.isConnected)return;if(!social.user){signIn(body,'player:'+id);return;}const user=social.user.id;
   try{const p=await social.api('player-profile',{query:{id}});if(!d.isConnected||social.user?.id!==user)return;
    const title=d.querySelector('h2');title.textContent=p.name;
-   if(window.GoFigureAvatars){const identity=document.createElement('div');identity.className='avatar-public-heading';identity.innerHTML=window.GoFigureAvatars.render(p.avatar,p.name,'avatar-profile')+'<div></div>';title.before(identity);identity.lastElementChild.append(title);const xp=document.createElement('p');xp.className='player-experience';xp.textContent='Level '+p.experience.level+' · '+p.experience.xp.toLocaleString()+' XP';identity.lastElementChild.append(xp);window.GoFigureAvatars.bind(identity);}
-   body.innerHTML='<div class="player-profile-actions"></div><p class="player-status" role="status"></p><section class="player-earned"><h3>Achievements</h3></section>';
+   {const identity=document.createElement('div');identity.className='avatar-public-heading';identity.innerHTML=(window.GoFigureAvatars?.render(p.avatar,p.name,'avatar-profile')||'')+'<div></div>';title.before(identity);identity.lastElementChild.append(title);const xp=document.createElement('p');xp.className='player-experience';xp.textContent='Level '+p.experience.level+' · '+p.experience.xp.toLocaleString()+' XP';identity.lastElementChild.append(xp);window.GoFigureAvatars?.bind(identity);}
+   body.innerHTML='<div class="player-profile-actions"></div><p class="player-status" role="status"></p>'+profileStats(p.profileStats)+'<section class="player-earned"><h3>Achievements</h3></section>';
    window.GoFigureAvatars?.bind(body);const actions=body.querySelector('.player-profile-actions'),note=body.querySelector('.player-status');
    const button=(label,fn,quiet=false)=>{const b=document.createElement('button');b.type='button';b.textContent=label;if(quiet)b.className='player-quiet';b.onclick=async()=>{b.disabled=true;try{await fn();}catch(e){note.textContent=e.message;b.disabled=false;}};actions.append(b);};
    if(p.relationship==='self'){const a=document.createElement('a');a.href='/profile/';a.textContent='Your profile';actions.append(a);}
@@ -46,7 +53,7 @@
    else button('Add friend',async()=>{await request(id);openPlayer(id);});
    const earned=body.querySelector('.player-earned');
    if(!p.sharing){earned.insertAdjacentHTML('beforeend','<p>Achievements are private.</p>');}
-   else {const items=(p.achievements||[]).map(id=>awards.lookup(id)).filter(Boolean);earned.insertAdjacentHTML('beforeend',items.length?items.map(a=>'<article'+(awards.isHidden(a.id)?' class="is-hidden-achievement"':'')+'>'+awards.badge(a,true)+'<div><h4>'+esc(a.name)+'</h4>'+'<p>'+esc(a.description)+'</p><small>'+(awards.isHidden(a.id)&&p.relationship!=='self'?'<em>Hidden achievement · Find it to unlock it</em>':esc(a.unlock))+'</small>'+'</div></article>').join(''):'<p>No achievements yet.</p>');}
+   else {const items=awards.sortByRarity((p.achievements||[]).map(id=>awards.lookup(id)).filter(Boolean),p.achievementRarity);if(items.length>1&&items.some(a=>awards.rarity(a.id,p.achievementRarity,{earned:true})))earned.querySelector('h3').insertAdjacentHTML('afterend','<p class="player-rarity-order">Rarest first</p>');earned.insertAdjacentHTML('beforeend',items.length?items.map(a=>'<article'+(awards.isHidden(a.id)?' class="is-hidden-achievement"':'')+'>'+awards.badge(a,true)+'<div><h4>'+esc(a.name)+'</h4>'+awards.rarityLabel(a.id,p.achievementRarity,{earned:true})+'<p>'+esc(a.description)+'</p><small>'+(awards.isHidden(a.id)&&p.relationship!=='self'?'<em>Hidden achievement · Find it to unlock it</em>':esc(a.unlock))+'</small>'+'</div></article>').join(''):'<p>No achievements yet.</p>');if(items.length&&p.achievementRarity?.population>0)earned.insertAdjacentHTML('beforeend',awards.rarityHelp);}
   }catch{if(d.isConnected)error(body,()=>openPlayer(id));}
  }
  function openSearch(){const {d,body}=modal('Find players');if(!social.user){signIn(body,'search');return;}
