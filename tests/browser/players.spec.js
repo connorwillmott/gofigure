@@ -83,11 +83,11 @@ for(const width of [320,390,1280])test(`achievement rarity is readable and profi
  await page.locator('#game [data-player-id]').click();const d=page.getByRole('dialog',{name:'Maya',exact:true});
  await expect(d.locator('.player-earned h4')).toHaveText(['Full House · Level 2','Hat Trick','Peaked Early','Nailed It','First One Down']);
  await expect(d.locator('.achievement-rarity')).toHaveText(['Legendary','Rare','Rare','Uncommon','Common']);
- await expect(d.locator('.player-rarity-order')).toHaveText('Rarest first');await expect(d.locator('.is-hidden-achievement small')).toHaveText('Hidden achievement · Find it to unlock it');await expect(d).not.toContainText('Ace rounds 1–3');
+ await expect(d).not.toContainText('Rarest first');await expect(d.locator('.is-hidden-achievement small')).toHaveText('Hidden achievement · Find it to unlock it');await expect(d).not.toContainText('Ace rounds 1–3');
  await d.locator('.player-earned').scrollIntoViewIfNeeded();expect(await d.evaluate(el=>el.scrollWidth<=el.clientWidth)).toBe(true);
  for(const label of await d.locator('.achievement-rarity').all())expect(await label.evaluate(el=>el.scrollWidth<=el.clientWidth)).toBe(true);
  await page.screenshot({path:`outputs/achievement-rarity/profile-${width}.png`});
- await d.getByText('About rarity',{exact:true}).click();await expect(d.locator('.achievement-rarity-help p')).toBeVisible();await expect(d).toContainText('Each level is counted separately');expect(f.errors).toEqual([]);
+ await expect(d.getByText('About rarity',{exact:true})).toHaveCount(0);expect(f.errors).toEqual([]);
 });
 test('unknown rarity keeps profiles usable with no invented labels or reordering',async({page})=>{
  await fixture(page,{pending:false});await page.locator('#game [data-player-id]').click();const d=page.getByRole('dialog',{name:'Maya',exact:true});await expect(d.locator('.player-earned h4')).toHaveText(['First One Down','Peaked Early']);await expect(d.locator('.achievement-rarity')).toHaveCount(0);await expect(d.locator('.player-rarity-order')).toHaveCount(0);await expect(d.getByText('About rarity',{exact:true})).toHaveCount(0);

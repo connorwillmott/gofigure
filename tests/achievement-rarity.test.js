@@ -25,7 +25,7 @@ test('public snapshot whitelist includes only approved IDs and no identities or 
 test('own profile labels earned tier and next tier separately while keeping hidden badges locked',()=>{
  const rarity=snapshot({'first-one-down':1000,'repeat-performance':600,'repeat-performance-level-10':100,'repeat-performance-level-25':20,'repeat-performance-level-50':0});
  const html=a.render({completedGames:30,perfectGames:26,rarity});
- assert.match(html,/Legendary/);assert.match(html,/Common/);assert.match(html,/About rarity/);assert.doesNotMatch(html,/Peaked Early|Any Movement\?/);
+ assert.match(html,/Legendary/);assert.match(html,/Common/);assert.doesNotMatch(html,/About rarity/);assert.doesNotMatch(html,/Peaked Early|Any Movement\?/);
  const featured=html.split('achievement-featured')[1].split('</div></div>')[0];assert.ok(featured.indexOf('Repeat Performance')<featured.indexOf('First One Down'));assert.match(featured,/rarity-legendary/);
  assert.doesNotMatch(a.render(),/achievement-rarity rarity-/);
 });
