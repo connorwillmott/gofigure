@@ -39,7 +39,7 @@
   else if(!root.document.querySelector('.player-tools')){const tools=root.document.createElement('div');tools.className='hub-shell home-player-tools-placeholder';tools.innerHTML='<nav class="player-tools" aria-hidden="true"><span class="home-tool-slot">'+line('')+'</span><span class="home-tool-slot">'+line('')+'</span></nav>';root.document.querySelector('.hub-mast').after(tools);}
   pending=true;root.document.body.classList.add('home-layout-pending');root.document.body.classList.toggle('day-complete',mode==='complete');root.document.body.classList.toggle('is-choosing-four',mode==='picker');
   const intro=root.document.querySelector('.hub-intro'),total=root.document.querySelector('#daily-total'),share=root.document.querySelector('#share-day');
-  intro.querySelector('h1').textContent=mode==='complete'?(day>=LAUNCH&&!implicit?'Your four, finished':'Done for today'):mode==='picker'?'Pick your four':'Today’s games';
+  intro.querySelector('h1').textContent=mode==='complete'?(day>=LAUNCH&&!implicit?'Your four:':'Done for today'):mode==='picker'?'Pick your four':'Today’s games';
   intro.querySelector(':scope > p').hidden=mode==='complete';
   if(owner()==='guest'&&mode==='picker'&&!intro.querySelector('.guest-play-note'))intro.querySelector('.home-intro-title').insertAdjacentHTML('beforeend','<p class="guest-play-note">No account needed</p>');
   if(mode==='games')intro.querySelector(':scope > p').textContent=day>=LAUNCH?(implicit?'All available games count today.':'Your four count toward today’s score. Extras are for fun.'):'Pick a game. Five rounds each.';

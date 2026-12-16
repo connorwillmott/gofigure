@@ -142,7 +142,7 @@
     }
     if(bar){
       bar.hidden=!complete;
-      bar.querySelector('.day-finish-label').textContent=summary.games.length===4?'Your four, finished':'Your games, finished';
+      bar.querySelector('.day-finish-label').textContent=summary.games.length===4?'Your four:':'Your games:';
       bar.querySelector('[data-day-points]').textContent=`${summary.points} / ${summary.possible}`;
       bar.querySelector('#share-all-scores').onclick=()=>{
         if(!shareDailyScores(games,date,{status:results.querySelector('#copy-status'),field:results.querySelector('#share-text'),from:'scorecard',requireComplete:true})){

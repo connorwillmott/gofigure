@@ -25,7 +25,7 @@
     total.classList.toggle('home-day-finish',complete);
     document.body.classList.toggle('day-complete',complete);
     const intro=document.querySelector('.hub-intro');
-    intro.querySelector('h1').textContent=complete?(shownDate>=selection?.LAUNCH&&!selection?.read(shownDate)?.implicit?'Your four, finished':'Done for today'):'Today’s games';
+    intro.querySelector('h1').textContent=complete?(shownDate>=selection?.LAUNCH&&!selection?.read(shownDate)?.implicit?'Your four:':'Done for today'):'Today’s games';
     intro.querySelector(':scope > p').textContent=shownDate>=selection?.LAUNCH?(selection?.read(shownDate)?.implicit?'All available games count today.':'Your four count toward today’s score. Extras are for fun.'):'Pick a game. Five rounds each.';
     intro.querySelector(':scope > p').hidden=complete;
     total.querySelector('.daily-total-label').hidden=complete;

@@ -1,0 +1,9 @@
+const {test,expect}=require('@playwright/test'),{fixture}=require('../helpers/completed-standing.cjs'),fs=require('node:fs'),path=require('node:path');
+const output=path.resolve(__dirname,'../../outputs/finished-density');
+for(const width of [320,390,1280])test(`completed rows stay compact and their skeleton matches at ${width}px`,async({page})=>{
+ await fixture(page,{width});await page.goto('/');await expect(page.locator('body')).toHaveClass(/day-complete/);await expect(page.locator('.hub-intro h1')).toHaveText('Your four:');await expect(page.locator('#daily-points')).toHaveText('46 / 60');
+ const rows=page.locator('#daily-games .game-tile');await expect(rows).toHaveCount(6);const heights=await rows.evaluateAll(items=>items.map(e=>e.getBoundingClientRect().height));for(const h of heights)expect(h).toBeLessThanOrEqual(width===320?92:70);
+ for(const action of await rows.locator('.game-action').all())expect((await action.boundingBox()).height).toBeGreaterThanOrEqual(44);for(const theme of await rows.locator('.game-identity p').all())await expect(theme).not.toBeEmpty();expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
+ fs.mkdirSync(output,{recursive:true});if(width===390)await page.locator('#daily-games').screenshot({path:path.join(output,'phone-complete.png')});if(width===1280)await page.screenshot({path:path.join(output,'desktop-complete.png'),fullPage:true});
+ await page.evaluate(()=>GoFigureHomeLoading.show());await expect(page.locator('body')).toHaveClass(/home-layout-pending/);await expect(page.locator('.hub-intro h1')).toHaveText('Your four:');const loading=await rows.evaluateAll(items=>items.map(e=>e.getBoundingClientRect().height));expect(loading).toHaveLength(heights.length);loading.forEach((h,i)=>expect(Math.abs(h-heights[i])).toBeLessThanOrEqual(2));if(width===390)await page.locator('#daily-games').screenshot({path:path.join(output,'phone-skeleton.png')});
+});

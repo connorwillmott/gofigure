@@ -10,3 +10,10 @@ test('shared view keys normalize Global to today and distinguish date ranges wit
 test('Yesterday score disclosures do not inherit Today expansion',()=>{const data={start:'2026-12-15',end:'2026-12-15'};assert.notEqual(scores.viewKey('world','all','today',data),scores.viewKey('world','all','yesterday',data));});
 
 test('each historical day keeps its own score disclosures',()=>{const keys=Array.from({length:8},(_,n)=>scores.viewKey('world','all',n===0?'today':n===1?'yesterday':String(n)));assert.equal(new Set(keys).size,8);});
+
+test('past-day Global medals use the real final tied rank and keep numeric ranks',()=>{
+ const view={scope:'world',day:'yesterday',data:{start:'2026-12-15',end:'2026-12-15'},today:'2026-12-16'};
+ const medals=[1,2,2,4].map(rank=>scores.rank({rank,played:4},view)).join('');assert.equal((medals.match(/Gold medal/g)||[]).length,1);assert.equal((medals.match(/Silver medal/g)||[]).length,2);assert.doesNotMatch(medals,/Bronze medal/);assert.match(scores.rank({rank:3,played:4},view),/Bronze medal/);assert.match(medals,/podium-number">2/);
+ for(const change of [{day:'today'},{scope:'friends'},{data:{start:'2026-12-16',end:'2026-12-16'}},{data:{start:'2026-12-14',end:'2026-12-15'}}])assert.equal(scores.rank({rank:1,played:4},{...view,...change}),'1');
+ assert.equal(scores.rank({rank:1,played:0},view),'1');assert.equal(scores.rank({rank:4,played:4},view),'4');assert.equal(scores.rank({rank:'<img>'},view),'&lt;img&gt;');
+});

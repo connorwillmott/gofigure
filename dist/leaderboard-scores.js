@@ -10,6 +10,13 @@
   if(row.games.reduce((n,g)=>n+g.points,0)!==row.points||row.games.reduce((n,g)=>n+g.played,0)!==row.played)return [];
   return [...row.games].sort((a,b)=>ids.indexOf(a.game)-ids.indexOf(b.game));
  }
+ function rank(row,{scope='friends',day='today',data={},today=new Intl.DateTimeFormat('en-CA',{timeZone:'America/Los_Angeles',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date())}={}){
+  const value=esc(row.rank??'—'),place=row.rank;
+  const final=scope==='world'&&['yesterday','2','3','4','5','6','7'].includes(day)&&data.start===data.end&&/^\d{4}-\d{2}-\d{2}$/.test(data.end||'')&&data.end<today;
+  if(!final||!Number.isInteger(place)||place<1||place>3||!(row.played>0))return value;
+  const label=['','Gold','Silver','Bronze'][place],fill=['','#ffd34b','#c6ccd7','#d7a16c'][place];
+  return '<span class="leaderboard-podium-rank"><span class="leaderboard-podium-number">'+value+'</span><svg class="leaderboard-podium-medal" viewBox="0 0 20 24" role="img" aria-label="'+label+' medal"><path d="M4 1h5l4 9-5 2zM11 1h5l-4 11-5-2z" fill="var(--paper)" stroke="currentColor" stroke-width="1.1" stroke-linejoin="round"/><circle cx="10" cy="15" r="7" fill="'+fill+'" stroke="currentColor" stroke-width="1.1"/><path d="m10 11 1.05 2.2 2.45.35-1.75 1.7.4 2.4L10 16.5l-2.15 1.15.4-2.4-1.75-1.7 2.45-.35Z" fill="currentColor"/></svg></span>';
+ }
  function viewKey(scope,game,period,data={}){
   const today=new Intl.DateTimeFormat('en-CA',{timeZone:'America/Los_Angeles',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
   return JSON.stringify([scope,game,scope==='world'?(['yesterday','2','3','4','5','6','7'].includes(period)?period:'today'):period,data.start||today,data.end||today]);
@@ -23,5 +30,5 @@
  function bind(host,expanded=new Set()){
   host.querySelectorAll('[data-score-key]').forEach(button=>{const panel=host.querySelector('#'+button.getAttribute('aria-controls'));if(!panel)return;button.onclick=()=>{const open=button.getAttribute('aria-expanded')!=='true';button.setAttribute('aria-expanded',String(open));panel.hidden=!open;if(open){expanded.add(button.dataset.scoreKey);const list=panel.querySelector('.leaderboard-game-list');if(!root?.matchMedia?.('(prefers-reduced-motion: reduce)').matches)list?.animate?.([{opacity:0,transform:'translateY(-3px)'},{opacity:1,transform:'none'}],{duration:140,easing:'ease-out'});}else expanded.delete(button.dataset.scoreKey);};});
  }
- return {games,viewKey,score,bind};
+ return {games,viewKey,rank,score,bind};
 });

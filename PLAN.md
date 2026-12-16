@@ -457,3 +457,11 @@
 - User approved deployment of the reviewed friction tracking, seven-day Global history, larger leaderboard/caret expansion, skeleton loading, scorecard button fix and shorter Pop Culture themes.
 - Applied `20261216160307_leaderboard_seven_day_history` in GoFigure Supabase before the app rollout. It extends only read-only Global history; opt-outs, blocking, scored totals and service-only invoker permissions remain intact. No scores, game content, account settings or authentication configuration changed. Security advisories show no change from the pre-release baseline.
 - Synced the History, Nature & Science and Pop Culture loader source templates with the published assets, so regenerated builds retain the failure tracking. Added the seven-day database regression to CI. Content publication checks, clean database replay, 378 unit/API checks and 86 focused phone/desktop browser cases pass.
+
+
+### December 16 — podium medals and compact completed-day summary
+
+- Added the approved gold/silver/bronze medal marks beside final Global ranks 1–3. Compact and full views share the renderer. Tied ranks receive the same medal, with competition-ranking gaps preserved. Today, weekly Friends totals, invalid dates and unplayed rows receive no medal; no extra outcome sentence or new achievement is added.
+- Tightened only the completed-day game list: removed nested list gaps, reduced row minimum height from 84 to 66px, and tightened the for-fun section divider. Themes, readable type and 44px Review/Play tap targets remain. At 320px, naturally wrapped names can use a taller row.
+- Changed the finished-day heading and its loading placeholder to “Your four:”, including the shared finished-score summary label. The compact skeleton shares the real row grid and theme-line sizing; tests compare loading and finished row heights within 2px at phone and desktop sizes. Leaderboard skeleton columns also match the medal/rank column widths.
+- Validation: 379 unit/API checks and 63 focused browser checks pass. The previous release's full GitHub run 88 also passed, including all 700 browser cases, reviewed handoff playthroughs and database/content checks. No game questions, scores or account settings changed in this follow-up.

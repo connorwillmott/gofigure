@@ -176,11 +176,11 @@
 .day-complete #daily-total #daily-streak p{display:block;gap:0;margin:0;font-size:13px;opacity:.8}
 .day-complete .home-play-area{display:block}
 .day-complete .home-play-area #daily-games{min-height:0;gap:0;padding:0 16px;background:var(--paper);color:var(--ink)}
-.day-complete #daily-games .game-tile{display:grid;grid-template-columns:minmax(0,1fr) 64px 76px;gap:12px;padding:7px 0;min-height:84px;border:0;background:transparent}
+.day-complete #daily-games .game-tile{display:grid;grid-template-columns:minmax(0,1fr) 64px 76px;gap:12px;padding:8px 0;min-height:66px;border:0;background:transparent}
 .day-complete #daily-games .game-tile+.game-tile{border-top:1px solid #2339bd40}
 .day-complete #daily-games :is(.game-icon,.game-status>span,.score-history-link,.game-action>span){display:none}
 .day-complete #daily-games .game-identity{grid-column:1;grid-row:1}
-.day-complete #daily-games .game-identity h2{font-size:18px;margin:0 0 4px;opacity:1;letter-spacing:0}
+.day-complete #daily-games .game-identity h2{font-size:18px;margin:0 0 2px;opacity:1;letter-spacing:0}
 .day-complete #daily-games .game-status{grid-column:2;grid-row:1;justify-content:flex-end;opacity:1}
 .day-complete #daily-games .game-score{font-size:18px;font-weight:650;letter-spacing:0}
 .day-complete #daily-games .game-action{grid-column:3;grid-row:1;min-width:0;min-height:44px;padding:8px 0;border:0;justify-content:flex-end;text-decoration:underline;text-underline-offset:4px;font-size:14px;font-weight:500;background:transparent}
@@ -264,10 +264,10 @@
 .leaderboard-table-loading>table{visibility:hidden}
 .leaderboard-day-skeleton{min-height:210px;color:var(--ink);display:flex;flex-direction:column}
 .leaderboard-table-loading>.leaderboard-day-skeleton{position:absolute;inset:0;min-height:0}
-.leaderboard-placeholder-head{display:grid;grid-template-columns:36px minmax(0,1fr) 58px;gap:8px;padding:0 6px 9px;font-size:10px;line-height:1.4;text-transform:uppercase;border-bottom:1px solid #2339bd40}
+.leaderboard-placeholder-head{display:grid;grid-template-columns:var(--leaderboard-rank-width,42px) minmax(0,1fr) var(--leaderboard-score-width,76px);gap:0;padding:0 var(--leaderboard-cell-pad,5px) 9px;font-size:10px;line-height:1.4;text-transform:uppercase;border-bottom:1px solid #2339bd40}
 .leaderboard-placeholder-head>span:last-child{text-align:right}
 .leaderboard-placeholder-rows{flex:1;display:grid;grid-template-rows:repeat(var(--skeleton-rows),minmax(0,1fr))}
-.leaderboard-placeholder-row{display:grid;grid-template-columns:36px minmax(0,1fr) 58px;gap:8px;align-items:center;padding:13px 6px;border-bottom:1px solid #2339bd40;min-height:64px;box-sizing:border-box}
+.leaderboard-placeholder-row{display:grid;grid-template-columns:var(--leaderboard-rank-width,42px) minmax(0,1fr) var(--leaderboard-score-width,76px);gap:0;align-items:center;padding:13px var(--leaderboard-cell-pad,5px);border-bottom:1px solid #2339bd40;min-height:60px;box-sizing:border-box}
 .leaderboard-table-loading .leaderboard-placeholder-row{min-height:0}
 .leaderboard-placeholder-row>.skeleton-line:last-child{width:46px;justify-self:end}
 .leaderboard-placeholder-person{display:flex;gap:10px;align-items:center;min-width:0}
@@ -283,3 +283,17 @@
 .leaderboard-preview .leaderboard-options{font-size:12px;font-weight:500;text-decoration:underline;text-underline-offset:3px}
 .leaderboard-limit{font-size:12px;margin:8px 0 0}
 @media(prefers-reduced-motion:reduce){.leaderboard-more svg{transition:none}}
+
+/* Finished games use compact rows; the cached loading layout uses the same grid. */
+.day-complete #daily-games .game-menu{gap:0}
+.day-complete #daily-games .game-group-heading{margin-bottom:6px}
+.day-complete #daily-games .for-fun-games{margin-top:12px;padding-top:12px}
+.leaderboard-podium-rank{display:inline-flex;align-items:center;gap:4px;white-space:nowrap}
+.leaderboard-podium-number{display:block;min-width:8px}
+.leaderboard-podium-medal{display:block;flex:none;width:20px;height:24px;color:var(--ink,#2339bd)}
+.leaderboard-preview th:first-child{width:42px}
+.friends-board th:first-child{width:44px}
+
+.leaderboard-preview{--leaderboard-rank-width:42px;--leaderboard-score-width:76px;--leaderboard-cell-pad:5px}
+.friends-panel{--leaderboard-rank-width:44px;--leaderboard-score-width:104px;--leaderboard-cell-pad:6px}
+.day-complete.home-layout-pending #daily-games .game-identity p:has(.skeleton-theme){display:flow-root;min-height:1.35em}
