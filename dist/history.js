@@ -5,12 +5,12 @@
 })(typeof globalThis === 'undefined' ? this : globalThis, function() {
   const STORAGE_KEY = 'go-figure-history-v1';
   const gamePatterns = {
-    country: /^(?:RF-\d{3,}|(?:THEME|RUNWAY)-[a-z0-9-]+)$/,
-    nfl: /^NFL-\d{3,}$/,
-    pop: /^POP-\d{3,}$/,
-    mlb: /^MLB-\d{3,}$/,
-    history: /^HIS-\d{3,}$/,
-    nature: /^NAT-\d{3,}$/
+    country: /^(?:RF-\d{3,}|(?:THEME|RUNWAY)-[a-z0-9-]+|GF60-WORLD-\d{2})$/,
+    nfl: /^(?:NFL-\d{3,}|GF60-NFL-\d{2})$/,
+    pop: /^(?:POP-\d{3,}|GF60-POP-\d{2})$/,
+    mlb: /^(?:MLB-\d{3,}|GF60-MLB-\d{2})$/,
+    history: /^(?:HIS-\d{3,}|GF60-HISTORY-\d{2})$/,
+    nature: /^(?:NAT-\d{3,}|GF60-NATURE-\d{2})$/
   };
   const empty = () => ({version: 1, records: {}});
   const keyFor = (game, edition, release) => release || `${game}:${edition}`;
@@ -51,6 +51,13 @@
       for (const value of Object.values(saved.records)) {
         const record = cleanRecord(value);
         if (record) history.records[keyFor(record.game, record.edition, record.release)] = record;
+      }
+      // An accepted result and the device save can refer to the same play.
+      // Keep distinct dated releases, but never count the import a second time.
+      for (const record of Object.values(history.records)) {
+        if (!record.release) continue;
+        const local = keyFor(record.game, record.edition);
+        if (history.records[local]?.imported) delete history.records[local];
       }
       return history;
     } catch { return empty(); }
@@ -114,9 +121,13 @@
     };
   }
   function savedIdentity(key) {
-    let match = /^go-figure-country-v([1-5])-(RF-\d{3,}|(?:THEME|RUNWAY)-[a-z0-9-]+?)(?:-r(\d+))?$/.exec(key);
-    if (match) return {game: 'country', edition: match[2], saveRank: Number(match[1]) * 1000000 + Number(match[3] || 0)};
-    match = /^go-figure-(football|pop|mlb|history|nature)-v(\d+)-((?:NFL|POP|MLB|HIS|NAT)-\d{3,})$/.exec(key);
+    // Parse the storage wrapper here. The same category rules validate both
+    // imported saves and dated records received from the account.
+    let match = /^go-figure-country-v([1-5])-(.+?)(?:-r(\d+))?$/.exec(key);
+    if (match && validIdentity('country', match[2])) {
+      return {game: 'country', edition: match[2], saveRank: Number(match[1]) * 1000000 + Number(match[3] || 0)};
+    }
+    match = /^go-figure-(football|pop|mlb|history|nature)-v(\d+)-(.+)$/.exec(key);
     if (!match) return null;
     const game = {football: 'nfl', pop: 'pop', mlb: 'mlb', history: 'history', nature: 'nature'}[match[1]];
     return validIdentity(game, match[3]) ? {game, edition: match[3], saveRank: Number(match[2])} : null;
@@ -142,6 +153,9 @@
       }
     } catch { return {imported: 0, available: false}; }
     const history = read(storage);
+    for (const record of Object.values(history.records)) {
+      if (record.release) delete candidates[keyFor(record.game, record.edition)];
+    }
     let imported = 0;
     for (const [id, candidate] of Object.entries(candidates)) {
       const existing = history.records[id];

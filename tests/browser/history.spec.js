@@ -64,3 +64,48 @@ test('review previews do not write scores or streaks',async({page})=>{
  await prepare(page);await page.goto('/world/?review=1&game=THEME-cities-and-countryside');await page.getByRole('button',{name:'Start puzzle',exact:true}).click();for(let i=0;i<5;i++){await page.getByRole('button',{name:'Give up',exact:true}).click();await page.getByRole('button',{name:i===4?'See score':'Next round',exact:true}).click();}
  await expect(page.locator('[data-daily-streak]')).toHaveCount(0);expect(await page.evaluate(()=>localStorage.getItem('go-figure-history-v1'))).toBeNull();await page.goto('/');await expect(page.locator('#daily-streak .history-streak-current strong')).toHaveText('0');expect(await page.evaluate(()=>window.GoFigureHistory.stats(localStorage,'country').played)).toBe(0);
 });
+
+test('a returning guest keeps the streak from the last legacy History game into the new batch', async ({page}, testInfo) => {
+  await page.setViewportSize({width:390,height:844});
+  await page.emulateMedia({reducedMotion:'reduce'});
+  await page.route('https://**/*', route => route.abort());
+  await page.route('**/social-config.js*', route => route.fulfill({contentType:'text/javascript',body:'window.GoFigureSocialConfig={enabled:false}'}));
+  await page.route('**/analytics.js*', route => route.fulfill({contentType:'text/javascript',body:'window.GoFigureAnalytics={track(){}}'}));
+  await page.addInitScript(() => {
+    const day = localStorage.getItem('fixture-day') || '2026-12-18';
+    const RealDate = Date;
+    window.Date = class extends RealDate {
+      constructor(...args) { super(...(args.length ? args : [day + 'T20:00:00Z'])); }
+      static now() { return RealDate.parse(day + 'T20:00:00Z'); }
+    };
+    localStorage.setItem('gofigure-four-format-note-v1', 'done');
+    localStorage.setItem('gofigure-how-to-play-seen-v1-pop-culture', 'seen');
+    localStorage.setItem('gofigure-daily-four-v1:' + day, JSON.stringify({
+      date: day, games: ['country','history','nature','nfl'], locked: true
+    }));
+  });
+  for (const [index, day] of ['2026-12-18','2026-12-19'].entries()) {
+    if (index) await page.evaluate(day => localStorage.setItem('fixture-day', day), day);
+    await page.goto('/history/');
+    await page.locator('#start').click();
+    const answer = await page.evaluate(async () => (await window.GoFigureCatalog).payload.questions[0].answer);
+    await page.getByText(answer, {exact:true}).first().click();
+    await page.locator('#next').click();
+    for (let round = 1; round < 5; round++) {
+      await page.locator('#give-up').click();
+      await page.locator('#next').click();
+    }
+    await expect(page.locator('[data-final-score]')).toHaveText('2');
+    await page.reload();
+    await expect(page.locator('[data-daily-streak]')).toContainText((index+1) + '-day streak');
+    await page.locator('#review-answers').click();
+    await page.locator('[data-score-history=history]').click();
+    await expect(page.locator('.history-stat-totals dd').first()).toHaveText(String(index+1));
+    await expect(page.locator('.history-stat-totals dd').nth(1)).toHaveText('2.0');
+    await expect(page.locator('.history-longest strong')).toHaveText(index ? '2 days' : '1 day');
+    await page.screenshot({path:testInfo.outputPath('history-' + day + '.png')});
+    await page.goto('/');
+    await expect(page.locator('#daily-points')).toHaveText('2 / 60');
+    await expect(page.locator('#daily-streak .history-streak-current strong')).toHaveText(String(index+1));
+  }
+});

@@ -189,3 +189,53 @@ test('a three-day run, missed day and return retain played markers without joini
  assert.deepEqual(result.week.map(day=>day.played),[false,false,true,true,true,false,true]);
  assert.equal(history.stats(store,'country','2026-12-11T20:00:00Z').played,4);
 });
+
+test('every scheduled edition survives save import, dated completion and reload', () => {
+  const games = require('../dist/games.js');
+  for (const {id: game, calendar} of games.definitions) {
+    const schedule = require('../dist' + calendar);
+    for (const {date} of schedule.releaseSchedule || schedule.releases) {
+      const {edition, file} = games.releaseFor(game, schedule, date);
+      const key = games.storageKey(game, edition, require('../dist' + file));
+      const store = storage({[key]: save()});
+      const at = date + 'T20:00:00Z';
+      assert.equal(history.importSavedCompletions(store).imported, 1, key);
+      assert.equal(history.streak(store, at).current, 0, key);
+      assert.equal(finish(store, {game, edition, date, now: at, score: 15})?.date, date, key);
+      assert.equal(history.importSavedCompletions(store).imported, 0, key);
+      assert.equal(history.stats(store, game, at).played, 1, key);
+      assert.equal(history.streak(store, at).current, 1, key);
+    }
+  }
+});
+
+test('new editions respect revisions, category boundaries and review namespaces', () => {
+  const store = storage({
+    'go-figure-country-v5-GF60-WORLD-01': save(),
+    'go-figure-country-v5-GF60-WORLD-01-r2': save([0, 0, 0, 0, 0]),
+    'go-figure-football-v1-GF60-MLB-01': save(),
+    'go-figure-pop-v1-GF60-POP-01-extra': save(),
+    'review-go-figure-nature-v1-GF60-NATURE-01': save(),
+    'other-account:go-figure-history-v1-GF60-HISTORY-01': save()
+  });
+  assert.equal(history.importSavedCompletions(store).imported, 1);
+  assert.equal(history.stats(store, 'country').best, 0);
+  assert.equal(finish(store, {game: 'history', edition: 'GF60-NATURE-01'}), null);
+  assert.equal(finish(store, {game: 'history', edition: 'GF60-HISTORY-1'}), null);
+});
+
+test('an accepted account result for a new edition takes precedence over a local completion', () => {
+  const record = {game: 'history', edition: 'GF60-HISTORY-04', date: '2026-12-19',
+    completedAt: '2026-12-19T20:00:00Z', score: 9, release: 'history:2026-12-19'};
+  const store = storage({[history.STORAGE_KEY]: JSON.stringify({version: 1, records: {[record.release]: record}})});
+  const {game, edition, date, completedAt: at} = record;
+  store.setItem('go-figure-history-v1-GF60-HISTORY-04', save());
+  assert.equal(history.importSavedCompletions(store).imported, 0);
+  assert.equal(finish(store, {game, edition, date, now: at, score: 15}).score, 9);
+  // A previous client may already have stored both entries.
+  const duplicate = {game, edition, date: null, completedAt: null, imported: true, score: 15};
+  store.setItem(history.STORAGE_KEY, JSON.stringify({version: 1, records: {record, duplicate}}));
+  assert.equal(history.stats(store, game, at).played, 1);
+  assert.equal(history.stats(store, game, at).best, 9);
+  assert.equal(history.streak(store, at).current, 1);
+});
