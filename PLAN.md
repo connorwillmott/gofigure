@@ -1,5 +1,12 @@
 # Go Figure roadmap
 
+## December 17 — Release 1, local review only
+
+- Personal history recognizes all six GF60 edition formats. An accepted result takes precedence over a matching imported device save. An undated save still cannot establish a streak.
+- The sharing checks follow the visible scorecard controls, including Review answers on a completed day. Independent calendar checks can finish even when a browser test fails.
+- The daily reminder tracks consecutive coverage across all six categories, including required sports pickers. The first gaps in this checkout are December 22 for History and December 24 for Nature & Science. No calendars, approvals, scoring rules or game files changed.
+- Local checks passed for all 199 scheduled identities, 152 dated playthroughs, the signed-in six-game fixture, 110 focused browser cases, 389 unit/API tests and six schedule tests. Issue operations were simulated. No deployment or remote changes.
+
 ## December 17 — exclusive badge visibility correction
 
 - User clarified that First to Sixty must not appear as an achievable goal for everyone else. Hide this exclusive badge from all locked collections, Within reach and unearned rarity lists. It appears only once earned by the verified winner, including their shared earned profile. Clean Sweep remains available to everyone. No database, award eligibility or scoring change is required; release as a small follow-up to the approved push.

@@ -2,39 +2,42 @@ name: Daily game release runway
 
 on:
   schedule:
-    - cron: "0 17 * * 1"
+    - cron: "0 17 * * *"
   workflow_dispatch:
 
 permissions:
   contents: read
   issues: write
 
+concurrency: daily-game-release-runway
+
 jobs:
   check-runway:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Check scheduled editions
+      - name: Check all six public calendars
         id: runway
-        continue-on-error: true
-        run: python3 scripts/release_schedule.py check --warning-days 14
-      - name: Open a review reminder when runway is low
-        if: steps.runway.outcome == 'failure'
+        run: |
+          set -eo pipefail
+          python3 scripts/release_schedule.py check --warning-days 14 --github-output "$GITHUB_OUTPUT" |
+            tee "$RUNNER_TEMP/runway.md" >> "$GITHUB_STEP_SUMMARY"
+      - name: Maintain one reminder for short schedules
         env:
           GH_TOKEN: ${{ github.token }}
+          LOW: ${{ steps.runway.outputs.low }}
         run: |
-          issue_number=$(gh issue list --state open --json number,title --jq '[.[] | select(.title == "Review Go Figure daily release queue")][0].number // ""')
-          if [ -z "$issue_number" ]; then
-            gh issue create \
-              --title "Review Go Figure daily release queue" \
-              --body "The approved daily game schedule has fewer than 14 days remaining. Review and approve the next weekly batch at the local edition review page, prepare release dates, then commit the queue and manifest to main."
-          fi
-      - name: Close the reminder after the queue is replenished
-        if: steps.runway.outcome == 'success'
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          issue_number=$(gh issue list --state open --json number,title --jq '[.[] | select(.title == "Review Go Figure daily release queue")][0].number // ""')
-          if [ -n "$issue_number" ]; then
-            gh issue close "$issue_number" --comment "The daily release schedule has at least 14 days of runway again."
+          set -eu
+          title="Review Go Figure daily release queue"
+          body="$RUNNER_TEMP/runway.md"
+          issue=$(gh issue list --state open --search "\"$title\" in:title" --json number,title \
+            --jq '[.[] | select(.title == "Review Go Figure daily release queue")][0].number // ""')
+          if [ "$LOW" = true ]; then
+            if [ -n "$issue" ]; then
+              gh issue edit "$issue" --body-file "$body"
+            else
+              gh issue create --title "$title" --body-file "$body"
+            fi
+          elif [ "$LOW" = false ] && [ -n "$issue" ]; then
+            gh issue close "$issue" --comment "All six categories have at least 14 consecutive days scheduled again."
           fi

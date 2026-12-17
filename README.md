@@ -46,6 +46,11 @@ The page opens at `http://127.0.0.1:8765/tools/review/`. Keep the terminal open 
 - Approve at least 14 editions before preparing the first schedule, so the launch starts with a two-week runway.
 - In the review page, choose **Prepare release dates**. The first game is assigned for the next day; new approvals append after already scheduled editions.
 - Commit the changed review files and `dist/content/manifest.json` to `main`. Vercel deploys the update, and the app selects one approved edition per date at midnight Pacific. There is no daily deploy.
-- GitHub Actions checks the scheduled runway each Monday and opens a reminder issue when fewer than 14 releases remain. It closes that issue after the schedule is replenished.
+
+## Daily availability across all six games
+
+Run `python3 scripts/release_schedule.py check` to see coverage starting today in Pacific time. Each category stops at its first missing date, game file or required sports picker. The report also shows the first dates with fewer than six and fewer than four games. This command does not schedule content.
+
+GitHub Actions checks daily and keeps one reminder open while any category has fewer than 14 consecutive days. The local check returns 1 for short coverage. Catalog validation uses `--warning-days 0` so a short schedule alone does not block a fix.
 
 The 100 existing editions remain available for review and archive access. Once a date-based release schedule begins, the app does not silently recycle old daily games. If the schedule is empty for a date, the app says the next game is not scheduled.

@@ -9,6 +9,18 @@ permissions:
   contents: read
 
 jobs:
+  schedules:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Test availability warnings and validate the calendars
+        run: |
+          python3 -m unittest discover -s tests -p test_release_schedule.py -v
+          python3 scripts/release_schedule.py check --warning-days 0
+
   validate:
     runs-on: ubuntu-latest
     steps:
@@ -48,6 +60,8 @@ jobs:
           python3 -m unittest discover -s tests -p test_prepared_120_publication.py -v
           python3 -m unittest discover -s tests -p test_sports_calendar_revision.py -v
           python3 -m unittest discover -s tests -p test_nature_corrections.py -v
+      - name: Validate source catalog
+        run: python3 scripts/catalog.py validate
       - name: Install pinned dependencies
         run: npm ci --no-audit --no-fund
       - name: Run unit tests
@@ -68,14 +82,13 @@ jobs:
           node tools/test-global-days-db.cjs
           node tools/test-achievement-rarity-db.cjs
       - name: Install Chromium for browser tests
+        id: browser-install
         run: npx playwright install --with-deps chromium
       - name: Run full browser session tests
         run: npm run test:browser
       - name: Play reviewed handoff editions through dated public catalogs
+        if: ${{ !cancelled() && steps.browser-install.outcome == 'success' }}
         run: GF60_BROWSER=chromium node tools/test-gofigure60.cjs
       - name: Check profile pictures with isolated accounts
+        if: ${{ !cancelled() && steps.browser-install.outcome == 'success' }}
         run: node tools/test-avatar-session.cjs
-      - name: Validate source catalog
-        run: python3 scripts/catalog.py validate
-      - name: Validate release schedule
-        run: python3 scripts/release_schedule.py check --warning-days 0

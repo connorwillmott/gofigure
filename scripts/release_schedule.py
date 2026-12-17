@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build the immutable daily schedule from the approved local release queue."""
+"""Prepare World releases or check availability across all public calendars."""
 
 import argparse
 import json
@@ -117,29 +117,96 @@ def prepare_release_schedule():
     return manifest
 
 
-def release_runway(manifest, today=None):
-    today = today or datetime.now(ZoneInfo(manifest.get("timeZone", TIME_ZONE))).date()
-    if manifest.get("releaseStartDate"):
-        remaining = [date.fromisoformat(item["date"]) for item in manifest.get("releaseSchedule", [])
-                     if date.fromisoformat(item["date"]) >= today]
-        return len(set(remaining)), max(remaining, default=None)
-    start = date.fromisoformat(manifest["cycleStartDate"])
-    count = len(manifest.get("editions", []))
-    end = start + timedelta(days=count - 1)
-    days = max(0, (end - today).days + 1)
-    return days, end if days else None
+# Checked against the public game definitions in test_release_schedule.py.
+CALENDARS = {
+    "World": "content/manifest.json",
+    "Pop Culture": "pop/schedule.json",
+    "History": "history/schedule.json",
+    "Nature & Science": "nature/schedule.json",
+    "NFL": "nfl/schedule.json",
+    "MLB": "mlb/schedule.json",
+}
 
 
-def check_release_runway(warning_days=14):
-    manifest = read_json(MANIFEST_PATH)
-    validate_manifest_schedule(manifest)
-    days, final_date = release_runway(manifest)
-    end_label = final_date.isoformat() if final_date else "none scheduled"
-    print(f"Daily game runway: {days} days (through {end_label})")
-    if days < warning_days:
-        print(f"Review and approve more games: runway is below {warning_days} days.")
-        return 1
-    return 0
+def available_dates(calendar_path, today):
+    """Count a date only when its game and any required sports picker exist."""
+    calendar = read_json(calendar_path)
+    world = calendar_path.name == "manifest.json"
+    if world:
+        entries = calendar.get("editions", []) + calendar.get("themeEditions", [])
+        files = {entry["id"]: entry["file"] for entry in entries}
+    seen, available = set(), set()
+    folder = calendar_path.parent
+    for row in calendar["releaseSchedule" if world else "releases"]:
+        day = date.fromisoformat(row["date"])
+        if day in seen or day.isoformat() != row["date"]:
+            raise ValueError(f"Invalid or duplicate date in {calendar_path.name} on {day}")
+        seen.add(day)
+        if day < today:
+            continue
+        edition = row["id"] if folder.name in ("nfl", "mlb") else row["edition"]
+        file = files.get(edition) if world else row.get("file")
+        if not file or not (folder / file).is_file():
+            continue
+        payload = read_json(folder / file)
+        # Older NFL files have no id. Their schedule supplies the identity.
+        if folder.name != "nfl" and payload.get("id") != edition:
+            continue
+        if folder.name in ("nfl", "mlb"):
+            picker = payload.get("playerCatalog")
+            if folder.name == "nfl":
+                picker = "teams.json" if payload.get("entity") == "team" else picker or "players.json"
+            if not picker or not (folder / picker).is_file():
+                continue
+        available.add(day)
+    return available
+
+
+def first_gap(today, calendars, required):
+    # Count each date separately. A category can return after a one-day gap.
+    day = today
+    while sum(day in dates for dates in calendars) >= required:
+        day += timedelta(days=1)
+    return day
+
+
+def runway_report(calendars, today, warning_days):
+    rows = []
+    for name, dates in calendars.items():
+        gap = first_gap(today, [dates], 1)
+        days = (gap - today).days
+        through = gap - timedelta(days=1) if days else "—"
+        rows.append((days, name, through, gap))
+    low = min(rows)[0] < warning_days
+    lines = [f"Go Figure daily schedule for {today} Pacific, including today.", "",
+             "| Category | Days left | Covered through | First gap |",
+             "| --- | ---: | --- | --- |"]
+    for days, name, through, gap in sorted(rows):
+        lines.append(f"| {name} | {days} | {through} | {gap} |")
+    lines.append("")
+    for count in (6, 4):
+        gap = first_gap(today, calendars.values(), count)
+        lines.append(f"- The first day with fewer than {count} games is {gap}.")
+    if low:
+        lines.extend(["", f"Below {warning_days} days — " +
+                      ", ".join(name for days, name, _, _ in sorted(rows) if days < warning_days) + ".",
+                      "Check for missing game files and schedule reviewed editions for the gaps."])
+    return low, "\n".join(lines)
+
+
+def check_release_runway(warning_days=14, github_output=None):
+    today = datetime.now(ZoneInfo(TIME_ZONE)).date()
+    calendars = {name: available_dates(ROOT / "dist" / path, today)
+                 for name, path in CALENDARS.items()}
+    low, report = runway_report(calendars, today, warning_days)
+    print(report)
+    if github_output:
+        # The daily reminder treats short coverage as data, never a command error.
+        with github_output.open("a", encoding="utf-8") as output:
+            print(f"low={str(low).lower()}", file=output)
+        return 0
+    validate_manifest_schedule(read_json(MANIFEST_PATH))
+    return int(low)
 
 
 def main():
@@ -148,12 +215,13 @@ def main():
     subparsers.add_parser("prepare", help="Assign approved games to daily release dates")
     check = subparsers.add_parser("check", help="Check how many daily editions remain scheduled")
     check.add_argument("--warning-days", type=int, default=14)
+    check.add_argument("--github-output", type=Path, help="Write reminder status to a GitHub Actions output file")
     args = parser.parse_args()
     if args.command == "prepare":
         manifest = prepare_release_schedule()
         print(f"Prepared {len(manifest['releaseSchedule'])} daily releases, starting {manifest['releaseStartDate']}.")
     else:
-        raise SystemExit(check_release_runway(args.warning_days))
+        raise SystemExit(check_release_runway(args.warning_days, args.github_output))
 
 
 if __name__ == "__main__":
