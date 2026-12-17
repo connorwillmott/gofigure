@@ -1,7 +1,7 @@
 /* Shared compact preview and in-page expanded leaderboard. */
 (()=>{
  const social=window.GoFigureSocial;if(!social?.enabled)return;
- const state=window.GoFigureLeaderboardState, mounts=new Map(),globalCache=new Map();let active=null,moduleReady,authDialog;
+ const state=window.GoFigureLeaderboardState, mounts=new Map(),globalCache=new Map(),seenPreviews=new Set();let active=null,moduleReady,authDialog;
  const names={all:'All games',country:'World',pop:'Pop Culture',history:'History',nature:'Nature & Science',nfl:'NFL',mlb:'MLB'};
  const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
  function globalScores(game='all',day='today'){
@@ -10,6 +10,33 @@
   const promise=social.worldLeaderboard(game,day);globalCache.set(key,{at:Date.now(),promise});promise.catch(()=>{if(globalCache.get(key)?.promise===promise)globalCache.delete(key);});return promise;
  }
  social.subscribe(()=>globalCache.clear());
+ // A loaded preview is not an impression until its first row is actually seen.
+ // Deduplicate each view context for this page, including in-place refreshes.
+ function watchPreview(host,body,selection,{content='scores',rows=0}={}){
+  const config=mounts.get(host);config.stopExposure?.();
+  if(!window.IntersectionObserver)return;
+  const target=body.querySelector('tbody>tr')||body.querySelector('.leaderboard-note');if(!target)return;
+  const date=state.date(),owner=social.user?.id||null,request=config.request;
+  const properties={from:config.from,scope:selection.scope,game:selection.game,period:selection.scope==='world'?'day':selection.period,date,leaderboard_date:selection.scope==='world'?state.date(selection.globalDay):date,auth_state:social.identityUncertain?'uncertain':owner?'signed_in':'signed_out',content,rows_shown:rows,visible_ms:1000};
+  const {rows_shown,visible_ms,...context}=properties,key=JSON.stringify([owner,context]);if(seenPreviews.has(key))return;
+  let timer,visibleSince=null,intersecting=false,stopped=false;
+  const stop=()=>{stopped=true;clearInterval(timer);observer.disconnect();document.removeEventListener('visibilitychange',observeVisibility);};
+  const check=()=>{
+   const rect=target.getBoundingClientRect(),viewport=window.visualViewport;
+   const top=viewport?.offsetTop||0,left=viewport?.offsetLeft||0;
+   const height=Math.min(rect.bottom,top+(viewport?.height||innerHeight))-Math.max(rect.top,top);
+   const width=Math.min(rect.right,left+(viewport?.width||innerWidth))-Math.max(rect.left,left);
+   const visible=!document.hidden&&intersecting&&host.isConnected&&target.isConnected&&rect.width>0&&rect.height>0&&width*height>=rect.width*rect.height*.5&&width>0&&height>0&&!body.inert&&!host.hasAttribute('aria-busy')&&active?.host!==host&&!document.querySelector('dialog[open]');
+   if(!visible){visibleSince=null;return;}
+   const now=performance.now();if(visibleSince===null)visibleSince=now;
+   if(now-visibleSince<1000)return;
+   if(config.request!==request||owner!==(social.user?.id||null)||state.date()!==date){stop();return;}
+   seenPreviews.add(key);stop();window.GoFigureAnalytics?.track('leaderboard_preview_viewed',properties);
+  };
+  const observeVisibility=()=>{clearInterval(timer);visibleSince=null;if(!stopped&&intersecting&&!document.hidden){check();if(!stopped)timer=setInterval(check,100);}};
+  const observer=new IntersectionObserver(entries=>{intersecting=entries.some(entry=>entry.target===target&&entry.isIntersecting&&entry.intersectionRatio>=.5);observeVisibility();},{threshold:[0,.5]});
+  config.stopExposure=stop;document.addEventListener('visibilitychange',observeVisibility);observer.observe(target);
+ }
  async function loadModule(){
   if(!moduleReady)moduleReady=Promise.all([fetch('/friends/').then(r=>{if(!r.ok)throw Error('Could not load leaderboard.');return r.text();}),new Promise((resolve,reject)=>{if(window.GoFigureFriends)return resolve();const script=document.createElement('script');script.src='/friends/friends.js?v=google-sign-in-1';script.onload=resolve;script.onerror=()=>reject(Error('Could not load leaderboard.'));document.head.append(script);})]).catch(error=>{moduleReady=null;throw error;});
   return moduleReady;
@@ -29,7 +56,7 @@
   host=host||document.querySelector('#home-leaderboard');
   if(!host){host=document.querySelector('#inline-leaderboard');if(!host){host=document.createElement('section');host.id='inline-leaderboard';host.className='shell leaderboard-inline-host';(document.querySelector('.game-layout')||document.querySelector('main')).after(host);}if(!mounts.has(host))mount(host,{from});}
   const selection=state.read(),opener=document.activeElement,scrollY=window.scrollY;
-  const config=mounts.get(host);config.request++;config.restoreFocus=false;host.removeAttribute('aria-busy');
+  const config=mounts.get(host);config.stopExposure?.();config.request++;config.restoreFocus=false;host.removeAttribute('aria-busy');
   const panel=document.createElement('section');panel.className='leaderboard-expanded';panel.setAttribute('aria-label','Expanded leaderboard');panel.innerHTML='<header><h2 tabindex="-1">Leaderboard</h2><button type="button" aria-label="Collapse leaderboard">Collapse ↑</button></header><div class="leaderboard-component"><p role="status">Loading leaderboard…</p></div>';
   host.classList.add('is-expanded');host.append(panel);active={host,panel,opener,scrollY,user:social.user?.id||null,accountChanged:false};const current=active;
   // Loading starts shorter than the finished board. Align once it has its real
@@ -71,12 +98,12 @@
   }catch{if(authDialog!==dialog)return;const host=dialog.querySelector('.guest-auth-component');host.replaceChildren();const note=document.createElement('p'),retry=document.createElement('button'),exit=document.createElement('button');note.textContent='Couldn’t load sign-in. Your scores are still on this device.';note.className='guest-auth-loading';retry.type=exit.type='button';retry.textContent='Try again';exit.textContent='Play without an account';retry.onclick=()=>{dismiss();openSignIn({from,returnTo,context});};exit.onclick=dismiss;host.append(note,retry,exit);}
  }
  async function refresh(host,{cachedData}={}){
-  const config=mounts.get(host);if(!config||!host.isConnected){mounts.delete(host);return;}if(active?.host===host)return;
+  const config=mounts.get(host);config?.stopExposure?.();if(!config||!host.isConnected){mounts.delete(host);return;}if(active?.host===host)return;
   const selection=state.read(),request=++config.request,{scope,game}=selection,period=scope==='world'?selection.globalDay:selection.period;
   host.setAttribute('aria-busy','true');const body=host.querySelector('[data-board-preview]'),oldHeight=body.getBoundingClientRect().height,moreFocused=!!document.activeElement?.matches('[data-more-board]');body.inert=true;body.setAttribute('aria-busy','true');if(!body.querySelector('table'))body.innerHTML=state.skeleton(5);
   try{
    await social.ready;if(config.request!==request)return;
-   if(scope==='friends'&&!social.user){body.innerHTML='<p class="leaderboard-note">See how you stack up with friends.</p><button type="button" data-open-board>Compare with friends</button>';return;}
+   if(scope==='friends'&&!social.user){body.innerHTML='<p class="leaderboard-note">See how you stack up with friends.</p><button type="button" data-open-board>Compare with friends</button>';watchPreview(host,body,selection,{content:'sign_in'});return;}
    const data=cachedData||(scope==='world'?await globalScores(game,selection.globalDay):await social.api('leaderboard',{query:{game,period}}));if(!host.isConnected||config.request!==request)return;
    const focusedKey=body.contains(document.activeElement)?document.activeElement.dataset.scoreKey:null;
    const rows=data.rows||[],mine=rows.find(r=>r.isYou||(!!data.viewer&&r.id===data.viewer));let shown=config.showAll?[...rows]:rows.slice(0,5);if(mine&&!shown.includes(mine))shown.push(mine);config.lastData={data,owner:social.user?.id||null,selection:JSON.stringify(selection)};
@@ -87,6 +114,7 @@
    if(moreFocused)body.querySelector('[data-more-board]')?.focus({preventScroll:true});
    if(config.moreChanging&&!window.matchMedia('(prefers-reduced-motion: reduce)').matches){config.moreMotion?.cancel();const height=body.getBoundingClientRect().height;body.style.overflow='hidden';const motion=body.animate?.([{height:oldHeight+'px'},{height:height+'px'}],{duration:180,easing:'cubic-bezier(.2,.7,.3,1)'});config.moreMotion=motion;motion?.finished.then(()=>{if(config.moreMotion===motion)body.style.overflow='';},()=>{if(config.moreMotion===motion)body.style.overflow='';});}
    config.moreChanging=false;
+   watchPreview(host,body,selection,{content:shown.length?'scores':'empty',rows:shown.length});
   }catch{if(config.request===request)body.innerHTML='<p class="leaderboard-note" role="status">Couldn’t load scores.</p><button type="button" data-retry-board>Try again</button>';}
   finally{if(config.request===request){host.removeAttribute('aria-busy');body.inert=false;body.removeAttribute('aria-busy');body.classList.remove('is-changing-day');config.dayChanging=false;if(config.restoreFocus){config.restoreFocus=false;host.querySelector('[data-open-board],[data-retry-board]')?.focus({preventScroll:true});}}}
  }

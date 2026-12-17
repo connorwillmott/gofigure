@@ -25,3 +25,18 @@ The deployed Google update matched all20 changed public assets. Both providers a
 Google's initial branding check identified unverified website ownership and a generic application label. With the user's explicit approval, one TXT record was added at Porkbun; Search Console visibly confirmed Ownership verified for playgofigure.com. The Google-only app label is now Go Figure – Daily Games, with the existing app icon saved. Google says to wait24 hours before retrying branding verification after domain ownership changes. Branding remains unapproved; this is a pending external review step, not a completed cosmetic fix.
 
 The existing email/Google account can now be recognized through its saved play history on a fresh browser, so ordinary instructions and the already-played choose-four announcement are not replayed. Failed history lookups leave play/manual help available and do not open new-player instructions. No new tracking identifiers or database onboarding preferences were introduced.
+
+
+## Scheduled branding retry — December 17, 12:30 a.m. Pacific
+
+The 24-hour wait has elapsed. Inspected Google Cloud project go-figure-517907. Saved branding remains Go Figure – Daily Games with the existing logo, homepage and privacy URL. The issues dialog still lists the previous attempt's old Go Figure name and ownership failure. Selected I have fixed the issues; Proceed is enabled. Automatic approval review rejected submitting Proceed, stating that re-verification submission exceeds the user's explicit status-inspection authorization. Do not retry or bypass that rejection without explicit approval. No re-verification request was submitted and branding was not published. The existing Google sign-in remains unchanged.
+
+The browser tab is preserved on the prepared request for approval. Ask the user specifically to authorize submitting Google's branding re-verification request; publication remains a separate approval step. No credentials, scopes, callbacks, providers, DNS, accounts, scores, content or deployment were changed. The one-time automation is finished and removed after this attempt.
+
+## Re-verification approved — December 17
+
+After the user's explicit instruction to submit, clicked Proceed on I have fixed the issues. Google now confirms: Your branding has been verified, but is not yet being shown to users. Publish it before the verified result expires in 7 days. Publish branding is available and has NOT been clicked. The tab is preserved at this final step pending the user's separate publication approval. Sign-in access, scopes, credentials, callbacks, account data and website deployment are unchanged.
+
+## Branding published — December 17
+
+Following the user's Push it all approval, clicked Publish branding. Google now explicitly confirms: Your branding has been verified and is being shown to users. The published name is Go Figure – Daily Games with the saved app icon. Existing sign-in access, scopes, credentials, callback URLs and accounts are unchanged.

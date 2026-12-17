@@ -27,7 +27,7 @@ test('own profile labels earned tier and next tier separately while keeping hidd
  const html=a.render({completedGames:30,perfectGames:26,rarity});
  assert.match(html,/Legendary/);assert.match(html,/Common/);assert.doesNotMatch(html,/About rarity/);assert.doesNotMatch(html,/Peaked Early|Any Movement\?/);
  const featured=html.split('achievement-featured')[1].split('</div></div>')[0];assert.ok(featured.indexOf('Repeat Performance')<featured.indexOf('First One Down'));assert.match(featured,/rarity-legendary/);
- assert.doesNotMatch(a.render(),/achievement-rarity rarity-/);
+ assert.doesNotMatch(a.render(),/achievement-rarity rarity-(common|uncommon|rare|legendary)\"/);assert.match(a.render(),/rarity-ultra-legendary/);
 });
 
 test('collection distinguishes the earned level requirement from the next goal',()=>{

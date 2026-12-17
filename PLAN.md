@@ -1,5 +1,24 @@
 # Go Figure roadmap
 
+## December 17 — Google branding verified; publication pending
+
+- Submitted the re-verification after explicit user approval. Google confirms the saved Go Figure – Daily Games name/logo are verified, with Publish branding available and a seven-day expiry. Branding is not published yet; the user has been asked for that separate approval. Google sign-in access, credentials, scopes and the application deployment are unchanged. Updated the authentication handoff in both worktrees; the one-time retry job was already removed.
+
+## December 17 — perfect daily scores (local)
+
+- Clean Sweep already rewards a perfect scored day. Its requirement now explicitly says 60/60, retaining its ID, existing earned records and higher tiers. Its verified counter requires exactly four competitive completions totaling 60; perfect extras and shorter legacy days cannot qualify.
+- Added First to Sixty: There. Now we know it’s possible. One lifetime server-verified winner, with an Ultra Legendary label and a dedicated, centered trophy illustration. The existing score-based XP formula and notification/acknowledgment paths are reused; the exclusive badge leads its celebration even when several achievements arrive together.
+- Prepared a service-only migration with a private, RLS-protected unique claim. Accepted-result insertion awards it atomically; profile visit order, retries, rollback and deleted accounts cannot reassign it. Before deployment, existing perfect days are checked chronologically and any true prior winner is honored. A read-only hosted aggregate found no 60/60 account scores at the time of review; no hosted writes were performed.
+- Tests cover score eligibility, alternate selected fours, zero extras, first/second finishers, repeat saves, future/unpublished/short-day exclusions, backfill, rollback, deletion and grants, plus phone/desktop notifications, collections and SVG alignment. Apply the migration before a future approved release. No production deployment or scoring-data changes.
+- Validation: all 384 unit/API checks and 57 isolated database scenarios pass (14 new perfect-day, 13 extra-game, 16 profile/streak and 14 rarity cases). All 53 focused achievement browser cases pass; the final simplified notice layout was rechecked across all 37 notice cases. Phone screenshots are in `outputs/perfect-day/`. No real achievements, scores or analytics were written during tests.
+
+## December 16 — leaderboard preview exposure (local)
+
+- Added `leaderboard_preview_viewed` to the shared preview after half its first loaded row is visible for one second. Includes Friends/Global, game, period, Pacific visit/board dates and sign-in state. Empty boards and guest prompts are explicitly labeled, so they cannot be mistaken for seeing rankings.
+- Below-fold rendering, loading/errors, hidden tabs, modal coverage and expanded filters do not count. In-page refreshes, scrolling and Show more are deduplicated per view context. Uses IntersectionObserver plus visible-viewport checks; no dependencies, names, IDs, individual scores or broad capture. Does not award XP or trigger leaderboard-check achievements.
+- Event interpretation and future next-day-return comparisons are documented in `docs/analytics/friction-events.md`. Browser checks exercise actual visibility, dwell interruption, filters/dates, loading/retry, privacy and phone/desktop widths. No daily content, scoring, account or database changes. Not deployed yet.
+- Verification: all 380 unit/API checks pass. The combined 73-scenario browser run passed 72 initially; one existing desktop case timed out before its preview initialized, then passed three isolated traced repeats. All 13 new visibility scenarios and both real-home integration checks passed on the first run. No production analytics were sent during testing.
+
 ## First-day account invitation — approved release, December 15
 - A one-time guest popup follows completion of the four scored games, on the final scorecard or home. It shows the real daily total and a validated Global rank when available. Create account opens the existing email/code/name flow with a save-today intent; Not now, X, Escape or outside tap dismiss it. The browser remembers the offer across visits; signed-in, uncertain, incomplete, linked/shared-account and review states are excluded.
 - Waits behind other dialogs and focused inputs. Sharing or manually opening sign-in defers the automatic invitation for that view. Public-rank requests reuse the inline cache and wait at most350ms, so a slow or failed lookup neither blocks sign-up nor shifts the open popup. Impressions/actions use manual analytics with no guesses or email addresses.
@@ -471,3 +490,10 @@
 
 - Fixed the missed tomorrow-preview path: `tomorrowThemes` now uses the same shared theme formatter as the home cards, intro and share copy, and respects scheduled scope labels. Tomorrow’s Pop Culture theme is “The Lord of the Rings”, without “The Fellowship”.
 - Added a source-level regression for the December 17 title and scheduled-label handling, plus a browser regression checking both home and completed-scorecard previews. Targeted unit checks and six browser checks pass. Daily payloads and release schedules are unchanged.
+
+
+## December 17 — approved production release
+
+- User approved pushing all pending achievement and preview-tracking changes and publishing the verified Google branding. Google confirms the branding is verified and being shown to users.
+- Applied hosted migration 20261217152710_first_perfect_daily_score before the website rollout. All 433 accepted results are preserved byte-for-byte by aggregate checksum; First to Sixty remains unclaimed. Browser table/RPC grants are absent, private RLS is enabled and functions use invoker rights. The existing password-protection advisory is unchanged; the additional policy-free RLS notice is expected for the service-only private claim table.
+- Website release includes explicit 60/60 Clean Sweep wording, the one-person Ultra Legendary First to Sixty award and celebration, plus visible-preview telemetry. Daily questions, schedules, game scoring and account/privacy preferences are unchanged. Local validation: 384 unit/API checks, 57 relevant database scenarios and focused achievement/leaderboard phone/desktop browser checks. Live asset and CI checks follow the push.

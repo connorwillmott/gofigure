@@ -5,6 +5,14 @@ async function fixture(page,{pending=['hat-trick'],active=false,firstCheckGate=n
  await page.route('**/api/social?*',async r=>{const action=new URL(r.request().url()).searchParams.get('action');if(action==='achievement-notices'){const ids=r.request().postDataJSON().ids;acks.push(ids);unread=unread.filter(id=>!ids.includes(id));return r.fulfill({json:{unseen:unread}});}const snapshot=[...unread];checks++;if(firstCheckGate&&checks===1)await firstCheckGate;return r.fulfill({json:{wins:3,unseen:snapshot,...(rarity?{rarity}:{})}});});
  await page.goto('/notice-test/');return {acks,errors,get checks(){return checks;},setPending:ids=>unread=ids};
 }
+for(const width of [320,390,1280])for(const batch of [false,true])test(`first ever 60/60 has its own celebration at ${width}px, batch=${batch}`,async({page})=>{
+ await page.setViewportSize({width,height:760});const f=await fixture(page,{pending:batch?['clean-sweep','first-to-sixty','nailed-it','full-house']:['first-to-sixty']});
+ const dialog=page.getByRole('dialog',{name:'First to Sixty',exact:true});await expect(dialog).toBeVisible();await expect(dialog.locator('.achievement-notice-art [data-badge="first-to-sixty"]')).toBeVisible();await expect(dialog).toContainText('First ever 60/60');await expect(dialog).toContainText('Ultra Legendary');await expect(dialog).toContainText('There. Now we know it’s possible.');
+ if(batch)await expect(dialog.locator('.achievement-notice-list')).toContainText('Also earned: Clean Sweep, Nailed It and 1 more');
+ expect(await dialog.evaluate(el=>el.scrollWidth<=el.clientWidth)).toBe(true);
+ if(width===390)await page.screenshot({path:`outputs/perfect-day/first-to-sixty-${batch?'batch':'single'}-390.png`});
+ await dialog.getByRole('button',{name:'Nice!',exact:true}).click();await expect.poll(()=>f.acks.length).toBe(1);expect(f.acks[0]).toContain('first-to-sixty');
+});
 for(const id of ['plus-one','still-looks-good','any-movement','just-being-thorough'])test('new private badge celebrates '+id,async({page})=>{
  await page.setViewportSize({width:320,height:700});const f=await fixture(page,{pending:id==='plus-one'?[id]:[]});
  if(id!=='plus-one'){await expect.poll(()=>f.checks).toBeGreaterThan(0);f.setPending([id]);await page.evaluate(()=>__emit({type:'achievement_activity'}));}

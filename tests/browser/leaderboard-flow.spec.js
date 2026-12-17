@@ -18,6 +18,9 @@ async function fixture(page,{signedIn=true}={}){await legacyDay.freeze(page);
  if(['history','imports','blocks'].includes(action))result=[];if(action==='review')result=null;
  return r.fulfill({json:result});});return calls;
 }
+for(const width of [390,1280])test(`real home preview records visibility without achievement activity at ${width}px`,async({page})=>{
+ await page.setViewportSize({width,height:760});const calls=await fixture(page);await page.route('**/analytics.js*',r=>r.fulfill({contentType:'text/javascript',body:'window.__previewEvents=[];window.GoFigureAnalytics={track(name,properties){__previewEvents.push({name,properties});}};'}));await page.goto('/');const host=page.locator('#home-leaderboard');await expect(host.locator('table')).toBeAttached();await host.locator('tbody>tr').first().evaluate(el=>el.scrollIntoView({block:'center'}));await expect.poll(()=>page.evaluate(()=>__previewEvents.filter(e=>e.name==='leaderboard_preview_viewed').length)).toBe(1);expect(calls.filter(c=>c.action==='achievement-activity')).toHaveLength(0);
+});
 test('only deliberate board visits and refreshes record activity, not previews or filters',async({page})=>{
  const calls=await fixture(page);await page.goto('/');await expect(page.locator('#home-leaderboard table')).toBeVisible();
  const activity=()=>calls.filter(c=>c.action==='achievement-activity');expect(activity()).toHaveLength(0);
