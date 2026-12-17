@@ -35,8 +35,6 @@
   const choice=options.choice?.locked?options.choice.games:null,implicit=!!options.choice?.implicit||!!saved&&saved.mode!=='picker'&&saved.selected.length<4;
   const selected=choice||saved?.selected||ids,extras=choice?ids.filter(id=>!choice.includes(id)):saved?.extras||[];
   const cards=group=>group.map(id=>games.find(g=>g.id===id)).filter(Boolean).map(card).join('');
-  if(owner()==='guest')root.document.querySelector('.home-player-tools-placeholder')?.remove();
-  else if(!root.document.querySelector('.player-tools')){const tools=root.document.createElement('div');tools.className='hub-shell home-player-tools-placeholder';tools.innerHTML='<nav class="player-tools" aria-hidden="true"><span class="home-tool-slot">'+line('')+'</span><span class="home-tool-slot">'+line('')+'</span></nav>';root.document.querySelector('.hub-mast').after(tools);}
   pending=true;root.document.body.classList.add('home-layout-pending');root.document.body.classList.toggle('day-complete',mode==='complete');root.document.body.classList.toggle('is-choosing-four',mode==='picker');
   const intro=root.document.querySelector('.hub-intro'),total=root.document.querySelector('#daily-total'),share=root.document.querySelector('#share-day');
   intro.querySelector('h1').textContent=mode==='complete'?(day>=LAUNCH&&!implicit?'Your four:':'Done for today'):mode==='picker'?'Pick your four':'Today’s games';

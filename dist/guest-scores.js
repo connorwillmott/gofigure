@@ -123,7 +123,7 @@
  function mountHome({games,date,summary}={}){
   const intro=root.document.querySelector('.hub-intro');if(guest()){welcome(intro?.querySelector('.home-intro-title')||intro,{signIn:false});const cue=intro?.querySelector('.guest-play-note');if(cue)cue.hidden=!!summary?.hasActivity;}else intro?.querySelector('.guest-play-note')?.remove();
   const header=root.document.querySelector('.hub-actions');let signIn=header?.querySelector('[data-guest-sign-in]');
-  if(eligible()&&!signIn){signIn=root.document.createElement('button');signIn.type='button';signIn.className='guest-sign-in';signIn.dataset.guestSignIn='';signIn.textContent='Sign in';signIn.onclick=()=>open({from:'home_header',context:{intent:'signin',date}});header.querySelector('#today')?.before(signIn);header.classList.add('has-guest-sign-in');}
+  if(header&&eligible()&&!signIn){signIn=root.document.createElement('button');signIn.type='button';signIn.className='guest-sign-in';signIn.dataset.guestSignIn='';signIn.textContent='Sign in';signIn.onclick=()=>open({from:'home_header',context:{intent:'signin',date}});header.querySelector('#today')?.before(signIn);header.classList.add('has-guest-sign-in');}
   if(!eligible()){signIn?.remove();header?.classList.remove('has-guest-sign-in');if(offerDialog)closeOffer('signed_in',false);}
   let host=root.document.querySelector('#guest-home-save');
   const finished=(games||[]).filter(g=>{if(g.status!=='available')return false;try{return root.GoFigureGames.progress(root.localStorage.getItem(g.storageKey)).status==='played'&&JSON.parse(root.localStorage.getItem(g.storageKey)).historyEligible!==false;}catch{return false;}});

@@ -83,7 +83,7 @@ window.GoFigureFriends={mount:async function({root=window.document,query=locatio
  async function afterSignIn(){
   const outcome=await claimFinished();
   if(authOnly){authOutcome(outcome);return;}
-  if(invite)await invitation();else if(profileView)await achievements();else await board();
+  if(invite)await invitation();else if(profileView){await achievements();if(options.get('account')==='1'){options.delete('account');document.querySelector('#account-button').click();}}else await board();
   if(outcome&&(outcome.pending||outcome.conflicts||outcome.syncPending||outcome.unsupported||outcome.unavailable))message(window.GoFigureGuestScores.claimNotice(outcome).copy);
  }
  function authOutcome(outcome){

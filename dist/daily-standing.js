@@ -30,10 +30,10 @@
   if(old&&old.date===date&&old.owner===root.GoFigureSocial.user.id){old.games=games;update(host);return;}
   remove(host);c.owner=root.GoFigureSocial.user.id;contexts.set(host,c);
   const node=root.document.createElement('div');node.className='daily-standing daily-standing-'+from;
-  node.innerHTML='<p data-standing-rank aria-live="polite"></p><button type="button" data-standing-open>View leaderboard <span aria-hidden="true">→</span></button>';
+  node.innerHTML='<p data-standing-rank aria-live="polite"></p><button type="button" data-standing-open>View leaderboard <span aria-hidden="true">↓</span></button>';
   const share=host.querySelector(from==='home'?'#share-day':'#share-all-scores');share.before(node);host.classList.add('has-daily-standing');
   if(from!=='home')share.className='text-button';
-  node.querySelector('button').onclick=()=>{if(!eligible(c)){remove(host);root.dispatchEvent(new Event('focus'));return;}root.GoFigureLeaderboardUI.open({selected:'world',game:'all',globalDay:'today',from:'daily-'+from,focusViewer:true});};
+  node.querySelector('button').onclick=()=>{if(!eligible(c)){remove(host);root.dispatchEvent(new Event('focus'));return;}root.GoFigureLeaderboardUI.open({selected:'world',game:'all',globalDay:'today',from:'daily-'+from,focusViewer:true,scrollBehavior:from==='home'?'smooth':'instant'});};
   update(host);
  }
  function refresh(){for(const [host,c]of [...contexts]){if(!eligible(c))remove(host);else update(host);}}

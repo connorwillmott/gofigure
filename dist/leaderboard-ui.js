@@ -38,7 +38,7 @@
   config.stopExposure=stop;document.addEventListener('visibilitychange',observeVisibility);observer.observe(target);
  }
  async function loadModule(){
-  if(!moduleReady)moduleReady=Promise.all([fetch('/friends/').then(r=>{if(!r.ok)throw Error('Could not load leaderboard.');return r.text();}),new Promise((resolve,reject)=>{if(window.GoFigureFriends)return resolve();const script=document.createElement('script');script.src='/friends/friends.js?v=google-sign-in-1';script.onload=resolve;script.onerror=()=>reject(Error('Could not load leaderboard.'));document.head.append(script);})]).catch(error=>{moduleReady=null;throw error;});
+  if(!moduleReady)moduleReady=Promise.all([fetch('/friends/').then(r=>{if(!r.ok)throw Error('Could not load leaderboard.');return r.text();}),new Promise((resolve,reject)=>{if(window.GoFigureFriends)return resolve();const script=document.createElement('script');script.src='/friends/friends.js?v=home-header-1';script.onload=resolve;script.onerror=()=>reject(Error('Could not load leaderboard.'));document.head.append(script);})]).catch(error=>{moduleReady=null;throw error;});
   return moduleReady;
  }
  function close(){
@@ -50,8 +50,9 @@
   const focus=previous.opener?.isConnected?previous.opener:previous.host.querySelector('[data-open-board]');focus?.focus({preventScroll:true});
   window.scrollTo({top:previous.scrollY,behavior:'instant'});
  }
- async function open({selected,game,globalDay,from='header',host,focusViewer=false}={}){
-  if(active){if(!selected&&!game&&!globalDay&&(active.host===host||!host)){active.panel.scrollIntoView({block:'start',behavior:'instant'});active.panel.querySelector('h2').focus({preventScroll:true});return;}close();}
+ async function open({selected,game,globalDay,from='header',host,focusViewer=false,scrollBehavior='instant'}={}){
+  const behavior=scrollBehavior==='smooth'&&!window.matchMedia('(prefers-reduced-motion: reduce)').matches?'smooth':'instant';
+  if(active){if(!selected&&!game&&!globalDay&&(active.host===host||!host)){active.panel.scrollIntoView({block:'start',behavior});active.panel.querySelector('h2').focus({preventScroll:true});return;}close();}
   if(selected||game||globalDay)state.save({...selected&&{scope:selected},...game&&{game},...globalDay&&{globalDay}});
   host=host||document.querySelector('#home-leaderboard');
   if(!host){host=document.querySelector('#inline-leaderboard');if(!host){host=document.createElement('section');host.id='inline-leaderboard';host.className='shell leaderboard-inline-host';(document.querySelector('.game-layout')||document.querySelector('main')).after(host);}if(!mounts.has(host))mount(host,{from});}
@@ -64,17 +65,27 @@
   const loadingIntent=new AbortController();current.stopWatching=()=>loadingIntent.abort();
   for(const type of ['pointerdown','keydown','wheel','touchmove'])window.addEventListener(type,()=>{current.interacted=true;},{capture:true,passive:true,signal:loadingIntent.signal});
   panel.querySelector('button').onclick=close;panel.addEventListener('keydown',event=>{if(event.key==='Escape'&&!panel.querySelector('.leaderboard-component')?.shadowRoot?.querySelector('dialog[open]'))close();});
-  panel.scrollIntoView({block:'start',behavior:'instant'});panel.querySelector('h2').focus({preventScroll:true});
+  if(behavior==='instant')panel.scrollIntoView({block:'start',behavior});panel.querySelector('h2').focus({preventScroll:true});
   window.GoFigureAnalytics?.track('leaderboard_opened',{from,scope:selection.scope,game:selection.game,presentation:'inline'});
   try{
    const [html]=await loadModule();if(active!==current)return;
    const parsed=new DOMParser().parseFromString(html,'text/html');parsed.querySelectorAll('script').forEach(node=>node.remove());
    const root=panel.querySelector('.leaderboard-component').attachShadow({mode:'open'});
-   root.innerHTML='<link rel="stylesheet" href="/game-menu.css?v=history-label-emojis-1"><link rel="stylesheet" href="/friends/friends.css?v=google-sign-in-1"><link rel="stylesheet" href="/achievements.css?v=achievement-rarity-2"><link rel="stylesheet" href="/players.css?v=achievement-rarity-2"><link rel="stylesheet" href="/avatars.css?v=picture-notice-1"><style>:host{display:block} .friends-inline-body{background:var(--paper);color:var(--ink);font:500 16px/1.4 "Avenir Next","Helvetica Neue",Arial,sans-serif}.friends-inline-body .friends-shell{padding-bottom:0}.friends-inline-body .friends-panel{padding:6px 0 12px}.friends-inline-body .friends-heading{right:0;top:5px}.friends-inline-body .friends-note{margin-inline:0}.friends-inline-body .hub-mast{display:none}</style><div class="friends-inline-body game-hub friends-embedded">'+parsed.body.innerHTML+'</div>';
+   root.innerHTML='<link rel="stylesheet" href="/game-menu.css?v=home-header-1"><link rel="stylesheet" href="/friends/friends.css?v=google-sign-in-1"><link rel="stylesheet" href="/achievements.css?v=achievement-rarity-2"><link rel="stylesheet" href="/players.css?v=achievement-rarity-2"><link rel="stylesheet" href="/avatars.css?v=picture-notice-1"><style>:host{display:block} .friends-inline-body{background:var(--paper);color:var(--ink);font:500 16px/1.4 "Avenir Next","Helvetica Neue",Arial,sans-serif}.friends-inline-body .friends-shell{padding-bottom:0}.friends-inline-body .friends-panel{padding:6px 0 12px}.friends-inline-body .friends-heading{right:0;top:5px}.friends-inline-body .friends-note{margin-inline:0}.friends-inline-body .hub-mast{display:none}</style><div class="friends-inline-body game-hub friends-embedded">'+parsed.body.innerHTML+'</div>';
    await Promise.all([...root.querySelectorAll('link[rel=stylesheet]')].map(link=>new Promise(resolve=>{if(link.sheet)return resolve();link.addEventListener('load',resolve,{once:true});link.addEventListener('error',resolve,{once:true});})));if(active!==current)return;
    await window.GoFigureFriends.mount({root,query:new URLSearchParams({embedded:'1',scope:selection.scope,game:selection.game,period:selection.period,globalDay:selection.globalDay}).toString(),inline:true,scoreExpanded:config.scores,onClose:close,onAccountChange:()=>{if(active===current)current.accountChanged=true;}});
-   if(active===current&&!current.interacted){const mine=focusViewer&&root.querySelector('tr.mine');if(mine){panel.scrollIntoView({block:'start',behavior:'instant'});mine.tabIndex=-1;const bounds=mine.getBoundingClientRect(),height=window.visualViewport?.height||innerHeight;if(bounds.bottom>height-24||bounds.top<0)mine.scrollIntoView({block:'center',behavior:'instant'});mine.focus({preventScroll:true});}else{panel.scrollIntoView({block:'start',behavior:'instant'});panel.querySelector('h2').focus({preventScroll:true});}}
-  }catch{if(active!==current)return;panel.querySelector('.leaderboard-component').innerHTML='<p role="status">Couldn’t load the leaderboard.</p><button type="button">Try again</button>';panel.querySelector('.leaderboard-component button').onclick=()=>{close();open({host,from});};}finally{current.stopWatching();}
+   if(active===current&&!current.interacted){
+    const mine=focusViewer&&root.querySelector('tr.mine'),heading=panel.querySelector('h2');
+    if(behavior==='smooth'){
+     // Wait for the real board height, then make one continuous scroll. Loading
+     // and focus must not jump ahead of it or override a user's own scrolling.
+     const top=window.scrollY+panel.getBoundingClientRect().top,height=window.visualViewport?.height||innerHeight,bounds=mine?.getBoundingClientRect();
+     const target=bounds&&window.scrollY+bounds.bottom-top>height-24?window.scrollY+bounds.top-(height-bounds.height)/2:top;
+     window.scrollTo({top:Math.max(0,target),behavior});
+     if(mine)mine.tabIndex=-1;(mine||heading).focus({preventScroll:true});
+    }else if(mine){panel.scrollIntoView({block:'start',behavior});mine.tabIndex=-1;const bounds=mine.getBoundingClientRect(),height=window.visualViewport?.height||innerHeight;if(bounds.bottom>height-24||bounds.top<0)mine.scrollIntoView({block:'center',behavior});mine.focus({preventScroll:true});}else{panel.scrollIntoView({block:'start',behavior});heading.focus({preventScroll:true});}
+   }
+  }catch{if(active!==current)return;panel.querySelector('.leaderboard-component').innerHTML='<p role="status">Couldn’t load the leaderboard.</p><button type="button">Try again</button>';panel.querySelector('.leaderboard-component button').onclick=()=>{close();open({host,from,focusViewer,scrollBehavior});};if(behavior==='smooth'&&!current.interacted){panel.scrollIntoView({block:'start',behavior});panel.querySelector('h2').focus({preventScroll:true});}}finally{current.stopWatching();}
  }
  async function openSignIn({from='header',returnTo=location.pathname,context={}}={}){
   await social.ready;if(!social.enabled||social.identityUncertain)return;

@@ -22,3 +22,31 @@ test('refreshing a completed scorecard keeps the leaderboard and share buttons s
  await page.evaluate(async()=>{await GoFigureGames.mountRecommendations(document.querySelector('#other-games'),'country');await GoFigureGames.mountRecommendations(document.querySelector('#other-games'),'country');});
  await page.locator('[data-standing-open]').click();await expect(page.locator('.leaderboard-expanded .mine')).toBeInViewport();await page.getByRole('button',{name:'Collapse leaderboard'}).click();await page.locator('#share-all-scores').click();expect(await page.evaluate(()=>__copied)).toContain('Total: 46/60');
 });
+
+for(const width of [390,1280])for(const reduced of [false,true])test(`home leaderboard scroll respects motion preference at ${width}px (${reduced?'reduced':'smooth'})`,async({page})=>{
+ await fixture(page,{width});await page.emulateMedia({reducedMotion:reduced?'reduce':'no-preference'});await page.goto('/');await expect(page.locator('[data-standing-rank]')).toHaveText('#5 on Global today');
+ await expect(page.locator('[data-standing-open]')).toHaveText('View leaderboard ↓');
+ await page.evaluate(()=>{window.__scrollMoves=[];window.__scrollFrames=[];const scroll=window.scrollTo.bind(window);window.scrollTo=(...args)=>{__scrollMoves.push(args[0]);return scroll(...args)};window.__startY=scrollY;let frames=0;function sample(){__scrollFrames.push(scrollY);if(++frames<180)requestAnimationFrame(sample)}requestAnimationFrame(sample)});
+ await page.locator('[data-standing-open]').click();await expect(page.locator('.leaderboard-expanded .mine')).toBeInViewport();
+ if(!reduced){await expect.poll(()=>page.evaluate(()=>__scrollMoves.filter(x=>x.behavior==='smooth').length)).toBe(1);await expect.poll(()=>page.evaluate(()=>new Set(__scrollFrames.filter(y=>y>__startY+2&&y<scrollY-2)).size)).toBeGreaterThan(2);}
+ else expect(await page.evaluate(()=>__scrollMoves.some(x=>x.behavior==='smooth'))).toBe(false);
+ await expect(page.locator('.leaderboard-expanded .mine')).toBeFocused();expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
+});
+test('a slow home leaderboard does not override a user scrolling before it loads',async({page})=>{
+ await fixture(page);await page.emulateMedia({reducedMotion:'no-preference'});await page.goto('/');await expect(page.locator('[data-standing-rank]')).toHaveText('#5 on Global today');
+ let release;const gate=new Promise(resolve=>release=resolve);await page.route('**/friends/',async route=>{await gate;await route.fallback()});
+ await page.locator('[data-standing-open]').click();await expect(page.locator('.leaderboard-expanded')).toBeAttached();await page.mouse.wheel(0,160);await page.waitForTimeout(200);const position=await page.evaluate(()=>scrollY);release();await expect(page.locator('.leaderboard-expanded table')).toBeVisible();expect(await page.evaluate(()=>scrollY)).toBeCloseTo(position,0);
+});
+test('a failed smooth-scroll destination brings its retry into view',async({page})=>{
+ await fixture(page);await page.emulateMedia({reducedMotion:'no-preference'});await page.goto('/');await expect(page.locator('[data-standing-rank]')).toHaveText('#5 on Global today');await page.route('**/friends/',route=>route.fulfill({status:503,body:'Offline'}));
+ await page.locator('[data-standing-open]').click();await expect(page.locator('.leaderboard-expanded').getByRole('button',{name:'Try again'})).toBeInViewport();await expect(page.locator('.leaderboard-expanded h2')).toBeFocused();
+});
+test('a finished day offers only unplayed extras and hides an empty recommendation section',async({page})=>{
+ await fixture(page);await page.goto('/nfl/');await expect(page.locator('[data-standing-rank]')).toHaveText('#5 on Global today');await expect(page.locator('#other-games .game-tile')).toHaveCount(1);await expect(page.locator('#other-games .game-tile')).toHaveAttribute('data-game','mlb');await expect(page.locator('#other-games')).not.toContainText('Your daily score is finished.');await expect(page.locator('.scorecard-secondary')).toBeHidden();await expect(page.locator('.scorecard-achievements')).toBeHidden();await expect(page.locator('.personal-score-nod')).toBeHidden();
+ await page.evaluate(async()=>{const gs=await GoFigureGames.loadDailyGames();for(const g of gs)GoFigureSocial.results[g.id+':'+g.date]={score:12,edition:g.edition};await GoFigureGames.mountRecommendations(document.querySelector('#other-games'),'nfl')});await expect(page.locator('#other-games')).toBeHidden();await page.getByRole('button',{name:'Review answers',exact:true}).click();await expect(page.getByRole('button',{name:'Share this game',exact:true})).toBeVisible();await expect(page.locator('.scorecard-achievements')).toBeVisible();
+});
+
+test.afterEach(async({page},info)=>{
+ if(info.status===info.expectedStatus||page.isClosed())return;
+ const state=await page.evaluate(async()=>({standingReady:!!window.GoFigureDailyStanding,boardReady:!!window.GoFigureLeaderboardUI,socialReady:!!window.GoFigureSocial?.enabled,signedIn:!!window.GoFigureSocial?.user,uncertain:!!window.GoFigureSocial?.identityUncertain,date:window.GoFigureGames?.pacificDate(),review:!!window.GoFigureUrlContext?.reviewMode,summary:window.GoFigureGames?.dailySummary(await window.GoFigureGames.loadDailyGames()),totalHTML:document.querySelector('#daily-total')?.outerHTML})).catch(error=>({error:error.message}));await info.attach('standing-state',{body:JSON.stringify(state,null,2),contentType:'application/json'});
+});

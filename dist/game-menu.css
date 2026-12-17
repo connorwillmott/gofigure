@@ -297,3 +297,23 @@
 .leaderboard-preview{--leaderboard-rank-width:42px;--leaderboard-score-width:76px;--leaderboard-cell-pad:5px}
 .friends-panel{--leaderboard-rank-width:44px;--leaderboard-score-width:104px;--leaderboard-cell-pad:6px}
 .day-complete.home-layout-pending #daily-games .game-identity p:has(.skeleton-theme){display:flow-root;min-height:1.35em}
+
+/* Once the four are finished, share the daily result; game extras live in review. */
+.results.is-daily-complete .personal-score-nod,.results.is-daily-complete .friend-score-nod{display:none}
+body:has(.results.is-daily-complete .has-daily-standing) .mast-game-links [data-friends-link]{display:none}
+.results.is-daily-complete .scorecard-breakdown .scorecard-secondary{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin:10px 0 0}
+.results.is-daily-complete .scorecard-breakdown .scorecard-secondary :is(button,a),.results.is-daily-complete .scorecard-breakdown .scorecard-achievements{font:500 13px/1.4 "Avenir Next","Helvetica Neue",Arial,sans-serif;min-height:44px;display:inline-flex;align-items:center;text-underline-offset:3px}
+.results.is-daily-complete .scorecard-breakdown .scorecard-achievements{margin-bottom:8px}
+.results.is-daily-complete .day-finish-share{padding-bottom:8px}
+.results.is-daily-complete .finish-tomorrow{margin-top:4px;padding-top:8px}
+.results.is-daily-complete .finish-tomorrow summary{min-height:44px;display:flex;align-items:center;gap:6px}
+
+.results.is-daily-complete .finish-tomorrow summary::before{content:'▸'}
+.results.is-daily-complete .finish-tomorrow[open] summary::before{content:'▾'}
+body:has(.results.is-daily-complete) #other-games>h2{font-size:20px;margin-bottom:12px}
+body:has(.results.is-daily-complete) #other-games .game-tile{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;min-height:72px;padding:12px 16px}
+body:has(.results.is-daily-complete) #other-games .game-icon,body:has(.results.is-daily-complete) #other-games .game-status{display:none}
+body:has(.results.is-daily-complete) #other-games .game-identity{grid-column:1;grid-row:1;text-align:left}
+body:has(.results.is-daily-complete) #other-games .game-identity h2{display:block;font-size:20px;margin:0 0 3px}
+body:has(.results.is-daily-complete) #other-games .game-identity p{font-size:13px;margin:0}
+body:has(.results.is-daily-complete) #other-games .game-action{grid-column:2;grid-row:1;min-width:0;width:auto;min-height:44px;padding:8px 0;font-size:14px;background:transparent;color:inherit;border:0;text-decoration:underline;text-underline-offset:4px}

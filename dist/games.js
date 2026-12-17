@@ -64,9 +64,10 @@
   function loadingCard(g){
     return `<article class="game-tile is-loading" data-game="${g.id}" data-progress-state="loading" aria-busy="true"><img class="game-icon" src="${g.icon}" alt="" width="154" height="97"><div class="game-identity"><h2>${escape(g.name)}</h2><p><span class="skeleton-line skeleton-theme" aria-hidden="true"></span></p></div><div class="game-status"><span class="skeleton-line skeleton-score" aria-hidden="true"></span></div><div class="game-action skeleton-action" aria-hidden="true"><span class="skeleton-line"></span></div></article>`;
   }
-  function cards(games,{exclude,storage,prioritize=false,checkingProgress=false,syncFailed=false}={}){
+  function cards(games,{exclude,storage,prioritize=false,checkingProgress=false,syncFailed=false,excludePlayed=false}={}){
     if(storage===undefined)try{storage=globalThis.GoFigureStorage||localStorage;}catch{storage=null;}
     let items=games.filter(g=>g.id!==exclude).map(g=>{const saved=withProgress(g,storage);return checkingProgress&&saved.status==='new'?{...saved,status:'checking'}:saved;});
+    if(excludePlayed)items=items.filter(g=>g.status!=='played');
     if(prioritize){const priority={started:0,new:1,played:2,unavailable:3,error:4};items.sort((a,b)=>priority[a.status]-priority[b.status]);}
     return items.map(g=>{if(g.status==='loading')return loadingCard(g);const played=g.status==='played',started=g.status==='started',available=played||started||g.status==='new'||g.status==='checking';const label=played?'Review':started?'Continue':['error','checking'].includes(g.status)?'Open':'Play';
       const forFun=!!globalThis.GoFigureDailySelection?.read(g.date)?.locked&&!globalThis.GoFigureDailySelection.isScored(g.id,g.date);
@@ -152,6 +153,8 @@
       };
     }
     results.classList.toggle('is-daily-complete',complete);
+    const report=results.querySelector('.scorecard-breakdown'),secondary=results.querySelector('.scorecard-secondary'),awards=results.querySelector('.scorecard-achievements');
+    if(complete){if(secondary)report.append(secondary);if(awards)report.append(awards);}else{if(secondary)report.after(secondary);if(awards)secondary.after(awards);}
     if(bar)globalThis.GoFigureDailyStanding?.mount(bar,{games,date,from:'scorecard'});
     if(complete)window.GoFigurePlayerMoments?.decorateFinish(bar,date);
     window.GoFigurePlayerMoments?.mountResult(results,exclude,date,games.find(g=>g.id===exclude)?.edition);
@@ -162,7 +165,7 @@
     const choice=globalThis.GoFigureDailySelection?.read(date),extras=games.filter(g=>choice?.locked&&!choice.games.includes(g.id)&&g.status!=='unavailable');
     container.hidden=complete&&!extras.length;
     document.body.classList.remove('has-other-games');
-    if(complete){container.innerHTML='<h2>Play for fun</h2><p>Your daily score is finished.</p><div class="game-menu">'+cards(extras,{exclude})+'</div>';bindTracking(container,'scorecard');globalThis.GoFigureGuestScores?.mountResult(results,{game:exclude,date,score:summary.games.find(g=>g.id===exclude)?.score,games,summary});return;}
+    if(complete){const remaining=cards(extras,{exclude,excludePlayed:true});container.hidden=!remaining;container.innerHTML='<h2>Play for fun</h2><div class="game-menu">'+remaining+'</div>';bindTracking(container,'scorecard');globalThis.GoFigureGuestScores?.mountResult(results,{game:exclude,date,score:summary.games.find(g=>g.id===exclude)?.score,games,summary});return;}
     const selected=choice?.locked?games.filter(g=>choice.games.includes(g.id)):games;
     container.innerHTML='<h2>Play next</h2><div class="game-menu">'+cards(selected,{exclude,prioritize:true})+'</div>';
     results.querySelector('.scorecard-top').after(container);

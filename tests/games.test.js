@@ -18,3 +18,8 @@ test('Pop Culture theme names remove decorative subtitles consistently without c
  assert.equal(games.themeName('nfl','Sacks · 2025 regular season'),'Sacks · 2025 regular season');
  const text=games.gameShareText({game:'pop',date:'2026-12-16',theme:'Grammy Night · The Big Winners',rounds:Array.from({length:5},()=>({score:0}))});assert.match(text,/\nGrammy Night\n/);assert.doesNotMatch(text,/The Big Winners/);
 });
+test('optional remaining-game cards omit completed scores, including zero, without changing normal review cards',()=>{
+ const storage={getItem:key=>key==='done'?JSON.stringify(saved([0,0,0,0,0])):key==='partial'?JSON.stringify(saved([1,null,null,null,null],1)):null};
+ const games=[{id:'country',name:'World',href:'/world/',icon:'',status:'available',storageKey:'done'},{id:'nfl',name:'NFL',href:'/nfl/',icon:'',status:'available',storageKey:'partial'},{id:'mlb',name:'MLB',href:'/mlb/',icon:'',status:'available',storageKey:'new'}];
+ assert.match(cards(games,{storage}),/Review World/);const remaining=cards(games,{storage,excludePlayed:true});assert.doesNotMatch(remaining,/World|Review/);assert.match(remaining,/Continue NFL/);assert.match(remaining,/Play MLB/);assert.equal(cards(games.slice(0,1),{storage,excludePlayed:true}),'');
+});

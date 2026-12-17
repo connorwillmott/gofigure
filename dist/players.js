@@ -19,7 +19,7 @@
   body.innerHTML='<p>Sign in to find players, add friends and view their achievements.</p><a class="player-action" href="/friends/">Sign in</a>';
  }
  function error(body,retry){body.innerHTML='<p role="status">Couldn’t load that. Try again.</p><button type="button">Try again</button>';body.querySelector('button').onclick=retry;}
- function updateCounts(){for(const root of tools){if(!root.isConnected){tools.delete(root);continue;}const n=inbox?.incoming?.length||0;const badge=root.querySelector('.player-request-count');badge.hidden=!n;badge.textContent=n>9?'9+':n;root.querySelector('[data-player-requests]').setAttribute('aria-label','Friend requests'+(n?', '+n+' pending':''));}}
+ function updateCounts(){for(const root of tools){if(!root.isConnected){tools.delete(root);continue;}const n=inbox?.incoming?.length||0;const badge=root.querySelector('.player-request-count');badge.hidden=!n;badge.textContent=n>9?'9+':n;root.querySelector('[data-player-requests]').setAttribute('aria-label','Friend requests'+(n?', '+n+' pending':''));}window.GoFigureHomeHeader?.setRequests(inbox?.incoming?.length||0,social.user?.id);}
  async function refresh({force=false}={}){
   await social.ready;if(!social.user){inbox=null;owner=null;for(const root of tools)root.hidden=true;return;}
   if(refreshing){await refreshing;if(force||owner!==social.user?.id)return refresh({force:true});return;}if(!force&&Date.now()-lastRefresh<30000&&owner===social.user.id)return;lastRefresh=Date.now();const user=social.user.id;if(owner!==user)inbox=null;owner=user;
@@ -110,7 +110,9 @@
  setInterval(()=>{if(!document.hidden&&social.user)refresh({force:true});},60000);
  const ownObserver=new MutationObserver(()=>{showXp();const host=document.querySelector('#achievement-content');if(host?.querySelector('.achievement-profile')&&!host.dataset.playerMounted){host.dataset.playerMounted='1';mountOwn(host);}});ownObserver.observe(document.body,{childList:true,subtree:true});
  social.ready.then(async()=>{
-  if(document.querySelector('.hub-mast')&&(!document.querySelector('#friends-content')||document.querySelector('.profile-shell'))){const host=document.querySelector('.home-player-tools-placeholder')||document.createElement('div');host.replaceChildren();host.className='hub-shell';if(!host.isConnected)document.querySelector('.hub-mast').after(host);mountTools(host);}
+  const homeTools=document.querySelector('[data-home-account-tools]');
+  if(homeTools)mountTools(homeTools);
+  else if(document.querySelector('.hub-mast')&&(!document.querySelector('#friends-content')||document.querySelector('.profile-shell'))){const host=document.querySelector('.home-player-tools-placeholder')||document.createElement('div');host.replaceChildren();host.className='hub-shell';if(!host.isConnected)document.querySelector('.hub-mast').after(host);mountTools(host);}
   await Promise.all([refresh({force:true}),loadXp()]);
   resumeIntent();
  });
