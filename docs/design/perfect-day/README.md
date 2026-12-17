@@ -8,6 +8,8 @@ Clean Sweep already exists; clarify its requirement as **Score 60/60 in your fou
 
 One lifetime winner, not the first winner each day. Its Ultra Legendary label is a fixed exclusive distinction, separate from the existing ownership-based Common/Uncommon/Rare/Legendary bands. It does not invent an ownership percentage. The trophy follows the current blue/cream/yellow SVG system, with tested alignment. The first badge leads public earned-badge sorting and its own celebration; simultaneous ordinary badges are summarized beneath it. Normal account privacy settings apply.
 
+It never appears as a locked achievement or Within reach goal for other players. Only the verified winner sees it in their earned collection; their shared earned badges can still show it on their public profile when sharing is enabled. Clean Sweep remains a visible goal for everyone.
+
 ## Award rules
 
 - Only accepted published results count. Four distinct competitive games for one Pacific release date must total 60/60. Browser scores, imports, profile reads, extras and future releases cannot claim it.

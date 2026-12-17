@@ -1,5 +1,9 @@
 # Go Figure roadmap
 
+## December 17 — exclusive badge visibility correction
+
+- User clarified that First to Sixty must not appear as an achievable goal for everyone else. Hide this exclusive badge from all locked collections, Within reach and unearned rarity lists. It appears only once earned by the verified winner, including their shared earned profile. Clean Sweep remains available to everyone. No database, award eligibility or scoring change is required; release as a small follow-up to the approved push.
+
 ## December 17 — Google branding verified; publication pending
 
 - Submitted the re-verification after explicit user approval. Google confirms the saved Go Figure – Daily Games name/logo are verified, with Publish branding available and a seven-day expiry. Branding is not published yet; the user has been asked for that separate approval. Google sign-in access, credentials, scopes and the application deployment are unchanged. Updated the authentication handoff in both worktrees; the one-time retry job was already removed.

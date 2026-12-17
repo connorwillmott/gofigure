@@ -27,3 +27,13 @@ test('both awards retain existing celebration, public sharing and experience pat
  assert.deepEqual(card.achievements,['first-to-sixty','clean-sweep']);assert.deepEqual(players.card({...card,sharing:false,stats:{firstPerfectDay:1}},50).achievements,[]);
  assert.match(a.render({cleanSweeps:1,firstPerfectDay:1}),/First to Sixty/);
 });
+test('the exclusive award is absent from all locked goals and appears only for its winner',()=>{
+ for(const stats of [{},{cleanSweeps:20,perfectGames:80,bestFourGameScore:60}]){
+  assert.equal(a.evaluate(stats).find(item=>item.id==='first-to-sixty').hidden,true);
+  assert.doesNotMatch(a.render(stats),/First to Sixty|Ultra Legendary/);
+  assert.ok(!players.visibleIds(stats).includes('first-to-sixty'));
+ }
+ assert.ok(players.visibleIds({firstPerfectDay:1}).includes('first-to-sixty'));
+ assert.equal(a.evaluate({firstPerfectDay:1}).find(item=>item.id==='first-to-sixty').hidden,false);
+ assert.match(a.render({firstPerfectDay:1}),/First to Sixty/);
+});
