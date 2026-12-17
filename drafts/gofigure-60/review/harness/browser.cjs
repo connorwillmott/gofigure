@@ -3,7 +3,7 @@
 const fs=require('node:fs'),path=require('node:path'),c=require('./common.cjs');
 const {chromium,expect}=require(c.root+'/node_modules/@playwright/test');
 const {rankingIndices,rankingScore}=require(c.root+'/dist/formats');
-const base='http://127.0.0.1:4284',out=path.join(c.root,'outputs/gofigure-60');fs.mkdirSync(out,{recursive:true});
+const base='http://127.0.0.1:'+Number(process.env.PORT||4284),out=path.join(c.root,'outputs/gofigure-60');fs.mkdirSync(out,{recursive:true});
 const mode=process.env.GF60_MODE||'correct',keys=process.env.GF60_KEYS?.split(','),groups=process.env.GF60_GAMES?.split(',');
 const items=c.entries().filter(x=>(!keys||keys.includes(x.key))&&(!groups||groups.includes(x.group)));
 const viewports=process.env.GF60_VIEWS==='phone'?[{width:390,height:760}]:process.env.GF60_VIEWS==='desktop'?[{width:1280,height:900}]:[{width:390,height:760},{width:1280,height:900}];
@@ -87,11 +87,25 @@ async function complete(page,item,viewport){
  const transcript=await page.evaluate(saved=>window.GoFigureSocial.transcript(saved),saved),graded=c.scorer.grade(item.game,stored,transcript);expect(graded.points).toBe(expected);
  await page.reload();await expect(page.locator('[data-final-score]')).toHaveText(String(expected));
  for(let i=0;i<5;i++){await page.locator('#review-answers').click();await page.locator(`[data-review-answer="${i}"]`).click();await expect(page.locator('#next')).toHaveText('Back to score');await overflow(page,i+1);await page.locator('#next').click();await expect(page.locator('[data-final-score]')).toHaveText(String(expected));}
- await page.locator('#copy').click();await expect.poll(()=>page.evaluate(()=>window.__copied||'')).toContain('https://playgofigure.com'+href);expect((await page.evaluate(()=>window.__native))?.text).toContain('Go Figure:');
+ if(publication){
+  // The daily scorecard puts the individual share inside Review answers.
+  // Wait for the async recommendations before choosing the visible path.
+  await expect(page.locator('#other-games [data-game-id], #share-all-scores').first()).toBeVisible();
+  const stats=await page.evaluate(game=>({
+   played:GoFigureHistory.stats(GoFigureStorage,game).played,
+   streak:GoFigureHistory.streak(GoFigureStorage).current
+  }),item.game);
+  expect(stats).toEqual({played:1,streak:1});
+  if(await page.locator('#share-all-scores').isVisible()){
+   await page.getByRole('button',{name:'Review answers',exact:true}).click();
+  }
+ }
+ await page.getByRole('button',{name:/^Share (this game|score)$/}).click();
+ await expect.poll(()=>page.evaluate(()=>window.__copied||'')).toContain('https://playgofigure.com'+href);expect((await page.evaluate(()=>window.__native))?.text).toContain('Go Figure:');
  expect(errors).toEqual([]);expect(external).toEqual([]);expect(c.digest(c.candidate(item)),'candidate changed during playtest').toBe(c.digest(initial));
  return {key:item.key,game:item.game,theme:payload.theme,viewport,mode,candidateHash:c.digest(initial),runtimeHash:c.digest(stored),published:!!publication,releaseDate:publicDate,uiHash:report.uiHash,roundPoints:graded.roundPoints,score:expected,prefixChecked,tapChecked,decoyChecked,invalidChecked,duplicatesChecked,reviewedRounds:5,reloaded:true,shared:true};
 }
 (async()=>{const browser=await chromium.launch({...(process.env.GF60_BROWSER==='chromium'?{}:{channel:process.env.GF60_BROWSER||'chrome'}),headless:true});let cursor=0;const jobs=items.flatMap(item=>viewports.map(viewport=>({item,viewport})));
- async function worker(){while(cursor<jobs.length){const {item,viewport}=jobs[cursor++],context=await browser.newContext({viewport,reducedMotion:process.env.GF60_MOTION==='1'?'no-preference':'reduce',isMobile:viewport.width<500,hasTouch:viewport.width<500}),page=await context.newPage();page.setDefaultTimeout(8000);try{report.results.push(await complete(page,item,viewport));console.log('PASS',item.key,viewport.width,mode);}catch(error){report.failures.push({key:item.key,viewport,mode,error:error.stack,body:(await page.locator('body').innerText().catch(()=>'' )).slice(-1800)});await page.screenshot({path:path.join(out,`${item.key}-${viewport.width}-${mode}-failure.png`),fullPage:true}).catch(()=>{});console.error('FAIL',item.key,viewport.width,error.message);}finally{await context.close();}fs.writeFileSync(path.join(c.review,`browser-${mode}${process.env.GF60_LABEL?'-'+process.env.GF60_LABEL:''}.json`),JSON.stringify(report,null,2)+'\n');}}
+ async function worker(){while(cursor<jobs.length){const {item,viewport}=jobs[cursor++],context=await browser.newContext({viewport,reducedMotion:process.env.GF60_MOTION==='1'?'no-preference':'reduce',isMobile:viewport.width<500,hasTouch:viewport.width<500}),page=await context.newPage();page.setDefaultTimeout(8000);try{report.results.push(await complete(page,item,viewport));console.log('PASS',item.key,viewport.width,mode);}catch(error){report.failures.push({key:item.key,viewport,mode,error:error.stack,body:(await page.locator('body').innerText().catch(()=>'' )).slice(-1800)});await page.screenshot({path:path.join(out,`${item.key}-${viewport.width}-${mode}-failure.png`),fullPage:true}).catch(()=>{});console.error('FAIL',item.key,viewport.width,error.message);}finally{await context.close();}fs.writeFileSync(path.join(process.env.GF60_PUBLIC==='1'?out:c.review,`browser-${mode}${process.env.GF60_LABEL?'-'+process.env.GF60_LABEL:''}.json`),JSON.stringify(report,null,2)+'\n');}}
  await Promise.all([worker(),worker()]);await browser.close();console.log('RESULT',report.results.length,'passed',report.failures.length,'failed');if(report.failures.length)process.exitCode=1;
 })().catch(e=>{console.error(e);process.exitCode=1;});
