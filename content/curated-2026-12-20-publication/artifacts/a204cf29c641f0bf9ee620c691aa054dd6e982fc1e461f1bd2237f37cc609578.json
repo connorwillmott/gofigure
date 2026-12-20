@@ -1,0 +1,324 @@
+{
+  "id": "REQ-NFL-THE-2020-SEASON",
+  "revision": 1,
+  "theme": "The 2020 season",
+  "entity": "player",
+  "entities": "players",
+  "playerCatalog": "drafts/requested-themes-2026-12-19/nfl/catalogs/all-player-names.json",
+  "questions": [
+    {
+      "type": "choice",
+      "answer": "Yards after the catch",
+      "rows": [
+        [
+          "",
+          "Alvin Kamara",
+          "731"
+        ],
+        [
+          "",
+          "Cooper Kupp",
+          "525"
+        ],
+        [
+          "",
+          "Robbie Chosen",
+          "497"
+        ],
+        [
+          "",
+          "Tyreek Hill",
+          "434"
+        ]
+      ],
+      "year": 2020,
+      "source": "https://github.com/nflverse/nflverse-data/releases/download/stats_player/stats_player_week_2020.csv",
+      "attribution": "nflverse; full regular-season player-game data",
+      "questionNote": "2020 regular season",
+      "detail": "2020 regular season",
+      "options": [
+        "Yards after the catch",
+        "Receiving yards",
+        "Rushing + receiving yards",
+        "Rushing yards"
+      ],
+      "statKey": "receiving_yards_after_catch",
+      "playerIds": [
+        "00-0033906",
+        "00-0033908",
+        "00-0032688",
+        "00-0033040"
+      ],
+      "sourceArtifacts": [
+        "drafts/requested-themes-2026-12-19/sources/nfl/stats_player_week_2020.csv.gz"
+      ],
+      "alternativeStats": {
+        "Receiving yards": [
+          756,
+          974,
+          1096,
+          1276
+        ],
+        "Rushing + receiving yards": [
+          1688,
+          1007,
+          1111,
+          1399
+        ],
+        "Rushing yards": [
+          932,
+          33,
+          15,
+          123
+        ]
+      }
+    },
+    {
+      "type": "choice",
+      "answer": "Passing interceptions",
+      "rows": [
+        [
+          "",
+          "Carson Wentz",
+          "15"
+        ],
+        [
+          "",
+          "Jared Goff",
+          "13"
+        ],
+        [
+          "",
+          "Kyler Murray",
+          "12"
+        ],
+        [
+          "",
+          "Ben Roethlisberger",
+          "10"
+        ]
+      ],
+      "year": 2020,
+      "source": "https://github.com/nflverse/nflverse-data/releases/download/stats_player/stats_player_week_2020.csv",
+      "attribution": "nflverse; full regular-season player-game data",
+      "questionNote": "2020 regular season",
+      "detail": "2020 regular season",
+      "options": [
+        "Passing interceptions",
+        "Passing touchdowns",
+        "Completed passes",
+        "Pass attempts"
+      ],
+      "statKey": "passing_interceptions",
+      "playerIds": [
+        "00-0032950",
+        "00-0033106",
+        "00-0035228",
+        "00-0022924"
+      ],
+      "sourceArtifacts": [
+        "drafts/requested-themes-2026-12-19/sources/nfl/stats_player_week_2020.csv.gz"
+      ],
+      "alternativeStats": {
+        "Passing touchdowns": [
+          16,
+          20,
+          26,
+          33
+        ],
+        "Completed passes": [
+          251,
+          370,
+          375,
+          399
+        ],
+        "Pass attempts": [
+          437,
+          552,
+          558,
+          608
+        ]
+      }
+    },
+    {
+      "type": "odd-one-out",
+      "answer": "Defensive interceptions",
+      "rows": [
+        [
+          "",
+          "Xavien Howard",
+          "10"
+        ],
+        [
+          "",
+          "J.C. Jackson",
+          "9"
+        ],
+        [
+          "",
+          "Tyrann Mathieu",
+          "6"
+        ],
+        [
+          "",
+          "Harrison Smith",
+          "5"
+        ]
+      ],
+      "year": 2020,
+      "source": "https://github.com/nflverse/nflverse-data/releases/download/stats_player/stats_player_week_2020.csv",
+      "attribution": "nflverse; full regular-season player-game data",
+      "questionNote": "2020 regular season",
+      "detail": "2020 regular season",
+      "options": [],
+      "statKey": "def_interceptions",
+      "playerIds": [
+        "00-0033050",
+        "00-0034591",
+        "00-0030459",
+        "00-0029606"
+      ],
+      "sourceArtifacts": [
+        "drafts/requested-themes-2026-12-19/sources/nfl/stats_player_week_2020.csv.gz"
+      ],
+      "oddRule": false,
+      "oddOut": {
+        "country": "Carlton Davis III",
+        "flag": "",
+        "value": "4",
+        "rank": 5
+      },
+      "oddThreshold": 5,
+      "comparisonPrompt": "Who had the fewest?",
+      "comparisonLabel": "Defensive interceptions · 2020 regular season",
+      "comparisonOrderLabel": "Highest to lowest",
+      "comparisonResult": "Carlton Davis III had the fewest among these five players."
+    },
+    {
+      "type": "ranking",
+      "answer": "Rushing touchdowns",
+      "rows": [
+        [
+          "",
+          "Derrick Henry",
+          "17"
+        ],
+        [
+          "",
+          "Dalvin Cook",
+          "16"
+        ],
+        [
+          "",
+          "Antonio Gibson",
+          "11"
+        ],
+        [
+          "",
+          "D'Andre Swift",
+          "8"
+        ]
+      ],
+      "year": 2020,
+      "source": "https://github.com/nflverse/nflverse-data/releases/download/stats_player/stats_player_week_2020.csv",
+      "attribution": "nflverse; full regular-season player-game data",
+      "questionNote": "2020 regular season",
+      "detail": "2020 regular season",
+      "options": [],
+      "statKey": "rushing_tds",
+      "playerIds": [
+        "00-0032764",
+        "00-0033893",
+        "00-0036328",
+        "00-0036275"
+      ],
+      "sourceArtifacts": [
+        "drafts/requested-themes-2026-12-19/sources/nfl/stats_player_week_2020.csv.gz"
+      ],
+      "rankingTitle": "Rushing touchdowns · 2020 regular season",
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "type": "country-board",
+      "answer": "Receptions",
+      "rows": [
+        [
+          "",
+          "Stefon Diggs",
+          "127"
+        ],
+        [
+          "",
+          "Davante Adams",
+          "115"
+        ],
+        [
+          "",
+          "DeAndre Hopkins",
+          "115"
+        ],
+        [
+          "",
+          "Darren Waller",
+          "107"
+        ],
+        [
+          "",
+          "Travis Kelce",
+          "105"
+        ],
+        [
+          "",
+          "Allen Robinson",
+          "102"
+        ],
+        [
+          "",
+          "Keenan Allen",
+          "100"
+        ],
+        [
+          "",
+          "Tyler Lockett",
+          "100"
+        ]
+      ],
+      "year": 2020,
+      "source": "https://github.com/nflverse/nflverse-data/releases/download/stats_player/stats_player_week_2020.csv",
+      "attribution": "nflverse; full regular-season player-game data",
+      "questionNote": "2020 regular season",
+      "detail": "2020 regular season",
+      "options": [],
+      "statKey": "receptions",
+      "playerIds": [
+        "00-0031588",
+        "00-0031381",
+        "00-0030564",
+        "00-0031610",
+        "00-0030506",
+        "00-0031428",
+        "00-0030279",
+        "00-0032211"
+      ],
+      "sourceArtifacts": [
+        "drafts/requested-themes-2026-12-19/sources/nfl/stats_player_week_2020.csv.gz"
+      ],
+      "prompt": "Name five of the top 8 for receptions.",
+      "boardTitle": "Top 8 · receptions · 2020 regular season",
+      "boardLimit": 8,
+      "boardContext": "2020 regular season",
+      "suggestions": true
+    }
+  ],
+  "aliases": {
+    "to": "terrell owens",
+    "t o": "terrell owens",
+    "cmc": "christian mccaffrey",
+    "megatron": "calvin johnson"
+  }
+}

@@ -1,0 +1,752 @@
+{
+  "id": "CURATED-MLB-031",
+  "revision": 1,
+  "theme": "Yankees, 2016–2026",
+  "entity": "player",
+  "entities": "players",
+  "questions": [
+    {
+      "type": "choice",
+      "answer": "Home runs",
+      "rows": [
+        [
+          "",
+          "Carlos Beltrán",
+          "22"
+        ],
+        [
+          "",
+          "Jacoby Ellsbury",
+          "16"
+        ],
+        [
+          "",
+          "Andrew McCutchen",
+          "5"
+        ]
+      ],
+      "year": "2016–2026",
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=byDateRange&group=hitting&startDate=2016-01-01&endDate=2026-12-31&teamId=147&sportIds=1&gameType=R&limit=5000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "questionNote": "Yankees only · 2016–2026 regular seasons",
+      "detail": "Yankees only · 2016–2026 regular seasons · Only production for this franchise in these seasons; other clubs and postseason games are excluded.",
+      "options": [
+        "Home runs",
+        "Stolen bases",
+        "Doubles",
+        "Walks"
+      ],
+      "sourceQuery": "mlb-yankees-2016-2026-hitting",
+      "statKey": "homeRuns",
+      "playerIds": [
+        136860,
+        453056,
+        457705
+      ],
+      "alternativeStats": {
+        "stolenBases": [
+          0,
+          42,
+          1
+        ],
+        "doubles": [
+          21,
+          44,
+          2
+        ],
+        "baseOnBalls": [
+          22,
+          95,
+          22
+        ]
+      },
+      "sourceArtifact": "drafts/requested-themes-2026-12-19/sources/mlb/mlb-yankees-2016-2026-hitting.json.gz",
+      "tidbit": "Carlos Beltrán hit 22 homers without stealing a base. Jacoby Ellsbury combined 16 home runs with 42 steals.",
+      "tidbitSourceArtifacts": [
+        "drafts/requested-themes-2026-12-19/sources/mlb/mlb-yankees-2016-2026-hitting.json.gz"
+      ],
+      "sourceKeys": [
+        "curated-2026-12-20/CURATED-MLB-031/q1"
+      ],
+      "sourceVersions": {
+        "curated-2026-12-20/CURATED-MLB-031/q1": "9c4b2fe6f9d411a8746f7015754051768ff26153d9997a1f581a7790cb8a8f85"
+      }
+    },
+    {
+      "type": "choice",
+      "answer": "Pitching appearances",
+      "rows": [
+        [
+          "",
+          "Aroldis Chapman",
+          "315"
+        ],
+        [
+          "",
+          "Gerrit Cole",
+          "147"
+        ],
+        [
+          "",
+          "Sonny Gray",
+          "41"
+        ]
+      ],
+      "year": "2016–2026",
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=byDateRange&group=pitching&startDate=2016-01-01&endDate=2026-12-31&teamId=147&sportIds=1&gameType=R&limit=5000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "questionNote": "Yankees only · 2016–2026 regular seasons",
+      "detail": "Yankees only · 2016–2026 regular seasons",
+      "options": [
+        "Pitching appearances",
+        "Strikeouts",
+        "Hits allowed",
+        "Walks issued"
+      ],
+      "sourceQuery": "mlb-yankees-2016-2026-pitching",
+      "statKey": "p_gamesPlayed",
+      "playerIds": [
+        547973,
+        543037,
+        543243
+      ],
+      "alternativeStats": {
+        "Strikeouts": [
+          453,
+          1046,
+          182
+        ],
+        "Hits allowed": [
+          185,
+          708,
+          193
+        ],
+        "Walks issued": [
+          153,
+          210,
+          84
+        ]
+      },
+      "sourceArtifact": "drafts/requested-themes-2026-12-19/sources/mlb/mlb-yankees-2016-2026-pitching.json.gz",
+      "tidbit": "Aroldis Chapman collected 153 saves across 315 appearances, starting 0. Gerrit Cole started 147 of 147 appearances and recorded 0 saves.",
+      "tidbitSourceArtifacts": [
+        "drafts/requested-themes-2026-12-19/sources/mlb/mlb-yankees-2016-2026-pitching.json.gz"
+      ],
+      "sourceKeys": [
+        "curated-2026-12-20/CURATED-MLB-031/q2"
+      ],
+      "sourceVersions": {
+        "curated-2026-12-20/CURATED-MLB-031/q2": "935c6037f5cd79ddc242a2caae0282d030e1e66b26a8d0d265ff3a24417198b9"
+      }
+    },
+    {
+      "type": "odd-one-out",
+      "answer": "Opponent wins",
+      "rows": [
+        [
+          "",
+          "Blue Jays",
+          "86"
+        ],
+        [
+          "",
+          "Rays",
+          "83"
+        ],
+        [
+          "",
+          "Red Sox",
+          "81"
+        ],
+        [
+          "",
+          "Astros",
+          "29"
+        ]
+      ],
+      "teamIds": [
+        141,
+        139,
+        111,
+        117
+      ],
+      "oddTeamId": 142,
+      "oddOut": {
+        "country": "Twins",
+        "flag": "",
+        "value": "20",
+        "rank": 5
+      },
+      "oddThreshold": "29",
+      "comparisonPrompt": "Which opponent handed the Yankees the fewest losses?",
+      "questionNote": "Yankees · 2016–2026 regular seasons",
+      "detail": "Yankees · 2016–2026 regular seasons. Regular season only. Postponed and canceled games are excluded; completed games are deduplicated by official game ID.",
+      "year": "2016–2026",
+      "source": "https://statsapi.mlb.com/api/v1/schedule?teamId=147&sportId=1&season=2016&gameTypes=R",
+      "attribution": "MLB official game results",
+      "sourceQuery": "schedule-147-2016",
+      "sourceArtifact": "drafts/requested-themes-2026-12-19/sources/mlb/schedule-147-2016.json.gz",
+      "sourceArtifacts": [
+        "drafts/requested-themes-2026-12-19/sources/mlb/schedule-147-2016.json.gz",
+        "drafts/requested-themes-2026-12-19/sources/mlb/schedule-147-2017.json.gz",
+        "drafts/requested-themes-2026-12-19/sources/mlb/schedule-147-2018.json.gz",
+        "drafts/requested-themes-2026-12-19/sources/mlb/schedule-147-2019.json.gz",
+        "drafts/requested-themes-2026-12-19/sources/mlb/schedule-147-2020.json.gz",
+        "drafts/requested-themes-2026-12-19/sources/mlb/schedule-147-2021.json.gz",
+        "drafts/requested-themes-2026-12-19/sources/mlb/schedule-147-2022.json.gz",
+        "drafts/requested-themes-2026-12-19/sources/mlb/schedule-147-2023.json.gz",
+        "drafts/requested-themes-2026-12-19/sources/mlb/schedule-147-2024.json.gz",
+        "drafts/requested-themes-2026-12-19/sources/mlb/schedule-147-2025.json.gz",
+        "drafts/requested-themes-2026-12-19/sources/mlb/schedule-147-2026.json.gz"
+      ],
+      "statKey": "opponentWinsAgainstClub",
+      "clubId": 147,
+      "startSeason": 2016,
+      "endSeason": 2026,
+      "options": [],
+      "entityPlural": "teams",
+      "opponentRecords": {
+        "Blue Jays": {
+          "games": 176,
+          "wins": 90,
+          "losses": 86,
+          "ties": 0
+        },
+        "Rays": {
+          "games": 176,
+          "wins": 93,
+          "losses": 83,
+          "ties": 0
+        },
+        "Red Sox": {
+          "games": 176,
+          "wins": 95,
+          "losses": 81,
+          "ties": 0
+        },
+        "Astros": {
+          "games": 66,
+          "wins": 37,
+          "losses": 29,
+          "ties": 0
+        },
+        "Twins": {
+          "games": 65,
+          "wins": 45,
+          "losses": 20,
+          "ties": 0
+        }
+      },
+      "tidbit": "The Astros won 29 of 66 meetings here; the Twins won 20 of 65. These two outside-division opponents had similar opportunities, making their records worth comparing.",
+      "tidbitSourceArtifacts": [
+        "drafts/requested-themes-2026-12-19/sources/mlb/schedule-147-2016.json.gz",
+        "drafts/requested-themes-2026-12-19/sources/mlb/schedule-147-2017.json.gz",
+        "drafts/requested-themes-2026-12-19/sources/mlb/schedule-147-2018.json.gz",
+        "drafts/requested-themes-2026-12-19/sources/mlb/schedule-147-2019.json.gz",
+        "drafts/requested-themes-2026-12-19/sources/mlb/schedule-147-2020.json.gz",
+        "drafts/requested-themes-2026-12-19/sources/mlb/schedule-147-2021.json.gz",
+        "drafts/requested-themes-2026-12-19/sources/mlb/schedule-147-2022.json.gz",
+        "drafts/requested-themes-2026-12-19/sources/mlb/schedule-147-2023.json.gz",
+        "drafts/requested-themes-2026-12-19/sources/mlb/schedule-147-2024.json.gz",
+        "drafts/requested-themes-2026-12-19/sources/mlb/schedule-147-2025.json.gz",
+        "drafts/requested-themes-2026-12-19/sources/mlb/schedule-147-2026.json.gz"
+      ],
+      "comparisonResult": "Twins handed this franchise the fewest losses among these five opponents.",
+      "sourceKeys": [
+        "curated-2026-12-20/CURATED-MLB-031/q3"
+      ],
+      "sourceVersions": {
+        "curated-2026-12-20/CURATED-MLB-031/q3": "e4dcef6178bac560b721aa6991689b1190976a91b03b2fdd8caf07fc252e9bcc"
+      }
+    },
+    {
+      "type": "ranking",
+      "answer": "Yankees winning percentage",
+      "rows": [
+        [
+          "",
+          "Twins",
+          "69.2%"
+        ],
+        [
+          "",
+          "Astros",
+          "56.1%"
+        ],
+        [
+          "",
+          "Red Sox",
+          "54.0%"
+        ],
+        [
+          "",
+          "Rays",
+          "52.8%"
+        ]
+      ],
+      "teamIds": [
+        142,
+        117,
+        111,
+        139
+      ],
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "rankingTitle": "Yankees winning percentage against each opponent",
+      "questionNote": "Yankees · 2016–2026 regular seasons · At least 40 meetings",
+      "detail": "Yankees · 2016–2026 regular seasons. Winning percentage against each listed opponent, at least 40 regular-season meetings. Ties are excluded from the winning-percentage denominator.",
+      "year": "2016–2026",
+      "source": "https://statsapi.mlb.com/api/v1/schedule?teamId=147&sportId=1&season=2016&gameTypes=R",
+      "attribution": "MLB official game results",
+      "sourceQuery": "schedule-147-2016",
+      "sourceArtifact": "drafts/requested-themes-2026-12-19/sources/mlb/schedule-147-2016.json.gz",
+      "sourceArtifacts": [
+        "drafts/requested-themes-2026-12-19/sources/mlb/schedule-147-2016.json.gz",
+        "drafts/requested-themes-2026-12-19/sources/mlb/schedule-147-2017.json.gz",
+        "drafts/requested-themes-2026-12-19/sources/mlb/schedule-147-2018.json.gz",
+        "drafts/requested-themes-2026-12-19/sources/mlb/schedule-147-2019.json.gz",
+        "drafts/requested-themes-2026-12-19/sources/mlb/schedule-147-2020.json.gz",
+        "drafts/requested-themes-2026-12-19/sources/mlb/schedule-147-2021.json.gz",
+        "drafts/requested-themes-2026-12-19/sources/mlb/schedule-147-2022.json.gz",
+        "drafts/requested-themes-2026-12-19/sources/mlb/schedule-147-2023.json.gz",
+        "drafts/requested-themes-2026-12-19/sources/mlb/schedule-147-2024.json.gz",
+        "drafts/requested-themes-2026-12-19/sources/mlb/schedule-147-2025.json.gz",
+        "drafts/requested-themes-2026-12-19/sources/mlb/schedule-147-2026.json.gz"
+      ],
+      "statKey": "clubWinPctAgainstOpponent",
+      "clubId": 147,
+      "startSeason": 2016,
+      "endSeason": 2026,
+      "minimumMeetings": 40,
+      "options": [],
+      "opponentRecords": {
+        "Twins": {
+          "games": 65,
+          "wins": 45,
+          "losses": 20,
+          "ties": 0
+        },
+        "Astros": {
+          "games": 66,
+          "wins": 37,
+          "losses": 29,
+          "ties": 0
+        },
+        "Red Sox": {
+          "games": 176,
+          "wins": 95,
+          "losses": 81,
+          "ties": 0
+        },
+        "Rays": {
+          "games": 176,
+          "wins": 93,
+          "losses": 83,
+          "ties": 0
+        }
+      },
+      "tidbit": "The Yankees won 45 of 65 decisions against the Twins, or 69.2%. Ties are left out of that percentage; a raw victory count does not adjust for how often the teams met.",
+      "tidbitSourceArtifacts": [
+        "drafts/requested-themes-2026-12-19/sources/mlb/schedule-147-2016.json.gz",
+        "drafts/requested-themes-2026-12-19/sources/mlb/schedule-147-2017.json.gz",
+        "drafts/requested-themes-2026-12-19/sources/mlb/schedule-147-2018.json.gz",
+        "drafts/requested-themes-2026-12-19/sources/mlb/schedule-147-2019.json.gz",
+        "drafts/requested-themes-2026-12-19/sources/mlb/schedule-147-2020.json.gz",
+        "drafts/requested-themes-2026-12-19/sources/mlb/schedule-147-2021.json.gz",
+        "drafts/requested-themes-2026-12-19/sources/mlb/schedule-147-2022.json.gz",
+        "drafts/requested-themes-2026-12-19/sources/mlb/schedule-147-2023.json.gz",
+        "drafts/requested-themes-2026-12-19/sources/mlb/schedule-147-2024.json.gz",
+        "drafts/requested-themes-2026-12-19/sources/mlb/schedule-147-2025.json.gz",
+        "drafts/requested-themes-2026-12-19/sources/mlb/schedule-147-2026.json.gz"
+      ],
+      "sourceKeys": [
+        "curated-2026-12-20/CURATED-MLB-031/q4"
+      ],
+      "sourceVersions": {
+        "curated-2026-12-20/CURATED-MLB-031/q4": "014fca9a5206fa9b193e726da5b2ddf9f14c9885ea027446c40247a4ac4023dc"
+      }
+    },
+    {
+      "type": "country-board",
+      "answer": "Walks",
+      "rows": [
+        [
+          "",
+          "Aaron Judge",
+          "860",
+          1
+        ],
+        [
+          "",
+          "Brett Gardner",
+          "345",
+          2
+        ],
+        [
+          "",
+          "Gleyber Torres",
+          "333",
+          3
+        ],
+        [
+          "",
+          "Aaron Hicks",
+          "326",
+          4
+        ],
+        [
+          "",
+          "Giancarlo Stanton",
+          "324",
+          5
+        ],
+        [
+          "",
+          "DJ LeMahieu",
+          "297",
+          6
+        ],
+        [
+          "",
+          "Gary Sánchez",
+          "220",
+          7
+        ],
+        [
+          "",
+          "Trent Grisham",
+          "165",
+          8
+        ]
+      ],
+      "year": "2016–2026",
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=byDateRange&group=hitting&startDate=2016-01-01&endDate=2026-12-31&teamId=147&sportIds=1&gameType=R&limit=5000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "questionNote": "Yankees only · 2016–2026 regular seasons",
+      "detail": "Yankees only · 2016–2026 regular seasons · Only production for this franchise in these seasons; other clubs and postseason games are excluded.",
+      "options": [],
+      "sourceQuery": "mlb-yankees-2016-2026-hitting",
+      "statKey": "baseOnBalls",
+      "playerIds": [
+        592450,
+        458731,
+        650402,
+        543305,
+        519317,
+        518934,
+        596142,
+        663757
+      ],
+      "boardLimit": 8,
+      "boardTitle": "Top 8 Yankees players · walks · Yankees only · 2016–2026 regular seasons",
+      "prompt": "Name up to five of the top 8 Yankees players for walks in 2016–2026.",
+      "suggestions": false,
+      "entityPlural": "players",
+      "maxGuesses": 5,
+      "boardHintNote": "All ties at the cutoff are included.",
+      "sourceArtifact": "drafts/requested-themes-2026-12-19/sources/mlb/mlb-yankees-2016-2026-hitting.json.gz",
+      "tidbit": "Brett Gardner stole 72 bases and was caught 16 times, succeeding on 82% of attempts. Gleyber Torres succeeded on 69%; his 53 steals came with 24 times caught.",
+      "tidbitSourceArtifacts": [
+        "drafts/requested-themes-2026-12-19/sources/mlb/mlb-yankees-2016-2026-hitting.json.gz"
+      ],
+      "sourceKeys": [
+        "curated-2026-12-20/CURATED-MLB-031/q5"
+      ],
+      "sourceVersions": {
+        "curated-2026-12-20/CURATED-MLB-031/q5": "af1ec8f75e3a72dd48d7b1340b147283d0cf66bfe1dd2d5528f9f61a0389816e"
+      }
+    }
+  ],
+  "aliases": {
+    "eric young": "eric young jr",
+    "george lombard": "george lombard jr",
+    "jazz chisholm": "jazz chisholm jr",
+    "lou trivino": "lou trivino iii",
+    "luis garcia": "luis garcia jr",
+    "mark leiter": "mark leiter jr",
+    "mike stanton": "giancarlo stanton"
+  },
+  "gameFamily": "mlb",
+  "guessNames": [
+    "A.J. Cole",
+    "Aaron Hicks",
+    "Aaron Judge",
+    "Adam Ottavino",
+    "Adam Warren",
+    "Adeiny Hechavarría",
+    "Adonis Rosa",
+    "Albert Abreu",
+    "Alex Rodriguez",
+    "Alex Verdugo",
+    "Alexander Cornielle",
+    "Ali Sánchez",
+    "Allan Winans",
+    "Amed Rosario",
+    "Andrew Benintendi",
+    "Andrew Heaney",
+    "Andrew McCutchen",
+    "Andrew Miller",
+    "Andrew Velazquez",
+    "Angel Chivilli",
+    "Anthony Banda",
+    "Anthony Misiewicz",
+    "Anthony Rizzo",
+    "Anthony Swarzak",
+    "Anthony Volpe",
+    "Aroldis Chapman",
+    "Asher Wojciechowski",
+    "Austin Romine",
+    "Austin Slater",
+    "Austin Wells",
+    "Ben Gamel",
+    "Ben Heller",
+    "Ben Rice",
+    "Ben Rortvedt",
+    "Billy Butler",
+    "Billy McKinney",
+    "Blake Parker",
+    "Bradley Hanner",
+    "Brady Lail",
+    "Branden Pinder",
+    "Brandon Drury",
+    "Brendan Beck",
+    "Brent Headrick",
+    "Brett Gardner",
+    "Breyvic Valera",
+    "Brian McCann",
+    "Brody Koerner",
+    "Brooks Kriske",
+    "Bryan Mitchell",
+    "CC Sabathia",
+    "Caleb Ferguson",
+    "Caleb Smith",
+    "Cam Schlittler",
+    "Cameron Maybin",
+    "Camilo Doval",
+    "Carlos Beltrán",
+    "Carlos Carrasco",
+    "Carlos Narváez",
+    "Carlos Rodón",
+    "Chad Green",
+    "Chance Adams",
+    "Chase Headley",
+    "Chasen Shreve",
+    "Chi Chi González",
+    "Chris Carter",
+    "Chris Gittens",
+    "Chris Parmelee",
+    "Clarke Schmidt",
+    "Clay Holmes",
+    "Clayton Andrews",
+    "Clayton Beeter",
+    "Clint Frazier",
+    "Cody Bellinger",
+    "Cody Poteet",
+    "Colten Brewer",
+    "Conor Mullee",
+    "Corey Kluber",
+    "Cory Gearrin",
+    "DJ LeMahieu",
+    "Darren O'Day",
+    "David Bednar",
+    "David Hale",
+    "David McKay",
+    "David Robertson",
+    "Deivi García",
+    "Dellin Betances",
+    "Dennis Santana",
+    "Devin Williams",
+    "Didi Gregorius",
+    "Domingo Germán",
+    "Donovan Solano",
+    "Duke Ellis",
+    "Dustin Ackley",
+    "Dustin Fowler",
+    "Edwin Encarnación",
+    "Elmer Rodríguez",
+    "Enyel De Los Santos",
+    "Eric Young Jr.",
+    "Erik Kratz",
+    "Estevan Florial",
+    "Everson Pereira",
+    "Fernando Cruz",
+    "Franchy Cordero",
+    "Frankie Montas",
+    "Garrett Cooper",
+    "Gary Sánchez",
+    "Geoff Hartlieb",
+    "George Kontos",
+    "George Lombard Jr.",
+    "Gerrit Cole",
+    "Giancarlo Stanton",
+    "Gio Urshela",
+    "Giovanny Gallegos",
+    "Gleyber Torres",
+    "Greg Allen",
+    "Greg Bird",
+    "Greg Weissert",
+    "Harrison Bader",
+    "Heliot Ramos",
+    "Hoy Park",
+    "Ian Hamilton",
+    "Ike Davis",
+    "Isiah Kiner-Falefa",
+    "Iván Nova",
+    "J.A. Happ",
+    "J.C. Escarra",
+    "J.D. Davis",
+    "JP Sears",
+    "JT Brubaker",
+    "Jace Peterson",
+    "Jacob Barnes",
+    "Jacoby Ellsbury",
+    "Jahmai Jones",
+    "Jaime García",
+    "Jake Barrett",
+    "Jake Bauers",
+    "Jake Bird",
+    "Jake Cousins",
+    "James Paxton",
+    "James Pazos",
+    "Jameson Taillon",
+    "Jasson Domínguez",
+    "Jay Bruce",
+    "Jayvien Sandridge",
+    "Jazz Chisholm Jr.",
+    "Jhony Brito",
+    "Ji Man Choi",
+    "Jimmy Cordero",
+    "Joe Harvey",
+    "Joe Mantiply",
+    "Joely Rodríguez",
+    "Joey Gallo",
+    "John Schreiber",
+    "Johnny Barbato",
+    "Jon Berti",
+    "Jonathan Davis",
+    "Jonathan Holder",
+    "Jonathan Loáisiga",
+    "Jorbit Vivas",
+    "Jordan Montgomery",
+    "Jordy Mercer",
+    "Jose Trevino",
+    "Josh Donaldson",
+    "Josh Maciejewski",
+    "José Caballero",
+    "Juan Soto",
+    "Justin Topa",
+    "Justin Wilson",
+    "Justus Sheffield",
+    "Kendrys Morales",
+    "Kervin Castro",
+    "Kevin Smith",
+    "Keynan Middleton",
+    "Kirby Yates",
+    "Kyle Higashioka",
+    "Lance Lynn",
+    "Lou Trivino III",
+    "Lucas Luetge",
+    "Luis Avilán",
+    "Luis Cessa",
+    "Luis García Jr.",
+    "Luis Gil",
+    "Luis Severino",
+    "Luke Bard",
+    "Luke Voit",
+    "Luke Weaver",
+    "Manny Banuelos",
+    "Marcus Stroman",
+    "Mark Leiter Jr.",
+    "Mark Teixeira",
+    "Marwin Gonzalez",
+    "Masahiro Tanaka",
+    "Mason Williams",
+    "Matt Bowman",
+    "Matt Carpenter",
+    "Matt Holliday",
+    "Matt Krook",
+    "Max Fried",
+    "Max Schuemann",
+    "Michael Fulmer",
+    "Michael King",
+    "Michael Pineda",
+    "Michael Tonkin",
+    "Miguel Andujar",
+    "Miguel Castro",
+    "Miguel Yajure",
+    "Mike Ford",
+    "Mike Tauchman",
+    "Nathan Eovaldi",
+    "Neil Walker",
+    "Nestor Cortes",
+    "Nick Burdi",
+    "Nick Goody",
+    "Nick Nelson",
+    "Nick Ramirez",
+    "Oswald Peraza",
+    "Oswaldo Cabrera",
+    "Pablo Reyes",
+    "Paul Blackburn",
+    "Paul Goldschmidt",
+    "Pete Kozma",
+    "Phil Bickford",
+    "Phil Coke",
+    "Randal Grichuk",
+    "Randy Vásquez",
+    "Richard Bleier",
+    "Rico Garcia",
+    "Rob Brantly",
+    "Rob Refsnyder",
+    "Ron Marinaccio",
+    "Ronald Guzmán",
+    "Ronald Herrera",
+    "Ronald Torreyes",
+    "Rougned Odor",
+    "Ryan Dull",
+    "Ryan LaMarre",
+    "Ryan McMahon",
+    "Ryan Weathers",
+    "Ryan Weber",
+    "Ryan Yarbrough",
+    "Sal Romano",
+    "Scott Effross",
+    "Shane Greene",
+    "Shane Robinson",
+    "Sonny Gray",
+    "Spencer Jones",
+    "Starlin Castro",
+    "Stephen Ridings",
+    "Stephen Tarpley",
+    "Taylor Trammell",
+    "Thairo Estrada",
+    "Tim Hill",
+    "Tim Locastro",
+    "Tim Mayza",
+    "Todd Frazier",
+    "Tommy Kahnle",
+    "Tommy Layne",
+    "Trent Grisham",
+    "Trey Amburgey",
+    "Troy Tulowitzki",
+    "Tyler Austin",
+    "Tyler Clippard",
+    "Tyler Lyons",
+    "Tyler Matzek",
+    "Tyler Olson",
+    "Tyler Wade",
+    "Tyler Webb",
+    "Victor González",
+    "Wandy Peralta",
+    "Will Warren",
+    "Willie Calhoun",
+    "Yerry De los Santos",
+    "Yoendrys Gómez",
+    "Yovanny Cruz",
+    "Zach McAllister",
+    "Zack Britton"
+  ]
+}

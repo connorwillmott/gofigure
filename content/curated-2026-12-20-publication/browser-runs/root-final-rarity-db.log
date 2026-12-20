@@ -1,0 +1,15 @@
+PASS: no completed game means no invented population or rarity
+PASS: service-qualified awards are saved once, including separate tier records
+PASS: named badge-sharing finishers form the denominator, not unused signups or private players
+PASS: counts are per badge level, not collapsed to a family or doubled by duplicate awards
+PASS: ordinary profile reads reuse the cache; expired snapshots refresh without rescoring history
+PASS: a missing target award refreshes the small-community snapshot immediately
+PASS: awards saved by the notice endpoint are included on the first rarity fetch
+PASS: opt-out immediately removes the profile and its badges from aggregate counts
+PASS: profile deletion invalidates counts and cascades award records
+PASS: blocked and nonvisible targets are unavailable; invalid actors never seed awards
+PASS: oversized, empty or null award IDs are rejected before writes
+PASS: browser roles cannot call the RPC or read/write the cache; service function uses invoker rights
+PASS: a large-community snapshot keeps the five-minute refresh budget; uncounted earned badges are neutral until refresh
+PASS: a private owner can see their own rarity snapshot without contributing to public counts
+PASS: 14 isolated rarity database scenarios; no hosted writes.

@@ -1,0 +1,274 @@
+{
+  "id": "LOCAL-THEMES-MLB73",
+  "revision": 1,
+  "gameFamily": "mlb",
+  "theme": "Hall of Fame Pitchers",
+  "entity": "player",
+  "entities": "players",
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "Which pitching stat do these numbers show over their MLB regular-season careers, through 2026?",
+      "answer": "Saves",
+      "questionNote": "",
+      "options": [
+        "Saves",
+        "Wins",
+        "Starts",
+        "Losses"
+      ],
+      "rows": [
+        [
+          "",
+          "Rollie Fingers",
+          "341"
+        ],
+        [
+          "",
+          "Roy Halladay",
+          "1"
+        ],
+        [
+          "",
+          "Mariano Rivera",
+          "652"
+        ],
+        [
+          "",
+          "Billy Wagner",
+          "422"
+        ]
+      ],
+      "source": "https://statsapi.mlb.com/api/v1/stats?sportIds=1&gameType=R&limit=10000&playerPool=ALL&stats=career&group=pitching",
+      "attribution": "statsapi.mlb.com",
+      "detail": "Mariano Rivera had 652, compared with 1 for Roy Halladay. A reliever can finish a game without being credited with the win.",
+      "year": "2025–2026",
+      "evidenceSources": [],
+      "hideRows": false,
+      "clue": "Which pitching stat do these numbers show over their MLB regular-season careers, through 2026?"
+    },
+    {
+      "type": "choice",
+      "prompt": "Which pitching stat do these numbers show over their MLB regular-season careers, through 2026?",
+      "answer": "Starts",
+      "questionNote": "",
+      "options": [
+        "Starts",
+        "Wins",
+        "Saves",
+        "Losses"
+      ],
+      "rows": [
+        [
+          "",
+          "Bert Blyleven",
+          "685"
+        ],
+        [
+          "",
+          "John Smoltz",
+          "481"
+        ],
+        [
+          "",
+          "Dennis Eckersley",
+          "361"
+        ],
+        [
+          "",
+          "Lee Smith",
+          "6"
+        ]
+      ],
+      "source": "https://statsapi.mlb.com/api/v1/stats?sportIds=1&gameType=R&limit=10000&playerPool=ALL&stats=career&group=pitching",
+      "attribution": "statsapi.mlb.com",
+      "detail": "Bert Blyleven had 685, compared with 6 for Lee Smith. A rotation starter opens games; a reliever can appear more often without a start.",
+      "year": "2025–2026",
+      "evidenceSources": [],
+      "hideRows": false,
+      "clue": "Which pitching stat do these numbers show over their MLB regular-season careers, through 2026?"
+    },
+    {
+      "type": "odd-one-out",
+      "prompt": "Who had the fewest wins over their MLB regular-season careers, through 2026?",
+      "answer": "Roy Halladay",
+      "questionNote": "",
+      "options": [],
+      "rows": [
+        [
+          "",
+          "Tom Glavine",
+          "305"
+        ],
+        [
+          "",
+          "Bert Blyleven",
+          "287"
+        ],
+        [
+          "",
+          "CC Sabathia",
+          "251"
+        ],
+        [
+          "",
+          "John Smoltz",
+          "213"
+        ]
+      ],
+      "source": "https://statsapi.mlb.com/api/v1/stats?sportIds=1&gameType=R&limit=10000&playerPool=ALL&stats=career&group=pitching",
+      "attribution": "statsapi.mlb.com",
+      "detail": "Tom Glavine: 305; Bert Blyleven: 287; CC Sabathia: 251; John Smoltz: 213; Roy Halladay: 203.",
+      "year": "2025–2026",
+      "evidenceSources": [],
+      "oddOut": {
+        "country": "Roy Halladay",
+        "flag": "",
+        "value": "203"
+      },
+      "oddThreshold": true,
+      "comparisonPrompt": "Who had the fewest wins over their MLB regular-season careers, through 2026?",
+      "comparisonLabel": "Fewest",
+      "comparisonOrderLabel": "Highest to lowest",
+      "comparisonResult": "Tom Glavine: 305; Bert Blyleven: 287; CC Sabathia: 251; John Smoltz: 213; Roy Halladay: 203.",
+      "clue": "Who had the fewest wins over their MLB regular-season careers, through 2026?"
+    },
+    {
+      "type": "ranking",
+      "prompt": "Rank these performances by strikeouts over their MLB regular-season careers, through 2026, most first.",
+      "answer": "Rank these performances by strikeouts over their MLB regular-season careers, through 2026, most first.",
+      "questionNote": "",
+      "options": [],
+      "rows": [
+        [
+          "",
+          "Bert Blyleven",
+          "3,701"
+        ],
+        [
+          "",
+          "Dennis Eckersley",
+          "2,401"
+        ],
+        [
+          "",
+          "Lee Smith",
+          "1,251"
+        ],
+        [
+          "",
+          "Bruce Sutter",
+          "861"
+        ]
+      ],
+      "source": "https://statsapi.mlb.com/api/v1/stats?sportIds=1&gameType=R&limit=10000&playerPool=ALL&stats=career&group=pitching",
+      "attribution": "statsapi.mlb.com",
+      "detail": "Bert Blyleven led this group with 3,701. Bruce Sutter had 861.",
+      "year": "",
+      "evidenceSources": [],
+      "rankingTitle": "",
+      "rankingDirection": "descending",
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "clue": "Rank these performances by strikeouts over their MLB regular-season careers, through 2026, most first."
+    },
+    {
+      "type": "country-board",
+      "prompt": "Find up to 5 of 7 answers",
+      "clue": "Name five Hall of Fame pitchers who won at least three Cy Young Awards, as of 2026.",
+      "answer": "Name five Hall of Fame pitchers who won at least three Cy Young Awards, as of 2026.",
+      "boardTitle": "Name five Hall of Fame pitchers who won at least three Cy Young Awards, as of 2026.",
+      "questionNote": "",
+      "rows": [
+        [
+          "",
+          "Sandy Koufax",
+          ""
+        ],
+        [
+          "",
+          "Jim Palmer",
+          ""
+        ],
+        [
+          "",
+          "Tom Seaver",
+          ""
+        ],
+        [
+          "",
+          "Steve Carlton",
+          ""
+        ],
+        [
+          "",
+          "Greg Maddux",
+          ""
+        ],
+        [
+          "",
+          "Pedro Martinez",
+          ""
+        ],
+        [
+          "",
+          "Randy Johnson",
+          ""
+        ]
+      ],
+      "options": [],
+      "detail": "Both Hall membership and the award count matter. Great pitchers with fewer than three awards are outside this set.",
+      "year": "",
+      "boardLimit": 7,
+      "unrankedBoard": true,
+      "hideBoardValues": true,
+      "boardClues": [],
+      "boardContext": "",
+      "suggestions": "browse",
+      "askForDetail": [],
+      "source": "https://www.mlb.com/awards/cy-young",
+      "attribution": "mlb.com",
+      "evidenceSources": []
+    }
+  ],
+  "guessNames": [
+    "Angel Sánchez",
+    "Billy Hamilton",
+    "Édgar González",
+    "Francisco Rodríguez",
+    "Jesús Sánchez",
+    "Jim Palmer",
+    "José Álvarez",
+    "José Suarez",
+    "Luis De Los Santos",
+    "Luis Marté",
+    "Miguel González",
+    "Nolan Ryan",
+    "Ricardo Rodriguez",
+    "Sandy Koufax"
+  ],
+  "aliases": {
+    "simpson": "chandler simpson",
+    "stewart": "sal stewart",
+    "harper": "bryce harper",
+    "turner": "trea turner",
+    "jose martinez": "jose a martinez",
+    "hamilton": "billy hamilton",
+    "howard": "ryan howard",
+    "graves": "danny graves",
+    "shaw": "jeff shaw",
+    "butler": "brett butler",
+    "murray": "eddie murray",
+    "parker": "dave parker",
+    "dusty baker": "dusty baker jr"
+  },
+  "reviewStatus": "Private trial; owner review pending",
+  "origin": "New sequence · season tables",
+  "extraPhrases": [],
+  "literalAliases": {},
+  "$reviewCatalog": "catalogs/mlb.json"
+}

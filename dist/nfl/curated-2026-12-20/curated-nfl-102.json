@@ -1,0 +1,629 @@
+{
+  "id": "CURATED-NFL-102",
+  "revision": 1,
+  "theme": "NFL Coaches",
+  "entity": "coach",
+  "entities": "coaches",
+  "questions": [
+    {
+      "source": "https://raw.githubusercontent.com/nflverse/nfldata/master/data/games.csv",
+      "sourceArtifacts": [
+        "drafts/requested-themes-2026-12-19/sources/nfl/games.csv.gz",
+        "drafts/curated-games-2026-12-20/sources/sports-coaching-proof.json"
+      ],
+      "sources": [
+        "https://raw.githubusercontent.com/nflverse/nfldata/master/data/games.csv"
+      ],
+      "attribution": "nflverse full played NFL fixture results; coach fields, explicit modern window",
+      "year": "1999–2026 · through Week 14",
+      "questionNote": "NFL head coaches · 1999–2026 only, through completed Week 14 of 2026",
+      "type": "choice",
+      "answer": "Playoff losses",
+      "statKey": "coach-post-losses",
+      "rows": [
+        [
+          "",
+          "Bill Belichick",
+          "12"
+        ],
+        [
+          "",
+          "Andy Reid",
+          "17"
+        ],
+        [
+          "",
+          "Mike Tomlin",
+          "12"
+        ],
+        [
+          "",
+          "John Harbaugh",
+          "11"
+        ]
+      ],
+      "playerIds": [
+        "coach:bill belichick",
+        "coach:andy reid",
+        "coach:mike tomlin",
+        "coach:john harbaugh"
+      ],
+      "options": [
+        "Playoff losses",
+        "Playoff wins",
+        "Seasons with a playoff game",
+        "Conference championship games"
+      ],
+      "alternativeStats": {
+        "Playoff wins": [
+          30,
+          28,
+          8,
+          13
+        ],
+        "Seasons with a playoff game": [
+          18,
+          20,
+          13,
+          12
+        ],
+        "Conference championship games": [
+          13,
+          12,
+          3,
+          4
+        ]
+      },
+      "detail": "Only NFL games from the 1999 season onward count. A playoff loss ends that team’s postseason; a Super Bowl runner-up records one playoff loss, as does a team eliminated in its first game.",
+      "tidbit": "Belichick won 30 postseason games and Reid won 28 in this window. Even a Super Bowl runner-up adds a playoff loss, because one defeat ends its run.",
+      "tidbitSourceArtifacts": [
+        "drafts/curated-games-2026-12-20/sources/sports-coaching-proof.json",
+        "drafts/curated-games-2026-12-20/sources/sports-reid-tree-receipt.json"
+      ],
+      "sourceKeys": [
+        "curated-2026-12-20/CURATED-NFL-102/q1"
+      ],
+      "sourceVersions": {
+        "curated-2026-12-20/CURATED-NFL-102/q1": "01b6778d0449bb7cd4644db902276e1831ee573a9070c776b0e1468ef93fc4df"
+      }
+    },
+    {
+      "source": "https://raw.githubusercontent.com/nflverse/nfldata/master/data/games.csv",
+      "sourceArtifacts": [
+        "drafts/requested-themes-2026-12-19/sources/nfl/games.csv.gz",
+        "drafts/curated-games-2026-12-20/sources/sports-coaching-proof.json"
+      ],
+      "sources": [
+        "https://raw.githubusercontent.com/nflverse/nfldata/master/data/games.csv"
+      ],
+      "attribution": "nflverse full played NFL fixture results; coach fields, explicit modern window",
+      "year": "1999–2026 · through Week 14",
+      "questionNote": "NFL head coaches · 1999–2026 only, through completed Week 14 of 2026",
+      "type": "choice",
+      "answer": "Road wins",
+      "statKey": "coach-road-wins",
+      "rows": [
+        [
+          "",
+          "Bill Belichick",
+          "122"
+        ],
+        [
+          "",
+          "Mike Tomlin",
+          "85"
+        ],
+        [
+          "",
+          "Mike McCarthy",
+          "76"
+        ],
+        [
+          "",
+          "Sean Payton",
+          "90"
+        ]
+      ],
+      "playerIds": [
+        "coach:bill belichick",
+        "coach:mike tomlin",
+        "coach:mike mccarthy",
+        "coach:sean payton"
+      ],
+      "options": [
+        "Road wins",
+        "Home wins",
+        "Regular-season losses",
+        "Regular-season wins"
+      ],
+      "alternativeStats": {
+        "Home wins": [
+          144,
+          108,
+          106,
+          104
+        ],
+        "Regular-season losses": [
+          121,
+          114,
+          117,
+          111
+        ],
+        "Regular-season wins": [
+          266,
+          193,
+          182,
+          194
+        ]
+      },
+      "detail": "Regular-season games only, 1999–2026 through completed Week 14. Home and road follow the fixture designation, including games held at neutral venues; postseason wins do not count.",
+      "tidbit": "Tomlin went 108–46–1 at home and 85–68–1 on the road. Home and road follow the fixture designation, including games played at neutral venues.",
+      "tidbitSourceArtifacts": [
+        "drafts/curated-games-2026-12-20/sources/sports-coaching-proof.json",
+        "drafts/curated-games-2026-12-20/sources/sports-reid-tree-receipt.json"
+      ],
+      "sourceKeys": [
+        "curated-2026-12-20/CURATED-NFL-102/q2"
+      ],
+      "sourceVersions": {
+        "curated-2026-12-20/CURATED-NFL-102/q2": "03490c9d97c6caa0691358dc632e2dcdb320ea024f3712e88af2fba80750de94"
+      }
+    },
+    {
+      "source": "https://www.nfl.com/news/bill-walsh-s-bio-09000d5d80086d95",
+      "sourceArtifacts": [
+        "drafts/requested-themes-2026-12-19/sources/nfl/specials/walsh-nfl-bio.parsed.json",
+        "drafts/curated-games-2026-12-20/sources/sports-reid-tree-receipt.json"
+      ],
+      "sources": [
+        "https://www.nfl.com/news/bill-walsh-s-bio-09000d5d80086d95",
+        "https://media.nfl.com/content/dam/communications/media-guides/2026/2026_chiefs_media_guide%20%281%29.pdf#page=13"
+      ],
+      "attribution": "NFL Bill Walsh biography; official Chiefs 2026 Reid biography, page13",
+      "year": "Walsh’s 1979–1988 49ers staff",
+      "questionNote": "Direct NFL assistants, rather than later generations",
+      "type": "odd-one-out",
+      "answer": "Direct Bill Walsh assistants",
+      "statKey": "walsh-direct-assistant-membership",
+      "rows": [
+        [
+          "",
+          "Mike Holmgren",
+          ""
+        ],
+        [
+          "",
+          "George Seifert",
+          ""
+        ],
+        [
+          "",
+          "Dennis Green",
+          ""
+        ],
+        [
+          "",
+          "Ray Rhodes",
+          ""
+        ]
+      ],
+      "playerIds": [
+        "coach:mike holmgren",
+        "coach:george seifert",
+        "coach:dennis green",
+        "coach:ray rhodes"
+      ],
+      "oddPlayerId": "coach:andy reid",
+      "oddOut": {
+        "country": "Andy Reid",
+        "flag": "",
+        "value": "",
+        "rank": 5
+      },
+      "oddRule": false,
+      "comparisonPrompt": "Who did not work directly on Walsh’s 49ers coaching staff?",
+      "comparisonLabel": "Direct assistants under Bill Walsh in San Francisco",
+      "comparisonResult": "Andy Reid worked under Mike Holmgren in Green Bay, making him a later generation of the Walsh coaching tree.",
+      "detail": "Holmgren, Seifert, Green and Rhodes all coached on Walsh’s San Francisco staff. Reid’s NFL assistant years were under Holmgren in Green Bay, so the broader coaching-tree connection is real but indirect.",
+      "tidbit": "A coaching tree can include several generations. Reid coached under Holmgren in Green Bay; Holmgren had worked directly under Walsh, so Reid belongs to that broader lineage without being a direct assistant.",
+      "tidbitSourceArtifacts": [
+        "drafts/curated-games-2026-12-20/sources/sports-coaching-proof.json",
+        "drafts/curated-games-2026-12-20/sources/sports-reid-tree-receipt.json"
+      ],
+      "options": [],
+      "sourceKeys": [
+        "curated-2026-12-20/CURATED-NFL-102/q3"
+      ],
+      "sourceVersions": {
+        "curated-2026-12-20/CURATED-NFL-102/q3": "b43b2cba441c079e3319f2d82271c298226855805592cc9f6bb7b44873437d67"
+      }
+    },
+    {
+      "source": "https://raw.githubusercontent.com/nflverse/nfldata/master/data/games.csv",
+      "sourceArtifacts": [
+        "drafts/requested-themes-2026-12-19/sources/nfl/games.csv.gz",
+        "drafts/curated-games-2026-12-20/sources/sports-coaching-proof.json",
+        "drafts/curated-games-2026-12-20/sources/sports-nfl-winning-percentage-rule.json"
+      ],
+      "sources": [
+        "https://raw.githubusercontent.com/nflverse/nfldata/master/data/games.csv",
+        "https://www.nfl.com/standings/tie-breaking-procedures"
+      ],
+      "attribution": "nflverse full played NFL fixture results; coach fields, explicit modern window",
+      "year": "1999–2026 · through Week 14",
+      "questionNote": "NFL head coaches · 1999–2026 only, through completed Week 14 of 2026",
+      "type": "ranking",
+      "answer": "Regular-season winning percentage",
+      "statKey": "coach-win-percentage",
+      "rows": [
+        [
+          "",
+          "Bill Belichick",
+          "68.7%"
+        ],
+        [
+          "",
+          "Andy Reid",
+          "64.1%"
+        ],
+        [
+          "",
+          "Mike Tomlin",
+          "62.8%"
+        ],
+        [
+          "",
+          "Sean McVay",
+          "61.1%"
+        ]
+      ],
+      "playerIds": [
+        "coach:bill belichick",
+        "coach:andy reid",
+        "coach:mike tomlin",
+        "coach:sean mcvay"
+      ],
+      "rankingTitle": "Regular-season winning percentage · highest first",
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "detail": "The exact unrounded percentages set the order. Wins plus half a win for each tie are divided by regular-season games coached, within 1999–2026 through completed Week14. Playoff games and pre1999 seasons are excluded.",
+      "tidbit": "A tie counts as half a win when calculating NFL winning percentage. The ranking therefore adjusts for different numbers of games coached, rather than rewarding the largest accumulated win total.",
+      "tidbitSourceArtifacts": [
+        "drafts/curated-games-2026-12-20/sources/sports-coaching-proof.json",
+        "drafts/curated-games-2026-12-20/sources/sports-reid-tree-receipt.json"
+      ],
+      "options": [],
+      "sourceKeys": [
+        "curated-2026-12-20/CURATED-NFL-102/q4"
+      ],
+      "sourceVersions": {
+        "curated-2026-12-20/CURATED-NFL-102/q4": "1657316af710ced5a6eac5462c08d9aa496aaf9b4883f74032247949ec1988e7"
+      }
+    },
+    {
+      "source": "https://media.nfl.com/content/dam/communications/media-guides/2026/2026_chiefs_media_guide%20%281%29.pdf#page=13",
+      "sourceArtifacts": [
+        "drafts/curated-games-2026-12-20/sources/sports-reid-tree-receipt.json"
+      ],
+      "sources": [
+        "https://media.nfl.com/content/dam/communications/media-guides/2026/2026_chiefs_media_guide%20%281%29.pdf#page=13"
+      ],
+      "attribution": "Kansas City Chiefs official2026media guide, page13",
+      "year": "Through 2026",
+      "questionNote": "Direct assistants in Philadelphia or Kansas City · includes interim head coaches",
+      "type": "country-board",
+      "answer": "Andy Reid assistants who became NFL head coaches",
+      "statKey": "reid-direct-assistants-head-coaches",
+      "rows": [
+        [
+          "",
+          "Brad Childress",
+          "",
+          1
+        ],
+        [
+          "",
+          "David Culley",
+          "",
+          2
+        ],
+        [
+          "",
+          "Doug Pederson",
+          "",
+          3
+        ],
+        [
+          "",
+          "John Harbaugh",
+          "",
+          4
+        ],
+        [
+          "",
+          "Leslie Frazier",
+          "",
+          5
+        ],
+        [
+          "",
+          "Matt Nagy",
+          "",
+          6
+        ],
+        [
+          "",
+          "Mike Kafka",
+          "",
+          7
+        ],
+        [
+          "",
+          "Pat Shurmur",
+          "",
+          8
+        ],
+        [
+          "",
+          "Ron Rivera",
+          "",
+          9
+        ],
+        [
+          "",
+          "Sean McDermott",
+          "",
+          10
+        ],
+        [
+          "",
+          "Steve Spagnuolo",
+          "",
+          11
+        ],
+        [
+          "",
+          "Todd Bowles",
+          "",
+          12
+        ]
+      ],
+      "playerIds": [
+        "coach:brad childress",
+        "coach:david culley",
+        "coach:doug pederson",
+        "coach:john harbaugh",
+        "coach:leslie frazier",
+        "coach:matt nagy",
+        "coach:mike kafka",
+        "coach:pat shurmur",
+        "coach:ron rivera",
+        "coach:sean mcdermott",
+        "coach:steve spagnuolo",
+        "coach:todd bowles"
+      ],
+      "boardLimit": 12,
+      "boardTitle": "The 12 Reid assistants who became NFL head coaches · through 2026",
+      "prompt": "Name up to five former Andy Reid assistants who became NFL head coaches, through 2026.",
+      "boardContext": "The twelve coaches listed in the Chiefs’ official 2026 coaching-tree table. Later generations and college-only head coaches are excluded.",
+      "detail": "The Chiefs’ official 2026 guide lists these twelve former Reid assistants with NFL head-coaching experience. An interim head-coaching appointment counts; Reid himself and fellow assistants under another head coach do not.",
+      "unrankedBoard": true,
+      "hideBoardValues": true,
+      "maxGuesses": 5,
+      "suggestions": false,
+      "entityPlural": "coaches",
+      "tidbit": "Mike Kafka qualifies through his interim head-coaching role with the Giants. The tree counts a direct assistant’s later NFL appointment, even when that appointment is temporary.",
+      "tidbitSourceArtifacts": [
+        "drafts/curated-games-2026-12-20/sources/sports-coaching-proof.json",
+        "drafts/curated-games-2026-12-20/sources/sports-reid-tree-receipt.json"
+      ],
+      "options": [],
+      "sourceKeys": [
+        "curated-2026-12-20/CURATED-NFL-102/q5"
+      ],
+      "sourceVersions": {
+        "curated-2026-12-20/CURATED-NFL-102/q5": "ba36263567e35684d4057c1fb5a62c51ab37608ec062021caa4adac4f4ebd38b"
+      }
+    }
+  ],
+  "aliases": {
+    "Ronald Rivera": "Ron Rivera",
+    "Steve Spags": "Steve Spagnuolo",
+    "Spags": "Steve Spagnuolo"
+  },
+  "gameFamily": "nfl",
+  "guessNames": [
+    "Aaron Glenn",
+    "Aaron Kromer",
+    "Adam Gase",
+    "Al Groh",
+    "Andy Reid",
+    "Anthony Lynn",
+    "Antonio Pierce",
+    "Art Shell",
+    "Arthur Smith",
+    "Ben Johnson",
+    "Ben McAdoo",
+    "Bill Belichick",
+    "Bill Callahan",
+    "Bill Cowher",
+    "Bill O'Brien",
+    "Bill Parcells",
+    "Bill Walsh",
+    "Bobby Petrino",
+    "Bobby Ross",
+    "Brad Childress",
+    "Brandon Staley",
+    "Brian Billick",
+    "Brian Callahan",
+    "Brian Daboll",
+    "Brian Flores",
+    "Brian Schottenheimer",
+    "Bruce Arians",
+    "Bruce Coslet",
+    "Butch Davis",
+    "Cam Cameron",
+    "Chan Gailey",
+    "Chip Kelly",
+    "Chris Palmer",
+    "Chris Tabor",
+    "Chuck Noll",
+    "Chuck Pagano",
+    "Dan Campbell",
+    "Dan Quinn",
+    "Dan Reeves",
+    "Darrell Bevell",
+    "Dave Campo",
+    "Dave Canales",
+    "Dave McGinnis",
+    "Dave Toub",
+    "Dave Wannstedt",
+    "David Culley",
+    "DeMeco Ryans",
+    "Dennis Allen",
+    "Dennis Erickson",
+    "Dennis Green",
+    "Dick Jauron",
+    "Dick LeBeau",
+    "Dick Vermeil",
+    "Dirk Koetter",
+    "Dom Capers",
+    "Don Shula",
+    "Doug Marrone",
+    "Doug Pederson",
+    "Emmitt Thomas",
+    "Eric Mangini",
+    "Eric Studesville",
+    "Frank Reich",
+    "Freddie Kitchens",
+    "Gary Kubiak",
+    "Gary Moeller",
+    "George Halas",
+    "George Seifert",
+    "Giff Smith",
+    "Greg Schiano",
+    "Gregg Williams",
+    "Gunther Cunningham",
+    "Gus Bradley",
+    "Herm Edwards",
+    "Hue Jackson",
+    "Jack Del Rio",
+    "Jason Garrett",
+    "Jay Gruden",
+    "Jay Rosburg",
+    "Jeff Fisher",
+    "Jeff Hafley",
+    "Jeff Saturday",
+    "Jerod Mayo",
+    "Jesse Minter",
+    "Jim Bates",
+    "Jim Caldwell",
+    "Jim Fassel",
+    "Jim Harbaugh",
+    "Jim Haslett",
+    "Jim Mora",
+    "Jim Schwartz",
+    "Jim Tomsula",
+    "Jim Zorn",
+    "Jimmy Johnson",
+    "Joe Brady",
+    "Joe Gibbs",
+    "Joe Judge",
+    "Joe Philbin",
+    "Joe Vitt",
+    "John Fox",
+    "John Harbaugh",
+    "Jon Gruden",
+    "Jonathan Gannon",
+    "Josh McDaniels",
+    "Kellen Moore",
+    "Ken Whisenhunt",
+    "Kevin O'Connell",
+    "Kevin Stefanski",
+    "Kliff Kingsbury",
+    "Klint Kubiak",
+    "Kyle Shanahan",
+    "Lane Kiffin",
+    "Leslie Frazier",
+    "Liam Coen",
+    "Lovie Smith",
+    "Marc Trestman",
+    "Marty Mornhinweg",
+    "Marty Schottenheimer",
+    "Marvin Lewis",
+    "Matt Eberflus",
+    "Matt LaFleur",
+    "Matt Nagy",
+    "Matt Patricia",
+    "Matt Rhule",
+    "Mel Tucker",
+    "Mike Ditka",
+    "Mike Holmgren",
+    "Mike Kafka",
+    "Mike LaFleur",
+    "Mike Macdonald",
+    "Mike Martz",
+    "Mike McCarthy",
+    "Mike McCoy",
+    "Mike McDaniel",
+    "Mike Mularkey",
+    "Mike Munchak",
+    "Mike Nolan",
+    "Mike Pettine",
+    "Mike Riley",
+    "Mike Shanahan",
+    "Mike Sherman",
+    "Mike Singletary",
+    "Mike Smith",
+    "Mike Tice",
+    "Mike Tomlin",
+    "Mike Vrabel",
+    "Mike Zimmer",
+    "Nathaniel Hackett",
+    "Nick Saban",
+    "Nick Sirianni",
+    "Norv Turner",
+    "Pat Shurmur",
+    "Paul Brown",
+    "Perry Fewell",
+    "Pete Carroll",
+    "Raheem Morris",
+    "Ray Rhodes",
+    "Rex Ryan",
+    "Rich Bisaccia",
+    "Rob Chudzinski",
+    "Robert Saleh",
+    "Rod Marinelli",
+    "Romeo Crennel",
+    "Ron Rivera",
+    "Scott Linehan",
+    "Sean McDermott",
+    "Sean McVay",
+    "Sean Payton",
+    "Shane Steichen",
+    "Steve Mariucci",
+    "Steve Spagnuolo",
+    "Steve Spurrier",
+    "Steve Wilks",
+    "Terry Robiskie",
+    "Todd Bowles",
+    "Todd Haley",
+    "Todd Monken",
+    "Tom Cable",
+    "Tom Coughlin",
+    "Tom Landry",
+    "Tony Dungy",
+    "Tony Sparano",
+    "Urban Meyer",
+    "Vance Joseph",
+    "Vic Fangio",
+    "Vince Lombardi",
+    "Vince Tobin",
+    "Wade Phillips",
+    "Zac Taylor"
+  ]
+}

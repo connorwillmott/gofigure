@@ -29,6 +29,8 @@ def expected(path,read=read_file):
  return before,result
 
 def transform(path,current,read=read_file,inverse=False):
+ from curated_publication import for_legacy_audit as curated_historical
+ current=curated_historical(path,current,read)
  pair=expected(path,read)
  if not pair:return current
  before,after=pair;n=len(before['releases'])
@@ -38,6 +40,8 @@ def transform(path,current,read=read_file,inverse=False):
  result=copy.deepcopy(current);result['releases'][:n]=copy.deepcopy((before if inverse else after)['releases']);return result
 
 def validate(path,current,read=read_file):
+ from curated_publication import for_legacy_audit as curated_historical
+ current=curated_historical(path,current,read)
  pair=expected(path,read)
  if not pair:return
  before,after=pair;n=len(after['releases']);assert current==transform(path,current,read),'Authorized daily order not applied'

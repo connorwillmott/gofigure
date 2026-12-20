@@ -1,0 +1,297 @@
+{
+  "id": "LOCAL-THEMES-MLB01",
+  "revision": 1,
+  "gameFamily": "mlb",
+  "theme": "The 2016 MLB Season",
+  "entity": "player",
+  "entities": "players",
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "Which batting stat do these numbers show in the 2016 regular season?",
+      "answer": "Walks",
+      "questionNote": "",
+      "options": [
+        "Walks",
+        "Strikeouts",
+        "Home runs",
+        "Stolen bases"
+      ],
+      "rows": [
+        [
+          "",
+          "Jonathan Schoop",
+          "21"
+        ],
+        [
+          "",
+          "Miguel Cabrera",
+          "75"
+        ],
+        [
+          "",
+          "Mike Trout",
+          "116"
+        ],
+        [
+          "",
+          "Mark Trumbo",
+          "51"
+        ]
+      ],
+      "source": "https://statsapi.mlb.com/api/v1/stats?sportIds=1&gameType=R&limit=10000&playerPool=ALL&stats=season&group=hitting&season=2016",
+      "attribution": "statsapi.mlb.com",
+      "detail": "Mike Trout had 116, compared with 21 for Jonathan Schoop. Patience and pitchers avoiding a dangerous hitter can both produce walks.",
+      "year": "2025–2026",
+      "evidenceSources": [],
+      "hideRows": false,
+      "clue": "Which batting stat do these numbers show in the 2016 regular season?"
+    },
+    {
+      "type": "choice",
+      "prompt": "Which pitching stat do these numbers show in the 2016 regular season?",
+      "answer": "Saves",
+      "questionNote": "",
+      "options": [
+        "Saves",
+        "Wins",
+        "Starts",
+        "Losses"
+      ],
+      "rows": [
+        [
+          "",
+          "Zach Duke",
+          "2"
+        ],
+        [
+          "",
+          "Kelvin Herrera",
+          "12"
+        ],
+        [
+          "",
+          "Jeurys Familia",
+          "51"
+        ],
+        [
+          "",
+          "Brad Hand",
+          "1"
+        ]
+      ],
+      "source": "https://statsapi.mlb.com/api/v1/stats?sportIds=1&gameType=R&limit=10000&playerPool=ALL&stats=season&group=pitching&season=2016",
+      "attribution": "statsapi.mlb.com",
+      "detail": "Jeurys Familia had 51, compared with 1 for Brad Hand. A reliever can finish a game without being credited with the win.",
+      "year": "2025–2026",
+      "evidenceSources": [],
+      "hideRows": false,
+      "clue": "Which pitching stat do these numbers show in the 2016 regular season?"
+    },
+    {
+      "type": "odd-one-out",
+      "prompt": "Who had the fewest strikeouts in the 2016 regular season?",
+      "answer": "Chris Archer",
+      "questionNote": "",
+      "options": [],
+      "rows": [
+        [
+          "",
+          "Max Scherzer",
+          "284"
+        ],
+        [
+          "",
+          "Justin Verlander",
+          "254"
+        ],
+        [
+          "",
+          "José Fernández",
+          "253"
+        ],
+        [
+          "",
+          "Madison Bumgarner",
+          "251"
+        ]
+      ],
+      "source": "https://statsapi.mlb.com/api/v1/stats?sportIds=1&gameType=R&limit=10000&playerPool=ALL&stats=season&group=pitching&season=2016",
+      "attribution": "statsapi.mlb.com",
+      "detail": "Max Scherzer: 284; Justin Verlander: 254; José Fernández: 253; Madison Bumgarner: 251; Chris Archer: 233.",
+      "year": "2025–2026",
+      "evidenceSources": [],
+      "oddOut": {
+        "country": "Chris Archer",
+        "flag": "",
+        "value": "233"
+      },
+      "oddThreshold": true,
+      "comparisonPrompt": "Who had the fewest strikeouts in the 2016 regular season?",
+      "comparisonLabel": "Fewest",
+      "comparisonOrderLabel": "Highest to lowest",
+      "comparisonResult": "Max Scherzer: 284; Justin Verlander: 254; José Fernández: 253; Madison Bumgarner: 251; Chris Archer: 233.",
+      "clue": "Who had the fewest strikeouts in the 2016 regular season?"
+    },
+    {
+      "type": "ranking",
+      "prompt": "Rank these performances by wins in the 2016 regular season, most first.",
+      "answer": "Rank these performances by wins in the 2016 regular season, most first.",
+      "questionNote": "",
+      "options": [],
+      "rows": [
+        [
+          "",
+          "Joe Blanton",
+          "7"
+        ],
+        [
+          "",
+          "Blake Treinen",
+          "4"
+        ],
+        [
+          "",
+          "Sam Dyson",
+          "3"
+        ],
+        [
+          "",
+          "Felipe Vázquez",
+          "1"
+        ]
+      ],
+      "source": "https://statsapi.mlb.com/api/v1/stats?sportIds=1&gameType=R&limit=10000&playerPool=ALL&stats=season&group=pitching&season=2016",
+      "attribution": "statsapi.mlb.com",
+      "detail": "Joe Blanton led this group with 7. Felipe Vázquez had 1.",
+      "year": "",
+      "evidenceSources": [],
+      "rankingTitle": "",
+      "rankingDirection": "descending",
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "clue": "Rank these performances by wins in the 2016 regular season, most first."
+    },
+    {
+      "type": "country-board",
+      "prompt": "Find up to 5 of 10 answers",
+      "clue": "Name five of the top 10 players by home runs in the 2016 regular season.",
+      "answer": "Name five of the top 10 players by home runs in the 2016 regular season.",
+      "boardTitle": "Name five of the top 10 players by home runs in the 2016 regular season.",
+      "questionNote": "",
+      "rows": [
+        [
+          "",
+          "Mark Trumbo",
+          "47",
+          1
+        ],
+        [
+          "",
+          "Nelson Cruz",
+          "43",
+          2
+        ],
+        [
+          "",
+          "Brian Dozier",
+          "42",
+          3
+        ],
+        [
+          "",
+          "Edwin Encarnación",
+          "42",
+          3
+        ],
+        [
+          "",
+          "Khris Davis",
+          "42",
+          3
+        ],
+        [
+          "",
+          "Chris Carter",
+          "41",
+          6
+        ],
+        [
+          "",
+          "Nolan Arenado",
+          "41",
+          6
+        ],
+        [
+          "",
+          "Todd Frazier",
+          "40",
+          8
+        ],
+        [
+          "",
+          "Kris Bryant",
+          "39",
+          9
+        ],
+        [
+          "",
+          "Robinson Canó",
+          "39",
+          9
+        ]
+      ],
+      "options": [],
+      "detail": "Mark Trumbo led with 47. The last spot was 39; Chris Davis was next with 38.",
+      "year": "",
+      "boardLimit": 10,
+      "unrankedBoard": false,
+      "hideBoardValues": false,
+      "boardClues": [],
+      "boardContext": "",
+      "suggestions": "browse",
+      "askForDetail": [],
+      "source": "https://statsapi.mlb.com/api/v1/stats?sportIds=1&gameType=R&limit=10000&playerPool=ALL&stats=season&group=hitting&season=2016",
+      "attribution": "statsapi.mlb.com",
+      "evidenceSources": []
+    }
+  ],
+  "guessNames": [
+    "Angel Sánchez",
+    "Billy Hamilton",
+    "Édgar González",
+    "Francisco Rodríguez",
+    "Jesús Sánchez",
+    "José Álvarez",
+    "José Suarez",
+    "Luis De Los Santos",
+    "Luis Marté",
+    "Miguel González",
+    "Ricardo Rodriguez"
+  ],
+  "aliases": {
+    "simpson": "chandler simpson",
+    "stewart": "sal stewart",
+    "harper": "bryce harper",
+    "turner": "trea turner",
+    "jose martinez": "jose a martinez",
+    "hamilton": "billy hamilton",
+    "howard": "ryan howard",
+    "graves": "danny graves",
+    "shaw": "jeff shaw",
+    "butler": "brett butler",
+    "murray": "eddie murray",
+    "nolan ryan": "nolan ryan jr",
+    "parker": "dave parker",
+    "dusty baker": "dusty baker jr"
+  },
+  "reviewStatus": "Private trial; owner review pending",
+  "origin": "New sequence · season tables",
+  "extraPhrases": [],
+  "literalAliases": {},
+  "$reviewCatalog": "catalogs/mlb.json"
+}

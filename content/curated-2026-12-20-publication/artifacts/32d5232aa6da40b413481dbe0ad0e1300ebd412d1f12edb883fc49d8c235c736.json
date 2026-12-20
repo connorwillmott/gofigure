@@ -1,0 +1,324 @@
+{
+  "id": "REQ-NFL-THE-2026-DRAFT-CLASS",
+  "revision": 1,
+  "theme": "The 2026 draft class",
+  "entity": "player",
+  "entities": "players",
+  "playerCatalog": "drafts/requested-themes-2026-12-19/nfl/catalogs/all-player-names.json",
+  "questions": [
+    {
+      "type": "choice",
+      "answer": "Times sacked",
+      "rows": [
+        [
+          "",
+          "Fernando Mendoza",
+          "22"
+        ],
+        [
+          "",
+          "Carson Beck",
+          "5"
+        ],
+        [
+          "",
+          "Cade Klubnik",
+          "3"
+        ],
+        [
+          "",
+          "Athan Kaliakmanis",
+          "1"
+        ]
+      ],
+      "year": 2026,
+      "source": "https://github.com/nflverse/nflverse-data/releases/download/stats_player/stats_player_week_2026.csv",
+      "attribution": "nflverse; full regular-season player-game data",
+      "questionNote": "Players drafted in 2026 · NFL regular-season careers · through Week 14 of 2026",
+      "detail": "Players drafted in 2026 · NFL regular-season careers · through Week 14 of 2026",
+      "options": [
+        "Times sacked",
+        "Pass attempts",
+        "Rushing yards",
+        "Completed passes"
+      ],
+      "statKey": "sacks_suffered",
+      "playerIds": [
+        "00-0041562",
+        "00-0041561",
+        "00-0041056",
+        "00-0041117"
+      ],
+      "sourceArtifacts": [
+        "drafts/requested-themes-2026-12-19/sources/nfl/stats_player_week_2026.csv.gz"
+      ],
+      "alternativeStats": {
+        "Pass attempts": [
+          122,
+          18,
+          20,
+          33
+        ],
+        "Rushing yards": [
+          76,
+          1,
+          26,
+          16
+        ],
+        "Completed passes": [
+          69,
+          11,
+          11,
+          15
+        ]
+      }
+    },
+    {
+      "type": "choice",
+      "answer": "Rushing touchdowns",
+      "rows": [
+        [
+          "",
+          "Jonah Coleman",
+          "8"
+        ],
+        [
+          "",
+          "Kaelon Black",
+          "3"
+        ],
+        [
+          "",
+          "KC Concepcion",
+          "1"
+        ],
+        [
+          "",
+          "Kenyon Sadiq",
+          "1"
+        ]
+      ],
+      "year": 2026,
+      "source": "https://github.com/nflverse/nflverse-data/releases/download/stats_player/stats_player_week_2026.csv",
+      "attribution": "nflverse; full regular-season player-game data",
+      "questionNote": "Players drafted in 2026 · NFL regular-season careers · through Week 14 of 2026",
+      "detail": "Players drafted in 2026 · NFL regular-season careers · through Week 14 of 2026",
+      "options": [
+        "Rushing touchdowns",
+        "Receiving targets",
+        "Receptions",
+        "First downs on catches"
+      ],
+      "statKey": "rushing_tds",
+      "playerIds": [
+        "00-0041496",
+        "00-0041052",
+        "00-0041547",
+        "00-0041032"
+      ],
+      "sourceArtifacts": [
+        "drafts/requested-themes-2026-12-19/sources/nfl/stats_player_week_2026.csv.gz"
+      ],
+      "alternativeStats": {
+        "Receiving targets": [
+          31,
+          11,
+          84,
+          40
+        ],
+        "Receptions": [
+          27,
+          8,
+          57,
+          29
+        ],
+        "First downs on catches": [
+          8,
+          2,
+          26,
+          10
+        ]
+      }
+    },
+    {
+      "type": "odd-one-out",
+      "answer": "Sacks",
+      "rows": [
+        [
+          "",
+          "David Bailey",
+          "12.5"
+        ],
+        [
+          "",
+          "Derrick Moore",
+          "7.5"
+        ],
+        [
+          "",
+          "TJ Parker",
+          "5.0"
+        ],
+        [
+          "",
+          "Arvell Reese",
+          "4.5"
+        ]
+      ],
+      "year": 2026,
+      "source": "https://github.com/nflverse/nflverse-data/releases/download/stats_player/stats_player_week_2026.csv",
+      "attribution": "nflverse; full regular-season player-game data",
+      "questionNote": "Players drafted in 2026 · NFL regular-season careers · through Week 14 of 2026",
+      "detail": "Players drafted in 2026 · NFL regular-season careers · through Week 14 of 2026",
+      "options": [],
+      "statKey": "def_sacks",
+      "playerIds": [
+        "00-0041026",
+        "00-0041441",
+        "00-0041036",
+        "00-0041509"
+      ],
+      "sourceArtifacts": [
+        "drafts/requested-themes-2026-12-19/sources/nfl/stats_player_week_2026.csv.gz"
+      ],
+      "oddRule": false,
+      "oddOut": {
+        "country": "CJ Allen",
+        "flag": "",
+        "value": "3.5",
+        "rank": 5
+      },
+      "oddThreshold": 4.5,
+      "comparisonPrompt": "Who had the fewest?",
+      "comparisonLabel": "Sacks · Players drafted in 2026 · NFL regular-season careers · through Week 14 of 2026",
+      "comparisonOrderLabel": "Highest to lowest",
+      "comparisonResult": "CJ Allen had the fewest among these five players."
+    },
+    {
+      "type": "ranking",
+      "answer": "Receiving touchdowns",
+      "rows": [
+        [
+          "",
+          "Ted Hurst III",
+          "5"
+        ],
+        [
+          "",
+          "Carnell Tate",
+          "4"
+        ],
+        [
+          "",
+          "Antonio Williams",
+          "2"
+        ],
+        [
+          "",
+          "Bryce Lance",
+          "1"
+        ]
+      ],
+      "year": 2026,
+      "source": "https://github.com/nflverse/nflverse-data/releases/download/stats_player/stats_player_week_2026.csv",
+      "attribution": "nflverse; full regular-season player-game data",
+      "questionNote": "Players drafted in 2026 · NFL regular-season careers · through Week 14 of 2026",
+      "detail": "Players drafted in 2026 · NFL regular-season careers · through Week 14 of 2026",
+      "options": [],
+      "statKey": "receiving_tds",
+      "playerIds": [
+        "00-0041048",
+        "00-0041438",
+        "00-0041040",
+        "00-0041067"
+      ],
+      "sourceArtifacts": [
+        "drafts/requested-themes-2026-12-19/sources/nfl/stats_player_week_2026.csv.gz"
+      ],
+      "rankingTitle": "Receiving touchdowns · Players drafted in 2026 · NFL regular-season careers · through Week 14 of 2026",
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "type": "country-board",
+      "answer": "Rushing yards",
+      "rows": [
+        [
+          "",
+          "Jonah Coleman",
+          "457"
+        ],
+        [
+          "",
+          "Kaelon Black",
+          "449"
+        ],
+        [
+          "",
+          "Mike Washington Jr.",
+          "417"
+        ],
+        [
+          "",
+          "Emmett Johnson",
+          "391"
+        ],
+        [
+          "",
+          "Seth McGowan",
+          "292"
+        ],
+        [
+          "",
+          "Jeremiyah Love",
+          "268"
+        ],
+        [
+          "",
+          "Jadarian Price",
+          "235"
+        ],
+        [
+          "",
+          "Kaytron Allen",
+          "115"
+        ]
+      ],
+      "year": 2026,
+      "source": "https://github.com/nflverse/nflverse-data/releases/download/stats_player/stats_player_week_2026.csv",
+      "attribution": "nflverse; full regular-season player-game data",
+      "questionNote": "Players drafted in 2026 · NFL regular-season careers · through Week 14 of 2026",
+      "detail": "Players drafted in 2026 · NFL regular-season careers · through Week 14 of 2026",
+      "options": [],
+      "statKey": "rushing_yards",
+      "playerIds": [
+        "00-0041496",
+        "00-0041052",
+        "00-0040878",
+        "00-0041013",
+        "00-0041125",
+        "00-0041027",
+        "00-0041512",
+        "00-0041096"
+      ],
+      "sourceArtifacts": [
+        "drafts/requested-themes-2026-12-19/sources/nfl/stats_player_week_2026.csv.gz"
+      ],
+      "prompt": "Name five of the top 8 for rushing yards.",
+      "boardTitle": "Top 8 · rushing yards · Players drafted in 2026 · NFL regular-season careers · through Week 14 of 2026",
+      "boardLimit": 8,
+      "boardContext": "Players drafted in 2026 · NFL regular-season careers · through Week 14 of 2026",
+      "suggestions": true
+    }
+  ],
+  "aliases": {
+    "to": "terrell owens",
+    "t o": "terrell owens",
+    "cmc": "christian mccaffrey",
+    "megatron": "calvin johnson"
+  }
+}

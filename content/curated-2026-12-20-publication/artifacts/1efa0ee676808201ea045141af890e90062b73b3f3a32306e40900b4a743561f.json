@@ -1,0 +1,285 @@
+{
+  "id": "LOCAL-THEMES-MLB03",
+  "revision": 1,
+  "gameFamily": "mlb",
+  "theme": "The 2018 MLB Season",
+  "entity": "player",
+  "entities": "players",
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "Which batting stat do these numbers show in the 2018 regular season?",
+      "answer": "Home runs",
+      "questionNote": "",
+      "options": [
+        "Home runs",
+        "Stolen bases",
+        "Doubles",
+        "Walks"
+      ],
+      "rows": [
+        [
+          "",
+          "Ian Desmond",
+          "22"
+        ],
+        [
+          "",
+          "Whit Merrifield",
+          "12"
+        ],
+        [
+          "",
+          "Paul Goldschmidt",
+          "33"
+        ],
+        [
+          "",
+          "Giancarlo Stanton",
+          "38"
+        ]
+      ],
+      "source": "https://statsapi.mlb.com/api/v1/stats?sportIds=1&gameType=R&limit=10000&playerPool=ALL&stats=season&group=hitting&season=2018",
+      "attribution": "statsapi.mlb.com",
+      "detail": "Giancarlo Stanton had 38, compared with 12 for Whit Merrifield. All four totals use the same measure and scope.",
+      "year": "2025–2026",
+      "evidenceSources": [],
+      "hideRows": false,
+      "clue": "Which batting stat do these numbers show in the 2018 regular season?"
+    },
+    {
+      "type": "choice",
+      "prompt": "Which pitching stat do these numbers show in the 2018 regular season?",
+      "answer": "Saves",
+      "questionNote": "",
+      "options": [
+        "Saves",
+        "Wins",
+        "Starts",
+        "Losses"
+      ],
+      "rows": [
+        [
+          "",
+          "Tyler Clippard",
+          "7"
+        ],
+        [
+          "",
+          "Jose Alvarez",
+          "1"
+        ],
+        [
+          "",
+          "Yoshihisa Hirano",
+          "3"
+        ],
+        [
+          "",
+          "Edwin Díaz",
+          "57"
+        ]
+      ],
+      "source": "https://statsapi.mlb.com/api/v1/stats?sportIds=1&gameType=R&limit=10000&playerPool=ALL&stats=season&group=pitching&season=2018",
+      "attribution": "statsapi.mlb.com",
+      "detail": "Edwin Díaz had 57, compared with 1 for Jose Alvarez. A reliever can finish a game without being credited with the win.",
+      "year": "2025–2026",
+      "evidenceSources": [],
+      "hideRows": false,
+      "clue": "Which pitching stat do these numbers show in the 2018 regular season?"
+    },
+    {
+      "type": "odd-one-out",
+      "prompt": "Who had the fewest strikeouts in the 2018 regular season?",
+      "answer": "Patrick Corbin",
+      "questionNote": "",
+      "options": [],
+      "rows": [
+        [
+          "",
+          "Max Scherzer",
+          "300"
+        ],
+        [
+          "",
+          "Justin Verlander",
+          "290"
+        ],
+        [
+          "",
+          "Gerrit Cole",
+          "276"
+        ],
+        [
+          "",
+          "Jacob deGrom",
+          "269"
+        ]
+      ],
+      "source": "https://statsapi.mlb.com/api/v1/stats?sportIds=1&gameType=R&limit=10000&playerPool=ALL&stats=season&group=pitching&season=2018",
+      "attribution": "statsapi.mlb.com",
+      "detail": "Max Scherzer: 300; Justin Verlander: 290; Gerrit Cole: 276; Jacob deGrom: 269; Patrick Corbin: 246.",
+      "year": "2025–2026",
+      "evidenceSources": [],
+      "oddOut": {
+        "country": "Patrick Corbin",
+        "flag": "",
+        "value": "246"
+      },
+      "oddThreshold": true,
+      "comparisonPrompt": "Who had the fewest strikeouts in the 2018 regular season?",
+      "comparisonLabel": "Fewest",
+      "comparisonOrderLabel": "Highest to lowest",
+      "comparisonResult": "Max Scherzer: 300; Justin Verlander: 290; Gerrit Cole: 276; Jacob deGrom: 269; Patrick Corbin: 246.",
+      "clue": "Who had the fewest strikeouts in the 2018 regular season?"
+    },
+    {
+      "type": "ranking",
+      "prompt": "Rank these performances by wins in the 2018 regular season, most first.",
+      "answer": "Rank these performances by wins in the 2018 regular season, most first.",
+      "questionNote": "",
+      "options": [],
+      "rows": [
+        [
+          "",
+          "Blake Snell",
+          "21"
+        ],
+        [
+          "",
+          "Corey Kluber",
+          "20"
+        ],
+        [
+          "",
+          "Luis Severino",
+          "19"
+        ],
+        [
+          "",
+          "Jon Lester",
+          "18"
+        ]
+      ],
+      "source": "https://statsapi.mlb.com/api/v1/stats?sportIds=1&gameType=R&limit=10000&playerPool=ALL&stats=season&group=pitching&season=2018",
+      "attribution": "statsapi.mlb.com",
+      "detail": "Blake Snell led this group with 21. Jon Lester had 18.",
+      "year": "",
+      "evidenceSources": [],
+      "rankingTitle": "",
+      "rankingDirection": "descending",
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "clue": "Rank these performances by wins in the 2018 regular season, most first."
+    },
+    {
+      "type": "country-board",
+      "prompt": "Find up to 5 of 8 answers",
+      "clue": "Name five of the top 8 players by stolen bases in the 2018 regular season.",
+      "answer": "Name five of the top 8 players by stolen bases in the 2018 regular season.",
+      "boardTitle": "Name five of the top 8 players by stolen bases in the 2018 regular season.",
+      "questionNote": "",
+      "rows": [
+        [
+          "",
+          "Whit Merrifield",
+          "45",
+          1
+        ],
+        [
+          "",
+          "Trea Turner",
+          "43",
+          2
+        ],
+        [
+          "",
+          "Mallex Smith",
+          "40",
+          3
+        ],
+        [
+          "",
+          "Jonathan Villar",
+          "35",
+          4
+        ],
+        [
+          "",
+          "Billy Hamilton",
+          "34",
+          5
+        ],
+        [
+          "",
+          "José Ramírez",
+          "34",
+          5
+        ],
+        [
+          "",
+          "Starling Marte",
+          "33",
+          7
+        ],
+        [
+          "",
+          "Adalberto Mondesi",
+          "32",
+          8
+        ]
+      ],
+      "options": [],
+      "detail": "Whit Merrifield led with 45. The last spot was 32; Dee Strange-Gordon was next with 30.",
+      "year": "",
+      "boardLimit": 8,
+      "unrankedBoard": false,
+      "hideBoardValues": false,
+      "boardClues": [],
+      "boardContext": "",
+      "suggestions": "browse",
+      "askForDetail": [],
+      "source": "https://statsapi.mlb.com/api/v1/stats?sportIds=1&gameType=R&limit=10000&playerPool=ALL&stats=season&group=hitting&season=2018",
+      "attribution": "statsapi.mlb.com",
+      "evidenceSources": []
+    }
+  ],
+  "guessNames": [
+    "Angel Sánchez",
+    "Billy Hamilton",
+    "Édgar González",
+    "Francisco Rodríguez",
+    "Jesús Sánchez",
+    "José Álvarez",
+    "José Suarez",
+    "Luis De Los Santos",
+    "Luis Marté",
+    "Miguel González",
+    "Ricardo Rodriguez"
+  ],
+  "aliases": {
+    "simpson": "chandler simpson",
+    "stewart": "sal stewart",
+    "harper": "bryce harper",
+    "turner": "trea turner",
+    "jose martinez": "jose a martinez",
+    "hamilton": "billy hamilton",
+    "howard": "ryan howard",
+    "graves": "danny graves",
+    "shaw": "jeff shaw",
+    "butler": "brett butler",
+    "murray": "eddie murray",
+    "nolan ryan": "nolan ryan jr",
+    "parker": "dave parker",
+    "dusty baker": "dusty baker jr"
+  },
+  "reviewStatus": "Private trial; owner review pending",
+  "origin": "New sequence · season tables",
+  "extraPhrases": [],
+  "literalAliases": {},
+  "$reviewCatalog": "catalogs/mlb.json"
+}

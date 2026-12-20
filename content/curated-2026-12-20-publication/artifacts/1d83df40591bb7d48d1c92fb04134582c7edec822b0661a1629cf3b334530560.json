@@ -1,0 +1,324 @@
+{
+  "id": "MLB-SEASON-2016",
+  "revision": 2,
+  "theme": "The 2016 Season",
+  "entity": "player",
+  "entities": "players",
+  "playerCatalog": "players/mlb-season-2016.json",
+  "questions": [
+    {
+      "type": "choice",
+      "answer": "Home runs",
+      "rows": [
+        [
+          "",
+          "Evan Gattis",
+          "32"
+        ],
+        [
+          "",
+          "Ryan Braun",
+          "30"
+        ],
+        [
+          "",
+          "Brett Gardner",
+          "7"
+        ]
+      ],
+      "year": 2016,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=season&group=hitting&season=2016&sportIds=1&gameType=R&limit=5000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "questionNote": "MLB · 2016 regular season",
+      "detail": "MLB · 2016 regular season",
+      "options": [
+        "Home runs",
+        "Stolen bases",
+        "Doubles",
+        "Walks"
+      ],
+      "sourceQuery": "mlb-season-2016-hitting",
+      "statKey": "homeRuns",
+      "playerIds": [
+        594828,
+        460075,
+        458731
+      ],
+      "alternativeStats": {
+        "stolenBases": [
+          2,
+          16,
+          16
+        ],
+        "doubles": [
+          19,
+          23,
+          22
+        ],
+        "baseOnBalls": [
+          43,
+          46,
+          70
+        ]
+      },
+      "sourceArtifact": "drafts/requested-themes-2026-12-19/sources/mlb/mlb-season-2016-hitting.json.gz"
+    },
+    {
+      "type": "choice",
+      "answer": "Saves",
+      "rows": [
+        [
+          "",
+          "Craig Kimbrel",
+          "31"
+        ],
+        [
+          "",
+          "Raisel Iglesias",
+          "6"
+        ],
+        [
+          "",
+          "Blake Snell",
+          "0"
+        ]
+      ],
+      "year": 2016,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=season&group=pitching&season=2016&sportIds=1&gameType=R&limit=5000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "questionNote": "MLB · 2016 regular season",
+      "detail": "MLB · 2016 regular season",
+      "options": [
+        "Saves",
+        "Wins",
+        "Starts",
+        "Losses"
+      ],
+      "sourceQuery": "mlb-season-2016-pitching",
+      "statKey": "p_saves",
+      "playerIds": [
+        518886,
+        628452,
+        605483
+      ],
+      "alternativeStats": {
+        "p_wins": [
+          2,
+          3,
+          6
+        ],
+        "p_gamesStarted": [
+          0,
+          5,
+          19
+        ],
+        "p_losses": [
+          6,
+          2,
+          8
+        ]
+      },
+      "sourceArtifact": "drafts/requested-themes-2026-12-19/sources/mlb/mlb-season-2016-pitching.json.gz"
+    },
+    {
+      "type": "odd-one-out",
+      "answer": "Strikeouts",
+      "rows": [
+        [
+          "",
+          "Max Scherzer",
+          "284"
+        ],
+        [
+          "",
+          "David Price",
+          "228"
+        ],
+        [
+          "",
+          "Carlos Rodón",
+          "168"
+        ],
+        [
+          "",
+          "Bartolo Colon",
+          "128"
+        ]
+      ],
+      "year": 2016,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=season&group=pitching&season=2016&sportIds=1&gameType=R&limit=5000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "questionNote": "MLB · 2016 regular season",
+      "detail": "MLB · 2016 regular season",
+      "options": [],
+      "sourceQuery": "mlb-season-2016-pitching",
+      "statKey": "p_strikeOuts",
+      "playerIds": [
+        453286,
+        456034,
+        607074,
+        112526
+      ],
+      "oddPrompt": "Who had the fewest?",
+      "oddThreshold": "128",
+      "oddOut": {
+        "country": "Nathan Eovaldi",
+        "flag": "",
+        "value": "97",
+        "rank": 5
+      },
+      "oddPlayerId": 543135,
+      "entityPlural": "players",
+      "sourceArtifact": "drafts/requested-themes-2026-12-19/sources/mlb/mlb-season-2016-pitching.json.gz",
+      "comparisonPrompt": "Who had the fewest?",
+      "comparisonOrderLabel": "Highest to lowest"
+    },
+    {
+      "type": "ranking",
+      "answer": "Pitching appearances",
+      "rows": [
+        [
+          "",
+          "Kenley Jansen",
+          "71"
+        ],
+        [
+          "",
+          "Trevor Bauer",
+          "35"
+        ],
+        [
+          "",
+          "Matt Cain",
+          "21"
+        ],
+        [
+          "",
+          "Lance McCullers Jr.",
+          "14"
+        ]
+      ],
+      "year": 2016,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=season&group=pitching&season=2016&sportIds=1&gameType=R&limit=5000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "questionNote": "MLB · 2016 regular season",
+      "detail": "MLB · 2016 regular season",
+      "options": [],
+      "sourceQuery": "mlb-season-2016-pitching",
+      "statKey": "p_gamesPlayed",
+      "playerIds": [
+        445276,
+        545333,
+        430912,
+        621121
+      ],
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "rankingTitle": "Pitching appearances · MLB · 2016 regular season",
+      "rankingPrompt": "Rank from highest to lowest",
+      "sourceArtifact": "drafts/requested-themes-2026-12-19/sources/mlb/mlb-season-2016-pitching.json.gz"
+    },
+    {
+      "type": "country-board",
+      "answer": "Walks",
+      "rows": [
+        [
+          "",
+          "Mike Trout",
+          "116",
+          1
+        ],
+        [
+          "",
+          "Paul Goldschmidt",
+          "110",
+          2
+        ],
+        [
+          "",
+          "Josh Donaldson",
+          "109",
+          3
+        ],
+        [
+          "",
+          "Bryce Harper",
+          "108",
+          4
+        ],
+        [
+          "",
+          "Joey Votto",
+          "108",
+          4
+        ],
+        [
+          "",
+          "Brandon Belt",
+          "104",
+          6
+        ],
+        [
+          "",
+          "Carlos Santana",
+          "99",
+          7
+        ],
+        [
+          "",
+          "Ben Zobrist",
+          "96",
+          8
+        ]
+      ],
+      "year": 2016,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=season&group=hitting&season=2016&sportIds=1&gameType=R&limit=5000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "questionNote": "MLB · 2016 regular season",
+      "detail": "MLB · 2016 regular season",
+      "options": [],
+      "sourceQuery": "mlb-season-2016-hitting",
+      "statKey": "baseOnBalls",
+      "playerIds": [
+        545361,
+        502671,
+        518626,
+        547180,
+        458015,
+        474832,
+        467793,
+        450314
+      ],
+      "boardLimit": 8,
+      "boardTitle": "Top 8 MLB players · walks · MLB · 2016 regular season",
+      "prompt": "Name up to five of the top 8 MLB players for walks in 2016.",
+      "suggestions": false,
+      "entityPlural": "players",
+      "maxGuesses": 5,
+      "boardHintNote": "All ties at the cutoff are included.",
+      "sourceArtifact": "drafts/requested-themes-2026-12-19/sources/mlb/mlb-season-2016-hitting.json.gz"
+    }
+  ],
+  "aliases": {
+    "albert almora": "albert almora jr",
+    "carl edwards": "carl edwards jr",
+    "eric young": "eric young jr",
+    "fernando rodriguez": "fernando rodriguez jr",
+    "ivan de jesus": "ivan de jesus jr",
+    "jackie bradley": "jackie bradley jr",
+    "lance mccullers": "lance mccullers jr",
+    "madison younginer": "madison younginer iv",
+    "mike wright": "mike wright jr",
+    "rickie weeks": "rickie weeks jr",
+    "robbie ross": "robbie ross jr",
+    "steven souza": "steven souza jr",
+    "dee gordon": "dee strange gordon",
+    "kike hernandez": "enrique hernandez",
+    "javy baez": "javier baez",
+    "mike stanton": "giancarlo stanton"
+  }
+}

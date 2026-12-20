@@ -1,0 +1,315 @@
+{
+  "id": "MLB-BLUE-JAYS-2016-2026",
+  "revision": 3,
+  "theme": "Blue Jays, 2016–2026",
+  "entity": "player",
+  "entities": "players",
+  "playerCatalog": "players/mlb-blue-jays-2016-2026.json",
+  "questions": [
+    {
+      "type": "choice",
+      "answer": "Stolen bases",
+      "rows": [
+        [
+          "",
+          "B.J. Upton",
+          "7"
+        ],
+        [
+          "",
+          "Edwin Encarnación",
+          "2"
+        ],
+        [
+          "",
+          "Justin Turner",
+          "0"
+        ]
+      ],
+      "year": 2026,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=byDateRange&group=hitting&startDate=2016-01-01&endDate=2026-12-31&teamId=141&sportIds=1&gameType=R&limit=5000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "questionNote": "Blue Jays only · 2016–2026 regular seasons",
+      "detail": "Blue Jays only · 2016–2026 regular seasons · Only production for this franchise in these seasons; other clubs and postseason games are excluded.",
+      "options": [
+        "Stolen bases",
+        "Home runs",
+        "Doubles",
+        "Walks"
+      ],
+      "sourceQuery": "mlb-blue-jays-2016-2026-hitting",
+      "statKey": "stolenBases",
+      "playerIds": [
+        425834,
+        429665,
+        457759
+      ],
+      "alternativeStats": {
+        "homeRuns": [
+          4,
+          42,
+          6
+        ],
+        "doubles": [
+          4,
+          34,
+          17
+        ],
+        "baseOnBalls": [
+          14,
+          87,
+          39
+        ]
+      },
+      "sourceArtifact": "drafts/requested-themes-2026-12-19/sources/mlb/mlb-blue-jays-2016-2026-hitting.json.gz"
+    },
+    {
+      "type": "choice",
+      "answer": "Starts",
+      "rows": [
+        [
+          "",
+          "Marcus Stroman",
+          "105"
+        ],
+        [
+          "",
+          "Hyun Jin Ryu",
+          "60"
+        ],
+        [
+          "",
+          "Jordan Romano",
+          "0"
+        ]
+      ],
+      "year": 2026,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=byDateRange&group=pitching&startDate=2016-01-01&endDate=2026-12-31&teamId=141&sportIds=1&gameType=R&limit=5000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "questionNote": "Blue Jays only · 2016–2026 regular seasons",
+      "detail": "Blue Jays only · 2016–2026 regular seasons · Only production for this franchise in these seasons; other clubs and postseason games are excluded.",
+      "options": [
+        "Losses",
+        "Starts",
+        "Wins",
+        "Saves"
+      ],
+      "sourceQuery": "mlb-blue-jays-2016-2026-pitching",
+      "statKey": "p_gamesStarted",
+      "playerIds": [
+        573186,
+        547943,
+        605447
+      ],
+      "sourceArtifact": "drafts/requested-themes-2026-12-19/sources/mlb/mlb-blue-jays-2016-2026-pitching.json.gz",
+      "alternativeStats": {
+        "p_losses": [
+          39,
+          15,
+          17
+        ],
+        "p_wins": [
+          32,
+          24,
+          20
+        ],
+        "p_saves": [
+          0,
+          0,
+          105
+        ]
+      }
+    },
+    {
+      "type": "odd-one-out",
+      "answer": "Innings pitched",
+      "rows": [
+        [
+          "",
+          "José Berríos",
+          "790.1"
+        ],
+        [
+          "",
+          "Chris Bassitt",
+          "541.1"
+        ],
+        [
+          "",
+          "Hyun Jin Ryu",
+          "315.0"
+        ],
+        [
+          "",
+          "Sam Gaviglio",
+          "222.1"
+        ]
+      ],
+      "year": 2026,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=byDateRange&group=pitching&startDate=2016-01-01&endDate=2026-12-31&teamId=141&sportIds=1&gameType=R&limit=5000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "questionNote": "Blue Jays only · 2016–2026 regular seasons",
+      "detail": "Blue Jays only · 2016–2026 regular seasons · Only production for this franchise in these seasons; other clubs and postseason games are excluded.",
+      "options": [],
+      "sourceQuery": "mlb-blue-jays-2016-2026-pitching",
+      "statKey": "p_inningsPitched",
+      "playerIds": [
+        621244,
+        605135,
+        547943,
+        543208
+      ],
+      "oddPrompt": "Who pitched the fewest innings?",
+      "oddThreshold": "222.1",
+      "oddOut": {
+        "country": "Roberto Osuna",
+        "flag": "",
+        "value": "153.1",
+        "rank": 5
+      },
+      "oddPlayerId": 532077,
+      "entityPlural": "players",
+      "sourceArtifact": "drafts/requested-themes-2026-12-19/sources/mlb/mlb-blue-jays-2016-2026-pitching.json.gz",
+      "comparisonPrompt": "Who pitched the fewest innings?",
+      "comparisonOrderLabel": "Highest to lowest"
+    },
+    {
+      "type": "ranking",
+      "answer": "Runs scored",
+      "rows": [
+        [
+          "",
+          "José Bautista",
+          "160"
+        ],
+        [
+          "",
+          "Marcus Semien",
+          "115"
+        ],
+        [
+          "",
+          "Troy Tulowitzki",
+          "70"
+        ],
+        [
+          "",
+          "Brandon Belt",
+          "53"
+        ]
+      ],
+      "year": 2026,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=byDateRange&group=hitting&startDate=2016-01-01&endDate=2026-12-31&teamId=141&sportIds=1&gameType=R&limit=5000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "questionNote": "Blue Jays only · 2016–2026 regular seasons",
+      "detail": "Blue Jays only · 2016–2026 regular seasons · Only production for this franchise in these seasons; other clubs and postseason games are excluded.",
+      "options": [],
+      "sourceQuery": "mlb-blue-jays-2016-2026-hitting",
+      "statKey": "runs",
+      "playerIds": [
+        430832,
+        543760,
+        453064,
+        474832
+      ],
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "rankingTitle": "Runs scored · Blue Jays only · 2016–2026 regular seasons",
+      "rankingPrompt": "Rank from highest to lowest",
+      "sourceArtifact": "drafts/requested-themes-2026-12-19/sources/mlb/mlb-blue-jays-2016-2026-hitting.json.gz"
+    },
+    {
+      "type": "country-board",
+      "answer": "Home runs",
+      "rows": [
+        [
+          "",
+          "Vladimir Guerrero Jr.",
+          "192",
+          1
+        ],
+        [
+          "",
+          "George Springer",
+          "134",
+          2
+        ],
+        [
+          "",
+          "Teoscar Hernández",
+          "129",
+          3
+        ],
+        [
+          "",
+          "Bo Bichette",
+          "111",
+          4
+        ],
+        [
+          "",
+          "Justin Smoak",
+          "99",
+          5
+        ],
+        [
+          "",
+          "Randal Grichuk",
+          "90",
+          6
+        ],
+        [
+          "",
+          "Josh Donaldson",
+          "75",
+          7
+        ],
+        [
+          "",
+          "Danny Jansen",
+          "71",
+          8
+        ]
+      ],
+      "year": 2026,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=byDateRange&group=hitting&startDate=2016-01-01&endDate=2026-12-31&teamId=141&sportIds=1&gameType=R&limit=5000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "questionNote": "Blue Jays only · 2016–2026 regular seasons",
+      "detail": "Blue Jays only · 2016–2026 regular seasons · Only production for this franchise in these seasons; other clubs and postseason games are excluded.",
+      "options": [],
+      "sourceQuery": "mlb-blue-jays-2016-2026-hitting",
+      "statKey": "homeRuns",
+      "playerIds": [
+        665489,
+        543807,
+        606192,
+        666182,
+        475253,
+        545341,
+        518626,
+        643376
+      ],
+      "boardLimit": 8,
+      "boardTitle": "Top 8 Blue Jays players · home runs · Blue Jays only · 2016–2026 regular seasons",
+      "prompt": "Name up to five of the top 8 Blue Jays players for home runs in 2016–2026.",
+      "suggestions": false,
+      "entityPlural": "players",
+      "maxGuesses": 5,
+      "boardHintNote": "All ties at the cutoff are included.",
+      "sourceArtifact": "drafts/requested-themes-2026-12-19/sources/mlb/mlb-blue-jays-2016-2026-hitting.json.gz"
+    }
+  ],
+  "aliases": {
+    "carl edwards": "carl edwards jr",
+    "dwight smith": "dwight smith jr",
+    "jackie bradley": "jackie bradley jr",
+    "lourdes gurriel": "lourdes gurriel jr",
+    "mark leiter": "mark leiter jr",
+    "rudy martin": "rudy martin jr",
+    "vladimir guerrero": "vladimir guerrero jr"
+  }
+}

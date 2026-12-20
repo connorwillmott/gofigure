@@ -18,18 +18,21 @@ async function arrange(page,order){for(const [pos,item]of order.entries()){for(;
 async function next(page,last=false){await page.getByRole('button',{name:last?'See score':'Next round',exact:true}).click();}
 const noOverflow=async page=>expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBe(true);
 for(const release of schedule.releases)for(const width of [375,1280])test(`MLB ${release.day} complete sourced five-round game at ${width}px`,async({page})=>{
- const g=game(release.day);await setup(page);await page.setViewportSize({width,height:width<600?700:850});const errors=[];page.on('pageerror',e=>errors.push(e.message));
+ const g=game(release.day);await setup(page,release.date+'T20:00:00Z');await page.setViewportSize({width,height:width<600?700:850});const errors=[];page.on('pageerror',e=>errors.push(e.message));
  await start(page,`/mlb/?review=1&day=${release.day}`);
+ const loaded=await page.evaluate(async()=>{const c=await window.GoFigureCatalog;return {edition:c.edition,date:c.gameDate};});expect(loaded).toEqual({edition:release.id,date:release.date});
  for(const q of g.questions.slice(0,2)){
   await expect(page.locator('.round h2')).toHaveText('Guess the stat');await expect(page.locator('.question-context')).toContainText(String(q.year));await noOverflow(page);
   await page.getByRole('button',{name:q.answer,exact:true}).click();await expect(page.locator('.points-earned')).toContainText('2 / 2');await next(page);
  }
- const odd=g.questions[2];await expect(page.locator('.round h2')).toHaveText(odd.oddPrompt||'Who had the fewest?');await expect(page.locator('.question-context')).toContainText(String(odd.year));await page.locator('[data-odd-choice]').filter({hasText:odd.oddOut.country}).click();expect(odd.rows.length+1).toBeGreaterThanOrEqual(5);expect(odd.rows.length+1).toBeLessThanOrEqual(7);await expect(page.locator('.odd-order .row')).toHaveCount(odd.rows.length+1);await next(page);
+ const odd=g.questions[2];await expect(page.locator('.round h2')).toHaveText(odd.comparisonPrompt||odd.oddPrompt||'Who had the fewest?');await expect.poll(async()=>(await page.locator('.round h2, .question-context').allTextContents()).join(' ')).toContain(String(odd.year));await page.locator('[data-odd-choice]').filter({hasText:odd.oddOut.country}).click();expect(odd.rows.length+1).toBeGreaterThanOrEqual(5);expect(odd.rows.length+1).toBeLessThanOrEqual(7);await expect(page.locator('.odd-order .row')).toHaveCount(odd.rows.length+1);await next(page);
  await expect(page.locator('.question-context')).toContainText(String(g.questions[3].year));await expect(page.locator('.question-context')).not.toContainText('countries');await arrange(page,g.questions[3].order);await page.getByRole('button',{name:'Submit ranking',exact:true}).click();await expect(page.locator('.points-earned')).toContainText('4 / 4');await noOverflow(page);await next(page);
  const board=g.questions[4];await expect(page.locator('.country-board .row')).toHaveCount(board.boardLimit);await expect(page.locator('.question-context')).toContainText(board.boardTitle);await expect(page.locator('.country-board img')).toHaveCount(0);
+ const input=page.locator('#country-guess-form input[name="guess"]');
+ if(board.suggestions===false){await expect(input).not.toHaveAttribute('role','combobox');await expect(page.locator('[data-country-suggestion]')).toHaveCount(0);}
  for(const [i,row]of board.rows.slice(0,5).entries()){
-  await page.getByRole('combobox').fill(row[1]);
-  if(i===0)await page.locator('[data-country-suggestion]').filter({hasText:row[1]}).click();else await page.getByRole('combobox').press('Enter');
+  await input.fill(row[1]);
+  if(i===0&&await input.getAttribute('role')==='combobox')await page.locator('[data-country-suggestion]').filter({hasText:row[1]}).click();else await input.press('Enter');
   if(i<4)await expect(page.locator('#guess-help')).toContainText(`${4-i} ${4-i===1?'guess':'guesses'} left`);
  }
  await expect(page.locator('.points-earned')).toContainText('5 / 5');await expect(page.locator('.country-board .row')).toHaveCount(board.boardLimit);for(const row of board.rows)await expect(page.locator('.country-board')).toContainText(row[1]);await noOverflow(page);await next(page,true);
@@ -57,7 +60,7 @@ for(const reduced of [false,true])test(`MLB intro, complete reveal and mobile ke
 });
 test('MLB official nickname, sole partial name, ambiguity and short keyboard viewport',async({page})=>{
  await setup(page);await page.setViewportSize({width:390,height:740});await start(page,'/mlb/?review=1&day=2');for(let i=0;i<4;i++){await page.getByRole('button',{name:'Give up',exact:true}).click();await next(page);}
- const input=page.getByRole('combobox');await input.fill('Martinez');await input.press('Enter');await expect(page.locator('.guess-status')).toContainText('Choose a name from the list. No guess used.');await expect(page.locator('#guess-help')).toContainText('5 guesses left');
+ const input=page.getByRole('combobox');await input.fill('Martinez');await input.press('Enter');await expect(page.locator('.guess-status')).toContainText('More than one name matches. Add more of the name. No guess used.');await expect(page.locator('#guess-help')).toContainText('5 guesses left');
  await input.fill('Big Papi');await input.press('Enter');await expect(page.locator('.is-hit')).toContainText('David Ortiz');await input.fill('Ortiz');await input.press('Enter');await expect(page.locator('#guess-help')).toContainText('4 guesses left');
  await input.fill('Manny Ram');await expect(page.locator('[data-country-suggestion]')).toHaveCount(1);await input.press('Enter');await expect(page.locator('#guess-help')).toContainText('3 guesses left');await expect(page.locator('.is-hit')).toContainText(['David Ortiz','Manny Ramirez']);
  await page.setViewportSize({width:390,height:430});await input.focus();await page.waitForTimeout(100);const first=await page.locator('.country-board .row').first().boundingBox();expect(first.y).toBeGreaterThanOrEqual(0);expect(first.y+first.height).toBeLessThanOrEqual(431);await noOverflow(page);

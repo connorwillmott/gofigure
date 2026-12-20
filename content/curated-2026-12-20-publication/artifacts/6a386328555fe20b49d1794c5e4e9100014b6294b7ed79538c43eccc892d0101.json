@@ -1,0 +1,524 @@
+{
+  "schemaVersion": 1,
+  "revision": 1,
+  "id": "REQUESTED-WORLD-THE-OLYMPICS",
+  "themeId": "requested-the-olympics",
+  "theme": "The Olympics",
+  "status": "draft",
+  "questions": [
+    {
+      "totalMeasure": false,
+      "type": "choice",
+      "answer": "Gold medals won",
+      "rows": [
+        [
+          "🇺🇿",
+          "Uzbekistan",
+          "8",
+          1
+        ],
+        [
+          "🇭🇺",
+          "Hungary",
+          "6",
+          2
+        ],
+        [
+          "🇰🇪",
+          "Kenya",
+          "4",
+          3
+        ],
+        [
+          "🇧🇷",
+          "Brazil",
+          "3",
+          4
+        ],
+        [
+          "🇨🇺",
+          "Cuba",
+          "2",
+          5
+        ],
+        [
+          "🇮🇪",
+          "Ireland",
+          "4",
+          6
+        ],
+        [
+          "🇪🇸",
+          "Spain",
+          "5",
+          7
+        ],
+        [
+          "🇳🇿",
+          "New Zealand",
+          "10",
+          8
+        ],
+        [
+          "🇳🇴",
+          "Norway",
+          "4",
+          9
+        ],
+        [
+          "🇸🇪",
+          "Sweden",
+          "4",
+          10
+        ]
+      ],
+      "year": "Paris 2024",
+      "source": "https://www.data.gouv.fr/datasets/paris-2024-resultats-des-medailles-pour-chaque-discipline-olympique",
+      "attribution": "French Ministry of Sports",
+      "detail": "Gold medals won at Paris 2024, from the French Sports Ministry’s results dataset. Each team-event gold counts once for its country, rather than once per athlete. These are country examples, rather than the ten leaders.",
+      "indicatorCode": "REQUESTED.paris2024_gold_medals",
+      "options": [
+        "Gold medals won",
+        "Total medals won",
+        "Sports in which a medal was won",
+        "Athletes entered"
+      ],
+      "questionNote": "Paris 2024 · country figures",
+      "unitFormat": {
+        "prefix": "",
+        "suffix": "",
+        "hideInQuestion": false
+      },
+      "metricFamily": "olympics",
+      "sourceScope": "world",
+      "sourceMetric": "paris2024_gold_medals",
+      "rankingTitle": "Gold medals won",
+      "clueSample": true,
+      "explanation": "These are small medal counts rather than athlete delegations. Kenya’s medals all came in athletics, but it won four golds, so the numbers are not counts of different medal-winning sports."
+    },
+    {
+      "totalMeasure": false,
+      "type": "choice",
+      "answer": "Women among registered athletes",
+      "rows": [
+        [
+          "🇳🇬",
+          "Nigeria",
+          "72.9%",
+          1
+        ],
+        [
+          "🇶🇦",
+          "Qatar",
+          "7.1%",
+          2
+        ],
+        [
+          "🇧🇷",
+          "Brazil",
+          "55.6%",
+          3
+        ],
+        [
+          "🇮🇳",
+          "India",
+          "40.9%",
+          4
+        ],
+        [
+          "🇮🇷",
+          "Iran",
+          "27.5%",
+          5
+        ],
+        [
+          "🇲🇽",
+          "Mexico",
+          "58.5%",
+          6
+        ],
+        [
+          "🇵🇰",
+          "Pakistan",
+          "42.9%",
+          7
+        ],
+        [
+          "🇪🇬",
+          "Egypt",
+          "34.5%",
+          8
+        ],
+        [
+          "🇦🇺",
+          "Australia",
+          "55.8%",
+          9
+        ],
+        [
+          "🇮🇪",
+          "Ireland",
+          "48.1%",
+          10
+        ]
+      ],
+      "year": "Paris 2024entrylist",
+      "source": "https://www.data.gouv.fr/datasets/paris-2024-liste-des-athletes-engages-aux-jeux-olympiques-et-paralympiques",
+      "attribution": "French Ministry of Sports",
+      "detail": "Women as a percentage of distinct athletes in the French Sports Ministry’s Paris 2024 entry list. Athletes entered in several events count once. This is a registration snapshot; an entry does not establish that every athlete started or finished.",
+      "indicatorCode": "REQUESTED.paris2024_registered_women_share",
+      "options": [
+        "Women among registered athletes",
+        "Registered athletes younger than20",
+        "Registered athletes aged40 or older",
+        "Registered athletes who won a medal"
+      ],
+      "questionNote": "Paris 2024 entry list · % of registered athletes",
+      "unitFormat": {
+        "prefix": "",
+        "suffix": "",
+        "hideInQuestion": false
+      },
+      "metricFamily": "olympics",
+      "sourceScope": "world",
+      "sourceMetric": "paris2024_registered_women_share",
+      "rankingTitle": "Women among registered athletes",
+      "clueSample": true,
+      "explanation": "Nigeria’s women’s team-sport squads help give it a large women’s share; Qatar’s small delegation has one registered woman. These compare delegation composition, not medals or the countries’ population balance."
+    },
+    {
+      "totalMeasure": false,
+      "type": "free",
+      "answer": "Which country had not hosted the Summer Olympics by 2026?",
+      "rows": [
+        [
+          "🇬🇷",
+          "Greece",
+          "Athens1896/2004",
+          1
+        ],
+        [
+          "🇦🇺",
+          "Australia",
+          "Melbourne1956/Sydney2000",
+          2
+        ],
+        [
+          "🇸🇪",
+          "Sweden",
+          "Stockholm1912",
+          3
+        ],
+        [
+          "🇪🇸",
+          "Spain",
+          "Barcelona1992",
+          4
+        ]
+      ],
+      "year": "Games held through 2026",
+      "source": "https://stillmed.olympics.com/media/Documents/Olympic-Games/Factsheets/The-Games-of-the-Olympiad.pdf",
+      "attribution": "International Olympic Committee",
+      "detail": "Greece, Australia, Sweden and Spain have all hosted completed Summer Olympics. Portugal has not. These are host countries, not countries whose athletes have won medals; planned future Games are excluded.",
+      "indicatorCode": "REQUESTED.summer_olympic_host_group",
+      "options": [
+        "Which country had not hosted the Summer Olympics by2026?"
+      ],
+      "questionNote": "",
+      "unitFormat": {
+        "prefix": "",
+        "suffix": "",
+        "hideInQuestion": false
+      },
+      "metricFamily": "olympics",
+      "sourceScope": "world",
+      "sourceMetric": "summer_olympic_host_group",
+      "rankingTitle": "Which country had not hosted the Summer Olympics by 2026?",
+      "clueSample": false,
+      "explanation": "Greece, Australia, Sweden and Spain have all hosted completed Summer Olympics. Portugal has not. These are host countries, not countries whose athletes have won medals; planned future Games are excluded.",
+      "comparisonPrompt": "Which country had not hosted the Summer Olympics by 2026?",
+      "oddRule": "Which country had not hosted the Summer Olympics by 2026?",
+      "oddOut": {
+        "flag": "🇵🇹",
+        "country": "Portugal",
+        "value": "No completed Summer Games",
+        "rank": null
+      }
+    },
+    {
+      "totalMeasure": false,
+      "type": "free",
+      "answer": "The eight countries that hosted both seasons",
+      "rows": [
+        [
+          "🇺🇸",
+          "United States",
+          "Both seasons",
+          1
+        ],
+        [
+          "🇫🇷",
+          "France",
+          "Both seasons",
+          2
+        ],
+        [
+          "🇩🇪",
+          "Germany",
+          "Both seasons",
+          3
+        ],
+        [
+          "🇮🇹",
+          "Italy",
+          "Both seasons",
+          4
+        ],
+        [
+          "🇯🇵",
+          "Japan",
+          "Both seasons",
+          5
+        ],
+        [
+          "🇨🇦",
+          "Canada",
+          "Both seasons",
+          6
+        ],
+        [
+          "🇰🇷",
+          "South Korea",
+          "Both seasons",
+          7
+        ],
+        [
+          "🇨🇳",
+          "China",
+          "Both seasons",
+          8
+        ]
+      ],
+      "year": "Completed Games through MilanoCortina 2026",
+      "source": "https://stillmed.olympics.com/media/Documents/Olympic-Games/Factsheets/The-Games-of-the-Olympiad.pdf",
+      "attribution": "International Olympic Committee",
+      "detail": "Eight countries have hosted both seasons through 2026. South Korea qualifies through Seoul 1988 and PyeongChang 2018. The IOC lists Moscow 1980 under the USSR and Sochi 2014 under Russia, so those labels are not merged. Winter hosts Switzerland and Norway have never hosted Summer Games.",
+      "indicatorCode": "REQUESTED.summer_winter_olympic_host_countries",
+      "options": [
+        "The eight countries that hosted both seasons"
+      ],
+      "questionNote": "",
+      "unitFormat": {
+        "prefix": "",
+        "suffix": "",
+        "hideInQuestion": false
+      },
+      "metricFamily": "olympics",
+      "sourceScope": "world",
+      "sourceMetric": "summer_winter_olympic_host_countries",
+      "rankingTitle": "The eight countries that hosted both seasons",
+      "clueSample": false,
+      "explanation": "Intersecting all Summer and Winter host-country designations in the IOC factsheets yields these eight. South Korea qualifies through Seoul 1988 and PyeongChang 2018. The IOC calls the 1936 hosts Germany; Rome 1960 and Cortina 1956 establish Italy. Moscow 1980 is listed as USSR and Sochi 2014 as Russia, so those two historical labels are not merged into an extra member. Switzerland and Norway hosted Winter Games but no Summer Games.",
+      "boardLimit": 8,
+      "hideBoardValues": true,
+      "suggestions": false,
+      "boardTitle": "The eight countries that hosted both seasons",
+      "boardContext": "Name five countries that hosted both Summer and Winter Olympics through 2026. Use IOC host-country labels; historical states and their successors count separately. Completed Games only.",
+      "assistData": {
+        "source": "https://stillmed.olympics.com/media/Documents/Olympic-Games/Factsheets/The-Games-of-the-Olympiad.pdf",
+        "year": "Completed Games through MilanoCortina2026",
+        "geographySource": "https://unstats.un.org/unsd/methodology/m49/overview/",
+        "countries": {
+          "US": {
+            "name": "United States",
+            "continent": "North America",
+            "rank": 1
+          },
+          "FR": {
+            "name": "France",
+            "continent": "Europe",
+            "rank": 2
+          },
+          "DE": {
+            "name": "Germany",
+            "continent": "Europe",
+            "rank": 3
+          },
+          "IT": {
+            "name": "Italy",
+            "continent": "Europe",
+            "rank": 4
+          },
+          "JP": {
+            "name": "Japan",
+            "continent": "Asia",
+            "rank": 5
+          },
+          "CA": {
+            "name": "Canada",
+            "continent": "North America",
+            "rank": 6
+          },
+          "KR": {
+            "name": "South Korea",
+            "continent": "Asia",
+            "rank": 7
+          },
+          "CN": {
+            "name": "China",
+            "continent": "Asia",
+            "rank": 8
+          }
+        }
+      },
+      "unrankedBoard": true,
+      "sourceLinks": [
+        {
+          "label": "Summer Games factsheet",
+          "url": "https://stillmed.olympics.com/media/Documents/Olympic-Games/Factsheets/The-Games-of-the-Olympiad.pdf"
+        },
+        {
+          "label": "Winter Games factsheet",
+          "url": "https://stillmed.olympics.com/media/Documents/Olympic-Games/Factsheets/The-Olympic-Winter-Games.pdf"
+        }
+      ]
+    },
+    {
+      "totalMeasure": false,
+      "type": "ranking",
+      "answer": "Players on one team in play · most first",
+      "rows": [
+        [
+          "",
+          "Football",
+          "11",
+          1
+        ],
+        [
+          "",
+          "Indoor handball",
+          "7",
+          2
+        ],
+        [
+          "",
+          "Indoor volleyball",
+          "6",
+          3
+        ],
+        [
+          "",
+          "Basketball",
+          "5",
+          4
+        ]
+      ],
+      "year": "Standard full teams · Paris 2024 sports",
+      "source": "https://www.theifab.com/laws/latest/the-players/",
+      "attribution": "Official sports rules",
+      "detail": "A standard football team has 11 players in play, indoor handball 7, indoor volleyball 6 and basketball 5. Goalkeepers count; substitutes do not. These are the full-sided indoor or field versions, rather than beach volleyball or 3×3 basketball.",
+      "indicatorCode": "REQUESTED.olympic_full_team_player_count",
+      "options": [
+        "Players on one team in play · most first"
+      ],
+      "questionNote": "Players on the field/court at once · include goalkeepers",
+      "unitFormat": {
+        "prefix": "",
+        "suffix": "",
+        "hideInQuestion": false
+      },
+      "metricFamily": "olympics",
+      "sourceScope": "world",
+      "sourceMetric": "olympic_full_team_player_count",
+      "rankingTitle": "Players on one team in play · most first",
+      "clueSample": false,
+      "explanation": "Standard full teams on the field/court at once: football11, indoor handball7, indoor volleyball6 and five-a-side basketball5. Goalkeepers are included. Substitutes, reduced teams after penalties, beach volleyball, beach handball and3x3 basketball are not this comparison.",
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "contextPeriod": "Standard full teams · Paris 2024 sports",
+      "sourceLinks": [
+        {
+          "label": "Football",
+          "url": "https://www.theifab.com/laws/latest/the-players/"
+        },
+        {
+          "label": "Indoor handball",
+          "url": "https://www.olympics.com/ioc/news/handball-game-rules-regulations-how-to-play"
+        },
+        {
+          "label": "Indoor volleyball",
+          "url": "https://www.fivb.com/volleyball/the-game/basic-rules/"
+        },
+        {
+          "label": "Basketball",
+          "url": "https://about.fiba.basketball/en/our-sport/basketball"
+        }
+      ]
+    }
+  ],
+  "countryGames": {
+    "oddOneOut": {
+      "totalMeasure": false,
+      "type": "odd-one-out",
+      "answer": "Which country had not hosted the Summer Olympics by 2026?",
+      "rows": [
+        [
+          "🇬🇷",
+          "Greece",
+          "Athens1896/2004",
+          1
+        ],
+        [
+          "🇦🇺",
+          "Australia",
+          "Melbourne1956/Sydney2000",
+          2
+        ],
+        [
+          "🇸🇪",
+          "Sweden",
+          "Stockholm1912",
+          3
+        ],
+        [
+          "🇪🇸",
+          "Spain",
+          "Barcelona1992",
+          4
+        ]
+      ],
+      "year": "Games held through 2026",
+      "source": "https://stillmed.olympics.com/media/Documents/Olympic-Games/Factsheets/The-Games-of-the-Olympiad.pdf",
+      "attribution": "International Olympic Committee",
+      "detail": "Greece, Australia, Sweden and Spain have all hosted completed Summer Olympics. Portugal has not. These are host countries, not countries whose athletes have won medals; planned future Games are excluded.",
+      "indicatorCode": "REQUESTED.summer_olympic_host_group",
+      "options": [
+        "Which country had not hosted the Summer Olympics by2026?"
+      ],
+      "questionNote": "",
+      "unitFormat": {
+        "prefix": "",
+        "suffix": "",
+        "hideInQuestion": false
+      },
+      "metricFamily": "olympics",
+      "sourceScope": "world",
+      "sourceMetric": "summer_olympic_host_group",
+      "rankingTitle": "Which country had not hosted the Summer Olympics by 2026?",
+      "clueSample": false,
+      "explanation": "Greece, Australia, Sweden and Spain have all hosted completed Summer Olympics. Portugal has not. These are host countries, not countries whose athletes have won medals; planned future Games are excluded.",
+      "comparisonPrompt": "Which country had not hosted the Summer Olympics by 2026?",
+      "oddRule": "Which country had not hosted the Summer Olympics by 2026?",
+      "oddOut": {
+        "flag": "🇵🇹",
+        "country": "Portugal",
+        "value": "No completed Summer Games",
+        "rank": null
+      }
+    }
+  }
+}

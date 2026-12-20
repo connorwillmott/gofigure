@@ -1,0 +1,315 @@
+{
+  "id": "MLB-BRAVES-2016-2026",
+  "revision": 2,
+  "theme": "Braves, 2016–2026",
+  "entity": "player",
+  "entities": "players",
+  "playerCatalog": "players/mlb-braves-2016-2026.json",
+  "questions": [
+    {
+      "type": "choice",
+      "answer": "Home runs",
+      "rows": [
+        [
+          "",
+          "Matt Kemp",
+          "31"
+        ],
+        [
+          "",
+          "William Contreras",
+          "28"
+        ],
+        [
+          "",
+          "Max Fried",
+          "0"
+        ]
+      ],
+      "year": 2026,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=byDateRange&group=hitting&startDate=2016-01-01&endDate=2026-12-31&teamId=144&sportIds=1&gameType=R&limit=5000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "questionNote": "Braves only · 2016–2026 regular seasons",
+      "detail": "Braves only · 2016–2026 regular seasons · Only production for this franchise in these seasons; other clubs and postseason games are excluded.",
+      "options": [
+        "Home runs",
+        "Stolen bases",
+        "Doubles",
+        "Walks"
+      ],
+      "sourceQuery": "mlb-braves-2016-2026-hitting",
+      "statKey": "homeRuns",
+      "playerIds": [
+        461314,
+        661388,
+        608331
+      ],
+      "alternativeStats": {
+        "stolenBases": [
+          1,
+          2,
+          0
+        ],
+        "doubles": [
+          38,
+          19,
+          7
+        ],
+        "baseOnBalls": [
+          47,
+          58,
+          10
+        ]
+      },
+      "sourceArtifact": "drafts/requested-themes-2026-12-19/sources/mlb/mlb-braves-2016-2026-hitting.json.gz"
+    },
+    {
+      "type": "choice",
+      "answer": "Saves",
+      "rows": [
+        [
+          "",
+          "Kenley Jansen",
+          "41"
+        ],
+        [
+          "",
+          "Robert Suarez",
+          "4"
+        ],
+        [
+          "",
+          "Charlie Morton",
+          "0"
+        ]
+      ],
+      "year": 2026,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=byDateRange&group=pitching&startDate=2016-01-01&endDate=2026-12-31&teamId=144&sportIds=1&gameType=R&limit=5000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "questionNote": "Braves only · 2016–2026 regular seasons",
+      "detail": "Braves only · 2016–2026 regular seasons · Only production for this franchise in these seasons; other clubs and postseason games are excluded.",
+      "options": [
+        "Saves",
+        "Wins",
+        "Starts",
+        "Losses"
+      ],
+      "sourceQuery": "mlb-braves-2016-2026-pitching",
+      "statKey": "p_saves",
+      "playerIds": [
+        445276,
+        663158,
+        450203
+      ],
+      "alternativeStats": {
+        "p_wins": [
+          5,
+          4,
+          45
+        ],
+        "p_gamesStarted": [
+          0,
+          0,
+          125
+        ],
+        "p_losses": [
+          2,
+          0,
+          34
+        ]
+      },
+      "sourceArtifact": "drafts/requested-themes-2026-12-19/sources/mlb/mlb-braves-2016-2026-pitching.json.gz"
+    },
+    {
+      "type": "odd-one-out",
+      "answer": "Runs scored",
+      "rows": [
+        [
+          "",
+          "Nick Markakis",
+          "297"
+        ],
+        [
+          "",
+          "Travis d'Arnaud",
+          "172"
+        ],
+        [
+          "",
+          "Josh Donaldson",
+          "96"
+        ],
+        [
+          "",
+          "Brandon Phillips",
+          "68"
+        ]
+      ],
+      "year": 2026,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=byDateRange&group=hitting&startDate=2016-01-01&endDate=2026-12-31&teamId=144&sportIds=1&gameType=R&limit=5000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "questionNote": "Braves only · 2016–2026 regular seasons",
+      "detail": "Braves only · 2016–2026 regular seasons · Only production for this franchise in these seasons; other clubs and postseason games are excluded.",
+      "options": [],
+      "sourceQuery": "mlb-braves-2016-2026-hitting",
+      "statKey": "runs",
+      "playerIds": [
+        455976,
+        518595,
+        518626,
+        408252
+      ],
+      "oddPrompt": "Who had the fewest?",
+      "oddThreshold": "68",
+      "oddOut": {
+        "country": "Nick Allen",
+        "flag": "",
+        "value": "32",
+        "rank": 5
+      },
+      "oddPlayerId": 669397,
+      "entityPlural": "players",
+      "sourceArtifact": "drafts/requested-themes-2026-12-19/sources/mlb/mlb-braves-2016-2026-hitting.json.gz",
+      "comparisonPrompt": "Who had the fewest?",
+      "comparisonOrderLabel": "Highest to lowest"
+    },
+    {
+      "type": "ranking",
+      "answer": "Strikeouts",
+      "rows": [
+        [
+          "",
+          "Spencer Strider",
+          "672"
+        ],
+        [
+          "",
+          "Raisel Iglesias",
+          "303"
+        ],
+        [
+          "",
+          "José Ramírez",
+          "96"
+        ],
+        [
+          "",
+          "Bartolo Colon",
+          "42"
+        ]
+      ],
+      "year": 2026,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=byDateRange&group=pitching&startDate=2016-01-01&endDate=2026-12-31&teamId=144&sportIds=1&gameType=R&limit=5000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "questionNote": "Braves only · 2016–2026 regular seasons",
+      "detail": "Braves only · 2016–2026 regular seasons · Only production for this franchise in these seasons; other clubs and postseason games are excluded.",
+      "options": [],
+      "sourceQuery": "mlb-braves-2016-2026-pitching",
+      "statKey": "p_strikeOuts",
+      "playerIds": [
+        675911,
+        628452,
+        542432,
+        112526
+      ],
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "rankingTitle": "Strikeouts · Braves only · 2016–2026 regular seasons",
+      "rankingPrompt": "Rank from highest to lowest",
+      "sourceArtifact": "drafts/requested-themes-2026-12-19/sources/mlb/mlb-braves-2016-2026-pitching.json.gz"
+    },
+    {
+      "type": "country-board",
+      "answer": "Hits",
+      "rows": [
+        [
+          "",
+          "Ozzie Albies",
+          "1,232",
+          1
+        ],
+        [
+          "",
+          "Ronald Acuña Jr.",
+          "1,017",
+          2
+        ],
+        [
+          "",
+          "Austin Riley",
+          "974",
+          3
+        ],
+        [
+          "",
+          "Freddie Freeman",
+          "933",
+          4
+        ],
+        [
+          "",
+          "Matt Olson",
+          "795",
+          5
+        ],
+        [
+          "",
+          "Dansby Swanson",
+          "775",
+          6
+        ],
+        [
+          "",
+          "Michael Harris II",
+          "713",
+          7
+        ],
+        [
+          "",
+          "Marcell Ozuna",
+          "664",
+          8
+        ]
+      ],
+      "year": 2026,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=byDateRange&group=hitting&startDate=2016-01-01&endDate=2026-12-31&teamId=144&sportIds=1&gameType=R&limit=5000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "questionNote": "Braves only · 2016–2026 regular seasons",
+      "detail": "Braves only · 2016–2026 regular seasons · Only production for this franchise in these seasons; other clubs and postseason games are excluded.",
+      "options": [],
+      "sourceQuery": "mlb-braves-2016-2026-hitting",
+      "statKey": "hits",
+      "playerIds": [
+        645277,
+        660670,
+        663586,
+        518692,
+        621566,
+        621020,
+        671739,
+        542303
+      ],
+      "boardLimit": 8,
+      "boardTitle": "Top 8 Braves players · hits · Braves only · 2016–2026 regular seasons",
+      "prompt": "Name up to five of the top 8 Braves players for hits in 2016–2026.",
+      "suggestions": false,
+      "entityPlural": "players",
+      "maxGuesses": 5,
+      "boardHintNote": "All ties at the cutoff are included.",
+      "sourceArtifact": "drafts/requested-themes-2026-12-19/sources/mlb/mlb-braves-2016-2026-hitting.json.gz"
+    }
+  ],
+  "aliases": {
+    "carl edwards": "carl edwards jr",
+    "dashawn keirsey": "dashawn keirsey jr",
+    "madison younginer": "madison younginer iv",
+    "michael harris": "michael harris ii",
+    "nacho alvarez": "nacho alvarez jr",
+    "ronald acuna": "ronald acuna jr",
+    "sean kazmar": "sean kazmar jr"
+  }
+}

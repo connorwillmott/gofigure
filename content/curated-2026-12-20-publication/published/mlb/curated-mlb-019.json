@@ -1,0 +1,685 @@
+{
+  "id": "CURATED-MLB-019",
+  "revision": 1,
+  "theme": "Reds, 2016–2026",
+  "entity": "player",
+  "entities": "players",
+  "questions": [
+    {
+      "type": "choice",
+      "answer": "Home runs",
+      "rows": [
+        [
+          "",
+          "Yasiel Puig",
+          "22"
+        ],
+        [
+          "",
+          "Nathaniel Lowe",
+          "12"
+        ],
+        [
+          "",
+          "Joey Votto",
+          "164"
+        ]
+      ],
+      "year": "2016–2026",
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=byDateRange&group=hitting&startDate=2016-01-01&endDate=2026-12-31&teamId=113&sportIds=1&gameType=R&limit=5000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "questionNote": "Reds only · 2016–2026 regular seasons",
+      "detail": "Reds only · 2016–2026 regular seasons · Only production for this franchise in these seasons; other clubs and postseason games are excluded.",
+      "options": [
+        "Home runs",
+        "Stolen bases",
+        "Doubles",
+        "Walks"
+      ],
+      "sourceQuery": "mlb-reds-2016-2026-hitting",
+      "statKey": "homeRuns",
+      "playerIds": [
+        624577,
+        663993,
+        458015
+      ],
+      "alternativeStats": {
+        "stolenBases": [
+          14,
+          0,
+          21
+        ],
+        "doubles": [
+          15,
+          17,
+          183
+        ],
+        "baseOnBalls": [
+          23,
+          28,
+          611
+        ]
+      },
+      "sourceArtifact": "drafts/requested-themes-2026-12-19/sources/mlb/mlb-reds-2016-2026-hitting.json.gz",
+      "tidbit": "Joey Votto hit 164 homers and stole 21 bases. Nathaniel Lowe combined 12 home runs with 0 steals.",
+      "tidbitSourceArtifacts": [
+        "drafts/requested-themes-2026-12-19/sources/mlb/mlb-reds-2016-2026-hitting.json.gz"
+      ],
+      "sourceKeys": [
+        "curated-2026-12-20/CURATED-MLB-019/q1"
+      ],
+      "sourceVersions": {
+        "curated-2026-12-20/CURATED-MLB-019/q1": "a0fd566ab3720d6792a3a4a212f1f259eec6ed82bbdb62779043a57bee5afbe7"
+      }
+    },
+    {
+      "type": "choice",
+      "answer": "Strikeouts",
+      "rows": [
+        [
+          "",
+          "Yasiel Puig",
+          "89"
+        ],
+        [
+          "",
+          "Nick Castellanos",
+          "190"
+        ],
+        [
+          "",
+          "Jay Bruce",
+          "83"
+        ]
+      ],
+      "year": "2016–2026",
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=byDateRange&group=hitting&startDate=2016-01-01&endDate=2026-12-31&teamId=113&sportIds=1&gameType=R&limit=5000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "questionNote": "Reds only · 2016–2026 regular seasons",
+      "detail": "Reds only · 2016–2026 regular seasons",
+      "options": [
+        "Strikeouts",
+        "Hits",
+        "RBIs",
+        "Runs scored"
+      ],
+      "sourceQuery": "mlb-reds-2016-2026-hitting",
+      "statKey": "strikeOuts",
+      "playerIds": [
+        624577,
+        592206,
+        457803
+      ],
+      "alternativeStats": {
+        "Hits": [
+          94,
+          213,
+          98
+        ],
+        "RBIs": [
+          61,
+          134,
+          80
+        ],
+        "Runs scored": [
+          51,
+          132,
+          60
+        ]
+      },
+      "sourceArtifact": "drafts/requested-themes-2026-12-19/sources/mlb/mlb-reds-2016-2026-hitting.json.gz",
+      "tidbit": "Yasiel Puig drew 23 walks and struck out 89 times. Nick Castellanos had 60 walks and 190 strikeouts; these capture separate parts of a hitter’s approach.",
+      "tidbitSourceArtifacts": [
+        "drafts/requested-themes-2026-12-19/sources/mlb/mlb-reds-2016-2026-hitting.json.gz"
+      ],
+      "sourceKeys": [
+        "curated-2026-12-20/CURATED-MLB-019/q2"
+      ],
+      "sourceVersions": {
+        "curated-2026-12-20/CURATED-MLB-019/q2": "bc961280fe59c7433f18054ae83512403105b20389cd09527d6646682f4e4df8"
+      }
+    },
+    {
+      "type": "odd-one-out",
+      "answer": "Pitching appearances",
+      "rows": [
+        [
+          "",
+          "Michael Lorenzen",
+          "268"
+        ],
+        [
+          "",
+          "Buck Farmer",
+          "176"
+        ],
+        [
+          "",
+          "Nick Lodolo",
+          "97"
+        ],
+        [
+          "",
+          "Sonny Gray",
+          "68"
+        ]
+      ],
+      "year": "2016–2026",
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=byDateRange&group=pitching&startDate=2016-01-01&endDate=2026-12-31&teamId=113&sportIds=1&gameType=R&limit=5000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "questionNote": "Reds only · 2016–2026 regular seasons",
+      "detail": "Reds only · 2016–2026 regular seasons · Only production for this franchise in these seasons; other clubs and postseason games are excluded.",
+      "options": [],
+      "sourceQuery": "mlb-reds-2016-2026-pitching",
+      "statKey": "p_gamesPlayed",
+      "playerIds": [
+        547179,
+        571656,
+        666157,
+        543243
+      ],
+      "oddPrompt": "Who had the fewest?",
+      "oddThreshold": "68",
+      "oddOut": {
+        "country": "Dan Straily",
+        "flag": "",
+        "value": "34",
+        "rank": 5
+      },
+      "oddPlayerId": 573185,
+      "entityPlural": "players",
+      "sourceArtifact": "drafts/requested-themes-2026-12-19/sources/mlb/mlb-reds-2016-2026-pitching.json.gz",
+      "comparisonPrompt": "Who had the fewest?",
+      "comparisonOrderLabel": "Highest to lowest",
+      "tidbit": "Dan Straily made 31 starts in 34 pitching appearances here. His 162 strikeouts came over 191⅓ innings, or 7.6 per nine innings.",
+      "tidbitSourceArtifacts": [
+        "drafts/requested-themes-2026-12-19/sources/mlb/mlb-reds-2016-2026-pitching.json.gz"
+      ],
+      "sourceKeys": [
+        "curated-2026-12-20/CURATED-MLB-019/q3"
+      ],
+      "sourceVersions": {
+        "curated-2026-12-20/CURATED-MLB-019/q3": "10a5025ae7c8d624efe323be7181a833682a740447037c25a4fb56c996347d30"
+      }
+    },
+    {
+      "type": "ranking",
+      "answer": "Wins",
+      "rows": [
+        [
+          "",
+          "Luis Castillo",
+          "44"
+        ],
+        [
+          "",
+          "Hunter Greene",
+          "27"
+        ],
+        [
+          "",
+          "Sonny Gray",
+          "23"
+        ],
+        [
+          "",
+          "Bronson Arroyo",
+          "3"
+        ]
+      ],
+      "year": "2016–2026",
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=byDateRange&group=pitching&startDate=2016-01-01&endDate=2026-12-31&teamId=113&sportIds=1&gameType=R&limit=5000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "questionNote": "Reds only · 2016–2026 regular seasons",
+      "detail": "Reds only · 2016–2026 regular seasons · Only production for this franchise in these seasons; other clubs and postseason games are excluded.",
+      "options": [],
+      "sourceQuery": "mlb-reds-2016-2026-pitching",
+      "statKey": "p_wins",
+      "playerIds": [
+        622491,
+        668881,
+        543243,
+        276520
+      ],
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "rankingTitle": "Wins · Reds only · 2016–2026 regular seasons",
+      "rankingPrompt": "Rank from highest to lowest",
+      "sourceArtifact": "drafts/requested-themes-2026-12-19/sources/mlb/mlb-reds-2016-2026-pitching.json.gz",
+      "tidbit": "Luis Castillo allowed 954 hits plus walks in 792⅓ innings, or 1.20 per inning. Bronson Arroyo allowed 1.59; the traffic pitchers allowed differed even before runs scored.",
+      "tidbitSourceArtifacts": [
+        "drafts/requested-themes-2026-12-19/sources/mlb/mlb-reds-2016-2026-pitching.json.gz"
+      ],
+      "sourceKeys": [
+        "curated-2026-12-20/CURATED-MLB-019/q4"
+      ],
+      "sourceVersions": {
+        "curated-2026-12-20/CURATED-MLB-019/q4": "88be0ac6c6a27c1a6abec2f7b194345c1e7cff4748e95e369e84ef74bd437093"
+      }
+    },
+    {
+      "type": "country-board",
+      "answer": "Total bases",
+      "rows": [
+        [
+          "",
+          "Joey Votto",
+          "1,600",
+          1
+        ],
+        [
+          "",
+          "Eugenio Suárez",
+          "1,581",
+          2
+        ],
+        [
+          "",
+          "Elly De La Cruz",
+          "1,015",
+          3
+        ],
+        [
+          "",
+          "Tyler Stephenson",
+          "913",
+          4
+        ],
+        [
+          "",
+          "Spencer Steer",
+          "884",
+          5
+        ],
+        [
+          "",
+          "Jonathan India",
+          "784",
+          6
+        ],
+        [
+          "",
+          "Tucker Barnhart",
+          "749",
+          7
+        ],
+        [
+          "",
+          "TJ Friedl",
+          "732",
+          8
+        ]
+      ],
+      "year": "2016–2026",
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=byDateRange&group=hitting&startDate=2016-01-01&endDate=2026-12-31&teamId=113&sportIds=1&gameType=R&limit=5000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "questionNote": "Reds only · 2016–2026 regular seasons",
+      "detail": "Reds only · 2016–2026 regular seasons · Only production for this franchise in these seasons; other clubs and postseason games are excluded.",
+      "options": [],
+      "sourceQuery": "mlb-reds-2016-2026-hitting",
+      "statKey": "totalBases",
+      "playerIds": [
+        458015,
+        553993,
+        682829,
+        663886,
+        668715,
+        663697,
+        571466,
+        670770
+      ],
+      "boardLimit": 8,
+      "boardTitle": "Top 8 Reds players · total bases · Reds only · 2016–2026 regular seasons",
+      "prompt": "Name up to five of the top 8 Reds players for total bases in 2016–2026.",
+      "suggestions": false,
+      "entityPlural": "players",
+      "maxGuesses": 5,
+      "boardHintNote": "All ties at the cutoff are included.",
+      "sourceArtifact": "drafts/requested-themes-2026-12-19/sources/mlb/mlb-reds-2016-2026-hitting.json.gz",
+      "tidbit": "Adam Duvall missed this total-bases cutoff by 43. His 114 walks do not add any total bases; only hits contribute, weighted from one base for a single to four for a homer.",
+      "tidbitSourceArtifacts": [
+        "drafts/requested-themes-2026-12-19/sources/mlb/mlb-reds-2016-2026-hitting.json.gz"
+      ],
+      "sourceKeys": [
+        "curated-2026-12-20/CURATED-MLB-019/q5"
+      ],
+      "sourceVersions": {
+        "curated-2026-12-20/CURATED-MLB-019/q5": "621484ad04592afc9500b63bebf90b7394d3c6a395404864724519d0a712581c"
+      }
+    }
+  ],
+  "aliases": {
+    "albert almora": "albert almora jr",
+    "ivan de jesus": "ivan de jesus jr"
+  },
+  "gameFamily": "mlb",
+  "guessNames": [
+    "A.J. Morris",
+    "Abel De Los Santos",
+    "Adam Duvall",
+    "Alan Busenitz",
+    "Albert Almora Jr.",
+    "Alec Mills",
+    "Alejandro Chacin",
+    "Alejo Lopez",
+    "Alex Blandino",
+    "Alex Wood",
+    "Alex Young",
+    "Alexis Díaz",
+    "Alfredo Simon",
+    "Amed Rosario",
+    "Amir Garrett",
+    "Andrew Abbott",
+    "Anthony DeSclafani",
+    "Aramis Garcia",
+    "Archie Bradley",
+    "Ariel Hernández",
+    "Arismendy Alcántara",
+    "Aristides Aquino",
+    "Art Warren",
+    "Asdrúbal Cabrera",
+    "Asher Wojciechowski",
+    "Ashton Goudeau",
+    "Austin Brice",
+    "Austin Hays",
+    "Austin Romine",
+    "Austin Slater",
+    "Austin Wynns",
+    "Barrett Astin",
+    "Ben Lively",
+    "Billy Hamilton",
+    "Blake Dunn",
+    "Blake Trahan",
+    "Blake Wood",
+    "Brad Brach",
+    "Brady Singer",
+    "Brandon Dixon",
+    "Brandon Drury",
+    "Brandon Finnegan",
+    "Brandon Leibrandt",
+    "Brandon Phillips",
+    "Brandon Williamson",
+    "Brent Suter",
+    "Brett Kennedy",
+    "Brian Goodwin",
+    "Brian O'Grady",
+    "Brock Burke",
+    "Bronson Arroyo",
+    "Brooks Raley",
+    "Bubba Thompson",
+    "Buck Farmer",
+    "Caleb Cotham",
+    "Caleb Ferguson",
+    "Cam Bedrosian",
+    "Carlos Jorge",
+    "Carson Fulmer",
+    "Carson Spiers",
+    "Casey Kelly",
+    "Casey Legumina",
+    "Chad Wallach",
+    "Chase Anderson",
+    "Chase Burns",
+    "Chase Petty",
+    "Chasen Shreve",
+    "Chris Okey",
+    "Chris Paddack",
+    "Christian Colón",
+    "Christian Encarnacion-Strand",
+    "Chuckie Robinson",
+    "Cionel Pérez",
+    "Cliff Pennington",
+    "Cody Reed",
+    "Colin Moran",
+    "Conner Capel",
+    "Connor Joe",
+    "Connor Overton",
+    "Connor Phillips",
+    "Curt Casali",
+    "Dan Straily",
+    "Dane Myers",
+    "Daniel Duarte",
+    "Daniel Wright",
+    "Dauri Moreta",
+    "David Buchanan",
+    "David Hernandez",
+    "Dayan Díaz",
+    "Deck McGuire",
+    "Delino DeShields",
+    "Derek Dietrich",
+    "Derek Law",
+    "Devin Mesoraco",
+    "Dilson Herrera",
+    "Dominic Smith",
+    "Donovan Solano",
+    "Drew Hayes",
+    "Drew Storen",
+    "Dylan Floro",
+    "Edgar García",
+    "Eduardo Salazar",
+    "Edwin Arroyo",
+    "Edwin Rios",
+    "Elly De La Cruz",
+    "Emilio Pagán",
+    "Eric Yang",
+    "Eugenio Suárez",
+    "Evan Kravetz",
+    "Fernando Cruz",
+    "Frankie Montas",
+    "Freddy Galvis",
+    "Gabriel Guerrero",
+    "Garrett Hampson",
+    "Gavin Lux",
+    "Graham Ashcraft",
+    "Harrison Bader",
+    "Heath Hembree",
+    "Henry Ramos",
+    "Hernan Iribarren",
+    "Homer Bailey",
+    "Hunter Greene",
+    "Hunter Renfroe",
+    "Hunter Strickland",
+    "Héctor Rodríguez",
+    "Ian Gibaut",
+    "Ivan Johnson",
+    "Iván De Jesús Jr.",
+    "J.J. Hoover",
+    "JC Ramírez",
+    "JJ Bleday",
+    "JT Riddle",
+    "Jackson Stephens",
+    "Jacob Hurtubise",
+    "Jake Buchanan",
+    "Jake Fraley",
+    "Jake Wong",
+    "Jakob Junis",
+    "Jared Hughes",
+    "Jared Solomon",
+    "Jason Vosler",
+    "Jay Bruce",
+    "Jeff Hoffman",
+    "Jeimer Candelario",
+    "Jesse Biddle",
+    "Jesse Winker",
+    "Jesús Reyes",
+    "Jimmy Herget",
+    "Joe La Sorsa",
+    "Joel Kuhnel",
+    "Joey Votto",
+    "Joey Wiemer",
+    "John Lamb",
+    "Jon Moscot",
+    "Jonathan India",
+    "Jordan Pacheco",
+    "Jose Franco",
+    "Jose Iglesias",
+    "Jose Trevino",
+    "Josh A. Smith",
+    "Josh Osich",
+    "Josh VanMeter",
+    "José Barrero",
+    "José De León",
+    "José Peraza",
+    "Juan Brito",
+    "Juan Graterol",
+    "Julian Aguiar",
+    "Julian Garcia",
+    "Jumbo Diaz",
+    "Justin Dunn",
+    "Justin Wilson",
+    "Ke'Bryan Hayes",
+    "Kent Emanuel",
+    "Keury Mella",
+    "Kevin Gausman",
+    "Kevin Herget",
+    "Kevin Newman",
+    "Kevin Quackenbush",
+    "Kevin Shackelford",
+    "Keyvius Sampson",
+    "Kyle Crockett",
+    "Kyle Dowdy",
+    "Kyle Farmer",
+    "Kyle Nicolas",
+    "Kyle Waldrop",
+    "Layne Somsen",
+    "Levi Jordan",
+    "Levi Stoudt",
+    "Lisalverto Bonilla",
+    "Livan Soto",
+    "Lucas Sims",
+    "Luis Castillo",
+    "Luis Cessa",
+    "Luis Mey",
+    "Luke Farrell",
+    "Luke Maile",
+    "Luke Weaver",
+    "Lyon Richardson",
+    "Mark Kolozsvary",
+    "Mark Payton",
+    "Mason Williams",
+    "Matt Bowman",
+    "Matt Davidson",
+    "Matt Harvey",
+    "Matt Kemp",
+    "Matt Magill",
+    "Matt McLain",
+    "Matt Reynolds",
+    "Matt Wisler",
+    "Max Schrock",
+    "Michael Feliz",
+    "Michael Lorenzen",
+    "Michael Mariot",
+    "Michael Papierski",
+    "Michael Siani",
+    "Michael Toglia",
+    "Miguel Andujar",
+    "Mike Ford",
+    "Mike Freeman",
+    "Mike Minor",
+    "Mike Moustakas",
+    "Mychal Givens",
+    "Nate Jones",
+    "Nathaniel Lowe",
+    "Nick Castellanos",
+    "Nick Lodolo",
+    "Nick Martinez",
+    "Nick Martini",
+    "Nick Senzel",
+    "Noelvi Marte",
+    "Oswaldo Cabrera",
+    "P.J. Higgins",
+    "Patrick Kivlehan",
+    "Pedro Strop",
+    "Phil Gosselin",
+    "Phillip Diehl",
+    "Phillip Ervin",
+    "Pierce Johnson",
+    "Preston Tucker",
+    "R.J. Alaniz",
+    "Raffy Lopez",
+    "Raisel Iglesias",
+    "Ramón Cabrera",
+    "Randy Wynne",
+    "Raynel Espinal",
+    "Rece Hinds",
+    "Reiver Sanmartin",
+    "Rhett Lowder",
+    "Ricky Karcher",
+    "Riley O'Brien",
+    "Robert Dugger",
+    "Robert Stephenson",
+    "Ron Marinaccio",
+    "Ronnie Dawson",
+    "Rookie Davis",
+    "Rosell Herrera",
+    "Ross Detwiler",
+    "Ross Ohlendorf",
+    "Ryan Hendrix",
+    "Ryan Lavarnway",
+    "Ryan Vilade",
+    "Sal Romano",
+    "Sal Stewart",
+    "Sam Moll",
+    "Santiago Espinal",
+    "Scooter Gennett",
+    "Scott Barlow",
+    "Scott Feldman",
+    "Scott Heineman",
+    "Scott Schebler",
+    "Sean Doolittle",
+    "Shogo Akiyama",
+    "Silvino Bracho",
+    "Sonny Gray",
+    "Spencer Steer",
+    "Steve Delabar",
+    "Steve Selsky",
+    "Stuart Fairchild",
+    "Stuart Turner",
+    "T.J. Zeuch",
+    "TJ Friedl",
+    "TJ Hopkins",
+    "Tanner Rainey",
+    "Tanner Roark",
+    "Taylor Motter",
+    "Taylor Rogers",
+    "Tejay Antone",
+    "Tim Adleman",
+    "Tim Federowicz",
+    "Tim Melville",
+    "Tommy Pham",
+    "Tony Cingrani",
+    "Tony Cruz",
+    "Tony Renda",
+    "Tony Santillan",
+    "Travis Jankowski",
+    "Trevor Bauer",
+    "Tucker Barnhart",
+    "Ty France",
+    "Tyler Callihan",
+    "Tyler Holt",
+    "Tyler Mahle",
+    "Tyler Naquin",
+    "Tyler Stephenson",
+    "Tyler Thornburg",
+    "Vladimir Gutierrez",
+    "Wade Miley",
+    "Wandy Peralta",
+    "Wil Myers",
+    "Will Banfield",
+    "Will Benson",
+    "Yasiel Puig",
+    "Yosver Zulueta",
+    "Yovani Gallardo",
+    "Yunior Marte",
+    "Zach Duke",
+    "Zach Maxwell",
+    "Zach McCambley",
+    "Zach Vincej",
+    "Zack Cozart",
+    "Zack Littell",
+    "Zack Weiss"
+  ]
+}

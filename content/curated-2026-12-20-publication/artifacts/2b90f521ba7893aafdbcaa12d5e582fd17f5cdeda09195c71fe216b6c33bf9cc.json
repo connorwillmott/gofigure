@@ -1,0 +1,89 @@
+{
+  "edition": "REQ-NATURE-ZOOS",
+  "theme": "Zoos",
+  "checkedAt": "2026-12-19",
+  "status": "editorial repair; new observations checked against selected primary sources; retained original author checks are separately preserved",
+  "independentReview": "original review is historical; repaired version not independently reviewed",
+  "uiPlaytest": "root owns revised-version replay; not performed by this editor",
+  "rounds": [
+    {
+      "round": 1,
+      "basis": "Read NationalZoo AnimalEnrichment completeFoodsection: hidden,frozen,buried,scatteredfood encouragesforagingandworkingformeals; no assumptionwithholdingfood.",
+      "status": "author source replay complete",
+      "additionalSources": [
+        "https://nationalzoo.si.edu/animals/animal-enrichment"
+      ]
+    },
+    {
+      "round": 2,
+      "previousAuthorCheck": {
+        "round": 2,
+        "basis": "Read actual NationalZoo DayintheLifeElephantKeeper2017: animalschoosebodypartpresentationforhealthchecks,positivereinforcement,noforcing; routinefeetpedicuresinspectnails/pads/cuticles.",
+        "status": "author source replay complete",
+        "additionalSources": [
+          "https://www.nationalzoo.si.edu/animals/news/day-life-elephant-keeper"
+        ]
+      },
+      "status": "selected new primary facts checked by editor; independent review pending",
+      "basis": "Read Smithsonian keeper account of flamingo pellet diet containing pigments and San Diego Zoo carotenoid explanation. Do not imply starvation is required for colour loss.",
+      "artifacts": [
+        {
+          "path": "sources/nature/editorial-repair-search-05.json",
+          "sha256": "adabf47dc2c9cae785be29e38d4211813bade01ffa50880011f839ddd7be6321"
+        }
+      ],
+      "source": "https://nationalzoo.si.edu/news/flamingo-hatches-smithsonians-national-zoo",
+      "additionalSources": [],
+      "editorialReasons": [
+        "Replace a second near-self-answering husbandry question with familiar diet-and-colour biology."
+      ]
+    },
+    {
+      "round": 3,
+      "basis": "Read USDA APHIS manual p152 explicit cloven-hoof definition split into two weight-bearing toes and full cattle/sheep/goat/pig examples. OpenUniversity studying mammals describes horses/relatives with one weight-bearing toe and hoof. Pony is domestic horse size class; no claim all ungulates have split hooves. Sources only support anatomy; no disease framing enters gameplay.",
+      "status": "author source replay complete",
+      "additionalSources": [
+        "https://www.aphis.usda.gov/sites/default/files/aphis-biorisk-management-manual.pdf",
+        "https://www.open.edu/openlearn/nature-environment/natural-history/studying-mammals-plant-predators/content-section-0/?printable=1"
+      ]
+    },
+    {
+      "round": 4,
+      "previousAuthorCheck": {
+        "round": 4,
+        "basis": "Read SanDiegoelephantcalfarticle22months; GiraffeConservationFoundation453–464daysabout15months; UWPrimateCenterGorilla8.5months; SanDiegoHippo8months. Refvaluesnotrangeextremes; speciesdefaultcommonhippo,notpygmy.",
+        "status": "author source replay complete",
+        "additionalSources": [
+          "https://adminzoonooz.sandiegozoo.org/story-hub/zoonooz/you-herd-right",
+          "https://giraffeconservation.org/facts-about-giraffe/faqs-about-baby-giraffe/",
+          "https://primate.wisc.edu/primate-info-net/pin-factsheets/pin-factsheet-gorilla/",
+          "https://animals.sandiegozoo.org/animals/hippo"
+        ]
+      },
+      "status": "selected new primary facts checked by editor; independent review pending",
+      "basis": "Read complete Table1 on PDF page4: emu49–50,ostrich42,commonduck28,chicken21. Guide POSC-PU-018 dated04/22; hosted2026/11 does not make these 2026 observations. Removes repeated pregnancy ranking from Pets and adds smaller emu/ostrich inversion.",
+      "artifacts": [
+        {
+          "path": "sources/nature/editorial-repair-incubation.pdf",
+          "sha256": "467b84d95c6923f036d491e086e91bafc3898f4c024796ee904dacdf09798e33"
+        }
+      ],
+      "source": "https://mytexas.ag.tamu.edu/wp-content/uploads/2026/11/incubating-and-hatching-eggs.pdf",
+      "additionalSources": [],
+      "editorialReasons": [
+        "Replace an automatic or repeated ranking with four familiar, source-comparable decisions."
+      ]
+    },
+    {
+      "round": 5,
+      "basis": "Read InternationalAssociationforBearResearchandManagement completeeightbearspeciespage. All8scientific/commonnamesmatchboard; savedfullpopulationhas8. ReusefromolderunscheduledNAT003remainsexplicit; notanovelset.",
+      "status": "author source replay complete",
+      "additionalSources": [
+        "https://www.bearbiology.org/the-eight-bear-species/"
+      ]
+    }
+  ],
+  "notes": "Editorial repair 2026-12-19. Distinct opening observations: Foraging enrichment; food pigments and flamingo colour. Ranking uses a short metric heading and one directional prompt. Eight living bear species exactly reuse the unscheduled archived NAT003 Mammal Mix board. Accept only as a deliberate spaced reuse after schedule check, not a novel board.",
+  "repairSourcePolicy": "New factual observations/populations have empty sourceKeys pending sole-writer library integration. Original source-key IDs retained only where observation/population is unchanged.",
+  "repairFinalCopyChecks": "Final date-range audit; no new board membership. Presidential-name catalog recognizes competing surnames without arbitrary surname aliases. Cougar aliases recognize puma/mountain lion; black panther remains unresolved."
+}

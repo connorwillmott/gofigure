@@ -1,0 +1,17 @@
+PASS: new player has no invented favorite or best day
+PASS: three scored games plus extras are not a completed four-game record
+PASS: highest completed scored day wins over partial and future days
+PASS: zero is a real best day; an unpublished day and another player are excluded
+PASS: most-played includes fun games and returns all tied favorites
+PASS: an old two-day play streak resets; today starts at one; earned starter stays
+PASS: historical two-win streak expires after a missing or losing yesterday
+PASS: yesterday-anchored wins stay active until the next Pacific midnight
+PASS: a completed winning run stays earned and XP never falls when the run expires
+PASS: small leaderboards and a provisional current-day placement never advance win progress
+PASS: today or yesterday keeps a play streak alive, an actual missed day resets it
+PASS: statistics RPC stays service-only, invoker-secured and scoped to the actor
+PASS: best Global finish uses the smallest final tied rank across all days
+PASS: today and future provisional ranks cannot become the lifetime record
+PASS: a real small-board finish counts for the profile but not award win progress
+PASS: another player and an unfinished current-day ranking do not invent a record
+PASS: 16 isolated profile and consecutive-streak cases; no hosted writes.

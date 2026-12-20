@@ -1,0 +1,593 @@
+{
+  "id": "CURATED-MLB-037",
+  "revision": 1,
+  "theme": "Cardinals, 2016–2026",
+  "entity": "player",
+  "entities": "players",
+  "questions": [
+    {
+      "type": "choice",
+      "answer": "Stolen bases",
+      "rows": [
+        [
+          "",
+          "Tommy Edman",
+          "106"
+        ],
+        [
+          "",
+          "Harrison Bader",
+          "55"
+        ],
+        [
+          "",
+          "Albert Pujols",
+          "1"
+        ]
+      ],
+      "year": "2016–2026",
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=byDateRange&group=hitting&startDate=2016-01-01&endDate=2026-12-31&teamId=138&sportIds=1&gameType=R&limit=5000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "questionNote": "Cardinals only · 2016–2026 regular seasons",
+      "detail": "Cardinals only · 2016–2026 regular seasons · Only production for this franchise in these seasons; other clubs and postseason games are excluded.",
+      "options": [
+        "Stolen bases",
+        "Home runs",
+        "Doubles",
+        "Walks"
+      ],
+      "sourceQuery": "mlb-cardinals-2016-2026-hitting",
+      "statKey": "stolenBases",
+      "playerIds": [
+        669242,
+        664056,
+        405395
+      ],
+      "alternativeStats": {
+        "homeRuns": [
+          53,
+          52,
+          24
+        ],
+        "doubles": [
+          121,
+          72,
+          14
+        ],
+        "baseOnBalls": [
+          151,
+          135,
+          28
+        ]
+      },
+      "sourceArtifact": "drafts/requested-themes-2026-12-19/sources/mlb/mlb-cardinals-2016-2026-hitting.json.gz",
+      "tidbit": "Tommy Edman hit 53 homers and stole 106 bases. Albert Pujols combined 24 home runs with 1 steal.",
+      "tidbitSourceArtifacts": [
+        "drafts/requested-themes-2026-12-19/sources/mlb/mlb-cardinals-2016-2026-hitting.json.gz"
+      ],
+      "sourceKeys": [
+        "curated-2026-12-20/CURATED-MLB-037/q1"
+      ],
+      "sourceVersions": {
+        "curated-2026-12-20/CURATED-MLB-037/q1": "046d3e557b6692905aa78bc9190ab8c1bdd105b203436887fddbe84b389fe452"
+      }
+    },
+    {
+      "type": "choice",
+      "answer": "Strikeouts",
+      "rows": [
+        [
+          "",
+          "Nolan Arenado",
+          "410"
+        ],
+        [
+          "",
+          "Marcell Ozuna",
+          "224"
+        ],
+        [
+          "",
+          "Harrison Bader",
+          "438"
+        ]
+      ],
+      "year": "2016–2026",
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=byDateRange&group=hitting&startDate=2016-01-01&endDate=2026-12-31&teamId=138&sportIds=1&gameType=R&limit=5000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "questionNote": "Cardinals only · 2016–2026 regular seasons",
+      "detail": "Cardinals only · 2016–2026 regular seasons",
+      "options": [
+        "Strikeouts",
+        "Hits",
+        "RBIs",
+        "Runs scored"
+      ],
+      "sourceQuery": "mlb-cardinals-2016-2026-hitting",
+      "statKey": "strikeOuts",
+      "playerIds": [
+        571448,
+        542303,
+        664056
+      ],
+      "alternativeStats": {
+        "Hits": [
+          715,
+          280,
+          376
+        ],
+        "RBIs": [
+          424,
+          177,
+          168
+        ],
+        "Runs scored": [
+          343,
+          149,
+          226
+        ]
+      },
+      "sourceArtifact": "drafts/requested-themes-2026-12-19/sources/mlb/mlb-cardinals-2016-2026-hitting.json.gz",
+      "tidbit": "Nolan Arenado drew 215 walks and struck out 410 times. Marcell Ozuna had 100 walks and 224 strikeouts; these capture separate parts of a hitter’s approach.",
+      "tidbitSourceArtifacts": [
+        "drafts/requested-themes-2026-12-19/sources/mlb/mlb-cardinals-2016-2026-hitting.json.gz"
+      ],
+      "sourceKeys": [
+        "curated-2026-12-20/CURATED-MLB-037/q2"
+      ],
+      "sourceVersions": {
+        "curated-2026-12-20/CURATED-MLB-037/q2": "f7bb363eb54696b4d88cbebb102c90805abddc0025e29a5e87e4d3a91dfe6a47"
+      }
+    },
+    {
+      "type": "odd-one-out",
+      "answer": "Pitching appearances",
+      "rows": [
+        [
+          "",
+          "Miles Mikolas",
+          "204"
+        ],
+        [
+          "",
+          "Kyle Leahy",
+          "128"
+        ],
+        [
+          "",
+          "Michael Wacha",
+          "101"
+        ],
+        [
+          "",
+          "Sonny Gray",
+          "60"
+        ]
+      ],
+      "year": "2016–2026",
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=byDateRange&group=pitching&startDate=2016-01-01&endDate=2026-12-31&teamId=138&sportIds=1&gameType=R&limit=5000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "questionNote": "Cardinals only · 2016–2026 regular seasons",
+      "detail": "Cardinals only · 2016–2026 regular seasons · Only production for this franchise in these seasons; other clubs and postseason games are excluded.",
+      "options": [],
+      "sourceQuery": "mlb-cardinals-2016-2026-pitching",
+      "statKey": "p_gamesPlayed",
+      "playerIds": [
+        571945,
+        681517,
+        608379,
+        543243
+      ],
+      "oddPrompt": "Who had the fewest?",
+      "oddThreshold": "60",
+      "oddOut": {
+        "country": "Kyle Gibson",
+        "flag": "",
+        "value": "30",
+        "rank": 5
+      },
+      "oddPlayerId": 502043,
+      "entityPlural": "players",
+      "sourceArtifact": "drafts/requested-themes-2026-12-19/sources/mlb/mlb-cardinals-2016-2026-pitching.json.gz",
+      "comparisonPrompt": "Who had the fewest?",
+      "comparisonOrderLabel": "Highest to lowest",
+      "tidbit": "Kyle Gibson made 30 starts in 30 pitching appearances here. His 151 strikeouts came over 169⅔ innings, or 8.0 per nine innings.",
+      "tidbitSourceArtifacts": [
+        "drafts/requested-themes-2026-12-19/sources/mlb/mlb-cardinals-2016-2026-pitching.json.gz"
+      ],
+      "sourceKeys": [
+        "curated-2026-12-20/CURATED-MLB-037/q3"
+      ],
+      "sourceVersions": {
+        "curated-2026-12-20/CURATED-MLB-037/q3": "7fba1751f41dcf52f5daeb9ffd59dae30fb745409d698ea72153587ad4fb86e4"
+      }
+    },
+    {
+      "type": "ranking",
+      "answer": "Strikeouts",
+      "rows": [
+        [
+          "",
+          "Adam Wainwright",
+          "876"
+        ],
+        [
+          "",
+          "Jack Flaherty",
+          "706"
+        ],
+        [
+          "",
+          "Carlos Martinez",
+          "635"
+        ],
+        [
+          "",
+          "Jordan Montgomery",
+          "169"
+        ]
+      ],
+      "year": "2016–2026",
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=byDateRange&group=pitching&startDate=2016-01-01&endDate=2026-12-31&teamId=138&sportIds=1&gameType=R&limit=5000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "questionNote": "Cardinals only · 2016–2026 regular seasons",
+      "detail": "Cardinals only · 2016–2026 regular seasons · Only production for this franchise in these seasons; other clubs and postseason games are excluded.",
+      "options": [],
+      "sourceQuery": "mlb-cardinals-2016-2026-pitching",
+      "statKey": "p_strikeOuts",
+      "playerIds": [
+        425794,
+        656427,
+        593372,
+        656756
+      ],
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "rankingTitle": "Strikeouts · Cardinals only · 2016–2026 regular seasons",
+      "rankingPrompt": "Rank from highest to lowest",
+      "sourceArtifact": "drafts/requested-themes-2026-12-19/sources/mlb/mlb-cardinals-2016-2026-pitching.json.gz",
+      "tidbit": "Jack Flaherty struck out 10.0 batters per nine innings; Adam Wainwright struck out 7.2. Their 706 and 876 strikeouts came across 633 and 1,098⅔ innings respectively.",
+      "tidbitSourceArtifacts": [
+        "drafts/requested-themes-2026-12-19/sources/mlb/mlb-cardinals-2016-2026-pitching.json.gz"
+      ],
+      "sourceKeys": [
+        "curated-2026-12-20/CURATED-MLB-037/q4"
+      ],
+      "sourceVersions": {
+        "curated-2026-12-20/CURATED-MLB-037/q4": "0dee95cd2406fba98801bb61881c94460e4d28b5953e382e53d0d2976425fce6"
+      }
+    },
+    {
+      "type": "country-board",
+      "answer": "Stolen bases",
+      "rows": [
+        [
+          "",
+          "Tommy Edman",
+          "106",
+          1
+        ],
+        [
+          "",
+          "Harrison Bader",
+          "55",
+          2
+        ],
+        [
+          "",
+          "Victor Scott II",
+          "51",
+          3
+        ],
+        [
+          "",
+          "Kolten Wong",
+          "50",
+          4
+        ],
+        [
+          "",
+          "Paul Goldschmidt",
+          "45",
+          5
+        ],
+        [
+          "",
+          "Jordan Walker",
+          "40",
+          6
+        ],
+        [
+          "",
+          "Tyler O'Neill",
+          "40",
+          6
+        ],
+        [
+          "",
+          "Tommy Pham",
+          "37",
+          8
+        ]
+      ],
+      "year": "2016–2026",
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=byDateRange&group=hitting&startDate=2016-01-01&endDate=2026-12-31&teamId=138&sportIds=1&gameType=R&limit=5000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "questionNote": "Cardinals only · 2016–2026 regular seasons",
+      "detail": "Cardinals only · 2016–2026 regular seasons · Only production for this franchise in these seasons; other clubs and postseason games are excluded.",
+      "options": [],
+      "sourceQuery": "mlb-cardinals-2016-2026-hitting",
+      "statKey": "stolenBases",
+      "playerIds": [
+        669242,
+        664056,
+        687363,
+        543939,
+        502671,
+        691023,
+        641933,
+        502054
+      ],
+      "boardLimit": 8,
+      "boardTitle": "Top 8 Cardinals players · stolen bases · Cardinals only · 2016–2026 regular seasons",
+      "prompt": "Name up to five of the top 8 Cardinals players for stolen bases in 2016–2026.",
+      "suggestions": false,
+      "entityPlural": "players",
+      "maxGuesses": 5,
+      "boardHintNote": "All ties at the cutoff are included.",
+      "sourceArtifact": "drafts/requested-themes-2026-12-19/sources/mlb/mlb-cardinals-2016-2026-hitting.json.gz",
+      "tidbit": "Tommy Edman stole 106 bases and was caught 17 times, succeeding on 86% of attempts. Tommy Pham succeeded on 71%; his 37 steals came with 15 times caught.",
+      "tidbitSourceArtifacts": [
+        "drafts/requested-themes-2026-12-19/sources/mlb/mlb-cardinals-2016-2026-hitting.json.gz"
+      ],
+      "sourceKeys": [
+        "curated-2026-12-20/CURATED-MLB-037/q5"
+      ],
+      "sourceVersions": {
+        "curated-2026-12-20/CURATED-MLB-037/q5": "bf037aad9029e3d1b2d131c522b9429cf3950be8134957281f35a3ddefbf8570"
+      }
+    }
+  ],
+  "aliases": {
+    "bernardo flores": "bernardo flores jr",
+    "victor scott": "victor scott ii"
+  },
+  "gameFamily": "mlb",
+  "guessNames": [
+    "Aaron Brooks",
+    "Adalberto Mejía",
+    "Adam Kloffenstein",
+    "Adam Wainwright",
+    "Adolis García",
+    "Albert Pujols",
+    "Alberto Rosario",
+    "Alec Burleson",
+    "Aledmys Díaz",
+    "Alex D. Mejia",
+    "Alex Reyes",
+    "Ali Sánchez",
+    "Andre Granillo",
+    "Andre Pallante",
+    "Andrew Kittredge",
+    "Andrew Knizner",
+    "Andrew Miller",
+    "Andrew Suárez",
+    "Angel Rondón",
+    "Anthony Veneziano",
+    "Austin Dean",
+    "Austin Gomber",
+    "Austin Romine",
+    "Ben DeLuzio",
+    "Bernardo Flores Jr.",
+    "Blaze Jordan",
+    "Brad Miller",
+    "Brandon Crawford",
+    "Brandon Dickson",
+    "Brandon Moss",
+    "Brandon Waddell",
+    "Brayan Peña",
+    "Brendan Donovan",
+    "Brett Cecil",
+    "Breyvic Valera",
+    "Bruce Zimmermann",
+    "Bryan Torres",
+    "Brycen Mautz",
+    "Bud Norris",
+    "Cade Winquest",
+    "Caleb Ferguson",
+    "Carlos Martinez",
+    "Carson Kelly",
+    "Casey Lawrence",
+    "Chad Huffman",
+    "Chasen Shreve",
+    "Chris Roycroft",
+    "Chris Stratton",
+    "Conner Capel",
+    "Cooper Hjerpe",
+    "Corey Dickerson",
+    "Cory Spangenberg",
+    "César Prieto",
+    "Dakota Hudson",
+    "Daniel Ponce de Leon",
+    "Dean Kiekhefer",
+    "Dexter Fowler",
+    "Dominic Leone",
+    "Drew Robinson",
+    "Drew Rom",
+    "Drew VerHagen",
+    "Dustin May",
+    "Dylan Carlson",
+    "Edmundo Sosa",
+    "Eric Fryer",
+    "Erick Fedde",
+    "Everson Pereira",
+    "Francisco Peña",
+    "Garrett Hampson",
+    "George Soriano",
+    "Giovanny Gallegos",
+    "Gordon Graceffo",
+    "Greg Garcia",
+    "Greg Holland",
+    "Guillo Zuñiga",
+    "Génesis Cabrera",
+    "Hancel Rincon",
+    "Harrison Bader",
+    "Hunter Dobbins",
+    "Irving Lopez",
+    "Iván Herrera",
+    "J.A. Happ",
+    "JJ Wetherholt",
+    "Jack Flaherty",
+    "Jacob Barnes",
+    "Jaime García",
+    "Jake Walsh",
+    "Jake Woodford",
+    "James Naile",
+    "Jared Shuster",
+    "Jedd Gyorko",
+    "Jeremy Hazelbaker",
+    "Jerome Williams",
+    "Jesus Cruz",
+    "Jhonny Peralta",
+    "Jimmy Crooks",
+    "JoJo Romero",
+    "Joe Hudson",
+    "Johan Oviedo",
+    "John Brebbia",
+    "John Gant",
+    "John King",
+    "John Nogowski",
+    "Jon Lester",
+    "Jonathan Broxton",
+    "Jordan Hicks",
+    "Jordan Montgomery",
+    "Jordan Walker",
+    "Jorge Alcala",
+    "Jose Quintana",
+    "Josh Lucas",
+    "Joshua Báez",
+    "José A. Martínez",
+    "José Barrero",
+    "José Fermín",
+    "José Rondon",
+    "Juan Nicasio",
+    "Juan Yepez",
+    "Juniel Querecuto",
+    "Junior Fernández",
+    "Justin Bruihl",
+    "Justin Miller",
+    "Justin Williams",
+    "Kevin Siegrist",
+    "Kodi Whitley",
+    "Kolten Wong",
+    "Kramer Robertson",
+    "Kwang Hyun Kim",
+    "Kyle Gibson",
+    "Kyle Leahy",
+    "Lance Lynn",
+    "Lane Thomas",
+    "Lars Nootbaar",
+    "Leo Bernal",
+    "Luis García",
+    "Luis Gastelum",
+    "Luke Gregerson",
+    "Luke Voit",
+    "Luke Weaver",
+    "Luken Baker",
+    "Magneuris Sierra",
+    "Marcell Ozuna",
+    "Marco Gonzales",
+    "Masyn Winn",
+    "Matt Adams",
+    "Matt Bowman",
+    "Matt Carpenter",
+    "Matt Holliday",
+    "Matt Pushard",
+    "Matt Svanson",
+    "Matt Wieters",
+    "Matthew Liberatore",
+    "Max Moroff",
+    "Max Rajcic",
+    "Max Schrock",
+    "Michael McGreevy",
+    "Michael McKenry",
+    "Michael Siani",
+    "Michael Wacha",
+    "Miguel Socolovich",
+    "Mike Leake",
+    "Mike Mayers",
+    "Miles Mikolas",
+    "Nabil Crismatt",
+    "Nathan Church",
+    "Nelson Velázquez",
+    "Nick Raquet",
+    "Nick Robertson",
+    "Nick Wittgren",
+    "Nolan Arenado",
+    "Nolan Gorman",
+    "Packy Naughton",
+    "Patrick Wisdom",
+    "Paul DeJong",
+    "Paul Goldschmidt",
+    "Pedro Pagés",
+    "Peter Strzelecki",
+    "Phil Maton",
+    "Preston Guilmet",
+    "Quinn Mathews",
+    "Ramón Urías",
+    "Randal Grichuk",
+    "Randy Arozarena",
+    "Rangel Ravelo",
+    "Ricardo Sánchez",
+    "Richie Palacios",
+    "Riley O'Brien",
+    "Rob Kaminsky",
+    "Roddery Muñoz",
+    "Roel Ramírez",
+    "Rubén Tejada",
+    "Ryan Fernandez",
+    "Ryan Helsley",
+    "Ryan Loutos",
+    "Ryan Meisinger",
+    "Ryan Sherriff",
+    "Ryan Tepera",
+    "Ryan Vilade",
+    "Ryne Stanek",
+    "Sam Tuivailala",
+    "Sandy Alcantara",
+    "Scott Blewett",
+    "Scott Hurst",
+    "Seth Elledge",
+    "Seth Maness",
+    "Seunghwan Oh",
+    "Shawn Armstrong",
+    "Sonny Gray",
+    "Stephen Piscotty",
+    "Steven Baron",
+    "Steven Matz",
+    "T.J. McFarland",
+    "Taylor Motter",
+    "Thomas Saggese",
+    "Tommy Edman",
+    "Tommy Pham",
+    "Tres Barrera",
+    "Trevor Rosenthal",
+    "Tyler Lyons",
+    "Tyler O'Neill",
+    "Tyler Webb",
+    "Tyson Ross",
+    "Victor Scott II",
+    "Wade LeBlanc",
+    "Willson Contreras",
+    "Yadier Molina",
+    "Yairo Muñoz",
+    "Yohel Pozo",
+    "Zach Duke",
+    "Zack Thompson",
+    "Óscar Mercado"
+  ]
+}

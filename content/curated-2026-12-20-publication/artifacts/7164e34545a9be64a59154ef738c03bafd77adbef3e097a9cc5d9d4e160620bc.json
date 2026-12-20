@@ -1,0 +1,60 @@
+{
+  "edition": "REQ-NATURE-FOOD-NUTRITION",
+  "theme": "Food & Nutrition",
+  "checkedAt": "2026-12-19",
+  "status": "editorial repair; new observations checked against selected primary sources; retained original author checks are separately preserved",
+  "independentReview": "original review is historical; repaired version not independently reviewed",
+  "uiPlaytest": "root owns revised-version replay; not performed by this editor",
+  "rounds": [
+    {
+      "round": 1,
+      "previousAuthorCheck": {
+        "round": 1,
+        "basis": "Read VA whole-grains sheet: bran contains most fibre; refining removes bran/germ.",
+        "status": "author source replay complete"
+      },
+      "status": "editorial wording/choices/header changed; original factual basis retained",
+      "basis": "No new correct factual observation or board membership. Retain the original author source check; this is not a fresh all-source replay.",
+      "artifacts": [],
+      "source": "https://nutrition.va.gov/NUTRITION/docs/UpdatedPatientEd/WholeGrainsAndFiberJun2024.pdf",
+      "additionalSources": [],
+      "editorialReasons": [
+        "Use believable milling/fermentation explanations rather than added yeast as fibre."
+      ]
+    },
+    {
+      "round": 2,
+      "basis": "Downloaded latest 2026-10-29 Foundation JSON; replayed Energy nutrient ID 1008 for FDC IDs 328637,746782,1105314,323604. Exact records in usda-selected-foods-2026.json.",
+      "status": "author source replay complete"
+    },
+    {
+      "round": 3,
+      "basis": "Read UMN NCC Atwater-method table: carbohydrate 4/protein 4/fat 9/alcohol 7 kcal/g; water has no energy contribution.",
+      "status": "author source replay complete"
+    },
+    {
+      "round": 4,
+      "previousAuthorCheck": {
+        "round": 4,
+        "basis": "Replayed nutrient ID 1063 Total Sugars for FDC IDs 2346412,1105314,746771,2346409. Exact order is untied; all raw edible fruit, with ripe banana specified.",
+        "status": "author source replay complete"
+      },
+      "status": "editorial wording/choices/header changed; original factual basis retained",
+      "basis": "No new correct factual observation or board membership. Retain the original author source check; this is not a fresh all-source replay.",
+      "artifacts": [],
+      "source": "https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_foundation_food_json_2026-10-29.zip",
+      "additionalSources": [],
+      "editorialReasons": [
+        "Separate short metric header from the directional instruction; remove duplicated yellow/header wording."
+      ]
+    },
+    {
+      "round": 5,
+      "basis": "Read MedlinePlus complete list of 13 essential vitamins and eight B-vitamin names. Common nomenclature aliases mapped; chemical-form aliases retained only as same vitamin family.",
+      "status": "author source replay complete"
+    }
+  ],
+  "notes": "Editorial repair 2026-12-19. Distinct opening observations: Bran retained by milling; energy-per-100g data. Ranking uses a short metric heading and one directional prompt. A/C/D/E/B12 give five easy vitamin starts. Keep as an accessible board rather than pretending every fifth answer is difficult.",
+  "repairSourcePolicy": "New factual observations/populations have empty sourceKeys pending sole-writer library integration. Original source-key IDs retained only where observation/population is unchanged.",
+  "repairFinalCopyChecks": "Final date-range audit; no new board membership. Presidential-name catalog recognizes competing surnames without arbitrary surname aliases. Cougar aliases recognize puma/mountain lion; black panther remains unresolved."
+}

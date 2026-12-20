@@ -1,0 +1,399 @@
+{
+  "id": "MLB-DODGERS-2016-2026",
+  "revision": 2,
+  "theme": "Dodgers, 2016–2026",
+  "entity": "player",
+  "entities": "players",
+  "playerCatalog": "players/mlb-dodgers-2016-2026.json",
+  "questions": [
+    {
+      "type": "choice",
+      "answer": "Stolen bases",
+      "rows": [
+        [
+          "",
+          "Mookie Betts",
+          "72"
+        ],
+        [
+          "",
+          "Freddie Freeman",
+          "58"
+        ],
+        [
+          "",
+          "Albert Pujols",
+          "1"
+        ]
+      ],
+      "year": 2026,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=byDateRange&group=hitting&startDate=2016-01-01&endDate=2026-12-31&teamId=119&sportIds=1&gameType=R&limit=5000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "questionNote": "Dodgers only · 2016–2026 regular seasons",
+      "detail": "Dodgers only · 2016–2026 regular seasons · Only production for this franchise in these seasons; other clubs and postseason games are excluded.",
+      "options": [
+        "Stolen bases",
+        "Home runs",
+        "Doubles",
+        "Walks"
+      ],
+      "sourceQuery": "mlb-dodgers-2016-2026-hitting",
+      "statKey": "stolenBases",
+      "playerIds": [
+        605141,
+        518692,
+        405395
+      ],
+      "sourceArtifact": "drafts/requested-themes-2026-12-19/sources/mlb/mlb-dodgers-2016-2026-hitting.json.gz",
+      "alternativeStats": {
+        "homeRuns": [
+          175,
+          112,
+          12
+        ],
+        "doubles": [
+          190,
+          212,
+          3
+        ],
+        "baseOnBalls": [
+          412,
+          360,
+          11
+        ]
+      }
+    },
+    {
+      "type": "choice",
+      "answer": "Starts",
+      "rows": [
+        [
+          "",
+          "Blake Snell",
+          "20"
+        ],
+        [
+          "",
+          "David Price",
+          "11"
+        ],
+        [
+          "",
+          "Kenley Jansen",
+          "0"
+        ]
+      ],
+      "year": 2026,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=byDateRange&group=pitching&startDate=2016-01-01&endDate=2026-12-31&teamId=119&sportIds=1&gameType=R&limit=5000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "questionNote": "Dodgers only · 2016–2026 regular seasons",
+      "detail": "Dodgers only · 2016–2026 regular seasons · Only production for this franchise in these seasons; other clubs and postseason games are excluded.",
+      "options": [
+        "Starts",
+        "Saves",
+        "Wins",
+        "Losses"
+      ],
+      "sourceQuery": "mlb-dodgers-2016-2026-pitching",
+      "statKey": "p_gamesStarted",
+      "playerIds": [
+        605483,
+        456034,
+        445276
+      ],
+      "alternativeStats": {
+        "p_saves": [
+          0,
+          3,
+          208
+        ],
+        "p_wins": [
+          9,
+          7,
+          21
+        ],
+        "p_losses": [
+          5,
+          2,
+          15
+        ]
+      },
+      "sourceArtifact": "drafts/requested-themes-2026-12-19/sources/mlb/mlb-dodgers-2016-2026-pitching.json.gz"
+    },
+    {
+      "type": "odd-one-out",
+      "answer": "Opponent wins",
+      "rows": [
+        [
+          "",
+          "Diamondbacks",
+          "71"
+        ],
+        [
+          "",
+          "Giants",
+          "71"
+        ],
+        [
+          "",
+          "Padres",
+          "62"
+        ],
+        [
+          "",
+          "Rockies",
+          "56"
+        ]
+      ],
+      "teamIds": [
+        109,
+        137,
+        135,
+        115
+      ],
+      "oddTeamId": 108,
+      "oddOut": {
+        "country": "Angels",
+        "flag": "",
+        "value": "24",
+        "rank": 5
+      },
+      "oddThreshold": "56",
+      "comparisonPrompt": "Which opponent handed the Dodgers the fewest losses?",
+      "questionNote": "Dodgers · 2016–2026 regular seasons",
+      "detail": "Dodgers · 2016–2026 regular seasons. Regular season only. Postponed and canceled games are excluded; completed games are deduplicated by official game ID.",
+      "year": 2026,
+      "source": "https://statsapi.mlb.com/api/v1/schedule?teamId=119&sportId=1&season=2016&gameTypes=R",
+      "attribution": "MLB official game results",
+      "sourceQuery": "schedule-119-2016",
+      "sourceArtifact": "drafts/requested-themes-2026-12-19/sources/mlb/schedule-119-2016.json.gz",
+      "sourceArtifacts": [
+        "drafts/requested-themes-2026-12-19/sources/mlb/schedule-119-2016.json.gz",
+        "drafts/requested-themes-2026-12-19/sources/mlb/schedule-119-2017.json.gz",
+        "drafts/requested-themes-2026-12-19/sources/mlb/schedule-119-2018.json.gz",
+        "drafts/requested-themes-2026-12-19/sources/mlb/schedule-119-2019.json.gz",
+        "drafts/requested-themes-2026-12-19/sources/mlb/schedule-119-2020.json.gz",
+        "drafts/requested-themes-2026-12-19/sources/mlb/schedule-119-2021.json.gz",
+        "drafts/requested-themes-2026-12-19/sources/mlb/schedule-119-2022.json.gz",
+        "drafts/requested-themes-2026-12-19/sources/mlb/schedule-119-2023.json.gz",
+        "drafts/requested-themes-2026-12-19/sources/mlb/schedule-119-2024.json.gz",
+        "drafts/requested-themes-2026-12-19/sources/mlb/schedule-119-2025.json.gz",
+        "drafts/requested-themes-2026-12-19/sources/mlb/schedule-119-2026.json.gz"
+      ],
+      "statKey": "opponentWinsAgainstClub",
+      "clubId": 119,
+      "startSeason": 2016,
+      "endSeason": 2026,
+      "options": [],
+      "entityPlural": "teams",
+      "opponentRecords": {
+        "Diamondbacks": {
+          "games": 176,
+          "wins": 105,
+          "losses": 71,
+          "ties": 0
+        },
+        "Giants": {
+          "games": 176,
+          "wins": 105,
+          "losses": 71,
+          "ties": 0
+        },
+        "Padres": {
+          "games": 176,
+          "wins": 114,
+          "losses": 62,
+          "ties": 0
+        },
+        "Rockies": {
+          "games": 177,
+          "wins": 121,
+          "losses": 56,
+          "ties": 0
+        },
+        "Angels": {
+          "games": 54,
+          "wins": 30,
+          "losses": 24,
+          "ties": 0
+        }
+      }
+    },
+    {
+      "type": "ranking",
+      "answer": "Dodgers winning percentage",
+      "rows": [
+        [
+          "",
+          "Padres",
+          "64.8%"
+        ],
+        [
+          "",
+          "Braves",
+          "62.5%"
+        ],
+        [
+          "",
+          "Giants",
+          "59.7%"
+        ],
+        [
+          "",
+          "Cardinals",
+          "53.0%"
+        ]
+      ],
+      "teamIds": [
+        135,
+        144,
+        137,
+        138
+      ],
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "rankingTitle": "Dodgers winning percentage against each opponent",
+      "questionNote": "Dodgers · 2016–2026 regular seasons · At least 40 meetings",
+      "detail": "Dodgers · 2016–2026 regular seasons. Winning percentage against each listed opponent, at least 40 regular-season meetings. Ties are excluded from the winning-percentage denominator.",
+      "year": 2026,
+      "source": "https://statsapi.mlb.com/api/v1/schedule?teamId=119&sportId=1&season=2016&gameTypes=R",
+      "attribution": "MLB official game results",
+      "sourceQuery": "schedule-119-2016",
+      "sourceArtifact": "drafts/requested-themes-2026-12-19/sources/mlb/schedule-119-2016.json.gz",
+      "sourceArtifacts": [
+        "drafts/requested-themes-2026-12-19/sources/mlb/schedule-119-2016.json.gz",
+        "drafts/requested-themes-2026-12-19/sources/mlb/schedule-119-2017.json.gz",
+        "drafts/requested-themes-2026-12-19/sources/mlb/schedule-119-2018.json.gz",
+        "drafts/requested-themes-2026-12-19/sources/mlb/schedule-119-2019.json.gz",
+        "drafts/requested-themes-2026-12-19/sources/mlb/schedule-119-2020.json.gz",
+        "drafts/requested-themes-2026-12-19/sources/mlb/schedule-119-2021.json.gz",
+        "drafts/requested-themes-2026-12-19/sources/mlb/schedule-119-2022.json.gz",
+        "drafts/requested-themes-2026-12-19/sources/mlb/schedule-119-2023.json.gz",
+        "drafts/requested-themes-2026-12-19/sources/mlb/schedule-119-2024.json.gz",
+        "drafts/requested-themes-2026-12-19/sources/mlb/schedule-119-2025.json.gz",
+        "drafts/requested-themes-2026-12-19/sources/mlb/schedule-119-2026.json.gz"
+      ],
+      "statKey": "clubWinPctAgainstOpponent",
+      "clubId": 119,
+      "startSeason": 2016,
+      "endSeason": 2026,
+      "minimumMeetings": 40,
+      "options": [],
+      "opponentRecords": {
+        "Padres": {
+          "games": 176,
+          "wins": 114,
+          "losses": 62,
+          "ties": 0
+        },
+        "Braves": {
+          "games": 64,
+          "wins": 40,
+          "losses": 24,
+          "ties": 0
+        },
+        "Giants": {
+          "games": 176,
+          "wins": 105,
+          "losses": 71,
+          "ties": 0
+        },
+        "Cardinals": {
+          "games": 66,
+          "wins": 35,
+          "losses": 31,
+          "ties": 0
+        }
+      }
+    },
+    {
+      "type": "country-board",
+      "answer": "Stolen bases",
+      "rows": [
+        [
+          "",
+          "Shohei Ohtani",
+          "90",
+          1
+        ],
+        [
+          "",
+          "Chris Taylor",
+          "81",
+          2
+        ],
+        [
+          "",
+          "Mookie Betts",
+          "72",
+          3
+        ],
+        [
+          "",
+          "Cody Bellinger",
+          "62",
+          4
+        ],
+        [
+          "",
+          "Freddie Freeman",
+          "58",
+          5
+        ],
+        [
+          "",
+          "Trea Turner",
+          "38",
+          6
+        ],
+        [
+          "",
+          "Yasiel Puig",
+          "35",
+          7
+        ],
+        [
+          "",
+          "Andy Pages",
+          "28",
+          8
+        ]
+      ],
+      "year": 2026,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=byDateRange&group=hitting&startDate=2016-01-01&endDate=2026-12-31&teamId=119&sportIds=1&gameType=R&limit=5000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "questionNote": "Dodgers only · 2016–2026 regular seasons",
+      "detail": "Dodgers only · 2016–2026 regular seasons · Only production for this franchise in these seasons; other clubs and postseason games are excluded.",
+      "options": [],
+      "sourceQuery": "mlb-dodgers-2016-2026-hitting",
+      "statKey": "stolenBases",
+      "playerIds": [
+        660271,
+        621035,
+        605141,
+        641355,
+        518692,
+        607208,
+        624577,
+        681624
+      ],
+      "boardLimit": 8,
+      "boardTitle": "Top 8 Dodgers players · stolen bases · Dodgers only · 2016–2026 regular seasons",
+      "prompt": "Name up to five of the top 8 Dodgers players for stolen bases in 2016–2026.",
+      "suggestions": false,
+      "entityPlural": "players",
+      "maxGuesses": 5,
+      "boardHintNote": "All ties at the cutoff are included.",
+      "sourceArtifact": "drafts/requested-themes-2026-12-19/sources/mlb/mlb-dodgers-2016-2026-hitting.json.gz"
+    }
+  ],
+  "aliases": {
+    "lou trivino": "lou trivino iii",
+    "steven souza": "steven souza jr",
+    "kike hernandez": "enrique hernandez"
+  }
+}

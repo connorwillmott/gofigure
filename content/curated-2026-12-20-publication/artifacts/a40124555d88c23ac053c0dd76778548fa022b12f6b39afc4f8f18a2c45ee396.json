@@ -1,0 +1,312 @@
+{
+  "id": "MLB-METS-2016-2026",
+  "revision": 4,
+  "theme": "Mets, 2016–2026",
+  "entity": "player",
+  "entities": "players",
+  "playerCatalog": "players/mlb-mets-2016-2026.json",
+  "questions": [
+    {
+      "type": "choice",
+      "answer": "Stolen bases",
+      "rows": [
+        [
+          "",
+          "Francisco Lindor",
+          "120"
+        ],
+        [
+          "",
+          "Brandon Nimmo",
+          "54"
+        ],
+        [
+          "",
+          "Daniel Vogelbach",
+          "0"
+        ]
+      ],
+      "year": 2026,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=byDateRange&group=hitting&startDate=2016-01-01&endDate=2026-12-31&teamId=121&sportIds=1&gameType=R&limit=5000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "questionNote": "Mets only · 2016–2026 regular seasons",
+      "detail": "Mets only · 2016–2026 regular seasons · Only production for this franchise in these seasons; other clubs and postseason games are excluded.",
+      "options": [
+        "Stolen bases",
+        "Home runs",
+        "Doubles",
+        "Walks"
+      ],
+      "sourceQuery": "mlb-mets-2016-2026-hitting",
+      "statKey": "stolenBases",
+      "playerIds": [
+        596019,
+        607043,
+        596129
+      ],
+      "sourceArtifact": "drafts/requested-themes-2026-12-19/sources/mlb/mlb-mets-2016-2026-hitting.json.gz",
+      "alternativeStats": {
+        "homeRuns": [
+          162,
+          135,
+          19
+        ],
+        "doubles": [
+          160,
+          188,
+          17
+        ],
+        "baseOnBalls": [
+          350,
+          524,
+          75
+        ]
+      }
+    },
+    {
+      "type": "choice",
+      "answer": "Saves",
+      "rows": [
+        [
+          "",
+          "Edwin Díaz",
+          "144"
+        ],
+        [
+          "",
+          "Jeurys Familia",
+          "75"
+        ],
+        [
+          "",
+          "Jacob deGrom",
+          "0"
+        ]
+      ],
+      "year": 2026,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=byDateRange&group=pitching&startDate=2016-01-01&endDate=2026-12-31&teamId=121&sportIds=1&gameType=R&limit=5000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "questionNote": "Mets only · 2016–2026 regular seasons",
+      "detail": "Mets only · 2016–2026 regular seasons · Only production for this franchise in these seasons; other clubs and postseason games are excluded.",
+      "options": [
+        "Saves",
+        "Wins",
+        "Starts",
+        "Losses"
+      ],
+      "sourceQuery": "mlb-mets-2016-2026-pitching",
+      "statKey": "p_saves",
+      "playerIds": [
+        621242,
+        544727,
+        594798
+      ],
+      "alternativeStats": {
+        "p_wins": [
+          24,
+          24,
+          59
+        ],
+        "p_gamesStarted": [
+          0,
+          0,
+          157
+        ],
+        "p_losses": [
+          22,
+          16,
+          43
+        ]
+      },
+      "sourceArtifact": "drafts/requested-themes-2026-12-19/sources/mlb/mlb-mets-2016-2026-pitching.json.gz"
+    },
+    {
+      "type": "odd-one-out",
+      "answer": "Triples",
+      "rows": [
+        [
+          "",
+          "José Reyes",
+          "14"
+        ],
+        [
+          "",
+          "Juan Lagares",
+          "6"
+        ],
+        [
+          "",
+          "Juan Soto",
+          "3"
+        ],
+        [
+          "",
+          "Bo Bichette",
+          "2"
+        ]
+      ],
+      "year": 2026,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=byDateRange&group=hitting&startDate=2016-01-01&endDate=2026-12-31&teamId=121&sportIds=1&gameType=R&limit=5000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "questionNote": "Mets only · 2016–2026 regular seasons",
+      "detail": "Mets only · 2016–2026 regular seasons · Only production for this franchise in these seasons; other clubs and postseason games are excluded.",
+      "options": [],
+      "sourceQuery": "mlb-mets-2016-2026-hitting",
+      "statKey": "triples",
+      "playerIds": [
+        408314,
+        501571,
+        665742,
+        666182
+      ],
+      "oddPrompt": "Who had the fewest?",
+      "oddThreshold": "2",
+      "oddOut": {
+        "country": "Jay Bruce",
+        "flag": "",
+        "value": "1",
+        "rank": 5
+      },
+      "oddPlayerId": 457803,
+      "entityPlural": "players",
+      "sourceArtifact": "drafts/requested-themes-2026-12-19/sources/mlb/mlb-mets-2016-2026-hitting.json.gz",
+      "comparisonPrompt": "Who had the fewest?",
+      "comparisonOrderLabel": "Highest to lowest"
+    },
+    {
+      "type": "ranking",
+      "answer": "RBIs",
+      "rows": [
+        [
+          "",
+          "Dominic Smith",
+          "179"
+        ],
+        [
+          "",
+          "Yoenis Cespedes",
+          "161"
+        ],
+        [
+          "",
+          "Jay Bruce",
+          "131"
+        ],
+        [
+          "",
+          "Robinson Canó",
+          "72"
+        ]
+      ],
+      "year": 2026,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=byDateRange&group=hitting&startDate=2016-01-01&endDate=2026-12-31&teamId=121&sportIds=1&gameType=R&limit=5000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "questionNote": "Mets only · 2016–2026 regular seasons",
+      "detail": "Mets only · 2016–2026 regular seasons · Only production for this franchise in these seasons; other clubs and postseason games are excluded.",
+      "options": [],
+      "sourceQuery": "mlb-mets-2016-2026-hitting",
+      "statKey": "rbi",
+      "playerIds": [
+        642086,
+        493316,
+        457803,
+        429664
+      ],
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "rankingTitle": "RBIs · Mets only · 2016–2026 regular seasons",
+      "rankingPrompt": "Rank from highest to lowest",
+      "sourceArtifact": "drafts/requested-themes-2026-12-19/sources/mlb/mlb-mets-2016-2026-hitting.json.gz"
+    },
+    {
+      "type": "country-board",
+      "answer": "Total bases",
+      "rows": [
+        [
+          "",
+          "Pete Alonso",
+          "1,942",
+          1
+        ],
+        [
+          "",
+          "Brandon Nimmo",
+          "1,631",
+          2
+        ],
+        [
+          "",
+          "Francisco Lindor",
+          "1,538",
+          3
+        ],
+        [
+          "",
+          "Jeff McNeil",
+          "1,389",
+          4
+        ],
+        [
+          "",
+          "Michael Conforto",
+          "1,107",
+          5
+        ],
+        [
+          "",
+          "Asdrúbal Cabrera",
+          "638",
+          6
+        ],
+        [
+          "",
+          "Amed Rosario",
+          "595",
+          7
+        ],
+        [
+          "",
+          "Mark Vientos",
+          "586",
+          8
+        ]
+      ],
+      "year": 2026,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=byDateRange&group=hitting&startDate=2016-01-01&endDate=2026-12-31&teamId=121&sportIds=1&gameType=R&limit=5000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "questionNote": "Mets only · 2016–2026 regular seasons",
+      "detail": "Mets only · 2016–2026 regular seasons · Only production for this franchise in these seasons; other clubs and postseason games are excluded.",
+      "options": [],
+      "sourceQuery": "mlb-mets-2016-2026-hitting",
+      "statKey": "totalBases",
+      "playerIds": [
+        624413,
+        607043,
+        596019,
+        643446,
+        624424,
+        452678,
+        642708,
+        668901
+      ],
+      "boardLimit": 8,
+      "boardTitle": "Top 8 Mets players · total bases · Mets only · 2016–2026 regular seasons",
+      "prompt": "Name up to five of the top 8 Mets players for total bases in 2016–2026.",
+      "suggestions": false,
+      "entityPlural": "players",
+      "maxGuesses": 5,
+      "boardHintNote": "All ties at the cutoff are included.",
+      "sourceArtifact": "drafts/requested-themes-2026-12-19/sources/mlb/mlb-mets-2016-2026-hitting.json.gz"
+    }
+  ],
+  "aliases": {
+    "albert almora": "albert almora jr",
+    "carl edwards": "carl edwards jr",
+    "luis robert": "luis robert jr",
+    "javy baez": "javier baez"
+  }
+}

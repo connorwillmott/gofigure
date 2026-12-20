@@ -1,0 +1,324 @@
+{
+  "id": "REQ-NFL-THE-2016-SEASON",
+  "revision": 1,
+  "theme": "The 2016 season",
+  "entity": "player",
+  "entities": "players",
+  "playerCatalog": "drafts/requested-themes-2026-12-19/nfl/catalogs/all-player-names.json",
+  "questions": [
+    {
+      "type": "choice",
+      "answer": "Rushing touchdowns",
+      "rows": [
+        [
+          "",
+          "LeGarrette Blount",
+          "18"
+        ],
+        [
+          "",
+          "Ezekiel Elliott",
+          "15"
+        ],
+        [
+          "",
+          "LeSean McCoy",
+          "13"
+        ],
+        [
+          "",
+          "Devonta Freeman",
+          "11"
+        ]
+      ],
+      "year": 2016,
+      "source": "https://github.com/nflverse/nflverse-data/releases/download/stats_player/stats_player_week_2016.csv",
+      "attribution": "nflverse; full regular-season player-game data",
+      "questionNote": "2016 regular season",
+      "detail": "2016 regular season",
+      "options": [
+        "Rushing touchdowns",
+        "Receiving targets",
+        "Receptions",
+        "First downs on catches"
+      ],
+      "statKey": "rushing_tds",
+      "playerIds": [
+        "00-0027325",
+        "00-0033045",
+        "00-0027029",
+        "00-0031285"
+      ],
+      "sourceArtifacts": [
+        "drafts/requested-themes-2026-12-19/sources/nfl/stats_player_week_2016.csv.gz"
+      ],
+      "alternativeStats": {
+        "Receiving targets": [
+          8,
+          40,
+          57,
+          65
+        ],
+        "Receptions": [
+          7,
+          32,
+          50,
+          54
+        ],
+        "First downs on catches": [
+          1,
+          11,
+          17,
+          22
+        ]
+      }
+    },
+    {
+      "type": "choice",
+      "answer": "Passing touchdowns",
+      "rows": [
+        [
+          "",
+          "Aaron Rodgers",
+          "40"
+        ],
+        [
+          "",
+          "Philip Rivers",
+          "33"
+        ],
+        [
+          "",
+          "Carson Palmer",
+          "26"
+        ],
+        [
+          "",
+          "Matthew Stafford",
+          "24"
+        ]
+      ],
+      "year": 2016,
+      "source": "https://github.com/nflverse/nflverse-data/releases/download/stats_player/stats_player_week_2016.csv",
+      "attribution": "nflverse; full regular-season player-game data",
+      "questionNote": "2016 regular season",
+      "detail": "2016 regular season",
+      "options": [
+        "Passing touchdowns",
+        "Times sacked",
+        "Rushing yards",
+        "Completed passes"
+      ],
+      "statKey": "passing_tds",
+      "playerIds": [
+        "00-0023459",
+        "00-0022942",
+        "00-0021429",
+        "00-0026498"
+      ],
+      "sourceArtifacts": [
+        "drafts/requested-themes-2026-12-19/sources/nfl/stats_player_week_2016.csv.gz"
+      ],
+      "alternativeStats": {
+        "Times sacked": [
+          35,
+          36,
+          40,
+          37
+        ],
+        "Rushing yards": [
+          369,
+          35,
+          38,
+          207
+        ],
+        "Completed passes": [
+          401,
+          349,
+          364,
+          388
+        ]
+      }
+    },
+    {
+      "type": "odd-one-out",
+      "answer": "Sacks",
+      "rows": [
+        [
+          "",
+          "Vic Beasley",
+          "15.5"
+        ],
+        [
+          "",
+          "Von Miller",
+          "13.5"
+        ],
+        [
+          "",
+          "Danielle Hunter",
+          "12.5"
+        ],
+        [
+          "",
+          "Lorenzo Alexander",
+          "12.5"
+        ]
+      ],
+      "year": 2016,
+      "source": "https://github.com/nflverse/nflverse-data/releases/download/stats_player/stats_player_week_2016.csv",
+      "attribution": "nflverse; full regular-season player-game data",
+      "questionNote": "2016 regular season",
+      "detail": "2016 regular season",
+      "options": [],
+      "statKey": "def_sacks",
+      "playerIds": [
+        "00-0032240",
+        "00-0027940",
+        "00-0031565",
+        "00-0023259"
+      ],
+      "sourceArtifacts": [
+        "drafts/requested-themes-2026-12-19/sources/nfl/stats_player_week_2016.csv.gz"
+      ],
+      "oddRule": false,
+      "oddOut": {
+        "country": "Cameron Wake",
+        "flag": "",
+        "value": "11.5",
+        "rank": 5
+      },
+      "oddThreshold": 12.5,
+      "comparisonPrompt": "Who had the fewest?",
+      "comparisonLabel": "Sacks · 2016 regular season",
+      "comparisonOrderLabel": "Highest to lowest",
+      "comparisonResult": "Cameron Wake had the fewest among these five players."
+    },
+    {
+      "type": "ranking",
+      "answer": "Rushing yards",
+      "rows": [
+        [
+          "",
+          "Jordan Howard",
+          "1,313"
+        ],
+        [
+          "",
+          "DeMarco Murray",
+          "1,287"
+        ],
+        [
+          "",
+          "Le'Veon Bell",
+          "1,268"
+        ],
+        [
+          "",
+          "Mark Ingram",
+          "1,043"
+        ]
+      ],
+      "year": 2016,
+      "source": "https://github.com/nflverse/nflverse-data/releases/download/stats_player/stats_player_week_2016.csv",
+      "attribution": "nflverse; full regular-season player-game data",
+      "questionNote": "2016 regular season",
+      "detail": "2016 regular season",
+      "options": [],
+      "statKey": "rushing_yards",
+      "playerIds": [
+        "00-0032780",
+        "00-0028009",
+        "00-0030496",
+        "00-0027966"
+      ],
+      "sourceArtifacts": [
+        "drafts/requested-themes-2026-12-19/sources/nfl/stats_player_week_2016.csv.gz"
+      ],
+      "rankingTitle": "Rushing yards · 2016 regular season",
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "type": "country-board",
+      "answer": "Receiving yards",
+      "rows": [
+        [
+          "",
+          "T.Y. Hilton",
+          "1,448"
+        ],
+        [
+          "",
+          "Julio Jones",
+          "1,409"
+        ],
+        [
+          "",
+          "Odell Beckham Jr.",
+          "1,367"
+        ],
+        [
+          "",
+          "Mike Evans",
+          "1,321"
+        ],
+        [
+          "",
+          "Antonio Brown",
+          "1,284"
+        ],
+        [
+          "",
+          "Jordy Nelson",
+          "1,257"
+        ],
+        [
+          "",
+          "Brandin Cooks",
+          "1,173"
+        ],
+        [
+          "",
+          "Amari Cooper",
+          "1,153"
+        ]
+      ],
+      "year": 2016,
+      "source": "https://github.com/nflverse/nflverse-data/releases/download/stats_player/stats_player_week_2016.csv",
+      "attribution": "nflverse; full regular-season player-game data",
+      "questionNote": "2016 regular season",
+      "detail": "2016 regular season",
+      "options": [],
+      "statKey": "receiving_yards",
+      "playerIds": [
+        "00-0029608",
+        "00-0027944",
+        "00-0031235",
+        "00-0031408",
+        "00-0027793",
+        "00-0026176",
+        "00-0031236",
+        "00-0031544"
+      ],
+      "sourceArtifacts": [
+        "drafts/requested-themes-2026-12-19/sources/nfl/stats_player_week_2016.csv.gz"
+      ],
+      "prompt": "Name five of the top 8 for receiving yards.",
+      "boardTitle": "Top 8 · receiving yards · 2016 regular season",
+      "boardLimit": 8,
+      "boardContext": "2016 regular season",
+      "suggestions": true
+    }
+  ],
+  "aliases": {
+    "to": "terrell owens",
+    "t o": "terrell owens",
+    "cmc": "christian mccaffrey",
+    "megatron": "calvin johnson"
+  }
+}

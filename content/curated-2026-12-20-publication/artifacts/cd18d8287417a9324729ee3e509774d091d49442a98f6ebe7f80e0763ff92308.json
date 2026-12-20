@@ -1,0 +1,438 @@
+{
+  "id": "MLB-LONG-CAREERS",
+  "revision": 3,
+  "theme": "Long Careers",
+  "entity": "player",
+  "entities": "players",
+  "playerCatalog": "players/mlb-long-careers.json",
+  "questions": [
+    {
+      "type": "choice",
+      "answer": "Stolen bases",
+      "rows": [
+        [
+          "",
+          "Rickey Henderson",
+          "1,406"
+        ],
+        [
+          "",
+          "Dave Winfield",
+          "223"
+        ],
+        [
+          "",
+          "Jim Thome",
+          "19"
+        ]
+      ],
+      "year": 2026,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=career&group=hitting&sportIds=1&gameType=R&limit=500&sortStat=gamesPlayed&order=desc&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "questionNote": "MLB regular-season careers through 2026 · players who appeared in at least 20 seasons",
+      "detail": "MLB regular-season careers through 2026 · players who appeared in at least 20 seasons",
+      "options": [
+        "Stolen bases",
+        "Home runs",
+        "Doubles",
+        "Walks"
+      ],
+      "sourceQuery": "career-hitting-gamesPlayed",
+      "statKey": "stolenBases",
+      "playerIds": [
+        115749,
+        124448,
+        123272
+      ],
+      "sourceArtifacts": [
+        "drafts/requested-themes-2026-12-19/sources/mlb/career-hitting-gamesPlayed.json.gz"
+      ],
+      "sourceArtifact": "drafts/requested-themes-2026-12-19/sources/mlb/career-hitting-gamesPlayed.json.gz",
+      "sources": [
+        "https://statsapi.mlb.com/api/v1/stats?stats=career&group=hitting&sportIds=1&gameType=R&limit=500&sortStat=gamesPlayed&order=desc&playerPool=ALL"
+      ],
+      "alternativeStats": {
+        "homeRuns": [
+          297,
+          465,
+          612
+        ],
+        "doubles": [
+          510,
+          540,
+          451
+        ],
+        "baseOnBalls": [
+          2190,
+          1216,
+          1747
+        ]
+      }
+    },
+    {
+      "type": "choice",
+      "answer": "Pitching appearances",
+      "rows": [
+        [
+          "",
+          "Jesse Orosco",
+          "1,252"
+        ],
+        [
+          "",
+          "Nolan Ryan",
+          "807"
+        ],
+        [
+          "",
+          "Jamie Moyer",
+          "696"
+        ]
+      ],
+      "year": 2026,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=career&group=pitching&sportIds=1&gameType=R&limit=500&sortStat=gamesPlayed&order=desc&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "questionNote": "MLB regular-season careers through 2026 · players who appeared in at least 20 seasons",
+      "detail": "MLB regular-season careers through 2026 · players who appeared in at least 20 seasons",
+      "options": [
+        "Pitching appearances",
+        "Starts",
+        "Wins",
+        "Strikeouts"
+      ],
+      "sourceQuery": "career-pitching-gamesPlayed",
+      "statKey": "p_gamesPlayed",
+      "playerIds": [
+        120051,
+        121597,
+        119469
+      ],
+      "sourceArtifacts": [
+        "drafts/requested-themes-2026-12-19/sources/mlb/career-pitching-gamesPlayed.json.gz"
+      ],
+      "sourceArtifact": "drafts/requested-themes-2026-12-19/sources/mlb/career-pitching-gamesPlayed.json.gz",
+      "sources": [
+        "https://statsapi.mlb.com/api/v1/stats?stats=career&group=pitching&sportIds=1&gameType=R&limit=500&sortStat=gamesPlayed&order=desc&playerPool=ALL"
+      ],
+      "alternativeStats": {
+        "p_gamesStarted": [
+          4,
+          773,
+          638
+        ],
+        "p_wins": [
+          87,
+          324,
+          269
+        ],
+        "p_strikeOuts": [
+          1179,
+          5714,
+          2441
+        ]
+      }
+    },
+    {
+      "type": "odd-one-out",
+      "answer": "Home runs",
+      "rows": [
+        [
+          "",
+          "Dave Winfield",
+          "465"
+        ],
+        [
+          "",
+          "George Brett",
+          "317"
+        ],
+        [
+          "",
+          "Rickey Henderson",
+          "297"
+        ],
+        [
+          "",
+          "Paul Molitor",
+          "234"
+        ]
+      ],
+      "year": 2026,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=career&group=hitting&sportIds=1&gameType=R&limit=500&sortStat=gamesPlayed&order=desc&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "questionNote": "MLB regular-season careers through 2026 · players who appeared in at least 20 seasons",
+      "detail": "MLB regular-season careers through 2026 · players who appeared in at least 20 seasons",
+      "options": [],
+      "sourceQuery": "career-hitting-gamesPlayed",
+      "statKey": "homeRuns",
+      "playerIds": [
+        124448,
+        111437,
+        115749,
+        119236
+      ],
+      "sourceArtifacts": [
+        "drafts/requested-themes-2026-12-19/sources/mlb/career-hitting-gamesPlayed.json.gz"
+      ],
+      "sourceArtifact": "drafts/requested-themes-2026-12-19/sources/mlb/career-hitting-gamesPlayed.json.gz",
+      "sources": [
+        "https://statsapi.mlb.com/api/v1/stats?stats=career&group=hitting&sportIds=1&gameType=R&limit=500&sortStat=gamesPlayed&order=desc&playerPool=ALL"
+      ],
+      "oddPrompt": "Who had the fewest?",
+      "oddThreshold": "234",
+      "oddOut": {
+        "country": "Tony Gwynn",
+        "flag": "",
+        "value": "135",
+        "rank": 5
+      },
+      "oddPlayerId": 115270,
+      "entityPlural": "players",
+      "comparisonPrompt": "Who had the fewest?",
+      "comparisonOrderLabel": "Highest to lowest"
+    },
+    {
+      "type": "ranking",
+      "answer": "Walks",
+      "rows": [
+        [
+          "",
+          "Barry Bonds",
+          "2,558"
+        ],
+        [
+          "",
+          "Babe Ruth",
+          "2,062"
+        ],
+        [
+          "",
+          "Jim Thome",
+          "1,747"
+        ],
+        [
+          "",
+          "Alex Rodriguez",
+          "1,338"
+        ]
+      ],
+      "year": 2026,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=career&group=hitting&sportIds=1&gameType=R&limit=500&sortStat=gamesPlayed&order=desc&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "questionNote": "MLB regular-season careers through 2026 · players who appeared in at least 20 seasons",
+      "detail": "MLB regular-season careers through 2026 · players who appeared in at least 20 seasons",
+      "options": [],
+      "sourceQuery": "career-hitting-gamesPlayed",
+      "statKey": "baseOnBalls",
+      "playerIds": [
+        111188,
+        121578,
+        123272,
+        121347
+      ],
+      "sourceArtifacts": [
+        "drafts/requested-themes-2026-12-19/sources/mlb/career-hitting-gamesPlayed.json.gz"
+      ],
+      "sourceArtifact": "drafts/requested-themes-2026-12-19/sources/mlb/career-hitting-gamesPlayed.json.gz",
+      "sources": [
+        "https://statsapi.mlb.com/api/v1/stats?stats=career&group=hitting&sportIds=1&gameType=R&limit=500&sortStat=gamesPlayed&order=desc&playerPool=ALL"
+      ],
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "rankingTitle": "Walks · MLB regular-season careers through 2026 · players who appeared in at least 20 seasons",
+      "rankingPrompt": "Rank from highest to lowest"
+    },
+    {
+      "type": "country-board",
+      "answer": "Games played",
+      "rows": [
+        [
+          "",
+          "Pete Rose",
+          "3,562",
+          1
+        ],
+        [
+          "",
+          "Carl Yastrzemski",
+          "3,308",
+          2
+        ],
+        [
+          "",
+          "Hank Aaron",
+          "3,298",
+          3
+        ],
+        [
+          "",
+          "Rickey Henderson",
+          "3,081",
+          4
+        ],
+        [
+          "",
+          "Albert Pujols",
+          "3,080",
+          5
+        ],
+        [
+          "",
+          "Ty Cobb",
+          "3,035",
+          6
+        ],
+        [
+          "",
+          "Eddie Murray",
+          "3,026",
+          7
+        ],
+        [
+          "",
+          "Stan Musial",
+          "3,026",
+          7
+        ],
+        [
+          "",
+          "Willie Mays",
+          "3,005",
+          9
+        ],
+        [
+          "",
+          "Cal Ripken Jr.",
+          "3,001",
+          10
+        ]
+      ],
+      "year": 2026,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=career&group=hitting&sportIds=1&gameType=R&limit=500&sortStat=gamesPlayed&order=desc&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "questionNote": "MLB regular-season careers through 2026 · players who appeared in at least 20 seasons",
+      "detail": "MLB regular-season careers through 2026 · players who appeared in at least 20 seasons",
+      "options": [],
+      "sourceQuery": "career-hitting-gamesPlayed",
+      "statKey": "gamesPlayed",
+      "playerIds": [
+        121454,
+        124650,
+        110001,
+        115749,
+        405395,
+        112431,
+        119579,
+        119602,
+        118495,
+        121222
+      ],
+      "boardLimit": 10,
+      "boardTitle": "The 10 players with at least 3,000 MLB regular-season games · through 2026",
+      "prompt": "The 10 players with at least 3,000 MLB regular-season games · through 2026",
+      "suggestions": false,
+      "maxGuesses": 5,
+      "entityPlural": "players",
+      "sourceArtifact": "drafts/requested-themes-2026-12-19/sources/mlb/career-hitting-gamesPlayed.json.gz",
+      "teamsByPlayer": {
+        "Pete Rose": [
+          {
+            "name": "Cincinnati Reds",
+            "logo": "/mlb/logos/113-703396cd1604.svg"
+          }
+        ],
+        "Carl Yastrzemski": [
+          {
+            "name": "Boston Red Sox",
+            "logo": "/mlb/logos/111-dd870d01c46f.svg"
+          }
+        ],
+        "Hank Aaron": [
+          {
+            "name": "Atlanta Braves",
+            "logo": "/mlb/logos/144-1ffbddaeec01.svg"
+          }
+        ],
+        "Rickey Henderson": [
+          {
+            "name": "Athletics",
+            "logo": "/mlb/logos/133-897dc50be881.svg"
+          }
+        ],
+        "Albert Pujols": [
+          {
+            "name": "St. Louis Cardinals",
+            "logo": "/mlb/logos/138-70eef10d96b5.svg"
+          }
+        ],
+        "Ty Cobb": [
+          {
+            "name": "Detroit Tigers",
+            "logo": "/mlb/logos/116-d1883e2ca948.svg"
+          }
+        ],
+        "Eddie Murray": [
+          {
+            "name": "Baltimore Orioles",
+            "logo": "/mlb/logos/110-934dd48c50b9.svg"
+          }
+        ],
+        "Stan Musial": [
+          {
+            "name": "St. Louis Cardinals",
+            "logo": "/mlb/logos/138-70eef10d96b5.svg"
+          }
+        ],
+        "Willie Mays": [
+          {
+            "name": "San Francisco Giants",
+            "logo": "/mlb/logos/137-0f1e0235767d.svg"
+          }
+        ],
+        "Cal Ripken Jr.": [
+          {
+            "name": "Baltimore Orioles",
+            "logo": "/mlb/logos/110-934dd48c50b9.svg"
+          }
+        ]
+      }
+    }
+  ],
+  "aliases": {
+    "eddie collins sr": "eddie collins",
+    "tristram speaker": "tris speaker",
+    "tim raines sr": "tim raines",
+    "dusty baker jr": "dusty baker",
+    "rich gossage": "goose gossage",
+    "nolan ryan jr": "nolan ryan",
+    "cal ripken": "cal ripken jr",
+    "garry templeton": "garry templeton sr",
+    "gary matthews": "gary matthews sr",
+    "tony pena": "tony pena sr",
+    "eric young": "eric young sr",
+    "earl averill": "earl averill sr",
+    "john mayberry": "john mayberry sr",
+    "hal trosky": "hal trosky sr",
+    "ronald acuna": "ronald acuna jr",
+    "fernando tatis": "fernando tatis jr",
+    "sandy alomar": "sandy alomar sr",
+    "ivan de jesus": "ivan de jesus sr",
+    "jazz chisholm": "jazz chisholm jr",
+    "tony la russa": "tony la russa jr",
+    "lance mccullers": "lance mccullers sr",
+    "lou trivino": "lou trivino iii",
+    "mel stottlemyre": "mel stottlemyre sr",
+    "jim bagby": "jim bagby sr",
+    "ross grimsley": "ross grimsley jr",
+    "the big unit": "randy johnson",
+    "big unit": "randy johnson",
+    "big papi": "david ortiz",
+    "big hurt": "frank thomas",
+    "k rod": "francisco rodriguez",
+    "francisco k rod rodriguez": "francisco rodriguez"
+  }
+}

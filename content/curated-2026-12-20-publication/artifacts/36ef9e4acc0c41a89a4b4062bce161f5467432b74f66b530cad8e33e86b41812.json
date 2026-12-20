@@ -1,0 +1,463 @@
+{
+  "id": "LOCAL-THEMES-NFL102",
+  "revision": 1,
+  "gameFamily": "nfl",
+  "theme": "NFL Coaching Trees",
+  "entity": "coach",
+  "entities": "coaches",
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "Which NFL stat do these numbers show in the coach’s regular season shown?",
+      "answer": "Regular-season wins",
+      "questionNote": "",
+      "options": [
+        "Regular-season wins",
+        "Regular-season losses",
+        "Games coached",
+        "Playoff wins"
+      ],
+      "rows": [
+        [
+          "",
+          "Andy Reid, 2024",
+          "15"
+        ],
+        [
+          "",
+          "Andy Reid, 2002",
+          "12"
+        ],
+        [
+          "",
+          "Andy Reid, 1999",
+          "5"
+        ],
+        [
+          "",
+          "Andy Reid, 2023",
+          "11"
+        ]
+      ],
+      "source": "https://github.com/nflverse/nfldata/blob/master/data/games.csv",
+      "attribution": "github.com",
+      "detail": "Andy Reid, 2024 had 15, compared with 5 for Andy Reid, 1999. These are regular-season victories, not playoff wins.",
+      "year": "2026",
+      "evidenceSources": [],
+      "hideRows": false,
+      "clue": "Which NFL stat do these numbers show in the coach’s regular season shown?"
+    },
+    {
+      "type": "choice",
+      "prompt": "Which NFL stat do these numbers show in the coach’s regular season shown?",
+      "answer": "Team points scored",
+      "questionNote": "",
+      "options": [
+        "Team points scored",
+        "Team points allowed",
+        "Passing yards",
+        "Rushing yards"
+      ],
+      "rows": [
+        [
+          "",
+          "Andy Reid, 2021",
+          "480"
+        ],
+        [
+          "",
+          "Andy Reid, 2003",
+          "374"
+        ],
+        [
+          "",
+          "Sean McDermott, 2024",
+          "525"
+        ],
+        [
+          "",
+          "Andy Reid, 1999",
+          "272"
+        ]
+      ],
+      "source": "https://github.com/nflverse/nfldata/blob/master/data/games.csv",
+      "attribution": "github.com",
+      "detail": "Sean McDermott, 2024 had 525, compared with 272 for Andy Reid, 1999. All four totals use the same measure and scope.",
+      "year": "2026",
+      "evidenceSources": [],
+      "hideRows": false,
+      "clue": "Which NFL stat do these numbers show in the coach’s regular season shown?"
+    },
+    {
+      "type": "odd-one-out",
+      "prompt": "Who had the fewest team points allowed in the coach’s regular season shown?",
+      "answer": "John Harbaugh, 2021",
+      "questionNote": "",
+      "options": [],
+      "rows": [
+        [
+          "",
+          "Andy Reid, 2012",
+          "444"
+        ],
+        [
+          "",
+          "Andy Reid, 2018",
+          "421"
+        ],
+        [
+          "",
+          "John Harbaugh, 2015",
+          "401"
+        ],
+        [
+          "",
+          "John Harbaugh, 2025",
+          "398"
+        ]
+      ],
+      "source": "https://github.com/nflverse/nfldata/blob/master/data/games.csv",
+      "attribution": "github.com",
+      "detail": "Andy Reid, 2012: 444; Andy Reid, 2018: 421; John Harbaugh, 2015: 401; John Harbaugh, 2025: 398; John Harbaugh, 2021: 392.",
+      "year": "2026",
+      "evidenceSources": [],
+      "oddOut": {
+        "country": "John Harbaugh, 2021",
+        "flag": "",
+        "value": "392"
+      },
+      "oddThreshold": true,
+      "comparisonPrompt": "Who had the fewest team points allowed in the coach’s regular season shown?",
+      "comparisonLabel": "Fewest",
+      "comparisonOrderLabel": "Highest to lowest",
+      "comparisonResult": "Andy Reid, 2012: 444; Andy Reid, 2018: 421; John Harbaugh, 2015: 401; John Harbaugh, 2025: 398; John Harbaugh, 2021: 392.",
+      "clue": "Who had the fewest team points allowed in the coach’s regular season shown?"
+    },
+    {
+      "type": "ranking",
+      "prompt": "Order these Andy Reid career milestones, earliest first.",
+      "answer": "Order these Andy Reid career milestones, earliest first.",
+      "questionNote": "",
+      "options": [],
+      "rows": [
+        [
+          "",
+          "Becomes Eagles head coach",
+          "1999"
+        ],
+        [
+          "",
+          "Reaches his first Super Bowl as head coach",
+          "February 2005"
+        ],
+        [
+          "",
+          "Becomes Chiefs head coach",
+          "2013"
+        ],
+        [
+          "",
+          "Wins his first Super Bowl as head coach",
+          "February 2020"
+        ]
+      ],
+      "source": "https://www.chiefs.com/team/coaches-roster/andy-reid",
+      "attribution": "chiefs.com",
+      "detail": "His first trip as a head coach came with Philadelphia. His first victory as a head coach came with Kansas City.",
+      "year": "",
+      "evidenceSources": [],
+      "rankingTitle": "",
+      "rankingDirection": "descending",
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "clue": "Order these Andy Reid career milestones, earliest first."
+    },
+    {
+      "type": "country-board",
+      "prompt": "Find up to 5 of 12 answers",
+      "clue": "Name five Andy Reid assistants who later became NFL head coaches, including interim appointments, by 2026.",
+      "answer": "Name five Andy Reid assistants who later became NFL head coaches, including interim appointments, by 2026.",
+      "boardTitle": "Name five Andy Reid assistants who later became NFL head coaches, including interim appointments, by 2026.",
+      "questionNote": "",
+      "rows": [
+        [
+          "",
+          "John Harbaugh",
+          ""
+        ],
+        [
+          "",
+          "Sean McDermott",
+          ""
+        ],
+        [
+          "",
+          "Ron Rivera",
+          ""
+        ],
+        [
+          "",
+          "Brad Childress",
+          ""
+        ],
+        [
+          "",
+          "Leslie Frazier",
+          ""
+        ],
+        [
+          "",
+          "Steve Spagnuolo",
+          ""
+        ],
+        [
+          "",
+          "Pat Shurmur",
+          ""
+        ],
+        [
+          "",
+          "Todd Bowles",
+          ""
+        ],
+        [
+          "",
+          "Doug Pederson",
+          ""
+        ],
+        [
+          "",
+          "Matt Nagy",
+          ""
+        ],
+        [
+          "",
+          "David Culley",
+          ""
+        ],
+        [
+          "",
+          "Mike Kafka",
+          ""
+        ]
+      ],
+      "options": [],
+      "detail": "Each served on Reid’s staff and held a subsequent NFL head-coaching appointment. Interim appointments count; Bowles had also been an interim head coach before joining Reid.",
+      "year": "",
+      "boardLimit": 12,
+      "unrankedBoard": true,
+      "hideBoardValues": true,
+      "boardClues": [],
+      "boardContext": "",
+      "suggestions": "browse",
+      "askForDetail": [],
+      "source": "https://www.philadelphiaeagles.com/news/andy-reid-coaching-tree",
+      "attribution": "philadelphiaeagles.com",
+      "evidenceSources": []
+    }
+  ],
+  "guessNames": [
+    "Aaron Glenn",
+    "Aaron Kromer",
+    "Adam Gase",
+    "Al Groh",
+    "Andy Reid",
+    "Anthony Lynn",
+    "Antonio Pierce",
+    "Art Shell",
+    "Arthur Smith",
+    "Ben Johnson",
+    "Ben McAdoo",
+    "Bill Belichick",
+    "Bill Callahan",
+    "Bill Cowher",
+    "Bill O'Brien",
+    "Bill Parcells",
+    "Bobby Petrino",
+    "Bobby Ross",
+    "Brad Childress",
+    "Brandon Staley",
+    "Brian Billick",
+    "Brian Callahan",
+    "Brian Daboll",
+    "Brian Flores",
+    "Brian Schottenheimer",
+    "Bruce Arians",
+    "Bruce Coslet",
+    "Butch Davis",
+    "Cam Cameron",
+    "Chan Gailey",
+    "Chip Kelly",
+    "Chris Palmer",
+    "Chris Tabor",
+    "Chuck Pagano",
+    "Dan Campbell",
+    "Dan Quinn",
+    "Dan Reeves",
+    "Darrell Bevell",
+    "Dave Campo",
+    "Dave Canales",
+    "Dave McGinnis",
+    "Dave Wannstedt",
+    "David Culley",
+    "DeMeco Ryans",
+    "Dennis Allen",
+    "Dennis Erickson",
+    "Dennis Green",
+    "Dick Jauron",
+    "Dick LeBeau",
+    "Dick Vermeil",
+    "Dirk Koetter",
+    "Dom Capers",
+    "Doug Marrone",
+    "Doug Pederson",
+    "Emmitt Thomas",
+    "Eric Mangini",
+    "Eric Studesville",
+    "Frank Reich",
+    "Freddie Kitchens",
+    "Gary Kubiak",
+    "Gary Moeller",
+    "George Seifert",
+    "Giff Smith",
+    "Greg Schiano",
+    "Gregg Williams",
+    "Gunther Cunningham",
+    "Gus Bradley",
+    "Herm Edwards",
+    "Hue Jackson",
+    "Jack Del Rio",
+    "Jason Garrett",
+    "Jay Gruden",
+    "Jay Rosburg",
+    "Jeff Fisher",
+    "Jeff Hafley",
+    "Jeff Saturday",
+    "Jerod Mayo",
+    "Jesse Minter",
+    "Jim Bates",
+    "Jim Caldwell",
+    "Jim Fassel",
+    "Jim Harbaugh",
+    "Jim Haslett",
+    "Jim Mora",
+    "Jim Schwartz",
+    "Jim Tomsula",
+    "Jim Zorn",
+    "Jimmy Johnson",
+    "Joe Brady",
+    "Joe Gibbs",
+    "Joe Judge",
+    "Joe Philbin",
+    "Joe Vitt",
+    "John Fox",
+    "John Harbaugh",
+    "Jon Gruden",
+    "Jonathan Gannon",
+    "Josh McDaniels",
+    "Kellen Moore",
+    "Ken Whisenhunt",
+    "Kevin O'Connell",
+    "Kevin Stefanski",
+    "Kliff Kingsbury",
+    "Klint Kubiak",
+    "Kyle Shanahan",
+    "Lane Kiffin",
+    "Leslie Frazier",
+    "Liam Coen",
+    "Lovie Smith",
+    "Marc Trestman",
+    "Marty Mornhinweg",
+    "Marty Schottenheimer",
+    "Marvin Lewis",
+    "Matt Eberflus",
+    "Matt LaFleur",
+    "Matt Nagy",
+    "Matt Patricia",
+    "Matt Rhule",
+    "Mel Tucker",
+    "Mike Ditka",
+    "Mike Holmgren",
+    "Mike Kafka",
+    "Mike LaFleur",
+    "Mike Macdonald",
+    "Mike Martz",
+    "Mike McCarthy",
+    "Mike McCoy",
+    "Mike McDaniel",
+    "Mike Mularkey",
+    "Mike Munchak",
+    "Mike Nolan",
+    "Mike Pettine",
+    "Mike Riley",
+    "Mike Shanahan",
+    "Mike Sherman",
+    "Mike Singletary",
+    "Mike Smith",
+    "Mike Tice",
+    "Mike Tomlin",
+    "Mike Vrabel",
+    "Mike Zimmer",
+    "Nathaniel Hackett",
+    "Nick Saban",
+    "Nick Sirianni",
+    "Norv Turner",
+    "Pat Shurmur",
+    "Perry Fewell",
+    "Pete Carroll",
+    "Raheem Morris",
+    "Ray Rhodes",
+    "Rex Ryan",
+    "Rich Bisaccia",
+    "Rob Chudzinski",
+    "Robert Saleh",
+    "Rod Marinelli",
+    "Romeo Crennel",
+    "Ron Rivera",
+    "Scott Linehan",
+    "Sean McDermott",
+    "Sean McVay",
+    "Sean Payton",
+    "Shane Steichen",
+    "Steve Mariucci",
+    "Steve Spagnuolo",
+    "Steve Spurrier",
+    "Steve Wilks",
+    "Terry Robiskie",
+    "Todd Bowles",
+    "Todd Haley",
+    "Todd Monken",
+    "Tom Cable",
+    "Tom Coughlin",
+    "Tony Dungy",
+    "Tony Sparano",
+    "Urban Meyer",
+    "Vance Joseph",
+    "Vic Fangio",
+    "Vince Tobin",
+    "Wade Phillips",
+    "Zac Taylor"
+  ],
+  "aliases": {
+    "harbaugh": "john harbaugh",
+    "mcdermott": "sean mcdermott",
+    "rivera": "ron rivera",
+    "childress": "brad childress",
+    "frazier": "leslie frazier",
+    "spagnuolo": "steve spagnuolo",
+    "shurmur": "pat shurmur",
+    "bowles": "todd bowles",
+    "pederson": "doug pederson",
+    "nagy": "matt nagy",
+    "culley": "david culley",
+    "kafka": "mike kafka"
+  },
+  "reviewStatus": "Private trial; owner review pending",
+  "origin": "New sequence · season tables",
+  "extraPhrases": [],
+  "literalAliases": {}
+}

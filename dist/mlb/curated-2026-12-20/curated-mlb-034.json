@@ -1,0 +1,680 @@
+{
+  "id": "CURATED-MLB-034",
+  "revision": 1,
+  "theme": "Padres, 2016–2026",
+  "entity": "player",
+  "entities": "players",
+  "questions": [
+    {
+      "type": "choice",
+      "answer": "Stolen bases",
+      "rows": [
+        [
+          "",
+          "B.J. Upton",
+          "20"
+        ],
+        [
+          "",
+          "Luis Arraez",
+          "20"
+        ],
+        [
+          "",
+          "Matt Kemp",
+          "0"
+        ]
+      ],
+      "year": "2016–2026",
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=byDateRange&group=hitting&startDate=2016-01-01&endDate=2026-12-31&teamId=135&sportIds=1&gameType=R&limit=5000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "questionNote": "Padres only · 2016–2026 regular seasons",
+      "detail": "Padres only · 2016–2026 regular seasons · Only production for this franchise in these seasons; other clubs and postseason games are excluded.",
+      "options": [
+        "Stolen bases",
+        "Home runs",
+        "Doubles",
+        "Walks"
+      ],
+      "sourceQuery": "mlb-padres-2016-2026-hitting",
+      "statKey": "stolenBases",
+      "playerIds": [
+        425834,
+        650333,
+        461314
+      ],
+      "alternativeStats": {
+        "homeRuns": [
+          16,
+          12,
+          23
+        ],
+        "doubles": [
+          11,
+          54,
+          24
+        ],
+        "baseOnBalls": [
+          23,
+          50,
+          16
+        ]
+      },
+      "sourceArtifact": "drafts/requested-themes-2026-12-19/sources/mlb/mlb-padres-2016-2026-hitting.json.gz",
+      "tidbit": "Matt Kemp hit 23 homers without stealing a base. B.J. Upton combined 16 home runs with 20 steals.",
+      "tidbitSourceArtifacts": [
+        "drafts/requested-themes-2026-12-19/sources/mlb/mlb-padres-2016-2026-hitting.json.gz"
+      ],
+      "sourceKeys": [
+        "curated-2026-12-20/CURATED-MLB-034/q1"
+      ],
+      "sourceVersions": {
+        "curated-2026-12-20/CURATED-MLB-034/q1": "aae8e6b396d39f0064902993f81ab96eb07cc4d67d957d30eb60e9b2db28a55c"
+      }
+    },
+    {
+      "type": "choice",
+      "answer": "Strikeouts",
+      "rows": [
+        [
+          "",
+          "Kirby Yates",
+          "286"
+        ],
+        [
+          "",
+          "Josh Hader",
+          "107"
+        ],
+        [
+          "",
+          "Yu Darvish",
+          "683"
+        ]
+      ],
+      "year": "2016–2026",
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=byDateRange&group=pitching&startDate=2016-01-01&endDate=2026-12-31&teamId=135&sportIds=1&gameType=R&limit=5000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "questionNote": "Padres only · 2016–2026 regular seasons",
+      "detail": "Padres only · 2016–2026 regular seasons · Only production for this franchise in these seasons; other clubs and postseason games are excluded.",
+      "options": [
+        "Strikeouts",
+        "Hits allowed",
+        "Walks issued",
+        "Runs allowed"
+      ],
+      "sourceQuery": "mlb-padres-2016-2026-pitching",
+      "statKey": "p_strikeOuts",
+      "playerIds": [
+        489446,
+        623352,
+        506433
+      ],
+      "sourceArtifact": "drafts/requested-themes-2026-12-19/sources/mlb/mlb-padres-2016-2026-pitching.json.gz",
+      "alternativeStats": {
+        "p_hits": [
+          131,
+          49,
+          551
+        ],
+        "p_baseOnBalls": [
+          53,
+          39,
+          165
+        ],
+        "p_runs": [
+          61,
+          25,
+          295
+        ]
+      },
+      "tidbit": "Kirby Yates struck out 286 batters in 183⅔ innings. Yu Darvish had 683 strikeouts in 651 innings: 14.0 versus 9.4 per nine innings.",
+      "tidbitSourceArtifacts": [
+        "drafts/requested-themes-2026-12-19/sources/mlb/mlb-padres-2016-2026-pitching.json.gz"
+      ],
+      "sourceKeys": [
+        "curated-2026-12-20/CURATED-MLB-034/q2"
+      ],
+      "sourceVersions": {
+        "curated-2026-12-20/CURATED-MLB-034/q2": "801d1acb9676a97d9b455ae31e36209a720490a1294f016bc740e112f9ca5014"
+      }
+    },
+    {
+      "type": "odd-one-out",
+      "answer": "Hits",
+      "rows": [
+        [
+          "",
+          "Xander Bogaerts",
+          "532"
+        ],
+        [
+          "",
+          "Manuel Margot",
+          "347"
+        ],
+        [
+          "",
+          "Yangervis Solarte",
+          "235"
+        ],
+        [
+          "",
+          "Juan Soto",
+          "199"
+        ]
+      ],
+      "year": "2016–2026",
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=byDateRange&group=hitting&startDate=2016-01-01&endDate=2026-12-31&teamId=135&sportIds=1&gameType=R&limit=5000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "questionNote": "Padres only · 2016–2026 regular seasons",
+      "detail": "Padres only · 2016–2026 regular seasons · Only production for this franchise in these seasons; other clubs and postseason games are excluded.",
+      "options": [],
+      "sourceQuery": "mlb-padres-2016-2026-hitting",
+      "statKey": "hits",
+      "playerIds": [
+        593428,
+        622534,
+        500208,
+        665742
+      ],
+      "oddPrompt": "Who had the fewest?",
+      "oddThreshold": "199",
+      "oddOut": {
+        "country": "José Azócar",
+        "flag": "",
+        "value": "89",
+        "rank": 5
+      },
+      "oddPlayerId": 640492,
+      "entityPlural": "players",
+      "sourceArtifact": "drafts/requested-themes-2026-12-19/sources/mlb/mlb-padres-2016-2026-hitting.json.gz",
+      "comparisonPrompt": "Who had the fewest?",
+      "comparisonOrderLabel": "Highest to lowest",
+      "tidbit": "Manuel Margot had more doubles than Juan Soto, 67 to 40, but fewer homers, 33 to 41. Juan Soto also had 2 triples, compared with Manuel Margot’s 19.",
+      "tidbitSourceArtifacts": [
+        "drafts/requested-themes-2026-12-19/sources/mlb/mlb-padres-2016-2026-hitting.json.gz"
+      ],
+      "sourceKeys": [
+        "curated-2026-12-20/CURATED-MLB-034/q3"
+      ],
+      "sourceVersions": {
+        "curated-2026-12-20/CURATED-MLB-034/q3": "382e727c42b91f64760ac1b2b4afb3316afa515d46af3462a7017e32caa84597"
+      }
+    },
+    {
+      "type": "ranking",
+      "answer": "Pitching appearances",
+      "rows": [
+        [
+          "",
+          "Robert Suarez",
+          "207"
+        ],
+        [
+          "",
+          "Joe Musgrove",
+          "98"
+        ],
+        [
+          "",
+          "Dylan Cease",
+          "65"
+        ],
+        [
+          "",
+          "Lucas Giolito",
+          "7"
+        ]
+      ],
+      "year": "2016–2026",
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=byDateRange&group=pitching&startDate=2016-01-01&endDate=2026-12-31&teamId=135&sportIds=1&gameType=R&limit=5000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "questionNote": "Padres only · 2016–2026 regular seasons",
+      "detail": "Padres only · 2016–2026 regular seasons · Only production for this franchise in these seasons; other clubs and postseason games are excluded.",
+      "options": [],
+      "sourceQuery": "mlb-padres-2016-2026-pitching",
+      "statKey": "p_gamesPlayed",
+      "playerIds": [
+        663158,
+        605397,
+        656302,
+        608337
+      ],
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "rankingTitle": "Pitching appearances · Padres only · 2016–2026 regular seasons",
+      "rankingPrompt": "Rank from highest to lowest",
+      "sourceArtifact": "drafts/requested-themes-2026-12-19/sources/mlb/mlb-padres-2016-2026-pitching.json.gz",
+      "tidbit": "Joe Musgrove started 97 of 98 appearances. Robert Suarez started 0 of 207; pitching appearances include both starts and outings in relief.",
+      "tidbitSourceArtifacts": [
+        "drafts/requested-themes-2026-12-19/sources/mlb/mlb-padres-2016-2026-pitching.json.gz"
+      ],
+      "sourceKeys": [
+        "curated-2026-12-20/CURATED-MLB-034/q4"
+      ],
+      "sourceVersions": {
+        "curated-2026-12-20/CURATED-MLB-034/q4": "af1b9bcadbb359698fa0c0f0ebab8fb054cc810de3dfb8ae16ee19e01a14d8d0"
+      }
+    },
+    {
+      "type": "country-board",
+      "answer": "Home runs",
+      "rows": [
+        [
+          "",
+          "Manny Machado",
+          "224",
+          1
+        ],
+        [
+          "",
+          "Fernando Tatis Jr.",
+          "177",
+          2
+        ],
+        [
+          "",
+          "Wil Myers",
+          "126",
+          3
+        ],
+        [
+          "",
+          "Hunter Renfroe",
+          "89",
+          4
+        ],
+        [
+          "",
+          "Jake Cronenworth",
+          "87",
+          5
+        ],
+        [
+          "",
+          "Eric Hosmer",
+          "69",
+          6
+        ],
+        [
+          "",
+          "Jackson Merrill",
+          "66",
+          7
+        ],
+        [
+          "",
+          "Trent Grisham",
+          "55",
+          8
+        ]
+      ],
+      "year": "2016–2026",
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=byDateRange&group=hitting&startDate=2016-01-01&endDate=2026-12-31&teamId=135&sportIds=1&gameType=R&limit=5000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "questionNote": "Padres only · 2016–2026 regular seasons",
+      "detail": "Padres only · 2016–2026 regular seasons · Only production for this franchise in these seasons; other clubs and postseason games are excluded.",
+      "options": [],
+      "sourceQuery": "mlb-padres-2016-2026-hitting",
+      "statKey": "homeRuns",
+      "playerIds": [
+        592518,
+        665487,
+        571976,
+        592669,
+        630105,
+        543333,
+        701538,
+        663757
+      ],
+      "boardLimit": 8,
+      "boardTitle": "Top 8 Padres players · home runs · Padres only · 2016–2026 regular seasons",
+      "prompt": "Name up to five of the top 8 Padres players for home runs in 2016–2026.",
+      "suggestions": false,
+      "entityPlural": "players",
+      "maxGuesses": 5,
+      "boardHintNote": "All ties at the cutoff are included.",
+      "sourceArtifact": "drafts/requested-themes-2026-12-19/sources/mlb/mlb-padres-2016-2026-hitting.json.gz",
+      "tidbit": "Hunter Renfroe averaged 2.10 bases per hit (654 from 311 hits); Eric Hosmer averaged 1.55. Hunter Renfroe hit 89 homers and Eric Hosmer hit 69.",
+      "tidbitSourceArtifacts": [
+        "drafts/requested-themes-2026-12-19/sources/mlb/mlb-padres-2016-2026-hitting.json.gz"
+      ],
+      "sourceKeys": [
+        "curated-2026-12-20/CURATED-MLB-034/q5"
+      ],
+      "sourceVersions": {
+        "curated-2026-12-20/CURATED-MLB-034/q5": "2040d32eec434f500e79c02f50a5d68cbe4527afbfc8052184f930450dcf5585"
+      }
+    }
+  ],
+  "aliases": {
+    "alfonso rivas": "alfonso rivas iii",
+    "carl edwards": "carl edwards jr",
+    "fernando tatis": "fernando tatis jr"
+  },
+  "gameFamily": "mlb",
+  "guessNames": [
+    "A.J. Ellis",
+    "Aaron Loup",
+    "Aaron Northcraft",
+    "Abraham Almonte",
+    "Adam Cimber",
+    "Adam Engel",
+    "Adam Frazier",
+    "Adam Mazur",
+    "Adam Rosales",
+    "Adam Warren",
+    "Adrian Morejon",
+    "Alek Jacob",
+    "Alex Dickerson",
+    "Alexei Ramirez",
+    "Alexi Amarista",
+    "Alfonso Rivas III",
+    "Allen Córdoba",
+    "Andrew Cashner",
+    "Andrés Muñoz",
+    "Austin Adams",
+    "Austin Allen",
+    "Austin Davis",
+    "Austin Hays",
+    "Austin Hedges",
+    "Austin Nola",
+    "B.J. Upton",
+    "Ben Gamel",
+    "Blake Hunt",
+    "Blake Snell",
+    "Brad Hand",
+    "Brad Wieck",
+    "Bradgley Rodriguez",
+    "Brandon Dixon",
+    "Brandon Drury",
+    "Brandon Lockridge",
+    "Brandon Maurer",
+    "Brandon Morrow",
+    "Brent Honeywell",
+    "Brent Rooker",
+    "Brett Kennedy",
+    "Brett Sullivan",
+    "Brett Wallace",
+    "Brian O'Grady",
+    "Bryan Hoeing",
+    "Bryan Mitchell",
+    "Bryce Johnson",
+    "Buddy Baumann",
+    "CJ Abrams",
+    "Cal Quantrill",
+    "Carl Edwards Jr.",
+    "Carlos Asuaje",
+    "Carlos Villanueva",
+    "Carter Capps",
+    "Casey Mize",
+    "Chandler Seagle",
+    "Chase Headley",
+    "Chase d'Arnaud",
+    "Chris Paddack",
+    "Christian Bethancourt",
+    "Christian Friedrich",
+    "Christian Villanueva",
+    "Clayton Richard",
+    "Colin Rea",
+    "Colten Brewer",
+    "Connor Joe",
+    "Cory Mazzoni",
+    "Cory Spangenberg",
+    "Craig Stammen",
+    "César Vargas",
+    "Dan Altavilla",
+    "Daniel Camarena",
+    "Daniel Hudson",
+    "David Bednar",
+    "David Dahl",
+    "David Morgan",
+    "David Peralta",
+    "Derek Norris",
+    "Dillon Overton",
+    "Dinelson Lamet",
+    "Domingo Tapia",
+    "Donovan Solano",
+    "Drew Carlton",
+    "Drew Pomeranz",
+    "Dustin Harris",
+    "Dusty Coleman",
+    "Dylan Cease",
+    "Eduarniel Núñez",
+    "Edward Olivares",
+    "Edwin Jackson",
+    "Eguy Rosario",
+    "Elias Díaz",
+    "Emilio Pagán",
+    "Enyel De Los Santos",
+    "Eric Hosmer",
+    "Eric Lauer",
+    "Eric Yardley",
+    "Erick Aybar",
+    "Erik Johnson",
+    "Esteury Ruiz",
+    "Ethan Salas",
+    "Fernando Rodney",
+    "Fernando Tatis Jr.",
+    "Franchy Cordero",
+    "Francisco Mejía",
+    "Franmil Reyes",
+    "Freddy Fermin",
+    "Freddy Galvis",
+    "Gage Workman",
+    "Garrett Cooper",
+    "Garrett Richards",
+    "Gary Sánchez",
+    "Gavin Sheets",
+    "Gerardo Reyes",
+    "Germán Márquez",
+    "Graham Pauley",
+    "Greg Allen",
+    "Greg Garcia",
+    "Griffin Canning",
+    "Ha-Seong Kim",
+    "Hunter Renfroe",
+    "Héctor Sánchez",
+    "Ian Kinsler",
+    "Ivan Castillo",
+    "JP Sears",
+    "Jabari Blash",
+    "Jackson Merrill",
+    "Jackson Wolf",
+    "Jacob Nix",
+    "Jake Arrieta",
+    "Jake Cronenworth",
+    "Jake Esch",
+    "Jake Marisnick",
+    "Jake Smith",
+    "James Norwood",
+    "James Shields",
+    "Jarred Cosart",
+    "Jase Bowen",
+    "Jason Adam",
+    "Jason Castro",
+    "Jason Heyward",
+    "Javy Guerra",
+    "Jemile Weeks",
+    "Jered Weaver",
+    "Jeremiah Estrada",
+    "Jhony Brito",
+    "Jhoulys Chacín",
+    "Ji Man Choi",
+    "Joe Musgrove",
+    "Joey Lucchesi",
+    "John Andreoli",
+    "Jon Jay",
+    "Jordan Lyles",
+    "Jorge Alfaro",
+    "Jorge Mateo",
+    "Jorge Ona",
+    "Jose Espada",
+    "Jose Iglesias",
+    "Josh Bell",
+    "Josh Hader",
+    "Josh Naylor",
+    "José A. Váldez",
+    "José Azócar",
+    "José Castillo",
+    "José Domínguez",
+    "José Pirela",
+    "José Rondon",
+    "José Ruiz",
+    "José Torres",
+    "Juan Soto",
+    "Jurickson Profar",
+    "Kazuhisa Makita",
+    "Keith Hessler",
+    "Keone Kela",
+    "Kevin Quackenbush",
+    "Kirby Yates",
+    "Kyle Hart",
+    "Kyle Higashioka",
+    "Kyle Lloyd",
+    "Kyle McGrath",
+    "Kyle Tyler",
+    "Leonel Campos",
+    "Logan Allen",
+    "Logan Gillaspie",
+    "Lucas Giolito",
+    "Luis Arraez",
+    "Luis Campusano",
+    "Luis García",
+    "Luis Liberato",
+    "Luis Patiño",
+    "Luis Perdomo",
+    "Luis Rengifo",
+    "Luis Sardinas",
+    "Luis Torrens",
+    "Luis Urías",
+    "Luke Voit",
+    "MacKenzie Gore",
+    "Manny Machado",
+    "Manuel Margot",
+    "Mark Melancon",
+    "Martín Maldonado",
+    "Martín Pérez",
+    "Mason McCoy",
+    "Mason Miller",
+    "Mason Thompson",
+    "Matt Beaty",
+    "Matt Carpenter",
+    "Matt Kemp",
+    "Matt Strahm",
+    "Matt Szczur",
+    "Matt Thornton",
+    "Matt Waldron",
+    "Matt Wisler",
+    "Matthew Batten",
+    "Michael King",
+    "Michael Kirkman",
+    "Michael Wacha",
+    "Michel Baez",
+    "Miguel Andujar",
+    "Miguel Díaz",
+    "Mike Clevinger",
+    "Mitch Moreland",
+    "Nabil Crismatt",
+    "Nelson Cruz",
+    "Nestor Cortes",
+    "Nick Ahmed",
+    "Nick Castellanos",
+    "Nick Hernandez",
+    "Nick Margevicius",
+    "Nick Martinez",
+    "Nick Martini",
+    "Nick Noonan",
+    "Nick Pivetta",
+    "Nick Ramirez",
+    "Nick Solak",
+    "Nomar Mazara",
+    "Omar Cruz",
+    "Oscar Gonzalez",
+    "Oswaldo Arcia",
+    "Patrick Kivlehan",
+    "Paul Clemens",
+    "Pedro Avila",
+    "Phil Hughes",
+    "Phil Maton",
+    "Pierce Johnson",
+    "Raffy Lopez",
+    "Ramón Laureano",
+    "Randy Vásquez",
+    "Ray Kerr",
+    "Reiss Knehr",
+    "Rich Hill",
+    "Robbie Erlin",
+    "Robbie Ray",
+    "Robert Stock",
+    "Robert Suarez",
+    "Robinson Canó",
+    "Rocky Gale",
+    "Rodolfo Durán",
+    "Ron Marinaccio",
+    "Ronald Bolaños",
+    "Ross Detwiler",
+    "Rougned Odor",
+    "Rowan Wick",
+    "Ryan Bergert",
+    "Ryan Buchter",
+    "Ryan O'Hearn",
+    "Ryan Schimpf",
+    "Ryan Weathers",
+    "Samad Taylor",
+    "Scott Barlow",
+    "Sean Manaea",
+    "Sean Reynolds",
+    "Sergio Alcántara",
+    "Seth Lugo",
+    "Seth Mejias-Brean",
+    "Shaun Anderson",
+    "Stephen Kolek",
+    "Steven Wilson",
+    "Sung-Mun Song",
+    "Tanner Scott",
+    "Tayler Scott",
+    "Taylor Kohlwey",
+    "Taylor Rogers",
+    "Taylor Williams",
+    "Tim Hill",
+    "Tim Melville",
+    "Tirso Ornelas",
+    "Tom Cosgrove",
+    "Tommy Pham",
+    "Travis Jankowski",
+    "Travis Wood",
+    "Trayce Thompson",
+    "Trent Grisham",
+    "Trenton Brooks",
+    "Trevor Cahill",
+    "Trevor Rosenthal",
+    "Trey Wingenter",
+    "Tucupita Marcano",
+    "Ty France",
+    "Tyler Wade",
+    "Tyler Webb",
+    "Tyron Guerrero",
+    "Tyson Ross",
+    "Victor Caratini",
+    "Vince Velasquez",
+    "Walker Buehler",
+    "Walker Lockett",
+    "Wandy Peralta",
+    "Webster Rivas",
+    "Wil Myers",
+    "Will Wagner",
+    "Xander Bogaerts",
+    "Yangervis Solarte",
+    "Yu Darvish",
+    "Yuki Matsui",
+    "Yuli Gurriel",
+    "Zach Davies",
+    "Zach Lee"
+  ]
+}

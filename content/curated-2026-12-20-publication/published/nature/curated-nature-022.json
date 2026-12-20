@@ -1,0 +1,401 @@
+{
+  "id": "CURATED-NATURE-022",
+  "revision": 4,
+  "gameFamily": "nature-science",
+  "area": "Nature & Science",
+  "theme": "Electricity",
+  "entity": "answer",
+  "entities": "answers",
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "What do these numbers measure for each power source?",
+      "answer": "Voltage",
+      "questionNote": "Nominal reference ratings · US wall supply · batteries/USB use DC, wall outlet uses AC",
+      "options": [
+        "Voltage",
+        "Energy stored in watt-hours",
+        "Maximum current in amps",
+        "Frequency in hertz"
+      ],
+      "rows": [
+        [
+          "",
+          "AA alkaline cell",
+          "1.5"
+        ],
+        [
+          "",
+          "Classic USB supply",
+          "5.0"
+        ],
+        [
+          "",
+          "Car starter battery",
+          "12.0"
+        ],
+        [
+          "",
+          "US wall outlet",
+          "120.0"
+        ]
+      ],
+      "source": "https://users.ece.utexas.edu/~valvano/EE445L/ebook/Chapter6_SystemComponents.htm",
+      "attribution": "University of Texas electrical-engineering text; Energizer AA datasheet",
+      "detail": "These are voltage ratings: an alkaline AA cell is nominally 1.5 V, classic USB supplies 5 V, a car starter battery is nominally 12 V, and a US wall supply is nominally 120 V AC. The wall figure is an AC reference; the others are DC. Actual battery voltage changes with age and load.",
+      "year": "",
+      "hideRows": false,
+      "reviewScope": "Private final curation candidate; not independently approved",
+      "clue": "What do these numbers measure for each power source?",
+      "additionalSources": [
+        {
+          "url": "https://data.energizer.com/pdfs/E91NA0426.pdf#page=1",
+          "label": "Energizer April 2026 · AA nominal 1.5 V"
+        }
+      ],
+      "tidbit": "A nominal battery rating is a reference value rather than a promise of constant voltage. As a battery ages and supplies a load, its measured voltage can change.",
+      "sourceKeys": [
+        "curated-2026-12-20/CURATED-NATURE-022/q1"
+      ],
+      "sourceVersions": {
+        "curated-2026-12-20/CURATED-NATURE-022/q1": "cfcc89460cb4e9703959cf78482def541ac5f46442f4d6389f480eab7556d2aa"
+      }
+    },
+    {
+      "type": "choice",
+      "prompt": "Why is a bird usually safe when both feet touch the same bare power line?",
+      "answer": "There’s little voltage between its feet",
+      "questionNote": "",
+      "options": [
+        "There’s little voltage between its feet",
+        "Its feathers conduct away all current",
+        "Its feet have no electrical resistance",
+        "The line carries current only when grounded"
+      ],
+      "rows": [],
+      "source": "https://van.physics.illinois.edu/ask/listing/14603",
+      "attribution": "University of Illinois Physics Van · Like a Bird on a Wire",
+      "detail": "A good metal wire can carry substantial current with only a small voltage change along a short section. The bird’s feet therefore sit at nearly the same potential, so little current passes through its body. Touching a different wire or the ground can create a much larger potential difference. The voltage is small here, not necessarily exactly zero.",
+      "year": "",
+      "hideRows": true,
+      "clue": "Why is a bird usually safe when both feet touch the same bare power line?",
+      "reviewScope": "Private final curation candidate; not independently approved",
+      "tidbit": "Current in a wire does not make every nearby path equally dangerous. What matters for the bird is the voltage difference across its body, rather than the wire’s voltage relative to the ground.",
+      "sourceKeys": [
+        "curated-2026-12-20/CURATED-NATURE-022/q2"
+      ],
+      "sourceVersions": {
+        "curated-2026-12-20/CURATED-NATURE-022/q2": "eebc123ec5806f664d4a2180482d1642086b818f22526a5dd3cb3f90141c1ba7"
+      }
+    },
+    {
+      "type": "odd-one-out",
+      "prompt": "Four normally spin a generator to produce electricity. Which is the odd one out?",
+      "answer": "Photovoltaic panel",
+      "questionNote": "",
+      "options": [],
+      "rows": [
+        [
+          "",
+          "Coal plant",
+          "Fits"
+        ],
+        [
+          "",
+          "Nuclear plant",
+          "Fits"
+        ],
+        [
+          "",
+          "Gas turbine",
+          "Fits"
+        ],
+        [
+          "",
+          "Wind turbine",
+          "Fits"
+        ]
+      ],
+      "source": "https://www.eia.gov/energyexplained/electricity/how-electricity-is-generated.php",
+      "attribution": "US Energy Information Administration · electricity generation",
+      "detail": "A photovoltaic cell converts light directly into electricity. The other four turn a shaft.",
+      "year": "",
+      "oddOut": {
+        "country": "Photovoltaic panel",
+        "flag": "",
+        "value": "Exception"
+      },
+      "oddRule": "Four normally spin a generator to produce electricity. Which is the odd one out?",
+      "comparisonPrompt": "Four normally spin a generator to produce electricity. Which is the odd one out?",
+      "comparisonResult": "A photovoltaic cell converts light directly into electricity. The other four turn a shaft.",
+      "clue": "Four normally spin a generator to produce electricity. Which is the odd one out?",
+      "reviewScope": "Private final curation candidate; not independently approved",
+      "tidbit": "Electricity can be generated without moving parts. A photovoltaic cell converts light directly, while the other examples first turn a shaft connected to a generator.",
+      "sourceKeys": [
+        "curated-2026-12-20/CURATED-NATURE-022/q3"
+      ],
+      "sourceVersions": {
+        "curated-2026-12-20/CURATED-NATURE-022/q3": "c87ebaab25e4bf2363dbffcf6cfe37a120bd31eb88fa9bf82efe499b45edf0c3"
+      }
+    },
+    {
+      "type": "ranking",
+      "prompt": "Rank these household appliances by the published power reference, highest first.",
+      "answer": "Household power ratings",
+      "questionNote": "DOE-hosted education reference · average figures, not every model · watts",
+      "options": [],
+      "rows": [
+        [
+          "",
+          "Microwave",
+          "1,450 W"
+        ],
+        [
+          "",
+          "Dishwasher",
+          "1,300 W"
+        ],
+        [
+          "",
+          "Toaster",
+          "1,150 W"
+        ],
+        [
+          "",
+          "Coffee maker",
+          "900 W"
+        ]
+      ],
+      "source": "https://www1.eere.energy.gov/education/pdfs/lesson301.pdf#page=48",
+      "attribution": "University of Northern Iowa · Energy Efficiency at Home · DOE-hosted reference",
+      "detail": "The module’s Average Rating of Common Household Appliances table lists microwave 1,450 W, dishwasher 1,300 W, toaster 1,150 W and coffee maker 900 W. This is one published teaching reference, preserved in a 2010 capture; actual appliances vary. Power while operating is different from total energy used over a day.",
+      "year": "",
+      "rankingTitle": "Household power ratings",
+      "rankingDirection": "descending",
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "clue": "Rank these household appliances by the published power reference, highest first.",
+      "rankingPrompt": "Put the highest power rating first",
+      "direction": "descending",
+      "reviewScope": "Private final curation candidate; not independently approved",
+      "tidbit": "Power and daily energy use answer different questions. Total energy also depends on running time, so a brief high-power job can use less energy than a lower-power device left on much longer.",
+      "sourceKeys": [
+        "curated-2026-12-20/CURATED-NATURE-022/q4"
+      ],
+      "sourceVersions": {
+        "curated-2026-12-20/CURATED-NATURE-022/q4": "d0bf9a9187d1e6d001e51ddba841b05f08f3272c095cf3742096f0f44ec61951"
+      }
+    },
+    {
+      "type": "country-board",
+      "prompt": "Name the five major renewable-energy groups in the EIA guide.",
+      "answer": "Name the five major renewable-energy groups in the EIA guide.",
+      "questionNote": "",
+      "options": [],
+      "rows": [
+        [
+          "",
+          "Solar",
+          ""
+        ],
+        [
+          "",
+          "Wind",
+          ""
+        ],
+        [
+          "",
+          "Hydropower",
+          ""
+        ],
+        [
+          "",
+          "Geothermal",
+          ""
+        ],
+        [
+          "",
+          "Biomass",
+          ""
+        ]
+      ],
+      "source": "https://www.eia.gov/energyexplained/what-is-energy/sources-of-energy.php",
+      "attribution": "US Energy Information Administration",
+      "detail": "The EIA introductory guide names five major groups: solar, wind, hydropower, geothermal and biomass. Wood, plant fuels and biogas fit biomass. The EIA Hydropower explained section includes tidal power, wave power and ocean thermal energy conversion (OTEC), so those technologies share the hydropower slot here. This follows the guide’s broad grouping; it is not a separate slot for every renewable technology.",
+      "year": "",
+      "boardLimit": 5,
+      "unrankedBoard": true,
+      "hideBoardValues": true,
+      "boardTitle": "Name the five major renewable-energy groups in the EIA guide.",
+      "boardClues": [],
+      "boardContext": "EIA’s five major source groups · related technologies share their source group’s slot",
+      "suggestions": false,
+      "closedSetReason": "Source-defined set for review.",
+      "reviewScope": "Private final curation candidate; not independently approved",
+      "clue": "Name the five major renewable-energy groups in the EIA guide.",
+      "guessNames": [
+        "Solar",
+        "Wind",
+        "Hydropower",
+        "Geothermal",
+        "Biomass",
+        "Nuclear",
+        "Coal",
+        "Oil",
+        "Natural gas",
+        "Uranium",
+        "Petroleum",
+        "Hydrogen",
+        "Salinity gradient",
+        "Energy efficiency"
+      ],
+      "aliases": {
+        "solar energy": "solar",
+        "solar power": "solar",
+        "photovoltaic": "solar",
+        "photovoltaics": "solar",
+        "pv": "solar",
+        "wind power": "wind",
+        "wind energy": "wind",
+        "hydroelectric": "hydropower",
+        "hydroelectricity": "hydropower",
+        "hydro": "hydropower",
+        "water power": "hydropower",
+        "tidal": "hydropower",
+        "tidal power": "hydropower",
+        "tidal energy": "hydropower",
+        "tide": "hydropower",
+        "tides": "hydropower",
+        "wave": "hydropower",
+        "waves": "hydropower",
+        "wave power": "hydropower",
+        "wave energy": "hydropower",
+        "marine hydrokinetic": "hydropower",
+        "geothermal energy": "geothermal",
+        "geothermal heat": "geothermal",
+        "geothermal power": "geothermal",
+        "wood": "biomass",
+        "wood waste": "biomass",
+        "biofuel": "biomass",
+        "biofuels": "biomass",
+        "biogas": "biomass",
+        "landfill gas": "biomass",
+        "ethanol": "biomass",
+        "crop waste": "biomass",
+        "ocean thermal": "hydropower",
+        "ocean thermal energy": "hydropower",
+        "ocean thermal energy conversion": "hydropower",
+        "otec": "hydropower"
+      },
+      "literalAliases": {},
+      "askForDetail": [
+        "hydrogen",
+        "green hydrogen",
+        "salinity gradient",
+        "blue energy",
+        "energy efficiency",
+        "conservation"
+      ],
+      "additionalSources": [
+        {
+          "url": "https://www.eia.gov/kids/energy-sources/hydropower/",
+          "label": "EIA Energy Kids · includes tidal and wave power"
+        },
+        {
+          "url": "https://www.eia.gov/energyexplained/biomass/index.php",
+          "label": "EIA · biomass types and photosynthesis"
+        },
+        {
+          "url": "https://www.eia.gov/tools/glossary/?id=R",
+          "label": "EIA glossary · broader renewable-resource list"
+        },
+        {
+          "url": "https://www.eia.gov/energyexplained/hydropower/",
+          "label": "EIA · hydropower and the solar-driven water cycle"
+        },
+        {
+          "url": "https://www.eia.gov/energyexplained/hydropower/ocean-thermal-energy-conversion.php",
+          "label": "EIA Hydropower explained · ocean thermal energy conversion"
+        }
+      ],
+      "tidbit": "Several renewable sources trace energy back to sunlight through uneven heating, the water cycle or plant growth. Geothermal energy instead draws on heat inside Earth.",
+      "sourceKeys": [
+        "curated-2026-12-20/CURATED-NATURE-022/q5"
+      ],
+      "sourceVersions": {
+        "curated-2026-12-20/CURATED-NATURE-022/q5": "cfe73fdc0bb8dd5f8e36d776ddf3e85f6a352109367146a2ba60732f94d90051"
+      }
+    }
+  ],
+  "guessNames": [
+    "Solar",
+    "Wind",
+    "Hydropower",
+    "Geothermal",
+    "Biomass",
+    "Nuclear",
+    "Coal",
+    "Oil",
+    "Natural gas",
+    "Uranium",
+    "Petroleum",
+    "Hydrogen",
+    "Salinity gradient",
+    "Energy efficiency"
+  ],
+  "aliases": {
+    "solar energy": "solar",
+    "solar power": "solar",
+    "photovoltaic": "solar",
+    "photovoltaics": "solar",
+    "pv": "solar",
+    "wind power": "wind",
+    "wind energy": "wind",
+    "hydroelectric": "hydropower",
+    "hydroelectricity": "hydropower",
+    "hydro": "hydropower",
+    "water power": "hydropower",
+    "tidal": "hydropower",
+    "tidal power": "hydropower",
+    "tidal energy": "hydropower",
+    "tide": "hydropower",
+    "tides": "hydropower",
+    "wave": "hydropower",
+    "waves": "hydropower",
+    "wave power": "hydropower",
+    "wave energy": "hydropower",
+    "marine hydrokinetic": "hydropower",
+    "geothermal energy": "geothermal",
+    "geothermal heat": "geothermal",
+    "geothermal power": "geothermal",
+    "wood": "biomass",
+    "wood waste": "biomass",
+    "biofuel": "biomass",
+    "biofuels": "biomass",
+    "biogas": "biomass",
+    "landfill gas": "biomass",
+    "ethanol": "biomass",
+    "crop waste": "biomass",
+    "ocean thermal": "hydropower",
+    "ocean thermal energy": "hydropower",
+    "ocean thermal energy conversion": "hydropower",
+    "otec": "hydropower"
+  },
+  "group": "Everyday physics",
+  "extraPhrases": [
+    "bio energy",
+    "biogas",
+    "biomass power",
+    "hydraulic power",
+    "hydro electricity",
+    "hydroelectric energy",
+    "water energy"
+  ],
+  "category": "nature",
+  "editorialNotes": "Keep voltage recognition, the bird-on-a-wire explanation and direct-light generation. Repair the uncertain appliance ranking with a single documented reference and preserve the complete five-group EIA ending with fair tidal/wave aliases. Natural five-group exception, with biomass the likely harder fifth. Solar and wind are the two earlier final answers. Valid renewable technologies outside this introductory model are ambiguity-protected. The appliance values are an explicitly historical teaching reference, not claimed as the latest 2026 appliance survey; the voltage/bird pair should be reviewed for whether a four-round version is tighter.",
+  "literalAliases": {}
+}

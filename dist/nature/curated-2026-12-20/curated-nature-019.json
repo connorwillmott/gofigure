@@ -1,0 +1,330 @@
+{
+  "id": "CURATED-NATURE-019",
+  "revision": 4,
+  "gameFamily": "nature-science",
+  "area": "Nature & Science",
+  "theme": "Heat",
+  "entity": "answer",
+  "entities": "answers",
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "What do these temperatures in °C represent at normal air pressure?",
+      "answer": "Boiling points",
+      "questionNote": "Pure substances · about one atmosphere · values rounded to nearest°C",
+      "options": [
+        "Boiling points",
+        "Freezing points",
+        "Critical temperatures",
+        "Ignition temperatures"
+      ],
+      "rows": [
+        [
+          "",
+          "Oxygen",
+          "−183"
+        ],
+        [
+          "",
+          "Pure water",
+          "100"
+        ],
+        [
+          "",
+          "Ethanol",
+          "78"
+        ],
+        [
+          "",
+          "Nitrogen",
+          "−196"
+        ]
+      ],
+      "source": "https://periodic-table.rsc.org/element/7/nitrogen",
+      "attribution": "Royal Society of Chemistry; NIST; OpenStax reference values",
+      "detail": "These are rounded normal boiling points: oxygen−183°C, pure water 100°C, ethanol 78°C and nitrogen−196°C. They describe pure substances near one atmosphere; changing pressure can change the boiling temperature. Nitrogen and oxygen therefore remain gases in an ordinary room.",
+      "year": "",
+      "hideRows": false,
+      "reviewScope": "Private final curation candidate; not independently approved",
+      "clue": "What do these temperatures in °C represent at normal air pressure?",
+      "additionalSources": [
+        {
+          "url": "https://periodic-table.rsc.org/element/8/oxygen",
+          "label": "Oxygen boiling point−182.962°C"
+        },
+        {
+          "url": "https://tsapps.nist.gov/srmext/msds/1828a-MSDS.pdf#page=2",
+          "label": "Pure ethanol normal boiling point78°C"
+        },
+        {
+          "url": "https://openstax.org/books/physics/pages/11-3-phase-change-and-latent-heat",
+          "label": "Water normal boiling point100°C"
+        }
+      ],
+      "tidbit": "A normal boiling point is a pressure-specific reference. Oxygen and nitrogen boil at temperatures far below a household room, explaining why their liquid forms cannot simply sit in an open kitchen.",
+      "sourceKeys": [
+        "curated-2026-12-20/CURATED-NATURE-019/q1"
+      ],
+      "sourceVersions": {
+        "curated-2026-12-20/CURATED-NATURE-019/q1": "692a409b468a3338bfac46cb08074a39b3c4d83400046dff881292db35c600ee"
+      }
+    },
+    {
+      "type": "choice",
+      "prompt": "Why does a wool blanket help you stay warm in a cool room?",
+      "answer": "It slows heat transfer from your body to the cooler surroundings",
+      "questionNote": "",
+      "options": [
+        "It slows heat transfer from your body to the cooler surroundings",
+        "It makes sweat evaporate much faster from the skin",
+        "It conducts body heat into the room more efficiently",
+        "It absorbs a supply of cold before the cold reaches your body"
+      ],
+      "rows": [],
+      "source": "https://bsesc.energy.gov/energy-basics/heat-flow",
+      "attribution": "US Department of Energy · insulation and heat-flow principles",
+      "detail": "Insulation slows heat transfer rather than supplying a heater. Air held in small spaces in a wool blanket helps reduce heat loss from a warmer body to cooler surroundings. The same general principle lets insulation slow heat entering something colder than the room.",
+      "year": "",
+      "hideRows": true,
+      "clue": "Why does a wool blanket help you stay warm in a cool room?",
+      "reviewScope": "Private final curation candidate; not independently approved",
+      "tidbit": "Insulation works in either direction. It can slow heat leaving a warm body or slow heat entering cold food, depending on which side starts warmer.",
+      "sourceKeys": [
+        "curated-2026-12-20/CURATED-NATURE-019/q2"
+      ],
+      "sourceVersions": {
+        "curated-2026-12-20/CURATED-NATURE-019/q2": "baf9c7d1dc5da8da068e7a42f62ad40c67acbd0b5bfd2135fe9c0d6d6f92cca8"
+      }
+    },
+    {
+      "type": "odd-one-out",
+      "prompt": "Four need matter to carry heat from place to place. Which is the odd one out?",
+      "answer": "Sunlight warming Earth",
+      "questionNote": "",
+      "options": [],
+      "rows": [
+        [
+          "",
+          "Conduction in copper",
+          "Fits"
+        ],
+        [
+          "",
+          "Convection in water",
+          "Fits"
+        ],
+        [
+          "",
+          "Warm air rising",
+          "Fits"
+        ],
+        [
+          "",
+          "Conduction through glass",
+          "Fits"
+        ]
+      ],
+      "source": "https://bsesc.energy.gov/energy-basics/heat-flow",
+      "attribution": "US Department of Energy · heat-flow mechanisms",
+      "detail": "Thermal radiation can cross empty space. Conduction through copper or glass requires matter, and convection in water or rising warm air requires moving material.",
+      "year": "",
+      "oddOut": {
+        "country": "Sunlight warming Earth",
+        "flag": "",
+        "value": "Exception"
+      },
+      "oddRule": "Four need matter to carry heat from place to place. Which is the odd one out?",
+      "comparisonPrompt": "Four need matter to carry heat from place to place. Which is the odd one out?",
+      "comparisonResult": "Radiation crosses empty space. The others need moving material or interactions between particles.",
+      "clue": "Four need matter to carry heat from place to place. Which is the odd one out?",
+      "reviewScope": "Private final curation candidate; not independently approved",
+      "tidbit": "The Sun can warm Earth across the near-vacuum of space. Radiation carries energy without a moving fluid or a chain of direct contacts between material particles.",
+      "sourceKeys": [
+        "curated-2026-12-20/CURATED-NATURE-019/q3"
+      ],
+      "sourceVersions": {
+        "curated-2026-12-20/CURATED-NATURE-019/q3": "2c78b7967ca2627fc93eb66c2c2a231f9b028004116122880656f8dd18c9725e"
+      }
+    },
+    {
+      "type": "ranking",
+      "prompt": "Rank the substances by the heat needed to warm one gram by 1°C, most first.",
+      "answer": "Specific heat capacity",
+      "questionNote": "One gram of each substance ·25°C and 1 bar · J per gram per°C",
+      "options": [],
+      "rows": [
+        [
+          "",
+          "Liquid water",
+          "4.184 J/(g·°C)"
+        ],
+        [
+          "",
+          "Liquid ethanol",
+          "2.376 J/(g·°C)"
+        ],
+        [
+          "",
+          "Aluminium",
+          "0.897 J/(g·°C)"
+        ],
+        [
+          "",
+          "Copper",
+          "0.385 J/(g·°C)"
+        ]
+      ],
+      "source": "https://openstax.org/books/chemistry-atoms-first-2e/pages/9-1-energy-basics",
+      "attribution": "OpenStax Chemistry: Atoms First 2e · Table 9.1",
+      "detail": "At 25°C and 1 bar, the reference specific heats are liquid water 4.184, liquid ethanol 2.376, aluminium 0.897 and copper 0.385 J/(g·°C). The comparison uses equal mass, not equal volume. A larger sample of the same material has a larger total heat capacity without a different specific heat.",
+      "year": "",
+      "rankingTitle": "Specific heat capacity",
+      "rankingDirection": "descending",
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "reviewScope": "Private final curation candidate; not independently approved",
+      "clue": "Rank the substances by the heat needed to warm one gram by 1°C, most first.",
+      "rankingPrompt": "Put the greatest heat needed first",
+      "tidbit": "Specific heat compares equal masses. Under this reference, a gram of water needs more than ten times as much energy as a gram of copper for the same temperature rise.",
+      "sourceKeys": [
+        "curated-2026-12-20/CURATED-NATURE-019/q4"
+      ],
+      "sourceVersions": {
+        "curated-2026-12-20/CURATED-NATURE-019/q4": "420702ac92aaa72c62096836c04494cb6e6f1b6f1cb93c7c6cbc8ea313169c50"
+      }
+    },
+    {
+      "type": "country-board",
+      "prompt": "Find up to 5 of 6 answers",
+      "clue": "Find up to 5 of 6 answers",
+      "answer": "Name five changes of state between solids, liquids and gases.",
+      "boardTitle": "Name five changes of state between solids, liquids and gases.",
+      "questionNote": "",
+      "rows": [
+        [
+          "",
+          "Melting",
+          ""
+        ],
+        [
+          "",
+          "Freezing",
+          ""
+        ],
+        [
+          "",
+          "Vaporization",
+          ""
+        ],
+        [
+          "",
+          "Condensation",
+          ""
+        ],
+        [
+          "",
+          "Sublimation",
+          ""
+        ],
+        [
+          "",
+          "Deposition",
+          ""
+        ]
+      ],
+      "options": [],
+      "detail": "There are six directed changes among the three states: solid→liquid melting, liquid→solid freezing, liquid→gas vaporization, gas→liquid condensation, solid→gas sublimation and gas→solid deposition. Boiling and evaporation share the vaporization slot. Frost can form by deposition without a liquid stage. Changes involving plasma lie outside this explicitly three-state model.",
+      "year": "",
+      "boardLimit": 6,
+      "unrankedBoard": true,
+      "hideBoardValues": true,
+      "boardClues": [],
+      "boardContext": "Six directions between solid, liquid and gas · boiling/evaporation share one slot · plasma excluded",
+      "suggestions": false,
+      "askForDetail": [
+        "crystallisation",
+        "crystallization"
+      ],
+      "source": "https://openstax.org/books/physics/pages/11-3-phase-change-and-latent-heat",
+      "attribution": "OpenStax Physics · phase changes",
+      "guessNames": [
+        "Melting",
+        "Freezing",
+        "Vaporization",
+        "Condensation",
+        "Sublimation",
+        "Deposition",
+        "Combustion",
+        "Dissolving",
+        "Ionisation",
+        "Recombination",
+        "Expansion",
+        "Crystallisation",
+        "Heating",
+        "Cooling"
+      ],
+      "aliases": {
+        "vaporisation": "vaporization",
+        "evaporation": "vaporization",
+        "evaporating": "vaporization",
+        "boiling": "vaporization",
+        "boil": "vaporization",
+        "liquefaction": "condensation",
+        "solidification": "freezing",
+        "solidifying": "freezing",
+        "fusion": "melting",
+        "desublimation": "deposition",
+        "desublimating": "deposition",
+        "subliming": "sublimation"
+      },
+      "literalAliases": {},
+      "reviewScope": "Private final curation candidate; not independently approved",
+      "tidbit": "Some changes bypass the liquid state entirely. Dry ice can go straight from solid to gas, while frost can form when water vapour becomes solid directly.",
+      "sourceKeys": [
+        "curated-2026-12-20/CURATED-NATURE-019/q5"
+      ],
+      "sourceVersions": {
+        "curated-2026-12-20/CURATED-NATURE-019/q5": "b2c11c28cb3c4d707cb7d3979ee235d3742a108dfcb0c95e95c0cfcd70d0cd15"
+      }
+    }
+  ],
+  "guessNames": [
+    "Melting",
+    "Freezing",
+    "Vaporization",
+    "Condensation",
+    "Sublimation",
+    "Deposition",
+    "Combustion",
+    "Dissolving",
+    "Ionisation",
+    "Recombination",
+    "Expansion",
+    "Crystallisation",
+    "Heating",
+    "Cooling"
+  ],
+  "aliases": {
+    "vaporisation": "vaporization",
+    "evaporation": "vaporization",
+    "evaporating": "vaporization",
+    "boiling": "vaporization",
+    "boil": "vaporization",
+    "liquefaction": "condensation",
+    "solidification": "freezing",
+    "solidifying": "freezing",
+    "fusion": "melting",
+    "desublimation": "deposition",
+    "desublimating": "deposition",
+    "subliming": "sublimation"
+  },
+  "group": "Everyday physics",
+  "literalAliases": {},
+  "extraPhrases": [],
+  "category": "nature",
+  "editorialNotes": "Rescue the natural six-phase-change ending with a distinct insulation question and a common-reference specific-heat ranking. This replaces the Human Body metal/wood repeat and the already-published melting-point ranking. Natural six-answer exception. Boiling/vaporization and freezing are the only two earlier final labels, including the wrong answer option. The insulation MC is deliberately accessible and may be the four-round-removal candidate if independent players find it adds too little."
+}

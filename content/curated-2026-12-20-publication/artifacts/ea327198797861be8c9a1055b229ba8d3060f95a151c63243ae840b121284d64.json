@@ -1,0 +1,541 @@
+{
+  "schemaVersion": 1,
+  "revision": 1,
+  "id": "REQUESTED-WORLD-BORDERS",
+  "themeId": "requested-borders",
+  "theme": "Borders",
+  "status": "draft",
+  "questions": [
+    {
+      "totalMeasure": false,
+      "type": "choice",
+      "answer": "Land neighbours",
+      "rows": [
+        [
+          "🇩🇪",
+          "Germany",
+          "9",
+          1
+        ],
+        [
+          "🇱🇺",
+          "Luxembourg",
+          "3",
+          2
+        ],
+        [
+          "🇵🇹",
+          "Portugal",
+          "1",
+          3
+        ],
+        [
+          "🇵🇱",
+          "Poland",
+          "7",
+          4
+        ],
+        [
+          "🇨🇿",
+          "Czech Republic (Czechia)",
+          "4",
+          5
+        ],
+        [
+          "🇦🇹",
+          "Austria",
+          "8",
+          6
+        ],
+        [
+          "🇸🇰",
+          "Slovakia",
+          "5",
+          7
+        ],
+        [
+          "🇳🇿",
+          "New Zealand",
+          "0",
+          8
+        ]
+      ],
+      "year": "2026",
+      "source": "https://www.tatsachen-ueber-deutschland.de/sites/default/files/2026-03/Facts-about-Germany_Collection_2026-03.pdf",
+      "attribution": "Primary sources in private evidence manifest",
+      "detail": "Distinct sovereign states sharing a land boundary with the country. A shared lake or river boundary counts. Maritime-only neighbours do not. Selected current-border examples, not a global ranking.",
+      "indicatorCode": "REQUESTED.BORDERS.land_neighbours",
+      "options": [
+        "Land neighbours",
+        "Sea neighbours",
+        "Countries sharing a currency",
+        "Countries in a passport-free zone"
+      ],
+      "questionNote": "Country examples · Number of countries",
+      "unitFormat": {
+        "prefix": "",
+        "suffix": "",
+        "hideInQuestion": false
+      },
+      "metricFamily": "borders",
+      "sourceScope": "world",
+      "sourceMetric": "land_neighbours",
+      "rankingTitle": "Land neighbours",
+      "clueSample": true,
+      "sourceLinks": [
+        {
+          "label": "Germany",
+          "url": "https://www.tatsachen-ueber-deutschland.de/sites/default/files/2026-03/Facts-about-Germany_Collection_2026-03.pdf"
+        },
+        {
+          "label": "Luxembourg",
+          "url": "https://luxembourg.public.lu/en/society-and-culture/territoire-et-climat/territoire.html"
+        },
+        {
+          "label": "Portugal",
+          "url": "https://www.visitportugal.com/en/content/about-portugal"
+        },
+        {
+          "label": "Poland",
+          "url": "https://www.gov.pl/web/civilservice/basic-information-about-poland"
+        },
+        {
+          "label": "Czech Republic (Czechia)",
+          "url": "https://mzv.gov.cz/ankara/en/general_information_about_the_czech/geographic_location.html"
+        },
+        {
+          "label": "Austria",
+          "url": "https://www.bmwet.gv.at/en/Topics/Technical-Matters-and-Surveying/StateBorder.html"
+        },
+        {
+          "label": "Slovakia",
+          "url": "https://www.minv.sk/swift_data/source/policia/fsj/mv/ANNEX%2034.pdf"
+        },
+        {
+          "label": "New Zealand",
+          "url": "https://teara.govt.nz/en/foreign-policy-and-diplomatic-representation/print"
+        }
+      ],
+      "explanation": "Landlocked Luxembourg has three land neighbours but no sea neighbours. Several examples share the euro and the Schengen area, so those memberships would not produce such different counts."
+    },
+    {
+      "totalMeasure": false,
+      "type": "choice",
+      "answer": "Destinations without a prior visa",
+      "rows": [
+        [
+          "🇸🇬",
+          "Singapore",
+          "193",
+          1
+        ],
+        [
+          "🇨🇳",
+          "China",
+          "82",
+          2
+        ],
+        [
+          "🇫🇯",
+          "Fiji",
+          "86",
+          3
+        ],
+        [
+          "🇰🇪",
+          "Kenya",
+          "69",
+          4
+        ],
+        [
+          "🇧🇼",
+          "Botswana",
+          "80",
+          5
+        ],
+        [
+          "🇳🇦",
+          "Namibia",
+          "72",
+          6
+        ],
+        [
+          "🇱🇸",
+          "Lesotho",
+          "72",
+          7
+        ],
+        [
+          "🇮🇩",
+          "Indonesia",
+          "70",
+          8
+        ],
+        [
+          "🇲🇦",
+          "Morocco",
+          "69",
+          9
+        ],
+        [
+          "🇹🇭",
+          "Thailand",
+          "76",
+          10
+        ]
+      ],
+      "year": "2026",
+      "source": "https://www.henleyglobal.com/Passport-Index/Ranking",
+      "attribution": "Primary sources in private evidence manifest",
+      "detail": "Henley Passport Index2026 snapshot retrieved December19. Number of destinations a passport holder can access without obtaining a visa before departure; includes visa on arrival and electronic travel authority where the index counts them. Destinations include territories, not just sovereign countries. All displayed scores come from the same current2026 primary ranking table. Refresh before scheduling.",
+      "indicatorCode": "REQUESTED.BORDERS.passport_access",
+      "options": [
+        "Destinations without a prior visa",
+        "Diplomatic missions abroad",
+        "Foreign embassies hosted",
+        "Land border crossings"
+      ],
+      "questionNote": "Country examples · Counts",
+      "unitFormat": {
+        "prefix": "",
+        "suffix": "",
+        "hideInQuestion": false
+      },
+      "metricFamily": "borders",
+      "sourceScope": "world",
+      "sourceMetric": "passport_access",
+      "rankingTitle": "Destinations without a prior visa",
+      "clueSample": true,
+      "explanation": "Singapore’s passport opens many more destinations without a prior visa than China’s, despite China’s much larger diplomatic network. These are permitted destinations, not embassies or land crossings."
+    },
+    {
+      "totalMeasure": false,
+      "type": "free",
+      "answer": "Landlocked countries",
+      "rows": [
+        [
+          "🇧🇼",
+          "Botswana",
+          "No sea coast",
+          1
+        ],
+        [
+          "🇿🇲",
+          "Zambia",
+          "No sea coast",
+          2
+        ],
+        [
+          "🇲🇼",
+          "Malawi",
+          "No sea coast",
+          3
+        ],
+        [
+          "🇸🇿",
+          "Eswatini",
+          "No sea coast",
+          4
+        ]
+      ],
+      "year": "2026",
+      "source": "https://www.un.org/en/landlocked/about-landlocked-developing-countries",
+      "attribution": "Primary sources in private evidence manifest",
+      "detail": "Botswana, Zambia, Malawi and Eswatini are listed by the UN as landlocked. Namibia’s environment ministry confirms its South Atlantic coastline.",
+      "indicatorCode": "REQUESTED.BORDERS.landlocked_group",
+      "options": [
+        "Landlocked countries"
+      ],
+      "questionNote": "",
+      "unitFormat": {
+        "prefix": "",
+        "suffix": "",
+        "hideInQuestion": false
+      },
+      "metricFamily": "borders",
+      "sourceScope": "world",
+      "sourceMetric": "landlocked_group",
+      "rankingTitle": "Landlocked countries",
+      "clueSample": false,
+      "comparisonPrompt": "Which is not landlocked?",
+      "oddRule": "Four have no sea coast.",
+      "oddOut": {
+        "flag": "🇳🇦",
+        "country": "Namibia",
+        "value": "Atlantic coast",
+        "rank": null
+      },
+      "sourceLinks": [
+        {
+          "label": "Namibia national communication2025",
+          "url": "https://www.meft.gov.na/files/downloads/fd8_Namibia%27s%20BTR1_NC5%20Consolidated%20FINAL%202025.pdf"
+        }
+      ],
+      "explanation": "Namibia reaches the Atlantic Ocean. The other four depend on neighbours for direct access to a sea port."
+    },
+    {
+      "totalMeasure": false,
+      "type": "free",
+      "answer": "Brazil’s South American neighbours",
+      "rows": [
+        [
+          "🇦🇷",
+          "Argentina",
+          "Neighbour",
+          1
+        ],
+        [
+          "🇧🇴",
+          "Bolivia",
+          "Neighbour",
+          2
+        ],
+        [
+          "🇨🇴",
+          "Colombia",
+          "Neighbour",
+          3
+        ],
+        [
+          "🇬🇾",
+          "Guyana",
+          "Neighbour",
+          4
+        ],
+        [
+          "🇵🇾",
+          "Paraguay",
+          "Neighbour",
+          5
+        ],
+        [
+          "🇵🇪",
+          "Peru",
+          "Neighbour",
+          6
+        ],
+        [
+          "🇸🇷",
+          "Suriname",
+          "Neighbour",
+          7
+        ],
+        [
+          "🇺🇾",
+          "Uruguay",
+          "Neighbour",
+          8
+        ],
+        [
+          "🇻🇪",
+          "Venezuela",
+          "Neighbour",
+          9
+        ]
+      ],
+      "year": "2026",
+      "source": "https://www.gov.br/planejamento/pt-br/assuntos/noticias/2024/novembro/ministerio-do-planejamento-lanca-o-relatorio-2024-do-projeto-rotas-de-integracao-sul-americana",
+      "attribution": "Primary sources in private evidence manifest",
+      "detail": "Brazil’s Planning Ministry explicitly lists these nine South American countries and separately identifies the French Department of Guiana. This board is sovereign South American countries only: French Guiana is not a sovereign country, and France is not a South American state. Brazil itself, Chile and Ecuador are not answers.",
+      "indicatorCode": "REQUESTED.BORDERS.brazil_south_american_neighbours",
+      "options": [
+        "Brazil’s South American neighbours"
+      ],
+      "questionNote": "",
+      "unitFormat": {
+        "prefix": "",
+        "suffix": "",
+        "hideInQuestion": false
+      },
+      "metricFamily": "borders",
+      "sourceScope": "world",
+      "sourceMetric": "brazil_south_american_neighbours",
+      "rankingTitle": "Brazil’s South American neighbours",
+      "clueSample": false,
+      "boardLimit": 9,
+      "unrankedBoard": true,
+      "hideBoardValues": true,
+      "suggestions": false,
+      "boardTitle": "Brazil’s nine South American neighbours",
+      "boardContext": "Name five of the nine sovereign South American countries sharing a land border with Brazil.",
+      "assistData": {
+        "source": "https://www.gov.br/planejamento/pt-br/assuntos/noticias/2024/novembro/ministerio-do-planejamento-lanca-o-relatorio-2024-do-projeto-rotas-de-integracao-sul-americana",
+        "year": "Current borders",
+        "geographySource": "https://unstats.un.org/unsd/methodology/m49/overview/",
+        "countries": {
+          "AR": {
+            "name": "Argentina",
+            "continent": "South America",
+            "rank": 1
+          },
+          "BO": {
+            "name": "Bolivia",
+            "continent": "South America",
+            "rank": 2
+          },
+          "CO": {
+            "name": "Colombia",
+            "continent": "South America",
+            "rank": 3
+          },
+          "GY": {
+            "name": "Guyana",
+            "continent": "South America",
+            "rank": 4
+          },
+          "PY": {
+            "name": "Paraguay",
+            "continent": "South America",
+            "rank": 5
+          },
+          "PE": {
+            "name": "Peru",
+            "continent": "South America",
+            "rank": 6
+          },
+          "SR": {
+            "name": "Suriname",
+            "continent": "South America",
+            "rank": 7
+          },
+          "UY": {
+            "name": "Uruguay",
+            "continent": "South America",
+            "rank": 8
+          },
+          "VE": {
+            "name": "Venezuela",
+            "continent": "South America",
+            "rank": 9
+          }
+        }
+      },
+      "explanation": "Chile and Ecuador are the only other sovereign South American countries that do not border Brazil. French Guiana also borders Brazil, but it is a French overseas department rather than a sovereign South American country."
+    },
+    {
+      "totalMeasure": false,
+      "type": "ranking",
+      "answer": "Schengen land-border checks removed",
+      "rows": [
+        [
+          "🇭🇷",
+          "Croatia",
+          "2023",
+          1
+        ],
+        [
+          "🇨🇭",
+          "Switzerland",
+          "2008",
+          2
+        ],
+        [
+          "🇵🇱",
+          "Poland",
+          "2007",
+          3
+        ],
+        [
+          "🇦🇹",
+          "Austria",
+          "1997",
+          4
+        ]
+      ],
+      "year": "Reference dates",
+      "source": "https://home-affairs.ec.europa.eu/policies/schengen/schengen-area/history-schengen_en",
+      "attribution": "Primary sources in private evidence manifest",
+      "detail": "Years of the initial abolition of Schengen internal land-border controls: Austria1997, Poland2007, Switzerland2008, Croatia2023. These are not EU entry years or Schengen signature years. Air-border implementation can fall in a different year.",
+      "indicatorCode": "REQUESTED.BORDERS.schengen_first_application",
+      "options": [
+        "Schengen land-border checks removed"
+      ],
+      "questionNote": "Schengen land-border checks first removed · newest to oldest",
+      "unitFormat": {
+        "prefix": "",
+        "suffix": "",
+        "hideInQuestion": false
+      },
+      "metricFamily": "borders",
+      "sourceScope": "world",
+      "sourceMetric": "schengen_first_application",
+      "rankingTitle": "Schengen land-border checks removed",
+      "clueSample": false,
+      "contextPeriod": "First application, not signing or later temporary controls",
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "explanation": "Switzerland followed Poland despite not belonging to the EU. Croatia removed its Schengen internal land-border checks in2023. Later temporary checks do not change these first-application years."
+    }
+  ],
+  "countryGames": {
+    "oddOneOut": {
+      "totalMeasure": false,
+      "type": "odd-one-out",
+      "answer": "Landlocked countries",
+      "rows": [
+        [
+          "🇧🇼",
+          "Botswana",
+          "No sea coast",
+          1
+        ],
+        [
+          "🇿🇲",
+          "Zambia",
+          "No sea coast",
+          2
+        ],
+        [
+          "🇲🇼",
+          "Malawi",
+          "No sea coast",
+          3
+        ],
+        [
+          "🇸🇿",
+          "Eswatini",
+          "No sea coast",
+          4
+        ]
+      ],
+      "year": "2026",
+      "source": "https://www.un.org/en/landlocked/about-landlocked-developing-countries",
+      "attribution": "Primary sources in private evidence manifest",
+      "detail": "Botswana, Zambia, Malawi and Eswatini are listed by the UN as landlocked. Namibia’s environment ministry confirms its South Atlantic coastline.",
+      "indicatorCode": "REQUESTED.BORDERS.landlocked_group",
+      "options": [
+        "Landlocked countries"
+      ],
+      "questionNote": "",
+      "unitFormat": {
+        "prefix": "",
+        "suffix": "",
+        "hideInQuestion": false
+      },
+      "metricFamily": "borders",
+      "sourceScope": "world",
+      "sourceMetric": "landlocked_group",
+      "rankingTitle": "Landlocked countries",
+      "clueSample": false,
+      "comparisonPrompt": "Which is not landlocked?",
+      "oddRule": "Four have no sea coast.",
+      "oddOut": {
+        "flag": "🇳🇦",
+        "country": "Namibia",
+        "value": "Atlantic coast",
+        "rank": null
+      },
+      "sourceLinks": [
+        {
+          "label": "Namibia national communication2025",
+          "url": "https://www.meft.gov.na/files/downloads/fd8_Namibia%27s%20BTR1_NC5%20Consolidated%20FINAL%202025.pdf"
+        }
+      ],
+      "explanation": "Namibia reaches the Atlantic Ocean. The other four depend on neighbours for direct access to a sea port."
+    }
+  }
+}

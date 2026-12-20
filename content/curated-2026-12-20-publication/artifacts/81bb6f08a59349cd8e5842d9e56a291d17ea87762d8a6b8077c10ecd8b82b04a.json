@@ -1,0 +1,436 @@
+{
+  "id": "REQ-NFL-THE-MANNING-BROTHERS",
+  "revision": 1,
+  "theme": "The Manning Brothers",
+  "entity": "team",
+  "entities": "teams",
+  "playerCatalog": "drafts/requested-themes-2026-12-19/nfl/specials/catalogs/nfl-the-manning-brothers.json",
+  "questions": [
+    {
+      "type": "choice",
+      "answer": "Passing touchdowns",
+      "rows": [
+        [
+          "",
+          "Peyton Manning · 2013",
+          "55"
+        ],
+        [
+          "",
+          "Peyton Manning · 2014",
+          "39"
+        ],
+        [
+          "",
+          "Eli Manning · 2013",
+          "18"
+        ],
+        [
+          "",
+          "Eli Manning · 2014",
+          "30"
+        ]
+      ],
+      "playerIds": [
+        "00-0010346:2013",
+        "00-0010346:2014",
+        "00-0022803:2013",
+        "00-0022803:2014"
+      ],
+      "year": "Selected seasons",
+      "questionNote": "Manning brothers · selected regular seasons",
+      "detail": "Manning brothers · selected regular seasons",
+      "source": "https://github.com/nflverse/nflverse-data/releases/download/stats_player/stats_player_week_2013.csv",
+      "attribution": "Pro Football Hall of Fame; nflverse where stated",
+      "sourceArtifacts": [
+        "drafts/requested-themes-2026-12-19/sources/nfl/stats_player_week_2013.csv.gz",
+        "drafts/requested-themes-2026-12-19/sources/nfl/stats_player_week_2014.csv.gz"
+      ],
+      "statKey": "passing_tds",
+      "options": [
+        "Passing touchdowns",
+        "Passing interceptions",
+        "Times sacked",
+        "Rushing touchdowns"
+      ],
+      "alternativeStats": {
+        "Passing interceptions": [
+          10,
+          15,
+          27,
+          14
+        ],
+        "Times sacked": [
+          18,
+          17,
+          39,
+          28
+        ],
+        "Rushing touchdowns": [
+          1,
+          0,
+          0,
+          1
+        ]
+      },
+      "sources": [
+        "https://github.com/nflverse/nflverse-data/releases/download/stats_player/stats_player_week_2013.csv",
+        "https://github.com/nflverse/nflverse-data/releases/download/stats_player/stats_player_week_2014.csv"
+      ]
+    },
+    {
+      "type": "choice",
+      "answer": "Passing interceptions",
+      "rows": [
+        [
+          "",
+          "Peyton Manning · 2013",
+          "10"
+        ],
+        [
+          "",
+          "Peyton Manning · 2015",
+          "17"
+        ],
+        [
+          "",
+          "Eli Manning · 2013",
+          "27"
+        ],
+        [
+          "",
+          "Eli Manning · 2015",
+          "14"
+        ]
+      ],
+      "playerIds": [
+        "00-0010346:2013",
+        "00-0010346:2015",
+        "00-0022803:2013",
+        "00-0022803:2015"
+      ],
+      "year": "Selected seasons",
+      "questionNote": "Manning brothers · selected regular seasons",
+      "detail": "Manning brothers · selected regular seasons",
+      "source": "https://github.com/nflverse/nflverse-data/releases/download/stats_player/stats_player_week_2013.csv",
+      "attribution": "Pro Football Hall of Fame; nflverse where stated",
+      "sourceArtifacts": [
+        "drafts/requested-themes-2026-12-19/sources/nfl/stats_player_week_2013.csv.gz",
+        "drafts/requested-themes-2026-12-19/sources/nfl/stats_player_week_2015.csv.gz"
+      ],
+      "statKey": "passing_interceptions",
+      "options": [
+        "Passing interceptions",
+        "Passing touchdowns",
+        "Times sacked",
+        "Rushing yards"
+      ],
+      "alternativeStats": {
+        "Passing touchdowns": [
+          55,
+          9,
+          18,
+          35
+        ],
+        "Times sacked": [
+          18,
+          16,
+          39,
+          27
+        ],
+        "Rushing yards": [
+          -31,
+          -6,
+          36,
+          61
+        ]
+      },
+      "sources": [
+        "https://github.com/nflverse/nflverse-data/releases/download/stats_player/stats_player_week_2013.csv",
+        "https://github.com/nflverse/nflverse-data/releases/download/stats_player/stats_player_week_2015.csv"
+      ]
+    },
+    {
+      "type": "odd-one-out",
+      "answer": "Drafted or fielded a Manning brother",
+      "rows": [
+        [
+          "",
+          "Colts",
+          ""
+        ],
+        [
+          "",
+          "Giants",
+          ""
+        ],
+        [
+          "",
+          "Broncos",
+          ""
+        ],
+        [
+          "",
+          "Chargers",
+          ""
+        ]
+      ],
+      "oddOut": {
+        "country": "Titans",
+        "flag": "",
+        "value": "",
+        "rank": 5
+      },
+      "oddRule": true,
+      "comparisonPrompt": "Which franchise neither drafted nor fielded a Manning brother?",
+      "questionNote": "Peyton and Eli · NFL careers",
+      "detail": "Qualifies if the franchise drafted Peyton or Eli, or fielded either brother in an NFL game.",
+      "source": "https://github.com/nflverse/nflverse-data/releases/download/draft_picks/draft_picks.csv",
+      "sourceArtifacts": [
+        "drafts/requested-themes-2026-12-19/sources/nfl/draft-picks.csv.gz",
+        "drafts/requested-themes-2026-12-19/sources/nfl/stats_player_week_2013.csv.gz"
+      ],
+      "revealDetail": "Indianapolis drafted Peyton, who later played for Denver. San Diego drafted Eli, who played for the Giants after his draft-day trade.",
+      "statKey": "manning-franchise-membership",
+      "options": [],
+      "year": "1998–2019",
+      "sources": [
+        "https://github.com/nflverse/nflverse-data/releases/download/draft_picks/draft_picks.csv",
+        "https://github.com/nflverse/nflverse-data/releases/download/stats_player/stats_player_week_2013.csv"
+      ],
+      "attribution": "nflverse"
+    },
+    {
+      "type": "ranking",
+      "answer": "Passing yards",
+      "rows": [
+        [
+          "",
+          "Peyton Manning · 2013",
+          "5,477"
+        ],
+        [
+          "",
+          "Eli Manning · 2011",
+          "4,933"
+        ],
+        [
+          "",
+          "Peyton Manning · 2009",
+          "4,500"
+        ],
+        [
+          "",
+          "Eli Manning · 2015",
+          "4,432"
+        ]
+      ],
+      "playerIds": [
+        "00-0010346:2013",
+        "00-0022803:2011",
+        "00-0010346:2009",
+        "00-0022803:2015"
+      ],
+      "year": "Selected seasons",
+      "questionNote": "Manning brothers · selected regular seasons",
+      "detail": "Manning brothers · selected regular seasons",
+      "source": "https://github.com/nflverse/nflverse-data/releases/download/stats_player/stats_player_week_2009.csv",
+      "attribution": "Pro Football Hall of Fame; nflverse where stated",
+      "sourceArtifacts": [
+        "drafts/requested-themes-2026-12-19/sources/nfl/stats_player_week_2009.csv.gz",
+        "drafts/requested-themes-2026-12-19/sources/nfl/stats_player_week_2011.csv.gz",
+        "drafts/requested-themes-2026-12-19/sources/nfl/stats_player_week_2013.csv.gz",
+        "drafts/requested-themes-2026-12-19/sources/nfl/stats_player_week_2015.csv.gz"
+      ],
+      "statKey": "passing_yards",
+      "options": [],
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "rankingTitle": "Passingyards · Manning brother seasons",
+      "sources": [
+        "https://github.com/nflverse/nflverse-data/releases/download/stats_player/stats_player_week_2009.csv",
+        "https://github.com/nflverse/nflverse-data/releases/download/stats_player/stats_player_week_2011.csv",
+        "https://github.com/nflverse/nflverse-data/releases/download/stats_player/stats_player_week_2013.csv",
+        "https://github.com/nflverse/nflverse-data/releases/download/stats_player/stats_player_week_2015.csv"
+      ]
+    },
+    {
+      "type": "country-board",
+      "answer": "The 5 franchises faced by Peyton or Eli Manning in a Super Bowl",
+      "rows": [
+        [
+          "",
+          "Bears",
+          "",
+          1
+        ],
+        [
+          "",
+          "Panthers",
+          "",
+          2
+        ],
+        [
+          "",
+          "Patriots",
+          "",
+          3
+        ],
+        [
+          "",
+          "Saints",
+          "",
+          4
+        ],
+        [
+          "",
+          "Seahawks",
+          "",
+          5
+        ]
+      ],
+      "boardTitle": "The 5 franchises faced by Peyton or Eli Manning in a Super Bowl",
+      "boardLimit": 5,
+      "unrankedBoard": true,
+      "hideBoardValues": true,
+      "suggestions": false,
+      "maxGuesses": 5,
+      "entityPlural": "teams",
+      "source": "https://raw.githubusercontent.com/nflverse/nfldata/master/data/games.csv",
+      "sourceArtifacts": [
+        "drafts/requested-themes-2026-12-19/sources/nfl/games.csv.gz"
+      ],
+      "questionNote": "The 5 franchises faced by Peyton or Eli Manning in a Super Bowl",
+      "detail": "The 5 franchises faced by Peyton or Eli Manning in a Super Bowl",
+      "year": "through 2026",
+      "options": [],
+      "statKey": "closed-team-set",
+      "sources": [
+        "https://raw.githubusercontent.com/nflverse/nfldata/master/data/games.csv"
+      ],
+      "attribution": "nflverse"
+    }
+  ],
+  "aliases": {
+    "cardinals": "cardinals",
+    "falcons": "falcons",
+    "ravens": "ravens",
+    "bills": "bills",
+    "panthers": "panthers",
+    "bears": "bears",
+    "bengals": "bengals",
+    "browns": "browns",
+    "cowboys": "cowboys",
+    "broncos": "broncos",
+    "lions": "lions",
+    "packers": "packers",
+    "texans": "texans",
+    "colts": "colts",
+    "jaguars": "jaguars",
+    "chiefs": "chiefs",
+    "chargers": "chargers",
+    "rams": "rams",
+    "raiders": "raiders",
+    "dolphins": "dolphins",
+    "vikings": "vikings",
+    "patriots": "patriots",
+    "saints": "saints",
+    "giants": "giants",
+    "jets": "jets",
+    "eagles": "eagles",
+    "steelers": "steelers",
+    "seahawks": "seahawks",
+    "49ers": "49ers",
+    "buccaneers": "buccaneers",
+    "titans": "titans",
+    "commanders": "commanders",
+    "ari": "cardinals",
+    "atl": "falcons",
+    "bal": "ravens",
+    "buf": "bills",
+    "car": "panthers",
+    "chi": "bears",
+    "cin": "bengals",
+    "cle": "browns",
+    "dal": "cowboys",
+    "den": "broncos",
+    "det": "lions",
+    "gb": "packers",
+    "hou": "texans",
+    "ind": "colts",
+    "jax": "jaguars",
+    "kc": "chiefs",
+    "lac": "chargers",
+    "lar": "rams",
+    "lv": "raiders",
+    "mia": "dolphins",
+    "min": "vikings",
+    "ne": "patriots",
+    "no": "saints",
+    "nyg": "giants",
+    "nyj": "jets",
+    "phi": "eagles",
+    "pit": "steelers",
+    "sea": "seahawks",
+    "sf": "49ers",
+    "tb": "buccaneers",
+    "ten": "titans",
+    "was": "commanders",
+    "stl": "rams",
+    "sd": "chargers",
+    "sdg": "chargers",
+    "oak": "raiders",
+    "wsh": "commanders",
+    "jac": "jaguars",
+    "arizona cardinals": "cardinals",
+    "atlanta falcons": "falcons",
+    "baltimore ravens": "ravens",
+    "buffalo bills": "bills",
+    "carolina panthers": "panthers",
+    "chicago bears": "bears",
+    "cincinnati bengals": "bengals",
+    "cleveland browns": "browns",
+    "dallas cowboys": "cowboys",
+    "denver broncos": "broncos",
+    "detroit lions": "lions",
+    "green bay packers": "packers",
+    "houston texans": "texans",
+    "indianapolis colts": "colts",
+    "jacksonville jaguars": "jaguars",
+    "kansas city chiefs": "chiefs",
+    "los angeles chargers": "chargers",
+    "los angeles rams": "rams",
+    "las vegas raiders": "raiders",
+    "miami dolphins": "dolphins",
+    "minnesota vikings": "vikings",
+    "new england patriots": "patriots",
+    "new orleans saints": "saints",
+    "new york giants": "giants",
+    "new york jets": "jets",
+    "philadelphia eagles": "eagles",
+    "pittsburgh steelers": "steelers",
+    "seattle seahawks": "seahawks",
+    "san francisco 49ers": "49ers",
+    "tampa bay buccaneers": "buccaneers",
+    "tennessee titans": "titans",
+    "washington commanders": "commanders",
+    "san diego chargers": "chargers",
+    "st louis rams": "rams",
+    "oakland raiders": "raiders",
+    "los angeles raiders": "raiders",
+    "washington redskins": "commanders",
+    "washington football team": "commanders",
+    "ny giants": "giants",
+    "ny jets": "jets",
+    "baltimore colts": "colts",
+    "houston oilers": "titans",
+    "la rams": "rams",
+    "bucs": "buccaneers",
+    "philly": "eagles",
+    "cincy": "bengals"
+  }
+}

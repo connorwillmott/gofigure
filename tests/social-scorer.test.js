@@ -27,3 +27,16 @@ test('every scheduled dataset can be graded with first tries, second tries and g
   for(const entry of entries){const r=release(def.id,entry.date),p=puzzlesFor(def.id,r.payload),t=answers(def.id,r.payload);assert.equal(grade(def.id,r.payload,t).points,15,r.id);const next=structuredClone(t);for(let i=0;i<2;i++)next.rounds[i].attempts=[p[i].options.find(x=>x!==p[i].answer),p[i].answer];next.rounds[2].attempts=[0,'odd-out'];assert.equal(grade(def.id,r.payload,next).points,12,r.id);const zero=structuredClone(t);zero.rounds=zero.rounds.map((r,i)=>i<3?{attempts:[],gaveUp:true}:i===3?{order:[],gaveUp:true}:{guesses:[],gaveUp:true});assert.equal(grade(def.id,r.payload,zero).points,0,r.id);count++;}
  }assert(count>=100);
 });
+
+test('sports submission fingerprints ignore only the attached picker, matching the browser',()=>{
+ const {fingerprint}=require('../lib/social/catalog'),crypto=require('node:crypto');
+ const hash=x=>crypto.createHash('sha256').update(JSON.stringify(x)).digest('hex');
+ const base={id:'TEST',questions:[{answer:'Rushing yards',rows:[[1,'A','123']]}],aliases:{a:'A'}};
+ for(const game of ['nfl','mlb']){
+  const payload={...base,guessNames:['A','B']};assert.equal(fingerprint(payload,game),hash(base));
+  assert.equal(fingerprint(base,game),hash(base));assert.deepEqual(payload.guessNames,['A','B']);
+  assert.notEqual(fingerprint({...payload,questions:[{answer:'Receiving yards'}]},game),fingerprint(payload,game));
+  assert.notEqual(fingerprint({...payload,aliases:{a:'B'}},game),fingerprint(payload,game));
+ }
+ for(const game of ['country','pop','history','nature'])assert.equal(fingerprint({...base,guessNames:['A']},game),hash({...base,guessNames:['A']}));
+});

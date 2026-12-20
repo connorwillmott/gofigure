@@ -1,0 +1,433 @@
+{
+  "id": "MLB-HOME-RUN-HITTERS",
+  "revision": 2,
+  "theme": "Home Run Hitters",
+  "entity": "player",
+  "entities": "players",
+  "playerCatalog": "players/mlb-home-run-hitters.json",
+  "questions": [
+    {
+      "type": "choice",
+      "answer": "Stolen bases",
+      "rows": [
+        [
+          "",
+          "Barry Bonds",
+          "514"
+        ],
+        [
+          "",
+          "Albert Pujols",
+          "117"
+        ],
+        [
+          "",
+          "Harmon Killebrew",
+          "19"
+        ]
+      ],
+      "year": 2026,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=career&group=hitting&sportIds=1&gameType=R&limit=500&sortStat=gamesPlayed&order=desc&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "questionNote": "MLB regular-season careers through 2026 · players with at least 300 home runs",
+      "detail": "MLB regular-season careers through 2026 · players with at least 300 home runs",
+      "options": [
+        "Stolen bases",
+        "Home runs",
+        "Doubles",
+        "Walks"
+      ],
+      "sourceQuery": "career-hitting-gamesPlayed",
+      "statKey": "stolenBases",
+      "playerIds": [
+        111188,
+        405395,
+        117051
+      ],
+      "sourceArtifacts": [
+        "drafts/requested-themes-2026-12-19/sources/mlb/career-hitting-gamesPlayed.json.gz"
+      ],
+      "sourceArtifact": "drafts/requested-themes-2026-12-19/sources/mlb/career-hitting-gamesPlayed.json.gz",
+      "sources": [
+        "https://statsapi.mlb.com/api/v1/stats?stats=career&group=hitting&sportIds=1&gameType=R&limit=500&sortStat=gamesPlayed&order=desc&playerPool=ALL"
+      ],
+      "alternativeStats": {
+        "homeRuns": [
+          762,
+          703,
+          573
+        ],
+        "doubles": [
+          601,
+          686,
+          290
+        ],
+        "baseOnBalls": [
+          2558,
+          1373,
+          1559
+        ]
+      }
+    },
+    {
+      "type": "choice",
+      "answer": "Strikeouts",
+      "rows": [
+        [
+          "",
+          "Adam Dunn",
+          "2,379"
+        ],
+        [
+          "",
+          "Vladimir Guerrero",
+          "985"
+        ],
+        [
+          "",
+          "Yogi Berra",
+          "414"
+        ]
+      ],
+      "year": 2026,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=career&group=hitting&sportIds=1&gameType=R&limit=500&sortStat=gamesPlayed&order=desc&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "questionNote": "MLB regular-season careers through 2026 · players with at least 300 home runs",
+      "detail": "MLB regular-season careers through 2026 · players with at least 300 home runs",
+      "options": [
+        "Strikeouts",
+        "Hits",
+        "Runs scored",
+        "RBIs"
+      ],
+      "sourceQuery": "career-hitting-gamesPlayed",
+      "statKey": "strikeOuts",
+      "playerIds": [
+        276055,
+        115223,
+        110925
+      ],
+      "sourceArtifacts": [
+        "drafts/requested-themes-2026-12-19/sources/mlb/career-hitting-gamesPlayed.json.gz"
+      ],
+      "sourceArtifact": "drafts/requested-themes-2026-12-19/sources/mlb/career-hitting-gamesPlayed.json.gz",
+      "sources": [
+        "https://statsapi.mlb.com/api/v1/stats?stats=career&group=hitting&sportIds=1&gameType=R&limit=500&sortStat=gamesPlayed&order=desc&playerPool=ALL"
+      ],
+      "alternativeStats": {
+        "hits": [
+          1631,
+          2590,
+          2150
+        ],
+        "runs": [
+          1097,
+          1328,
+          1175
+        ],
+        "rbi": [
+          1168,
+          1496,
+          1430
+        ]
+      }
+    },
+    {
+      "type": "odd-one-out",
+      "answer": "Home runs",
+      "rows": [
+        [
+          "",
+          "Frank Robinson",
+          "586"
+        ],
+        [
+          "",
+          "Mark McGwire",
+          "583"
+        ],
+        [
+          "",
+          "Harmon Killebrew",
+          "573"
+        ],
+        [
+          "",
+          "Reggie Jackson",
+          "563"
+        ]
+      ],
+      "year": 2026,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=career&group=hitting&sportIds=1&gameType=R&limit=500&sortStat=gamesPlayed&order=desc&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "questionNote": "MLB regular-season careers through 2026 · players with at least 300 home runs",
+      "detail": "MLB regular-season careers through 2026 · players with at least 300 home runs",
+      "options": [],
+      "sourceQuery": "career-hitting-gamesPlayed",
+      "statKey": "homeRuns",
+      "playerIds": [
+        121311,
+        118743,
+        117051,
+        116439
+      ],
+      "sourceArtifacts": [
+        "drafts/requested-themes-2026-12-19/sources/mlb/career-hitting-gamesPlayed.json.gz",
+        "drafts/requested-themes-2026-12-19/sources/mlb/career-hitting-hits.json.gz",
+        "drafts/requested-themes-2026-12-19/sources/mlb/career-hitting-homeRuns.json.gz",
+        "drafts/requested-themes-2026-12-19/sources/mlb/career-hitting-stolenBases.json.gz",
+        "drafts/requested-themes-2026-12-19/sources/mlb/moy-people-careers.json.gz"
+      ],
+      "sourceArtifact": "drafts/requested-themes-2026-12-19/sources/mlb/career-hitting-gamesPlayed.json.gz",
+      "sources": [
+        "https://statsapi.mlb.com/api/v1/stats?stats=career&group=hitting&sportIds=1&gameType=R&limit=500&sortStat=gamesPlayed&order=desc&playerPool=ALL",
+        "https://statsapi.mlb.com/api/v1/stats?stats=career&group=hitting&sportIds=1&gameType=R&limit=500&sortStat=hits&order=desc&playerPool=ALL",
+        "https://statsapi.mlb.com/api/v1/stats?stats=career&group=hitting&sportIds=1&gameType=R&limit=500&sortStat=homeRuns&order=desc&playerPool=ALL",
+        "https://statsapi.mlb.com/api/v1/stats?stats=career&group=hitting&sportIds=1&gameType=R&limit=500&sortStat=stolenBases&order=desc&playerPool=ALL",
+        "https://statsapi.mlb.com/api/v1/people?personIds=110186,110238,110481,110529,110719,111034,111136,111281,112764,113352,114378,114599,114752,114833,115230,115865,116346,116576,116946,117437,117481,117517,117524,117950,118262,118443,118942,119236,119881,120370,120586,121311,121343,121919,123401,123406,123432,124029,124318,124326,124768,137002,150353,408211,408306,427309,427469,429341,435401,461416,492447,492493,492535,492566,492579,492917,519390,580268&hydrate=stats(group=[hitting,pitching],type=[career])"
+      ],
+      "oddPrompt": "Who had the fewest?",
+      "oddThreshold": "563",
+      "oddOut": {
+        "country": "Gary Sheffield",
+        "flag": "",
+        "value": "509",
+        "rank": 5
+      },
+      "oddPlayerId": 122111,
+      "entityPlural": "players",
+      "comparisonPrompt": "Who had the fewest?",
+      "comparisonOrderLabel": "Highest to lowest"
+    },
+    {
+      "type": "ranking",
+      "answer": "Walks",
+      "rows": [
+        [
+          "",
+          "Frank Thomas",
+          "1,667"
+        ],
+        [
+          "",
+          "Manny Ramirez",
+          "1,329"
+        ],
+        [
+          "",
+          "David Ortiz",
+          "1,319"
+        ],
+        [
+          "",
+          "Miguel Cabrera",
+          "1,258"
+        ]
+      ],
+      "year": 2026,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=career&group=hitting&sportIds=1&gameType=R&limit=500&sortStat=gamesPlayed&order=desc&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "questionNote": "MLB regular-season careers through 2026 · players with at least 300 home runs",
+      "detail": "MLB regular-season careers through 2026 · players with at least 300 home runs",
+      "options": [],
+      "sourceQuery": "career-hitting-gamesPlayed",
+      "statKey": "baseOnBalls",
+      "playerIds": [
+        123245,
+        120903,
+        120074,
+        408234
+      ],
+      "sourceArtifacts": [
+        "drafts/requested-themes-2026-12-19/sources/mlb/career-hitting-gamesPlayed.json.gz"
+      ],
+      "sourceArtifact": "drafts/requested-themes-2026-12-19/sources/mlb/career-hitting-gamesPlayed.json.gz",
+      "sources": [
+        "https://statsapi.mlb.com/api/v1/stats?stats=career&group=hitting&sportIds=1&gameType=R&limit=500&sortStat=gamesPlayed&order=desc&playerPool=ALL"
+      ],
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "rankingTitle": "Walks · MLB regular-season careers",
+      "rankingPrompt": "Rank from highest to lowest"
+    },
+    {
+      "type": "country-board",
+      "answer": "Home runs",
+      "rows": [
+        [
+          "",
+          "Barry Bonds",
+          "762",
+          1
+        ],
+        [
+          "",
+          "Hank Aaron",
+          "755",
+          2
+        ],
+        [
+          "",
+          "Babe Ruth",
+          "714",
+          3
+        ],
+        [
+          "",
+          "Albert Pujols",
+          "703",
+          4
+        ],
+        [
+          "",
+          "Alex Rodriguez",
+          "696",
+          5
+        ],
+        [
+          "",
+          "Willie Mays",
+          "660",
+          6
+        ],
+        [
+          "",
+          "Ken Griffey Jr.",
+          "630",
+          7
+        ],
+        [
+          "",
+          "Jim Thome",
+          "612",
+          8
+        ],
+        [
+          "",
+          "Sammy Sosa",
+          "609",
+          9
+        ]
+      ],
+      "year": 2026,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=career&group=hitting&sportIds=1&gameType=R&limit=500&sortStat=homeRuns&order=desc&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "questionNote": "MLB regular-season careers through 2026 · players with at least 300 home runs",
+      "detail": "MLB regular-season careers through 2026 · players with at least 300 home runs",
+      "options": [],
+      "sourceQuery": "career-hitting-homeRuns",
+      "statKey": "homeRuns",
+      "playerIds": [
+        111188,
+        110001,
+        121578,
+        405395,
+        121347,
+        118495,
+        115135,
+        123272,
+        122544
+      ],
+      "boardLimit": 9,
+      "boardTitle": "The 9 players with at least 600 MLB career home runs · through 2026",
+      "prompt": "The 9 players with at least 600 MLB career home runs · through 2026",
+      "suggestions": false,
+      "maxGuesses": 5,
+      "entityPlural": "players",
+      "sourceArtifact": "drafts/requested-themes-2026-12-19/sources/mlb/career-hitting-homeRuns.json.gz",
+      "teamsByPlayer": {
+        "Barry Bonds": [
+          {
+            "name": "San Francisco Giants",
+            "logo": "/mlb/logos/137-0f1e0235767d.svg"
+          }
+        ],
+        "Hank Aaron": [
+          {
+            "name": "Atlanta Braves",
+            "logo": "/mlb/logos/144-1ffbddaeec01.svg"
+          }
+        ],
+        "Babe Ruth": [
+          {
+            "name": "New York Yankees",
+            "logo": "/mlb/logos/147-8eb54f40e1d7.svg"
+          }
+        ],
+        "Albert Pujols": [
+          {
+            "name": "St. Louis Cardinals",
+            "logo": "/mlb/logos/138-70eef10d96b5.svg"
+          }
+        ],
+        "Alex Rodriguez": [
+          {
+            "name": "New York Yankees",
+            "logo": "/mlb/logos/147-8eb54f40e1d7.svg"
+          }
+        ],
+        "Willie Mays": [
+          {
+            "name": "San Francisco Giants",
+            "logo": "/mlb/logos/137-0f1e0235767d.svg"
+          }
+        ],
+        "Ken Griffey Jr.": [
+          {
+            "name": "Seattle Mariners",
+            "logo": "/mlb/logos/136-f188c625546a.svg"
+          }
+        ],
+        "Jim Thome": [
+          {
+            "name": "Cleveland Guardians",
+            "logo": "/mlb/logos/114-ac47d3d36e0e.svg"
+          }
+        ],
+        "Sammy Sosa": [
+          {
+            "name": "Chicago Cubs",
+            "logo": "/mlb/logos/112-a7d29053e4cb.svg"
+          }
+        ]
+      }
+    }
+  ],
+  "aliases": {
+    "eddie collins sr": "eddie collins",
+    "tristram speaker": "tris speaker",
+    "tim raines sr": "tim raines",
+    "dusty baker jr": "dusty baker",
+    "rich gossage": "goose gossage",
+    "nolan ryan jr": "nolan ryan",
+    "cal ripken": "cal ripken jr",
+    "garry templeton": "garry templeton sr",
+    "gary matthews": "gary matthews sr",
+    "tony pena": "tony pena sr",
+    "eric young": "eric young sr",
+    "earl averill": "earl averill sr",
+    "john mayberry": "john mayberry sr",
+    "hal trosky": "hal trosky sr",
+    "ronald acuna": "ronald acuna jr",
+    "fernando tatis": "fernando tatis jr",
+    "sandy alomar": "sandy alomar sr",
+    "ivan de jesus": "ivan de jesus sr",
+    "jazz chisholm": "jazz chisholm jr",
+    "tony la russa": "tony la russa jr",
+    "lance mccullers": "lance mccullers sr",
+    "lou trivino": "lou trivino iii",
+    "mel stottlemyre": "mel stottlemyre sr",
+    "jim bagby": "jim bagby sr",
+    "ross grimsley": "ross grimsley jr",
+    "the big unit": "randy johnson",
+    "big unit": "randy johnson",
+    "big papi": "david ortiz",
+    "big hurt": "frank thomas",
+    "k rod": "francisco rodriguez",
+    "francisco k rod rodriguez": "francisco rodriguez"
+  }
+}

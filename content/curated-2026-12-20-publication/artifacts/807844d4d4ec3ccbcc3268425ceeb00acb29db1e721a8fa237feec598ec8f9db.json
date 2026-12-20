@@ -1,0 +1,864 @@
+{
+  "id": "requested/world/rail-travel/2026",
+  "created": "2026-12-19",
+  "game": "country",
+  "theme": "Rail Travel",
+  "publication": "Private draft only; not scheduled or published",
+  "status": {
+    "data": "Author source extraction and replay recorded below; independent factual review not performed",
+    "schema": "Passed author-run current World shape, actual catalog and canonical matcher checks. Familiar alias holds are separate.",
+    "editorial": "Author self-review only",
+    "independent": "not performed",
+    "ui": "Root-owned current UI integration; not performed by this author"
+  },
+  "rounds": {
+    "1": {
+      "sourceFile": "eurostat-rail-per-person-2025.xlsx",
+      "sheet": "pkm per inhabitant",
+      "period": "2025",
+      "sourceArticle": "eurostat-rail-passengers.html",
+      "sourceArticleExtracted": "October2026",
+      "nextPlannedArticleUpdate": "October2027",
+      "records": [
+        {
+          "code": "CH",
+          "subject": "Switzerland",
+          "raw_value": 2462,
+          "sourceCell": "D26"
+        },
+        {
+          "code": "HU",
+          "subject": "Hungary",
+          "raw_value": 1692,
+          "sourceCell": "D2"
+        },
+        {
+          "code": "AT",
+          "subject": "Austria",
+          "raw_value": 1588,
+          "sourceCell": "D4"
+        },
+        {
+          "code": "DK",
+          "subject": "Denmark",
+          "raw_value": 1127,
+          "sourceCell": "D7"
+        },
+        {
+          "code": "NL",
+          "subject": "Netherlands",
+          "raw_value": 983,
+          "sourceCell": "D8"
+        },
+        {
+          "code": "CZ",
+          "subject": "Czechia",
+          "raw_value": 969,
+          "sourceCell": "D9"
+        },
+        {
+          "code": "PL",
+          "subject": "Poland",
+          "raw_value": 840,
+          "sourceCell": "D12"
+        },
+        {
+          "code": "LU",
+          "subject": "Luxembourg",
+          "raw_value": 803,
+          "sourceCell": "D13"
+        },
+        {
+          "code": "NO",
+          "subject": "Norway",
+          "raw_value": 709,
+          "sourceCell": "D27"
+        },
+        {
+          "code": "PT",
+          "subject": "Portugal",
+          "raw_value": 601,
+          "sourceCell": "D16"
+        }
+      ],
+      "fullWorkbookRows": 31,
+      "scope": "Actual2025 detailed reporting; passengers include visitors; not all-country top10."
+    },
+    "2": {
+      "sourceFiles": [
+        "rail-electrification-eafo-2024.html",
+        "eurostat-rail-network.html"
+      ],
+      "period": "2024",
+      "records": [
+        {
+          "code": "IE",
+          "subject": "Ireland",
+          "raw_value": 2.6,
+          "totalKm": 2045.0,
+          "electrifiedKm": 53.0
+        },
+        {
+          "code": "CH",
+          "subject": "Switzerland",
+          "raw_value": 99.8,
+          "source": "Eurostat article explicitly reports99.8%; country not in EU-only EAFO table",
+          "estimate": true
+        },
+        {
+          "code": "LU",
+          "subject": "Luxembourg",
+          "raw_value": 96.7,
+          "totalKm": 271.0,
+          "electrifiedKm": 262.0
+        },
+        {
+          "code": "BE",
+          "subject": "Belgium",
+          "raw_value": 88.0,
+          "totalKm": 3615.0,
+          "electrifiedKm": 3181.0
+        },
+        {
+          "code": "CZ",
+          "subject": "Czechia",
+          "raw_value": 34.4,
+          "totalKm": 9514.0,
+          "electrifiedKm": 3277.0
+        },
+        {
+          "code": "NL",
+          "subject": "Netherlands",
+          "raw_value": 74.4,
+          "totalKm": 3043.0,
+          "electrifiedKm": 2265.0
+        },
+        {
+          "code": "AT",
+          "subject": "Austria",
+          "raw_value": 74.0,
+          "totalKm": 5624.0,
+          "electrifiedKm": 4161.0
+        },
+        {
+          "code": "DK",
+          "subject": "Denmark",
+          "raw_value": 35.4,
+          "totalKm": 2448.0,
+          "electrifiedKm": 866.0
+        },
+        {
+          "code": "PL",
+          "subject": "Poland",
+          "raw_value": 62.2,
+          "totalKm": 19625.0,
+          "electrifiedKm": 12216.0
+        },
+        {
+          "code": "PT",
+          "subject": "Portugal",
+          "raw_value": 70.9,
+          "totalKm": 2526.0,
+          "electrifiedKm": 1790.0
+        }
+      ],
+      "unit": "%ofroute-km",
+      "scope": "Heavy railway route length; not journey count; all same year and Eurostat definition."
+    },
+    "3": {
+      "sourceFiles": [
+        "additional-five-primary-gaps-cache.txt"
+      ],
+      "scope": "Physical rail-borne versus road-wheel distinction, not Eurostat heavy-rail statistical reporting definition",
+      "members": [
+        "Metro train",
+        "Tram",
+        "High-speed train",
+        "Steam train"
+      ],
+      "exception": "Trolleybus",
+      "note": "Metro/tram omitted from Q1 statistical collection but still physical rail transport. This does not change the broad Rail Travel theme.",
+      "verifiedDefinitionSource": "https://ec.europa.eu/eurostat/documents/3859598/23063655/KS-01-25-048-EN-N.pdf/240cd5d9-15ec-bfb6-109c-918ebda92177?download=true&t=1771511331291&version=1.0",
+      "access": "Saved primary search excerpt from2026 Eurostat/UN/ITF glossary: trolleybus not rail-borne; no raw PDF download claimed."
+    },
+    "4": {
+      "records": [
+        {
+          "subject": "Moscow–Vladivostok",
+          "raw_value": 9288.2,
+          "unit": "routekm",
+          "sourceFile": "rail-transsiberian-ministry.html",
+          "source": "https://history.mintrans.ru/metro/zt-objects.html"
+        },
+        {
+          "subject": "Sydney–Perth",
+          "raw_value": 4352,
+          "unit": "routekm",
+          "sourceFile": "rail-indian-pacific.html",
+          "source": "https://www.journeybeyondrail.com.au/indian-pacific-experience/"
+        },
+        {
+          "subject": "Adelaide–Darwin",
+          "raw_value": 2979,
+          "unit": "routekm",
+          "sourceFile": "rail-ghan.html",
+          "source": "https://www.journeybeyondrail.com.au/news/the-journey-is-the-destination/"
+        },
+        {
+          "subject": "Zermatt–St Moritz",
+          "raw_value": 291,
+          "unit": "routekm",
+          "sourceFile": "rail-glacier-express.html",
+          "source": "https://www.glacierexpress.ch/en/about-us"
+        }
+      ],
+      "scope": "Published route lengths, not current longest-in-world records or route durations."
+    },
+    "5": {
+      "sourceFile": "uic-high-speed-lines-2026.pdf",
+      "renderedFile": "uic-high-speed-lines-2026.png",
+      "period": "2024-12-31",
+      "published": "UpdatedMay2026",
+      "completeSourceRows": [
+        {
+          "area": "AFRICA",
+          "sourceCountry": "EGYPT",
+          "operationKm": 0,
+          "underConstructionKm": 1766,
+          "plannedKm": 282,
+          "longTermKm": 0,
+          "publishedTotalKm": 2048
+        },
+        {
+          "area": "AFRICA",
+          "sourceCountry": "MOROCCO",
+          "operationKm": 186,
+          "underConstructionKm": 0,
+          "plannedKm": 640,
+          "longTermKm": 0,
+          "publishedTotalKm": 826
+        },
+        {
+          "area": "AFRICA",
+          "sourceCountry": "SOUTH AFRICA",
+          "operationKm": 0,
+          "underConstructionKm": 0,
+          "plannedKm": 0,
+          "longTermKm": 2390,
+          "publishedTotalKm": 2390
+        },
+        {
+          "area": "ASIA-PACIFIC",
+          "sourceCountry": "AUSTRALIA",
+          "operationKm": 0,
+          "underConstructionKm": 0,
+          "plannedKm": 194,
+          "longTermKm": 1600,
+          "publishedTotalKm": 1794
+        },
+        {
+          "area": "ASIA-PACIFIC",
+          "sourceCountry": "CHINA",
+          "operationKm": 47803,
+          "underConstructionKm": 6243,
+          "plannedKm": 3754,
+          "longTermKm": 7134,
+          "publishedTotalKm": 64934
+        },
+        {
+          "area": "ASIA-PACIFIC",
+          "sourceCountry": "INDIA",
+          "operationKm": 0,
+          "underConstructionKm": 508,
+          "plannedKm": 0,
+          "longTermKm": 7479,
+          "publishedTotalKm": 7987
+        },
+        {
+          "area": "ASIA-PACIFIC",
+          "sourceCountry": "INDONESIA",
+          "operationKm": 142,
+          "underConstructionKm": 0,
+          "plannedKm": 0,
+          "longTermKm": 570,
+          "publishedTotalKm": 712
+        },
+        {
+          "area": "ASIA-PACIFIC",
+          "sourceCountry": "JAPAN (SHINKANSEN SYSTEM)",
+          "operationKm": 3272,
+          "underConstructionKm": 212,
+          "plannedKm": 194,
+          "longTermKm": 0,
+          "publishedTotalKm": 3678
+        },
+        {
+          "area": "ASIA-PACIFIC",
+          "sourceCountry": "MALAYSIA and SINGAPORE",
+          "operationKm": 0,
+          "underConstructionKm": 0,
+          "plannedKm": 0,
+          "longTermKm": 350,
+          "publishedTotalKm": 350
+        },
+        {
+          "area": "ASIA-PACIFIC",
+          "sourceCountry": "SOUTH KOREA",
+          "operationKm": 874,
+          "underConstructionKm": 104,
+          "plannedKm": 0,
+          "longTermKm": 0,
+          "publishedTotalKm": 977
+        },
+        {
+          "area": "ASIA-PACIFIC",
+          "sourceCountry": "THAILAND",
+          "operationKm": 0,
+          "underConstructionKm": 473,
+          "plannedKm": 0,
+          "longTermKm": 2169,
+          "publishedTotalKm": 2642
+        },
+        {
+          "area": "ASIA-PACIFIC",
+          "sourceCountry": "VIETNAM",
+          "operationKm": 0,
+          "underConstructionKm": 0,
+          "plannedKm": 1720,
+          "longTermKm": 0,
+          "publishedTotalKm": 1720
+        },
+        {
+          "area": "EUROPE",
+          "sourceCountry": "AUSTRIA",
+          "operationKm": 254,
+          "underConstructionKm": 281,
+          "plannedKm": 71,
+          "longTermKm": 0,
+          "publishedTotalKm": 606
+        },
+        {
+          "area": "EUROPE",
+          "sourceCountry": "BELGIUM",
+          "operationKm": 209,
+          "underConstructionKm": 0,
+          "plannedKm": 0,
+          "longTermKm": 0,
+          "publishedTotalKm": 209
+        },
+        {
+          "area": "EUROPE",
+          "sourceCountry": "CZECH REPUBLIC",
+          "operationKm": 0,
+          "underConstructionKm": 77,
+          "plannedKm": 653,
+          "longTermKm": 308,
+          "publishedTotalKm": 1038
+        },
+        {
+          "area": "EUROPE",
+          "sourceCountry": "DENMARK",
+          "operationKm": 56,
+          "underConstructionKm": 35,
+          "plannedKm": 0,
+          "longTermKm": 0,
+          "publishedTotalKm": 91
+        },
+        {
+          "area": "EUROPE",
+          "sourceCountry": "ESTONIA, LATVIA, LITHUANIA",
+          "operationKm": 0,
+          "underConstructionKm": 839,
+          "plannedKm": 0,
+          "longTermKm": 0,
+          "publishedTotalKm": 839
+        },
+        {
+          "area": "EUROPE",
+          "sourceCountry": "FINLAND",
+          "operationKm": 1120,
+          "underConstructionKm": 0,
+          "plannedKm": 394,
+          "longTermKm": 0,
+          "publishedTotalKm": 1514
+        },
+        {
+          "area": "EUROPE",
+          "sourceCountry": "FRANCE",
+          "operationKm": 2760,
+          "underConstructionKm": 189,
+          "plannedKm": 0,
+          "longTermKm": 1242,
+          "publishedTotalKm": 4191
+        },
+        {
+          "area": "EUROPE",
+          "sourceCountry": "GERMANY",
+          "operationKm": 1941,
+          "underConstructionKm": 272,
+          "plannedKm": 475,
+          "longTermKm": 0,
+          "publishedTotalKm": 2688
+        },
+        {
+          "area": "EUROPE",
+          "sourceCountry": "HUNGARY",
+          "operationKm": 0,
+          "underConstructionKm": 0,
+          "plannedKm": 164,
+          "longTermKm": 0,
+          "publishedTotalKm": 164
+        },
+        {
+          "area": "EUROPE",
+          "sourceCountry": "ITALY",
+          "operationKm": 1097,
+          "underConstructionKm": 403,
+          "plannedKm": 0,
+          "longTermKm": 0,
+          "publishedTotalKm": 1500
+        },
+        {
+          "area": "EUROPE",
+          "sourceCountry": "NORWAY",
+          "operationKm": 0,
+          "underConstructionKm": 54,
+          "plannedKm": 0,
+          "longTermKm": 13,
+          "publishedTotalKm": 67
+        },
+        {
+          "area": "EUROPE",
+          "sourceCountry": "POLAND",
+          "operationKm": 224,
+          "underConstructionKm": 0,
+          "plannedKm": 805,
+          "longTermKm": 875,
+          "publishedTotalKm": 1904
+        },
+        {
+          "area": "EUROPE",
+          "sourceCountry": "PORTUGAL",
+          "operationKm": 0,
+          "underConstructionKm": 80,
+          "plannedKm": 542,
+          "longTermKm": 0,
+          "publishedTotalKm": 622
+        },
+        {
+          "area": "EUROPE",
+          "sourceCountry": "RUSSIA",
+          "operationKm": 0,
+          "underConstructionKm": 0,
+          "plannedKm": 0,
+          "longTermKm": 674,
+          "publishedTotalKm": 674
+        },
+        {
+          "area": "EUROPE",
+          "sourceCountry": "SERBIA",
+          "operationKm": 78,
+          "underConstructionKm": 108,
+          "plannedKm": 204,
+          "longTermKm": 0,
+          "publishedTotalKm": 390
+        },
+        {
+          "area": "EUROPE",
+          "sourceCountry": "SPAIN",
+          "operationKm": 3993,
+          "underConstructionKm": 696,
+          "plannedKm": 789,
+          "longTermKm": 0,
+          "publishedTotalKm": 5478
+        },
+        {
+          "area": "EUROPE",
+          "sourceCountry": "SWEDEN",
+          "operationKm": 895,
+          "underConstructionKm": 179,
+          "plannedKm": 350,
+          "longTermKm": 54,
+          "publishedTotalKm": 1478
+        },
+        {
+          "area": "EUROPE",
+          "sourceCountry": "SWITZERLAND",
+          "operationKm": 176,
+          "underConstructionKm": 0,
+          "plannedKm": 0,
+          "longTermKm": 0,
+          "publishedTotalKm": 176
+        },
+        {
+          "area": "EUROPE",
+          "sourceCountry": "THE NETHERLANDS",
+          "operationKm": 90,
+          "underConstructionKm": 0,
+          "plannedKm": 0,
+          "longTermKm": 0,
+          "publishedTotalKm": 90
+        },
+        {
+          "area": "EUROPE",
+          "sourceCountry": "UNITED KINGDOM",
+          "operationKm": 138,
+          "underConstructionKm": 225,
+          "plannedKm": 168,
+          "longTermKm": 0,
+          "publishedTotalKm": 531
+        },
+        {
+          "area": "LATIN AMERICA",
+          "sourceCountry": "BRAZIL",
+          "operationKm": 0,
+          "underConstructionKm": 0,
+          "plannedKm": 0,
+          "longTermKm": 511,
+          "publishedTotalKm": 511
+        },
+        {
+          "area": "LATIN AMERICA",
+          "sourceCountry": "CHILE",
+          "operationKm": 0,
+          "underConstructionKm": 0,
+          "plannedKm": 0,
+          "longTermKm": 127,
+          "publishedTotalKm": 127
+        },
+        {
+          "area": "MIDDLE EAST",
+          "sourceCountry": "BAHRAIN and QATAR",
+          "operationKm": 0,
+          "underConstructionKm": 0,
+          "plannedKm": 0,
+          "longTermKm": 180,
+          "publishedTotalKm": 180
+        },
+        {
+          "area": "MIDDLE EAST",
+          "sourceCountry": "IRAQ",
+          "operationKm": 0,
+          "underConstructionKm": 1200,
+          "plannedKm": 0,
+          "longTermKm": 0,
+          "publishedTotalKm": 1200
+        },
+        {
+          "area": "MIDDLE EAST",
+          "sourceCountry": "IRAN",
+          "operationKm": 0,
+          "underConstructionKm": 410,
+          "plannedKm": 1043,
+          "longTermKm": 1651,
+          "publishedTotalKm": 3104
+        },
+        {
+          "area": "MIDDLE EAST",
+          "sourceCountry": "ISRAEL",
+          "operationKm": 0,
+          "underConstructionKm": 64,
+          "plannedKm": 85,
+          "longTermKm": 0,
+          "publishedTotalKm": 149
+        },
+        {
+          "area": "MIDDLE EAST",
+          "sourceCountry": "SAUDI ARABIA",
+          "operationKm": 449,
+          "underConstructionKm": 0,
+          "plannedKm": 0,
+          "longTermKm": 0,
+          "publishedTotalKm": 449
+        },
+        {
+          "area": "MIDDLE EAST",
+          "sourceCountry": "TURKEY",
+          "operationKm": 1232,
+          "underConstructionKm": 1893,
+          "plannedKm": 2761,
+          "longTermKm": 406,
+          "publishedTotalKm": 6292
+        },
+        {
+          "area": "NORTH AMERICA",
+          "sourceCountry": "CANADA",
+          "operationKm": 0,
+          "underConstructionKm": 0,
+          "plannedKm": 1000,
+          "longTermKm": 294,
+          "publishedTotalKm": 1294
+        },
+        {
+          "area": "NORTH AMERICA",
+          "sourceCountry": "MEXICO",
+          "operationKm": 0,
+          "underConstructionKm": 0,
+          "plannedKm": 210,
+          "longTermKm": 0,
+          "publishedTotalKm": 210
+        },
+        {
+          "area": "NORTH AMERICA",
+          "sourceCountry": "USA",
+          "operationKm": 735,
+          "underConstructionKm": 275,
+          "plannedKm": 954,
+          "longTermKm": 1917,
+          "publishedTotalKm": 3881
+        }
+      ],
+      "sourceRowCount": 43,
+      "sourcePrintedCounter": 44,
+      "sourceCounterCaveat": "The full PDF prints43 country/region rows but labelsTOTAL44. All43 visible rows are extracted; no claim that the printed counter reconciles. Source-complete here means full visible table, not an independently certified universal worldwide inventory.",
+      "groupedRows": "Malaysia+Singapore; Estonia+Latvia+Lithuania; Bahrain+Qatar are zero in-operation groups. No combined positive row.",
+      "eligiblePoolCount": 22,
+      "rankedPositivePool": [
+        [
+          "CN",
+          "China",
+          "47,803 km",
+          "Asia"
+        ],
+        [
+          "ES",
+          "Spain",
+          "3,993 km",
+          "Europe"
+        ],
+        [
+          "JP",
+          "Japan",
+          "3,272 km",
+          "Asia"
+        ],
+        [
+          "FR",
+          "France",
+          "2,760 km",
+          "Europe"
+        ],
+        [
+          "DE",
+          "Germany",
+          "1,941 km",
+          "Europe"
+        ],
+        [
+          "TR",
+          "Turkey",
+          "1,232 km",
+          "Asia"
+        ],
+        [
+          "FI",
+          "Finland",
+          "1,120 km",
+          "Europe"
+        ],
+        [
+          "IT",
+          "Italy",
+          "1,097 km",
+          "Europe"
+        ],
+        [
+          "SE",
+          "Sweden",
+          "895 km",
+          "Europe"
+        ],
+        [
+          "KR",
+          "South Korea",
+          "874 km",
+          "Asia"
+        ],
+        [
+          "US",
+          "United States",
+          "735 km",
+          "North America"
+        ],
+        [
+          "SA",
+          "Saudi Arabia",
+          "449 km",
+          "Asia"
+        ],
+        [
+          "AT",
+          "Austria",
+          "254 km",
+          "Europe"
+        ],
+        [
+          "PL",
+          "Poland",
+          "224 km",
+          "Europe"
+        ],
+        [
+          "BE",
+          "Belgium",
+          "209 km",
+          "Europe"
+        ],
+        [
+          "MA",
+          "Morocco",
+          "186 km",
+          "Africa"
+        ],
+        [
+          "CH",
+          "Switzerland",
+          "176 km",
+          "Europe"
+        ],
+        [
+          "ID",
+          "Indonesia",
+          "142 km",
+          "Asia"
+        ],
+        [
+          "GB",
+          "United Kingdom",
+          "138 km",
+          "Europe"
+        ],
+        [
+          "NL",
+          "Netherlands",
+          "90 km",
+          "Europe"
+        ],
+        [
+          "RS",
+          "Serbia",
+          "78 km",
+          "Europe"
+        ],
+        [
+          "DK",
+          "Denmark",
+          "56 km",
+          "Europe"
+        ]
+      ],
+      "qualifyingTopTen": [
+        [
+          "CN",
+          "China",
+          "47,803 km",
+          "Asia"
+        ],
+        [
+          "ES",
+          "Spain",
+          "3,993 km",
+          "Europe"
+        ],
+        [
+          "JP",
+          "Japan",
+          "3,272 km",
+          "Asia"
+        ],
+        [
+          "FR",
+          "France",
+          "2,760 km",
+          "Europe"
+        ],
+        [
+          "DE",
+          "Germany",
+          "1,941 km",
+          "Europe"
+        ],
+        [
+          "TR",
+          "Turkey",
+          "1,232 km",
+          "Asia"
+        ],
+        [
+          "FI",
+          "Finland",
+          "1,120 km",
+          "Europe"
+        ],
+        [
+          "IT",
+          "Italy",
+          "1,097 km",
+          "Europe"
+        ],
+        [
+          "SE",
+          "Sweden",
+          "895 km",
+          "Europe"
+        ],
+        [
+          "KR",
+          "South Korea",
+          "874 km",
+          "Asia"
+        ]
+      ],
+      "firstExcluded": [
+        "US",
+        "United States",
+        "735 km",
+        "North America"
+      ],
+      "cutoffGapKm": 139,
+      "roundingCaveat": "Country-row operational sum67724km versus printedworld67723km; source rounding/sum difference1km preserved. Does not change ranks."
+    }
+  },
+  "selfReview": {
+    "themeFit": "All five rounds concern travelling by rail: use, infrastructure, physical modes, long journeys, and national high-speed networks.",
+    "opener1Clue": "Swiss rail culture and a lower Dutch figure contradict a cycling-distance interpretation; magnitudes are far below ordinary annual road passenger-km.",
+    "opener2Clue": "Swiss nearly100% versus Irish2.6% favours electrification, not punctuality or universal rail-pass use.",
+    "secondMCIsFiller": false,
+    "fourRoundsBetter": "Both numerical observations add different information. If four rounds are later tested, judge the weaker opener after actual play rather than discard the infrastructure question automatically.",
+    "rankingDecision": "Russian cross-continent and short Alpine routes anchor the ends. Sydney–Perth versus Adelaide–Darwin creates the meaningful middle geographical decision.",
+    "boardStarts": [
+      "China",
+      "Japan",
+      "France"
+    ],
+    "harderFifth": "Spain/Germany/Italy are accessible fifth paths; Finland/Sweden are deeper extra hits, not required fifths.",
+    "temptingMiss": "United Kingdom or India",
+    "earlyBoardCountryMentions": [],
+    "holds": [
+      "Independent editorial/factual replay and actual UI review pending.",
+      "Q3 is deliberately easy; no rail-vehicle jargon required.",
+      "High-speed board is latest published UIC data, but source period is end2024, not2026.",
+      "Q4 route endpoints need a phone-line-wrap check by root.",
+      "Board may be easy for rail fans, while the UIC upgraded-line definition can surprise casual players; review fairness, not just source completeness."
+    ],
+    "roundByRoundCriticalPass": [
+      "Q1 Swiss high usage and Netherlands bicycle expectations create a real choice among transport distances.",
+      "Q2 compares network infrastructure, different from passenger usage. Nearly fully electric Switzerland contrasts sharply with Ireland.",
+      "Trolleybus versus tram/metro may be easy but provides a clear grouping, not an obscure technical definition.",
+      "Indian Pacific versus TheGhan is the meaningful middle decision, anchored by the TransSiberian and GlacierExpress ends.",
+      "China/Japan/France are starts; Spain/Germany/Italy can supply a fifth. Rail fans may find five easy. Finland/Sweden and the excludedUK depend on UIC network scope, so independent review should test whether the authority-based boundary feels fair."
+    ]
+  },
+  "payloadSha256": "95c49d759ffae677c410cc49d61836dcc3aa4f289cb87ee874492255855dd8d8",
+  "copyPolish": "polish_additional.py: publisher names and player-facing copy; source extraction and answer data retained.",
+  "novelty": {
+    "decision": "No same rail-intensity/electrification/high-speed-network measure found.",
+    "matches": "Out of Office on5December asks all railway length; this uses passenger intensity, electrification, named routes and high-speed networks. Library Rails and Runways uses WDI air passengers/GDP/density, not these tasks.",
+    "caveat": "Broad transport subjects recur. UIC operational high-speed designation must remain in the board scope."
+  },
+  "periodSummary": [
+    "Railway passenger distance per inhabitant:2025, October2026 article/workbook",
+    "Electrification:2024, current official comparison",
+    "UIC high-speed network:31December2024, latest May2026 table"
+  ]
+}

@@ -1,0 +1,382 @@
+{
+  "id": "MLB-PLAYER-TO-MANAGER",
+  "revision": 3,
+  "theme": "Player to Manager",
+  "entity": "player",
+  "entities": "players",
+  "playerCatalog": "players/mlb-player-to-manager.json",
+  "questions": [
+    {
+      "type": "choice",
+      "answer": "Stolen bases",
+      "rows": [
+        [
+          "",
+          "Dave Roberts",
+          "243"
+        ],
+        [
+          "",
+          "Lou Piniella",
+          "32"
+        ],
+        [
+          "",
+          "Mike Scioscia",
+          "29"
+        ]
+      ],
+      "year": 2026,
+      "source": "https://statsapi.mlb.com/api/v1/people?personIds=110186,110238,110481,110529,110719,111034,111136,111281,112764,113352,114378,114599,114752,114833,115230,115865,116346,116576,116946,117437,117481,117517,117524,117950,118262,118443,118942,119236,119881,120370,120586,121311,121343,121919,123401,123406,123432,124029,124318,124326,124768,137002,150353,408211,408306,427309,427469,429341,435401,461416,492447,492493,492535,492566,492579,492917,519390,580268&hydrate=stats(group=[hitting,pitching],type=[career])",
+      "attribution": "MLB Stats API",
+      "questionNote": "MLB playing careers of later MLB managers · through 2026",
+      "detail": "MLB playing careers of later MLB managers · through 2026",
+      "options": [
+        "Stolen bases",
+        "Home runs",
+        "Doubles",
+        "Walks"
+      ],
+      "sourceQuery": "moy-people-careers",
+      "statKey": "stolenBases",
+      "playerIds": [
+        150353,
+        120586,
+        121919
+      ],
+      "sourceArtifacts": [
+        "drafts/requested-themes-2026-12-19/sources/mlb/moy-people-careers.json.gz"
+      ],
+      "sourceArtifact": "drafts/requested-themes-2026-12-19/sources/mlb/moy-people-careers.json.gz",
+      "sources": [
+        "https://statsapi.mlb.com/api/v1/people?personIds=110186,110238,110481,110529,110719,111034,111136,111281,112764,113352,114378,114599,114752,114833,115230,115865,116346,116576,116946,117437,117481,117517,117524,117950,118262,118443,118942,119236,119881,120370,120586,121311,121343,121919,123401,123406,123432,124029,124318,124326,124768,137002,150353,408211,408306,427309,427469,429341,435401,461416,492447,492493,492535,492566,492579,492917,519390,580268&hydrate=stats(group=[hitting,pitching],type=[career])"
+      ],
+      "alternativeStats": {
+        "homeRuns": [
+          23,
+          102,
+          68
+        ],
+        "doubles": [
+          95,
+          305,
+          198
+        ],
+        "baseOnBalls": [
+          307,
+          368,
+          567
+        ]
+      }
+    },
+    {
+      "type": "choice",
+      "answer": "Hits",
+      "rows": [
+        [
+          "",
+          "Frank Robinson",
+          "2,943"
+        ],
+        [
+          "",
+          "Dusty Baker",
+          "1,981"
+        ],
+        [
+          "",
+          "Terry Francona",
+          "474"
+        ]
+      ],
+      "year": 2026,
+      "source": "https://statsapi.mlb.com/api/v1/people?personIds=110186,110238,110481,110529,110719,111034,111136,111281,112764,113352,114378,114599,114752,114833,115230,115865,116346,116576,116946,117437,117481,117517,117524,117950,118262,118443,118942,119236,119881,120370,120586,121311,121343,121919,123401,123406,123432,124029,124318,124326,124768,137002,150353,408211,408306,427309,427469,429341,435401,461416,492447,492493,492535,492566,492579,492917,519390,580268&hydrate=stats(group=[hitting,pitching],type=[career])",
+      "attribution": "MLB Stats API",
+      "questionNote": "MLB playing careers of later MLB managers · through 2026",
+      "detail": "MLB playing careers of later MLB managers · through 2026",
+      "options": [
+        "Hits",
+        "Strikeouts",
+        "Runs scored",
+        "RBIs"
+      ],
+      "sourceQuery": "moy-people-careers",
+      "statKey": "hits",
+      "playerIds": [
+        121311,
+        110481,
+        114378
+      ],
+      "sourceArtifacts": [
+        "drafts/requested-themes-2026-12-19/sources/mlb/moy-people-careers.json.gz"
+      ],
+      "sourceArtifact": "drafts/requested-themes-2026-12-19/sources/mlb/moy-people-careers.json.gz",
+      "sources": [
+        "https://statsapi.mlb.com/api/v1/people?personIds=110186,110238,110481,110529,110719,111034,111136,111281,112764,113352,114378,114599,114752,114833,115230,115865,116346,116576,116946,117437,117481,117517,117524,117950,118262,118443,118942,119236,119881,120370,120586,121311,121343,121919,123401,123406,123432,124029,124318,124326,124768,137002,150353,408211,408306,427309,427469,429341,435401,461416,492447,492493,492535,492566,492579,492917,519390,580268&hydrate=stats(group=[hitting,pitching],type=[career])"
+      ],
+      "alternativeStats": {
+        "strikeOuts": [
+          1532,
+          926,
+          119
+        ],
+        "runs": [
+          1829,
+          964,
+          163
+        ],
+        "rbi": [
+          1812,
+          1013,
+          143
+        ]
+      }
+    },
+    {
+      "type": "odd-one-out",
+      "answer": "Stolen bases",
+      "rows": [
+        [
+          "",
+          "Frank Robinson",
+          "204"
+        ],
+        [
+          "",
+          "Dusty Baker",
+          "137"
+        ],
+        [
+          "",
+          "Joe Girardi",
+          "44"
+        ],
+        [
+          "",
+          "Joe Torre",
+          "23"
+        ]
+      ],
+      "year": 2026,
+      "source": "https://statsapi.mlb.com/api/v1/people?personIds=110186,110238,110481,110529,110719,111034,111136,111281,112764,113352,114378,114599,114752,114833,115230,115865,116346,116576,116946,117437,117481,117517,117524,117950,118262,118443,118942,119236,119881,120370,120586,121311,121343,121919,123401,123406,123432,124029,124318,124326,124768,137002,150353,408211,408306,427309,427469,429341,435401,461416,492447,492493,492535,492566,492579,492917,519390,580268&hydrate=stats(group=[hitting,pitching],type=[career])",
+      "attribution": "MLB Stats API",
+      "questionNote": "MLB playing careers of later MLB managers · through 2026",
+      "detail": "MLB playing careers of later MLB managers · through 2026",
+      "options": [],
+      "sourceQuery": "moy-people-careers",
+      "statKey": "stolenBases",
+      "playerIds": [
+        121311,
+        110481,
+        114833,
+        123406
+      ],
+      "sourceArtifacts": [
+        "drafts/requested-themes-2026-12-19/sources/mlb/moy-people-careers.json.gz"
+      ],
+      "sourceArtifact": "drafts/requested-themes-2026-12-19/sources/mlb/moy-people-careers.json.gz",
+      "sources": [
+        "https://statsapi.mlb.com/api/v1/people?personIds=110186,110238,110481,110529,110719,111034,111136,111281,112764,113352,114378,114599,114752,114833,115230,115865,116346,116576,116946,117437,117481,117517,117524,117950,118262,118443,118942,119236,119881,120370,120586,121311,121343,121919,123401,123406,123432,124029,124318,124326,124768,137002,150353,408211,408306,427309,427469,429341,435401,461416,492447,492493,492535,492566,492579,492917,519390,580268&hydrate=stats(group=[hitting,pitching],type=[career])"
+      ],
+      "oddPrompt": "Who had the fewest?",
+      "oddThreshold": "23",
+      "oddOut": {
+        "country": "Kevin Cash",
+        "flag": "",
+        "value": "0",
+        "rank": 5
+      },
+      "oddPlayerId": 408211,
+      "entityPlural": "players",
+      "comparisonPrompt": "Who had the fewest?",
+      "comparisonOrderLabel": "Highest to lowest"
+    },
+    {
+      "type": "ranking",
+      "answer": "Home runs",
+      "rows": [
+        [
+          "",
+          "Joe Torre",
+          "252"
+        ],
+        [
+          "",
+          "Dusty Baker",
+          "242"
+        ],
+        [
+          "",
+          "Lou Piniella",
+          "102"
+        ],
+        [
+          "",
+          "Mike Scioscia",
+          "68"
+        ]
+      ],
+      "year": 2026,
+      "source": "https://statsapi.mlb.com/api/v1/people?personIds=110186,110238,110481,110529,110719,111034,111136,111281,112764,113352,114378,114599,114752,114833,115230,115865,116346,116576,116946,117437,117481,117517,117524,117950,118262,118443,118942,119236,119881,120370,120586,121311,121343,121919,123401,123406,123432,124029,124318,124326,124768,137002,150353,408211,408306,427309,427469,429341,435401,461416,492447,492493,492535,492566,492579,492917,519390,580268&hydrate=stats(group=[hitting,pitching],type=[career])",
+      "attribution": "MLB Stats API",
+      "questionNote": "MLB playing careers of later MLB managers · through 2026",
+      "detail": "MLB playing careers of later MLB managers · through 2026",
+      "options": [],
+      "sourceQuery": "moy-people-careers",
+      "statKey": "homeRuns",
+      "playerIds": [
+        123406,
+        110481,
+        120586,
+        121919
+      ],
+      "sourceArtifacts": [
+        "drafts/requested-themes-2026-12-19/sources/mlb/moy-people-careers.json.gz"
+      ],
+      "sourceArtifact": "drafts/requested-themes-2026-12-19/sources/mlb/moy-people-careers.json.gz",
+      "sources": [
+        "https://statsapi.mlb.com/api/v1/people?personIds=110186,110238,110481,110529,110719,111034,111136,111281,112764,113352,114378,114599,114752,114833,115230,115865,116346,116576,116946,117437,117481,117517,117524,117950,118262,118443,118942,119236,119881,120370,120586,121311,121343,121919,123401,123406,123432,124029,124318,124326,124768,137002,150353,408211,408306,427309,427469,429341,435401,461416,492447,492493,492535,492566,492579,492917,519390,580268&hydrate=stats(group=[hitting,pitching],type=[career])"
+      ],
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "rankingTitle": "Home runs · MLB regular-season careers",
+      "rankingPrompt": "Rank from highest to lowest"
+    },
+    {
+      "type": "country-board",
+      "answer": "MVP and Manager of the Year",
+      "rows": [
+        [
+          "",
+          "Don Baylor",
+          "",
+          1
+        ],
+        [
+          "",
+          "Don Mattingly",
+          "",
+          2
+        ],
+        [
+          "",
+          "Frank Robinson",
+          "",
+          3
+        ],
+        [
+          "",
+          "Joe Torre",
+          "",
+          4
+        ],
+        [
+          "",
+          "Kirk Gibson",
+          "",
+          5
+        ]
+      ],
+      "year": 2026,
+      "source": "https://statsapi.mlb.com/api/v1/awards/ALMOY/recipients",
+      "attribution": "MLB Stats API",
+      "questionNote": "MLB playing careers of later MLB managers · through 2026",
+      "detail": "MLB playing careers of later MLB managers · through 2026",
+      "options": [],
+      "sourceQuery": "ALMOY",
+      "statKey": "awardIntersection",
+      "playerIds": [
+        110719,
+        118443,
+        121311,
+        123406,
+        114752
+      ],
+      "boardLimit": 5,
+      "boardTitle": "The 5 people who won both a BBWAA player MVP and a BBWAA Manager of the Year · through 2026",
+      "prompt": "The 5 people who won both a BBWAA player MVP and a BBWAA Manager of the Year · through 2026",
+      "suggestions": false,
+      "maxGuesses": 5,
+      "entityPlural": "players",
+      "sourceArtifact": "drafts/requested-themes-2026-12-19/sources/mlb/ALMOY.json.gz",
+      "unrankedBoard": true,
+      "hideBoardValues": true,
+      "sourceArtifacts": [
+        "drafts/requested-themes-2026-12-19/sources/mlb/ALMVP.json.gz",
+        "drafts/requested-themes-2026-12-19/sources/mlb/NLMVP.json.gz",
+        "drafts/requested-themes-2026-12-19/sources/mlb/ALMOY.json.gz",
+        "drafts/requested-themes-2026-12-19/sources/mlb/NLMOY.json.gz"
+      ],
+      "boardHintNote": "Only the BBWAA awards, through 2026. Five guesses.",
+      "teamsByPlayer": {
+        "Don Baylor": [
+          {
+            "name": "Los Angeles Angels",
+            "logo": "/mlb/logos/108-4a170c27f5e7.svg"
+          }
+        ],
+        "Don Mattingly": [
+          {
+            "name": "New York Yankees",
+            "logo": "/mlb/logos/147-8eb54f40e1d7.svg"
+          }
+        ],
+        "Frank Robinson": [
+          {
+            "name": "Cincinnati Reds",
+            "logo": "/mlb/logos/113-703396cd1604.svg"
+          }
+        ],
+        "Joe Torre": [
+          {
+            "name": "Atlanta Braves",
+            "logo": "/mlb/logos/144-1ffbddaeec01.svg"
+          }
+        ],
+        "Kirk Gibson": [
+          {
+            "name": "Detroit Tigers",
+            "logo": "/mlb/logos/116-d1883e2ca948.svg"
+          }
+        ]
+      }
+    }
+  ],
+  "aliases": {
+    "eddie collins sr": "eddie collins",
+    "tristram speaker": "tris speaker",
+    "tim raines sr": "tim raines",
+    "dusty baker jr": "dusty baker",
+    "rich gossage": "goose gossage",
+    "nolan ryan jr": "nolan ryan",
+    "cal ripken": "cal ripken jr",
+    "garry templeton": "garry templeton sr",
+    "gary matthews": "gary matthews sr",
+    "tony pena": "tony pena sr",
+    "eric young": "eric young sr",
+    "earl averill": "earl averill sr",
+    "john mayberry": "john mayberry sr",
+    "hal trosky": "hal trosky sr",
+    "ronald acuna": "ronald acuna jr",
+    "fernando tatis": "fernando tatis jr",
+    "sandy alomar": "sandy alomar sr",
+    "ivan de jesus": "ivan de jesus sr",
+    "jazz chisholm": "jazz chisholm jr",
+    "tony la russa": "tony la russa jr",
+    "lance mccullers": "lance mccullers sr",
+    "lou trivino": "lou trivino iii",
+    "mel stottlemyre": "mel stottlemyre sr",
+    "jim bagby": "jim bagby sr",
+    "ross grimsley": "ross grimsley jr",
+    "the big unit": "randy johnson",
+    "big unit": "randy johnson",
+    "big papi": "david ortiz",
+    "big hurt": "frank thomas",
+    "k rod": "francisco rodriguez",
+    "francisco k rod rodriguez": "francisco rodriguez"
+  }
+}

@@ -1,0 +1,611 @@
+{
+  "id": "CURATED-MLB-062",
+  "revision": 1,
+  "theme": "Phillies, 2006–2016",
+  "entity": "player",
+  "entities": "players",
+  "questions": [
+    {
+      "type": "choice",
+      "answer": "Home runs",
+      "rows": [
+        [
+          "",
+          "Ryan Howard",
+          "358"
+        ],
+        [
+          "",
+          "Chase Utley",
+          "190"
+        ],
+        [
+          "",
+          "Juan Pierre",
+          "1"
+        ]
+      ],
+      "year": "2006–2016",
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=byDateRange&group=hitting&startDate=2006-01-01&endDate=2016-12-31&teamId=143&sportIds=1&gameType=R&limit=5000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "questionNote": "Phillies only · 2006–2016 regular seasons",
+      "detail": "Phillies only · 2006–2016 regular seasons · Only production for this franchise in these seasons; other clubs and postseason games are excluded.",
+      "options": [
+        "Home runs",
+        "Stolen bases",
+        "Doubles",
+        "Walks"
+      ],
+      "sourceQuery": "mlb-phillies-2006-2016-hitting",
+      "statKey": "homeRuns",
+      "playerIds": [
+        429667,
+        400284,
+        334393
+      ],
+      "sourceArtifact": "drafts/requested-themes-2026-12-19/sources/mlb/mlb-phillies-2006-2016-hitting.json.gz",
+      "alternativeStats": {
+        "stolenBases": [
+          12,
+          120,
+          37
+        ],
+        "doubles": [
+          255,
+          286,
+          10
+        ],
+        "baseOnBalls": [
+          674,
+          530,
+          23
+        ]
+      },
+      "tidbit": "Ryan Howard hit 358 homers and stole 12 bases. Chase Utley combined 190 home runs with 120 steals.",
+      "tidbitSourceArtifacts": [
+        "drafts/requested-themes-2026-12-19/sources/mlb/mlb-phillies-2006-2016-hitting.json.gz"
+      ],
+      "sourceKeys": [
+        "curated-2026-12-20/CURATED-MLB-062/q1"
+      ],
+      "sourceVersions": {
+        "curated-2026-12-20/CURATED-MLB-062/q1": "652cdf19e82f6c7c59c1507c216ed3a9cec381801cb01bc4f223d0200d6b858c"
+      }
+    },
+    {
+      "type": "choice",
+      "answer": "Hits allowed",
+      "rows": [
+        [
+          "",
+          "Jonathan Papelbon",
+          "191"
+        ],
+        [
+          "",
+          "Aaron Nola",
+          "190"
+        ],
+        [
+          "",
+          "Pedro Martínez",
+          "48"
+        ]
+      ],
+      "year": "2006–2016",
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=byDateRange&group=pitching&startDate=2006-01-01&endDate=2016-12-31&teamId=143&sportIds=1&gameType=R&limit=5000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "questionNote": "Phillies only · 2006–2016 regular seasons",
+      "detail": "Phillies only · 2006–2016 regular seasons · Only production for this franchise in these seasons; other clubs and postseason games are excluded.",
+      "options": [
+        "Hits allowed",
+        "Strikeouts",
+        "Walks issued",
+        "Runs allowed"
+      ],
+      "sourceQuery": "mlb-phillies-2006-2016-pitching",
+      "statKey": "p_hits",
+      "playerIds": [
+        449097,
+        605400,
+        118377
+      ],
+      "alternativeStats": {
+        "p_strikeOuts": [
+          252,
+          189,
+          37
+        ],
+        "p_baseOnBalls": [
+          52,
+          48,
+          8
+        ],
+        "p_runs": [
+          69,
+          99,
+          18
+        ]
+      },
+      "sourceArtifact": "drafts/requested-themes-2026-12-19/sources/mlb/mlb-phillies-2006-2016-pitching.json.gz",
+      "tidbit": "Jonathan Papelbon struck out 252 batters in 237⅔ innings. Pedro Martínez had 37 strikeouts in 44⅔ innings: 9.5 versus 7.5 per nine innings.",
+      "tidbitSourceArtifacts": [
+        "drafts/requested-themes-2026-12-19/sources/mlb/mlb-phillies-2006-2016-pitching.json.gz"
+      ],
+      "sourceKeys": [
+        "curated-2026-12-20/CURATED-MLB-062/q2"
+      ],
+      "sourceVersions": {
+        "curated-2026-12-20/CURATED-MLB-062/q2": "ace242b38ed21e2cee88adbc00995779af2153ec1c495b7af548addff382d755"
+      }
+    },
+    {
+      "type": "odd-one-out",
+      "answer": "Strikeouts",
+      "rows": [
+        [
+          "",
+          "Kyle Kendrick",
+          "622"
+        ],
+        [
+          "",
+          "Jamie Moyer",
+          "439"
+        ],
+        [
+          "",
+          "Vance Worley",
+          "238"
+        ],
+        [
+          "",
+          "Roy Oswalt",
+          "166"
+        ]
+      ],
+      "year": "2006–2016",
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=byDateRange&group=pitching&startDate=2006-01-01&endDate=2016-12-31&teamId=143&sportIds=1&gameType=R&limit=5000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "questionNote": "Phillies only · 2006–2016 regular seasons",
+      "detail": "Phillies only · 2006–2016 regular seasons · Only production for this franchise in these seasons; other clubs and postseason games are excluded.",
+      "options": [],
+      "sourceQuery": "mlb-phillies-2006-2016-pitching",
+      "statKey": "p_strikeOuts",
+      "playerIds": [
+        452718,
+        119469,
+        474699,
+        400061
+      ],
+      "oddPrompt": "Who had the fewest?",
+      "oddThreshold": "166",
+      "oddOut": {
+        "country": "David Buchanan",
+        "flag": "",
+        "value": "115",
+        "rank": 5
+      },
+      "oddPlayerId": 571527,
+      "entityPlural": "players",
+      "sourceArtifact": "drafts/requested-themes-2026-12-19/sources/mlb/mlb-phillies-2006-2016-pitching.json.gz",
+      "comparisonPrompt": "Who had the fewest?",
+      "comparisonOrderLabel": "Highest to lowest",
+      "tidbit": "David Buchanan made 35 starts in 35 pitching appearances here. His 115 strikeouts came over 192⅓ innings, or 5.4 per nine innings.",
+      "tidbitSourceArtifacts": [
+        "drafts/requested-themes-2026-12-19/sources/mlb/mlb-phillies-2006-2016-pitching.json.gz"
+      ],
+      "sourceKeys": [
+        "curated-2026-12-20/CURATED-MLB-062/q3"
+      ],
+      "sourceVersions": {
+        "curated-2026-12-20/CURATED-MLB-062/q3": "87e00941fe5cd9bdb042cf2758ae7450eda64fabf37747a2cb3fb8c5871fe188"
+      }
+    },
+    {
+      "type": "ranking",
+      "answer": "Strikeouts",
+      "rows": [
+        [
+          "",
+          "Cole Hamels",
+          "1,844"
+        ],
+        [
+          "",
+          "Cliff Lee",
+          "813"
+        ],
+        [
+          "",
+          "Roy Halladay",
+          "622"
+        ],
+        [
+          "",
+          "Roy Oswalt",
+          "166"
+        ]
+      ],
+      "year": "2006–2016",
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=byDateRange&group=pitching&startDate=2006-01-01&endDate=2016-12-31&teamId=143&sportIds=1&gameType=R&limit=5000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "questionNote": "Phillies only · 2006–2016 regular seasons",
+      "detail": "Phillies only · 2006–2016 regular seasons · Only production for this franchise in these seasons; other clubs and postseason games are excluded.",
+      "options": [],
+      "sourceQuery": "mlb-phillies-2006-2016-pitching",
+      "statKey": "p_strikeOuts",
+      "playerIds": [
+        430935,
+        424324,
+        136880,
+        400061
+      ],
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "rankingTitle": "Strikeouts · Phillies only · 2006–2016 regular seasons",
+      "rankingPrompt": "Rank from highest to lowest",
+      "sourceArtifact": "drafts/requested-themes-2026-12-19/sources/mlb/mlb-phillies-2006-2016-pitching.json.gz",
+      "tidbit": "Cliff Lee struck out 8.8 batters per nine innings; Roy Oswalt struck out 6.7. Their 813 and 166 strikeouts came across 827⅓ and 221⅔ innings respectively.",
+      "tidbitSourceArtifacts": [
+        "drafts/requested-themes-2026-12-19/sources/mlb/mlb-phillies-2006-2016-pitching.json.gz"
+      ],
+      "sourceKeys": [
+        "curated-2026-12-20/CURATED-MLB-062/q4"
+      ],
+      "sourceVersions": {
+        "curated-2026-12-20/CURATED-MLB-062/q4": "56fda04dfe3a94afa9f7b9049c20b5228bcc2c1dffe64196e2ba0d134b4a321f"
+      }
+    },
+    {
+      "type": "country-board",
+      "answer": "Home runs",
+      "rows": [
+        [
+          "",
+          "Ryan Howard",
+          "358",
+          1
+        ],
+        [
+          "",
+          "Chase Utley",
+          "190",
+          2
+        ],
+        [
+          "",
+          "Jimmy Rollins",
+          "157",
+          3
+        ],
+        [
+          "",
+          "Jayson Werth",
+          "95",
+          4
+        ],
+        [
+          "",
+          "Pat Burrell",
+          "92",
+          5
+        ],
+        [
+          "",
+          "Shane Victorino",
+          "86",
+          6
+        ],
+        [
+          "",
+          "Raul Ibanez",
+          "70",
+          7
+        ],
+        [
+          "",
+          "Carlos Ruiz",
+          "68",
+          8
+        ]
+      ],
+      "year": "2006–2016",
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=byDateRange&group=hitting&startDate=2006-01-01&endDate=2016-12-31&teamId=143&sportIds=1&gameType=R&limit=5000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "questionNote": "Phillies only · 2006–2016 regular seasons",
+      "detail": "Phillies only · 2006–2016 regular seasons · Only production for this franchise in these seasons; other clubs and postseason games are excluded.",
+      "options": [],
+      "sourceQuery": "mlb-phillies-2006-2016-hitting",
+      "statKey": "homeRuns",
+      "playerIds": [
+        429667,
+        400284,
+        276519,
+        150029,
+        150100,
+        425664,
+        116380,
+        434563
+      ],
+      "boardLimit": 8,
+      "boardTitle": "Top 8 Phillies players · home runs · Phillies only · 2006–2016 regular seasons",
+      "prompt": "Name up to five of the top 8 Phillies players for home runs in 2006–2016.",
+      "suggestions": false,
+      "entityPlural": "players",
+      "maxGuesses": 5,
+      "boardHintNote": "All ties at the cutoff are included.",
+      "sourceArtifact": "drafts/requested-themes-2026-12-19/sources/mlb/mlb-phillies-2006-2016-hitting.json.gz",
+      "tidbit": "Ryan Howard averaged 0.24 home runs per game, totaling 358 across 1,465 games. Chase Utley averaged 0.15, with 190 in 1,267; their opportunities differed as well as their output.",
+      "tidbitSourceArtifacts": [
+        "drafts/requested-themes-2026-12-19/sources/mlb/mlb-phillies-2006-2016-hitting.json.gz"
+      ],
+      "sourceKeys": [
+        "curated-2026-12-20/CURATED-MLB-062/q5"
+      ],
+      "sourceVersions": {
+        "curated-2026-12-20/CURATED-MLB-062/q5": "a7a6022ed61670d6f286b72f140e20dbb3dc24e3a9755c344b67e0841fdbe2d0"
+      }
+    }
+  ],
+  "aliases": {
+    "john mayberry": "john mayberry jr",
+    "tony gwynn": "tony gwynn jr"
+  },
+  "gameFamily": "mlb",
+  "guessNames": [
+    "A.J. Burnett",
+    "A.J. Ellis",
+    "Aaron Altherr",
+    "Aaron Fultz",
+    "Aaron Harang",
+    "Aaron Nola",
+    "Aaron Rowand",
+    "Abraham O. Nunez",
+    "Adam Bernero",
+    "Adam Eaton",
+    "Adam Loewen",
+    "Adam Morgan",
+    "Alec Asher",
+    "Alex Gonzalez",
+    "Anderson Garcia",
+    "Andrew Bailey",
+    "Andrés Blanco",
+    "Andy Tracy",
+    "Antonio Alfonseca",
+    "Antonio Bastardo",
+    "Arthur Rhodes",
+    "B.J. Rosenberg",
+    "Ben Francisco",
+    "Ben Revere",
+    "Bobby Abreu",
+    "Brad Harman",
+    "Brad Lidge",
+    "Brad Lincoln",
+    "Brandon Moss",
+    "Brett Myers",
+    "Brett Oberholtzer",
+    "Brian Bocock",
+    "Brian Bogusevic",
+    "Brian Sanches",
+    "Brian Schneider",
+    "Cameron Rupp",
+    "Carlos Ruiz",
+    "Casper Wells",
+    "Cedric Hunter",
+    "Cesar Jimenez",
+    "Chad Billingsley",
+    "Chad Durbin",
+    "Chad Qualls",
+    "Chan Ho Park",
+    "Charlie Morton",
+    "Chase Utley",
+    "Chase d'Arnaud",
+    "Chris Coste",
+    "Chris Roberson",
+    "Chris Snelling",
+    "Clay Condrey",
+    "Cliff Lee",
+    "Cody Asche",
+    "Cody Ransom",
+    "Cole Hamels",
+    "Colton Murray",
+    "Cory Lidle",
+    "César Hernández",
+    "Dalier Hinojosa",
+    "Dane Sardinha",
+    "Daniel Stumpf",
+    "Danny Sandoval",
+    "Danys Baez",
+    "Darin Ruf",
+    "Darnell Sweeney",
+    "David Bell",
+    "David Buchanan",
+    "David Dellucci",
+    "David Hernandez",
+    "David Herndon",
+    "David Lough",
+    "Delmon Young",
+    "Domonic Brown",
+    "Drew Carpenter",
+    "Dustin McGowan",
+    "Edubray Ramos",
+    "Elvis Araujo",
+    "Emmanuel Burriss",
+    "Eric Bruntlett",
+    "Erik Kratz",
+    "Ethan Martin",
+    "Eude Brito",
+    "Ezequiel Carrera",
+    "Fabio Castro",
+    "Francisco Del Rosario",
+    "Frank Herrmann",
+    "Freddy Galvis",
+    "Freddy Garcia",
+    "Gavin Floyd",
+    "Geoff Geary",
+    "Geoff Jenkins",
+    "Grady Sizemore",
+    "Greg Dobbs",
+    "Greg Golson",
+    "Hector Luna",
+    "Humberto Quintero",
+    "Hunter Pence",
+    "Héctor Neris",
+    "J.A. Happ",
+    "J.C. Romero",
+    "J.D. Durbin",
+    "JC Ramírez",
+    "Jack Taschner",
+    "Jake Diekman",
+    "Jake Thompson",
+    "James Russell",
+    "Jamie Moyer",
+    "Jason Pridie",
+    "Jayson Nix",
+    "Jayson Werth",
+    "Jeanmar Gómez",
+    "Jeff Conine",
+    "Jeff Francoeur",
+    "Jeff Manship",
+    "Jerad Eickhoff",
+    "Jeremy Hellickson",
+    "Jeremy Horst",
+    "Jerome Williams",
+    "Jim Thome",
+    "Jimmy Paredes",
+    "Jimmy Rollins",
+    "Joe Bisenius",
+    "Joe Blanton",
+    "Joe Savery",
+    "Joe Thurston",
+    "Joely Rodríguez",
+    "John Bowker",
+    "John Ennis",
+    "John Lannan",
+    "John Mayberry Jr.",
+    "John McDonald",
+    "Jon Lieber",
+    "Jonathan Papelbon",
+    "Jonathan Pettibone",
+    "Jordan Danks",
+    "Jorge Alfaro",
+    "Jose Contreras",
+    "Jose Mesa",
+    "Josh Lindblom",
+    "José Hernández",
+    "Juan Castro",
+    "Juan Pablo Pérez",
+    "Juan Pierre",
+    "Julio Santana",
+    "Justin De Fratus",
+    "Kane Davis",
+    "Ken Giles",
+    "Ken Roberts",
+    "Kevin Correia",
+    "Kevin Frandsen",
+    "Koyie Hill",
+    "Kyle Kendrick",
+    "Kyle Lohse",
+    "Laynce Nix",
+    "Les Walrond",
+    "Lou Marson",
+    "Luis García",
+    "Maikel Franco",
+    "Mario Hollands",
+    "Marlon Byrd",
+    "Matt Smith",
+    "Matt Stairs",
+    "Mauricio Robles",
+    "Michael Bourn",
+    "Michael Mariot",
+    "Michael Martinez",
+    "Michael Schwimer",
+    "Michael Stutes",
+    "Michael Young",
+    "Miguel Alfredo Gonzalez",
+    "Miguel Cairo",
+    "Mike Adams",
+    "Mike Cervenak",
+    "Mike Fontenot",
+    "Mike Lieberthal",
+    "Mike Sweeney",
+    "Mike Zagurski",
+    "Nate Robertson",
+    "Nate Schierholtz",
+    "Nefi Ogando",
+    "Nelson Figueroa",
+    "Odúbel Herrera",
+    "Pat Burrell",
+    "Patrick Schuster",
+    "Paul Bako",
+    "Paul Hoover",
+    "Pedro Feliz",
+    "Pedro Martínez",
+    "Pete Laforest",
+    "Pete Orr",
+    "Peter Bourjos",
+    "Phil Klein",
+    "Phillippe Aumont",
+    "Placido Polanco",
+    "R.J. Swindle",
+    "Randall Simon",
+    "Randy Wolf",
+    "Raul Ibanez",
+    "Raul Valdes",
+    "Reid Brignac",
+    "Rheal Cormier",
+    "Rick White",
+    "Roberto Hernandez",
+    "Rod Barajas",
+    "Rodrigo Lopez",
+    "Roger Bernadina",
+    "Roman Quinn",
+    "Ronny Cedeno",
+    "Ross Gload",
+    "Roy Halladay",
+    "Roy Oswalt",
+    "Rudy Seanez",
+    "Russell Branyan",
+    "Ryan Franklin",
+    "Ryan Howard",
+    "Ryan Madson",
+    "Sal Fasano",
+    "Scott Eyre",
+    "Scott Mathieson",
+    "Sean O'Sullivan",
+    "Sergio Escalona",
+    "Seth Rosin",
+    "Severino González",
+    "Shane Victorino",
+    "Shawn Camp",
+    "So Taguchi",
+    "Steve Susdorf",
+    "Steven Lerud",
+    "Steven Register",
+    "T.J. Bohn",
+    "Tadahito Iguchi",
+    "Taylor Featherston",
+    "Tom Gordon",
+    "Tommy Joseph",
+    "Tony Gwynn Jr.",
+    "Ty Wigginton",
+    "Tyler Cloyd",
+    "Tyler Goeddel",
+    "Tyler Walker",
+    "Tyson Brummett",
+    "Vance Worley",
+    "Vince Velasquez",
+    "Wes Helms",
+    "Wil Nieves",
+    "Wilson Valdez",
+    "Yoel Hernandez",
+    "Zach Eflin",
+    "Zach Miner",
+    "Zack Segovia"
+  ]
+}

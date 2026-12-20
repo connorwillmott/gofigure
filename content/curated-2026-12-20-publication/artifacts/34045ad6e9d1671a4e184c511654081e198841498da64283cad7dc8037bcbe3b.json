@@ -1,0 +1,324 @@
+{
+  "id": "REQ-NFL-THE-2023-SEASON",
+  "revision": 1,
+  "theme": "The 2023 season",
+  "entity": "player",
+  "entities": "players",
+  "playerCatalog": "drafts/requested-themes-2026-12-19/nfl/catalogs/all-player-names.json",
+  "questions": [
+    {
+      "type": "choice",
+      "answer": "Yards after the catch",
+      "rows": [
+        [
+          "",
+          "CeeDee Lamb",
+          "680"
+        ],
+        [
+          "",
+          "Amon-Ra St. Brown",
+          "668"
+        ],
+        [
+          "",
+          "Tyreek Hill",
+          "652"
+        ],
+        [
+          "",
+          "Breece Hall",
+          "649"
+        ]
+      ],
+      "year": 2023,
+      "source": "https://github.com/nflverse/nflverse-data/releases/download/stats_player/stats_player_week_2023.csv",
+      "attribution": "nflverse; full regular-season player-game data",
+      "questionNote": "2023 regular season",
+      "detail": "2023 regular season",
+      "options": [
+        "Yards after the catch",
+        "Rushing yards",
+        "Rushing + receiving yards",
+        "Receiving yards"
+      ],
+      "statKey": "receiving_yards_after_catch",
+      "playerIds": [
+        "00-0036358",
+        "00-0036963",
+        "00-0033040",
+        "00-0038120"
+      ],
+      "sourceArtifacts": [
+        "drafts/requested-themes-2026-12-19/sources/nfl/stats_player_week_2023.csv.gz"
+      ],
+      "alternativeStats": {
+        "Rushing yards": [
+          113,
+          24,
+          15,
+          994
+        ],
+        "Rushing + receiving yards": [
+          1862,
+          1539,
+          1814,
+          1585
+        ],
+        "Receiving yards": [
+          1749,
+          1515,
+          1799,
+          591
+        ]
+      }
+    },
+    {
+      "type": "choice",
+      "answer": "Passing interceptions",
+      "rows": [
+        [
+          "",
+          "Sam Howell",
+          "21"
+        ],
+        [
+          "",
+          "Jalen Hurts",
+          "15"
+        ],
+        [
+          "",
+          "Patrick Mahomes",
+          "14"
+        ],
+        [
+          "",
+          "Jared Goff",
+          "12"
+        ]
+      ],
+      "year": 2023,
+      "source": "https://github.com/nflverse/nflverse-data/releases/download/stats_player/stats_player_week_2023.csv",
+      "attribution": "nflverse; full regular-season player-game data",
+      "questionNote": "2023 regular season",
+      "detail": "2023 regular season",
+      "options": [
+        "Passing interceptions",
+        "Passing touchdowns",
+        "Completed passes",
+        "Pass attempts"
+      ],
+      "statKey": "passing_interceptions",
+      "playerIds": [
+        "00-0037077",
+        "00-0036389",
+        "00-0033873",
+        "00-0033106"
+      ],
+      "sourceArtifacts": [
+        "drafts/requested-themes-2026-12-19/sources/nfl/stats_player_week_2023.csv.gz"
+      ],
+      "alternativeStats": {
+        "Passing touchdowns": [
+          21,
+          23,
+          27,
+          30
+        ],
+        "Completed passes": [
+          388,
+          352,
+          401,
+          407
+        ],
+        "Pass attempts": [
+          612,
+          538,
+          597,
+          605
+        ]
+      }
+    },
+    {
+      "type": "odd-one-out",
+      "answer": "Receiving touchdowns",
+      "rows": [
+        [
+          "",
+          "Mike Evans",
+          "13"
+        ],
+        [
+          "",
+          "Courtland Sutton",
+          "10"
+        ],
+        [
+          "",
+          "Jordan Addison",
+          "10"
+        ],
+        [
+          "",
+          "Sam LaPorta",
+          "10"
+        ]
+      ],
+      "year": 2023,
+      "source": "https://github.com/nflverse/nflverse-data/releases/download/stats_player/stats_player_week_2023.csv",
+      "attribution": "nflverse; full regular-season player-game data",
+      "questionNote": "2023 regular season",
+      "detail": "2023 regular season",
+      "options": [],
+      "statKey": "receiving_tds",
+      "playerIds": [
+        "00-0031408",
+        "00-0034348",
+        "00-0038994",
+        "00-0039065"
+      ],
+      "sourceArtifacts": [
+        "drafts/requested-themes-2026-12-19/sources/nfl/stats_player_week_2023.csv.gz"
+      ],
+      "oddRule": false,
+      "oddOut": {
+        "country": "Brandin Cooks",
+        "flag": "",
+        "value": "8",
+        "rank": 5
+      },
+      "oddThreshold": 10,
+      "comparisonPrompt": "Who had the fewest?",
+      "comparisonLabel": "Receiving touchdowns · 2023 regular season",
+      "comparisonOrderLabel": "Highest to lowest",
+      "comparisonResult": "Brandin Cooks had the fewest among these five players."
+    },
+    {
+      "type": "ranking",
+      "answer": "Receiving yards",
+      "rows": [
+        [
+          "",
+          "Puka Nacua",
+          "1,486"
+        ],
+        [
+          "",
+          "A.J. Brown",
+          "1,456"
+        ],
+        [
+          "",
+          "Brandon Aiyuk",
+          "1,342"
+        ],
+        [
+          "",
+          "Keenan Allen",
+          "1,243"
+        ]
+      ],
+      "year": 2023,
+      "source": "https://github.com/nflverse/nflverse-data/releases/download/stats_player/stats_player_week_2023.csv",
+      "attribution": "nflverse; full regular-season player-game data",
+      "questionNote": "2023 regular season",
+      "detail": "2023 regular season",
+      "options": [],
+      "statKey": "receiving_yards",
+      "playerIds": [
+        "00-0039075",
+        "00-0035676",
+        "00-0036261",
+        "00-0030279"
+      ],
+      "sourceArtifacts": [
+        "drafts/requested-themes-2026-12-19/sources/nfl/stats_player_week_2023.csv.gz"
+      ],
+      "rankingTitle": "Receiving yards · 2023 regular season",
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "type": "country-board",
+      "answer": "Rushing touchdowns",
+      "rows": [
+        [
+          "",
+          "Raheem Mostert",
+          "18"
+        ],
+        [
+          "",
+          "Jalen Hurts",
+          "15"
+        ],
+        [
+          "",
+          "Josh Allen",
+          "15"
+        ],
+        [
+          "",
+          "Christian McCaffrey",
+          "14"
+        ],
+        [
+          "",
+          "David Montgomery",
+          "13"
+        ],
+        [
+          "",
+          "Gus Edwards",
+          "13"
+        ],
+        [
+          "",
+          "Derrick Henry",
+          "12"
+        ],
+        [
+          "",
+          "Kyren Williams",
+          "12"
+        ]
+      ],
+      "year": 2023,
+      "source": "https://github.com/nflverse/nflverse-data/releases/download/stats_player/stats_player_week_2023.csv",
+      "attribution": "nflverse; full regular-season player-game data",
+      "questionNote": "2023 regular season",
+      "detail": "2023 regular season",
+      "options": [],
+      "statKey": "rushing_tds",
+      "playerIds": [
+        "00-0031687",
+        "00-0036389",
+        "00-0034857",
+        "00-0033280",
+        "00-0035685",
+        "00-0034184",
+        "00-0032764",
+        "00-0037840"
+      ],
+      "sourceArtifacts": [
+        "drafts/requested-themes-2026-12-19/sources/nfl/stats_player_week_2023.csv.gz"
+      ],
+      "prompt": "Name five of the top 8 for rushing touchdowns.",
+      "boardTitle": "Top 8 · rushing touchdowns · 2023 regular season",
+      "boardLimit": 8,
+      "boardContext": "2023 regular season",
+      "suggestions": true
+    }
+  ],
+  "aliases": {
+    "to": "terrell owens",
+    "t o": "terrell owens",
+    "cmc": "christian mccaffrey",
+    "megatron": "calvin johnson"
+  }
+}

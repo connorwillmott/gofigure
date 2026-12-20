@@ -1,0 +1,318 @@
+{
+  "id": "MLB-TWINS-2016-2026",
+  "revision": 2,
+  "theme": "Twins, 2016–2026",
+  "entity": "player",
+  "entities": "players",
+  "playerCatalog": "players/mlb-twins-2016-2026.json",
+  "questions": [
+    {
+      "type": "choice",
+      "answer": "Doubles",
+      "rows": [
+        [
+          "",
+          "Carlos Correa",
+          "92"
+        ],
+        [
+          "",
+          "Luis Arraez",
+          "77"
+        ],
+        [
+          "",
+          "Nelson Cruz",
+          "45"
+        ]
+      ],
+      "year": 2026,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=byDateRange&group=hitting&startDate=2016-01-01&endDate=2026-12-31&teamId=142&sportIds=1&gameType=R&limit=5000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "questionNote": "Twins only · 2016–2026 regular seasons",
+      "detail": "Twins only · 2016–2026 regular seasons · Only production for this franchise in these seasons; other clubs and postseason games are excluded.",
+      "options": [
+        "Doubles",
+        "Home runs",
+        "Stolen bases",
+        "Walks"
+      ],
+      "sourceQuery": "mlb-twins-2016-2026-hitting",
+      "statKey": "doubles",
+      "playerIds": [
+        621043,
+        650333,
+        443558
+      ],
+      "alternativeStats": {
+        "homeRuns": [
+          61,
+          14,
+          76
+        ],
+        "stolenBases": [
+          0,
+          8,
+          3
+        ],
+        "baseOnBalls": [
+          186,
+          137,
+          116
+        ]
+      },
+      "sourceArtifact": "drafts/requested-themes-2026-12-19/sources/mlb/mlb-twins-2016-2026-hitting.json.gz"
+    },
+    {
+      "type": "choice",
+      "answer": "Starts",
+      "rows": [
+        [
+          "",
+          "José Berríos",
+          "135"
+        ],
+        [
+          "",
+          "Griffin Jax",
+          "14"
+        ],
+        [
+          "",
+          "Trevor May",
+          "1"
+        ]
+      ],
+      "year": 2026,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=byDateRange&group=pitching&startDate=2016-01-01&endDate=2026-12-31&teamId=142&sportIds=1&gameType=R&limit=5000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "questionNote": "Twins only · 2016–2026 regular seasons",
+      "detail": "Twins only · 2016–2026 regular seasons · Only production for this franchise in these seasons; other clubs and postseason games are excluded.",
+      "options": [
+        "Starts",
+        "Saves",
+        "Wins",
+        "Losses"
+      ],
+      "sourceQuery": "mlb-twins-2016-2026-pitching",
+      "statKey": "p_gamesStarted",
+      "playerIds": [
+        621244,
+        643377,
+        543507
+      ],
+      "alternativeStats": {
+        "p_saves": [
+          0,
+          15,
+          7
+        ],
+        "p_wins": [
+          55,
+          23,
+          12
+        ],
+        "p_losses": [
+          43,
+          29,
+          6
+        ]
+      },
+      "sourceArtifact": "drafts/requested-themes-2026-12-19/sources/mlb/mlb-twins-2016-2026-pitching.json.gz"
+    },
+    {
+      "type": "odd-one-out",
+      "answer": "Innings pitched",
+      "rows": [
+        [
+          "",
+          "Sonny Gray",
+          "303.2"
+        ],
+        [
+          "",
+          "Zebby Matthews",
+          "247.1"
+        ],
+        [
+          "",
+          "Taj Bradley",
+          "209.2"
+        ],
+        [
+          "",
+          "Ryan Pressly",
+          "184.1"
+        ]
+      ],
+      "year": 2026,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=byDateRange&group=pitching&startDate=2016-01-01&endDate=2026-12-31&teamId=142&sportIds=1&gameType=R&limit=5000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "questionNote": "Twins only · 2016–2026 regular seasons",
+      "detail": "Twins only · 2016–2026 regular seasons · Only production for this franchise in these seasons; other clubs and postseason games are excluded.",
+      "options": [],
+      "sourceQuery": "mlb-twins-2016-2026-pitching",
+      "statKey": "p_inningsPitched",
+      "playerIds": [
+        543243,
+        805673,
+        671737,
+        519151
+      ],
+      "oddPrompt": "Who pitched the fewest innings?",
+      "oddThreshold": "184.1",
+      "oddOut": {
+        "country": "Adalberto Mejía",
+        "flag": "",
+        "value": "138.0",
+        "rank": 5
+      },
+      "oddPlayerId": 606167,
+      "entityPlural": "players",
+      "sourceArtifact": "drafts/requested-themes-2026-12-19/sources/mlb/mlb-twins-2016-2026-pitching.json.gz",
+      "comparisonPrompt": "Who pitched the fewest innings?",
+      "comparisonOrderLabel": "Highest to lowest"
+    },
+    {
+      "type": "ranking",
+      "answer": "Total bases",
+      "rows": [
+        [
+          "",
+          "Max Kepler",
+          "1,612"
+        ],
+        [
+          "",
+          "Miguel Sanó",
+          "1,058"
+        ],
+        [
+          "",
+          "Joe Mauer",
+          "595"
+        ],
+        [
+          "",
+          "Edouard Julien",
+          "300"
+        ]
+      ],
+      "year": 2026,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=byDateRange&group=hitting&startDate=2016-01-01&endDate=2026-12-31&teamId=142&sportIds=1&gameType=R&limit=5000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "questionNote": "Twins only · 2016–2026 regular seasons",
+      "detail": "Twins only · 2016–2026 regular seasons · Only production for this franchise in these seasons; other clubs and postseason games are excluded.",
+      "options": [],
+      "sourceQuery": "mlb-twins-2016-2026-hitting",
+      "statKey": "totalBases",
+      "playerIds": [
+        596146,
+        593934,
+        408045,
+        666397
+      ],
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "rankingTitle": "Total bases · Twins only · 2016–2026 regular seasons",
+      "rankingPrompt": "Rank from highest to lowest",
+      "sourceArtifact": "drafts/requested-themes-2026-12-19/sources/mlb/mlb-twins-2016-2026-hitting.json.gz"
+    },
+    {
+      "type": "country-board",
+      "answer": "Wins",
+      "rows": [
+        [
+          "",
+          "José Berríos",
+          "55",
+          1
+        ],
+        [
+          "",
+          "Joe Ryan",
+          "53",
+          2
+        ],
+        [
+          "",
+          "Kyle Gibson",
+          "41",
+          3
+        ],
+        [
+          "",
+          "Bailey Ober",
+          "38",
+          4
+        ],
+        [
+          "",
+          "Pablo López",
+          "31",
+          5
+        ],
+        [
+          "",
+          "Tyler Duffey",
+          "24",
+          6
+        ],
+        [
+          "",
+          "Ervin Santana",
+          "23",
+          7
+        ],
+        [
+          "",
+          "Griffin Jax",
+          "23",
+          7
+        ],
+        [
+          "",
+          "Taylor Rogers",
+          "23",
+          7
+        ]
+      ],
+      "year": 2026,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=byDateRange&group=pitching&startDate=2016-01-01&endDate=2026-12-31&teamId=142&sportIds=1&gameType=R&limit=5000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "questionNote": "Twins only · 2016–2026 regular seasons",
+      "detail": "Twins only · 2016–2026 regular seasons · Only production for this franchise in these seasons; other clubs and postseason games are excluded.",
+      "options": [],
+      "sourceQuery": "mlb-twins-2016-2026-pitching",
+      "statKey": "p_wins",
+      "playerIds": [
+        621244,
+        657746,
+        502043,
+        641927,
+        641154,
+        608648,
+        429722,
+        643377,
+        573124
+      ],
+      "boardLimit": 9,
+      "boardTitle": "Top 9 Twins players · wins · Twins only · 2016–2026 regular seasons",
+      "prompt": "Name up to five of the top 9 Twins players for wins in 2016–2026.",
+      "suggestions": false,
+      "entityPlural": "players",
+      "maxGuesses": 5,
+      "boardHintNote": "All ties at the cutoff are included.",
+      "sourceArtifact": "drafts/requested-themes-2026-12-19/sources/mlb/mlb-twins-2016-2026-pitching.json.gz"
+    }
+  ],
+  "aliases": {
+    "dashawn keirsey": "dashawn keirsey jr",
+    "lamonte wade": "lamonte wade jr",
+    "ralph garza": "ralph garza jr"
+  }
+}

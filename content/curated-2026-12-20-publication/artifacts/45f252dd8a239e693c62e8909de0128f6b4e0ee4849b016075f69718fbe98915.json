@@ -1,0 +1,311 @@
+{
+  "id": "MLB-DIAMONDBACKS-2016-2026",
+  "revision": 3,
+  "theme": "Diamondbacks, 2016–2026",
+  "entity": "player",
+  "entities": "players",
+  "playerCatalog": "players/mlb-diamondbacks-2016-2026.json",
+  "questions": [
+    {
+      "type": "choice",
+      "answer": "Home runs",
+      "rows": [
+        [
+          "",
+          "Nolan Arenado",
+          "30"
+        ],
+        [
+          "",
+          "Evan Longoria",
+          "11"
+        ],
+        [
+          "",
+          "Zack Greinke",
+          "3"
+        ]
+      ],
+      "year": 2026,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=byDateRange&group=hitting&startDate=2016-01-01&endDate=2026-12-31&teamId=109&sportIds=1&gameType=R&limit=5000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "questionNote": "Diamondbacks only · 2016–2026 regular seasons",
+      "detail": "Diamondbacks only · 2016–2026 regular seasons · Only production for this franchise in these seasons; other clubs and postseason games are excluded.",
+      "options": [
+        "Home runs",
+        "Stolen bases",
+        "Doubles",
+        "Walks"
+      ],
+      "sourceQuery": "mlb-diamondbacks-2016-2026-hitting",
+      "statKey": "homeRuns",
+      "playerIds": [
+        571448,
+        446334,
+        425844
+      ],
+      "alternativeStats": {
+        "stolenBases": [
+          4,
+          0,
+          5
+        ],
+        "doubles": [
+          25,
+          9,
+          13
+        ],
+        "baseOnBalls": [
+          52,
+          23,
+          10
+        ]
+      },
+      "sourceArtifact": "drafts/requested-themes-2026-12-19/sources/mlb/mlb-diamondbacks-2016-2026-hitting.json.gz"
+    },
+    {
+      "type": "choice",
+      "answer": "Saves",
+      "rows": [
+        [
+          "",
+          "Shelby Miller",
+          "10"
+        ],
+        [
+          "",
+          "Andrew Chafin",
+          "8"
+        ],
+        [
+          "",
+          "Zack Greinke",
+          "0"
+        ]
+      ],
+      "year": 2026,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=byDateRange&group=pitching&startDate=2016-01-01&endDate=2026-12-31&teamId=109&sportIds=1&gameType=R&limit=5000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "questionNote": "Diamondbacks only · 2016–2026 regular seasons",
+      "detail": "Diamondbacks only · 2016–2026 regular seasons · Only production for this franchise in these seasons; other clubs and postseason games are excluded.",
+      "options": [
+        "Saves",
+        "Wins",
+        "Starts",
+        "Losses"
+      ],
+      "sourceQuery": "mlb-diamondbacks-2016-2026-pitching",
+      "statKey": "p_saves",
+      "playerIds": [
+        571946,
+        605177,
+        425844
+      ],
+      "alternativeStats": {
+        "p_wins": [
+          8,
+          7,
+          55
+        ],
+        "p_gamesStarted": [
+          28,
+          0,
+          114
+        ],
+        "p_losses": [
+          21,
+          13,
+          29
+        ]
+      },
+      "sourceArtifact": "drafts/requested-themes-2026-12-19/sources/mlb/mlb-diamondbacks-2016-2026-pitching.json.gz"
+    },
+    {
+      "type": "odd-one-out",
+      "answer": "Stolen bases",
+      "rows": [
+        [
+          "",
+          "Corbin Carroll",
+          "144"
+        ],
+        [
+          "",
+          "AJ Pollock",
+          "37"
+        ],
+        [
+          "",
+          "David Peralta",
+          "18"
+        ],
+        [
+          "",
+          "Tommy Pham",
+          "11"
+        ]
+      ],
+      "year": 2026,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=byDateRange&group=hitting&startDate=2016-01-01&endDate=2026-12-31&teamId=109&sportIds=1&gameType=R&limit=5000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "questionNote": "Diamondbacks only · 2016–2026 regular seasons",
+      "detail": "Diamondbacks only · 2016–2026 regular seasons · Only production for this franchise in these seasons; other clubs and postseason games are excluded.",
+      "options": [],
+      "sourceQuery": "mlb-diamondbacks-2016-2026-hitting",
+      "statKey": "stolenBases",
+      "playerIds": [
+        682998,
+        572041,
+        444482,
+        502054
+      ],
+      "oddPrompt": "Who had the fewest?",
+      "oddThreshold": "11",
+      "oddOut": {
+        "country": "Yasmany Tomás",
+        "flag": "",
+        "value": "2",
+        "rank": 5
+      },
+      "oddPlayerId": 630111,
+      "entityPlural": "players",
+      "sourceArtifact": "drafts/requested-themes-2026-12-19/sources/mlb/mlb-diamondbacks-2016-2026-hitting.json.gz",
+      "comparisonPrompt": "Who had the fewest?",
+      "comparisonOrderLabel": "Highest to lowest"
+    },
+    {
+      "type": "ranking",
+      "answer": "Wins",
+      "rows": [
+        [
+          "",
+          "Zac Gallen",
+          "68"
+        ],
+        [
+          "",
+          "Eduardo Rodriguez",
+          "28"
+        ],
+        [
+          "",
+          "Madison Bumgarner",
+          "15"
+        ],
+        [
+          "",
+          "T.J. McFarland",
+          "6"
+        ]
+      ],
+      "year": 2026,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=byDateRange&group=pitching&startDate=2016-01-01&endDate=2026-12-31&teamId=109&sportIds=1&gameType=R&limit=5000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "questionNote": "Diamondbacks only · 2016–2026 regular seasons",
+      "detail": "Diamondbacks only · 2016–2026 regular seasons · Only production for this franchise in these seasons; other clubs and postseason games are excluded.",
+      "options": [],
+      "sourceQuery": "mlb-diamondbacks-2016-2026-pitching",
+      "statKey": "p_wins",
+      "playerIds": [
+        668678,
+        593958,
+        518516,
+        519008
+      ],
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "rankingTitle": "Wins · Diamondbacks only · 2016–2026 regular seasons",
+      "rankingPrompt": "Rank from highest to lowest",
+      "sourceArtifact": "drafts/requested-themes-2026-12-19/sources/mlb/mlb-diamondbacks-2016-2026-pitching.json.gz"
+    },
+    {
+      "type": "country-board",
+      "answer": "Hits",
+      "rows": [
+        [
+          "",
+          "Ketel Marte",
+          "1,238",
+          1
+        ],
+        [
+          "",
+          "David Peralta",
+          "722",
+          2
+        ],
+        [
+          "",
+          "Christian Walker",
+          "716",
+          3
+        ],
+        [
+          "",
+          "Corbin Carroll",
+          "609",
+          4
+        ],
+        [
+          "",
+          "Geraldo Perdomo",
+          "604",
+          5
+        ],
+        [
+          "",
+          "Nick Ahmed",
+          "569",
+          6
+        ],
+        [
+          "",
+          "Paul Goldschmidt",
+          "510",
+          7
+        ],
+        [
+          "",
+          "Lourdes Gurriel Jr.",
+          "450",
+          8
+        ]
+      ],
+      "year": 2026,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=byDateRange&group=hitting&startDate=2016-01-01&endDate=2026-12-31&teamId=109&sportIds=1&gameType=R&limit=5000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "questionNote": "Diamondbacks only · 2016–2026 regular seasons",
+      "detail": "Diamondbacks only · 2016–2026 regular seasons · Only production for this franchise in these seasons; other clubs and postseason games are excluded.",
+      "options": [],
+      "sourceQuery": "mlb-diamondbacks-2016-2026-hitting",
+      "statKey": "hits",
+      "playerIds": [
+        606466,
+        444482,
+        572233,
+        682998,
+        672695,
+        605113,
+        502671,
+        666971
+      ],
+      "boardLimit": 8,
+      "boardTitle": "Top 8 Diamondbacks players · hits · Diamondbacks only · 2016–2026 regular seasons",
+      "prompt": "Name up to five of the top 8 Diamondbacks players for hits in 2016–2026.",
+      "suggestions": false,
+      "entityPlural": "players",
+      "maxGuesses": 5,
+      "boardHintNote": "All ties at the cutoff are included.",
+      "sourceArtifact": "drafts/requested-themes-2026-12-19/sources/mlb/mlb-diamondbacks-2016-2026-hitting.json.gz"
+    }
+  ],
+  "aliases": {
+    "lourdes gurriel": "lourdes gurriel jr",
+    "rickie weeks": "rickie weeks jr",
+    "steven souza": "steven souza jr"
+  }
+}

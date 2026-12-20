@@ -1,0 +1,457 @@
+{
+  "id": "MLB-WORLD-SERIES-RECORDS",
+  "revision": 2,
+  "theme": "World Series Records",
+  "entity": "team",
+  "entities": "teams",
+  "playerCatalog": "players/mlb-world-series-records.json",
+  "questions": [
+    {
+      "type": "choice",
+      "answer": "Stolen bases",
+      "rows": [
+        [
+          "",
+          "Lou Brock",
+          "14"
+        ],
+        [
+          "",
+          "Babe Ruth",
+          "4"
+        ],
+        [
+          "",
+          "Derek Jeter",
+          "4"
+        ]
+      ],
+      "year": 2026,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=career&group=hitting&sportIds=1&gameType=W&limit=5000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "questionNote": "World Series only · careers through the 2026 championship",
+      "detail": "World Series only · careers through the 2026 championship",
+      "options": [
+        "Stolen bases",
+        "Home runs",
+        "Doubles",
+        "Walks"
+      ],
+      "sourceQuery": "world-series-hitting",
+      "statKey": "stolenBases",
+      "playerIds": [
+        111495,
+        121578,
+        116539
+      ],
+      "sourceArtifacts": [
+        "drafts/requested-themes-2026-12-19/sources/mlb/world-series-hitting.json.gz"
+      ],
+      "sourceArtifact": "drafts/requested-themes-2026-12-19/sources/mlb/world-series-hitting.json.gz",
+      "alternativeStats": {
+        "homeRuns": [
+          4,
+          15,
+          3
+        ],
+        "doubles": [
+          7,
+          5,
+          9
+        ],
+        "baseOnBalls": [
+          5,
+          33,
+          13
+        ]
+      }
+    },
+    {
+      "type": "choice",
+      "answer": "Starts",
+      "rows": [
+        [
+          "",
+          "Whitey Ford",
+          "22"
+        ],
+        [
+          "",
+          "Andy Pettitte",
+          "13"
+        ],
+        [
+          "",
+          "Mariano Rivera",
+          "0"
+        ]
+      ],
+      "year": 2026,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=career&group=pitching&sportIds=1&gameType=W&limit=5000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "questionNote": "World Series only · careers through the 2026 championship",
+      "detail": "World Series only · careers through the 2026 championship",
+      "options": [
+        "Starts",
+        "Wins",
+        "Saves",
+        "Losses"
+      ],
+      "sourceQuery": "world-series-pitching",
+      "statKey": "p_gamesStarted",
+      "playerIds": [
+        114299,
+        120485,
+        121250
+      ],
+      "sourceArtifacts": [
+        "drafts/requested-themes-2026-12-19/sources/mlb/world-series-pitching.json.gz"
+      ],
+      "sourceArtifact": "drafts/requested-themes-2026-12-19/sources/mlb/world-series-pitching.json.gz",
+      "alternativeStats": {
+        "p_wins": [
+          10,
+          5,
+          2
+        ],
+        "p_saves": [
+          0,
+          0,
+          11
+        ],
+        "p_losses": [
+          8,
+          4,
+          1
+        ]
+      }
+    },
+    {
+      "type": "odd-one-out",
+      "answer": "Home runs",
+      "rows": [
+        [
+          "",
+          "Mickey Mantle",
+          "18"
+        ],
+        [
+          "",
+          "Babe Ruth",
+          "15"
+        ],
+        [
+          "",
+          "Yogi Berra",
+          "12"
+        ],
+        [
+          "",
+          "Reggie Jackson",
+          "10"
+        ]
+      ],
+      "year": 2026,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=career&group=hitting&sportIds=1&gameType=W&limit=5000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "questionNote": "World Series only · careers through the 2026 championship",
+      "detail": "World Series only · careers through the 2026 championship",
+      "options": [],
+      "sourceQuery": "world-series-hitting",
+      "statKey": "homeRuns",
+      "playerIds": [
+        118258,
+        121578,
+        110925,
+        116439
+      ],
+      "sourceArtifacts": [
+        "drafts/requested-themes-2026-12-19/sources/mlb/world-series-hitting.json.gz"
+      ],
+      "sourceArtifact": "drafts/requested-themes-2026-12-19/sources/mlb/world-series-hitting.json.gz",
+      "oddPrompt": "Who had the fewest?",
+      "oddThreshold": "10",
+      "oddOut": {
+        "country": "Derek Jeter",
+        "flag": "",
+        "value": "3",
+        "rank": 5
+      },
+      "oddPlayerId": 116539,
+      "entityPlural": "players",
+      "comparisonPrompt": "Who had the fewest?",
+      "comparisonOrderLabel": "Highest to lowest"
+    },
+    {
+      "type": "ranking",
+      "answer": "Hits",
+      "rows": [
+        [
+          "",
+          "Lou Brock",
+          "34"
+        ],
+        [
+          "",
+          "Roger Maris",
+          "33"
+        ],
+        [
+          "",
+          "Jorge Posada",
+          "21"
+        ],
+        [
+          "",
+          "David Ortiz",
+          "20"
+        ]
+      ],
+      "year": 2026,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=career&group=hitting&sportIds=1&gameType=W&limit=5000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "questionNote": "World Series only · careers through the 2026 championship",
+      "detail": "World Series only · careers through the 2026 championship",
+      "options": [],
+      "sourceQuery": "world-series-hitting",
+      "statKey": "hits",
+      "playerIds": [
+        111495,
+        118287,
+        120691,
+        120074
+      ],
+      "sourceArtifacts": [
+        "drafts/requested-themes-2026-12-19/sources/mlb/world-series-hitting.json.gz",
+        "drafts/requested-themes-2026-12-19/sources/mlb/world-series-hitting-offset-1000.json.gz"
+      ],
+      "sourceArtifact": "drafts/requested-themes-2026-12-19/sources/mlb/world-series-hitting.json.gz",
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "rankingTitle": "World Series hits · career totals through 2026",
+      "rankingPrompt": "Rank from highest to lowest"
+    },
+    {
+      "type": "country-board",
+      "answer": "World Series championships",
+      "rows": [
+        [
+          "",
+          "Yankees",
+          "27",
+          1
+        ],
+        [
+          "",
+          "Cardinals",
+          "11",
+          2
+        ],
+        [
+          "",
+          "Athletics",
+          "9",
+          3
+        ],
+        [
+          "",
+          "Dodgers",
+          "9",
+          3
+        ],
+        [
+          "",
+          "Red Sox",
+          "9",
+          3
+        ],
+        [
+          "",
+          "Giants",
+          "8",
+          6
+        ],
+        [
+          "",
+          "Pirates",
+          "5",
+          7
+        ],
+        [
+          "",
+          "Reds",
+          "5",
+          7
+        ]
+      ],
+      "year": 2026,
+      "source": "https://statsapi.mlb.com/api/v1/awards/WSCHAMP/recipients",
+      "attribution": "MLB Stats API",
+      "questionNote": "Franchises · World Series championships through 2026",
+      "detail": "World Series championships through 2026. Each championship counts once per franchise. Relocations and historical names stay with the same franchise; no World Series was held in 1904 or 1994.",
+      "options": [],
+      "statKey": "worldSeriesTitles",
+      "teamIds": [
+        147,
+        138,
+        133,
+        119,
+        111,
+        137,
+        134,
+        113
+      ],
+      "sourceQuery": "world-series-champions",
+      "sourceArtifact": "drafts/requested-themes-2026-12-19/sources/mlb/world-series-champions.json.gz",
+      "boardLimit": 8,
+      "boardTitle": "Top 8 MLB franchises · World Series championships through 2026",
+      "prompt": "Name up to five of the eight franchises with the most World Series championships.",
+      "suggestions": false,
+      "maxGuesses": 5,
+      "entityPlural": "teams",
+      "boardHintNote": "All ties at the cutoff are included.",
+      "teamsByPlayer": {
+        "Yankees": [
+          {
+            "name": "Yankees",
+            "logo": "/mlb/logos/147-8eb54f40e1d7.svg"
+          }
+        ],
+        "Cardinals": [
+          {
+            "name": "Cardinals",
+            "logo": "/mlb/logos/138-70eef10d96b5.svg"
+          }
+        ],
+        "Athletics": [
+          {
+            "name": "Athletics",
+            "logo": "/mlb/logos/133-897dc50be881.svg"
+          }
+        ],
+        "Dodgers": [
+          {
+            "name": "Dodgers",
+            "logo": "/mlb/logos/119-da9326eb8455.svg"
+          }
+        ],
+        "Red Sox": [
+          {
+            "name": "Red Sox",
+            "logo": "/mlb/logos/111-dd870d01c46f.svg"
+          }
+        ],
+        "Giants": [
+          {
+            "name": "Giants",
+            "logo": "/mlb/logos/137-0f1e0235767d.svg"
+          }
+        ],
+        "Pirates": [
+          {
+            "name": "Pirates",
+            "logo": "/mlb/logos/134-ee222d2e39f9.svg"
+          }
+        ],
+        "Reds": [
+          {
+            "name": "Reds",
+            "logo": "/mlb/logos/113-703396cd1604.svg"
+          }
+        ]
+      }
+    }
+  ],
+  "aliases": {
+    "athletics": "athletics",
+    "ath": "athletics",
+    "pittsburgh pirates": "pirates",
+    "pit": "pirates",
+    "san diego padres": "padres",
+    "sd": "padres",
+    "seattle mariners": "mariners",
+    "sea": "mariners",
+    "san francisco giants": "giants",
+    "sf": "giants",
+    "st louis cardinals": "cardinals",
+    "stl": "cardinals",
+    "tampa bay rays": "rays",
+    "tb": "rays",
+    "texas rangers": "rangers",
+    "tex": "rangers",
+    "toronto blue jays": "blue jays",
+    "tor": "blue jays",
+    "minnesota twins": "twins",
+    "min": "twins",
+    "philadelphia phillies": "phillies",
+    "phi": "phillies",
+    "atlanta braves": "braves",
+    "atl": "braves",
+    "chicago white sox": "white sox",
+    "cws": "white sox",
+    "miami marlins": "marlins",
+    "mia": "marlins",
+    "new york yankees": "yankees",
+    "nyy": "yankees",
+    "milwaukee brewers": "brewers",
+    "mil": "brewers",
+    "los angeles angels": "angels",
+    "laa": "angels",
+    "arizona diamondbacks": "diamondbacks",
+    "az": "diamondbacks",
+    "d backs": "diamondbacks",
+    "baltimore orioles": "orioles",
+    "bal": "orioles",
+    "boston red sox": "red sox",
+    "bos": "red sox",
+    "chicago cubs": "cubs",
+    "chc": "cubs",
+    "cincinnati reds": "reds",
+    "cin": "reds",
+    "cleveland guardians": "guardians",
+    "cle": "guardians",
+    "colorado rockies": "rockies",
+    "col": "rockies",
+    "detroit tigers": "tigers",
+    "det": "tigers",
+    "houston astros": "astros",
+    "hou": "astros",
+    "kansas city royals": "royals",
+    "kc": "royals",
+    "los angeles dodgers": "dodgers",
+    "lad": "dodgers",
+    "washington nationals": "nationals",
+    "wsh": "nationals",
+    "new york mets": "mets",
+    "nym": "mets",
+    "oakland a s": "athletics",
+    "oakland as": "athletics",
+    "a s": "athletics",
+    "as": "athletics",
+    "oakland athletics": "athletics",
+    "philadelphia athletics": "athletics",
+    "sacramento athletics": "athletics",
+    "new york giants": "giants",
+    "ny giants": "giants",
+    "sf giants": "giants",
+    "brooklyn dodgers": "dodgers",
+    "la dodgers": "dodgers",
+    "ny yankees": "yankees",
+    "yanks": "yankees",
+    "cards": "cardinals",
+    "st louis cards": "cardinals",
+    "stl cardinals": "cardinals",
+    "bucs": "pirates",
+    "redsox": "red sox",
+    "boston redsox": "red sox",
+    "boston americans": "red sox",
+    "boston braves": "braves",
+    "cleveland indians": "guardians",
+    "florida marlins": "marlins",
+    "tampa bay devil rays": "rays"
+  }
+}

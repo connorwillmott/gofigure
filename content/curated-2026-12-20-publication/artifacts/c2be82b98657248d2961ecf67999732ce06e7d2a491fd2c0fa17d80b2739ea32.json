@@ -1,0 +1,454 @@
+{
+  "id": "REQ-NFL-HALL-OF-FAME-QBS",
+  "revision": 2,
+  "theme": "Hall of Fame QBs",
+  "entity": "player",
+  "entities": "players",
+  "playerCatalog": "drafts/requested-themes-2026-12-19/nfl/specials/catalogs/nfl-hall-of-fame-qbs.json",
+  "questions": [
+    {
+      "type": "choice",
+      "answer": "Passing interceptions",
+      "rows": [
+        [
+          "",
+          "Joe Namath",
+          "220"
+        ],
+        [
+          "",
+          "Joe Montana",
+          "139"
+        ],
+        [
+          "",
+          "Bart Starr",
+          "138"
+        ]
+      ],
+      "playerIds": [
+        "hof:joe-namath",
+        "hof:joe-montana",
+        "hof:bart-starr"
+      ],
+      "year": "Career totals",
+      "questionNote": "NFL/AFL regular-season careers · Hall of Fame membership through 2026",
+      "detail": "NFL/AFL career totals only. USFL and CFL production is excluded.",
+      "source": "https://www.profootballhof.com/players/joe-montana",
+      "attribution": "Pro Football Hall of Fame; nflverse where stated",
+      "sourceArtifacts": [
+        "drafts/requested-themes-2026-12-19/sources/nfl/hall/joe-montana.json",
+        "drafts/requested-themes-2026-12-19/sources/nfl/specials/hall/bart-starr.json",
+        "drafts/requested-themes-2026-12-19/sources/nfl/specials/hall/joe-namath.json",
+        "drafts/requested-themes-2026-12-19/sources/nfl/specials/hall-years.json"
+      ],
+      "statKey": "passing_interceptions",
+      "options": [
+        "Passing interceptions",
+        "Passing touchdowns",
+        "Games played",
+        "Completed passes"
+      ],
+      "alternativeStats": {
+        "Passing touchdowns": [
+          173,
+          273,
+          152
+        ],
+        "Games played": [
+          140,
+          192,
+          196
+        ],
+        "Completed passes": [
+          1886,
+          3409,
+          1808
+        ]
+      },
+      "sources": [
+        "https://www.profootballhof.com/players/joe-montana",
+        "https://www.profootballhof.com/players/bart-starr",
+        "https://www.profootballhof.com/players/joe-namath",
+        "https://www.profootballhof.com/hall-of-famers/years"
+      ]
+    },
+    {
+      "type": "choice",
+      "answer": "Rushing yards",
+      "rows": [
+        [
+          "",
+          "Steve Young",
+          "4,239"
+        ],
+        [
+          "",
+          "Joe Montana",
+          "1,676"
+        ],
+        [
+          "",
+          "Dan Marino",
+          "87"
+        ]
+      ],
+      "playerIds": [
+        "hof:steve-young",
+        "hof:joe-montana",
+        "pfr:MariDa00"
+      ],
+      "year": "Career totals",
+      "questionNote": "NFL/AFL regular-season careers · Hall of Fame membership through 2026",
+      "detail": "NFL/AFL career totals only. USFL and CFL production is excluded.",
+      "source": "https://www.profootballhof.com/players/joe-montana",
+      "attribution": "Pro Football Hall of Fame; nflverse where stated",
+      "sourceArtifacts": [
+        "drafts/requested-themes-2026-12-19/sources/nfl/hall/joe-montana.json",
+        "drafts/requested-themes-2026-12-19/sources/nfl/specials/hall/dan-marino.json",
+        "drafts/requested-themes-2026-12-19/sources/nfl/specials/hall/steve-young.json",
+        "drafts/requested-themes-2026-12-19/sources/nfl/specials/hall-years.json"
+      ],
+      "statKey": "rushing_yards",
+      "options": [
+        "Rushing yards",
+        "Completed passes",
+        "Pass attempts",
+        "Passing yards"
+      ],
+      "alternativeStats": {
+        "Completed passes": [
+          2667,
+          3409,
+          4967
+        ],
+        "Pass attempts": [
+          4149,
+          5391,
+          8358
+        ],
+        "Passing yards": [
+          33124,
+          40551,
+          61361
+        ]
+      },
+      "sources": [
+        "https://www.profootballhof.com/players/joe-montana",
+        "https://www.profootballhof.com/players/dan-marino",
+        "https://www.profootballhof.com/players/steve-young",
+        "https://www.profootballhof.com/hall-of-famers/years"
+      ]
+    },
+    {
+      "type": "odd-one-out",
+      "answer": "Passing yards",
+      "rows": [
+        [
+          "",
+          "Joe Montana",
+          "40,551"
+        ],
+        [
+          "",
+          "Johnny Unitas",
+          "40,239"
+        ],
+        [
+          "",
+          "Jim Kelly",
+          "35,467"
+        ],
+        [
+          "",
+          "Steve Young",
+          "33,124"
+        ]
+      ],
+      "playerIds": [
+        "hof:joe-montana",
+        "hof:johnny-unitas",
+        "pfr:KellJi00",
+        "hof:steve-young"
+      ],
+      "year": "Career totals",
+      "questionNote": "NFL/AFL regular-season careers · Hall of Fame membership through 2026",
+      "detail": "NFL/AFL career totals only. USFL and CFL production is excluded.",
+      "source": "https://www.profootballhof.com/players/joe-montana",
+      "attribution": "Pro Football Hall of Fame; nflverse where stated",
+      "sourceArtifacts": [
+        "drafts/requested-themes-2026-12-19/sources/nfl/draft-picks.csv.gz",
+        "drafts/requested-themes-2026-12-19/sources/nfl/hall/joe-montana.json",
+        "drafts/requested-themes-2026-12-19/sources/nfl/specials/hall/bob-griese.json",
+        "drafts/requested-themes-2026-12-19/sources/nfl/specials/hall/johnny-unitas.json",
+        "drafts/requested-themes-2026-12-19/sources/nfl/specials/hall/steve-young.json",
+        "drafts/requested-themes-2026-12-19/sources/nfl/specials/hall-years.json"
+      ],
+      "statKey": "passing_yards",
+      "options": [],
+      "oddPlayerId": "hof:bob-griese",
+      "oddOut": {
+        "country": "Bob Griese",
+        "flag": "",
+        "value": "25,092",
+        "rank": 5
+      },
+      "oddThreshold": "33,124",
+      "comparisonPrompt": "Who had the fewest?",
+      "comparisonLabel": "Passing yards · NFL/AFL regular-season careers · Hall of Fame membership through 2026",
+      "sources": [
+        "https://github.com/nflverse/nflverse-data/releases/download/draft_picks/draft_picks.csv",
+        "https://www.profootballhof.com/players/joe-montana",
+        "https://www.profootballhof.com/players/bob-griese",
+        "https://www.profootballhof.com/players/johnny-unitas",
+        "https://www.profootballhof.com/players/steve-young",
+        "https://www.profootballhof.com/hall-of-famers/years"
+      ]
+    },
+    {
+      "type": "ranking",
+      "answer": "Passing touchdowns",
+      "rows": [
+        [
+          "",
+          "Johnny Unitas",
+          "290"
+        ],
+        [
+          "",
+          "Joe Montana",
+          "273"
+        ],
+        [
+          "",
+          "Steve Young",
+          "232"
+        ],
+        [
+          "",
+          "Troy Aikman",
+          "165"
+        ]
+      ],
+      "playerIds": [
+        "hof:johnny-unitas",
+        "hof:joe-montana",
+        "hof:steve-young",
+        "pfr:AikmTr00"
+      ],
+      "year": "Career totals",
+      "questionNote": "NFL/AFL regular-season careers · Hall of Fame membership through 2026",
+      "detail": "NFL/AFL career totals only. USFL and CFL production is excluded.",
+      "source": "https://www.profootballhof.com/players/joe-montana",
+      "attribution": "Pro Football Hall of Fame; nflverse where stated",
+      "sourceArtifacts": [
+        "drafts/requested-themes-2026-12-19/sources/nfl/draft-picks.csv.gz",
+        "drafts/requested-themes-2026-12-19/sources/nfl/hall/joe-montana.json",
+        "drafts/requested-themes-2026-12-19/sources/nfl/specials/hall/johnny-unitas.json",
+        "drafts/requested-themes-2026-12-19/sources/nfl/specials/hall/steve-young.json",
+        "drafts/requested-themes-2026-12-19/sources/nfl/specials/hall-years.json"
+      ],
+      "statKey": "passing_tds",
+      "options": [],
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "rankingTitle": "Passing touchdowns · NFL/AFL regular-season careers",
+      "sources": [
+        "https://github.com/nflverse/nflverse-data/releases/download/draft_picks/draft_picks.csv",
+        "https://www.profootballhof.com/players/joe-montana",
+        "https://www.profootballhof.com/players/johnny-unitas",
+        "https://www.profootballhof.com/players/steve-young",
+        "https://www.profootballhof.com/hall-of-famers/years"
+      ]
+    },
+    {
+      "type": "country-board",
+      "answer": "Passing yards",
+      "rows": [
+        [
+          "",
+          "Drew Brees",
+          "80,358",
+          1
+        ],
+        [
+          "",
+          "Peyton Manning",
+          "71,940",
+          2
+        ],
+        [
+          "",
+          "Brett Favre",
+          "71,838",
+          3
+        ],
+        [
+          "",
+          "Dan Marino",
+          "61,361",
+          4
+        ],
+        [
+          "",
+          "John Elway",
+          "51,475",
+          5
+        ],
+        [
+          "",
+          "Warren Moon",
+          "49,325",
+          6
+        ],
+        [
+          "",
+          "Fran Tarkenton",
+          "47,003",
+          7
+        ],
+        [
+          "",
+          "Dan Fouts",
+          "43,040",
+          8
+        ]
+      ],
+      "playerIds": [
+        "pfr:BreeDr00",
+        "pfr:MannPe00",
+        "pfr:FavrBr00",
+        "pfr:MariDa00",
+        "pfr:ElwaJo00",
+        "hof:warren-moon",
+        "hof:fran-tarkenton",
+        "hof:dan-fouts"
+      ],
+      "year": "Career totals",
+      "questionNote": "NFL/AFL regular-season careers · Hall of Fame membership through 2026",
+      "detail": "NFL/AFL career totals only. USFL and CFL production is excluded.",
+      "source": "https://www.profootballhof.com/players/dan-fouts",
+      "attribution": "Pro Football Hall of Fame; nflverse where stated",
+      "sourceArtifacts": [
+        "drafts/requested-themes-2026-12-19/sources/nfl/hall/dan-fouts.json",
+        "drafts/requested-themes-2026-12-19/sources/nfl/hall/drew-brees.json",
+        "drafts/requested-themes-2026-12-19/sources/nfl/hall/fran-tarkenton.json",
+        "drafts/requested-themes-2026-12-19/sources/nfl/hall/warren-moon.json",
+        "drafts/requested-themes-2026-12-19/sources/nfl/specials/hall/brett-favre.json",
+        "drafts/requested-themes-2026-12-19/sources/nfl/specials/hall/dan-marino.json",
+        "drafts/requested-themes-2026-12-19/sources/nfl/specials/hall/john-elway.json",
+        "drafts/requested-themes-2026-12-19/sources/nfl/specials/hall/peyton-manning.json",
+        "drafts/requested-themes-2026-12-19/sources/nfl/specials/2025-nfl-record-book.pdf",
+        "drafts/requested-themes-2026-12-19/sources/nfl/specials/record-book-selected-pages.json",
+        "drafts/requested-themes-2026-12-19/sources/nfl/specials/hall-years.json"
+      ],
+      "statKey": "passing_yards",
+      "options": [],
+      "boardTitle": "Top 8 · passing yards · Hall of Fame NFL/AFL careers",
+      "boardLimit": 8,
+      "suggestions": false,
+      "maxGuesses": 5,
+      "entityPlural": "players",
+      "sources": [
+        "https://www.profootballhof.com/players/dan-fouts",
+        "https://www.profootballhof.com/players/drew-brees",
+        "https://www.profootballhof.com/players/fran-tarkenton",
+        "https://www.profootballhof.com/players/warren-moon",
+        "https://www.profootballhof.com/players/brett-favre",
+        "https://www.profootballhof.com/players/dan-marino",
+        "https://www.profootballhof.com/players/john-elway",
+        "https://www.profootballhof.com/players/peyton-manning",
+        "https://www.profootballhof.com/hall-of-famers/years"
+      ]
+    }
+  ],
+  "aliases": {
+    "adrian killins": "adrian killins jr",
+    "andrew farmer": "andrew farmer ii",
+    "anthony tyus": "anthony tyus iii",
+    "antoine brooks": "antoine brooks jr",
+    "antonio grier": "antonio grier jr",
+    "bj green": "bj green ii",
+    "beanie bishop": "beanie bishop jr",
+    "brenton cox": "brenton cox jr",
+    "brian cole": "brian cole ii",
+    "calvin austin": "calvin austin iii",
+    "charles leno": "charles leno jr",
+    "chuck ehin": "chuck ehin ii",
+    "darrell baker": "darrell baker jr",
+    "darryl peterson": "darryl peterson iii",
+    "derek stingley": "derek stingley jr",
+    "donnie lewis": "donnie lewis jr",
+    "earnest brown": "earnest brown iv",
+    "efton chism": "efton chism iii",
+    "emmanuel henderson": "emmanuel henderson jr",
+    "gary jennings": "gary jennings jr",
+    "greg newsome": "greg newsome ii",
+    "hamilcar rashed": "hamilcar rashed jr",
+    "harrison wallace": "harrison wallace iii",
+    "henry ruggs": "henry ruggs iii",
+    "ivan pace": "ivan pace jr",
+    "james thompson": "james thompson jr",
+    "jermaine johnson": "jermaine johnson ii",
+    "joe milton": "joe milton iii",
+    "keith cooper": "keith cooper jr",
+    "ken norton": "ken norton jr",
+    "kenneth walker": "kenneth walker iii",
+    "kenny dyson": "kenny dyson jr",
+    "kevin austin": "kevin austin jr",
+    "kevin jobity": "kevin jobity jr",
+    "kwamie lassiter": "kwamie lassiter ii",
+    "laviska shenault": "laviska shenault jr",
+    "leonard taylor": "leonard taylor iii",
+    "leroy watson": "leroy watson iv",
+    "lloyd cushenberry": "lloyd cushenberry iii",
+    "mac mccain": "mac mccain iii",
+    "malcolm dewalt": "malcolm dewalt iv",
+    "melvin smith": "melvin smith jr",
+    "michael woods": "michael woods ii",
+    "mike hall": "mike hall jr",
+    "mike washington": "mike washington jr",
+    "montorie foster": "montorie foster jr",
+    "morice norris": "morice norris jr",
+    "odell beckham": "odell beckham jr",
+    "oronde gadsden": "oronde gadsden ii",
+    "pat surtain": "pat surtain ii",
+    "patrick jones": "patrick jones ii",
+    "pooka williams": "pooka williams jr",
+    "pressley harvin": "pressley harvin iii",
+    "raymond johnson": "raymond johnson iii",
+    "reggie robinson": "reggie robinson ii",
+    "richmond flowers": "richmond flowers iii",
+    "riley wilson": "riley wilson iii",
+    "rob beal": "rob beal jr",
+    "robert henry": "robert henry jr",
+    "roderick perry": "roderick perry ii",
+    "rodney mcleod": "rodney mcleod jr",
+    "ronnie hickman": "ronnie hickman jr",
+    "sam franklin": "sam franklin jr",
+    "stanford samuels": "stanford samuels iii",
+    "tk mclendon": "tk mclendon jr",
+    "terrace marshall": "terrace marshall jr",
+    "theo wease": "theo wease jr",
+    "torricelli simpkins": "torricelli simpkins iii",
+    "tyrone tracy": "tyrone tracy jr",
+    "ulysses bentley": "ulysses bentley iv",
+    "velus jones": "velus jones jr",
+    "vernon hargreaves": "vernon hargreaves iii",
+    "verone mckinley": "verone mckinley iii",
+    "willie gay": "willie gay jr",
+    "wydett williams": "wydett williams jr",
+    "night train lane": "dick lane",
+    "dick night train lane": "dick lane",
+    "ladanian tomlinson": "ladainian tomlinson",
+    "to": "terrell owens",
+    "t o": "terrell owens",
+    "sweetness": "walter payton",
+    "cmc": "christian mccaffrey",
+    "megatron": "calvin johnson"
+  }
+}

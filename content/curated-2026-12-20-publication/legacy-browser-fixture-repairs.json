@@ -1,0 +1,48 @@
+{
+  "completedAt": "2026-12-20T18:17:16.179430+00:00",
+  "scope": "Only browser regression fixtures and this publication evidence note. No public payload, UI, data, catalog, calendar or account writes.",
+  "files": {
+    "tests/browser/mlb.spec.js": "f33ee96529f9622b7d54ff30f59632147d56140fca1a6d00d645d810d8f43352",
+    "tests/browser/game-session.spec.js": "0e2fd4096858a83eaa7b1d8a1a0cc80df581ae43f67a03ea750be484c1031ddf",
+    "tests/browser/pop-publication.spec.js": "0722b6dd1d979d263e64ec9075fff31b1c1e04a1700450d66036f615dc346494"
+  },
+  "repairs": [
+    {
+      "file": "tests/browser/mlb.spec.js",
+      "reason": "New closed memory boards deliberately use suggestions:false, rendering a textbox; the legacy test always required combobox and attempted to tap a nonexistent suggestion. Use actual guess-form input, assert recall does not expose combobox/suggestions, and preserve keyboard/tap behavior when applicable.",
+      "additional": "Q3 explicit comparisonPrompt is authoritative; period must be visible in heading/context even when duplicate context year is suppressed. Compare loaded ID and game date with the exact release using that release date clock. Preserve ambiguity/no-charge and nickname/sole-partial tests against current message."
+    },
+    {
+      "file": "tests/browser/game-session.spec.js",
+      "reason": "Modal copy now says Compare the figures. Choose the NFL stat.; update exact stale player-only copy assertion."
+    },
+    {
+      "file": "tests/browser/pop-publication.spec.js",
+      "reason": "Analytics namespace test depended on PostHog provider boot against an isolated server with analytics disabled. Mock GoFigureAnalytics.track at analytics.js* while retaining actual app event, question_style, namespace and share assertions."
+    }
+  ],
+  "proofs": [
+    {
+      "file": "content/curated-2026-12-20-publication/browser-runs/legacy-mlb-fixture-final.log",
+      "sha256": "63dd4956168a4403340a0a0e0a01549d0b1dd5f71b589834272402a48784899f",
+      "passed": 209
+    },
+    {
+      "file": "content/curated-2026-12-20-publication/browser-runs/legacy-football-pop-fixtures-final.log",
+      "sha256": "2ff04823653c5d4eb43f2bccc1a1aede99201feb8633d914710d3c26b9e0df3b",
+      "passed": 2
+    },
+    {
+      "file": "content/curated-2026-12-20-publication/browser-runs/legacy-mlb-fixture-pilot.log",
+      "sha256": "8d74527f32481d25436303dd5d488450e0fb68fa57aa7f053d44390539f7dfec",
+      "passed": 6
+    }
+  ],
+  "finalMlbTests": 209,
+  "targetedFootballPopTests": 2,
+  "finalFailures": 0,
+  "runtimeUiHashUnchanged": "98033f3aa9f29d7f18703127524e901d385383246c4f2f9fbb4d23c9bef42e14",
+  "actualDatedPublicGateStillBound": 860,
+  "parentFullSuiteStatus": "Root owns final combined full-suite rerun and Yesterday390 fixture. This report is targeted regression coverage, not combined full-suite approval or player/editorial approval.",
+  "intermediateNotes": "Preloaded stale full suite stopped by exact PID. The first reruns hit the old server after its suite cleanup stopped it; isolated4260 server used for passing final runs. An initial heading-only scope selector was corrected to heading+context and a stale ambiguity message was updated before the final clean209-case pass."
+}

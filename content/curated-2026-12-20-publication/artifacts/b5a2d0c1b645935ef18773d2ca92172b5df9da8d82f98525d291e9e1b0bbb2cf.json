@@ -1,0 +1,310 @@
+{
+  "id": "MLB-CARDINALS-2016-2026",
+  "revision": 4,
+  "theme": "Cardinals, 2016–2026",
+  "entity": "player",
+  "entities": "players",
+  "playerCatalog": "players/mlb-cardinals-2016-2026.json",
+  "questions": [
+    {
+      "type": "choice",
+      "answer": "Stolen bases",
+      "rows": [
+        [
+          "",
+          "Tommy Edman",
+          "106"
+        ],
+        [
+          "",
+          "Harrison Bader",
+          "55"
+        ],
+        [
+          "",
+          "Albert Pujols",
+          "1"
+        ]
+      ],
+      "year": 2026,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=byDateRange&group=hitting&startDate=2016-01-01&endDate=2026-12-31&teamId=138&sportIds=1&gameType=R&limit=5000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "questionNote": "Cardinals only · 2016–2026 regular seasons",
+      "detail": "Cardinals only · 2016–2026 regular seasons · Only production for this franchise in these seasons; other clubs and postseason games are excluded.",
+      "options": [
+        "Stolen bases",
+        "Home runs",
+        "Doubles",
+        "Walks"
+      ],
+      "sourceQuery": "mlb-cardinals-2016-2026-hitting",
+      "statKey": "stolenBases",
+      "playerIds": [
+        669242,
+        664056,
+        405395
+      ],
+      "alternativeStats": {
+        "homeRuns": [
+          53,
+          52,
+          24
+        ],
+        "doubles": [
+          121,
+          72,
+          14
+        ],
+        "baseOnBalls": [
+          151,
+          135,
+          28
+        ]
+      },
+      "sourceArtifact": "drafts/requested-themes-2026-12-19/sources/mlb/mlb-cardinals-2016-2026-hitting.json.gz"
+    },
+    {
+      "type": "choice",
+      "answer": "Starts",
+      "rows": [
+        [
+          "",
+          "Lance Lynn",
+          "56"
+        ],
+        [
+          "",
+          "Jon Lester",
+          "12"
+        ],
+        [
+          "",
+          "Ryan Helsley",
+          "0"
+        ]
+      ],
+      "year": 2026,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=byDateRange&group=pitching&startDate=2016-01-01&endDate=2026-12-31&teamId=138&sportIds=1&gameType=R&limit=5000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "questionNote": "Cardinals only · 2016–2026 regular seasons",
+      "detail": "Cardinals only · 2016–2026 regular seasons · Only production for this franchise in these seasons; other clubs and postseason games are excluded.",
+      "options": [
+        "Starts",
+        "Saves",
+        "Wins",
+        "Losses"
+      ],
+      "sourceQuery": "mlb-cardinals-2016-2026-pitching",
+      "statKey": "p_gamesStarted",
+      "playerIds": [
+        458681,
+        452657,
+        664854
+      ],
+      "alternativeStats": {
+        "p_saves": [
+          0,
+          0,
+          105
+        ],
+        "p_wins": [
+          18,
+          4,
+          31
+        ],
+        "p_losses": [
+          12,
+          1,
+          15
+        ]
+      },
+      "sourceArtifact": "drafts/requested-themes-2026-12-19/sources/mlb/mlb-cardinals-2016-2026-pitching.json.gz"
+    },
+    {
+      "type": "odd-one-out",
+      "answer": "Pitching appearances",
+      "rows": [
+        [
+          "",
+          "Miles Mikolas",
+          "204"
+        ],
+        [
+          "",
+          "Kyle Leahy",
+          "128"
+        ],
+        [
+          "",
+          "Michael Wacha",
+          "101"
+        ],
+        [
+          "",
+          "Sonny Gray",
+          "60"
+        ]
+      ],
+      "year": 2026,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=byDateRange&group=pitching&startDate=2016-01-01&endDate=2026-12-31&teamId=138&sportIds=1&gameType=R&limit=5000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "questionNote": "Cardinals only · 2016–2026 regular seasons",
+      "detail": "Cardinals only · 2016–2026 regular seasons · Only production for this franchise in these seasons; other clubs and postseason games are excluded.",
+      "options": [],
+      "sourceQuery": "mlb-cardinals-2016-2026-pitching",
+      "statKey": "p_gamesPlayed",
+      "playerIds": [
+        571945,
+        681517,
+        608379,
+        543243
+      ],
+      "oddPrompt": "Who had the fewest?",
+      "oddThreshold": "60",
+      "oddOut": {
+        "country": "Kyle Gibson",
+        "flag": "",
+        "value": "30",
+        "rank": 5
+      },
+      "oddPlayerId": 502043,
+      "entityPlural": "players",
+      "sourceArtifact": "drafts/requested-themes-2026-12-19/sources/mlb/mlb-cardinals-2016-2026-pitching.json.gz",
+      "comparisonPrompt": "Who had the fewest?",
+      "comparisonOrderLabel": "Highest to lowest"
+    },
+    {
+      "type": "ranking",
+      "answer": "Strikeouts",
+      "rows": [
+        [
+          "",
+          "Adam Wainwright",
+          "876"
+        ],
+        [
+          "",
+          "Jack Flaherty",
+          "706"
+        ],
+        [
+          "",
+          "Carlos Martinez",
+          "635"
+        ],
+        [
+          "",
+          "Jordan Montgomery",
+          "169"
+        ]
+      ],
+      "year": 2026,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=byDateRange&group=pitching&startDate=2016-01-01&endDate=2026-12-31&teamId=138&sportIds=1&gameType=R&limit=5000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "questionNote": "Cardinals only · 2016–2026 regular seasons",
+      "detail": "Cardinals only · 2016–2026 regular seasons · Only production for this franchise in these seasons; other clubs and postseason games are excluded.",
+      "options": [],
+      "sourceQuery": "mlb-cardinals-2016-2026-pitching",
+      "statKey": "p_strikeOuts",
+      "playerIds": [
+        425794,
+        656427,
+        593372,
+        656756
+      ],
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "rankingTitle": "Strikeouts · Cardinals only · 2016–2026 regular seasons",
+      "rankingPrompt": "Rank from highest to lowest",
+      "sourceArtifact": "drafts/requested-themes-2026-12-19/sources/mlb/mlb-cardinals-2016-2026-pitching.json.gz"
+    },
+    {
+      "type": "country-board",
+      "answer": "Stolen bases",
+      "rows": [
+        [
+          "",
+          "Tommy Edman",
+          "106",
+          1
+        ],
+        [
+          "",
+          "Harrison Bader",
+          "55",
+          2
+        ],
+        [
+          "",
+          "Victor Scott II",
+          "51",
+          3
+        ],
+        [
+          "",
+          "Kolten Wong",
+          "50",
+          4
+        ],
+        [
+          "",
+          "Paul Goldschmidt",
+          "45",
+          5
+        ],
+        [
+          "",
+          "Jordan Walker",
+          "40",
+          6
+        ],
+        [
+          "",
+          "Tyler O'Neill",
+          "40",
+          6
+        ],
+        [
+          "",
+          "Tommy Pham",
+          "37",
+          8
+        ]
+      ],
+      "year": 2026,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=byDateRange&group=hitting&startDate=2016-01-01&endDate=2026-12-31&teamId=138&sportIds=1&gameType=R&limit=5000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "questionNote": "Cardinals only · 2016–2026 regular seasons",
+      "detail": "Cardinals only · 2016–2026 regular seasons · Only production for this franchise in these seasons; other clubs and postseason games are excluded.",
+      "options": [],
+      "sourceQuery": "mlb-cardinals-2016-2026-hitting",
+      "statKey": "stolenBases",
+      "playerIds": [
+        669242,
+        664056,
+        687363,
+        543939,
+        502671,
+        691023,
+        641933,
+        502054
+      ],
+      "boardLimit": 8,
+      "boardTitle": "Top 8 Cardinals players · stolen bases · Cardinals only · 2016–2026 regular seasons",
+      "prompt": "Name up to five of the top 8 Cardinals players for stolen bases in 2016–2026.",
+      "suggestions": false,
+      "entityPlural": "players",
+      "maxGuesses": 5,
+      "boardHintNote": "All ties at the cutoff are included.",
+      "sourceArtifact": "drafts/requested-themes-2026-12-19/sources/mlb/mlb-cardinals-2016-2026-hitting.json.gz"
+    }
+  ],
+  "aliases": {
+    "bernardo flores": "bernardo flores jr",
+    "victor scott": "victor scott ii"
+  }
+}

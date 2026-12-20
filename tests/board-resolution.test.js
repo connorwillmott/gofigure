@@ -1,5 +1,11 @@
 const {test}=require('node:test');const assert=require('node:assert/strict');const {resolveCatalogGuess}=require('../dist/text.js');
 const countries=[{name:'United States',code:'US'},{name:'United Kingdom',code:'GB'},{name:'Turkey (Türkiye)',code:'TR'}];
+test('one or two letters cannot accidentally submit a unique prefix',()=>{
+ const cats=[{name:'Leopard',aliases:['Amur leopard']},{name:'Jaguar',aliases:['onca']}];
+ for(const query of ['A','Am','O','on'])assert.equal(resolveCatalogGuess(query,cats),null);
+ assert.equal(resolveCatalogGuess('Amu',cats)?.name,'Leopard');
+ assert.equal(resolveCatalogGuess('O',[{name:'Oxygen',aliases:['O']}])?.name,'Oxygen');
+});
 test('board resolution distinguishes exact aliases, unique prefixes and uncertain spelling',()=>{
  for(const query of ['United Sta','United States','USA'])assert.equal(resolveCatalogGuess(query,countries)?.code,'US');
  assert.equal(resolveCatalogGuess('Turkey',countries)?.code,'TR');
@@ -63,4 +69,38 @@ test('a topic can request spelling-only assistance without changing broad countr
  assert.equal(boardSuggestions('Bana',catalog,10,'spelling')[0].name,'Bananas');
  assert.equal(boardSuggestionMode(catalog,10,true),'browse');
  assert.ok(boardSuggestions('b',catalog,10,true).length);
+});
+
+test('an exact surname alias appears before first-name prefix suggestions',()=>{
+ const text=require('../dist/text.js');
+ const catalog=[...Array.from({length:10},(_,i)=>({name:'Chase Player '+i})),{name:"Ja'Marr Chase",aliases:['Chase']}];
+ assert.equal(text.resolveCatalogGuess('Chase',catalog)?.name,"Ja'Marr Chase");
+ assert.equal(text.countrySuggestions('Chase',catalog)[0]?.name,"Ja'Marr Chase");
+});
+test("East Timor resolves to Timor-Leste without consuming a wrong guess",()=>{
+ const text=require("../dist/text.js"),catalog=[{name:"Timor-Leste"},{name:"Portugal"}];
+ assert.equal(text.canonicalCountry("East Timor"),text.canonicalCountry("Timor-Leste"));
+ assert.equal(text.resolveCatalogGuess("East Timor",catalog)?.name,"Timor-Leste");
+});
+
+
+test('question-specific clarification protects real catalog names without hiding precise answers',()=>{
+ const {catalogGuessResult,boardSuggestions}=require('../dist/text.js');
+ const pool=[{name:'DR Congo',aliases:['congo']},{name:'Republic of the Congo',aliases:['congo brazzaville']},{name:'Japan'}];
+ const protectedTerms=['congo'];
+ assert.equal(catalogGuessResult('CONGO',pool,protectedTerms).reason,'clarification');
+ assert.equal(resolveCatalogGuess('congo',pool,protectedTerms),null);
+ assert.deepEqual(boardSuggestions('congo',pool,7,true,protectedTerms),[]);
+ assert.equal(resolveCatalogGuess('DR Congo',pool,protectedTerms)?.name,'DR Congo');
+ assert.equal(resolveCatalogGuess('congo brazzaville',pool,protectedTerms)?.name,'Republic of the Congo');
+ assert.equal(resolveCatalogGuess('congo',pool)?.name,'DR Congo');
+ const clouds=[{name:'Mammatus'},{name:'Cumulus'}];
+ assert.equal(catalogGuessResult('mammatus',clouds,['mammatus']).reason,'clarification');
+ assert.equal(resolveCatalogGuess('Cumulus',clouds,['mammatus'])?.name,'Cumulus');
+});
+
+test('Czechia and its combined display label identify the same country',()=>{
+ const text=require('../dist/text.js');
+ assert.equal(text.canonicalCountry('Czech Republic (Czechia)'),text.canonicalCountry('Czechia'));
+ assert.equal(resolveCatalogGuess('Czechia',[{name:'Czech Republic (Czechia)',code:'CZ'}])?.code,'CZ');
 });

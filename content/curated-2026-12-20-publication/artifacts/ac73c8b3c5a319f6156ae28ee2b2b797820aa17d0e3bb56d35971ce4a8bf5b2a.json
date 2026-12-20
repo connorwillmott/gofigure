@@ -1,0 +1,378 @@
+{
+  "id": "CURATED-NFL-002",
+  "revision": 1,
+  "theme": "The 2017 NFL Season",
+  "entity": "player",
+  "entities": "players",
+  "playerCatalog": "drafts/curated-games-2026-12-20/catalogs/sports/nfl-final-player-names.json",
+  "questions": [
+    {
+      "type": "choice",
+      "answer": "Passing touchdowns",
+      "rows": [
+        [
+          "",
+          "Russell Wilson",
+          "34"
+        ],
+        [
+          "",
+          "Carson Wentz",
+          "33"
+        ],
+        [
+          "",
+          "Tom Brady",
+          "32"
+        ],
+        [
+          "",
+          "Matthew Stafford",
+          "29"
+        ]
+      ],
+      "year": "2017",
+      "source": "https://github.com/nflverse/nflverse-data/releases/download/stats_player/stats_player_week_2017.csv",
+      "attribution": "nflverse; full regular-season player-game data",
+      "questionNote": "2017 regular season",
+      "detail": "2017 regular season",
+      "options": [
+        "Passing touchdowns",
+        "Passing interceptions",
+        "Times sacked",
+        "First downs on runs"
+      ],
+      "statKey": "passing_tds",
+      "playerIds": [
+        "00-0029263",
+        "00-0032950",
+        "00-0019596",
+        "00-0026498"
+      ],
+      "sourceArtifacts": [
+        "drafts/requested-themes-2026-12-19/sources/nfl/stats_player_week_2017.csv.gz"
+      ],
+      "alternativeStats": {
+        "Passing interceptions": [
+          11.0,
+          7.0,
+          8.0,
+          10.0
+        ],
+        "Times sacked": [
+          43.0,
+          28.0,
+          35.0,
+          47.0
+        ],
+        "First downs on runs": [
+          36.0,
+          26.0,
+          7.0,
+          9.0
+        ]
+      },
+      "tidbit": "Carson Wentz threw 33 touchdowns in thirteen games before a season-ending ACL injury. Russell Wilson edged him with 34 touchdown passes for the season.",
+      "tidbitSources": [
+        "https://www.nfl.com/news/carson-wentz-suffers-torn-acl-in-win-over-rams-0ap3000000891467"
+      ],
+      "tidbitSourceArtifacts": [
+        "drafts/requested-themes-2026-12-19/sources/nfl/stats_player_week_2017.csv.gz",
+        "drafts/curated-games-2026-12-20/sources/sports-story-receipts.json"
+      ]
+    },
+    {
+      "type": "choice",
+      "answer": "Receiving yards",
+      "rows": [
+        [
+          "",
+          "Jerick McKinnon",
+          "421"
+        ],
+        [
+          "",
+          "Shane Vereen",
+          "253"
+        ],
+        [
+          "",
+          "LeSean McCoy",
+          "448"
+        ],
+        [
+          "",
+          "Lamar Miller",
+          "327"
+        ]
+      ],
+      "year": "2017",
+      "source": "https://github.com/nflverse/nflverse-data/releases/download/stats_player/stats_player_week_2017.csv",
+      "attribution": "nflverse; full regular-season player-game data",
+      "questionNote": "2017 regular season",
+      "detail": "2017 regular season",
+      "options": [
+        "Receiving yards",
+        "Rushing yards",
+        "Yards after the catch",
+        "Rushing + receiving yards"
+      ],
+      "statKey": "receiving_yards",
+      "playerIds": [
+        "00-0031376",
+        "00-0027994",
+        "00-0027029",
+        "00-0029615"
+      ],
+      "sourceArtifacts": [
+        "drafts/requested-themes-2026-12-19/sources/nfl/stats_player_week_2017.csv.gz"
+      ],
+      "alternativeStats": {
+        "Rushing yards": [
+          570.0,
+          164.0,
+          1138.0,
+          888.0
+        ],
+        "Yards after the catch": [
+          450.0,
+          245.0,
+          395.0,
+          295.0
+        ],
+        "Rushing + receiving yards": [
+          991.0,
+          417.0,
+          1586.0,
+          1215.0
+        ]
+      },
+      "tidbit": "Jerick McKinnon recorded 450 yards after the catch but 421 total receiving yards. Catches behind the line of scrimmage can make after-catch yards exceed net receiving yards.",
+      "tidbitSourceArtifacts": [
+        "drafts/requested-themes-2026-12-19/sources/nfl/stats_player_week_2017.csv.gz"
+      ]
+    },
+    {
+      "type": "odd-one-out",
+      "answer": "Receiving yards",
+      "rows": [
+        [
+          "",
+          "Antonio Brown",
+          "1,533"
+        ],
+        [
+          "",
+          "Julio Jones",
+          "1,444"
+        ],
+        [
+          "",
+          "Keenan Allen",
+          "1,393"
+        ],
+        [
+          "",
+          "DeAndre Hopkins",
+          "1,378"
+        ]
+      ],
+      "year": "2017",
+      "source": "https://github.com/nflverse/nflverse-data/releases/download/stats_player/stats_player_week_2017.csv",
+      "attribution": "nflverse; full regular-season player-game data",
+      "questionNote": "2017 regular season",
+      "detail": "2017 regular season",
+      "options": [],
+      "statKey": "receiving_yards",
+      "playerIds": [
+        "00-0027793",
+        "00-0027944",
+        "00-0030279",
+        "00-0030564"
+      ],
+      "sourceArtifacts": [
+        "drafts/requested-themes-2026-12-19/sources/nfl/stats_player_week_2017.csv.gz"
+      ],
+      "oddRule": false,
+      "oddOut": {
+        "country": "Adam Thielen",
+        "flag": "",
+        "value": "1,276",
+        "rank": 5
+      },
+      "oddThreshold": 1378,
+      "comparisonPrompt": "Who had the fewest?",
+      "comparisonLabel": "Receiving yards · 2017 regular season",
+      "comparisonOrderLabel": "Highest to lowest",
+      "comparisonResult": "Adam Thielen had the fewest among these five players.",
+      "tidbit": "Antonio Brown scored on 9 of 101 catches, about one touchdown every 11 receptions. Julio Jones needed roughly 29 catches per score in the same window.",
+      "tidbitSourceArtifacts": [
+        "drafts/requested-themes-2026-12-19/sources/nfl/stats_player_week_2017.csv.gz"
+      ]
+    },
+    {
+      "type": "ranking",
+      "answer": "Receiving yards",
+      "rows": [
+        [
+          "",
+          "Michael Thomas",
+          "1,245"
+        ],
+        [
+          "",
+          "Tyreek Hill",
+          "1,183"
+        ],
+        [
+          "",
+          "Marvin Jones",
+          "1,101"
+        ],
+        [
+          "",
+          "A.J. Green",
+          "1,078"
+        ]
+      ],
+      "year": "2017",
+      "source": "https://github.com/nflverse/nflverse-data/releases/download/stats_player/stats_player_week_2017.csv",
+      "attribution": "nflverse; full regular-season player-game data",
+      "questionNote": "2017 regular season",
+      "detail": "2017 regular season",
+      "options": [],
+      "statKey": "receiving_yards",
+      "playerIds": [
+        "00-0032765",
+        "00-0033040",
+        "00-0029293",
+        "00-0027942"
+      ],
+      "sourceArtifacts": [
+        "drafts/requested-themes-2026-12-19/sources/nfl/stats_player_week_2017.csv.gz"
+      ],
+      "rankingTitle": "Receiving yards · 2017 regular season",
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "tidbit": "Marvin Jones averaged 18.0 yards on 61 catches; Michael Thomas averaged 12.0 on 104. Marvin Jones’s 1,101 yards came from longer gains per reception than Michael Thomas’s 1,245.",
+      "tidbitSourceArtifacts": [
+        "drafts/requested-themes-2026-12-19/sources/nfl/stats_player_week_2017.csv.gz"
+      ]
+    },
+    {
+      "type": "country-board",
+      "prompt": "Find up to 5 of 10 answers",
+      "clue": "Name five of the top 10 players by sacks in the 2017 regular season.",
+      "answer": "Sacks",
+      "boardTitle": "Top 10 · sacks · 2017 regular season",
+      "questionNote": "2017 regular season",
+      "rows": [
+        [
+          "",
+          "Chandler Jones",
+          "17.0",
+          1
+        ],
+        [
+          "",
+          "Calais Campbell",
+          "14.5",
+          2
+        ],
+        [
+          "",
+          "DeMarcus Lawrence",
+          "14.5",
+          2
+        ],
+        [
+          "",
+          "Everson Griffen",
+          "13.0",
+          4
+        ],
+        [
+          "",
+          "Ryan Kerrigan",
+          "13.0",
+          4
+        ],
+        [
+          "",
+          "Cameron Jordan",
+          "13.0",
+          4
+        ],
+        [
+          "",
+          "Joey Bosa",
+          "12.5",
+          7
+        ],
+        [
+          "",
+          "Cameron Heyward",
+          "12.0",
+          8
+        ],
+        [
+          "",
+          "Ezekiel Ansah",
+          "12.0",
+          8
+        ],
+        [
+          "",
+          "Yannick Ngakoue",
+          "12.0",
+          8
+        ]
+      ],
+      "options": [],
+      "detail": "Every tie at the cutoff is included. Yannick Ngakoue qualified with 12; Julius Peppers was next with 11.",
+      "year": "2017",
+      "boardLimit": 10,
+      "unrankedBoard": false,
+      "hideBoardValues": false,
+      "boardClues": [],
+      "boardContext": "",
+      "suggestions": false,
+      "askForDetail": [],
+      "source": "https://github.com/nflverse/nflverse-data/releases/tag/stats_player",
+      "attribution": "nflverse full regular-season player-game data, exact frozen scope",
+      "evidenceSources": [],
+      "statKey": "def_sacks",
+      "playerIds": [
+        "00-0029585",
+        "00-0026190",
+        "00-0031411",
+        "00-0027701",
+        "00-0027954",
+        "00-0027962",
+        "00-0033156",
+        "00-0027969",
+        "00-0030059",
+        "00-0033123"
+      ],
+      "maxGuesses": 5,
+      "sourceArtifacts": [
+        "drafts/requested-themes-2026-12-19/sources/nfl/stats_player_week_2017.csv.gz"
+      ],
+      "tidbit": "Chandler Jones recorded 17 sacks for Arizona in 2017. Calais Campbell, who had left Arizona for Jacksonville, finished with 14.5; these are their full-season totals across different defenses.",
+      "tidbitSourceArtifacts": [
+        "drafts/requested-themes-2026-12-19/sources/nfl/stats_player_week_2017.csv.gz"
+      ]
+    }
+  ],
+  "aliases": {
+    "to": "terrell owens",
+    "t o": "terrell owens",
+    "cmc": "christian mccaffrey",
+    "megatron": "calvin johnson"
+  },
+  "gameFamily": "nfl"
+}

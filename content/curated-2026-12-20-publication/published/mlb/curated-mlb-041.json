@@ -1,0 +1,659 @@
+{
+  "id": "CURATED-MLB-041",
+  "revision": 1,
+  "theme": "Nationals, 2016–2026",
+  "entity": "player",
+  "entities": "players",
+  "questions": [
+    {
+      "type": "choice",
+      "answer": "Stolen bases",
+      "rows": [
+        [
+          "",
+          "Trea Turner",
+          "190"
+        ],
+        [
+          "",
+          "Daniel Murphy",
+          "8"
+        ],
+        [
+          "",
+          "Ryan Zimmerman",
+          "6"
+        ]
+      ],
+      "year": "2016–2026",
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=byDateRange&group=hitting&startDate=2016-01-01&endDate=2026-12-31&teamId=120&sportIds=1&gameType=R&limit=5000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "questionNote": "Nationals only · 2016–2026 regular seasons",
+      "detail": "Nationals only · 2016–2026 regular seasons · Only production for this franchise in these seasons; other clubs and postseason games are excluded.",
+      "options": [
+        "Doubles",
+        "Walks",
+        "Stolen bases",
+        "Home runs"
+      ],
+      "sourceQuery": "mlb-nationals-2016-2026-hitting",
+      "statKey": "stolenBases",
+      "playerIds": [
+        607208,
+        502517,
+        475582
+      ],
+      "sourceArtifact": "drafts/requested-themes-2026-12-19/sources/mlb/mlb-nationals-2016-2026-hitting.json.gz",
+      "alternativeStats": {
+        "doubles": [
+          134,
+          99,
+          97
+        ],
+        "baseOnBalls": [
+          204,
+          100,
+          136
+        ],
+        "homeRuns": [
+          92,
+          54,
+          84
+        ]
+      },
+      "tidbit": "Trea Turner hit 92 homers and stole 190 bases. Ryan Zimmerman combined 84 home runs with 6 steals.",
+      "tidbitSourceArtifacts": [
+        "drafts/requested-themes-2026-12-19/sources/mlb/mlb-nationals-2016-2026-hitting.json.gz"
+      ],
+      "sourceKeys": [
+        "curated-2026-12-20/CURATED-MLB-041/q1"
+      ],
+      "sourceVersions": {
+        "curated-2026-12-20/CURATED-MLB-041/q1": "1e06af9a8d7c206ac988164018d433e9ba917a256d4cf9855d290dd4d9e7df62"
+      }
+    },
+    {
+      "type": "choice",
+      "answer": "Strikeouts",
+      "rows": [
+        [
+          "",
+          "Patrick Corbin",
+          "832"
+        ],
+        [
+          "",
+          "Max Scherzer",
+          "1,334"
+        ],
+        [
+          "",
+          "Sean Doolittle",
+          "169"
+        ]
+      ],
+      "year": "2016–2026",
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=byDateRange&group=pitching&startDate=2016-01-01&endDate=2026-12-31&teamId=120&sportIds=1&gameType=R&limit=5000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "questionNote": "Nationals only · 2016–2026 regular seasons",
+      "detail": "Nationals only · 2016–2026 regular seasons · Only production for this franchise in these seasons; other clubs and postseason games are excluded.",
+      "options": [
+        "Strikeouts",
+        "Hits allowed",
+        "Walks issued",
+        "Runs allowed"
+      ],
+      "sourceQuery": "mlb-nationals-2016-2026-pitching",
+      "statKey": "p_strikeOuts",
+      "playerIds": [
+        571578,
+        453286,
+        448281
+      ],
+      "sourceArtifact": "drafts/requested-themes-2026-12-19/sources/mlb/mlb-nationals-2016-2026-pitching.json.gz",
+      "alternativeStats": {
+        "p_hits": [
+          1074,
+          726,
+          116
+        ],
+        "p_baseOnBalls": [
+          308,
+          246,
+          33
+        ],
+        "p_runs": [
+          576,
+          330,
+          51
+        ]
+      },
+      "tidbit": "Max Scherzer struck out 1,334 batters in 1,000⅓ innings. Patrick Corbin had 832 strikeouts in 946⅔ innings: 12.0 versus 7.9 per nine innings.",
+      "tidbitSourceArtifacts": [
+        "drafts/requested-themes-2026-12-19/sources/mlb/mlb-nationals-2016-2026-pitching.json.gz"
+      ],
+      "sourceKeys": [
+        "curated-2026-12-20/CURATED-MLB-041/q2"
+      ],
+      "sourceVersions": {
+        "curated-2026-12-20/CURATED-MLB-041/q2": "abaa962f1c8b8c0da9c116fe2927b957591e21d9b34f3b1a98b435eb03a5f4e3"
+      }
+    },
+    {
+      "type": "odd-one-out",
+      "answer": "Runs scored",
+      "rows": [
+        [
+          "",
+          "Luis García Jr.",
+          "310"
+        ],
+        [
+          "",
+          "Victor Robles",
+          "213"
+        ],
+        [
+          "",
+          "Jayson Werth",
+          "119"
+        ],
+        [
+          "",
+          "Alex Call",
+          "104"
+        ]
+      ],
+      "year": "2016–2026",
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=byDateRange&group=hitting&startDate=2016-01-01&endDate=2026-12-31&teamId=120&sportIds=1&gameType=R&limit=5000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "questionNote": "Nationals only · 2016–2026 regular seasons",
+      "detail": "Nationals only · 2016–2026 regular seasons · Only production for this franchise in these seasons; other clubs and postseason games are excluded.",
+      "options": [],
+      "sourceQuery": "mlb-nationals-2016-2026-hitting",
+      "statKey": "runs",
+      "playerIds": [
+        671277,
+        645302,
+        150029,
+        669743
+      ],
+      "oddPrompt": "Who had the fewest?",
+      "oddThreshold": "104",
+      "oddOut": {
+        "country": "Ildemaro Vargas",
+        "flag": "",
+        "value": "68",
+        "rank": 5
+      },
+      "oddPlayerId": 545121,
+      "entityPlural": "players",
+      "sourceArtifact": "drafts/requested-themes-2026-12-19/sources/mlb/mlb-nationals-2016-2026-hitting.json.gz",
+      "comparisonPrompt": "Who had the fewest?",
+      "comparisonOrderLabel": "Highest to lowest",
+      "tidbit": "Luis García Jr. struck out 3.6 times per walk (447 strikeouts, 124 walks). For Jayson Werth, it was 2.0; Jayson Werth’s totals were 208 strikeouts and 106 walks.",
+      "tidbitSourceArtifacts": [
+        "drafts/requested-themes-2026-12-19/sources/mlb/mlb-nationals-2016-2026-hitting.json.gz"
+      ],
+      "sourceKeys": [
+        "curated-2026-12-20/CURATED-MLB-041/q3"
+      ],
+      "sourceVersions": {
+        "curated-2026-12-20/CURATED-MLB-041/q3": "0c05bc25494f4992ed44fd9299b07366d282143e746745269ae91278cfcefa9c"
+      }
+    },
+    {
+      "type": "ranking",
+      "answer": "Doubles",
+      "rows": [
+        [
+          "",
+          "Daniel Murphy",
+          "99"
+        ],
+        [
+          "",
+          "Victor Robles",
+          "78"
+        ],
+        [
+          "",
+          "Howie Kendrick",
+          "49"
+        ],
+        [
+          "",
+          "Kyle Schwarber",
+          "9"
+        ]
+      ],
+      "year": "2016–2026",
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=byDateRange&group=hitting&startDate=2016-01-01&endDate=2026-12-31&teamId=120&sportIds=1&gameType=R&limit=5000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "questionNote": "Nationals only · 2016–2026 regular seasons",
+      "detail": "Nationals only · 2016–2026 regular seasons · Only production for this franchise in these seasons; other clubs and postseason games are excluded.",
+      "options": [],
+      "sourceQuery": "mlb-nationals-2016-2026-hitting",
+      "statKey": "doubles",
+      "playerIds": [
+        502517,
+        645302,
+        435062,
+        656941
+      ],
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "rankingTitle": "Doubles · Nationals only · 2016–2026 regular seasons",
+      "rankingPrompt": "Rank from highest to lowest",
+      "sourceArtifact": "drafts/requested-themes-2026-12-19/sources/mlb/mlb-nationals-2016-2026-hitting.json.gz",
+      "tidbit": "Victor Robles hit 11 triples to Daniel Murphy’s 8, despite trailing 31–54 in home runs. Three-base hits were a more prominent part of Victor Robles’s production.",
+      "tidbitSourceArtifacts": [
+        "drafts/requested-themes-2026-12-19/sources/mlb/mlb-nationals-2016-2026-hitting.json.gz"
+      ],
+      "sourceKeys": [
+        "curated-2026-12-20/CURATED-MLB-041/q4"
+      ],
+      "sourceVersions": {
+        "curated-2026-12-20/CURATED-MLB-041/q4": "a8438681ec5df1bf709eac41a526ce01f5e2b43d00f49f9fa7ea38b3334502c9"
+      }
+    },
+    {
+      "type": "country-board",
+      "answer": "Walks",
+      "rows": [
+        [
+          "",
+          "Juan Soto",
+          "464",
+          1
+        ],
+        [
+          "",
+          "Bryce Harper",
+          "306",
+          2
+        ],
+        [
+          "",
+          "Anthony Rendon",
+          "284",
+          3
+        ],
+        [
+          "",
+          "James Wood",
+          "226",
+          4
+        ],
+        [
+          "",
+          "Trea Turner",
+          "204",
+          5
+        ],
+        [
+          "",
+          "Josh Bell",
+          "171",
+          6
+        ],
+        [
+          "",
+          "CJ Abrams",
+          "167",
+          7
+        ],
+        [
+          "",
+          "Lane Thomas",
+          "136",
+          8
+        ],
+        [
+          "",
+          "Ryan Zimmerman",
+          "136",
+          8
+        ]
+      ],
+      "year": "2016–2026",
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=byDateRange&group=hitting&startDate=2016-01-01&endDate=2026-12-31&teamId=120&sportIds=1&gameType=R&limit=5000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "questionNote": "Nationals only · 2016–2026 regular seasons",
+      "detail": "Nationals only · 2016–2026 regular seasons · Only production for this franchise in these seasons; other clubs and postseason games are excluded.",
+      "options": [],
+      "sourceQuery": "mlb-nationals-2016-2026-hitting",
+      "statKey": "baseOnBalls",
+      "playerIds": [
+        665742,
+        547180,
+        543685,
+        695578,
+        607208,
+        605137,
+        682928,
+        657041,
+        475582
+      ],
+      "boardLimit": 9,
+      "boardTitle": "Top 9 Nationals players · walks · Nationals only · 2016–2026 regular seasons",
+      "prompt": "Name up to five of the top 9 Nationals players for walks in 2016–2026.",
+      "suggestions": false,
+      "entityPlural": "players",
+      "maxGuesses": 5,
+      "boardHintNote": "All ties at the cutoff are included.",
+      "sourceArtifact": "drafts/requested-themes-2026-12-19/sources/mlb/mlb-nationals-2016-2026-hitting.json.gz",
+      "tidbit": "Trea Turner stole 190 bases and was caught 35 times, succeeding on 84% of attempts. Bryce Harper succeeded on 72%; his 38 steals came with 15 times caught.",
+      "tidbitSourceArtifacts": [
+        "drafts/requested-themes-2026-12-19/sources/mlb/mlb-nationals-2016-2026-hitting.json.gz"
+      ],
+      "sourceKeys": [
+        "curated-2026-12-20/CURATED-MLB-041/q5"
+      ],
+      "sourceVersions": {
+        "curated-2026-12-20/CURATED-MLB-041/q5": "89379f68519796d9b061a54b128b96bd745e964442f752bf9bb7193f52b05a86"
+      }
+    }
+  ],
+  "aliases": {
+    "carl edwards": "carl edwards jr",
+    "robert hassell": "robert hassell iii",
+    "dee gordon": "dee strange gordon"
+  },
+  "gameFamily": "mlb",
+  "guessNames": [
+    "A.J. Cole",
+    "Aaron Barrett",
+    "Aaron Sanchez",
+    "Abimelec Ortiz",
+    "Adam Eaton",
+    "Adam Lind",
+    "Adrián Sanchez",
+    "Alberto Baldonado",
+    "Alcides Escobar",
+    "Alejandro De Aza",
+    "Alex Avila",
+    "Alex Call",
+    "Amed Rosario",
+    "Amos Willingham",
+    "Andre Granillo",
+    "Andrew Alvarez",
+    "Andrew Chafin",
+    "Andrew Pinckney",
+    "Andrew Stevenson",
+    "Andry Lara",
+    "Andrés Chaparro",
+    "Andrés Machado",
+    "Anthony Banda",
+    "Anthony Rendon",
+    "Aníbal Sánchez",
+    "Asdrúbal Cabrera",
+    "Austen Williams",
+    "Austin Adams",
+    "Austin Voth",
+    "Ben Braymer",
+    "Ben Revere",
+    "Blake Rutherford",
+    "Blake Treinen",
+    "Brad Hand",
+    "Brad Lord",
+    "Brady House",
+    "Brandon Kintzler",
+    "Brian Dozier",
+    "Brian Goodwin",
+    "Brock Holt",
+    "Bryce Harper",
+    "C.J. Stubbs",
+    "CJ Abrams",
+    "Cade Cavalli",
+    "Carl Edwards Jr.",
+    "Carlos Torres",
+    "Carson Palmquist",
+    "Carter Kieboom",
+    "Chad Kuhl",
+    "Chris Heisey",
+    "Cionel Pérez",
+    "Clayton Beeter",
+    "Clint Robinson",
+    "Cody Wilson",
+    "Cole Henry",
+    "Colin Poche",
+    "Connelly Early",
+    "Corey Dickerson",
+    "Cory Abbott",
+    "Curtis Mead",
+    "César Hernández",
+    "DJ Herz",
+    "Dakota Bacus",
+    "Dan Jennings",
+    "Daniel Hudson",
+    "Daniel Murphy",
+    "Danny Espinosa",
+    "Darren Baker",
+    "Daylen Lile",
+    "Dee Strange-Gordon",
+    "Derek Hill",
+    "Derek Law",
+    "Dominic Smith",
+    "Drew Millas",
+    "Dylan Crews",
+    "Dylan Floro",
+    "Eddie Rosario",
+    "Eddy Yean",
+    "Eduardo Salazar",
+    "Edwin Jackson",
+    "Ehire Adrianza",
+    "Emilio Bonifácio",
+    "Enny Romero",
+    "Erasmo Ramírez",
+    "Eric Thames",
+    "Erick Fedde",
+    "Erik Tolman",
+    "Evan Lee",
+    "Felipe Vázquez",
+    "Fernando Rodney",
+    "Foster Griffin",
+    "Francisco Pérez",
+    "Gabe Klobosits",
+    "Gerardo Parra",
+    "Gio Gonzalez",
+    "Grant Green",
+    "Greg Holland",
+    "Gus Varland",
+    "Harold Ramírez",
+    "Harry Ford",
+    "Hernán Pérez",
+    "Hobie Harris",
+    "Howie Kendrick",
+    "Humberto Arteaga",
+    "Hunter Harvey",
+    "Hunter Strickland",
+    "Ildemaro Vargas",
+    "Israel Pineda",
+    "Jack Sinclair",
+    "Jackson Kent",
+    "Jackson Rutledge",
+    "Jackson Tetreault",
+    "Jacob Barnes",
+    "Jacob Turner",
+    "Jacob Young",
+    "Jake Alu",
+    "Jake Bird",
+    "Jake Irvin",
+    "Jake McGee",
+    "Jake Noll",
+    "Jakson Reetz",
+    "James Bourque",
+    "James Wood",
+    "Jared Simpson",
+    "Javy Guerra",
+    "Jayson Werth",
+    "Jefry Rodriguez",
+    "Jeimer Candelario",
+    "Jeremy Guthrie",
+    "Jeremy Hellickson",
+    "Jesse Winker",
+    "Jeter Downs",
+    "Jhon Romero",
+    "Jimmy Cordero",
+    "Joan Adon",
+    "Joe Blanton",
+    "Joe La Sorsa",
+    "Joe Ross",
+    "Joey Gallo",
+    "Joey Meneses",
+    "Joey Wiemer",
+    "Jon Lester",
+    "Jonathan Lucroy",
+    "Jonathan Papelbon",
+    "Jonny Venters",
+    "Jorbit Vivas",
+    "Jordan Weems",
+    "Jordy Mercer",
+    "Jorge Alfaro",
+    "Jorge López",
+    "Jose Lobatón",
+    "Josh Bell",
+    "Josh Harrison",
+    "Josh Rogers",
+    "Joshua Palacios",
+    "Josiah Gray",
+    "José A. Ferrer",
+    "José Tena",
+    "Juan Soto",
+    "Juan Yepez",
+    "Julian Fernández",
+    "Justin Lawrence",
+    "Justin Miller",
+    "Keibert Ruiz",
+    "Kelvin Herrera",
+    "Ken Waldichuk",
+    "Koda Glover",
+    "Konnor Pilkington",
+    "Kurt Suzuki",
+    "Kyle Barraclough",
+    "Kyle Finnegan",
+    "Kyle Lobstein",
+    "Kyle McGowin",
+    "Kyle Schwarber",
+    "Lane Thomas",
+    "Lucas Giolito",
+    "Lucas Sims",
+    "Lucius Fox",
+    "Luis Avilán",
+    "Luis García",
+    "Luis García Jr.",
+    "Luis Perales",
+    "Luke Voit",
+    "MacKenzie Gore",
+    "Maikel Franco",
+    "Marc Rzepczynski",
+    "Mark Melancon",
+    "Mark Reynolds",
+    "Mason Thompson",
+    "Mat Latos",
+    "Matt Adams",
+    "Matt Albers",
+    "Matt Barnes",
+    "Matt Belisle",
+    "Matt Grace",
+    "Matt Krook",
+    "Matt Reynolds",
+    "Matt Waldron",
+    "Matt Wieters",
+    "Matthew den Dekker",
+    "Max Kranick",
+    "Max Scherzer",
+    "Michael A. Taylor",
+    "Michael Blazek",
+    "Michael Chavis",
+    "Michael Soroka",
+    "Miguel Montero",
+    "Miles Mikolas",
+    "Mitchell Parker",
+    "Moisés Sierra",
+    "Nasim Nuñez",
+    "Nathaniel Lowe",
+    "Nelson Cruz",
+    "Nick Senzel",
+    "Oliver Pérez",
+    "Orlando Ribalta",
+    "PJ Poulin",
+    "Paolo Espino",
+    "Patrick Corbin",
+    "Patrick Murphy",
+    "Paul DeJong",
+    "Paxton Schultz",
+    "Pedro Severino",
+    "Rafael Bautista",
+    "Rafael Martín",
+    "Raudy Read",
+    "Reed Garrett",
+    "René Rivera",
+    "Reynaldo López",
+    "Richard Lovelady",
+    "Rico Garcia",
+    "Riley Adams",
+    "Riley Cornelio",
+    "Robert Garcia",
+    "Robert Hassell III",
+    "Roenis Elías",
+    "Ryan Loutos",
+    "Ryan Madson",
+    "Ryan Raburn",
+    "Ryan Zimmerman",
+    "Ryne Harper",
+    "Sam Clay",
+    "Sam Freeman",
+    "Sammy Solís",
+    "Sauryn Lao",
+    "Sean Burnett",
+    "Sean Doolittle",
+    "Sean Nolin",
+    "Seth Romero",
+    "Shawn Kelley",
+    "Shinnosuke Ogasawara",
+    "Spencer Kieboom",
+    "Starlin Castro",
+    "Stephen Drew",
+    "Stephen Strasburg",
+    "Steve Cishek",
+    "Stone Garrett",
+    "Tanner Rainey",
+    "Tanner Roark",
+    "Thaddeus Ward",
+    "Tim Collins",
+    "Tom Cosgrove",
+    "Tommy Milone",
+    "Tommy Romero",
+    "Tony Sipp",
+    "Travis Blankenhorn",
+    "Trea Turner",
+    "Tres Barrera",
+    "Trevor Gott",
+    "Trevor Rosenthal",
+    "Trevor Williams",
+    "Trey Lipscomb",
+    "Tyler Clippard",
+    "Victor Robles",
+    "Víctor Arano",
+    "Wander Suero",
+    "Wil Crowe",
+    "Will Dion",
+    "Will Harris",
+    "Wilmer Difo",
+    "Wilson Ramos",
+    "Yadiel Hernandez",
+    "Yan Gomes",
+    "Yohandy Morales",
+    "Yovanny Cruz",
+    "Yusmeiro Petit",
+    "Zach Brzykcy",
+    "Zack Littell",
+    "Zak Kent"
+  ]
+}

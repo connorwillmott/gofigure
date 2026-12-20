@@ -1,0 +1,691 @@
+{
+  "id": "CURATED-MLB-014",
+  "revision": 1,
+  "theme": "Braves, 2016–2026",
+  "entity": "player",
+  "entities": "players",
+  "questions": [
+    {
+      "type": "choice",
+      "answer": "Home runs",
+      "rows": [
+        [
+          "",
+          "Matt Kemp",
+          "31"
+        ],
+        [
+          "",
+          "William Contreras",
+          "28"
+        ],
+        [
+          "",
+          "Ronald Acuña Jr.",
+          "206"
+        ]
+      ],
+      "year": "2016–2026",
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=byDateRange&group=hitting&startDate=2016-01-01&endDate=2026-12-31&teamId=144&sportIds=1&gameType=R&limit=5000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "questionNote": "Braves only · 2016–2026 regular seasons",
+      "detail": "Braves only · 2016–2026 regular seasons · Only production for this franchise in these seasons; other clubs and postseason games are excluded.",
+      "options": [
+        "Home runs",
+        "Stolen bases",
+        "Doubles",
+        "Walks"
+      ],
+      "sourceQuery": "mlb-braves-2016-2026-hitting",
+      "statKey": "homeRuns",
+      "playerIds": [
+        461314,
+        661388,
+        660670
+      ],
+      "alternativeStats": {
+        "stolenBases": [
+          1,
+          2,
+          226
+        ],
+        "doubles": [
+          38,
+          19,
+          175
+        ],
+        "baseOnBalls": [
+          47,
+          58,
+          492
+        ]
+      },
+      "sourceArtifact": "drafts/requested-themes-2026-12-19/sources/mlb/mlb-braves-2016-2026-hitting.json.gz",
+      "tidbit": "Ronald Acuña Jr. hit 206 homers and stole 226 bases. Matt Kemp combined 31 home runs with 1 steal.",
+      "tidbitSourceArtifacts": [
+        "drafts/requested-themes-2026-12-19/sources/mlb/mlb-braves-2016-2026-hitting.json.gz"
+      ],
+      "sourceKeys": [
+        "curated-2026-12-20/CURATED-MLB-014/q1"
+      ],
+      "sourceVersions": {
+        "curated-2026-12-20/CURATED-MLB-014/q1": "6d4e49906fa60f3b4eb0da789f0a69e17d551ad30186332ceba08d77ea1c7a97"
+      }
+    },
+    {
+      "type": "choice",
+      "answer": "Hits allowed",
+      "rows": [
+        [
+          "",
+          "Kenley Jansen",
+          "45"
+        ],
+        [
+          "",
+          "Robert Suarez",
+          "24"
+        ],
+        [
+          "",
+          "Charlie Morton",
+          "591"
+        ]
+      ],
+      "year": "2016–2026",
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=byDateRange&group=pitching&startDate=2016-01-01&endDate=2026-12-31&teamId=144&sportIds=1&gameType=R&limit=5000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "questionNote": "Braves only · 2016–2026 regular seasons",
+      "detail": "Braves only · 2016–2026 regular seasons · Only production for this franchise in these seasons; other clubs and postseason games are excluded.",
+      "options": [
+        "Hits allowed",
+        "Strikeouts",
+        "Walks issued",
+        "Runs allowed"
+      ],
+      "sourceQuery": "mlb-braves-2016-2026-pitching",
+      "statKey": "p_hits",
+      "playerIds": [
+        445276,
+        663158,
+        450203
+      ],
+      "alternativeStats": {
+        "p_strikeOuts": [
+          85,
+          26,
+          772
+        ],
+        "p_baseOnBalls": [
+          22,
+          6,
+          270
+        ],
+        "p_runs": [
+          25,
+          4,
+          317
+        ]
+      },
+      "sourceArtifact": "drafts/requested-themes-2026-12-19/sources/mlb/mlb-braves-2016-2026-pitching.json.gz",
+      "tidbit": "Kenley Jansen struck out 85 batters in 64 innings. Robert Suarez had 26 strikeouts in 34 innings: 12.0 versus 6.9 per nine innings.",
+      "tidbitSourceArtifacts": [
+        "drafts/requested-themes-2026-12-19/sources/mlb/mlb-braves-2016-2026-pitching.json.gz"
+      ],
+      "sourceKeys": [
+        "curated-2026-12-20/CURATED-MLB-014/q2"
+      ],
+      "sourceVersions": {
+        "curated-2026-12-20/CURATED-MLB-014/q2": "8243d58e93984874bf9b2c242a2972bc960ee307df399c42595cc4380b27a1ee"
+      }
+    },
+    {
+      "type": "odd-one-out",
+      "prompt": "Who had the fewest home runs for the Braves in the 2016–2026 regular seasons?",
+      "answer": "Home runs",
+      "questionNote": "Braves only · 2016–2026 regular seasons",
+      "options": [],
+      "rows": [
+        [
+          "",
+          "Ronald Acuña Jr.",
+          "206"
+        ],
+        [
+          "",
+          "Austin Riley",
+          "188"
+        ],
+        [
+          "",
+          "Ozzie Albies",
+          "179"
+        ],
+        [
+          "",
+          "Freddie Freeman",
+          "167"
+        ]
+      ],
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=byDateRange&group=hitting&startDate=2016-01-01&endDate=2026-12-31&teamId=144&sportIds=1&gameType=R&limit=5000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "detail": "Braves only · 2016–2026 regular seasons · Ronald Acuña Jr.: 206; Austin Riley: 188; Ozzie Albies: 179; Freddie Freeman: 167; Dansby Swanson: 102.",
+      "year": "2016–2026",
+      "evidenceSources": [],
+      "oddOut": {
+        "country": "Dansby Swanson",
+        "flag": "",
+        "value": "102",
+        "rank": 5
+      },
+      "oddThreshold": "167",
+      "comparisonPrompt": "Who had the fewest?",
+      "comparisonLabel": "Home runs · Braves only · 2016–2026 regular seasons",
+      "comparisonOrderLabel": "Highest to lowest",
+      "comparisonResult": "Dansby Swanson had the lowest home runs of these five.",
+      "clue": "Who had the fewest strikeouts over the 2016–2026 regular seasons combined for the Atlanta Braves?",
+      "statKey": "homeRuns",
+      "playerIds": [
+        660670,
+        663586,
+        645277,
+        518692
+      ],
+      "oddPlayerId": 621020,
+      "sourceArtifact": "drafts/requested-themes-2026-12-19/sources/mlb/mlb-braves-2016-2026-hitting.json.gz",
+      "sourceQuery": "mlb-braves-2016-2026-hitting",
+      "tidbit": "Dansby Swanson hit 102 homers and stole 58 bases in this window. His 161 doubles and 13 triples were separate extra-base-hit categories.",
+      "tidbitSourceArtifacts": [
+        "drafts/requested-themes-2026-12-19/sources/mlb/mlb-braves-2016-2026-hitting.json.gz"
+      ],
+      "sourceKeys": [
+        "curated-2026-12-20/CURATED-MLB-014/q3"
+      ],
+      "sourceVersions": {
+        "curated-2026-12-20/CURATED-MLB-014/q3": "fe35f54351d3f353d043f56cf358f79af1fc5529b1a1255bea39f884345cfcbc"
+      }
+    },
+    {
+      "type": "ranking",
+      "answer": "Wins",
+      "rows": [
+        [
+          "",
+          "Spencer Strider",
+          "43"
+        ],
+        [
+          "",
+          "Raisel Iglesias",
+          "16"
+        ],
+        [
+          "",
+          "Dallas Keuchel",
+          "8"
+        ],
+        [
+          "",
+          "Bartolo Colon",
+          "2"
+        ]
+      ],
+      "year": "2016–2026",
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=byDateRange&group=pitching&startDate=2016-01-01&endDate=2026-12-31&teamId=144&sportIds=1&gameType=R&limit=5000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "questionNote": "Braves only · 2016–2026 regular seasons",
+      "detail": "Braves only · 2016–2026 regular seasons · Only production for this franchise in these seasons; other clubs and postseason games are excluded.",
+      "options": [],
+      "sourceQuery": "mlb-braves-2016-2026-pitching",
+      "statKey": "p_wins",
+      "playerIds": [
+        675911,
+        628452,
+        572971,
+        112526
+      ],
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "rankingTitle": "Wins · Braves only · 2016–2026 regular seasons",
+      "rankingPrompt": "Rank from highest to lowest",
+      "sourceArtifact": "drafts/requested-themes-2026-12-19/sources/mlb/mlb-braves-2016-2026-pitching.json.gz",
+      "tidbit": "Raisel Iglesias collected 131 saves across 281 appearances, starting 0. Spencer Strider started 85 of 98 appearances and recorded 0 saves.",
+      "tidbitSourceArtifacts": [
+        "drafts/requested-themes-2026-12-19/sources/mlb/mlb-braves-2016-2026-pitching.json.gz"
+      ],
+      "sourceKeys": [
+        "curated-2026-12-20/CURATED-MLB-014/q4"
+      ],
+      "sourceVersions": {
+        "curated-2026-12-20/CURATED-MLB-014/q4": "6fdd8ce6b818a78f90d3be650d4a5a8a34e98c46f04016cfb91d96985a74349d"
+      }
+    },
+    {
+      "type": "country-board",
+      "answer": "Strikeouts",
+      "rows": [
+        [
+          "",
+          "Max Fried",
+          "863",
+          1
+        ],
+        [
+          "",
+          "Charlie Morton",
+          "772",
+          2
+        ],
+        [
+          "",
+          "Spencer Strider",
+          "672",
+          3
+        ],
+        [
+          "",
+          "Julio Teheran",
+          "642",
+          4
+        ],
+        [
+          "",
+          "Chris Sale",
+          "590",
+          5
+        ],
+        [
+          "",
+          "Mike Foltynewicz",
+          "564",
+          6
+        ],
+        [
+          "",
+          "Bryce Elder",
+          "473",
+          7
+        ],
+        [
+          "",
+          "A.J. Minter",
+          "422",
+          8
+        ]
+      ],
+      "year": "2016–2026",
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=byDateRange&group=pitching&startDate=2016-01-01&endDate=2026-12-31&teamId=144&sportIds=1&gameType=R&limit=5000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "questionNote": "Stats with this franchise only · 2016–2026 regular seasons",
+      "detail": "Only strikeouts recorded for this franchise in the 2016–2026 regular seasons count. Other teams and postseason games are excluded. All ties at the eight-player cutoff are included.",
+      "options": [],
+      "sourceQuery": "mlb-braves-2016-2026-pitching",
+      "statKey": "p_strikeOuts",
+      "playerIds": [
+        608331,
+        450203,
+        675911,
+        527054,
+        519242,
+        592314,
+        693821,
+        621345
+      ],
+      "boardLimit": 8,
+      "boardTitle": "Top 8 Braves pitchers · strikeouts · 2016–2026",
+      "prompt": "Name up to five of the top 8 Braves pitchers by strikeouts in the 2016–2026 regular seasons combined.",
+      "suggestions": false,
+      "entityPlural": "players",
+      "maxGuesses": 5,
+      "boardHintNote": "All ties at the cutoff are included.",
+      "sourceArtifact": "drafts/requested-themes-2026-12-19/sources/mlb/mlb-braves-2016-2026-pitching.json.gz",
+      "unrankedBoard": false,
+      "hideBoardValues": false,
+      "tidbit": "A.J. Minter collected 36 saves across 384 appearances, starting 0. Max Fried started 151 of 168 appearances and recorded 0 saves.",
+      "tidbitSourceArtifacts": [
+        "drafts/requested-themes-2026-12-19/sources/mlb/mlb-braves-2016-2026-pitching.json.gz"
+      ],
+      "sourceKeys": [
+        "curated-2026-12-20/CURATED-MLB-014/q5"
+      ],
+      "sourceVersions": {
+        "curated-2026-12-20/CURATED-MLB-014/q5": "6b59430679b4826a9c2b52dfeed8169aac3cc4edb62aa44055337acc6d01ee71"
+      }
+    }
+  ],
+  "aliases": {
+    "carl edwards": "carl edwards jr",
+    "dashawn keirsey": "dashawn keirsey jr",
+    "madison younginer": "madison younginer iv",
+    "michael harris": "michael harris ii",
+    "nacho alvarez": "nacho alvarez jr",
+    "ronald acuna": "ronald acuna jr",
+    "sean kazmar": "sean kazmar jr"
+  },
+  "gameFamily": "mlb",
+  "guessNames": [
+    "A.J. Minter",
+    "A.J. Pierzynski",
+    "AJ Smith-Shawver",
+    "Aaron Blair",
+    "Aaron Bummer",
+    "Abraham Almonte",
+    "Adam Duvall",
+    "Adam McCreery",
+    "Adeiny Hechavarría",
+    "Adonis García",
+    "Akeel Morris",
+    "Alex Dickerson",
+    "Alex Jackson",
+    "Alex Verdugo",
+    "Alexi Ogando",
+    "Alexis Díaz",
+    "Allan Winans",
+    "Anthony Molina",
+    "Anthony Recker",
+    "Anthony Swarzak",
+    "Aníbal Sánchez",
+    "Arodys Vizcaíno",
+    "Austin Cox",
+    "Austin Riley",
+    "Austin Wynns",
+    "Bailey Falter",
+    "Bartolo Colon",
+    "Ben Heller",
+    "Billy Hamilton",
+    "Blake Burkhalter",
+    "Blake Lalli",
+    "Brad Brach",
+    "Brad Hand",
+    "Braden Shewmake",
+    "Brandon Cunniff",
+    "Brandon McCarthy",
+    "Brandon Phillips",
+    "Brandon Snyder",
+    "Brent Suter",
+    "Brett Wisely",
+    "Brewer Hicklen",
+    "Brian Anderson",
+    "Brian McCann",
+    "Bryan De La Cruz",
+    "Bryce Elder",
+    "Bryse Wilson",
+    "Bud Norris",
+    "Cal Quantrill",
+    "Carl Edwards Jr.",
+    "Carlos Carrasco",
+    "Carlos Pérez",
+    "Casey Kelly",
+    "Cavan Biggio",
+    "Chad Sobotka",
+    "Chadwick Tromp",
+    "Charlie Culberson",
+    "Charlie Morton",
+    "Chase Whitley",
+    "Chase d'Arnaud",
+    "Chaz Roe",
+    "Chris Martin",
+    "Chris Rusin",
+    "Chris Sale",
+    "Chris Stewart",
+    "Chris Withrow",
+    "Cole Hamels",
+    "Collin McHugh",
+    "Connor Seabold",
+    "Connor Thomas",
+    "Craig Kimbrel",
+    "Cristian Pache",
+    "DaShawn Keirsey Jr.",
+    "Dallas Keuchel",
+    "Dan Winkler",
+    "Dane Dunning",
+    "Daniel Castro",
+    "Danny Santana",
+    "Danny Young",
+    "Dansby Swanson",
+    "Dario Alvarez",
+    "Darius Vines",
+    "Darren O'Day",
+    "David Fletcher",
+    "David Freitas",
+    "Davis Daniel",
+    "Daysbel Hernández",
+    "Dereck Rodríguez",
+    "Didier Fuentes",
+    "Dominic Smith",
+    "Drake Baldwin",
+    "Drew Smyly",
+    "Drew Stubbs",
+    "Dustin Peterson",
+    "Dylan Dodd",
+    "Dylan Lee",
+    "Eddie Rosario",
+    "Edgar Santana",
+    "Ehire Adrianza",
+    "Eli White",
+    "Elieser Hernández",
+    "Emilio Bonifácio",
+    "Ender Inciarte",
+    "Enyel De Los Santos",
+    "Eric O'Flaherty",
+    "Erick Aybar",
+    "Erick Fedde",
+    "Evan Phillips",
+    "Forrest Wall",
+    "Francisco Cervelli",
+    "Freddie Freeman",
+    "Freddy Tarnok",
+    "Gio Urshela",
+    "Gordon Beckham",
+    "Grant Dayton",
+    "Grant Holmes",
+    "Guillermo Heredia",
+    "Ha-Seong Kim",
+    "Hayden Harris",
+    "Huascar Ynoa",
+    "Hunter Cervenka",
+    "Hunter Stratton",
+    "Hurston Waldrep",
+    "Héctor Neris",
+    "Héctor Olivera",
+    "Ian Anderson",
+    "Ian Hamilton",
+    "Ian Krol",
+    "J.P. Martínez",
+    "JR Ritchie",
+    "Jace Peterson",
+    "Jackson Stephens",
+    "Jacob Webb",
+    "Jaime García",
+    "Jair Camargo",
+    "Jake Fraley",
+    "Jake Odorizzi",
+    "James Karinchak",
+    "Jared Shuster",
+    "Jarred Kelenic",
+    "Jason Grilli",
+    "Jason Hursh",
+    "Jason Motte",
+    "Jay Flaa",
+    "Jay Jackson",
+    "Jed Bradley",
+    "Jeff Francoeur",
+    "Jeff Mathis",
+    "Jeremy Walker",
+    "Jerry Blevins",
+    "Jesse Biddle",
+    "Jesse Chavez",
+    "Jesus Cruz",
+    "Jhoulys Chacín",
+    "Jim Jarvis",
+    "Jim Johnson",
+    "Jimmy Herget",
+    "Joc Pederson",
+    "Joe Jiménez",
+    "Joel De La Cruz",
+    "Joel Payamps",
+    "Joey Bart",
+    "Joey Wentz",
+    "Johan Camargo",
+    "John Brebbia",
+    "John Gant",
+    "John Ryan Murphy",
+    "Jonah Heim",
+    "Jonathan Lucroy",
+    "Jonathan Ornelas",
+    "Jonny Venters",
+    "Jorge Mateo",
+    "Jorge Soler",
+    "Josh Collmenter",
+    "Josh Donaldson",
+    "Josh Ravin",
+    "Josh Tomlin",
+    "José Azócar",
+    "José Bautista",
+    "José Ramírez",
+    "José Ruiz",
+    "José Suarez",
+    "Julio Teheran",
+    "Jurickson Profar",
+    "Kelly Johnson",
+    "Kenley Jansen",
+    "Kevan Smith",
+    "Kevin Gausman",
+    "Kevin Herget",
+    "Kevin Pillar",
+    "Kirby Yates",
+    "Kolby Allard",
+    "Kurt Suzuki",
+    "Kyle Farmer",
+    "Kyle Muller",
+    "Kyle Wright",
+    "Lane Adams",
+    "Lane Thomas",
+    "Lucas Duda",
+    "Lucas Harrell",
+    "Lucas Luetge",
+    "Lucas Sims",
+    "Luis Guillorme",
+    "Luiz Gohara",
+    "Luke Jackson",
+    "Luke Williams",
+    "Madison Younginer IV",
+    "Mallex Smith",
+    "Manny Piña",
+    "Marcell Ozuna",
+    "Mark Melancon",
+    "Martín Pérez",
+    "Matt Adams",
+    "Matt Joyce",
+    "Matt Kemp",
+    "Matt Marksberry",
+    "Matt Olson",
+    "Matt Tuiasosopo",
+    "Matt Wisler",
+    "Mauricio Cabrera",
+    "Mauricio Dubón",
+    "Max Fried",
+    "Micah Johnson",
+    "Michael Harris II",
+    "Michael Petersen",
+    "Michael Reed",
+    "Michael Soroka",
+    "Michael Tonkin",
+    "Miguel Socolovich",
+    "Mike Foltynewicz",
+    "Mike Ford",
+    "Mike Yastrzemski",
+    "Nacho Alvarez Jr.",
+    "Nate Jones",
+    "Nathan Wiles",
+    "Nick Allen",
+    "Nick Anderson",
+    "Nick Markakis",
+    "Nick Solak",
+    "Nicky Lopez",
+    "Orlando Arcia",
+    "Osvaldo Bido",
+    "Owen Murphy",
+    "Ozzie Albies",
+    "Pablo Sandoval",
+    "Parker Dunshee",
+    "Patrick Weigel",
+    "Peter Bourjos",
+    "Peter Moylan",
+    "Phil Gosselin",
+    "Pierce Johnson",
+    "Preston Tucker",
+    "R.A. Dickey",
+    "Rafael Montero",
+    "Rafael Ortega",
+    "Raisel Iglesias",
+    "Ramón Laureano",
+    "Ray Kerr",
+    "Reid Brignac",
+    "René Rivera",
+    "Rex Brothers",
+    "Reynaldo López",
+    "Richard Rodríguez",
+    "Rio Ruiz",
+    "Rob Whalen",
+    "Robbie Erlin",
+    "Robbie Grossman",
+    "Robert Suarez",
+    "Roberto Hernandez",
+    "Robinson Canó",
+    "Rolddy Muñoz",
+    "Ronald Acuña Jr.",
+    "Rowdy Tellez",
+    "Ryan Flaherty",
+    "Ryan Weber",
+    "Rylan Bannon",
+    "Sam Freeman",
+    "Sam Hilliard",
+    "Sandy León",
+    "Scott Blewett",
+    "Scott Schebler",
+    "Sean Kazmar Jr.",
+    "Sean Murphy",
+    "Sean Newcomb",
+    "Sean Rodríguez",
+    "Shae Simmons",
+    "Shane Carle",
+    "Shane Greene",
+    "Silvino Bracho",
+    "Spencer Schwellenbach",
+    "Spencer Strider",
+    "Stephen Vogt",
+    "Stuart Fairchild",
+    "Taylor Hearn",
+    "Tommy Milone",
+    "Tony Sanchez",
+    "Touki Toussaint",
+    "Travis Demeritte",
+    "Travis d'Arnaud",
+    "Tucker Davidson",
+    "Ty Tice",
+    "Tyler Flowers",
+    "Tyler Kinley",
+    "Tyler Mahle",
+    "Tyler Matzek",
+    "Tyler Thornburg",
+    "Tyrell Jenkins",
+    "Vaughn Grissom",
+    "Victor Mederos",
+    "Vidal Bruján",
+    "Wander Suero",
+    "Wes Parsons",
+    "Whit Merrifield",
+    "Will Smith",
+    "William Contreras",
+    "William Woods",
+    "Williams Pérez",
+    "Yonny Chirinos",
+    "Zach Thompson",
+    "Zack Short"
+  ]
+}

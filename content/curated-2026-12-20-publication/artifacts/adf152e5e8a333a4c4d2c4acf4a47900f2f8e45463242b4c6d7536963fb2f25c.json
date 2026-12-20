@@ -1,0 +1,324 @@
+{
+  "id": "REQ-NFL-THE-2019-SEASON",
+  "revision": 1,
+  "theme": "The 2019 season",
+  "entity": "player",
+  "entities": "players",
+  "playerCatalog": "drafts/requested-themes-2026-12-19/nfl/catalogs/all-player-names.json",
+  "questions": [
+    {
+      "type": "choice",
+      "answer": "Passing interceptions",
+      "rows": [
+        [
+          "",
+          "Jameis Winston",
+          "30"
+        ],
+        [
+          "",
+          "Philip Rivers",
+          "20"
+        ],
+        [
+          "",
+          "Jared Goff",
+          "16"
+        ],
+        [
+          "",
+          "Matt Ryan",
+          "14"
+        ]
+      ],
+      "year": 2019,
+      "source": "https://github.com/nflverse/nflverse-data/releases/download/stats_player/stats_player_week_2019.csv",
+      "attribution": "nflverse; full regular-season player-game data",
+      "questionNote": "2019 regular season",
+      "detail": "2019 regular season",
+      "options": [
+        "Passing interceptions",
+        "Completed passes",
+        "Times sacked",
+        "Rushing yards"
+      ],
+      "statKey": "passing_interceptions",
+      "playerIds": [
+        "00-0031503",
+        "00-0022942",
+        "00-0033106",
+        "00-0026143"
+      ],
+      "sourceArtifacts": [
+        "drafts/requested-themes-2026-12-19/sources/nfl/stats_player_week_2019.csv.gz"
+      ],
+      "alternativeStats": {
+        "Completed passes": [
+          380,
+          390,
+          394,
+          408
+        ],
+        "Times sacked": [
+          47,
+          34,
+          22,
+          48
+        ],
+        "Rushing yards": [
+          250,
+          29,
+          40,
+          147
+        ]
+      }
+    },
+    {
+      "type": "choice",
+      "answer": "First downs on catches",
+      "rows": [
+        [
+          "",
+          "Michael Thomas",
+          "91"
+        ],
+        [
+          "",
+          "Travis Kelce",
+          "66"
+        ],
+        [
+          "",
+          "Keenan Allen",
+          "63"
+        ],
+        [
+          "",
+          "Julian Edelman",
+          "54"
+        ]
+      ],
+      "year": 2019,
+      "source": "https://github.com/nflverse/nflverse-data/releases/download/stats_player/stats_player_week_2019.csv",
+      "attribution": "nflverse; full regular-season player-game data",
+      "questionNote": "2019 regular season",
+      "detail": "2019 regular season",
+      "options": [
+        "First downs on catches",
+        "Carries",
+        "Receiving targets",
+        "Receptions"
+      ],
+      "statKey": "receiving_first_downs",
+      "playerIds": [
+        "00-0032765",
+        "00-0030506",
+        "00-0030279",
+        "00-0027150"
+      ],
+      "sourceArtifacts": [
+        "drafts/requested-themes-2026-12-19/sources/nfl/stats_player_week_2019.csv.gz"
+      ],
+      "alternativeStats": {
+        "Carries": [
+          1,
+          1,
+          3,
+          8
+        ],
+        "Receiving targets": [
+          185,
+          136,
+          149,
+          153
+        ],
+        "Receptions": [
+          149,
+          97,
+          104,
+          100
+        ]
+      }
+    },
+    {
+      "type": "odd-one-out",
+      "answer": "Passing touchdowns",
+      "rows": [
+        [
+          "",
+          "Russell Wilson",
+          "31"
+        ],
+        [
+          "",
+          "Dak Prescott",
+          "30"
+        ],
+        [
+          "",
+          "Carson Wentz",
+          "27"
+        ],
+        [
+          "",
+          "Drew Brees",
+          "27"
+        ]
+      ],
+      "year": 2019,
+      "source": "https://github.com/nflverse/nflverse-data/releases/download/stats_player/stats_player_week_2019.csv",
+      "attribution": "nflverse; full regular-season player-game data",
+      "questionNote": "2019 regular season",
+      "detail": "2019 regular season",
+      "options": [],
+      "statKey": "passing_tds",
+      "playerIds": [
+        "00-0029263",
+        "00-0033077",
+        "00-0032950",
+        "00-0020531"
+      ],
+      "sourceArtifacts": [
+        "drafts/requested-themes-2026-12-19/sources/nfl/stats_player_week_2019.csv.gz"
+      ],
+      "oddRule": false,
+      "oddOut": {
+        "country": "Aaron Rodgers",
+        "flag": "",
+        "value": "26",
+        "rank": 5
+      },
+      "oddThreshold": 27,
+      "comparisonPrompt": "Who had the fewest?",
+      "comparisonLabel": "Passing touchdowns · 2019 regular season",
+      "comparisonOrderLabel": "Highest to lowest",
+      "comparisonResult": "Aaron Rodgers had the fewest among these five players."
+    },
+    {
+      "type": "ranking",
+      "answer": "Receptions",
+      "rows": [
+        [
+          "",
+          "Christian McCaffrey",
+          "116"
+        ],
+        [
+          "",
+          "DeAndre Hopkins",
+          "104"
+        ],
+        [
+          "",
+          "Allen Robinson",
+          "98"
+        ],
+        [
+          "",
+          "Darren Waller",
+          "90"
+        ]
+      ],
+      "year": 2019,
+      "source": "https://github.com/nflverse/nflverse-data/releases/download/stats_player/stats_player_week_2019.csv",
+      "attribution": "nflverse; full regular-season player-game data",
+      "questionNote": "2019 regular season",
+      "detail": "2019 regular season",
+      "options": [],
+      "statKey": "receptions",
+      "playerIds": [
+        "00-0033280",
+        "00-0030564",
+        "00-0031428",
+        "00-0031610"
+      ],
+      "sourceArtifacts": [
+        "drafts/requested-themes-2026-12-19/sources/nfl/stats_player_week_2019.csv.gz"
+      ],
+      "rankingTitle": "Receptions · 2019 regular season",
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "type": "country-board",
+      "answer": "Rushing yards",
+      "rows": [
+        [
+          "",
+          "Derrick Henry",
+          "1,540"
+        ],
+        [
+          "",
+          "Nick Chubb",
+          "1,494"
+        ],
+        [
+          "",
+          "Christian McCaffrey",
+          "1,387"
+        ],
+        [
+          "",
+          "Ezekiel Elliott",
+          "1,357"
+        ],
+        [
+          "",
+          "Chris Carson",
+          "1,230"
+        ],
+        [
+          "",
+          "Lamar Jackson",
+          "1,206"
+        ],
+        [
+          "",
+          "Leonard Fournette",
+          "1,152"
+        ],
+        [
+          "",
+          "Josh Jacobs",
+          "1,150"
+        ]
+      ],
+      "year": 2019,
+      "source": "https://github.com/nflverse/nflverse-data/releases/download/stats_player/stats_player_week_2019.csv",
+      "attribution": "nflverse; full regular-season player-game data",
+      "questionNote": "2019 regular season",
+      "detail": "2019 regular season",
+      "options": [],
+      "statKey": "rushing_yards",
+      "playerIds": [
+        "00-0032764",
+        "00-0034791",
+        "00-0033280",
+        "00-0033045",
+        "00-0033594",
+        "00-0034796",
+        "00-0033856",
+        "00-0035700"
+      ],
+      "sourceArtifacts": [
+        "drafts/requested-themes-2026-12-19/sources/nfl/stats_player_week_2019.csv.gz"
+      ],
+      "prompt": "Name five of the top 8 for rushing yards.",
+      "boardTitle": "Top 8 · rushing yards · 2019 regular season",
+      "boardLimit": 8,
+      "boardContext": "2019 regular season",
+      "suggestions": true
+    }
+  ],
+  "aliases": {
+    "to": "terrell owens",
+    "t o": "terrell owens",
+    "cmc": "christian mccaffrey",
+    "megatron": "calvin johnson"
+  }
+}

@@ -1,0 +1,331 @@
+{
+  "id": "MLB-SEASON-2025",
+  "revision": 3,
+  "theme": "The 2025 Season",
+  "entity": "player",
+  "entities": "players",
+  "playerCatalog": "players/mlb-season-2025.json",
+  "questions": [
+    {
+      "type": "choice",
+      "answer": "Stolen bases",
+      "rows": [
+        [
+          "",
+          "Luis Robert Jr.",
+          "33"
+        ],
+        [
+          "",
+          "Jackson Chourio",
+          "21"
+        ],
+        [
+          "",
+          "Alex Bregman",
+          "1"
+        ]
+      ],
+      "year": 2025,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=season&group=hitting&season=2025&sportIds=1&gameType=R&limit=5000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "questionNote": "MLB · 2025 regular season",
+      "detail": "MLB · 2025 regular season",
+      "options": [
+        "Stolen bases",
+        "Home runs",
+        "Doubles",
+        "Walks"
+      ],
+      "sourceQuery": "mlb-season-2025-hitting",
+      "statKey": "stolenBases",
+      "playerIds": [
+        673357,
+        694192,
+        608324
+      ],
+      "alternativeStats": {
+        "homeRuns": [
+          14,
+          21,
+          18
+        ],
+        "doubles": [
+          12,
+          35,
+          28
+        ],
+        "baseOnBalls": [
+          40,
+          30,
+          51
+        ]
+      },
+      "sourceArtifact": "drafts/requested-themes-2026-12-19/sources/mlb/mlb-season-2025-hitting.json.gz"
+    },
+    {
+      "type": "choice",
+      "answer": "Pitching appearances",
+      "rows": [
+        [
+          "",
+          "Aroldis Chapman",
+          "67"
+        ],
+        [
+          "",
+          "Garrett Crochet",
+          "32"
+        ],
+        [
+          "",
+          "Jacob deGrom",
+          "30"
+        ]
+      ],
+      "year": 2025,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=season&group=pitching&season=2025&sportIds=1&gameType=R&limit=5000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "questionNote": "MLB · 2025 regular season",
+      "detail": "MLB · 2025 regular season",
+      "options": [
+        "Saves",
+        "Pitching appearances",
+        "Starts",
+        "Wins"
+      ],
+      "sourceQuery": "mlb-season-2025-pitching",
+      "statKey": "p_gamesPlayed",
+      "playerIds": [
+        547973,
+        676979,
+        594798
+      ],
+      "sourceArtifact": "drafts/requested-themes-2026-12-19/sources/mlb/mlb-season-2025-pitching.json.gz",
+      "alternativeStats": {
+        "p_saves": [
+          32,
+          0,
+          0
+        ],
+        "p_gamesStarted": [
+          0,
+          32,
+          30
+        ],
+        "p_wins": [
+          5,
+          18,
+          12
+        ]
+      }
+    },
+    {
+      "type": "odd-one-out",
+      "answer": "RBIs",
+      "rows": [
+        [
+          "",
+          "Pete Alonso",
+          "126"
+        ],
+        [
+          "",
+          "Christian Yelich",
+          "103"
+        ],
+        [
+          "",
+          "Jose Altuve",
+          "77"
+        ],
+        [
+          "",
+          "Luis Arraez",
+          "61"
+        ]
+      ],
+      "year": 2025,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=season&group=hitting&season=2025&sportIds=1&gameType=R&limit=5000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "questionNote": "MLB · 2025 regular season",
+      "detail": "MLB · 2025 regular season",
+      "options": [],
+      "sourceQuery": "mlb-season-2025-hitting",
+      "statKey": "rbi",
+      "playerIds": [
+        624413,
+        592885,
+        514888,
+        650333
+      ],
+      "oddPrompt": "Who had the fewest?",
+      "oddThreshold": "61",
+      "oddOut": {
+        "country": "Carlos Correa",
+        "flag": "",
+        "value": "52",
+        "rank": 5
+      },
+      "oddPlayerId": 621043,
+      "entityPlural": "players",
+      "sourceArtifact": "drafts/requested-themes-2026-12-19/sources/mlb/mlb-season-2025-hitting.json.gz",
+      "comparisonPrompt": "Who had the fewest?",
+      "comparisonOrderLabel": "Highest to lowest"
+    },
+    {
+      "type": "ranking",
+      "answer": "Triples",
+      "rows": [
+        [
+          "",
+          "Jarren Duran",
+          "13"
+        ],
+        [
+          "",
+          "Cody Bellinger",
+          "5"
+        ],
+        [
+          "",
+          "Ozzie Albies",
+          "2"
+        ],
+        [
+          "",
+          "Steven Kwan",
+          "1"
+        ]
+      ],
+      "year": 2025,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=season&group=hitting&season=2025&sportIds=1&gameType=R&limit=5000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "questionNote": "MLB · 2025 regular season",
+      "detail": "MLB · 2025 regular season",
+      "options": [],
+      "sourceQuery": "mlb-season-2025-hitting",
+      "statKey": "triples",
+      "playerIds": [
+        680776,
+        641355,
+        645277,
+        680757
+      ],
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "rankingTitle": "Triples · MLB · 2025 regular season",
+      "rankingPrompt": "Rank from highest to lowest",
+      "sourceArtifact": "drafts/requested-themes-2026-12-19/sources/mlb/mlb-season-2025-hitting.json.gz"
+    },
+    {
+      "type": "country-board",
+      "answer": "Runs scored",
+      "rows": [
+        [
+          "",
+          "Shohei Ohtani",
+          "146",
+          1
+        ],
+        [
+          "",
+          "Aaron Judge",
+          "137",
+          2
+        ],
+        [
+          "",
+          "Juan Soto",
+          "120",
+          3
+        ],
+        [
+          "",
+          "Francisco Lindor",
+          "117",
+          4
+        ],
+        [
+          "",
+          "Fernando Tatis Jr.",
+          "111",
+          5
+        ],
+        [
+          "",
+          "Kyle Schwarber",
+          "111",
+          5
+        ],
+        [
+          "",
+          "Cal Raleigh",
+          "110",
+          7
+        ],
+        [
+          "",
+          "Corbin Carroll",
+          "107",
+          8
+        ]
+      ],
+      "year": 2025,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=season&group=hitting&season=2025&sportIds=1&gameType=R&limit=5000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "questionNote": "MLB · 2025 regular season",
+      "detail": "MLB · 2025 regular season",
+      "options": [],
+      "sourceQuery": "mlb-season-2025-hitting",
+      "statKey": "runs",
+      "playerIds": [
+        660271,
+        592450,
+        665742,
+        596019,
+        665487,
+        656941,
+        663728,
+        682998
+      ],
+      "boardLimit": 8,
+      "boardTitle": "Top 8 MLB players · runs scored · MLB · 2025 regular season",
+      "prompt": "Name up to five of the top 8 MLB players for runs scored in 2025.",
+      "suggestions": false,
+      "entityPlural": "players",
+      "maxGuesses": 5,
+      "boardHintNote": "All ties at the cutoff are included.",
+      "sourceArtifact": "drafts/requested-themes-2026-12-19/sources/mlb/mlb-season-2025-hitting.json.gz"
+    }
+  ],
+  "aliases": {
+    "bobby witt": "bobby witt jr",
+    "carl edwards": "carl edwards jr",
+    "dashawn keirsey": "dashawn keirsey jr",
+    "daniel lynch": "daniel lynch iv",
+    "fernando tatis": "fernando tatis jr",
+    "jazz chisholm": "jazz chisholm jr",
+    "lamonte wade": "lamonte wade jr",
+    "lance mccullers": "lance mccullers jr",
+    "lou trivino": "lou trivino iii",
+    "lourdes gurriel": "lourdes gurriel jr",
+    "luis robert": "luis robert jr",
+    "mark leiter": "mark leiter jr",
+    "michael harris": "michael harris ii",
+    "nacho alvarez": "nacho alvarez jr",
+    "rafael flores": "rafael flores jr",
+    "robert hassell": "robert hassell iii",
+    "ronald acuna": "ronald acuna jr",
+    "victor mesa": "victor mesa jr",
+    "victor scott": "victor scott ii",
+    "vladimir guerrero": "vladimir guerrero jr",
+    "kike hernandez": "enrique hernandez",
+    "javy baez": "javier baez",
+    "mike stanton": "giancarlo stanton"
+  }
+}

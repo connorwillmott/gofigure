@@ -1,0 +1,326 @@
+{
+  "id": "MLB-SEASON-2024",
+  "revision": 4,
+  "theme": "The 2024 Season",
+  "entity": "player",
+  "entities": "players",
+  "playerCatalog": "players/mlb-season-2024.json",
+  "questions": [
+    {
+      "type": "choice",
+      "answer": "Home runs",
+      "rows": [
+        [
+          "",
+          "Josh Jung",
+          "7"
+        ],
+        [
+          "",
+          "Tommy Edman",
+          "6"
+        ],
+        [
+          "",
+          "Luis Arraez",
+          "4"
+        ]
+      ],
+      "year": 2024,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=season&group=hitting&season=2024&sportIds=1&gameType=R&limit=5000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "questionNote": "MLB · 2024 regular season",
+      "detail": "MLB · 2024 regular season",
+      "options": [
+        "Home runs",
+        "Stolen bases",
+        "Doubles",
+        "Walks"
+      ],
+      "sourceQuery": "mlb-season-2024-hitting",
+      "statKey": "homeRuns",
+      "playerIds": [
+        673962,
+        669242,
+        650333
+      ],
+      "alternativeStats": {
+        "stolenBases": [
+          4,
+          6,
+          9
+        ],
+        "doubles": [
+          5,
+          5,
+          32
+        ],
+        "baseOnBalls": [
+          8,
+          11,
+          24
+        ]
+      },
+      "sourceArtifact": "drafts/requested-themes-2026-12-19/sources/mlb/mlb-season-2024-hitting.json.gz"
+    },
+    {
+      "type": "choice",
+      "answer": "Saves",
+      "rows": [
+        [
+          "",
+          "Devin Williams",
+          "14"
+        ],
+        [
+          "",
+          "Will Smith",
+          "1"
+        ],
+        [
+          "",
+          "Chris Sale",
+          "0"
+        ]
+      ],
+      "year": 2024,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=season&group=pitching&season=2024&sportIds=1&gameType=R&limit=5000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "questionNote": "MLB · 2024 regular season",
+      "detail": "MLB · 2024 regular season",
+      "options": [
+        "Saves",
+        "Wins",
+        "Starts",
+        "Losses"
+      ],
+      "sourceQuery": "mlb-season-2024-pitching",
+      "statKey": "p_saves",
+      "playerIds": [
+        642207,
+        519293,
+        519242
+      ],
+      "alternativeStats": {
+        "p_wins": [
+          1,
+          0,
+          18
+        ],
+        "p_gamesStarted": [
+          0,
+          0,
+          29
+        ],
+        "p_losses": [
+          0,
+          4,
+          3
+        ]
+      },
+      "sourceArtifact": "drafts/requested-themes-2026-12-19/sources/mlb/mlb-season-2024-pitching.json.gz"
+    },
+    {
+      "type": "odd-one-out",
+      "answer": "Innings pitched",
+      "rows": [
+        [
+          "",
+          "Logan Gilbert",
+          "208.2"
+        ],
+        [
+          "",
+          "Carlos Rodón",
+          "175.0"
+        ],
+        [
+          "",
+          "Hunter Greene",
+          "150.1"
+        ],
+        [
+          "",
+          "Paul Skenes",
+          "133.0"
+        ]
+      ],
+      "year": 2024,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=season&group=pitching&season=2024&sportIds=1&gameType=R&limit=5000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "questionNote": "MLB · 2024 regular season",
+      "detail": "MLB · 2024 regular season",
+      "options": [],
+      "sourceQuery": "mlb-season-2024-pitching",
+      "statKey": "p_inningsPitched",
+      "playerIds": [
+        669302,
+        607074,
+        668881,
+        694973
+      ],
+      "oddPrompt": "Who pitched the fewest innings?",
+      "oddThreshold": "133.0",
+      "oddOut": {
+        "country": "Joe Musgrove",
+        "flag": "",
+        "value": "99.2",
+        "rank": 5
+      },
+      "oddPlayerId": 605397,
+      "entityPlural": "players",
+      "sourceArtifact": "drafts/requested-themes-2026-12-19/sources/mlb/mlb-season-2024-pitching.json.gz",
+      "comparisonPrompt": "Who pitched the fewest innings?",
+      "comparisonOrderLabel": "Highest to lowest"
+    },
+    {
+      "type": "ranking",
+      "answer": "Triples",
+      "rows": [
+        [
+          "",
+          "Elly De La Cruz",
+          "10"
+        ],
+        [
+          "",
+          "Mookie Betts",
+          "5"
+        ],
+        [
+          "",
+          "Yordan Alvarez",
+          "2"
+        ],
+        [
+          "",
+          "Paul Goldschmidt",
+          "1"
+        ]
+      ],
+      "year": 2024,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=season&group=hitting&season=2024&sportIds=1&gameType=R&limit=5000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "questionNote": "MLB · 2024 regular season",
+      "detail": "MLB · 2024 regular season",
+      "options": [],
+      "sourceQuery": "mlb-season-2024-hitting",
+      "statKey": "triples",
+      "playerIds": [
+        682829,
+        605141,
+        670541,
+        502671
+      ],
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "rankingTitle": "Triples · MLB · 2024 regular season",
+      "rankingPrompt": "Rank from highest to lowest",
+      "sourceArtifact": "drafts/requested-themes-2026-12-19/sources/mlb/mlb-season-2024-hitting.json.gz"
+    },
+    {
+      "type": "country-board",
+      "answer": "Strikeouts",
+      "rows": [
+        [
+          "",
+          "Tarik Skubal",
+          "228",
+          1
+        ],
+        [
+          "",
+          "Chris Sale",
+          "225",
+          2
+        ],
+        [
+          "",
+          "Dylan Cease",
+          "224",
+          3
+        ],
+        [
+          "",
+          "Zack Wheeler",
+          "224",
+          3
+        ],
+        [
+          "",
+          "Cole Ragans",
+          "223",
+          5
+        ],
+        [
+          "",
+          "Logan Gilbert",
+          "220",
+          6
+        ],
+        [
+          "",
+          "Garrett Crochet",
+          "209",
+          7
+        ],
+        [
+          "",
+          "Yusei Kikuchi",
+          "206",
+          8
+        ]
+      ],
+      "year": 2024,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=season&group=pitching&season=2024&sportIds=1&gameType=R&limit=5000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "questionNote": "MLB · 2024 regular season",
+      "detail": "MLB · 2024 regular season",
+      "options": [],
+      "sourceQuery": "mlb-season-2024-pitching",
+      "statKey": "p_strikeOuts",
+      "playerIds": [
+        669373,
+        519242,
+        656302,
+        554430,
+        666142,
+        669302,
+        676979,
+        579328
+      ],
+      "boardLimit": 8,
+      "boardTitle": "Top 8 MLB pitchers · strikeouts · MLB · 2024 regular season",
+      "prompt": "Name up to five of the top 8 MLB pitchers for strikeouts in 2024.",
+      "suggestions": false,
+      "entityPlural": "pitchers",
+      "maxGuesses": 5,
+      "boardHintNote": "All ties at the cutoff are included.",
+      "sourceArtifact": "drafts/requested-themes-2026-12-19/sources/mlb/mlb-season-2024-pitching.json.gz"
+    }
+  ],
+  "aliases": {
+    "bobby witt": "bobby witt jr",
+    "carl edwards": "carl edwards jr",
+    "dashawn keirsey": "dashawn keirsey jr",
+    "daniel lynch": "daniel lynch iv",
+    "fernando tatis": "fernando tatis jr",
+    "jazz chisholm": "jazz chisholm jr",
+    "lamonte wade": "lamonte wade jr",
+    "lourdes gurriel": "lourdes gurriel jr",
+    "luis robert": "luis robert jr",
+    "mark leiter": "mark leiter jr",
+    "michael harris": "michael harris ii",
+    "nacho alvarez": "nacho alvarez jr",
+    "ronald acuna": "ronald acuna jr",
+    "victor scott": "victor scott ii",
+    "vladimir guerrero": "vladimir guerrero jr",
+    "kike hernandez": "enrique hernandez",
+    "javy baez": "javier baez",
+    "mike stanton": "giancarlo stanton"
+  }
+}

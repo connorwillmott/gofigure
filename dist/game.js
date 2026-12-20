@@ -24,7 +24,7 @@ const forFun = () => !reviewMode && !!gameDate && window.GoFigureDailySelection 
 const forFunNote = () => forFun() ? `<p class="message for-fun-note">For fun · Your daily total stays unchanged.</p>` : "";
 const showFootballBoardHints = football && !baseball && footballBoardUsesTeamHints(edition, theme);
 const entity = entityGame ? payload.entity : "country";
-const entities = popCulture ? payload.entities || "answers" : playerSport ? (entity === "team" ? "teams" : "players") : "countries";
+const entities = popCulture ? payload.entities || "answers" : playerSport ? payload.entities || (entity === "team" ? "teams" : "players") : "countries";
 const basePuzzles = payload.questions;
 const puzzles = entityGame ? basePuzzles : [
   basePuzzles[0],
@@ -44,6 +44,7 @@ const scoringVersion = () => state ? state.scoringVersion || 1 : 2;
 const maxPointsForRound = index => scoring.maxPointsForRound(index, scoringVersion());
 const scoreFreeForm = (index, converted, wrongGuesses) => scoring.scoreFreeForm(index, converted, wrongGuesses, scoringVersion());
 const statPrompt = playerSport ? "Guess the stat" : "What do the numbers show?";
+const escapeRevealText = value => String(value).replace(/[&<>\"]/g, character => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[character]));
 const roundThreePrompt = puzzles[2].comparisonPrompt || (popCulture ? "Find the odd one out" : puzzles[2].oddThreshold ? (baseball && puzzles[2].oddPrompt || "Who had the fewest?") : "Pick the country outside the top five");
 const rankingPrompt = "Rank from highest to lowest";
 // Country boards use absolute totals for these measures. Keep per-person,
@@ -75,6 +76,7 @@ const totalCountryBoardMetrics = new Set([
   "Wild fish catch by weight"
 ]);
 function countryBoardContextTitle(puzzle) {
+  if (puzzle.unrankedBoard && puzzle.boardTitle) return puzzle.boardTitle;
   let metric = puzzle.answer;
   if ((puzzle.totalMeasure || totalCountryBoardMetrics.has(metric)) && !/\b(?:total|gross)\b/i.test(metric)) {
     metric = `total ${metric[0].toLowerCase()}${metric.slice(1)}`;
@@ -94,7 +96,8 @@ const footballPositions = {
   "tight ends": "TEs"
 };
 function footballQuestionNote(note = "") {
-  const [group, season] = note.split(" · ");
+  const [group, ...period] = note.split(" · ");
+  const season = period.join(" · ");
   const draftNight = theme.startsWith("Draft Night");
   if (draftNight && group === "Rookies") return season || "";
   const position = group.replace(/^Rookie /i, "").toLowerCase();
@@ -346,7 +349,7 @@ function revealCountryBoard() {
 function oddOneOutView(puzzle, round, finished) {
   if (puzzle.oddRule && finished) {
     const entries = [...puzzle.rows.map((row, index) => ({row, odd:false, picked:round.selected===index})),{row:[puzzle.oddOut.flag,puzzle.oddOut.country,puzzle.oddOut.value],odd:true,picked:round.selected==="odd-out"}];
-    return `<section class="odd-order"><h3>The exception and the rule</h3><ol class="board pop-rule-results" aria-label="Category check">${entries.map(({row,odd,picked})=>`<li class="row${odd ? " odd-answer" : ""}"><span class="rank" aria-hidden="true">${odd ? "×" : "✓"}</span><span class="country">${row[1]}${picked ? '<span class="odd-result-note">Your pick</span>' : ""}</span><span class="value">${row[2]}</span></li>`).join("")}</ol></section>`;
+    return `<section class="odd-order"><ul class="board pop-rule-results" aria-label="Category check">${entries.map(({row,odd,picked})=>`<li class="row${odd ? " odd-answer" : ""}"><span class="rank" aria-hidden="true">${odd ? "×" : "✓"}</span><span class="country">${row[1]}${picked ? '<span class="odd-result-note">Your pick</span>' : ""}</span><span class="value">${row[2]}</span></li>`).join("")}</ul></section>`;
   }
   const {flag, country, value, rank} = puzzle.oddOut;
   const oddRow = [flag, country, value, rank];
@@ -599,17 +602,16 @@ function welcomeFootballPlay() {
 function howToPlayContent() {
   const choiceRule = scoringVersion() === 2 ? '<p class="instructions-summary">Rounds 1–3: two tries. Earn 2 points first try or 1 on your second.</p>' : '';
   if (popCulture) return `<p class="instructions-summary">Five rounds · up to 15 points.</p>${choiceRule}<ol class="instructions-list"><li><strong>Rounds 1–2 · Pick an answer</strong><p>Choose from four answers about today’s topic.</p></li><li><strong>Round 3 · Choose one</strong><p>Read the question in yellow, then choose the answer that fits.</p></li><li><strong>Round 4 · Put four in order</strong><p>Follow the direction shown. Drag or use the arrows. Earn points for pairs in the right order.</p></li><li><strong>Round 5 · Find five answers</strong><p>Five guesses. One point per hit. Tap a suggestion or press Enter to guess; repeats don’t count.</p></li></ol>`;
-  const entityName = playerSport ? "player" : "country";
   const thirdRound = puzzles[2].oddThreshold
-    ? `Choose the ${entityName} with the lowest figure.`
+    ? "Choose the lowest figure."
     : football
-      ? "Four players are in the top five. Pick the other one."
+      ? "Read the question in yellow, then choose the exception."
       : "Four countries are in the top five. Pick the other one.";
   const items = [
     [
       `Rounds 1–2 · ${playerSport ? "Guess the stat" : "What do the numbers show?"}`,
       playerSport
-        ? `Compare the player figures. Choose the ${baseball ? "MLB" : "NFL"} stat.`
+        ? `Compare the figures. Choose the ${baseball ? "MLB" : "NFL"} stat.`
         : "Compare the country figures. Choose what they measure."
     ],
     [
@@ -617,8 +619,8 @@ function howToPlayContent() {
       thirdRound
     ],
     [
-      `Round 4 · ${rankingPrompt}`,
-      `Drag the four ${playerSport ? "players" : "countries"} or use the arrows. Earn points for pairs in the right order.`
+      "Round 4 · Put four in order",
+      "Drag the four names or use the arrows. Earn points for pairs in the right order."
     ],
     [
       `Round 5 · Find ${entities}`,
@@ -877,19 +879,22 @@ function show(focus, answerHaptic, questionTransition = false) {
   const fewestRound = playerSport && oddOneOut && puzzle.oddThreshold;
   const questionNote = football ? footballQuestionNote(puzzle.questionNote) : puzzle.questionNote;
   const fewestStat = fewestRound
-    ? [puzzle.answer, puzzle.questionNote?.split(" · ")[1] || puzzle.year].filter(Boolean).join(" · ")
+    ? puzzle.comparisonLabel || [puzzle.answer, puzzle.questionNote || puzzle.year].filter(Boolean).join(" · ")
     : "";
-  const questionTitle = popCulture && puzzle.prompt ? puzzle.prompt : ranking
+  const questionTitle = ranking && puzzle.rankingPrompt ? puzzle.rankingPrompt : popCulture && puzzle.prompt ? puzzle.prompt : ranking
     ? rankingPrompt
     : countryBoard ? boardTitle
     : oddOneOut ? roundThreePrompt
     : choice ? statPrompt
     : (football ? "Guess the stat" : "Guess the metric");
-  const contextTitle = popCulture && oddOneOut ? puzzle.questionNote || "" : fewestStat || (countryBoard ? entityGame ? puzzle.boardTitle || puzzle.answer : countryBoardContextTitle(puzzle) : oddOneOut ? puzzle.answer : entityGame ? questionNote : "");
-  const boardNote = puzzle.boardContext || (football && !showFootballBoardHints && puzzle.boardHintNote?.startsWith("Logos show") ? "" : puzzle.boardHintNote);
-  const contextNote = popCulture ? (countryBoard ? puzzle.boardContext || "" : "") : countryBoard ? boardNote : oddOneOut && !fewestRound ? questionNote : !playerSport ? questionNote : "";
-  const questionPeriod = !entityGame && puzzle.year ? `${puzzle.year}${String(puzzle.year).includes("–") ? " average" : puzzle.clueSample ? "" : " data"}${puzzle.clueSample ? " · Country examples" : ""}` : "";
-  const questionContext = !finished && !ranking && (contextTitle || questionPeriod)
+  const rawContextTitle = popCulture && oddOneOut ? puzzle.questionNote || "" : fewestStat || (countryBoard ? entityGame ? puzzle.boardTitle || puzzle.answer : countryBoardContextTitle(puzzle) : oddOneOut ? puzzle.answer : entityGame ? questionNote : "");
+  const contextTitle = normalize(rawContextTitle) === normalize(questionTitle) ? "" : rawContextTitle;
+  const rawBoardNote = puzzle.boardContext || (football && !showFootballBoardHints && puzzle.boardHintNote?.startsWith("Logos show") ? "" : puzzle.boardHintNote);
+  const boardNote = rawBoardNote && !normalize(contextTitle).includes(normalize(rawBoardNote)) ? rawBoardNote : "";
+  const rawContextNote = popCulture ? (countryBoard ? puzzle.boardContext || "" : "") : countryBoard ? boardNote : oddOneOut && !fewestRound ? questionNote : !playerSport ? questionNote : "";
+  const contextNote = rawContextNote && ![questionTitle, contextTitle].some(title => normalize(title) === normalize(rawContextNote)) ? rawContextNote : "";
+  const questionPeriod = !entityGame && puzzle.periodLabel ? puzzle.periodLabel : !entityGame && puzzle.year ? `${puzzle.year}${String(puzzle.year).includes("–") ? " average" : puzzle.clueSample ? "" : " data"}${puzzle.clueSample ? " · Country examples" : ""}` : "";
+  const questionContext = !finished && !ranking && (contextTitle || questionPeriod || contextNote)
     ? `<section class="question-context">
         ${contextTitle ? `<h3>${contextTitle}</h3>` : ""}
         ${questionPeriod ? `<p class="message question-period">${questionPeriod}</p>` : ""}
@@ -914,7 +919,7 @@ function show(focus, answerHaptic, questionTransition = false) {
       role="group" aria-label="${resultLabel}. ${round.score} of ${maxPoints} ${pointUnit} earned.">
       <p class="outcome" role="status">${resultLabel}</p>
       <p class="points-earned"><span aria-hidden="true">${round.score ? "+" : ""}<span data-score-counter>${round.score && animateScore ? "0" : round.score}</span> / ${maxPoints} ${pointUnit}</span><span class="sr-only">${round.score} of ${maxPoints} ${pointUnit} earned</span></p>
-      <h2 id="answer" class="answer-title${compactResultTitle ? " answer-context-title" : ""}">${countryBoard && !entityGame ? contextTitle : fewestStat || puzzle.rankingTitle || puzzle.answer}</h2>
+      <h2 id="answer" class="answer-title${compactResultTitle ? " answer-context-title" : ""}">${countryBoard && !entityGame ? rawContextTitle : fewestStat || puzzle.rankingTitle || puzzle.answer}</h2>
       ${rankingPartial ? '<p class="message ranking-credit-rule">' + (round.rankingScoring === "pairs" ? "Partial credit for each pair in the right order." : '1 point for each ' + (playerSport ? "entry" : "country") + ' in the right spot.') + '</p>' : ""}
     </div>` : "";
   game.innerHTML = `
@@ -925,6 +930,7 @@ function show(focus, answerHaptic, questionTransition = false) {
     ${finished ? `
       <section class="reveal" aria-labelledby="answer">
       ${!rankingPartial && round.pairReport ? `<p>${round.pairReport}</p>` : ""}
+      ${puzzle.tidbit ? `<p class="reveal-tidbit">${escapeRevealText(puzzle.tidbit)}</p>` : ""}
       <p class="source-line">${puzzle.year ? `${puzzle.year} · ` : ""}<a href="${puzzle.source}" target="_blank" rel="noopener noreferrer">${puzzle.attribution}</a>${(puzzle.additionalSources || []).map(source => ` · <a href="${source.url}" target="_blank" rel="noopener noreferrer">${source.label}</a>`).join("")}</p>
       <details class="measure-details"><summary>${popCulture ? "About this answer" : "About this measure"}</summary><p>${puzzle.detail.replace(/^2022 · /,"")}</p>${puzzle.evidenceSources?.length ? `<ul class="source-references">${puzzle.evidenceSources.map(source => `<li><a href="${source.url}" target="_blank" rel="noopener noreferrer">${source.label}</a></li>`).join("")}</ul>` : ""}</details></section>
       <div class="controls post-answer-controls"><button class="primary" id="next">${reviewIndex !== null ? (state.index >= puzzles.length ? "Back to score" : "Back to current round") : index === puzzles.length - 1 ? "See score" : "Next round"}</button></div>`
@@ -1019,12 +1025,13 @@ function show(focus, answerHaptic, questionTransition = false) {
 
       countryGuessForm.onsubmit = event => {
         event.preventDefault();
-        const resolution = catalogGuessResult(input.value, entityGame ? footballGuessCatalog : countryCatalog);
+        const resolution = catalogGuessResult(input.value, entityGame ? footballGuessCatalog : countryCatalog, puzzle.askForDetail);
         const entry = resolution.entry;
         if (!entry) {
           analytics.track("picker_submission_rejected", {...questionProperties(puzzle, round), reason: resolution.reason, guesses_used: round.guesses.length});
           input.dispatchEvent(new Event("input", {bubbles: true}));
-          status.textContent = puzzle.boardCandidates ? `Choose one of the ${entities} listed for this round. No guess used.` : !suggestions ? "Type a full answer or try another spelling. No guess used." : list.children.length ? "Choose a name from the list. No guess used." : "We couldn’t find that name. Try another spelling. No guess used.";
+          status.textContent = resolution.reason === "clarification" ? "Be more specific. No guess used." : resolution.reason === "ambiguous" ? "More than one name matches. Add more of the name. No guess used."
+            : puzzle.boardCandidates ? `Choose one of the ${entities} listed for this round. No guess used.` : !suggestions ? "Type a full answer or try another spelling. No guess used." : list.children.length ? "Choose a name from the list. No guess used." : "We couldn’t find that name. Try another spelling. No guess used.";
           input.focus({preventScroll: true});
           return;
         }
@@ -1089,7 +1096,7 @@ function show(focus, answerHaptic, questionTransition = false) {
       input.addEventListener("input", () => {
         delete input.dataset.countryCode;
         if (!suggestions) { closeSuggestions(); return; }
-        const matches = boardSuggestions(input.value, entityGame ? footballGuessCatalog : countryCatalog, puzzle.boardLimit, puzzle.suggestions ?? true);
+        const matches = boardSuggestions(input.value, entityGame ? footballGuessCatalog : countryCatalog, puzzle.boardLimit, puzzle.suggestions ?? true, puzzle.askForDetail);
         list.innerHTML = matches.map((country, index) => `<li id="country-suggestion-${index}" role="option" aria-selected="false" data-country-suggestion="${index}" data-country-code="${country.code}" data-country-name="${encodeURIComponent(country.name)}"><span aria-hidden="true">${country.flag}</span> ${country.name}</li>`).join("");
         list.hidden = matches.length === 0;
         input.setAttribute("aria-expanded", String(matches.length > 0));

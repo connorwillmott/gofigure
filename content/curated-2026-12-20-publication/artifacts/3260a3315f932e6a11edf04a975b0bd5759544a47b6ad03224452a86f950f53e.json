@@ -1,0 +1,324 @@
+{
+  "id": "REQ-NFL-THE-2022-SEASON",
+  "revision": 1,
+  "theme": "The 2022 season",
+  "entity": "player",
+  "entities": "players",
+  "playerCatalog": "drafts/requested-themes-2026-12-19/nfl/catalogs/all-player-names.json",
+  "questions": [
+    {
+      "type": "choice",
+      "answer": "Rushing touchdowns",
+      "rows": [
+        [
+          "",
+          "Jamaal Williams",
+          "17"
+        ],
+        [
+          "",
+          "Kenneth Walker III",
+          "9"
+        ],
+        [
+          "",
+          "Dalvin Cook",
+          "8"
+        ],
+        [
+          "",
+          "Joe Mixon",
+          "7"
+        ]
+      ],
+      "year": 2022,
+      "source": "https://github.com/nflverse/nflverse-data/releases/download/stats_player/stats_player_week_2022.csv",
+      "attribution": "nflverse; full regular-season player-game data",
+      "questionNote": "2022 regular season",
+      "detail": "2022 regular season",
+      "options": [
+        "Rushing touchdowns",
+        "Receiving targets",
+        "Receptions",
+        "First downs on catches"
+      ],
+      "statKey": "rushing_tds",
+      "playerIds": [
+        "00-0033948",
+        "00-0038134",
+        "00-0033893",
+        "00-0033897"
+      ],
+      "sourceArtifacts": [
+        "drafts/requested-themes-2026-12-19/sources/nfl/stats_player_week_2022.csv.gz"
+      ],
+      "alternativeStats": {
+        "Receiving targets": [
+          16,
+          35,
+          56,
+          75
+        ],
+        "Receptions": [
+          12,
+          27,
+          39,
+          60
+        ],
+        "First downs on catches": [
+          4,
+          6,
+          16,
+          17
+        ]
+      }
+    },
+    {
+      "type": "choice",
+      "answer": "Passing interceptions",
+      "rows": [
+        [
+          "",
+          "Dak Prescott",
+          "15"
+        ],
+        [
+          "",
+          "Derek Carr",
+          "14"
+        ],
+        [
+          "",
+          "Aaron Rodgers",
+          "12"
+        ],
+        [
+          "",
+          "Geno Smith",
+          "11"
+        ]
+      ],
+      "year": 2022,
+      "source": "https://github.com/nflverse/nflverse-data/releases/download/stats_player/stats_player_week_2022.csv",
+      "attribution": "nflverse; full regular-season player-game data",
+      "questionNote": "2022 regular season",
+      "detail": "2022 regular season",
+      "options": [
+        "Passing interceptions",
+        "Times sacked",
+        "Passing touchdowns",
+        "Completed passes"
+      ],
+      "statKey": "passing_interceptions",
+      "playerIds": [
+        "00-0033077",
+        "00-0031280",
+        "00-0023459",
+        "00-0030565"
+      ],
+      "sourceArtifacts": [
+        "drafts/requested-themes-2026-12-19/sources/nfl/stats_player_week_2022.csv.gz"
+      ],
+      "alternativeStats": {
+        "Times sacked": [
+          20,
+          27,
+          32,
+          46
+        ],
+        "Passing touchdowns": [
+          23,
+          24,
+          26,
+          30
+        ],
+        "Completed passes": [
+          261,
+          305,
+          350,
+          399
+        ]
+      }
+    },
+    {
+      "type": "odd-one-out",
+      "answer": "Rushing yards",
+      "rows": [
+        [
+          "",
+          "Saquon Barkley",
+          "1,312"
+        ],
+        [
+          "",
+          "Justin Fields",
+          "1,143"
+        ],
+        [
+          "",
+          "Christian McCaffrey",
+          "1,139"
+        ],
+        [
+          "",
+          "Travis Etienne",
+          "1,125"
+        ]
+      ],
+      "year": 2022,
+      "source": "https://github.com/nflverse/nflverse-data/releases/download/stats_player/stats_player_week_2022.csv",
+      "attribution": "nflverse; full regular-season player-game data",
+      "questionNote": "2022 regular season",
+      "detail": "2022 regular season",
+      "options": [],
+      "statKey": "rushing_yards",
+      "playerIds": [
+        "00-0034844",
+        "00-0036945",
+        "00-0033280",
+        "00-0036973"
+      ],
+      "sourceArtifacts": [
+        "drafts/requested-themes-2026-12-19/sources/nfl/stats_player_week_2022.csv.gz"
+      ],
+      "oddRule": false,
+      "oddOut": {
+        "country": "Aaron Jones",
+        "flag": "",
+        "value": "1,121",
+        "rank": 5
+      },
+      "oddThreshold": 1125,
+      "comparisonPrompt": "Who had the fewest?",
+      "comparisonLabel": "Rushing yards · 2022 regular season",
+      "comparisonOrderLabel": "Highest to lowest",
+      "comparisonResult": "Aaron Jones had the fewest among these five players."
+    },
+    {
+      "type": "ranking",
+      "answer": "Defensive interceptions",
+      "rows": [
+        [
+          "",
+          "C.J. Gardner-Johnson",
+          "6"
+        ],
+        [
+          "",
+          "DaRon Bland",
+          "5"
+        ],
+        [
+          "",
+          "Aidan Hutchinson",
+          "3"
+        ],
+        [
+          "",
+          "A.J. Green (Browns CB)",
+          "1"
+        ]
+      ],
+      "year": 2022,
+      "source": "https://github.com/nflverse/nflverse-data/releases/download/stats_player/stats_player_week_2022.csv",
+      "attribution": "nflverse; full regular-season player-game data",
+      "questionNote": "2022 regular season",
+      "detail": "2022 regular season",
+      "options": [],
+      "statKey": "def_interceptions",
+      "playerIds": [
+        "00-0035253",
+        "00-0037275",
+        "00-0037236",
+        "00-0036114"
+      ],
+      "sourceArtifacts": [
+        "drafts/requested-themes-2026-12-19/sources/nfl/stats_player_week_2022.csv.gz"
+      ],
+      "rankingTitle": "Defensive interceptions · 2022 regular season",
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "type": "country-board",
+      "answer": "Rushing touchdowns",
+      "rows": [
+        [
+          "",
+          "Jamaal Williams",
+          "17"
+        ],
+        [
+          "",
+          "Austin Ekeler",
+          "13"
+        ],
+        [
+          "",
+          "Derrick Henry",
+          "13"
+        ],
+        [
+          "",
+          "Jalen Hurts",
+          "13"
+        ],
+        [
+          "",
+          "Ezekiel Elliott",
+          "12"
+        ],
+        [
+          "",
+          "Josh Jacobs",
+          "12"
+        ],
+        [
+          "",
+          "Nick Chubb",
+          "12"
+        ],
+        [
+          "",
+          "Miles Sanders",
+          "11"
+        ]
+      ],
+      "year": 2022,
+      "source": "https://github.com/nflverse/nflverse-data/releases/download/stats_player/stats_player_week_2022.csv",
+      "attribution": "nflverse; full regular-season player-game data",
+      "questionNote": "2022 regular season",
+      "detail": "2022 regular season",
+      "options": [],
+      "statKey": "rushing_tds",
+      "playerIds": [
+        "00-0033948",
+        "00-0033699",
+        "00-0032764",
+        "00-0036389",
+        "00-0033045",
+        "00-0035700",
+        "00-0034791",
+        "00-0035243"
+      ],
+      "sourceArtifacts": [
+        "drafts/requested-themes-2026-12-19/sources/nfl/stats_player_week_2022.csv.gz"
+      ],
+      "prompt": "Name five of the top 8 for rushing touchdowns.",
+      "boardTitle": "Top 8 · rushing touchdowns · 2022 regular season",
+      "boardLimit": 8,
+      "boardContext": "2022 regular season",
+      "suggestions": true
+    }
+  ],
+  "aliases": {
+    "to": "terrell owens",
+    "t o": "terrell owens",
+    "cmc": "christian mccaffrey",
+    "megatron": "calvin johnson"
+  }
+}

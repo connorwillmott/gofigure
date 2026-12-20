@@ -5,12 +5,12 @@
 })(typeof globalThis === 'undefined' ? this : globalThis, function() {
   const STORAGE_KEY = 'go-figure-history-v1';
   const gamePatterns = {
-    country: /^(?:RF-\d{3,}|(?:THEME|RUNWAY)-[a-z0-9-]+|GF60-WORLD-\d{2})$/,
-    nfl: /^(?:NFL-\d{3,}|GF60-NFL-\d{2})$/,
-    pop: /^(?:POP-\d{3,}|GF60-POP-\d{2})$/,
-    mlb: /^(?:MLB-\d{3,}|GF60-MLB-\d{2})$/,
-    history: /^(?:HIS-\d{3,}|GF60-HISTORY-\d{2})$/,
-    nature: /^(?:NAT-\d{3,}|GF60-NATURE-\d{2})$/
+    country: /^(?:RF-\d{3,}|(?:THEME|RUNWAY)-[a-z0-9-]+|GF60-WORLD-\d{2}|CURATED-WORLD-\d{3})$/,
+    nfl: /^(?:NFL-\d{3,}|GF60-NFL-\d{2}|CURATED-NFL-\d{3})$/,
+    pop: /^(?:POP-\d{3,}|GF60-POP-\d{2}|CURATED-POP-\d{3}|HOLIDAY-POP-(?:CHRISTMAS-2026|NEW-YEAR-2027))$/,
+    mlb: /^(?:MLB-\d{3,}|GF60-MLB-\d{2}|CURATED-MLB-\d{3})$/,
+    history: /^(?:HIS-\d{3,}|GF60-HISTORY-\d{2}|CURATED-HISTORY-\d{3}|HOLIDAY-HISTORY-(?:CHRISTMAS-2026|NEW-YEAR-2027))$/,
+    nature: /^(?:NAT-\d{3,}|GF60-NATURE-\d{2}|CURATED-NATURE-\d{3})$/
   };
   const empty = () => ({version: 1, records: {}});
   const keyFor = (game, edition, release) => release || `${game}:${edition}`;

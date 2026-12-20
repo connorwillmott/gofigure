@@ -239,3 +239,41 @@ test('an accepted account result for a new edition takes precedence over a local
   assert.equal(history.stats(store, game, at).best, 9);
   assert.equal(history.streak(store, at).current, 1);
 });
+
+test('curated category namespaces and the four explicit holidays survive imports and account reloads', () => {
+  const families = {country: 'WORLD', nfl: 'NFL', mlb: 'MLB', pop: 'POP', history: 'HISTORY', nature: 'NATURE'};
+  const holidays = {pop: ['HOLIDAY-POP-CHRISTMAS-2026', 'HOLIDAY-POP-NEW-YEAR-2027'], history: ['HOLIDAY-HISTORY-CHRISTMAS-2026', 'HOLIDAY-HISTORY-NEW-YEAR-2027']};
+  for (const [game, family] of Object.entries(families)) {
+    for (const edition of [`CURATED-${family}-001`, `CURATED-${family}-999`, ...(holidays[game] || [])]) {
+      const wrapper = game === 'nfl' ? 'football' : game;
+      const key = `go-figure-${wrapper}-v${game === 'country' ? 5 : 1}-${edition}`;
+      const store = storage({[key]: save()});
+      assert.equal(history.importSavedCompletions(store, {now}).imported, 1, key);
+      assert.equal(finish(store, {game, edition, score: 15})?.edition, edition);
+      const record = {...history.read(store).records[`${game}:${edition}`], release: `${game}:2026-12-07`};
+      store.setItem(history.STORAGE_KEY, JSON.stringify({version: 1, records: {[record.release]: record}}));
+      assert.equal(history.stats(store, game, now).best, 15, edition);
+      assert.equal(history.streak(store, now).current, 1, edition);
+      for (const other of Object.keys(families).filter(x => x !== game)) {
+        assert.equal(finish(storage(), {game: other, edition}), null, `${other}/${edition}`);
+      }
+    }
+  }
+});
+
+test('curated and holiday identities reject malformed IDs and review save wrappers', () => {
+  for (const edition of ['CURATED-HISTORY-01', 'CURATED-HISTORY-0001', 'CURATED-HISTORY-001-extra', 'curated-history-001',
+    'HOLIDAY-HISTORY-CHRISTMAS-2027', 'HOLIDAY-HISTORY-NEW-YEAR-2026', 'HOLIDAY-HISTORY-EASTER-2027', 'HOLIDAY-HISTORY-CHRISTMAS-2026-extra']) {
+    const store = storage({[`go-figure-history-v1-${edition}`]: save()});
+    assert.equal(history.importSavedCompletions(store, {now}).imported, 0, edition);
+    assert.equal(finish(store, {game: 'history', edition}), null, edition);
+  }
+  const store = storage({
+    'review-go-figure-history-v1-CURATED-HISTORY-001': save(),
+    'other-account:go-figure-pop-v1-HOLIDAY-POP-CHRISTMAS-2026': save(),
+    'go-figure-country-v5-CURATED-WORLD-001-r3': save([0, 0, 0, 0, 0]),
+    'go-figure-country-v5-CURATED-WORLD-001-r2': save()
+  });
+  assert.equal(history.importSavedCompletions(store, {now}).imported, 1);
+  assert.equal(history.stats(store, 'country', now).best, 0);
+});

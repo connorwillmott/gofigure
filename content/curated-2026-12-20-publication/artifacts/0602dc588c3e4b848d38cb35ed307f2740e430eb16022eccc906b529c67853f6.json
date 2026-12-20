@@ -1,0 +1,103 @@
+{
+  "edition": "REQ-NATURE-PLANT-BIOLOGY",
+  "theme": "Plant Biology",
+  "checkedAt": "2026-12-19",
+  "status": "editorial repair; new observations checked against selected primary sources; retained original author checks are separately preserved",
+  "independentReview": "original review is historical; repaired version not independently reviewed",
+  "uiPlaytest": "root owns revised-version replay; not performed by this editor",
+  "rounds": [
+    {
+      "round": 1,
+      "previousAuthorCheck": {
+        "round": 1,
+        "basis": "Read OSU environmentalfactors waterandturgor: waterresponsiblefullness/firmness,maintaincellshape. Colour doesnotmeasurewaterpressure.",
+        "status": "author source replay complete",
+        "additionalSources": [
+          "https://extension.oregonstate.edu/catalog/em-9903-environmental-factors-affecting-plant-growth"
+        ]
+      },
+      "status": "editorial wording/choices/header changed; original factual basis retained",
+      "basis": "No new correct factual observation or board membership. Retain the original author source check; this is not a fresh all-source replay.",
+      "artifacts": [],
+      "source": "https://extension.oregonstate.edu/catalog/em-9903-environmental-factors-affecting-plant-growth",
+      "additionalSources": [],
+      "editorialReasons": [
+        "Compete with an intuitive water-weight explanation and real plant structures rather than running out of pollen."
+      ]
+    },
+    {
+      "round": 2,
+      "basis": "Read NewYorkBotanicalGarden CGPatHome phototropism: auxinshadysidefastergrowth bendsstemlight; plantsdonotusemuscles.",
+      "status": "author source replay complete",
+      "additionalSources": [
+        "https://www.nybg.org/cgp-at-home/"
+      ]
+    },
+    {
+      "round": 3,
+      "basis": "Read Kew rose flowers, tulip spring flowers, sunflower flowerheads and bread-wheat spikelets; NPS fern spore reproduction. Wheat is a flowering grass; fern lacks flowers. All four members and exception checked.",
+      "status": "author source replay complete",
+      "additionalSources": [
+        "https://www.kew.org/plants/roses",
+        "https://www.kew.org/read-and-watch/spring-flowers-kew-gardens-bluebell-blossom-magnolia",
+        "https://www.kew.org/plants/sunflower",
+        "https://www.kew.org/plants/bread-wheat",
+        "https://www.nps.gov/mabi/learn/nature/ferns.htm"
+      ]
+    },
+    {
+      "round": 4,
+      "previousAuthorCheck": {
+        "round": 4,
+        "basis": "Read NPS ThreeTrees comparison coast redwood115m+ and giant sequoia96m; CGIAR tall coconut20–30m; SingaporeNParks common sunflower up to3m. Order is robust to ordinary variation and current record sunflower height. These are named published upper-height reference figures, not universal ceilings/current world records. Reviewer should judge whether mixing reference conventions is too awkward; no claim of single pooled measurement dataset.",
+        "status": "author source replay complete",
+        "additionalSources": [
+          "https://www.nps.gov/redw/planyourvisit/upload/ThreeTrees-2014-508.pdf",
+          "https://genebanks.cgiar.org/resources/publications/coconut-en/",
+          "https://www.nparks.gov.sg/florafaunaweb/flora/2/0/2065"
+        ]
+      },
+      "status": "selected new primary facts checked by editor; independent review pending",
+      "basis": "Read full cached IRCAM wood table: Ebony1010,Oak600–900,Pine350–500,Balsa160. No moisture protocol invented. Reference comparison only; broad wood labels and unspecified protocol remain a limitation for independent review. Raw download failed expired TLS; no TLS bypass performed.",
+      "artifacts": [
+        {
+          "path": "sources/nature/editorial-repair-search-05.json",
+          "sha256": "adabf47dc2c9cae785be29e38d4211813bade01ffa50880011f839ddd7be6321"
+        }
+      ],
+      "source": "https://support.ircam.fr/docs/Modalys/3.7/Objects/ObjectProperties/object_properties_wood.html",
+      "additionalSources": [],
+      "editorialReasons": [
+        "Replace an automatic or repeated ranking with four familiar, source-comparable decisions."
+      ]
+    },
+    {
+      "round": 5,
+      "previousAuthorCheck": {
+        "round": 5,
+        "basis": "Read OregonState organs overview and six-part teaching page explicitly enumerating all six. Buds appear as subparts in detailed botany, so broad-organ scope is intentional.",
+        "status": "author source replay complete"
+      },
+      "status": "selected new primary facts checked by editor; independent review pending",
+      "basis": "Read publisher PDF page2: seven B.oleracea varieties/groups acephala, alboglabra, botrytis, capitata, gemmifera, gongylodes, italica, with named familiar vegetables. Figure distinguishes B.rapa. Seven slots follow this published grouping; collards/kale share one and Romanesco/cauliflower share one. Broccolini is a hybrid, not an eighth traditional group; do not map it arbitrarily.",
+      "artifacts": [
+        {
+          "path": "sources/nature/editorial-repair-brassica-review.pdf",
+          "sha256": "9e37089346baecde4432ed7e6572dd7d57539e70872a19d07ec0295e89efc8db"
+        },
+        {
+          "path": "sources/nature/editorial-repair-search-14.json",
+          "sha256": "9d4e2989eb2d9403ad5f2f22936b0fd37ad961374fe5829afac35b1b4c32510d"
+        }
+      ],
+      "source": "https://www.frontiersin.org/journals/microbiology/articles/10.3389/fmicb.2023.1209258/full",
+      "additionalSources": [],
+      "editorialReasons": [
+        "Replace the weak/repeated board with a complete published natural set, with familiar starts and clear boundaries."
+      ]
+    }
+  ],
+  "notes": "Editorial repair 2026-12-19. Distinct opening observations: Water pressure; uneven growth toward light. Ranking uses a short metric heading and one directional prompt. Wood reference has broad species labels and unspecified moisture protocol. Independent reviewer should decide whether that reference comparison is satisfactory. Crop-group board must preserve its stated seven-group model and shared kale/collards slot.",
+  "repairSourcePolicy": "New factual observations/populations have empty sourceKeys pending sole-writer library integration. Original source-key IDs retained only where observation/population is unchanged.",
+  "repairFinalCopyChecks": "Final date-range audit; no new board membership. Presidential-name catalog recognizes competing surnames without arbitrary surname aliases. Cougar aliases recognize puma/mountain lion; black panther remains unresolved."
+}

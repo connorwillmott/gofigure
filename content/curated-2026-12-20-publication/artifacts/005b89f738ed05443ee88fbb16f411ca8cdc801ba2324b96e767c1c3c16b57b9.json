@@ -1,0 +1,311 @@
+{
+  "id": "MLB-PHILLIES-2016-2026",
+  "revision": 3,
+  "theme": "Phillies, 2016–2026",
+  "entity": "player",
+  "entities": "players",
+  "playerCatalog": "players/mlb-phillies-2016-2026.json",
+  "questions": [
+    {
+      "type": "choice",
+      "answer": "Home runs",
+      "rows": [
+        [
+          "",
+          "Kyle Schwarber",
+          "232"
+        ],
+        [
+          "",
+          "Bryce Harper",
+          "208"
+        ],
+        [
+          "",
+          "Odúbel Herrera",
+          "70"
+        ]
+      ],
+      "year": 2026,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=byDateRange&group=hitting&startDate=2016-01-01&endDate=2026-12-31&teamId=143&sportIds=1&gameType=R&limit=5000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "questionNote": "Phillies only · 2016–2026 regular seasons",
+      "detail": "Phillies only · 2016–2026 regular seasons · Only production for this franchise in these seasons; other clubs and postseason games are excluded.",
+      "options": [
+        "Doubles",
+        "Walks",
+        "Home runs",
+        "Stolen bases"
+      ],
+      "sourceQuery": "mlb-phillies-2016-2026-hitting",
+      "statKey": "homeRuns",
+      "playerIds": [
+        656941,
+        547180,
+        546318
+      ],
+      "sourceArtifact": "drafts/requested-themes-2026-12-19/sources/mlb/mlb-phillies-2016-2026-hitting.json.gz",
+      "alternativeStats": {
+        "doubles": [
+          105,
+          250,
+          128
+        ],
+        "baseOnBalls": [
+          531,
+          627,
+          183
+        ],
+        "stolenBases": [
+          28,
+          84,
+          52
+        ]
+      }
+    },
+    {
+      "type": "choice",
+      "answer": "Pitching appearances",
+      "rows": [
+        [
+          "",
+          "Héctor Neris",
+          "372"
+        ],
+        [
+          "",
+          "Aaron Nola",
+          "305"
+        ],
+        [
+          "",
+          "David Robertson",
+          "49"
+        ]
+      ],
+      "year": 2026,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=byDateRange&group=pitching&startDate=2016-01-01&endDate=2026-12-31&teamId=143&sportIds=1&gameType=R&limit=5000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "questionNote": "Phillies only · 2016–2026 regular seasons",
+      "detail": "Phillies only · 2016–2026 regular seasons · Only production for this franchise in these seasons; other clubs and postseason games are excluded.",
+      "options": [
+        "Pitching appearances",
+        "Starts",
+        "Wins",
+        "Saves"
+      ],
+      "sourceQuery": "mlb-phillies-2016-2026-pitching",
+      "statKey": "p_gamesPlayed",
+      "playerIds": [
+        593576,
+        605400,
+        502085
+      ],
+      "sourceArtifact": "drafts/requested-themes-2026-12-19/sources/mlb/mlb-phillies-2016-2026-pitching.json.gz",
+      "alternativeStats": {
+        "p_gamesStarted": [
+          0,
+          305,
+          0
+        ],
+        "p_wins": [
+          18,
+          110,
+          3
+        ],
+        "p_saves": [
+          84,
+          0,
+          8
+        ]
+      }
+    },
+    {
+      "type": "odd-one-out",
+      "answer": "RBIs",
+      "rows": [
+        [
+          "",
+          "Brandon Marsh",
+          "240"
+        ],
+        [
+          "",
+          "Andrew McCutchen",
+          "143"
+        ],
+        [
+          "",
+          "Carlos Santana",
+          "86"
+        ],
+        [
+          "",
+          "Andrew Knapp",
+          "62"
+        ]
+      ],
+      "year": 2026,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=byDateRange&group=hitting&startDate=2016-01-01&endDate=2026-12-31&teamId=143&sportIds=1&gameType=R&limit=5000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "questionNote": "Phillies only · 2016–2026 regular seasons",
+      "detail": "Phillies only · 2016–2026 regular seasons · Only production for this franchise in these seasons; other clubs and postseason games are excluded.",
+      "options": [],
+      "sourceQuery": "mlb-phillies-2016-2026-hitting",
+      "statKey": "rbi",
+      "playerIds": [
+        669016,
+        457705,
+        467793,
+        595284
+      ],
+      "oddPrompt": "Who had the fewest?",
+      "oddThreshold": "62",
+      "oddOut": {
+        "country": "Matt Vierling",
+        "flag": "",
+        "value": "38",
+        "rank": 5
+      },
+      "oddPlayerId": 663837,
+      "entityPlural": "players",
+      "sourceArtifact": "drafts/requested-themes-2026-12-19/sources/mlb/mlb-phillies-2016-2026-hitting.json.gz",
+      "comparisonPrompt": "Who had the fewest?",
+      "comparisonOrderLabel": "Highest to lowest"
+    },
+    {
+      "type": "ranking",
+      "answer": "Doubles",
+      "rows": [
+        [
+          "",
+          "Odúbel Herrera",
+          "128"
+        ],
+        [
+          "",
+          "César Hernández",
+          "86"
+        ],
+        [
+          "",
+          "Jean Segura",
+          "78"
+        ],
+        [
+          "",
+          "Didi Gregorius",
+          "35"
+        ]
+      ],
+      "year": 2026,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=byDateRange&group=hitting&startDate=2016-01-01&endDate=2026-12-31&teamId=143&sportIds=1&gameType=R&limit=5000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "questionNote": "Phillies only · 2016–2026 regular seasons",
+      "detail": "Phillies only · 2016–2026 regular seasons · Only production for this franchise in these seasons; other clubs and postseason games are excluded.",
+      "options": [],
+      "sourceQuery": "mlb-phillies-2016-2026-hitting",
+      "statKey": "doubles",
+      "playerIds": [
+        546318,
+        514917,
+        516416,
+        544369
+      ],
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "rankingTitle": "Doubles · Phillies only · 2016–2026 regular seasons",
+      "rankingPrompt": "Rank from highest to lowest",
+      "sourceArtifact": "drafts/requested-themes-2026-12-19/sources/mlb/mlb-phillies-2016-2026-hitting.json.gz"
+    },
+    {
+      "type": "country-board",
+      "answer": "Home runs",
+      "rows": [
+        [
+          "",
+          "Kyle Schwarber",
+          "232",
+          1
+        ],
+        [
+          "",
+          "Bryce Harper",
+          "208",
+          2
+        ],
+        [
+          "",
+          "Rhys Hoskins",
+          "148",
+          3
+        ],
+        [
+          "",
+          "J.T. Realmuto",
+          "132",
+          4
+        ],
+        [
+          "",
+          "Maikel Franco",
+          "88",
+          5
+        ],
+        [
+          "",
+          "Alec Bohm",
+          "85",
+          6
+        ],
+        [
+          "",
+          "Nick Castellanos",
+          "82",
+          7
+        ],
+        [
+          "",
+          "Trea Turner",
+          "81",
+          8
+        ]
+      ],
+      "year": 2026,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=byDateRange&group=hitting&startDate=2016-01-01&endDate=2026-12-31&teamId=143&sportIds=1&gameType=R&limit=5000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "questionNote": "Phillies only · 2016–2026 regular seasons",
+      "detail": "Phillies only · 2016–2026 regular seasons · Only production for this franchise in these seasons; other clubs and postseason games are excluded.",
+      "options": [],
+      "sourceQuery": "mlb-phillies-2016-2026-hitting",
+      "statKey": "homeRuns",
+      "playerIds": [
+        656941,
+        547180,
+        656555,
+        592663,
+        596748,
+        664761,
+        592206,
+        607208
+      ],
+      "boardLimit": 8,
+      "boardTitle": "Top 8 Phillies players · home runs · Phillies only · 2016–2026 regular seasons",
+      "prompt": "Name up to five of the top 8 Phillies players for home runs in 2016–2026.",
+      "suggestions": false,
+      "entityPlural": "players",
+      "maxGuesses": 5,
+      "boardHintNote": "All ties at the cutoff are included.",
+      "sourceArtifact": "drafts/requested-themes-2026-12-19/sources/mlb/mlb-phillies-2016-2026-hitting.json.gz"
+    }
+  ],
+  "aliases": {
+    "gabriel rincones": "gabriel rincones jr",
+    "lou trivino": "lou trivino iii",
+    "mark leiter": "mark leiter jr"
+  }
+}

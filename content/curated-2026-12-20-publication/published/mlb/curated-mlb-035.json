@@ -1,0 +1,686 @@
+{
+  "id": "CURATED-MLB-035",
+  "revision": 1,
+  "theme": "Giants, 2016–2026",
+  "entity": "player",
+  "entities": "players",
+  "questions": [
+    {
+      "type": "choice",
+      "answer": "Stolen bases",
+      "rows": [
+        [
+          "",
+          "Luis Arraez",
+          "10"
+        ],
+        [
+          "",
+          "Kris Bryant",
+          "6"
+        ],
+        [
+          "",
+          "Rafael Devers",
+          "0"
+        ]
+      ],
+      "year": "2016–2026",
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=byDateRange&group=hitting&startDate=2016-01-01&endDate=2026-12-31&teamId=137&sportIds=1&gameType=R&limit=5000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "questionNote": "Giants only · 2016–2026 regular seasons",
+      "detail": "Giants only · 2016–2026 regular seasons · Only production for this franchise in these seasons; other clubs and postseason games are excluded.",
+      "options": [
+        "Stolen bases",
+        "Home runs",
+        "Doubles",
+        "Walks"
+      ],
+      "sourceQuery": "mlb-giants-2016-2026-hitting",
+      "statKey": "stolenBases",
+      "playerIds": [
+        650333,
+        592178,
+        646240
+      ],
+      "alternativeStats": {
+        "homeRuns": [
+          4,
+          7,
+          57
+        ],
+        "doubles": [
+          23,
+          13,
+          51
+        ],
+        "baseOnBalls": [
+          25,
+          23,
+          125
+        ]
+      },
+      "sourceArtifact": "drafts/requested-themes-2026-12-19/sources/mlb/mlb-giants-2016-2026-hitting.json.gz",
+      "tidbit": "Rafael Devers hit 57 homers without stealing a base. Luis Arraez combined 4 home runs with 10 steals.",
+      "tidbitSourceArtifacts": [
+        "drafts/requested-themes-2026-12-19/sources/mlb/mlb-giants-2016-2026-hitting.json.gz"
+      ],
+      "sourceKeys": [
+        "curated-2026-12-20/CURATED-MLB-035/q1"
+      ],
+      "sourceVersions": {
+        "curated-2026-12-20/CURATED-MLB-035/q1": "bfa4cda8765f1044c9d5d4f614d24299d2265c7867acdd86ea0235e127ce6f9d"
+      }
+    },
+    {
+      "type": "choice",
+      "answer": "Runs allowed",
+      "rows": [
+        [
+          "",
+          "Justin Verlander",
+          "74"
+        ],
+        [
+          "",
+          "Blake Snell",
+          "38"
+        ],
+        [
+          "",
+          "Jake Peavy",
+          "76"
+        ]
+      ],
+      "year": "2016–2026",
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=byDateRange&group=pitching&startDate=2016-01-01&endDate=2026-12-31&teamId=137&sportIds=1&gameType=R&limit=5000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "questionNote": "Giants only · 2016–2026 regular seasons",
+      "detail": "Giants only · 2016–2026 regular seasons",
+      "options": [
+        "Runs allowed",
+        "Strikeouts",
+        "Hits allowed",
+        "Walks issued"
+      ],
+      "sourceQuery": "mlb-giants-2016-2026-pitching",
+      "statKey": "p_runs",
+      "playerIds": [
+        434378,
+        605483,
+        408241
+      ],
+      "alternativeStats": {
+        "Strikeouts": [
+          137,
+          145,
+          102
+        ],
+        "Hits allowed": [
+          155,
+          65,
+          134
+        ],
+        "Walks issued": [
+          52,
+          44,
+          36
+        ]
+      },
+      "sourceArtifact": "drafts/requested-themes-2026-12-19/sources/mlb/mlb-giants-2016-2026-pitching.json.gz",
+      "tidbit": "Jake Peavy issued 2.7 walks per nine innings; Blake Snell issued 3.8. The underlying counts were 36 in 118⅔ innings and 44 in 104, so workload matters.",
+      "tidbitSourceArtifacts": [
+        "drafts/requested-themes-2026-12-19/sources/mlb/mlb-giants-2016-2026-pitching.json.gz"
+      ],
+      "sourceKeys": [
+        "curated-2026-12-20/CURATED-MLB-035/q2"
+      ],
+      "sourceVersions": {
+        "curated-2026-12-20/CURATED-MLB-035/q2": "05f5337f272231581406be0c9eb829219a65b9faf7a65cc20e6f26294195a05e"
+      }
+    },
+    {
+      "type": "odd-one-out",
+      "answer": "Home runs",
+      "rows": [
+        [
+          "",
+          "Buster Posey",
+          "56"
+        ],
+        [
+          "",
+          "Joc Pederson",
+          "38"
+        ],
+        [
+          "",
+          "Hunter Pence",
+          "32"
+        ],
+        [
+          "",
+          "Pablo Sandoval",
+          "29"
+        ]
+      ],
+      "year": "2016–2026",
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=byDateRange&group=hitting&startDate=2016-01-01&endDate=2026-12-31&teamId=137&sportIds=1&gameType=R&limit=5000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "questionNote": "Giants only · 2016–2026 regular seasons",
+      "detail": "Giants only · 2016–2026 regular seasons · Buster Posey: 56; Joc Pederson: 38; Hunter Pence: 32; Pablo Sandoval: 29; Andrew McCutchen: 15.",
+      "options": [],
+      "sourceQuery": "mlb-giants-2016-2026-hitting",
+      "statKey": "homeRuns",
+      "playerIds": [
+        457763,
+        592626,
+        452254,
+        467055
+      ],
+      "oddPrompt": "Who had the fewest?",
+      "oddThreshold": "29",
+      "oddOut": {
+        "country": "Andrew McCutchen",
+        "flag": "",
+        "value": "15",
+        "rank": 5
+      },
+      "oddPlayerId": 457705,
+      "entityPlural": "players",
+      "sourceArtifact": "drafts/requested-themes-2026-12-19/sources/mlb/mlb-giants-2016-2026-hitting.json.gz",
+      "comparisonPrompt": "Who had the fewest?",
+      "comparisonOrderLabel": "Highest to lowest",
+      "tidbit": "Andrew McCutchen hit fifteen home runs during his one Giants season in 2018. The franchise-only window excludes the far larger part of his career spent elsewhere.",
+      "tidbitSourceArtifacts": [
+        "drafts/requested-themes-2026-12-19/sources/mlb/mlb-giants-2016-2026-hitting.json.gz"
+      ],
+      "comparisonLabel": "Home runs · Giants only · 2016–2026 regular seasons",
+      "comparisonResult": "Andrew McCutchen had the lowest home runs of these five.",
+      "sourceKeys": [
+        "curated-2026-12-20/CURATED-MLB-035/q3"
+      ],
+      "sourceVersions": {
+        "curated-2026-12-20/CURATED-MLB-035/q3": "9f346d608f6a4fc6b0d8a63ef36b903c8ab47d3a6bbc1cd06de98898c8a2140c"
+      }
+    },
+    {
+      "type": "ranking",
+      "answer": "Strikeouts",
+      "rows": [
+        [
+          "",
+          "Logan Webb",
+          "1,128"
+        ],
+        [
+          "",
+          "Madison Bumgarner",
+          "664"
+        ],
+        [
+          "",
+          "Jeff Samardzija",
+          "548"
+        ],
+        [
+          "",
+          "Johnny Cueto",
+          "539"
+        ]
+      ],
+      "year": "2016–2026",
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=byDateRange&group=pitching&startDate=2016-01-01&endDate=2026-12-31&teamId=137&sportIds=1&gameType=R&limit=5000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "questionNote": "Giants only · 2016–2026 regular seasons",
+      "detail": "Giants only · 2016–2026 regular seasons · Only production for this franchise in these seasons; other clubs and postseason games are excluded.",
+      "options": [],
+      "sourceQuery": "mlb-giants-2016-2026-pitching",
+      "statKey": "p_strikeOuts",
+      "playerIds": [
+        657277,
+        518516,
+        502188,
+        456501
+      ],
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "rankingTitle": "Strikeouts · Giants only · 2016–2026 regular seasons",
+      "rankingPrompt": "Rank from highest to lowest",
+      "sourceArtifact": "drafts/requested-themes-2026-12-19/sources/mlb/mlb-giants-2016-2026-pitching.json.gz",
+      "tidbit": "Logan Webb issued 291 walks over 1,223 innings; Madison Bumgarner issued 160 over 675. Walks allowed describe control alongside the other pitching counts.",
+      "tidbitSourceArtifacts": [
+        "drafts/requested-themes-2026-12-19/sources/mlb/mlb-giants-2016-2026-pitching.json.gz"
+      ],
+      "sourceKeys": [
+        "curated-2026-12-20/CURATED-MLB-035/q4"
+      ],
+      "sourceVersions": {
+        "curated-2026-12-20/CURATED-MLB-035/q4": "b8c9d5ff13e86f8f9467319826e7b6e9eca90bb296a18a1336c196111d841d04"
+      }
+    },
+    {
+      "type": "country-board",
+      "answer": "RBIs",
+      "rows": [
+        [
+          "",
+          "Brandon Crawford",
+          "482",
+          1
+        ],
+        [
+          "",
+          "Brandon Belt",
+          "348",
+          2
+        ],
+        [
+          "",
+          "Mike Yastrzemski",
+          "346",
+          3
+        ],
+        [
+          "",
+          "Wilmer Flores",
+          "313",
+          4
+        ],
+        [
+          "",
+          "Buster Posey",
+          "282",
+          5
+        ],
+        [
+          "",
+          "Evan Longoria",
+          "239",
+          6
+        ],
+        [
+          "",
+          "Matt Chapman",
+          "181",
+          7
+        ],
+        [
+          "",
+          "Thairo Estrada",
+          "180",
+          8
+        ]
+      ],
+      "year": "2016–2026",
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=byDateRange&group=hitting&startDate=2016-01-01&endDate=2026-12-31&teamId=137&sportIds=1&gameType=R&limit=5000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "questionNote": "Giants only · 2016–2026 regular seasons",
+      "detail": "Giants only · 2016–2026 regular seasons · Only production for this franchise in these seasons; other clubs and postseason games are excluded.",
+      "options": [],
+      "sourceQuery": "mlb-giants-2016-2026-hitting",
+      "statKey": "rbi",
+      "playerIds": [
+        543063,
+        474832,
+        573262,
+        527038,
+        457763,
+        446334,
+        656305,
+        642731
+      ],
+      "boardLimit": 8,
+      "boardTitle": "Top 8 Giants players · rbis · Giants only · 2016–2026 regular seasons",
+      "prompt": "Name up to five of the top 8 Giants players for rbis in 2016–2026.",
+      "suggestions": false,
+      "entityPlural": "players",
+      "maxGuesses": 5,
+      "boardHintNote": "All ties at the cutoff are included.",
+      "sourceArtifact": "drafts/requested-themes-2026-12-19/sources/mlb/mlb-giants-2016-2026-hitting.json.gz",
+      "tidbit": "Mike Yastrzemski scored more runs than Brandon Belt, 403 to 381, but drove in fewer, 346 to 348. Their home-run counts were 114 for Mike Yastrzemski and 112 for Brandon Belt.",
+      "tidbitSourceArtifacts": [
+        "drafts/requested-themes-2026-12-19/sources/mlb/mlb-giants-2016-2026-hitting.json.gz"
+      ],
+      "sourceKeys": [
+        "curated-2026-12-20/CURATED-MLB-035/q5"
+      ],
+      "sourceVersions": {
+        "curated-2026-12-20/CURATED-MLB-035/q5": "91bf1cc38073f9caa6a8ca617f11345da07b53ae5a084a6367c3b589a1450c87"
+      }
+    }
+  ],
+  "aliases": {
+    "lamonte wade": "lamonte wade jr",
+    "lou trivino": "lou trivino iii"
+  },
+  "gameFamily": "mlb",
+  "guessNames": [
+    "AJ Pollock",
+    "Aaron Altherr",
+    "Aaron Hill",
+    "Aaron Sanchez",
+    "Abiatal Avelino",
+    "Adrian Houser",
+    "Albert Suárez",
+    "Alen Hanson",
+    "Alex Cobb",
+    "Alex Dickerson",
+    "Alex Wood",
+    "Alex Young",
+    "Andrew Knapp",
+    "Andrew Knizner",
+    "Andrew McCutchen",
+    "Andrew Suárez",
+    "Andrew Triggs",
+    "Andrew Vasquez",
+    "Anthony DeSclafani",
+    "Anthony Molina",
+    "Aramis Garcia",
+    "Austin Dean",
+    "Austin Jackson",
+    "Austin Slater",
+    "Austin Warren",
+    "Austin Wynns",
+    "Blade Tidwell",
+    "Blake Sabol",
+    "Blake Snell",
+    "Bo Davidson",
+    "Brandon Belt",
+    "Brandon Crawford",
+    "Braxton Roxby",
+    "Brett Harris",
+    "Brett Wisely",
+    "Bryan Morris",
+    "Bryce Eldridge",
+    "Bryce Johnson",
+    "Buddy Kennedy",
+    "Burch Smith",
+    "Buster Posey",
+    "Cal Stevenson",
+    "Caleb Baragar",
+    "Caleb Kilian",
+    "Camilo Doval",
+    "Carlos Moncrief",
+    "Carlos Rodón",
+    "Carson Seymour",
+    "Carson Whisenhunt",
+    "Casey Kelly",
+    "Casey Schmitt",
+    "Cesar Perdomo",
+    "Chadwick Tromp",
+    "Chase d'Arnaud",
+    "Chris Heston",
+    "Chris Marrero",
+    "Chris Shaw",
+    "Chris Stratton",
+    "Christian Arroyo",
+    "Christian Koss",
+    "Cole Waites",
+    "Conner Menez",
+    "Connor Joe",
+    "Conor Gillaspie",
+    "Corban Joseph",
+    "Cory Gearrin",
+    "Cristhian Adames",
+    "Curt Casali",
+    "D.J. Snelten",
+    "Dan Slania",
+    "Daniel Johnson",
+    "Daniel Robertson",
+    "Daniel Susac",
+    "Dany Jiménez",
+    "Darin Ruf",
+    "Daulton Jefferies",
+    "David Villar",
+    "Denard Span",
+    "Dereck Rodríguez",
+    "Derek Hill",
+    "Derek Holland",
+    "Derek Law",
+    "Dixon Machado",
+    "Dominic Leone",
+    "Dominic Smith",
+    "Donovan Solano",
+    "Donovan Walton",
+    "Drew Cavanaugh",
+    "Drew Gilbert",
+    "Drew Pomeranz",
+    "Drew Smyly",
+    "Drew Stubbs",
+    "Duncan Davitt",
+    "Dylan Smith",
+    "Eddys Leonard",
+    "Eduardo Núñez",
+    "Ehire Adrianza",
+    "Enderson Franco",
+    "Eric Haase",
+    "Erik Kratz",
+    "Erik Miller",
+    "Evan Longoria",
+    "Fernando Abad",
+    "Ford Proctor",
+    "George Kontos",
+    "Gerardo Parra",
+    "Gordon Beckham",
+    "Gorkys Hernández",
+    "Grant Green",
+    "Grant McCray",
+    "Gregory Santos",
+    "Grégor Blanco",
+    "Harrison Bader",
+    "Hayden Birdsong",
+    "Heliot Ramos",
+    "Hunter Pence",
+    "Hunter Strickland",
+    "Isan Díaz",
+    "J.D. Davis",
+    "JT Brubaker",
+    "Jae-Gyun Hwang",
+    "Jake McGee",
+    "Jake Peavy",
+    "Jakob Junis",
+    "Jakson Reetz",
+    "James Sherfy",
+    "Jandel Gustave",
+    "Jared Oliva",
+    "Jarlín García",
+    "Jarrett Parker",
+    "Jason Foley",
+    "Jason Krizan",
+    "Jason Vosler",
+    "Javier López",
+    "Jay Jackson",
+    "Jaylin Davis",
+    "Jeff Samardzija",
+    "Jerar Encarnacion",
+    "Jesus Rodriguez",
+    "Jharel Cotton",
+    "Joc Pederson",
+    "Joe McCarthy",
+    "Joe Nathan",
+    "Joe Panik",
+    "Joel Kuhnel",
+    "Joel Peguero",
+    "Joey Bart",
+    "Joey Lucchesi",
+    "Joey Rickard",
+    "Johan Camargo",
+    "John Brebbia",
+    "Johnny Cueto",
+    "Jonah Cox",
+    "Jordan Hicks",
+    "Jorge Soler",
+    "Jose Alvarez",
+    "Jose Quintana",
+    "Josh Osich",
+    "José A. Váldez",
+    "José Buttó",
+    "Jung Hoo Lee",
+    "Justin Ruggiano",
+    "Justin Smoak",
+    "Justin Verlander",
+    "Ka'ai Tom",
+    "Kai-Wei Teng",
+    "Keaton Winn",
+    "Kelby Tomlinson",
+    "Kervin Castro",
+    "Kevin Gausman",
+    "Kevin Padlo",
+    "Kevin Pillar",
+    "Kris Bryant",
+    "Kyle Barraclough",
+    "Kyle Crick",
+    "Kyle Harrison",
+    "LaMonte Wade Jr.",
+    "Landen Roupp",
+    "Lewis Brinson",
+    "Logan Porter",
+    "Logan Webb",
+    "Lou Trivino III",
+    "Luis Alexander Basabe",
+    "Luis Arraez",
+    "Luis González",
+    "Luis Matos",
+    "Luis Ortiz",
+    "Luke Jackson",
+    "Luke Williams",
+    "Mac Williamson",
+    "Madison Bumgarner",
+    "Marcelo Mayer",
+    "Marco Luciano",
+    "Mark Canha",
+    "Mark Mathias",
+    "Mark Melancon",
+    "Mason Black",
+    "Matt Beaty",
+    "Matt Cain",
+    "Matt Chapman",
+    "Matt Duffy",
+    "Matt Gage",
+    "Matt Moore",
+    "Matt Reynolds",
+    "Matt Wilkinson",
+    "Matt Wisler",
+    "Mauricio Dubón",
+    "Mauricio Llovera",
+    "Michael Conforto",
+    "Michael Morse",
+    "Michael Papierski",
+    "Michael Reed",
+    "Miguel Gómez",
+    "Mike Baumann",
+    "Mike Broadway",
+    "Mike Ford",
+    "Mike Gerber",
+    "Mike Tauchman",
+    "Mike Yastrzemski",
+    "Mitch Haniger",
+    "Mitch White",
+    "Nate Furman",
+    "Neil Ramírez",
+    "Nick Ahmed",
+    "Nick Avila",
+    "Nick Hundley",
+    "Nick Tropeano",
+    "Nick Vincent",
+    "Orlando Calixte",
+    "Osleivis Basabe",
+    "Pablo Sandoval",
+    "Pat Venditte",
+    "Patrick Bailey",
+    "Paul DeJong",
+    "Philip Abner",
+    "Pierce Johnson",
+    "Rafael Devers",
+    "Ramiro Pena",
+    "Randy Rodríguez",
+    "Ray Black",
+    "Raymond Burgos",
+    "Reiver Sanmartin",
+    "Reyes Moronta",
+    "Rico Garcia",
+    "Rob Brantly",
+    "Robbie Ray",
+    "Roberto Gómez",
+    "Roberto Pérez",
+    "Ross Stripling",
+    "Rubén Tejada",
+    "Ryan Borucki",
+    "Ryan McKenna",
+    "Ryan Walker",
+    "Ryder Jones",
+    "Sam Coonrod",
+    "Sam Dyson",
+    "Sam Hentges",
+    "Sam Huff",
+    "Sam Long",
+    "Sam Selman",
+    "Santiago Casilla",
+    "Scooter Gennett",
+    "Scott Alexander",
+    "Scott Bandura",
+    "Scott Kazmir",
+    "Sean Hjelle",
+    "Sean Manaea",
+    "Sergio Alcántara",
+    "Sergio Romo",
+    "Seth Lonsway",
+    "Shaun Anderson",
+    "Shay Whitcomb",
+    "Shelby Miller",
+    "Skye Bolt",
+    "Spencer Bivens",
+    "Spencer Howard",
+    "Stephen Vogt",
+    "Steven Duggar",
+    "Steven Okert",
+    "Stuart Fairchild",
+    "Taylor Rogers",
+    "Thairo Estrada",
+    "Thomas Szapucki",
+    "Tim Federowicz",
+    "Tom Murphy",
+    "Tommy La Stella",
+    "Tony Watson",
+    "Travis Bergen",
+    "Trent Harris",
+    "Trenton Brooks",
+    "Trevor Brown",
+    "Trevor Cahill",
+    "Trevor Gott",
+    "Trevor McDonald",
+    "Tristan Beck",
+    "Turner Hill",
+    "Ty Blach",
+    "Tyler Anderson",
+    "Tyler Austin",
+    "Tyler Beede",
+    "Tyler Chatwood",
+    "Tyler Fitzgerald",
+    "Tyler Heineman",
+    "Tyler Mahle",
+    "Tyler Rogers",
+    "Victor Bericoto",
+    "Vin Mazzaro",
+    "Wade Meckler",
+    "Wandy Peralta",
+    "Wilkin Ramos",
+    "Will Brennan",
+    "Will Smith",
+    "Williams Jerez",
+    "Willie Calhoun",
+    "Willy Adames",
+    "Wilmer Flores",
+    "Yangervis Solarte",
+    "Yermín Mercedes",
+    "Yunior Marte",
+    "Zach Green",
+    "Zack Littell",
+    "Ángel Pagán"
+  ]
+}

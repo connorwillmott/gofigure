@@ -1,0 +1,334 @@
+{
+  "id": "MLB-SEASON-2023",
+  "revision": 3,
+  "theme": "The 2023 Season",
+  "entity": "player",
+  "entities": "players",
+  "playerCatalog": "players/mlb-season-2023.json",
+  "questions": [
+    {
+      "type": "choice",
+      "answer": "Stolen bases",
+      "rows": [
+        [
+          "",
+          "Bobby Witt Jr.",
+          "49"
+        ],
+        [
+          "",
+          "Julio Rodríguez",
+          "37"
+        ],
+        [
+          "",
+          "Marcell Ozuna",
+          "0"
+        ]
+      ],
+      "year": 2023,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=season&group=hitting&season=2023&sportIds=1&gameType=R&limit=5000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "questionNote": "MLB · 2023 regular season",
+      "detail": "MLB · 2023 regular season",
+      "options": [
+        "Stolen bases",
+        "Home runs",
+        "Doubles",
+        "Walks"
+      ],
+      "sourceQuery": "mlb-season-2023-hitting",
+      "statKey": "stolenBases",
+      "playerIds": [
+        677951,
+        677594,
+        542303
+      ],
+      "alternativeStats": {
+        "homeRuns": [
+          30,
+          32,
+          40
+        ],
+        "doubles": [
+          28,
+          37,
+          29
+        ],
+        "baseOnBalls": [
+          40,
+          47,
+          57
+        ]
+      },
+      "sourceArtifact": "drafts/requested-themes-2026-12-19/sources/mlb/mlb-season-2023-hitting.json.gz"
+    },
+    {
+      "type": "choice",
+      "answer": "Strikeouts",
+      "rows": [
+        [
+          "",
+          "Blake Snell",
+          "234"
+        ],
+        [
+          "",
+          "George Kirby",
+          "172"
+        ],
+        [
+          "",
+          "Kyle Hendricks",
+          "93"
+        ]
+      ],
+      "year": 2023,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=season&group=pitching&season=2023&sportIds=1&gameType=R&limit=5000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "questionNote": "MLB · 2023 regular season",
+      "detail": "MLB · 2023 regular season",
+      "options": [
+        "Strikeouts",
+        "Innings pitched",
+        "Walks issued",
+        "Hits allowed"
+      ],
+      "sourceQuery": "mlb-season-2023-pitching",
+      "statKey": "p_strikeOuts",
+      "playerIds": [
+        605483,
+        669923,
+        543294
+      ],
+      "sourceArtifact": "drafts/requested-themes-2026-12-19/sources/mlb/mlb-season-2023-pitching.json.gz",
+      "alternativeStats": {
+        "p_inningsPitched": [
+          "180.0",
+          "190.2",
+          "137.0"
+        ],
+        "p_baseOnBalls": [
+          99,
+          19,
+          27
+        ],
+        "p_hits": [
+          115,
+          179,
+          138
+        ]
+      }
+    },
+    {
+      "type": "odd-one-out",
+      "answer": "Innings pitched",
+      "rows": [
+        [
+          "",
+          "Gerrit Cole",
+          "209.0"
+        ],
+        [
+          "",
+          "Zack Wheeler",
+          "192.0"
+        ],
+        [
+          "",
+          "Dylan Cease",
+          "177.0"
+        ],
+        [
+          "",
+          "Nathan Eovaldi",
+          "144.0"
+        ]
+      ],
+      "year": 2023,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=season&group=pitching&season=2023&sportIds=1&gameType=R&limit=5000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "questionNote": "MLB · 2023 regular season",
+      "detail": "MLB · 2023 regular season",
+      "options": [],
+      "sourceQuery": "mlb-season-2023-pitching",
+      "statKey": "p_inningsPitched",
+      "playerIds": [
+        543037,
+        554430,
+        656302,
+        543135
+      ],
+      "oddPrompt": "Who pitched the fewest innings?",
+      "oddThreshold": "144.0",
+      "oddOut": {
+        "country": "Shohei Ohtani",
+        "flag": "",
+        "value": "132.0",
+        "rank": 5
+      },
+      "oddPlayerId": 660271,
+      "entityPlural": "players",
+      "sourceArtifact": "drafts/requested-themes-2026-12-19/sources/mlb/mlb-season-2023-pitching.json.gz",
+      "comparisonPrompt": "Who pitched the fewest innings?",
+      "comparisonOrderLabel": "Highest to lowest"
+    },
+    {
+      "type": "ranking",
+      "answer": "Runs scored",
+      "rows": [
+        [
+          "",
+          "Ronald Acuña Jr.",
+          "149"
+        ],
+        [
+          "",
+          "Corbin Carroll",
+          "116"
+        ],
+        [
+          "",
+          "Steven Kwan",
+          "93"
+        ],
+        [
+          "",
+          "Luis Arraez",
+          "71"
+        ]
+      ],
+      "year": 2023,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=season&group=hitting&season=2023&sportIds=1&gameType=R&limit=5000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "questionNote": "MLB · 2023 regular season",
+      "detail": "MLB · 2023 regular season",
+      "options": [],
+      "sourceQuery": "mlb-season-2023-hitting",
+      "statKey": "runs",
+      "playerIds": [
+        660670,
+        682998,
+        680757,
+        650333
+      ],
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "rankingTitle": "Runs scored · MLB · 2023 regular season",
+      "rankingPrompt": "Rank from highest to lowest",
+      "sourceArtifact": "drafts/requested-themes-2026-12-19/sources/mlb/mlb-season-2023-hitting.json.gz"
+    },
+    {
+      "type": "country-board",
+      "answer": "Walks",
+      "rows": [
+        [
+          "",
+          "Juan Soto",
+          "132",
+          1
+        ],
+        [
+          "",
+          "Kyle Schwarber",
+          "126",
+          2
+        ],
+        [
+          "",
+          "Matt Olson",
+          "104",
+          3
+        ],
+        [
+          "",
+          "Ian Happ",
+          "99",
+          4
+        ],
+        [
+          "",
+          "Mookie Betts",
+          "96",
+          5
+        ],
+        [
+          "",
+          "J.P. Crawford",
+          "94",
+          6
+        ],
+        [
+          "",
+          "Nathaniel Lowe",
+          "93",
+          7
+        ],
+        [
+          "",
+          "Adley Rutschman",
+          "92",
+          8
+        ],
+        [
+          "",
+          "Alex Bregman",
+          "92",
+          8
+        ]
+      ],
+      "year": 2023,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=season&group=hitting&season=2023&sportIds=1&gameType=R&limit=5000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "questionNote": "MLB · 2023 regular season",
+      "detail": "MLB · 2023 regular season",
+      "options": [],
+      "sourceQuery": "mlb-season-2023-hitting",
+      "statKey": "baseOnBalls",
+      "playerIds": [
+        665742,
+        656941,
+        621566,
+        664023,
+        605141,
+        641487,
+        663993,
+        668939,
+        608324
+      ],
+      "boardLimit": 9,
+      "boardTitle": "Top 9 MLB players · walks · MLB · 2023 regular season",
+      "prompt": "Name up to five of the top 9 MLB players for walks in 2023.",
+      "suggestions": false,
+      "entityPlural": "players",
+      "maxGuesses": 5,
+      "boardHintNote": "All ties at the cutoff are included.",
+      "sourceArtifact": "drafts/requested-themes-2026-12-19/sources/mlb/mlb-season-2023-hitting.json.gz"
+    }
+  ],
+  "aliases": {
+    "alfonso rivas": "alfonso rivas iii",
+    "bobby witt": "bobby witt jr",
+    "carl edwards": "carl edwards jr",
+    "daniel lynch": "daniel lynch iv",
+    "duane underwood": "duane underwood jr",
+    "fernando tatis": "fernando tatis jr",
+    "glenn otto": "glenn otto jr",
+    "jackie bradley": "jackie bradley jr",
+    "jazz chisholm": "jazz chisholm jr",
+    "lamonte wade": "lamonte wade jr",
+    "lourdes gurriel": "lourdes gurriel jr",
+    "luis robert": "luis robert jr",
+    "mark leiter": "mark leiter jr",
+    "michael harris": "michael harris ii",
+    "ronald acuna": "ronald acuna jr",
+    "vladimir guerrero": "vladimir guerrero jr",
+    "kike hernandez": "enrique hernandez",
+    "javy baez": "javier baez",
+    "mike stanton": "giancarlo stanton"
+  }
+}

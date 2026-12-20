@@ -1,0 +1,609 @@
+{
+  "id": "CURATED-MLB-054",
+  "revision": 1,
+  "theme": "Royals, 2006–2016",
+  "entity": "player",
+  "entities": "players",
+  "questions": [
+    {
+      "type": "choice",
+      "answer": "Home runs",
+      "rows": [
+        [
+          "",
+          "Billy Butler",
+          "127"
+        ],
+        [
+          "",
+          "Kendrys Morales",
+          "52"
+        ],
+        [
+          "",
+          "Jarrod Dyson",
+          "7"
+        ]
+      ],
+      "year": "2006–2016",
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=byDateRange&group=hitting&startDate=2006-01-01&endDate=2016-12-31&teamId=118&sportIds=1&gameType=R&limit=5000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "questionNote": "Royals only · 2006–2016 regular seasons",
+      "detail": "Royals only · 2006–2016 regular seasons · Only production for this franchise in these seasons; other clubs and postseason games are excluded.",
+      "options": [
+        "Home runs",
+        "Stolen bases",
+        "Doubles",
+        "Walks"
+      ],
+      "sourceQuery": "mlb-royals-2006-2016-hitting",
+      "statKey": "homeRuns",
+      "playerIds": [
+        456714,
+        434778,
+        502481
+      ],
+      "sourceArtifact": "drafts/requested-themes-2026-12-19/sources/mlb/mlb-royals-2006-2016-hitting.json.gz",
+      "alternativeStats": {
+        "stolenBases": [
+          5,
+          0,
+          176
+        ],
+        "doubles": [
+          276,
+          65,
+          48
+        ],
+        "baseOnBalls": [
+          427,
+          106,
+          126
+        ]
+      },
+      "tidbit": "Billy Butler hit 127 homers and stole 5 bases. Jarrod Dyson combined 7 home runs with 176 steals.",
+      "tidbitSourceArtifacts": [
+        "drafts/requested-themes-2026-12-19/sources/mlb/mlb-royals-2006-2016-hitting.json.gz"
+      ],
+      "sourceKeys": [
+        "curated-2026-12-20/CURATED-MLB-054/q1"
+      ],
+      "sourceVersions": {
+        "curated-2026-12-20/CURATED-MLB-054/q1": "5ec8bf9e874377a0c8038139141f6367ed7e32fda5dcec07b61ebcdc4d564b18"
+      }
+    },
+    {
+      "type": "choice",
+      "answer": "RBIs",
+      "rows": [
+        [
+          "",
+          "Mike Sweeney",
+          "71"
+        ],
+        [
+          "",
+          "Kendrys Morales",
+          "199"
+        ],
+        [
+          "",
+          "Ben Zobrist",
+          "23"
+        ]
+      ],
+      "year": "2006–2016",
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=byDateRange&group=hitting&startDate=2006-01-01&endDate=2016-12-31&teamId=118&sportIds=1&gameType=R&limit=5000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "questionNote": "Royals only · 2006–2016 regular seasons",
+      "detail": "Royals only · 2006–2016 regular seasons",
+      "options": [
+        "RBIs",
+        "Hits",
+        "Runs scored",
+        "Walks"
+      ],
+      "sourceQuery": "mlb-royals-2006-2016-hitting",
+      "statKey": "rbi",
+      "playerIds": [
+        123041,
+        434778,
+        450314
+      ],
+      "sourceArtifact": "drafts/requested-themes-2026-12-19/sources/mlb/mlb-royals-2006-2016-hitting.json.gz",
+      "alternativeStats": {
+        "Hits": [
+          125,
+          312,
+          66
+        ],
+        "Runs scored": [
+          49,
+          146,
+          37
+        ],
+        "Walks": [
+          45,
+          106,
+          29
+        ]
+      },
+      "tidbit": "Mike Sweeney struck out 1.7 times per walk (77 strikeouts, 45 walks). For Ben Zobrist, it was 1.0; Ben Zobrist’s totals were 30 strikeouts and 29 walks.",
+      "tidbitSourceArtifacts": [
+        "drafts/requested-themes-2026-12-19/sources/mlb/mlb-royals-2006-2016-hitting.json.gz"
+      ],
+      "sourceKeys": [
+        "curated-2026-12-20/CURATED-MLB-054/q2"
+      ],
+      "sourceVersions": {
+        "curated-2026-12-20/CURATED-MLB-054/q2": "6faec09832ae27feaeca4039c52f29400b972956c7bc26f617b5e9528aa4ef1e"
+      }
+    },
+    {
+      "type": "odd-one-out",
+      "answer": "Stolen bases",
+      "rows": [
+        [
+          "",
+          "Jarrod Dyson",
+          "176"
+        ],
+        [
+          "",
+          "Lorenzo Cain",
+          "94"
+        ],
+        [
+          "",
+          "Mike Aviles",
+          "33"
+        ],
+        [
+          "",
+          "Norichika Aoki",
+          "17"
+        ]
+      ],
+      "year": "2006–2016",
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=byDateRange&group=hitting&startDate=2006-01-01&endDate=2016-12-31&teamId=118&sportIds=1&gameType=R&limit=5000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "questionNote": "Royals only · 2006–2016 regular seasons",
+      "detail": "Royals only · 2006–2016 regular seasons · Only production for this franchise in these seasons; other clubs and postseason games are excluded.",
+      "options": [],
+      "sourceQuery": "mlb-royals-2006-2016-hitting",
+      "statKey": "stolenBases",
+      "playerIds": [
+        502481,
+        456715,
+        449107,
+        493114
+      ],
+      "oddPrompt": "Who had the fewest?",
+      "oddThreshold": "17",
+      "oddOut": {
+        "country": "Raul Ibanez",
+        "flag": "",
+        "value": "0",
+        "rank": 5
+      },
+      "oddPlayerId": 116380,
+      "entityPlural": "players",
+      "sourceArtifact": "drafts/requested-themes-2026-12-19/sources/mlb/mlb-royals-2006-2016-hitting.json.gz",
+      "comparisonPrompt": "Who had the fewest?",
+      "comparisonOrderLabel": "Highest to lowest",
+      "tidbit": "Raul Ibanez hit 2 homers and stole 0 bases in this window. His 3 doubles and 1 triple were separate extra-base-hit categories.",
+      "tidbitSourceArtifacts": [
+        "drafts/requested-themes-2026-12-19/sources/mlb/mlb-royals-2006-2016-hitting.json.gz"
+      ],
+      "sourceKeys": [
+        "curated-2026-12-20/CURATED-MLB-054/q3"
+      ],
+      "sourceVersions": {
+        "curated-2026-12-20/CURATED-MLB-054/q3": "8cd81c26df0a28b65cc732f5a857bc8afa8efbe34309bbf4aa5142b9531d9a0b"
+      }
+    },
+    {
+      "type": "ranking",
+      "answer": "Wins",
+      "rows": [
+        [
+          "",
+          "Zack Greinke",
+          "47"
+        ],
+        [
+          "",
+          "Jason Vargas",
+          "16"
+        ],
+        [
+          "",
+          "Ervin Santana",
+          "9"
+        ],
+        [
+          "",
+          "Joel Peralta",
+          "3"
+        ]
+      ],
+      "year": "2006–2016",
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=byDateRange&group=pitching&startDate=2006-01-01&endDate=2016-12-31&teamId=118&sportIds=1&gameType=R&limit=5000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "questionNote": "Royals only · 2006–2016 regular seasons",
+      "detail": "Royals only · 2006–2016 regular seasons · Only production for this franchise in these seasons; other clubs and postseason games are excluded.",
+      "options": [],
+      "sourceQuery": "mlb-royals-2006-2016-pitching",
+      "statKey": "p_wins",
+      "playerIds": [
+        425844,
+        450306,
+        429722,
+        407908
+      ],
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "rankingTitle": "Wins · Royals only · 2006–2016 regular seasons",
+      "rankingPrompt": "Rank from highest to lowest",
+      "sourceArtifact": "drafts/requested-themes-2026-12-19/sources/mlb/mlb-royals-2006-2016-pitching.json.gz",
+      "tidbit": "Zack Greinke struck out 8.3 batters per nine innings; Jason Vargas struck out 6.2. Their 717 and 166 strikeouts came across 780 and 242 innings respectively.",
+      "tidbitSourceArtifacts": [
+        "drafts/requested-themes-2026-12-19/sources/mlb/mlb-royals-2006-2016-pitching.json.gz"
+      ],
+      "sourceKeys": [
+        "curated-2026-12-20/CURATED-MLB-054/q4"
+      ],
+      "sourceVersions": {
+        "curated-2026-12-20/CURATED-MLB-054/q4": "6ff315c17fc1f6aef6150b643fbc322a7d69c2ef37e4a08fed58b30d24389af3"
+      }
+    },
+    {
+      "type": "country-board",
+      "answer": "RBIs",
+      "rows": [
+        [
+          "",
+          "Billy Butler",
+          "628",
+          1
+        ],
+        [
+          "",
+          "Alex Gordon",
+          "563",
+          2
+        ],
+        [
+          "",
+          "Eric Hosmer",
+          "472",
+          3
+        ],
+        [
+          "",
+          "Salvador Perez",
+          "343",
+          4
+        ],
+        [
+          "",
+          "Alcides Escobar",
+          "302",
+          5
+        ],
+        [
+          "",
+          "David DeJesus",
+          "295",
+          6
+        ],
+        [
+          "",
+          "Mike Moustakas",
+          "294",
+          7
+        ],
+        [
+          "",
+          "Lorenzo Cain",
+          "259",
+          8
+        ]
+      ],
+      "year": "2006–2016",
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=byDateRange&group=hitting&startDate=2006-01-01&endDate=2016-12-31&teamId=118&sportIds=1&gameType=R&limit=5000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "questionNote": "Royals only · 2006–2016 regular seasons",
+      "detail": "Royals only · 2006–2016 regular seasons · Only production for this franchise in these seasons; other clubs and postseason games are excluded.",
+      "options": [],
+      "sourceQuery": "mlb-royals-2006-2016-hitting",
+      "statKey": "rbi",
+      "playerIds": [
+        456714,
+        460086,
+        543333,
+        521692,
+        444876,
+        430203,
+        519058,
+        456715
+      ],
+      "boardLimit": 8,
+      "boardTitle": "Top 8 Royals players · rbis · Royals only · 2006–2016 regular seasons",
+      "prompt": "Name up to five of the top 8 Royals players for rbis in 2006–2016.",
+      "suggestions": false,
+      "entityPlural": "players",
+      "maxGuesses": 5,
+      "boardHintNote": "All ties at the cutoff are included.",
+      "sourceArtifact": "drafts/requested-themes-2026-12-19/sources/mlb/mlb-royals-2006-2016-hitting.json.gz",
+      "tidbit": "Alcides Escobar drove in 302 runs with 26 homers; Billy Butler drove in 628 with 127. Alcides Escobar’s line also included 149 doubles; Billy Butler had 276.",
+      "tidbitSourceArtifacts": [
+        "drafts/requested-themes-2026-12-19/sources/mlb/mlb-royals-2006-2016-hitting.json.gz"
+      ],
+      "sourceKeys": [
+        "curated-2026-12-20/CURATED-MLB-054/q5"
+      ],
+      "sourceVersions": {
+        "curated-2026-12-20/CURATED-MLB-054/q5": "d9569a1706ad9b43c20663a7a91a3d313a56bcbdd5e05584a6e56b9f5358eb54"
+      }
+    }
+  ],
+  "aliases": {
+    "tony pena": "tony pena jr"
+  },
+  "gameFamily": "mlb",
+  "guessNames": [
+    "Aaron Brooks",
+    "Aaron Crow",
+    "Aaron Guiel",
+    "Adalberto Mondesi",
+    "Adam Bernero",
+    "Adam Moore",
+    "Alberto Callaspo",
+    "Alcides Escobar",
+    "Alec Mills",
+    "Alex Gordon",
+    "Alex Rios",
+    "Ambiorix Burgos",
+    "Andrew Sisco",
+    "Andrés Blanco",
+    "Angel Berroa",
+    "Angel Sanchez",
+    "Anthony Lerew",
+    "Ben Zobrist",
+    "Billy Buckner",
+    "Billy Burns",
+    "Billy Butler",
+    "Blake Wood",
+    "Bob Keppel",
+    "Brad Thompson",
+    "Brandon Duckworth",
+    "Brandon Finnegan",
+    "Brayan Peña",
+    "Brett Eibner",
+    "Brett Hayes",
+    "Brett Tomko",
+    "Brian Bannister",
+    "Brian Flynn",
+    "Brooks Pounders",
+    "Bruce Chen",
+    "Bryan Bullington",
+    "Carlos Peguero",
+    "Carlos Pena",
+    "Carlos Rosa",
+    "Casey Coleman",
+    "Cheslor Cuthbert",
+    "Chien-Ming Wang",
+    "Chris Booker",
+    "Chris Dwyer",
+    "Chris Getz",
+    "Chris Young",
+    "Christian Colón",
+    "Clint Robinson",
+    "Coco Crisp",
+    "Craig Brazell",
+    "Daniel Nava",
+    "Danny Duffy",
+    "Danny Valencia",
+    "David DeJesus",
+    "David Lough",
+    "David Riske",
+    "Denny Bautista",
+    "Devon Lowery",
+    "Dillon Gee",
+    "Donnie Joseph",
+    "Doug Mientkiewicz",
+    "Doug Waechter",
+    "Drew Butera",
+    "Dusty Coleman",
+    "Dusty Hughes",
+    "Edinson Volquez",
+    "Elliot Johnson",
+    "Elmer Dessens",
+    "Emil Brown",
+    "Emilio Bonifácio",
+    "Eric Hosmer",
+    "Erik Kratz",
+    "Ervin Santana",
+    "Esteban German",
+    "Everett Teaford",
+    "Felipe Paulino",
+    "Fernando Cortez",
+    "Francisco Peña",
+    "Francisley Bueno",
+    "Franklin Morales",
+    "George Kottaras",
+    "Gil Meche",
+    "Greg Holland",
+    "Grégor Blanco",
+    "Hideo Nomo",
+    "Horacio Ramirez",
+    "Humberto Quintero",
+    "Hunter Dozier",
+    "Ian Kennedy",
+    "Irving Falu",
+    "Jai Miller",
+    "Jake Odorizzi",
+    "James Shields",
+    "Jamey Carroll",
+    "Jamey Wright",
+    "Jarrod Dyson",
+    "Jason Bourgeois",
+    "Jason Frasor",
+    "Jason Kendall",
+    "Jason LaRue",
+    "Jason Smith",
+    "Jason Standridge",
+    "Jason Vargas",
+    "Jayson Nix",
+    "Jeff Francis",
+    "Jeff Francoeur",
+    "Jeff Fulchino",
+    "Jeff Keppinger",
+    "Jeremy Affeldt",
+    "Jeremy Guthrie",
+    "Jeremy Jeffress",
+    "Jesse Chavez",
+    "Jimmy Gobble",
+    "Jimmy Paredes",
+    "Joakim Soria",
+    "Joba Chamberlain",
+    "Joe Blanton",
+    "Joe Mays",
+    "Joe Nelson",
+    "Joel Peralta",
+    "Joey Gathright",
+    "John Bale",
+    "John Buck",
+    "John Parrish",
+    "John Thomson",
+    "Johnny Cueto",
+    "Johnny Giavotella",
+    "Jonathan Broxton",
+    "Jonathan Sánchez",
+    "Jonny Gomes",
+    "Jorge De La Rosa",
+    "Jose Guillen",
+    "Jose Mijares",
+    "Joselo Diaz",
+    "Josh Anderson",
+    "Josh Fields",
+    "Josh Newman",
+    "Josh Rupe",
+    "Josh Willingham",
+    "Juan Carlos Oviedo",
+    "Juan Cruz",
+    "Juan Gutierrez",
+    "Justin Huber",
+    "Justin Marks",
+    "Justin Maxwell",
+    "Kanekoa Texeira",
+    "Kelvin Herrera",
+    "Kendrys Morales",
+    "Kerry Robinson",
+    "Kevin McCarthy",
+    "Kila Ka'aihue",
+    "Kip Wells",
+    "Kris Medlen",
+    "Kyle Davies",
+    "Kyle Farnsworth",
+    "Kyle Snyder",
+    "Lane Adams",
+    "Lenny DiNardo",
+    "Liam Hendriks",
+    "Lorenzo Cain",
+    "Louis Coleman",
+    "Lucas May",
+    "Luis Hernandez",
+    "Luis Mendoza",
+    "Luke Hochevar",
+    "Luke Hudson",
+    "Manny Piña",
+    "Mark Grudzielanek",
+    "Mark Redman",
+    "Mark Teahen",
+    "Matt Stairs",
+    "Matt Strahm",
+    "Matt Treanor",
+    "Matt Tupman",
+    "Melky Cabrera",
+    "Michael Mariot",
+    "Miguel Almonte",
+    "Miguel Olivo",
+    "Miguel Tejada",
+    "Mike Aviles",
+    "Mike Jacobs",
+    "Mike MacDougal",
+    "Mike Moustakas",
+    "Mike Sweeney",
+    "Mike Wood",
+    "Mitch Maier",
+    "Nate Adcock",
+    "Neal Musser",
+    "Norichika Aoki",
+    "Octavio Dotel",
+    "Odalis Perez",
+    "Omar Infante",
+    "Orlando Calixte",
+    "Paul Bako",
+    "Paul Phillips",
+    "Paulo Orlando",
+    "Pedro Ciriaco",
+    "Peter Moylan",
+    "Philip Humber",
+    "Ramon E Ramirez",
+    "Raul Ibanez",
+    "Reggie Sanders",
+    "Rey Fuentes",
+    "Rick Ankiel",
+    "Robinson Tejeda",
+    "Roman Colon",
+    "Ron Mahay",
+    "Ross Gload",
+    "Runelvys Hernandez",
+    "Ryan Braun",
+    "Ryan Freel",
+    "Ryan Madson",
+    "Ryan Shealy",
+    "Ryan Verdugo",
+    "Salvador Perez",
+    "Scott Alexander",
+    "Scott Dohmann",
+    "Scott Downs",
+    "Scott Elarton",
+    "Scott Podsednik",
+    "Sean O'Sullivan",
+    "Seth Etherton",
+    "Shane Costa",
+    "Sidney Ponson",
+    "Steve Andrade",
+    "Steve Stemle",
+    "Terrance Gore",
+    "Tim Collins",
+    "Todd Wellemeyer",
+    "Tommy Hottovy",
+    "Tony Abreu",
+    "Tony Cruz",
+    "Tony Graffanino",
+    "Tony Pena Jr.",
+    "Tug Hulett",
+    "Victor Marte",
+    "Vin Mazzaro",
+    "Wade Davis",
+    "Whit Merrifield",
+    "Wilking Rodríguez",
+    "Will Smith",
+    "Willie Bloomquist",
+    "Wilson Betemit",
+    "Yamaico Navarro",
+    "Yasuhiko Yabuta",
+    "Yohan Pino",
+    "Yordano Ventura",
+    "Yuniesky Betancourt",
+    "Zack Greinke"
+  ]
+}

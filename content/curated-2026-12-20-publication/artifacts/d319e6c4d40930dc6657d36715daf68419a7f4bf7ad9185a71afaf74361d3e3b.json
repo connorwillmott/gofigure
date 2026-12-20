@@ -1,0 +1,310 @@
+{
+  "id": "MLB-RANGERS-2016-2026",
+  "revision": 3,
+  "theme": "Rangers, 2016–2026",
+  "entity": "player",
+  "entities": "players",
+  "playerCatalog": "players/mlb-rangers-2016-2026.json",
+  "questions": [
+    {
+      "type": "choice",
+      "answer": "Home runs",
+      "rows": [
+        [
+          "",
+          "Joey Gallo",
+          "139"
+        ],
+        [
+          "",
+          "Corey Seager",
+          "137"
+        ],
+        [
+          "",
+          "Delino DeShields",
+          "16"
+        ]
+      ],
+      "year": 2026,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=byDateRange&group=hitting&startDate=2016-01-01&endDate=2026-12-31&teamId=140&sportIds=1&gameType=R&limit=5000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "questionNote": "Rangers only · 2016–2026 regular seasons",
+      "detail": "Rangers only · 2016–2026 regular seasons · Only production for this franchise in these seasons; other clubs and postseason games are excluded.",
+      "options": [
+        "Walks",
+        "Home runs",
+        "Stolen bases",
+        "Doubles"
+      ],
+      "sourceQuery": "mlb-rangers-2016-2026-hitting",
+      "statKey": "homeRuns",
+      "playerIds": [
+        608336,
+        608369,
+        592261
+      ],
+      "sourceArtifact": "drafts/requested-themes-2026-12-19/sources/mlb/mlb-rangers-2016-2026-hitting.json.gz",
+      "alternativeStats": {
+        "baseOnBalls": [
+          309,
+          263,
+          140
+        ],
+        "stolenBases": [
+          23,
+          11,
+          81
+        ],
+        "doubles": [
+          71,
+          122,
+          51
+        ]
+      }
+    },
+    {
+      "type": "choice",
+      "answer": "Saves",
+      "rows": [
+        [
+          "",
+          "Will Smith",
+          "22"
+        ],
+        [
+          "",
+          "Emmanuel Clase",
+          "1"
+        ],
+        [
+          "",
+          "Jacob deGrom",
+          "0"
+        ]
+      ],
+      "year": 2026,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=byDateRange&group=pitching&startDate=2016-01-01&endDate=2026-12-31&teamId=140&sportIds=1&gameType=R&limit=5000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "questionNote": "Rangers only · 2016–2026 regular seasons · Will Smith is the pitcher",
+      "detail": "Rangers only · 2016–2026 regular seasons · Only production for this franchise in these seasons; other clubs and postseason games are excluded. · Will Smith is the pitcher",
+      "options": [
+        "Saves",
+        "Wins",
+        "Starts",
+        "Losses"
+      ],
+      "sourceQuery": "mlb-rangers-2016-2026-pitching",
+      "statKey": "p_saves",
+      "playerIds": [
+        519293,
+        661403,
+        594798
+      ],
+      "alternativeStats": {
+        "p_wins": [
+          2,
+          2,
+          25
+        ],
+        "p_gamesStarted": [
+          0,
+          1,
+          70
+        ],
+        "p_losses": [
+          7,
+          3,
+          19
+        ]
+      },
+      "sourceArtifact": "drafts/requested-themes-2026-12-19/sources/mlb/mlb-rangers-2016-2026-pitching.json.gz"
+    },
+    {
+      "type": "odd-one-out",
+      "answer": "Starts",
+      "rows": [
+        [
+          "",
+          "Nathan Eovaldi",
+          "99"
+        ],
+        [
+          "",
+          "Lance Lynn",
+          "46"
+        ],
+        [
+          "",
+          "Bartolo Colon",
+          "24"
+        ],
+        [
+          "",
+          "Max Scherzer",
+          "17"
+        ]
+      ],
+      "year": 2026,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=byDateRange&group=pitching&startDate=2016-01-01&endDate=2026-12-31&teamId=140&sportIds=1&gameType=R&limit=5000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "questionNote": "Rangers only · 2016–2026 regular seasons",
+      "detail": "Rangers only · 2016–2026 regular seasons · Only production for this franchise in these seasons; other clubs and postseason games are excluded.",
+      "options": [],
+      "sourceQuery": "mlb-rangers-2016-2026-pitching",
+      "statKey": "p_gamesStarted",
+      "playerIds": [
+        543135,
+        458681,
+        112526,
+        453286
+      ],
+      "oddPrompt": "Who had the fewest?",
+      "oddThreshold": "17",
+      "oddOut": {
+        "country": "Dallas Keuchel",
+        "flag": "",
+        "value": "2",
+        "rank": 5
+      },
+      "oddPlayerId": 572971,
+      "entityPlural": "players",
+      "sourceArtifact": "drafts/requested-themes-2026-12-19/sources/mlb/mlb-rangers-2016-2026-pitching.json.gz",
+      "comparisonPrompt": "Who had the fewest?",
+      "comparisonOrderLabel": "Highest to lowest"
+    },
+    {
+      "type": "ranking",
+      "answer": "RBIs",
+      "rows": [
+        [
+          "",
+          "Jonah Heim",
+          "277"
+        ],
+        [
+          "",
+          "Joc Pederson",
+          "79"
+        ],
+        [
+          "",
+          "Prince Fielder",
+          "44"
+        ],
+        [
+          "",
+          "Carlos Beltrán",
+          "29"
+        ]
+      ],
+      "year": 2026,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=byDateRange&group=hitting&startDate=2016-01-01&endDate=2026-12-31&teamId=140&sportIds=1&gameType=R&limit=5000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "questionNote": "Rangers only · 2016–2026 regular seasons",
+      "detail": "Rangers only · 2016–2026 regular seasons · Only production for this franchise in these seasons; other clubs and postseason games are excluded.",
+      "options": [],
+      "sourceQuery": "mlb-rangers-2016-2026-hitting",
+      "statKey": "rbi",
+      "playerIds": [
+        641680,
+        592626,
+        425902,
+        136860
+      ],
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "rankingTitle": "RBIs · Rangers only · 2016–2026 regular seasons",
+      "rankingPrompt": "Rank from highest to lowest",
+      "sourceArtifact": "drafts/requested-themes-2026-12-19/sources/mlb/mlb-rangers-2016-2026-hitting.json.gz"
+    },
+    {
+      "type": "country-board",
+      "answer": "Total bases",
+      "rows": [
+        [
+          "",
+          "Adolis García",
+          "1,254",
+          1
+        ],
+        [
+          "",
+          "Corey Seager",
+          "1,158",
+          2
+        ],
+        [
+          "",
+          "Rougned Odor",
+          "1,032",
+          3
+        ],
+        [
+          "",
+          "Marcus Semien",
+          "1,027",
+          4
+        ],
+        [
+          "",
+          "Nathaniel Lowe",
+          "976",
+          5
+        ],
+        [
+          "",
+          "Elvis Andrus",
+          "940",
+          6
+        ],
+        [
+          "",
+          "Nomar Mazara",
+          "864",
+          7
+        ],
+        [
+          "",
+          "Joey Gallo",
+          "863",
+          8
+        ]
+      ],
+      "year": 2026,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=byDateRange&group=hitting&startDate=2016-01-01&endDate=2026-12-31&teamId=140&sportIds=1&gameType=R&limit=5000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "questionNote": "Rangers only · 2016–2026 regular seasons",
+      "detail": "Rangers only · 2016–2026 regular seasons · Only production for this franchise in these seasons; other clubs and postseason games are excluded.",
+      "options": [],
+      "sourceQuery": "mlb-rangers-2016-2026-hitting",
+      "statKey": "totalBases",
+      "playerIds": [
+        666969,
+        608369,
+        596059,
+        543760,
+        663993,
+        462101,
+        608577,
+        608336
+      ],
+      "boardLimit": 8,
+      "boardTitle": "Top 8 Rangers players · total bases · Rangers only · 2016–2026 regular seasons",
+      "prompt": "Name up to five of the top 8 Rangers players for total bases in 2016–2026.",
+      "suggestions": false,
+      "entityPlural": "players",
+      "maxGuesses": 5,
+      "boardHintNote": "All ties at the cutoff are included.",
+      "sourceArtifact": "drafts/requested-themes-2026-12-19/sources/mlb/mlb-rangers-2016-2026-hitting.json.gz"
+    }
+  ],
+  "aliases": {
+    "carl edwards": "carl edwards jr",
+    "glenn otto": "glenn otto jr"
+  }
+}

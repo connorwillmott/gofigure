@@ -1,0 +1,312 @@
+{
+  "id": "MLB-RAYS-2016-2026",
+  "revision": 2,
+  "theme": "Rays, 2016–2026",
+  "entity": "player",
+  "entities": "players",
+  "playerCatalog": "players/mlb-rays-2016-2026.json",
+  "questions": [
+    {
+      "type": "choice",
+      "answer": "Stolen bases",
+      "rows": [
+        [
+          "",
+          "Chandler Simpson",
+          "90"
+        ],
+        [
+          "",
+          "Josh Lowe",
+          "79"
+        ],
+        [
+          "",
+          "Evan Longoria",
+          "6"
+        ]
+      ],
+      "year": 2026,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=byDateRange&group=hitting&startDate=2016-01-01&endDate=2026-12-31&teamId=139&sportIds=1&gameType=R&limit=5000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "questionNote": "Rays only · 2016–2026 regular seasons",
+      "detail": "Rays only · 2016–2026 regular seasons · Only production for this franchise in these seasons; other clubs and postseason games are excluded.",
+      "options": [
+        "Stolen bases",
+        "Home runs",
+        "Doubles",
+        "Walks"
+      ],
+      "sourceQuery": "mlb-rays-2016-2026-hitting",
+      "statKey": "stolenBases",
+      "playerIds": [
+        802415,
+        666139,
+        446334
+      ],
+      "alternativeStats": {
+        "homeRuns": [
+          0,
+          43,
+          56
+        ],
+        "doubles": [
+          31,
+          85,
+          77
+        ],
+        "baseOnBalls": [
+          46,
+          112,
+          88
+        ]
+      },
+      "sourceArtifact": "drafts/requested-themes-2026-12-19/sources/mlb/mlb-rays-2016-2026-hitting.json.gz"
+    },
+    {
+      "type": "choice",
+      "answer": "Saves",
+      "rows": [
+        [
+          "",
+          "Alex Colomé",
+          "95"
+        ],
+        [
+          "",
+          "Nick Anderson",
+          "7"
+        ],
+        [
+          "",
+          "Blake Snell",
+          "0"
+        ]
+      ],
+      "year": 2026,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=byDateRange&group=pitching&startDate=2016-01-01&endDate=2026-12-31&teamId=139&sportIds=1&gameType=R&limit=5000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "questionNote": "Rays only · 2016–2026 regular seasons",
+      "detail": "Rays only · 2016–2026 regular seasons · Only production for this franchise in these seasons; other clubs and postseason games are excluded.",
+      "options": [
+        "Saves",
+        "Wins",
+        "Starts",
+        "Losses"
+      ],
+      "sourceQuery": "mlb-rays-2016-2026-pitching",
+      "statKey": "p_saves",
+      "playerIds": [
+        517008,
+        623433,
+        605483
+      ],
+      "alternativeStats": {
+        "p_wins": [
+          6,
+          5,
+          42
+        ],
+        "p_gamesStarted": [
+          0,
+          0,
+          108
+        ],
+        "p_losses": [
+          12,
+          2,
+          30
+        ]
+      },
+      "sourceArtifact": "drafts/requested-themes-2026-12-19/sources/mlb/mlb-rays-2016-2026-pitching.json.gz"
+    },
+    {
+      "type": "odd-one-out",
+      "answer": "Doubles",
+      "rows": [
+        [
+          "",
+          "Joey Wendle",
+          "86"
+        ],
+        [
+          "",
+          "Junior Caminero",
+          "63"
+        ],
+        [
+          "",
+          "Jose Siri",
+          "38"
+        ],
+        [
+          "",
+          "Mike Zunino",
+          "28"
+        ]
+      ],
+      "year": 2026,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=byDateRange&group=hitting&startDate=2016-01-01&endDate=2026-12-31&teamId=139&sportIds=1&gameType=R&limit=5000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "questionNote": "Rays only · 2016–2026 regular seasons",
+      "detail": "Rays only · 2016–2026 regular seasons · Only production for this franchise in these seasons; other clubs and postseason games are excluded.",
+      "options": [],
+      "sourceQuery": "mlb-rays-2016-2026-hitting",
+      "statKey": "doubles",
+      "playerIds": [
+        621563,
+        691406,
+        642350,
+        572287
+      ],
+      "oddPrompt": "Who had the fewest?",
+      "oddThreshold": "28",
+      "oddOut": {
+        "country": "Wilson Ramos",
+        "flag": "",
+        "value": "20",
+        "rank": 5
+      },
+      "oddPlayerId": 467092,
+      "entityPlural": "players",
+      "sourceArtifact": "drafts/requested-themes-2026-12-19/sources/mlb/mlb-rays-2016-2026-hitting.json.gz",
+      "comparisonPrompt": "Who had the fewest?",
+      "comparisonOrderLabel": "Highest to lowest"
+    },
+    {
+      "type": "ranking",
+      "answer": "Innings pitched",
+      "rows": [
+        [
+          "",
+          "Shane McClanahan",
+          "522.2"
+        ],
+        [
+          "",
+          "Charlie Morton",
+          "232.2"
+        ],
+        [
+          "",
+          "Nathan Eovaldi",
+          "57.0"
+        ],
+        [
+          "",
+          "Craig Kimbrel",
+          "18.2"
+        ]
+      ],
+      "year": 2026,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=byDateRange&group=pitching&startDate=2016-01-01&endDate=2026-12-31&teamId=139&sportIds=1&gameType=R&limit=5000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "questionNote": "Rays only · 2016–2026 regular seasons",
+      "detail": "Rays only · 2016–2026 regular seasons · Only production for this franchise in these seasons; other clubs and postseason games are excluded.",
+      "options": [],
+      "sourceQuery": "mlb-rays-2016-2026-pitching",
+      "statKey": "p_inningsPitched",
+      "playerIds": [
+        663556,
+        450203,
+        543135,
+        518886
+      ],
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "rankingTitle": "Innings pitched · Rays only · 2016–2026 regular seasons",
+      "rankingPrompt": "Rank from highest to lowest",
+      "sourceArtifact": "drafts/requested-themes-2026-12-19/sources/mlb/mlb-rays-2016-2026-pitching.json.gz"
+    },
+    {
+      "type": "country-board",
+      "answer": "Walks",
+      "rows": [
+        [
+          "",
+          "Yandy Díaz",
+          "433",
+          1
+        ],
+        [
+          "",
+          "Brandon Lowe",
+          "282",
+          2
+        ],
+        [
+          "",
+          "Randy Arozarena",
+          "233",
+          3
+        ],
+        [
+          "",
+          "Taylor Walls",
+          "221",
+          4
+        ],
+        [
+          "",
+          "Ji Man Choi",
+          "211",
+          5
+        ],
+        [
+          "",
+          "Kevin Kiermaier",
+          "189",
+          6
+        ],
+        [
+          "",
+          "Isaac Paredes",
+          "154",
+          7
+        ],
+        [
+          "",
+          "Jonathan Aranda",
+          "143",
+          8
+        ]
+      ],
+      "year": 2026,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=byDateRange&group=hitting&startDate=2016-01-01&endDate=2026-12-31&teamId=139&sportIds=1&gameType=R&limit=5000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "questionNote": "Rays only · 2016–2026 regular seasons",
+      "detail": "Rays only · 2016–2026 regular seasons · Only production for this franchise in these seasons; other clubs and postseason games are excluded.",
+      "options": [],
+      "sourceQuery": "mlb-rays-2016-2026-hitting",
+      "statKey": "baseOnBalls",
+      "playerIds": [
+        650490,
+        664040,
+        668227,
+        670764,
+        596847,
+        595281,
+        670623,
+        666018
+      ],
+      "boardLimit": 8,
+      "boardTitle": "Top 8 Rays players · walks · Rays only · 2016–2026 regular seasons",
+      "prompt": "Name up to five of the top 8 Rays players for walks in 2016–2026.",
+      "suggestions": false,
+      "entityPlural": "players",
+      "maxGuesses": 5,
+      "boardHintNote": "All ties at the cutoff are included.",
+      "sourceArtifact": "drafts/requested-themes-2026-12-19/sources/mlb/mlb-rays-2016-2026-hitting.json.gz"
+    }
+  ],
+  "aliases": {
+    "ralph garza": "ralph garza jr",
+    "rickie weeks": "rickie weeks jr",
+    "steven souza": "steven souza jr",
+    "victor mesa": "victor mesa jr"
+  }
+}

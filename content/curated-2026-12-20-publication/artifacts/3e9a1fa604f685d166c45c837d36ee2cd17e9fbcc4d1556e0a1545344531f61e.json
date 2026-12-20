@@ -1,0 +1,295 @@
+{
+  "id": "LOCAL-THEMES-MLB79",
+  "revision": 1,
+  "gameFamily": "mlb",
+  "theme": "Players Who Became Managers",
+  "entity": "manager",
+  "entities": "managers",
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "Which batting stat do these numbers show over their MLB regular-season careers, through 2026?",
+      "answer": "Games played",
+      "questionNote": "",
+      "options": [
+        "Games played",
+        "Hits",
+        "Runs scored",
+        "Runs batted in"
+      ],
+      "rows": [
+        [
+          "",
+          "Mike Matheny",
+          "1,305"
+        ],
+        [
+          "",
+          "Don Mattingly",
+          "1,785"
+        ],
+        [
+          "",
+          "Kevin Cash",
+          "246"
+        ],
+        [
+          "",
+          "A.J. Hinch",
+          "350"
+        ]
+      ],
+      "source": "https://statsapi.mlb.com/api/v1/stats?sportIds=1&gameType=R&limit=10000&playerPool=ALL&stats=career&group=hitting",
+      "attribution": "statsapi.mlb.com",
+      "detail": "Don Mattingly had 1,785, compared with 246 for Kevin Cash. All four totals use the same measure and scope.",
+      "year": "2025–2026",
+      "evidenceSources": [],
+      "hideRows": false,
+      "clue": "Which batting stat do these numbers show over their MLB regular-season careers, through 2026?"
+    },
+    {
+      "type": "choice",
+      "prompt": "Which batting stat do these numbers show over their MLB regular-season careers, through 2026?",
+      "answer": "Runs batted in",
+      "questionNote": "",
+      "options": [
+        "Runs batted in",
+        "Runs scored",
+        "Hits",
+        "Home runs"
+      ],
+      "rows": [
+        [
+          "",
+          "A.J. Hinch",
+          "112"
+        ],
+        [
+          "",
+          "Don Mattingly",
+          "1,099"
+        ],
+        [
+          "",
+          "Mike Matheny",
+          "443"
+        ],
+        [
+          "",
+          "Kevin Cash",
+          "58"
+        ]
+      ],
+      "source": "https://statsapi.mlb.com/api/v1/stats?sportIds=1&gameType=R&limit=10000&playerPool=ALL&stats=career&group=hitting",
+      "attribution": "statsapi.mlb.com",
+      "detail": "Don Mattingly had 1,099, compared with 58 for Kevin Cash. All four totals use the same measure and scope.",
+      "year": "2025–2026",
+      "evidenceSources": [],
+      "hideRows": false,
+      "clue": "Which batting stat do these numbers show over their MLB regular-season careers, through 2026?"
+    },
+    {
+      "type": "odd-one-out",
+      "prompt": "Who had the fewest hits over their MLB regular-season careers, through 2026?",
+      "answer": "Kevin Cash",
+      "questionNote": "",
+      "options": [],
+      "rows": [
+        [
+          "",
+          "Don Mattingly",
+          "2,153"
+        ],
+        [
+          "",
+          "Joe Girardi",
+          "1,100"
+        ],
+        [
+          "",
+          "Mike Matheny",
+          "925"
+        ],
+        [
+          "",
+          "A.J. Hinch",
+          "209"
+        ]
+      ],
+      "source": "https://statsapi.mlb.com/api/v1/stats?sportIds=1&gameType=R&limit=10000&playerPool=ALL&stats=career&group=hitting",
+      "attribution": "statsapi.mlb.com",
+      "detail": "Don Mattingly: 2,153; Joe Girardi: 1,100; Mike Matheny: 925; A.J. Hinch: 209; Kevin Cash: 117.",
+      "year": "2025–2026",
+      "evidenceSources": [],
+      "oddOut": {
+        "country": "Kevin Cash",
+        "flag": "",
+        "value": "117"
+      },
+      "oddThreshold": true,
+      "comparisonPrompt": "Who had the fewest hits over their MLB regular-season careers, through 2026?",
+      "comparisonLabel": "Fewest",
+      "comparisonOrderLabel": "Highest to lowest",
+      "comparisonResult": "Don Mattingly: 2,153; Joe Girardi: 1,100; Mike Matheny: 925; A.J. Hinch: 209; Kevin Cash: 117.",
+      "clue": "Who had the fewest hits over their MLB regular-season careers, through 2026?"
+    },
+    {
+      "type": "ranking",
+      "prompt": "Order these former players by their first MLB managerial season, earliest first.",
+      "answer": "Order these former players by their first MLB managerial season, earliest first.",
+      "questionNote": "",
+      "options": [],
+      "rows": [
+        [
+          "",
+          "Joe Girardi",
+          "2006"
+        ],
+        [
+          "",
+          "Don Mattingly",
+          "2011"
+        ],
+        [
+          "",
+          "Mike Matheny",
+          "2012"
+        ],
+        [
+          "",
+          "Kevin Cash",
+          "2015"
+        ]
+      ],
+      "source": "https://www.mlb.com/news/managers-with-most-wins-in-mlb-history",
+      "attribution": "mlb.com",
+      "detail": "These are first major-league managing jobs, not the year they joined their best-known club.",
+      "year": "",
+      "evidenceSources": [],
+      "rankingTitle": "",
+      "rankingDirection": "descending",
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "clue": "Order these former players by their first MLB managerial season, earliest first."
+    },
+    {
+      "type": "country-board",
+      "prompt": "Find up to 5 of 10 answers",
+      "clue": "Name five of the ten winningest MLB managers who also played in MLB, through 2026.",
+      "answer": "Name five of the ten winningest MLB managers who also played in MLB, through 2026.",
+      "boardTitle": "Name five of the ten winningest MLB managers who also played in MLB, through 2026.",
+      "questionNote": "",
+      "rows": [
+        [
+          "",
+          "Connie Mack",
+          ""
+        ],
+        [
+          "",
+          "Tony La Russa",
+          ""
+        ],
+        [
+          "",
+          "John McGraw",
+          ""
+        ],
+        [
+          "",
+          "Bobby Cox",
+          ""
+        ],
+        [
+          "",
+          "Joe Torre",
+          ""
+        ],
+        [
+          "",
+          "Bruce Bochy",
+          ""
+        ],
+        [
+          "",
+          "Sparky Anderson",
+          ""
+        ],
+        [
+          "",
+          "Dusty Baker",
+          ""
+        ],
+        [
+          "",
+          "Terry Francona",
+          ""
+        ],
+        [
+          "",
+          "Walter Alston",
+          ""
+        ]
+      ],
+      "options": [],
+      "detail": "Only regular-season managerial wins count. Joe McCarthy never played in MLB, so he is outside this set.",
+      "year": "",
+      "boardLimit": 10,
+      "unrankedBoard": true,
+      "hideBoardValues": true,
+      "boardClues": [],
+      "boardContext": "",
+      "suggestions": "browse",
+      "askForDetail": [],
+      "source": "https://www.mlb.com/news/managers-with-most-wins-in-mlb-history",
+      "attribution": "mlb.com",
+      "evidenceSources": []
+    }
+  ],
+  "guessNames": [
+    "Angel Sánchez",
+    "Billy Hamilton",
+    "Bobby Cox",
+    "Connie Mack",
+    "Dusty Baker",
+    "Édgar González",
+    "Francisco Rodríguez",
+    "Jesús Sánchez",
+    "Joe Torre",
+    "John McGraw",
+    "José Álvarez",
+    "José Suarez",
+    "Luis De Los Santos",
+    "Luis Marté",
+    "Miguel González",
+    "Ricardo Rodriguez",
+    "Sparky Anderson",
+    "Tony La Russa",
+    "Walter Alston"
+  ],
+  "aliases": {
+    "tony larussa": "tony la russa",
+    "simpson": "chandler simpson",
+    "stewart": "sal stewart",
+    "harper": "bryce harper",
+    "turner": "trea turner",
+    "jose martinez": "jose a martinez",
+    "hamilton": "billy hamilton",
+    "howard": "ryan howard",
+    "graves": "danny graves",
+    "shaw": "jeff shaw",
+    "butler": "brett butler",
+    "murray": "eddie murray",
+    "nolan ryan": "nolan ryan jr",
+    "parker": "dave parker"
+  },
+  "reviewStatus": "Private trial; owner review pending",
+  "origin": "New sequence · season tables",
+  "extraPhrases": [],
+  "literalAliases": {},
+  "$reviewCatalog": "catalogs/mlb.json"
+}

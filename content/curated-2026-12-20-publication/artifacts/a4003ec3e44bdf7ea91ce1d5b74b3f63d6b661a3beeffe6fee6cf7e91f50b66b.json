@@ -1,0 +1,996 @@
+{
+  "id": "requested/world/money/2026",
+  "created": "2026-12-19",
+  "game": "country",
+  "theme": "Money",
+  "publication": "Private draft only; not scheduled or published",
+  "status": {
+    "data": "Author source extraction and replay recorded below; independent factual review not performed",
+    "schema": "Passed author-run current World shape, actual catalog and canonical matcher checks. Familiar alias holds are separate.",
+    "editorial": "Author self-review only",
+    "independent": "not performed",
+    "ui": "Root-owned current UI integration; not performed by this author"
+  },
+  "rounds": {
+    "1": {
+      "period": "2026-12-18",
+      "records": [
+        {
+          "code": "JP",
+          "subject": "Japan",
+          "currency": "Japanese yen",
+          "providerValue": 161.3,
+          "raw_value": 161.3,
+          "providerQuoteInverted": false
+        },
+        {
+          "code": "KR",
+          "subject": "South Korea",
+          "currency": "Korean won",
+          "providerValue": 1349.9,
+          "raw_value": 1349.9,
+          "providerQuoteInverted": false
+        },
+        {
+          "code": "IN",
+          "subject": "India",
+          "currency": "Indian rupee",
+          "providerValue": 92.3659,
+          "raw_value": 92.3659,
+          "providerQuoteInverted": false
+        },
+        {
+          "code": "CA",
+          "subject": "Canada",
+          "currency": "Canadian dollar",
+          "providerValue": 1.4426,
+          "raw_value": 1.4426,
+          "providerQuoteInverted": false
+        },
+        {
+          "code": "NZ",
+          "subject": "New Zealand",
+          "currency": "New Zealand dollar (1)",
+          "providerValue": 0.53535,
+          "raw_value": 1.867936863734006,
+          "providerQuoteInverted": true
+        },
+        {
+          "code": "SG",
+          "subject": "Singapore",
+          "currency": "Singapore dollar",
+          "providerValue": 1.3008,
+          "raw_value": 1.3008,
+          "providerQuoteInverted": false
+        },
+        {
+          "code": "NO",
+          "subject": "Norway",
+          "currency": "Norwegian krone",
+          "providerValue": 9.9963,
+          "raw_value": 9.9963,
+          "providerQuoteInverted": false
+        },
+        {
+          "code": "SE",
+          "subject": "Sweden",
+          "currency": "Swedish krona",
+          "providerValue": 10.54092,
+          "raw_value": 10.54092,
+          "providerQuoteInverted": false
+        },
+        {
+          "code": "DK",
+          "subject": "Denmark",
+          "currency": "Danish krone",
+          "providerValue": 6.9839,
+          "raw_value": 6.9839,
+          "providerQuoteInverted": false
+        },
+        {
+          "code": "TH",
+          "subject": "Thailand",
+          "currency": "Thai baht",
+          "providerValue": 34.131,
+          "raw_value": 34.131,
+          "providerQuoteInverted": false
+        }
+      ],
+      "sourceFile": "imf-fx-december-2026.html",
+      "scope": "Ten examples, not a top-ten ranking; one common dated fix",
+      "quoteDirection": "Local currency units per USD; invert NZD quote"
+    },
+    "2": {
+      "period": "2024",
+      "sourceFile": "bis-comparative-flat.zip",
+      "sourceRelease": "2026-04-27",
+      "records": [
+        {
+          "code": "SE",
+          "subject": "Sweden",
+          "raw_value": 387.5813,
+          "cardAndEMoney": 387.5813,
+          "eMoney": 0.0,
+          "formula": "CT6C all card/e-money payments per inhabitant minus CT6C e-money payments per inhabitant",
+          "sourceRows": [
+            {
+              "STRUCTURE": "dataflow",
+              "STRUCTURE_ID": "BIS:WS_CPMI_CT1(1.0): CPMI comparative tables type 1",
+              "ACTION": "I",
+              "FREQ:Frequency": "A: Annual",
+              "REP_CTY:Reporting country": "SE: Sweden",
+              "INDICATOR_CT:Indicator (comparative table)": "M: Cashless payments",
+              "MEASURE:Measure": "N: Number",
+              "UNIT_MEASURE:Unit of measure": "Q: Per inhabitant",
+              "INSTRUMENT_TYPE_CT:Instrument type (comparative table)": "E: Card and e-money payments, all",
+              "WITH_AND_DEP:Withdrawals and deposits": "Z: Not applicable",
+              "TERMINAL_TYPE_CT:Terminal type (comparative table)": "Z: Not applicable",
+              "CARD_TYPE:Card type": "Z: Not applicable",
+              "TIME_PERIOD:Time period or range": "2024",
+              "OBS_VALUE:Observation Value": "387.5813",
+              "UNIT_MULT:Unit Multiplier": "0: Units",
+              "TABLE:Table": "6c",
+              "TITLE_TS:Title (tseries level)": "Sweden - Number of Cashless payments, All Card and e-money payments",
+              "DECIMALS:Decimals": "3: Three",
+              "COLLECTION:Collection Indicator": "S: Summed through period",
+              "AVAILABILITY:Availability": "A: All users",
+              "TIME_FORMAT:Time Format": "",
+              "OBS_PRE_BREAK:Pre-Break Observation": "",
+              "OBS_CONF:Observation confidentiality": "F: Free",
+              "OBS_STATUS:Observation Status": "A: Normal value"
+            },
+            {
+              "STRUCTURE": "dataflow",
+              "STRUCTURE_ID": "BIS:WS_CPMI_CT1(1.0): CPMI comparative tables type 1",
+              "ACTION": "I",
+              "FREQ:Frequency": "A: Annual",
+              "REP_CTY:Reporting country": "SE: Sweden",
+              "INDICATOR_CT:Indicator (comparative table)": "M: Cashless payments",
+              "MEASURE:Measure": "N: Number",
+              "UNIT_MEASURE:Unit of measure": "Q: Per inhabitant",
+              "INSTRUMENT_TYPE_CT:Instrument type (comparative table)": "I: Card and e-money payments, e-money payments",
+              "WITH_AND_DEP:Withdrawals and deposits": "Z: Not applicable",
+              "TERMINAL_TYPE_CT:Terminal type (comparative table)": "Z: Not applicable",
+              "CARD_TYPE:Card type": "Z: Not applicable",
+              "TIME_PERIOD:Time period or range": "2024",
+              "OBS_VALUE:Observation Value": "0",
+              "UNIT_MULT:Unit Multiplier": "0: Units",
+              "TABLE:Table": "6c",
+              "TITLE_TS:Title (tseries level)": "Sweden - Number of Cashless payments, Card and e-money payments, e-money payments",
+              "DECIMALS:Decimals": "3: Three",
+              "COLLECTION:Collection Indicator": "S: Summed through period",
+              "AVAILABILITY:Availability": "A: All users",
+              "TIME_FORMAT:Time Format": "",
+              "OBS_PRE_BREAK:Pre-Break Observation": "",
+              "OBS_CONF:Observation confidentiality": "F: Free",
+              "OBS_STATUS:Observation Status": "A: Normal value"
+            }
+          ]
+        },
+        {
+          "code": "IN",
+          "subject": "India",
+          "raw_value": 4.443100000000001,
+          "cardAndEMoney": 9.4067,
+          "eMoney": 4.9636,
+          "formula": "CT6C all card/e-money payments per inhabitant minus CT6C e-money payments per inhabitant",
+          "sourceRows": [
+            {
+              "STRUCTURE": "dataflow",
+              "STRUCTURE_ID": "BIS:WS_CPMI_CT1(1.0): CPMI comparative tables type 1",
+              "ACTION": "I",
+              "FREQ:Frequency": "A: Annual",
+              "REP_CTY:Reporting country": "IN: India",
+              "INDICATOR_CT:Indicator (comparative table)": "M: Cashless payments",
+              "MEASURE:Measure": "N: Number",
+              "UNIT_MEASURE:Unit of measure": "Q: Per inhabitant",
+              "INSTRUMENT_TYPE_CT:Instrument type (comparative table)": "E: Card and e-money payments, all",
+              "WITH_AND_DEP:Withdrawals and deposits": "Z: Not applicable",
+              "TERMINAL_TYPE_CT:Terminal type (comparative table)": "Z: Not applicable",
+              "CARD_TYPE:Card type": "Z: Not applicable",
+              "TIME_PERIOD:Time period or range": "2024",
+              "OBS_VALUE:Observation Value": "9.4067",
+              "UNIT_MULT:Unit Multiplier": "0: Units",
+              "TABLE:Table": "6c",
+              "TITLE_TS:Title (tseries level)": "India - Number of Cashless payments, All Card and e-money payments",
+              "DECIMALS:Decimals": "3: Three",
+              "COLLECTION:Collection Indicator": "S: Summed through period",
+              "AVAILABILITY:Availability": "A: All users",
+              "TIME_FORMAT:Time Format": "",
+              "OBS_PRE_BREAK:Pre-Break Observation": "",
+              "OBS_CONF:Observation confidentiality": "F: Free",
+              "OBS_STATUS:Observation Status": "A: Normal value"
+            },
+            {
+              "STRUCTURE": "dataflow",
+              "STRUCTURE_ID": "BIS:WS_CPMI_CT1(1.0): CPMI comparative tables type 1",
+              "ACTION": "I",
+              "FREQ:Frequency": "A: Annual",
+              "REP_CTY:Reporting country": "IN: India",
+              "INDICATOR_CT:Indicator (comparative table)": "M: Cashless payments",
+              "MEASURE:Measure": "N: Number",
+              "UNIT_MEASURE:Unit of measure": "Q: Per inhabitant",
+              "INSTRUMENT_TYPE_CT:Instrument type (comparative table)": "I: Card and e-money payments, e-money payments",
+              "WITH_AND_DEP:Withdrawals and deposits": "Z: Not applicable",
+              "TERMINAL_TYPE_CT:Terminal type (comparative table)": "Z: Not applicable",
+              "CARD_TYPE:Card type": "Z: Not applicable",
+              "TIME_PERIOD:Time period or range": "2024",
+              "OBS_VALUE:Observation Value": "4.9636",
+              "UNIT_MULT:Unit Multiplier": "0: Units",
+              "TABLE:Table": "6c",
+              "TITLE_TS:Title (tseries level)": "India - Number of Cashless payments, Card and e-money payments, e-money payments",
+              "DECIMALS:Decimals": "3: Three",
+              "COLLECTION:Collection Indicator": "S: Summed through period",
+              "AVAILABILITY:Availability": "A: All users",
+              "TIME_FORMAT:Time Format": "",
+              "OBS_PRE_BREAK:Pre-Break Observation": "",
+              "OBS_CONF:Observation confidentiality": "F: Free",
+              "OBS_STATUS:Observation Status": "A: Normal value"
+            }
+          ]
+        },
+        {
+          "code": "KR",
+          "subject": "South Korea",
+          "raw_value": 569.9834,
+          "cardAndEMoney": 572.1211,
+          "eMoney": 2.1377,
+          "formula": "CT6C all card/e-money payments per inhabitant minus CT6C e-money payments per inhabitant",
+          "sourceRows": [
+            {
+              "STRUCTURE": "dataflow",
+              "STRUCTURE_ID": "BIS:WS_CPMI_CT1(1.0): CPMI comparative tables type 1",
+              "ACTION": "I",
+              "FREQ:Frequency": "A: Annual",
+              "REP_CTY:Reporting country": "KR: Korea",
+              "INDICATOR_CT:Indicator (comparative table)": "M: Cashless payments",
+              "MEASURE:Measure": "N: Number",
+              "UNIT_MEASURE:Unit of measure": "Q: Per inhabitant",
+              "INSTRUMENT_TYPE_CT:Instrument type (comparative table)": "E: Card and e-money payments, all",
+              "WITH_AND_DEP:Withdrawals and deposits": "Z: Not applicable",
+              "TERMINAL_TYPE_CT:Terminal type (comparative table)": "Z: Not applicable",
+              "CARD_TYPE:Card type": "Z: Not applicable",
+              "TIME_PERIOD:Time period or range": "2024",
+              "OBS_VALUE:Observation Value": "572.1211",
+              "UNIT_MULT:Unit Multiplier": "0: Units",
+              "TABLE:Table": "6c",
+              "TITLE_TS:Title (tseries level)": "Korea - Number of Cashless payments, All Card and e-money payments",
+              "DECIMALS:Decimals": "3: Three",
+              "COLLECTION:Collection Indicator": "S: Summed through period",
+              "AVAILABILITY:Availability": "A: All users",
+              "TIME_FORMAT:Time Format": "",
+              "OBS_PRE_BREAK:Pre-Break Observation": "",
+              "OBS_CONF:Observation confidentiality": "F: Free",
+              "OBS_STATUS:Observation Status": "A: Normal value"
+            },
+            {
+              "STRUCTURE": "dataflow",
+              "STRUCTURE_ID": "BIS:WS_CPMI_CT1(1.0): CPMI comparative tables type 1",
+              "ACTION": "I",
+              "FREQ:Frequency": "A: Annual",
+              "REP_CTY:Reporting country": "KR: Korea",
+              "INDICATOR_CT:Indicator (comparative table)": "M: Cashless payments",
+              "MEASURE:Measure": "N: Number",
+              "UNIT_MEASURE:Unit of measure": "Q: Per inhabitant",
+              "INSTRUMENT_TYPE_CT:Instrument type (comparative table)": "I: Card and e-money payments, e-money payments",
+              "WITH_AND_DEP:Withdrawals and deposits": "Z: Not applicable",
+              "TERMINAL_TYPE_CT:Terminal type (comparative table)": "Z: Not applicable",
+              "CARD_TYPE:Card type": "Z: Not applicable",
+              "TIME_PERIOD:Time period or range": "2024",
+              "OBS_VALUE:Observation Value": "2.1377",
+              "UNIT_MULT:Unit Multiplier": "0: Units",
+              "TABLE:Table": "6c",
+              "TITLE_TS:Title (tseries level)": "Korea - Number of Cashless payments, Card and e-money payments, e-money payments",
+              "DECIMALS:Decimals": "3: Three",
+              "COLLECTION:Collection Indicator": "S: Summed through period",
+              "AVAILABILITY:Availability": "A: All users",
+              "TIME_FORMAT:Time Format": "",
+              "OBS_PRE_BREAK:Pre-Break Observation": "",
+              "OBS_CONF:Observation confidentiality": "F: Free",
+              "OBS_STATUS:Observation Status": "A: Normal value"
+            }
+          ]
+        },
+        {
+          "code": "DE",
+          "subject": "Germany",
+          "raw_value": 157.02315000000002,
+          "cardAndEMoney": 157.3383,
+          "eMoney": 0.31515,
+          "formula": "CT6C all card/e-money payments per inhabitant minus CT6C e-money payments per inhabitant",
+          "sourceRows": [
+            {
+              "STRUCTURE": "dataflow",
+              "STRUCTURE_ID": "BIS:WS_CPMI_CT1(1.0): CPMI comparative tables type 1",
+              "ACTION": "I",
+              "FREQ:Frequency": "A: Annual",
+              "REP_CTY:Reporting country": "DE: Germany",
+              "INDICATOR_CT:Indicator (comparative table)": "M: Cashless payments",
+              "MEASURE:Measure": "N: Number",
+              "UNIT_MEASURE:Unit of measure": "Q: Per inhabitant",
+              "INSTRUMENT_TYPE_CT:Instrument type (comparative table)": "E: Card and e-money payments, all",
+              "WITH_AND_DEP:Withdrawals and deposits": "Z: Not applicable",
+              "TERMINAL_TYPE_CT:Terminal type (comparative table)": "Z: Not applicable",
+              "CARD_TYPE:Card type": "Z: Not applicable",
+              "TIME_PERIOD:Time period or range": "2024",
+              "OBS_VALUE:Observation Value": "157.3383",
+              "UNIT_MULT:Unit Multiplier": "0: Units",
+              "TABLE:Table": "6c",
+              "TITLE_TS:Title (tseries level)": "Germany - Number of Cashless payments, All Card and e-money payments",
+              "DECIMALS:Decimals": "3: Three",
+              "COLLECTION:Collection Indicator": "S: Summed through period",
+              "AVAILABILITY:Availability": "A: All users",
+              "TIME_FORMAT:Time Format": "",
+              "OBS_PRE_BREAK:Pre-Break Observation": "",
+              "OBS_CONF:Observation confidentiality": "F: Free",
+              "OBS_STATUS:Observation Status": "A: Normal value"
+            },
+            {
+              "STRUCTURE": "dataflow",
+              "STRUCTURE_ID": "BIS:WS_CPMI_CT1(1.0): CPMI comparative tables type 1",
+              "ACTION": "I",
+              "FREQ:Frequency": "A: Annual",
+              "REP_CTY:Reporting country": "DE: Germany",
+              "INDICATOR_CT:Indicator (comparative table)": "M: Cashless payments",
+              "MEASURE:Measure": "N: Number",
+              "UNIT_MEASURE:Unit of measure": "Q: Per inhabitant",
+              "INSTRUMENT_TYPE_CT:Instrument type (comparative table)": "I: Card and e-money payments, e-money payments",
+              "WITH_AND_DEP:Withdrawals and deposits": "Z: Not applicable",
+              "TERMINAL_TYPE_CT:Terminal type (comparative table)": "Z: Not applicable",
+              "CARD_TYPE:Card type": "Z: Not applicable",
+              "TIME_PERIOD:Time period or range": "2024",
+              "OBS_VALUE:Observation Value": "0.31515",
+              "UNIT_MULT:Unit Multiplier": "0: Units",
+              "TABLE:Table": "6c",
+              "TITLE_TS:Title (tseries level)": "Germany - Number of Cashless payments, Card and e-money payments, e-money payments",
+              "DECIMALS:Decimals": "3: Three",
+              "COLLECTION:Collection Indicator": "S: Summed through period",
+              "AVAILABILITY:Availability": "A: All users",
+              "TIME_FORMAT:Time Format": "",
+              "OBS_PRE_BREAK:Pre-Break Observation": "",
+              "OBS_CONF:Observation confidentiality": "F: Free",
+              "OBS_STATUS:Observation Status": "A: Normal value"
+            }
+          ]
+        },
+        {
+          "code": "AU",
+          "subject": "Australia",
+          "raw_value": 570.3548,
+          "cardAndEMoney": 576.9268,
+          "eMoney": 6.572,
+          "formula": "CT6C all card/e-money payments per inhabitant minus CT6C e-money payments per inhabitant",
+          "sourceRows": [
+            {
+              "STRUCTURE": "dataflow",
+              "STRUCTURE_ID": "BIS:WS_CPMI_CT1(1.0): CPMI comparative tables type 1",
+              "ACTION": "I",
+              "FREQ:Frequency": "A: Annual",
+              "REP_CTY:Reporting country": "AU: Australia",
+              "INDICATOR_CT:Indicator (comparative table)": "M: Cashless payments",
+              "MEASURE:Measure": "N: Number",
+              "UNIT_MEASURE:Unit of measure": "Q: Per inhabitant",
+              "INSTRUMENT_TYPE_CT:Instrument type (comparative table)": "E: Card and e-money payments, all",
+              "WITH_AND_DEP:Withdrawals and deposits": "Z: Not applicable",
+              "TERMINAL_TYPE_CT:Terminal type (comparative table)": "Z: Not applicable",
+              "CARD_TYPE:Card type": "Z: Not applicable",
+              "TIME_PERIOD:Time period or range": "2024",
+              "OBS_VALUE:Observation Value": "576.9268",
+              "UNIT_MULT:Unit Multiplier": "0: Units",
+              "TABLE:Table": "6c",
+              "TITLE_TS:Title (tseries level)": "Australia - Number of Cashless payments, All Card and e-money payments",
+              "DECIMALS:Decimals": "3: Three",
+              "COLLECTION:Collection Indicator": "S: Summed through period",
+              "AVAILABILITY:Availability": "A: All users",
+              "TIME_FORMAT:Time Format": "",
+              "OBS_PRE_BREAK:Pre-Break Observation": "",
+              "OBS_CONF:Observation confidentiality": "F: Free",
+              "OBS_STATUS:Observation Status": "A: Normal value"
+            },
+            {
+              "STRUCTURE": "dataflow",
+              "STRUCTURE_ID": "BIS:WS_CPMI_CT1(1.0): CPMI comparative tables type 1",
+              "ACTION": "I",
+              "FREQ:Frequency": "A: Annual",
+              "REP_CTY:Reporting country": "AU: Australia",
+              "INDICATOR_CT:Indicator (comparative table)": "M: Cashless payments",
+              "MEASURE:Measure": "N: Number",
+              "UNIT_MEASURE:Unit of measure": "Q: Per inhabitant",
+              "INSTRUMENT_TYPE_CT:Instrument type (comparative table)": "I: Card and e-money payments, e-money payments",
+              "WITH_AND_DEP:Withdrawals and deposits": "Z: Not applicable",
+              "TERMINAL_TYPE_CT:Terminal type (comparative table)": "Z: Not applicable",
+              "CARD_TYPE:Card type": "Z: Not applicable",
+              "TIME_PERIOD:Time period or range": "2024",
+              "OBS_VALUE:Observation Value": "6.572",
+              "UNIT_MULT:Unit Multiplier": "0: Units",
+              "TABLE:Table": "6c",
+              "TITLE_TS:Title (tseries level)": "Australia - Number of Cashless payments, Card and e-money payments, e-money payments",
+              "DECIMALS:Decimals": "3: Three",
+              "COLLECTION:Collection Indicator": "S: Summed through period",
+              "AVAILABILITY:Availability": "A: All users",
+              "TIME_FORMAT:Time Format": "",
+              "OBS_PRE_BREAK:Pre-Break Observation": "",
+              "OBS_CONF:Observation confidentiality": "F: Free",
+              "OBS_STATUS:Observation Status": "A: Normal value"
+            }
+          ]
+        },
+        {
+          "code": "FR",
+          "subject": "France",
+          "raw_value": 312.8802,
+          "cardAndEMoney": 314.3589,
+          "eMoney": 1.4787,
+          "formula": "CT6C all card/e-money payments per inhabitant minus CT6C e-money payments per inhabitant",
+          "sourceRows": [
+            {
+              "STRUCTURE": "dataflow",
+              "STRUCTURE_ID": "BIS:WS_CPMI_CT1(1.0): CPMI comparative tables type 1",
+              "ACTION": "I",
+              "FREQ:Frequency": "A: Annual",
+              "REP_CTY:Reporting country": "FR: France",
+              "INDICATOR_CT:Indicator (comparative table)": "M: Cashless payments",
+              "MEASURE:Measure": "N: Number",
+              "UNIT_MEASURE:Unit of measure": "Q: Per inhabitant",
+              "INSTRUMENT_TYPE_CT:Instrument type (comparative table)": "E: Card and e-money payments, all",
+              "WITH_AND_DEP:Withdrawals and deposits": "Z: Not applicable",
+              "TERMINAL_TYPE_CT:Terminal type (comparative table)": "Z: Not applicable",
+              "CARD_TYPE:Card type": "Z: Not applicable",
+              "TIME_PERIOD:Time period or range": "2024",
+              "OBS_VALUE:Observation Value": "314.3589",
+              "UNIT_MULT:Unit Multiplier": "0: Units",
+              "TABLE:Table": "6c",
+              "TITLE_TS:Title (tseries level)": "France - Number of Cashless payments, All Card and e-money payments",
+              "DECIMALS:Decimals": "3: Three",
+              "COLLECTION:Collection Indicator": "S: Summed through period",
+              "AVAILABILITY:Availability": "A: All users",
+              "TIME_FORMAT:Time Format": "",
+              "OBS_PRE_BREAK:Pre-Break Observation": "",
+              "OBS_CONF:Observation confidentiality": "F: Free",
+              "OBS_STATUS:Observation Status": "A: Normal value"
+            },
+            {
+              "STRUCTURE": "dataflow",
+              "STRUCTURE_ID": "BIS:WS_CPMI_CT1(1.0): CPMI comparative tables type 1",
+              "ACTION": "I",
+              "FREQ:Frequency": "A: Annual",
+              "REP_CTY:Reporting country": "FR: France",
+              "INDICATOR_CT:Indicator (comparative table)": "M: Cashless payments",
+              "MEASURE:Measure": "N: Number",
+              "UNIT_MEASURE:Unit of measure": "Q: Per inhabitant",
+              "INSTRUMENT_TYPE_CT:Instrument type (comparative table)": "I: Card and e-money payments, e-money payments",
+              "WITH_AND_DEP:Withdrawals and deposits": "Z: Not applicable",
+              "TERMINAL_TYPE_CT:Terminal type (comparative table)": "Z: Not applicable",
+              "CARD_TYPE:Card type": "Z: Not applicable",
+              "TIME_PERIOD:Time period or range": "2024",
+              "OBS_VALUE:Observation Value": "1.4787",
+              "UNIT_MULT:Unit Multiplier": "0: Units",
+              "TABLE:Table": "6c",
+              "TITLE_TS:Title (tseries level)": "France - Number of Cashless payments, Card and e-money payments, e-money payments",
+              "DECIMALS:Decimals": "3: Three",
+              "COLLECTION:Collection Indicator": "S: Summed through period",
+              "AVAILABILITY:Availability": "A: All users",
+              "TIME_FORMAT:Time Format": "",
+              "OBS_PRE_BREAK:Pre-Break Observation": "",
+              "OBS_CONF:Observation confidentiality": "F: Free",
+              "OBS_STATUS:Observation Status": "A: Normal value"
+            }
+          ]
+        },
+        {
+          "code": "ES",
+          "subject": "Spain",
+          "raw_value": 240.4164,
+          "cardAndEMoney": 246.1852,
+          "eMoney": 5.7688,
+          "formula": "CT6C all card/e-money payments per inhabitant minus CT6C e-money payments per inhabitant",
+          "sourceRows": [
+            {
+              "STRUCTURE": "dataflow",
+              "STRUCTURE_ID": "BIS:WS_CPMI_CT1(1.0): CPMI comparative tables type 1",
+              "ACTION": "I",
+              "FREQ:Frequency": "A: Annual",
+              "REP_CTY:Reporting country": "ES: Spain",
+              "INDICATOR_CT:Indicator (comparative table)": "M: Cashless payments",
+              "MEASURE:Measure": "N: Number",
+              "UNIT_MEASURE:Unit of measure": "Q: Per inhabitant",
+              "INSTRUMENT_TYPE_CT:Instrument type (comparative table)": "E: Card and e-money payments, all",
+              "WITH_AND_DEP:Withdrawals and deposits": "Z: Not applicable",
+              "TERMINAL_TYPE_CT:Terminal type (comparative table)": "Z: Not applicable",
+              "CARD_TYPE:Card type": "Z: Not applicable",
+              "TIME_PERIOD:Time period or range": "2024",
+              "OBS_VALUE:Observation Value": "246.1852",
+              "UNIT_MULT:Unit Multiplier": "0: Units",
+              "TABLE:Table": "6c",
+              "TITLE_TS:Title (tseries level)": "Spain - Number of Cashless payments, All Card and e-money payments",
+              "DECIMALS:Decimals": "3: Three",
+              "COLLECTION:Collection Indicator": "S: Summed through period",
+              "AVAILABILITY:Availability": "A: All users",
+              "TIME_FORMAT:Time Format": "",
+              "OBS_PRE_BREAK:Pre-Break Observation": "",
+              "OBS_CONF:Observation confidentiality": "F: Free",
+              "OBS_STATUS:Observation Status": "A: Normal value"
+            },
+            {
+              "STRUCTURE": "dataflow",
+              "STRUCTURE_ID": "BIS:WS_CPMI_CT1(1.0): CPMI comparative tables type 1",
+              "ACTION": "I",
+              "FREQ:Frequency": "A: Annual",
+              "REP_CTY:Reporting country": "ES: Spain",
+              "INDICATOR_CT:Indicator (comparative table)": "M: Cashless payments",
+              "MEASURE:Measure": "N: Number",
+              "UNIT_MEASURE:Unit of measure": "Q: Per inhabitant",
+              "INSTRUMENT_TYPE_CT:Instrument type (comparative table)": "I: Card and e-money payments, e-money payments",
+              "WITH_AND_DEP:Withdrawals and deposits": "Z: Not applicable",
+              "TERMINAL_TYPE_CT:Terminal type (comparative table)": "Z: Not applicable",
+              "CARD_TYPE:Card type": "Z: Not applicable",
+              "TIME_PERIOD:Time period or range": "2024",
+              "OBS_VALUE:Observation Value": "5.7688",
+              "UNIT_MULT:Unit Multiplier": "0: Units",
+              "TABLE:Table": "6c",
+              "TITLE_TS:Title (tseries level)": "Spain - Number of Cashless payments, Card and e-money payments, e-money payments",
+              "DECIMALS:Decimals": "3: Three",
+              "COLLECTION:Collection Indicator": "S: Summed through period",
+              "AVAILABILITY:Availability": "A: All users",
+              "TIME_FORMAT:Time Format": "",
+              "OBS_PRE_BREAK:Pre-Break Observation": "",
+              "OBS_CONF:Observation confidentiality": "F: Free",
+              "OBS_STATUS:Observation Status": "A: Normal value"
+            }
+          ]
+        },
+        {
+          "code": "CH",
+          "subject": "Switzerland",
+          "raw_value": 285.15880000000004,
+          "cardAndEMoney": 295.5538,
+          "eMoney": 10.395,
+          "formula": "CT6C all card/e-money payments per inhabitant minus CT6C e-money payments per inhabitant",
+          "sourceRows": [
+            {
+              "STRUCTURE": "dataflow",
+              "STRUCTURE_ID": "BIS:WS_CPMI_CT1(1.0): CPMI comparative tables type 1",
+              "ACTION": "I",
+              "FREQ:Frequency": "A: Annual",
+              "REP_CTY:Reporting country": "CH: Switzerland",
+              "INDICATOR_CT:Indicator (comparative table)": "M: Cashless payments",
+              "MEASURE:Measure": "N: Number",
+              "UNIT_MEASURE:Unit of measure": "Q: Per inhabitant",
+              "INSTRUMENT_TYPE_CT:Instrument type (comparative table)": "E: Card and e-money payments, all",
+              "WITH_AND_DEP:Withdrawals and deposits": "Z: Not applicable",
+              "TERMINAL_TYPE_CT:Terminal type (comparative table)": "Z: Not applicable",
+              "CARD_TYPE:Card type": "Z: Not applicable",
+              "TIME_PERIOD:Time period or range": "2024",
+              "OBS_VALUE:Observation Value": "295.5538",
+              "UNIT_MULT:Unit Multiplier": "0: Units",
+              "TABLE:Table": "6c",
+              "TITLE_TS:Title (tseries level)": "Switzerland - Number of Cashless payments, All Card and e-money payments",
+              "DECIMALS:Decimals": "3: Three",
+              "COLLECTION:Collection Indicator": "S: Summed through period",
+              "AVAILABILITY:Availability": "A: All users",
+              "TIME_FORMAT:Time Format": "",
+              "OBS_PRE_BREAK:Pre-Break Observation": "",
+              "OBS_CONF:Observation confidentiality": "F: Free",
+              "OBS_STATUS:Observation Status": "A: Normal value"
+            },
+            {
+              "STRUCTURE": "dataflow",
+              "STRUCTURE_ID": "BIS:WS_CPMI_CT1(1.0): CPMI comparative tables type 1",
+              "ACTION": "I",
+              "FREQ:Frequency": "A: Annual",
+              "REP_CTY:Reporting country": "CH: Switzerland",
+              "INDICATOR_CT:Indicator (comparative table)": "M: Cashless payments",
+              "MEASURE:Measure": "N: Number",
+              "UNIT_MEASURE:Unit of measure": "Q: Per inhabitant",
+              "INSTRUMENT_TYPE_CT:Instrument type (comparative table)": "I: Card and e-money payments, e-money payments",
+              "WITH_AND_DEP:Withdrawals and deposits": "Z: Not applicable",
+              "TERMINAL_TYPE_CT:Terminal type (comparative table)": "Z: Not applicable",
+              "CARD_TYPE:Card type": "Z: Not applicable",
+              "TIME_PERIOD:Time period or range": "2024",
+              "OBS_VALUE:Observation Value": "10.395",
+              "UNIT_MULT:Unit Multiplier": "0: Units",
+              "TABLE:Table": "6c",
+              "TITLE_TS:Title (tseries level)": "Switzerland - Number of Cashless payments, Card and e-money payments, e-money payments",
+              "DECIMALS:Decimals": "3: Three",
+              "COLLECTION:Collection Indicator": "S: Summed through period",
+              "AVAILABILITY:Availability": "A: All users",
+              "TIME_FORMAT:Time Format": "",
+              "OBS_PRE_BREAK:Pre-Break Observation": "",
+              "OBS_CONF:Observation confidentiality": "F: Free",
+              "OBS_STATUS:Observation Status": "A: Normal value"
+            }
+          ]
+        },
+        {
+          "code": "SG",
+          "subject": "Singapore",
+          "raw_value": 378.6073,
+          "cardAndEMoney": 715.8097,
+          "eMoney": 337.2024,
+          "formula": "CT6C all card/e-money payments per inhabitant minus CT6C e-money payments per inhabitant",
+          "sourceRows": [
+            {
+              "STRUCTURE": "dataflow",
+              "STRUCTURE_ID": "BIS:WS_CPMI_CT1(1.0): CPMI comparative tables type 1",
+              "ACTION": "I",
+              "FREQ:Frequency": "A: Annual",
+              "REP_CTY:Reporting country": "SG: Singapore",
+              "INDICATOR_CT:Indicator (comparative table)": "M: Cashless payments",
+              "MEASURE:Measure": "N: Number",
+              "UNIT_MEASURE:Unit of measure": "Q: Per inhabitant",
+              "INSTRUMENT_TYPE_CT:Instrument type (comparative table)": "E: Card and e-money payments, all",
+              "WITH_AND_DEP:Withdrawals and deposits": "Z: Not applicable",
+              "TERMINAL_TYPE_CT:Terminal type (comparative table)": "Z: Not applicable",
+              "CARD_TYPE:Card type": "Z: Not applicable",
+              "TIME_PERIOD:Time period or range": "2024",
+              "OBS_VALUE:Observation Value": "715.8097",
+              "UNIT_MULT:Unit Multiplier": "0: Units",
+              "TABLE:Table": "6c",
+              "TITLE_TS:Title (tseries level)": "Singapore - Number of Cashless payments, All Card and e-money payments",
+              "DECIMALS:Decimals": "3: Three",
+              "COLLECTION:Collection Indicator": "S: Summed through period",
+              "AVAILABILITY:Availability": "A: All users",
+              "TIME_FORMAT:Time Format": "",
+              "OBS_PRE_BREAK:Pre-Break Observation": "",
+              "OBS_CONF:Observation confidentiality": "F: Free",
+              "OBS_STATUS:Observation Status": "A: Normal value"
+            },
+            {
+              "STRUCTURE": "dataflow",
+              "STRUCTURE_ID": "BIS:WS_CPMI_CT1(1.0): CPMI comparative tables type 1",
+              "ACTION": "I",
+              "FREQ:Frequency": "A: Annual",
+              "REP_CTY:Reporting country": "SG: Singapore",
+              "INDICATOR_CT:Indicator (comparative table)": "M: Cashless payments",
+              "MEASURE:Measure": "N: Number",
+              "UNIT_MEASURE:Unit of measure": "Q: Per inhabitant",
+              "INSTRUMENT_TYPE_CT:Instrument type (comparative table)": "I: Card and e-money payments, e-money payments",
+              "WITH_AND_DEP:Withdrawals and deposits": "Z: Not applicable",
+              "TERMINAL_TYPE_CT:Terminal type (comparative table)": "Z: Not applicable",
+              "CARD_TYPE:Card type": "Z: Not applicable",
+              "TIME_PERIOD:Time period or range": "2024",
+              "OBS_VALUE:Observation Value": "337.2024",
+              "UNIT_MULT:Unit Multiplier": "0: Units",
+              "TABLE:Table": "6c",
+              "TITLE_TS:Title (tseries level)": "Singapore - Number of Cashless payments, Card and e-money payments, e-money payments",
+              "DECIMALS:Decimals": "3: Three",
+              "COLLECTION:Collection Indicator": "S: Summed through period",
+              "AVAILABILITY:Availability": "A: All users",
+              "TIME_FORMAT:Time Format": "",
+              "OBS_PRE_BREAK:Pre-Break Observation": "",
+              "OBS_CONF:Observation confidentiality": "F: Free",
+              "OBS_STATUS:Observation Status": "A: Normal value"
+            }
+          ]
+        },
+        {
+          "code": "IT",
+          "subject": "Italy",
+          "raw_value": 140.1493,
+          "cardAndEMoney": 181.5235,
+          "eMoney": 41.3742,
+          "formula": "CT6C all card/e-money payments per inhabitant minus CT6C e-money payments per inhabitant",
+          "sourceRows": [
+            {
+              "STRUCTURE": "dataflow",
+              "STRUCTURE_ID": "BIS:WS_CPMI_CT1(1.0): CPMI comparative tables type 1",
+              "ACTION": "I",
+              "FREQ:Frequency": "A: Annual",
+              "REP_CTY:Reporting country": "IT: Italy",
+              "INDICATOR_CT:Indicator (comparative table)": "M: Cashless payments",
+              "MEASURE:Measure": "N: Number",
+              "UNIT_MEASURE:Unit of measure": "Q: Per inhabitant",
+              "INSTRUMENT_TYPE_CT:Instrument type (comparative table)": "E: Card and e-money payments, all",
+              "WITH_AND_DEP:Withdrawals and deposits": "Z: Not applicable",
+              "TERMINAL_TYPE_CT:Terminal type (comparative table)": "Z: Not applicable",
+              "CARD_TYPE:Card type": "Z: Not applicable",
+              "TIME_PERIOD:Time period or range": "2024",
+              "OBS_VALUE:Observation Value": "181.5235",
+              "UNIT_MULT:Unit Multiplier": "0: Units",
+              "TABLE:Table": "6c",
+              "TITLE_TS:Title (tseries level)": "Italy - Number of Cashless payments, All Card and e-money payments",
+              "DECIMALS:Decimals": "3: Three",
+              "COLLECTION:Collection Indicator": "S: Summed through period",
+              "AVAILABILITY:Availability": "A: All users",
+              "TIME_FORMAT:Time Format": "",
+              "OBS_PRE_BREAK:Pre-Break Observation": "",
+              "OBS_CONF:Observation confidentiality": "F: Free",
+              "OBS_STATUS:Observation Status": "A: Normal value"
+            },
+            {
+              "STRUCTURE": "dataflow",
+              "STRUCTURE_ID": "BIS:WS_CPMI_CT1(1.0): CPMI comparative tables type 1",
+              "ACTION": "I",
+              "FREQ:Frequency": "A: Annual",
+              "REP_CTY:Reporting country": "IT: Italy",
+              "INDICATOR_CT:Indicator (comparative table)": "M: Cashless payments",
+              "MEASURE:Measure": "N: Number",
+              "UNIT_MEASURE:Unit of measure": "Q: Per inhabitant",
+              "INSTRUMENT_TYPE_CT:Instrument type (comparative table)": "I: Card and e-money payments, e-money payments",
+              "WITH_AND_DEP:Withdrawals and deposits": "Z: Not applicable",
+              "TERMINAL_TYPE_CT:Terminal type (comparative table)": "Z: Not applicable",
+              "CARD_TYPE:Card type": "Z: Not applicable",
+              "TIME_PERIOD:Time period or range": "2024",
+              "OBS_VALUE:Observation Value": "41.3742",
+              "UNIT_MULT:Unit Multiplier": "0: Units",
+              "TABLE:Table": "6c",
+              "TITLE_TS:Title (tseries level)": "Italy - Number of Cashless payments, Card and e-money payments, e-money payments",
+              "DECIMALS:Decimals": "3: Three",
+              "COLLECTION:Collection Indicator": "S: Summed through period",
+              "AVAILABILITY:Availability": "A: All users",
+              "TIME_FORMAT:Time Format": "",
+              "OBS_PRE_BREAK:Pre-Break Observation": "",
+              "OBS_CONF:Observation confidentiality": "F: Free",
+              "OBS_STATUS:Observation Status": "A: Normal value"
+            }
+          ]
+        }
+      ],
+      "latestPeriodCheck": "Bulk data ends 2024; corroborating BIS Red Book publication says April2026 release is 2024 statistics. No 2025 observation substituted.",
+      "definition": "Card counts, not monetary values; excludes e-money, cash withdrawals, and account transfers."
+    },
+    "3": {
+      "sourceFile": "currency-current-iso4217.xml",
+      "publisherDate": {
+        "Pblshd": "2026-09-17"
+      },
+      "matchedISO": [
+        {
+          "CtryNm": "AUSTRALIA",
+          "CcyNm": "Australian Dollar",
+          "Ccy": "AUD",
+          "CcyNbr": "036",
+          "CcyMnrUnts": "2"
+        },
+        {
+          "CtryNm": "CANADA",
+          "CcyNm": "Canadian Dollar",
+          "Ccy": "CAD",
+          "CcyNbr": "124",
+          "CcyMnrUnts": "2"
+        },
+        {
+          "CtryNm": "NEW ZEALAND",
+          "CcyNm": "New Zealand Dollar",
+          "Ccy": "NZD",
+          "CcyNbr": "554",
+          "CcyMnrUnts": "2"
+        },
+        {
+          "CtryNm": "SINGAPORE",
+          "CcyNm": "Singapore Dollar",
+          "Ccy": "SGD",
+          "CcyNbr": "702",
+          "CcyMnrUnts": "2"
+        },
+        {
+          "CtryNm": "SWITZERLAND",
+          "CcyNm": "Swiss Franc",
+          "Ccy": "CHF",
+          "CcyNbr": "756",
+          "CcyMnrUnts": "2"
+        },
+        {
+          "CtryNm": "SWITZERLAND",
+          "CcyNm": "WIR Euro",
+          "Ccy": "CHE",
+          "CcyNbr": "947",
+          "CcyMnrUnts": "2"
+        },
+        {
+          "CtryNm": "SWITZERLAND",
+          "CcyNm": "WIR Franc",
+          "Ccy": "CHW",
+          "CcyNbr": "948",
+          "CcyMnrUnts": "2"
+        }
+      ]
+    },
+    "4": {
+      "period": "2026-12-17",
+      "sourceFile": "imf-fx-december-2026.html",
+      "records": [
+        {
+          "code": "KW",
+          "subject": "Kuwaiti dinar",
+          "raw_value": 3.2237266279819474,
+          "unit": "US dollars per one unit"
+        },
+        {
+          "code": "GB",
+          "subject": "British pound",
+          "raw_value": 1.27325,
+          "unit": "US dollars per one unit"
+        },
+        {
+          "code": "CH",
+          "subject": "Swiss franc",
+          "raw_value": 1.1507612285526876,
+          "unit": "US dollars per one unit"
+        },
+        {
+          "code": "JP",
+          "subject": "Japanese yen",
+          "raw_value": 0.006171315724512467,
+          "unit": "US dollars per one unit"
+        }
+      ],
+      "cutoff": "Kuwait missing18Dec; use latest complete17Dec for all4."
+    },
+    "5": {
+      "sourceFile": "currency-current-iso4217.xml",
+      "publisherDate": {
+        "Pblshd": "2026-09-17"
+      },
+      "wholePoolEntryCount": 280,
+      "qualifyingCurrencyEntries": [
+        {
+          "CtryNm": "ARGENTINA",
+          "CcyNm": "Argentine Peso",
+          "Ccy": "ARS",
+          "CcyNbr": "032",
+          "CcyMnrUnts": "2"
+        },
+        {
+          "CtryNm": "CHILE",
+          "CcyNm": "Chilean Peso",
+          "Ccy": "CLP",
+          "CcyNbr": "152",
+          "CcyMnrUnts": "0"
+        },
+        {
+          "CtryNm": "COLOMBIA",
+          "CcyNm": "Colombian Peso",
+          "Ccy": "COP",
+          "CcyNbr": "170",
+          "CcyMnrUnts": "2"
+        },
+        {
+          "CtryNm": "CUBA",
+          "CcyNm": "Cuban Peso",
+          "Ccy": "CUP",
+          "CcyNbr": "192",
+          "CcyMnrUnts": "2"
+        },
+        {
+          "CtryNm": "DOMINICAN REPUBLIC (THE)",
+          "CcyNm": "Dominican Peso",
+          "Ccy": "DOP",
+          "CcyNbr": "214",
+          "CcyMnrUnts": "2"
+        },
+        {
+          "CtryNm": "MEXICO",
+          "CcyNm": "Mexican Peso",
+          "Ccy": "MXN",
+          "CcyNbr": "484",
+          "CcyMnrUnts": "2"
+        },
+        {
+          "CtryNm": "PHILIPPINES (THE)",
+          "CcyNm": "Philippine Peso",
+          "Ccy": "PHP",
+          "CcyNbr": "608",
+          "CcyMnrUnts": "2"
+        },
+        {
+          "CtryNm": "URUGUAY",
+          "CcyNm": "Peso Uruguayo",
+          "Ccy": "UYU",
+          "CcyNbr": "858",
+          "CcyMnrUnts": "2"
+        },
+        {
+          "CtryNm": "URUGUAY",
+          "CcyNm": "Uruguay Peso en Unidades Indexadas (UI)",
+          "Ccy": "UYI",
+          "CcyNbr": "940",
+          "CcyMnrUnts": "0"
+        }
+      ],
+      "distinctCountries": [
+        "ARGENTINA",
+        "CHILE",
+        "COLOMBIA",
+        "CUBA",
+        "DOMINICAN REPUBLIC (THE)",
+        "MEXICO",
+        "PHILIPPINES (THE)",
+        "URUGUAY"
+      ],
+      "coverage": "Full current ISO list scanned; exactly8 distinct peso-country entries. Two Uruguay units deduplicated by country.",
+      "continents": "UN M49 macro-continents; Caribbean/Mexico grouped North America.",
+      "eligiblePool": [
+        [
+          "AR",
+          "Argentina",
+          "Peso",
+          "South America"
+        ],
+        [
+          "CL",
+          "Chile",
+          "Peso",
+          "South America"
+        ],
+        [
+          "CO",
+          "Colombia",
+          "Peso",
+          "South America"
+        ],
+        [
+          "CU",
+          "Cuba",
+          "Peso",
+          "North America"
+        ],
+        [
+          "DO",
+          "Dominican Republic",
+          "Peso",
+          "North America"
+        ],
+        [
+          "MX",
+          "Mexico",
+          "Peso",
+          "North America"
+        ],
+        [
+          "PH",
+          "Philippines",
+          "Peso",
+          "Asia"
+        ],
+        [
+          "UY",
+          "Uruguay",
+          "Peso",
+          "South America"
+        ]
+      ]
+    }
+  },
+  "selfReview": {
+    "themeFit": "Exchange rates, spending by card, currency families, currency-unit values and peso-country recall all concern everyday money across countries.",
+    "opener1Clue": "Many yen/won per dollar versus roughly1–2 Canadian/NZ/Singapore dollars; Canada and Singapore make percentages or banknotes/person less plausible.",
+    "opener2Clue": "Hundreds of annual card payments in Sweden/Korea fit cashless daily habits; hundreds of physical cards each would not. Low India card use is distinguished from its bank-transfer/UPI activity.",
+    "secondMCIsFiller": false,
+    "fourRoundsBetter": "No automatic cut: Q2 adds payment behaviour to exchange values. Independent casual review still required.",
+    "rankingDecision": "Yen provides a familiar small-unit anchor; pound versus Swiss franc is a real middle comparison, with dinar less familiar at the top. Rates are not repeated wholesale from Q1.",
+    "boardStarts": [
+      "Mexico",
+      "Argentina",
+      "Chile"
+    ],
+    "harderFifth": "Colombia/Cuba/Uruguay or Philippines after the familiar Latin American starts; not empirically tested.",
+    "temptingMiss": "Peru or Spain",
+    "earlyBoardCountryMentions": [],
+    "holds": [
+      "Independent editorial and factual review pending.",
+      "Actual phone/desktop UI playtest owned by root, not performed here.",
+      "Q1 inverse-rate choice is intentionally close; source date and direction must remain clear after reveal.",
+      "Q2 is derived from two BIS series, not a direct national-survey habit; do not call it average number of cards owned."
+    ],
+    "roundByRoundCriticalPass": [
+      "Q1 is a real quote-direction decision with yen/won versus dollar-currency magnitudes. Canada/Singapore separate exchange units from inflation or banknotes.",
+      "Q2 asks payments behaviour, distinct from exchange value. India bank transfers are excluded, which makes the reveal useful but the definition must stay clear.",
+      "Dollar-country exception is approachable; Switzerland is a recognizable franc case.",
+      "Pound versus franc is a real dated middle comparison; yen is a familiar low-unit anchor and Kuwaiti dinar less familiar.",
+      "Eight current peso countries form a complete natural set. Mexico/Argentina/Chile offer starts; Philippines, Cuba, Colombia, Uruguay or DominicanRepublic can supply a fifth; Peru is a plausible miss."
+    ]
+  },
+  "payloadSha256": "a39d999511fb1cbf9512b52d7b146164df0205faed02d8878d52cc9181c2ac4b",
+  "copyPolish": "polish_additional.py: publisher names and player-facing copy; source extraction and answer data retained.",
+  "novelty": {
+    "decision": "No exact metric/board repeat found in current checkout or read-only library search.",
+    "matches": "Shared LatinAmerican board names occur in population boards; currency/payment facts are different. US-note and euro historical questions are distinct.",
+    "rejected": "No generic GDP/wealth table used."
+  },
+  "periodSummary": [
+    "Exchange rates:18December2026; ranking17December2026 (latest common fix)",
+    "Card use:2024, latest complete April2026 BIS comparison",
+    "ISO4217 current list:17September2026"
+  ]
+}

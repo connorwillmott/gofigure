@@ -1,0 +1,324 @@
+{
+  "id": "MLB-SEASON-2017",
+  "revision": 2,
+  "theme": "The 2017 Season",
+  "entity": "player",
+  "entities": "players",
+  "playerCatalog": "players/mlb-season-2017.json",
+  "questions": [
+    {
+      "type": "choice",
+      "answer": "Stolen bases",
+      "rows": [
+        [
+          "",
+          "Trea Turner",
+          "46"
+        ],
+        [
+          "",
+          "Chris Taylor",
+          "17"
+        ],
+        [
+          "",
+          "Carlos Correa",
+          "2"
+        ]
+      ],
+      "year": 2017,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=season&group=hitting&season=2017&sportIds=1&gameType=R&limit=5000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "questionNote": "MLB · 2017 regular season",
+      "detail": "MLB · 2017 regular season",
+      "options": [
+        "Stolen bases",
+        "Home runs",
+        "Doubles",
+        "Walks"
+      ],
+      "sourceQuery": "mlb-season-2017-hitting",
+      "statKey": "stolenBases",
+      "playerIds": [
+        607208,
+        621035,
+        621043
+      ],
+      "alternativeStats": {
+        "homeRuns": [
+          11,
+          21,
+          24
+        ],
+        "doubles": [
+          24,
+          34,
+          25
+        ],
+        "baseOnBalls": [
+          30,
+          50,
+          53
+        ]
+      },
+      "sourceArtifact": "drafts/requested-themes-2026-12-19/sources/mlb/mlb-season-2017-hitting.json.gz"
+    },
+    {
+      "type": "choice",
+      "answer": "Wins",
+      "rows": [
+        [
+          "",
+          "Clayton Kershaw",
+          "18"
+        ],
+        [
+          "",
+          "Kenley Jansen",
+          "5"
+        ],
+        [
+          "",
+          "Carlos Rodón",
+          "2"
+        ]
+      ],
+      "year": 2017,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=season&group=pitching&season=2017&sportIds=1&gameType=R&limit=5000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "questionNote": "MLB · 2017 regular season",
+      "detail": "MLB · 2017 regular season",
+      "options": [
+        "Wins",
+        "Saves",
+        "Starts",
+        "Losses"
+      ],
+      "sourceQuery": "mlb-season-2017-pitching",
+      "statKey": "p_wins",
+      "playerIds": [
+        477132,
+        445276,
+        607074
+      ],
+      "alternativeStats": {
+        "p_saves": [
+          0,
+          41,
+          0
+        ],
+        "p_gamesStarted": [
+          27,
+          0,
+          12
+        ],
+        "p_losses": [
+          4,
+          0,
+          5
+        ]
+      },
+      "sourceArtifact": "drafts/requested-themes-2026-12-19/sources/mlb/mlb-season-2017-pitching.json.gz"
+    },
+    {
+      "type": "odd-one-out",
+      "answer": "Hits",
+      "rows": [
+        [
+          "",
+          "Jose Altuve",
+          "204"
+        ],
+        [
+          "",
+          "Eric Hosmer",
+          "192"
+        ],
+        [
+          "",
+          "Robinson Canó",
+          "166"
+        ],
+        [
+          "",
+          "Buster Posey",
+          "158"
+        ]
+      ],
+      "year": 2017,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=season&group=hitting&season=2017&sportIds=1&gameType=R&limit=5000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "questionNote": "MLB · 2017 regular season",
+      "detail": "MLB · 2017 regular season",
+      "options": [],
+      "sourceQuery": "mlb-season-2017-hitting",
+      "statKey": "hits",
+      "playerIds": [
+        514888,
+        543333,
+        429664,
+        457763
+      ],
+      "oddPrompt": "Who had the fewest?",
+      "oddThreshold": "158",
+      "oddOut": {
+        "country": "Josh Reddick",
+        "flag": "",
+        "value": "150",
+        "rank": 5
+      },
+      "oddPlayerId": 502210,
+      "entityPlural": "players",
+      "sourceArtifact": "drafts/requested-themes-2026-12-19/sources/mlb/mlb-season-2017-hitting.json.gz",
+      "comparisonPrompt": "Who had the fewest?",
+      "comparisonOrderLabel": "Highest to lowest"
+    },
+    {
+      "type": "ranking",
+      "answer": "Pitching appearances",
+      "rows": [
+        [
+          "",
+          "Brad Peacock",
+          "34"
+        ],
+        [
+          "",
+          "Michael Wacha",
+          "30"
+        ],
+        [
+          "",
+          "Sonny Gray",
+          "27"
+        ],
+        [
+          "",
+          "Dallas Keuchel",
+          "23"
+        ]
+      ],
+      "year": 2017,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=season&group=pitching&season=2017&sportIds=1&gameType=R&limit=5000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "questionNote": "MLB · 2017 regular season",
+      "detail": "MLB · 2017 regular season",
+      "options": [],
+      "sourceQuery": "mlb-season-2017-pitching",
+      "statKey": "p_gamesPlayed",
+      "playerIds": [
+        502748,
+        608379,
+        543243,
+        572971
+      ],
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "rankingTitle": "Pitching appearances · MLB · 2017 regular season",
+      "rankingPrompt": "Rank from highest to lowest",
+      "sourceArtifact": "drafts/requested-themes-2026-12-19/sources/mlb/mlb-season-2017-pitching.json.gz"
+    },
+    {
+      "type": "country-board",
+      "answer": "Total bases",
+      "rows": [
+        [
+          "",
+          "Charlie Blackmon",
+          "387",
+          1
+        ],
+        [
+          "",
+          "Giancarlo Stanton",
+          "377",
+          2
+        ],
+        [
+          "",
+          "Nolan Arenado",
+          "355",
+          3
+        ],
+        [
+          "",
+          "José Abreu",
+          "343",
+          4
+        ],
+        [
+          "",
+          "José Ramírez",
+          "341",
+          5
+        ],
+        [
+          "",
+          "Aaron Judge",
+          "340",
+          6
+        ],
+        [
+          "",
+          "Marcell Ozuna",
+          "336",
+          7
+        ],
+        [
+          "",
+          "Francisco Lindor",
+          "329",
+          8
+        ]
+      ],
+      "year": 2017,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=season&group=hitting&season=2017&sportIds=1&gameType=R&limit=5000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "questionNote": "MLB · 2017 regular season",
+      "detail": "MLB · 2017 regular season",
+      "options": [],
+      "sourceQuery": "mlb-season-2017-hitting",
+      "statKey": "totalBases",
+      "playerIds": [
+        453568,
+        519317,
+        571448,
+        547989,
+        608070,
+        592450,
+        542303,
+        596019
+      ],
+      "boardLimit": 8,
+      "boardTitle": "Top 8 MLB players · total bases · MLB · 2017 regular season",
+      "prompt": "Name up to five of the top 8 MLB players for total bases in 2017.",
+      "suggestions": false,
+      "entityPlural": "players",
+      "maxGuesses": 5,
+      "boardHintNote": "All ties at the cutoff are included.",
+      "sourceArtifact": "drafts/requested-themes-2026-12-19/sources/mlb/mlb-season-2017-hitting.json.gz"
+    }
+  ],
+  "aliases": {
+    "albert almora": "albert almora jr",
+    "carl edwards": "carl edwards jr",
+    "dwight smith": "dwight smith jr",
+    "eric young": "eric young jr",
+    "jackie bradley": "jackie bradley jr",
+    "lance mccullers": "lance mccullers jr",
+    "mark leiter": "mark leiter jr",
+    "mike wright": "mike wright jr",
+    "rickie weeks": "rickie weeks jr",
+    "robbie ross": "robbie ross jr",
+    "steve lombardozzi": "steve lombardozzi jr",
+    "steven souza": "steven souza jr",
+    "dee gordon": "dee strange gordon",
+    "kike hernandez": "enrique hernandez",
+    "javy baez": "javier baez",
+    "mike stanton": "giancarlo stanton"
+  }
+}

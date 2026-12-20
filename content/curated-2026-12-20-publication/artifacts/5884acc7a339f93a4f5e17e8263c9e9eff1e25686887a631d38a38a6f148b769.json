@@ -1,0 +1,334 @@
+{
+  "id": "REQ-NFL-THE-2024-DRAFT-CLASS",
+  "revision": 1,
+  "theme": "The 2024 draft class",
+  "entity": "player",
+  "entities": "players",
+  "playerCatalog": "drafts/requested-themes-2026-12-19/nfl/catalogs/all-player-names.json",
+  "questions": [
+    {
+      "type": "choice",
+      "answer": "Yards after the catch",
+      "rows": [
+        [
+          "",
+          "Brock Bowers",
+          "1,150"
+        ],
+        [
+          "",
+          "Bucky Irving",
+          "1,136"
+        ],
+        [
+          "",
+          "AJ Barner",
+          "639"
+        ],
+        [
+          "",
+          "Troy Franklin",
+          "493"
+        ]
+      ],
+      "year": "2024–2026",
+      "source": "https://github.com/nflverse/nflverse-data/releases/download/stats_player/stats_player_week_2024.csv",
+      "attribution": "nflverse; full regular-season player-game data",
+      "questionNote": "Players drafted in 2024 · NFL regular-season careers · through Week 14 of 2026",
+      "detail": "Players drafted in 2024 · NFL regular-season careers · through Week 14 of 2026",
+      "options": [
+        "Yards after the catch",
+        "Rushing yards",
+        "Receiving yards",
+        "Rushing + receiving yards"
+      ],
+      "statKey": "receiving_yards_after_catch",
+      "playerIds": [
+        "00-0039338",
+        "00-0039361",
+        "00-0039793",
+        "00-0039868"
+      ],
+      "sourceArtifacts": [
+        "drafts/requested-themes-2026-12-19/sources/nfl/stats_player_week_2024.csv.gz",
+        "drafts/requested-themes-2026-12-19/sources/nfl/stats_player_week_2025.csv.gz",
+        "drafts/requested-themes-2026-12-19/sources/nfl/stats_player_week_2026.csv.gz"
+      ],
+      "alternativeStats": {
+        "Rushing yards": [
+          17,
+          2880,
+          24,
+          25
+        ],
+        "Receiving yards": [
+          2605,
+          863,
+          1053,
+          1124
+        ],
+        "Rushing + receiving yards": [
+          2622,
+          3743,
+          1077,
+          1149
+        ]
+      }
+    },
+    {
+      "type": "choice",
+      "answer": "Passing interceptions",
+      "rows": [
+        [
+          "",
+          "Bo Nix",
+          "31"
+        ],
+        [
+          "",
+          "Drake Maye",
+          "29"
+        ],
+        [
+          "",
+          "Caleb Williams",
+          "20"
+        ],
+        [
+          "",
+          "Jayden Daniels",
+          "15"
+        ]
+      ],
+      "year": "2024–2026",
+      "source": "https://github.com/nflverse/nflverse-data/releases/download/stats_player/stats_player_week_2024.csv",
+      "attribution": "nflverse; full regular-season player-game data",
+      "questionNote": "Players drafted in 2024 · NFL regular-season careers · through Week 14 of 2026",
+      "detail": "Players drafted in 2024 · NFL regular-season careers · through Week 14 of 2026",
+      "options": [
+        "Passing interceptions",
+        "Passing touchdowns",
+        "Times sacked",
+        "Rushing touchdowns"
+      ],
+      "statKey": "passing_interceptions",
+      "playerIds": [
+        "00-0039732",
+        "00-0039851",
+        "00-0039918",
+        "00-0039910"
+      ],
+      "sourceArtifacts": [
+        "drafts/requested-themes-2026-12-19/sources/nfl/stats_player_week_2024.csv.gz",
+        "drafts/requested-themes-2026-12-19/sources/nfl/stats_player_week_2025.csv.gz",
+        "drafts/requested-themes-2026-12-19/sources/nfl/stats_player_week_2026.csv.gz"
+      ],
+      "alternativeStats": {
+        "Passing touchdowns": [
+          70.0,
+          64.0,
+          64.0,
+          44.0
+        ],
+        "Times sacked": [
+          65.0,
+          102.0,
+          114.0,
+          90.0
+        ],
+        "Rushing touchdowns": [
+          11.0,
+          9.0,
+          5.0,
+          10.0
+        ]
+      }
+    },
+    {
+      "type": "odd-one-out",
+      "answer": "Receiving touchdowns",
+      "rows": [
+        [
+          "",
+          "Keon Coleman",
+          "11"
+        ],
+        [
+          "",
+          "Jalen McMillan",
+          "9"
+        ],
+        [
+          "",
+          "Ryan Flournoy",
+          "7"
+        ],
+        [
+          "",
+          "Theo Johnson",
+          "7"
+        ]
+      ],
+      "year": 2026,
+      "source": "https://github.com/nflverse/nflverse-data/releases/download/stats_player/stats_player_week_2024.csv",
+      "attribution": "nflverse; full regular-season player-game data",
+      "questionNote": "Players drafted in 2024 · NFL regular-season careers · through Week 14 of 2026",
+      "detail": "Players drafted in 2024 · NFL regular-season careers · through Week 14 of 2026",
+      "options": [],
+      "statKey": "receiving_tds",
+      "playerIds": [
+        "00-0039901",
+        "00-0039855",
+        "00-0039410",
+        "00-0039847"
+      ],
+      "sourceArtifacts": [
+        "drafts/requested-themes-2026-12-19/sources/nfl/stats_player_week_2024.csv.gz",
+        "drafts/requested-themes-2026-12-19/sources/nfl/stats_player_week_2025.csv.gz",
+        "drafts/requested-themes-2026-12-19/sources/nfl/stats_player_week_2026.csv.gz"
+      ],
+      "oddRule": false,
+      "oddOut": {
+        "country": "Adonai Mitchell",
+        "flag": "",
+        "value": "5",
+        "rank": 5
+      },
+      "oddThreshold": 7,
+      "comparisonPrompt": "Who had the fewest?",
+      "comparisonLabel": "Receiving touchdowns · Players drafted in 2024 · NFL regular-season careers · through Week 14 of 2026",
+      "comparisonOrderLabel": "Highest to lowest",
+      "comparisonResult": "Adonai Mitchell had the fewest among these five players."
+    },
+    {
+      "type": "ranking",
+      "answer": "Rushing touchdowns",
+      "rows": [
+        [
+          "",
+          "Jayden Daniels",
+          "10"
+        ],
+        [
+          "",
+          "Drake Maye",
+          "9"
+        ],
+        [
+          "",
+          "Isaac Guerendo",
+          "4"
+        ],
+        [
+          "",
+          "Brian Thomas Jr.",
+          "1"
+        ]
+      ],
+      "year": 2026,
+      "source": "https://github.com/nflverse/nflverse-data/releases/download/stats_player/stats_player_week_2024.csv",
+      "attribution": "nflverse; full regular-season player-game data",
+      "questionNote": "Players drafted in 2024 · NFL regular-season careers · through Week 14 of 2026",
+      "detail": "Players drafted in 2024 · NFL regular-season careers · through Week 14 of 2026",
+      "options": [],
+      "statKey": "rushing_tds",
+      "playerIds": [
+        "00-0039910",
+        "00-0039851",
+        "00-0039363",
+        "00-0039893"
+      ],
+      "sourceArtifacts": [
+        "drafts/requested-themes-2026-12-19/sources/nfl/stats_player_week_2024.csv.gz",
+        "drafts/requested-themes-2026-12-19/sources/nfl/stats_player_week_2025.csv.gz",
+        "drafts/requested-themes-2026-12-19/sources/nfl/stats_player_week_2026.csv.gz"
+      ],
+      "rankingTitle": "Rushing touchdowns · Players drafted in 2024 · NFL regular-season careers · through Week 14 of 2026",
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "type": "country-board",
+      "answer": "Receiving yards",
+      "rows": [
+        [
+          "",
+          "Brock Bowers",
+          "2,605"
+        ],
+        [
+          "",
+          "Ladd McConkey",
+          "2,471"
+        ],
+        [
+          "",
+          "Malik Nabers",
+          "2,392"
+        ],
+        [
+          "",
+          "Rome Odunze",
+          "2,247"
+        ],
+        [
+          "",
+          "Brian Thomas Jr.",
+          "2,170"
+        ],
+        [
+          "",
+          "Marvin Harrison Jr.",
+          "1,787"
+        ],
+        [
+          "",
+          "Xavier Worthy",
+          "1,541"
+        ],
+        [
+          "",
+          "Devaughn Vele",
+          "1,311"
+        ]
+      ],
+      "year": 2026,
+      "source": "https://github.com/nflverse/nflverse-data/releases/download/stats_player/stats_player_week_2024.csv",
+      "attribution": "nflverse; full regular-season player-game data",
+      "questionNote": "Players drafted in 2024 · NFL regular-season careers · through Week 14 of 2026",
+      "detail": "Players drafted in 2024 · NFL regular-season careers · through Week 14 of 2026",
+      "options": [],
+      "statKey": "receiving_yards",
+      "playerIds": [
+        "00-0039338",
+        "00-0039915",
+        "00-0039337",
+        "00-0039919",
+        "00-0039893",
+        "00-0039849",
+        "00-0039894",
+        "00-0039424"
+      ],
+      "sourceArtifacts": [
+        "drafts/requested-themes-2026-12-19/sources/nfl/stats_player_week_2024.csv.gz",
+        "drafts/requested-themes-2026-12-19/sources/nfl/stats_player_week_2025.csv.gz",
+        "drafts/requested-themes-2026-12-19/sources/nfl/stats_player_week_2026.csv.gz"
+      ],
+      "prompt": "Name five of the top 8 for receiving yards.",
+      "boardTitle": "Top 8 · receiving yards · Players drafted in 2024 · NFL regular-season careers · through Week 14 of 2026",
+      "boardLimit": 8,
+      "boardContext": "Players drafted in 2024 · NFL regular-season careers · through Week 14 of 2026",
+      "suggestions": true
+    }
+  ],
+  "aliases": {
+    "to": "terrell owens",
+    "t o": "terrell owens",
+    "cmc": "christian mccaffrey",
+    "megatron": "calvin johnson"
+  }
+}

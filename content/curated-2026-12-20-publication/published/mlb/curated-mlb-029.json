@@ -1,0 +1,688 @@
+{
+  "id": "CURATED-MLB-029",
+  "revision": 1,
+  "theme": "Twins, 2016–2026",
+  "entity": "player",
+  "entities": "players",
+  "questions": [
+    {
+      "type": "choice",
+      "answer": "Doubles",
+      "rows": [
+        [
+          "",
+          "Carlos Correa",
+          "92"
+        ],
+        [
+          "",
+          "Luis Arraez",
+          "77"
+        ],
+        [
+          "",
+          "Nelson Cruz",
+          "45"
+        ]
+      ],
+      "year": "2016–2026",
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=byDateRange&group=hitting&startDate=2016-01-01&endDate=2026-12-31&teamId=142&sportIds=1&gameType=R&limit=5000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "questionNote": "Twins only · 2016–2026 regular seasons",
+      "detail": "Twins only · 2016–2026 regular seasons · Only production for this franchise in these seasons; other clubs and postseason games are excluded.",
+      "options": [
+        "Doubles",
+        "Home runs",
+        "Stolen bases",
+        "Walks"
+      ],
+      "sourceQuery": "mlb-twins-2016-2026-hitting",
+      "statKey": "doubles",
+      "playerIds": [
+        621043,
+        650333,
+        443558
+      ],
+      "alternativeStats": {
+        "homeRuns": [
+          61,
+          14,
+          76
+        ],
+        "stolenBases": [
+          0,
+          8,
+          3
+        ],
+        "baseOnBalls": [
+          186,
+          137,
+          116
+        ]
+      },
+      "sourceArtifact": "drafts/requested-themes-2026-12-19/sources/mlb/mlb-twins-2016-2026-hitting.json.gz",
+      "tidbit": "Nelson Cruz hit 76 homers and stole 3 bases. Luis Arraez combined 14 home runs with 8 steals.",
+      "tidbitSourceArtifacts": [
+        "drafts/requested-themes-2026-12-19/sources/mlb/mlb-twins-2016-2026-hitting.json.gz"
+      ],
+      "sourceKeys": [
+        "curated-2026-12-20/CURATED-MLB-029/q1"
+      ],
+      "sourceVersions": {
+        "curated-2026-12-20/CURATED-MLB-029/q1": "ff98b0d923afd7c19f98c741971e536328b74f489eb5c20c4517226ae4218ee3"
+      }
+    },
+    {
+      "type": "choice",
+      "answer": "Strikeouts",
+      "rows": [
+        [
+          "",
+          "José Berríos",
+          "779"
+        ],
+        [
+          "",
+          "Griffin Jax",
+          "378"
+        ],
+        [
+          "",
+          "Trevor May",
+          "213"
+        ]
+      ],
+      "year": "2016–2026",
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=byDateRange&group=pitching&startDate=2016-01-01&endDate=2026-12-31&teamId=142&sportIds=1&gameType=R&limit=5000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "questionNote": "Twins only · 2016–2026 regular seasons",
+      "detail": "Twins only · 2016–2026 regular seasons · Only production for this franchise in these seasons; other clubs and postseason games are excluded.",
+      "options": [
+        "Strikeouts",
+        "Hits allowed",
+        "Walks issued",
+        "Runs allowed"
+      ],
+      "sourceQuery": "mlb-twins-2016-2026-pitching",
+      "statKey": "p_strikeOuts",
+      "playerIds": [
+        621244,
+        643377,
+        543507
+      ],
+      "alternativeStats": {
+        "p_hits": [
+          710,
+          289,
+          123
+        ],
+        "p_baseOnBalls": [
+          253,
+          96,
+          55
+        ],
+        "p_runs": [
+          385,
+          164,
+          70
+        ]
+      },
+      "sourceArtifact": "drafts/requested-themes-2026-12-19/sources/mlb/mlb-twins-2016-2026-pitching.json.gz",
+      "tidbit": "Trevor May struck out 213 batters in 155⅔ innings. José Berríos had 779 strikeouts in 781⅓ innings: 12.3 versus 9.0 per nine innings.",
+      "tidbitSourceArtifacts": [
+        "drafts/requested-themes-2026-12-19/sources/mlb/mlb-twins-2016-2026-pitching.json.gz"
+      ],
+      "sourceKeys": [
+        "curated-2026-12-20/CURATED-MLB-029/q2"
+      ],
+      "sourceVersions": {
+        "curated-2026-12-20/CURATED-MLB-029/q2": "3242838a9886dad9ea62e59f7bccb2ecbaf95b08f6ff361b8b4295e22deaff36"
+      }
+    },
+    {
+      "type": "odd-one-out",
+      "answer": "Innings pitched",
+      "rows": [
+        [
+          "",
+          "Sonny Gray",
+          "303.2"
+        ],
+        [
+          "",
+          "Zebby Matthews",
+          "247.1"
+        ],
+        [
+          "",
+          "Taj Bradley",
+          "209.2"
+        ],
+        [
+          "",
+          "Ryan Pressly",
+          "184.1"
+        ]
+      ],
+      "year": "2016–2026",
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=byDateRange&group=pitching&startDate=2016-01-01&endDate=2026-12-31&teamId=142&sportIds=1&gameType=R&limit=5000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "questionNote": "Twins only · 2016–2026 regular seasons",
+      "detail": "Twins only · 2016–2026 regular seasons · Only production for this franchise in these seasons; other clubs and postseason games are excluded.",
+      "options": [],
+      "sourceQuery": "mlb-twins-2016-2026-pitching",
+      "statKey": "p_inningsPitched",
+      "playerIds": [
+        543243,
+        805673,
+        671737,
+        519151
+      ],
+      "oddPrompt": "Who pitched the fewest innings?",
+      "oddThreshold": "184.1",
+      "oddOut": {
+        "country": "Adalberto Mejía",
+        "flag": "",
+        "value": "138.0",
+        "rank": 5
+      },
+      "oddPlayerId": 606167,
+      "entityPlural": "players",
+      "sourceArtifact": "drafts/requested-themes-2026-12-19/sources/mlb/mlb-twins-2016-2026-pitching.json.gz",
+      "comparisonPrompt": "Who pitched the fewest innings?",
+      "comparisonOrderLabel": "Highest to lowest",
+      "tidbit": "Sonny Gray issued 2.7 walks per nine innings; Taj Bradley issued 3.8. The underlying counts were 91 in 303⅔ innings and 88 in 209⅔, so workload matters.",
+      "tidbitSourceArtifacts": [
+        "drafts/requested-themes-2026-12-19/sources/mlb/mlb-twins-2016-2026-pitching.json.gz"
+      ],
+      "sourceKeys": [
+        "curated-2026-12-20/CURATED-MLB-029/q3"
+      ],
+      "sourceVersions": {
+        "curated-2026-12-20/CURATED-MLB-029/q3": "058e522580e31df167977535557b378dc8a671888a0594a0fcda2d4cb3c83a23"
+      }
+    },
+    {
+      "type": "ranking",
+      "answer": "Strikeouts",
+      "rows": [
+        [
+          "",
+          "Joe Ryan",
+          "878"
+        ],
+        [
+          "",
+          "José Berríos",
+          "779"
+        ],
+        [
+          "",
+          "Kyle Gibson",
+          "564"
+        ],
+        [
+          "",
+          "Pablo López",
+          "505"
+        ]
+      ],
+      "year": "2016–2026",
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=byDateRange&group=pitching&startDate=2016-01-01&endDate=2026-12-31&teamId=142&sportIds=1&gameType=R&limit=5000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "questionNote": "Twins only · 2016–2026 regular seasons",
+      "detail": "Twins only · 2016–2026 regular seasons · Only production for this franchise in these seasons; other clubs and postseason games are excluded.",
+      "options": [],
+      "sourceQuery": "mlb-twins-2016-2026-pitching",
+      "statKey": "p_strikeOuts",
+      "playerIds": [
+        657746,
+        621244,
+        502043,
+        641154
+      ],
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "rankingTitle": "Strikeouts · Twins only · 2016–2026 regular seasons",
+      "rankingPrompt": "Rank from highest to lowest",
+      "sourceArtifact": "drafts/requested-themes-2026-12-19/sources/mlb/mlb-twins-2016-2026-pitching.json.gz",
+      "tidbit": "Joe Ryan allowed 850 hits plus walks in 786 innings, or 1.08 per inning. Kyle Gibson allowed 1.45; the traffic pitchers allowed differed even before runs scored.",
+      "tidbitSourceArtifacts": [
+        "drafts/requested-themes-2026-12-19/sources/mlb/mlb-twins-2016-2026-pitching.json.gz"
+      ],
+      "sourceKeys": [
+        "curated-2026-12-20/CURATED-MLB-029/q4"
+      ],
+      "sourceVersions": {
+        "curated-2026-12-20/CURATED-MLB-029/q4": "0db09e93005e99ea69e5ae1d9ea8071e1cd2e6f44f11190185f46553b4657a98"
+      }
+    },
+    {
+      "type": "country-board",
+      "prompt": "Find up to 5 of 10 answers",
+      "clue": "Name five of the top 10 players by hits over the 2016–2026 regular seasons combined for the Minnesota Twins.",
+      "answer": "Hits",
+      "boardTitle": "Top 10 · hits · 2016–2026 regular seasons combined for the Minnesota Twins",
+      "questionNote": "2016–2026 regular seasons combined for the Minnesota Twins",
+      "rows": [
+        [
+          "",
+          "Max Kepler",
+          "892",
+          1
+        ],
+        [
+          "",
+          "Jorge Polanco",
+          "844",
+          2
+        ],
+        [
+          "",
+          "Byron Buxton",
+          "835",
+          3
+        ],
+        [
+          "",
+          "Eddie Rosario",
+          "617",
+          4
+        ],
+        [
+          "",
+          "Miguel Sanó",
+          "510",
+          5
+        ],
+        [
+          "",
+          "Ryan Jeffers",
+          "473",
+          6
+        ],
+        [
+          "",
+          "Carlos Correa",
+          "459",
+          7
+        ],
+        [
+          "",
+          "Trevor Larnach",
+          "455",
+          8
+        ],
+        [
+          "",
+          "Luis Arraez",
+          "444",
+          9
+        ],
+        [
+          "",
+          "Joe Mauer",
+          "426",
+          10
+        ]
+      ],
+      "options": [],
+      "detail": "Max Kepler led with 892. The last spot was 426; Brian Dozier was next with 425.",
+      "year": "2016–2026",
+      "boardLimit": 10,
+      "unrankedBoard": false,
+      "hideBoardValues": false,
+      "boardClues": [],
+      "boardContext": "",
+      "suggestions": false,
+      "askForDetail": [],
+      "source": "https://statsapi.mlb.com/api/v1/stats?sportIds=1&gameType=R&limit=10000&playerPool=ALL&stats=byDateRange&group=hitting&startDate=2016-01-01&endDate=2026-12-31&teamId=142",
+      "attribution": "MLB Stats API",
+      "evidenceSources": [],
+      "statKey": "hits",
+      "playerIds": [
+        "596146",
+        "593871",
+        "621439",
+        "592696",
+        "593934",
+        "680777",
+        "621043",
+        "663616",
+        "650333",
+        "408045"
+      ],
+      "maxGuesses": 5,
+      "sourceArtifact": "drafts/requested-themes-2026-12-19/sources/mlb/mlb-twins-2016-2026-hitting.json.gz",
+      "tidbit": "Miguel Sanó averaged 2.07 bases per hit (1,058 from 510 hits); Luis Arraez averaged 1.30. Miguel Sanó hit 144 homers and Luis Arraez hit 14.",
+      "tidbitSourceArtifacts": [
+        "drafts/requested-themes-2026-12-19/sources/mlb/mlb-twins-2016-2026-hitting.json.gz"
+      ],
+      "sourceKeys": [
+        "curated-2026-12-20/CURATED-MLB-029/q5"
+      ],
+      "sourceVersions": {
+        "curated-2026-12-20/CURATED-MLB-029/q5": "d1cc95fd6207c4df11e19573f479bc09b0203ba052fb8a21c3d189617e1927fc"
+      }
+    }
+  ],
+  "aliases": {
+    "dashawn keirsey": "dashawn keirsey jr",
+    "lamonte wade": "lamonte wade jr",
+    "ralph garza": "ralph garza jr"
+  },
+  "gameFamily": "mlb",
+  "guessNames": [
+    "A.J. Minter",
+    "Aaron Sabato",
+    "Aaron Sanchez",
+    "Aaron Slegers",
+    "Aaron Whitefield",
+    "Adalberto Mejía",
+    "Adam Wilk",
+    "Addison Reed",
+    "Alan Busenitz",
+    "Alan Roden",
+    "Alex Avila",
+    "Alex Colomé",
+    "Alex Jackson",
+    "Alex Kirilloff",
+    "Alex Meyer",
+    "Alex Wimmers",
+    "Andrelton Simmons",
+    "Andrew Albers",
+    "Andrew Morris",
+    "Andrew Stevenson",
+    "Andrew Vasquez",
+    "Anthony Banda",
+    "Anthony Misiewicz",
+    "Austin Adams",
+    "Austin Davis",
+    "Austin Martin",
+    "Austin Voth",
+    "Bailey Ober",
+    "Bartolo Colon",
+    "Beau Burrows",
+    "Ben Rortvedt",
+    "Ben Ross",
+    "Billy Hamilton",
+    "Blake Parker",
+    "Bobby Wilson",
+    "Brandon Kintzler",
+    "Brandon Waddell",
+    "Brent Headrick",
+    "Brent Rooker",
+    "Brian Dozier",
+    "Brock Stewart",
+    "Brooks Kriske",
+    "Brooks Lee",
+    "Brusdar Graterol",
+    "Buddy Boshers",
+    "Byron Buxton",
+    "ByungHo Park",
+    "C.J. Cron",
+    "Caleb Boushley",
+    "Caleb Hamilton",
+    "Caleb Thielbar",
+    "Carlos Correa",
+    "Carlos Santana",
+    "Carson McCusker",
+    "Casey Fien",
+    "Charlie Barnes",
+    "Chase De Jong",
+    "Chi Chi González",
+    "Chris Archer",
+    "Chris Gimenez",
+    "Chris Heston",
+    "Chris Paddack",
+    "Christian Vázquez",
+    "Cody Laweryson",
+    "Cody Stashak",
+    "Cole Irvin",
+    "Cole Sands",
+    "Connor Prielipp",
+    "Cory Gearrin",
+    "Craig Breslow",
+    "DaShawn Keirsey Jr.",
+    "Dallas Keuchel",
+    "Daniel Duarte",
+    "Danny Coulombe",
+    "Danny Santana",
+    "Darin Mastroianni",
+    "Darren McCaughan",
+    "David Festa",
+    "David Hale",
+    "Dean Kremer",
+    "Dereck Rodríguez",
+    "Derek Law",
+    "Devin Smeltzer",
+    "Diego Castillo",
+    "Dietrich Enns",
+    "Dillon Gee",
+    "Donovan Solano",
+    "Drew Rucinski",
+    "Dylan Bundy",
+    "Dylan Floro",
+    "Eddie Rosario",
+    "Edgar García",
+    "Edouard Julien",
+    "Eduardo Escobar",
+    "Eduardo Núñez",
+    "Edwar Colina",
+    "Ehire Adrianza",
+    "Emilio Pagán",
+    "Emmanuel Rodriguez",
+    "Erasmo Ramírez",
+    "Eric Orze",
+    "Ervin Santana",
+    "Felix Jorge",
+    "Fernando Abad",
+    "Fernando Rodney",
+    "Fernando Romero",
+    "Gabriel Gonzalez",
+    "Gabriel Moya",
+    "Garrett Acton",
+    "Gary Sánchez",
+    "Gilberto Celestino",
+    "Gio Urshela",
+    "Glen Perkins",
+    "Gregorio Petit",
+    "Griffin Jax",
+    "Génesis Cabrera",
+    "Hansel Robles",
+    "Harrison Bader",
+    "Homer Bailey",
+    "Héctor Santiago",
+    "Ian Gibaut",
+    "Ian Hamilton",
+    "Ian Miller",
+    "Ildemaro Vargas",
+    "J.A. Happ",
+    "J.R. Graham",
+    "JT Chargois",
+    "JT Riddle",
+    "Jack Anderson",
+    "Jaime García",
+    "Jair Camargo",
+    "Jake Cave",
+    "Jake Odorizzi",
+    "James Beresford",
+    "James Outman",
+    "Jason Castro",
+    "Jason Wheeler",
+    "Jay Jackson",
+    "Jeff Hoffman",
+    "Jermaine Palacios",
+    "Jharel Cotton",
+    "Jhoan Duran",
+    "Jhon Romero",
+    "Jhonny Pereda",
+    "Joe Mauer",
+    "Joe Ryan",
+    "Joe Smith",
+    "Joey Gallo",
+    "Joey Wentz",
+    "John Curtiss",
+    "John Gant",
+    "John Klein",
+    "John Ryan Murphy",
+    "Johnny Field",
+    "Jonah Bride",
+    "Jonathan Schoop",
+    "Jordan Balazovic",
+    "Jordan Luplow",
+    "Jorge Alcala",
+    "Jorge López",
+    "Jorge Polanco",
+    "Jose F Miranda",
+    "Josh Bell",
+    "Josh Donaldson",
+    "Josh Staumont",
+    "Josh Winder",
+    "José Berríos",
+    "José De León",
+    "José Godoy",
+    "José Ureña",
+    "Jovani Morán",
+    "Juan Centeno",
+    "Juan Graterol",
+    "Juan Minaya",
+    "Justin Haley",
+    "Justin Lawrence",
+    "Justin Topa",
+    "Kaelen Culpepper",
+    "Kendry Rojas",
+    "Kennys Vargas",
+    "Kenta Maeda",
+    "Kevin Jepsen",
+    "Kody Clemens",
+    "Kody Funderburk",
+    "Kohl Stewart",
+    "Kurt Suzuki",
+    "Kyle Barraclough",
+    "Kyle Farmer",
+    "Kyle Garlick",
+    "Kyle Gibson",
+    "Kyler Fedko",
+    "LaMonte Wade Jr.",
+    "Lance Lynn",
+    "Lewis Thorpe",
+    "Logan Forsythe",
+    "Logan Morrison",
+    "Logan Schafer",
+    "Louis Varland",
+    "Luis Arraez",
+    "Luis García",
+    "Luke Farrell",
+    "Luke Keaschall",
+    "Manuel Margot",
+    "Marco Raya",
+    "Mark Contreras",
+    "Martín Pérez",
+    "Marwin Gonzalez",
+    "Matt Belisle",
+    "Matt Bowman",
+    "Matt Magill",
+    "Matt Shoemaker",
+    "Matt Wallner",
+    "Matt Wisler",
+    "Max Kepler",
+    "Michael A. Taylor",
+    "Michael Fulmer",
+    "Michael Helman",
+    "Michael Pineda",
+    "Michael Tonkin",
+    "Mick Abel",
+    "Mickey Gasper",
+    "Miguel Sanó",
+    "Mike Morin",
+    "Mike Paredes",
+    "Mitch Garver",
+    "Neil Ramírez",
+    "Nelson Cruz",
+    "Nick Gordon",
+    "Nick Tepesch",
+    "Nick Vincent",
+    "Nik Turley",
+    "Niko Goodrum",
+    "Noah Davis",
+    "Oliver Drake",
+    "Oliver Ortega",
+    "Orlando Arcia",
+    "Oswaldo Arcia",
+    "Pablo López",
+    "Pat Dean",
+    "Pat Light",
+    "Phil Hughes",
+    "Pierson Ohl",
+    "Ralph Garza Jr.",
+    "Randy Dobnak",
+    "Randy Rosario",
+    "Rich Hill",
+    "Ricky Nolasco",
+    "Rob Refsnyder",
+    "Robbie Grossman",
+    "Ronald Torreyes",
+    "Ronny Henriquez",
+    "Royce Lewis",
+    "Ryan Eades",
+    "Ryan Fitzgerald",
+    "Ryan Jeffers",
+    "Ryan Kreidler",
+    "Ryan LaMarre",
+    "Ryan O'Rourke",
+    "Ryan Pressly",
+    "Ryne Harper",
+    "Sam Dyson",
+    "Sandy León",
+    "Scott Blewett",
+    "Sean Poppen",
+    "Sergio Romo",
+    "Shaun Anderson",
+    "Simeon Woods Richardson",
+    "Sonny Gray",
+    "Stephen Gonsalves",
+    "Steven Okert",
+    "Taj Bradley",
+    "Taylor Motter",
+    "Taylor Rogers",
+    "Thomas Hatch",
+    "Tim Beckham",
+    "Tim Melville",
+    "Tommy Milone",
+    "Tommy Nance",
+    "Travis Adams",
+    "Travis Blankenhorn",
+    "Trevor Hildenberger",
+    "Trevor Larnach",
+    "Trevor May",
+    "Trevor Megill",
+    "Trevor Plouffe",
+    "Trevor Richards",
+    "Tristan Gray",
+    "Ty France",
+    "Tyler Austin",
+    "Tyler Clippard",
+    "Tyler Duffey",
+    "Tyler Kinley",
+    "Tyler Mahle",
+    "Tyler Thornburg",
+    "Tzu-Wei Lin",
+    "Victor Caratini",
+    "Walker Jenkins",
+    "Willi Castro",
+    "Willians Astudillo",
+    "Woo-Suk Go",
+    "Yennier Cano",
+    "Yoendrys Gómez",
+    "Zach Duke",
+    "Zack Granite",
+    "Zack Littell",
+    "Zak Kent",
+    "Zebby Matthews"
+  ]
+}

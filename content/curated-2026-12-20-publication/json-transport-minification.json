@@ -1,0 +1,88 @@
+{
+  "completedAt": "2026-12-20T19:52:03.920772+00:00",
+  "reason": "Connected GitHub blob transport rejected the two pretty JSON files; compact UTF8 JSON reduces payload size.",
+  "transform": "UTF8 JSON compact separators, original key order, all values/arrays preserved, final newline.",
+  "targets": [
+    {
+      "file": "content/curated-2026-12-20-publication/release.json",
+      "beforeBytes": 4120994,
+      "afterBytes": 3053963,
+      "beforeRawSha256": "4c2aeba5ecade42eb29a06d3bda5a1282068c01e32fe9673f456a675d722f97e",
+      "afterRawSha256": "74daaa78c15484978f19682f32bf2527946629c111be62b4bf1aae87cdbdcc93",
+      "beforeCanonicalSha256": "687707dfef1af2f9ca2216388bd4ee20141427003369f443ecd8fd2d1a3c5eca",
+      "afterCanonicalSha256": "687707dfef1af2f9ca2216388bd4ee20141427003369f443ecd8fd2d1a3c5eca",
+      "originalPrettyBytesReconstructExactly": true
+    },
+    {
+      "file": "content/curated-2026-12-20-publication/revisions/before-team-spacing-release.json",
+      "beforeBytes": 4046753,
+      "afterBytes": 3007957,
+      "beforeRawSha256": "908ff490ff0a66891b1a0061828636b6619301d073fbdeb034b4bc6afc3c0745",
+      "afterRawSha256": "fce1b86eb6a950bc8684942056cdf5c653be94a2feff67d40cd545da98d4c3af",
+      "beforeCanonicalSha256": "f969817967689698066f4179b102d163e3053fdf4e0a71253510d869996eaf42",
+      "afterCanonicalSha256": "f969817967689698066f4179b102d163e3053fdf4e0a71253510d869996eaf42",
+      "originalPrettyBytesReconstructExactly": true
+    }
+  ],
+  "rawPinUpdates": [
+    {
+      "file": "content/curated-2026-12-20-publication/revisions/team-spacing-2026-12-20.json",
+      "rawPinReplacements": 2,
+      "beforeRawSha256": "6424a7a72b8fd5a05693d3bc0a193048b38b72568bf159aa5236fd37ef52b171",
+      "afterRawSha256": "72c8faffe60b156992fb5ef67578d7b54e51626e310e83b2b5f0fe1ab0eeab2a",
+      "bytes": 78416,
+      "scope": "Only raw-byte digest references changed."
+    },
+    {
+      "file": "content/curated-2026-12-20-publication/verification-local.json",
+      "rawPinReplacements": 1,
+      "beforeRawSha256": "838867669b05c6b009d424dc28b6515b966231cd766d527ea6cb75fe57ef74d7",
+      "afterRawSha256": "e21bdadb4df9bebb4bd93bb633acd0487b76ae3108ebbba5b65ceb770738fc8d",
+      "bytes": 11834,
+      "scope": "Only raw-byte digest references changed."
+    },
+    {
+      "file": "drafts/curated-games-2026-12-20/review/live-smoke-plan.json",
+      "rawPinReplacements": 1,
+      "beforeRawSha256": "6bdca198de65bd257f1996434b906df5529324f16a263b90485e56ae582d3fad",
+      "afterRawSha256": "2e92b4f2e0879175ab31aeed88a55fd82886842a861e20fb320d5cf444a8c351",
+      "bytes": 12679,
+      "scope": "Only raw-byte digest references changed."
+    }
+  ],
+  "canonicalPlanUnchanged": true,
+  "all215AdmissionObjectsAndCalendarObjectsUnchanged": true,
+  "libraryManifestRawSha256": "97ebcc5a666f26a5379b622f5122f3c891359552290c6ee5277377103a49a8e9",
+  "uiHash": "98033f3aa9f29d7f18703127524e901d385383246c4f2f9fbb4d23c9bef42e14",
+  "noRuntimePayloadCalendarLibraryOrVersionEdits": true,
+  "priorBytesRecoverableFromLocalCommit": "f6ede0a",
+  "tests": {
+    "strictPublicationCheck": {
+      "games": 215,
+      "rounds": 1075,
+      "protectedFiles": 271,
+      "boundPublicFlows": 860
+    },
+    "publicationTransportTestsPassed": 27,
+    "LibraryValidate": {
+      "datasets": 1075,
+      "questions": 1075,
+      "checkedSnapshots": 6480
+    },
+    "logs": [
+      {
+        "file": "content/curated-2026-12-20-publication/browser-runs/json-minified-strict.log",
+        "sha256": "dee0c25963b96132d354d881618191872441e1180d02830e65af263095739b3b"
+      },
+      {
+        "file": "content/curated-2026-12-20-publication/browser-runs/json-minified-tests.log",
+        "sha256": "3bff85819a2f1fb50d3cc48324c513f520539701e5fcc191f9d101016e632334"
+      },
+      {
+        "file": "content/curated-2026-12-20-publication/browser-runs/json-minified-library.log",
+        "sha256": "10059cf4fb1891683f07ddd959988810d36f67a8253c75353f3700c3fe37c8d7"
+      }
+    ]
+  },
+  "historicalRawDigestNote": "Only the beforeRawSha256 transformation lineage in this report retains the old hashes. All current raw-byte pins now refer to the compact files."
+}

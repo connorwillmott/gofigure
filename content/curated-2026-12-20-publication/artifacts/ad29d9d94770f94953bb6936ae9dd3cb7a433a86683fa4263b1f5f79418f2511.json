@@ -1,0 +1,309 @@
+{
+  "id": "MLB-TIGERS-2016-2026",
+  "revision": 2,
+  "theme": "Tigers, 2016–2026",
+  "entity": "player",
+  "entities": "players",
+  "playerCatalog": "players/mlb-tigers-2016-2026.json",
+  "questions": [
+    {
+      "type": "choice",
+      "answer": "Doubles",
+      "rows": [
+        [
+          "",
+          "Miguel Cabrera",
+          "135"
+        ],
+        [
+          "",
+          "Jose Iglesias",
+          "90"
+        ],
+        [
+          "",
+          "JaCoby Jones",
+          "58"
+        ]
+      ],
+      "year": 2026,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=byDateRange&group=hitting&startDate=2016-01-01&endDate=2026-12-31&teamId=116&sportIds=1&gameType=R&limit=5000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "questionNote": "Tigers only · 2016–2026 regular seasons",
+      "detail": "Tigers only · 2016–2026 regular seasons · Only production for this franchise in these seasons; other clubs and postseason games are excluded.",
+      "options": [
+        "Doubles",
+        "Home runs",
+        "Stolen bases",
+        "Walks"
+      ],
+      "sourceQuery": "mlb-tigers-2016-2026-hitting",
+      "statKey": "doubles",
+      "playerIds": [
+        408234,
+        578428,
+        592444
+      ],
+      "alternativeStats": {
+        "homeRuns": [
+          103,
+          15,
+          32
+        ],
+        "stolenBases": [
+          2,
+          29,
+          29
+        ],
+        "baseOnBalls": [
+          322,
+          68,
+          72
+        ]
+      },
+      "sourceArtifact": "drafts/requested-themes-2026-12-19/sources/mlb/mlb-tigers-2016-2026-hitting.json.gz"
+    },
+    {
+      "type": "choice",
+      "answer": "Losses",
+      "rows": [
+        [
+          "",
+          "Tarik Skubal",
+          "42"
+        ],
+        [
+          "",
+          "Francisco Rodríguez",
+          "9"
+        ],
+        [
+          "",
+          "Charlie Morton",
+          "3"
+        ]
+      ],
+      "year": 2026,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=byDateRange&group=pitching&startDate=2016-01-01&endDate=2026-12-31&teamId=116&sportIds=1&gameType=R&limit=5000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "questionNote": "Tigers only · 2016–2026 regular seasons",
+      "detail": "Tigers only · 2016–2026 regular seasons · Only production for this franchise in these seasons; other clubs and postseason games are excluded.",
+      "options": [
+        "Losses",
+        "Saves",
+        "Wins",
+        "Starts"
+      ],
+      "sourceQuery": "mlb-tigers-2016-2026-pitching",
+      "statKey": "p_losses",
+      "playerIds": [
+        669373,
+        408061,
+        450203
+      ],
+      "alternativeStats": {
+        "p_saves": [
+          0,
+          51,
+          0
+        ],
+        "p_wins": [
+          61,
+          5,
+          2
+        ],
+        "p_gamesStarted": [
+          150,
+          0,
+          9
+        ]
+      },
+      "sourceArtifact": "drafts/requested-themes-2026-12-19/sources/mlb/mlb-tigers-2016-2026-pitching.json.gz"
+    },
+    {
+      "type": "odd-one-out",
+      "answer": "Starts",
+      "rows": [
+        [
+          "",
+          "Jordan Zimmermann",
+          "97"
+        ],
+        [
+          "",
+          "Justin Verlander",
+          "64"
+        ],
+        [
+          "",
+          "Framber Valdez",
+          "31"
+        ],
+        [
+          "",
+          "Tyler Holton",
+          "19"
+        ]
+      ],
+      "year": 2026,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=byDateRange&group=pitching&startDate=2016-01-01&endDate=2026-12-31&teamId=116&sportIds=1&gameType=R&limit=5000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "questionNote": "Tigers only · 2016–2026 regular seasons",
+      "detail": "Tigers only · 2016–2026 regular seasons · Only production for this franchise in these seasons; other clubs and postseason games are excluded.",
+      "options": [],
+      "sourceQuery": "mlb-tigers-2016-2026-pitching",
+      "statKey": "p_gamesStarted",
+      "playerIds": [
+        519455,
+        434378,
+        664285,
+        663947
+      ],
+      "oddPrompt": "Who had the fewest?",
+      "oddThreshold": "19",
+      "oddOut": {
+        "country": "Shane Greene",
+        "flag": "",
+        "value": "3",
+        "rank": 5
+      },
+      "oddPlayerId": 572888,
+      "entityPlural": "players",
+      "sourceArtifact": "drafts/requested-themes-2026-12-19/sources/mlb/mlb-tigers-2016-2026-pitching.json.gz",
+      "comparisonPrompt": "Who had the fewest?",
+      "comparisonOrderLabel": "Highest to lowest"
+    },
+    {
+      "type": "ranking",
+      "answer": "RBIs",
+      "rows": [
+        [
+          "",
+          "Javier Báez",
+          "240"
+        ],
+        [
+          "",
+          "Niko Goodrum",
+          "151"
+        ],
+        [
+          "",
+          "Robbie Grossman",
+          "90"
+        ],
+        [
+          "",
+          "Parker Meadows",
+          "59"
+        ]
+      ],
+      "year": 2026,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=byDateRange&group=hitting&startDate=2016-01-01&endDate=2026-12-31&teamId=116&sportIds=1&gameType=R&limit=5000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "questionNote": "Tigers only · 2016–2026 regular seasons",
+      "detail": "Tigers only · 2016–2026 regular seasons · Only production for this franchise in these seasons; other clubs and postseason games are excluded.",
+      "options": [],
+      "sourceQuery": "mlb-tigers-2016-2026-hitting",
+      "statKey": "rbi",
+      "playerIds": [
+        595879,
+        592348,
+        543257,
+        678009
+      ],
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "rankingTitle": "RBIs · Tigers only · 2016–2026 regular seasons",
+      "rankingPrompt": "Rank from highest to lowest",
+      "sourceArtifact": "drafts/requested-themes-2026-12-19/sources/mlb/mlb-tigers-2016-2026-hitting.json.gz"
+    },
+    {
+      "type": "country-board",
+      "answer": "Home runs",
+      "rows": [
+        [
+          "",
+          "Spencer Torkelson",
+          "106",
+          1
+        ],
+        [
+          "",
+          "Miguel Cabrera",
+          "103",
+          2
+        ],
+        [
+          "",
+          "Riley Greene",
+          "97",
+          3
+        ],
+        [
+          "",
+          "Kerry Carpenter",
+          "83",
+          4
+        ],
+        [
+          "",
+          "Nick Castellanos",
+          "78",
+          5
+        ],
+        [
+          "",
+          "Jeimer Candelario",
+          "65",
+          6
+        ],
+        [
+          "",
+          "Justin Upton",
+          "59",
+          7
+        ],
+        [
+          "",
+          "Ian Kinsler",
+          "50",
+          8
+        ]
+      ],
+      "year": 2026,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=byDateRange&group=hitting&startDate=2016-01-01&endDate=2026-12-31&teamId=116&sportIds=1&gameType=R&limit=5000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "questionNote": "Tigers only · 2016–2026 regular seasons",
+      "detail": "Tigers only · 2016–2026 regular seasons · Only production for this franchise in these seasons; other clubs and postseason games are excluded.",
+      "options": [],
+      "sourceQuery": "mlb-tigers-2016-2026-hitting",
+      "statKey": "homeRuns",
+      "playerIds": [
+        679529,
+        408234,
+        682985,
+        681481,
+        592206,
+        600869,
+        457708,
+        435079
+      ],
+      "boardLimit": 8,
+      "boardTitle": "Top 8 Tigers players · home runs · Tigers only · 2016–2026 regular seasons",
+      "prompt": "Name up to five of the top 8 Tigers players for home runs in 2016–2026.",
+      "suggestions": false,
+      "entityPlural": "players",
+      "maxGuesses": 5,
+      "boardHintNote": "All ties at the cutoff are included.",
+      "sourceArtifact": "drafts/requested-themes-2026-12-19/sources/mlb/mlb-tigers-2016-2026-hitting.json.gz"
+    }
+  ],
+  "aliases": {
+    "javy baez": "javier baez"
+  }
+}

@@ -1,0 +1,310 @@
+{
+  "id": "MLB-GIANTS-2016-2026",
+  "revision": 4,
+  "theme": "Giants, 2016–2026",
+  "entity": "player",
+  "entities": "players",
+  "playerCatalog": "players/mlb-giants-2016-2026.json",
+  "questions": [
+    {
+      "type": "choice",
+      "answer": "Stolen bases",
+      "rows": [
+        [
+          "",
+          "Luis Arraez",
+          "10"
+        ],
+        [
+          "",
+          "Kris Bryant",
+          "6"
+        ],
+        [
+          "",
+          "Rafael Devers",
+          "0"
+        ]
+      ],
+      "year": 2026,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=byDateRange&group=hitting&startDate=2016-01-01&endDate=2026-12-31&teamId=137&sportIds=1&gameType=R&limit=5000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "questionNote": "Giants only · 2016–2026 regular seasons",
+      "detail": "Giants only · 2016–2026 regular seasons · Only production for this franchise in these seasons; other clubs and postseason games are excluded.",
+      "options": [
+        "Stolen bases",
+        "Home runs",
+        "Doubles",
+        "Walks"
+      ],
+      "sourceQuery": "mlb-giants-2016-2026-hitting",
+      "statKey": "stolenBases",
+      "playerIds": [
+        650333,
+        592178,
+        646240
+      ],
+      "alternativeStats": {
+        "homeRuns": [
+          4,
+          7,
+          57
+        ],
+        "doubles": [
+          23,
+          13,
+          51
+        ],
+        "baseOnBalls": [
+          25,
+          23,
+          125
+        ]
+      },
+      "sourceArtifact": "drafts/requested-themes-2026-12-19/sources/mlb/mlb-giants-2016-2026-hitting.json.gz"
+    },
+    {
+      "type": "choice",
+      "answer": "Starts",
+      "rows": [
+        [
+          "",
+          "Jeff Samardzija",
+          "110"
+        ],
+        [
+          "",
+          "Madison Bumgarner",
+          "106"
+        ],
+        [
+          "",
+          "Sergio Romo",
+          "0"
+        ]
+      ],
+      "year": 2026,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=byDateRange&group=pitching&startDate=2016-01-01&endDate=2026-12-31&teamId=137&sportIds=1&gameType=R&limit=5000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "questionNote": "Giants only · 2016–2026 regular seasons",
+      "detail": "Giants only · 2016–2026 regular seasons · Only production for this franchise in these seasons; other clubs and postseason games are excluded.",
+      "options": [
+        "Saves",
+        "Wins",
+        "Losses",
+        "Starts"
+      ],
+      "sourceQuery": "mlb-giants-2016-2026-pitching",
+      "statKey": "p_gamesStarted",
+      "playerIds": [
+        502188,
+        518516,
+        489265
+      ],
+      "alternativeStats": {
+        "p_saves": [
+          0,
+          0,
+          4
+        ],
+        "p_wins": [
+          33,
+          34,
+          1
+        ],
+        "p_losses": [
+          45,
+          34,
+          0
+        ]
+      },
+      "sourceArtifact": "drafts/requested-themes-2026-12-19/sources/mlb/mlb-giants-2016-2026-pitching.json.gz"
+    },
+    {
+      "type": "odd-one-out",
+      "answer": "Home runs",
+      "rows": [
+        [
+          "",
+          "Joc Pederson",
+          "38"
+        ],
+        [
+          "",
+          "Hunter Pence",
+          "32"
+        ],
+        [
+          "",
+          "Pablo Sandoval",
+          "29"
+        ],
+        [
+          "",
+          "Andrew McCutchen",
+          "15"
+        ]
+      ],
+      "year": 2026,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=byDateRange&group=hitting&startDate=2016-01-01&endDate=2026-12-31&teamId=137&sportIds=1&gameType=R&limit=5000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "questionNote": "Giants only · 2016–2026 regular seasons",
+      "detail": "Giants only · 2016–2026 regular seasons · Only production for this franchise in these seasons; other clubs and postseason games are excluded.",
+      "options": [],
+      "sourceQuery": "mlb-giants-2016-2026-hitting",
+      "statKey": "homeRuns",
+      "playerIds": [
+        592626,
+        452254,
+        467055,
+        457705
+      ],
+      "oddPrompt": "Who had the fewest?",
+      "oddThreshold": "15",
+      "oddOut": {
+        "country": "Madison Bumgarner",
+        "flag": "",
+        "value": "8",
+        "rank": 5
+      },
+      "oddPlayerId": 518516,
+      "entityPlural": "players",
+      "sourceArtifact": "drafts/requested-themes-2026-12-19/sources/mlb/mlb-giants-2016-2026-hitting.json.gz",
+      "comparisonPrompt": "Who had the fewest?",
+      "comparisonOrderLabel": "Highest to lowest"
+    },
+    {
+      "type": "ranking",
+      "answer": "Strikeouts",
+      "rows": [
+        [
+          "",
+          "Logan Webb",
+          "1,128"
+        ],
+        [
+          "",
+          "Madison Bumgarner",
+          "664"
+        ],
+        [
+          "",
+          "Jeff Samardzija",
+          "548"
+        ],
+        [
+          "",
+          "Johnny Cueto",
+          "539"
+        ]
+      ],
+      "year": 2026,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=byDateRange&group=pitching&startDate=2016-01-01&endDate=2026-12-31&teamId=137&sportIds=1&gameType=R&limit=5000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "questionNote": "Giants only · 2016–2026 regular seasons",
+      "detail": "Giants only · 2016–2026 regular seasons · Only production for this franchise in these seasons; other clubs and postseason games are excluded.",
+      "options": [],
+      "sourceQuery": "mlb-giants-2016-2026-pitching",
+      "statKey": "p_strikeOuts",
+      "playerIds": [
+        657277,
+        518516,
+        502188,
+        456501
+      ],
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "rankingTitle": "Strikeouts · Giants only · 2016–2026 regular seasons",
+      "rankingPrompt": "Rank from highest to lowest",
+      "sourceArtifact": "drafts/requested-themes-2026-12-19/sources/mlb/mlb-giants-2016-2026-pitching.json.gz"
+    },
+    {
+      "type": "country-board",
+      "answer": "RBIs",
+      "rows": [
+        [
+          "",
+          "Brandon Crawford",
+          "482",
+          1
+        ],
+        [
+          "",
+          "Brandon Belt",
+          "348",
+          2
+        ],
+        [
+          "",
+          "Mike Yastrzemski",
+          "346",
+          3
+        ],
+        [
+          "",
+          "Wilmer Flores",
+          "313",
+          4
+        ],
+        [
+          "",
+          "Buster Posey",
+          "282",
+          5
+        ],
+        [
+          "",
+          "Evan Longoria",
+          "239",
+          6
+        ],
+        [
+          "",
+          "Matt Chapman",
+          "181",
+          7
+        ],
+        [
+          "",
+          "Thairo Estrada",
+          "180",
+          8
+        ]
+      ],
+      "year": 2026,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=byDateRange&group=hitting&startDate=2016-01-01&endDate=2026-12-31&teamId=137&sportIds=1&gameType=R&limit=5000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "questionNote": "Giants only · 2016–2026 regular seasons",
+      "detail": "Giants only · 2016–2026 regular seasons · Only production for this franchise in these seasons; other clubs and postseason games are excluded.",
+      "options": [],
+      "sourceQuery": "mlb-giants-2016-2026-hitting",
+      "statKey": "rbi",
+      "playerIds": [
+        543063,
+        474832,
+        573262,
+        527038,
+        457763,
+        446334,
+        656305,
+        642731
+      ],
+      "boardLimit": 8,
+      "boardTitle": "Top 8 Giants players · rbis · Giants only · 2016–2026 regular seasons",
+      "prompt": "Name up to five of the top 8 Giants players for rbis in 2016–2026.",
+      "suggestions": false,
+      "entityPlural": "players",
+      "maxGuesses": 5,
+      "boardHintNote": "All ties at the cutoff are included.",
+      "sourceArtifact": "drafts/requested-themes-2026-12-19/sources/mlb/mlb-giants-2016-2026-hitting.json.gz"
+    }
+  ],
+  "aliases": {
+    "lamonte wade": "lamonte wade jr",
+    "lou trivino": "lou trivino iii"
+  }
+}

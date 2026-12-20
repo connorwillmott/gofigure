@@ -1,0 +1,577 @@
+{
+  "id": "CURATED-MLB-065",
+  "revision": 1,
+  "theme": "Giants, 2006–2016",
+  "entity": "player",
+  "entities": "players",
+  "questions": [
+    {
+      "type": "choice",
+      "answer": "Stolen bases",
+      "rows": [
+        [
+          "",
+          "Ángel Pagán",
+          "81"
+        ],
+        [
+          "",
+          "Buster Posey",
+          "14"
+        ],
+        [
+          "",
+          "Barry Bonds",
+          "8"
+        ]
+      ],
+      "year": "2006–2016",
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=byDateRange&group=hitting&startDate=2006-01-01&endDate=2016-12-31&teamId=137&sportIds=1&gameType=R&limit=5000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "questionNote": "Giants only · 2006–2016 regular seasons",
+      "detail": "Giants only · 2006–2016 regular seasons · Only production for this franchise in these seasons; other clubs and postseason games are excluded.",
+      "options": [
+        "Stolen bases",
+        "Home runs",
+        "Doubles",
+        "Walks"
+      ],
+      "sourceQuery": "mlb-giants-2006-2016-hitting",
+      "statKey": "stolenBases",
+      "playerIds": [
+        434636,
+        457763,
+        111188
+      ],
+      "sourceArtifact": "drafts/requested-themes-2026-12-19/sources/mlb/mlb-giants-2006-2016-hitting.json.gz",
+      "alternativeStats": {
+        "homeRuns": [
+          31,
+          116,
+          54
+        ],
+        "doubles": [
+          120,
+          190,
+          37
+        ],
+        "baseOnBalls": [
+          170,
+          344,
+          247
+        ]
+      },
+      "tidbit": "Buster Posey hit 116 homers and stole 14 bases. Ángel Pagán combined 31 home runs with 81 steals.",
+      "tidbitSourceArtifacts": [
+        "drafts/requested-themes-2026-12-19/sources/mlb/mlb-giants-2006-2016-hitting.json.gz"
+      ],
+      "sourceKeys": [
+        "curated-2026-12-20/CURATED-MLB-065/q1"
+      ],
+      "sourceVersions": {
+        "curated-2026-12-20/CURATED-MLB-065/q1": "f15a40b2a58a9310e451f3e398b678b24ebeed4403c784fcd211df4ac9cd5cdb"
+      }
+    },
+    {
+      "type": "choice",
+      "answer": "RBIs",
+      "rows": [
+        [
+          "",
+          "Carlos Beltrán",
+          "18"
+        ],
+        [
+          "",
+          "Dave Roberts",
+          "32"
+        ],
+        [
+          "",
+          "Melky Cabrera",
+          "60"
+        ]
+      ],
+      "year": "2006–2016",
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=byDateRange&group=hitting&startDate=2006-01-01&endDate=2016-12-31&teamId=137&sportIds=1&gameType=R&limit=5000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "questionNote": "Giants only · 2006–2016 regular seasons",
+      "detail": "Giants only · 2006–2016 regular seasons",
+      "options": [
+        "RBIs",
+        "Hits",
+        "Runs scored",
+        "Walks"
+      ],
+      "sourceQuery": "mlb-giants-2006-2016-hitting",
+      "statKey": "rbi",
+      "playerIds": [
+        136860,
+        150353,
+        466320
+      ],
+      "alternativeStats": {
+        "Hits": [
+          54,
+          127,
+          159
+        ],
+        "Runs scored": [
+          17,
+          79,
+          84
+        ],
+        "Walks": [
+          11,
+          62,
+          36
+        ]
+      },
+      "sourceArtifact": "drafts/requested-themes-2026-12-19/sources/mlb/mlb-giants-2006-2016-hitting.json.gz",
+      "tidbit": "Melky Cabrera drove in 60 runs with 11 homers; Carlos Beltrán drove in 18 with 7. Melky Cabrera’s line also included 25 doubles; Carlos Beltrán had 9.",
+      "tidbitSourceArtifacts": [
+        "drafts/requested-themes-2026-12-19/sources/mlb/mlb-giants-2006-2016-hitting.json.gz"
+      ],
+      "sourceKeys": [
+        "curated-2026-12-20/CURATED-MLB-065/q2"
+      ],
+      "sourceVersions": {
+        "curated-2026-12-20/CURATED-MLB-065/q2": "d38661317907992872a190ad456285e5078562fcd66e8bb4488bb44bb1577e0f"
+      }
+    },
+    {
+      "type": "odd-one-out",
+      "answer": "Innings pitched",
+      "rows": [
+        [
+          "",
+          "Tim Lincecum",
+          "1643.2"
+        ],
+        [
+          "",
+          "Madison Bumgarner",
+          "1397.2"
+        ],
+        [
+          "",
+          "Jake Peavy",
+          "308.0"
+        ],
+        [
+          "",
+          "Randy Johnson",
+          "96.0"
+        ]
+      ],
+      "year": "2006–2016",
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=byDateRange&group=pitching&startDate=2006-01-01&endDate=2016-12-31&teamId=137&sportIds=1&gameType=R&limit=5000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "questionNote": "Giants only · 2006–2016 regular seasons · Will Smith is the pitcher",
+      "detail": "Giants only · 2006–2016 regular seasons · Only production for this franchise in these seasons; other clubs and postseason games are excluded. · Will Smith is the pitcher",
+      "options": [],
+      "sourceQuery": "mlb-giants-2006-2016-pitching",
+      "statKey": "p_inningsPitched",
+      "playerIds": [
+        453311,
+        518516,
+        408241,
+        116615
+      ],
+      "oddPrompt": "Who pitched the fewest innings?",
+      "oddThreshold": "96.0",
+      "oddOut": {
+        "country": "Will Smith (pitcher)",
+        "flag": "",
+        "value": "18.1",
+        "rank": 5
+      },
+      "oddPlayerId": 519293,
+      "entityPlural": "players",
+      "sourceArtifact": "drafts/requested-themes-2026-12-19/sources/mlb/mlb-giants-2006-2016-pitching.json.gz",
+      "comparisonPrompt": "Who pitched the fewest innings?",
+      "comparisonOrderLabel": "Highest to lowest",
+      "tidbit": "Tim Lincecum struck out 9.3 batters per nine innings; Jake Peavy struck out 7.0. Their 1,704 and 238 strikeouts came across 1,643⅔ and 308 innings respectively.",
+      "tidbitSourceArtifacts": [
+        "drafts/requested-themes-2026-12-19/sources/mlb/mlb-giants-2006-2016-pitching.json.gz"
+      ],
+      "sourceKeys": [
+        "curated-2026-12-20/CURATED-MLB-065/q3"
+      ],
+      "sourceVersions": {
+        "curated-2026-12-20/CURATED-MLB-065/q3": "d7f92fc739cfa81d7fc8c54f18a377808a44e4648c009b3947ac5824af7c9686"
+      }
+    },
+    {
+      "type": "ranking",
+      "answer": "Home runs",
+      "rows": [
+        [
+          "",
+          "Barry Bonds",
+          "54"
+        ],
+        [
+          "",
+          "Juan Uribe",
+          "40"
+        ],
+        [
+          "",
+          "Aubrey Huff",
+          "39"
+        ],
+        [
+          "",
+          "Michael Morse",
+          "16"
+        ]
+      ],
+      "year": "2006–2016",
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=byDateRange&group=hitting&startDate=2006-01-01&endDate=2016-12-31&teamId=137&sportIds=1&gameType=R&limit=5000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "questionNote": "Giants only · 2006–2016 regular seasons",
+      "detail": "Giants only · 2006–2016 regular seasons · Only production for this franchise in these seasons; other clubs and postseason games are excluded.",
+      "options": [],
+      "sourceQuery": "mlb-giants-2006-2016-hitting",
+      "statKey": "homeRuns",
+      "playerIds": [
+        111188,
+        346874,
+        333492,
+        434604
+      ],
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "rankingTitle": "Home runs · Giants only · 2006–2016 regular seasons",
+      "rankingPrompt": "Rank from highest to lowest",
+      "sourceArtifact": "drafts/requested-themes-2026-12-19/sources/mlb/mlb-giants-2006-2016-hitting.json.gz",
+      "tidbit": "Juan Uribe had more doubles than Barry Bonds, 50 to 37, but fewer homers, 40 to 54. Barry Bonds also had 0 triples, compared with Juan Uribe’s 6.",
+      "tidbitSourceArtifacts": [
+        "drafts/requested-themes-2026-12-19/sources/mlb/mlb-giants-2006-2016-hitting.json.gz"
+      ],
+      "sourceKeys": [
+        "curated-2026-12-20/CURATED-MLB-065/q4"
+      ],
+      "sourceVersions": {
+        "curated-2026-12-20/CURATED-MLB-065/q4": "ed8501f2364831c12f0f0249952fafc944be797b38dadd0e44b619a088499f52"
+      }
+    },
+    {
+      "type": "country-board",
+      "answer": "RBIs",
+      "rows": [
+        [
+          "",
+          "Buster Posey",
+          "527",
+          1
+        ],
+        [
+          "",
+          "Pablo Sandoval",
+          "462",
+          2
+        ],
+        [
+          "",
+          "Brandon Crawford",
+          "346",
+          3
+        ],
+        [
+          "",
+          "Brandon Belt",
+          "318",
+          4
+        ],
+        [
+          "",
+          "Hunter Pence",
+          "315",
+          5
+        ],
+        [
+          "",
+          "Bengie Molina",
+          "273",
+          6
+        ],
+        [
+          "",
+          "Randy Winn",
+          "236",
+          7
+        ],
+        [
+          "",
+          "Ángel Pagán",
+          "205",
+          8
+        ]
+      ],
+      "year": "2006–2016",
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=byDateRange&group=hitting&startDate=2006-01-01&endDate=2016-12-31&teamId=137&sportIds=1&gameType=R&limit=5000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "questionNote": "Giants only · 2006–2016 regular seasons",
+      "detail": "Giants only · 2006–2016 regular seasons · Only production for this franchise in these seasons; other clubs and postseason games are excluded.",
+      "options": [],
+      "sourceQuery": "mlb-giants-2006-2016-hitting",
+      "statKey": "rbi",
+      "playerIds": [
+        457763,
+        467055,
+        543063,
+        474832,
+        452254,
+        134260,
+        133160,
+        434636
+      ],
+      "boardLimit": 8,
+      "boardTitle": "Top 8 Giants players · rbis · Giants only · 2006–2016 regular seasons",
+      "prompt": "Name up to five of the top 8 Giants players for rbis in 2006–2016.",
+      "suggestions": false,
+      "entityPlural": "players",
+      "maxGuesses": 5,
+      "boardHintNote": "All ties at the cutoff are included.",
+      "sourceArtifact": "drafts/requested-themes-2026-12-19/sources/mlb/mlb-giants-2006-2016-hitting.json.gz",
+      "tidbit": "Brandon Belt scored more runs than Brandon Crawford, 324 to 304, but drove in fewer, 318 to 346. Their home-run counts were 80 for Brandon Belt and 59 for Brandon Crawford.",
+      "tidbitSourceArtifacts": [
+        "drafts/requested-themes-2026-12-19/sources/mlb/mlb-giants-2006-2016-hitting.json.gz"
+      ],
+      "sourceKeys": [
+        "curated-2026-12-20/CURATED-MLB-065/q5"
+      ],
+      "sourceVersions": {
+        "curated-2026-12-20/CURATED-MLB-065/q5": "6e2e8874d0adc0b0dba6babf8836f71c123e9c02196cd101e5c8e2dda2b656c6"
+      }
+    }
+  ],
+  "aliases": {},
+  "gameFamily": "mlb",
+  "guessNames": [
+    "Aaron Rowand",
+    "Adam Duvall",
+    "Albert Suárez",
+    "Alejandro De Aza",
+    "Alex Hinshaw",
+    "Andres Torres",
+    "Andrew Susac",
+    "Armando Benítez",
+    "Aubrey Huff",
+    "Barry Bonds",
+    "Barry Zito",
+    "Bengie Molina",
+    "Bill Hall",
+    "Billy Sadler",
+    "Bob Howry",
+    "Brad Hennessey",
+    "Brad Penny",
+    "Brandon Belt",
+    "Brandon Crawford",
+    "Brandon Hicks",
+    "Brandon Medders",
+    "Brett Bochy",
+    "Brett Pill",
+    "Brian Bocock",
+    "Brian Horwitz",
+    "Brian Wilson",
+    "Buster Posey",
+    "Carlos Beltrán",
+    "Casey McGehee",
+    "Chad Gaudin",
+    "Chad Santos",
+    "Charlie Culberson",
+    "Chris Dominguez",
+    "Chris Heston",
+    "Chris Ray",
+    "Chris Stewart",
+    "Chris Stratton",
+    "Clay Hensley",
+    "Clay Timpner",
+    "Cody Hall",
+    "Cody Ross",
+    "Cole Gillespie",
+    "Conor Gillaspie",
+    "Cory Gearrin",
+    "Dan Giese",
+    "Dan Otero",
+    "Dan Runzler",
+    "Dan Uggla",
+    "Daniel Ortmeier",
+    "Darren Ford",
+    "Dave Roberts",
+    "David Huff",
+    "Denard Span",
+    "Denny Bautista",
+    "Derek Law",
+    "Edgar Renteria",
+    "Eduardo Núñez",
+    "Ehire Adrianza",
+    "Eli Whiteside",
+    "Eliezer Alfonzo",
+    "Emmanuel Burriss",
+    "Eric Hacker",
+    "Eric Surkamp",
+    "Erick Threets",
+    "Erik Cordier",
+    "Eugenio Velez",
+    "Francisco Peguero",
+    "Fred Lewis",
+    "Freddy Sanchez",
+    "Gary Brown",
+    "Geno Espineli",
+    "George Kontos",
+    "Gordon Beckham",
+    "Gorkys Hernández",
+    "Grant Green",
+    "Grégor Blanco",
+    "Guillermo Moscoso",
+    "Guillermo Mota",
+    "Guillermo Quiroz",
+    "Guillermo Rodriguez",
+    "Heath Hembree",
+    "Hunter Pence",
+    "Hunter Strickland",
+    "Héctor Sánchez",
+    "Ivan Ochoa",
+    "J.T. Snow",
+    "Jack Taschner",
+    "Jackson Williams",
+    "Jake Dunning",
+    "Jake Peavy",
+    "Jamey Wright",
+    "Jarrett Parker",
+    "Jason Ellison",
+    "Jason Schmidt",
+    "Javier López",
+    "Jean Machi",
+    "Jeff Fassero",
+    "Jeff Francoeur",
+    "Jeff Keppinger",
+    "Jeff Samardzija",
+    "Jeremy Accardo",
+    "Jeremy Affeldt",
+    "Jesus Guzman",
+    "Joaquin Arias",
+    "Joe Martinez",
+    "Joe Nathan",
+    "Joe Panik",
+    "John Bowker",
+    "Johnny Cueto",
+    "Johnny Monell",
+    "Jonathan Sánchez",
+    "Jose Castillo",
+    "Jose Guillen",
+    "Jose Mijares",
+    "Jose Vizcaino",
+    "Josh Osich",
+    "Juan Carlos Perez",
+    "Juan Gutierrez",
+    "Juan Uribe",
+    "Justin Christian",
+    "Justin Knoedler",
+    "Justin Maxwell",
+    "Justin Miller",
+    "Keiichi Yabu",
+    "Kelby Tomlinson",
+    "Kensuke Tanaka",
+    "Kevin Correia",
+    "Kevin Frandsen",
+    "Lance Niekro",
+    "Luis Figueroa",
+    "Mac Williamson",
+    "Madison Bumgarner",
+    "Marco Scutaro",
+    "Mark DeRosa",
+    "Mark Sweeney",
+    "Marlon Byrd",
+    "Matt Cain",
+    "Matt Downs",
+    "Matt Duffy",
+    "Matt Moore",
+    "Matt Morris",
+    "Matt Palmer",
+    "Matt Reynolds",
+    "Melky Cabrera",
+    "Merkin Valdez",
+    "Michael Morse",
+    "Miguel Tejada",
+    "Mike Broadway",
+    "Mike Fontenot",
+    "Mike Kickham",
+    "Mike Leake",
+    "Mike Matheny",
+    "Mike Stanton",
+    "Moises Alou",
+    "Nate Schierholtz",
+    "Nick Noonan",
+    "Noah Lowry",
+    "Norichika Aoki",
+    "Omar Vizquel",
+    "Orlando Cabrera",
+    "Osiris Matos",
+    "Pablo Sandoval",
+    "Pat Burrell",
+    "Pat Misch",
+    "Pedro Feliz",
+    "Rajai Davis",
+    "Ramiro Pena",
+    "Ramon E Ramirez",
+    "Randy Johnson",
+    "Randy Messenger",
+    "Randy Winn",
+    "Ray Durham",
+    "Rich Aurilia",
+    "Roger Kieschnick",
+    "Rubén Tejada",
+    "Russ Ortiz",
+    "Ryan Garko",
+    "Ryan Klesko",
+    "Ryan Lollis",
+    "Ryan Rohlinger",
+    "Ryan Sadowski",
+    "Ryan Theriot",
+    "Ryan Vogelsong",
+    "Sandy Rosario",
+    "Santiago Casilla",
+    "Scott Atchison",
+    "Scott McClain",
+    "Scott Munter",
+    "Sergio Romo",
+    "Shane Loux",
+    "Shea Hillenbrand",
+    "Steve Edlefsen",
+    "Steve Finley",
+    "Steve Holm",
+    "Steve Kline",
+    "Steven Okert",
+    "Tim Hudson",
+    "Tim Lincecum",
+    "Tim Worrell",
+    "Todd Greene",
+    "Todd Linden",
+    "Todd Wellemeyer",
+    "Tomas De La Rosa",
+    "Tony Abreu",
+    "Travis Blackley",
+    "Travis Denker",
+    "Travis Ishikawa",
+    "Trevor Brown",
+    "Ty Blach",
+    "Tyler Colvin",
+    "Tyler Walker",
+    "Vin Mazzaro",
+    "Vinnie Chulk",
+    "Waldis Joaquin",
+    "Will Smith",
+    "Xavier Nady",
+    "Yusmeiro Petit",
+    "Ángel Pagán"
+  ]
+}

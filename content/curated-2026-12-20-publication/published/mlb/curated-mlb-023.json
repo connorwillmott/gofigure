@@ -1,0 +1,594 @@
+{
+  "id": "CURATED-MLB-023",
+  "revision": 1,
+  "theme": "Astros, 2016–2026",
+  "entity": "player",
+  "entities": "players",
+  "questions": [
+    {
+      "type": "choice",
+      "answer": "Home runs",
+      "rows": [
+        [
+          "",
+          "Evan Gattis",
+          "69"
+        ],
+        [
+          "",
+          "Josh Reddick",
+          "48"
+        ],
+        [
+          "",
+          "Carlos Gómez",
+          "5"
+        ]
+      ],
+      "year": "2016–2026",
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=byDateRange&group=hitting&startDate=2016-01-01&endDate=2026-12-31&teamId=117&sportIds=1&gameType=R&limit=5000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "questionNote": "Astros only · 2016–2026 regular seasons",
+      "detail": "Astros only · 2016–2026 regular seasons · Only production for this franchise in these seasons; other clubs and postseason games are excluded.",
+      "options": [
+        "Home runs",
+        "Stolen bases",
+        "Doubles",
+        "Walks"
+      ],
+      "sourceQuery": "mlb-astros-2016-2026-hitting",
+      "statKey": "homeRuns",
+      "playerIds": [
+        594828,
+        502210,
+        460576
+      ],
+      "alternativeStats": {
+        "stolenBases": [
+          3,
+          20,
+          13
+        ],
+        "doubles": [
+          58,
+          77,
+          16
+        ],
+        "baseOnBalls": [
+          94,
+          148,
+          21
+        ]
+      },
+      "sourceArtifact": "drafts/requested-themes-2026-12-19/sources/mlb/mlb-astros-2016-2026-hitting.json.gz",
+      "tidbit": "Evan Gattis hit 69 homers and stole 3 bases. Josh Reddick combined 48 home runs with 20 steals.",
+      "tidbitSourceArtifacts": [
+        "drafts/requested-themes-2026-12-19/sources/mlb/mlb-astros-2016-2026-hitting.json.gz"
+      ],
+      "sourceKeys": [
+        "curated-2026-12-20/CURATED-MLB-023/q1"
+      ],
+      "sourceVersions": {
+        "curated-2026-12-20/CURATED-MLB-023/q1": "4e19b9e581257bc71ffd6c27d4454cfb3f25b92a0020e0a1a3878f19d1b511e9"
+      }
+    },
+    {
+      "type": "choice",
+      "answer": "Pitching appearances",
+      "rows": [
+        [
+          "",
+          "Gerrit Cole",
+          "65"
+        ],
+        [
+          "",
+          "Zack Greinke",
+          "52"
+        ],
+        [
+          "",
+          "Josh Hader",
+          "164"
+        ]
+      ],
+      "year": "2016–2026",
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=byDateRange&group=pitching&startDate=2016-01-01&endDate=2026-12-31&teamId=117&sportIds=1&gameType=R&limit=5000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "questionNote": "Astros only · 2016–2026 regular seasons",
+      "detail": "Astros only · 2016–2026 regular seasons",
+      "options": [
+        "Pitching appearances",
+        "Strikeouts",
+        "Hits allowed",
+        "Walks issued"
+      ],
+      "sourceQuery": "mlb-astros-2016-2026-pitching",
+      "statKey": "p_gamesPlayed",
+      "playerIds": [
+        543037,
+        425844,
+        623352
+      ],
+      "sourceArtifact": "drafts/requested-themes-2026-12-19/sources/mlb/mlb-astros-2016-2026-pitching.json.gz",
+      "alternativeStats": {
+        "Strikeouts": [
+          602,
+          239,
+          236
+        ],
+        "Hits allowed": [
+          285,
+          289,
+          91
+        ],
+        "Walks issued": [
+          112,
+          54,
+          56
+        ]
+      },
+      "tidbit": "Josh Hader collected 88 saves across 164 appearances, starting 0. Gerrit Cole started 65 of 65 appearances and recorded 0 saves.",
+      "tidbitSourceArtifacts": [
+        "drafts/requested-themes-2026-12-19/sources/mlb/mlb-astros-2016-2026-pitching.json.gz"
+      ],
+      "sourceKeys": [
+        "curated-2026-12-20/CURATED-MLB-023/q2"
+      ],
+      "sourceVersions": {
+        "curated-2026-12-20/CURATED-MLB-023/q2": "d6ecefe5233ed382a4e46dac55e1ec306d623aa08e397c8302269583fb78f256"
+      }
+    },
+    {
+      "type": "odd-one-out",
+      "answer": "Stolen bases",
+      "rows": [
+        [
+          "",
+          "Josh Reddick",
+          "20"
+        ],
+        [
+          "",
+          "Carlos Gómez",
+          "13"
+        ],
+        [
+          "",
+          "Michael Brantley",
+          "7"
+        ],
+        [
+          "",
+          "Evan Gattis",
+          "3"
+        ]
+      ],
+      "year": "2016–2026",
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=byDateRange&group=hitting&startDate=2016-01-01&endDate=2026-12-31&teamId=117&sportIds=1&gameType=R&limit=5000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "questionNote": "Astros only · 2016–2026 regular seasons",
+      "detail": "Astros only · 2016–2026 regular seasons · Josh Reddick: 20; Carlos Gómez: 13; Michael Brantley: 7; Evan Gattis: 3; Carlos Beltrán: 0.",
+      "options": [],
+      "sourceQuery": "mlb-astros-2016-2026-hitting",
+      "statKey": "stolenBases",
+      "playerIds": [
+        502210,
+        460576,
+        488726,
+        594828
+      ],
+      "oddPrompt": "Who had the fewest?",
+      "oddThreshold": "3",
+      "oddOut": {
+        "country": "Carlos Beltrán",
+        "flag": "",
+        "value": "0",
+        "rank": 5
+      },
+      "oddPlayerId": 136860,
+      "entityPlural": "players",
+      "sourceArtifact": "drafts/requested-themes-2026-12-19/sources/mlb/mlb-astros-2016-2026-hitting.json.gz",
+      "comparisonPrompt": "Who had the fewest?",
+      "comparisonOrderLabel": "Highest to lowest",
+      "comparisonLabel": "Stolen bases · Astros only · 2016–2026 regular seasons",
+      "comparisonResult": "Carlos Beltrán had the lowest stolen bases of these five.",
+      "tidbit": "Carlos Beltrán hit 14 homers and stole 0 bases in this window. His 29 doubles and 0 triples were separate extra-base-hit categories.",
+      "tidbitSourceArtifacts": [
+        "drafts/requested-themes-2026-12-19/sources/mlb/mlb-astros-2016-2026-hitting.json.gz"
+      ],
+      "sourceKeys": [
+        "curated-2026-12-20/CURATED-MLB-023/q3"
+      ],
+      "sourceVersions": {
+        "curated-2026-12-20/CURATED-MLB-023/q3": "77fa3af9ee9a8f7ba57cb868d898d004ecef677575fe6760d3f1ee878eed7fc0"
+      }
+    },
+    {
+      "type": "ranking",
+      "answer": "Doubles",
+      "rows": [
+        [
+          "",
+          "Alex Bregman",
+          "265"
+        ],
+        [
+          "",
+          "Carlos Correa",
+          "158"
+        ],
+        [
+          "",
+          "Michael Brantley",
+          "100"
+        ],
+        [
+          "",
+          "Josh Reddick",
+          "77"
+        ]
+      ],
+      "year": "2016–2026",
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=byDateRange&group=hitting&startDate=2016-01-01&endDate=2026-12-31&teamId=117&sportIds=1&gameType=R&limit=5000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "questionNote": "Astros only · 2016–2026 regular seasons",
+      "detail": "Astros only · 2016–2026 regular seasons · Only production for this franchise in these seasons; other clubs and postseason games are excluded.",
+      "options": [],
+      "sourceQuery": "mlb-astros-2016-2026-hitting",
+      "statKey": "doubles",
+      "playerIds": [
+        608324,
+        621043,
+        488726,
+        502210
+      ],
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "rankingTitle": "Doubles · Astros only · 2016–2026 regular seasons",
+      "rankingPrompt": "Rank from highest to lowest",
+      "sourceArtifact": "drafts/requested-themes-2026-12-19/sources/mlb/mlb-astros-2016-2026-hitting.json.gz",
+      "tidbit": "Josh Reddick hit 10 triples to Carlos Correa’s 7, despite trailing 48–120 in home runs. Three-base hits were a more prominent part of Josh Reddick’s production.",
+      "tidbitSourceArtifacts": [
+        "drafts/requested-themes-2026-12-19/sources/mlb/mlb-astros-2016-2026-hitting.json.gz"
+      ],
+      "sourceKeys": [
+        "curated-2026-12-20/CURATED-MLB-023/q4"
+      ],
+      "sourceVersions": {
+        "curated-2026-12-20/CURATED-MLB-023/q4": "7ac9af001813864412978e48fae83fe5d184c26e1170b71289539f94224a180a"
+      }
+    },
+    {
+      "type": "country-board",
+      "answer": "Strikeouts",
+      "rows": [
+        [
+          "",
+          "Framber Valdez",
+          "1,053",
+          1
+        ],
+        [
+          "",
+          "Justin Verlander",
+          "962",
+          2
+        ],
+        [
+          "",
+          "Lance McCullers Jr.",
+          "775",
+          3
+        ],
+        [
+          "",
+          "Hunter Brown",
+          "709",
+          4
+        ],
+        [
+          "",
+          "Cristian Javier",
+          "657",
+          5
+        ],
+        [
+          "",
+          "Gerrit Cole",
+          "602",
+          6
+        ],
+        [
+          "",
+          "Bryan Abreu",
+          "528",
+          7
+        ],
+        [
+          "",
+          "Dallas Keuchel",
+          "422",
+          8
+        ]
+      ],
+      "year": "2016–2026",
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=byDateRange&group=pitching&startDate=2016-01-01&endDate=2026-12-31&teamId=117&sportIds=1&gameType=R&limit=5000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "questionNote": "Stats with this franchise only · 2016–2026 regular seasons",
+      "detail": "Only strikeouts recorded for this franchise in the 2016–2026 regular seasons count. Other teams and postseason games are excluded. All ties at the eight-player cutoff are included.",
+      "options": [],
+      "sourceQuery": "mlb-astros-2016-2026-pitching",
+      "statKey": "p_strikeOuts",
+      "playerIds": [
+        664285,
+        434378,
+        621121,
+        686613,
+        664299,
+        543037,
+        650556,
+        572971
+      ],
+      "boardLimit": 8,
+      "boardTitle": "Top 8 Astros pitchers · strikeouts · 2016–2026",
+      "prompt": "Name up to five of the top 8 Astros pitchers by strikeouts in the 2016–2026 regular seasons combined.",
+      "suggestions": false,
+      "entityPlural": "players",
+      "maxGuesses": 5,
+      "boardHintNote": "All ties at the cutoff are included.",
+      "sourceArtifact": "drafts/requested-themes-2026-12-19/sources/mlb/mlb-astros-2016-2026-pitching.json.gz",
+      "unrankedBoard": false,
+      "hideBoardValues": false,
+      "tidbit": "Justin Verlander allowed 744 hits plus walks in 810⅓ innings, or 0.92 per inning. Framber Valdez allowed 1.20; the traffic pitchers allowed differed even before runs scored.",
+      "tidbitSourceArtifacts": [
+        "drafts/requested-themes-2026-12-19/sources/mlb/mlb-astros-2016-2026-pitching.json.gz"
+      ],
+      "sourceKeys": [
+        "curated-2026-12-20/CURATED-MLB-023/q5"
+      ],
+      "sourceVersions": {
+        "curated-2026-12-20/CURATED-MLB-023/q5": "f79fe990e5510483baccdcce6faa615ce535c6a709b979ecb2fae9daf52d16b2"
+      }
+    }
+  ],
+  "aliases": {
+    "lamonte wade": "lamonte wade jr",
+    "lance mccullers": "lance mccullers jr",
+    "ralph garza": "ralph garza jr"
+  },
+  "gameFamily": "mlb",
+  "guessNames": [
+    "AJ Blubaugh",
+    "AJ Reed",
+    "Aaron Sanchez",
+    "Abraham Toro",
+    "Aledmys Díaz",
+    "Alex Bregman",
+    "Alex De Goti",
+    "Alex Speas",
+    "Alimber Santa",
+    "Andre Scrubb",
+    "Ashur Tolliver",
+    "Austin Pruitt",
+    "Ben Gamel",
+    "Bennett Sousa",
+    "Blair Henley",
+    "Blake Taylor",
+    "Bligh Madris",
+    "Brad Peacock",
+    "Braden Shewmake",
+    "Brady Rodgers",
+    "Brandon Bailey",
+    "Brandon Bielak",
+    "Brandon Walter",
+    "Brendan Rodgers",
+    "Brian McCann",
+    "Brice Matthews",
+    "Brooks Raley",
+    "Bryan Abreu",
+    "Bryan King",
+    "Caleb Ferguson",
+    "Cam Smith",
+    "Cameron Maybin",
+    "Carlos Beltrán",
+    "Carlos Correa",
+    "Carlos Gómez",
+    "Carlos Sanabria",
+    "Charlie Morton",
+    "Chas McCormick",
+    "Chase De Jong",
+    "Chris Devenski",
+    "Christian Roa",
+    "Christian Vázquez",
+    "Christian Walker",
+    "Cionel Pérez",
+    "Cody Bolton",
+    "Colby Rasmus",
+    "Colin Moran",
+    "Collin McHugh",
+    "Collin Price",
+    "Colton Gordon",
+    "Cooper Hummel",
+    "Corbin Martin",
+    "Corey Julks",
+    "Craig Kimbrel",
+    "Cristian Javier",
+    "Cy Sneed",
+    "César Salazar",
+    "Dallas Keuchel",
+    "Daniel Johnson",
+    "Danny Worth",
+    "Daulton Varsho",
+    "David Hensley",
+    "David Paulino",
+    "Dayan Díaz",
+    "Dean Deetz",
+    "Derek Fisher",
+    "Doug Fister",
+    "Dustin Garneau",
+    "Dustin Harris",
+    "Dylan Coleman",
+    "Enoli Paredes",
+    "Enyel De Los Santos",
+    "Erik Kratz",
+    "Ethan Pecko",
+    "Evan Gattis",
+    "Forrest Whitley",
+    "Framber Valdez",
+    "Francis Martes",
+    "Francisco Liriano",
+    "Garrett Stubbs",
+    "George Springer",
+    "Gerrit Cole",
+    "Grae Kessinger",
+    "Hayden Wesneski",
+    "Humberto Castellanos",
+    "Hunter Brown",
+    "Héctor Neris",
+    "Héctor Rondón",
+    "Isaac Paredes",
+    "J.D. Davis",
+    "J.J. Matijevic",
+    "J.P. France",
+    "Jack Mayfield",
+    "Jacob Amaya",
+    "Jacob Melton",
+    "Jacob Wilson",
+    "Jake Bloss",
+    "Jake Marisnick",
+    "Jake Meyers",
+    "Jake Odorizzi",
+    "James Hoyt",
+    "Jandel Gustave",
+    "Jason Alexander",
+    "Jason Castro",
+    "Jason Heyward",
+    "Jayden Murray",
+    "Jeremy Peña",
+    "Jesús Sánchez",
+    "Joe Biagini",
+    "Joe Musgrove",
+    "Joe Perez",
+    "Joe Smith",
+    "Joel Kuhnel",
+    "Joey Loperfido",
+    "John Rooney",
+    "Jon Singleton",
+    "Jordan Jankowski",
+    "Jordan Weems",
+    "Jorge Barrosa",
+    "Jose Altuve",
+    "Jose Siri",
+    "Josh Fields",
+    "Josh Hader",
+    "Josh Hendrickson",
+    "Josh James",
+    "Josh Reddick",
+    "José Abreu",
+    "José Urquidy",
+    "Juan Centeno",
+    "Justin Verlander",
+    "Kai-Wei Teng",
+    "Kaleb Ort",
+    "Ken Giles",
+    "Kendall Graveman",
+    "Kenedy Corona",
+    "Kent Emanuel",
+    "Kevin Chapman",
+    "Korey Lee",
+    "Kyle Tucker",
+    "LaMonte Wade Jr.",
+    "Lance McCullers Jr.",
+    "Logan VanWey",
+    "Lucas Spence",
+    "Luis Contreras",
+    "Luis Garcia",
+    "Luis Guillorme",
+    "Luis Valbuena",
+    "Luke Gregerson",
+    "Martín Maldonado",
+    "Marwin Gonzalez",
+    "Matt Duffy",
+    "Matt Gage",
+    "Mauricio Dubón",
+    "Max Stassi",
+    "Michael Brantley",
+    "Michael Feliz",
+    "Miguel Díaz",
+    "Miguel Ullola",
+    "Mike Burrows",
+    "Mike Fiers",
+    "Myles Straw",
+    "Nate Pearson",
+    "Nelson Velázquez",
+    "Nick Allen",
+    "Nick Hernandez",
+    "Niko Goodrum",
+    "Nivaldo Rodriguez",
+    "Norichika Aoki",
+    "Parker Mushinski",
+    "Pat Neshek",
+    "Pedro Báez",
+    "Pedro León",
+    "Peter Lambert",
+    "Peter Solomon",
+    "Phil Maton",
+    "Preston Tucker",
+    "Rafael Montero",
+    "Ralph Garza Jr.",
+    "Ramón Urías",
+    "Raynel Delgado",
+    "Reymin Guduan",
+    "Robel García",
+    "Roberto Osuna",
+    "Robinson Chirinos",
+    "Roddery Muñoz",
+    "Rogelio Armenteros",
+    "Ronel Blanco",
+    "Ronnie Dawson",
+    "Ryan Gusto",
+    "Ryan Hartman",
+    "Ryan Pressly",
+    "Ryan Weiss",
+    "Rylan Bannon",
+    "Ryne Stanek",
+    "Scott Feldman",
+    "Seth Martinez",
+    "Shawn Dubin",
+    "Shay Whitcomb",
+    "Spencer Arrighetti",
+    "Steven Okert",
+    "Tatsuya Imai",
+    "Tayler Scott",
+    "Taylor Jones",
+    "Taylor Trammell",
+    "Teoscar Hernández",
+    "Tim Federowicz",
+    "Tony Kemp",
+    "Tony Sipp",
+    "Trey Cabbage",
+    "Trey Mancini",
+    "Tyler Clippard",
+    "Tyler Ivey",
+    "Tyler White",
+    "Victor Caratini",
+    "Wade Miley",
+    "Wander Suero",
+    "Will Harris",
+    "Will Smith",
+    "Yainer Diaz",
+    "Yimi García",
+    "Yordan Alvarez",
+    "Yuli Gurriel",
+    "Yusei Kikuchi",
+    "Zach Cole",
+    "Zach Dezenzo",
+    "Zack Greinke",
+    "Zack Short"
+  ]
+}

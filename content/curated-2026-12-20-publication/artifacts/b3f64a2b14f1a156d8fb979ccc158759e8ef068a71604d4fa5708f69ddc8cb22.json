@@ -1,0 +1,109 @@
+{
+  "edition": "REQ-NATURE-PERIODIC-TABLE",
+  "theme": "The Periodic Table",
+  "checkedAt": "2026-12-19",
+  "status": "editorial repair; new observations checked against selected primary sources; retained original author checks are separately preserved",
+  "independentReview": "original review is historical; repaired version not independently reviewed",
+  "uiPlaytest": "root owns revised-version replay; not performed by this editor",
+  "rounds": [
+    {
+      "round": 1,
+      "previousAuthorCheck": {
+        "round": 1,
+        "basis": "Read full RSC Aluminium uses: low density and lightweight strong alloys important in aeroplanes; pure aluminium itself not particularly strong. Stem now explicitly alloys.",
+        "status": "author source replay complete"
+      },
+      "status": "editorial wording/choices/header changed; original factual basis retained",
+      "basis": "No new correct factual observation or board membership. Retain the original author source check; this is not a fresh all-source replay.",
+      "artifacts": [],
+      "source": "https://periodic-table.rsc.org/element/13/aluminium",
+      "additionalSources": [],
+      "editorialReasons": [
+        "Compare real materials-selection criteria without claims of perfect corrosion resistance."
+      ]
+    },
+    {
+      "round": 2,
+      "previousAuthorCheck": {
+        "round": 2,
+        "basis": "Read NPS Statue of Liberty FAQ: copper naturally oxidized to form greenpatina; originally brown in1886. Replaces technical vocabulary-definition question about ductility with familiar weathering mechanism.",
+        "status": "author source replay complete"
+      },
+      "status": "editorial wording/choices/header changed; original factual basis retained",
+      "basis": "No new correct factual observation or board membership. Retain the original author source check; this is not a fresh all-source replay.",
+      "artifacts": [],
+      "source": "https://www.nps.gov/stli/faqs.htm",
+      "additionalSources": [],
+      "editorialReasons": [
+        "Use competing surface-change explanations rather than reflection and moss."
+      ]
+    },
+    {
+      "round": 3,
+      "previousAuthorCheck": {
+        "round": 3,
+        "basis": "Read RSC complete property memberships: Iron26,Copper29,Aluminium13,Mercury80 in metal; Carbon6 in non-metal. Mercury appearance liquid silverymetal.",
+        "status": "author source replay complete"
+      },
+      "status": "selected new primary facts checked by editor; independent review pending",
+      "basis": "RSC full element dataset HighlightElementsForProperty metal membership contains IDs 13,22,28,30; metalloid membership contains 14. Complete four-plus-exception check, not inference from appearance.",
+      "artifacts": [
+        {
+          "path": "sources/nature/rsc-elements-full.json",
+          "sha256": "322f891143877c7aaba248bb6622366971e351d455bfafb31a7587b8cdfc5819"
+        }
+      ],
+      "source": "https://periodic-table.rsc.org/element/14/silicon",
+      "additionalSources": [],
+      "editorialReasons": [
+        "Use a familiar four-member scientific group with a meaningful exception; remove excessive early board answers."
+      ]
+    },
+    {
+      "round": 4,
+      "previousAuthorCheck": {
+        "round": 4,
+        "basis": "Read RSC all118 atomic-number fields; selected Iron26,Aluminium13,Oxygen8,Carbon6; complete untied set.",
+        "status": "author source replay complete"
+      },
+      "status": "selected new primary facts checked by editor; independent review pending",
+      "basis": "Read all four MeltingPointC fields in retained RSC 118-element dataset. Provider value for titanium is 1670, not an unsourced substitution of 1668. Single provider, same units, no ties. Melting point avoids duplicating Plant Biology’s density metric.",
+      "artifacts": [
+        {
+          "path": "sources/nature/rsc-elements-full.json",
+          "sha256": "322f891143877c7aaba248bb6622366971e351d455bfafb31a7587b8cdfc5819"
+        }
+      ],
+      "source": "https://periodic-table.rsc.org/",
+      "additionalSources": [],
+      "editorialReasons": [
+        "Replace an automatic or repeated ranking with four familiar, source-comparable decisions."
+      ]
+    },
+    {
+      "round": 5,
+      "previousAuthorCheck": {
+        "round": 5,
+        "basis": "Parsed complete public RSC elementsData.Elements (118entries), saved rsc-phase-audit.json. Filter StateAtRT==Gas yields exactly11 matching board. Bromine/Mercury Liquid; Oganesson118Solid in source (predicted, not measured bulk property). No missing118 candidate. Also inspected actual public temperature-filter script; no hidden or private data.",
+        "status": "author source replay complete"
+      },
+      "status": "selected new primary facts checked by editor; independent review pending",
+      "basis": "RSC review explicitly names all seven as metals known in antiquity. Complete population is seven; no ranked cutoff or eighth member claimed. Copper Q2 and lead Q4 are the only earlier explicit board answers. New board removes direct gas-set collision with Respiration.",
+      "artifacts": [
+        {
+          "path": "sources/nature/editorial-repair-search-09.json",
+          "sha256": "ba0c7ef2def926071ddd8f44ae8c942d2ebd0767ad30e63688c65d487b597aca"
+        }
+      ],
+      "source": "https://pubs.rsc.org/en/content/articlehtml/2019/dt/c9dt00765b",
+      "additionalSources": [],
+      "editorialReasons": [
+        "Replace the weak/repeated board with a complete published natural set, with familiar starts and clear boundaries."
+      ]
+    }
+  ],
+  "notes": "Editorial repair 2026-12-19. Distinct opening observations: lightweight aircraft alloys and copper weathering. Q3 now compares four modern metals with silicon; Q4 compares source-consistent pure-element melting points. Q5 replaces gases with a natural conventional seven-metals set, supported completely by an RSC review. Copper and lead are the only two earlier board answers. The traditional seven metals exactly reuse unscheduled archived new-domains/NAT-016/5 (Heavy Metal). Keep a scheduling/reuse hold; this is not a novel board. Melting-point ranking shares its metric with current NAT-915/4 (19 December 2026), though the four elements and most order decisions differ. Independent editorial review must decide spacing or replacement; changing only labels is not a novelty repair. Revised version has not received independent approval.",
+  "repairSourcePolicy": "New factual observations/populations have empty sourceKeys pending sole-writer library integration. Original source-key IDs retained only where observation/population is unchanged.",
+  "repairFinalCopyChecks": "Final date-range audit; no new board membership. Presidential-name catalog recognizes competing surnames without arbitrary surname aliases. Cougar aliases recognize puma/mountain lion; black panther remains unresolved.",
+  "noveltyStatus": "Exact unscheduled NAT-016 seven-metals reuse and current NAT-915 melting-point metric: scheduling/editorial hold. Source completeness is not novelty approval."
+}

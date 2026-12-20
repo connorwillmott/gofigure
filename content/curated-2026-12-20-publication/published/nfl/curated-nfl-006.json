@@ -1,0 +1,565 @@
+{
+  "id": "CURATED-NFL-006",
+  "revision": 1,
+  "theme": "The 2021 NFL Season",
+  "entity": "team",
+  "entities": "teams",
+  "questions": [
+    {
+      "type": "choice",
+      "answer": "Passing touchdowns",
+      "rows": [
+        [
+          "",
+          "Tom Brady",
+          "43"
+        ],
+        [
+          "",
+          "Aaron Rodgers",
+          "37"
+        ],
+        [
+          "",
+          "Josh Allen",
+          "36"
+        ],
+        [
+          "",
+          "Derek Carr",
+          "23"
+        ]
+      ],
+      "year": "2021",
+      "source": "https://github.com/nflverse/nflverse-data/releases/download/stats_player/stats_player_week_2021.csv",
+      "attribution": "nflverse; full regular-season player-game data",
+      "questionNote": "2021 regular season",
+      "detail": "2021 regular season",
+      "options": [
+        "Passing touchdowns",
+        "Passing interceptions",
+        "Times sacked",
+        "First downs on runs"
+      ],
+      "statKey": "passing_tds",
+      "playerIds": [
+        "00-0019596",
+        "00-0023459",
+        "00-0034857",
+        "00-0031280"
+      ],
+      "sourceArtifacts": [
+        "drafts/requested-themes-2026-12-19/sources/nfl/stats_player_week_2021.csv.gz"
+      ],
+      "alternativeStats": {
+        "Passing interceptions": [
+          12,
+          4,
+          15,
+          14
+        ],
+        "Times sacked": [
+          22,
+          30,
+          26,
+          40
+        ],
+        "First downs on runs": [
+          14,
+          10,
+          54,
+          9
+        ]
+      },
+      "tidbit": "Aaron Rodgers threw an interception once per 133 attempts; Tom Brady did so once per 60. Aaron Rodgers’s 4 interceptions came in 531 throws, versus Tom Brady’s 12 in 719.",
+      "tidbitSourceArtifacts": [
+        "drafts/requested-themes-2026-12-19/sources/nfl/stats_player_week_2021.csv.gz"
+      ],
+      "sourceKeys": [
+        "curated-2026-12-20/CURATED-NFL-006/q1"
+      ],
+      "sourceVersions": {
+        "curated-2026-12-20/CURATED-NFL-006/q1": "e8dc43b962da491c2ee6c5225c48674af93935d4690f885392cb066515859124"
+      }
+    },
+    {
+      "type": "choice",
+      "answer": "First downs on catches",
+      "rows": [
+        [
+          "",
+          "Cooper Kupp",
+          "89"
+        ],
+        [
+          "",
+          "Tyreek Hill",
+          "75"
+        ],
+        [
+          "",
+          "DJ Moore",
+          "60"
+        ],
+        [
+          "",
+          "Deebo Samuel Sr.",
+          "51"
+        ]
+      ],
+      "year": "2021",
+      "source": "https://github.com/nflverse/nflverse-data/releases/download/stats_player/stats_player_week_2021.csv",
+      "attribution": "nflverse; full regular-season player-game data",
+      "questionNote": "2021 regular season",
+      "detail": "2021 regular season",
+      "options": [
+        "First downs on catches",
+        "First downs on runs",
+        "Carries",
+        "Receiving targets"
+      ],
+      "statKey": "receiving_first_downs",
+      "playerIds": [
+        "00-0033908",
+        "00-0033040",
+        "00-0034827",
+        "00-0035719"
+      ],
+      "sourceArtifacts": [
+        "drafts/requested-themes-2026-12-19/sources/nfl/stats_player_week_2021.csv.gz"
+      ],
+      "alternativeStats": {
+        "First downs on runs": [
+          1,
+          4,
+          4,
+          21
+        ],
+        "Carries": [
+          4,
+          9,
+          8,
+          59
+        ],
+        "Receiving targets": [
+          191,
+          159,
+          163,
+          121
+        ]
+      },
+      "tidbit": "Deebo Samuel Sr. averaged 18.2 yards on 77 catches; Tyreek Hill averaged 11.2 on 111. Deebo Samuel Sr.’s 1,405 yards came from longer gains per reception than Tyreek Hill’s 1,239.",
+      "tidbitSourceArtifacts": [
+        "drafts/requested-themes-2026-12-19/sources/nfl/stats_player_week_2021.csv.gz"
+      ],
+      "sourceKeys": [
+        "curated-2026-12-20/CURATED-NFL-006/q2"
+      ],
+      "sourceVersions": {
+        "curated-2026-12-20/CURATED-NFL-006/q2": "5906541def7e1a42e6cd063e2339368b2e506e01648ed7aa66d79d0e6a08af3a"
+      }
+    },
+    {
+      "type": "odd-one-out",
+      "answer": "Receptions",
+      "rows": [
+        [
+          "",
+          "Diontae Johnson",
+          "107"
+        ],
+        [
+          "",
+          "Mark Andrews",
+          "107"
+        ],
+        [
+          "",
+          "Keenan Allen",
+          "106"
+        ],
+        [
+          "",
+          "Jaylen Waddle",
+          "104"
+        ]
+      ],
+      "year": "2021",
+      "source": "https://github.com/nflverse/nflverse-data/releases/download/stats_player/stats_player_week_2021.csv",
+      "attribution": "nflverse; full regular-season player-game data",
+      "questionNote": "2021 regular season",
+      "detail": "2021 regular season",
+      "options": [],
+      "statKey": "receptions",
+      "playerIds": [
+        "00-0035216",
+        "00-0034753",
+        "00-0030279",
+        "00-0036613"
+      ],
+      "sourceArtifacts": [
+        "drafts/requested-themes-2026-12-19/sources/nfl/stats_player_week_2021.csv.gz"
+      ],
+      "oddRule": false,
+      "oddOut": {
+        "country": "Hunter Renfrow",
+        "flag": "",
+        "value": "103",
+        "rank": 5
+      },
+      "oddThreshold": 104,
+      "comparisonPrompt": "Who had the fewest?",
+      "comparisonLabel": "Receptions · 2021 regular season",
+      "comparisonOrderLabel": "Highest to lowest",
+      "comparisonResult": "Hunter Renfrow had the fewest among these five players.",
+      "tidbit": "Mark Andrews averaged 12.7 yards on 107 catches; Jaylen Waddle averaged 9.8 on 104. Mark Andrews’s 1,361 yards came from longer gains per reception than Jaylen Waddle’s 1,015.",
+      "tidbitSourceArtifacts": [
+        "drafts/requested-themes-2026-12-19/sources/nfl/stats_player_week_2021.csv.gz"
+      ],
+      "sourceKeys": [
+        "curated-2026-12-20/CURATED-NFL-006/q3"
+      ],
+      "sourceVersions": {
+        "curated-2026-12-20/CURATED-NFL-006/q3": "0a8a6c9c55c41dc821fad9db01a7cf776ad828432ddfeb770f6b27fb186722cf"
+      }
+    },
+    {
+      "type": "ranking",
+      "answer": "Defensive interceptions",
+      "rows": [
+        [
+          "",
+          "Trevon Diggs",
+          "11"
+        ],
+        [
+          "",
+          "J.C. Jackson",
+          "8"
+        ],
+        [
+          "",
+          "Jordan Poyer",
+          "5"
+        ],
+        [
+          "",
+          "Adrian Amos",
+          "2"
+        ]
+      ],
+      "year": "2021",
+      "source": "https://github.com/nflverse/nflverse-data/releases/download/stats_player/stats_player_week_2021.csv",
+      "attribution": "nflverse; full regular-season player-game data",
+      "questionNote": "2021 regular season",
+      "detail": "2021 regular season",
+      "options": [],
+      "statKey": "def_interceptions",
+      "playerIds": [
+        "00-0036361",
+        "00-0034591",
+        "00-0030114",
+        "00-0031584"
+      ],
+      "sourceArtifacts": [
+        "drafts/requested-themes-2026-12-19/sources/nfl/stats_player_week_2021.csv.gz"
+      ],
+      "rankingTitle": "Defensive interceptions · 2021 regular season",
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "tidbit": "J.C. Jackson recorded 2 interceptions against the New York Jets in Week 2 of 2021. The New England Patriots won 25–6; his full-window total here is 8.",
+      "tidbitSourceArtifacts": [
+        "drafts/requested-themes-2026-12-19/sources/nfl/stats_player_week_2021.csv.gz",
+        "drafts/requested-themes-2026-12-19/sources/nfl/games.csv.gz"
+      ],
+      "sourceKeys": [
+        "curated-2026-12-20/CURATED-NFL-006/q4"
+      ],
+      "sourceVersions": {
+        "curated-2026-12-20/CURATED-NFL-006/q4": "82cbb17c3a6673f40bd98002c5883532d7a07083e48d96387e820b0bafbde2c7"
+      }
+    },
+    {
+      "type": "country-board",
+      "answer": "Teams with at least 10 regular-season wins",
+      "rows": [
+        [
+          "",
+          "Packers",
+          "13",
+          1
+        ],
+        [
+          "",
+          "Buccaneers",
+          "13",
+          2
+        ],
+        [
+          "",
+          "Cowboys",
+          "12",
+          3
+        ],
+        [
+          "",
+          "Chiefs",
+          "12",
+          4
+        ],
+        [
+          "",
+          "Rams",
+          "12",
+          5
+        ],
+        [
+          "",
+          "Titans",
+          "12",
+          6
+        ],
+        [
+          "",
+          "Cardinals",
+          "11",
+          7
+        ],
+        [
+          "",
+          "Bills",
+          "11",
+          8
+        ],
+        [
+          "",
+          "Bengals",
+          "10",
+          9
+        ],
+        [
+          "",
+          "Raiders",
+          "10",
+          10
+        ],
+        [
+          "",
+          "Patriots",
+          "10",
+          11
+        ],
+        [
+          "",
+          "49ers",
+          "10",
+          12
+        ]
+      ],
+      "year": "2021",
+      "source": "https://raw.githubusercontent.com/nflverse/nfldata/master/data/games.csv",
+      "attribution": "nflverse complete NFL fixture results",
+      "questionNote": "All 32 NFL teams · 2021 regular season only",
+      "detail": "Every team played seventeen regular-season games. The complete final set includes all twelve teams with at least ten wins. Ties do not count as wins, and postseason wins do not add to the total.",
+      "options": [],
+      "statKey": "team-2021-wins",
+      "playerIds": [
+        "team:GB",
+        "team:TB",
+        "team:DAL",
+        "team:KC",
+        "team:LAR",
+        "team:TEN",
+        "team:ARI",
+        "team:BUF",
+        "team:CIN",
+        "team:LV",
+        "team:NE",
+        "team:SF"
+      ],
+      "sourceArtifacts": [
+        "drafts/requested-themes-2026-12-19/sources/nfl/games.csv.gz",
+        "drafts/curated-games-2026-12-20/sources/sports-2021-team-board.json"
+      ],
+      "prompt": "Name up to five of the twelve NFL teams with at least ten regular-season wins in 2021.",
+      "boardTitle": "The 12 teams with at least 10 regular-season wins · 2021",
+      "boardLimit": 12,
+      "boardContext": "2021 regular season",
+      "suggestions": false,
+      "sources": [
+        "https://raw.githubusercontent.com/nflverse/nfldata/master/data/games.csv"
+      ],
+      "unrankedBoard": true,
+      "hideBoardValues": true,
+      "maxGuesses": 5,
+      "entityPlural": "teams",
+      "tidbit": "Pittsburgh finished 9–7–1 and Philadelphia went 9–8. Both played postseason games, but neither reached ten regular-season wins; qualifying for the playoffs and qualifying here are different tests.",
+      "tidbitSourceArtifacts": [
+        "drafts/curated-games-2026-12-20/sources/sports-2021-team-board.json"
+      ],
+      "sourceKeys": [
+        "curated-2026-12-20/CURATED-NFL-006/q5"
+      ],
+      "sourceVersions": {
+        "curated-2026-12-20/CURATED-NFL-006/q5": "854687b340f5970833c0cdd74db4512c25740b0c313b31b36256d54788c48a41"
+      }
+    }
+  ],
+  "aliases": {
+    "cardinals": "cardinals",
+    "falcons": "falcons",
+    "ravens": "ravens",
+    "bills": "bills",
+    "panthers": "panthers",
+    "bears": "bears",
+    "bengals": "bengals",
+    "browns": "browns",
+    "cowboys": "cowboys",
+    "broncos": "broncos",
+    "lions": "lions",
+    "packers": "packers",
+    "texans": "texans",
+    "colts": "colts",
+    "jaguars": "jaguars",
+    "chiefs": "chiefs",
+    "chargers": "chargers",
+    "rams": "rams",
+    "raiders": "raiders",
+    "dolphins": "dolphins",
+    "vikings": "vikings",
+    "patriots": "patriots",
+    "saints": "saints",
+    "giants": "giants",
+    "jets": "jets",
+    "eagles": "eagles",
+    "steelers": "steelers",
+    "seahawks": "seahawks",
+    "49ers": "49ers",
+    "buccaneers": "buccaneers",
+    "titans": "titans",
+    "commanders": "commanders",
+    "ari": "cardinals",
+    "atl": "falcons",
+    "bal": "ravens",
+    "buf": "bills",
+    "car": "panthers",
+    "chi": "bears",
+    "cin": "bengals",
+    "cle": "browns",
+    "dal": "cowboys",
+    "den": "broncos",
+    "det": "lions",
+    "gb": "packers",
+    "hou": "texans",
+    "ind": "colts",
+    "jax": "jaguars",
+    "kc": "chiefs",
+    "lac": "chargers",
+    "lar": "rams",
+    "lv": "raiders",
+    "mia": "dolphins",
+    "min": "vikings",
+    "ne": "patriots",
+    "no": "saints",
+    "nyg": "giants",
+    "nyj": "jets",
+    "phi": "eagles",
+    "pit": "steelers",
+    "sea": "seahawks",
+    "sf": "49ers",
+    "tb": "buccaneers",
+    "ten": "titans",
+    "was": "commanders",
+    "stl": "rams",
+    "sd": "chargers",
+    "sdg": "chargers",
+    "oak": "raiders",
+    "wsh": "commanders",
+    "jac": "jaguars",
+    "arizona cardinals": "cardinals",
+    "atlanta falcons": "falcons",
+    "baltimore ravens": "ravens",
+    "buffalo bills": "bills",
+    "carolina panthers": "panthers",
+    "chicago bears": "bears",
+    "cincinnati bengals": "bengals",
+    "cleveland browns": "browns",
+    "dallas cowboys": "cowboys",
+    "denver broncos": "broncos",
+    "detroit lions": "lions",
+    "green bay packers": "packers",
+    "houston texans": "texans",
+    "indianapolis colts": "colts",
+    "jacksonville jaguars": "jaguars",
+    "kansas city chiefs": "chiefs",
+    "los angeles chargers": "chargers",
+    "los angeles rams": "rams",
+    "las vegas raiders": "raiders",
+    "miami dolphins": "dolphins",
+    "minnesota vikings": "vikings",
+    "new england patriots": "patriots",
+    "new orleans saints": "saints",
+    "new york giants": "giants",
+    "new york jets": "jets",
+    "philadelphia eagles": "eagles",
+    "pittsburgh steelers": "steelers",
+    "seattle seahawks": "seahawks",
+    "san francisco 49ers": "49ers",
+    "tampa bay buccaneers": "buccaneers",
+    "tennessee titans": "titans",
+    "washington commanders": "commanders",
+    "san diego chargers": "chargers",
+    "st louis rams": "rams",
+    "oakland raiders": "raiders",
+    "los angeles raiders": "raiders",
+    "washington redskins": "commanders",
+    "washington football team": "commanders",
+    "ny giants": "giants",
+    "ny jets": "jets",
+    "baltimore colts": "colts",
+    "houston oilers": "titans",
+    "la rams": "rams",
+    "bucs": "buccaneers",
+    "philly": "eagles",
+    "cincy": "bengals"
+  },
+  "gameFamily": "nfl",
+  "guessNames": [
+    "Cardinals",
+    "Falcons",
+    "Ravens",
+    "Bills",
+    "Panthers",
+    "Bears",
+    "Bengals",
+    "Browns",
+    "Cowboys",
+    "Broncos",
+    "Lions",
+    "Packers",
+    "Texans",
+    "Colts",
+    "Jaguars",
+    "Chiefs",
+    "Chargers",
+    "Rams",
+    "Raiders",
+    "Dolphins",
+    "Vikings",
+    "Patriots",
+    "Saints",
+    "Giants",
+    "Jets",
+    "Eagles",
+    "Steelers",
+    "Seahawks",
+    "49ers",
+    "Buccaneers",
+    "Titans",
+    "Commanders"
+  ]
+}

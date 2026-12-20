@@ -21,7 +21,9 @@ window.GoFigureCatalog = (async () => {
     return {manifest: {releaseSchedule: schedule.releases}, sport: "football", edition: null, gameDate: today, payload: null};
   }
   const payload = await read(release.file);
-  payload.guessNames = await read(payload.entity === "team" ? "teams.json" : payload.playerCatalog || "players.json");
+  if (!Array.isArray(payload.guessNames) || !payload.guessNames.length) {
+    payload.guessNames = await read(payload.playerCatalog || (payload.entity === "team" ? "teams.json" : "players.json"));
+  }
   return {
     manifest: {releaseSchedule: schedule.releases.map(({id, date}) => ({edition: id, date}))},
     sport: "football",

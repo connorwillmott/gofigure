@@ -1,0 +1,15 @@
+PASS: new accounts have no perfect day and no exclusive award
+PASS: only the fourth accepted perfect scored game unlocks both awards
+PASS: 59/60 does not qualify for either award
+PASS: perfect extras cannot replace a missing or imperfect selected game
+PASS: any selected four qualify; zero extras do not spoil 60/60
+PASS: second perfect player gets Clean Sweep but never the exclusive award
+PASS: profile lookup order cannot decide the winner; retries cannot create another claim
+PASS: rolling back a perfect finish also rolls back its unique claim
+PASS: deleting the original winner never hands the award to another player
+PASS: future fixture results cannot win before their release date
+PASS: an unpublished fixture result cannot finish a perfect scored day
+PASS: legacy dates with fewer than four games cannot masquerade as 60/60
+PASS: migration backfill honors earliest completed score, not account or lookup order
+PASS: browser roles cannot claim, enumerate or rewrite the award
+PASS: 14 isolated perfect-day database scenarios; no hosted writes.

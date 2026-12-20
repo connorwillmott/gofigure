@@ -1,0 +1,639 @@
+{
+  "id": "CURATED-MLB-032",
+  "revision": 1,
+  "theme": "Phillies, 2016–2026",
+  "entity": "player",
+  "entities": "players",
+  "questions": [
+    {
+      "type": "choice",
+      "answer": "Home runs",
+      "rows": [
+        [
+          "",
+          "Kyle Schwarber",
+          "232"
+        ],
+        [
+          "",
+          "Bryce Harper",
+          "208"
+        ],
+        [
+          "",
+          "Odúbel Herrera",
+          "70"
+        ]
+      ],
+      "year": "2016–2026",
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=byDateRange&group=hitting&startDate=2016-01-01&endDate=2026-12-31&teamId=143&sportIds=1&gameType=R&limit=5000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "questionNote": "Phillies only · 2016–2026 regular seasons",
+      "detail": "Phillies only · 2016–2026 regular seasons · Only production for this franchise in these seasons; other clubs and postseason games are excluded.",
+      "options": [
+        "Doubles",
+        "Walks",
+        "Home runs",
+        "Stolen bases"
+      ],
+      "sourceQuery": "mlb-phillies-2016-2026-hitting",
+      "statKey": "homeRuns",
+      "playerIds": [
+        656941,
+        547180,
+        546318
+      ],
+      "sourceArtifact": "drafts/requested-themes-2026-12-19/sources/mlb/mlb-phillies-2016-2026-hitting.json.gz",
+      "alternativeStats": {
+        "doubles": [
+          105,
+          250,
+          128
+        ],
+        "baseOnBalls": [
+          531,
+          627,
+          183
+        ],
+        "stolenBases": [
+          28,
+          84,
+          52
+        ]
+      },
+      "tidbit": "Kyle Schwarber hit 232 homers and stole 28 bases. Bryce Harper combined 208 home runs with 84 steals.",
+      "tidbitSourceArtifacts": [
+        "drafts/requested-themes-2026-12-19/sources/mlb/mlb-phillies-2016-2026-hitting.json.gz"
+      ],
+      "sourceKeys": [
+        "curated-2026-12-20/CURATED-MLB-032/q1"
+      ],
+      "sourceVersions": {
+        "curated-2026-12-20/CURATED-MLB-032/q1": "be5c508a3e1c7c44d67efda27e5880c44091c5b20c91dc8679cbee2256565446"
+      }
+    },
+    {
+      "type": "choice",
+      "answer": "Pitching appearances",
+      "rows": [
+        [
+          "",
+          "Aaron Nola",
+          "305"
+        ],
+        [
+          "",
+          "Héctor Neris",
+          "372"
+        ],
+        [
+          "",
+          "David Robertson",
+          "49"
+        ]
+      ],
+      "year": "2016–2026",
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=byDateRange&group=pitching&startDate=2016-01-01&endDate=2026-12-31&teamId=143&sportIds=1&gameType=R&limit=5000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "questionNote": "Phillies only · 2016–2026 regular seasons",
+      "detail": "Phillies only · 2016–2026 regular seasons",
+      "options": [
+        "Pitching appearances",
+        "Strikeouts",
+        "Hits allowed",
+        "Walks issued"
+      ],
+      "sourceQuery": "mlb-phillies-2016-2026-pitching",
+      "statKey": "p_gamesPlayed",
+      "playerIds": [
+        605400,
+        593576,
+        502085
+      ],
+      "sourceArtifact": "drafts/requested-themes-2026-12-19/sources/mlb/mlb-phillies-2016-2026-pitching.json.gz",
+      "alternativeStats": {
+        "Strikeouts": [
+          1985,
+          478,
+          58
+        ],
+        "Hits allowed": [
+          1625,
+          297,
+          42
+        ],
+        "Walks issued": [
+          489,
+          141,
+          30
+        ]
+      },
+      "tidbit": "Héctor Neris collected 84 saves across 372 appearances, starting 0. Aaron Nola started 305 of 305 appearances and recorded 0 saves.",
+      "tidbitSourceArtifacts": [
+        "drafts/requested-themes-2026-12-19/sources/mlb/mlb-phillies-2016-2026-pitching.json.gz"
+      ],
+      "sourceKeys": [
+        "curated-2026-12-20/CURATED-MLB-032/q2"
+      ],
+      "sourceVersions": {
+        "curated-2026-12-20/CURATED-MLB-032/q2": "09218988498467b88a12ffbe369a870efe472cf3205497768271224febe6b8ba"
+      }
+    },
+    {
+      "type": "odd-one-out",
+      "answer": "RBIs",
+      "rows": [
+        [
+          "",
+          "Brandon Marsh",
+          "240"
+        ],
+        [
+          "",
+          "Andrew McCutchen",
+          "143"
+        ],
+        [
+          "",
+          "Carlos Santana",
+          "86"
+        ],
+        [
+          "",
+          "Andrew Knapp",
+          "62"
+        ]
+      ],
+      "year": "2016–2026",
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=byDateRange&group=hitting&startDate=2016-01-01&endDate=2026-12-31&teamId=143&sportIds=1&gameType=R&limit=5000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "questionNote": "Phillies only · 2016–2026 regular seasons",
+      "detail": "Phillies only · 2016–2026 regular seasons · Only production for this franchise in these seasons; other clubs and postseason games are excluded.",
+      "options": [],
+      "sourceQuery": "mlb-phillies-2016-2026-hitting",
+      "statKey": "rbi",
+      "playerIds": [
+        669016,
+        457705,
+        467793,
+        595284
+      ],
+      "oddPrompt": "Who had the fewest?",
+      "oddThreshold": "62",
+      "oddOut": {
+        "country": "Matt Vierling",
+        "flag": "",
+        "value": "38",
+        "rank": 5
+      },
+      "oddPlayerId": 663837,
+      "entityPlural": "players",
+      "sourceArtifact": "drafts/requested-themes-2026-12-19/sources/mlb/mlb-phillies-2016-2026-hitting.json.gz",
+      "comparisonPrompt": "Who had the fewest?",
+      "comparisonOrderLabel": "Highest to lowest",
+      "tidbit": "Andrew Knapp drove in 62 runs with 13 homers; Andrew McCutchen drove in 143 with 47. Andrew Knapp’s line also included 30 doubles; Andrew McCutchen had 45.",
+      "tidbitSourceArtifacts": [
+        "drafts/requested-themes-2026-12-19/sources/mlb/mlb-phillies-2016-2026-hitting.json.gz"
+      ],
+      "sourceKeys": [
+        "curated-2026-12-20/CURATED-MLB-032/q3"
+      ],
+      "sourceVersions": {
+        "curated-2026-12-20/CURATED-MLB-032/q3": "09b7a5745447537f165aac0498c6f7342e1e7a948a90c7f9dd8c40142c6bfad2"
+      }
+    },
+    {
+      "type": "ranking",
+      "answer": "Doubles",
+      "rows": [
+        [
+          "",
+          "Odúbel Herrera",
+          "128"
+        ],
+        [
+          "",
+          "César Hernández",
+          "86"
+        ],
+        [
+          "",
+          "Jean Segura",
+          "78"
+        ],
+        [
+          "",
+          "Didi Gregorius",
+          "35"
+        ]
+      ],
+      "year": "2016–2026",
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=byDateRange&group=hitting&startDate=2016-01-01&endDate=2026-12-31&teamId=143&sportIds=1&gameType=R&limit=5000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "questionNote": "Phillies only · 2016–2026 regular seasons",
+      "detail": "Phillies only · 2016–2026 regular seasons · Only production for this franchise in these seasons; other clubs and postseason games are excluded.",
+      "options": [],
+      "sourceQuery": "mlb-phillies-2016-2026-hitting",
+      "statKey": "doubles",
+      "playerIds": [
+        546318,
+        514917,
+        516416,
+        544369
+      ],
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "rankingTitle": "Doubles · Phillies only · 2016–2026 regular seasons",
+      "rankingPrompt": "Rank from highest to lowest",
+      "sourceArtifact": "drafts/requested-themes-2026-12-19/sources/mlb/mlb-phillies-2016-2026-hitting.json.gz",
+      "tidbit": "César Hernández hit 23 triples to Odúbel Herrera’s 16, despite trailing 44–70 in home runs. Three-base hits were a more prominent part of César Hernández’s production.",
+      "tidbitSourceArtifacts": [
+        "drafts/requested-themes-2026-12-19/sources/mlb/mlb-phillies-2016-2026-hitting.json.gz"
+      ],
+      "sourceKeys": [
+        "curated-2026-12-20/CURATED-MLB-032/q4"
+      ],
+      "sourceVersions": {
+        "curated-2026-12-20/CURATED-MLB-032/q4": "581c1e24ed225915d0d4190d98f1da4d51b051540ae479636cccacfbd36834db"
+      }
+    },
+    {
+      "type": "country-board",
+      "answer": "Home runs",
+      "rows": [
+        [
+          "",
+          "Kyle Schwarber",
+          "232",
+          1
+        ],
+        [
+          "",
+          "Bryce Harper",
+          "208",
+          2
+        ],
+        [
+          "",
+          "Rhys Hoskins",
+          "148",
+          3
+        ],
+        [
+          "",
+          "J.T. Realmuto",
+          "132",
+          4
+        ],
+        [
+          "",
+          "Maikel Franco",
+          "88",
+          5
+        ],
+        [
+          "",
+          "Alec Bohm",
+          "85",
+          6
+        ],
+        [
+          "",
+          "Nick Castellanos",
+          "82",
+          7
+        ],
+        [
+          "",
+          "Trea Turner",
+          "81",
+          8
+        ]
+      ],
+      "year": "2016–2026",
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=byDateRange&group=hitting&startDate=2016-01-01&endDate=2026-12-31&teamId=143&sportIds=1&gameType=R&limit=5000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "questionNote": "Phillies only · 2016–2026 regular seasons",
+      "detail": "Phillies only · 2016–2026 regular seasons · Only production for this franchise in these seasons; other clubs and postseason games are excluded.",
+      "options": [],
+      "sourceQuery": "mlb-phillies-2016-2026-hitting",
+      "statKey": "homeRuns",
+      "playerIds": [
+        656941,
+        547180,
+        656555,
+        592663,
+        596748,
+        664761,
+        592206,
+        607208
+      ],
+      "boardLimit": 8,
+      "boardTitle": "Top 8 Phillies players · home runs · Phillies only · 2016–2026 regular seasons",
+      "prompt": "Name up to five of the top 8 Phillies players for home runs in 2016–2026.",
+      "suggestions": false,
+      "entityPlural": "players",
+      "maxGuesses": 5,
+      "boardHintNote": "All ties at the cutoff are included.",
+      "sourceArtifact": "drafts/requested-themes-2026-12-19/sources/mlb/mlb-phillies-2016-2026-hitting.json.gz",
+      "tidbit": "Kyle Schwarber averaged 0.30 home runs per game, totaling 232 across 783 games. J.T. Realmuto averaged 0.14, with 132 in 956; their opportunities differed as well as their output.",
+      "tidbitSourceArtifacts": [
+        "drafts/requested-themes-2026-12-19/sources/mlb/mlb-phillies-2016-2026-hitting.json.gz"
+      ],
+      "sourceKeys": [
+        "curated-2026-12-20/CURATED-MLB-032/q5"
+      ],
+      "sourceVersions": {
+        "curated-2026-12-20/CURATED-MLB-032/q5": "2358d586ee89ab98e76e6ab1744840d7ce6cc8c9a7f9137e97ab064df040658c"
+      }
+    }
+  ],
+  "aliases": {
+    "gabriel rincones": "gabriel rincones jr",
+    "lou trivino": "lou trivino iii",
+    "mark leiter": "mark leiter jr"
+  },
+  "gameFamily": "mlb",
+  "guessNames": [
+    "A.J. Ellis",
+    "Aaron Altherr",
+    "Aaron Loup",
+    "Aaron Nola",
+    "Adam Haseley",
+    "Adam Morgan",
+    "Adolis García",
+    "Adonis Medina",
+    "Alan Rangel",
+    "Alec Asher",
+    "Alec Bohm",
+    "Alex McFarlane",
+    "Andrew Bailey",
+    "Andrew Bellatti",
+    "Andrew Knapp",
+    "Andrew McCutchen",
+    "Andrew Painter",
+    "Andrew Vasquez",
+    "Andrés Blanco",
+    "Aramis Garcia",
+    "Archie Bradley",
+    "Asdrúbal Cabrera",
+    "Austin Davis",
+    "Austin Hays",
+    "Bailey Falter",
+    "Ben Lively",
+    "Blake Parker",
+    "Brad Hand",
+    "Brad Keller",
+    "Brad Miller",
+    "Bradley Zimmer",
+    "Brandon Kintzler",
+    "Brandon Marsh",
+    "Brandon Workman",
+    "Brett Oberholtzer",
+    "Brett de Geus",
+    "Brian Keller",
+    "Brock Stassi",
+    "Brooks Raley",
+    "Bryan De La Cruz",
+    "Bryce Harper",
+    "Bryse Wilson",
+    "Bryson Stott",
+    "Bubby Rossman",
+    "Buddy Kennedy",
+    "Cal Stevenson",
+    "Caleb Kilian",
+    "Cam Bedrosian",
+    "Cameron Perkins",
+    "Cameron Rupp",
+    "Carlos Estévez",
+    "Carlos Hernández",
+    "Carlos Ruiz",
+    "Carlos Santana",
+    "Casey Fien",
+    "Cedric Hunter",
+    "Charlie Morton",
+    "Chase Anderson",
+    "Chase Shugart",
+    "Chris Devenski",
+    "Clay Buchholz",
+    "Cody Asche",
+    "Cole Irvin",
+    "Colton Murray",
+    "Connor Brogdon",
+    "Corey Dickerson",
+    "Corey Knebel",
+    "Craig Kimbrel",
+    "Cristian Pache",
+    "Cristopher Sánchez",
+    "César Hernández",
+    "Dalier Hinojosa",
+    "Dalton Guthrie",
+    "Damon Jones",
+    "Daniel Nava",
+    "Daniel Robert",
+    "Daniel Stumpf",
+    "Darick Hall",
+    "Darin Ruf",
+    "David Dahl",
+    "David Hale",
+    "David Hernandez",
+    "David Lough",
+    "David Paulino",
+    "David Phelps",
+    "David Robertson",
+    "Deivy Grullón",
+    "Deolis Guerra",
+    "Derek Hill",
+    "Didi Gregorius",
+    "Donny Sands",
+    "Donovan Walton",
+    "Drew Anderson",
+    "Drew Ellis",
+    "Drew Hutchison",
+    "Drew Smyly",
+    "Dylan Covey",
+    "Dylan Cozens",
+    "Dylan Moore",
+    "Edgar García",
+    "Edmundo Sosa",
+    "Edubray Ramos",
+    "Elvis Araujo",
+    "Emmanuel Burriss",
+    "Enyel De Los Santos",
+    "Erich Uelmen",
+    "Felix Reyes",
+    "Fernando Salas",
+    "Francisco Morales",
+    "Frank Herrmann",
+    "Freddy Galvis",
+    "Gabriel Rincones Jr.",
+    "Garrett Cleavinger",
+    "Garrett Stubbs",
+    "Grant Holman",
+    "Gregory Soto",
+    "Hans Crouse",
+    "Harrison Bader",
+    "Heath Hembree",
+    "Henderson Alvarez",
+    "Hoby Milner",
+    "Howie Kendrick",
+    "Hyun Soo Kim",
+    "Héctor Neris",
+    "Ian Kennedy",
+    "J.P. Crawford",
+    "J.T. Realmuto",
+    "JD Hammer",
+    "Jake Arrieta",
+    "Jake Cave",
+    "Jake Thompson",
+    "James Norwood",
+    "James Russell",
+    "Jared Hughes",
+    "Jason Vargas",
+    "Jay Bruce",
+    "Jean Segura",
+    "Jeanmar Gómez",
+    "Jeff Hoffman",
+    "Jerad Eickhoff",
+    "Jeremy Hellickson",
+    "Jesen Therrien",
+    "Jesmuel Valentín",
+    "Jesús Luzardo",
+    "Jeurys Familia",
+    "Jhoan Duran",
+    "Jimmy Paredes",
+    "JoJo Romero",
+    "Joaquín Benoit",
+    "Joe Ross",
+    "Joely Rodríguez",
+    "Johan Camargo",
+    "Johan Rojas",
+    "Jonathan Bowlan",
+    "Jordan Romano",
+    "Jorge Alfaro",
+    "Jorge Bonifacio",
+    "Jose Alvarez",
+    "Josh Harrison",
+    "José Alvarado",
+    "José Bautista",
+    "José Pirela",
+    "José Ruiz",
+    "José Urquidy",
+    "Juan Nicasio",
+    "Justin Bour",
+    "Justin Crawford",
+    "Kevin Siegrist",
+    "Kody Clemens",
+    "Kolby Allard",
+    "Kyle Backhus",
+    "Kyle Dohy",
+    "Kyle Garlick",
+    "Kyle Gibson",
+    "Kyle Schwarber",
+    "Logan Morrison",
+    "Lou Trivino III",
+    "Luis Arraez",
+    "Luis Avilán",
+    "Luis García",
+    "Luis Ortiz",
+    "Luke Williams",
+    "Maikel Franco",
+    "Mark Appel",
+    "Mark Leiter Jr.",
+    "Matt Joyce",
+    "Matt Moore",
+    "Matt Strahm",
+    "Matt Vierling",
+    "Mauricio Llovera",
+    "Max Kepler",
+    "Max Lazar",
+    "McKinley Moore",
+    "Michael Kelly",
+    "Michael Lorenzen",
+    "Michael Mariot",
+    "Michael Mercado",
+    "Michael Plassmeyer",
+    "Michael Saunders",
+    "Mick Abel",
+    "Mickey Moniak",
+    "Mike Morin",
+    "Mitch Walding",
+    "Neftalí Feliz",
+    "Neil Walker",
+    "Nick Castellanos",
+    "Nick Duron",
+    "Nick Maton",
+    "Nick Nelson",
+    "Nick Pivetta",
+    "Nick Vincent",
+    "Nick Williams",
+    "Noah Syndergaard",
+    "Nolan Hoffman",
+    "Odúbel Herrera",
+    "Orion Kerkering",
+    "Otto Kemp",
+    "Pat Neshek",
+    "Patrick Schuster",
+    "Pedro Beato",
+    "Pedro Florimón",
+    "Peter Bourjos",
+    "Phil Gosselin",
+    "Phil Klein",
+    "Rafael Marchán",
+    "Ramón Rosso",
+    "Ranger Suarez",
+    "Reggie McClain",
+    "Rhys Hoskins",
+    "Ricardo Pinto",
+    "Rob Brantly",
+    "Rodolfo Castro",
+    "Roman Quinn",
+    "Ronald Torreyes",
+    "Ryan Howard",
+    "Sam Coonrod",
+    "Scott Kingery",
+    "Sean Rodríguez",
+    "Seranthony Domínguez",
+    "Seth Johnson",
+    "Severino González",
+    "Spencer Howard",
+    "Spencer Turnbull",
+    "Steward Berroa",
+    "Símon Muzziotti",
+    "Taijuan Walker",
+    "Tanner Banks",
+    "Taylor Featherston",
+    "Tim Mayza",
+    "Tommy Hunter",
+    "Tommy Joseph",
+    "Travis Jankowski",
+    "Trea Turner",
+    "Trevor Kelley",
+    "Trevor Plouffe",
+    "Trevor Richards",
+    "Ty Kelly",
+    "Tyler Cyr",
+    "Tyler Gilbert",
+    "Tyler Goeddel",
+    "Tyler Phillips",
+    "Vince Velasquez",
+    "Vinny Nittoli",
+    "Víctor Arano",
+    "Walker Buehler",
+    "Weston Wilson",
+    "Whit Merrifield",
+    "Wilson Ramos",
+    "Yacksel Ríos",
+    "Yairo Muñoz",
+    "Yunior Marte",
+    "Zac Curtis",
+    "Zach Eflin",
+    "Zach Pop",
+    "Zack Wheeler",
+    "Óscar Mercado"
+  ]
+}

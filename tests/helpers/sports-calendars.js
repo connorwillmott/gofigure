@@ -5,4 +5,6 @@ const root=path.resolve(__dirname,'../..'),read=file=>JSON.parse(fs.readFileSync
 const legacy=read('content/sports-recency/legacy-calendars.json');
 const handoff=read('content/gofigure-60-publication/release.json');
 const plan=read('content/sports-recency/plan.json'),additions=read('content/sports-recency/additions.json');
-module.exports={legacy,plan,additions,handoff,current:sport=>read('dist/'+sport+'/schedule.json'),expectedFuture:sport=>[...plan.sports[sport].futureIds,...additions.sports[sport].map(r=>r.id),...handoff.editions.filter(e=>e.game===sport).map(e=>e.id)]};
+const archivedExpectedFuture=sport=>[...plan.sports[sport].futureIds,...additions.sports[sport].map(r=>r.id),...handoff.editions.filter(e=>e.game===sport).map(e=>e.id)];
+const curated=require('../../lib/curated-publication').plan();
+module.exports={legacy,plan,additions,handoff,archivedExpectedFuture,current:sport=>read('dist/'+sport+'/schedule.json'),expectedFuture:sport=>curated?.ready?curated.calendars['dist/'+sport+'/schedule.json'].after.releases.filter(r=>r.date>=plan.effectiveFrom).map(r=>r.id):archivedExpectedFuture(sport)};

@@ -1,0 +1,311 @@
+{
+  "id": "MLB-RED-SOX-2016-2026",
+  "revision": 3,
+  "theme": "Red Sox, 2016–2026",
+  "entity": "player",
+  "entities": "players",
+  "playerCatalog": "players/mlb-red-sox-2016-2026.json",
+  "questions": [
+    {
+      "type": "choice",
+      "answer": "Stolen bases",
+      "rows": [
+        [
+          "",
+          "Mookie Betts",
+          "98"
+        ],
+        [
+          "",
+          "Xander Bogaerts",
+          "61"
+        ],
+        [
+          "",
+          "David Ortiz",
+          "2"
+        ]
+      ],
+      "year": 2026,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=byDateRange&group=hitting&startDate=2016-01-01&endDate=2026-12-31&teamId=111&sportIds=1&gameType=R&limit=5000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "questionNote": "Red Sox only · 2016–2026 regular seasons",
+      "detail": "Red Sox only · 2016–2026 regular seasons · Only production for this franchise in these seasons; other clubs and postseason games are excluded.",
+      "options": [
+        "Doubles",
+        "Walks",
+        "Stolen bases",
+        "Home runs"
+      ],
+      "sourceQuery": "mlb-red-sox-2016-2026-hitting",
+      "statKey": "stolenBases",
+      "playerIds": [
+        605141,
+        593428,
+        120074
+      ],
+      "sourceArtifact": "drafts/requested-themes-2026-12-19/sources/mlb/mlb-red-sox-2016-2026-hitting.json.gz",
+      "alternativeStats": {
+        "doubles": [
+          175,
+          243,
+          48
+        ],
+        "baseOnBalls": [
+          304,
+          385,
+          80
+        ],
+        "homeRuns": [
+          116,
+          136,
+          38
+        ]
+      }
+    },
+    {
+      "type": "choice",
+      "answer": "Starts",
+      "rows": [
+        [
+          "",
+          "Lucas Giolito",
+          "26"
+        ],
+        [
+          "",
+          "Michael Wacha",
+          "23"
+        ],
+        [
+          "",
+          "Craig Kimbrel",
+          "0"
+        ]
+      ],
+      "year": 2026,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=byDateRange&group=pitching&startDate=2016-01-01&endDate=2026-12-31&teamId=111&sportIds=1&gameType=R&limit=5000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "questionNote": "Red Sox only · 2016–2026 regular seasons",
+      "detail": "Red Sox only · 2016–2026 regular seasons · Only production for this franchise in these seasons; other clubs and postseason games are excluded.",
+      "options": [
+        "Starts",
+        "Saves",
+        "Wins",
+        "Losses"
+      ],
+      "sourceQuery": "mlb-red-sox-2016-2026-pitching",
+      "statKey": "p_gamesStarted",
+      "playerIds": [
+        608337,
+        608379,
+        518886
+      ],
+      "alternativeStats": {
+        "p_saves": [
+          0,
+          0,
+          108
+        ],
+        "p_wins": [
+          10,
+          11,
+          12
+        ],
+        "p_losses": [
+          4,
+          2,
+          7
+        ]
+      },
+      "sourceArtifact": "drafts/requested-themes-2026-12-19/sources/mlb/mlb-red-sox-2016-2026-pitching.json.gz"
+    },
+    {
+      "type": "odd-one-out",
+      "answer": "Hits",
+      "rows": [
+        [
+          "",
+          "Rafael Devers",
+          "1,136"
+        ],
+        [
+          "",
+          "Enrique Hernández",
+          "273"
+        ],
+        [
+          "",
+          "Willson Contreras",
+          "123"
+        ],
+        [
+          "",
+          "Kyle Schwarber",
+          "39"
+        ]
+      ],
+      "year": 2026,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=byDateRange&group=hitting&startDate=2016-01-01&endDate=2026-12-31&teamId=111&sportIds=1&gameType=R&limit=5000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "questionNote": "Red Sox only · 2016–2026 regular seasons",
+      "detail": "Red Sox only · 2016–2026 regular seasons · Only production for this franchise in these seasons; other clubs and postseason games are excluded.",
+      "options": [],
+      "sourceQuery": "mlb-red-sox-2016-2026-hitting",
+      "statKey": "hits",
+      "playerIds": [
+        646240,
+        571771,
+        575929,
+        656941
+      ],
+      "oddPrompt": "Who had the fewest?",
+      "oddThreshold": "39",
+      "oddOut": {
+        "country": "Pablo Sandoval",
+        "flag": "",
+        "value": "21",
+        "rank": 5
+      },
+      "oddPlayerId": 467055,
+      "entityPlural": "players",
+      "sourceArtifact": "drafts/requested-themes-2026-12-19/sources/mlb/mlb-red-sox-2016-2026-hitting.json.gz",
+      "comparisonPrompt": "Who had the fewest?",
+      "comparisonOrderLabel": "Highest to lowest"
+    },
+    {
+      "type": "ranking",
+      "answer": "Pitching appearances",
+      "rows": [
+        [
+          "",
+          "Aroldis Chapman",
+          "120"
+        ],
+        [
+          "",
+          "Nathan Eovaldi",
+          "96"
+        ],
+        [
+          "",
+          "Garrett Crochet",
+          "38"
+        ],
+        [
+          "",
+          "Sonny Gray",
+          "29"
+        ]
+      ],
+      "year": 2026,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=byDateRange&group=pitching&startDate=2016-01-01&endDate=2026-12-31&teamId=111&sportIds=1&gameType=R&limit=5000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "questionNote": "Red Sox only · 2016–2026 regular seasons",
+      "detail": "Red Sox only · 2016–2026 regular seasons · Only production for this franchise in these seasons; other clubs and postseason games are excluded.",
+      "options": [],
+      "sourceQuery": "mlb-red-sox-2016-2026-pitching",
+      "statKey": "p_gamesPlayed",
+      "playerIds": [
+        547973,
+        543135,
+        676979,
+        543243
+      ],
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "rankingTitle": "Pitching appearances · Red Sox only · 2016–2026 regular seasons",
+      "rankingPrompt": "Rank from highest to lowest",
+      "sourceArtifact": "drafts/requested-themes-2026-12-19/sources/mlb/mlb-red-sox-2016-2026-pitching.json.gz"
+    },
+    {
+      "type": "country-board",
+      "answer": "Stolen bases",
+      "rows": [
+        [
+          "",
+          "Jarren Duran",
+          "112",
+          1
+        ],
+        [
+          "",
+          "Mookie Betts",
+          "98",
+          2
+        ],
+        [
+          "",
+          "Trevor Story",
+          "65",
+          3
+        ],
+        [
+          "",
+          "Xander Bogaerts",
+          "61",
+          4
+        ],
+        [
+          "",
+          "Ceddanne Rafaela",
+          "59",
+          5
+        ],
+        [
+          "",
+          "David Hamilton",
+          "57",
+          6
+        ],
+        [
+          "",
+          "Andrew Benintendi",
+          "53",
+          7
+        ],
+        [
+          "",
+          "Jackie Bradley Jr.",
+          "49",
+          8
+        ]
+      ],
+      "year": 2026,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=byDateRange&group=hitting&startDate=2016-01-01&endDate=2026-12-31&teamId=111&sportIds=1&gameType=R&limit=5000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "questionNote": "Red Sox only · 2016–2026 regular seasons",
+      "detail": "Red Sox only · 2016–2026 regular seasons · Only production for this franchise in these seasons; other clubs and postseason games are excluded.",
+      "options": [],
+      "sourceQuery": "mlb-red-sox-2016-2026-hitting",
+      "statKey": "stolenBases",
+      "playerIds": [
+        680776,
+        605141,
+        596115,
+        593428,
+        678882,
+        666152,
+        643217,
+        598265
+      ],
+      "boardLimit": 8,
+      "boardTitle": "Top 8 Red Sox players · stolen bases · Red Sox only · 2016–2026 regular seasons",
+      "prompt": "Name up to five of the top 8 Red Sox players for stolen bases in 2016–2026.",
+      "suggestions": false,
+      "entityPlural": "players",
+      "maxGuesses": 5,
+      "boardHintNote": "All ties at the cutoff are included.",
+      "sourceArtifact": "drafts/requested-themes-2026-12-19/sources/mlb/mlb-red-sox-2016-2026-hitting.json.gz"
+    }
+  ],
+  "aliases": {
+    "jackie bradley": "jackie bradley jr",
+    "robbie ross": "robbie ross jr",
+    "kike hernandez": "enrique hernandez"
+  }
+}

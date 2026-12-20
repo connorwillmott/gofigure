@@ -1,0 +1,292 @@
+{
+  "id": "REQ-HISTORY-OBAMA-ERA",
+  "revision": 2,
+  "gameFamily": "history",
+  "area": "History",
+  "theme": "The Obama Era",
+  "entity": "answer",
+  "entities": "answers",
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "Which US rate do these figures show?",
+      "options": [
+        "Unemployment rate",
+        "Annual consumer-price inflation",
+        "Federal funds target rate",
+        "Homeownership rate"
+      ],
+      "answer": "Unemployment rate",
+      "rows": [
+        [
+          "",
+          "January 2009",
+          "7.8%"
+        ],
+        [
+          "",
+          "October 2009",
+          "10.0%"
+        ],
+        [
+          "",
+          "December 2016",
+          "4.7%"
+        ]
+      ],
+      "hideRows": false,
+      "questionNote": "Seasonally adjusted · US monthly rate",
+      "year": "2009–2016",
+      "detail": "Unemployment rose to 10.0% during the Great Recession, then fell to 4.7% byDecember 2016. These monthly figures are seasonally adjusted.",
+      "source": "https://api.bls.gov/publicAPI/v2/timeseries/data/LNS14000000?startyear=2009&endyear=2016",
+      "attribution": "US Bureau of Labor Statistics · LNS14000000 · current series retrieved19December2026",
+      "sourceKeys": [
+        "requested-2026-12-19-obama-era-q1"
+      ]
+    },
+    {
+      "type": "choice",
+      "prompt": "Which practice did the 2015 net-neutrality rules prohibit?",
+      "options": [
+        "Websites paying for priority “fast lanes”",
+        "Customers buying faster home-internet plans",
+        "Providers renting routers to customers",
+        "Providers charging for extra data use"
+      ],
+      "answer": "Websites paying for priority “fast lanes”",
+      "rows": [],
+      "hideRows": true,
+      "questionNote": "",
+      "year": "",
+      "detail": "The rules prohibited paid prioritization: an internet provider could not favor some traffic in return for payment. This differed from selling customers home-internet plans at different speeds.",
+      "source": "https://www.govinfo.gov/content/pkg/FR-2015-04-13/html/2015-07841.htm",
+      "attribution": "FCC · 2015 Open Internet Order",
+      "sourceKeys": []
+    },
+    {
+      "type": "odd-one-out",
+      "prompt": "Four of these happened during Obama’s presidency. Which came earlier?",
+      "comparisonPrompt": "Four of these happened during Obama’s presidency. Which came earlier?",
+      "answer": "First iPhone went on sale",
+      "options": [],
+      "rows": [
+        [
+          "",
+          "Arab Spring began",
+          ""
+        ],
+        [
+          "",
+          "Curiosity landed on Mars",
+          ""
+        ],
+        [
+          "",
+          "Higgs boson discovery announced",
+          ""
+        ],
+        [
+          "",
+          "Fukushima nuclear accident",
+          ""
+        ]
+      ],
+      "oddOut": {
+        "country": "First iPhone went on sale",
+        "flag": "",
+        "value": ""
+      },
+      "oddRule": "Four of these happened during Obama’s presidency. Which came earlier?",
+      "detail": "Obama served from 20 January 2009 to 20 January 2017. The first iPhone went on sale in 2007; the other events fall within his presidency.",
+      "source": "https://www.apple.com/newsroom/2007/06/28iPhone-Premieres-This-Friday-Night-at-Apple-Retail-Stores/",
+      "attribution": "Apple; NASA JPL; CERN; IAEA; United Nations",
+      "questionNote": "",
+      "year": "",
+      "sourceKeys": [
+        "requested-2026-12-19-obama-era-q3"
+      ]
+    },
+    {
+      "type": "ranking",
+      "prompt": "Put these Obama-era milestones in time order, earliest first",
+      "rankingTitle": "Obama-era events",
+      "answer": "Obama-era events",
+      "rows": [
+        [
+          "",
+          "Affordable Care Act signed",
+          "2010"
+        ],
+        [
+          "",
+          "Bin Laden operation",
+          "2011"
+        ],
+        [
+          "",
+          "Second inauguration",
+          "2013"
+        ],
+        [
+          "",
+          "Paris Agreement adopted",
+          "2015"
+        ]
+      ],
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "rankingDirection": "ascending",
+      "options": [],
+      "detail": "The health-care law came before the bin Laden operation. Obama’s second inauguration preceded the Paris Agreement.",
+      "source": "https://obamawhitehouse.archives.gov/sites/default/files/docs/3-22-15_aca_anniversary_report.pdf",
+      "attribution": "Obama White House archive; UNFCCC",
+      "questionNote": "",
+      "year": "2009–2017",
+      "sourceKeys": [
+        "requested-2026-12-19-obama-era-q4"
+      ]
+    },
+    {
+      "type": "country-board",
+      "prompt": "Name five of the nine states Obama won in 2008 that Kerry lost in 2004.",
+      "boardTitle": "Name five of the nine states Obama won in 2008 that Kerry lost in 2004.",
+      "answer": "Name five of the nine states Obama won in 2008 that Kerry lost in 2004.",
+      "boardLimit": 9,
+      "unrankedBoard": true,
+      "hideBoardValues": true,
+      "suggestions": false,
+      "boardContext": "Statewide popular-vote winners ·2008 compared with2004",
+      "boardHintNote": "",
+      "boardClues": [],
+      "rows": [
+        [
+          "",
+          "Colorado",
+          ""
+        ],
+        [
+          "",
+          "Florida",
+          ""
+        ],
+        [
+          "",
+          "Indiana",
+          ""
+        ],
+        [
+          "",
+          "Iowa",
+          ""
+        ],
+        [
+          "",
+          "Nevada",
+          ""
+        ],
+        [
+          "",
+          "New Mexico",
+          ""
+        ],
+        [
+          "",
+          "North Carolina",
+          ""
+        ],
+        [
+          "",
+          "Ohio",
+          ""
+        ],
+        [
+          "",
+          "Virginia",
+          ""
+        ]
+      ],
+      "options": [],
+      "detail": "These nine changed from the Republican presidential ticket in 2004 to the Democratic ticket in 2008. New Hampshire is outside the set because Kerry had already won it.",
+      "source": "https://www.fec.gov/resources/cms-content/documents/appendix2008.pdf",
+      "attribution": "Federal Election Commission · Federal Elections2008 · Appendix A",
+      "guessNames": [
+        "Colorado",
+        "Florida",
+        "Indiana",
+        "Iowa",
+        "Nevada",
+        "New Mexico",
+        "North Carolina",
+        "Ohio",
+        "Virginia",
+        "New Hampshire",
+        "Texas",
+        "Missouri",
+        "Montana",
+        "Pennsylvania",
+        "Michigan"
+      ],
+      "aliases": {
+        "co": "colorado",
+        "fl": "florida",
+        "in": "indiana",
+        "ia": "iowa",
+        "nv": "nevada",
+        "nm": "new mexico",
+        "newmexico": "new mexico",
+        "nc": "north carolina",
+        "northcarolina": "north carolina",
+        "oh": "ohio",
+        "va": "virginia"
+      },
+      "year": "2004 and 2008",
+      "additionalSources": [
+        {
+          "url": "https://www.archives.gov/electoral-college/2004",
+          "label": "NationalArchives ·2004 state results"
+        }
+      ],
+      "sourceKeys": [
+        "requested-2026-12-19-obama-era-q5"
+      ],
+      "literalAliases": {}
+    }
+  ],
+  "guessNames": [
+    "Colorado",
+    "Florida",
+    "Indiana",
+    "Iowa",
+    "Nevada",
+    "New Mexico",
+    "North Carolina",
+    "Ohio",
+    "Virginia",
+    "New Hampshire",
+    "Texas",
+    "Missouri",
+    "Montana",
+    "Pennsylvania",
+    "Michigan"
+  ],
+  "aliases": {
+    "co": "colorado",
+    "fl": "florida",
+    "in": "indiana",
+    "ia": "iowa",
+    "nv": "nevada",
+    "nm": "new mexico",
+    "newmexico": "new mexico",
+    "nc": "north carolina",
+    "northcarolina": "north carolina",
+    "oh": "ohio",
+    "va": "virginia"
+  },
+  "literalAliases": {},
+  "editorialNotes": "Editorial repair 2026-12-19. Distinct opening observations: A numerical unemployment pattern; paid internet prioritization. Ranking uses a short metric heading and one directional prompt. The nine 2008-vs-2004 flip states are a precise natural set, but an election-map memory task still needs an audience decision. Conditional hold, not broadly ready.",
+  "reviewStatus": "unpublished editorial repair; independent re-review and revised UI replay required"
+}

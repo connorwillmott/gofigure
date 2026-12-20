@@ -1,0 +1,636 @@
+{
+  "id": "CURATED-MLB-024",
+  "revision": 1,
+  "theme": "Royals, 2016–2026",
+  "entity": "player",
+  "entities": "players",
+  "questions": [
+    {
+      "type": "choice",
+      "answer": "Stolen bases",
+      "rows": [
+        [
+          "",
+          "Lorenzo Cain",
+          "40"
+        ],
+        [
+          "",
+          "Alcides Escobar",
+          "29"
+        ],
+        [
+          "",
+          "Salvador Perez",
+          "5"
+        ]
+      ],
+      "year": "2016–2026",
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=byDateRange&group=hitting&startDate=2016-01-01&endDate=2026-12-31&teamId=118&sportIds=1&gameType=R&limit=5000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "questionNote": "Royals only · 2016–2026 regular seasons",
+      "detail": "Royals only · 2016–2026 regular seasons · Only production for this franchise in these seasons; other clubs and postseason games are excluded.",
+      "options": [
+        "Stolen bases",
+        "Home runs",
+        "Doubles",
+        "Walks"
+      ],
+      "sourceQuery": "mlb-royals-2016-2026-hitting",
+      "statKey": "stolenBases",
+      "playerIds": [
+        456715,
+        444876,
+        521692
+      ],
+      "alternativeStats": {
+        "homeRuns": [
+          24,
+          17,
+          259
+        ],
+        "doubles": [
+          46,
+          82,
+          242
+        ],
+        "baseOnBalls": [
+          85,
+          71,
+          221
+        ]
+      },
+      "sourceArtifact": "drafts/requested-themes-2026-12-19/sources/mlb/mlb-royals-2016-2026-hitting.json.gz",
+      "tidbit": "Salvador Perez hit 259 homers and stole 5 bases. Lorenzo Cain combined 24 home runs with 40 steals.",
+      "tidbitSourceArtifacts": [
+        "drafts/requested-themes-2026-12-19/sources/mlb/mlb-royals-2016-2026-hitting.json.gz"
+      ],
+      "sourceKeys": [
+        "curated-2026-12-20/CURATED-MLB-024/q1"
+      ],
+      "sourceVersions": {
+        "curated-2026-12-20/CURATED-MLB-024/q1": "b14c9f17989b6b23c3d16878507a1edbd5a10ed26fe6f2f5ad0ff6b6e8463011"
+      }
+    },
+    {
+      "type": "choice",
+      "answer": "Strikeouts",
+      "rows": [
+        [
+          "",
+          "Danny Duffy",
+          "696"
+        ],
+        [
+          "",
+          "Scott Barlow",
+          "361"
+        ],
+        [
+          "",
+          "Joakim Soria",
+          "132"
+        ]
+      ],
+      "year": "2016–2026",
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=byDateRange&group=pitching&startDate=2016-01-01&endDate=2026-12-31&teamId=118&sportIds=1&gameType=R&limit=5000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "questionNote": "Royals only · 2016–2026 regular seasons",
+      "detail": "Royals only · 2016–2026 regular seasons · Only production for this franchise in these seasons; other clubs and postseason games are excluded.",
+      "options": [
+        "Strikeouts",
+        "Hits allowed",
+        "Walks issued",
+        "Runs allowed"
+      ],
+      "sourceQuery": "mlb-royals-2016-2026-pitching",
+      "statKey": "p_strikeOuts",
+      "playerIds": [
+        518633,
+        605130,
+        465657
+      ],
+      "alternativeStats": {
+        "p_hits": [
+          697,
+          258,
+          119
+        ],
+        "p_baseOnBalls": [
+          243,
+          121,
+          47
+        ],
+        "p_runs": [
+          345,
+          123,
+          55
+        ]
+      },
+      "sourceArtifact": "drafts/requested-themes-2026-12-19/sources/mlb/mlb-royals-2016-2026-pitching.json.gz",
+      "tidbit": "Scott Barlow struck out 361 batters in 302⅔ innings. Danny Duffy had 696 strikeouts in 729 innings: 10.7 versus 8.6 per nine innings.",
+      "tidbitSourceArtifacts": [
+        "drafts/requested-themes-2026-12-19/sources/mlb/mlb-royals-2016-2026-pitching.json.gz"
+      ],
+      "sourceKeys": [
+        "curated-2026-12-20/CURATED-MLB-024/q2"
+      ],
+      "sourceVersions": {
+        "curated-2026-12-20/CURATED-MLB-024/q2": "ff4b8d6340bfca74d60c2a74d8817308db186a5441d077fa570acf201770393c"
+      }
+    },
+    {
+      "type": "odd-one-out",
+      "answer": "Innings pitched",
+      "rows": [
+        [
+          "",
+          "Michael Wacha",
+          "540.0"
+        ],
+        [
+          "",
+          "Zack Greinke",
+          "279.1"
+        ],
+        [
+          "",
+          "Will Smith (pitcher)",
+          "41.1"
+        ],
+        [
+          "",
+          "Aroldis Chapman",
+          "29.1"
+        ]
+      ],
+      "year": "2016–2026",
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=byDateRange&group=pitching&startDate=2016-01-01&endDate=2026-12-31&teamId=118&sportIds=1&gameType=R&limit=5000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "questionNote": "Royals only · 2016–2026 regular seasons",
+      "detail": "Royals only · 2016–2026 regular seasons · Only production for this franchise in these seasons; other clubs and postseason games are excluded.",
+      "options": [],
+      "sourceQuery": "mlb-royals-2016-2026-pitching",
+      "statKey": "p_inningsPitched",
+      "playerIds": [
+        608379,
+        425844,
+        519293,
+        547973
+      ],
+      "oddPrompt": "Who pitched the fewest innings?",
+      "oddThreshold": "29.1",
+      "oddOut": {
+        "country": "Craig Kimbrel",
+        "flag": "",
+        "value": "12.1",
+        "rank": 5
+      },
+      "oddPlayerId": 518886,
+      "entityPlural": "players",
+      "sourceArtifact": "drafts/requested-themes-2026-12-19/sources/mlb/mlb-royals-2016-2026-pitching.json.gz",
+      "comparisonPrompt": "Who pitched the fewest innings?",
+      "comparisonOrderLabel": "Highest to lowest",
+      "tidbit": "Aroldis Chapman struck out 16.3 batters per nine innings; Michael Wacha struck out 7.2. Their 53 and 429 strikeouts came across 29⅓ and 540 innings respectively.",
+      "tidbitSourceArtifacts": [
+        "drafts/requested-themes-2026-12-19/sources/mlb/mlb-royals-2016-2026-pitching.json.gz"
+      ],
+      "sourceKeys": [
+        "curated-2026-12-20/CURATED-MLB-024/q3"
+      ],
+      "sourceVersions": {
+        "curated-2026-12-20/CURATED-MLB-024/q3": "baf18421027829ae8761fa9d75be6aac27d5b8f112f3dc8622d69335348a3efa"
+      }
+    },
+    {
+      "type": "ranking",
+      "answer": "Total bases",
+      "rows": [
+        [
+          "",
+          "Eric Hosmer",
+          "562"
+        ],
+        [
+          "",
+          "Ryan O'Hearn",
+          "374"
+        ],
+        [
+          "",
+          "Carlos Santana",
+          "253"
+        ],
+        [
+          "",
+          "Jarrod Dyson",
+          "154"
+        ]
+      ],
+      "year": "2016–2026",
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=byDateRange&group=hitting&startDate=2016-01-01&endDate=2026-12-31&teamId=118&sportIds=1&gameType=R&limit=5000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "questionNote": "Royals only · 2016–2026 regular seasons",
+      "detail": "Royals only · 2016–2026 regular seasons · Only production for this franchise in these seasons; other clubs and postseason games are excluded.",
+      "options": [],
+      "sourceQuery": "mlb-royals-2016-2026-hitting",
+      "statKey": "totalBases",
+      "playerIds": [
+        543333,
+        656811,
+        467793,
+        502481
+      ],
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "rankingTitle": "Total bases · Royals only · 2016–2026 regular seasons",
+      "rankingPrompt": "Rank from highest to lowest",
+      "sourceArtifact": "drafts/requested-themes-2026-12-19/sources/mlb/mlb-royals-2016-2026-hitting.json.gz",
+      "tidbit": "Ryan O'Hearn averaged 1.78 bases per hit (374 from 210 hits); Jarrod Dyson averaged 1.40. Ryan O'Hearn hit 38 homers and Jarrod Dyson hit 1.",
+      "tidbitSourceArtifacts": [
+        "drafts/requested-themes-2026-12-19/sources/mlb/mlb-royals-2016-2026-hitting.json.gz"
+      ],
+      "sourceKeys": [
+        "curated-2026-12-20/CURATED-MLB-024/q4"
+      ],
+      "sourceVersions": {
+        "curated-2026-12-20/CURATED-MLB-024/q4": "9cca2903ddb4646ca35e1b57ef784e8e4cfed1253a7bfb2a802521ce6d9a51e9"
+      }
+    },
+    {
+      "type": "country-board",
+      "answer": "RBIs",
+      "rows": [
+        [
+          "",
+          "Salvador Perez",
+          "815",
+          1
+        ],
+        [
+          "",
+          "Bobby Witt Jr.",
+          "427",
+          2
+        ],
+        [
+          "",
+          "Whit Merrifield",
+          "387",
+          3
+        ],
+        [
+          "",
+          "Vinnie Pasquantino",
+          "325",
+          4
+        ],
+        [
+          "",
+          "Hunter Dozier",
+          "235",
+          5
+        ],
+        [
+          "",
+          "Alex Gordon",
+          "226",
+          6
+        ],
+        [
+          "",
+          "Maikel Garcia",
+          "222",
+          7
+        ],
+        [
+          "",
+          "Jorge Soler",
+          "212",
+          8
+        ]
+      ],
+      "year": "2016–2026",
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=byDateRange&group=hitting&startDate=2016-01-01&endDate=2026-12-31&teamId=118&sportIds=1&gameType=R&limit=5000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "questionNote": "Royals only · 2016–2026 regular seasons",
+      "detail": "Royals only · 2016–2026 regular seasons · Only production for this franchise in these seasons; other clubs and postseason games are excluded.",
+      "options": [],
+      "sourceQuery": "mlb-royals-2016-2026-hitting",
+      "statKey": "rbi",
+      "playerIds": [
+        521692,
+        677951,
+        593160,
+        686469,
+        641531,
+        460086,
+        672580,
+        624585
+      ],
+      "boardLimit": 8,
+      "boardTitle": "Top 8 Royals players · rbis · Royals only · 2016–2026 regular seasons",
+      "prompt": "Name up to five of the top 8 Royals players for rbis in 2016–2026.",
+      "suggestions": false,
+      "entityPlural": "players",
+      "maxGuesses": 5,
+      "boardHintNote": "All ties at the cutoff are included.",
+      "sourceArtifact": "drafts/requested-themes-2026-12-19/sources/mlb/mlb-royals-2016-2026-hitting.json.gz",
+      "tidbit": "Whit Merrifield drove in 387 runs with 74 homers; Salvador Perez drove in 815 with 259. Whit Merrifield’s line also included 215 doubles; Salvador Perez had 242.",
+      "tidbitSourceArtifacts": [
+        "drafts/requested-themes-2026-12-19/sources/mlb/mlb-royals-2016-2026-hitting.json.gz"
+      ],
+      "sourceKeys": [
+        "curated-2026-12-20/CURATED-MLB-024/q5"
+      ],
+      "sourceVersions": {
+        "curated-2026-12-20/CURATED-MLB-024/q5": "17460e1a64b1f5bff6c674a0cb3ced418bad5b4f489abfa3b8255e34922b3416"
+      }
+    }
+  ],
+  "aliases": {
+    "bobby witt": "bobby witt jr",
+    "daniel lynch": "daniel lynch iv",
+    "jackie bradley": "jackie bradley jr"
+  },
+  "gameFamily": "mlb",
+  "guessNames": [
+    "Aaron Bummer",
+    "Abraham Almonte",
+    "Adalberto Mondesi",
+    "Adam Frazier",
+    "Al Alburquerque",
+    "Albert Abreu",
+    "Alcides Escobar",
+    "Alec Marsh",
+    "Alec Mills",
+    "Alex Gordon",
+    "Alex Lange",
+    "Amir Garrett",
+    "Andrew Benintendi",
+    "Andrew Hoffmann",
+    "Andrew Velazquez",
+    "Andrés Machado",
+    "Angel Zerpa",
+    "Anthony Gose",
+    "Anthony Misiewicz",
+    "Anthony Swarzak",
+    "Anthony Veneziano",
+    "Arodys Vizcaíno",
+    "Aroldis Chapman",
+    "Austin Cox",
+    "Bailey Falter",
+    "Beck Way",
+    "Ben Lively",
+    "Billy Burns",
+    "Billy Hamilton",
+    "Blaine Boyer",
+    "Bobby Witt Jr.",
+    "Brad Boxberger",
+    "Brad Keller",
+    "Brady Singer",
+    "Brandon Maurer",
+    "Brandon Moss",
+    "Brent Rooker",
+    "Brett Eibner",
+    "Brett Phillips",
+    "Brewer Hicklen",
+    "Brian Flynn",
+    "Brian Goodwin",
+    "Brooks Kriske",
+    "Brooks Pounders",
+    "Bubba Starling",
+    "Burch Smith",
+    "CJ Alexander",
+    "Cam Gallagher",
+    "Carlos Duran",
+    "Carlos Estévez",
+    "Carlos Hernández",
+    "Carlos Santana",
+    "Carter Jensen",
+    "Cavan Biggio",
+    "Chance Adams",
+    "Cheslor Cuthbert",
+    "Chien-Ming Wang",
+    "Chris Ellis",
+    "Chris Owings",
+    "Chris Stratton",
+    "Chris Young",
+    "Christian Colón",
+    "Cole Ragans",
+    "Colin Selby",
+    "Collin Snider",
+    "Connor Seabold",
+    "Connor Thomas",
+    "Craig Kimbrel",
+    "Dairon Blanco",
+    "Dan Altavilla",
+    "Daniel Lynch IV",
+    "Daniel Mengden",
+    "Daniel Nava",
+    "Danny Duffy",
+    "Dillon Gee",
+    "Domingo Tapia",
+    "Drew Butera",
+    "Drew Waters",
+    "Dylan Coleman",
+    "Easton McGee",
+    "Edinson Volquez",
+    "Edward Olivares",
+    "Eli Morgan",
+    "Elias Díaz",
+    "Emmanuel Rivera",
+    "Enny Romero",
+    "Eric Cerantola",
+    "Eric Hosmer",
+    "Eric Skoglund",
+    "Eric Stout",
+    "Erick Mejia",
+    "Ervin Santana",
+    "Evan Sisk",
+    "Foster Griffin",
+    "Franchy Cordero",
+    "Frank Schwindel",
+    "Franmil Reyes",
+    "Freddy Fermin",
+    "Gabe Speier",
+    "Garrett Hampson",
+    "Glenn Sparkman",
+    "Greg Holland",
+    "Hanser Alberto",
+    "Heath Fillmyer",
+    "Homer Bailey",
+    "Humberto Arteaga",
+    "Hunter Dozier",
+    "Hunter Harvey",
+    "Hunter Renfroe",
+    "Ian Kennedy",
+    "Isaac Collins",
+    "Jac Caglianone",
+    "Jackie Bradley Jr.",
+    "Jackson Kowar",
+    "Jacob Barnes",
+    "Jake Brentz",
+    "Jake Diekman",
+    "Jake Newberry",
+    "Jakob Junis",
+    "James McArthur",
+    "Jarrod Dyson",
+    "Jason Adam",
+    "Jason Hammel",
+    "Jason Vargas",
+    "Jerry Vasto",
+    "Jesse Hahn",
+    "Joakim Soria",
+    "Joel Payamps",
+    "John McMillon",
+    "John Rave",
+    "John Schreiber",
+    "Jon Jay",
+    "Jonathan Bowlan",
+    "Jonathan Heasley",
+    "Jonathan India",
+    "Jordan Lyles",
+    "Jorge Bonifacio",
+    "Jorge López",
+    "Jorge Soler",
+    "Jose Cuas",
+    "Josh Rojas",
+    "Josh Staumont",
+    "Josh Taylor",
+    "Justin Grimm",
+    "Kameron Misner",
+    "Kelvin Gutiérrez",
+    "Kelvin Herrera",
+    "Kendrys Morales",
+    "Kevin McCarthy",
+    "Kris Bubic",
+    "Kris Medlen",
+    "Kyle Isbel",
+    "Kyle Zimmer",
+    "Lane Thomas",
+    "Logan Porter",
+    "Lorenzo Cain",
+    "Lucas Duda",
+    "Lucas Erceg",
+    "Luinder Avila",
+    "Luke Farrell",
+    "Luke Hochevar",
+    "Luke Maile",
+    "Luke Weaver",
+    "MJ Melendez",
+    "Maikel Franco",
+    "Maikel Garcia",
+    "Mark Canha",
+    "Martín Maldonado",
+    "Mason Black",
+    "Matt Beaty",
+    "Matt Duffy",
+    "Matt Harvey",
+    "Matt Peacock",
+    "Matt Reynolds",
+    "Matt Sauer",
+    "Matt Strahm",
+    "Matthew Lugo",
+    "Max Castillo",
+    "Meibrys Viloria",
+    "Melky Cabrera",
+    "Michael A. Taylor",
+    "Michael Lorenzen",
+    "Michael Massey",
+    "Michael Wacha",
+    "Miguel Almonte",
+    "Mike Mayers",
+    "Mike Minor",
+    "Mike Montgomery",
+    "Mike Morin",
+    "Mike Moustakas",
+    "Mike Yastrzemski",
+    "Mitch Spence",
+    "Nate Eaton",
+    "Nate Karns",
+    "Nate Pearson",
+    "Neftalí Feliz",
+    "Nelson Velázquez",
+    "Nick Anderson",
+    "Nick Dini",
+    "Nick Heath",
+    "Nick Loftin",
+    "Nick Mears",
+    "Nick Pratto",
+    "Nick Wittgren",
+    "Nicky Lopez",
+    "Noah Cameron",
+    "Nolan Hoffman",
+    "Omar Infante",
+    "Onelki Garcia",
+    "Paul DeJong",
+    "Paulo Orlando",
+    "Peter Moylan",
+    "Ramón Torres",
+    "Randal Grichuk",
+    "Randy Dobnak",
+    "Randy Rosario",
+    "Rey Fuentes",
+    "Rich Hill",
+    "Richard Lovelady",
+    "Robbie Grossman",
+    "Ronald Bolaños",
+    "Rosell Herrera",
+    "Ryan Bergert",
+    "Ryan Buchter",
+    "Ryan Goins",
+    "Ryan McBroom",
+    "Ryan O'Hearn",
+    "Ryan Yarbrough",
+    "Salvador Perez",
+    "Sam Gaviglio",
+    "Sam Long",
+    "Samad Taylor",
+    "Scott Alexander",
+    "Scott Barlow",
+    "Scott Blewett",
+    "Sebastián Rivero",
+    "Seth Lugo",
+    "Seth Maness",
+    "Spencer Bivens",
+    "Starling Marte",
+    "Stephen Kolek",
+    "Steven Cruz",
+    "Taylor Clarke",
+    "Taylor Hearn",
+    "Terrance Gore",
+    "Thomas Hatch",
+    "Tim Hill",
+    "Tommy Pham",
+    "Tony Cruz",
+    "Tony Gonsolin",
+    "Travis Wood",
+    "Trevor Cahill",
+    "Trevor Oaks",
+    "Trevor Richards",
+    "Trevor Rosenthal",
+    "Tucker Davidson",
+    "Tyler Cropley",
+    "Tyler Duffey",
+    "Tyler Gentry",
+    "Tyler Tolbert",
+    "Tyler Zuber",
+    "Vinnie Pasquantino",
+    "Wade Davis",
+    "Walter Pennington",
+    "Whit Merrifield",
+    "Will Klein",
+    "Will Smith",
+    "Wily Peralta",
+    "Wyatt Mills",
+    "Yordano Ventura",
+    "Yuli Gurriel",
+    "Zack Greinke",
+    "Óscar Hernández"
+  ]
+}

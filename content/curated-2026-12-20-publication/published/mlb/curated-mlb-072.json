@@ -1,0 +1,495 @@
+{
+  "id": "CURATED-MLB-072",
+  "revision": 1,
+  "theme": "Yankees Dynasty",
+  "entity": "player",
+  "entities": "players",
+  "questions": [
+    {
+      "type": "choice",
+      "answer": "Walks",
+      "rows": [
+        [
+          "",
+          "Wade Boggs",
+          "115"
+        ],
+        [
+          "",
+          "Darryl Strawberry",
+          "97"
+        ],
+        [
+          "",
+          "David Justice",
+          "93"
+        ]
+      ],
+      "year": 2001,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=byDateRange&group=hitting&startDate=1996-01-01&endDate=2001-12-31&teamId=147&sportIds=1&gameType=R&limit=5000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "questionNote": "Yankees only · 1996–2001 regular seasons",
+      "detail": "Yankees only · 1996–2001 regular seasons · Only production for this franchise in these seasons; other clubs and postseason games are excluded.",
+      "options": [
+        "Walks",
+        "Home runs",
+        "Stolen bases",
+        "Doubles"
+      ],
+      "sourceQuery": "mlb-yankees-dynasty-hitting",
+      "statKey": "baseOnBalls",
+      "playerIds": [
+        111153,
+        122864,
+        116798
+      ],
+      "alternativeStats": {
+        "homeRuns": [
+          6,
+          38,
+          38
+        ],
+        "stolenBases": [
+          1,
+          16,
+          2
+        ],
+        "doubles": [
+          52,
+          30,
+          33
+        ]
+      },
+      "sourceArtifact": "drafts/requested-themes-2026-12-19/sources/mlb/mlb-yankees-dynasty-hitting.json.gz",
+      "tidbit": "Wade Boggs drew 115 walks and struck out 70 times. Darryl Strawberry had 97 walks and 170 strikeouts; getting on base and avoiding strikeouts are separate parts of hitting.",
+      "tidbitSourceArtifacts": [
+        "drafts/requested-themes-2026-12-19/sources/mlb/mlb-yankees-dynasty-hitting.json.gz"
+      ],
+      "sourceKeys": [
+        "curated-2026-12-20/CURATED-MLB-072/q1"
+      ],
+      "sourceVersions": {
+        "curated-2026-12-20/CURATED-MLB-072/q1": "42b06350a3751b4bd4271cbf8713772bdb20b68df888ec3406a11d157eb16a09"
+      }
+    },
+    {
+      "type": "choice",
+      "answer": "Doubles",
+      "rows": [
+        [
+          "",
+          "Chili Davis",
+          "32"
+        ],
+        [
+          "",
+          "Darryl Strawberry",
+          "30"
+        ],
+        [
+          "",
+          "Derek Jeter",
+          "184"
+        ]
+      ],
+      "year": 2001,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=byDateRange&group=hitting&startDate=1996-01-01&endDate=2001-12-31&teamId=147&sportIds=1&gameType=R&limit=5000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "questionNote": "Yankees only · 1996–2001 regular seasons",
+      "detail": "Yankees only · 1996–2001 regular seasons",
+      "options": [
+        "Doubles",
+        "Home runs",
+        "Stolen bases",
+        "Walks"
+      ],
+      "sourceQuery": "mlb-yankees-dynasty-hitting",
+      "statKey": "doubles",
+      "playerIds": [
+        113099,
+        122864,
+        116539
+      ],
+      "alternativeStats": {
+        "Home runs": [
+          22,
+          38,
+          99
+        ],
+        "Stolen bases": [
+          4,
+          16,
+          135
+        ],
+        "Walks": [
+          87,
+          97,
+          394
+        ]
+      },
+      "sourceArtifact": "drafts/requested-themes-2026-12-19/sources/mlb/mlb-yankees-dynasty-hitting.json.gz",
+      "tidbit": "Chili Davis hit 32 doubles alongside 22 home runs. Darryl Strawberry had 30 doubles and 38 homers; those are distinct kinds of extra-base hit.",
+      "tidbitSourceArtifacts": [
+        "drafts/requested-themes-2026-12-19/sources/mlb/mlb-yankees-dynasty-hitting.json.gz"
+      ],
+      "sourceKeys": [
+        "curated-2026-12-20/CURATED-MLB-072/q2"
+      ],
+      "sourceVersions": {
+        "curated-2026-12-20/CURATED-MLB-072/q2": "7e19bd466ea215a519918b02b75cbc57d7db983395f2be3b5a30c972aef48f01"
+      }
+    },
+    {
+      "type": "odd-one-out",
+      "answer": "Starts",
+      "rows": [
+        [
+          "",
+          "Andy Pettitte",
+          "195"
+        ],
+        [
+          "",
+          "David Cone",
+          "131"
+        ],
+        [
+          "",
+          "Roger Clemens",
+          "95"
+        ],
+        [
+          "",
+          "Dwight Gooden",
+          "53"
+        ]
+      ],
+      "year": 2001,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=byDateRange&group=pitching&startDate=1996-01-01&endDate=2001-12-31&teamId=147&sportIds=1&gameType=R&limit=5000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "questionNote": "Yankees only · 1996–2001 regular seasons",
+      "detail": "Yankees only · 1996–2001 regular seasons · Only production for this franchise in these seasons; other clubs and postseason games are excluded.",
+      "options": [],
+      "sourceQuery": "mlb-yankees-dynasty-pitching",
+      "statKey": "p_gamesStarted",
+      "playerIds": [
+        120485,
+        112552,
+        112388,
+        114947
+      ],
+      "oddPrompt": "Who had the fewest?",
+      "oddThreshold": "53",
+      "oddOut": {
+        "country": "Mike Mussina",
+        "flag": "",
+        "value": "34",
+        "rank": 5
+      },
+      "oddPlayerId": 119608,
+      "entityPlural": "players",
+      "sourceArtifact": "drafts/requested-themes-2026-12-19/sources/mlb/mlb-yankees-dynasty-pitching.json.gz",
+      "comparisonPrompt": "Who had the fewest?",
+      "comparisonOrderLabel": "Highest to lowest",
+      "tidbit": "Mike Mussina made 34 starts in 34 pitching appearances here. His 214 strikeouts came over 228⅔ innings, or 8.4 per nine innings.",
+      "tidbitSourceArtifacts": [
+        "drafts/requested-themes-2026-12-19/sources/mlb/mlb-yankees-dynasty-pitching.json.gz"
+      ],
+      "sourceKeys": [
+        "curated-2026-12-20/CURATED-MLB-072/q3"
+      ],
+      "sourceVersions": {
+        "curated-2026-12-20/CURATED-MLB-072/q3": "7526df3eafbbc929366753d518d7af38b4c0cc67169351ac37c8a6d11c7aab23"
+      }
+    },
+    {
+      "type": "ranking",
+      "answer": "Doubles",
+      "rows": [
+        [
+          "",
+          "Bernie Williams",
+          "194"
+        ],
+        [
+          "",
+          "Derek Jeter",
+          "184"
+        ],
+        [
+          "",
+          "Wade Boggs",
+          "52"
+        ],
+        [
+          "",
+          "David Justice",
+          "33"
+        ]
+      ],
+      "year": 2001,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=byDateRange&group=hitting&startDate=1996-01-01&endDate=2001-12-31&teamId=147&sportIds=1&gameType=R&limit=5000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "questionNote": "Yankees only · 1996–2001 regular seasons",
+      "detail": "Yankees only · 1996–2001 regular seasons · Only production for this franchise in these seasons; other clubs and postseason games are excluded.",
+      "options": [],
+      "sourceQuery": "mlb-yankees-dynasty-hitting",
+      "statKey": "doubles",
+      "playerIds": [
+        124288,
+        116539,
+        111153,
+        116798
+      ],
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "rankingTitle": "Doubles · Yankees only · 1996–2001 regular seasons",
+      "rankingPrompt": "Rank from highest to lowest",
+      "sourceArtifact": "drafts/requested-themes-2026-12-19/sources/mlb/mlb-yankees-dynasty-hitting.json.gz",
+      "tidbit": "At age 25, Derek Jeter produced 37 doubles in 1999. That season supplied 20% of his 184 here; his contributing seasons ran from 1996 through 2001.",
+      "tidbitSourceArtifacts": [
+        "drafts/requested-themes-2026-12-19/sources/mlb/career-years-116539-hitting.json.gz"
+      ],
+      "sourceKeys": [
+        "curated-2026-12-20/CURATED-MLB-072/q4"
+      ],
+      "sourceVersions": {
+        "curated-2026-12-20/CURATED-MLB-072/q4": "988ebd7151ff506b9c083e021384dbd8b4175384df75dc0411b2539d27055748"
+      }
+    },
+    {
+      "type": "country-board",
+      "answer": "Hits",
+      "rows": [
+        [
+          "",
+          "Derek Jeter",
+          "1,187",
+          1
+        ],
+        [
+          "",
+          "Bernie Williams",
+          "1,037",
+          2
+        ],
+        [
+          "",
+          "Paul O'Neill",
+          "1,001",
+          3
+        ],
+        [
+          "",
+          "Tino Martinez",
+          "966",
+          4
+        ],
+        [
+          "",
+          "Chuck Knoblauch",
+          "579",
+          5
+        ],
+        [
+          "",
+          "Jorge Posada",
+          "516",
+          6
+        ],
+        [
+          "",
+          "Scott Brosius",
+          "507",
+          7
+        ],
+        [
+          "",
+          "Joe Girardi",
+          "349",
+          8
+        ]
+      ],
+      "year": 2001,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=byDateRange&group=hitting&startDate=1996-01-01&endDate=2001-12-31&teamId=147&sportIds=1&gameType=R&limit=5000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "questionNote": "Yankees only · 1996–2001 regular seasons",
+      "detail": "Yankees only · 1996–2001 regular seasons · Only production for this franchise in these seasons; other clubs and postseason games are excluded.",
+      "options": [],
+      "sourceQuery": "mlb-yankees-dynasty-hitting",
+      "statKey": "hits",
+      "playerIds": [
+        116539,
+        124288,
+        120028,
+        118362,
+        117197,
+        120691,
+        111515,
+        114833
+      ],
+      "boardLimit": 8,
+      "boardTitle": "Top 8 Yankees players · hits · Yankees only · 1996–2001 regular seasons",
+      "prompt": "Name up to five of the top 8 Yankees players for hits in 1996–2001.",
+      "suggestions": false,
+      "entityPlural": "players",
+      "maxGuesses": 5,
+      "boardHintNote": "All ties at the cutoff are included.",
+      "sourceArtifact": "drafts/requested-themes-2026-12-19/sources/mlb/mlb-yankees-dynasty-hitting.json.gz",
+      "tidbit": "Paul O'Neill had more doubles than Bernie Williams, 215 to 194, but fewer homers, 122 to 157. Bernie Williams also had 30 triples, compared with Paul O'Neill’s 8.",
+      "tidbitSourceArtifacts": [
+        "drafts/requested-themes-2026-12-19/sources/mlb/mlb-yankees-dynasty-hitting.json.gz"
+      ],
+      "sourceKeys": [
+        "curated-2026-12-20/CURATED-MLB-072/q5"
+      ],
+      "sourceVersions": {
+        "curated-2026-12-20/CURATED-MLB-072/q5": "e10f3e5f39167d6b3e9d16fd30052a5f7c331a03a20008b0e52c1c21d769d052"
+      }
+    }
+  ],
+  "aliases": {
+    "donzell mcdonald": "donzell mcdonald ii",
+    "tim raines": "tim raines sr"
+  },
+  "gameFamily": "mlb",
+  "guessNames": [
+    "Adrian Hernandez",
+    "Alfonso Soriano",
+    "Allen Watson",
+    "Andy Fox",
+    "Andy Pettitte",
+    "Ben Ford",
+    "Bernie Williams",
+    "Billy Brewer",
+    "Bob Wickman",
+    "Bobby Estalella",
+    "Brandon Knight",
+    "Brett Jodie",
+    "Brian Boehringer",
+    "Carlos Almánzar",
+    "Cecil Fielder",
+    "Chad Curtis",
+    "Charlie Hayes",
+    "Chili Davis",
+    "Chris Turner",
+    "Christian Parker",
+    "Chuck Knoblauch",
+    "Clay Bellinger",
+    "Craig Dingman",
+    "D'Angelo Jimenez",
+    "Dale Polley",
+    "Dale Sveum",
+    "Dan Naulty",
+    "Danny Rios",
+    "Darrell Einertson",
+    "Darren Bragg",
+    "Darren Holmes",
+    "Darryl Strawberry",
+    "Dave Pavlas",
+    "David Cone",
+    "David Justice",
+    "David Weathers",
+    "David Wells",
+    "Denny Neagle",
+    "Derek Jeter",
+    "Dion James",
+    "Donzell McDonald II",
+    "Dwight Gooden",
+    "Ed Yarnall",
+    "Enrique Wilson",
+    "Erick Almonte",
+    "Felix Jose",
+    "Gerald Williams",
+    "Glenallen Hill",
+    "Graeme Lloyd",
+    "Henry Rodriguez",
+    "Hideki Irabu",
+    "Homer Bush",
+    "Ivan Cruz",
+    "Jake Westbrook",
+    "Jason Grimsley",
+    "Jay Tessmer",
+    "Jay Witasick",
+    "Jeff Juden",
+    "Jeff Manto",
+    "Jeff Nelson",
+    "Jim Bruske",
+    "Jim Leyritz",
+    "Jim Mecir",
+    "Jimmy Key",
+    "Joe Borowski",
+    "Joe Girardi",
+    "Joe Oliver",
+    "John Wetteland",
+    "Jorge Posada",
+    "Jose Vizcaino",
+    "José Canseco",
+    "Juan Rivera",
+    "Kenny Rogers",
+    "Lance Johnson",
+    "Luis Polonia",
+    "Luis Sojo",
+    "Mariano Duncan",
+    "Mariano Rivera",
+    "Mark Hutton",
+    "Mark Whiten",
+    "Mark Wohlers",
+    "Matt Howard",
+    "Matt Luke",
+    "Michael Coleman",
+    "Mike Aldrete",
+    "Mike Buddie",
+    "Mike Figga",
+    "Mike Jerzembeck",
+    "Mike Lowell",
+    "Mike Mussina",
+    "Mike Stanley",
+    "Mike Stanton",
+    "Nick Johnson",
+    "Orlando Hernandez",
+    "Pat Kelly",
+    "Paul Gibson",
+    "Paul O'Neill",
+    "Pete Incaviglia",
+    "Ramiro Mendoza",
+    "Randy Choate",
+    "Randy Keisler",
+    "Randy Velarde",
+    "Rey Sanchez",
+    "Ricky Bones",
+    "Ricky Ledee",
+    "Robert Eenhoorn",
+    "Robert Pérez",
+    "Roberto Kelly",
+    "Roger Clemens",
+    "Ruben Rivera",
+    "Ruben Sierra",
+    "Ryan Bradley",
+    "Ryan Thompson",
+    "Scott Brosius",
+    "Scott Kamieniecki",
+    "Scott Pose",
+    "Scott Seabol",
+    "Shane Spencer",
+    "Sterling Hitchcock",
+    "Steve Howe",
+    "Ted Lilly",
+    "Tim McIntosh",
+    "Tim Raines Sr.",
+    "Tino Martinez",
+    "Todd Erdos",
+    "Todd Greene",
+    "Todd Williams",
+    "Tony Fossas",
+    "Tony Tarasco",
+    "Wade Boggs",
+    "Wally Whitehurst",
+    "Willie Banks",
+    "Wilson Delgado"
+  ]
+}

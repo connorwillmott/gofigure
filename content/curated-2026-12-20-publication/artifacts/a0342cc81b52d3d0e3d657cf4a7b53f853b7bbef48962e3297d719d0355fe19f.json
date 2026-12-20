@@ -1,0 +1,311 @@
+{
+  "id": "MLB-PADRES-2016-2026",
+  "revision": 3,
+  "theme": "Padres, 2016–2026",
+  "entity": "player",
+  "entities": "players",
+  "playerCatalog": "players/mlb-padres-2016-2026.json",
+  "questions": [
+    {
+      "type": "choice",
+      "answer": "Stolen bases",
+      "rows": [
+        [
+          "",
+          "B.J. Upton",
+          "20"
+        ],
+        [
+          "",
+          "Luis Arraez",
+          "20"
+        ],
+        [
+          "",
+          "Matt Kemp",
+          "0"
+        ]
+      ],
+      "year": 2026,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=byDateRange&group=hitting&startDate=2016-01-01&endDate=2026-12-31&teamId=135&sportIds=1&gameType=R&limit=5000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "questionNote": "Padres only · 2016–2026 regular seasons",
+      "detail": "Padres only · 2016–2026 regular seasons · Only production for this franchise in these seasons; other clubs and postseason games are excluded.",
+      "options": [
+        "Stolen bases",
+        "Home runs",
+        "Doubles",
+        "Walks"
+      ],
+      "sourceQuery": "mlb-padres-2016-2026-hitting",
+      "statKey": "stolenBases",
+      "playerIds": [
+        425834,
+        650333,
+        461314
+      ],
+      "alternativeStats": {
+        "homeRuns": [
+          16,
+          12,
+          23
+        ],
+        "doubles": [
+          11,
+          54,
+          24
+        ],
+        "baseOnBalls": [
+          23,
+          50,
+          16
+        ]
+      },
+      "sourceArtifact": "drafts/requested-themes-2026-12-19/sources/mlb/mlb-padres-2016-2026-hitting.json.gz"
+    },
+    {
+      "type": "choice",
+      "answer": "Saves",
+      "rows": [
+        [
+          "",
+          "Kirby Yates",
+          "56"
+        ],
+        [
+          "",
+          "Josh Hader",
+          "40"
+        ],
+        [
+          "",
+          "Yu Darvish",
+          "0"
+        ]
+      ],
+      "year": 2026,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=byDateRange&group=pitching&startDate=2016-01-01&endDate=2026-12-31&teamId=135&sportIds=1&gameType=R&limit=5000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "questionNote": "Padres only · 2016–2026 regular seasons",
+      "detail": "Padres only · 2016–2026 regular seasons · Only production for this franchise in these seasons; other clubs and postseason games are excluded.",
+      "options": [
+        "Starts",
+        "Losses",
+        "Saves",
+        "Wins"
+      ],
+      "sourceQuery": "mlb-padres-2016-2026-pitching",
+      "statKey": "p_saves",
+      "playerIds": [
+        489446,
+        623352,
+        506433
+      ],
+      "sourceArtifact": "drafts/requested-themes-2026-12-19/sources/mlb/mlb-padres-2016-2026-pitching.json.gz",
+      "alternativeStats": {
+        "p_gamesStarted": [
+          0,
+          0,
+          115
+        ],
+        "p_losses": [
+          14,
+          4,
+          37
+        ],
+        "p_wins": [
+          9,
+          3,
+          44
+        ]
+      }
+    },
+    {
+      "type": "odd-one-out",
+      "answer": "Hits",
+      "rows": [
+        [
+          "",
+          "Xander Bogaerts",
+          "532"
+        ],
+        [
+          "",
+          "Manuel Margot",
+          "347"
+        ],
+        [
+          "",
+          "Yangervis Solarte",
+          "235"
+        ],
+        [
+          "",
+          "Juan Soto",
+          "199"
+        ]
+      ],
+      "year": 2026,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=byDateRange&group=hitting&startDate=2016-01-01&endDate=2026-12-31&teamId=135&sportIds=1&gameType=R&limit=5000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "questionNote": "Padres only · 2016–2026 regular seasons",
+      "detail": "Padres only · 2016–2026 regular seasons · Only production for this franchise in these seasons; other clubs and postseason games are excluded.",
+      "options": [],
+      "sourceQuery": "mlb-padres-2016-2026-hitting",
+      "statKey": "hits",
+      "playerIds": [
+        593428,
+        622534,
+        500208,
+        665742
+      ],
+      "oddPrompt": "Who had the fewest?",
+      "oddThreshold": "199",
+      "oddOut": {
+        "country": "José Azócar",
+        "flag": "",
+        "value": "89",
+        "rank": 5
+      },
+      "oddPlayerId": 640492,
+      "entityPlural": "players",
+      "sourceArtifact": "drafts/requested-themes-2026-12-19/sources/mlb/mlb-padres-2016-2026-hitting.json.gz",
+      "comparisonPrompt": "Who had the fewest?",
+      "comparisonOrderLabel": "Highest to lowest"
+    },
+    {
+      "type": "ranking",
+      "answer": "Pitching appearances",
+      "rows": [
+        [
+          "",
+          "Robert Suarez",
+          "207"
+        ],
+        [
+          "",
+          "Joe Musgrove",
+          "98"
+        ],
+        [
+          "",
+          "Dylan Cease",
+          "65"
+        ],
+        [
+          "",
+          "Lucas Giolito",
+          "7"
+        ]
+      ],
+      "year": 2026,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=byDateRange&group=pitching&startDate=2016-01-01&endDate=2026-12-31&teamId=135&sportIds=1&gameType=R&limit=5000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "questionNote": "Padres only · 2016–2026 regular seasons",
+      "detail": "Padres only · 2016–2026 regular seasons · Only production for this franchise in these seasons; other clubs and postseason games are excluded.",
+      "options": [],
+      "sourceQuery": "mlb-padres-2016-2026-pitching",
+      "statKey": "p_gamesPlayed",
+      "playerIds": [
+        663158,
+        605397,
+        656302,
+        608337
+      ],
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "rankingTitle": "Pitching appearances · Padres only · 2016–2026 regular seasons",
+      "rankingPrompt": "Rank from highest to lowest",
+      "sourceArtifact": "drafts/requested-themes-2026-12-19/sources/mlb/mlb-padres-2016-2026-pitching.json.gz"
+    },
+    {
+      "type": "country-board",
+      "answer": "Home runs",
+      "rows": [
+        [
+          "",
+          "Manny Machado",
+          "224",
+          1
+        ],
+        [
+          "",
+          "Fernando Tatis Jr.",
+          "177",
+          2
+        ],
+        [
+          "",
+          "Wil Myers",
+          "126",
+          3
+        ],
+        [
+          "",
+          "Hunter Renfroe",
+          "89",
+          4
+        ],
+        [
+          "",
+          "Jake Cronenworth",
+          "87",
+          5
+        ],
+        [
+          "",
+          "Eric Hosmer",
+          "69",
+          6
+        ],
+        [
+          "",
+          "Jackson Merrill",
+          "66",
+          7
+        ],
+        [
+          "",
+          "Trent Grisham",
+          "55",
+          8
+        ]
+      ],
+      "year": 2026,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=byDateRange&group=hitting&startDate=2016-01-01&endDate=2026-12-31&teamId=135&sportIds=1&gameType=R&limit=5000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "questionNote": "Padres only · 2016–2026 regular seasons",
+      "detail": "Padres only · 2016–2026 regular seasons · Only production for this franchise in these seasons; other clubs and postseason games are excluded.",
+      "options": [],
+      "sourceQuery": "mlb-padres-2016-2026-hitting",
+      "statKey": "homeRuns",
+      "playerIds": [
+        592518,
+        665487,
+        571976,
+        592669,
+        630105,
+        543333,
+        701538,
+        663757
+      ],
+      "boardLimit": 8,
+      "boardTitle": "Top 8 Padres players · home runs · Padres only · 2016–2026 regular seasons",
+      "prompt": "Name up to five of the top 8 Padres players for home runs in 2016–2026.",
+      "suggestions": false,
+      "entityPlural": "players",
+      "maxGuesses": 5,
+      "boardHintNote": "All ties at the cutoff are included.",
+      "sourceArtifact": "drafts/requested-themes-2026-12-19/sources/mlb/mlb-padres-2016-2026-hitting.json.gz"
+    }
+  ],
+  "aliases": {
+    "alfonso rivas": "alfonso rivas iii",
+    "carl edwards": "carl edwards jr",
+    "fernando tatis": "fernando tatis jr"
+  }
+}

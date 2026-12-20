@@ -1,0 +1,685 @@
+{
+  "id": "CURATED-MLB-018",
+  "revision": 1,
+  "theme": "White Sox, 2016–2026",
+  "entity": "player",
+  "entities": "players",
+  "questions": [
+    {
+      "type": "choice",
+      "answer": "Stolen bases",
+      "rows": [
+        [
+          "",
+          "Tim Anderson",
+          "117"
+        ],
+        [
+          "",
+          "Luis Robert Jr.",
+          "102"
+        ],
+        [
+          "",
+          "Edwin Encarnación",
+          "0"
+        ]
+      ],
+      "year": "2016–2026",
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=byDateRange&group=hitting&startDate=2016-01-01&endDate=2026-12-31&teamId=145&sportIds=1&gameType=R&limit=5000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "questionNote": "White Sox only · 2016–2026 regular seasons",
+      "detail": "White Sox only · 2016–2026 regular seasons · Only production for this franchise in these seasons; other clubs and postseason games are excluded.",
+      "options": [
+        "Doubles",
+        "Walks",
+        "Stolen bases",
+        "Home runs"
+      ],
+      "sourceQuery": "mlb-white-sox-2016-2026-hitting",
+      "statKey": "stolenBases",
+      "playerIds": [
+        641313,
+        673357,
+        429665
+      ],
+      "sourceArtifact": "drafts/requested-themes-2026-12-19/sources/mlb/mlb-white-sox-2016-2026-hitting.json.gz",
+      "alternativeStats": {
+        "doubles": [
+          179,
+          115,
+          5
+        ],
+        "baseOnBalls": [
+          143,
+          149,
+          16
+        ],
+        "homeRuns": [
+          98,
+          102,
+          10
+        ]
+      },
+      "tidbit": "Luis Robert Jr. hit 102 homers and stole 102 bases. Edwin Encarnación combined 10 home runs with 0 steals.",
+      "tidbitSourceArtifacts": [
+        "drafts/requested-themes-2026-12-19/sources/mlb/mlb-white-sox-2016-2026-hitting.json.gz"
+      ],
+      "sourceKeys": [
+        "curated-2026-12-20/CURATED-MLB-018/q1"
+      ],
+      "sourceVersions": {
+        "curated-2026-12-20/CURATED-MLB-018/q1": "a26bdfbed806f0e31a8c66215230339e55161ed0aed64eacf70ee74e0e14bd12"
+      }
+    },
+    {
+      "type": "choice",
+      "answer": "Pitching appearances",
+      "rows": [
+        [
+          "",
+          "Chris Sale",
+          "32"
+        ],
+        [
+          "",
+          "Lucas Giolito",
+          "162"
+        ],
+        [
+          "",
+          "Alex Colomé",
+          "87"
+        ]
+      ],
+      "year": "2016–2026",
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=byDateRange&group=pitching&startDate=2016-01-01&endDate=2026-12-31&teamId=145&sportIds=1&gameType=R&limit=5000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "questionNote": "White Sox only · 2016–2026 regular seasons",
+      "detail": "White Sox only · 2016–2026 regular seasons",
+      "options": [
+        "Pitching appearances",
+        "Strikeouts",
+        "Hits allowed",
+        "Walks issued"
+      ],
+      "sourceQuery": "mlb-white-sox-2016-2026-pitching",
+      "statKey": "p_gamesPlayed",
+      "playerIds": [
+        519242,
+        608337,
+        517008
+      ],
+      "alternativeStats": {
+        "Strikeouts": [
+          233,
+          993,
+          73
+        ],
+        "Hits allowed": [
+          190,
+          797,
+          57
+        ],
+        "Walks issued": [
+          45,
+          342,
+          34
+        ]
+      },
+      "sourceArtifact": "drafts/requested-themes-2026-12-19/sources/mlb/mlb-white-sox-2016-2026-pitching.json.gz",
+      "tidbit": "Alex Colomé collected 42 saves across 87 appearances, starting 0. Chris Sale started 32 of 32 appearances and recorded 0 saves.",
+      "tidbitSourceArtifacts": [
+        "drafts/requested-themes-2026-12-19/sources/mlb/mlb-white-sox-2016-2026-pitching.json.gz"
+      ],
+      "sourceKeys": [
+        "curated-2026-12-20/CURATED-MLB-018/q2"
+      ],
+      "sourceVersions": {
+        "curated-2026-12-20/CURATED-MLB-018/q2": "791c9ad5f110a24b52ee0b5efbb60b066d023d9f91917fdd6f2ec5010072749d"
+      }
+    },
+    {
+      "type": "odd-one-out",
+      "answer": "Home runs",
+      "rows": [
+        [
+          "",
+          "Todd Frazier",
+          "56"
+        ],
+        [
+          "",
+          "Adam Eaton",
+          "19"
+        ],
+        [
+          "",
+          "Edwin Encarnación",
+          "10"
+        ],
+        [
+          "",
+          "Justin Morneau",
+          "6"
+        ]
+      ],
+      "year": "2016–2026",
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=byDateRange&group=hitting&startDate=2016-01-01&endDate=2026-12-31&teamId=145&sportIds=1&gameType=R&limit=5000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "questionNote": "White Sox only · 2016–2026 regular seasons",
+      "detail": "White Sox only · 2016–2026 regular seasons · Todd Frazier: 56; Adam Eaton: 19; Edwin Encarnación: 10; Justin Morneau: 6; Jimmy Rollins: 2.",
+      "options": [],
+      "sourceQuery": "mlb-white-sox-2016-2026-hitting",
+      "statKey": "homeRuns",
+      "playerIds": [
+        453943,
+        594809,
+        429665,
+        408047
+      ],
+      "oddPrompt": "Who had the fewest?",
+      "oddThreshold": "6",
+      "oddOut": {
+        "country": "Jimmy Rollins",
+        "flag": "",
+        "value": "2",
+        "rank": 5
+      },
+      "oddPlayerId": 276519,
+      "entityPlural": "players",
+      "sourceArtifact": "drafts/requested-themes-2026-12-19/sources/mlb/mlb-white-sox-2016-2026-hitting.json.gz",
+      "comparisonPrompt": "Who had the fewest?",
+      "comparisonOrderLabel": "Highest to lowest",
+      "comparisonLabel": "Home runs · White Sox only · 2016–2026 regular seasons",
+      "comparisonResult": "Jimmy Rollins had the lowest home runs of these five.",
+      "tidbit": "Jimmy Rollins hit 2 homers and stole 5 bases in this window. His 8 doubles and 1 triple were separate extra-base-hit categories.",
+      "tidbitSourceArtifacts": [
+        "drafts/requested-themes-2026-12-19/sources/mlb/mlb-white-sox-2016-2026-hitting.json.gz"
+      ],
+      "sourceKeys": [
+        "curated-2026-12-20/CURATED-MLB-018/q3"
+      ],
+      "sourceVersions": {
+        "curated-2026-12-20/CURATED-MLB-018/q3": "eaa03fe29c27e7e1942875f959941389cb425bbc99759c5e0524feb8c94702f9"
+      }
+    },
+    {
+      "type": "ranking",
+      "answer": "Hits",
+      "rows": [
+        [
+          "",
+          "Avisaíl García",
+          "356"
+        ],
+        [
+          "",
+          "Yasmani Grandal",
+          "255"
+        ],
+        [
+          "",
+          "James McCann",
+          "148"
+        ],
+        [
+          "",
+          "Brooks Baldwin",
+          "96"
+        ]
+      ],
+      "year": "2016–2026",
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=byDateRange&group=hitting&startDate=2016-01-01&endDate=2026-12-31&teamId=145&sportIds=1&gameType=R&limit=5000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "questionNote": "White Sox only · 2016–2026 regular seasons",
+      "detail": "White Sox only · 2016–2026 regular seasons · Only production for this franchise in these seasons; other clubs and postseason games are excluded.",
+      "options": [],
+      "sourceQuery": "mlb-white-sox-2016-2026-hitting",
+      "statKey": "hits",
+      "playerIds": [
+        541645,
+        518735,
+        543510,
+        681460
+      ],
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "rankingTitle": "Hits · White Sox only · 2016–2026 regular seasons",
+      "rankingPrompt": "Rank from highest to lowest",
+      "sourceArtifact": "drafts/requested-themes-2026-12-19/sources/mlb/mlb-white-sox-2016-2026-hitting.json.gz",
+      "tidbit": "Avisaíl García struck out 3.8 times per walk (328 strikeouts, 87 walks). For Yasmani Grandal, it was 1.5; Yasmani Grandal’s totals were 305 strikeouts and 198 walks.",
+      "tidbitSourceArtifacts": [
+        "drafts/requested-themes-2026-12-19/sources/mlb/mlb-white-sox-2016-2026-hitting.json.gz"
+      ],
+      "sourceKeys": [
+        "curated-2026-12-20/CURATED-MLB-018/q4"
+      ],
+      "sourceVersions": {
+        "curated-2026-12-20/CURATED-MLB-018/q4": "d50371fbfffdf0e57c01dc9d1cbe26cca364366e31a6d0f7b9b4260f6ad6a3f8"
+      }
+    },
+    {
+      "type": "country-board",
+      "answer": "RBIs",
+      "rows": [
+        [
+          "",
+          "José Abreu",
+          "655",
+          1
+        ],
+        [
+          "",
+          "Tim Anderson",
+          "338",
+          2
+        ],
+        [
+          "",
+          "Yoán Moncada",
+          "338",
+          2
+        ],
+        [
+          "",
+          "Luis Robert Jr.",
+          "298",
+          4
+        ],
+        [
+          "",
+          "Andrew Vaughn",
+          "293",
+          5
+        ],
+        [
+          "",
+          "Eloy Jiménez",
+          "291",
+          6
+        ],
+        [
+          "",
+          "Andrew Benintendi",
+          "250",
+          7
+        ],
+        [
+          "",
+          "Leury García",
+          "192",
+          8
+        ]
+      ],
+      "year": "2016–2026",
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=byDateRange&group=hitting&startDate=2016-01-01&endDate=2026-12-31&teamId=145&sportIds=1&gameType=R&limit=5000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "questionNote": "White Sox only · 2016–2026 regular seasons",
+      "detail": "White Sox only · 2016–2026 regular seasons · Only production for this franchise in these seasons; other clubs and postseason games are excluded.",
+      "options": [],
+      "sourceQuery": "mlb-white-sox-2016-2026-hitting",
+      "statKey": "rbi",
+      "playerIds": [
+        547989,
+        641313,
+        660162,
+        673357,
+        683734,
+        650391,
+        643217,
+        544725
+      ],
+      "boardLimit": 8,
+      "boardTitle": "Top 8 White Sox players · rbis · White Sox only · 2016–2026 regular seasons",
+      "prompt": "Name up to five of the top 8 White Sox players for rbis in 2016–2026.",
+      "suggestions": false,
+      "entityPlural": "players",
+      "maxGuesses": 5,
+      "boardHintNote": "All ties at the cutoff are included.",
+      "sourceArtifact": "drafts/requested-themes-2026-12-19/sources/mlb/mlb-white-sox-2016-2026-hitting.json.gz",
+      "tidbit": "Leury García drove in 192 runs with 33 homers; José Abreu drove in 655 with 177. Leury García’s line also included 81 doubles; José Abreu had 234.",
+      "tidbitSourceArtifacts": [
+        "drafts/requested-themes-2026-12-19/sources/mlb/mlb-white-sox-2016-2026-hitting.json.gz"
+      ],
+      "sourceKeys": [
+        "curated-2026-12-20/CURATED-MLB-018/q5"
+      ],
+      "sourceVersions": {
+        "curated-2026-12-20/CURATED-MLB-018/q5": "cb7407d2b3edbd5c2dcdd61cae6e6fdebe888095a6f25ac1c81761ae288796f5"
+      }
+    }
+  ],
+  "aliases": {
+    "bernardo flores": "bernardo flores jr",
+    "luis robert": "luis robert jr",
+    "mike wright": "mike wright jr"
+  },
+  "gameFamily": "mlb",
+  "guessNames": [
+    "AJ Pollock",
+    "AJ Reed",
+    "Aaron Bummer",
+    "Aaron Civale",
+    "Adam Eaton",
+    "Adam Engel",
+    "Adam Haseley",
+    "Adrian Houser",
+    "Al Alburquerque",
+    "Alen Hanson",
+    "Alex Avila",
+    "Alex Colomé",
+    "Alex McRae",
+    "Alfredo González",
+    "Anderson Severino",
+    "Andrew Benintendi",
+    "Andrew Vaughn",
+    "Anthony Kay",
+    "Anthony Ranaudo",
+    "Anthony Swarzak",
+    "Austin Hays",
+    "Austin Jackson",
+    "Austin Slater",
+    "Avisaíl García",
+    "Bennett Sousa",
+    "Bernardo Flores Jr.",
+    "Billy Hamilton",
+    "Blake Smith",
+    "Bobby Dalbec",
+    "Brad Goldberg",
+    "Brad Keller",
+    "Braden Montgomery",
+    "Braden Shewmake",
+    "Brady Lail",
+    "Brandon Eisert",
+    "Brent Honeywell",
+    "Brenton Doyle",
+    "Brett Lawrie",
+    "Brian Goodwin",
+    "Brooks Baldwin",
+    "Bruce Rondón",
+    "Bryan Hudson",
+    "Bryan Ramos",
+    "Bryan Shaw",
+    "Bryse Wilson",
+    "Caleb Frare",
+    "Caleb Freeman",
+    "Cam Booser",
+    "Carlos Pérez",
+    "Carlos Rodón",
+    "Carson Fulmer",
+    "Chad Kuhl",
+    "Charlie Tilson",
+    "Chase Meidroth",
+    "Cheslor Cuthbert",
+    "Chris Beck",
+    "Chris Flexen",
+    "Chris Murphy",
+    "Chris Sale",
+    "Chris Volstad",
+    "Chuckie Robinson",
+    "Clint Frazier",
+    "Codi Heuer",
+    "Cody Asche",
+    "Colson Montgomery",
+    "Corey Julks",
+    "Craig Kimbrel",
+    "Curtis Mead",
+    "César Hernández",
+    "Dallas Keuchel",
+    "Dan Altavilla",
+    "Dan Jennings",
+    "Dane Dunning",
+    "Daniel Palka",
+    "Daniel Webb",
+    "Danny Farquhar",
+    "Danny Mendick",
+    "David Holmberg",
+    "David Robertson",
+    "David Sandlin",
+    "Davis Martin",
+    "Declan Cronin",
+    "Deivi García",
+    "Derek Hill",
+    "Derek Holland",
+    "Dioner Navarro",
+    "Dominic Fletcher",
+    "Dominic Leone",
+    "Doug Nikhazy",
+    "Drew Anderson",
+    "Drew Romo",
+    "Drew Thorpe",
+    "Duke Ellis",
+    "Duncan Davitt",
+    "Dustin Garneau",
+    "Dustin Harris",
+    "Dylan Cease",
+    "Dylan Covey",
+    "Edgar Navarro",
+    "Edgar Quero",
+    "Edwin Encarnación",
+    "Eloy Jiménez",
+    "Elvis Andrus",
+    "Elvis Peguero",
+    "Enyel De Los Santos",
+    "Erick Fedde",
+    "Erik Johnson",
+    "Ervin Santana",
+    "Evan Marshall",
+    "Everson Pereira",
+    "Fraser Ellard",
+    "Gage Workman",
+    "Garrett Crochet",
+    "Gavin Sheets",
+    "Geovany Soto",
+    "Gio Gonzalez",
+    "Grant Taylor",
+    "Greg Jones",
+    "Gregory Infante",
+    "Gregory Santos",
+    "Gus Varland",
+    "Hagen Smith",
+    "Hanser Alberto",
+    "Huascar Brazobán",
+    "Héctor Santiago",
+    "Héctor Sánchez",
+    "Ian Hamilton",
+    "Iván Nova",
+    "JB Shuck",
+    "Jace Fry",
+    "Jacob Amaya",
+    "Jacob Gonzalez",
+    "Jacob May",
+    "Jacob Turner",
+    "Jairo Iriarte",
+    "Jake Burger",
+    "Jake Diekman",
+    "Jake Eder",
+    "Jake Lamb",
+    "Jake Marisnick",
+    "Jake Palisch",
+    "Jake Petricka",
+    "Jake Rogers",
+    "Jake Woodford",
+    "James McCann",
+    "James Shields",
+    "Jared Shuster",
+    "Jarred Kelenic",
+    "Jarrod Dyson",
+    "Jason Coats",
+    "Jeanmar Gómez",
+    "Jedixson Paez",
+    "Jerry Sands",
+    "Jesse Scholtens",
+    "Jimmy Cordero",
+    "Jimmy Lambert",
+    "Jimmy Rollins",
+    "Joakim Soria",
+    "Joe Kelly",
+    "Joe Rock",
+    "Joey Bart",
+    "John Brebbia",
+    "John Danks",
+    "Johnny Cueto",
+    "Jon Jay",
+    "Jonathan Cannon",
+    "Jonathan Stiever",
+    "Jordan Hicks",
+    "Jordan Leasure",
+    "Jose Quintana",
+    "Josh Harrison",
+    "Josh Osich",
+    "Josh Rojas",
+    "Joshua Palacios",
+    "José Abreu",
+    "José Rodríguez",
+    "José Rondon",
+    "José Ruiz",
+    "José Ureña",
+    "José Urquidy",
+    "Juan Minaya",
+    "Junior Perez",
+    "Justin Anderson",
+    "Justin Morneau",
+    "Kelvin Herrera",
+    "Kendall Graveman",
+    "Kevan Smith",
+    "Kevin Pillar",
+    "Keynan Middleton",
+    "Korey Lee",
+    "Ky Bush",
+    "Kyle Crick",
+    "Kyle Teel",
+    "Lance Lynn",
+    "Lane Ramsey",
+    "Lenyn Sosa",
+    "Leury García",
+    "Liam Hendriks",
+    "Lucas Giolito",
+    "Lucas Sims",
+    "Luis Avilán",
+    "Luis Castillo",
+    "Luis González",
+    "Luis Patiño",
+    "Luis Robert Jr.",
+    "Luisangel Acuña",
+    "Manny Banuelos",
+    "Mark Payton",
+    "Martín Maldonado",
+    "Martín Pérez",
+    "Mat Latos",
+    "Matt Albers",
+    "Matt Davidson",
+    "Matt Foster",
+    "Matt Purke",
+    "Matt Skole",
+    "Matt Thaiss",
+    "Melky Cabrera",
+    "Michael A. Taylor",
+    "Michael Kopech",
+    "Michael Soroka",
+    "Michael Ynoa",
+    "Miguel Castro",
+    "Miguel González",
+    "Miguel Vargas",
+    "Mike Clevinger",
+    "Mike Pelfrey",
+    "Mike Tauchman",
+    "Mike Vasil",
+    "Mike Wright Jr.",
+    "Munetaka Murakami",
+    "Nate Jones",
+    "Nicholas Padilla",
+    "Nick Madrigal",
+    "Nick Maton",
+    "Nick Nastrini",
+    "Nick Senzel",
+    "Nick Williams",
+    "Nicky Delmonico",
+    "Nicky Lopez",
+    "Noah Schultz",
+    "Nomar Mazara",
+    "Odrisamer Despaigne",
+    "Omar Narváez",
+    "Oscar Colás",
+    "Osvaldo Bido",
+    "Owen White",
+    "Paul DeJong",
+    "Penn Murfee",
+    "Prelander Berroa",
+    "Rafael Ortega",
+    "Randal Grichuk",
+    "Reese McGuire",
+    "Reynaldo López",
+    "Rikuu Nishida",
+    "Rob Brantly",
+    "Rob Scahill",
+    "Robbie Grossman",
+    "Romy Gonzalez",
+    "Ross Detwiler",
+    "Ryan Burr",
+    "Ryan Cordell",
+    "Ryan Goins",
+    "Ryan LaMarre",
+    "Ryan Noda",
+    "Ryan Tepera",
+    "Rymer Liriano",
+    "Sam Antonacci",
+    "Sammy Peralta",
+    "Scott Carroll",
+    "Sean Burke",
+    "Sean Newcomb",
+    "Seby Zavala",
+    "Seranthony Domínguez",
+    "Shane Smith",
+    "Steve Cishek",
+    "Steven Wilson",
+    "Tanner Banks",
+    "Tanner McDougal",
+    "Tanner Murray",
+    "Thyago Vieira",
+    "Tim Anderson",
+    "Tim Elko",
+    "Tim Hill",
+    "Todd Frazier",
+    "Tommy Kahnle",
+    "Tommy Pham",
+    "Touki Toussaint",
+    "Travis Jankowski",
+    "Trayce Thompson",
+    "Trevor Richards",
+    "Tristan Peters",
+    "Tyler Alexander",
+    "Tyler Clippard",
+    "Tyler Danish",
+    "Tyler Davis",
+    "Tyler Gilbert",
+    "Tyler Naquin",
+    "Tyler Saladino",
+    "Tyler Schweitzer",
+    "Vince Velasquez",
+    "Vinny Capra",
+    "Welington Castillo",
+    "Wikelman González",
+    "Will Robertson",
+    "Willy García",
+    "Xavier Cedeño",
+    "Yasmani Grandal",
+    "Yermín Mercedes",
+    "Yoendrys Gómez",
+    "Yohan Ramírez",
+    "Yolmer Sánchez",
+    "Yonder Alonso",
+    "Yoán Moncada",
+    "Zach DeLoach",
+    "Zach Duke",
+    "Zach Putnam",
+    "Zach Remillard",
+    "Zack Burdi",
+    "Zack Collins"
+  ]
+}

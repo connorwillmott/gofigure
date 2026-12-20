@@ -1,0 +1,332 @@
+{
+  "id": "MLB-SEASON-2018",
+  "revision": 3,
+  "theme": "The 2018 Season",
+  "entity": "player",
+  "entities": "players",
+  "playerCatalog": "players/mlb-season-2018.json",
+  "questions": [
+    {
+      "type": "choice",
+      "answer": "Home runs",
+      "rows": [
+        [
+          "",
+          "J.D. Martinez",
+          "43"
+        ],
+        [
+          "",
+          "Giancarlo Stanton",
+          "38"
+        ],
+        [
+          "",
+          "Dee Strange-Gordon",
+          "4"
+        ]
+      ],
+      "year": 2018,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=season&group=hitting&season=2018&sportIds=1&gameType=R&limit=5000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "questionNote": "MLB · 2018 regular season",
+      "detail": "MLB · 2018 regular season",
+      "options": [
+        "Stolen bases",
+        "Doubles",
+        "Walks",
+        "Home runs"
+      ],
+      "sourceQuery": "mlb-season-2018-hitting",
+      "statKey": "homeRuns",
+      "playerIds": [
+        502110,
+        519317,
+        543829
+      ],
+      "sourceArtifact": "drafts/requested-themes-2026-12-19/sources/mlb/mlb-season-2018-hitting.json.gz",
+      "alternativeStats": {
+        "stolenBases": [
+          6,
+          5,
+          30
+        ],
+        "doubles": [
+          37,
+          34,
+          17
+        ],
+        "baseOnBalls": [
+          69,
+          70,
+          9
+        ]
+      }
+    },
+    {
+      "type": "choice",
+      "answer": "Starts",
+      "rows": [
+        [
+          "",
+          "Chris Sale",
+          "27"
+        ],
+        [
+          "",
+          "Max Fried",
+          "5"
+        ],
+        [
+          "",
+          "Raisel Iglesias",
+          "0"
+        ]
+      ],
+      "year": 2018,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=season&group=pitching&season=2018&sportIds=1&gameType=R&limit=5000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "questionNote": "MLB · 2018 regular season",
+      "detail": "MLB · 2018 regular season",
+      "options": [
+        "Starts",
+        "Saves",
+        "Wins",
+        "Losses"
+      ],
+      "sourceQuery": "mlb-season-2018-pitching",
+      "statKey": "p_gamesStarted",
+      "playerIds": [
+        519242,
+        608331,
+        628452
+      ],
+      "alternativeStats": {
+        "p_saves": [
+          0,
+          0,
+          30
+        ],
+        "p_wins": [
+          12,
+          1,
+          2
+        ],
+        "p_losses": [
+          4,
+          4,
+          5
+        ]
+      },
+      "sourceArtifact": "drafts/requested-themes-2026-12-19/sources/mlb/mlb-season-2018-pitching.json.gz"
+    },
+    {
+      "type": "odd-one-out",
+      "answer": "Wins",
+      "rows": [
+        [
+          "",
+          "Blake Snell",
+          "21"
+        ],
+        [
+          "",
+          "Kyle Hendricks",
+          "14"
+        ],
+        [
+          "",
+          "Trevor Bauer",
+          "12"
+        ],
+        [
+          "",
+          "CC Sabathia",
+          "9"
+        ]
+      ],
+      "year": 2018,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=season&group=pitching&season=2018&sportIds=1&gameType=R&limit=5000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "questionNote": "MLB · 2018 regular season",
+      "detail": "MLB · 2018 regular season",
+      "options": [],
+      "sourceQuery": "mlb-season-2018-pitching",
+      "statKey": "p_wins",
+      "playerIds": [
+        605483,
+        543294,
+        545333,
+        282332
+      ],
+      "oddPrompt": "Who had the fewest?",
+      "oddThreshold": "9",
+      "oddOut": {
+        "country": "Bartolo Colon",
+        "flag": "",
+        "value": "7",
+        "rank": 5
+      },
+      "oddPlayerId": 112526,
+      "entityPlural": "players",
+      "sourceArtifact": "drafts/requested-themes-2026-12-19/sources/mlb/mlb-season-2018-pitching.json.gz",
+      "comparisonPrompt": "Who had the fewest?",
+      "comparisonOrderLabel": "Highest to lowest"
+    },
+    {
+      "type": "ranking",
+      "answer": "Stolen bases",
+      "rows": [
+        [
+          "",
+          "Trea Turner",
+          "43"
+        ],
+        [
+          "",
+          "Manny Machado",
+          "14"
+        ],
+        [
+          "",
+          "Yuli Gurriel",
+          "5"
+        ],
+        [
+          "",
+          "Nolan Arenado",
+          "2"
+        ]
+      ],
+      "year": 2018,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=season&group=hitting&season=2018&sportIds=1&gameType=R&limit=5000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "questionNote": "MLB · 2018 regular season",
+      "detail": "MLB · 2018 regular season",
+      "options": [],
+      "sourceQuery": "mlb-season-2018-hitting",
+      "statKey": "stolenBases",
+      "playerIds": [
+        607208,
+        592518,
+        493329,
+        571448
+      ],
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "rankingTitle": "Stolen bases · MLB · 2018 regular season",
+      "rankingPrompt": "Rank from highest to lowest",
+      "sourceArtifact": "drafts/requested-themes-2026-12-19/sources/mlb/mlb-season-2018-hitting.json.gz"
+    },
+    {
+      "type": "country-board",
+      "answer": "Walks",
+      "rows": [
+        [
+          "",
+          "Bryce Harper",
+          "130",
+          1
+        ],
+        [
+          "",
+          "Mike Trout",
+          "122",
+          2
+        ],
+        [
+          "",
+          "Carlos Santana",
+          "110",
+          3
+        ],
+        [
+          "",
+          "Joey Votto",
+          "108",
+          4
+        ],
+        [
+          "",
+          "José Ramírez",
+          "106",
+          5
+        ],
+        [
+          "",
+          "Matt Carpenter",
+          "102",
+          6
+        ],
+        [
+          "",
+          "Alex Bregman",
+          "96",
+          7
+        ],
+        [
+          "",
+          "Andrew McCutchen",
+          "95",
+          8
+        ],
+        [
+          "",
+          "César Hernández",
+          "95",
+          8
+        ]
+      ],
+      "year": 2018,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=season&group=hitting&season=2018&sportIds=1&gameType=R&limit=5000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "questionNote": "MLB · 2018 regular season",
+      "detail": "MLB · 2018 regular season",
+      "options": [],
+      "sourceQuery": "mlb-season-2018-hitting",
+      "statKey": "baseOnBalls",
+      "playerIds": [
+        547180,
+        545361,
+        467793,
+        458015,
+        608070,
+        572761,
+        608324,
+        457705,
+        514917
+      ],
+      "boardLimit": 9,
+      "boardTitle": "Top 9 MLB players · walks · MLB · 2018 regular season",
+      "prompt": "Name up to five of the top 9 MLB players for walks in 2018.",
+      "suggestions": false,
+      "entityPlural": "players",
+      "maxGuesses": 5,
+      "boardHintNote": "All ties at the cutoff are included.",
+      "sourceArtifact": "drafts/requested-themes-2026-12-19/sources/mlb/mlb-season-2018-hitting.json.gz"
+    }
+  ],
+  "aliases": {
+    "albert almora": "albert almora jr",
+    "carl edwards": "carl edwards jr",
+    "duane underwood": "duane underwood jr",
+    "dwight smith": "dwight smith jr",
+    "eric young": "eric young jr",
+    "jackie bradley": "jackie bradley jr",
+    "lance mccullers": "lance mccullers jr",
+    "lou trivino": "lou trivino iii",
+    "lourdes gurriel": "lourdes gurriel jr",
+    "mark leiter": "mark leiter jr",
+    "mike wright": "mike wright jr",
+    "ronald acuna": "ronald acuna jr",
+    "steven souza": "steven souza jr",
+    "dee gordon": "dee strange gordon",
+    "kike hernandez": "enrique hernandez",
+    "javy baez": "javier baez",
+    "mike stanton": "giancarlo stanton"
+  }
+}

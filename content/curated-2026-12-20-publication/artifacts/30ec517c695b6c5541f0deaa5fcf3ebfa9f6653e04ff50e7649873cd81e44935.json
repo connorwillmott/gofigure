@@ -1,0 +1,329 @@
+{
+  "id": "REQ-NFL-THE-2025-DRAFT-CLASS",
+  "revision": 1,
+  "theme": "The 2025 draft class",
+  "entity": "player",
+  "entities": "players",
+  "playerCatalog": "drafts/requested-themes-2026-12-19/nfl/catalogs/all-player-names.json",
+  "questions": [
+    {
+      "type": "choice",
+      "answer": "Rushing touchdowns",
+      "rows": [
+        [
+          "",
+          "Jacory Croskey-Merritt",
+          "14"
+        ],
+        [
+          "",
+          "Bhayshul Tuten",
+          "11"
+        ],
+        [
+          "",
+          "Cam Skattebo",
+          "9"
+        ],
+        [
+          "",
+          "RJ Harvey",
+          "8"
+        ]
+      ],
+      "year": "2025–2026",
+      "source": "https://github.com/nflverse/nflverse-data/releases/download/stats_player/stats_player_week_2025.csv",
+      "attribution": "nflverse; full regular-season player-game data",
+      "questionNote": "Players drafted in 2025 · NFL regular-season careers · through Week 14 of 2026",
+      "detail": "Players drafted in 2025 · NFL regular-season careers · through Week 14 of 2026",
+      "options": [
+        "Rushing touchdowns",
+        "Receiving targets",
+        "Receptions",
+        "First downs on catches"
+      ],
+      "statKey": "rushing_tds",
+      "playerIds": [
+        "00-0040242",
+        "00-0040719",
+        "00-0040715",
+        "00-0040730"
+      ],
+      "sourceArtifacts": [
+        "drafts/requested-themes-2026-12-19/sources/nfl/stats_player_week_2025.csv.gz",
+        "drafts/requested-themes-2026-12-19/sources/nfl/stats_player_week_2026.csv.gz"
+      ],
+      "alternativeStats": {
+        "Receiving targets": [
+          29,
+          38,
+          58,
+          98
+        ],
+        "Receptions": [
+          20,
+          31,
+          43,
+          84
+        ],
+        "First downs on catches": [
+          6,
+          14,
+          16,
+          30
+        ]
+      }
+    },
+    {
+      "type": "choice",
+      "answer": "Passing interceptions",
+      "rows": [
+        [
+          "",
+          "Tyler Shough",
+          "15"
+        ],
+        [
+          "",
+          "Cam Ward",
+          "13"
+        ],
+        [
+          "",
+          "Shedeur Sanders",
+          "10"
+        ],
+        [
+          "",
+          "Jaxson Dart",
+          "5"
+        ]
+      ],
+      "year": "2025–2026",
+      "source": "https://github.com/nflverse/nflverse-data/releases/download/stats_player/stats_player_week_2025.csv",
+      "attribution": "nflverse; full regular-season player-game data",
+      "questionNote": "Players drafted in 2025 · NFL regular-season careers · through Week 14 of 2026",
+      "detail": "Players drafted in 2025 · NFL regular-season careers · through Week 14 of 2026",
+      "options": [
+        "Passing interceptions",
+        "Rushing yards",
+        "Times sacked",
+        "Passing touchdowns"
+      ],
+      "statKey": "passing_interceptions",
+      "playerIds": [
+        "00-0040743",
+        "00-0040676",
+        "00-0040668",
+        "00-0040691"
+      ],
+      "sourceArtifacts": [
+        "drafts/requested-themes-2026-12-19/sources/nfl/stats_player_week_2025.csv.gz",
+        "drafts/requested-themes-2026-12-19/sources/nfl/stats_player_week_2026.csv.gz"
+      ],
+      "alternativeStats": {
+        "Rushing yards": [
+          424,
+          396,
+          295,
+          541
+        ],
+        "Times sacked": [
+          62,
+          81,
+          31,
+          37
+        ],
+        "Passing touchdowns": [
+          27,
+          30,
+          12,
+          18
+        ]
+      }
+    },
+    {
+      "type": "odd-one-out",
+      "answer": "Sacks",
+      "rows": [
+        [
+          "",
+          "Mike Green",
+          "13.5"
+        ],
+        [
+          "",
+          "James Pearce Jr.",
+          "11.0"
+        ],
+        [
+          "",
+          "Abdul Carter",
+          "8.0"
+        ],
+        [
+          "",
+          "Princely Umanmielen",
+          "8.0"
+        ]
+      ],
+      "year": 2026,
+      "source": "https://github.com/nflverse/nflverse-data/releases/download/stats_player/stats_player_week_2025.csv",
+      "attribution": "nflverse; full regular-season player-game data",
+      "questionNote": "Players drafted in 2025 · NFL regular-season careers · through Week 14 of 2026",
+      "detail": "Players drafted in 2025 · NFL regular-season careers · through Week 14 of 2026",
+      "options": [],
+      "statKey": "def_sacks",
+      "playerIds": [
+        "00-0040722",
+        "00-0040578",
+        "00-0040677",
+        "00-0040136"
+      ],
+      "sourceArtifacts": [
+        "drafts/requested-themes-2026-12-19/sources/nfl/stats_player_week_2025.csv.gz",
+        "drafts/requested-themes-2026-12-19/sources/nfl/stats_player_week_2026.csv.gz"
+      ],
+      "oddRule": false,
+      "oddOut": {
+        "country": "Carson Schwesinger",
+        "flag": "",
+        "value": "7.5",
+        "rank": 5
+      },
+      "oddThreshold": 8,
+      "comparisonPrompt": "Who had the fewest?",
+      "comparisonLabel": "Sacks · Players drafted in 2025 · NFL regular-season careers · through Week 14 of 2026",
+      "comparisonOrderLabel": "Highest to lowest",
+      "comparisonResult": "Carson Schwesinger had the fewest among these five players."
+    },
+    {
+      "type": "ranking",
+      "answer": "Rushing touchdowns",
+      "rows": [
+        [
+          "",
+          "Kyle Monangai",
+          "11"
+        ],
+        [
+          "",
+          "Omarion Hampton",
+          "10"
+        ],
+        [
+          "",
+          "Ashton Jeanty",
+          "6"
+        ],
+        [
+          "",
+          "Dylan Sampson",
+          "1"
+        ]
+      ],
+      "year": 2026,
+      "source": "https://github.com/nflverse/nflverse-data/releases/download/stats_player/stats_player_week_2025.csv",
+      "attribution": "nflverse; full regular-season player-game data",
+      "questionNote": "Players drafted in 2025 · NFL regular-season careers · through Week 14 of 2026",
+      "detail": "Players drafted in 2025 · NFL regular-season careers · through Week 14 of 2026",
+      "options": [],
+      "statKey": "rushing_tds",
+      "playerIds": [
+        "00-0040236",
+        "00-0040666",
+        "00-0040122",
+        "00-0040162"
+      ],
+      "sourceArtifacts": [
+        "drafts/requested-themes-2026-12-19/sources/nfl/stats_player_week_2025.csv.gz",
+        "drafts/requested-themes-2026-12-19/sources/nfl/stats_player_week_2026.csv.gz"
+      ],
+      "rankingTitle": "Rushing touchdowns · Players drafted in 2025 · NFL regular-season careers · through Week 14 of 2026",
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "type": "country-board",
+      "answer": "Receiving yards",
+      "rows": [
+        [
+          "",
+          "Tetairoa McMillan",
+          "1,987"
+        ],
+        [
+          "",
+          "Matthew Golden",
+          "1,483"
+        ],
+        [
+          "",
+          "Luther Burden III",
+          "1,446"
+        ],
+        [
+          "",
+          "Harold Fannin Jr.",
+          "1,433"
+        ],
+        [
+          "",
+          "Emeka Egbuka",
+          "1,404"
+        ],
+        [
+          "",
+          "Tyler Warren",
+          "1,212"
+        ],
+        [
+          "",
+          "Colston Loveland",
+          "1,110"
+        ],
+        [
+          "",
+          "Ashton Jeanty",
+          "948"
+        ]
+      ],
+      "year": 2026,
+      "source": "https://github.com/nflverse/nflverse-data/releases/download/stats_player/stats_player_week_2025.csv",
+      "attribution": "nflverse; full regular-season player-game data",
+      "questionNote": "Players drafted in 2025 · NFL regular-season careers · through Week 14 of 2026",
+      "detail": "Players drafted in 2025 · NFL regular-season careers · through Week 14 of 2026",
+      "options": [],
+      "statKey": "receiving_yards",
+      "playerIds": [
+        "00-0040124",
+        "00-0040667",
+        "00-0040735",
+        "00-0040663",
+        "00-0040129",
+        "00-0040128",
+        "00-0040126",
+        "00-0040122"
+      ],
+      "sourceArtifacts": [
+        "drafts/requested-themes-2026-12-19/sources/nfl/stats_player_week_2025.csv.gz",
+        "drafts/requested-themes-2026-12-19/sources/nfl/stats_player_week_2026.csv.gz"
+      ],
+      "prompt": "Name five of the top 8 for receiving yards.",
+      "boardTitle": "Top 8 · receiving yards · Players drafted in 2025 · NFL regular-season careers · through Week 14 of 2026",
+      "boardLimit": 8,
+      "boardContext": "Players drafted in 2025 · NFL regular-season careers · through Week 14 of 2026",
+      "suggestions": true
+    }
+  ],
+  "aliases": {
+    "to": "terrell owens",
+    "t o": "terrell owens",
+    "cmc": "christian mccaffrey",
+    "megatron": "calvin johnson"
+  }
+}

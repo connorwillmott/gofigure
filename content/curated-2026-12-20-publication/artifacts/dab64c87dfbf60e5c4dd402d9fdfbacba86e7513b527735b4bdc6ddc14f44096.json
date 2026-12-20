@@ -1,0 +1,438 @@
+{
+  "id": "MLB-RELIEVERS-AND-CLOSERS",
+  "revision": 3,
+  "theme": "Relievers and Closers",
+  "entity": "player",
+  "entities": "players",
+  "playerCatalog": "players/mlb-relievers-and-closers.json",
+  "questions": [
+    {
+      "type": "choice",
+      "answer": "Starts",
+      "rows": [
+        [
+          "",
+          "John Smoltz",
+          "481"
+        ],
+        [
+          "",
+          "Tom Gordon",
+          "203"
+        ],
+        [
+          "",
+          "Joe Nathan",
+          "29"
+        ]
+      ],
+      "year": 2026,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=career&group=pitching&sportIds=1&gameType=R&limit=500&sortStat=saves&order=desc&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "questionNote": "MLB regular-season careers through 2026 · pitchers with at least 100 saves",
+      "detail": "MLB regular-season careers through 2026 · pitchers with at least 100 saves",
+      "options": [
+        "Saves",
+        "Pitching appearances",
+        "Starts",
+        "Wins"
+      ],
+      "sourceQuery": "career-pitching-saves",
+      "statKey": "p_gamesStarted",
+      "playerIds": [
+        122477,
+        114971,
+        150274
+      ],
+      "sourceArtifacts": [
+        "drafts/requested-themes-2026-12-19/sources/mlb/career-pitching-saves.json.gz"
+      ],
+      "sourceArtifact": "drafts/requested-themes-2026-12-19/sources/mlb/career-pitching-saves.json.gz",
+      "sources": [
+        "https://statsapi.mlb.com/api/v1/stats?stats=career&group=pitching&sportIds=1&gameType=R&limit=500&sortStat=saves&order=desc&playerPool=ALL"
+      ],
+      "alternativeStats": {
+        "p_saves": [
+          154,
+          158,
+          377
+        ],
+        "p_gamesPlayed": [
+          723,
+          890,
+          787
+        ],
+        "p_wins": [
+          213,
+          138,
+          64
+        ]
+      }
+    },
+    {
+      "type": "choice",
+      "answer": "Walks issued",
+      "rows": [
+        [
+          "",
+          "Aroldis Chapman",
+          "431"
+        ],
+        [
+          "",
+          "Joe Nathan",
+          "344"
+        ],
+        [
+          "",
+          "Mariano Rivera",
+          "286"
+        ]
+      ],
+      "year": 2026,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=career&group=pitching&sportIds=1&gameType=R&limit=500&sortStat=saves&order=desc&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "questionNote": "MLB regular-season careers through 2026 · pitchers with at least 100 saves",
+      "detail": "MLB regular-season careers through 2026 · pitchers with at least 100 saves",
+      "options": [
+        "Pitching appearances",
+        "Walks issued",
+        "Saves",
+        "Strikeouts"
+      ],
+      "sourceQuery": "career-pitching-saves",
+      "statKey": "p_baseOnBalls",
+      "playerIds": [
+        547973,
+        150274,
+        121250
+      ],
+      "sourceArtifacts": [
+        "drafts/requested-themes-2026-12-19/sources/mlb/career-pitching-saves.json.gz"
+      ],
+      "sourceArtifact": "drafts/requested-themes-2026-12-19/sources/mlb/career-pitching-saves.json.gz",
+      "sources": [
+        "https://statsapi.mlb.com/api/v1/stats?stats=career&group=pitching&sportIds=1&gameType=R&limit=500&sortStat=saves&order=desc&playerPool=ALL"
+      ],
+      "alternativeStats": {
+        "p_gamesPlayed": [
+          916,
+          787,
+          1115
+        ],
+        "p_saves": [
+          402,
+          377,
+          652
+        ],
+        "p_strikeOuts": [
+          1402,
+          976,
+          1173
+        ]
+      }
+    },
+    {
+      "type": "odd-one-out",
+      "answer": "Strikeouts",
+      "rows": [
+        [
+          "",
+          "Joe Nathan",
+          "976"
+        ],
+        [
+          "",
+          "Josh Hader",
+          "884"
+        ],
+        [
+          "",
+          "Jonathan Papelbon",
+          "808"
+        ],
+        [
+          "",
+          "Mark Melancon",
+          "643"
+        ]
+      ],
+      "year": 2026,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=career&group=pitching&sportIds=1&gameType=R&limit=500&sortStat=saves&order=desc&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "questionNote": "MLB regular-season careers through 2026 · pitchers with at least 100 saves",
+      "detail": "MLB regular-season careers through 2026 · pitchers with at least 100 saves",
+      "options": [],
+      "sourceQuery": "career-pitching-saves",
+      "statKey": "p_strikeOuts",
+      "playerIds": [
+        150274,
+        623352,
+        449097,
+        453343
+      ],
+      "sourceArtifacts": [
+        "drafts/requested-themes-2026-12-19/sources/mlb/career-pitching-saves.json.gz"
+      ],
+      "sourceArtifact": "drafts/requested-themes-2026-12-19/sources/mlb/career-pitching-saves.json.gz",
+      "sources": [
+        "https://statsapi.mlb.com/api/v1/stats?stats=career&group=pitching&sportIds=1&gameType=R&limit=500&sortStat=saves&order=desc&playerPool=ALL"
+      ],
+      "oddPrompt": "Who had the fewest?",
+      "oddThreshold": "643",
+      "oddOut": {
+        "country": "Zack Britton",
+        "flag": "",
+        "value": "532",
+        "rank": 5
+      },
+      "oddPlayerId": 502154,
+      "entityPlural": "players",
+      "comparisonPrompt": "Who had the fewest?",
+      "comparisonOrderLabel": "Highest to lowest"
+    },
+    {
+      "type": "ranking",
+      "answer": "ERA",
+      "rows": [
+        [
+          "",
+          "Zack Britton",
+          "3.13"
+        ],
+        [
+          "",
+          "Joe Nathan",
+          "2.87"
+        ],
+        [
+          "",
+          "Josh Hader",
+          "2.50"
+        ],
+        [
+          "",
+          "Jonathan Papelbon",
+          "2.44"
+        ]
+      ],
+      "year": 2026,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=career&group=pitching&sportIds=1&gameType=R&limit=500&sortStat=saves&order=desc&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "questionNote": "MLB regular-season careers through 2026 · pitchers with at least 100 saves",
+      "detail": "MLB regular-season careers through 2026 · pitchers with at least 100 saves",
+      "options": [],
+      "sourceQuery": "career-pitching-saves",
+      "statKey": "p_era",
+      "playerIds": [
+        502154,
+        150274,
+        623352,
+        449097
+      ],
+      "sourceArtifacts": [
+        "drafts/requested-themes-2026-12-19/sources/mlb/career-pitching-saves.json.gz"
+      ],
+      "sourceArtifact": "drafts/requested-themes-2026-12-19/sources/mlb/career-pitching-saves.json.gz",
+      "sources": [
+        "https://statsapi.mlb.com/api/v1/stats?stats=career&group=pitching&sportIds=1&gameType=R&limit=500&sortStat=saves&order=desc&playerPool=ALL"
+      ],
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "rankingTitle": "ERA · MLB regular-season careers through 2026 · pitchers with at least 100 saves",
+      "rankingPrompt": "Rank from highest to lowest"
+    },
+    {
+      "type": "country-board",
+      "answer": "Saves",
+      "rows": [
+        [
+          "",
+          "Mariano Rivera",
+          "652",
+          1
+        ],
+        [
+          "",
+          "Trevor Hoffman",
+          "601",
+          2
+        ],
+        [
+          "",
+          "Kenley Jansen",
+          "498",
+          3
+        ],
+        [
+          "",
+          "Lee Smith",
+          "478",
+          4
+        ],
+        [
+          "",
+          "Craig Kimbrel",
+          "441",
+          5
+        ],
+        [
+          "",
+          "Francisco Rodríguez",
+          "437",
+          6
+        ],
+        [
+          "",
+          "John Franco",
+          "424",
+          7
+        ],
+        [
+          "",
+          "Billy Wagner",
+          "422",
+          8
+        ],
+        [
+          "",
+          "Aroldis Chapman",
+          "402",
+          9
+        ],
+        [
+          "",
+          "Dennis Eckersley",
+          "390",
+          10
+        ]
+      ],
+      "year": 2026,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=career&group=pitching&sportIds=1&gameType=R&limit=500&sortStat=saves&order=desc&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "questionNote": "MLB regular-season careers through 2026 · pitchers with at least 100 saves",
+      "detail": "MLB regular-season careers through 2026 · pitchers with at least 100 saves",
+      "options": [],
+      "sourceQuery": "career-pitching-saves",
+      "statKey": "p_saves",
+      "playerIds": [
+        121250,
+        116034,
+        445276,
+        122426,
+        518886,
+        408061,
+        114374,
+        123790,
+        547973,
+        113726
+      ],
+      "boardLimit": 10,
+      "boardTitle": "Top 10 MLB pitchers · career saves · through 2026",
+      "prompt": "Top 10 MLB pitchers · career saves · through 2026",
+      "suggestions": false,
+      "maxGuesses": 5,
+      "entityPlural": "players",
+      "sourceArtifact": "drafts/requested-themes-2026-12-19/sources/mlb/career-pitching-saves.json.gz",
+      "teamsByPlayer": {
+        "Mariano Rivera": [
+          {
+            "name": "New York Yankees",
+            "logo": "/mlb/logos/147-8eb54f40e1d7.svg"
+          }
+        ],
+        "Trevor Hoffman": [
+          {
+            "name": "San Diego Padres",
+            "logo": "/mlb/logos/135-8105baddadd1.svg"
+          }
+        ],
+        "Kenley Jansen": [
+          {
+            "name": "Los Angeles Dodgers",
+            "logo": "/mlb/logos/119-da9326eb8455.svg"
+          }
+        ],
+        "Lee Smith": [
+          {
+            "name": "Chicago Cubs",
+            "logo": "/mlb/logos/112-a7d29053e4cb.svg"
+          }
+        ],
+        "Craig Kimbrel": [
+          {
+            "name": "Atlanta Braves",
+            "logo": "/mlb/logos/144-1ffbddaeec01.svg"
+          }
+        ],
+        "Francisco Rodríguez": [
+          {
+            "name": "Los Angeles Angels",
+            "logo": "/mlb/logos/108-4a170c27f5e7.svg"
+          }
+        ],
+        "John Franco": [
+          {
+            "name": "New York Mets",
+            "logo": "/mlb/logos/121-f094dc950ef2.svg"
+          }
+        ],
+        "Billy Wagner": [
+          {
+            "name": "Houston Astros",
+            "logo": "/mlb/logos/117-156a1f128fae.svg"
+          }
+        ],
+        "Aroldis Chapman": [
+          {
+            "name": "Cincinnati Reds",
+            "logo": "/mlb/logos/113-703396cd1604.svg"
+          }
+        ],
+        "Dennis Eckersley": [
+          {
+            "name": "Athletics",
+            "logo": "/mlb/logos/133-897dc50be881.svg"
+          }
+        ]
+      }
+    }
+  ],
+  "aliases": {
+    "eddie collins sr": "eddie collins",
+    "tristram speaker": "tris speaker",
+    "tim raines sr": "tim raines",
+    "dusty baker jr": "dusty baker",
+    "rich gossage": "goose gossage",
+    "nolan ryan jr": "nolan ryan",
+    "cal ripken": "cal ripken jr",
+    "garry templeton": "garry templeton sr",
+    "gary matthews": "gary matthews sr",
+    "tony pena": "tony pena sr",
+    "eric young": "eric young sr",
+    "earl averill": "earl averill sr",
+    "john mayberry": "john mayberry sr",
+    "hal trosky": "hal trosky sr",
+    "ronald acuna": "ronald acuna jr",
+    "fernando tatis": "fernando tatis jr",
+    "sandy alomar": "sandy alomar sr",
+    "ivan de jesus": "ivan de jesus sr",
+    "jazz chisholm": "jazz chisholm jr",
+    "tony la russa": "tony la russa jr",
+    "lance mccullers": "lance mccullers sr",
+    "lou trivino": "lou trivino iii",
+    "mel stottlemyre": "mel stottlemyre sr",
+    "jim bagby": "jim bagby sr",
+    "ross grimsley": "ross grimsley jr",
+    "the big unit": "randy johnson",
+    "big unit": "randy johnson",
+    "big papi": "david ortiz",
+    "big hurt": "frank thomas",
+    "k rod": "francisco rodriguez",
+    "francisco k rod rodriguez": "francisco rodriguez"
+  }
+}

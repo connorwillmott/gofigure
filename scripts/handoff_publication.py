@@ -30,7 +30,8 @@ def _extend_calendar(game,calendar):
 def extend_calendar(game,calendar):
  from daily_calendar_revision import historical,transform
  path='dist/content/manifest.json' if game=='country' else f'dist/{game}/schedule.json'
- return transform(path,_extend_calendar(game,historical(path,calendar)))
+ from curated_publication import apply
+ return apply(path,transform(path,_extend_calendar(game,historical(path,calendar))))
 
 def publication_outputs(game):
  p=plan();out={}
@@ -43,6 +44,8 @@ def publication_outputs(game):
    data=(ROOT/record['source']).read_bytes()
    assert hashlib.sha256(data).hexdigest()==record['sha256'],'Handoff approved source changed: '+record['source']
    out[record['public']]=data
+ from curated_publication import publication_outputs as curated_outputs
+ out.update(curated_outputs(game))
  return out
 
 def hydrate_evidence():

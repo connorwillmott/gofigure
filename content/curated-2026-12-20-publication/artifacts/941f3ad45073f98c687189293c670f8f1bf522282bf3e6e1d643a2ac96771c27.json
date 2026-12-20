@@ -1,0 +1,448 @@
+{
+  "id": "MLB-HALL-OF-FAME-HITTERS",
+  "revision": 3,
+  "theme": "Hall of Fame Hitters",
+  "entity": "player",
+  "entities": "players",
+  "playerCatalog": "players/mlb-hall-of-fame-hitters.json",
+  "questions": [
+    {
+      "type": "choice",
+      "answer": "Stolen bases",
+      "rows": [
+        [
+          "",
+          "Lou Brock",
+          "938"
+        ],
+        [
+          "",
+          "Tony Gwynn",
+          "319"
+        ],
+        [
+          "",
+          "Frank Thomas",
+          "32"
+        ]
+      ],
+      "year": 2026,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=career&group=hitting&sportIds=1&gameType=R&limit=500&sortStat=gamesPlayed&order=desc&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "questionNote": "Hall of Fame position players inducted through 2026 · MLB regular-season careers",
+      "detail": "Hall of Fame position players inducted through 2026 · MLB regular-season careers",
+      "options": [
+        "Stolen bases",
+        "Home runs",
+        "Triples",
+        "Walks"
+      ],
+      "sourceQuery": "career-hitting-gamesPlayed",
+      "statKey": "stolenBases",
+      "playerIds": [
+        111495,
+        115270,
+        123245
+      ],
+      "sourceArtifacts": [
+        "drafts/requested-themes-2026-12-19/sources/mlb/career-hitting-gamesPlayed.json.gz"
+      ],
+      "sourceArtifact": "drafts/requested-themes-2026-12-19/sources/mlb/career-hitting-gamesPlayed.json.gz",
+      "sources": [
+        "https://statsapi.mlb.com/api/v1/stats?stats=career&group=hitting&sportIds=1&gameType=R&limit=500&sortStat=gamesPlayed&order=desc&playerPool=ALL"
+      ],
+      "alternativeStats": {
+        "homeRuns": [
+          149,
+          135,
+          521
+        ],
+        "triples": [
+          141,
+          85,
+          12
+        ],
+        "baseOnBalls": [
+          761,
+          790,
+          1667
+        ]
+      }
+    },
+    {
+      "type": "choice",
+      "answer": "Strikeouts",
+      "rows": [
+        [
+          "",
+          "Jimmie Foxx",
+          "1,311"
+        ],
+        [
+          "",
+          "Tony Gwynn",
+          "434"
+        ],
+        [
+          "",
+          "Joe DiMaggio",
+          "369"
+        ]
+      ],
+      "year": 2026,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=career&group=hitting&sportIds=1&gameType=R&limit=500&sortStat=gamesPlayed&order=desc&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "questionNote": "Hall of Fame position players inducted through 2026 · MLB regular-season careers",
+      "detail": "Hall of Fame position players inducted through 2026 · MLB regular-season careers",
+      "options": [
+        "Strikeouts",
+        "Hits",
+        "Runs scored",
+        "RBIs"
+      ],
+      "sourceQuery": "career-hitting-gamesPlayed",
+      "statKey": "strikeOuts",
+      "playerIds": [
+        114367,
+        115270,
+        113376
+      ],
+      "sourceArtifacts": [
+        "drafts/requested-themes-2026-12-19/sources/mlb/career-hitting-gamesPlayed.json.gz"
+      ],
+      "sourceArtifact": "drafts/requested-themes-2026-12-19/sources/mlb/career-hitting-gamesPlayed.json.gz",
+      "sources": [
+        "https://statsapi.mlb.com/api/v1/stats?stats=career&group=hitting&sportIds=1&gameType=R&limit=500&sortStat=gamesPlayed&order=desc&playerPool=ALL"
+      ],
+      "alternativeStats": {
+        "hits": [
+          2646,
+          3141,
+          2214
+        ],
+        "runs": [
+          1751,
+          1383,
+          1390
+        ],
+        "rbi": [
+          1922,
+          1138,
+          1537
+        ]
+      }
+    },
+    {
+      "type": "odd-one-out",
+      "answer": "Home runs",
+      "rows": [
+        [
+          "",
+          "Mike Schmidt",
+          "548"
+        ],
+        [
+          "",
+          "Mike Piazza",
+          "427"
+        ],
+        [
+          "",
+          "Duke Snider",
+          "407"
+        ],
+        [
+          "",
+          "Hank Greenberg",
+          "331"
+        ]
+      ],
+      "year": 2026,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=career&group=hitting&sportIds=1&gameType=R&limit=500&sortStat=homeRuns&order=desc&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "questionNote": "Hall of Fame position players inducted through 2026 · MLB regular-season careers",
+      "detail": "Hall of Fame position players inducted through 2026 · MLB regular-season careers",
+      "options": [],
+      "sourceQuery": "career-hitting-homeRuns",
+      "statKey": "homeRuns",
+      "playerIds": [
+        121836,
+        120536,
+        122488,
+        115096
+      ],
+      "sourceArtifacts": [
+        "drafts/requested-themes-2026-12-19/sources/mlb/career-hitting-homeRuns.json.gz"
+      ],
+      "sourceArtifact": "drafts/requested-themes-2026-12-19/sources/mlb/career-hitting-homeRuns.json.gz",
+      "sources": [
+        "https://statsapi.mlb.com/api/v1/stats?stats=career&group=hitting&sportIds=1&gameType=R&limit=500&sortStat=homeRuns&order=desc&playerPool=ALL"
+      ],
+      "oddPrompt": "Who had the fewest?",
+      "oddThreshold": "331",
+      "oddOut": {
+        "country": "George Brett",
+        "flag": "",
+        "value": "317",
+        "rank": 5
+      },
+      "oddPlayerId": 111437,
+      "entityPlural": "players",
+      "comparisonPrompt": "Who had the fewest?",
+      "comparisonOrderLabel": "Highest to lowest"
+    },
+    {
+      "type": "ranking",
+      "answer": "Games played",
+      "rows": [
+        [
+          "",
+          "Cal Ripken Jr.",
+          "3,001"
+        ],
+        [
+          "",
+          "Ichiro Suzuki",
+          "2,653"
+        ],
+        [
+          "",
+          "David Ortiz",
+          "2,408"
+        ],
+        [
+          "",
+          "Jackie Robinson",
+          "1,419"
+        ]
+      ],
+      "year": 2026,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=career&group=hitting&sportIds=1&gameType=R&limit=500&sortStat=gamesPlayed&order=desc&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "questionNote": "Hall of Fame position players inducted through 2026 · MLB regular-season careers",
+      "detail": "Hall of Fame position players inducted through 2026 · MLB regular-season careers",
+      "options": [],
+      "sourceQuery": "career-hitting-gamesPlayed",
+      "statKey": "gamesPlayed",
+      "playerIds": [
+        121222,
+        400085,
+        120074,
+        121314
+      ],
+      "sourceArtifacts": [
+        "drafts/requested-themes-2026-12-19/sources/mlb/career-hitting-gamesPlayed.json.gz",
+        "drafts/requested-themes-2026-12-19/sources/mlb/career-hitting-hits.json.gz",
+        "drafts/requested-themes-2026-12-19/sources/mlb/career-hitting-homeRuns.json.gz",
+        "drafts/requested-themes-2026-12-19/sources/mlb/career-hitting-stolenBases.json.gz"
+      ],
+      "sourceArtifact": "drafts/requested-themes-2026-12-19/sources/mlb/career-hitting-gamesPlayed.json.gz",
+      "sources": [
+        "https://statsapi.mlb.com/api/v1/stats?stats=career&group=hitting&sportIds=1&gameType=R&limit=500&sortStat=gamesPlayed&order=desc&playerPool=ALL",
+        "https://statsapi.mlb.com/api/v1/stats?stats=career&group=hitting&sportIds=1&gameType=R&limit=500&sortStat=hits&order=desc&playerPool=ALL",
+        "https://statsapi.mlb.com/api/v1/stats?stats=career&group=hitting&sportIds=1&gameType=R&limit=500&sortStat=homeRuns&order=desc&playerPool=ALL",
+        "https://statsapi.mlb.com/api/v1/stats?stats=career&group=hitting&sportIds=1&gameType=R&limit=500&sortStat=stolenBases&order=desc&playerPool=ALL"
+      ],
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "rankingTitle": "Games played · MLB regular-season careers",
+      "rankingPrompt": "Rank from highest to lowest"
+    },
+    {
+      "type": "country-board",
+      "answer": "Hits",
+      "rows": [
+        [
+          "",
+          "Ty Cobb",
+          "4,191",
+          1
+        ],
+        [
+          "",
+          "Hank Aaron",
+          "3,771",
+          2
+        ],
+        [
+          "",
+          "Stan Musial",
+          "3,630",
+          3
+        ],
+        [
+          "",
+          "Tris Speaker",
+          "3,515",
+          4
+        ],
+        [
+          "",
+          "Derek Jeter",
+          "3,465",
+          5
+        ],
+        [
+          "",
+          "Honus Wagner",
+          "3,430",
+          6
+        ],
+        [
+          "",
+          "Carl Yastrzemski",
+          "3,419",
+          7
+        ],
+        [
+          "",
+          "Paul Molitor",
+          "3,319",
+          8
+        ],
+        [
+          "",
+          "Eddie Collins",
+          "3,314",
+          9
+        ],
+        [
+          "",
+          "Willie Mays",
+          "3,293",
+          10
+        ]
+      ],
+      "year": 2026,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=career&group=hitting&sportIds=1&gameType=R&limit=500&sortStat=hits&order=desc&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "questionNote": "Hall of Fame position players inducted through 2026 · MLB regular-season careers",
+      "detail": "Hall of Fame position players inducted through 2026 · MLB regular-season careers",
+      "options": [],
+      "sourceQuery": "career-hitting-hits",
+      "statKey": "hits",
+      "playerIds": [
+        112431,
+        110001,
+        119602,
+        122566,
+        116539,
+        123784,
+        124650,
+        119236,
+        112506,
+        118495
+      ],
+      "boardLimit": 10,
+      "boardTitle": "Top 10 Hall of Fame position players · career hits · inducted through 2026",
+      "prompt": "Top 10 Hall of Fame position players · career hits · inducted through 2026",
+      "suggestions": false,
+      "maxGuesses": 5,
+      "entityPlural": "players",
+      "sourceArtifact": "drafts/requested-themes-2026-12-19/sources/mlb/career-hitting-hits.json.gz",
+      "sourceArtifacts": [
+        "drafts/requested-themes-2026-12-19/sources/mlb/career-hitting-hits.json.gz",
+        "drafts/requested-themes-2026-12-19/sources/mlb/hall-of-fame-membership.json.gz"
+      ],
+      "teamsByPlayer": {
+        "Ty Cobb": [
+          {
+            "name": "Detroit Tigers",
+            "logo": "/mlb/logos/116-d1883e2ca948.svg"
+          }
+        ],
+        "Hank Aaron": [
+          {
+            "name": "Atlanta Braves",
+            "logo": "/mlb/logos/144-1ffbddaeec01.svg"
+          }
+        ],
+        "Stan Musial": [
+          {
+            "name": "St. Louis Cardinals",
+            "logo": "/mlb/logos/138-70eef10d96b5.svg"
+          }
+        ],
+        "Tris Speaker": [
+          {
+            "name": "Cleveland Guardians",
+            "logo": "/mlb/logos/114-ac47d3d36e0e.svg"
+          }
+        ],
+        "Derek Jeter": [
+          {
+            "name": "New York Yankees",
+            "logo": "/mlb/logos/147-8eb54f40e1d7.svg"
+          }
+        ],
+        "Honus Wagner": [
+          {
+            "name": "Pittsburgh Pirates",
+            "logo": "/mlb/logos/134-ee222d2e39f9.svg"
+          }
+        ],
+        "Carl Yastrzemski": [
+          {
+            "name": "Boston Red Sox",
+            "logo": "/mlb/logos/111-dd870d01c46f.svg"
+          }
+        ],
+        "Paul Molitor": [
+          {
+            "name": "Milwaukee Brewers",
+            "logo": "/mlb/logos/158-0be6d4f2ee9f.svg"
+          }
+        ],
+        "Eddie Collins": [
+          {
+            "name": "Chicago White Sox",
+            "logo": "/mlb/logos/145-7b8b99a38a24.svg"
+          }
+        ],
+        "Willie Mays": [
+          {
+            "name": "San Francisco Giants",
+            "logo": "/mlb/logos/137-0f1e0235767d.svg"
+          }
+        ]
+      }
+    }
+  ],
+  "aliases": {
+    "eddie collins sr": "eddie collins",
+    "tristram speaker": "tris speaker",
+    "tim raines sr": "tim raines",
+    "dusty baker jr": "dusty baker",
+    "rich gossage": "goose gossage",
+    "nolan ryan jr": "nolan ryan",
+    "cal ripken": "cal ripken jr",
+    "garry templeton": "garry templeton sr",
+    "gary matthews": "gary matthews sr",
+    "tony pena": "tony pena sr",
+    "eric young": "eric young sr",
+    "earl averill": "earl averill sr",
+    "john mayberry": "john mayberry sr",
+    "hal trosky": "hal trosky sr",
+    "ronald acuna": "ronald acuna jr",
+    "fernando tatis": "fernando tatis jr",
+    "sandy alomar": "sandy alomar sr",
+    "ivan de jesus": "ivan de jesus sr",
+    "jazz chisholm": "jazz chisholm jr",
+    "tony la russa": "tony la russa jr",
+    "lance mccullers": "lance mccullers sr",
+    "lou trivino": "lou trivino iii",
+    "mel stottlemyre": "mel stottlemyre sr",
+    "jim bagby": "jim bagby sr",
+    "ross grimsley": "ross grimsley jr",
+    "the big unit": "randy johnson",
+    "big unit": "randy johnson",
+    "big papi": "david ortiz",
+    "big hurt": "frank thomas",
+    "k rod": "francisco rodriguez",
+    "francisco k rod rodriguez": "francisco rodriguez"
+  }
+}

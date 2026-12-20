@@ -1,0 +1,313 @@
+{
+  "id": "MLB-MARINERS-2016-2026",
+  "revision": 2,
+  "theme": "Mariners, 2016–2026",
+  "entity": "player",
+  "entities": "players",
+  "playerCatalog": "players/mlb-mariners-2016-2026.json",
+  "questions": [
+    {
+      "type": "choice",
+      "answer": "Home runs",
+      "rows": [
+        [
+          "",
+          "Teoscar Hernández",
+          "26"
+        ],
+        [
+          "",
+          "Edwin Encarnación",
+          "21"
+        ],
+        [
+          "",
+          "Ketel Marte",
+          "1"
+        ]
+      ],
+      "year": 2026,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=byDateRange&group=hitting&startDate=2016-01-01&endDate=2026-12-31&teamId=136&sportIds=1&gameType=R&limit=5000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "questionNote": "Mariners only · 2016–2026 regular seasons",
+      "detail": "Mariners only · 2016–2026 regular seasons · Only production for this franchise in these seasons; other clubs and postseason games are excluded.",
+      "options": [
+        "Home runs",
+        "Stolen bases",
+        "Doubles",
+        "Walks"
+      ],
+      "sourceQuery": "mlb-mariners-2016-2026-hitting",
+      "statKey": "homeRuns",
+      "playerIds": [
+        606192,
+        429665,
+        606466
+      ],
+      "alternativeStats": {
+        "stolenBases": [
+          7,
+          0,
+          11
+        ],
+        "doubles": [
+          29,
+          7,
+          21
+        ],
+        "baseOnBalls": [
+          38,
+          41,
+          18
+        ]
+      },
+      "sourceArtifact": "drafts/requested-themes-2026-12-19/sources/mlb/mlb-mariners-2016-2026-hitting.json.gz"
+    },
+    {
+      "type": "choice",
+      "answer": "Saves",
+      "rows": [
+        [
+          "",
+          "Edwin Díaz",
+          "109"
+        ],
+        [
+          "",
+          "Luis Castillo",
+          "0"
+        ],
+        [
+          "",
+          "Logan Gilbert",
+          "0"
+        ]
+      ],
+      "year": 2026,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=byDateRange&group=pitching&startDate=2016-01-01&endDate=2026-12-31&teamId=136&sportIds=1&gameType=R&limit=5000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "questionNote": "Mariners only · 2016–2026 regular seasons",
+      "detail": "Mariners only · 2016–2026 regular seasons · Only production for this franchise in these seasons; other clubs and postseason games are excluded.",
+      "options": [
+        "Saves",
+        "Wins",
+        "Starts",
+        "Losses"
+      ],
+      "sourceQuery": "mlb-mariners-2016-2026-pitching",
+      "statKey": "p_saves",
+      "playerIds": [
+        621242,
+        622491,
+        669302
+      ],
+      "alternativeStats": {
+        "p_wins": [
+          4,
+          43,
+          59
+        ],
+        "p_gamesStarted": [
+          0,
+          123,
+          178
+        ],
+        "p_losses": [
+          14,
+          40,
+          47
+        ]
+      },
+      "sourceArtifact": "drafts/requested-themes-2026-12-19/sources/mlb/mlb-mariners-2016-2026-pitching.json.gz"
+    },
+    {
+      "type": "odd-one-out",
+      "answer": "Wins",
+      "rows": [
+        [
+          "",
+          "George Kirby",
+          "54"
+        ],
+        [
+          "",
+          "Félix Hernández",
+          "26"
+        ],
+        [
+          "",
+          "Paul Sewald",
+          "18"
+        ],
+        [
+          "",
+          "Aríel Miranda",
+          "13"
+        ]
+      ],
+      "year": 2026,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=byDateRange&group=pitching&startDate=2016-01-01&endDate=2026-12-31&teamId=136&sportIds=1&gameType=R&limit=5000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "questionNote": "Mariners only · 2016–2026 regular seasons",
+      "detail": "Mariners only · 2016–2026 regular seasons · Only production for this franchise in these seasons; other clubs and postseason games are excluded.",
+      "options": [],
+      "sourceQuery": "mlb-mariners-2016-2026-pitching",
+      "statKey": "p_wins",
+      "playerIds": [
+        669923,
+        433587,
+        623149,
+        664641
+      ],
+      "oddPrompt": "Who had the fewest?",
+      "oddThreshold": "13",
+      "oddOut": {
+        "country": "Gabe Speier",
+        "flag": "",
+        "value": "8",
+        "rank": 5
+      },
+      "oddPlayerId": 642100,
+      "entityPlural": "players",
+      "sourceArtifact": "drafts/requested-themes-2026-12-19/sources/mlb/mlb-mariners-2016-2026-pitching.json.gz",
+      "comparisonPrompt": "Who had the fewest?",
+      "comparisonOrderLabel": "Highest to lowest"
+    },
+    {
+      "type": "ranking",
+      "answer": "Doubles",
+      "rows": [
+        [
+          "",
+          "Randy Arozarena",
+          "80"
+        ],
+        [
+          "",
+          "Mike Zunino",
+          "50"
+        ],
+        [
+          "",
+          "Josh Naylor",
+          "33"
+        ],
+        [
+          "",
+          "Leonys Martin",
+          "19"
+        ]
+      ],
+      "year": 2026,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=byDateRange&group=hitting&startDate=2016-01-01&endDate=2026-12-31&teamId=136&sportIds=1&gameType=R&limit=5000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "questionNote": "Mariners only · 2016–2026 regular seasons",
+      "detail": "Mariners only · 2016–2026 regular seasons · Only production for this franchise in these seasons; other clubs and postseason games are excluded.",
+      "options": [],
+      "sourceQuery": "mlb-mariners-2016-2026-hitting",
+      "statKey": "doubles",
+      "playerIds": [
+        668227,
+        572287,
+        647304,
+        547982
+      ],
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "rankingTitle": "Doubles · Mariners only · 2016–2026 regular seasons",
+      "rankingPrompt": "Rank from highest to lowest",
+      "sourceArtifact": "drafts/requested-themes-2026-12-19/sources/mlb/mlb-mariners-2016-2026-hitting.json.gz"
+    },
+    {
+      "type": "country-board",
+      "answer": "Hits",
+      "rows": [
+        [
+          "",
+          "J.P. Crawford",
+          "888",
+          1
+        ],
+        [
+          "",
+          "Julio Rodríguez",
+          "801",
+          2
+        ],
+        [
+          "",
+          "Kyle Seager",
+          "710",
+          3
+        ],
+        [
+          "",
+          "Mitch Haniger",
+          "619",
+          4
+        ],
+        [
+          "",
+          "Cal Raleigh",
+          "571",
+          5
+        ],
+        [
+          "",
+          "Ty France",
+          "557",
+          6
+        ],
+        [
+          "",
+          "Nelson Cruz",
+          "462",
+          7
+        ],
+        [
+          "",
+          "Robinson Canó",
+          "455",
+          8
+        ]
+      ],
+      "year": 2026,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=byDateRange&group=hitting&startDate=2016-01-01&endDate=2026-12-31&teamId=136&sportIds=1&gameType=R&limit=5000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "questionNote": "Mariners only · 2016–2026 regular seasons",
+      "detail": "Mariners only · 2016–2026 regular seasons · Only production for this franchise in these seasons; other clubs and postseason games are excluded.",
+      "options": [],
+      "sourceQuery": "mlb-mariners-2016-2026-hitting",
+      "statKey": "hits",
+      "playerIds": [
+        641487,
+        677594,
+        572122,
+        571745,
+        663728,
+        664034,
+        443558,
+        429664
+      ],
+      "boardLimit": 8,
+      "boardTitle": "Top 8 Mariners players · hits · Mariners only · 2016–2026 regular seasons",
+      "prompt": "Name up to five of the top 8 Mariners players for hits in 2016–2026.",
+      "suggestions": false,
+      "entityPlural": "players",
+      "maxGuesses": 5,
+      "boardHintNote": "All ties at the cutoff are included.",
+      "sourceArtifact": "drafts/requested-themes-2026-12-19/sources/mlb/mlb-mariners-2016-2026-hitting.json.gz"
+    }
+  ],
+  "aliases": {
+    "carl edwards": "carl edwards jr",
+    "mike wright": "mike wright jr",
+    "shed long": "shed long jr",
+    "steven souza": "steven souza jr",
+    "dee gordon": "dee strange gordon"
+  }
+}

@@ -1,0 +1,334 @@
+{
+  "id": "MLB-SEASON-2026",
+  "revision": 3,
+  "theme": "The 2026 Season",
+  "entity": "player",
+  "entities": "players",
+  "playerCatalog": "players/mlb-season-2026.json",
+  "questions": [
+    {
+      "type": "choice",
+      "answer": "Doubles",
+      "rows": [
+        [
+          "",
+          "Josh Jung",
+          "27"
+        ],
+        [
+          "",
+          "Jarren Duran",
+          "15"
+        ],
+        [
+          "",
+          "Juan Soto",
+          "11"
+        ]
+      ],
+      "year": 2026,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=season&group=hitting&season=2026&sportIds=1&gameType=R&limit=5000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "questionNote": "MLB · 2026 regular season",
+      "detail": "MLB · 2026 regular season",
+      "options": [
+        "Doubles",
+        "Home runs",
+        "Stolen bases",
+        "Walks"
+      ],
+      "sourceQuery": "mlb-season-2026-hitting",
+      "statKey": "doubles",
+      "playerIds": [
+        673962,
+        680776,
+        665742
+      ],
+      "alternativeStats": {
+        "homeRuns": [
+          12,
+          20,
+          27
+        ],
+        "stolenBases": [
+          1,
+          21,
+          9
+        ],
+        "baseOnBalls": [
+          35,
+          41,
+          78
+        ]
+      },
+      "sourceArtifact": "drafts/requested-themes-2026-12-19/sources/mlb/mlb-season-2026-hitting.json.gz"
+    },
+    {
+      "type": "choice",
+      "answer": "Starts",
+      "rows": [
+        [
+          "",
+          "Shane Bieber",
+          "11"
+        ],
+        [
+          "",
+          "Corbin Burnes",
+          "3"
+        ],
+        [
+          "",
+          "Kenley Jansen",
+          "0"
+        ]
+      ],
+      "year": 2026,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=season&group=pitching&season=2026&sportIds=1&gameType=R&limit=5000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "questionNote": "MLB · 2026 regular season",
+      "detail": "MLB · 2026 regular season",
+      "options": [
+        "Starts",
+        "Saves",
+        "Wins",
+        "Losses"
+      ],
+      "sourceQuery": "mlb-season-2026-pitching",
+      "statKey": "p_gamesStarted",
+      "playerIds": [
+        669456,
+        669203,
+        445276
+      ],
+      "alternativeStats": {
+        "p_saves": [
+          0,
+          0,
+          22
+        ],
+        "p_wins": [
+          5,
+          0,
+          4
+        ],
+        "p_losses": [
+          2,
+          0,
+          6
+        ]
+      },
+      "sourceArtifact": "drafts/requested-themes-2026-12-19/sources/mlb/mlb-season-2026-pitching.json.gz"
+    },
+    {
+      "type": "odd-one-out",
+      "answer": "Runs scored",
+      "rows": [
+        [
+          "",
+          "Trea Turner",
+          "101"
+        ],
+        [
+          "",
+          "Corbin Carroll",
+          "91"
+        ],
+        [
+          "",
+          "Nolan Arenado",
+          "80"
+        ],
+        [
+          "",
+          "Jose Altuve",
+          "70"
+        ]
+      ],
+      "year": 2026,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=season&group=hitting&season=2026&sportIds=1&gameType=R&limit=5000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "questionNote": "MLB · 2026 regular season",
+      "detail": "MLB · 2026 regular season",
+      "options": [],
+      "sourceQuery": "mlb-season-2026-hitting",
+      "statKey": "runs",
+      "playerIds": [
+        607208,
+        682998,
+        571448,
+        514888
+      ],
+      "oddPrompt": "Who had the fewest?",
+      "oddThreshold": "70",
+      "oddOut": {
+        "country": "Salvador Perez",
+        "flag": "",
+        "value": "50",
+        "rank": 5
+      },
+      "oddPlayerId": 521692,
+      "entityPlural": "players",
+      "sourceArtifact": "drafts/requested-themes-2026-12-19/sources/mlb/mlb-season-2026-hitting.json.gz",
+      "comparisonPrompt": "Who had the fewest?",
+      "comparisonOrderLabel": "Highest to lowest"
+    },
+    {
+      "type": "ranking",
+      "answer": "Strikeouts",
+      "rows": [
+        [
+          "",
+          "Jacob deGrom",
+          "201"
+        ],
+        [
+          "",
+          "Gerrit Cole",
+          "131"
+        ],
+        [
+          "",
+          "Carlos Rodón",
+          "91"
+        ],
+        [
+          "",
+          "Max Scherzer",
+          "68"
+        ]
+      ],
+      "year": 2026,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=season&group=pitching&season=2026&sportIds=1&gameType=R&limit=5000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "questionNote": "MLB · 2026 regular season",
+      "detail": "MLB · 2026 regular season",
+      "options": [],
+      "sourceQuery": "mlb-season-2026-pitching",
+      "statKey": "p_strikeOuts",
+      "playerIds": [
+        594798,
+        543037,
+        607074,
+        453286
+      ],
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "rankingTitle": "Strikeouts · MLB · 2026 regular season",
+      "rankingPrompt": "Rank from highest to lowest",
+      "sourceArtifact": "drafts/requested-themes-2026-12-19/sources/mlb/mlb-season-2026-pitching.json.gz"
+    },
+    {
+      "type": "country-board",
+      "answer": "Walks",
+      "rows": [
+        [
+          "",
+          "Yordan Alvarez",
+          "109",
+          1
+        ],
+        [
+          "",
+          "Bryce Harper",
+          "107",
+          2
+        ],
+        [
+          "",
+          "Mike Trout",
+          "107",
+          2
+        ],
+        [
+          "",
+          "Kyle Schwarber",
+          "105",
+          4
+        ],
+        [
+          "",
+          "James Wood",
+          "102",
+          5
+        ],
+        [
+          "",
+          "Miguel Vargas",
+          "101",
+          6
+        ],
+        [
+          "",
+          "Taylor Ward",
+          "99",
+          7
+        ],
+        [
+          "",
+          "Geraldo Perdomo",
+          "96",
+          8
+        ]
+      ],
+      "year": 2026,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=season&group=hitting&season=2026&sportIds=1&gameType=R&limit=5000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "questionNote": "MLB · 2026 regular season",
+      "detail": "MLB · 2026 regular season",
+      "options": [],
+      "sourceQuery": "mlb-season-2026-hitting",
+      "statKey": "baseOnBalls",
+      "playerIds": [
+        670541,
+        547180,
+        545361,
+        656941,
+        695578,
+        678246,
+        621493,
+        672695
+      ],
+      "boardLimit": 8,
+      "boardTitle": "Top 8 MLB players · walks · MLB · 2026 regular season",
+      "prompt": "Name up to five of the top 8 MLB players for walks in 2026.",
+      "suggestions": false,
+      "entityPlural": "players",
+      "maxGuesses": 5,
+      "boardHintNote": "All ties at the cutoff are included.",
+      "sourceArtifact": "drafts/requested-themes-2026-12-19/sources/mlb/mlb-season-2026-hitting.json.gz"
+    }
+  ],
+  "aliases": {
+    "bj murray": "bj murray jr",
+    "bobby witt": "bobby witt jr",
+    "carl edwards": "carl edwards jr",
+    "dashawn keirsey": "dashawn keirsey jr",
+    "daniel lynch": "daniel lynch iv",
+    "fernando tatis": "fernando tatis jr",
+    "gabriel rincones": "gabriel rincones jr",
+    "george lombard": "george lombard jr",
+    "jazz chisholm": "jazz chisholm jr",
+    "lamonte wade": "lamonte wade jr",
+    "lance mccullers": "lance mccullers jr",
+    "lou trivino": "lou trivino iii",
+    "lourdes gurriel": "lourdes gurriel jr",
+    "luis robert": "luis robert jr",
+    "mark leiter": "mark leiter jr",
+    "michael harris": "michael harris ii",
+    "rafael flores": "rafael flores jr",
+    "ronald acuna": "ronald acuna jr",
+    "rudy martin": "rudy martin jr",
+    "samy natera": "samy natera jr",
+    "victor mesa": "victor mesa jr",
+    "victor scott": "victor scott ii",
+    "vladimir guerrero": "vladimir guerrero jr",
+    "kike hernandez": "enrique hernandez",
+    "javy baez": "javier baez",
+    "mike stanton": "giancarlo stanton"
+  }
+}

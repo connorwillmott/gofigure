@@ -1,0 +1,71 @@
+{
+  "edition": "REQ-NATURE-RESPIRATION",
+  "theme": "Respiration",
+  "checkedAt": "2026-12-19",
+  "status": "editorial repair; new observations checked against selected primary sources; retained original author checks are separately preserved",
+  "independentReview": "original review is historical; repaired version not independently reviewed",
+  "uiPlaytest": "root owns revised-version replay; not performed by this editor",
+  "rounds": [
+    {
+      "round": 1,
+      "basis": "Read NHLBI gas exchange explanation, cellular use of oxygen and carbon dioxide removal.",
+      "status": "author source replay complete"
+    },
+    {
+      "round": 2,
+      "previousAuthorCheck": {
+        "round": 2,
+        "basis": "Read NHLBI respiratory-system page: entry air is warmed and moistened.",
+        "status": "author source replay complete"
+      },
+      "status": "selected new primary facts checked by editor; independent review pending",
+      "basis": "Read NHLBI inhalation section: diaphragm contracts/moves downward and increases chest space. Different observation from Q1 carbon-dioxide removal.",
+      "artifacts": [
+        {
+          "path": "sources/nature/editorial-repair-search-09.json",
+          "sha256": "ba0c7ef2def926071ddd8f44ae8c942d2ebd0767ad30e63688c65d487b597aca"
+        }
+      ],
+      "source": "https://www.nhlbi.nih.gov/health/lungs/breathing-benefits",
+      "additionalSources": [],
+      "editorialReasons": [
+        "Replace warm/moist nose filler with a separate physical mechanism that can be reasoned through."
+      ]
+    },
+    {
+      "round": 3,
+      "basis": "Read ASU insect tracheal respiration, Rice/OpenStax breathing/circulation for mammalian,bird,reptile lungs; common frog Rana temporaria specifically has lungs and skin gas exchange in IrishPeatlandConservationCouncil teaching booklet. Narrowed generic frog to common frog, avoiding rare lungless-frog exceptions. Four adult vertebrate lung examples versus grasshopper air tubes.",
+      "status": "author source replay complete",
+      "additionalSources": [
+        "https://askabiologist.asu.edu/how-insects-breathe",
+        "https://openstax.org/books/biology/pages/39-3-breathing",
+        "https://openstax.org/books/biology/pages/40-1-overview-of-the-circulatory-system",
+        "https://www.ipcc.ie/wp/wp-content/uploads/2012/03/Bogland-Wildlife-Quirky-Facts-Booklet.pdf"
+      ]
+    },
+    {
+      "round": 4,
+      "previousAuthorCheck": {
+        "round": 4,
+        "basis": "Read NHLBI air route: nose/mouth -> windpipe -> bronchial tubes -> bronchioles -> alveoli. Selected four-stop order keeps the intervening bronchioles in reveal.",
+        "status": "author source replay complete"
+      },
+      "status": "editorial wording/choices/header changed; original factual basis retained",
+      "basis": "No new correct factual observation or board membership. Retain the original author source check; this is not a fresh all-source replay.",
+      "artifacts": [],
+      "source": "https://www.nhlbi.nih.gov/health/lungs/respiratory-system",
+      "additionalSources": [],
+      "editorialReasons": [
+        "Separate short metric header from the directional instruction; remove duplicated yellow/header wording."
+      ]
+    },
+    {
+      "round": 5,
+      "basis": "Read NOAA complete dry-air table through ammonia. The fifth gas neon exceeds sixth helium; water-vapour table separately excluded. CO2 is changing but not near the neon cutoff; no numeric CO2 value displayed.",
+      "status": "author source replay complete"
+    }
+  ],
+  "notes": "Editorial repair 2026-12-19. Distinct opening observations: Removing metabolic carbon dioxide; diaphragm/chest mechanics. Ranking uses a short metric heading and one directional prompt. The five dry-air gases overlap all five names with archived NAT015’s top-ten-air-gases board. Keep a scheduling/novelty hold until spaced or replaced.",
+  "repairSourcePolicy": "New factual observations/populations have empty sourceKeys pending sole-writer library integration. Original source-key IDs retained only where observation/population is unchanged.",
+  "repairFinalCopyChecks": "Final date-range audit; no new board membership. Presidential-name catalog recognizes competing surnames without arbitrary surname aliases. Cougar aliases recognize puma/mountain lion; black panther remains unresolved."
+}

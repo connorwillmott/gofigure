@@ -1,0 +1,316 @@
+{
+  "id": "MLB-CUBS-2016-2026",
+  "revision": 5,
+  "theme": "Cubs, 2016–2026",
+  "entity": "player",
+  "entities": "players",
+  "playerCatalog": "players/mlb-cubs-2016-2026.json",
+  "questions": [
+    {
+      "type": "choice",
+      "answer": "Stolen bases",
+      "rows": [
+        [
+          "",
+          "Javier Báez",
+          "70"
+        ],
+        [
+          "",
+          "Anthony Rizzo",
+          "31"
+        ],
+        [
+          "",
+          "Kris Bryant",
+          "25"
+        ]
+      ],
+      "year": 2026,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=byDateRange&group=hitting&startDate=2016-01-01&endDate=2026-12-31&teamId=112&sportIds=1&gameType=R&limit=5000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "questionNote": "Cubs only · 2016–2026 regular seasons",
+      "detail": "Cubs only · 2016–2026 regular seasons · Only production for this franchise in these seasons; other clubs and postseason games are excluded.",
+      "options": [
+        "Walks",
+        "Stolen bases",
+        "Home runs",
+        "Doubles"
+      ],
+      "sourceQuery": "mlb-cubs-2016-2026-hitting",
+      "statKey": "stolenBases",
+      "playerIds": [
+        595879,
+        519203,
+        592178
+      ],
+      "sourceArtifact": "drafts/requested-themes-2026-12-19/sources/mlb/mlb-cubs-2016-2026-hitting.json.gz",
+      "alternativeStats": {
+        "baseOnBalls": [
+          124,
+          370,
+          343
+        ],
+        "homeRuns": [
+          130,
+          141,
+          134
+        ],
+        "doubles": [
+          139,
+          155,
+          160
+        ]
+      }
+    },
+    {
+      "type": "choice",
+      "answer": "Saves",
+      "rows": [
+        [
+          "",
+          "Wade Davis",
+          "32"
+        ],
+        [
+          "",
+          "Aroldis Chapman",
+          "16"
+        ],
+        [
+          "",
+          "Jake Arrieta",
+          "0"
+        ]
+      ],
+      "year": 2026,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=byDateRange&group=pitching&startDate=2016-01-01&endDate=2026-12-31&teamId=112&sportIds=1&gameType=R&limit=5000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "questionNote": "Cubs only · 2016–2026 regular seasons",
+      "detail": "Cubs only · 2016–2026 regular seasons · Only production for this franchise in these seasons; other clubs and postseason games are excluded.",
+      "options": [
+        "Starts",
+        "Losses",
+        "Saves",
+        "Wins"
+      ],
+      "sourceQuery": "mlb-cubs-2016-2026-pitching",
+      "statKey": "p_saves",
+      "playerIds": [
+        451584,
+        547973,
+        453562
+      ],
+      "alternativeStats": {
+        "p_gamesStarted": [
+          0,
+          0,
+          81
+        ],
+        "p_losses": [
+          2,
+          1,
+          29
+        ],
+        "p_wins": [
+          4,
+          1,
+          37
+        ]
+      },
+      "sourceArtifact": "drafts/requested-themes-2026-12-19/sources/mlb/mlb-cubs-2016-2026-pitching.json.gz"
+    },
+    {
+      "type": "odd-one-out",
+      "answer": "Home runs",
+      "rows": [
+        [
+          "",
+          "Anthony Rizzo",
+          "141"
+        ],
+        [
+          "",
+          "Kris Bryant",
+          "134"
+        ],
+        [
+          "",
+          "Javier Báez",
+          "130"
+        ],
+        [
+          "",
+          "Ben Zobrist",
+          "40"
+        ]
+      ],
+      "year": 2026,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=byDateRange&group=hitting&startDate=2016-01-01&endDate=2026-12-31&teamId=112&sportIds=1&gameType=R&limit=5000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "questionNote": "Cubs only · 2016–2026 regular seasons",
+      "detail": "Cubs only · 2016–2026 regular seasons · Only production for this franchise in these seasons; other clubs and postseason games are excluded.",
+      "options": [],
+      "sourceQuery": "mlb-cubs-2016-2026-hitting",
+      "statKey": "homeRuns",
+      "playerIds": [
+        519203,
+        592178,
+        595879,
+        450314
+      ],
+      "oddPrompt": "Who had the fewest?",
+      "oddThreshold": "40",
+      "oddOut": {
+        "country": "David Ross",
+        "flag": "",
+        "value": "10",
+        "rank": 5
+      },
+      "oddPlayerId": 424325,
+      "entityPlural": "players",
+      "sourceArtifact": "drafts/requested-themes-2026-12-19/sources/mlb/mlb-cubs-2016-2026-hitting.json.gz",
+      "comparisonPrompt": "Who had the fewest?",
+      "comparisonOrderLabel": "Highest to lowest"
+    },
+    {
+      "type": "ranking",
+      "answer": "Strikeouts",
+      "rows": [
+        [
+          "",
+          "Kyle Hendricks",
+          "1,045"
+        ],
+        [
+          "",
+          "Jon Lester",
+          "733"
+        ],
+        [
+          "",
+          "Jake Arrieta",
+          "427"
+        ],
+        [
+          "",
+          "Jose Quintana",
+          "420"
+        ]
+      ],
+      "year": 2026,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=byDateRange&group=pitching&startDate=2016-01-01&endDate=2026-12-31&teamId=112&sportIds=1&gameType=R&limit=5000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "questionNote": "Cubs only · 2016–2026 regular seasons",
+      "detail": "Cubs only · 2016–2026 regular seasons · Only production for this franchise in these seasons; other clubs and postseason games are excluded.",
+      "options": [],
+      "sourceQuery": "mlb-cubs-2016-2026-pitching",
+      "statKey": "p_strikeOuts",
+      "playerIds": [
+        543294,
+        452657,
+        453562,
+        500779
+      ],
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "rankingTitle": "Strikeouts · Cubs only · 2016–2026 regular seasons",
+      "rankingPrompt": "Rank from highest to lowest",
+      "sourceArtifact": "drafts/requested-themes-2026-12-19/sources/mlb/mlb-cubs-2016-2026-pitching.json.gz"
+    },
+    {
+      "type": "country-board",
+      "answer": "Walks",
+      "rows": [
+        [
+          "",
+          "Ian Happ",
+          "621",
+          1
+        ],
+        [
+          "",
+          "Anthony Rizzo",
+          "370",
+          2
+        ],
+        [
+          "",
+          "Kris Bryant",
+          "343",
+          3
+        ],
+        [
+          "",
+          "Seiya Suzuki",
+          "316",
+          4
+        ],
+        [
+          "",
+          "Willson Contreras",
+          "279",
+          5
+        ],
+        [
+          "",
+          "Jason Heyward",
+          "273",
+          6
+        ],
+        [
+          "",
+          "Kyle Schwarber",
+          "238",
+          7
+        ],
+        [
+          "",
+          "Nico Hoerner",
+          "235",
+          8
+        ]
+      ],
+      "year": 2026,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=byDateRange&group=hitting&startDate=2016-01-01&endDate=2026-12-31&teamId=112&sportIds=1&gameType=R&limit=5000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "questionNote": "Cubs only · 2016–2026 regular seasons",
+      "detail": "Cubs only · 2016–2026 regular seasons · Only production for this franchise in these seasons; other clubs and postseason games are excluded.",
+      "options": [],
+      "sourceQuery": "mlb-cubs-2016-2026-hitting",
+      "statKey": "baseOnBalls",
+      "playerIds": [
+        664023,
+        519203,
+        592178,
+        673548,
+        575929,
+        518792,
+        656941,
+        663538
+      ],
+      "boardLimit": 8,
+      "boardTitle": "Top 8 Cubs players · walks · Cubs only · 2016–2026 regular seasons",
+      "prompt": "Name up to five of the top 8 Cubs players for walks in 2016–2026.",
+      "suggestions": false,
+      "entityPlural": "players",
+      "maxGuesses": 5,
+      "boardHintNote": "All ties at the cutoff are included.",
+      "sourceArtifact": "drafts/requested-themes-2026-12-19/sources/mlb/mlb-cubs-2016-2026-hitting.json.gz"
+    }
+  ],
+  "aliases": {
+    "albert almora": "albert almora jr",
+    "alfonso rivas": "alfonso rivas iii",
+    "bj murray": "bj murray jr",
+    "carl edwards": "carl edwards jr",
+    "duane underwood": "duane underwood jr",
+    "mark leiter": "mark leiter jr",
+    "steven souza": "steven souza jr",
+    "javy baez": "javier baez"
+  }
+}

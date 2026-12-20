@@ -1,0 +1,754 @@
+{
+  "id": "CURATED-MLB-026",
+  "revision": 1,
+  "theme": "Dodgers, 2016–2026",
+  "entity": "player",
+  "entities": "players",
+  "questions": [
+    {
+      "type": "choice",
+      "answer": "Stolen bases",
+      "rows": [
+        [
+          "",
+          "Mookie Betts",
+          "72"
+        ],
+        [
+          "",
+          "Freddie Freeman",
+          "58"
+        ],
+        [
+          "",
+          "Albert Pujols",
+          "1"
+        ]
+      ],
+      "year": "2016–2026",
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=byDateRange&group=hitting&startDate=2016-01-01&endDate=2026-12-31&teamId=119&sportIds=1&gameType=R&limit=5000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "questionNote": "Dodgers only · 2016–2026 regular seasons",
+      "detail": "Dodgers only · 2016–2026 regular seasons · Only production for this franchise in these seasons; other clubs and postseason games are excluded.",
+      "options": [
+        "Stolen bases",
+        "Home runs",
+        "Doubles",
+        "Walks"
+      ],
+      "sourceQuery": "mlb-dodgers-2016-2026-hitting",
+      "statKey": "stolenBases",
+      "playerIds": [
+        605141,
+        518692,
+        405395
+      ],
+      "sourceArtifact": "drafts/requested-themes-2026-12-19/sources/mlb/mlb-dodgers-2016-2026-hitting.json.gz",
+      "alternativeStats": {
+        "homeRuns": [
+          175,
+          112,
+          12
+        ],
+        "doubles": [
+          190,
+          212,
+          3
+        ],
+        "baseOnBalls": [
+          412,
+          360,
+          11
+        ]
+      },
+      "tidbit": "Mookie Betts hit 175 homers and stole 72 bases. Albert Pujols combined 12 home runs with 1 steal.",
+      "tidbitSourceArtifacts": [
+        "drafts/requested-themes-2026-12-19/sources/mlb/mlb-dodgers-2016-2026-hitting.json.gz"
+      ],
+      "sourceKeys": [
+        "curated-2026-12-20/CURATED-MLB-026/q1"
+      ],
+      "sourceVersions": {
+        "curated-2026-12-20/CURATED-MLB-026/q1": "5a97a12d182b4bc8f71f937a928c29b60dd8cb2ab94b182d5ee6ce202834ff0a"
+      }
+    },
+    {
+      "type": "choice",
+      "answer": "Walks issued",
+      "rows": [
+        [
+          "",
+          "Clayton Kershaw",
+          "247"
+        ],
+        [
+          "",
+          "Rich Hill",
+          "113"
+        ],
+        [
+          "",
+          "Kenley Jansen",
+          "96"
+        ]
+      ],
+      "year": "2016–2026",
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=byDateRange&group=pitching&startDate=2016-01-01&endDate=2026-12-31&teamId=119&sportIds=1&gameType=R&limit=5000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "questionNote": "Dodgers only · 2016–2026 regular seasons",
+      "detail": "Dodgers only · 2016–2026 regular seasons",
+      "options": [
+        "Walks issued",
+        "Strikeouts",
+        "Hits allowed",
+        "Runs allowed"
+      ],
+      "sourceQuery": "mlb-dodgers-2016-2026-pitching",
+      "statKey": "p_baseOnBalls",
+      "playerIds": [
+        477132,
+        448179,
+        445276
+      ],
+      "alternativeStats": {
+        "Strikeouts": [
+          1306,
+          427,
+          494
+        ],
+        "Hits allowed": [
+          995,
+          277,
+          239
+        ],
+        "Runs allowed": [
+          407,
+          135,
+          113
+        ]
+      },
+      "sourceArtifact": "drafts/requested-themes-2026-12-19/sources/mlb/mlb-dodgers-2016-2026-pitching.json.gz",
+      "tidbit": "Clayton Kershaw issued 1.8 walks per nine innings; Rich Hill issued 2.8. The underlying counts were 247 in 1,244⅓ innings and 113 in 361⅓, so workload matters.",
+      "tidbitSourceArtifacts": [
+        "drafts/requested-themes-2026-12-19/sources/mlb/mlb-dodgers-2016-2026-pitching.json.gz"
+      ],
+      "sourceKeys": [
+        "curated-2026-12-20/CURATED-MLB-026/q2"
+      ],
+      "sourceVersions": {
+        "curated-2026-12-20/CURATED-MLB-026/q2": "f453cb0aae7b6ffc52d63ff17ebb4f7d444a162f89055d9503dc9f5f9389e2a1"
+      }
+    },
+    {
+      "type": "odd-one-out",
+      "answer": "Opponent wins",
+      "rows": [
+        [
+          "",
+          "Diamondbacks",
+          "71"
+        ],
+        [
+          "",
+          "Giants",
+          "71"
+        ],
+        [
+          "",
+          "Padres",
+          "62"
+        ],
+        [
+          "",
+          "Cardinals",
+          "31"
+        ]
+      ],
+      "teamIds": [
+        109,
+        137,
+        135,
+        138
+      ],
+      "oddTeamId": 144,
+      "oddOut": {
+        "country": "Braves",
+        "flag": "",
+        "value": "24",
+        "rank": 5
+      },
+      "oddThreshold": "31",
+      "comparisonPrompt": "Which opponent handed the Dodgers the fewest losses?",
+      "questionNote": "Dodgers · 2016–2026 regular seasons",
+      "detail": "Dodgers · 2016–2026 regular seasons. Regular season only. Postponed and canceled games are excluded; completed games are deduplicated by official game ID.",
+      "year": "2016–2026",
+      "source": "https://statsapi.mlb.com/api/v1/schedule?teamId=119&sportId=1&season=2016&gameTypes=R",
+      "attribution": "MLB official game results",
+      "sourceQuery": "schedule-119-2016",
+      "sourceArtifact": "drafts/requested-themes-2026-12-19/sources/mlb/schedule-119-2016.json.gz",
+      "sourceArtifacts": [
+        "drafts/requested-themes-2026-12-19/sources/mlb/schedule-119-2016.json.gz",
+        "drafts/requested-themes-2026-12-19/sources/mlb/schedule-119-2017.json.gz",
+        "drafts/requested-themes-2026-12-19/sources/mlb/schedule-119-2018.json.gz",
+        "drafts/requested-themes-2026-12-19/sources/mlb/schedule-119-2019.json.gz",
+        "drafts/requested-themes-2026-12-19/sources/mlb/schedule-119-2020.json.gz",
+        "drafts/requested-themes-2026-12-19/sources/mlb/schedule-119-2021.json.gz",
+        "drafts/requested-themes-2026-12-19/sources/mlb/schedule-119-2022.json.gz",
+        "drafts/requested-themes-2026-12-19/sources/mlb/schedule-119-2023.json.gz",
+        "drafts/requested-themes-2026-12-19/sources/mlb/schedule-119-2024.json.gz",
+        "drafts/requested-themes-2026-12-19/sources/mlb/schedule-119-2025.json.gz",
+        "drafts/requested-themes-2026-12-19/sources/mlb/schedule-119-2026.json.gz"
+      ],
+      "statKey": "opponentWinsAgainstClub",
+      "clubId": 119,
+      "startSeason": 2016,
+      "endSeason": 2026,
+      "options": [],
+      "entityPlural": "teams",
+      "opponentRecords": {
+        "Diamondbacks": {
+          "games": 176,
+          "wins": 105,
+          "losses": 71,
+          "ties": 0
+        },
+        "Giants": {
+          "games": 176,
+          "wins": 105,
+          "losses": 71,
+          "ties": 0
+        },
+        "Padres": {
+          "games": 176,
+          "wins": 114,
+          "losses": 62,
+          "ties": 0
+        },
+        "Cardinals": {
+          "games": 66,
+          "wins": 35,
+          "losses": 31,
+          "ties": 0
+        },
+        "Braves": {
+          "games": 64,
+          "wins": 40,
+          "losses": 24,
+          "ties": 0
+        }
+      },
+      "tidbit": "The Cardinals won 31 of 66 meetings here; the Braves won 24 of 64. These two outside-division opponents had similar opportunities, making their records worth comparing.",
+      "tidbitSourceArtifacts": [
+        "drafts/requested-themes-2026-12-19/sources/mlb/schedule-119-2016.json.gz",
+        "drafts/requested-themes-2026-12-19/sources/mlb/schedule-119-2017.json.gz",
+        "drafts/requested-themes-2026-12-19/sources/mlb/schedule-119-2018.json.gz",
+        "drafts/requested-themes-2026-12-19/sources/mlb/schedule-119-2019.json.gz",
+        "drafts/requested-themes-2026-12-19/sources/mlb/schedule-119-2020.json.gz",
+        "drafts/requested-themes-2026-12-19/sources/mlb/schedule-119-2021.json.gz",
+        "drafts/requested-themes-2026-12-19/sources/mlb/schedule-119-2022.json.gz",
+        "drafts/requested-themes-2026-12-19/sources/mlb/schedule-119-2023.json.gz",
+        "drafts/requested-themes-2026-12-19/sources/mlb/schedule-119-2024.json.gz",
+        "drafts/requested-themes-2026-12-19/sources/mlb/schedule-119-2025.json.gz",
+        "drafts/requested-themes-2026-12-19/sources/mlb/schedule-119-2026.json.gz"
+      ],
+      "comparisonResult": "Braves handed this franchise the fewest losses among these five opponents.",
+      "sourceKeys": [
+        "curated-2026-12-20/CURATED-MLB-026/q3"
+      ],
+      "sourceVersions": {
+        "curated-2026-12-20/CURATED-MLB-026/q3": "d51b78461daec38b0b57f7bd65df20c95a1fae9527c35edb6729ce6b161becb3"
+      }
+    },
+    {
+      "type": "ranking",
+      "answer": "Dodgers winning percentage",
+      "rows": [
+        [
+          "",
+          "Padres",
+          "64.8%"
+        ],
+        [
+          "",
+          "Braves",
+          "62.5%"
+        ],
+        [
+          "",
+          "Giants",
+          "59.7%"
+        ],
+        [
+          "",
+          "Cardinals",
+          "53.0%"
+        ]
+      ],
+      "teamIds": [
+        135,
+        144,
+        137,
+        138
+      ],
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "rankingTitle": "Dodgers winning percentage against each opponent",
+      "questionNote": "Dodgers · 2016–2026 regular seasons · At least 40 meetings",
+      "detail": "Dodgers · 2016–2026 regular seasons. Winning percentage against each listed opponent, at least 40 regular-season meetings. Ties are excluded from the winning-percentage denominator.",
+      "year": "2016–2026",
+      "source": "https://statsapi.mlb.com/api/v1/schedule?teamId=119&sportId=1&season=2016&gameTypes=R",
+      "attribution": "MLB official game results",
+      "sourceQuery": "schedule-119-2016",
+      "sourceArtifact": "drafts/requested-themes-2026-12-19/sources/mlb/schedule-119-2016.json.gz",
+      "sourceArtifacts": [
+        "drafts/requested-themes-2026-12-19/sources/mlb/schedule-119-2016.json.gz",
+        "drafts/requested-themes-2026-12-19/sources/mlb/schedule-119-2017.json.gz",
+        "drafts/requested-themes-2026-12-19/sources/mlb/schedule-119-2018.json.gz",
+        "drafts/requested-themes-2026-12-19/sources/mlb/schedule-119-2019.json.gz",
+        "drafts/requested-themes-2026-12-19/sources/mlb/schedule-119-2020.json.gz",
+        "drafts/requested-themes-2026-12-19/sources/mlb/schedule-119-2021.json.gz",
+        "drafts/requested-themes-2026-12-19/sources/mlb/schedule-119-2022.json.gz",
+        "drafts/requested-themes-2026-12-19/sources/mlb/schedule-119-2023.json.gz",
+        "drafts/requested-themes-2026-12-19/sources/mlb/schedule-119-2024.json.gz",
+        "drafts/requested-themes-2026-12-19/sources/mlb/schedule-119-2025.json.gz",
+        "drafts/requested-themes-2026-12-19/sources/mlb/schedule-119-2026.json.gz"
+      ],
+      "statKey": "clubWinPctAgainstOpponent",
+      "clubId": 119,
+      "startSeason": 2016,
+      "endSeason": 2026,
+      "minimumMeetings": 40,
+      "options": [],
+      "opponentRecords": {
+        "Padres": {
+          "games": 176,
+          "wins": 114,
+          "losses": 62,
+          "ties": 0
+        },
+        "Braves": {
+          "games": 64,
+          "wins": 40,
+          "losses": 24,
+          "ties": 0
+        },
+        "Giants": {
+          "games": 176,
+          "wins": 105,
+          "losses": 71,
+          "ties": 0
+        },
+        "Cardinals": {
+          "games": 66,
+          "wins": 35,
+          "losses": 31,
+          "ties": 0
+        }
+      },
+      "tidbit": "The Dodgers won 114 of 176 decisions against the Padres, or 64.8%. Ties are left out of that percentage; a raw victory count does not adjust for how often the teams met.",
+      "tidbitSourceArtifacts": [
+        "drafts/requested-themes-2026-12-19/sources/mlb/schedule-119-2016.json.gz",
+        "drafts/requested-themes-2026-12-19/sources/mlb/schedule-119-2017.json.gz",
+        "drafts/requested-themes-2026-12-19/sources/mlb/schedule-119-2018.json.gz",
+        "drafts/requested-themes-2026-12-19/sources/mlb/schedule-119-2019.json.gz",
+        "drafts/requested-themes-2026-12-19/sources/mlb/schedule-119-2020.json.gz",
+        "drafts/requested-themes-2026-12-19/sources/mlb/schedule-119-2021.json.gz",
+        "drafts/requested-themes-2026-12-19/sources/mlb/schedule-119-2022.json.gz",
+        "drafts/requested-themes-2026-12-19/sources/mlb/schedule-119-2023.json.gz",
+        "drafts/requested-themes-2026-12-19/sources/mlb/schedule-119-2024.json.gz",
+        "drafts/requested-themes-2026-12-19/sources/mlb/schedule-119-2025.json.gz",
+        "drafts/requested-themes-2026-12-19/sources/mlb/schedule-119-2026.json.gz"
+      ],
+      "sourceKeys": [
+        "curated-2026-12-20/CURATED-MLB-026/q4"
+      ],
+      "sourceVersions": {
+        "curated-2026-12-20/CURATED-MLB-026/q4": "8e42d384739990deb8839db125865817708173ba626f15e4c32752f5c0ba9d46"
+      }
+    },
+    {
+      "type": "country-board",
+      "answer": "Stolen bases",
+      "rows": [
+        [
+          "",
+          "Shohei Ohtani",
+          "90",
+          1
+        ],
+        [
+          "",
+          "Chris Taylor",
+          "81",
+          2
+        ],
+        [
+          "",
+          "Mookie Betts",
+          "72",
+          3
+        ],
+        [
+          "",
+          "Cody Bellinger",
+          "62",
+          4
+        ],
+        [
+          "",
+          "Freddie Freeman",
+          "58",
+          5
+        ],
+        [
+          "",
+          "Trea Turner",
+          "38",
+          6
+        ],
+        [
+          "",
+          "Yasiel Puig",
+          "35",
+          7
+        ],
+        [
+          "",
+          "Andy Pages",
+          "28",
+          8
+        ]
+      ],
+      "year": "2016–2026",
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=byDateRange&group=hitting&startDate=2016-01-01&endDate=2026-12-31&teamId=119&sportIds=1&gameType=R&limit=5000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "questionNote": "Dodgers only · 2016–2026 regular seasons",
+      "detail": "Dodgers only · 2016–2026 regular seasons · Only production for this franchise in these seasons; other clubs and postseason games are excluded.",
+      "options": [],
+      "sourceQuery": "mlb-dodgers-2016-2026-hitting",
+      "statKey": "stolenBases",
+      "playerIds": [
+        660271,
+        621035,
+        605141,
+        641355,
+        518692,
+        607208,
+        624577,
+        681624
+      ],
+      "boardLimit": 8,
+      "boardTitle": "Top 8 Dodgers players · stolen bases · Dodgers only · 2016–2026 regular seasons",
+      "prompt": "Name up to five of the top 8 Dodgers players for stolen bases in 2016–2026.",
+      "suggestions": false,
+      "entityPlural": "players",
+      "maxGuesses": 5,
+      "boardHintNote": "All ties at the cutoff are included.",
+      "sourceArtifact": "drafts/requested-themes-2026-12-19/sources/mlb/mlb-dodgers-2016-2026-hitting.json.gz",
+      "tidbit": "Shohei Ohtani stole 90 bases and was caught 13 times, succeeding on 87% of attempts. Yasiel Puig succeeded on 73%; his 35 steals came with 13 times caught.",
+      "tidbitSourceArtifacts": [
+        "drafts/requested-themes-2026-12-19/sources/mlb/mlb-dodgers-2016-2026-hitting.json.gz"
+      ],
+      "sourceKeys": [
+        "curated-2026-12-20/CURATED-MLB-026/q5"
+      ],
+      "sourceVersions": {
+        "curated-2026-12-20/CURATED-MLB-026/q5": "aacfb6769689f849430aa8965d6d75b8e1361e3fa153b0aa52fce6f8fa90c12b"
+      }
+    }
+  ],
+  "aliases": {
+    "lou trivino": "lou trivino iii",
+    "steven souza": "steven souza jr",
+    "kike hernandez": "enrique hernandez"
+  },
+  "gameFamily": "mlb",
+  "guessNames": [
+    "A.J. Ellis",
+    "AJ Pollock",
+    "Adam Kolarek",
+    "Adam Liberatore",
+    "Adrián González",
+    "Albert Pujols",
+    "Alek Thomas",
+    "Alex Call",
+    "Alex Freeland",
+    "Alex Verdugo",
+    "Alex Vesia",
+    "Alex Wood",
+    "Alexis Díaz",
+    "Amed Rosario",
+    "Andre Ethier",
+    "Andre Jackson",
+    "Andrew Heaney",
+    "Andrew Toles",
+    "Andrew Vasquez",
+    "Andy Burns",
+    "Andy Pages",
+    "Anthony Banda",
+    "Austin Barnes",
+    "Austin Wynns",
+    "Ben Casparius",
+    "Ben Rortvedt",
+    "Billy McKinney",
+    "Blake Snell",
+    "Blake Treinen",
+    "Bobby Miller",
+    "Brandon McCarthy",
+    "Brandon Morrow",
+    "Brent Honeywell",
+    "Brett Anderson",
+    "Brett Eibner",
+    "Breyvic Valera",
+    "Brian Dozier",
+    "Brock Stewart",
+    "Brusdar Graterol",
+    "Bryan Hudson",
+    "Bud Norris",
+    "Buddy Kennedy",
+    "Caleb Ferguson",
+    "Carl Crawford",
+    "Carlos Frías",
+    "Carlos Ruiz",
+    "Casey Fien",
+    "Casey Sadler",
+    "Cavan Biggio",
+    "Charlie Barnes",
+    "Charlie Culberson",
+    "Chase Utley",
+    "Chayce McDermott",
+    "Chin-hui Tsao",
+    "Chris Hatcher",
+    "Chris Martin",
+    "Chris Stratton",
+    "Chris Taylor",
+    "Chuckie Robinson",
+    "Clayton Kershaw",
+    "Cody Bellinger",
+    "Cole Irvin",
+    "Conner Greene",
+    "Connor Brogdon",
+    "Corey Knebel",
+    "Corey Seager",
+    "Craig Kimbrel",
+    "Curtis Granderson",
+    "DJ Peters",
+    "Dalton Rushing",
+    "Daniel Corcino",
+    "Daniel Hudson",
+    "Darien Núñez",
+    "David Freese",
+    "David Peralta",
+    "David Price",
+    "Dennis Santana",
+    "Dinelson Lamet",
+    "Dustin May",
+    "Dylan Covey",
+    "Dylan Floro",
+    "Eddie Rosario",
+    "Eddy Alvarez",
+    "Edgardo Henriquez",
+    "Eduardo Salazar",
+    "Edward Paredes",
+    "Edwin Díaz",
+    "Edwin Rios",
+    "Edwin Uceta",
+    "Elieser Hernández",
+    "Eliezer Alfonzo",
+    "Emmet Sheehan",
+    "Enrique Hernández",
+    "Eric Lauer",
+    "Erik Goeddel",
+    "Esteury Ruiz",
+    "Evan Phillips",
+    "Fabio Castillo",
+    "Franklin Gutierrez",
+    "Freddie Freeman",
+    "Garrett Cleavinger",
+    "Gavin Lux",
+    "Gavin Stone",
+    "Grant Dayton",
+    "Gus Varland",
+    "Hanser Alberto",
+    "Heath Hembree",
+    "Howie Kendrick",
+    "Hunter Feduccia",
+    "Hyeseong Kim",
+    "Hyun Jin Ryu",
+    "J.D. Martinez",
+    "J.P. Feyereisen",
+    "J.P. Howell",
+    "JT Chargois",
+    "Jack Dreyer",
+    "Jack Flaherty",
+    "Jack Little",
+    "Jaime Schultz",
+    "Jake Eder",
+    "Jake Lamb",
+    "Jake Marisnick",
+    "Jake McGee",
+    "Jake Reed",
+    "James Outman",
+    "James Paxton",
+    "James Sherfy",
+    "Jason Heyward",
+    "Jedd Gyorko",
+    "Jesse Chavez",
+    "Jimmy Nelson",
+    "Joc Pederson",
+    "Joe Blanton",
+    "Joe Kelly",
+    "Joey Gallo",
+    "John Axford",
+    "Jonathan Hernández",
+    "Jonny DeLuca",
+    "Josh Fields",
+    "Josh Ravin",
+    "Josh Reddick",
+    "Josh Sborz",
+    "Josiah Gray",
+    "Josue De Paula",
+    "José De León",
+    "José Ureña",
+    "Julian Fernández",
+    "Julio Urías",
+    "Justin Bruihl",
+    "Justin Dean",
+    "Justin Turner",
+    "Justin Wrobleski",
+    "Keibert Ruiz",
+    "Kenley Jansen",
+    "Kenta Maeda",
+    "Kevin Kiermaier",
+    "Kevin Pillar",
+    "Kevin Quackenbush",
+    "Kirby Yates",
+    "Kolten Wong",
+    "Kris Bubic",
+    "Kristopher Negrón",
+    "Kyle Farmer",
+    "Kyle Garlick",
+    "Kyle Hurt",
+    "Kyle Tucker",
+    "Lance Lynn",
+    "Landon Knack",
+    "Logan Forsythe",
+    "Lou Trivino III",
+    "Louis Coleman",
+    "Luis Avilán",
+    "Luis García",
+    "Luke Raley",
+    "Luke Williams",
+    "Manny Machado",
+    "Matt Beaty",
+    "Matt Kemp",
+    "Matt Sauer",
+    "Max Muncy",
+    "Max Scherzer",
+    "Micah Johnson",
+    "Michael Busch",
+    "Michael Conforto",
+    "Michael Grove",
+    "Michael Kopech",
+    "Michael Petersen",
+    "Miguel Rojas",
+    "Miguel Vargas",
+    "Mike Bolsinger",
+    "Mike Freeman",
+    "Mike Kickham",
+    "Mitch White",
+    "Mookie Betts",
+    "Nabil Crismatt",
+    "Nate Jones",
+    "Neftalí Feliz",
+    "Nick Ahmed",
+    "Nick Ramirez",
+    "Nick Robertson",
+    "Nick Tepesch",
+    "Noah Davis",
+    "Noah Syndergaard",
+    "O'Koyea Dickson",
+    "Pat Venditte",
+    "Paul Gervase",
+    "Pedro Báez",
+    "Phil Bickford",
+    "Reyes Moronta",
+    "Rich Hill",
+    "Ricky Vanasco",
+    "River Ryan",
+    "Rob Segedin",
+    "Robbie Erlin",
+    "Rocky Gale",
+    "Roki Sasaki",
+    "Ross Stripling",
+    "Russell Martin",
+    "Ryan Brasier",
+    "Ryan Loutos",
+    "Ryan Madson",
+    "Ryan Pepiot",
+    "Ryan Ward",
+    "Ryan Yarbrough",
+    "Santiago Espinal",
+    "Scott Alexander",
+    "Scott Kazmir",
+    "Scott Van Slyke",
+    "Sergio Romo",
+    "Seth Halvorsen",
+    "Shane Greene",
+    "Shelby Miller",
+    "Sheldon Neuse",
+    "Shohei Ohtani",
+    "Steven Souza Jr.",
+    "Tanner Scott",
+    "Tarik Skubal",
+    "Tayler Scott",
+    "Taylor Trammell",
+    "Teoscar Hernández",
+    "Terrance Gore",
+    "Tim Locastro",
+    "Tommy Edman",
+    "Tommy Kahnle",
+    "Tony Cingrani",
+    "Tony Gonsolin",
+    "Tony Watson",
+    "Tony Wolters",
+    "Travis d'Arnaud",
+    "Trayce Thompson",
+    "Trea Turner",
+    "Trevor Bauer",
+    "Tyler Anderson",
+    "Tyler Cyr",
+    "Tyler Glasnow",
+    "Tyler White",
+    "Tyson Miller",
+    "Victor González",
+    "Walker Buehler",
+    "Wander Suero",
+    "Will Klein",
+    "Will Smith",
+    "Will Venable",
+    "Wilmer Font",
+    "Wyatt Mills",
+    "Yasiel Puig",
+    "Yasmani Grandal",
+    "Yefry Ramírez",
+    "Yency Almonte",
+    "Yimi García",
+    "Yoendrys Gómez",
+    "Yohan Ramírez",
+    "Yonny Hernández",
+    "Yoshi Tsutsugo",
+    "Yoshinobu Yamamoto",
+    "Yu Darvish",
+    "Zac Rosscup",
+    "Zach Logue",
+    "Zach McKinstry",
+    "Zach Neal",
+    "Zach Reks",
+    "Zach Walters"
+  ]
+}

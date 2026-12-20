@@ -1,0 +1,403 @@
+{
+  "id": "MLB-YANKEES-2016-2026",
+  "revision": 1,
+  "theme": "Yankees, 2016–2026",
+  "entity": "player",
+  "entities": "players",
+  "playerCatalog": "players/mlb-yankees-2016-2026.json",
+  "questions": [
+    {
+      "type": "choice",
+      "answer": "Home runs",
+      "rows": [
+        [
+          "",
+          "Carlos Beltrán",
+          "22"
+        ],
+        [
+          "",
+          "Jacoby Ellsbury",
+          "16"
+        ],
+        [
+          "",
+          "Andrew McCutchen",
+          "5"
+        ]
+      ],
+      "year": 2026,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=byDateRange&group=hitting&startDate=2016-01-01&endDate=2026-12-31&teamId=147&sportIds=1&gameType=R&limit=5000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "questionNote": "Yankees only · 2016–2026 regular seasons",
+      "detail": "Yankees only · 2016–2026 regular seasons · Only production for this franchise in these seasons; other clubs and postseason games are excluded.",
+      "options": [
+        "Home runs",
+        "Stolen bases",
+        "Doubles",
+        "Walks"
+      ],
+      "sourceQuery": "mlb-yankees-2016-2026-hitting",
+      "statKey": "homeRuns",
+      "playerIds": [
+        136860,
+        453056,
+        457705
+      ],
+      "alternativeStats": {
+        "stolenBases": [
+          0,
+          42,
+          1
+        ],
+        "doubles": [
+          21,
+          44,
+          2
+        ],
+        "baseOnBalls": [
+          22,
+          95,
+          22
+        ]
+      },
+      "sourceArtifact": "drafts/requested-themes-2026-12-19/sources/mlb/mlb-yankees-2016-2026-hitting.json.gz"
+    },
+    {
+      "type": "choice",
+      "answer": "Losses",
+      "rows": [
+        [
+          "",
+          "Sonny Gray",
+          "16"
+        ],
+        [
+          "",
+          "Aroldis Chapman",
+          "14"
+        ],
+        [
+          "",
+          "Max Fried",
+          "10"
+        ]
+      ],
+      "year": 2026,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=byDateRange&group=pitching&startDate=2016-01-01&endDate=2026-12-31&teamId=147&sportIds=1&gameType=R&limit=5000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "questionNote": "Yankees only · 2016–2026 regular seasons",
+      "detail": "Yankees only · 2016–2026 regular seasons · Only production for this franchise in these seasons; other clubs and postseason games are excluded.",
+      "options": [
+        "Losses",
+        "Saves",
+        "Wins",
+        "Starts"
+      ],
+      "sourceQuery": "mlb-yankees-2016-2026-pitching",
+      "statKey": "p_losses",
+      "playerIds": [
+        543243,
+        547973,
+        608331
+      ],
+      "alternativeStats": {
+        "p_saves": [
+          0,
+          153,
+          0
+        ],
+        "p_wins": [
+          15,
+          24,
+          24
+        ],
+        "p_gamesStarted": [
+          34,
+          0,
+          52
+        ]
+      },
+      "sourceArtifact": "drafts/requested-themes-2026-12-19/sources/mlb/mlb-yankees-2016-2026-pitching.json.gz"
+    },
+    {
+      "type": "odd-one-out",
+      "answer": "Opponent wins",
+      "rows": [
+        [
+          "",
+          "Blue Jays",
+          "86"
+        ],
+        [
+          "",
+          "Rays",
+          "83"
+        ],
+        [
+          "",
+          "Red Sox",
+          "81"
+        ],
+        [
+          "",
+          "Orioles",
+          "66"
+        ]
+      ],
+      "teamIds": [
+        141,
+        139,
+        111,
+        110
+      ],
+      "oddTeamId": 121,
+      "oddOut": {
+        "country": "Mets",
+        "flag": "",
+        "value": "28",
+        "rank": 5
+      },
+      "oddThreshold": "66",
+      "comparisonPrompt": "Which opponent handed the Yankees the fewest losses?",
+      "questionNote": "Yankees · 2016–2026 regular seasons",
+      "detail": "Yankees · 2016–2026 regular seasons. Regular season only. Postponed and canceled games are excluded; completed games are deduplicated by official game ID.",
+      "year": 2026,
+      "source": "https://statsapi.mlb.com/api/v1/schedule?teamId=147&sportId=1&season=2016&gameTypes=R",
+      "attribution": "MLB official game results",
+      "sourceQuery": "schedule-147-2016",
+      "sourceArtifact": "drafts/requested-themes-2026-12-19/sources/mlb/schedule-147-2016.json.gz",
+      "sourceArtifacts": [
+        "drafts/requested-themes-2026-12-19/sources/mlb/schedule-147-2016.json.gz",
+        "drafts/requested-themes-2026-12-19/sources/mlb/schedule-147-2017.json.gz",
+        "drafts/requested-themes-2026-12-19/sources/mlb/schedule-147-2018.json.gz",
+        "drafts/requested-themes-2026-12-19/sources/mlb/schedule-147-2019.json.gz",
+        "drafts/requested-themes-2026-12-19/sources/mlb/schedule-147-2020.json.gz",
+        "drafts/requested-themes-2026-12-19/sources/mlb/schedule-147-2021.json.gz",
+        "drafts/requested-themes-2026-12-19/sources/mlb/schedule-147-2022.json.gz",
+        "drafts/requested-themes-2026-12-19/sources/mlb/schedule-147-2023.json.gz",
+        "drafts/requested-themes-2026-12-19/sources/mlb/schedule-147-2024.json.gz",
+        "drafts/requested-themes-2026-12-19/sources/mlb/schedule-147-2025.json.gz",
+        "drafts/requested-themes-2026-12-19/sources/mlb/schedule-147-2026.json.gz"
+      ],
+      "statKey": "opponentWinsAgainstClub",
+      "clubId": 147,
+      "startSeason": 2016,
+      "endSeason": 2026,
+      "options": [],
+      "entityPlural": "teams",
+      "opponentRecords": {
+        "Blue Jays": {
+          "games": 176,
+          "wins": 90,
+          "losses": 86,
+          "ties": 0
+        },
+        "Rays": {
+          "games": 176,
+          "wins": 93,
+          "losses": 83,
+          "ties": 0
+        },
+        "Red Sox": {
+          "games": 176,
+          "wins": 95,
+          "losses": 81,
+          "ties": 0
+        },
+        "Orioles": {
+          "games": 175,
+          "wins": 109,
+          "losses": 66,
+          "ties": 0
+        },
+        "Mets": {
+          "games": 54,
+          "wins": 26,
+          "losses": 28,
+          "ties": 0
+        }
+      }
+    },
+    {
+      "type": "ranking",
+      "answer": "Yankees winning percentage",
+      "rows": [
+        [
+          "",
+          "Twins",
+          "69.2%"
+        ],
+        [
+          "",
+          "Astros",
+          "56.1%"
+        ],
+        [
+          "",
+          "Red Sox",
+          "54.0%"
+        ],
+        [
+          "",
+          "Rays",
+          "52.8%"
+        ]
+      ],
+      "teamIds": [
+        142,
+        117,
+        111,
+        139
+      ],
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "rankingTitle": "Yankees winning percentage against each opponent",
+      "questionNote": "Yankees · 2016–2026 regular seasons · At least 40 meetings",
+      "detail": "Yankees · 2016–2026 regular seasons. Winning percentage against each listed opponent, at least 40 regular-season meetings. Ties are excluded from the winning-percentage denominator.",
+      "year": 2026,
+      "source": "https://statsapi.mlb.com/api/v1/schedule?teamId=147&sportId=1&season=2016&gameTypes=R",
+      "attribution": "MLB official game results",
+      "sourceQuery": "schedule-147-2016",
+      "sourceArtifact": "drafts/requested-themes-2026-12-19/sources/mlb/schedule-147-2016.json.gz",
+      "sourceArtifacts": [
+        "drafts/requested-themes-2026-12-19/sources/mlb/schedule-147-2016.json.gz",
+        "drafts/requested-themes-2026-12-19/sources/mlb/schedule-147-2017.json.gz",
+        "drafts/requested-themes-2026-12-19/sources/mlb/schedule-147-2018.json.gz",
+        "drafts/requested-themes-2026-12-19/sources/mlb/schedule-147-2019.json.gz",
+        "drafts/requested-themes-2026-12-19/sources/mlb/schedule-147-2020.json.gz",
+        "drafts/requested-themes-2026-12-19/sources/mlb/schedule-147-2021.json.gz",
+        "drafts/requested-themes-2026-12-19/sources/mlb/schedule-147-2022.json.gz",
+        "drafts/requested-themes-2026-12-19/sources/mlb/schedule-147-2023.json.gz",
+        "drafts/requested-themes-2026-12-19/sources/mlb/schedule-147-2024.json.gz",
+        "drafts/requested-themes-2026-12-19/sources/mlb/schedule-147-2025.json.gz",
+        "drafts/requested-themes-2026-12-19/sources/mlb/schedule-147-2026.json.gz"
+      ],
+      "statKey": "clubWinPctAgainstOpponent",
+      "clubId": 147,
+      "startSeason": 2016,
+      "endSeason": 2026,
+      "minimumMeetings": 40,
+      "options": [],
+      "opponentRecords": {
+        "Twins": {
+          "games": 65,
+          "wins": 45,
+          "losses": 20,
+          "ties": 0
+        },
+        "Astros": {
+          "games": 66,
+          "wins": 37,
+          "losses": 29,
+          "ties": 0
+        },
+        "Red Sox": {
+          "games": 176,
+          "wins": 95,
+          "losses": 81,
+          "ties": 0
+        },
+        "Rays": {
+          "games": 176,
+          "wins": 93,
+          "losses": 83,
+          "ties": 0
+        }
+      }
+    },
+    {
+      "type": "country-board",
+      "answer": "Walks",
+      "rows": [
+        [
+          "",
+          "Aaron Judge",
+          "860",
+          1
+        ],
+        [
+          "",
+          "Brett Gardner",
+          "345",
+          2
+        ],
+        [
+          "",
+          "Gleyber Torres",
+          "333",
+          3
+        ],
+        [
+          "",
+          "Aaron Hicks",
+          "326",
+          4
+        ],
+        [
+          "",
+          "Giancarlo Stanton",
+          "324",
+          5
+        ],
+        [
+          "",
+          "DJ LeMahieu",
+          "297",
+          6
+        ],
+        [
+          "",
+          "Gary Sánchez",
+          "220",
+          7
+        ],
+        [
+          "",
+          "Trent Grisham",
+          "165",
+          8
+        ]
+      ],
+      "year": 2026,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=byDateRange&group=hitting&startDate=2016-01-01&endDate=2026-12-31&teamId=147&sportIds=1&gameType=R&limit=5000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "questionNote": "Yankees only · 2016–2026 regular seasons",
+      "detail": "Yankees only · 2016–2026 regular seasons · Only production for this franchise in these seasons; other clubs and postseason games are excluded.",
+      "options": [],
+      "sourceQuery": "mlb-yankees-2016-2026-hitting",
+      "statKey": "baseOnBalls",
+      "playerIds": [
+        592450,
+        458731,
+        650402,
+        543305,
+        519317,
+        518934,
+        596142,
+        663757
+      ],
+      "boardLimit": 8,
+      "boardTitle": "Top 8 Yankees players · walks · Yankees only · 2016–2026 regular seasons",
+      "prompt": "Name up to five of the top 8 Yankees players for walks in 2016–2026.",
+      "suggestions": false,
+      "entityPlural": "players",
+      "maxGuesses": 5,
+      "boardHintNote": "All ties at the cutoff are included.",
+      "sourceArtifact": "drafts/requested-themes-2026-12-19/sources/mlb/mlb-yankees-2016-2026-hitting.json.gz"
+    }
+  ],
+  "aliases": {
+    "eric young": "eric young jr",
+    "george lombard": "george lombard jr",
+    "jazz chisholm": "jazz chisholm jr",
+    "lou trivino": "lou trivino iii",
+    "luis garcia": "luis garcia jr",
+    "mark leiter": "mark leiter jr",
+    "mike stanton": "giancarlo stanton"
+  }
+}

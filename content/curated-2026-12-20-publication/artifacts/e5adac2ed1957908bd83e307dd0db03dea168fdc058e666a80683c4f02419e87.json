@@ -1,0 +1,340 @@
+{
+  "id": "MLB-SEASON-2019",
+  "revision": 4,
+  "theme": "The 2019 Season",
+  "entity": "player",
+  "entities": "players",
+  "playerCatalog": "players/mlb-season-2019.json",
+  "questions": [
+    {
+      "type": "choice",
+      "answer": "Stolen bases",
+      "rows": [
+        [
+          "",
+          "Tommy Edman",
+          "15"
+        ],
+        [
+          "",
+          "Dansby Swanson",
+          "10"
+        ],
+        [
+          "",
+          "Miguel Cabrera",
+          "0"
+        ]
+      ],
+      "year": 2019,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=season&group=hitting&season=2019&sportIds=1&gameType=R&limit=5000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "questionNote": "MLB · 2019 regular season",
+      "detail": "MLB · 2019 regular season",
+      "options": [
+        "Stolen bases",
+        "Home runs",
+        "Doubles",
+        "Walks"
+      ],
+      "sourceQuery": "mlb-season-2019-hitting",
+      "statKey": "stolenBases",
+      "playerIds": [
+        669242,
+        621020,
+        408234
+      ],
+      "alternativeStats": {
+        "homeRuns": [
+          11,
+          17,
+          12
+        ],
+        "doubles": [
+          17,
+          26,
+          21
+        ],
+        "baseOnBalls": [
+          16,
+          51,
+          48
+        ]
+      },
+      "sourceArtifact": "drafts/requested-themes-2026-12-19/sources/mlb/mlb-season-2019-hitting.json.gz"
+    },
+    {
+      "type": "choice",
+      "answer": "Saves",
+      "rows": [
+        [
+          "",
+          "Brad Hand",
+          "34"
+        ],
+        [
+          "",
+          "Kenley Jansen",
+          "33"
+        ],
+        [
+          "",
+          "David Price",
+          "0"
+        ]
+      ],
+      "year": 2019,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=season&group=pitching&season=2019&sportIds=1&gameType=R&limit=5000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "questionNote": "MLB · 2019 regular season",
+      "detail": "MLB · 2019 regular season",
+      "options": [
+        "Saves",
+        "Starts",
+        "Wins",
+        "Losses"
+      ],
+      "sourceQuery": "mlb-season-2019-pitching",
+      "statKey": "p_saves",
+      "playerIds": [
+        543272,
+        445276,
+        456034
+      ],
+      "alternativeStats": {
+        "p_gamesStarted": [
+          0,
+          0,
+          22
+        ],
+        "p_wins": [
+          6,
+          5,
+          7
+        ],
+        "p_losses": [
+          4,
+          3,
+          5
+        ]
+      },
+      "sourceArtifact": "drafts/requested-themes-2026-12-19/sources/mlb/mlb-season-2019-pitching.json.gz"
+    },
+    {
+      "type": "odd-one-out",
+      "answer": "Pitching appearances",
+      "rows": [
+        [
+          "",
+          "Justin Verlander",
+          "34"
+        ],
+        [
+          "",
+          "Zack Wheeler",
+          "31"
+        ],
+        [
+          "",
+          "Lucas Giolito",
+          "29"
+        ],
+        [
+          "",
+          "Max Scherzer",
+          "27"
+        ]
+      ],
+      "year": 2019,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=season&group=pitching&season=2019&sportIds=1&gameType=R&limit=5000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "questionNote": "MLB · 2019 regular season",
+      "detail": "MLB · 2019 regular season",
+      "options": [],
+      "sourceQuery": "mlb-season-2019-pitching",
+      "statKey": "p_gamesPlayed",
+      "playerIds": [
+        434378,
+        554430,
+        608337,
+        453286
+      ],
+      "oddPrompt": "Who had the fewest?",
+      "oddThreshold": "27",
+      "oddOut": {
+        "country": "Chris Sale",
+        "flag": "",
+        "value": "25",
+        "rank": 5
+      },
+      "oddPlayerId": 519242,
+      "entityPlural": "players",
+      "sourceArtifact": "drafts/requested-themes-2026-12-19/sources/mlb/mlb-season-2019-pitching.json.gz",
+      "comparisonPrompt": "Who had the fewest?",
+      "comparisonOrderLabel": "Highest to lowest"
+    },
+    {
+      "type": "ranking",
+      "answer": "RBIs",
+      "rows": [
+        [
+          "",
+          "Anthony Rendon",
+          "126"
+        ],
+        [
+          "",
+          "Freddie Freeman",
+          "121"
+        ],
+        [
+          "",
+          "Josh Bell",
+          "116"
+        ],
+        [
+          "",
+          "Juan Soto",
+          "110"
+        ]
+      ],
+      "year": 2019,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=season&group=hitting&season=2019&sportIds=1&gameType=R&limit=5000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "questionNote": "MLB · 2019 regular season",
+      "detail": "MLB · 2019 regular season",
+      "options": [],
+      "sourceQuery": "mlb-season-2019-hitting",
+      "statKey": "rbi",
+      "playerIds": [
+        543685,
+        518692,
+        605137,
+        665742
+      ],
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "rankingTitle": "RBIs · MLB · 2019 regular season",
+      "rankingPrompt": "Rank from highest to lowest",
+      "sourceArtifact": "drafts/requested-themes-2026-12-19/sources/mlb/mlb-season-2019-hitting.json.gz"
+    },
+    {
+      "type": "country-board",
+      "answer": "Home runs",
+      "rows": [
+        [
+          "",
+          "Pete Alonso",
+          "53",
+          1
+        ],
+        [
+          "",
+          "Eugenio Suárez",
+          "49",
+          2
+        ],
+        [
+          "",
+          "Jorge Soler",
+          "48",
+          3
+        ],
+        [
+          "",
+          "Cody Bellinger",
+          "47",
+          4
+        ],
+        [
+          "",
+          "Mike Trout",
+          "45",
+          5
+        ],
+        [
+          "",
+          "Christian Yelich",
+          "44",
+          6
+        ],
+        [
+          "",
+          "Alex Bregman",
+          "41",
+          7
+        ],
+        [
+          "",
+          "Nelson Cruz",
+          "41",
+          7
+        ],
+        [
+          "",
+          "Nolan Arenado",
+          "41",
+          7
+        ],
+        [
+          "",
+          "Ronald Acuña Jr.",
+          "41",
+          7
+        ]
+      ],
+      "year": 2019,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=season&group=hitting&season=2019&sportIds=1&gameType=R&limit=5000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "questionNote": "MLB · 2019 regular season",
+      "detail": "MLB · 2019 regular season",
+      "options": [],
+      "sourceQuery": "mlb-season-2019-hitting",
+      "statKey": "homeRuns",
+      "playerIds": [
+        624413,
+        553993,
+        624585,
+        641355,
+        545361,
+        592885,
+        608324,
+        443558,
+        571448,
+        660670
+      ],
+      "boardLimit": 10,
+      "boardTitle": "Top 10 MLB players · home runs · MLB · 2019 regular season",
+      "prompt": "Name up to five of the top 10 MLB players for home runs in 2019.",
+      "suggestions": false,
+      "entityPlural": "players",
+      "maxGuesses": 5,
+      "boardHintNote": "All ties at the cutoff are included.",
+      "sourceArtifact": "drafts/requested-themes-2026-12-19/sources/mlb/mlb-season-2019-hitting.json.gz"
+    }
+  ],
+  "aliases": {
+    "albert almora": "albert almora jr",
+    "carl edwards": "carl edwards jr",
+    "duane underwood": "duane underwood jr",
+    "dwight smith": "dwight smith jr",
+    "fernando tatis": "fernando tatis jr",
+    "jackie bradley": "jackie bradley jr",
+    "lamonte wade": "lamonte wade jr",
+    "lou trivino": "lou trivino iii",
+    "lourdes gurriel": "lourdes gurriel jr",
+    "mike wright": "mike wright jr",
+    "richie martin": "richie martin jr",
+    "ronald acuna": "ronald acuna jr",
+    "shed long": "shed long jr",
+    "vladimir guerrero": "vladimir guerrero jr",
+    "dee gordon": "dee strange gordon",
+    "kike hernandez": "enrique hernandez",
+    "javy baez": "javier baez",
+    "mike stanton": "giancarlo stanton"
+  }
+}

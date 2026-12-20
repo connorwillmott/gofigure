@@ -1,0 +1,424 @@
+{
+  "id": "CURATED-NATURE-003",
+  "revision": 3,
+  "gameFamily": "nature-science",
+  "area": "Nature & Science",
+  "theme": "Food & Nutrition",
+  "entity": "answer",
+  "entities": "answers",
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "Why does wholemeal flour usually retain more fibre than refined white flour?",
+      "options": [
+        "It keeps the grain’s bran",
+        "It is milled from a different species of wheat",
+        "Longer fermentation turns its starch into fibre",
+        "Finer grinding creates more fibre"
+      ],
+      "answer": "It keeps the grain’s bran",
+      "rows": [],
+      "hideRows": true,
+      "questionNote": "",
+      "year": "",
+      "detail": "Refining removes the bran and germ. Most of the kernel’s fibre is in the bran, which wholegrain flour retains.",
+      "source": "https://nutrition.va.gov/NUTRITION/docs/UpdatedPatientEd/WholeGrainsAndFiberJun2024.pdf",
+      "attribution": "US Department of Veterans Affairs · Whole Grains and Fiber",
+      "tidbit": "A grain kernel has different parts. Refining removes the bran and germ, while wholegrain flour keeps them; much of the fibre is concentrated in the bran.",
+      "clue": "Why does wholemeal flour usually retain more fibre than refined white flour?",
+      "draftSourceTags": [
+        "requested-2026-12-19-food-nutrition-q1"
+      ],
+      "sourceKeys": [
+        "curated-2026-12-20/CURATED-NATURE-003/q1"
+      ],
+      "sourceVersions": {
+        "curated-2026-12-20/CURATED-NATURE-003/q1": "2a2901d91b5c7ad13783d4d97b7e46d26acc547144f74d76a90b9556658a9a92"
+      }
+    },
+    {
+      "type": "choice",
+      "prompt": "What do these numbers measure per 100 g?",
+      "clue": "What do these numbers measure per 100 g?",
+      "options": [
+        "Calcium in milligrams",
+        "Sodium in milligrams",
+        "Potassium in milligrams",
+        "Phosphorus in milligrams"
+      ],
+      "answer": "Calcium in milligrams",
+      "rows": [
+        [
+          "",
+          "Cheddar",
+          "707"
+        ],
+        [
+          "",
+          "Whole milk",
+          "123"
+        ],
+        [
+          "",
+          "Raw whole almonds",
+          "254"
+        ],
+        [
+          "",
+          "Ripe banana",
+          "5"
+        ]
+      ],
+      "hideRows": false,
+      "questionNote": "Equal edible portions · USDA food-composition reference",
+      "year": "October 2026 Foundation Foods release",
+      "detail": "Per 100 g, the cited USDA foods contain 707 mg calcium in cheddar, 123 mg in whole 3.25% milk, 254 mg in raw whole almonds and 5 mg in ripe/slightly ripe banana. This is calcium content, rather than sodium, potassium or phosphorus. Food composition and the amount absorbed by the body are different measures.",
+      "source": "https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_foundation_food_json_2026-10-29.zip",
+      "attribution": "USDA · FoodData Central",
+      "sourceKeys": [
+        "curated-2026-12-20/CURATED-NATURE-003/q2"
+      ],
+      "additionalSources": [
+        {
+          "url": "https://ods.od.nih.gov/factsheets/Calcium-Consumer/",
+          "label": "NIH Office of Dietary Supplements · calcium roles"
+        }
+      ],
+      "tidbit": "Calcium is a mineral, not a vitamin. Most of the body’s calcium is stored in bones and teeth, although a smaller amount also helps muscles and nerves work.",
+      "sourceVersions": {
+        "curated-2026-12-20/CURATED-NATURE-003/q2": "3aa4bb7c51b7ed1cd9220cc2a0b53598b8dbc50b8957e0acf4e77fd75351a735"
+      }
+    },
+    {
+      "type": "odd-one-out",
+      "prompt": "Four of these provide energy the body can use. Which provides none?",
+      "comparisonPrompt": "Four of these provide energy the body can use. Which provides none?",
+      "answer": "Water",
+      "options": [],
+      "rows": [
+        [
+          "",
+          "Carbohydrate",
+          ""
+        ],
+        [
+          "",
+          "Protein",
+          ""
+        ],
+        [
+          "",
+          "Fat",
+          ""
+        ],
+        [
+          "",
+          "Alcohol",
+          ""
+        ]
+      ],
+      "oddOut": {
+        "country": "Water",
+        "flag": "",
+        "value": ""
+      },
+      "oddRule": "Four of these provide energy the body can use. Which provides none?",
+      "detail": "Carbohydrate, protein, fat and alcohol all contribute food energy. Water contributes no calories. Alcohol is an energy source, not an essential nutrient.",
+      "source": "https://www.ncc.umn.edu/products/nutrients-nutrient-ratios-and-other-food-components/",
+      "attribution": "University of Minnesota · Nutrition Coordinating Center",
+      "questionNote": "",
+      "year": "",
+      "tidbit": "Food-energy calculations assign about four kilocalories per gram to protein and carbohydrate, nine to fat and seven to alcohol. Water adds weight but no calories.",
+      "clue": "Four of these provide energy the body can use. Which provides none?",
+      "draftSourceTags": [
+        "requested-2026-12-19-food-nutrition-q3"
+      ],
+      "sourceKeys": [
+        "curated-2026-12-20/CURATED-NATURE-003/q3"
+      ],
+      "sourceVersions": {
+        "curated-2026-12-20/CURATED-NATURE-003/q3": "b9caac351f384f7c9a1b8fdd5b1f1478bdac5fb60e7b156c9b97d33c4fd43b85"
+      }
+    },
+    {
+      "type": "ranking",
+      "prompt": "Rank these foods by water content, most first",
+      "clue": "Rank these foods by water content, most first",
+      "rankingTitle": "Water content",
+      "rankingPrompt": "Rank from most water to least",
+      "answer": "Water content",
+      "rows": [
+        [
+          "",
+          "Raw cucumber with peel",
+          "95.9 g"
+        ],
+        [
+          "",
+          "Baby spinach",
+          "92.5 g"
+        ],
+        [
+          "",
+          "Whole milk",
+          "88.1 g"
+        ],
+        [
+          "",
+          "Cheddar",
+          "36.6 g"
+        ]
+      ],
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "rankingDirection": "descending",
+      "options": [],
+      "detail": "Equal 100 g edible portions in the same USDA Foundation Foods release contain 95.9 g water in raw cucumber with peel, 92.5 g in baby spinach, 88.1 g in whole milk and 36.6 g in cheddar. These are reference foods, not fixed values for every variety or brand.",
+      "source": "https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_foundation_food_json_2026-10-29.zip",
+      "attribution": "USDA · FoodData Central",
+      "questionNote": "Per 100 g edible food · the stated reference preparations",
+      "year": "October 2026 Foundation Foods release",
+      "sourceKeys": [
+        "curated-2026-12-20/CURATED-NATURE-003/q4"
+      ],
+      "tidbit": "Baby spinach is a solid leaf, yet it contains more water per equal weight than whole milk in these references. Texture alone does not tell you a food’s water content.",
+      "sourceVersions": {
+        "curated-2026-12-20/CURATED-NATURE-003/q4": "ec478277bb6d061a4671de0dede68006e68051a6147f376d09f5b747c1b9bdf6"
+      }
+    },
+    {
+      "type": "country-board",
+      "prompt": "Name five of the thirteen essential vitamins.",
+      "boardTitle": "Name five of the thirteen essential vitamins.",
+      "answer": "Name five of the thirteen essential vitamins.",
+      "boardLimit": 13,
+      "unrankedBoard": true,
+      "hideBoardValues": true,
+      "suggestions": false,
+      "boardContext": "Letter-number names or familiar vitamin names accepted",
+      "boardHintNote": "",
+      "boardClues": [],
+      "rows": [
+        [
+          "",
+          "Vitamin A",
+          ""
+        ],
+        [
+          "",
+          "Vitamin C",
+          ""
+        ],
+        [
+          "",
+          "Vitamin D",
+          ""
+        ],
+        [
+          "",
+          "Vitamin E",
+          ""
+        ],
+        [
+          "",
+          "Vitamin K",
+          ""
+        ],
+        [
+          "",
+          "Vitamin B1",
+          ""
+        ],
+        [
+          "",
+          "Vitamin B2",
+          ""
+        ],
+        [
+          "",
+          "Vitamin B3",
+          ""
+        ],
+        [
+          "",
+          "Vitamin B5",
+          ""
+        ],
+        [
+          "",
+          "Vitamin B6",
+          ""
+        ],
+        [
+          "",
+          "Vitamin B7",
+          ""
+        ],
+        [
+          "",
+          "Vitamin B9",
+          ""
+        ],
+        [
+          "",
+          "Vitamin B12",
+          ""
+        ]
+      ],
+      "options": [],
+      "detail": "The complete set contains vitamins A, C, D, E and K plus eight B vitamins. Both letter-number names and familiar names such as thiamine and folate count. Iron and calcium are minerals, not vitamins.",
+      "source": "https://medlineplus.gov/ency/article/002399.htm",
+      "attribution": "NIH · MedlinePlus",
+      "guessNames": [
+        "Vitamin A",
+        "Vitamin C",
+        "Vitamin D",
+        "Vitamin E",
+        "Vitamin K",
+        "Vitamin B1",
+        "Vitamin B2",
+        "Vitamin B3",
+        "Vitamin B5",
+        "Vitamin B6",
+        "Vitamin B7",
+        "Vitamin B9",
+        "Vitamin B12",
+        "Iron",
+        "Calcium",
+        "Vitamin B4",
+        "Vitamin B8",
+        "Vitamin F",
+        "Zinc"
+      ],
+      "aliases": {
+        "a": "vitamin a",
+        "vit a": "vitamin a",
+        "c": "vitamin c",
+        "vit c": "vitamin c",
+        "d": "vitamin d",
+        "vit d": "vitamin d",
+        "e": "vitamin e",
+        "vit e": "vitamin e",
+        "k": "vitamin k",
+        "vit k": "vitamin k",
+        "b1": "vitamin b1",
+        "vit b1": "vitamin b1",
+        "b2": "vitamin b2",
+        "vit b2": "vitamin b2",
+        "b3": "vitamin b3",
+        "vit b3": "vitamin b3",
+        "b5": "vitamin b5",
+        "vit b5": "vitamin b5",
+        "b6": "vitamin b6",
+        "vit b6": "vitamin b6",
+        "b7": "vitamin b7",
+        "vit b7": "vitamin b7",
+        "b9": "vitamin b9",
+        "vit b9": "vitamin b9",
+        "b12": "vitamin b12",
+        "vit b12": "vitamin b12",
+        "thiamin": "vitamin b1",
+        "thiamine": "vitamin b1",
+        "riboflavin": "vitamin b2",
+        "niacin": "vitamin b3",
+        "pantothenic acid": "vitamin b5",
+        "pyridoxine": "vitamin b6",
+        "biotin": "vitamin b7",
+        "folate": "vitamin b9",
+        "folic acid": "vitamin b9",
+        "cobalamin": "vitamin b12",
+        "cyanocobalamin": "vitamin b12",
+        "retinol": "vitamin a",
+        "ascorbic acid": "vitamin c",
+        "cholecalciferol": "vitamin d",
+        "d2": "vitamin d",
+        "d3": "vitamin d"
+      },
+      "year": "",
+      "literalAliases": {},
+      "tidbit": "The thirteen vitamins split into two groups: four are fat-soluble and nine are water-soluble. Vitamin B12 is an exception to the usual water-soluble pattern because the liver can store it for years.",
+      "clue": "Name five of the thirteen essential vitamins.",
+      "draftSourceTags": [
+        "requested-2026-12-19-food-nutrition-q5"
+      ],
+      "sourceKeys": [
+        "curated-2026-12-20/CURATED-NATURE-003/q5"
+      ],
+      "sourceVersions": {
+        "curated-2026-12-20/CURATED-NATURE-003/q5": "2ee09f70c500e74001273f93747ce1bbbaf9cee3df84d0f98b0165284647151e"
+      }
+    }
+  ],
+  "guessNames": [
+    "Vitamin A",
+    "Vitamin C",
+    "Vitamin D",
+    "Vitamin E",
+    "Vitamin K",
+    "Vitamin B1",
+    "Vitamin B2",
+    "Vitamin B3",
+    "Vitamin B5",
+    "Vitamin B6",
+    "Vitamin B7",
+    "Vitamin B9",
+    "Vitamin B12",
+    "Iron",
+    "Calcium",
+    "Vitamin B4",
+    "Vitamin B8",
+    "Vitamin F",
+    "Zinc"
+  ],
+  "aliases": {
+    "a": "vitamin a",
+    "vit a": "vitamin a",
+    "c": "vitamin c",
+    "vit c": "vitamin c",
+    "d": "vitamin d",
+    "vit d": "vitamin d",
+    "e": "vitamin e",
+    "vit e": "vitamin e",
+    "k": "vitamin k",
+    "vit k": "vitamin k",
+    "b1": "vitamin b1",
+    "vit b1": "vitamin b1",
+    "b2": "vitamin b2",
+    "vit b2": "vitamin b2",
+    "b3": "vitamin b3",
+    "vit b3": "vitamin b3",
+    "b5": "vitamin b5",
+    "vit b5": "vitamin b5",
+    "b6": "vitamin b6",
+    "vit b6": "vitamin b6",
+    "b7": "vitamin b7",
+    "vit b7": "vitamin b7",
+    "b9": "vitamin b9",
+    "vit b9": "vitamin b9",
+    "b12": "vitamin b12",
+    "vit b12": "vitamin b12",
+    "thiamin": "vitamin b1",
+    "thiamine": "vitamin b1",
+    "riboflavin": "vitamin b2",
+    "niacin": "vitamin b3",
+    "pantothenic acid": "vitamin b5",
+    "pyridoxine": "vitamin b6",
+    "biotin": "vitamin b7",
+    "folate": "vitamin b9",
+    "folic acid": "vitamin b9",
+    "cobalamin": "vitamin b12",
+    "cyanocobalamin": "vitamin b12",
+    "retinol": "vitamin a",
+    "ascorbic acid": "vitamin c",
+    "cholecalciferol": "vitamin d",
+    "d2": "vitamin d",
+    "d3": "vitamin d"
+  },
+  "literalAliases": {},
+  "editorialNotes": "Keep the whole-grain mechanism, energy-bearing nutrient comparison and complete13-vitamin ending. Replace published calorie/sugar observations with a calcium inference using contrasting mineral distributions, then an equal-weight water-content rank with a spinach-versus-milk middle decision. No individual vitamin is named earlier.",
+  "category": "nature"
+}

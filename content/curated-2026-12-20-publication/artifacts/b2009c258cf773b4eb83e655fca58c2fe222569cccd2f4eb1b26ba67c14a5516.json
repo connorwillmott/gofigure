@@ -1,0 +1,333 @@
+{
+  "id": "MLB-SEASON-2022",
+  "revision": 3,
+  "theme": "The 2022 Season",
+  "entity": "player",
+  "entities": "players",
+  "playerCatalog": "players/mlb-season-2022.json",
+  "questions": [
+    {
+      "type": "choice",
+      "answer": "Home runs",
+      "rows": [
+        [
+          "",
+          "Vladimir Guerrero Jr.",
+          "32"
+        ],
+        [
+          "",
+          "Juan Soto",
+          "27"
+        ],
+        [
+          "",
+          "Steven Kwan",
+          "6"
+        ]
+      ],
+      "year": 2022,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=season&group=hitting&season=2022&sportIds=1&gameType=R&limit=5000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "questionNote": "MLB · 2022 regular season",
+      "detail": "MLB · 2022 regular season",
+      "options": [
+        "Home runs",
+        "Stolen bases",
+        "Doubles",
+        "Walks"
+      ],
+      "sourceQuery": "mlb-season-2022-hitting",
+      "statKey": "homeRuns",
+      "playerIds": [
+        665489,
+        665742,
+        680757
+      ],
+      "sourceArtifact": "drafts/requested-themes-2026-12-19/sources/mlb/mlb-season-2022-hitting.json.gz",
+      "alternativeStats": {
+        "stolenBases": [
+          8,
+          6,
+          19
+        ],
+        "doubles": [
+          35,
+          25,
+          25
+        ],
+        "baseOnBalls": [
+          58,
+          135,
+          62
+        ]
+      }
+    },
+    {
+      "type": "choice",
+      "answer": "Starts",
+      "rows": [
+        [
+          "",
+          "Luis Castillo",
+          "25"
+        ],
+        [
+          "",
+          "Lance McCullers Jr.",
+          "8"
+        ],
+        [
+          "",
+          "Craig Kimbrel",
+          "0"
+        ]
+      ],
+      "year": 2022,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=season&group=pitching&season=2022&sportIds=1&gameType=R&limit=5000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "questionNote": "MLB · 2022 regular season",
+      "detail": "MLB · 2022 regular season",
+      "options": [
+        "Starts",
+        "Saves",
+        "Wins",
+        "Losses"
+      ],
+      "sourceQuery": "mlb-season-2022-pitching",
+      "statKey": "p_gamesStarted",
+      "playerIds": [
+        622491,
+        621121,
+        518886
+      ],
+      "alternativeStats": {
+        "p_saves": [
+          0,
+          0,
+          22
+        ],
+        "p_wins": [
+          8,
+          4,
+          6
+        ],
+        "p_losses": [
+          6,
+          2,
+          7
+        ]
+      },
+      "sourceArtifact": "drafts/requested-themes-2026-12-19/sources/mlb/mlb-season-2022-pitching.json.gz"
+    },
+    {
+      "type": "odd-one-out",
+      "answer": "Stolen bases",
+      "rows": [
+        [
+          "",
+          "Bobby Witt Jr.",
+          "30"
+        ],
+        [
+          "",
+          "George Springer",
+          "14"
+        ],
+        [
+          "",
+          "Luis Arraez",
+          "4"
+        ],
+        [
+          "",
+          "Nathaniel Lowe",
+          "2"
+        ]
+      ],
+      "year": 2022,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=season&group=hitting&season=2022&sportIds=1&gameType=R&limit=5000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "questionNote": "MLB · 2022 regular season",
+      "detail": "MLB · 2022 regular season",
+      "options": [],
+      "sourceQuery": "mlb-season-2022-hitting",
+      "statKey": "stolenBases",
+      "playerIds": [
+        677951,
+        543807,
+        650333,
+        663993
+      ],
+      "oddPrompt": "Who had the fewest?",
+      "oddThreshold": "2",
+      "oddOut": {
+        "country": "José Abreu",
+        "flag": "",
+        "value": "0",
+        "rank": 5
+      },
+      "oddPlayerId": 547989,
+      "entityPlural": "players",
+      "sourceArtifact": "drafts/requested-themes-2026-12-19/sources/mlb/mlb-season-2022-hitting.json.gz",
+      "comparisonPrompt": "Who had the fewest?",
+      "comparisonOrderLabel": "Highest to lowest"
+    },
+    {
+      "type": "ranking",
+      "answer": "RBIs",
+      "rows": [
+        [
+          "",
+          "Pete Alonso",
+          "131"
+        ],
+        [
+          "",
+          "Rafael Devers",
+          "88"
+        ],
+        [
+          "",
+          "Javier Báez",
+          "67"
+        ],
+        [
+          "",
+          "Steven Kwan",
+          "52"
+        ]
+      ],
+      "year": 2022,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=season&group=hitting&season=2022&sportIds=1&gameType=R&limit=5000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "questionNote": "MLB · 2022 regular season",
+      "detail": "MLB · 2022 regular season",
+      "options": [],
+      "sourceQuery": "mlb-season-2022-hitting",
+      "statKey": "rbi",
+      "playerIds": [
+        624413,
+        646240,
+        595879,
+        680757
+      ],
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "rankingTitle": "RBIs · MLB · 2022 regular season",
+      "rankingPrompt": "Rank from highest to lowest",
+      "sourceArtifact": "drafts/requested-themes-2026-12-19/sources/mlb/mlb-season-2022-hitting.json.gz"
+    },
+    {
+      "type": "country-board",
+      "answer": "Runs scored",
+      "rows": [
+        [
+          "",
+          "Aaron Judge",
+          "133",
+          1
+        ],
+        [
+          "",
+          "Freddie Freeman",
+          "117",
+          2
+        ],
+        [
+          "",
+          "Mookie Betts",
+          "117",
+          2
+        ],
+        [
+          "",
+          "Paul Goldschmidt",
+          "106",
+          4
+        ],
+        [
+          "",
+          "Jose Altuve",
+          "103",
+          5
+        ],
+        [
+          "",
+          "Brandon Nimmo",
+          "102",
+          6
+        ],
+        [
+          "",
+          "Marcus Semien",
+          "101",
+          7
+        ],
+        [
+          "",
+          "Trea Turner",
+          "101",
+          7
+        ]
+      ],
+      "year": 2022,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=season&group=hitting&season=2022&sportIds=1&gameType=R&limit=5000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "questionNote": "MLB · 2022 regular season",
+      "detail": "MLB · 2022 regular season",
+      "options": [],
+      "sourceQuery": "mlb-season-2022-hitting",
+      "statKey": "runs",
+      "playerIds": [
+        592450,
+        518692,
+        605141,
+        502671,
+        514888,
+        607043,
+        543760,
+        607208
+      ],
+      "boardLimit": 8,
+      "boardTitle": "Top 8 MLB players · runs scored · MLB · 2022 regular season",
+      "prompt": "Name up to five of the top 8 MLB players for runs scored in 2022.",
+      "suggestions": false,
+      "entityPlural": "players",
+      "maxGuesses": 5,
+      "boardHintNote": "All ties at the cutoff are included.",
+      "sourceArtifact": "drafts/requested-themes-2026-12-19/sources/mlb/mlb-season-2022-hitting.json.gz"
+    }
+  ],
+  "aliases": {
+    "albert almora": "albert almora jr",
+    "alfonso rivas": "alfonso rivas iii",
+    "bobby witt": "bobby witt jr",
+    "carl edwards": "carl edwards jr",
+    "daniel lynch": "daniel lynch iv",
+    "duane underwood": "duane underwood jr",
+    "glenn otto": "glenn otto jr",
+    "jackie bradley": "jackie bradley jr",
+    "jazz chisholm": "jazz chisholm jr",
+    "lamonte wade": "lamonte wade jr",
+    "lance mccullers": "lance mccullers jr",
+    "lou trivino": "lou trivino iii",
+    "lourdes gurriel": "lourdes gurriel jr",
+    "luis robert": "luis robert jr",
+    "mark leiter": "mark leiter jr",
+    "michael harris": "michael harris ii",
+    "ralph garza": "ralph garza jr",
+    "richie martin": "richie martin jr",
+    "ronald acuna": "ronald acuna jr",
+    "steven souza": "steven souza jr",
+    "vladimir guerrero": "vladimir guerrero jr",
+    "dee gordon": "dee strange gordon",
+    "kike hernandez": "enrique hernandez",
+    "javy baez": "javier baez",
+    "mike stanton": "giancarlo stanton"
+  }
+}

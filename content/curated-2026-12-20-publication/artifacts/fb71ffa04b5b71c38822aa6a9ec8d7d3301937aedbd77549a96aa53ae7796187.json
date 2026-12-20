@@ -1,0 +1,324 @@
+{
+  "id": "REQ-NFL-THE-2021-SEASON",
+  "revision": 1,
+  "theme": "The 2021 season",
+  "entity": "player",
+  "entities": "players",
+  "playerCatalog": "drafts/requested-themes-2026-12-19/nfl/catalogs/all-player-names.json",
+  "questions": [
+    {
+      "type": "choice",
+      "answer": "Passing touchdowns",
+      "rows": [
+        [
+          "",
+          "Tom Brady",
+          "43"
+        ],
+        [
+          "",
+          "Aaron Rodgers",
+          "37"
+        ],
+        [
+          "",
+          "Josh Allen",
+          "36"
+        ],
+        [
+          "",
+          "Derek Carr",
+          "23"
+        ]
+      ],
+      "year": 2021,
+      "source": "https://github.com/nflverse/nflverse-data/releases/download/stats_player/stats_player_week_2021.csv",
+      "attribution": "nflverse; full regular-season player-game data",
+      "questionNote": "2021 regular season",
+      "detail": "2021 regular season",
+      "options": [
+        "Passing touchdowns",
+        "Times sacked",
+        "Rushing yards",
+        "Completed passes"
+      ],
+      "statKey": "passing_tds",
+      "playerIds": [
+        "00-0019596",
+        "00-0023459",
+        "00-0034857",
+        "00-0031280"
+      ],
+      "sourceArtifacts": [
+        "drafts/requested-themes-2026-12-19/sources/nfl/stats_player_week_2021.csv.gz"
+      ],
+      "alternativeStats": {
+        "Times sacked": [
+          22,
+          30,
+          26,
+          40
+        ],
+        "Rushing yards": [
+          81,
+          101,
+          763,
+          108
+        ],
+        "Completed passes": [
+          485,
+          366,
+          409,
+          428
+        ]
+      }
+    },
+    {
+      "type": "choice",
+      "answer": "First downs on catches",
+      "rows": [
+        [
+          "",
+          "Cooper Kupp",
+          "89"
+        ],
+        [
+          "",
+          "Tyreek Hill",
+          "75"
+        ],
+        [
+          "",
+          "DJ Moore",
+          "60"
+        ],
+        [
+          "",
+          "Deebo Samuel Sr.",
+          "51"
+        ]
+      ],
+      "year": 2021,
+      "source": "https://github.com/nflverse/nflverse-data/releases/download/stats_player/stats_player_week_2021.csv",
+      "attribution": "nflverse; full regular-season player-game data",
+      "questionNote": "2021 regular season",
+      "detail": "2021 regular season",
+      "options": [
+        "First downs on catches",
+        "First downs on runs",
+        "Carries",
+        "Receiving targets"
+      ],
+      "statKey": "receiving_first_downs",
+      "playerIds": [
+        "00-0033908",
+        "00-0033040",
+        "00-0034827",
+        "00-0035719"
+      ],
+      "sourceArtifacts": [
+        "drafts/requested-themes-2026-12-19/sources/nfl/stats_player_week_2021.csv.gz"
+      ],
+      "alternativeStats": {
+        "First downs on runs": [
+          1,
+          4,
+          4,
+          21
+        ],
+        "Carries": [
+          4,
+          9,
+          8,
+          59
+        ],
+        "Receiving targets": [
+          191,
+          159,
+          163,
+          121
+        ]
+      }
+    },
+    {
+      "type": "odd-one-out",
+      "answer": "Receptions",
+      "rows": [
+        [
+          "",
+          "Diontae Johnson",
+          "107"
+        ],
+        [
+          "",
+          "Mark Andrews",
+          "107"
+        ],
+        [
+          "",
+          "Keenan Allen",
+          "106"
+        ],
+        [
+          "",
+          "Jaylen Waddle",
+          "104"
+        ]
+      ],
+      "year": 2021,
+      "source": "https://github.com/nflverse/nflverse-data/releases/download/stats_player/stats_player_week_2021.csv",
+      "attribution": "nflverse; full regular-season player-game data",
+      "questionNote": "2021 regular season",
+      "detail": "2021 regular season",
+      "options": [],
+      "statKey": "receptions",
+      "playerIds": [
+        "00-0035216",
+        "00-0034753",
+        "00-0030279",
+        "00-0036613"
+      ],
+      "sourceArtifacts": [
+        "drafts/requested-themes-2026-12-19/sources/nfl/stats_player_week_2021.csv.gz"
+      ],
+      "oddRule": false,
+      "oddOut": {
+        "country": "Hunter Renfrow",
+        "flag": "",
+        "value": "103",
+        "rank": 5
+      },
+      "oddThreshold": 104,
+      "comparisonPrompt": "Who had the fewest?",
+      "comparisonLabel": "Receptions · 2021 regular season",
+      "comparisonOrderLabel": "Highest to lowest",
+      "comparisonResult": "Hunter Renfrow had the fewest among these five players."
+    },
+    {
+      "type": "ranking",
+      "answer": "Defensive interceptions",
+      "rows": [
+        [
+          "",
+          "Trevon Diggs",
+          "11"
+        ],
+        [
+          "",
+          "J.C. Jackson",
+          "8"
+        ],
+        [
+          "",
+          "Jordan Poyer",
+          "5"
+        ],
+        [
+          "",
+          "Adrian Amos",
+          "2"
+        ]
+      ],
+      "year": 2021,
+      "source": "https://github.com/nflverse/nflverse-data/releases/download/stats_player/stats_player_week_2021.csv",
+      "attribution": "nflverse; full regular-season player-game data",
+      "questionNote": "2021 regular season",
+      "detail": "2021 regular season",
+      "options": [],
+      "statKey": "def_interceptions",
+      "playerIds": [
+        "00-0036361",
+        "00-0034591",
+        "00-0030114",
+        "00-0031584"
+      ],
+      "sourceArtifacts": [
+        "drafts/requested-themes-2026-12-19/sources/nfl/stats_player_week_2021.csv.gz"
+      ],
+      "rankingTitle": "Defensive interceptions · 2021 regular season",
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "type": "country-board",
+      "answer": "Receiving touchdowns",
+      "rows": [
+        [
+          "",
+          "Cooper Kupp",
+          "16"
+        ],
+        [
+          "",
+          "Mike Evans",
+          "14"
+        ],
+        [
+          "",
+          "Ja'Marr Chase",
+          "13"
+        ],
+        [
+          "",
+          "DK Metcalf",
+          "12"
+        ],
+        [
+          "",
+          "Davante Adams",
+          "11"
+        ],
+        [
+          "",
+          "Adam Thielen",
+          "10"
+        ],
+        [
+          "",
+          "Justin Jefferson",
+          "10"
+        ],
+        [
+          "",
+          "Stefon Diggs",
+          "10"
+        ]
+      ],
+      "year": 2021,
+      "source": "https://github.com/nflverse/nflverse-data/releases/download/stats_player/stats_player_week_2021.csv",
+      "attribution": "nflverse; full regular-season player-game data",
+      "questionNote": "2021 regular season",
+      "detail": "2021 regular season",
+      "options": [],
+      "statKey": "receiving_tds",
+      "playerIds": [
+        "00-0033908",
+        "00-0031408",
+        "00-0036900",
+        "00-0035640",
+        "00-0031381",
+        "00-0030035",
+        "00-0036322",
+        "00-0031588"
+      ],
+      "sourceArtifacts": [
+        "drafts/requested-themes-2026-12-19/sources/nfl/stats_player_week_2021.csv.gz"
+      ],
+      "prompt": "Name five of the top 8 for receiving touchdowns.",
+      "boardTitle": "Top 8 · receiving touchdowns · 2021 regular season",
+      "boardLimit": 8,
+      "boardContext": "2021 regular season",
+      "suggestions": true
+    }
+  ],
+  "aliases": {
+    "to": "terrell owens",
+    "t o": "terrell owens",
+    "cmc": "christian mccaffrey",
+    "megatron": "calvin johnson"
+  }
+}

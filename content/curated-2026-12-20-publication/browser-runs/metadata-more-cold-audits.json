@@ -1,0 +1,95 @@
+[
+  {
+    "command": [
+      "python3",
+      "scripts/audit_country_theme_games.py"
+    ],
+    "returncode": 0,
+    "metadataRestored": false,
+    "stdout": "PASS: 15 themes, 75 source mappings, all values/years/scopes, 30 MC answer keys, 15 odd-one-out groups, 15 rankings, and 15 complete boards with fair cutoffs.\n",
+    "stderr": ""
+  },
+  {
+    "command": [
+      "python3",
+      "scripts/audit_approved_country_editions.py"
+    ],
+    "returncode": 0,
+    "metadataRestored": false,
+    "stdout": "Approved Country overrides verified: 13 games, 65 rounds, 8547 source observations.\n",
+    "stderr": ""
+  },
+  {
+    "command": [
+      "python3",
+      "scripts/audit_mlb_games.py"
+    ],
+    "returncode": 0,
+    "metadataRestored": true,
+    "stdout": "{\n  \"sourceArchiveGames\": 59,\n  \"sourceArchiveRounds\": 295,\n  \"scheduledGames\": 98,\n  \"scheduledThrough\": \"2027-03-13\",\n  \"frozenBaselineGames\": 30,\n  \"reviewedExtensions\": 29,\n  \"verifiedTeamAssignments\": 698,\n  \"seasonTeamLogos\": 404,\n  \"frozenOfficialQueries\": 122,\n  \"observations\": 71692,\n  \"displayAndDistractorValuesReplayed\": 2738,\n  \"distinctCorrectMCStats\": 16,\n  \"correctMCStats\": {\n    \"Stolen bases\": 16,\n    \"Hits\": 6,\n    \"Saves\": 8,\n    \"Doubles\": 15,\n    \"Runs scored\": 4,\n    \"Walks\": 13,\n    \"Strikeouts\": 4,\n    \"Home runs\": 15,\n    \"Wins\": 9,\n    \"RBIs\": 5,\n    \"Walks issued\": 6,\n    \"Starts\": 8,\n    \"Losses\": 6,\n    \"Home runs allowed\": 1,\n    \"Hits allowed\": 1,\n    \"Earned runs allowed\": 1\n  },\n  \"oddOneOutStats\": {\n    \"Innings pitched\": 1,\n    \"ERA\": 9,\n    \"Home runs\": 11,\n    \"Hits\": 9,\n    \"Wins\": 3,\n    \"Stolen bases\": 7,\n    \"Strikeouts\": 2,\n    \"Batting average\": 1,\n    \"Pitching appearances\": 1,\n    \"Starts\": 1,\n    \"Doubles\": 1,\n    \"RBIs\": 13\n  },\n  \"exactRepeatedDatasets\": 0,\n  \"maxEarlierBoardAnswers\": 3,\n  \"firstDate\": \"2026-12-06\",\n  \"lastDate\": \"2027-02-02\"\n}\n",
+    "stderr": ""
+  },
+  {
+    "command": [
+      "python3",
+      "scripts/audit_nature_corrections.py"
+    ],
+    "returncode": 0,
+    "metadataRestored": false,
+    "stdout": "Fruit: 25 complete named series, 78 source cells incl. excluded aggregate, cutoff and published revision preserved\n",
+    "stderr": ""
+  },
+  {
+    "command": [
+      "python3",
+      "content/nature-board-corrections/check.py"
+    ],
+    "returncode": 0,
+    "metadataRestored": false,
+    "stdout": "{\"edition\": \"NAT-916\", \"payloadSha256\": \"d37191bae89dd40e5fef8cffece3274af4b31994e12c02f65cd2c04765bd7a5e\", \"status\": \"source/structure checked; browser and alias results separate\", \"sourceClaimsReplayed\": 28, \"sources\": 15, \"priorPayloadVersionsCompared\": 37, \"priorDistinctEditionsCompared\": 35, \"sameEarlierQuestions\": 0}\n",
+    "stderr": ""
+  },
+  {
+    "command": [
+      "node",
+      "content/nature-board-corrections/aliases.cjs"
+    ],
+    "returncode": 0,
+    "metadataRestored": false,
+    "stdout": "{\n  edition: 'NAT-916',\n  status: 'passed',\n  boardNames: 9,\n  aliases: 65,\n  catalogNames: 148,\n  suggestions: 'disabled',\n  negativeControls: [\n    'Gluten',  'Lactose',\n    'Coconut', 'Oyster',\n    'Rice',    'Apple',\n    'Mustard'\n  ],\n  payloadSha256: 'd37191bae89dd40e5fef8cffece3274af4b31994e12c02f65cd2c04765bd7a5e',\n  resolverSha256: 'b34fe1a565de4ce1dc08e63d4896c9652661f0ce537942fca1ebc1b14397796e'\n}\n",
+    "stderr": ""
+  },
+  {
+    "command": [
+      "python3",
+      "tools/audit-imported-sports.py"
+    ],
+    "returncode": 0,
+    "metadataRestored": false,
+    "stdout": "{\n  \"reviewedAt\": \"2026-12-14\",\n  \"status\": \"source/structure replay passed; current UI and independent editorial gate pending\",\n  \"counts\": {\n    \"nflDisplayedValues\": 256,\n    \"nflAlternativeValues\": 240,\n    \"games\": 20,\n    \"rounds\": 100,\n    \"mlbDisplayedValues\": 255,\n    \"mlbAlternativeValues\": 240\n  },\n  \"primaryNFLChecks\": 547,\n  \"pinnedEvidenceArtifacts\": 325,\n  \"priorAndHeldGamesCompared\": {\n    \"nfl\": 70,\n    \"mlb\": 60\n  },\n  \"nearOverlapCandidates\": []\n}\n",
+    "stderr": ""
+  },
+  {
+    "command": [
+      "node",
+      "tools/check-imported-sports-picker.cjs"
+    ],
+    "returncode": 0,
+    "metadataRestored": false,
+    "stdout": "{\"games\":20,\"boardNames\":151,\"aliases\":1393}\n",
+    "stderr": ""
+  },
+  {
+    "command": [
+      "python3",
+      "scripts/release_schedule.py",
+      "check",
+      "--warning-days",
+      "0"
+    ],
+    "returncode": 0,
+    "metadataRestored": false,
+    "stdout": "Go Figure daily schedule for 2026-12-20 Pacific, including today.\n\n| Category | Days left | Covered through | First gap |\n| --- | ---: | --- | --- |\n| Nature & Science | 28 | 2027-01-16 | 2027-01-17 |\n| History | 29 | 2027-01-17 | 2027-01-18 |\n| World | 29 | 2027-01-17 | 2027-01-18 |\n| Pop Culture | 43 | 2027-01-31 | 2027-02-01 |\n| MLB | 84 | 2027-03-13 | 2027-03-14 |\n| NFL | 116 | 2027-04-14 | 2027-04-15 |\n\n- The first day with fewer than 6 games is 2027-01-17.\n- The first day with fewer than 4 games is 2027-01-18.\n",
+    "stderr": ""
+  }
+]

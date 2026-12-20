@@ -1,0 +1,442 @@
+{
+  "id": "MLB-BASE-STEALERS",
+  "revision": 3,
+  "theme": "Base Stealers",
+  "entity": "player",
+  "entities": "players",
+  "playerCatalog": "players/mlb-base-stealers.json",
+  "questions": [
+    {
+      "type": "choice",
+      "answer": "Home runs",
+      "rows": [
+        [
+          "",
+          "Barry Bonds",
+          "762"
+        ],
+        [
+          "",
+          "Rickey Henderson",
+          "297"
+        ],
+        [
+          "",
+          "Willie McGee",
+          "79"
+        ]
+      ],
+      "year": 2026,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=career&group=hitting&sportIds=1&gameType=R&limit=500&sortStat=gamesPlayed&order=desc&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "questionNote": "MLB regular-season careers through 2026 · players who debuted in 1947 or later",
+      "detail": "MLB regular-season careers through 2026 · players who debuted in 1947 or later",
+      "options": [
+        "Home runs",
+        "Stolen bases",
+        "Doubles",
+        "Walks"
+      ],
+      "sourceQuery": "career-hitting-gamesPlayed",
+      "statKey": "homeRuns",
+      "playerIds": [
+        111188,
+        115749,
+        118694
+      ],
+      "sourceArtifacts": [
+        "drafts/requested-themes-2026-12-19/sources/mlb/career-hitting-gamesPlayed.json.gz"
+      ],
+      "sourceArtifact": "drafts/requested-themes-2026-12-19/sources/mlb/career-hitting-gamesPlayed.json.gz",
+      "sources": [
+        "https://statsapi.mlb.com/api/v1/stats?stats=career&group=hitting&sportIds=1&gameType=R&limit=500&sortStat=gamesPlayed&order=desc&playerPool=ALL"
+      ],
+      "alternativeStats": {
+        "stolenBases": [
+          514,
+          1406,
+          352
+        ],
+        "doubles": [
+          601,
+          510,
+          350
+        ],
+        "baseOnBalls": [
+          2558,
+          2190,
+          448
+        ]
+      }
+    },
+    {
+      "type": "choice",
+      "answer": "Strikeouts",
+      "rows": [
+        [
+          "",
+          "Lou Brock",
+          "1,730"
+        ],
+        [
+          "",
+          "Willie McGee",
+          "1,238"
+        ],
+        [
+          "",
+          "Ichiro Suzuki",
+          "1,080"
+        ]
+      ],
+      "year": 2026,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=career&group=hitting&sportIds=1&gameType=R&limit=500&sortStat=gamesPlayed&order=desc&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "questionNote": "MLB regular-season careers through 2026 · players who debuted in 1947 or later",
+      "detail": "MLB regular-season careers through 2026 · players who debuted in 1947 or later",
+      "options": [
+        "Strikeouts",
+        "Hits",
+        "Runs scored",
+        "Walks"
+      ],
+      "sourceQuery": "career-hitting-gamesPlayed",
+      "statKey": "strikeOuts",
+      "playerIds": [
+        111495,
+        118694,
+        400085
+      ],
+      "sourceArtifacts": [
+        "drafts/requested-themes-2026-12-19/sources/mlb/career-hitting-gamesPlayed.json.gz"
+      ],
+      "sourceArtifact": "drafts/requested-themes-2026-12-19/sources/mlb/career-hitting-gamesPlayed.json.gz",
+      "sources": [
+        "https://statsapi.mlb.com/api/v1/stats?stats=career&group=hitting&sportIds=1&gameType=R&limit=500&sortStat=gamesPlayed&order=desc&playerPool=ALL"
+      ],
+      "alternativeStats": {
+        "hits": [
+          3023,
+          2254,
+          3089
+        ],
+        "runs": [
+          1610,
+          1010,
+          1420
+        ],
+        "baseOnBalls": [
+          761,
+          448,
+          647
+        ]
+      }
+    },
+    {
+      "type": "odd-one-out",
+      "answer": "Doubles",
+      "rows": [
+        [
+          "",
+          "George Brett",
+          "665"
+        ],
+        [
+          "",
+          "Paul Molitor",
+          "605"
+        ],
+        [
+          "",
+          "Barry Bonds",
+          "601"
+        ],
+        [
+          "",
+          "Roberto Alomar",
+          "504"
+        ]
+      ],
+      "year": 2026,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=career&group=hitting&sportIds=1&gameType=R&limit=500&sortStat=stolenBases&order=desc&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "questionNote": "MLB regular-season careers through 2026 · players who debuted in 1947 or later",
+      "detail": "MLB regular-season careers through 2026 · players who debuted in 1947 or later",
+      "options": [],
+      "sourceQuery": "career-hitting-stolenBases",
+      "statKey": "doubles",
+      "playerIds": [
+        111437,
+        119236,
+        111188,
+        110183
+      ],
+      "sourceArtifacts": [
+        "drafts/requested-themes-2026-12-19/sources/mlb/career-hitting-stolenBases.json.gz"
+      ],
+      "sourceArtifact": "drafts/requested-themes-2026-12-19/sources/mlb/career-hitting-stolenBases.json.gz",
+      "sources": [
+        "https://statsapi.mlb.com/api/v1/stats?stats=career&group=hitting&sportIds=1&gameType=R&limit=500&sortStat=stolenBases&order=desc&playerPool=ALL"
+      ],
+      "oddPrompt": "Who had the fewest?",
+      "oddThreshold": "504",
+      "oddOut": {
+        "country": "Ozzie Smith",
+        "flag": "",
+        "value": "402",
+        "rank": 5
+      },
+      "oddPlayerId": 122439,
+      "entityPlural": "players",
+      "comparisonPrompt": "Who had the fewest?",
+      "comparisonOrderLabel": "Highest to lowest"
+    },
+    {
+      "type": "ranking",
+      "answer": "Hits",
+      "rows": [
+        [
+          "",
+          "Ichiro Suzuki",
+          "3,089"
+        ],
+        [
+          "",
+          "Jimmy Rollins",
+          "2,455"
+        ],
+        [
+          "",
+          "Willie McGee",
+          "2,254"
+        ],
+        [
+          "",
+          "Carl Crawford",
+          "1,931"
+        ]
+      ],
+      "year": 2026,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=career&group=hitting&sportIds=1&gameType=R&limit=500&sortStat=stolenBases&order=desc&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "questionNote": "MLB regular-season careers through 2026 · players who debuted in 1947 or later",
+      "detail": "MLB regular-season careers through 2026 · players who debuted in 1947 or later",
+      "options": [],
+      "sourceQuery": "career-hitting-stolenBases",
+      "statKey": "hits",
+      "playerIds": [
+        400085,
+        276519,
+        118694,
+        408307
+      ],
+      "sourceArtifacts": [
+        "drafts/requested-themes-2026-12-19/sources/mlb/career-hitting-stolenBases.json.gz"
+      ],
+      "sourceArtifact": "drafts/requested-themes-2026-12-19/sources/mlb/career-hitting-stolenBases.json.gz",
+      "sources": [
+        "https://statsapi.mlb.com/api/v1/stats?stats=career&group=hitting&sportIds=1&gameType=R&limit=500&sortStat=stolenBases&order=desc&playerPool=ALL"
+      ],
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "rankingTitle": "Hits · MLB regular-season careers through 2026 · players who debuted in 1947 or later",
+      "rankingPrompt": "Rank from highest to lowest"
+    },
+    {
+      "type": "country-board",
+      "answer": "Stolen bases",
+      "rows": [
+        [
+          "",
+          "Rickey Henderson",
+          "1,406",
+          1
+        ],
+        [
+          "",
+          "Lou Brock",
+          "938",
+          2
+        ],
+        [
+          "",
+          "Tim Raines",
+          "808",
+          3
+        ],
+        [
+          "",
+          "Vince Coleman",
+          "752",
+          4
+        ],
+        [
+          "",
+          "Joe Morgan",
+          "689",
+          5
+        ],
+        [
+          "",
+          "Willie Wilson",
+          "668",
+          6
+        ],
+        [
+          "",
+          "Bert Campaneris",
+          "649",
+          7
+        ],
+        [
+          "",
+          "Kenny Lofton",
+          "622",
+          8
+        ],
+        [
+          "",
+          "Otis Nixon",
+          "620",
+          9
+        ],
+        [
+          "",
+          "Juan Pierre",
+          "614",
+          10
+        ]
+      ],
+      "year": 2026,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=career&group=hitting&sportIds=1&gameType=R&limit=500&sortStat=stolenBases&order=desc&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "questionNote": "MLB regular-season careers through 2026 · players who debuted in 1947 or later",
+      "detail": "MLB regular-season careers through 2026 · players who debuted in 1947 or later",
+      "options": [],
+      "sourceQuery": "career-hitting-stolenBases",
+      "statKey": "stolenBases",
+      "playerIds": [
+        115749,
+        111495,
+        120891,
+        112487,
+        119371,
+        124435,
+        111916,
+        117863,
+        119812,
+        334393
+      ],
+      "boardLimit": 10,
+      "boardTitle": "Top 10 MLB career stolen-base leaders · players who debuted in 1947 or later · through 2026",
+      "prompt": "Top 10 MLB career stolen-base leaders · players who debuted in 1947 or later · through 2026",
+      "suggestions": false,
+      "maxGuesses": 5,
+      "entityPlural": "players",
+      "sourceArtifact": "drafts/requested-themes-2026-12-19/sources/mlb/career-hitting-stolenBases.json.gz",
+      "sourceArtifacts": [
+        "drafts/requested-themes-2026-12-19/sources/mlb/career-hitting-stolenBases.json.gz",
+        "drafts/requested-themes-2026-12-19/sources/mlb/steal-leaders-profiles.json.gz"
+      ],
+      "teamsByPlayer": {
+        "Rickey Henderson": [
+          {
+            "name": "Athletics",
+            "logo": "/mlb/logos/133-897dc50be881.svg"
+          }
+        ],
+        "Lou Brock": [
+          {
+            "name": "St. Louis Cardinals",
+            "logo": "/mlb/logos/138-70eef10d96b5.svg"
+          }
+        ],
+        "Tim Raines": [
+          {
+            "name": "Washington Nationals",
+            "logo": "/mlb/logos/120-0327a298af80.svg"
+          }
+        ],
+        "Vince Coleman": [
+          {
+            "name": "St. Louis Cardinals",
+            "logo": "/mlb/logos/138-70eef10d96b5.svg"
+          }
+        ],
+        "Joe Morgan": [
+          {
+            "name": "Cincinnati Reds",
+            "logo": "/mlb/logos/113-703396cd1604.svg"
+          }
+        ],
+        "Willie Wilson": [
+          {
+            "name": "Kansas City Royals",
+            "logo": "/mlb/logos/118-b79df701aabe.svg"
+          }
+        ],
+        "Bert Campaneris": [
+          {
+            "name": "Athletics",
+            "logo": "/mlb/logos/133-897dc50be881.svg"
+          }
+        ],
+        "Kenny Lofton": [
+          {
+            "name": "Cleveland Guardians",
+            "logo": "/mlb/logos/114-ac47d3d36e0e.svg"
+          }
+        ],
+        "Otis Nixon": [
+          {
+            "name": "Atlanta Braves",
+            "logo": "/mlb/logos/144-1ffbddaeec01.svg"
+          }
+        ],
+        "Juan Pierre": [
+          {
+            "name": "Miami Marlins",
+            "logo": "/mlb/logos/146-7b8e22d2aaac.svg"
+          }
+        ]
+      }
+    }
+  ],
+  "aliases": {
+    "eddie collins sr": "eddie collins",
+    "tristram speaker": "tris speaker",
+    "tim raines sr": "tim raines",
+    "dusty baker jr": "dusty baker",
+    "rich gossage": "goose gossage",
+    "nolan ryan jr": "nolan ryan",
+    "cal ripken": "cal ripken jr",
+    "garry templeton": "garry templeton sr",
+    "gary matthews": "gary matthews sr",
+    "tony pena": "tony pena sr",
+    "eric young": "eric young sr",
+    "earl averill": "earl averill sr",
+    "john mayberry": "john mayberry sr",
+    "hal trosky": "hal trosky sr",
+    "ronald acuna": "ronald acuna jr",
+    "fernando tatis": "fernando tatis jr",
+    "sandy alomar": "sandy alomar sr",
+    "ivan de jesus": "ivan de jesus sr",
+    "jazz chisholm": "jazz chisholm jr",
+    "tony la russa": "tony la russa jr",
+    "lance mccullers": "lance mccullers sr",
+    "lou trivino": "lou trivino iii",
+    "mel stottlemyre": "mel stottlemyre sr",
+    "jim bagby": "jim bagby sr",
+    "ross grimsley": "ross grimsley jr",
+    "the big unit": "randy johnson",
+    "big unit": "randy johnson",
+    "big papi": "david ortiz",
+    "big hurt": "frank thomas",
+    "k rod": "francisco rodriguez",
+    "francisco k rod rodriguez": "francisco rodriguez"
+  }
+}

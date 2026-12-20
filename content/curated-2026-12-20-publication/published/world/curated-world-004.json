@@ -1,0 +1,661 @@
+{
+  "schemaVersion": 1,
+  "revision": 3,
+  "id": "CURATED-WORLD-004",
+  "themeId": "curated-world-rail-travel",
+  "theme": "Rail Travel",
+  "status": "private curated candidate",
+  "questions": [
+    {
+      "totalMeasure": false,
+      "type": "choice",
+      "answer": "Train passenger-km per resident",
+      "rows": [
+        [
+          "🇨🇭",
+          "Switzerland",
+          "2,462",
+          1
+        ],
+        [
+          "🇭🇺",
+          "Hungary",
+          "1,692",
+          2
+        ],
+        [
+          "🇦🇹",
+          "Austria",
+          "1,588",
+          3
+        ],
+        [
+          "🇩🇰",
+          "Denmark",
+          "1,127",
+          4
+        ],
+        [
+          "🇳🇱",
+          "Netherlands",
+          "983",
+          5
+        ],
+        [
+          "🇨🇿",
+          "Czechia",
+          "969",
+          6
+        ],
+        [
+          "🇵🇱",
+          "Poland",
+          "840",
+          7
+        ],
+        [
+          "🇱🇺",
+          "Luxembourg",
+          "803",
+          8
+        ],
+        [
+          "🇳🇴",
+          "Norway",
+          "709",
+          9
+        ],
+        [
+          "🇵🇹",
+          "Portugal",
+          "601",
+          10
+        ]
+      ],
+      "year": "2025",
+      "source": "https://ec.europa.eu/eurostat/statistics-explained/index.php?title=Railway_passenger_transport_statistics_-_quarterly_and_annual_data",
+      "attribution": "Eurostat / European Commission",
+      "detail": "Distance travelled by train passengers on the country’s network, divided by population. Visitors count too; this is not a survey of residents’ own journeys. All ten figures cover 2025. Metros, trams and light rail are excluded.",
+      "indicatorCode": "REQUESTED.rail_passenger_km_per_resident",
+      "options": [
+        "Train passenger-km per resident",
+        "Road passenger-km per resident",
+        "Air passenger-km per resident",
+        "Cycling km per resident"
+      ],
+      "questionNote": "Annual transport distance ÷ population · km",
+      "unitFormat": {
+        "prefix": "",
+        "suffix": "",
+        "hideInQuestion": false
+      },
+      "metricFamily": "rail-travel",
+      "sourceScope": "world",
+      "sourceMetric": "rail_passenger_km_per_resident",
+      "rankingTitle": "Train passenger-km per resident",
+      "clueSample": true,
+      "explanation": "Switzerland’s high rail use fits the train figure. The Netherlands is famous for cycling, yet its value is far below Switzerland’s; ordinary annual road travel would also be much longer than these figures.",
+      "tidbit": "Passenger-kilometres combine how many people travel with how far they go. Visitors count too, so dividing by population does not measure the average resident’s personal train journeys.",
+      "periodLabel": "2025",
+      "sourceKeys": [
+        "curated-2026-12-20/CURATED-WORLD-004/q1"
+      ],
+      "sourceVersions": {
+        "curated-2026-12-20/CURATED-WORLD-004/q1": "4ac9e13f47d6560eb2b9f0a85c079debef28991dd05b8a26f47be213dc1e9499"
+      }
+    },
+    {
+      "totalMeasure": false,
+      "type": "choice",
+      "answer": "Railway lines that are electrified",
+      "rows": [
+        [
+          "🇮🇪",
+          "Ireland",
+          "2.6%",
+          1
+        ],
+        [
+          "🇨🇭",
+          "Switzerland",
+          "99.8%",
+          2
+        ],
+        [
+          "🇱🇺",
+          "Luxembourg",
+          "96.7%",
+          3
+        ],
+        [
+          "🇧🇪",
+          "Belgium",
+          "88.0%",
+          4
+        ],
+        [
+          "🇨🇿",
+          "Czechia",
+          "34.4%",
+          5
+        ],
+        [
+          "🇳🇱",
+          "Netherlands",
+          "74.4%",
+          6
+        ],
+        [
+          "🇦🇹",
+          "Austria",
+          "74.0%",
+          7
+        ],
+        [
+          "🇩🇰",
+          "Denmark",
+          "35.4%",
+          8
+        ],
+        [
+          "🇵🇱",
+          "Poland",
+          "62.2%",
+          9
+        ],
+        [
+          "🇵🇹",
+          "Portugal",
+          "70.9%",
+          10
+        ]
+      ],
+      "year": "2024",
+      "source": "https://ec.europa.eu/eurostat/statistics-explained/index.php?title=Characteristics_of_the_railway_network_in_Europe",
+      "attribution": "Eurostat / European Commission",
+      "detail": "The share of each country’s railway route length that is electrified, using 2024 observations. Ireland and Switzerland are estimates. Route length differs from track length: parallel tracks do not double the route.",
+      "indicatorCode": "REQUESTED.electrified_railway_share",
+      "options": [
+        "Railway lines that are electrified",
+        "Railway lines with two or more tracks",
+        "Residents holding a rail season pass",
+        "Passenger trains arriving on time"
+      ],
+      "questionNote": "Rail transport · percentage",
+      "unitFormat": {
+        "prefix": "",
+        "suffix": "",
+        "hideInQuestion": false
+      },
+      "metricFamily": "rail-travel",
+      "sourceScope": "world",
+      "sourceMetric": "electrified_railway_share",
+      "rankingTitle": "Railway lines that are electrified",
+      "clueSample": true,
+      "explanation": "Almost all Swiss lines are electrified, while Ireland’s electric network is a small part of its railway. That is different from how many tracks a route has or whether a particular train is on time.",
+      "tidbit": "Route length counts a railway corridor once even when it has parallel tracks. Electrification is another property: almost all Swiss routes are electrified, compared with a small share of Ireland’s network.",
+      "periodLabel": "2024",
+      "sourceKeys": [
+        "curated-2026-12-20/CURATED-WORLD-004/q2"
+      ],
+      "sourceVersions": {
+        "curated-2026-12-20/CURATED-WORLD-004/q2": "f2118657168b2eea9f56a0b16ec93f22a5d432bb7ee918638c891c9f81befdac"
+      }
+    },
+    {
+      "totalMeasure": false,
+      "type": "free",
+      "answer": "Which does not normally run on a fixed track?",
+      "rows": [
+        [
+          "",
+          "Metro train",
+          "Rail-borne",
+          1
+        ],
+        [
+          "",
+          "Tram",
+          "Rail-borne",
+          2
+        ],
+        [
+          "",
+          "High-speed train",
+          "Rail-borne",
+          3
+        ],
+        [
+          "",
+          "Steam train",
+          "Rail-borne",
+          4
+        ]
+      ],
+      "year": "Reference vehicle types",
+      "source": "https://archive.unescwa.org/sites/www.unescwa.org/files/u593/ece_glossary_of_transport_statistics.pdf",
+      "attribution": "Eurostat / UN / International Transport Forum",
+      "detail": "A trolleybus takes electrical power from overhead wires but runs on the road rather than rails. Metro, tram, high-speed and steam trains are rail-borne. The power source does not decide whether a vehicle runs on a railway.",
+      "indicatorCode": "REQUESTED.railborne_vehicle_group",
+      "options": [
+        "Which does not normally run on a fixed track?"
+      ],
+      "questionNote": "",
+      "unitFormat": {
+        "prefix": "",
+        "suffix": "",
+        "hideInQuestion": false
+      },
+      "metricFamily": "rail-travel",
+      "sourceScope": "world",
+      "sourceMetric": "railborne_vehicle_group",
+      "rankingTitle": "Which does not normally run on a fixed track?",
+      "clueSample": false,
+      "explanation": "A trolleybus takes electrical power from overhead wires but runs on the road rather than rails. Metro, tram, high-speed and steam trains are rail-borne. The power source does not decide whether a vehicle runs on a railway.",
+      "comparisonPrompt": "Which does not normally run on a fixed track?",
+      "oddRule": "Which does not normally run on a fixed track?",
+      "oddOut": {
+        "flag": "",
+        "country": "Trolleybus",
+        "value": "Road vehicle",
+        "rank": null
+      },
+      "tidbit": "Overhead wires do not turn a road vehicle into a train. A trolleybus takes power from wires but uses road wheels, while the other four vehicles run on fixed tracks.",
+      "periodLabel": "Vehicle reference"
+    },
+    {
+      "totalMeasure": false,
+      "type": "free",
+      "answer": "High-speed rail · the ten longest networks",
+      "rows": [
+        [
+          "🇨🇳",
+          "China",
+          "47,803 km",
+          1
+        ],
+        [
+          "🇪🇸",
+          "Spain",
+          "3,993 km",
+          2
+        ],
+        [
+          "🇯🇵",
+          "Japan",
+          "3,272 km",
+          3
+        ],
+        [
+          "🇫🇷",
+          "France",
+          "2,760 km",
+          4
+        ],
+        [
+          "🇩🇪",
+          "Germany",
+          "1,941 km",
+          5
+        ],
+        [
+          "🇹🇷",
+          "Turkey",
+          "1,232 km",
+          6
+        ],
+        [
+          "🇫🇮",
+          "Finland",
+          "1,120 km",
+          7
+        ],
+        [
+          "🇮🇹",
+          "Italy",
+          "1,097 km",
+          8
+        ],
+        [
+          "🇸🇪",
+          "Sweden",
+          "895 km",
+          9
+        ],
+        [
+          "🇰🇷",
+          "South Korea",
+          "874 km",
+          10
+        ]
+      ],
+      "year": "31 December 2024 · published May 2026",
+      "source": "https://uic.org/medias/high-speed-lines",
+      "attribution": "International Union of Railways (UIC)",
+      "detail": "UIC’s published table ranks operating high-speed railway networks at 31 December 2024. It includes qualifying upgraded lines. South Korea is tenth at 874 km; the United States is next at 735 km. Planned lines do not count.",
+      "indicatorCode": "REQUESTED.uic_operational_high_speed_networks",
+      "options": [
+        "High-speed rail · the ten longest networks"
+      ],
+      "questionNote": "",
+      "unitFormat": {
+        "prefix": "",
+        "suffix": "",
+        "hideInQuestion": false
+      },
+      "metricFamily": "rail-travel",
+      "sourceScope": "world",
+      "sourceMetric": "uic_operational_high_speed_networks",
+      "rankingTitle": "High-speed rail · the ten longest networks",
+      "clueSample": false,
+      "explanation": "Ranked from the complete UIC high-speed-lines table, using only the In operation column. The cutoff is South Korea 874 km; United States 735 km is next. UIC’s definition includes qualifying upgraded lines, so this is not simply a list of newly built 250 km/h lines. Continents use UN M49: Türkiye is in Asia. The table’s rounded regional/total sums differ by 1 km from the sum of displayed country rows; individual-row ranking and cutoff are unaffected.",
+      "boardLimit": 10,
+      "hideBoardValues": true,
+      "suggestions": false,
+      "boardTitle": "High-speed rail · the ten longest networks",
+      "boardContext": "Name five of the ten countries with the most high-speed railway in operation in UIC’s latest published table. Network at 31 December 2024; May 2026 release. UIC definitions; construction/plans excluded.",
+      "assistData": {
+        "source": "https://uic.org/medias/high-speed-lines",
+        "year": "31 December2024 · published May2026",
+        "geographySource": "https://unstats.un.org/unsd/methodology/m49/overview/",
+        "countries": {
+          "CN": {
+            "name": "China",
+            "continent": "Asia",
+            "rank": 1
+          },
+          "ES": {
+            "name": "Spain",
+            "continent": "Europe",
+            "rank": 2
+          },
+          "JP": {
+            "name": "Japan",
+            "continent": "Asia",
+            "rank": 3
+          },
+          "FR": {
+            "name": "France",
+            "continent": "Europe",
+            "rank": 4
+          },
+          "DE": {
+            "name": "Germany",
+            "continent": "Europe",
+            "rank": 5
+          },
+          "TR": {
+            "name": "Turkey",
+            "continent": "Asia",
+            "rank": 6
+          },
+          "FI": {
+            "name": "Finland",
+            "continent": "Europe",
+            "rank": 7
+          },
+          "IT": {
+            "name": "Italy",
+            "continent": "Europe",
+            "rank": 8
+          },
+          "SE": {
+            "name": "Sweden",
+            "continent": "Europe",
+            "rank": 9
+          },
+          "KR": {
+            "name": "South Korea",
+            "continent": "Asia",
+            "rank": 10
+          },
+          "US": {
+            "name": "United States",
+            "continent": "North America",
+            "rank": 11
+          },
+          "SA": {
+            "name": "Saudi Arabia",
+            "continent": "Asia",
+            "rank": 12
+          },
+          "AT": {
+            "name": "Austria",
+            "continent": "Europe",
+            "rank": 13
+          },
+          "PL": {
+            "name": "Poland",
+            "continent": "Europe",
+            "rank": 14
+          },
+          "BE": {
+            "name": "Belgium",
+            "continent": "Europe",
+            "rank": 15
+          },
+          "MA": {
+            "name": "Morocco",
+            "continent": "Africa",
+            "rank": 16
+          },
+          "CH": {
+            "name": "Switzerland",
+            "continent": "Europe",
+            "rank": 17
+          },
+          "ID": {
+            "name": "Indonesia",
+            "continent": "Asia",
+            "rank": 18
+          },
+          "GB": {
+            "name": "United Kingdom",
+            "continent": "Europe",
+            "rank": 19
+          },
+          "NL": {
+            "name": "Netherlands",
+            "continent": "Europe",
+            "rank": 20
+          },
+          "RS": {
+            "name": "Serbia",
+            "continent": "Europe",
+            "rank": 21
+          },
+          "DK": {
+            "name": "Denmark",
+            "continent": "Europe",
+            "rank": 22
+          }
+        }
+      },
+      "tidbit": "A high-speed network table can include upgraded conventional lines as well as newly built lines. UIC’s definition puts South Korea just above the United States at this cutoff.",
+      "periodLabel": "31 Dec 2024 · May 2026 release",
+      "sourceKeys": [
+        "curated-2026-12-20/CURATED-WORLD-004/q5"
+      ],
+      "sourceVersions": {
+        "curated-2026-12-20/CURATED-WORLD-004/q5": "97933f5fe7b201a7c1bf6314be98258c7c5d570ba2616f5d0a91e456457fc486"
+      }
+    },
+    {
+      "totalMeasure": false,
+      "type": "ranking",
+      "answer": "Rail route length",
+      "rows": [
+        [
+          "",
+          "Moscow–Vladivostok",
+          "9,288 km",
+          1
+        ],
+        [
+          "",
+          "Sydney–Perth",
+          "4,352 km",
+          2
+        ],
+        [
+          "",
+          "Adelaide–Darwin",
+          "2,979 km",
+          3
+        ],
+        [
+          "",
+          "Zermatt–St Moritz",
+          "291 km",
+          4
+        ]
+      ],
+      "year": "Published route references checked 2026",
+      "source": "https://history.mintrans.ru/metro/zt-objects.html",
+      "attribution": "Published operator route guides",
+      "detail": "The Trans-Siberian route from Moscow to Vladivostok is about 9,288 km; the Indian Pacific from Sydney to Perth is 4,352 km; The Ghan from Adelaide to Darwin is 2,979 km; the Glacier Express from Zermatt to St Moritz is 291 km. These are published route distances.",
+      "indicatorCode": "REQUESTED.named_rail_route_distance",
+      "options": [
+        "Named rail routes · longest first"
+      ],
+      "questionNote": "Selected reference values · Rail route length",
+      "unitFormat": {
+        "prefix": "",
+        "suffix": "",
+        "hideInQuestion": false
+      },
+      "metricFamily": "rail-travel",
+      "sourceScope": "world",
+      "sourceMetric": "named_rail_route_distance",
+      "rankingTitle": "Rail route length",
+      "clueSample": false,
+      "explanation": "Published end-to-end route distances: Trans-Siberian Moscow–Vladivostok 9,288.2 km; Indian Pacific Sydney–Perth 4,352 km; The Ghan Adelaide–Darwin 2,979 km; Glacier Express Zermatt–St Moritz 291 km. These compare the named standard route, not a timetable duration or every detour an excursion may take.",
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "contextPeriod": "Published route references checked 2026",
+      "sourceLinks": [
+        {
+          "label": "Moscow–Vladivostok",
+          "url": "https://history.mintrans.ru/metro/zt-objects.html"
+        },
+        {
+          "label": "Sydney–Perth",
+          "url": "https://www.journeybeyondrail.com.au/indian-pacific-experience/"
+        },
+        {
+          "label": "Adelaide–Darwin",
+          "url": "https://www.journeybeyondrail.com.au/news/the-journey-is-the-destination/"
+        },
+        {
+          "label": "Zermatt–St Moritz",
+          "url": "https://www.glacierexpress.ch/en/about-us"
+        }
+      ],
+      "tidbit": "Australia’s two named cross-country journeys cover different directions: Sydney–Perth runs east–west, while Adelaide–Darwin runs north–south. Both greatly exceed the Alpine Glacier Express route.",
+      "prompt": "Rank these named routes by distance, longest first.",
+      "clue": "Rank these named routes by distance, longest first.",
+      "rankingPrompt": "Rank these named routes by distance, longest first.",
+      "periodLabel": "Route references · checked 2026",
+      "evidenceSources": [
+        {
+          "label": "Moscow–Vladivostok",
+          "url": "https://history.mintrans.ru/metro/zt-objects.html"
+        },
+        {
+          "label": "Sydney–Perth",
+          "url": "https://www.journeybeyondrail.com.au/indian-pacific-experience/"
+        },
+        {
+          "label": "Adelaide–Darwin",
+          "url": "https://www.journeybeyondrail.com.au/news/the-journey-is-the-destination/"
+        },
+        {
+          "label": "Zermatt–St Moritz",
+          "url": "https://www.glacierexpress.ch/en/about-us"
+        }
+      ],
+      "sourceKeys": [
+        "curated-2026-12-20/CURATED-WORLD-004/q4"
+      ],
+      "sourceVersions": {
+        "curated-2026-12-20/CURATED-WORLD-004/q4": "457b9b7273db5efeadd440e47ef3a18251be3d8ee9e06c521b915bfd53ace63c"
+      }
+    }
+  ],
+  "countryGames": {
+    "oddOneOut": {
+      "totalMeasure": false,
+      "type": "odd-one-out",
+      "answer": "Which does not normally run on a fixed track?",
+      "rows": [
+        [
+          "",
+          "Metro train",
+          "Rail-borne",
+          1
+        ],
+        [
+          "",
+          "Tram",
+          "Rail-borne",
+          2
+        ],
+        [
+          "",
+          "High-speed train",
+          "Rail-borne",
+          3
+        ],
+        [
+          "",
+          "Steam train",
+          "Rail-borne",
+          4
+        ]
+      ],
+      "year": "Reference vehicle types",
+      "source": "https://archive.unescwa.org/sites/www.unescwa.org/files/u593/ece_glossary_of_transport_statistics.pdf",
+      "attribution": "Eurostat / UN / International Transport Forum",
+      "detail": "A trolleybus takes electrical power from overhead wires but runs on the road rather than rails. Metro, tram, high-speed and steam trains are rail-borne. The power source does not decide whether a vehicle runs on a railway.",
+      "indicatorCode": "REQUESTED.railborne_vehicle_group",
+      "options": [
+        "Which does not normally run on a fixed track?"
+      ],
+      "questionNote": "",
+      "unitFormat": {
+        "prefix": "",
+        "suffix": "",
+        "hideInQuestion": false
+      },
+      "metricFamily": "rail-travel",
+      "sourceScope": "world",
+      "sourceMetric": "railborne_vehicle_group",
+      "rankingTitle": "Which does not normally run on a fixed track?",
+      "clueSample": false,
+      "explanation": "A trolleybus takes electrical power from overhead wires but runs on the road rather than rails. Metro, tram, high-speed and steam trains are rail-borne. The power source does not decide whether a vehicle runs on a railway.",
+      "comparisonPrompt": "Which does not normally run on a fixed track?",
+      "oddRule": "Which does not normally run on a fixed track?",
+      "oddOut": {
+        "flag": "",
+        "country": "Trolleybus",
+        "value": "Road vehicle",
+        "rank": null
+      },
+      "tidbit": "Overhead wires do not turn a road vehicle into a train. A trolleybus takes power from wires but uses road wheels, while the other four vehicles run on fixed tracks.",
+      "periodLabel": "Vehicle reference",
+      "sourceKeys": [
+        "curated-2026-12-20/CURATED-WORLD-004/q3"
+      ],
+      "sourceVersions": {
+        "curated-2026-12-20/CURATED-WORLD-004/q3": "139760ff7c962825448c39141bacac0841c6f643292a380f1e5b439a301b9845"
+      }
+    }
+  },
+  "category": "world",
+  "gameFamily": "country",
+  "editorialNotes": "Keep the coherent rail version with contrasting Swiss/Irish clues, a wire-versus-track distinction, recognizable long-distance routes and a complete UIC operating-network cutoff. Both openers have ten examples; the ending has no early answer leaks. UIC table is31December2024, releasedMay2026, rather than a pretend2026 network measurement."
+}

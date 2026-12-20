@@ -1,0 +1,312 @@
+{
+  "id": "MLB-PIRATES-2016-2026",
+  "revision": 3,
+  "theme": "Pirates, 2016–2026",
+  "entity": "player",
+  "entities": "players",
+  "playerCatalog": "players/mlb-pirates-2016-2026.json",
+  "questions": [
+    {
+      "type": "choice",
+      "answer": "Home runs",
+      "rows": [
+        [
+          "",
+          "Josh Bell",
+          "86"
+        ],
+        [
+          "",
+          "Starling Marte",
+          "59"
+        ],
+        [
+          "",
+          "Adam Frazier",
+          "42"
+        ]
+      ],
+      "year": 2026,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=byDateRange&group=hitting&startDate=2016-01-01&endDate=2026-12-31&teamId=134&sportIds=1&gameType=R&limit=5000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "questionNote": "Pirates only · 2016–2026 regular seasons",
+      "detail": "Pirates only · 2016–2026 regular seasons · Only production for this franchise in these seasons; other clubs and postseason games are excluded.",
+      "options": [
+        "Home runs",
+        "Stolen bases",
+        "Doubles",
+        "Walks"
+      ],
+      "sourceQuery": "mlb-pirates-2016-2026-hitting",
+      "statKey": "homeRuns",
+      "playerIds": [
+        605137,
+        516782,
+        624428
+      ],
+      "sourceArtifact": "drafts/requested-themes-2026-12-19/sources/mlb/mlb-pirates-2016-2026-hitting.json.gz",
+      "alternativeStats": {
+        "stolenBases": [
+          4,
+          126,
+          32
+        ],
+        "doubles": [
+          105,
+          104,
+          129
+        ],
+        "baseOnBalls": [
+          260,
+          103,
+          186
+        ]
+      }
+    },
+    {
+      "type": "choice",
+      "answer": "Losses",
+      "rows": [
+        [
+          "",
+          "Joe Musgrove",
+          "26"
+        ],
+        [
+          "",
+          "Richard Rodríguez",
+          "12"
+        ],
+        [
+          "",
+          "Chris Stratton",
+          "7"
+        ]
+      ],
+      "year": 2026,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=byDateRange&group=pitching&startDate=2016-01-01&endDate=2026-12-31&teamId=134&sportIds=1&gameType=R&limit=5000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "questionNote": "Pirates only · 2016–2026 regular seasons",
+      "detail": "Pirates only · 2016–2026 regular seasons · Only production for this franchise in these seasons; other clubs and postseason games are excluded.",
+      "options": [
+        "Losses",
+        "Saves",
+        "Wins",
+        "Starts"
+      ],
+      "sourceQuery": "mlb-pirates-2016-2026-pitching",
+      "statKey": "p_losses",
+      "playerIds": [
+        605397,
+        593144,
+        608717
+      ],
+      "alternativeStats": {
+        "p_saves": [
+          0,
+          19,
+          10
+        ],
+        "p_wins": [
+          18,
+          15,
+          15
+        ],
+        "p_gamesStarted": [
+          58,
+          0,
+          1
+        ]
+      },
+      "sourceArtifact": "drafts/requested-themes-2026-12-19/sources/mlb/mlb-pirates-2016-2026-pitching.json.gz"
+    },
+    {
+      "type": "odd-one-out",
+      "answer": "Strikeouts",
+      "rows": [
+        [
+          "",
+          "David Bednar",
+          "335"
+        ],
+        [
+          "",
+          "Johan Oviedo",
+          "228"
+        ],
+        [
+          "",
+          "Kyle Crick",
+          "154"
+        ],
+        [
+          "",
+          "Bryse Wilson",
+          "102"
+        ]
+      ],
+      "year": 2026,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=byDateRange&group=pitching&startDate=2016-01-01&endDate=2026-12-31&teamId=134&sportIds=1&gameType=R&limit=5000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "questionNote": "Pirates only · 2016–2026 regular seasons",
+      "detail": "Pirates only · 2016–2026 regular seasons · Only production for this franchise in these seasons; other clubs and postseason games are excluded.",
+      "options": [],
+      "sourceQuery": "mlb-pirates-2016-2026-pitching",
+      "statKey": "p_strikeOuts",
+      "playerIds": [
+        670280,
+        670912,
+        605195,
+        669060
+      ],
+      "oddPrompt": "Who had the fewest?",
+      "oddThreshold": "102",
+      "oddOut": {
+        "country": "Jeff Locke",
+        "flag": "",
+        "value": "73",
+        "rank": 5
+      },
+      "oddPlayerId": 502046,
+      "entityPlural": "players",
+      "sourceArtifact": "drafts/requested-themes-2026-12-19/sources/mlb/mlb-pirates-2016-2026-pitching.json.gz",
+      "comparisonPrompt": "Who had the fewest?",
+      "comparisonOrderLabel": "Highest to lowest"
+    },
+    {
+      "type": "ranking",
+      "answer": "Home runs",
+      "rows": [
+        [
+          "",
+          "Bryan Reynolds",
+          "155"
+        ],
+        [
+          "",
+          "Andrew McCutchen",
+          "97"
+        ],
+        [
+          "",
+          "Ke'Bryan Hayes",
+          "39"
+        ],
+        [
+          "",
+          "Spencer Horwitz",
+          "21"
+        ]
+      ],
+      "year": 2026,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=byDateRange&group=hitting&startDate=2016-01-01&endDate=2026-12-31&teamId=134&sportIds=1&gameType=R&limit=5000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "questionNote": "Pirates only · 2016–2026 regular seasons",
+      "detail": "Pirates only · 2016–2026 regular seasons · Only production for this franchise in these seasons; other clubs and postseason games are excluded.",
+      "options": [],
+      "sourceQuery": "mlb-pirates-2016-2026-hitting",
+      "statKey": "homeRuns",
+      "playerIds": [
+        668804,
+        457705,
+        663647,
+        687462
+      ],
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "rankingTitle": "Home runs · Pirates only · 2016–2026 regular seasons",
+      "rankingPrompt": "Rank from highest to lowest",
+      "sourceArtifact": "drafts/requested-themes-2026-12-19/sources/mlb/mlb-pirates-2016-2026-hitting.json.gz"
+    },
+    {
+      "type": "country-board",
+      "answer": "Wins",
+      "rows": [
+        [
+          "",
+          "Mitch Keller",
+          "48",
+          1
+        ],
+        [
+          "",
+          "Paul Skenes",
+          "31",
+          2
+        ],
+        [
+          "",
+          "Trevor Williams",
+          "31",
+          2
+        ],
+        [
+          "",
+          "Jameson Taillon",
+          "29",
+          4
+        ],
+        [
+          "",
+          "Chad Kuhl",
+          "25",
+          5
+        ],
+        [
+          "",
+          "Iván Nova",
+          "25",
+          5
+        ],
+        [
+          "",
+          "Carmen Mlodzinski",
+          "21",
+          7
+        ],
+        [
+          "",
+          "Gerrit Cole",
+          "19",
+          8
+        ]
+      ],
+      "year": 2026,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=byDateRange&group=pitching&startDate=2016-01-01&endDate=2026-12-31&teamId=134&sportIds=1&gameType=R&limit=5000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "questionNote": "Pirates only · 2016–2026 regular seasons",
+      "detail": "Pirates only · 2016–2026 regular seasons · Only production for this franchise in these seasons; other clubs and postseason games are excluded.",
+      "options": [],
+      "sourceQuery": "mlb-pirates-2016-2026-pitching",
+      "statKey": "p_wins",
+      "playerIds": [
+        656605,
+        694973,
+        592866,
+        592791,
+        641771,
+        467100,
+        669387,
+        543037
+      ],
+      "boardLimit": 8,
+      "boardTitle": "Top 8 Pirates players · wins · Pirates only · 2016–2026 regular seasons",
+      "prompt": "Name up to five of the top 8 Pirates players for wins in 2016–2026.",
+      "suggestions": false,
+      "entityPlural": "players",
+      "maxGuesses": 5,
+      "boardHintNote": "All ties at the cutoff are included.",
+      "sourceArtifact": "drafts/requested-themes-2026-12-19/sources/mlb/mlb-pirates-2016-2026-pitching.json.gz"
+    }
+  ],
+  "aliases": {
+    "alfonso rivas": "alfonso rivas iii",
+    "duane underwood": "duane underwood jr",
+    "rafael flores": "rafael flores jr",
+    "troy stokes": "troy stokes jr"
+  }
+}

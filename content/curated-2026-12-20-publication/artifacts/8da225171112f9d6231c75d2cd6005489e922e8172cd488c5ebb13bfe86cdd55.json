@@ -1,0 +1,307 @@
+{
+  "id": "MLB-ROCKIES-2016-2026",
+  "revision": 3,
+  "theme": "Rockies, 2016–2026",
+  "entity": "player",
+  "entities": "players",
+  "playerCatalog": "players/mlb-rockies-2016-2026.json",
+  "questions": [
+    {
+      "type": "choice",
+      "answer": "Doubles",
+      "rows": [
+        [
+          "",
+          "Nolan Arenado",
+          "156"
+        ],
+        [
+          "",
+          "Raimel Tapia",
+          "71"
+        ],
+        [
+          "",
+          "Brenton Doyle",
+          "68"
+        ]
+      ],
+      "year": 2026,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=byDateRange&group=hitting&startDate=2016-01-01&endDate=2026-12-31&teamId=115&sportIds=1&gameType=R&limit=5000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "questionNote": "Rockies only · 2016–2026 regular seasons",
+      "detail": "Rockies only · 2016–2026 regular seasons · Only production for this franchise in these seasons; other clubs and postseason games are excluded.",
+      "options": [
+        "Doubles",
+        "Home runs",
+        "Stolen bases",
+        "Walks"
+      ],
+      "sourceQuery": "mlb-rockies-2016-2026-hitting",
+      "statKey": "doubles",
+      "playerIds": [
+        571448,
+        606132,
+        686668
+      ],
+      "alternativeStats": {
+        "homeRuns": [
+          165,
+          19,
+          49
+        ],
+        "stolenBases": [
+          10,
+          45,
+          79
+        ],
+        "baseOnBalls": [
+          280,
+          87,
+          110
+        ]
+      },
+      "sourceArtifact": "drafts/requested-themes-2026-12-19/sources/mlb/mlb-rockies-2016-2026-hitting.json.gz"
+    },
+    {
+      "type": "choice",
+      "answer": "Starts",
+      "rows": [
+        [
+          "",
+          "Kyle Freeland",
+          "257"
+        ],
+        [
+          "",
+          "Jon Gray",
+          "142"
+        ],
+        [
+          "",
+          "Wade Davis",
+          "0"
+        ]
+      ],
+      "year": 2026,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=byDateRange&group=pitching&startDate=2016-01-01&endDate=2026-12-31&teamId=115&sportIds=1&gameType=R&limit=5000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "questionNote": "Rockies only · 2016–2026 regular seasons",
+      "detail": "Rockies only · 2016–2026 regular seasons · Only production for this franchise in these seasons; other clubs and postseason games are excluded.",
+      "options": [
+        "Wins",
+        "Losses",
+        "Starts",
+        "Saves"
+      ],
+      "sourceQuery": "mlb-rockies-2016-2026-pitching",
+      "statKey": "p_gamesStarted",
+      "playerIds": [
+        607536,
+        592351,
+        451584
+      ],
+      "sourceArtifact": "drafts/requested-themes-2026-12-19/sources/mlb/mlb-rockies-2016-2026-pitching.json.gz",
+      "alternativeStats": {
+        "p_wins": [
+          69,
+          53,
+          4
+        ],
+        "p_losses": [
+          102,
+          47,
+          13
+        ],
+        "p_saves": [
+          0,
+          0,
+          60
+        ]
+      }
+    },
+    {
+      "type": "odd-one-out",
+      "answer": "Home runs",
+      "rows": [
+        [
+          "",
+          "Charlie Blackmon",
+          "182"
+        ],
+        [
+          "",
+          "Nolan Arenado",
+          "165"
+        ],
+        [
+          "",
+          "Trevor Story",
+          "158"
+        ],
+        [
+          "",
+          "Ryan McMahon",
+          "140"
+        ]
+      ],
+      "year": 2026,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=byDateRange&group=hitting&startDate=2016-01-01&endDate=2026-12-31&teamId=115&sportIds=1&gameType=R&limit=5000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "questionNote": "Rockies only · 2016–2026 regular seasons",
+      "detail": "Rockies only · 2016–2026 regular seasons · Only production for this franchise in these seasons; other clubs and postseason games are excluded.",
+      "options": [],
+      "sourceQuery": "mlb-rockies-2016-2026-hitting",
+      "statKey": "homeRuns",
+      "playerIds": [
+        453568,
+        571448,
+        596115,
+        641857
+      ],
+      "oddPrompt": "Who had the fewest?",
+      "oddThreshold": "140",
+      "oddOut": {
+        "country": "DJ LeMahieu",
+        "flag": "",
+        "value": "34",
+        "rank": 5
+      },
+      "oddPlayerId": 518934,
+      "entityPlural": "players",
+      "sourceArtifact": "drafts/requested-themes-2026-12-19/sources/mlb/mlb-rockies-2016-2026-hitting.json.gz",
+      "comparisonPrompt": "Who had the fewest?",
+      "comparisonOrderLabel": "Highest to lowest"
+    },
+    {
+      "type": "ranking",
+      "answer": "Strikeouts",
+      "rows": [
+        [
+          "",
+          "Kyle Freeland",
+          "1,052"
+        ],
+        [
+          "",
+          "Jon Gray",
+          "809"
+        ],
+        [
+          "",
+          "Tyler Anderson",
+          "367"
+        ],
+        [
+          "",
+          "Jeff Hoffman",
+          "197"
+        ]
+      ],
+      "year": 2026,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=byDateRange&group=pitching&startDate=2016-01-01&endDate=2026-12-31&teamId=115&sportIds=1&gameType=R&limit=5000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "questionNote": "Rockies only · 2016–2026 regular seasons",
+      "detail": "Rockies only · 2016–2026 regular seasons · Only production for this franchise in these seasons; other clubs and postseason games are excluded.",
+      "options": [],
+      "sourceQuery": "mlb-rockies-2016-2026-pitching",
+      "statKey": "p_strikeOuts",
+      "playerIds": [
+        607536,
+        592351,
+        542881,
+        656546
+      ],
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "rankingTitle": "Strikeouts · Rockies only · 2016–2026 regular seasons",
+      "rankingPrompt": "Rank from highest to lowest",
+      "sourceArtifact": "drafts/requested-themes-2026-12-19/sources/mlb/mlb-rockies-2016-2026-pitching.json.gz"
+    },
+    {
+      "type": "country-board",
+      "answer": "Wins",
+      "rows": [
+        [
+          "",
+          "Kyle Freeland",
+          "69",
+          1
+        ],
+        [
+          "",
+          "Germán Márquez",
+          "68",
+          2
+        ],
+        [
+          "",
+          "Jon Gray",
+          "53",
+          3
+        ],
+        [
+          "",
+          "Antonio Senzatela",
+          "52",
+          4
+        ],
+        [
+          "",
+          "Austin Gomber",
+          "28",
+          5
+        ],
+        [
+          "",
+          "Chad Bettis",
+          "22",
+          6
+        ],
+        [
+          "",
+          "Daniel Bard",
+          "21",
+          7
+        ],
+        [
+          "",
+          "Tyler Chatwood",
+          "20",
+          8
+        ]
+      ],
+      "year": 2026,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=byDateRange&group=pitching&startDate=2016-01-01&endDate=2026-12-31&teamId=115&sportIds=1&gameType=R&limit=5000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "questionNote": "Rockies only · 2016–2026 regular seasons",
+      "detail": "Rockies only · 2016–2026 regular seasons · Only production for this franchise in these seasons; other clubs and postseason games are excluded.",
+      "options": [],
+      "sourceQuery": "mlb-rockies-2016-2026-pitching",
+      "statKey": "p_wins",
+      "playerIds": [
+        607536,
+        608566,
+        592351,
+        622608,
+        596295,
+        518452,
+        453268,
+        543022
+      ],
+      "boardLimit": 8,
+      "boardTitle": "Top 8 Rockies players · wins · Rockies only · 2016–2026 regular seasons",
+      "prompt": "Name up to five of the top 8 Rockies players for wins in 2016–2026.",
+      "suggestions": false,
+      "entityPlural": "players",
+      "maxGuesses": 5,
+      "boardHintNote": "All ties at the cutoff are included.",
+      "sourceArtifact": "drafts/requested-themes-2026-12-19/sources/mlb/mlb-rockies-2016-2026-pitching.json.gz"
+    }
+  ],
+  "aliases": {}
+}

@@ -1,0 +1,533 @@
+{
+  "id": "LOCAL-COUNTRY13",
+  "revision": 2,
+  "gameFamily": "country",
+  "theme": "The European Union",
+  "entity": "country",
+  "entities": "countries",
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "What happened in each country in the year shown?",
+      "answer": "First year using euro cash",
+      "questionNote": "",
+      "options": [
+        "First year using euro cash",
+        "Year of EU entry",
+        "Year of UN entry",
+        "First Olympic Games hosted"
+      ],
+      "rows": [
+        [
+          "🇩🇪",
+          "Germany",
+          "2002"
+        ],
+        [
+          "🇧🇬",
+          "Bulgaria",
+          "2026"
+        ],
+        [
+          "🇫🇷",
+          "France",
+          "2002"
+        ],
+        [
+          "🇮🇹",
+          "Italy",
+          "2002"
+        ],
+        [
+          "🇬🇷",
+          "Greece",
+          "2002"
+        ],
+        [
+          "🇭🇷",
+          "Croatia",
+          "2023"
+        ]
+      ],
+      "source": "https://www.ecb.europa.eu/euro/changeover/2002/html/index.ga.html",
+      "attribution": "ecb.europa.eu",
+      "detail": "Bulgaria has the highest figure in this sample; Germany has the lowest. the common 2002 launch followed by later adopters.",
+      "year": "Through 2026",
+      "evidenceSources": [
+        {
+          "url": "https://european-union.europa.eu/institutions-law-budget/euro/countries-using-euro_en",
+          "label": "european-union.europa.eu"
+        }
+      ],
+      "hideRows": false,
+      "clueSample": true,
+      "clue": "What happened in each country in the year shown?",
+      "visibleRows": 4
+    },
+    {
+      "type": "choice",
+      "prompt": "What do these numbers show for each country (2024)?",
+      "answer": "Adults with a financial or mobile money account",
+      "questionNote": "",
+      "options": [
+        "Adults with a financial or mobile money account",
+        "People in cities",
+        "Workers in services",
+        "Land used for farming"
+      ],
+      "rows": [
+        [
+          "🇮🇹",
+          "Italy",
+          "86.0%"
+        ],
+        [
+          "🇫🇷",
+          "France",
+          "99.2%"
+        ],
+        [
+          "🇩🇪",
+          "Germany",
+          "98.3%"
+        ],
+        [
+          "🇧🇪",
+          "Belgium",
+          "98.2%"
+        ],
+        [
+          "🇳🇱",
+          "Netherlands",
+          "99.2%"
+        ],
+        [
+          "🇮🇪",
+          "Ireland",
+          "98.3%"
+        ],
+        [
+          "🇪🇸",
+          "Spain",
+          "98.4%"
+        ],
+        [
+          "🇵🇹",
+          "Portugal",
+          "91.4%"
+        ]
+      ],
+      "source": "https://data.worldbank.org/indicator/FX.OWN.TOTL.ZS?end=2024&start=2024",
+      "attribution": "data.worldbank.org",
+      "detail": "France has the highest figure in this sample; Italy has the lowest. access to banking, including accounts on a mobile phone.",
+      "year": "2024",
+      "evidenceSources": [],
+      "hideRows": false,
+      "clueSample": true,
+      "clue": "What do these numbers show for each country (2024)?",
+      "visibleRows": 4
+    },
+    {
+      "type": "odd-one-out",
+      "prompt": "Four use the euro as their national currency. Which is the odd one out?",
+      "answer": "Four use the euro as their national currency.",
+      "questionNote": "",
+      "options": [],
+      "rows": [
+        [
+          "🇮🇪",
+          "Ireland",
+          "Fits"
+        ],
+        [
+          "🇫🇮",
+          "Finland",
+          "Fits"
+        ],
+        [
+          "🇭🇷",
+          "Croatia",
+          "Fits"
+        ],
+        [
+          "🇬🇷",
+          "Greece",
+          "Fits"
+        ]
+      ],
+      "source": "https://github.com/mledoze/countries",
+      "attribution": "github.com",
+      "detail": "Sweden is in the EU but still uses the krona. Croatia adopted the euro in 2023.",
+      "year": "",
+      "evidenceSources": [
+        {
+          "url": "https://api.worldbank.org/v2/country?format=json&per_page=400",
+          "label": "api.worldbank.org · 2"
+        },
+        {
+          "url": "https://european-union.europa.eu/institutions-law-budget/euro/countries-using-euro_en",
+          "label": "european-union.europa.eu · 3"
+        },
+        {
+          "url": "https://european-union.europa.eu/institutions-law-budget/euro/countries-using-euro_en",
+          "label": "european-union.europa.eu · 4"
+        },
+        {
+          "url": "https://enlargement.ec.europa.eu/enlargement-policy/history-enlargement-6-27-members_en",
+          "label": "enlargement.ec.europa.eu · 5"
+        }
+      ],
+      "oddOut": {
+        "country": "Sweden",
+        "flag": "🇸🇪",
+        "value": "Exception"
+      },
+      "oddRule": true,
+      "comparisonPrompt": "Four use the euro as their national currency. Which is the odd one out?",
+      "comparisonResult": "Sweden is in the EU but still uses the krona. Croatia adopted the euro in 2023.",
+      "reviewRule": "",
+      "clue": "Four use the euro as their national currency. Which is the odd one out?"
+    },
+    {
+      "type": "country-board",
+      "prompt": "Find up to 5 of 6 answers",
+      "answer": "Countries in the EU outside the euro area in December 2026",
+      "questionNote": "",
+      "options": [],
+      "rows": [
+        [
+          "🇵🇱",
+          "Poland",
+          "37,843,196",
+          1
+        ],
+        [
+          "🇷🇴",
+          "Romania",
+          "18,800,600",
+          2
+        ],
+        [
+          "🇸🇪",
+          "Sweden",
+          "10,701,038",
+          3
+        ],
+        [
+          "🇨🇿",
+          "Czech Republic (Czechia)",
+          "10,527,784",
+          4
+        ],
+        [
+          "🇭🇺",
+          "Hungary",
+          "9,585,819",
+          5
+        ],
+        [
+          "🇩🇰",
+          "Denmark",
+          "6,023,518",
+          6
+        ]
+      ],
+      "source": "https://european-union.europa.eu/institutions-law-budget/euro/countries-using-euro_en",
+      "attribution": "european-union.europa.eu",
+      "detail": "Bulgaria adopted the euro in 2026, leaving six EU members outside the currency area. Countries are shown in order of projected 2026 population.",
+      "year": "",
+      "evidenceSources": [
+        {
+          "url": "https://ourworldindata.org/grapher/population-with-un-projections",
+          "label": "ourworldindata.org · 2"
+        }
+      ],
+      "boardLimit": 6,
+      "unrankedBoard": false,
+      "hideBoardValues": false,
+      "boardTitle": "Name five EU countries that used a currency other than the euro in December 2026.",
+      "boardClues": [],
+      "boardContext": "",
+      "suggestions": "browse",
+      "completeGroup": true,
+      "askForDetail": [
+        "congo",
+        "korea",
+        "virgin islands"
+      ],
+      "clue": "Name five EU countries that used a currency other than the euro in December 2026.",
+      "assistData": {
+        "geographySource": "https://unstats.un.org/unsd/methodology/m49/overview/",
+        "countries": {
+          "PL": {
+            "continent": "Europe"
+          },
+          "RO": {
+            "continent": "Europe"
+          },
+          "SE": {
+            "continent": "Europe"
+          },
+          "CZ": {
+            "continent": "Europe"
+          },
+          "HU": {
+            "continent": "Europe"
+          },
+          "DK": {
+            "continent": "Europe"
+          }
+        }
+      }
+    },
+    {
+      "type": "ranking",
+      "prompt": "Order the countries by when they joined the EU or its predecessor, most recent first.",
+      "answer": "Year of EU or EEC entry",
+      "questionNote": "",
+      "options": [],
+      "rows": [
+        [
+          "🇦🇹",
+          "Austria",
+          "1995"
+        ],
+        [
+          "🇵🇹",
+          "Portugal",
+          "1986"
+        ],
+        [
+          "🇬🇷",
+          "Greece",
+          "1981"
+        ],
+        [
+          "🇮🇪",
+          "Ireland",
+          "1973"
+        ]
+      ],
+      "source": "https://enlargement.ec.europa.eu/enlargement-policy/history-enlargement-6-27-members_en",
+      "attribution": "enlargement.ec.europa.eu",
+      "detail": "Portugal comes in just ahead of Greece.",
+      "year": "",
+      "evidenceSources": [
+        {
+          "url": "https://www.consilium.europa.eu/en/infographics/2004-enlargement-facts-and-figures/",
+          "label": "consilium.europa.eu · 2"
+        }
+      ],
+      "rankingTitle": "Year of EU or EEC entry",
+      "rankingDirection": "descending",
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "clue": "Order the countries by when they joined the EU or its predecessor, most recent first."
+    }
+  ],
+  "guessNames": [],
+  "aliases": {},
+  "reviewStatus": "Private trial; owner review pending",
+  "origin": "New sequence · World research",
+  "countryGames": {
+    "oddOneOut": {
+      "type": "odd-one-out",
+      "prompt": "Four use the euro as their national currency. Which is the odd one out?",
+      "answer": "Four use the euro as their national currency.",
+      "questionNote": "",
+      "options": [],
+      "rows": [
+        [
+          "🇮🇪",
+          "Ireland",
+          "Fits"
+        ],
+        [
+          "🇫🇮",
+          "Finland",
+          "Fits"
+        ],
+        [
+          "🇭🇷",
+          "Croatia",
+          "Fits"
+        ],
+        [
+          "🇬🇷",
+          "Greece",
+          "Fits"
+        ]
+      ],
+      "source": "https://github.com/mledoze/countries",
+      "attribution": "github.com",
+      "detail": "Sweden is in the EU but still uses the krona. Croatia adopted the euro in 2023.",
+      "year": "",
+      "evidenceSources": [
+        {
+          "url": "https://api.worldbank.org/v2/country?format=json&per_page=400",
+          "label": "api.worldbank.org · 2"
+        },
+        {
+          "url": "https://european-union.europa.eu/institutions-law-budget/euro/countries-using-euro_en",
+          "label": "european-union.europa.eu · 3"
+        },
+        {
+          "url": "https://european-union.europa.eu/institutions-law-budget/euro/countries-using-euro_en",
+          "label": "european-union.europa.eu · 4"
+        },
+        {
+          "url": "https://enlargement.ec.europa.eu/enlargement-policy/history-enlargement-6-27-members_en",
+          "label": "enlargement.ec.europa.eu · 5"
+        }
+      ],
+      "oddOut": {
+        "country": "Sweden",
+        "flag": "🇸🇪",
+        "value": "Exception"
+      },
+      "oddRule": true,
+      "comparisonPrompt": "Four use the euro as their national currency. Which is the odd one out?",
+      "comparisonResult": "Sweden is in the EU but still uses the krona. Croatia adopted the euro in 2023.",
+      "reviewRule": "",
+      "clue": "Four use the euro as their national currency. Which is the odd one out?"
+    }
+  },
+  "countryAliases": {
+    "US": [
+      "U.S.",
+      "U.S.A.",
+      "U S of A",
+      "United States of America",
+      "USA"
+    ],
+    "GB": [
+      "U.K."
+    ],
+    "AE": [
+      "UAE",
+      "U.A.E.",
+      "Emirates"
+    ],
+    "KR": [
+      "ROK",
+      "S Korea",
+      "Republic of Korea"
+    ],
+    "KP": [
+      "DPRK",
+      "N Korea",
+      "D.P.R.K."
+    ],
+    "CN": [
+      "PRC",
+      "P.R.C."
+    ],
+    "CD": [
+      "D.R.C.",
+      "D.R. Congo",
+      "DRC",
+      "Congo Kinshasa",
+      "Democratic Republic of the Congo"
+    ],
+    "CG": [
+      "Congo Republic",
+      "Congo Brazzaville",
+      "Republic of Congo"
+    ],
+    "NL": [
+      "Holland",
+      "Netherlands"
+    ],
+    "NZ": [
+      "NZ",
+      "N.Z.",
+      "Aotearoa"
+    ],
+    "VN": [
+      "Viet Nam"
+    ],
+    "MM": [
+      "Burma"
+    ],
+    "BA": [
+      "Bosnia",
+      "Bosnia Herzegovina"
+    ],
+    "TL": [
+      "East Timor"
+    ],
+    "SZ": [
+      "Swaziland"
+    ],
+    "MK": [
+      "Macedonia",
+      "Republic of North Macedonia"
+    ],
+    "LA": [
+      "Lao PDR"
+    ],
+    "CZ": [
+      "Czech Republic",
+      "Czechia"
+    ],
+    "TT": [
+      "Trinidad and Tobago"
+    ],
+    "CF": [
+      "Central African Republic",
+      "C.A.R."
+    ],
+    "CI": [
+      "Côte d’Ivoire",
+      "Ivory Coast"
+    ],
+    "CV": [
+      "Cabo Verde"
+    ],
+    "DO": [
+      "Dominican Rep"
+    ],
+    "SA": [
+      "KSA"
+    ],
+    "ZA": [
+      "RSA"
+    ],
+    "BN": [
+      "Brunei Darussalam"
+    ],
+    "PG": [
+      "PNG"
+    ],
+    "TR": [
+      "Türkiye",
+      "Turkey"
+    ],
+    "KG": [
+      "Kyrgyz Republic"
+    ],
+    "TZ": [
+      "United Republic of Tanzania"
+    ],
+    "VA": [
+      "Holy See",
+      "Vatican"
+    ],
+    "BS": [
+      "Bahamas"
+    ],
+    "GM": [
+      "Gambia"
+    ],
+    "IE": [
+      "Republic of Ireland"
+    ],
+    "RU": [
+      "Russian Federation"
+    ]
+  }
+}

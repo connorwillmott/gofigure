@@ -1,0 +1,310 @@
+{
+  "id": "MLB-PHILLIES-2006-2016",
+  "revision": 3,
+  "theme": "Phillies, 2006–2016",
+  "entity": "player",
+  "entities": "players",
+  "playerCatalog": "players/mlb-phillies-2006-2016.json",
+  "questions": [
+    {
+      "type": "choice",
+      "answer": "Home runs",
+      "rows": [
+        [
+          "",
+          "Ryan Howard",
+          "358"
+        ],
+        [
+          "",
+          "Chase Utley",
+          "190"
+        ],
+        [
+          "",
+          "Juan Pierre",
+          "1"
+        ]
+      ],
+      "year": 2016,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=byDateRange&group=hitting&startDate=2006-01-01&endDate=2016-12-31&teamId=143&sportIds=1&gameType=R&limit=5000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "questionNote": "Phillies only · 2006–2016 regular seasons",
+      "detail": "Phillies only · 2006–2016 regular seasons · Only production for this franchise in these seasons; other clubs and postseason games are excluded.",
+      "options": [
+        "Home runs",
+        "Stolen bases",
+        "Doubles",
+        "Walks"
+      ],
+      "sourceQuery": "mlb-phillies-2006-2016-hitting",
+      "statKey": "homeRuns",
+      "playerIds": [
+        429667,
+        400284,
+        334393
+      ],
+      "sourceArtifact": "drafts/requested-themes-2026-12-19/sources/mlb/mlb-phillies-2006-2016-hitting.json.gz",
+      "alternativeStats": {
+        "stolenBases": [
+          12,
+          120,
+          37
+        ],
+        "doubles": [
+          255,
+          286,
+          10
+        ],
+        "baseOnBalls": [
+          674,
+          530,
+          23
+        ]
+      }
+    },
+    {
+      "type": "choice",
+      "answer": "Wins",
+      "rows": [
+        [
+          "",
+          "Jonathan Papelbon",
+          "14"
+        ],
+        [
+          "",
+          "Aaron Nola",
+          "12"
+        ],
+        [
+          "",
+          "Pedro Martínez",
+          "5"
+        ]
+      ],
+      "year": 2016,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=byDateRange&group=pitching&startDate=2006-01-01&endDate=2016-12-31&teamId=143&sportIds=1&gameType=R&limit=5000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "questionNote": "Phillies only · 2006–2016 regular seasons",
+      "detail": "Phillies only · 2006–2016 regular seasons · Only production for this franchise in these seasons; other clubs and postseason games are excluded.",
+      "options": [
+        "Wins",
+        "Saves",
+        "Starts",
+        "Losses"
+      ],
+      "sourceQuery": "mlb-phillies-2006-2016-pitching",
+      "statKey": "p_wins",
+      "playerIds": [
+        449097,
+        605400,
+        118377
+      ],
+      "alternativeStats": {
+        "p_saves": [
+          123,
+          0,
+          0
+        ],
+        "p_gamesStarted": [
+          0,
+          33,
+          9
+        ],
+        "p_losses": [
+          11,
+          11,
+          1
+        ]
+      },
+      "sourceArtifact": "drafts/requested-themes-2026-12-19/sources/mlb/mlb-phillies-2006-2016-pitching.json.gz"
+    },
+    {
+      "type": "odd-one-out",
+      "answer": "Strikeouts",
+      "rows": [
+        [
+          "",
+          "Kyle Kendrick",
+          "622"
+        ],
+        [
+          "",
+          "Jamie Moyer",
+          "439"
+        ],
+        [
+          "",
+          "Vance Worley",
+          "238"
+        ],
+        [
+          "",
+          "Roy Oswalt",
+          "166"
+        ]
+      ],
+      "year": 2016,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=byDateRange&group=pitching&startDate=2006-01-01&endDate=2016-12-31&teamId=143&sportIds=1&gameType=R&limit=5000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "questionNote": "Phillies only · 2006–2016 regular seasons",
+      "detail": "Phillies only · 2006–2016 regular seasons · Only production for this franchise in these seasons; other clubs and postseason games are excluded.",
+      "options": [],
+      "sourceQuery": "mlb-phillies-2006-2016-pitching",
+      "statKey": "p_strikeOuts",
+      "playerIds": [
+        452718,
+        119469,
+        474699,
+        400061
+      ],
+      "oddPrompt": "Who had the fewest?",
+      "oddThreshold": "166",
+      "oddOut": {
+        "country": "David Buchanan",
+        "flag": "",
+        "value": "115",
+        "rank": 5
+      },
+      "oddPlayerId": 571527,
+      "entityPlural": "players",
+      "sourceArtifact": "drafts/requested-themes-2026-12-19/sources/mlb/mlb-phillies-2006-2016-pitching.json.gz",
+      "comparisonPrompt": "Who had the fewest?",
+      "comparisonOrderLabel": "Highest to lowest"
+    },
+    {
+      "type": "ranking",
+      "answer": "Strikeouts",
+      "rows": [
+        [
+          "",
+          "Cole Hamels",
+          "1,844"
+        ],
+        [
+          "",
+          "Cliff Lee",
+          "813"
+        ],
+        [
+          "",
+          "Roy Halladay",
+          "622"
+        ],
+        [
+          "",
+          "Roy Oswalt",
+          "166"
+        ]
+      ],
+      "year": 2016,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=byDateRange&group=pitching&startDate=2006-01-01&endDate=2016-12-31&teamId=143&sportIds=1&gameType=R&limit=5000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "questionNote": "Phillies only · 2006–2016 regular seasons",
+      "detail": "Phillies only · 2006–2016 regular seasons · Only production for this franchise in these seasons; other clubs and postseason games are excluded.",
+      "options": [],
+      "sourceQuery": "mlb-phillies-2006-2016-pitching",
+      "statKey": "p_strikeOuts",
+      "playerIds": [
+        430935,
+        424324,
+        136880,
+        400061
+      ],
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "rankingTitle": "Strikeouts · Phillies only · 2006–2016 regular seasons",
+      "rankingPrompt": "Rank from highest to lowest",
+      "sourceArtifact": "drafts/requested-themes-2026-12-19/sources/mlb/mlb-phillies-2006-2016-pitching.json.gz"
+    },
+    {
+      "type": "country-board",
+      "answer": "Home runs",
+      "rows": [
+        [
+          "",
+          "Ryan Howard",
+          "358",
+          1
+        ],
+        [
+          "",
+          "Chase Utley",
+          "190",
+          2
+        ],
+        [
+          "",
+          "Jimmy Rollins",
+          "157",
+          3
+        ],
+        [
+          "",
+          "Jayson Werth",
+          "95",
+          4
+        ],
+        [
+          "",
+          "Pat Burrell",
+          "92",
+          5
+        ],
+        [
+          "",
+          "Shane Victorino",
+          "86",
+          6
+        ],
+        [
+          "",
+          "Raul Ibanez",
+          "70",
+          7
+        ],
+        [
+          "",
+          "Carlos Ruiz",
+          "68",
+          8
+        ]
+      ],
+      "year": 2016,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=byDateRange&group=hitting&startDate=2006-01-01&endDate=2016-12-31&teamId=143&sportIds=1&gameType=R&limit=5000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "questionNote": "Phillies only · 2006–2016 regular seasons",
+      "detail": "Phillies only · 2006–2016 regular seasons · Only production for this franchise in these seasons; other clubs and postseason games are excluded.",
+      "options": [],
+      "sourceQuery": "mlb-phillies-2006-2016-hitting",
+      "statKey": "homeRuns",
+      "playerIds": [
+        429667,
+        400284,
+        276519,
+        150029,
+        150100,
+        425664,
+        116380,
+        434563
+      ],
+      "boardLimit": 8,
+      "boardTitle": "Top 8 Phillies players · home runs · Phillies only · 2006–2016 regular seasons",
+      "prompt": "Name up to five of the top 8 Phillies players for home runs in 2006–2016.",
+      "suggestions": false,
+      "entityPlural": "players",
+      "maxGuesses": 5,
+      "boardHintNote": "All ties at the cutoff are included.",
+      "sourceArtifact": "drafts/requested-themes-2026-12-19/sources/mlb/mlb-phillies-2006-2016-hitting.json.gz"
+    }
+  ],
+  "aliases": {
+    "john mayberry": "john mayberry jr",
+    "tony gwynn": "tony gwynn jr"
+  }
+}

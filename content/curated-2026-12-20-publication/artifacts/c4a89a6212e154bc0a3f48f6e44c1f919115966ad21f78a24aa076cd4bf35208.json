@@ -1,0 +1,504 @@
+{
+  "id": "requested/world/air-travel/2026",
+  "created": "2026-12-19",
+  "game": "country",
+  "theme": "Air Travel",
+  "publication": "Private draft only; not scheduled or published",
+  "status": {
+    "data": "Author source extraction and replay recorded below; independent factual review not performed",
+    "schema": "Passed author-run current World shape, actual catalog and canonical matcher checks. Familiar alias holds are separate.",
+    "editorial": "Author self-review only",
+    "independent": "not performed",
+    "ui": "Root-owned current UI integration; not performed by this author"
+  },
+  "rounds": {
+    "1": {
+      "sourceFile": "eurostat-air-country-2025.json",
+      "sourceUpdated": "2026-12-03T23:00:00+0100",
+      "period": "2025",
+      "selector": {
+        "freq": "A",
+        "unit": "PAS",
+        "tra_meas": "PAS_CRD",
+        "schedule": "TOTAL",
+        "geo": "selected",
+        "time": "2025"
+      },
+      "formula": "100*NAT/TOTAL",
+      "records": [
+        {
+          "code": "NO",
+          "geo": "NO",
+          "subject": "Norway",
+          "passengersCarried": 39471690,
+          "domesticPassengers": 15446172,
+          "passengersOnBoard": 39839067,
+          "passengerCommercialFlights": 389411,
+          "domesticShare": 39.13227936275341,
+          "passengersPerFlight": 102.30596208119442
+        },
+        {
+          "code": "NL",
+          "geo": "NL",
+          "subject": "Netherlands",
+          "passengersCarried": 78417027,
+          "domesticPassengers": 4363,
+          "passengersOnBoard": 78431455,
+          "passengerCommercialFlights": 522336,
+          "domesticShare": 0.005563842658814392,
+          "passengersPerFlight": 150.1551778931569
+        },
+        {
+          "code": "GR",
+          "geo": "EL",
+          "subject": "Greece",
+          "passengersCarried": 73000224,
+          "domesticPassengers": 10704044,
+          "passengersOnBoard": 73112557,
+          "passengerCommercialFlights": 505750,
+          "domesticShare": 14.66302897919875,
+          "passengersPerFlight": 144.56264359861592
+        },
+        {
+          "code": "SE",
+          "geo": "SE",
+          "subject": "Sweden",
+          "passengersCarried": 30510455,
+          "domesticPassengers": 4181910,
+          "passengersOnBoard": 30711686,
+          "passengerCommercialFlights": 240074,
+          "domesticShare": 13.706481925621889,
+          "passengersPerFlight": 127.92591450969284
+        },
+        {
+          "code": "LU",
+          "geo": "LU",
+          "subject": "Luxembourg",
+          "passengersCarried": 5300525,
+          "domesticPassengers": 0,
+          "passengersOnBoard": 5300835,
+          "passengerCommercialFlights": 55861,
+          "domesticShare": 0.0,
+          "passengersPerFlight": 94.89330660031149
+        },
+        {
+          "code": "CZ",
+          "geo": "CZ",
+          "subject": "Czechia",
+          "passengersCarried": 19181233,
+          "domesticPassengers": 23290,
+          "passengersOnBoard": 19332654,
+          "passengerCommercialFlights": 137542,
+          "domesticShare": 0.12142076580791235,
+          "passengersPerFlight": 140.55818586322724
+        },
+        {
+          "code": "PT",
+          "geo": "PT",
+          "subject": "Portugal",
+          "passengersCarried": 67165901,
+          "domesticPassengers": 6621927,
+          "passengersOnBoard": 67323178,
+          "passengerCommercialFlights": 439340,
+          "domesticShare": 9.859060775496781,
+          "passengersPerFlight": 153.23707834478992
+        },
+        {
+          "code": "FI",
+          "geo": "FI",
+          "subject": "Finland",
+          "passengersCarried": 18695293,
+          "domesticPassengers": 1865119,
+          "passengersOnBoard": 18718037,
+          "passengerCommercialFlights": 162639,
+          "domesticShare": 9.976409570045252,
+          "passengersPerFlight": 115.08947423434724
+        },
+        {
+          "code": "DK",
+          "geo": "DK",
+          "subject": "Denmark",
+          "passengersCarried": 36351595,
+          "domesticPassengers": 1695933,
+          "passengersOnBoard": 36379399,
+          "passengerCommercialFlights": 283650,
+          "domesticShare": 4.665360625854244,
+          "passengersPerFlight": 128.25453551912568
+        },
+        {
+          "code": "BE",
+          "geo": "BE",
+          "subject": "Belgium",
+          "passengersCarried": 35732570,
+          "domesticPassengers": 5104,
+          "passengersOnBoard": 36038107,
+          "passengerCommercialFlights": 251685,
+          "domesticShare": 0.014283887221098286,
+          "passengersPerFlight": 143.18734529272703
+        }
+      ],
+      "zeroHandling": "Only actual numeric zeros or rounded tiny observations. No missing value substituted."
+    },
+    "2": {
+      "sourceFile": "eurostat-air-country-2025.json",
+      "period": "2025",
+      "numerator": {
+        "unit": "PAS",
+        "tra_meas": "PAS_BRD"
+      },
+      "denominator": {
+        "unit": "FLIGHT",
+        "tra_meas": "CAF_PAS"
+      },
+      "sharedSelectors": {
+        "freq": "A",
+        "tra_cov": "TOTAL",
+        "schedule": "TOTAL",
+        "time": "2025"
+      },
+      "formula": "Passengers on board / passenger commercial flights",
+      "records": [
+        {
+          "code": "MT",
+          "geo": "MT",
+          "subject": "Malta",
+          "passengersCarried": 10070972,
+          "domesticPassengers": 0,
+          "passengersOnBoard": 10072657,
+          "passengerCommercialFlights": 65610,
+          "domesticShare": 0.0,
+          "passengersPerFlight": 153.52319768328
+        },
+        {
+          "code": "CY",
+          "geo": "CY",
+          "subject": "Cyprus",
+          "passengersCarried": 13729951,
+          "domesticPassengers": 260,
+          "passengersOnBoard": 13920765,
+          "passengerCommercialFlights": 89968,
+          "domesticShare": 0.0018936702687431296,
+          "passengersPerFlight": 154.73018184243287
+        },
+        {
+          "code": "FI",
+          "geo": "FI",
+          "subject": "Finland",
+          "passengersCarried": 18695293,
+          "domesticPassengers": 1865119,
+          "passengersOnBoard": 18718037,
+          "passengerCommercialFlights": 162639,
+          "domesticShare": 9.976409570045252,
+          "passengersPerFlight": 115.08947423434724
+        },
+        {
+          "code": "PT",
+          "geo": "PT",
+          "subject": "Portugal",
+          "passengersCarried": 67165901,
+          "domesticPassengers": 6621927,
+          "passengersOnBoard": 67323178,
+          "passengerCommercialFlights": 439340,
+          "domesticShare": 9.859060775496781,
+          "passengersPerFlight": 153.23707834478992
+        },
+        {
+          "code": "BE",
+          "geo": "BE",
+          "subject": "Belgium",
+          "passengersCarried": 35732570,
+          "domesticPassengers": 5104,
+          "passengersOnBoard": 36038107,
+          "passengerCommercialFlights": 251685,
+          "domesticShare": 0.014283887221098286,
+          "passengersPerFlight": 143.18734529272703
+        },
+        {
+          "code": "DK",
+          "geo": "DK",
+          "subject": "Denmark",
+          "passengersCarried": 36351595,
+          "domesticPassengers": 1695933,
+          "passengersOnBoard": 36379399,
+          "passengerCommercialFlights": 283650,
+          "domesticShare": 4.665360625854244,
+          "passengersPerFlight": 128.25453551912568
+        },
+        {
+          "code": "CZ",
+          "geo": "CZ",
+          "subject": "Czechia",
+          "passengersCarried": 19181233,
+          "domesticPassengers": 23290,
+          "passengersOnBoard": 19332654,
+          "passengerCommercialFlights": 137542,
+          "domesticShare": 0.12142076580791235,
+          "passengersPerFlight": 140.55818586322724
+        },
+        {
+          "code": "RO",
+          "geo": "RO",
+          "subject": "Romania",
+          "passengersCarried": 26174751,
+          "domesticPassengers": 1004873,
+          "passengersOnBoard": 26185370,
+          "passengerCommercialFlights": 177114,
+          "domesticShare": 3.839092872363905,
+          "passengersPerFlight": 147.84472147882155
+        },
+        {
+          "code": "HU",
+          "geo": "HU",
+          "subject": "Hungary",
+          "passengersCarried": 19755328,
+          "domesticPassengers": 94,
+          "passengersOnBoard": 19757562,
+          "passengerCommercialFlights": 119229,
+          "domesticShare": 0.0004758210038324851,
+          "passengersPerFlight": 165.7110434541932
+        },
+        {
+          "code": "HR",
+          "geo": "HR",
+          "subject": "Croatia",
+          "passengersCarried": 13459551,
+          "domesticPassengers": 498952,
+          "passengersOnBoard": 13540211,
+          "passengerCommercialFlights": 108785,
+          "domesticShare": 3.7070478799775715,
+          "passengersPerFlight": 124.4676288091189
+        }
+      ],
+      "scope": "Not seat capacity or airports count; flights by all airlines, not only airlines based in the reporting country."
+    },
+    "3": {
+      "sourceFiles": [
+        "rail-and-airport-primary-web-cache.txt"
+      ],
+      "sources": [
+        "https://www.visitlondon.com/traveller-information/travel-to-london/airport",
+        "https://eaip.lvnl.nl/AIRAC%20AMDT%2010-2026_2026_10_01/eAIP/EH-AD%202%20EHAM%201-en-GB.html"
+      ],
+      "members": [
+        "Heathrow",
+        "Gatwick",
+        "Stansted",
+        "Luton"
+      ],
+      "exception": "Schiphol",
+      "scope": "Airports serving London region, not strictly within GreaterLondon."
+    },
+    "4": {
+      "records": [
+        {
+          "code": "BO",
+          "subject": "El Alto · La Paz",
+          "raw_value_m": 4058.1072000000004,
+          "originalUnit": "ft",
+          "originalValue": "13,314",
+          "source": "https://www.icao.int/sites/default/files/SAM/AIG/Documents/Final%20Reports/BOL07MAR19RF.pdf",
+          "sourceFile": "aviation-elalto-icao-reference.pdf"
+        },
+        {
+          "code": "PE",
+          "subject": "Cusco · Velasco Astete",
+          "raw_value_m": 3310,
+          "originalUnit": "m",
+          "originalValue": "3310",
+          "source": "https://portalapp.corpac.gob.pe/Storage/tbl_fichas_tecnicas/fld_1097_Ficha_tenica_file/7-Km6Ag8Zq5Of2Kp4.pdf",
+          "sourceFile": "airport-and-rail-primary-search-cache.txt"
+        },
+        {
+          "code": "NP",
+          "subject": "Kathmandu · Tribhuvan",
+          "raw_value_m": 1338.0720000000001,
+          "originalUnit": "ft",
+          "originalValue": "4390",
+          "source": "https://www.tiairport.com.np/public/index.php/airport-guide",
+          "sourceFile": "airport-and-rail-primary-search-cache.txt"
+        },
+        {
+          "code": "NL",
+          "subject": "Amsterdam · Schiphol",
+          "raw_value_m": -3.3528000000000002,
+          "originalUnit": "ft",
+          "originalValue": "-11",
+          "source": "https://eaip.lvnl.nl/AIRAC%20AMDT%2010-2026_2026_10_01/eAIP/EH-AD%202%20EHAM%201-en-GB.html",
+          "sourceFile": "rail-and-airport-primary-web-cache.txt"
+        }
+      ],
+      "conversion": "1foot=0.3048metres exactly; display rounds all four to nearest whole metre.",
+      "sourceAccess": "ElAlto full ICAO-hosted government PDF retained. Other airport primary extracts retained where hosts denied access or had certificate mismatch; TLS was not disabled.",
+      "note": "ElAlto primary ICAO-hosted government report gives13,314ft(~4058m), not the frequently copied4061m. The small reference-point difference does not alter this ranking. Source figures are reference heights, not2026 physical measurements.",
+      "rawPdfVisualCheck": {
+        "sourceFile": "aviation-elalto-icao-reference.pdf",
+        "page": 10,
+        "renderFile": "aviation-elalto-page10.png",
+        "observed": "Aerodrome section explicitly prints Elevación13.314FT. Author viewed the rawPDF rendering; this is separate from a UI playtest."
+      }
+    },
+    "5": {
+      "sourceFile": "airbus-a380-primary-search.txt",
+      "rawPageFile": "airbus-a380-current.html",
+      "source": "https://www.airbus.com/en/products-services/commercial-aircraft/passenger-aircraft/a380",
+      "sourceFreshness": "Primary manufacturer page crawledcurrent; search metadata reports published6days before2026-12-19.",
+      "completeListedAirlines": [
+        {
+          "airline": "All Nippon Airways",
+          "code": "JP",
+          "country": "Japan"
+        },
+        {
+          "airline": "Asiana",
+          "code": "KR",
+          "country": "South Korea"
+        },
+        {
+          "airline": "British Airways",
+          "code": "GB",
+          "country": "United Kingdom"
+        },
+        {
+          "airline": "Etihad",
+          "code": "AE",
+          "country": "United Arab Emirates"
+        },
+        {
+          "airline": "Korean Air",
+          "code": "KR",
+          "country": "South Korea"
+        },
+        {
+          "airline": "Lufthansa",
+          "code": "DE",
+          "country": "Germany"
+        },
+        {
+          "airline": "Qantas",
+          "code": "AU",
+          "country": "Australia"
+        },
+        {
+          "airline": "Qatar Airways",
+          "code": "QA",
+          "country": "Qatar"
+        },
+        {
+          "airline": "Singapore Airlines",
+          "code": "SG",
+          "country": "Singapore"
+        },
+        {
+          "airline": "Emirates",
+          "code": "AE",
+          "country": "United Arab Emirates"
+        }
+      ],
+      "airlineCount": 10,
+      "distinctCountryCount": 8,
+      "members": [
+        [
+          "AU",
+          "Australia",
+          "Current A380 operator",
+          "Oceania"
+        ],
+        [
+          "DE",
+          "Germany",
+          "Current A380 operator",
+          "Europe"
+        ],
+        [
+          "JP",
+          "Japan",
+          "Current A380 operator",
+          "Asia"
+        ],
+        [
+          "QA",
+          "Qatar",
+          "Current A380 operator",
+          "Asia"
+        ],
+        [
+          "SG",
+          "Singapore",
+          "Current A380 operator",
+          "Asia"
+        ],
+        [
+          "KR",
+          "South Korea",
+          "Current A380 operator",
+          "Asia"
+        ],
+        [
+          "AE",
+          "United Arab Emirates",
+          "Current A380 operator",
+          "Asia"
+        ],
+        [
+          "GB",
+          "United Kingdom",
+          "Current A380 operator",
+          "Europe"
+        ]
+      ],
+      "scope": "The current manufacturer operator list; historical customers are not active operators; do not mistake14delivered-to customers for current airlines.",
+      "mapping": "Map airline home countries, then deduplicate UAE and SouthKorea. Airport destinations and airline ownership are not the criterion.",
+      "homeCountrySourceFiles": [
+        "a380-home-countries-primary-cache-a.txt",
+        "a380-home-countries-primary-cache-b.txt",
+        "a380-home-countries-primary-cache-c.txt",
+        "additional-five-primary-final-cache.txt"
+      ],
+      "mappingVerification": "Official IATA member/code directory verifies all ten airline-country mappings; governmental Korean airline directory also confirms KoreanAir andAsiana. Manufacturer current operator list read in downloaded fullHTML."
+    }
+  },
+  "selfReview": {
+    "themeFit": "All five rounds concern commercial air travel: domestic flying, aircraft loads, airports, airport locations and the home countries of operators of the largest passenger aircraft.",
+    "opener1Clue": "Nearzero domestic flying in tinyBenelux countries contrasts with Norway; Schiphol connections rule out the transfer interpretation.",
+    "opener2Clue": "The range resembles the load of a passenger plane, rather than airports per person or a whole flight for every resident every few days. This asks aircraft usage, distinct from domestic/international mix.",
+    "secondMCIsFiller": "Borderline: distinct practical observation, but magnitudes make it easier than Q1. Needs independent casual judgment.",
+    "fourRoundsBetter": "If Q2 feels like a weak extra, retain Q1 and compare a four-round game dropping Q2. NoUIformat change is proposed.",
+    "rankingDecision": "Below-sea-level Schiphol anchors one end. Cusco versus Kathmandu is a real geographical decision; Nepal’s mountains do not make its main airport higher than Cusco.",
+    "boardStarts": [
+      "United Arab Emirates",
+      "United Kingdom",
+      "Australia or Singapore"
+    ],
+    "harderFifth": "Germany/Qatar/Japan/SouthKorea give several recognizable airline-home routes. Not empirically tested.",
+    "temptingMiss": "United States or China",
+    "earlyBoardCountryMentions": [
+      "United Kingdom via London-area airport reveal"
+    ],
+    "holds": [
+      "Independent factual/editorial and actual UI review pending.",
+      "Test UAE and U.A.E. as natural UnitedArabEmirates aliases in current shared resolver; author did not edit it.",
+      "Q2 is the explicit four-round cut candidate if it feels too easy.",
+      "Full operator country-base corroboration retained separately; do not use airport destinations as airline home countries.",
+      "A380 operator recall needs casual audience review; familiar airlines do not guarantee five country guesses."
+    ],
+    "roundByRoundCriticalPass": [
+      "Q1 Norway’s domestic flights versus tinyLuxembourg and transfer-heavyNetherlands provides a useful on-screen clue.",
+      "Q2 is a different aircraft-load observation, but around100–200 makes alternatives easier to dismiss. This is the explicit four-round cut candidate.",
+      "London airports versus Schiphol is clear travel geography. ServingLondon does not mean insideGreaterLondon.",
+      "Schiphol anchors below sea level. Cusco versus Kathmandu provides a real Andes/Himalayas decision rather than obvious continent stereotypes.",
+      "A380 home-country set is natural and complete, but naming five presumes some airline knowledge. UAE,UK,Australia/Singapore offer plausible starts, with Germany,Qatar,Japan,SouthKorea harder. Country hints alone do not prove a casual fifth. UAE alias remains an integration hold."
+    ]
+  },
+  "payloadSha256": "a94baddf78c656b1e1bda68f2b4e944b39ce84b360684607ed8b94bea828aba6",
+  "copyPolish": "polish_additional.py: publisher names and player-facing copy; source extraction and answer data retained.",
+  "novelty": {
+    "decision": "New domestic share and passengers-per-flight, London airport group, airport elevation and A380 current-operator countries.",
+    "rejected": "WDI airline-passenger total board abandoned: the measure appears in An African Road Trip20December, A Day at the Beach30December, Staying Connected6January, plus held library Rails and Runways.",
+    "crossNature": "Airport infrastructure heights overlap a general measurement type with natural summit/lake elevations, but not objects, values or facts. New Nature payloads are organisms/body/physical-science subjects with no country-board duplicate."
+  },
+  "periodSummary": [
+    "Both Eurostat annual air-transport measures:2025",
+    "A380 operators:current Airbus page at19December2026",
+    "Airport elevations:published reference heights, not new2026 measurements"
+  ]
+}

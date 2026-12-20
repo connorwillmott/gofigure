@@ -1,0 +1,312 @@
+{
+  "id": "MLB-ANGELS-2016-2026",
+  "revision": 3,
+  "theme": "Angels, 2016–2026",
+  "entity": "player",
+  "entities": "players",
+  "playerCatalog": "players/mlb-angels-2016-2026.json",
+  "questions": [
+    {
+      "type": "choice",
+      "answer": "Stolen bases",
+      "rows": [
+        [
+          "",
+          "Mike Trout",
+          "112"
+        ],
+        [
+          "",
+          "Shohei Ohtani",
+          "86"
+        ],
+        [
+          "",
+          "Anthony Rendon",
+          "10"
+        ]
+      ],
+      "year": 2026,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=byDateRange&group=hitting&startDate=2016-01-01&endDate=2026-12-31&teamId=108&sportIds=1&gameType=R&limit=5000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "questionNote": "Angels only · 2016–2026 regular seasons",
+      "detail": "Angels only · 2016–2026 regular seasons · Only production for this franchise in these seasons; other clubs and postseason games are excluded.",
+      "options": [
+        "Walks",
+        "Stolen bases",
+        "Home runs",
+        "Doubles"
+      ],
+      "sourceQuery": "mlb-angels-2016-2026-hitting",
+      "statKey": "stolenBases",
+      "playerIds": [
+        545361,
+        660271,
+        543685
+      ],
+      "sourceArtifact": "drafts/requested-themes-2026-12-19/sources/mlb/mlb-angels-2016-2026-hitting.json.gz",
+      "alternativeStats": {
+        "baseOnBalls": [
+          813,
+          351,
+          138
+        ],
+        "homeRuns": [
+          287,
+          171,
+          22
+        ],
+        "doubles": [
+          208,
+          129,
+          50
+        ]
+      }
+    },
+    {
+      "type": "choice",
+      "answer": "Pitching appearances",
+      "rows": [
+        [
+          "",
+          "Griffin Canning",
+          "99"
+        ],
+        [
+          "",
+          "Kenley Jansen",
+          "62"
+        ],
+        [
+          "",
+          "Jered Weaver",
+          "31"
+        ]
+      ],
+      "year": 2026,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=byDateRange&group=pitching&startDate=2016-01-01&endDate=2026-12-31&teamId=108&sportIds=1&gameType=R&limit=5000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "questionNote": "Angels only · 2016–2026 regular seasons",
+      "detail": "Angels only · 2016–2026 regular seasons · Only production for this franchise in these seasons; other clubs and postseason games are excluded.",
+      "options": [
+        "Starts",
+        "Wins",
+        "Saves",
+        "Pitching appearances"
+      ],
+      "sourceQuery": "mlb-angels-2016-2026-pitching",
+      "statKey": "p_gamesPlayed",
+      "playerIds": [
+        656288,
+        445276,
+        450308
+      ],
+      "sourceArtifact": "drafts/requested-themes-2026-12-19/sources/mlb/mlb-angels-2016-2026-pitching.json.gz",
+      "alternativeStats": {
+        "p_gamesStarted": [
+          94,
+          0,
+          31
+        ],
+        "p_wins": [
+          25,
+          5,
+          12
+        ],
+        "p_saves": [
+          0,
+          29,
+          0
+        ]
+      }
+    },
+    {
+      "type": "odd-one-out",
+      "answer": "Strikeouts",
+      "rows": [
+        [
+          "",
+          "Tyler Skaggs",
+          "333"
+        ],
+        [
+          "",
+          "Matt Shoemaker",
+          "245"
+        ],
+        [
+          "",
+          "Garrett Richards",
+          "148"
+        ],
+        [
+          "",
+          "Jered Weaver",
+          "103"
+        ]
+      ],
+      "year": 2026,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=byDateRange&group=pitching&startDate=2016-01-01&endDate=2026-12-31&teamId=108&sportIds=1&gameType=R&limit=5000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "questionNote": "Angels only · 2016–2026 regular seasons",
+      "detail": "Angels only · 2016–2026 regular seasons · Only production for this franchise in these seasons; other clubs and postseason games are excluded.",
+      "options": [],
+      "sourceQuery": "mlb-angels-2016-2026-pitching",
+      "statKey": "p_strikeOuts",
+      "playerIds": [
+        572140,
+        533167,
+        572070,
+        450308
+      ],
+      "oddPrompt": "Who had the fewest?",
+      "oddThreshold": "103",
+      "oddOut": {
+        "country": "Tim Lincecum",
+        "flag": "",
+        "value": "32",
+        "rank": 5
+      },
+      "oddPlayerId": 453311,
+      "entityPlural": "players",
+      "sourceArtifact": "drafts/requested-themes-2026-12-19/sources/mlb/mlb-angels-2016-2026-pitching.json.gz",
+      "comparisonPrompt": "Who had the fewest?",
+      "comparisonOrderLabel": "Highest to lowest"
+    },
+    {
+      "type": "ranking",
+      "answer": "Hits",
+      "rows": [
+        [
+          "",
+          "Andrelton Simmons",
+          "592"
+        ],
+        [
+          "",
+          "David Fletcher",
+          "558"
+        ],
+        [
+          "",
+          "Logan O'Hoppe",
+          "303"
+        ],
+        [
+          "",
+          "Anthony Rendon",
+          "224"
+        ]
+      ],
+      "year": 2026,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=byDateRange&group=hitting&startDate=2016-01-01&endDate=2026-12-31&teamId=108&sportIds=1&gameType=R&limit=5000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "questionNote": "Angels only · 2016–2026 regular seasons",
+      "detail": "Angels only · 2016–2026 regular seasons · Only production for this franchise in these seasons; other clubs and postseason games are excluded.",
+      "options": [],
+      "sourceQuery": "mlb-angels-2016-2026-hitting",
+      "statKey": "hits",
+      "playerIds": [
+        592743,
+        664058,
+        681351,
+        543685
+      ],
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "rankingTitle": "Hits · Angels only · 2016–2026 regular seasons",
+      "rankingPrompt": "Rank from highest to lowest",
+      "sourceArtifact": "drafts/requested-themes-2026-12-19/sources/mlb/mlb-angels-2016-2026-hitting.json.gz"
+    },
+    {
+      "type": "country-board",
+      "answer": "Home runs",
+      "rows": [
+        [
+          "",
+          "Mike Trout",
+          "287",
+          1
+        ],
+        [
+          "",
+          "Shohei Ohtani",
+          "171",
+          2
+        ],
+        [
+          "",
+          "Taylor Ward",
+          "113",
+          3
+        ],
+        [
+          "",
+          "Albert Pujols",
+          "107",
+          4
+        ],
+        [
+          "",
+          "Jo Adell",
+          "91",
+          5
+        ],
+        [
+          "",
+          "Kole Calhoun",
+          "89",
+          6
+        ],
+        [
+          "",
+          "Zach Neto",
+          "85",
+          7
+        ],
+        [
+          "",
+          "Justin Upton",
+          "75",
+          8
+        ]
+      ],
+      "year": 2026,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=byDateRange&group=hitting&startDate=2016-01-01&endDate=2026-12-31&teamId=108&sportIds=1&gameType=R&limit=5000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "questionNote": "Angels only · 2016–2026 regular seasons",
+      "detail": "Angels only · 2016–2026 regular seasons · Only production for this franchise in these seasons; other clubs and postseason games are excluded.",
+      "options": [],
+      "sourceQuery": "mlb-angels-2016-2026-hitting",
+      "statKey": "homeRuns",
+      "playerIds": [
+        545361,
+        660271,
+        621493,
+        405395,
+        666176,
+        594777,
+        687263,
+        457708
+      ],
+      "boardLimit": 8,
+      "boardTitle": "Top 8 Angels players · home runs · Angels only · 2016–2026 regular seasons",
+      "prompt": "Name up to five of the top 8 Angels players for home runs in 2016–2026.",
+      "suggestions": false,
+      "entityPlural": "players",
+      "maxGuesses": 5,
+      "boardHintNote": "All ties at the cutoff are included.",
+      "sourceArtifact": "drafts/requested-themes-2026-12-19/sources/mlb/mlb-angels-2016-2026-hitting.json.gz"
+    }
+  ],
+  "aliases": {
+    "carl edwards": "carl edwards jr",
+    "eric young": "eric young jr",
+    "lamonte wade": "lamonte wade jr",
+    "samy natera": "samy natera jr"
+  }
+}

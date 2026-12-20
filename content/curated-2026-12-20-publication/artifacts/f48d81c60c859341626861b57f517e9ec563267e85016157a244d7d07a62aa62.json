@@ -1,0 +1,97 @@
+{
+  "edition": "REQ-NATURE-ORGAN-TRANSPLANTS",
+  "theme": "Organ Transplants",
+  "checkedAt": "2026-12-19",
+  "status": "editorial repair; new observations checked against selected primary sources; retained original author checks are separately preserved",
+  "independentReview": "original review is historical; repaired version not independently reviewed",
+  "uiPlaytest": "root owns revised-version replay; not performed by this editor",
+  "rounds": [
+    {
+      "round": 1,
+      "previousAuthorCheck": {
+        "round": 1,
+        "basis": "Read NIDDK solitary-kidney article: donation creates solitary kidney; most with functioning solitary kidney lead full healthy lives; living-donation facts support remaining filtration capacity. False alternatives are specific physiological misconceptions.",
+        "status": "author source replay complete",
+        "additionalSources": [
+          "https://www.niddk.nih.gov/health-information/kidney-disease/solitary-kidney"
+        ]
+      },
+      "status": "selected new primary facts checked by editor; independent review pending",
+      "basis": "Read NIDDK requirement for daily immunosuppressant/anti-rejection medicines after kidney transplant. This is factual game content, not advice on medication use.",
+      "artifacts": [
+        {
+          "path": "sources/nature/editorial-repair-search-09.json",
+          "sha256": "ba0c7ef2def926071ddd8f44ae8c942d2ebd0767ad30e63688c65d487b597aca"
+        }
+      ],
+      "source": "https://www.niddk.nih.gov/health-information/kidney-disease/kidney-failure/kidney-transplant",
+      "additionalSources": [],
+      "editorialReasons": [
+        "Replace an obvious one-kidney function question with the distinct biological problem of rejection."
+      ]
+    },
+    {
+      "round": 2,
+      "previousAuthorCheck": {
+        "round": 2,
+        "basis": "Read actual HRSA OrganDonor.gov LivingOrganDonation page: two or more incompatible donor/recipient pairs swap donors. Replace guessed HRSA URL with retrieved public guidance.",
+        "status": "author source replay complete"
+      },
+      "status": "editorial wording/choices/header changed; original factual basis retained",
+      "basis": "No new correct factual observation or board membership. Retain the original author source check; this is not a fresh all-source replay.",
+      "artifacts": [],
+      "source": "https://www.organdonor.gov/learn/process/living-donation",
+      "additionalSources": [],
+      "editorialReasons": [
+        "Remove “exchange” from the stem and compare plausible donor arrangements instead of half-kidney jokes.",
+        "Final prompt explicitly asks how both willing donors can donate, so waiting for deceased-donor kidneys is not an alternative correct answer."
+      ]
+    },
+    {
+      "round": 3,
+      "basis": "Read OrganDonor.gov complete donated-organ/tissue page; four tissue classes and whole heart supported.",
+      "status": "author source replay complete"
+    },
+    {
+      "round": 4,
+      "previousAuthorCheck": {
+        "round": 4,
+        "basis": "Replaced specialist donor-route ranking. Read NHSBT timeline: Zirm cornea1905,kidney1954,first human heart1967. Read HRSA donorhistory partialface2005; UCT surgical department corroborates first human heart Dec3,1967. Scope explicitly named milestones; does not call1967 first long-term-successful heart transplant (USHRSA1968 is US milestone). Only heart/kidney are Q5hits. This removes factual/editorial donor-route hold, but independent casualplay review still required.",
+        "status": "author source replay complete",
+        "additionalSources": [
+          "https://www.nhsbt.nhs.uk/who-we-are/a-history-of-donation-transfusion-and-transplantation/",
+          "https://www.organdonor.gov/learn/history",
+          "https://health.uct.ac.za/cardiothoracic-surgery/historical/first-human-heart-transplant"
+        ]
+      },
+      "status": "editorial wording/choices/header changed; original factual basis retained",
+      "basis": "No new correct factual observation or board membership. Retain the original author source check; this is not a fresh all-source replay.",
+      "artifacts": [],
+      "source": "https://www.nhsbt.nhs.uk/who-we-are/a-history-of-donation-transfusion-and-transplantation/",
+      "additionalSources": [],
+      "editorialReasons": [
+        "Remove an unnecessary specialist surname from an otherwise familiar milestone.",
+        "Separate short metric header from the directional instruction; remove duplicated yellow/header wording."
+      ]
+    },
+    {
+      "round": 5,
+      "previousAuthorCheck": {
+        "round": 5,
+        "basis": "Read SRTR program-specific reports page: six solid-organ programs explicitly enumerated heart,intestine,kidney,liver,lung,pancreas. OrganDonor.gov current broader list includes hands/face, so plain all-transplantable-organs claim is explicitly avoided.",
+        "status": "author source replay complete"
+      },
+      "status": "editorial wording/choices/header changed; original factual basis retained",
+      "basis": "No new correct factual observation or board membership. Retain the original author source check; this is not a fresh all-source replay.",
+      "artifacts": [],
+      "source": "https://srtr.hrsa.gov/transplant-professionals/program-specific-report/program-specific-reports-psr/",
+      "additionalSources": [],
+      "editorialReasons": [
+        "Use plain transplant-type language while keeping the source’s complete six-category boundary."
+      ]
+    }
+  ],
+  "notes": "Editorial repair 2026-12-19. Distinct opening observations: Immune rejection; compatible paired donation. Ranking uses a short metric heading and one directional prompt. The six-category transplant scope is US registry convention. Q2 may still be an easier second MC; consider four rounds only if an independent player pass finds it redundant.",
+  "repairSourcePolicy": "New factual observations/populations have empty sourceKeys pending sole-writer library integration. Original source-key IDs retained only where observation/population is unchanged.",
+  "repairFinalCopyChecks": "Final date-range audit; no new board membership. Presidential-name catalog recognizes competing surnames without arbitrary surname aliases. Cougar aliases recognize puma/mountain lion; black panther remains unresolved."
+}

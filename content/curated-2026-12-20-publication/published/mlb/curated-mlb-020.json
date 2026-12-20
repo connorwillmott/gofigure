@@ -1,0 +1,610 @@
+{
+  "id": "CURATED-MLB-020",
+  "revision": 1,
+  "theme": "Guardians, 2016–2026",
+  "entity": "player",
+  "entities": "players",
+  "questions": [
+    {
+      "type": "choice",
+      "answer": "Home runs",
+      "rows": [
+        [
+          "",
+          "José Ramírez",
+          "289"
+        ],
+        [
+          "",
+          "Francisco Lindor",
+          "126"
+        ],
+        [
+          "",
+          "Steven Kwan",
+          "39"
+        ]
+      ],
+      "year": "2016–2026",
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=byDateRange&group=hitting&startDate=2016-01-01&endDate=2026-12-31&teamId=114&sportIds=1&gameType=R&limit=5000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "questionNote": "Guardians only · 2016–2026 regular seasons",
+      "detail": "Guardians only · 2016–2026 regular seasons · Only production for this franchise in these seasons; other clubs and postseason games are excluded.",
+      "options": [
+        "Walks",
+        "Home runs",
+        "Stolen bases",
+        "Doubles"
+      ],
+      "sourceQuery": "mlb-guardians-2016-2026-hitting",
+      "statKey": "homeRuns",
+      "playerIds": [
+        608070,
+        596019,
+        680757
+      ],
+      "sourceArtifact": "drafts/requested-themes-2026-12-19/sources/mlb/mlb-guardians-2016-2026-hitting.json.gz",
+      "alternativeStats": {
+        "baseOnBalls": [
+          679,
+          257,
+          325
+        ],
+        "stolenBases": [
+          304,
+          87,
+          83
+        ],
+        "doubles": [
+          401,
+          169,
+          127
+        ]
+      },
+      "tidbit": "José Ramírez hit 289 homers and stole 304 bases. Steven Kwan combined 39 home runs with 83 steals.",
+      "tidbitSourceArtifacts": [
+        "drafts/requested-themes-2026-12-19/sources/mlb/mlb-guardians-2016-2026-hitting.json.gz"
+      ],
+      "sourceKeys": [
+        "curated-2026-12-20/CURATED-MLB-020/q1"
+      ],
+      "sourceVersions": {
+        "curated-2026-12-20/CURATED-MLB-020/q1": "f83ef4f77c98a87a75794c5835367fe8695858d23a33125ffdf19e76d1f179a7"
+      }
+    },
+    {
+      "type": "choice",
+      "answer": "Strikeouts",
+      "rows": [
+        [
+          "",
+          "Emmanuel Clase",
+          "328"
+        ],
+        [
+          "",
+          "Corey Kluber",
+          "752"
+        ],
+        [
+          "",
+          "Josh Tomlin",
+          "273"
+        ]
+      ],
+      "year": "2016–2026",
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=byDateRange&group=pitching&startDate=2016-01-01&endDate=2026-12-31&teamId=114&sportIds=1&gameType=R&limit=5000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "questionNote": "Guardians only · 2016–2026 regular seasons",
+      "detail": "Guardians only · 2016–2026 regular seasons · Only production for this franchise in these seasons; other clubs and postseason games are excluded.",
+      "options": [
+        "Strikeouts",
+        "Hits allowed",
+        "Walks issued",
+        "Runs allowed"
+      ],
+      "sourceQuery": "mlb-guardians-2016-2026-pitching",
+      "statKey": "p_strikeOuts",
+      "playerIds": [
+        661403,
+        446372,
+        458708
+      ],
+      "alternativeStats": {
+        "p_hits": [
+          247,
+          534,
+          445
+        ],
+        "p_baseOnBalls": [
+          64,
+          142,
+          46
+        ],
+        "p_runs": [
+          103,
+          239,
+          229
+        ]
+      },
+      "sourceArtifact": "drafts/requested-themes-2026-12-19/sources/mlb/mlb-guardians-2016-2026-pitching.json.gz",
+      "tidbit": "Corey Kluber struck out 752 batters in 669⅓ innings. Josh Tomlin had 273 strikeouts in 385⅓ innings: 10.1 versus 6.4 per nine innings.",
+      "tidbitSourceArtifacts": [
+        "drafts/requested-themes-2026-12-19/sources/mlb/mlb-guardians-2016-2026-pitching.json.gz"
+      ],
+      "sourceKeys": [
+        "curated-2026-12-20/CURATED-MLB-020/q2"
+      ],
+      "sourceVersions": {
+        "curated-2026-12-20/CURATED-MLB-020/q2": "61ae93f226bab84eed51cceb32c242880e8ddde438dbad8e1ae4d691a2f55fb0"
+      }
+    },
+    {
+      "type": "odd-one-out",
+      "answer": "Stolen bases",
+      "rows": [
+        [
+          "",
+          "José Ramírez",
+          "304"
+        ],
+        [
+          "",
+          "Francisco Lindor",
+          "87"
+        ],
+        [
+          "",
+          "Myles Straw",
+          "56"
+        ],
+        [
+          "",
+          "Jason Kipnis",
+          "35"
+        ]
+      ],
+      "year": "2016–2026",
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=byDateRange&group=hitting&startDate=2016-01-01&endDate=2026-12-31&teamId=114&sportIds=1&gameType=R&limit=5000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "questionNote": "Guardians only · 2016–2026 regular seasons",
+      "detail": "Guardians only · 2016–2026 regular seasons · Only production for this franchise in these seasons; other clubs and postseason games are excluded.",
+      "options": [],
+      "sourceQuery": "mlb-guardians-2016-2026-hitting",
+      "statKey": "stolenBases",
+      "playerIds": [
+        608070,
+        596019,
+        664702,
+        543401
+      ],
+      "oddPrompt": "Who had the fewest?",
+      "oddThreshold": "35",
+      "oddOut": {
+        "country": "Carlos Santana",
+        "flag": "",
+        "value": "21",
+        "rank": 5
+      },
+      "oddPlayerId": 467793,
+      "entityPlural": "players",
+      "sourceArtifact": "drafts/requested-themes-2026-12-19/sources/mlb/mlb-guardians-2016-2026-hitting.json.gz",
+      "comparisonPrompt": "Who had the fewest?",
+      "comparisonOrderLabel": "Highest to lowest",
+      "tidbit": "Carlos Santana hit 110 homers and stole 21 bases in this window. His 115 doubles and 7 triples were separate extra-base-hit categories.",
+      "tidbitSourceArtifacts": [
+        "drafts/requested-themes-2026-12-19/sources/mlb/mlb-guardians-2016-2026-hitting.json.gz"
+      ],
+      "sourceKeys": [
+        "curated-2026-12-20/CURATED-MLB-020/q3"
+      ],
+      "sourceVersions": {
+        "curated-2026-12-20/CURATED-MLB-020/q3": "b635a05839380e64c9e3139154d34cf5df3ceb09b46ea2b672174e64581bad35"
+      }
+    },
+    {
+      "type": "ranking",
+      "answer": "Doubles",
+      "rows": [
+        [
+          "",
+          "José Ramírez",
+          "401"
+        ],
+        [
+          "",
+          "Francisco Lindor",
+          "169"
+        ],
+        [
+          "",
+          "Jason Kipnis",
+          "117"
+        ],
+        [
+          "",
+          "Carlos Santana",
+          "115"
+        ]
+      ],
+      "year": "2016–2026",
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=byDateRange&group=hitting&startDate=2016-01-01&endDate=2026-12-31&teamId=114&sportIds=1&gameType=R&limit=5000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "questionNote": "Guardians only · 2016–2026 regular seasons",
+      "detail": "Guardians only · 2016–2026 regular seasons · Only production for this franchise in these seasons; other clubs and postseason games are excluded.",
+      "options": [],
+      "sourceQuery": "mlb-guardians-2016-2026-hitting",
+      "statKey": "doubles",
+      "playerIds": [
+        608070,
+        596019,
+        543401,
+        467793
+      ],
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "rankingTitle": "Doubles · Guardians only · 2016–2026 regular seasons",
+      "rankingPrompt": "Rank from highest to lowest",
+      "sourceArtifact": "drafts/requested-themes-2026-12-19/sources/mlb/mlb-guardians-2016-2026-hitting.json.gz",
+      "tidbit": "José Ramírez had 1,644 hits but 2,986 total bases in this period. Extra-base hits create that difference; walks and stolen bases add nothing to the total-bases count.",
+      "tidbitSourceArtifacts": [
+        "drafts/requested-themes-2026-12-19/sources/mlb/mlb-guardians-2016-2026-hitting.json.gz"
+      ],
+      "sourceKeys": [
+        "curated-2026-12-20/CURATED-MLB-020/q4"
+      ],
+      "sourceVersions": {
+        "curated-2026-12-20/CURATED-MLB-020/q4": "0a8c76db559be893cb274d1d1570762fec3d7a2073a6b126849399eea5954f1e"
+      }
+    },
+    {
+      "type": "country-board",
+      "answer": "Strikeouts",
+      "rows": [
+        [
+          "",
+          "Shane Bieber",
+          "958",
+          1
+        ],
+        [
+          "",
+          "Carlos Carrasco",
+          "874",
+          2
+        ],
+        [
+          "",
+          "Trevor Bauer",
+          "770",
+          3
+        ],
+        [
+          "",
+          "Corey Kluber",
+          "752",
+          4
+        ],
+        [
+          "",
+          "Tanner Bibee",
+          "638",
+          5
+        ],
+        [
+          "",
+          "Mike Clevinger",
+          "584",
+          6
+        ],
+        [
+          "",
+          "Gavin Williams",
+          "581",
+          7
+        ],
+        [
+          "",
+          "Triston McKenzie",
+          "462",
+          8
+        ]
+      ],
+      "year": "2016–2026",
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=byDateRange&group=pitching&startDate=2016-01-01&endDate=2026-12-31&teamId=114&sportIds=1&gameType=R&limit=5000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "questionNote": "Guardians only · 2016–2026 regular seasons",
+      "detail": "Guardians only · 2016–2026 regular seasons · Only production for this franchise in these seasons; other clubs and postseason games are excluded.",
+      "options": [],
+      "sourceQuery": "mlb-guardians-2016-2026-pitching",
+      "statKey": "p_strikeOuts",
+      "playerIds": [
+        669456,
+        471911,
+        545333,
+        446372,
+        676440,
+        605182,
+        668909,
+        663474
+      ],
+      "boardLimit": 8,
+      "boardTitle": "Top 8 Guardians players · strikeouts · Guardians only · 2016–2026 regular seasons",
+      "prompt": "Name up to five of the top 8 Guardians players for strikeouts in 2016–2026.",
+      "suggestions": false,
+      "entityPlural": "players",
+      "maxGuesses": 5,
+      "boardHintNote": "All ties at the cutoff are included.",
+      "sourceArtifact": "drafts/requested-themes-2026-12-19/sources/mlb/mlb-guardians-2016-2026-pitching.json.gz",
+      "tidbit": "Shane Bieber issued 2.0 walks per nine innings; Trevor Bauer issued 3.2. The underlying counts were 188 in 843 innings and 250 in 698⅓, so workload matters.",
+      "tidbitSourceArtifacts": [
+        "drafts/requested-themes-2026-12-19/sources/mlb/mlb-guardians-2016-2026-pitching.json.gz"
+      ],
+      "sourceKeys": [
+        "curated-2026-12-20/CURATED-MLB-020/q5"
+      ],
+      "sourceVersions": {
+        "curated-2026-12-20/CURATED-MLB-020/q5": "d9e8678faee84846685995cb87d855bc3ac18b78352df2987c87b43158c808ee"
+      }
+    }
+  ],
+  "aliases": {},
+  "gameFamily": "mlb",
+  "guessNames": [
+    "A.J. Cole",
+    "Aaron Civale",
+    "Abraham Almonte",
+    "Adam Cimber",
+    "Adam Moore",
+    "Adam Plutko",
+    "Adam Rosales",
+    "Alex Call",
+    "Alex Cobb",
+    "Alex Young",
+    "Alexi Ogando",
+    "Amed Rosario",
+    "Andrew Miller",
+    "Andrew Velazquez",
+    "Andrew Walters",
+    "Andrés Giménez",
+    "Angel Genao",
+    "Angel Martínez",
+    "Anthony Castro",
+    "Anthony Gose",
+    "Austin Adams",
+    "Austin Hedges",
+    "Austin Jackson",
+    "Austin Peterson",
+    "Beau Taylor",
+    "Ben Gamel",
+    "Ben Lively",
+    "Ben Taylor",
+    "Blake Parker",
+    "Bo Naylor",
+    "Bobby Bradley",
+    "Boone Logan",
+    "Brad Hand",
+    "Brad Miller",
+    "Bradley Zimmer",
+    "Brandon Barnes",
+    "Brandon Guyer",
+    "Brayan Rocchio",
+    "Bryan Lavastida",
+    "Bryan Shaw",
+    "CJ Kayfus",
+    "Cade Smith",
+    "Cal Quantrill",
+    "Cam Gallagher",
+    "Cam Hill",
+    "Carlos Carrasco",
+    "Carlos González",
+    "Carlos Hernández",
+    "Carlos Santana",
+    "Chase DeLauter",
+    "Chris Gimenez",
+    "Christian Arroyo",
+    "Coco Crisp",
+    "Codi Heuer",
+    "Cody Allen",
+    "Cody Anderson",
+    "Cody Bolton",
+    "Cody Morris",
+    "Colin Holderman",
+    "Collin Cowgill",
+    "Connor Brogdon",
+    "Connor Gillispie",
+    "Cooper Ingle",
+    "Corey Kluber",
+    "Craig Breslow",
+    "Craig Yoho",
+    "César Hernández",
+    "DJ Johnson",
+    "Dan Otero",
+    "Daniel Espino",
+    "Daniel Johnson",
+    "Daniel Norris",
+    "Daniel Robertson",
+    "Daniel Schneemann",
+    "Danny Salazar",
+    "Darren McCaughan",
+    "David Fry",
+    "Delino DeShields",
+    "Dom Nuñez",
+    "Domingo Santana",
+    "Dominic Leone",
+    "Doug Nikhazy",
+    "Eddie Rosario",
+    "Edwin Encarnación",
+    "Eli Morgan",
+    "Emmanuel Clase",
+    "Enyel De Los Santos",
+    "Eric Haase",
+    "Eric Stamets",
+    "Erik González",
+    "Erik Sabrowski",
+    "Ernie Clement",
+    "Estevan Florial",
+    "Evan Marshall",
+    "Foster Griffin",
+    "Francisco Lindor",
+    "Francisco Mejía",
+    "Francisco Pérez",
+    "Franco Aleman",
+    "Franmil Reyes",
+    "Gabriel Arias",
+    "Gavin Williams",
+    "George Kontos",
+    "George Valera",
+    "Gio Urshela",
+    "Greg Allen",
+    "Hanley Ramirez",
+    "Harold Ramírez",
+    "Hunter Gaddis",
+    "Hunter Wood",
+    "Ian Gibaut",
+    "J.C. Mejía",
+    "Jake Bauers",
+    "Jakob Junis",
+    "James Hoyt",
+    "James Karinchak",
+    "Jason Kipnis",
+    "Jay Bruce",
+    "Jeff Beliveau",
+    "Jeff Manship",
+    "Jefry Rodriguez",
+    "Jesús Aguilar",
+    "Jhonkensy Noel",
+    "Jo Adell",
+    "Joba Chamberlain",
+    "Joe Colón J",
+    "Joe Smith",
+    "Joey Cantillo",
+    "Johnathan Rodríguez",
+    "Jon Edwards",
+    "Jordan Luplow",
+    "Josh Bell",
+    "Josh D. Smith",
+    "Josh Donaldson",
+    "Josh Naylor",
+    "Josh Tomlin",
+    "José Ramírez",
+    "José Tena",
+    "Juan Brito",
+    "Juan Uribe",
+    "Justin Garza",
+    "Kahlil Watson",
+    "Kevin Plawecki",
+    "Kirk McCarty",
+    "Kolby Allard",
+    "Kole Calhoun",
+    "Konnor Pilkington",
+    "Kyle Crockett",
+    "Kyle Manzardo",
+    "Kyle Nelson",
+    "Lane Thomas",
+    "Leonys Martin",
+    "Logan Allen",
+    "Lonnie Chisenhall",
+    "Lucas Giolito",
+    "Luis Ortiz",
+    "Luke Maile",
+    "Marc Rzepczynski",
+    "Marlon Byrd",
+    "Matt Belisle",
+    "Matt Festa",
+    "Matt Moore",
+    "Matthew Boyd",
+    "Max Moroff",
+    "Meibrys Viloria",
+    "Melky Cabrera",
+    "Michael Brantley",
+    "Michael Kelly",
+    "Michael Martinez",
+    "Mike Clevinger",
+    "Mike Freeman",
+    "Mike Napoli",
+    "Mike Zunino",
+    "Myles Straw",
+    "Nathaniel Lowe",
+    "Neil Ramírez",
+    "Nic Enright",
+    "Nick Goody",
+    "Nick Sandlin",
+    "Nick Wittgren",
+    "Noah Syndergaard",
+    "Nolan Jones",
+    "Oliver Drake",
+    "Oliver Pérez",
+    "Oscar Gonzalez",
+    "Owen Miller",
+    "Parker Messick",
+    "Patrick Bailey",
+    "Paul Sewald",
+    "Pedro Avila",
+    "Perci Garner",
+    "Peter Strzelecki",
+    "Petey Halpin",
+    "Peyton Battenfield",
+    "Peyton Pallette",
+    "Phil Maton",
+    "Rajai Davis",
+    "Ramón Laureano",
+    "René Rivera",
+    "Reynaldo López",
+    "Rhys Hoskins",
+    "Richie Palacios",
+    "Roberto Pérez",
+    "Ross Detwiler",
+    "Ryan Flaherty",
+    "Ryan Lavarnway",
+    "Ryan Merritt",
+    "Sam Hentges",
+    "Sandy León",
+    "Scott Barlow",
+    "Shane Bieber",
+    "Shawn Armstrong",
+    "Shawn Morimando",
+    "Slade Cecconi",
+    "Spencer Howard",
+    "Steven Kwan",
+    "Stuart Fairchild",
+    "TJ House",
+    "Tanner Bibee",
+    "Tanner Tully",
+    "Tim Herrin",
+    "Tom Gorzelanny",
+    "Tommy Hunter",
+    "Touki Toussaint",
+    "Travis Bazzana",
+    "Trevor Bauer",
+    "Trevor Stephan",
+    "Triston McKenzie",
+    "Tyler Beede",
+    "Tyler Clippard",
+    "Tyler Freeman",
+    "Tyler Naquin",
+    "Tyler Olson",
+    "Wes Parsons",
+    "Will Benson",
+    "Will Brennan",
+    "Will Dion",
+    "Will Wilson",
+    "Wilson Ramos",
+    "Xzavion Curry",
+    "Yan Gomes",
+    "Yandy Díaz",
+    "Yasiel Puig",
+    "Yohan Ramírez",
+    "Yonder Alonso",
+    "Yu Chang",
+    "Zach McAllister",
+    "Zach Plesac",
+    "Zack Collins",
+    "Zak Kent",
+    "Óscar Mercado"
+  ]
+}

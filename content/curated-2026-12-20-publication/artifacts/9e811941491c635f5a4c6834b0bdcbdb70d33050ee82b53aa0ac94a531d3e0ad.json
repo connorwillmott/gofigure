@@ -1,0 +1,311 @@
+{
+  "id": "MLB-ATHLETICS-2016-2026",
+  "revision": 3,
+  "theme": "Athletics, 2016–2026",
+  "entity": "player",
+  "entities": "players",
+  "playerCatalog": "players/mlb-athletics-2016-2026.json",
+  "questions": [
+    {
+      "type": "choice",
+      "answer": "Stolen bases",
+      "rows": [
+        [
+          "",
+          "Starling Marte",
+          "25"
+        ],
+        [
+          "",
+          "Khris Davis",
+          "5"
+        ],
+        [
+          "",
+          "Matt Chapman",
+          "5"
+        ]
+      ],
+      "year": 2026,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=byDateRange&group=hitting&startDate=2016-01-01&endDate=2026-12-31&teamId=133&sportIds=1&gameType=R&limit=5000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "questionNote": "Athletics only · 2016–2026 regular seasons",
+      "detail": "Athletics only · 2016–2026 regular seasons · Only production for this franchise in these seasons; other clubs and postseason games are excluded.",
+      "options": [
+        "Walks",
+        "Stolen bases",
+        "Home runs",
+        "Doubles"
+      ],
+      "sourceQuery": "mlb-athletics-2016-2026-hitting",
+      "statKey": "stolenBases",
+      "playerIds": [
+        516782,
+        501981,
+        656305
+      ],
+      "sourceArtifact": "drafts/requested-themes-2026-12-19/sources/mlb/mlb-athletics-2016-2026-hitting.json.gz",
+      "alternativeStats": {
+        "baseOnBalls": [
+          11,
+          233,
+          251
+        ],
+        "homeRuns": [
+          5,
+          159,
+          111
+        ],
+        "doubles": [
+          16,
+          100,
+          125
+        ]
+      }
+    },
+    {
+      "type": "choice",
+      "answer": "Pitching appearances",
+      "rows": [
+        [
+          "",
+          "Liam Hendriks",
+          "247"
+        ],
+        [
+          "",
+          "Blake Treinen",
+          "160"
+        ],
+        [
+          "",
+          "Sean Manaea",
+          "129"
+        ]
+      ],
+      "year": 2026,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=byDateRange&group=pitching&startDate=2016-01-01&endDate=2026-12-31&teamId=133&sportIds=1&gameType=R&limit=5000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "questionNote": "Athletics only · 2016–2026 regular seasons",
+      "detail": "Athletics only · 2016–2026 regular seasons · Only production for this franchise in these seasons; other clubs and postseason games are excluded.",
+      "options": [
+        "Pitching appearances",
+        "Starts",
+        "Wins",
+        "Saves"
+      ],
+      "sourceQuery": "mlb-athletics-2016-2026-pitching",
+      "statKey": "p_gamesPlayed",
+      "playerIds": [
+        521230,
+        595014,
+        640455
+      ],
+      "sourceArtifact": "drafts/requested-themes-2026-12-19/sources/mlb/mlb-athletics-2016-2026-pitching.json.gz",
+      "alternativeStats": {
+        "p_gamesStarted": [
+          10,
+          0,
+          128
+        ],
+        "p_wins": [
+          11,
+          18,
+          50
+        ],
+        "p_saves": [
+          40,
+          67,
+          0
+        ]
+      }
+    },
+    {
+      "type": "odd-one-out",
+      "answer": "Triples",
+      "rows": [
+        [
+          "",
+          "Marcus Semien",
+          "13"
+        ],
+        [
+          "",
+          "Shea Langeliers",
+          "7"
+        ],
+        [
+          "",
+          "JJ Bleday",
+          "4"
+        ],
+        [
+          "",
+          "Miguel Andujar",
+          "2"
+        ]
+      ],
+      "year": 2026,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=byDateRange&group=hitting&startDate=2016-01-01&endDate=2026-12-31&teamId=133&sportIds=1&gameType=R&limit=5000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "questionNote": "Athletics only · 2016–2026 regular seasons",
+      "detail": "Athletics only · 2016–2026 regular seasons · Only production for this franchise in these seasons; other clubs and postseason games are excluded.",
+      "options": [],
+      "sourceQuery": "mlb-athletics-2016-2026-hitting",
+      "statKey": "triples",
+      "playerIds": [
+        543760,
+        669127,
+        668709,
+        609280
+      ],
+      "oddPrompt": "Who had the fewest?",
+      "oddThreshold": "2",
+      "oddOut": {
+        "country": "Matt Olson",
+        "flag": "",
+        "value": "1",
+        "rank": 5
+      },
+      "oddPlayerId": 621566,
+      "entityPlural": "players",
+      "sourceArtifact": "drafts/requested-themes-2026-12-19/sources/mlb/mlb-athletics-2016-2026-hitting.json.gz",
+      "comparisonPrompt": "Who had the fewest?",
+      "comparisonOrderLabel": "Highest to lowest"
+    },
+    {
+      "type": "ranking",
+      "answer": "Home runs",
+      "rows": [
+        [
+          "",
+          "Khris Davis",
+          "159"
+        ],
+        [
+          "",
+          "Lawrence Butler",
+          "64"
+        ],
+        [
+          "",
+          "Stephen Vogt",
+          "25"
+        ],
+        [
+          "",
+          "Elvis Andrus",
+          "11"
+        ]
+      ],
+      "year": 2026,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=byDateRange&group=hitting&startDate=2016-01-01&endDate=2026-12-31&teamId=133&sportIds=1&gameType=R&limit=5000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "questionNote": "Athletics only · 2016–2026 regular seasons",
+      "detail": "Athletics only · 2016–2026 regular seasons · Only production for this franchise in these seasons; other clubs and postseason games are excluded.",
+      "options": [],
+      "sourceQuery": "mlb-athletics-2016-2026-hitting",
+      "statKey": "homeRuns",
+      "playerIds": [
+        501981,
+        671732,
+        519390,
+        462101
+      ],
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "rankingTitle": "Home runs · Athletics only · 2016–2026 regular seasons",
+      "rankingPrompt": "Rank from highest to lowest",
+      "sourceArtifact": "drafts/requested-themes-2026-12-19/sources/mlb/mlb-athletics-2016-2026-hitting.json.gz"
+    },
+    {
+      "type": "country-board",
+      "answer": "Strikeouts",
+      "rows": [
+        [
+          "",
+          "Sean Manaea",
+          "641",
+          1
+        ],
+        [
+          "",
+          "Frankie Montas",
+          "558",
+          2
+        ],
+        [
+          "",
+          "JP Sears",
+          "431",
+          3
+        ],
+        [
+          "",
+          "Chris Bassitt",
+          "419",
+          4
+        ],
+        [
+          "",
+          "Liam Hendriks",
+          "332",
+          5
+        ],
+        [
+          "",
+          "Paul Blackburn",
+          "308",
+          6
+        ],
+        [
+          "",
+          "James Kaprielian",
+          "282",
+          7
+        ],
+        [
+          "",
+          "Lou Trivino III",
+          "277",
+          8
+        ]
+      ],
+      "year": 2026,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=byDateRange&group=pitching&startDate=2016-01-01&endDate=2026-12-31&teamId=133&sportIds=1&gameType=R&limit=5000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "questionNote": "Athletics only · 2016–2026 regular seasons",
+      "detail": "Athletics only · 2016–2026 regular seasons · Only production for this franchise in these seasons; other clubs and postseason games are excluded.",
+      "options": [],
+      "sourceQuery": "mlb-athletics-2016-2026-pitching",
+      "statKey": "p_strikeOuts",
+      "playerIds": [
+        640455,
+        593423,
+        676664,
+        605135,
+        521230,
+        621112,
+        621076,
+        642152
+      ],
+      "boardLimit": 8,
+      "boardTitle": "Top 8 Athletics players · strikeouts · Athletics only · 2016–2026 regular seasons",
+      "prompt": "Name up to five of the top 8 Athletics players for strikeouts in 2016–2026.",
+      "suggestions": false,
+      "entityPlural": "players",
+      "maxGuesses": 5,
+      "boardHintNote": "All ties at the cutoff are included.",
+      "sourceArtifact": "drafts/requested-themes-2026-12-19/sources/mlb/mlb-athletics-2016-2026-pitching.json.gz"
+    }
+  ],
+  "aliases": {
+    "fernando rodriguez": "fernando rodriguez jr",
+    "lou trivino": "lou trivino iii",
+    "mark leiter": "mark leiter jr"
+  }
+}

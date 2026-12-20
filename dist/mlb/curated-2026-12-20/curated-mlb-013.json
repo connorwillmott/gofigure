@@ -1,0 +1,702 @@
+{
+  "id": "CURATED-MLB-013",
+  "revision": 1,
+  "theme": "Athletics, 2016–2026",
+  "entity": "player",
+  "entities": "players",
+  "questions": [
+    {
+      "type": "choice",
+      "answer": "Stolen bases",
+      "rows": [
+        [
+          "",
+          "Starling Marte",
+          "25"
+        ],
+        [
+          "",
+          "Khris Davis",
+          "5"
+        ],
+        [
+          "",
+          "Matt Chapman",
+          "5"
+        ]
+      ],
+      "year": "2016–2026",
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=byDateRange&group=hitting&startDate=2016-01-01&endDate=2026-12-31&teamId=133&sportIds=1&gameType=R&limit=5000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "questionNote": "Athletics only · 2016–2026 regular seasons",
+      "detail": "Athletics only · 2016–2026 regular seasons · Only production for this franchise in these seasons; other clubs and postseason games are excluded.",
+      "options": [
+        "Walks",
+        "Stolen bases",
+        "Home runs",
+        "Doubles"
+      ],
+      "sourceQuery": "mlb-athletics-2016-2026-hitting",
+      "statKey": "stolenBases",
+      "playerIds": [
+        516782,
+        501981,
+        656305
+      ],
+      "sourceArtifact": "drafts/requested-themes-2026-12-19/sources/mlb/mlb-athletics-2016-2026-hitting.json.gz",
+      "alternativeStats": {
+        "baseOnBalls": [
+          11,
+          233,
+          251
+        ],
+        "homeRuns": [
+          5,
+          159,
+          111
+        ],
+        "doubles": [
+          16,
+          100,
+          125
+        ]
+      },
+      "tidbit": "Khris Davis hit 159 homers and stole 5 bases. Starling Marte combined 5 home runs with 25 steals.",
+      "tidbitSourceArtifacts": [
+        "drafts/requested-themes-2026-12-19/sources/mlb/mlb-athletics-2016-2026-hitting.json.gz"
+      ],
+      "sourceKeys": [
+        "curated-2026-12-20/CURATED-MLB-013/q1"
+      ],
+      "sourceVersions": {
+        "curated-2026-12-20/CURATED-MLB-013/q1": "3cc2dc222db13bc68c249d0d5fd173a041c3221811d638c7c771cd72fa7c4282"
+      }
+    },
+    {
+      "type": "choice",
+      "answer": "Doubles",
+      "rows": [
+        [
+          "",
+          "Josh Reddick",
+          "11"
+        ],
+        [
+          "",
+          "Matt Chapman",
+          "125"
+        ],
+        [
+          "",
+          "Elvis Andrus",
+          "49"
+        ]
+      ],
+      "year": "2016–2026",
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=byDateRange&group=hitting&startDate=2016-01-01&endDate=2026-12-31&teamId=133&sportIds=1&gameType=R&limit=5000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "questionNote": "Athletics only · 2016–2026 regular seasons",
+      "detail": "Athletics only · 2016–2026 regular seasons",
+      "options": [
+        "Doubles",
+        "Home runs",
+        "Stolen bases",
+        "Walks"
+      ],
+      "sourceQuery": "mlb-athletics-2016-2026-hitting",
+      "statKey": "doubles",
+      "playerIds": [
+        502210,
+        656305,
+        462101
+      ],
+      "sourceArtifact": "drafts/requested-themes-2026-12-19/sources/mlb/mlb-athletics-2016-2026-hitting.json.gz",
+      "alternativeStats": {
+        "Home runs": [
+          8,
+          111,
+          11
+        ],
+        "Stolen bases": [
+          5,
+          5,
+          19
+        ],
+        "Walks": [
+          28,
+          251,
+          61
+        ]
+      },
+      "tidbit": "Josh Reddick hit 11 doubles alongside 8 home runs. Matt Chapman had 125 doubles and 111 homers; those are distinct kinds of extra-base hit.",
+      "tidbitSourceArtifacts": [
+        "drafts/requested-themes-2026-12-19/sources/mlb/mlb-athletics-2016-2026-hitting.json.gz"
+      ],
+      "sourceKeys": [
+        "curated-2026-12-20/CURATED-MLB-013/q2"
+      ],
+      "sourceVersions": {
+        "curated-2026-12-20/CURATED-MLB-013/q2": "00fff71f8b9ecbf0aeb554f04949ab6ad021d5abca4677d8125f2562661e96cb"
+      }
+    },
+    {
+      "type": "odd-one-out",
+      "answer": "Home runs",
+      "rows": [
+        [
+          "",
+          "Jed Lowrie",
+          "56"
+        ],
+        [
+          "",
+          "Yonder Alonso",
+          "29"
+        ],
+        [
+          "",
+          "Coco Crisp",
+          "11"
+        ],
+        [
+          "",
+          "Josh Reddick",
+          "8"
+        ]
+      ],
+      "year": "2016–2026",
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=byDateRange&group=hitting&startDate=2016-01-01&endDate=2026-12-31&teamId=133&sportIds=1&gameType=R&limit=5000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "questionNote": "Athletics only · 2016–2026 regular seasons",
+      "detail": "Athletics only · 2016–2026 regular seasons · Jed Lowrie: 56; Yonder Alonso: 29; Coco Crisp: 11; Josh Reddick: 8; Billy Butler: 4.",
+      "options": [],
+      "sourceQuery": "mlb-athletics-2016-2026-hitting",
+      "statKey": "homeRuns",
+      "playerIds": [
+        476704,
+        475174,
+        424825,
+        502210
+      ],
+      "oddPrompt": "Who had the fewest?",
+      "oddThreshold": "8",
+      "oddOut": {
+        "country": "Billy Butler",
+        "flag": "",
+        "value": "4",
+        "rank": 5
+      },
+      "oddPlayerId": 456714,
+      "entityPlural": "players",
+      "sourceArtifact": "drafts/requested-themes-2026-12-19/sources/mlb/mlb-athletics-2016-2026-hitting.json.gz",
+      "comparisonPrompt": "Who had the fewest?",
+      "comparisonOrderLabel": "Highest to lowest",
+      "comparisonLabel": "Home runs · Athletics only · 2016–2026 regular seasons",
+      "comparisonResult": "Billy Butler had the lowest home runs of these five.",
+      "tidbit": "Billy Butler hit 4 homers and stole 0 bases in this window. His 16 doubles and 0 triples were separate extra-base-hit categories.",
+      "tidbitSourceArtifacts": [
+        "drafts/requested-themes-2026-12-19/sources/mlb/mlb-athletics-2016-2026-hitting.json.gz"
+      ],
+      "sourceKeys": [
+        "curated-2026-12-20/CURATED-MLB-013/q3"
+      ],
+      "sourceVersions": {
+        "curated-2026-12-20/CURATED-MLB-013/q3": "ecdbc6d374dfe9ca62f3ff64eecb4705899a0249dadbe7f1c0f9ba9f093cd60f"
+      }
+    },
+    {
+      "type": "ranking",
+      "answer": "Wins",
+      "rows": [
+        [
+          "",
+          "Sean Manaea",
+          "50"
+        ],
+        [
+          "",
+          "Frankie Montas",
+          "35"
+        ],
+        [
+          "",
+          "Chris Bassitt",
+          "29"
+        ],
+        [
+          "",
+          "Liam Hendriks",
+          "11"
+        ]
+      ],
+      "year": "2016–2026",
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=byDateRange&group=pitching&startDate=2016-01-01&endDate=2026-12-31&teamId=133&sportIds=1&gameType=R&limit=5000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "questionNote": "Athletics only · 2016–2026 regular seasons",
+      "detail": "Athletics only · 2016–2026 regular seasons · Only production for this franchise in these seasons; other clubs and postseason games are excluded.",
+      "options": [],
+      "sourceQuery": "mlb-athletics-2016-2026-pitching",
+      "statKey": "p_wins",
+      "playerIds": [
+        640455,
+        593423,
+        605135,
+        521230
+      ],
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "rankingTitle": "Wins · Athletics only · 2016–2026 regular seasons",
+      "rankingPrompt": "Rank from highest to lowest",
+      "sourceArtifact": "drafts/requested-themes-2026-12-19/sources/mlb/mlb-athletics-2016-2026-pitching.json.gz",
+      "tidbit": "Liam Hendriks collected 40 saves across 247 appearances, starting 10. Sean Manaea started 128 of 129 appearances and recorded 0 saves.",
+      "tidbitSourceArtifacts": [
+        "drafts/requested-themes-2026-12-19/sources/mlb/mlb-athletics-2016-2026-pitching.json.gz"
+      ],
+      "sourceKeys": [
+        "curated-2026-12-20/CURATED-MLB-013/q4"
+      ],
+      "sourceVersions": {
+        "curated-2026-12-20/CURATED-MLB-013/q4": "a990bfc103db486ab66491bc6911c97d7254ff82937be0c3c76af865771fb4c8"
+      }
+    },
+    {
+      "type": "country-board",
+      "prompt": "Find up to 5 of 10 answers",
+      "clue": "Name five of the top 10 players by home runs over the 2016–2026 regular seasons combined for the Athletics.",
+      "answer": "Home runs",
+      "boardTitle": "Top 10 · home runs · 2016–2026 regular seasons combined for the Athletics",
+      "questionNote": "2016–2026 regular seasons combined for the Athletics",
+      "rows": [
+        [
+          "",
+          "Khris Davis",
+          "159",
+          1
+        ],
+        [
+          "",
+          "Matt Olson",
+          "142",
+          2
+        ],
+        [
+          "",
+          "Matt Chapman",
+          "111",
+          3
+        ],
+        [
+          "",
+          "Shea Langeliers",
+          "111",
+          3
+        ],
+        [
+          "",
+          "Brent Rooker",
+          "109",
+          5
+        ],
+        [
+          "",
+          "Marcus Semien",
+          "92",
+          6
+        ],
+        [
+          "",
+          "Seth Brown",
+          "74",
+          7
+        ],
+        [
+          "",
+          "Mark Canha",
+          "73",
+          8
+        ],
+        [
+          "",
+          "Ramón Laureano",
+          "68",
+          9
+        ],
+        [
+          "",
+          "Lawrence Butler",
+          "64",
+          10
+        ]
+      ],
+      "options": [],
+      "detail": "Khris Davis led with 159. The last spot was 64; Chad Pinder was next with 62.",
+      "year": "2016–2026",
+      "boardLimit": 10,
+      "unrankedBoard": false,
+      "hideBoardValues": false,
+      "boardClues": [],
+      "boardContext": "",
+      "suggestions": false,
+      "askForDetail": [],
+      "source": "https://statsapi.mlb.com/api/v1/stats?sportIds=1&gameType=R&limit=10000&playerPool=ALL&stats=byDateRange&group=hitting&startDate=2016-01-01&endDate=2026-12-31&teamId=133",
+      "attribution": "MLB Stats API",
+      "evidenceSources": [],
+      "statKey": "homeRuns",
+      "playerIds": [
+        "501981",
+        "621566",
+        "656305",
+        "669127",
+        "667670",
+        "543760",
+        "664913",
+        "592192",
+        "657656",
+        "671732"
+      ],
+      "maxGuesses": 5,
+      "sourceArtifact": "drafts/requested-themes-2026-12-19/sources/mlb/mlb-athletics-2016-2026-hitting.json.gz",
+      "tidbit": "Matt Chapman had more doubles than Khris Davis, 125 to 100, but fewer homers, 111 to 159. Khris Davis also had 4 triples, compared with Matt Chapman’s 16.",
+      "tidbitSourceArtifacts": [
+        "drafts/requested-themes-2026-12-19/sources/mlb/mlb-athletics-2016-2026-hitting.json.gz"
+      ],
+      "sourceKeys": [
+        "curated-2026-12-20/CURATED-MLB-013/q5"
+      ],
+      "sourceVersions": {
+        "curated-2026-12-20/CURATED-MLB-013/q5": "fb165b4b9ef185a7ee8b2d89181fa1e207cca78a35e4e39b315dffc35c7ca025"
+      }
+    }
+  ],
+  "aliases": {
+    "fernando rodriguez": "fernando rodriguez jr",
+    "lou trivino": "lou trivino iii",
+    "mark leiter": "mark leiter jr"
+  },
+  "gameFamily": "mlb",
+  "guessNames": [
+    "A.J. Puk",
+    "Aaron Brooks",
+    "Aaron Civale",
+    "Abraham Toro",
+    "Adam Kolarek",
+    "Adam Oller",
+    "Adam Rosales",
+    "Adrián Martinez",
+    "Aledmys Díaz",
+    "Alex Wood",
+    "Alika Williams",
+    "Andrew Chafin",
+    "Andrew Lambo",
+    "Andrew Triggs",
+    "Andy Ibáñez",
+    "Angel Felipe",
+    "Angel Perdomo",
+    "Anthony Maldonado",
+    "Aramis Garcia",
+    "Arismendy Alcántara",
+    "Armando Alvarez",
+    "Austin Adams",
+    "Austin Allen",
+    "Austin Pruitt",
+    "Austin Wynns",
+    "Beau Taylor",
+    "Ben Bowden",
+    "Billy Burns",
+    "Billy Butler",
+    "Billy McKinney",
+    "Blake Treinen",
+    "Bobby Wahl",
+    "Boog Powell",
+    "Brady Basso",
+    "Brandon Bielak",
+    "Brent Rooker",
+    "Brett Anderson",
+    "Brett Eibner",
+    "Brett Harris",
+    "Brian Schlitter",
+    "Brian Serven",
+    "Brooks Kriske",
+    "Bruce Maxwell",
+    "Burch Smith",
+    "CJ Alexander",
+    "Cal Stevenson",
+    "Cam Bedrosian",
+    "Carlos Cortes",
+    "Carlos Duran",
+    "Carlos Pérez",
+    "Carlos Ramírez",
+    "Chad Pinder",
+    "Chad Smith",
+    "Chris Bassitt",
+    "Chris Coghlan",
+    "Chris Hatcher",
+    "Chris Herrmann",
+    "Chris Roycroft",
+    "Chris Smith",
+    "Christian Bethancourt",
+    "Christian Lopes",
+    "Coco Crisp",
+    "Cody Thomas",
+    "Colby Thomas",
+    "Cole Irvin",
+    "Collin Wiles",
+    "Conner Capel",
+    "Corban Joseph",
+    "Cory Gearrin",
+    "Cristian Pache",
+    "César Valdez",
+    "Daniel Gossett",
+    "Daniel Mengden",
+    "Danny Coulombe",
+    "Danny Valencia",
+    "Dany Jiménez",
+    "Darell Hernaiz",
+    "Daulton Jefferies",
+    "David MacKinnon",
+    "David McKay",
+    "Daz Cameron",
+    "Dean Kiekhefer",
+    "Denzel Clarke",
+    "Deolis Guerra",
+    "Devin Sweet",
+    "Dillon Overton",
+    "Domingo Acevedo",
+    "Domingo Tapia",
+    "Donovan Walton",
+    "Drew Avans",
+    "Drew Jackson",
+    "Drew Rom",
+    "Drew Rucinski",
+    "Dustin Fowler",
+    "Dustin Garneau",
+    "Dérmis Garcia",
+    "Easton Lucas",
+    "Eduarniel Núñez",
+    "Edwin Jackson",
+    "Elvis Alvarado",
+    "Elvis Andrus",
+    "Emilio Pagán",
+    "Eric Surkamp",
+    "Ernie Clement",
+    "Esteury Ruiz",
+    "Fernando Rodney",
+    "Fernando Rodriguez Jr.",
+    "Francisco Pérez",
+    "Frank Schwindel",
+    "Frankie Montas",
+    "Franklin Barreto",
+    "Freddy Tarnok",
+    "Gage Jump",
+    "Garrett Acton",
+    "Geoff Hartlieb",
+    "Gerardo Reyes",
+    "Gio Urshela",
+    "Grant Holman",
+    "Gunnar Hoglund",
+    "Hayden Juenger",
+    "Henry Bolte",
+    "Hogan Harris",
+    "Homer Bailey",
+    "J.B. Wendelken",
+    "J.D. Davis",
+    "J.T. Ginn",
+    "JJ Bleday",
+    "JP Sears",
+    "Jace Peterson",
+    "Jack O'Loughlin",
+    "Jack Perkins",
+    "Jacob Lopez",
+    "Jacob Wilson",
+    "Jaff Decker",
+    "Jake Diekman",
+    "Jake Lamb",
+    "Jake Lemoine",
+    "Jake Smolinski",
+    "James Kaprielian",
+    "Janson Junk",
+    "Jared Koenig",
+    "Jason Alexander",
+    "Jaycob Brugman",
+    "Jed Lowrie",
+    "Jeff McNeil",
+    "Jeffrey Springs",
+    "Jeremy Bleich",
+    "Jesse Hahn",
+    "Jesús Aguilar",
+    "Jesús Luzardo",
+    "Jeurys Familia",
+    "Jharel Cotton",
+    "Jhonny Pereda",
+    "Joakim Soria",
+    "Joe Boyle",
+    "Joe Rock",
+    "Joel Kuhnel",
+    "Joel Payamps",
+    "Joey Estes",
+    "Joey Meneses",
+    "Joey Wendle",
+    "John Axford",
+    "Jonah Bride",
+    "Jonah Heim",
+    "Jonathan Lucroy",
+    "Jonathan Ornelas",
+    "Jordan Diaz",
+    "Jordan Weems",
+    "Josh A. Smith",
+    "Josh Harrison",
+    "Josh Lucas",
+    "Josh Phegley",
+    "Josh Reddick",
+    "Joshua Kuroda-Grauer",
+    "José Leclerc",
+    "José Suarez",
+    "Jurickson Profar",
+    "Justin Grimm",
+    "Justin Sterner",
+    "Ka'ai Tom",
+    "Kade Morris",
+    "Ken Waldichuk",
+    "Kendall Graveman",
+    "Kendrys Morales",
+    "Kevin Smith",
+    "Khris Davis",
+    "Kirby Snead",
+    "Kyle McCann",
+    "Kyle Muller",
+    "Lawrence Butler",
+    "Liam Hendriks",
+    "Logan Davidson",
+    "Lou Trivino III",
+    "Lucas Erceg",
+    "Luis Barrera",
+    "Luis Medina",
+    "Luis Morales",
+    "Luis Severino",
+    "Luis Urías",
+    "Manny Piña",
+    "Marc Rzepczynski",
+    "Marco Estrada",
+    "Marcus Semien",
+    "Mark Canha",
+    "Mark Leiter Jr.",
+    "Mason Barnett",
+    "Mason Miller",
+    "Matt Chapman",
+    "Matt Davidson",
+    "Matt Joyce",
+    "Matt Krook",
+    "Matt McBride",
+    "Matt Olson",
+    "Max Muncy",
+    "Max Schuemann",
+    "Michael Brady",
+    "Michael Feliz",
+    "Michael Kelly",
+    "Michael Stefanic",
+    "Michel Otañez",
+    "Mickey McDonald",
+    "Miguel Andujar",
+    "Mike Fiers",
+    "Mike Minor",
+    "Mitch Moreland",
+    "Mitch Spence",
+    "Nate Mondou",
+    "Nate Orf",
+    "Nick Allen",
+    "Nick Hundley",
+    "Nick Kurtz",
+    "Nick Martini",
+    "Noah Murdock",
+    "Norge Ruiz",
+    "Osvaldo Bido",
+    "Parker Markel",
+    "Patrick Schuster",
+    "Paul Blackburn",
+    "Pete Kozma",
+    "Rajai Davis",
+    "Ramón Laureano",
+    "Raúl Alcántara",
+    "Renato Núñez",
+    "Reymin Guduan",
+    "Rich Hill",
+    "Richard Lovelady",
+    "Rico Garcia",
+    "Robbie Grossman",
+    "Ross Detwiler",
+    "Ross Stripling",
+    "Ryan Buchter",
+    "Ryan Castellani",
+    "Ryan Dull",
+    "Ryan LaMarre",
+    "Ryan Lavarnway",
+    "Ryan Madson",
+    "Ryan Noda",
+    "Ryon Healy",
+    "Sam Long",
+    "Sam Moll",
+    "Sam Selman",
+    "Santiago Casilla",
+    "Scott Alexander",
+    "Scott Barlow",
+    "Scott Blewett",
+    "Scott McGough",
+    "Sean Doolittle",
+    "Sean Manaea",
+    "Sean Murphy",
+    "Sean Newcomb",
+    "Sergio Romo",
+    "Seth Brown",
+    "Seth Johnson",
+    "Shawn Kelley",
+    "Shea Langeliers",
+    "Sheldon Neuse",
+    "Shintaro Fujinami",
+    "Simon Castro",
+    "Skye Bolt",
+    "Sonny Gray",
+    "Spencer Patton",
+    "Spenser Watkins",
+    "Starling Marte",
+    "Stephen Piscotty",
+    "Stephen Vogt",
+    "T.J. McFarland",
+    "Tanner Anderson",
+    "Tanner Roark",
+    "Tayler Scott",
+    "Taylor Rashi",
+    "Tommy La Stella",
+    "Tommy White",
+    "Tony Kemp",
+    "Trayce Thompson",
+    "Trevor Cahill",
+    "Trevor May",
+    "Trevor Plouffe",
+    "Tristan Gray",
+    "Tyler Cyr",
+    "Tyler Ferguson",
+    "Tyler Ladendorf",
+    "Tyler Nevin",
+    "Tyler Soderstrom",
+    "Tyler Wade",
+    "Vimael Machín",
+    "Vinny Nittoli",
+    "Wei-Chung Wang",
+    "Will Klein",
+    "Willie MacIver",
+    "Wilmer Font",
+    "Yacksel Ríos",
+    "Yan Gomes",
+    "Yonder Alonso",
+    "Yunior Tur",
+    "Yusmeiro Petit",
+    "Zach Jackson",
+    "Zach Logue",
+    "Zach Neal",
+    "Zack Gelof"
+  ]
+}

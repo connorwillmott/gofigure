@@ -1,0 +1,661 @@
+{
+  "id": "CURATED-MLB-061",
+  "revision": 1,
+  "theme": "Yankees, 2006–2016",
+  "entity": "player",
+  "entities": "players",
+  "questions": [
+    {
+      "type": "choice",
+      "answer": "Home runs",
+      "rows": [
+        [
+          "",
+          "Carlos Beltrán",
+          "56"
+        ],
+        [
+          "",
+          "Melky Cabrera",
+          "36"
+        ],
+        [
+          "",
+          "Jacoby Ellsbury",
+          "32"
+        ]
+      ],
+      "year": "2006–2016",
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=byDateRange&group=hitting&startDate=2006-01-01&endDate=2016-12-31&teamId=147&sportIds=1&gameType=R&limit=5000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "questionNote": "Yankees only · 2006–2016 regular seasons",
+      "detail": "Yankees only · 2006–2016 regular seasons · Only production for this franchise in these seasons; other clubs and postseason games are excluded.",
+      "options": [
+        "Home runs",
+        "Stolen bases",
+        "Doubles",
+        "Walks"
+      ],
+      "sourceQuery": "mlb-yankees-2006-2016-hitting",
+      "statKey": "homeRuns",
+      "playerIds": [
+        136860,
+        466320,
+        453056
+      ],
+      "alternativeStats": {
+        "stolenBases": [
+          3,
+          44,
+          80
+        ],
+        "doubles": [
+          78,
+          90,
+          66
+        ],
+        "baseOnBalls": [
+          104,
+          171,
+          138
+        ]
+      },
+      "sourceArtifact": "drafts/requested-themes-2026-12-19/sources/mlb/mlb-yankees-2006-2016-hitting.json.gz",
+      "tidbit": "Carlos Beltrán hit 56 homers and stole 3 bases. Jacoby Ellsbury combined 32 home runs with 80 steals.",
+      "tidbitSourceArtifacts": [
+        "drafts/requested-themes-2026-12-19/sources/mlb/mlb-yankees-2006-2016-hitting.json.gz"
+      ],
+      "sourceKeys": [
+        "curated-2026-12-20/CURATED-MLB-061/q1"
+      ],
+      "sourceVersions": {
+        "curated-2026-12-20/CURATED-MLB-061/q1": "109aab4a473ccb2e65e33d5a117bb27e6812c5ea4055eaad01f6ae4f42198799"
+      }
+    },
+    {
+      "type": "choice",
+      "answer": "Strikeouts",
+      "rows": [
+        [
+          "",
+          "Bartolo Colon",
+          "135"
+        ],
+        [
+          "",
+          "Aroldis Chapman",
+          "44"
+        ],
+        [
+          "",
+          "Randy Johnson",
+          "172"
+        ]
+      ],
+      "year": "2006–2016",
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=byDateRange&group=pitching&startDate=2006-01-01&endDate=2016-12-31&teamId=147&sportIds=1&gameType=R&limit=5000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "questionNote": "Yankees only · 2006–2016 regular seasons",
+      "detail": "Yankees only · 2006–2016 regular seasons · Only production for this franchise in these seasons; other clubs and postseason games are excluded.",
+      "options": [
+        "Strikeouts",
+        "Hits allowed",
+        "Walks issued",
+        "Runs allowed"
+      ],
+      "sourceQuery": "mlb-yankees-2006-2016-pitching",
+      "statKey": "p_strikeOuts",
+      "playerIds": [
+        112526,
+        547973,
+        116615
+      ],
+      "alternativeStats": {
+        "p_hits": [
+          172,
+          20,
+          194
+        ],
+        "p_baseOnBalls": [
+          40,
+          8,
+          60
+        ],
+        "p_runs": [
+          85,
+          8,
+          125
+        ]
+      },
+      "sourceArtifact": "drafts/requested-themes-2026-12-19/sources/mlb/mlb-yankees-2006-2016-pitching.json.gz",
+      "tidbit": "Aroldis Chapman struck out 44 batters in 31⅓ innings. Bartolo Colon had 135 strikeouts in 164⅓ innings: 12.6 versus 7.4 per nine innings.",
+      "tidbitSourceArtifacts": [
+        "drafts/requested-themes-2026-12-19/sources/mlb/mlb-yankees-2006-2016-pitching.json.gz"
+      ],
+      "sourceKeys": [
+        "curated-2026-12-20/CURATED-MLB-061/q2"
+      ],
+      "sourceVersions": {
+        "curated-2026-12-20/CURATED-MLB-061/q2": "60eeb58d31589d6fd90155a195f90fa99a7ea6a4e388ea7ab9dc30c321406d02"
+      }
+    },
+    {
+      "type": "odd-one-out",
+      "answer": "Pitching appearances",
+      "rows": [
+        [
+          "",
+          "Mariano Rivera",
+          "458"
+        ],
+        [
+          "",
+          "CC Sabathia",
+          "228"
+        ],
+        [
+          "",
+          "Mike Mussina",
+          "94"
+        ],
+        [
+          "",
+          "Randy Johnson",
+          "33"
+        ]
+      ],
+      "year": "2006–2016",
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=byDateRange&group=pitching&startDate=2006-01-01&endDate=2016-12-31&teamId=147&sportIds=1&gameType=R&limit=5000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "questionNote": "Yankees only · 2006–2016 regular seasons",
+      "detail": "Yankees only · 2006–2016 regular seasons · Only production for this franchise in these seasons; other clubs and postseason games are excluded.",
+      "options": [],
+      "sourceQuery": "mlb-yankees-2006-2016-pitching",
+      "statKey": "p_gamesPlayed",
+      "playerIds": [
+        121250,
+        282332,
+        119608,
+        116615
+      ],
+      "oddPrompt": "Who had the fewest?",
+      "oddThreshold": "33",
+      "oddOut": {
+        "country": "Derek Lowe",
+        "flag": "",
+        "value": "17",
+        "rank": 5
+      },
+      "oddPlayerId": 117955,
+      "entityPlural": "players",
+      "sourceArtifact": "drafts/requested-themes-2026-12-19/sources/mlb/mlb-yankees-2006-2016-pitching.json.gz",
+      "comparisonPrompt": "Who had the fewest?",
+      "comparisonOrderLabel": "Highest to lowest",
+      "tidbit": "Derek Lowe made 0 starts in 17 pitching appearances here. His 14 strikeouts came over 23⅔ innings, or 5.3 per nine innings.",
+      "tidbitSourceArtifacts": [
+        "drafts/requested-themes-2026-12-19/sources/mlb/mlb-yankees-2006-2016-pitching.json.gz"
+      ],
+      "sourceKeys": [
+        "curated-2026-12-20/CURATED-MLB-061/q3"
+      ],
+      "sourceVersions": {
+        "curated-2026-12-20/CURATED-MLB-061/q3": "96fcf52228678f2bfe452261b7641d58d823c0d086ab9fd02d962f50199393b3"
+      }
+    },
+    {
+      "type": "ranking",
+      "answer": "Stolen bases",
+      "rows": [
+        [
+          "",
+          "Ichiro Suzuki",
+          "49"
+        ],
+        [
+          "",
+          "Hideki Matsui",
+          "5"
+        ],
+        [
+          "",
+          "Ivan Rodriguez",
+          "4"
+        ],
+        [
+          "",
+          "Bernie Williams",
+          "2"
+        ]
+      ],
+      "year": "2006–2016",
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=byDateRange&group=hitting&startDate=2006-01-01&endDate=2016-12-31&teamId=147&sportIds=1&gameType=R&limit=5000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "questionNote": "Yankees only · 2006–2016 regular seasons",
+      "detail": "Yankees only · 2006–2016 regular seasons · Only production for this franchise in these seasons; other clubs and postseason games are excluded.",
+      "options": [],
+      "sourceQuery": "mlb-yankees-2006-2016-hitting",
+      "statKey": "stolenBases",
+      "playerIds": [
+        400085,
+        425686,
+        121358,
+        124288
+      ],
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "rankingTitle": "Stolen bases · Yankees only · 2006–2016 regular seasons",
+      "rankingPrompt": "Rank from highest to lowest",
+      "sourceArtifact": "drafts/requested-themes-2026-12-19/sources/mlb/mlb-yankees-2006-2016-hitting.json.gz",
+      "tidbit": "Ichiro Suzuki struck out 2.9 times per walk (152 strikeouts, 52 walks). For Hideki Matsui, it was 1.1; Hideki Matsui’s totals were 218 strikeouts and 202 walks.",
+      "tidbitSourceArtifacts": [
+        "drafts/requested-themes-2026-12-19/sources/mlb/mlb-yankees-2006-2016-hitting.json.gz"
+      ],
+      "sourceKeys": [
+        "curated-2026-12-20/CURATED-MLB-061/q4"
+      ],
+      "sourceVersions": {
+        "curated-2026-12-20/CURATED-MLB-061/q4": "800c71cddb40edbef742965acc208f605d839ab98e6646ddecba3df4aeee9c03"
+      }
+    },
+    {
+      "type": "country-board",
+      "answer": "Strikeouts",
+      "rows": [
+        [
+          "",
+          "CC Sabathia",
+          "1,333",
+          1
+        ],
+        [
+          "",
+          "Andy Pettitte",
+          "745",
+          2
+        ],
+        [
+          "",
+          "Phil Hughes",
+          "656",
+          3
+        ],
+        [
+          "",
+          "Iván Nova",
+          "543",
+          4
+        ],
+        [
+          "",
+          "David Robertson",
+          "524",
+          5
+        ],
+        [
+          "",
+          "A.J. Burnett",
+          "513",
+          6
+        ],
+        [
+          "",
+          "Hiroki Kuroda",
+          "463",
+          7
+        ],
+        [
+          "",
+          "Joba Chamberlain",
+          "446",
+          8
+        ]
+      ],
+      "year": "2006–2016",
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=byDateRange&group=pitching&startDate=2006-01-01&endDate=2016-12-31&teamId=147&sportIds=1&gameType=R&limit=5000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "questionNote": "Yankees only · 2006–2016 regular seasons",
+      "detail": "Yankees only · 2006–2016 regular seasons · Only production for this franchise in these seasons; other clubs and postseason games are excluded.",
+      "options": [],
+      "sourceQuery": "mlb-yankees-2006-2016-pitching",
+      "statKey": "p_strikeOuts",
+      "playerIds": [
+        282332,
+        120485,
+        461833,
+        467100,
+        502085,
+        150359,
+        493133,
+        501955
+      ],
+      "boardLimit": 8,
+      "boardTitle": "Top 8 Yankees pitchers · strikeouts · Yankees only · 2006–2016 regular seasons",
+      "prompt": "Name up to five of the top 8 Yankees pitchers for strikeouts in 2006–2016.",
+      "suggestions": false,
+      "entityPlural": "pitchers",
+      "maxGuesses": 5,
+      "boardHintNote": "All ties at the cutoff are included.",
+      "sourceArtifact": "drafts/requested-themes-2026-12-19/sources/mlb/mlb-yankees-2006-2016-pitching.json.gz",
+      "tidbit": "Hiroki Kuroda allowed 716 hits plus walks in 620 innings, or 1.15 per inning. A.J. Burnett allowed 1.45; the traffic pitchers allowed differed even before runs scored.",
+      "tidbitSourceArtifacts": [
+        "drafts/requested-themes-2026-12-19/sources/mlb/mlb-yankees-2006-2016-pitching.json.gz"
+      ],
+      "sourceKeys": [
+        "curated-2026-12-20/CURATED-MLB-061/q5"
+      ],
+      "sourceVersions": {
+        "curated-2026-12-20/CURATED-MLB-061/q5": "ba19e99eae62158bbd08cf3568917430fa2a5fd15eb95f4410d07ecc04dec0c1"
+      }
+    }
+  ],
+  "aliases": {
+    "eric young": "eric young jr",
+    "jerry hairston": "jerry hairston jr",
+    "aj burnett": "a j burnett",
+    "c c sabathia": "cc sabathia",
+    "drob": "david robertson",
+    "d rob": "david robertson",
+    "cc": "cc sabathia",
+    "c c": "cc sabathia",
+    "aj": "a j burnett"
+  },
+  "gameFamily": "mlb",
+  "guessNames": [
+    "A.J. Burnett",
+    "Aaron Guiel",
+    "Aaron Hicks",
+    "Aaron Judge",
+    "Aaron Laffey",
+    "Aaron Small",
+    "Adam Warren",
+    "Alberto Gonzalez",
+    "Alex Rodriguez",
+    "Alfonso Soriano",
+    "Alfredo Aceves",
+    "Amauri Sanit",
+    "Andrew Bailey",
+    "Andrew Brackman",
+    "Andrew Miller",
+    "Andruw Jones",
+    "Andy Cannizaro",
+    "Andy Pettitte",
+    "Andy Phillips",
+    "Angel Berroa",
+    "Anthony Claggett",
+    "Anthony Swarzak",
+    "Antoan Richardson",
+    "Aroldis Chapman",
+    "Austin Kearns",
+    "Austin Romine",
+    "Bartolo Colon",
+    "Ben Francisco",
+    "Ben Gamel",
+    "Ben Heller",
+    "Bernie Williams",
+    "Billy Butler",
+    "Billy Traber",
+    "Blake Parker",
+    "Bobby Abreu",
+    "Boone Logan",
+    "Branden Pinder",
+    "Brandon Laird",
+    "Brandon McCarthy",
+    "Brendan Ryan",
+    "Brennan Boesch",
+    "Brent Lillibridge",
+    "Brett Gardner",
+    "Brett Marshall",
+    "Brett Tomko",
+    "Brian Bruney",
+    "Brian Gordon",
+    "Brian McCann",
+    "Brian Roberts",
+    "Bronson Sardinha",
+    "Bruce Billings",
+    "Bryan Mitchell",
+    "Bubba Crosby",
+    "Buddy Carlyle",
+    "CC Sabathia",
+    "Caleb Cotham",
+    "Carl Pavano",
+    "Carlos Beltrán",
+    "Casey McGehee",
+    "Cesar Cabral",
+    "Chad Gaudin",
+    "Chad Green",
+    "Chad Huffman",
+    "Chad Moeller",
+    "Chad Qualls",
+    "Chan Ho Park",
+    "Chase Headley",
+    "Chase Whitley",
+    "Chase Wright",
+    "Chasen Shreve",
+    "Chaz Roe",
+    "Chien-Ming Wang",
+    "Chris Basak",
+    "Chris Bootcheck",
+    "Chris Britton",
+    "Chris Capuano",
+    "Chris Dickerson",
+    "Chris Leroux",
+    "Chris Martin",
+    "Chris Nelson",
+    "Chris Parmelee",
+    "Chris Stewart",
+    "Chris Young",
+    "Clay Rapada",
+    "Cody Eppley",
+    "Cody Ransom",
+    "Cole Figueroa",
+    "Colin Curtis",
+    "Colter Bean",
+    "Conor Mullee",
+    "Corban Joseph",
+    "Cory Lidle",
+    "Cory Wade",
+    "Craig Wilson",
+    "Curtis Granderson",
+    "D.J. Mitchell",
+    "Damaso Marte",
+    "Dan Giese",
+    "Danny Burawa",
+    "Darnell McDonald",
+    "Darrell Rasner",
+    "David Aardsma",
+    "David Adams",
+    "David Carpenter",
+    "David Huff",
+    "David Phelps",
+    "David Robertson",
+    "Dean Anna",
+    "Dellin Betances",
+    "Derek Jeter",
+    "Derek Lowe",
+    "Dewayne Wise",
+    "Didi Gregorius",
+    "Diego Moreno",
+    "Donovan Solano",
+    "Doug Mientkiewicz",
+    "Dustin Ackley",
+    "Dustin Moseley",
+    "Eduardo Núñez",
+    "Edwar Ramirez",
+    "Eric Chavez",
+    "Eric Hinske",
+    "Eric Young Jr.",
+    "Esmil Rogers",
+    "Eury Pérez",
+    "Francisco Cervelli",
+    "Freddy Garcia",
+    "Freddy Guzman",
+    "Garrett Jones",
+    "Gary Sheffield",
+    "Gary Sánchez",
+    "George Kontos",
+    "Greg Bird",
+    "Greg Golson",
+    "Gregorio Petit",
+    "Gustavo Molina",
+    "Hector Noesí",
+    "Hideki Matsui",
+    "Hiroki Kuroda",
+    "Humberto Sanchez",
+    "Ian Kennedy",
+    "Ichiro Suzuki",
+    "Ike Davis",
+    "Ivan Rodriguez",
+    "Iván Nova",
+    "Jacob Lindgren",
+    "Jacoby Ellsbury",
+    "James Pazos",
+    "Jaret Wright",
+    "Jason Giambi",
+    "Javier Vazquez",
+    "Jayson Nix",
+    "Jeff Francis",
+    "Jeff Karstens",
+    "Jeff Marquez",
+    "Jerry Hairston Jr.",
+    "Jesus Montero",
+    "Jim Brower",
+    "Jim Miller",
+    "Joba Chamberlain",
+    "John Ryan Murphy",
+    "Johnny Barbato",
+    "Johnny Damon",
+    "Jonathan Albaladejo",
+    "Jonathan Holder",
+    "Jorge Posada",
+    "Jose De Paula",
+    "Jose Veras",
+    "Josh Outman",
+    "Josh Phelps",
+    "Josh Towers",
+    "José Molina",
+    "José Pirela",
+    "José Ramírez",
+    "Juan Miranda",
+    "Justin Christian",
+    "Justin Thomas",
+    "Justin Wilson",
+    "Kei Igawa",
+    "Kelly Johnson",
+    "Kelly Stinnett",
+    "Kerry Wood",
+    "Kevin Cash",
+    "Kevin Reese",
+    "Kevin Russo",
+    "Kevin Thompson",
+    "Kevin Whelan",
+    "Kevin Youkilis",
+    "Kirby Yates",
+    "Kris Wilson",
+    "Kyle Davies",
+    "Kyle Farnsworth",
+    "LaTroy Hawkins",
+    "Lance Berkman",
+    "Lance Pendleton",
+    "Luis Alfonso Cruz",
+    "Luis Ayala",
+    "Luis Cessa",
+    "Luis Severino",
+    "Luis Vizcaino",
+    "Lyle Overbay",
+    "Marcus Thames",
+    "Mariano Rivera",
+    "Mark Melancon",
+    "Mark Reynolds",
+    "Mark Teixeira",
+    "Martín Prado",
+    "Masahiro Tanaka",
+    "Mason Williams",
+    "Matt Daley",
+    "Matt DeSalvo",
+    "Matt Smith",
+    "Matt Thornton",
+    "Matt Tracy",
+    "Melky Cabrera",
+    "Melky Mesa",
+    "Michael Pineda",
+    "Miguel Cairo",
+    "Mike Dunn",
+    "Mike Mussina",
+    "Mike Myers",
+    "Mike Zagurski",
+    "Morgan Ensberg",
+    "Nathan Eovaldi",
+    "Nick Goody",
+    "Nick Green",
+    "Nick Johnson",
+    "Nick Rumbelow",
+    "Nick Swisher",
+    "Octavio Dotel",
+    "Phil Coke",
+    "Phil Hughes",
+    "Preston Claiborne",
+    "Rafael Soriano",
+    "Ramiro Pena",
+    "Ramón Flores",
+    "Randy Johnson",
+    "Randy Winn",
+    "Raul Ibanez",
+    "Raul Valdes",
+    "Reid Brignac",
+    "Rich Hill",
+    "Richard Bleier",
+    "Richie Sexson",
+    "Rico Noel",
+    "Rob Refsnyder",
+    "Robinson Canó",
+    "Roger Clemens",
+    "Romulo Sanchez",
+    "Ron Villone",
+    "Ronald Torreyes",
+    "Ross Ohlendorf",
+    "Royce Ring",
+    "Russell Martin",
+    "Ryota Igarashi",
+    "Sal Fasano",
+    "Scott Erickson",
+    "Scott Patterson",
+    "Scott Proctor",
+    "Scott Sizemore",
+    "Sean Henn",
+    "Sergio Mitre",
+    "Sergio Santos",
+    "Shane Greene",
+    "Shawn Chacon",
+    "Shawn Kelley",
+    "Shelley Duncan",
+    "Sidney Ponson",
+    "Slade Heathcott",
+    "Starlin Castro",
+    "Stephen Drew",
+    "Steve Garrison",
+    "Steve Pearce",
+    "T.J. Beam",
+    "Tanyon Sturtze",
+    "Terrence Long",
+    "Thomas Neal",
+    "Tommy Layne",
+    "Travis Hafner",
+    "Travis Ishikawa",
+    "Tyler Austin",
+    "Tyler Clippard",
+    "Tyler Olson",
+    "Vernon Wells",
+    "Vidal Nuño",
+    "Wade LeBlanc",
+    "Wil Nieves",
+    "Wilson Betemit",
+    "Xavier Nady",
+    "Yangervis Solarte",
+    "Zelous Wheeler",
+    "Zoilo Almonte"
+  ]
+}

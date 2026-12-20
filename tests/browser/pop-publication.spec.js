@@ -25,8 +25,11 @@ for(const [instant,expected] of [['2026-12-03T07:59:59Z',null],['2026-12-03T08:0
  await setDay(page,instant);await page.goto('/pop/?game=POP-012&day=12');const c=await page.evaluate(()=>window.GoFigureCatalog);expect(c.edition).toBe(expected);await expect(page).toHaveURL(/\/pop\/$/);await expect(page.locator('.pop-review-nav')).toHaveCount(0);if(!expected)await expect(page.locator('#game')).toContainText('not scheduled yet');
 });
 test('public score share and analytics use the separate Pop namespace',async({page,context})=>{
- await context.grantPermissions(['clipboard-read','clipboard-write']);await page.emulateMedia({reducedMotion:'reduce'});const captured=[];
- await page.addInitScript(()=>{window.__popEvents=[];window.posthog={__SV:1,init(){},capture(name,properties){window.__popEvents.push({name,properties});}};});await start(page,games[0]);
+ await context.grantPermissions(['clipboard-read','clipboard-write']);await page.emulateMedia({reducedMotion:'reduce'});
+ await page.addInitScript(()=>{window.__popEvents=[];});
+ // Exercise the game's analytics namespace without depending on provider boot
+ // or the release server's deliberately disabled analytics implementation.
+ await page.route('**/analytics.js*',r=>r.fulfill({contentType:'text/javascript',body:'window.GoFigureAnalytics={track(name,properties){window.__popEvents.push({name,properties});}};'}));await start(page,games[0]);
  for(let i=0;i<5;i++){await page.getByRole('button',{name:'Give up',exact:true}).click();await page.getByRole('button',{name:i===4?'See score':'Next round',exact:true}).click();}
  await page.getByRole('button',{name:'Share score',exact:true}).click();const share=await page.evaluate(()=>navigator.clipboard.readText());expect(share).toContain('Go Figure: Pop Culture');expect(share).toContain('https://playgofigure.com/pop/');expect(share).not.toContain('game=');expect(share).not.toContain('/nfl/');
  const events=await page.evaluate(()=>window.__popEvents);expect(events.some(e=>e.name==='game_started'&&e.properties.question_style==='pop-culture')).toBe(true);expect(events.some(e=>e.name==='game_completed')).toBe(true);expect(events.some(e=>e.name==='scorecard_share_clicked')).toBe(true);

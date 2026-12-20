@@ -1,0 +1,317 @@
+{
+  "id": "MLB-YANKEES-2006-2016",
+  "revision": 4,
+  "theme": "Yankees, 2006–2016",
+  "entity": "player",
+  "entities": "players",
+  "playerCatalog": "players/mlb-yankees-2006-2016.json",
+  "questions": [
+    {
+      "type": "choice",
+      "answer": "Home runs",
+      "rows": [
+        [
+          "",
+          "Carlos Beltrán",
+          "56"
+        ],
+        [
+          "",
+          "Melky Cabrera",
+          "36"
+        ],
+        [
+          "",
+          "Jacoby Ellsbury",
+          "32"
+        ]
+      ],
+      "year": 2016,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=byDateRange&group=hitting&startDate=2006-01-01&endDate=2016-12-31&teamId=147&sportIds=1&gameType=R&limit=5000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "questionNote": "Yankees only · 2006–2016 regular seasons",
+      "detail": "Yankees only · 2006–2016 regular seasons · Only production for this franchise in these seasons; other clubs and postseason games are excluded.",
+      "options": [
+        "Home runs",
+        "Stolen bases",
+        "Doubles",
+        "Walks"
+      ],
+      "sourceQuery": "mlb-yankees-2006-2016-hitting",
+      "statKey": "homeRuns",
+      "playerIds": [
+        136860,
+        466320,
+        453056
+      ],
+      "alternativeStats": {
+        "stolenBases": [
+          3,
+          44,
+          80
+        ],
+        "doubles": [
+          78,
+          90,
+          66
+        ],
+        "baseOnBalls": [
+          104,
+          171,
+          138
+        ]
+      },
+      "sourceArtifact": "drafts/requested-themes-2026-12-19/sources/mlb/mlb-yankees-2006-2016-hitting.json.gz"
+    },
+    {
+      "type": "choice",
+      "answer": "Wins",
+      "rows": [
+        [
+          "",
+          "Bartolo Colon",
+          "8"
+        ],
+        [
+          "",
+          "Aroldis Chapman",
+          "3"
+        ],
+        [
+          "",
+          "José Ramírez",
+          "0"
+        ]
+      ],
+      "year": 2016,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=byDateRange&group=pitching&startDate=2006-01-01&endDate=2016-12-31&teamId=147&sportIds=1&gameType=R&limit=5000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "questionNote": "Yankees only · 2006–2016 regular seasons",
+      "detail": "Yankees only · 2006–2016 regular seasons · Only production for this franchise in these seasons; other clubs and postseason games are excluded.",
+      "options": [
+        "Wins",
+        "Saves",
+        "Starts",
+        "Losses"
+      ],
+      "sourceQuery": "mlb-yankees-2006-2016-pitching",
+      "statKey": "p_wins",
+      "playerIds": [
+        112526,
+        547973,
+        542432
+      ],
+      "alternativeStats": {
+        "p_saves": [
+          0,
+          20,
+          0
+        ],
+        "p_gamesStarted": [
+          26,
+          0,
+          0
+        ],
+        "p_losses": [
+          10,
+          0,
+          2
+        ]
+      },
+      "sourceArtifact": "drafts/requested-themes-2026-12-19/sources/mlb/mlb-yankees-2006-2016-pitching.json.gz"
+    },
+    {
+      "type": "odd-one-out",
+      "answer": "Pitching appearances",
+      "rows": [
+        [
+          "",
+          "Mariano Rivera",
+          "458"
+        ],
+        [
+          "",
+          "CC Sabathia",
+          "228"
+        ],
+        [
+          "",
+          "Mike Mussina",
+          "94"
+        ],
+        [
+          "",
+          "Randy Johnson",
+          "33"
+        ]
+      ],
+      "year": 2016,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=byDateRange&group=pitching&startDate=2006-01-01&endDate=2016-12-31&teamId=147&sportIds=1&gameType=R&limit=5000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "questionNote": "Yankees only · 2006–2016 regular seasons",
+      "detail": "Yankees only · 2006–2016 regular seasons · Only production for this franchise in these seasons; other clubs and postseason games are excluded.",
+      "options": [],
+      "sourceQuery": "mlb-yankees-2006-2016-pitching",
+      "statKey": "p_gamesPlayed",
+      "playerIds": [
+        121250,
+        282332,
+        119608,
+        116615
+      ],
+      "oddPrompt": "Who had the fewest?",
+      "oddThreshold": "33",
+      "oddOut": {
+        "country": "Derek Lowe",
+        "flag": "",
+        "value": "17",
+        "rank": 5
+      },
+      "oddPlayerId": 117955,
+      "entityPlural": "players",
+      "sourceArtifact": "drafts/requested-themes-2026-12-19/sources/mlb/mlb-yankees-2006-2016-pitching.json.gz",
+      "comparisonPrompt": "Who had the fewest?",
+      "comparisonOrderLabel": "Highest to lowest"
+    },
+    {
+      "type": "ranking",
+      "answer": "Stolen bases",
+      "rows": [
+        [
+          "",
+          "Ichiro Suzuki",
+          "49"
+        ],
+        [
+          "",
+          "Hideki Matsui",
+          "5"
+        ],
+        [
+          "",
+          "Ivan Rodriguez",
+          "4"
+        ],
+        [
+          "",
+          "Bernie Williams",
+          "2"
+        ]
+      ],
+      "year": 2016,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=byDateRange&group=hitting&startDate=2006-01-01&endDate=2016-12-31&teamId=147&sportIds=1&gameType=R&limit=5000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "questionNote": "Yankees only · 2006–2016 regular seasons",
+      "detail": "Yankees only · 2006–2016 regular seasons · Only production for this franchise in these seasons; other clubs and postseason games are excluded.",
+      "options": [],
+      "sourceQuery": "mlb-yankees-2006-2016-hitting",
+      "statKey": "stolenBases",
+      "playerIds": [
+        400085,
+        425686,
+        121358,
+        124288
+      ],
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "rankingTitle": "Stolen bases · Yankees only · 2006–2016 regular seasons",
+      "rankingPrompt": "Rank from highest to lowest",
+      "sourceArtifact": "drafts/requested-themes-2026-12-19/sources/mlb/mlb-yankees-2006-2016-hitting.json.gz"
+    },
+    {
+      "type": "country-board",
+      "answer": "Strikeouts",
+      "rows": [
+        [
+          "",
+          "CC Sabathia",
+          "1,333",
+          1
+        ],
+        [
+          "",
+          "Andy Pettitte",
+          "745",
+          2
+        ],
+        [
+          "",
+          "Phil Hughes",
+          "656",
+          3
+        ],
+        [
+          "",
+          "Iván Nova",
+          "543",
+          4
+        ],
+        [
+          "",
+          "David Robertson",
+          "524",
+          5
+        ],
+        [
+          "",
+          "A.J. Burnett",
+          "513",
+          6
+        ],
+        [
+          "",
+          "Hiroki Kuroda",
+          "463",
+          7
+        ],
+        [
+          "",
+          "Joba Chamberlain",
+          "446",
+          8
+        ]
+      ],
+      "year": 2016,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=byDateRange&group=pitching&startDate=2006-01-01&endDate=2016-12-31&teamId=147&sportIds=1&gameType=R&limit=5000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "questionNote": "Yankees only · 2006–2016 regular seasons",
+      "detail": "Yankees only · 2006–2016 regular seasons · Only production for this franchise in these seasons; other clubs and postseason games are excluded.",
+      "options": [],
+      "sourceQuery": "mlb-yankees-2006-2016-pitching",
+      "statKey": "p_strikeOuts",
+      "playerIds": [
+        282332,
+        120485,
+        461833,
+        467100,
+        502085,
+        150359,
+        493133,
+        501955
+      ],
+      "boardLimit": 8,
+      "boardTitle": "Top 8 Yankees pitchers · strikeouts · Yankees only · 2006–2016 regular seasons",
+      "prompt": "Name up to five of the top 8 Yankees pitchers for strikeouts in 2006–2016.",
+      "suggestions": false,
+      "entityPlural": "pitchers",
+      "maxGuesses": 5,
+      "boardHintNote": "All ties at the cutoff are included.",
+      "sourceArtifact": "drafts/requested-themes-2026-12-19/sources/mlb/mlb-yankees-2006-2016-pitching.json.gz"
+    }
+  ],
+  "aliases": {
+    "eric young": "eric young jr",
+    "jerry hairston": "jerry hairston jr",
+    "aj burnett": "a j burnett",
+    "c c sabathia": "cc sabathia",
+    "drob": "david robertson",
+    "d rob": "david robertson",
+    "cc": "cc sabathia",
+    "c c": "cc sabathia",
+    "aj": "a j burnett"
+  }
+}

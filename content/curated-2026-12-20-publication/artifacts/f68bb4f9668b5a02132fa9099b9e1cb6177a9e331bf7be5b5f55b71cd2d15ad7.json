@@ -1,0 +1,324 @@
+{
+  "id": "REQ-NFL-THE-2018-SEASON",
+  "revision": 1,
+  "theme": "The 2018 season",
+  "entity": "player",
+  "entities": "players",
+  "playerCatalog": "drafts/requested-themes-2026-12-19/nfl/catalogs/all-player-names.json",
+  "questions": [
+    {
+      "type": "choice",
+      "answer": "Rushing touchdowns",
+      "rows": [
+        [
+          "",
+          "Todd Gurley",
+          "17"
+        ],
+        [
+          "",
+          "Alvin Kamara",
+          "14"
+        ],
+        [
+          "",
+          "Derrick Henry",
+          "12"
+        ],
+        [
+          "",
+          "Saquon Barkley",
+          "11"
+        ]
+      ],
+      "year": 2018,
+      "source": "https://github.com/nflverse/nflverse-data/releases/download/stats_player/stats_player_week_2018.csv",
+      "attribution": "nflverse; full regular-season player-game data",
+      "questionNote": "2018 regular season",
+      "detail": "2018 regular season",
+      "options": [
+        "Rushing touchdowns",
+        "Receiving targets",
+        "Receptions",
+        "Carries"
+      ],
+      "statKey": "rushing_tds",
+      "playerIds": [
+        "00-0032241",
+        "00-0033906",
+        "00-0032764",
+        "00-0034844"
+      ],
+      "sourceArtifacts": [
+        "drafts/requested-themes-2026-12-19/sources/nfl/stats_player_week_2018.csv.gz"
+      ],
+      "alternativeStats": {
+        "Receiving targets": [
+          81,
+          105,
+          18,
+          121
+        ],
+        "Receptions": [
+          59,
+          81,
+          15,
+          91
+        ],
+        "Carries": [
+          256,
+          194,
+          215,
+          261
+        ]
+      }
+    },
+    {
+      "type": "choice",
+      "answer": "Passing touchdowns",
+      "rows": [
+        [
+          "",
+          "Patrick Mahomes",
+          "50"
+        ],
+        [
+          "",
+          "Andrew Luck",
+          "39"
+        ],
+        [
+          "",
+          "Matt Ryan",
+          "35"
+        ],
+        [
+          "",
+          "Ben Roethlisberger",
+          "34"
+        ]
+      ],
+      "year": 2018,
+      "source": "https://github.com/nflverse/nflverse-data/releases/download/stats_player/stats_player_week_2018.csv",
+      "attribution": "nflverse; full regular-season player-game data",
+      "questionNote": "2018 regular season",
+      "detail": "2018 regular season",
+      "options": [
+        "Passing touchdowns",
+        "Completed passes",
+        "Pass attempts",
+        "Times sacked"
+      ],
+      "statKey": "passing_tds",
+      "playerIds": [
+        "00-0033873",
+        "00-0029668",
+        "00-0026143",
+        "00-0022924"
+      ],
+      "sourceArtifacts": [
+        "drafts/requested-themes-2026-12-19/sources/nfl/stats_player_week_2018.csv.gz"
+      ],
+      "alternativeStats": {
+        "Completed passes": [
+          383,
+          430,
+          422,
+          452
+        ],
+        "Pass attempts": [
+          580,
+          639,
+          608,
+          675
+        ],
+        "Times sacked": [
+          26,
+          18,
+          42,
+          24
+        ]
+      }
+    },
+    {
+      "type": "odd-one-out",
+      "answer": "Receiving yards",
+      "rows": [
+        [
+          "",
+          "Mike Evans",
+          "1,524"
+        ],
+        [
+          "",
+          "Tyreek Hill",
+          "1,479"
+        ],
+        [
+          "",
+          "George Kittle",
+          "1,377"
+        ],
+        [
+          "",
+          "Travis Kelce",
+          "1,336"
+        ]
+      ],
+      "year": 2018,
+      "source": "https://github.com/nflverse/nflverse-data/releases/download/stats_player/stats_player_week_2018.csv",
+      "attribution": "nflverse; full regular-season player-game data",
+      "questionNote": "2018 regular season",
+      "detail": "2018 regular season",
+      "options": [],
+      "statKey": "receiving_yards",
+      "playerIds": [
+        "00-0031408",
+        "00-0033040",
+        "00-0033288",
+        "00-0030506"
+      ],
+      "sourceArtifacts": [
+        "drafts/requested-themes-2026-12-19/sources/nfl/stats_player_week_2018.csv.gz"
+      ],
+      "oddRule": false,
+      "oddOut": {
+        "country": "Antonio Brown",
+        "flag": "",
+        "value": "1,297",
+        "rank": 5
+      },
+      "oddThreshold": 1336,
+      "comparisonPrompt": "Who had the fewest?",
+      "comparisonLabel": "Receiving yards · 2018 regular season",
+      "comparisonOrderLabel": "Highest to lowest",
+      "comparisonResult": "Antonio Brown had the fewest among these five players."
+    },
+    {
+      "type": "ranking",
+      "answer": "Sacks",
+      "rows": [
+        [
+          "",
+          "Aaron Donald",
+          "20.5"
+        ],
+        [
+          "",
+          "J.J. Watt",
+          "16.0"
+        ],
+        [
+          "",
+          "Danielle Hunter",
+          "14.5"
+        ],
+        [
+          "",
+          "Jason Pierre-Paul",
+          "12.5"
+        ]
+      ],
+      "year": 2018,
+      "source": "https://github.com/nflverse/nflverse-data/releases/download/stats_player/stats_player_week_2018.csv",
+      "attribution": "nflverse; full regular-season player-game data",
+      "questionNote": "2018 regular season",
+      "detail": "2018 regular season",
+      "options": [],
+      "statKey": "def_sacks",
+      "playerIds": [
+        "00-0031388",
+        "00-0027949",
+        "00-0031565",
+        "00-0027867"
+      ],
+      "sourceArtifacts": [
+        "drafts/requested-themes-2026-12-19/sources/nfl/stats_player_week_2018.csv.gz"
+      ],
+      "rankingTitle": "Sacks · 2018 regular season",
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "type": "country-board",
+      "answer": "Receptions",
+      "rows": [
+        [
+          "",
+          "Michael Thomas",
+          "125"
+        ],
+        [
+          "",
+          "Zach Ertz",
+          "116"
+        ],
+        [
+          "",
+          "DeAndre Hopkins",
+          "115"
+        ],
+        [
+          "",
+          "Adam Thielen",
+          "113"
+        ],
+        [
+          "",
+          "Julio Jones",
+          "113"
+        ],
+        [
+          "",
+          "Davante Adams",
+          "111"
+        ],
+        [
+          "",
+          "JuJu Smith-Schuster",
+          "111"
+        ],
+        [
+          "",
+          "Christian McCaffrey",
+          "107"
+        ]
+      ],
+      "year": 2018,
+      "source": "https://github.com/nflverse/nflverse-data/releases/download/stats_player/stats_player_week_2018.csv",
+      "attribution": "nflverse; full regular-season player-game data",
+      "questionNote": "2018 regular season",
+      "detail": "2018 regular season",
+      "options": [],
+      "statKey": "receptions",
+      "playerIds": [
+        "00-0032765",
+        "00-0030061",
+        "00-0030564",
+        "00-0030035",
+        "00-0027944",
+        "00-0031381",
+        "00-0033857",
+        "00-0033280"
+      ],
+      "sourceArtifacts": [
+        "drafts/requested-themes-2026-12-19/sources/nfl/stats_player_week_2018.csv.gz"
+      ],
+      "prompt": "Name five of the top 8 for receptions.",
+      "boardTitle": "Top 8 · receptions · 2018 regular season",
+      "boardLimit": 8,
+      "boardContext": "2018 regular season",
+      "suggestions": true
+    }
+  ],
+  "aliases": {
+    "to": "terrell owens",
+    "t o": "terrell owens",
+    "cmc": "christian mccaffrey",
+    "megatron": "calvin johnson"
+  }
+}

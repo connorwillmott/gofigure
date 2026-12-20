@@ -1,0 +1,311 @@
+{
+  "id": "MLB-WHITE-SOX-2016-2026",
+  "revision": 3,
+  "theme": "White Sox, 2016–2026",
+  "entity": "player",
+  "entities": "players",
+  "playerCatalog": "players/mlb-white-sox-2016-2026.json",
+  "questions": [
+    {
+      "type": "choice",
+      "answer": "Stolen bases",
+      "rows": [
+        [
+          "",
+          "Tim Anderson",
+          "117"
+        ],
+        [
+          "",
+          "Luis Robert Jr.",
+          "102"
+        ],
+        [
+          "",
+          "Edwin Encarnación",
+          "0"
+        ]
+      ],
+      "year": 2026,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=byDateRange&group=hitting&startDate=2016-01-01&endDate=2026-12-31&teamId=145&sportIds=1&gameType=R&limit=5000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "questionNote": "White Sox only · 2016–2026 regular seasons",
+      "detail": "White Sox only · 2016–2026 regular seasons · Only production for this franchise in these seasons; other clubs and postseason games are excluded.",
+      "options": [
+        "Doubles",
+        "Walks",
+        "Stolen bases",
+        "Home runs"
+      ],
+      "sourceQuery": "mlb-white-sox-2016-2026-hitting",
+      "statKey": "stolenBases",
+      "playerIds": [
+        641313,
+        673357,
+        429665
+      ],
+      "sourceArtifact": "drafts/requested-themes-2026-12-19/sources/mlb/mlb-white-sox-2016-2026-hitting.json.gz",
+      "alternativeStats": {
+        "doubles": [
+          179,
+          115,
+          5
+        ],
+        "baseOnBalls": [
+          143,
+          149,
+          16
+        ],
+        "homeRuns": [
+          98,
+          102,
+          10
+        ]
+      }
+    },
+    {
+      "type": "choice",
+      "answer": "Wins",
+      "rows": [
+        [
+          "",
+          "Lucas Giolito",
+          "59"
+        ],
+        [
+          "",
+          "Chris Sale",
+          "17"
+        ],
+        [
+          "",
+          "Alex Colomé",
+          "6"
+        ]
+      ],
+      "year": 2026,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=byDateRange&group=pitching&startDate=2016-01-01&endDate=2026-12-31&teamId=145&sportIds=1&gameType=R&limit=5000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "questionNote": "White Sox only · 2016–2026 regular seasons",
+      "detail": "White Sox only · 2016–2026 regular seasons · Only production for this franchise in these seasons; other clubs and postseason games are excluded.",
+      "options": [
+        "Wins",
+        "Saves",
+        "Starts",
+        "Losses"
+      ],
+      "sourceQuery": "mlb-white-sox-2016-2026-pitching",
+      "statKey": "p_wins",
+      "playerIds": [
+        608337,
+        519242,
+        517008
+      ],
+      "alternativeStats": {
+        "p_saves": [
+          0,
+          0,
+          42
+        ],
+        "p_gamesStarted": [
+          162,
+          32,
+          0
+        ],
+        "p_losses": [
+          52,
+          10,
+          6
+        ]
+      },
+      "sourceArtifact": "drafts/requested-themes-2026-12-19/sources/mlb/mlb-white-sox-2016-2026-pitching.json.gz"
+    },
+    {
+      "type": "odd-one-out",
+      "answer": "Total bases",
+      "rows": [
+        [
+          "",
+          "Yolmer Sánchez",
+          "648"
+        ],
+        [
+          "",
+          "Lenyn Sosa",
+          "426"
+        ],
+        [
+          "",
+          "Adam Eaton",
+          "330"
+        ],
+        [
+          "",
+          "Jake Burger",
+          "250"
+        ]
+      ],
+      "year": 2026,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=byDateRange&group=hitting&startDate=2016-01-01&endDate=2026-12-31&teamId=145&sportIds=1&gameType=R&limit=5000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "questionNote": "White Sox only · 2016–2026 regular seasons",
+      "detail": "White Sox only · 2016–2026 regular seasons · Only production for this franchise in these seasons; other clubs and postseason games are excluded.",
+      "options": [],
+      "sourceQuery": "mlb-white-sox-2016-2026-hitting",
+      "statKey": "totalBases",
+      "playerIds": [
+        570560,
+        672820,
+        594809,
+        669394
+      ],
+      "oddPrompt": "Who had the fewest?",
+      "oddThreshold": "250",
+      "oddOut": {
+        "country": "Kevan Smith",
+        "flag": "",
+        "value": "174",
+        "rank": 5
+      },
+      "oddPlayerId": 607345,
+      "entityPlural": "players",
+      "sourceArtifact": "drafts/requested-themes-2026-12-19/sources/mlb/mlb-white-sox-2016-2026-hitting.json.gz",
+      "comparisonPrompt": "Who had the fewest?",
+      "comparisonOrderLabel": "Highest to lowest"
+    },
+    {
+      "type": "ranking",
+      "answer": "Hits",
+      "rows": [
+        [
+          "",
+          "Avisaíl García",
+          "356"
+        ],
+        [
+          "",
+          "Yasmani Grandal",
+          "255"
+        ],
+        [
+          "",
+          "James McCann",
+          "148"
+        ],
+        [
+          "",
+          "Brooks Baldwin",
+          "96"
+        ]
+      ],
+      "year": 2026,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=byDateRange&group=hitting&startDate=2016-01-01&endDate=2026-12-31&teamId=145&sportIds=1&gameType=R&limit=5000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "questionNote": "White Sox only · 2016–2026 regular seasons",
+      "detail": "White Sox only · 2016–2026 regular seasons · Only production for this franchise in these seasons; other clubs and postseason games are excluded.",
+      "options": [],
+      "sourceQuery": "mlb-white-sox-2016-2026-hitting",
+      "statKey": "hits",
+      "playerIds": [
+        541645,
+        518735,
+        543510,
+        681460
+      ],
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "rankingTitle": "Hits · White Sox only · 2016–2026 regular seasons",
+      "rankingPrompt": "Rank from highest to lowest",
+      "sourceArtifact": "drafts/requested-themes-2026-12-19/sources/mlb/mlb-white-sox-2016-2026-hitting.json.gz"
+    },
+    {
+      "type": "country-board",
+      "answer": "RBIs",
+      "rows": [
+        [
+          "",
+          "José Abreu",
+          "655",
+          1
+        ],
+        [
+          "",
+          "Tim Anderson",
+          "338",
+          2
+        ],
+        [
+          "",
+          "Yoán Moncada",
+          "338",
+          2
+        ],
+        [
+          "",
+          "Luis Robert Jr.",
+          "298",
+          4
+        ],
+        [
+          "",
+          "Andrew Vaughn",
+          "293",
+          5
+        ],
+        [
+          "",
+          "Eloy Jiménez",
+          "291",
+          6
+        ],
+        [
+          "",
+          "Andrew Benintendi",
+          "250",
+          7
+        ],
+        [
+          "",
+          "Leury García",
+          "192",
+          8
+        ]
+      ],
+      "year": 2026,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=byDateRange&group=hitting&startDate=2016-01-01&endDate=2026-12-31&teamId=145&sportIds=1&gameType=R&limit=5000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "questionNote": "White Sox only · 2016–2026 regular seasons",
+      "detail": "White Sox only · 2016–2026 regular seasons · Only production for this franchise in these seasons; other clubs and postseason games are excluded.",
+      "options": [],
+      "sourceQuery": "mlb-white-sox-2016-2026-hitting",
+      "statKey": "rbi",
+      "playerIds": [
+        547989,
+        641313,
+        660162,
+        673357,
+        683734,
+        650391,
+        643217,
+        544725
+      ],
+      "boardLimit": 8,
+      "boardTitle": "Top 8 White Sox players · rbis · White Sox only · 2016–2026 regular seasons",
+      "prompt": "Name up to five of the top 8 White Sox players for rbis in 2016–2026.",
+      "suggestions": false,
+      "entityPlural": "players",
+      "maxGuesses": 5,
+      "boardHintNote": "All ties at the cutoff are included.",
+      "sourceArtifact": "drafts/requested-themes-2026-12-19/sources/mlb/mlb-white-sox-2016-2026-hitting.json.gz"
+    }
+  ],
+  "aliases": {
+    "bernardo flores": "bernardo flores jr",
+    "luis robert": "luis robert jr",
+    "mike wright": "mike wright jr"
+  }
+}

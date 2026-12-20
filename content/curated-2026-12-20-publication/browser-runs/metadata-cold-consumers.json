@@ -1,0 +1,151 @@
+[
+  {
+    "command": [
+      "python3",
+      "scripts/curated_publication.py",
+      "--check"
+    ],
+    "returncode": 0,
+    "metadataRestored": true,
+    "stdout": "{\"games\": 215, \"rounds\": 1075, \"protectedFiles\": 271}\n",
+    "stderr": ""
+  },
+  {
+    "command": [
+      "python3",
+      "scripts/publish_daily_lineups.py",
+      "--check"
+    ],
+    "returncode": 0,
+    "metadataRestored": true,
+    "stdout": "Approved daily lineups verified.\n",
+    "stderr": ""
+  },
+  {
+    "command": [
+      "python3",
+      "scripts/publish_pop_culture.py",
+      "--check"
+    ],
+    "returncode": 0,
+    "metadataRestored": true,
+    "stdout": "Pop Culture: 60 approved editions, 2026-12-03\u20132027-01-31, Pacific midnight; verified.\n",
+    "stderr": ""
+  },
+  {
+    "command": [
+      "python3",
+      "scripts/publish_new_games.py",
+      "--check"
+    ],
+    "returncode": 0,
+    "metadataRestored": true,
+    "stdout": "History: 35 editions through 2027-01-17; verified\nNature: 34 editions through 2027-01-16; verified\n",
+    "stderr": ""
+  },
+  {
+    "command": [
+      "python3",
+      "scripts/build_mlb_games.py",
+      "--check"
+    ],
+    "returncode": 0,
+    "metadataRestored": true,
+    "stdout": "MLB: 30 frozen baseline + 29 reviewed extensions / 295 rounds; 74 baseline official queries; replay verified\n",
+    "stderr": ""
+  },
+  {
+    "command": [
+      "python3",
+      "scripts/prepared_sports_publication.py",
+      "--check"
+    ],
+    "returncode": 0,
+    "metadataRestored": true,
+    "stdout": "Reviewed sports extensions verified.\n",
+    "stderr": ""
+  },
+  {
+    "command": [
+      "python3",
+      "scripts/sports_calendar_revision.py",
+      "--check"
+    ],
+    "returncode": 0,
+    "metadataRestored": true,
+    "stdout": "{\"game\": \"nfl\", \"preservedPlayedDates\": 16, \"futureGames\": 39, \"through\": \"2027-01-22\", \"basis\": \"Audience and calendar review; existing source payloads remain unchanged.\"}\n{\"game\": \"mlb\", \"preservedPlayedDates\": 9, \"futureGames\": 25, \"through\": \"2027-01-08\", \"basis\": \"Audience and calendar review; existing source payloads remain unchanged.\"}\n",
+    "stderr": ""
+  },
+  {
+    "command": [
+      "python3",
+      "scripts/daily_calendar_revision.py"
+    ],
+    "returncode": 0,
+    "metadataRestored": true,
+    "stdout": "dist/pop/schedule.json: authorized future order, all historical dates and edition records preserved\ndist/history/schedule.json: authorized future order, all historical dates and edition records preserved\ndist/nature/schedule.json: authorized future order, all historical dates and edition records preserved\ndist/nfl/schedule.json: authorized future order, all historical dates and edition records preserved\ndist/mlb/schedule.json: authorized future order, all historical dates and edition records preserved\nAll moved question payloads unchanged.\n",
+    "stderr": ""
+  },
+  {
+    "command": [
+      "python3",
+      "scripts/audit_prepared_120_publication.py"
+    ],
+    "returncode": 0,
+    "metadataRestored": true,
+    "stdout": "{\"mode\": \"ongoing-ci\", \"protectedPayloads\": 116, \"verifiedApplicationAssets\": 0, \"originalReviewedEditions\": 120, \"published\": {\"country\": 14, \"pop\": 11, \"nfl\": 26, \"mlb\": 29}, \"heldFromThisRelease\": 40, \"scope\": \"Offline integrity and reviewed-transformation audit; not a new factual or enjoyment review.\"}\n",
+    "stderr": ""
+  },
+  {
+    "command": [
+      "node",
+      "tools/audit-gofigure60.cjs"
+    ],
+    "returncode": 0,
+    "metadataRestored": true,
+    "stdout": "{\n  \"admitted\": 38,\n  \"quarantined\": 22,\n  \"rounds\": 190,\n  \"sources\": 190,\n  \"establishedPayloadsProtected\": 437\n}\n",
+    "stderr": ""
+  },
+  {
+    "command": [
+      "python3",
+      "scripts/catalog.py",
+      "validate"
+    ],
+    "returncode": 0,
+    "metadataRestored": false,
+    "stdout": "Catalog checks passed\n",
+    "stderr": ""
+  },
+  {
+    "command": [
+      "node",
+      "content/curated-2026-12-20-publication/routes.cjs"
+    ],
+    "returncode": 0,
+    "metadataRestored": true,
+    "stdout": "{\"stage\":\"Actual frontend/backend published-file routing; no account/API/database calls\",\"games\":215,\"calendarRows\":414,\"pacificMidnight\":true,\"noCycling\":true}\n",
+    "stderr": ""
+  },
+  {
+    "command": [
+      "node",
+      "-e",
+      "const f=require('./content/curated-2026-12-20-publication/fixtures.cjs');if(f.entries().length!==215)throw Error('entries');console.log('215 exact fixture entries');"
+    ],
+    "returncode": 0,
+    "metadataRestored": true,
+    "stdout": "215 exact fixture entries\n",
+    "stderr": ""
+  },
+  {
+    "command": [
+      "python3",
+      "content/curated-2026-12-20-publication/validate_library.py"
+    ],
+    "returncode": 0,
+    "metadataRestored": true,
+    "stdout": "{\"datasets\": 1075, \"questions\": 1075, \"checkedSnapshots\": 6480}\n",
+    "stderr": ""
+  }
+]

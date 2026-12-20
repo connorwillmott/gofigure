@@ -119,7 +119,7 @@ test('Football leads with the daily theme and keeps instructions in the first-vi
   await page.goto('/nfl/?review=1&day=1');
   const instructions = page.locator('#how-to-play-dialog');
   await expect(instructions).toBeVisible();
-  await expect(page.locator('#how-to-play-content')).toContainText('Compare the player figures');
+  await expect(page.locator('#how-to-play-content')).toContainText('Compare the figures. Choose the NFL stat.');
   await page.getByRole('button', {name: 'Got it'}).click();
 
   await expect(page.locator('.football-theme')).toContainText('Draft Night · 2025');

@@ -1,0 +1,677 @@
+{
+  "id": "CURATED-MLB-028",
+  "revision": 1,
+  "theme": "Brewers, 2016–2026",
+  "entity": "player",
+  "entities": "players",
+  "questions": [
+    {
+      "type": "choice",
+      "answer": "Stolen bases",
+      "rows": [
+        [
+          "",
+          "Christian Yelich",
+          "160"
+        ],
+        [
+          "",
+          "Lorenzo Cain",
+          "63"
+        ],
+        [
+          "",
+          "Rowdy Tellez",
+          "2"
+        ]
+      ],
+      "year": "2016–2026",
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=byDateRange&group=hitting&startDate=2016-01-01&endDate=2026-12-31&teamId=158&sportIds=1&gameType=R&limit=5000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "questionNote": "Brewers only · 2016–2026 regular seasons",
+      "detail": "Brewers only · 2016–2026 regular seasons · Only production for this franchise in these seasons; other clubs and postseason games are excluded.",
+      "options": [
+        "Walks",
+        "Stolen bases",
+        "Home runs",
+        "Doubles"
+      ],
+      "sourceQuery": "mlb-brewers-2016-2026-hitting",
+      "statKey": "stolenBases",
+      "playerIds": [
+        592885,
+        456715,
+        642133
+      ],
+      "sourceArtifact": "drafts/requested-themes-2026-12-19/sources/mlb/mlb-brewers-2016-2026-hitting.json.gz",
+      "alternativeStats": {
+        "baseOnBalls": [
+          583,
+          158,
+          111
+        ],
+        "homeRuns": [
+          186,
+          30,
+          55
+        ],
+        "doubles": [
+          204,
+          74,
+          42
+        ]
+      },
+      "tidbit": "Christian Yelich hit 186 homers and stole 160 bases. Rowdy Tellez combined 55 home runs with 2 steals.",
+      "tidbitSourceArtifacts": [
+        "drafts/requested-themes-2026-12-19/sources/mlb/mlb-brewers-2016-2026-hitting.json.gz"
+      ],
+      "sourceKeys": [
+        "curated-2026-12-20/CURATED-MLB-028/q1"
+      ],
+      "sourceVersions": {
+        "curated-2026-12-20/CURATED-MLB-028/q1": "a0961e9de661b423b49f229ab85d03c244d52428499b38776afde2da438e4070"
+      }
+    },
+    {
+      "type": "choice",
+      "answer": "Runs scored",
+      "rows": [
+        [
+          "",
+          "Christian Yelich",
+          "733"
+        ],
+        [
+          "",
+          "Lorenzo Cain",
+          "226"
+        ],
+        [
+          "",
+          "Chris Carter",
+          "84"
+        ]
+      ],
+      "year": "2016–2026",
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=byDateRange&group=hitting&startDate=2016-01-01&endDate=2026-12-31&teamId=158&sportIds=1&gameType=R&limit=5000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "questionNote": "Brewers only · 2016–2026 regular seasons",
+      "detail": "Brewers only · 2016–2026 regular seasons",
+      "options": [
+        "Runs scored",
+        "Hits",
+        "RBIs",
+        "Walks"
+      ],
+      "sourceQuery": "mlb-brewers-2016-2026-hitting",
+      "statKey": "runs",
+      "playerIds": [
+        592885,
+        456715,
+        474892
+      ],
+      "alternativeStats": {
+        "Hits": [
+          1126,
+          410,
+          122
+        ],
+        "RBIs": [
+          617,
+          133,
+          94
+        ],
+        "Walks": [
+          583,
+          158,
+          76
+        ]
+      },
+      "sourceArtifact": "drafts/requested-themes-2026-12-19/sources/mlb/mlb-brewers-2016-2026-hitting.json.gz",
+      "tidbit": "Lorenzo Cain drove in 133 runs with 30 homers; Chris Carter drove in 94 with 41. Lorenzo Cain’s line also included 74 doubles; Chris Carter had 27.",
+      "tidbitSourceArtifacts": [
+        "drafts/requested-themes-2026-12-19/sources/mlb/mlb-brewers-2016-2026-hitting.json.gz"
+      ],
+      "sourceKeys": [
+        "curated-2026-12-20/CURATED-MLB-028/q2"
+      ],
+      "sourceVersions": {
+        "curated-2026-12-20/CURATED-MLB-028/q2": "f5b973e320504b07be6e023ae99137db34c5f0fe716660c2096a1e7c1df07778"
+      }
+    },
+    {
+      "type": "odd-one-out",
+      "answer": "Home runs",
+      "rows": [
+        [
+          "",
+          "Christian Yelich",
+          "186"
+        ],
+        [
+          "",
+          "William Contreras",
+          "75"
+        ],
+        [
+          "",
+          "Rowdy Tellez",
+          "55"
+        ],
+        [
+          "",
+          "Rhys Hoskins",
+          "38"
+        ]
+      ],
+      "year": "2016–2026",
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=byDateRange&group=hitting&startDate=2016-01-01&endDate=2026-12-31&teamId=158&sportIds=1&gameType=R&limit=5000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "questionNote": "Brewers only · 2016–2026 regular seasons",
+      "detail": "Brewers only · 2016–2026 regular seasons · Only production for this franchise in these seasons; other clubs and postseason games are excluded.",
+      "options": [],
+      "sourceQuery": "mlb-brewers-2016-2026-hitting",
+      "statKey": "homeRuns",
+      "playerIds": [
+        592885,
+        661388,
+        642133,
+        656555
+      ],
+      "oddPrompt": "Who had the fewest?",
+      "oddThreshold": "38",
+      "oddOut": {
+        "country": "Lorenzo Cain",
+        "flag": "",
+        "value": "30",
+        "rank": 5
+      },
+      "oddPlayerId": 456715,
+      "entityPlural": "players",
+      "sourceArtifact": "drafts/requested-themes-2026-12-19/sources/mlb/mlb-brewers-2016-2026-hitting.json.gz",
+      "comparisonPrompt": "Who had the fewest?",
+      "comparisonOrderLabel": "Highest to lowest",
+      "tidbit": "Lorenzo Cain hit 30 homers and stole 63 bases in this window. His 74 doubles and 2 triples were separate extra-base-hit categories.",
+      "tidbitSourceArtifacts": [
+        "drafts/requested-themes-2026-12-19/sources/mlb/mlb-brewers-2016-2026-hitting.json.gz"
+      ],
+      "sourceKeys": [
+        "curated-2026-12-20/CURATED-MLB-028/q3"
+      ],
+      "sourceVersions": {
+        "curated-2026-12-20/CURATED-MLB-028/q3": "ed231449b53c8c50bdc78c884bb003f898f1e570cdcea1402bc163ddda359163"
+      }
+    },
+    {
+      "type": "ranking",
+      "answer": "Strikeouts",
+      "rows": [
+        [
+          "",
+          "Freddy Peralta",
+          "1,153"
+        ],
+        [
+          "",
+          "Brandon Woodruff",
+          "918"
+        ],
+        [
+          "",
+          "Corbin Burnes",
+          "870"
+        ],
+        [
+          "",
+          "Josh Hader",
+          "541"
+        ]
+      ],
+      "year": "2016–2026",
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=byDateRange&group=pitching&startDate=2016-01-01&endDate=2026-12-31&teamId=158&sportIds=1&gameType=R&limit=5000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "questionNote": "Brewers only · 2016–2026 regular seasons",
+      "detail": "Brewers only · 2016–2026 regular seasons · Only production for this franchise in these seasons; other clubs and postseason games are excluded.",
+      "options": [],
+      "sourceQuery": "mlb-brewers-2016-2026-pitching",
+      "statKey": "p_strikeOuts",
+      "playerIds": [
+        642547,
+        605540,
+        669203,
+        623352
+      ],
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "rankingTitle": "Strikeouts · Brewers only · 2016–2026 regular seasons",
+      "rankingPrompt": "Rank from highest to lowest",
+      "sourceArtifact": "drafts/requested-themes-2026-12-19/sources/mlb/mlb-brewers-2016-2026-pitching.json.gz",
+      "tidbit": "Josh Hader collected 125 saves across 269 appearances, starting 0. Freddy Peralta started 162 of 211 appearances and recorded 1 save.",
+      "tidbitSourceArtifacts": [
+        "drafts/requested-themes-2026-12-19/sources/mlb/mlb-brewers-2016-2026-pitching.json.gz"
+      ],
+      "sourceKeys": [
+        "curated-2026-12-20/CURATED-MLB-028/q4"
+      ],
+      "sourceVersions": {
+        "curated-2026-12-20/CURATED-MLB-028/q4": "9332c7406cf8ed52bebb561ab1d51dd52f19c35f5d1af14b4c51dbca40fc4240"
+      }
+    },
+    {
+      "type": "country-board",
+      "answer": "Total bases",
+      "rows": [
+        [
+          "",
+          "Christian Yelich",
+          "1,934",
+          1
+        ],
+        [
+          "",
+          "William Contreras",
+          "986",
+          2
+        ],
+        [
+          "",
+          "Willy Adames",
+          "955",
+          3
+        ],
+        [
+          "",
+          "Ryan Braun",
+          "945",
+          4
+        ],
+        [
+          "",
+          "Brice Turang",
+          "832",
+          5
+        ],
+        [
+          "",
+          "Jackson Chourio",
+          "753",
+          6
+        ],
+        [
+          "",
+          "Travis Shaw",
+          "637",
+          7
+        ],
+        [
+          "",
+          "Orlando Arcia",
+          "631",
+          8
+        ]
+      ],
+      "year": "2016–2026",
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=byDateRange&group=hitting&startDate=2016-01-01&endDate=2026-12-31&teamId=158&sportIds=1&gameType=R&limit=5000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "questionNote": "Brewers only · 2016–2026 regular seasons",
+      "detail": "Brewers only · 2016–2026 regular seasons · Only production for this franchise in these seasons; other clubs and postseason games are excluded.",
+      "options": [],
+      "sourceQuery": "mlb-brewers-2016-2026-hitting",
+      "statKey": "totalBases",
+      "playerIds": [
+        592885,
+        661388,
+        642715,
+        460075,
+        668930,
+        694192,
+        543768,
+        606115
+      ],
+      "boardLimit": 8,
+      "boardTitle": "Top 8 Brewers players · total bases · Brewers only · 2016–2026 regular seasons",
+      "prompt": "Name up to five of the top 8 Brewers players for total bases in 2016–2026.",
+      "suggestions": false,
+      "entityPlural": "players",
+      "maxGuesses": 5,
+      "boardHintNote": "All ties at the cutoff are included.",
+      "sourceArtifact": "drafts/requested-themes-2026-12-19/sources/mlb/mlb-brewers-2016-2026-hitting.json.gz",
+      "tidbit": "Lorenzo Cain missed this total-bases cutoff by 53. His 158 walks do not add any total bases; only hits contribute, weighted from one base for a single to four for a homer.",
+      "tidbitSourceArtifacts": [
+        "drafts/requested-themes-2026-12-19/sources/mlb/mlb-brewers-2016-2026-hitting.json.gz"
+      ],
+      "sourceKeys": [
+        "curated-2026-12-20/CURATED-MLB-028/q5"
+      ],
+      "sourceVersions": {
+        "curated-2026-12-20/CURATED-MLB-028/q5": "7e88f1589eedc80a5faafd0cf945f81d0e1071d6ae67593d87d3183a0dbf5791"
+      }
+    }
+  ],
+  "aliases": {
+    "jackie bradley": "jackie bradley jr",
+    "lance mccullers": "lance mccullers jr"
+  },
+  "gameFamily": "mlb",
+  "guessNames": [
+    "Aaron Ashby",
+    "Aaron Civale",
+    "Aaron Hill",
+    "Aaron Wilkerson",
+    "Abner Uribe",
+    "Abraham Toro",
+    "Adrian Houser",
+    "Alec Asher",
+    "Alec Bettinger",
+    "Alex Claudio",
+    "Alex Jackson",
+    "Alex Presley",
+    "Alex Wilson",
+    "Andrew Chafin",
+    "Andrew McCutchen",
+    "Andrew Susac",
+    "Andrew Vaughn",
+    "Andruw Monasterio",
+    "Andy Wilkins",
+    "Angel Perdomo",
+    "Angel Zerpa",
+    "Anthony Seigler",
+    "Anthony Swarzak",
+    "Antonio Senzatela",
+    "Ariel Peña",
+    "Avisaíl García",
+    "Ben Gamel",
+    "Ben Rowen",
+    "Bennett Sousa",
+    "Billy McKinney",
+    "Blaine Boyer",
+    "Blaine Hardy",
+    "Blake Perkins",
+    "Bo Naylor",
+    "Bobby Wahl",
+    "Boone Logan",
+    "Brad Boxberger",
+    "Brad Miller",
+    "Braden Shewmake",
+    "Bradley Blalock",
+    "Brandon Lockridge",
+    "Brandon Sproat",
+    "Brandon Woodruff",
+    "Brent Suter",
+    "Brett Anderson",
+    "Brett Phillips",
+    "Brewer Hicklen",
+    "Brian Anderson",
+    "Brian Fitzpatrick",
+    "Brice Turang",
+    "Brock Holt",
+    "Bruce Zimmermann",
+    "Bryan Hudson",
+    "Bryse Wilson",
+    "Burch Smith",
+    "Caleb Boushley",
+    "Caleb Durbin",
+    "Carlos Rodriguez",
+    "Carlos Santana",
+    "Carlos Torres",
+    "Chad Patrick",
+    "Chase Anderson",
+    "Chi Chi González",
+    "Chris Capuano",
+    "Chris Carter",
+    "Chris Roller",
+    "Christian Yelich",
+    "Clayton Andrews",
+    "Coleman Crow",
+    "Colin Rea",
+    "Colin Walsh",
+    "Colton Gordon",
+    "Connor Sadzeck",
+    "Connor Thomas",
+    "Cooper Pratt",
+    "Corbin Burnes",
+    "Corey Knebel",
+    "Corey Ray",
+    "Cory Spangenberg",
+    "Craig Yoho",
+    "Curtis Granderson",
+    "DL Hall",
+    "Dallas Keuchel",
+    "Damien Magnifico",
+    "Dan Jennings",
+    "Daniel Norris",
+    "Daniel Robertson",
+    "Daniel Vogelbach",
+    "Danny Jansen",
+    "Darin Ruf",
+    "David Freitas",
+    "David Goforth",
+    "David Hamilton",
+    "David Phelps",
+    "Daz Cameron",
+    "Deolis Guerra",
+    "Derek Fisher",
+    "Devin Williams",
+    "Domingo Santana",
+    "Donnie Hart",
+    "Drew Avans",
+    "Drew Pomeranz",
+    "Drew Rasmussen",
+    "Drew Rom",
+    "Dustin May",
+    "Easton McGee",
+    "Eduardo Escobar",
+    "Elieser Hernández",
+    "Elvin Rodríguez",
+    "Elvis Peguero",
+    "Enoli Paredes",
+    "Eric Haase",
+    "Eric Lauer",
+    "Eric Sogard",
+    "Eric Thames",
+    "Eric Yardley",
+    "Erick Fedde",
+    "Erik Kratz",
+    "Esteury Ruiz",
+    "Ethan Small",
+    "Frankie Montas",
+    "Freddy Peralta",
+    "Garrett Mitchell",
+    "Garrett Stallings",
+    "Gary Sánchez",
+    "Gio Gonzalez",
+    "Grant Anderson",
+    "Greg Jones",
+    "Gus Varland",
+    "Hernán Pérez",
+    "Hoby Milner",
+    "Hunter Renfroe",
+    "Hunter Strickland",
+    "Isaac Collins",
+    "J.B. Bukauskas",
+    "J.C. Mejía",
+    "J.J. Hoover",
+    "J.P. Feyereisen",
+    "Jace Peterson",
+    "Jackie Bradley Jr.",
+    "Jackson Chourio",
+    "Jacob Barnes",
+    "Jacob Misiorowski",
+    "Jacob Nottingham",
+    "Jahmai Jones",
+    "Jake Bauers",
+    "Jake Cousins",
+    "Jake Elmore",
+    "Jake Faria",
+    "Jake McGee",
+    "Jake Petricka",
+    "Jake Woodford",
+    "Jakob Junis",
+    "James Meeker",
+    "Jandel Gustave",
+    "Janson Junk",
+    "Jared Hughes",
+    "Jared Koenig",
+    "Jason Alexander",
+    "Javy Guerra",
+    "Jay Jackson",
+    "Jedd Gyorko",
+    "Jeferson Quero",
+    "Jeremy Jeffress",
+    "Jesse Winker",
+    "Jesús Aguilar",
+    "Jett Bandy",
+    "Jhan Mariñez",
+    "Jhoulys Chacín",
+    "Ji Man Choi",
+    "Jihwan Bae",
+    "Jimmy Nelson",
+    "JoJo Romero",
+    "Joakim Soria",
+    "Joe Ross",
+    "Joel Kuhnel",
+    "Joel Payamps",
+    "Joey Ortiz",
+    "Joey Wiemer",
+    "John Axford",
+    "John Curtiss",
+    "Jon Singleton",
+    "Jonathan Davis",
+    "Jonathan Lucroy",
+    "Jonathan Ornelas",
+    "Jonathan Schoop",
+    "Jonathan Villar",
+    "Jordan Lyles",
+    "Jordan Zimmermann",
+    "Jorge López",
+    "Jose Quintana",
+    "Josh Donaldson",
+    "Josh Hader",
+    "Josh Lindblom",
+    "Josmil Pinto",
+    "José Ureña",
+    "Julio Teheran",
+    "Junior Guerra",
+    "Justin Grimm",
+    "Justin Smoak",
+    "Justin Topa",
+    "Keon Broxton",
+    "Keston Hiura",
+    "Kevin Herget",
+    "Kirk Nieuwenhuis",
+    "Kolten Wong",
+    "Kyle Harrison",
+    "Lance McCullers Jr.",
+    "Lewis Brinson",
+    "Logan Henderson",
+    "Logan Morrison",
+    "Lorenzo Cain",
+    "Luis Lara",
+    "Luis Matos",
+    "Luis Perdomo",
+    "Luis Rengifo",
+    "Luis Urías",
+    "Luke Barker",
+    "Luke Maile",
+    "Luke Voit",
+    "Lyon Richardson",
+    "Manny Piña",
+    "Mario Feliciano",
+    "Mark Canha",
+    "Mark Mathias",
+    "Martín Maldonado",
+    "Matt Albers",
+    "Matt Bush",
+    "Matt Garza",
+    "Mauricio Dubón",
+    "Michael Blazek",
+    "Michael Kirkman",
+    "Michael Reed",
+    "Miguel Sánchez",
+    "Mike Brosseau",
+    "Mike Moustakas",
+    "Mike Zagurski",
+    "Mitch White",
+    "Nate Orf",
+    "Neftalí Feliz",
+    "Neil Ramírez",
+    "Neil Walker",
+    "Nestor Cortes",
+    "Nick Franklin",
+    "Nick Mears",
+    "Oliver Drake",
+    "Oliver Dunn",
+    "Omar Narváez",
+    "Orlando Arcia",
+    "Owen Miller",
+    "Pablo Reyes",
+    "Paolo Espino",
+    "Patrick Weigel",
+    "Pedro Severino",
+    "Peter Strzelecki",
+    "Phil Bickford",
+    "Quinn Priester",
+    "Quintin Berry",
+    "Raimel Tapia",
+    "Ramón Flores",
+    "Ray Black",
+    "Rhys Hoskins",
+    "Rob Scahill",
+    "Rob Zastryzny",
+    "Robert Gasser",
+    "Rowdy Tellez",
+    "Ryan Braun",
+    "Ryan Weber",
+    "Ryon Healy",
+    "Sal Frelick",
+    "Sal Romano",
+    "Sam Freeman",
+    "Scooter Gennett",
+    "Shane Drohan",
+    "Shelby Miller",
+    "Stephen Vogt",
+    "Steward Berroa",
+    "Taylor Jungmann",
+    "Taylor Rogers",
+    "Taylor Williams",
+    "Thomas Pannone",
+    "Thyago Vieira",
+    "Tim Lopes",
+    "Tobias Myers",
+    "Tommy Milone",
+    "Travis Shaw",
+    "Trent Grisham",
+    "Trevor Gott",
+    "Trevor Kelley",
+    "Trevor Megill",
+    "Trevor Richards",
+    "Tyler Alexander",
+    "Tyler Austin",
+    "Tyler Black",
+    "Tyler Cravy",
+    "Tyler Jay",
+    "Tyler Saladino",
+    "Tyler Thornburg",
+    "Tyler Webb",
+    "Tyrone Taylor",
+    "Tyson Miller",
+    "Victor Caratini",
+    "Vinny Capra",
+    "Wade Miley",
+    "Wei-Chung Wang",
+    "Will Middlebrooks",
+    "Will Smith",
+    "William Contreras",
+    "Willy Adames",
+    "Wily Peralta",
+    "Xavier Cedeño",
+    "Yadiel Rivera",
+    "Yasmani Grandal",
+    "Zach Davies",
+    "Zack Godley"
+  ]
+}

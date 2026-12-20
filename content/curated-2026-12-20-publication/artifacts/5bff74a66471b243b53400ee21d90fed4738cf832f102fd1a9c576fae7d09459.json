@@ -1,0 +1,307 @@
+{
+  "id": "MLB-GUARDIANS-2016-2026",
+  "revision": 5,
+  "theme": "Guardians, 2016–2026",
+  "entity": "player",
+  "entities": "players",
+  "playerCatalog": "players/mlb-guardians-2016-2026.json",
+  "questions": [
+    {
+      "type": "choice",
+      "answer": "Home runs",
+      "rows": [
+        [
+          "",
+          "José Ramírez",
+          "289"
+        ],
+        [
+          "",
+          "Francisco Lindor",
+          "126"
+        ],
+        [
+          "",
+          "Steven Kwan",
+          "39"
+        ]
+      ],
+      "year": 2026,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=byDateRange&group=hitting&startDate=2016-01-01&endDate=2026-12-31&teamId=114&sportIds=1&gameType=R&limit=5000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "questionNote": "Guardians only · 2016–2026 regular seasons",
+      "detail": "Guardians only · 2016–2026 regular seasons · Only production for this franchise in these seasons; other clubs and postseason games are excluded.",
+      "options": [
+        "Walks",
+        "Home runs",
+        "Stolen bases",
+        "Doubles"
+      ],
+      "sourceQuery": "mlb-guardians-2016-2026-hitting",
+      "statKey": "homeRuns",
+      "playerIds": [
+        608070,
+        596019,
+        680757
+      ],
+      "sourceArtifact": "drafts/requested-themes-2026-12-19/sources/mlb/mlb-guardians-2016-2026-hitting.json.gz",
+      "alternativeStats": {
+        "baseOnBalls": [
+          679,
+          257,
+          325
+        ],
+        "stolenBases": [
+          304,
+          87,
+          83
+        ],
+        "doubles": [
+          401,
+          169,
+          127
+        ]
+      }
+    },
+    {
+      "type": "choice",
+      "answer": "Pitching appearances",
+      "rows": [
+        [
+          "",
+          "Emmanuel Clase",
+          "345"
+        ],
+        [
+          "",
+          "Corey Kluber",
+          "101"
+        ],
+        [
+          "",
+          "Josh Tomlin",
+          "88"
+        ]
+      ],
+      "year": 2026,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=byDateRange&group=pitching&startDate=2016-01-01&endDate=2026-12-31&teamId=114&sportIds=1&gameType=R&limit=5000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "questionNote": "Guardians only · 2016–2026 regular seasons",
+      "detail": "Guardians only · 2016–2026 regular seasons · Only production for this franchise in these seasons; other clubs and postseason games are excluded.",
+      "options": [
+        "Starts",
+        "Wins",
+        "Saves",
+        "Pitching appearances"
+      ],
+      "sourceQuery": "mlb-guardians-2016-2026-pitching",
+      "statKey": "p_gamesPlayed",
+      "playerIds": [
+        661403,
+        446372,
+        458708
+      ],
+      "alternativeStats": {
+        "p_gamesStarted": [
+          0,
+          101,
+          64
+        ],
+        "p_wins": [
+          19,
+          58,
+          25
+        ],
+        "p_saves": [
+          181,
+          0,
+          0
+        ]
+      },
+      "sourceArtifact": "drafts/requested-themes-2026-12-19/sources/mlb/mlb-guardians-2016-2026-pitching.json.gz"
+    },
+    {
+      "type": "odd-one-out",
+      "answer": "Stolen bases",
+      "rows": [
+        [
+          "",
+          "José Ramírez",
+          "304"
+        ],
+        [
+          "",
+          "Francisco Lindor",
+          "87"
+        ],
+        [
+          "",
+          "Myles Straw",
+          "56"
+        ],
+        [
+          "",
+          "Jason Kipnis",
+          "35"
+        ]
+      ],
+      "year": 2026,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=byDateRange&group=hitting&startDate=2016-01-01&endDate=2026-12-31&teamId=114&sportIds=1&gameType=R&limit=5000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "questionNote": "Guardians only · 2016–2026 regular seasons",
+      "detail": "Guardians only · 2016–2026 regular seasons · Only production for this franchise in these seasons; other clubs and postseason games are excluded.",
+      "options": [],
+      "sourceQuery": "mlb-guardians-2016-2026-hitting",
+      "statKey": "stolenBases",
+      "playerIds": [
+        608070,
+        596019,
+        664702,
+        543401
+      ],
+      "oddPrompt": "Who had the fewest?",
+      "oddThreshold": "35",
+      "oddOut": {
+        "country": "Carlos Santana",
+        "flag": "",
+        "value": "21",
+        "rank": 5
+      },
+      "oddPlayerId": 467793,
+      "entityPlural": "players",
+      "sourceArtifact": "drafts/requested-themes-2026-12-19/sources/mlb/mlb-guardians-2016-2026-hitting.json.gz",
+      "comparisonPrompt": "Who had the fewest?",
+      "comparisonOrderLabel": "Highest to lowest"
+    },
+    {
+      "type": "ranking",
+      "answer": "Doubles",
+      "rows": [
+        [
+          "",
+          "José Ramírez",
+          "401"
+        ],
+        [
+          "",
+          "Francisco Lindor",
+          "169"
+        ],
+        [
+          "",
+          "Jason Kipnis",
+          "117"
+        ],
+        [
+          "",
+          "Carlos Santana",
+          "115"
+        ]
+      ],
+      "year": 2026,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=byDateRange&group=hitting&startDate=2016-01-01&endDate=2026-12-31&teamId=114&sportIds=1&gameType=R&limit=5000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "questionNote": "Guardians only · 2016–2026 regular seasons",
+      "detail": "Guardians only · 2016–2026 regular seasons · Only production for this franchise in these seasons; other clubs and postseason games are excluded.",
+      "options": [],
+      "sourceQuery": "mlb-guardians-2016-2026-hitting",
+      "statKey": "doubles",
+      "playerIds": [
+        608070,
+        596019,
+        543401,
+        467793
+      ],
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "rankingTitle": "Doubles · Guardians only · 2016–2026 regular seasons",
+      "rankingPrompt": "Rank from highest to lowest",
+      "sourceArtifact": "drafts/requested-themes-2026-12-19/sources/mlb/mlb-guardians-2016-2026-hitting.json.gz"
+    },
+    {
+      "type": "country-board",
+      "answer": "Strikeouts",
+      "rows": [
+        [
+          "",
+          "Shane Bieber",
+          "958",
+          1
+        ],
+        [
+          "",
+          "Carlos Carrasco",
+          "874",
+          2
+        ],
+        [
+          "",
+          "Trevor Bauer",
+          "770",
+          3
+        ],
+        [
+          "",
+          "Corey Kluber",
+          "752",
+          4
+        ],
+        [
+          "",
+          "Tanner Bibee",
+          "638",
+          5
+        ],
+        [
+          "",
+          "Mike Clevinger",
+          "584",
+          6
+        ],
+        [
+          "",
+          "Gavin Williams",
+          "581",
+          7
+        ],
+        [
+          "",
+          "Triston McKenzie",
+          "462",
+          8
+        ]
+      ],
+      "year": 2026,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=byDateRange&group=pitching&startDate=2016-01-01&endDate=2026-12-31&teamId=114&sportIds=1&gameType=R&limit=5000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "questionNote": "Guardians only · 2016–2026 regular seasons",
+      "detail": "Guardians only · 2016–2026 regular seasons · Only production for this franchise in these seasons; other clubs and postseason games are excluded.",
+      "options": [],
+      "sourceQuery": "mlb-guardians-2016-2026-pitching",
+      "statKey": "p_strikeOuts",
+      "playerIds": [
+        669456,
+        471911,
+        545333,
+        446372,
+        676440,
+        605182,
+        668909,
+        663474
+      ],
+      "boardLimit": 8,
+      "boardTitle": "Top 8 Guardians players · strikeouts · Guardians only · 2016–2026 regular seasons",
+      "prompt": "Name up to five of the top 8 Guardians players for strikeouts in 2016–2026.",
+      "suggestions": false,
+      "entityPlural": "players",
+      "maxGuesses": 5,
+      "boardHintNote": "All ties at the cutoff are included.",
+      "sourceArtifact": "drafts/requested-themes-2026-12-19/sources/mlb/mlb-guardians-2016-2026-pitching.json.gz"
+    }
+  ],
+  "aliases": {}
+}

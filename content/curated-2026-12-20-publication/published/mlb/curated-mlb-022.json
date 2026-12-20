@@ -1,0 +1,624 @@
+{
+  "id": "CURATED-MLB-022",
+  "revision": 1,
+  "theme": "Tigers, 2016–2026",
+  "entity": "player",
+  "entities": "players",
+  "questions": [
+    {
+      "type": "choice",
+      "answer": "Doubles",
+      "rows": [
+        [
+          "",
+          "Miguel Cabrera",
+          "135"
+        ],
+        [
+          "",
+          "Jose Iglesias",
+          "90"
+        ],
+        [
+          "",
+          "JaCoby Jones",
+          "58"
+        ]
+      ],
+      "year": "2016–2026",
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=byDateRange&group=hitting&startDate=2016-01-01&endDate=2026-12-31&teamId=116&sportIds=1&gameType=R&limit=5000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "questionNote": "Tigers only · 2016–2026 regular seasons",
+      "detail": "Tigers only · 2016–2026 regular seasons · Only production for this franchise in these seasons; other clubs and postseason games are excluded.",
+      "options": [
+        "Doubles",
+        "Home runs",
+        "Stolen bases",
+        "Walks"
+      ],
+      "sourceQuery": "mlb-tigers-2016-2026-hitting",
+      "statKey": "doubles",
+      "playerIds": [
+        408234,
+        578428,
+        592444
+      ],
+      "alternativeStats": {
+        "homeRuns": [
+          103,
+          15,
+          32
+        ],
+        "stolenBases": [
+          2,
+          29,
+          29
+        ],
+        "baseOnBalls": [
+          322,
+          68,
+          72
+        ]
+      },
+      "sourceArtifact": "drafts/requested-themes-2026-12-19/sources/mlb/mlb-tigers-2016-2026-hitting.json.gz",
+      "tidbit": "Miguel Cabrera hit 103 homers and stole 2 bases. Jose Iglesias combined 15 home runs with 29 steals.",
+      "tidbitSourceArtifacts": [
+        "drafts/requested-themes-2026-12-19/sources/mlb/mlb-tigers-2016-2026-hitting.json.gz"
+      ],
+      "sourceKeys": [
+        "curated-2026-12-20/CURATED-MLB-022/q1"
+      ],
+      "sourceVersions": {
+        "curated-2026-12-20/CURATED-MLB-022/q1": "82b56f1fbc12c73a261e09fb77c576f09c7ebc9f390c1d4d7dff6e916b78a717"
+      }
+    },
+    {
+      "type": "choice",
+      "answer": "RBIs",
+      "rows": [
+        [
+          "",
+          "Miguel Cabrera",
+          "436"
+        ],
+        [
+          "",
+          "Ian Kinsler",
+          "135"
+        ],
+        [
+          "",
+          "Jonathan Schoop",
+          "152"
+        ]
+      ],
+      "year": "2016–2026",
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=byDateRange&group=hitting&startDate=2016-01-01&endDate=2026-12-31&teamId=116&sportIds=1&gameType=R&limit=5000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "questionNote": "Tigers only · 2016–2026 regular seasons",
+      "detail": "Tigers only · 2016–2026 regular seasons",
+      "options": [
+        "RBIs",
+        "Hits",
+        "Runs scored",
+        "Walks"
+      ],
+      "sourceQuery": "mlb-tigers-2016-2026-hitting",
+      "statKey": "rbi",
+      "playerIds": [
+        408234,
+        435079,
+        570731
+      ],
+      "alternativeStats": {
+        "Hits": [
+          843,
+          308,
+          344
+        ],
+        "Runs scored": [
+          322,
+          207,
+          174
+        ],
+        "Walks": [
+          322,
+          100,
+          77
+        ]
+      },
+      "sourceArtifact": "drafts/requested-themes-2026-12-19/sources/mlb/mlb-tigers-2016-2026-hitting.json.gz",
+      "tidbit": "Ian Kinsler scored more runs than Jonathan Schoop, 207 to 174, but drove in fewer, 135 to 152. Their home-run counts were 50 for Ian Kinsler and 41 for Jonathan Schoop.",
+      "tidbitSourceArtifacts": [
+        "drafts/requested-themes-2026-12-19/sources/mlb/mlb-tigers-2016-2026-hitting.json.gz"
+      ],
+      "sourceKeys": [
+        "curated-2026-12-20/CURATED-MLB-022/q2"
+      ],
+      "sourceVersions": {
+        "curated-2026-12-20/CURATED-MLB-022/q2": "22152d78cdf481125b002de326ce4943e013512a7e781240e3de26d5812baa3c"
+      }
+    },
+    {
+      "type": "odd-one-out",
+      "answer": "Starts",
+      "rows": [
+        [
+          "",
+          "Jordan Zimmermann",
+          "97"
+        ],
+        [
+          "",
+          "Justin Verlander",
+          "64"
+        ],
+        [
+          "",
+          "Framber Valdez",
+          "31"
+        ],
+        [
+          "",
+          "Tyler Holton",
+          "19"
+        ]
+      ],
+      "year": "2016–2026",
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=byDateRange&group=pitching&startDate=2016-01-01&endDate=2026-12-31&teamId=116&sportIds=1&gameType=R&limit=5000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "questionNote": "Tigers only · 2016–2026 regular seasons",
+      "detail": "Tigers only · 2016–2026 regular seasons · Only production for this franchise in these seasons; other clubs and postseason games are excluded.",
+      "options": [],
+      "sourceQuery": "mlb-tigers-2016-2026-pitching",
+      "statKey": "p_gamesStarted",
+      "playerIds": [
+        519455,
+        434378,
+        664285,
+        663947
+      ],
+      "oddPrompt": "Who had the fewest?",
+      "oddThreshold": "19",
+      "oddOut": {
+        "country": "Shane Greene",
+        "flag": "",
+        "value": "3",
+        "rank": 5
+      },
+      "oddPlayerId": 572888,
+      "entityPlural": "players",
+      "sourceArtifact": "drafts/requested-themes-2026-12-19/sources/mlb/mlb-tigers-2016-2026-pitching.json.gz",
+      "comparisonPrompt": "Who had the fewest?",
+      "comparisonOrderLabel": "Highest to lowest",
+      "tidbit": "Shane Greene made 3 starts in 225 pitching appearances here. His 240 strikeouts came over 229⅓ innings, or 9.4 per nine innings.",
+      "tidbitSourceArtifacts": [
+        "drafts/requested-themes-2026-12-19/sources/mlb/mlb-tigers-2016-2026-pitching.json.gz"
+      ],
+      "sourceKeys": [
+        "curated-2026-12-20/CURATED-MLB-022/q3"
+      ],
+      "sourceVersions": {
+        "curated-2026-12-20/CURATED-MLB-022/q3": "9099712e79fad89c69938faca78e3662b468407807787c7ad02e8727478e388f"
+      }
+    },
+    {
+      "type": "ranking",
+      "answer": "RBIs",
+      "rows": [
+        [
+          "",
+          "Javier Báez",
+          "240"
+        ],
+        [
+          "",
+          "Niko Goodrum",
+          "151"
+        ],
+        [
+          "",
+          "Robbie Grossman",
+          "90"
+        ],
+        [
+          "",
+          "Parker Meadows",
+          "59"
+        ]
+      ],
+      "year": "2016–2026",
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=byDateRange&group=hitting&startDate=2016-01-01&endDate=2026-12-31&teamId=116&sportIds=1&gameType=R&limit=5000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "questionNote": "Tigers only · 2016–2026 regular seasons",
+      "detail": "Tigers only · 2016–2026 regular seasons · Only production for this franchise in these seasons; other clubs and postseason games are excluded.",
+      "options": [],
+      "sourceQuery": "mlb-tigers-2016-2026-hitting",
+      "statKey": "rbi",
+      "playerIds": [
+        595879,
+        592348,
+        543257,
+        678009
+      ],
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "rankingTitle": "RBIs · Tigers only · 2016–2026 regular seasons",
+      "rankingPrompt": "Rank from highest to lowest",
+      "sourceArtifact": "drafts/requested-themes-2026-12-19/sources/mlb/mlb-tigers-2016-2026-hitting.json.gz",
+      "tidbit": "Javier Báez struck out 6.3 times per walk (491 strikeouts, 78 walks). For Niko Goodrum, it was 3.3; Niko Goodrum’s totals were 446 strikeouts and 135 walks.",
+      "tidbitSourceArtifacts": [
+        "drafts/requested-themes-2026-12-19/sources/mlb/mlb-tigers-2016-2026-hitting.json.gz"
+      ],
+      "sourceKeys": [
+        "curated-2026-12-20/CURATED-MLB-022/q4"
+      ],
+      "sourceVersions": {
+        "curated-2026-12-20/CURATED-MLB-022/q4": "2c499c70118ed0fd05e8109b814b463e5f16ffa861ae865c3f88ecea1d37ab5d"
+      }
+    },
+    {
+      "type": "country-board",
+      "answer": "Home runs",
+      "rows": [
+        [
+          "",
+          "Spencer Torkelson",
+          "106",
+          1
+        ],
+        [
+          "",
+          "Miguel Cabrera",
+          "103",
+          2
+        ],
+        [
+          "",
+          "Riley Greene",
+          "97",
+          3
+        ],
+        [
+          "",
+          "Kerry Carpenter",
+          "83",
+          4
+        ],
+        [
+          "",
+          "Nick Castellanos",
+          "78",
+          5
+        ],
+        [
+          "",
+          "Jeimer Candelario",
+          "65",
+          6
+        ],
+        [
+          "",
+          "Justin Upton",
+          "59",
+          7
+        ],
+        [
+          "",
+          "Ian Kinsler",
+          "50",
+          8
+        ]
+      ],
+      "year": "2016–2026",
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=byDateRange&group=hitting&startDate=2016-01-01&endDate=2026-12-31&teamId=116&sportIds=1&gameType=R&limit=5000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "questionNote": "Tigers only · 2016–2026 regular seasons",
+      "detail": "Tigers only · 2016–2026 regular seasons · Only production for this franchise in these seasons; other clubs and postseason games are excluded.",
+      "options": [],
+      "sourceQuery": "mlb-tigers-2016-2026-hitting",
+      "statKey": "homeRuns",
+      "playerIds": [
+        679529,
+        408234,
+        682985,
+        681481,
+        592206,
+        600869,
+        457708,
+        435079
+      ],
+      "boardLimit": 8,
+      "boardTitle": "Top 8 Tigers players · home runs · Tigers only · 2016–2026 regular seasons",
+      "prompt": "Name up to five of the top 8 Tigers players for home runs in 2016–2026.",
+      "suggestions": false,
+      "entityPlural": "players",
+      "maxGuesses": 5,
+      "boardHintNote": "All ties at the cutoff are included.",
+      "sourceArtifact": "drafts/requested-themes-2026-12-19/sources/mlb/mlb-tigers-2016-2026-hitting.json.gz",
+      "tidbit": "Nick Castellanos had more doubles than Spencer Torkelson, 144 to 126, but fewer homers, 78 to 106. Spencer Torkelson also had 5 triples, compared with Nick Castellanos’s 22.",
+      "tidbitSourceArtifacts": [
+        "drafts/requested-themes-2026-12-19/sources/mlb/mlb-tigers-2016-2026-hitting.json.gz"
+      ],
+      "sourceKeys": [
+        "curated-2026-12-20/CURATED-MLB-022/q5"
+      ],
+      "sourceVersions": {
+        "curated-2026-12-20/CURATED-MLB-022/q5": "fdc38a86a423868dcaf48c4e5d1442b9ea34d23f948e9240136f95b29de3883e"
+      }
+    }
+  ],
+  "aliases": {
+    "javy baez": "javier baez"
+  },
+  "gameFamily": "mlb",
+  "guessNames": [
+    "Akil Baddoo",
+    "Alex Avila",
+    "Alex Faedo",
+    "Alex Lange",
+    "Alex Presley",
+    "Alex Wilson",
+    "Andre Lipcius",
+    "Andrew Chafin",
+    "Andrew Romine",
+    "Andrew Sears",
+    "Andrew Vasquez",
+    "Andy Ibáñez",
+    "Angel De Jesus",
+    "Anthony Castro",
+    "Anthony Gose",
+    "Anthony Misiewicz",
+    "Aníbal Sánchez",
+    "Arcenio Leon",
+    "Artie Lewicki",
+    "Austin Adams",
+    "Austin Meadows",
+    "Austin Romine",
+    "Bailey Horn",
+    "Beau Brieske",
+    "Beau Burrows",
+    "Ben Malgeri",
+    "Blaine Hardy",
+    "Bligh Madris",
+    "Bobby Parnell",
+    "Bobby Wilson",
+    "Braden Bristo",
+    "Brandon Dixon",
+    "Brant Hurter",
+    "Brenan Hanifee",
+    "Brendan White",
+    "Brendon Davis",
+    "Brett Callahan",
+    "Brewer Hicklen",
+    "Bruce Rondón",
+    "Bryan Garcia",
+    "Bryan Holaday",
+    "Bryan Sammons",
+    "Buck Farmer",
+    "Buddy Kennedy",
+    "Burch Smith",
+    "C.J. Cron",
+    "Cameron Maybin",
+    "Carlos Hernández",
+    "Carlos Torres",
+    "Carson Fulmer",
+    "Carson Kelly",
+    "Casey McGehee",
+    "Casey Mize",
+    "Chad Bell",
+    "Charlie Morton",
+    "Chase Lee",
+    "Chasen Shreve",
+    "Chris Paddack",
+    "Christin Stewart",
+    "Codi Heuer",
+    "Colt Keith",
+    "Connor Seabold",
+    "Corey Julks",
+    "Daniel Norris",
+    "Daniel Stumpf",
+    "David McKay",
+    "Dawel Lugo",
+    "Daz Cameron",
+    "Derek Hill",
+    "Derek Holland",
+    "Derek Law",
+    "Dietrich Enns",
+    "Dillon Dingler",
+    "Dixon Machado",
+    "Drew Anderson",
+    "Drew Carlton",
+    "Drew Hutchison",
+    "Drew Sommers",
+    "Drew VerHagen",
+    "Dustin Garneau",
+    "Dustin Molleken",
+    "Dustin Peterson",
+    "Dylan Smith",
+    "Easton Lucas",
+    "Eduardo Jiménez",
+    "Eduardo Rodriguez",
+    "Eduardo Valencia",
+    "Edward Mujica",
+    "Edwin Jackson",
+    "Efren Navarro",
+    "Elvin Rodríguez",
+    "Enmanuel De Jesus",
+    "Erasmo Ramírez",
+    "Eric Haase",
+    "Erick Aybar",
+    "Framber Valdez",
+    "Francisco Liriano",
+    "Francisco Rodríguez",
+    "Gage Workman",
+    "Garrett Hill",
+    "Geoff Hartlieb",
+    "Gio Urshela",
+    "Gleyber Torres",
+    "Gordon Beckham",
+    "Grayson Greiner",
+    "Gregory Soto",
+    "Hao-Yu Lee",
+    "Harold Castro",
+    "Ian Kinsler",
+    "Ian Krol",
+    "Isaac Paredes",
+    "Isan Díaz",
+    "Iván Nova",
+    "J.D. Martinez",
+    "JaCoby Jones",
+    "Jace Jung",
+    "Jack Flaherty",
+    "Jackson Jobe",
+    "Jacob Barnes",
+    "Jacob Robson",
+    "Jacob Turner",
+    "Jacob Waguespack",
+    "Jahmai Jones",
+    "Jairo Labourt",
+    "Jake Marisnick",
+    "Jake Rogers",
+    "James Adduci",
+    "James McCann",
+    "James Outman",
+    "Jarrod Saltalamacchia",
+    "Jason Foley",
+    "Javier Báez",
+    "Jeff Ferrell",
+    "Jeimer Candelario",
+    "Joe Jiménez",
+    "Joe Mantiply",
+    "Joey Wentz",
+    "John Brebbia",
+    "John Hicks",
+    "John Peck",
+    "John Schreiber",
+    "Johnny Barbato",
+    "Jonathan Schoop",
+    "Jordan Zimmermann",
+    "Jordy Mercer",
+    "Jorge Bonifacio",
+    "Jose Iglesias",
+    "Josh Harrison",
+    "Josh Lester",
+    "Josh Smoker",
+    "José Cisnero",
+    "José Manuel Fernández",
+    "José Ureña",
+    "José Urquidy",
+    "Julio Teheran",
+    "Justin Upton",
+    "Justin Verlander",
+    "Justin Wilson",
+    "Justyn-Henry Malloy",
+    "Keider Montero",
+    "Kenley Jansen",
+    "Kenta Maeda",
+    "Kerry Carpenter",
+    "Kevin McGonigle",
+    "Kody Clemens",
+    "Kyle Finnegan",
+    "Kyle Funkhouser",
+    "Kyle Ryan",
+    "Leonys Martin",
+    "Logan Kensing",
+    "Louis Coleman",
+    "Luis F. Castillo",
+    "Luke Jackson",
+    "Manuel Margot",
+    "Mark Canha",
+    "Mark Lowe",
+    "Mason Englert",
+    "Matt Gage",
+    "Matt Hall",
+    "Matt Manning",
+    "Matt Moore",
+    "Matt Vierling",
+    "Matthew Boyd",
+    "Matthew den Dekker",
+    "Max Clark",
+    "Michael Fulmer",
+    "Michael Lorenzen",
+    "Michael Pineda",
+    "Miguel Cabrera",
+    "Miguel Del Pozo",
+    "Miguel Díaz",
+    "Mike Aviles",
+    "Mike Fiers",
+    "Mike Gerber",
+    "Mike Pelfrey",
+    "Mikie Mahtook",
+    "Myles Jaye",
+    "Nick Castellanos",
+    "Nick Maton",
+    "Nick Ramirez",
+    "Nick Solak",
+    "Niko Goodrum",
+    "Nomar Mazara",
+    "Parker Meadows",
+    "Paul Sewald",
+    "Pete Kozma",
+    "Rafael Montero",
+    "Reed Garrett",
+    "Reese Olson",
+    "Renato Núñez",
+    "Ricky Vanasco",
+    "Riley Greene",
+    "River Ryan",
+    "Robbie Grossman",
+    "Ronny Rodríguez",
+    "Rony García",
+    "Ryan Carpenter",
+    "Ryan Kreidler",
+    "Ryan Vilade",
+    "Sandy Báez",
+    "Sawyer Gipson-Long",
+    "Sean Guenther",
+    "Sergio Alcántara",
+    "Shane Greene",
+    "Shelby Miller",
+    "Spencer Torkelson",
+    "Spencer Turnbull",
+    "Steven Moya",
+    "Tanner Rainey",
+    "Tarik Skubal",
+    "Tommy Kahnle",
+    "Tomás Nido",
+    "Travis Demeritte",
+    "Trei Cruz",
+    "Trevor Rosenthal",
+    "Trey Sweeney",
+    "Trey Wingenter",
+    "Troy Melton",
+    "Tucker Barnhart",
+    "Ty Madden",
+    "Tyler Alexander",
+    "Tyler Collins",
+    "Tyler Holton",
+    "Tyler Kinley",
+    "Tyler Nevin",
+    "Tyler Owens",
+    "Tyson Ross",
+    "Victor Alcántara",
+    "Victor Martinez",
+    "Victor Reyes",
+    "Warwick Saupold",
+    "Wenceel Pérez",
+    "Will Vest",
+    "Willi Castro",
+    "William Cuevas",
+    "Wilson Ramos",
+    "Wily Peralta",
+    "Yilber Díaz",
+    "Zac Reininger",
+    "Zach Logue",
+    "Zach McAllister",
+    "Zach McKinstry",
+    "Zack Short"
+  ]
+}

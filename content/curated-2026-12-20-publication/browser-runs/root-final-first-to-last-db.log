@@ -1,0 +1,16 @@
+PASS no standings does not infer a first-to-last result
+PASS consecutive finalized first and last earns both
+PASS a gap earns only the longer-span version
+PASS last before first does not count as a fall
+PASS today is excluded until the Pacific day has ended
+PASS future fixture rows cannot award early
+PASS fewer than five players on first day is not eligible
+PASS fewer than five players on last day is not eligible
+PASS unfinished four-game set on first day is not eligible
+PASS unfinished four-game set on last day is not eligible
+PASS shared first and shared last use competition ranks
+PASS near-bottom and all-tied-first are not last-place results
+PASS repeated last places count distinct days without altering earned badges
+PASS finalization computes both outcomes from actual five-player entries
+PASS new counters preserve service-only invoker permissions and profile requirements
+PASS 15 isolated first-to-last scenarios; no hosted writes

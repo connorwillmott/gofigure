@@ -1,0 +1,313 @@
+{
+  "id": "MLB-ORIOLES-2016-2026",
+  "revision": 2,
+  "theme": "Orioles, 2016–2026",
+  "entity": "player",
+  "entities": "players",
+  "playerCatalog": "players/mlb-orioles-2016-2026.json",
+  "questions": [
+    {
+      "type": "choice",
+      "answer": "Stolen bases",
+      "rows": [
+        [
+          "",
+          "Jorge Mateo",
+          "100"
+        ],
+        [
+          "",
+          "Gunnar Henderson",
+          "72"
+        ],
+        [
+          "",
+          "Mark Trumbo",
+          "3"
+        ]
+      ],
+      "year": 2026,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=byDateRange&group=hitting&startDate=2016-01-01&endDate=2026-12-31&teamId=110&sportIds=1&gameType=R&limit=5000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "questionNote": "Orioles only · 2016–2026 regular seasons",
+      "detail": "Orioles only · 2016–2026 regular seasons · Only production for this franchise in these seasons; other clubs and postseason games are excluded.",
+      "options": [
+        "Stolen bases",
+        "Home runs",
+        "Doubles",
+        "Walks"
+      ],
+      "sourceQuery": "mlb-orioles-2016-2026-hitting",
+      "statKey": "stolenBases",
+      "playerIds": [
+        622761,
+        683002,
+        444432
+      ],
+      "alternativeStats": {
+        "homeRuns": [
+          28,
+          110,
+          87
+        ],
+        "doubles": [
+          64,
+          128,
+          64
+        ],
+        "baseOnBalls": [
+          70,
+          279,
+          119
+        ]
+      },
+      "sourceArtifact": "drafts/requested-themes-2026-12-19/sources/mlb/mlb-orioles-2016-2026-hitting.json.gz"
+    },
+    {
+      "type": "choice",
+      "answer": "Wins",
+      "rows": [
+        [
+          "",
+          "Félix Bautista",
+          "13"
+        ],
+        [
+          "",
+          "Charlie Morton",
+          "7"
+        ],
+        [
+          "",
+          "Ryan Helsley",
+          "0"
+        ]
+      ],
+      "year": 2026,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=byDateRange&group=pitching&startDate=2016-01-01&endDate=2026-12-31&teamId=110&sportIds=1&gameType=R&limit=5000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "questionNote": "Orioles only · 2016–2026 regular seasons",
+      "detail": "Orioles only · 2016–2026 regular seasons · Only production for this franchise in these seasons; other clubs and postseason games are excluded.",
+      "options": [
+        "Wins",
+        "Saves",
+        "Starts",
+        "Losses"
+      ],
+      "sourceQuery": "mlb-orioles-2016-2026-pitching",
+      "statKey": "p_wins",
+      "playerIds": [
+        642585,
+        450203,
+        664854
+      ],
+      "alternativeStats": {
+        "p_saves": [
+          67,
+          0,
+          8
+        ],
+        "p_gamesStarted": [
+          0,
+          17,
+          0
+        ],
+        "p_losses": [
+          7,
+          8,
+          4
+        ]
+      },
+      "sourceArtifact": "drafts/requested-themes-2026-12-19/sources/mlb/mlb-orioles-2016-2026-pitching.json.gz"
+    },
+    {
+      "type": "odd-one-out",
+      "answer": "Strikeouts",
+      "rows": [
+        [
+          "",
+          "Dylan Bundy",
+          "602"
+        ],
+        [
+          "",
+          "Kevin Gausman",
+          "457"
+        ],
+        [
+          "",
+          "Trevor Rogers",
+          "272"
+        ],
+        [
+          "",
+          "Jorge López",
+          "208"
+        ]
+      ],
+      "year": 2026,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=byDateRange&group=pitching&startDate=2016-01-01&endDate=2026-12-31&teamId=110&sportIds=1&gameType=R&limit=5000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "questionNote": "Orioles only · 2016–2026 regular seasons",
+      "detail": "Orioles only · 2016–2026 regular seasons · Only production for this franchise in these seasons; other clubs and postseason games are excluded.",
+      "options": [],
+      "sourceQuery": "mlb-orioles-2016-2026-pitching",
+      "statKey": "p_strikeOuts",
+      "playerIds": [
+        605164,
+        592332,
+        669432,
+        605347
+      ],
+      "oddPrompt": "Who had the fewest?",
+      "oddThreshold": "208",
+      "oddOut": {
+        "country": "Alex Cobb",
+        "flag": "",
+        "value": "148",
+        "rank": 5
+      },
+      "oddPlayerId": 502171,
+      "entityPlural": "players",
+      "sourceArtifact": "drafts/requested-themes-2026-12-19/sources/mlb/mlb-orioles-2016-2026-pitching.json.gz",
+      "comparisonPrompt": "Who had the fewest?",
+      "comparisonOrderLabel": "Highest to lowest"
+    },
+    {
+      "type": "ranking",
+      "answer": "Home runs",
+      "rows": [
+        [
+          "",
+          "Jonathan Schoop",
+          "74"
+        ],
+        [
+          "",
+          "Pete Alonso",
+          "43"
+        ],
+        [
+          "",
+          "Rio Ruiz",
+          "24"
+        ],
+        [
+          "",
+          "Caleb Joseph",
+          "11"
+        ]
+      ],
+      "year": 2026,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=byDateRange&group=hitting&startDate=2016-01-01&endDate=2026-12-31&teamId=110&sportIds=1&gameType=R&limit=5000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "questionNote": "Orioles only · 2016–2026 regular seasons",
+      "detail": "Orioles only · 2016–2026 regular seasons · Only production for this franchise in these seasons; other clubs and postseason games are excluded.",
+      "options": [],
+      "sourceQuery": "mlb-orioles-2016-2026-hitting",
+      "statKey": "homeRuns",
+      "playerIds": [
+        570731,
+        624413,
+        547004,
+        543376
+      ],
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "rankingTitle": "Home runs · Orioles only · 2016–2026 regular seasons",
+      "rankingPrompt": "Rank from highest to lowest",
+      "sourceArtifact": "drafts/requested-themes-2026-12-19/sources/mlb/mlb-orioles-2016-2026-hitting.json.gz"
+    },
+    {
+      "type": "country-board",
+      "answer": "RBIs",
+      "rows": [
+        [
+          "",
+          "Anthony Santander",
+          "435",
+          1
+        ],
+        [
+          "",
+          "Ryan Mountcastle",
+          "364",
+          2
+        ],
+        [
+          "",
+          "Trey Mancini",
+          "350",
+          3
+        ],
+        [
+          "",
+          "Cedric Mullins",
+          "327",
+          4
+        ],
+        [
+          "",
+          "Gunnar Henderson",
+          "319",
+          5
+        ],
+        [
+          "",
+          "Adley Rutschman",
+          "277",
+          6
+        ],
+        [
+          "",
+          "Manny Machado",
+          "256",
+          7
+        ],
+        [
+          "",
+          "Austin Hays",
+          "242",
+          8
+        ]
+      ],
+      "year": 2026,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=byDateRange&group=hitting&startDate=2016-01-01&endDate=2026-12-31&teamId=110&sportIds=1&gameType=R&limit=5000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "questionNote": "Orioles only · 2016–2026 regular seasons",
+      "detail": "Orioles only · 2016–2026 regular seasons · Only production for this franchise in these seasons; other clubs and postseason games are excluded.",
+      "options": [],
+      "sourceQuery": "mlb-orioles-2016-2026-hitting",
+      "statKey": "rbi",
+      "playerIds": [
+        623993,
+        663624,
+        641820,
+        656775,
+        683002,
+        668939,
+        592518,
+        669720
+      ],
+      "boardLimit": 8,
+      "boardTitle": "Top 8 Orioles players · rbis · Orioles only · 2016–2026 regular seasons",
+      "prompt": "Name up to five of the top 8 Orioles players for rbis in 2016–2026.",
+      "suggestions": false,
+      "entityPlural": "players",
+      "maxGuesses": 5,
+      "boardHintNote": "All ties at the cutoff are included.",
+      "sourceArtifact": "drafts/requested-themes-2026-12-19/sources/mlb/mlb-orioles-2016-2026-hitting.json.gz"
+    }
+  ],
+  "aliases": {
+    "dwight smith": "dwight smith jr",
+    "lou trivino": "lou trivino iii",
+    "luis robert": "luis robert jr",
+    "mike wright": "mike wright jr",
+    "richie martin": "richie martin jr"
+  }
+}

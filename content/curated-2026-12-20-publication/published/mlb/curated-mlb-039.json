@@ -1,0 +1,678 @@
+{
+  "id": "CURATED-MLB-039",
+  "revision": 1,
+  "theme": "Rangers, 2016–2026",
+  "entity": "player",
+  "entities": "players",
+  "questions": [
+    {
+      "type": "choice",
+      "answer": "Home runs",
+      "rows": [
+        [
+          "",
+          "Joey Gallo",
+          "139"
+        ],
+        [
+          "",
+          "Corey Seager",
+          "137"
+        ],
+        [
+          "",
+          "Delino DeShields",
+          "16"
+        ]
+      ],
+      "year": "2016–2026",
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=byDateRange&group=hitting&startDate=2016-01-01&endDate=2026-12-31&teamId=140&sportIds=1&gameType=R&limit=5000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "questionNote": "Rangers only · 2016–2026 regular seasons",
+      "detail": "Rangers only · 2016–2026 regular seasons · Only production for this franchise in these seasons; other clubs and postseason games are excluded.",
+      "options": [
+        "Walks",
+        "Home runs",
+        "Stolen bases",
+        "Doubles"
+      ],
+      "sourceQuery": "mlb-rangers-2016-2026-hitting",
+      "statKey": "homeRuns",
+      "playerIds": [
+        608336,
+        608369,
+        592261
+      ],
+      "sourceArtifact": "drafts/requested-themes-2026-12-19/sources/mlb/mlb-rangers-2016-2026-hitting.json.gz",
+      "alternativeStats": {
+        "baseOnBalls": [
+          309,
+          263,
+          140
+        ],
+        "stolenBases": [
+          23,
+          11,
+          81
+        ],
+        "doubles": [
+          71,
+          122,
+          51
+        ]
+      },
+      "tidbit": "Joey Gallo hit 139 homers and stole 23 bases. Delino DeShields combined 16 home runs with 81 steals.",
+      "tidbitSourceArtifacts": [
+        "drafts/requested-themes-2026-12-19/sources/mlb/mlb-rangers-2016-2026-hitting.json.gz"
+      ],
+      "sourceKeys": [
+        "curated-2026-12-20/CURATED-MLB-039/q1"
+      ],
+      "sourceVersions": {
+        "curated-2026-12-20/CURATED-MLB-039/q1": "2aea6bb542515ffc441c0ac638847e3d74fa8f37eb63f5affd3cdf2e460000b5"
+      }
+    },
+    {
+      "type": "choice",
+      "answer": "RBIs",
+      "rows": [
+        [
+          "",
+          "Adrian Beltré",
+          "240"
+        ],
+        [
+          "",
+          "Todd Frazier",
+          "7"
+        ],
+        [
+          "",
+          "Josh Jung",
+          "203"
+        ]
+      ],
+      "year": "2016–2026",
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=byDateRange&group=hitting&startDate=2016-01-01&endDate=2026-12-31&teamId=140&sportIds=1&gameType=R&limit=5000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "questionNote": "Rangers only · 2016–2026 regular seasons",
+      "detail": "Rangers only · 2016–2026 regular seasons",
+      "options": [
+        "RBIs",
+        "Hits",
+        "Runs scored",
+        "Walks"
+      ],
+      "sourceQuery": "mlb-rangers-2016-2026-hitting",
+      "statKey": "rbi",
+      "playerIds": [
+        134181,
+        453943,
+        673962
+      ],
+      "alternativeStats": {
+        "Hits": [
+          399,
+          26,
+          434
+        ],
+        "Runs scored": [
+          185,
+          11,
+          210
+        ],
+        "Walks": [
+          121,
+          10,
+          104
+        ]
+      },
+      "sourceArtifact": "drafts/requested-themes-2026-12-19/sources/mlb/mlb-rangers-2016-2026-hitting.json.gz",
+      "tidbit": "Josh Jung scored more runs than Adrian Beltré, 210 to 185, but drove in fewer, 203 to 240. Their home-run counts were 61 for Josh Jung and 64 for Adrian Beltré.",
+      "tidbitSourceArtifacts": [
+        "drafts/requested-themes-2026-12-19/sources/mlb/mlb-rangers-2016-2026-hitting.json.gz"
+      ],
+      "sourceKeys": [
+        "curated-2026-12-20/CURATED-MLB-039/q2"
+      ],
+      "sourceVersions": {
+        "curated-2026-12-20/CURATED-MLB-039/q2": "d177c2d2a2baa06038b9a4f82f67b5be0bbbd8b67fc7490d8e41219f8f3dc641"
+      }
+    },
+    {
+      "type": "odd-one-out",
+      "answer": "Starts",
+      "rows": [
+        [
+          "",
+          "Nathan Eovaldi",
+          "99"
+        ],
+        [
+          "",
+          "Lance Lynn",
+          "46"
+        ],
+        [
+          "",
+          "Bartolo Colon",
+          "24"
+        ],
+        [
+          "",
+          "Max Scherzer",
+          "17"
+        ]
+      ],
+      "year": "2016–2026",
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=byDateRange&group=pitching&startDate=2016-01-01&endDate=2026-12-31&teamId=140&sportIds=1&gameType=R&limit=5000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "questionNote": "Rangers only · 2016–2026 regular seasons",
+      "detail": "Rangers only · 2016–2026 regular seasons · Only production for this franchise in these seasons; other clubs and postseason games are excluded.",
+      "options": [],
+      "sourceQuery": "mlb-rangers-2016-2026-pitching",
+      "statKey": "p_gamesStarted",
+      "playerIds": [
+        543135,
+        458681,
+        112526,
+        453286
+      ],
+      "oddPrompt": "Who had the fewest?",
+      "oddThreshold": "17",
+      "oddOut": {
+        "country": "Dallas Keuchel",
+        "flag": "",
+        "value": "2",
+        "rank": 5
+      },
+      "oddPlayerId": 572971,
+      "entityPlural": "players",
+      "sourceArtifact": "drafts/requested-themes-2026-12-19/sources/mlb/mlb-rangers-2016-2026-pitching.json.gz",
+      "comparisonPrompt": "Who had the fewest?",
+      "comparisonOrderLabel": "Highest to lowest",
+      "tidbit": "Dallas Keuchel made 2 starts in 2 pitching appearances here. His 7 strikeouts came over 10 innings, or 6.3 per nine innings.",
+      "tidbitSourceArtifacts": [
+        "drafts/requested-themes-2026-12-19/sources/mlb/mlb-rangers-2016-2026-pitching.json.gz"
+      ],
+      "sourceKeys": [
+        "curated-2026-12-20/CURATED-MLB-039/q3"
+      ],
+      "sourceVersions": {
+        "curated-2026-12-20/CURATED-MLB-039/q3": "4f3aacb0770782d1dfc7c3dc009ced6e2138fe738e3db6ee4bc508541dece87b"
+      }
+    },
+    {
+      "type": "ranking",
+      "answer": "RBIs",
+      "rows": [
+        [
+          "",
+          "Jonah Heim",
+          "277"
+        ],
+        [
+          "",
+          "Joc Pederson",
+          "79"
+        ],
+        [
+          "",
+          "Prince Fielder",
+          "44"
+        ],
+        [
+          "",
+          "Carlos Beltrán",
+          "29"
+        ]
+      ],
+      "year": "2016–2026",
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=byDateRange&group=hitting&startDate=2016-01-01&endDate=2026-12-31&teamId=140&sportIds=1&gameType=R&limit=5000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "questionNote": "Rangers only · 2016–2026 regular seasons",
+      "detail": "Rangers only · 2016–2026 regular seasons · Only production for this franchise in these seasons; other clubs and postseason games are excluded.",
+      "options": [],
+      "sourceQuery": "mlb-rangers-2016-2026-hitting",
+      "statKey": "rbi",
+      "playerIds": [
+        641680,
+        592626,
+        425902,
+        136860
+      ],
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "rankingTitle": "RBIs · Rangers only · 2016–2026 regular seasons",
+      "rankingPrompt": "Rank from highest to lowest",
+      "sourceArtifact": "drafts/requested-themes-2026-12-19/sources/mlb/mlb-rangers-2016-2026-hitting.json.gz",
+      "tidbit": "Jonah Heim drove in 277 runs with 68 homers; Joc Pederson drove in 79 with 35. Jonah Heim’s line also included 87 doubles; Joc Pederson had 22.",
+      "tidbitSourceArtifacts": [
+        "drafts/requested-themes-2026-12-19/sources/mlb/mlb-rangers-2016-2026-hitting.json.gz"
+      ],
+      "sourceKeys": [
+        "curated-2026-12-20/CURATED-MLB-039/q4"
+      ],
+      "sourceVersions": {
+        "curated-2026-12-20/CURATED-MLB-039/q4": "189c35c7a5c35155fc9c8e9d53937d3eec662155bd1aa7447c7e8ff9ea940b68"
+      }
+    },
+    {
+      "type": "country-board",
+      "answer": "Total bases",
+      "rows": [
+        [
+          "",
+          "Adolis García",
+          "1,254",
+          1
+        ],
+        [
+          "",
+          "Corey Seager",
+          "1,158",
+          2
+        ],
+        [
+          "",
+          "Rougned Odor",
+          "1,032",
+          3
+        ],
+        [
+          "",
+          "Marcus Semien",
+          "1,027",
+          4
+        ],
+        [
+          "",
+          "Nathaniel Lowe",
+          "976",
+          5
+        ],
+        [
+          "",
+          "Elvis Andrus",
+          "940",
+          6
+        ],
+        [
+          "",
+          "Nomar Mazara",
+          "864",
+          7
+        ],
+        [
+          "",
+          "Joey Gallo",
+          "863",
+          8
+        ]
+      ],
+      "year": "2016–2026",
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=byDateRange&group=hitting&startDate=2016-01-01&endDate=2026-12-31&teamId=140&sportIds=1&gameType=R&limit=5000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "questionNote": "Rangers only · 2016–2026 regular seasons",
+      "detail": "Rangers only · 2016–2026 regular seasons · Only production for this franchise in these seasons; other clubs and postseason games are excluded.",
+      "options": [],
+      "sourceQuery": "mlb-rangers-2016-2026-hitting",
+      "statKey": "totalBases",
+      "playerIds": [
+        666969,
+        608369,
+        596059,
+        543760,
+        663993,
+        462101,
+        608577,
+        608336
+      ],
+      "boardLimit": 8,
+      "boardTitle": "Top 8 Rangers players · total bases · Rangers only · 2016–2026 regular seasons",
+      "prompt": "Name up to five of the top 8 Rangers players for total bases in 2016–2026.",
+      "suggestions": false,
+      "entityPlural": "players",
+      "maxGuesses": 5,
+      "boardHintNote": "All ties at the cutoff are included.",
+      "sourceArtifact": "drafts/requested-themes-2026-12-19/sources/mlb/mlb-rangers-2016-2026-hitting.json.gz",
+      "tidbit": "Shin-Soo Choo missed this total-bases cutoff by 19. His 285 walks do not add any total bases; only hits contribute, weighted from one base for a single to four for a homer.",
+      "tidbitSourceArtifacts": [
+        "drafts/requested-themes-2026-12-19/sources/mlb/mlb-rangers-2016-2026-hitting.json.gz"
+      ],
+      "sourceKeys": [
+        "curated-2026-12-20/CURATED-MLB-039/q5"
+      ],
+      "sourceVersions": {
+        "curated-2026-12-20/CURATED-MLB-039/q5": "1a46fd4b90a88c05908ca1c38e65444dfdbac7ae5188d4d7c8abc5ab691c3d2b"
+      }
+    }
+  ],
+  "aliases": {
+    "carl edwards": "carl edwards jr",
+    "glenn otto": "glenn otto jr"
+  },
+  "gameFamily": "mlb",
+  "guessNames": [
+    "A.J. Alexy",
+    "A.J. Griffin",
+    "A.J. Jimenez",
+    "Adam Macko",
+    "Adolis García",
+    "Adrian Beltré",
+    "Adrian Sampson",
+    "Albert Abreu",
+    "Alejandro Osuna",
+    "Alex Claudio",
+    "Alex Speas",
+    "Anderson Tejeda",
+    "Andrew Cashner",
+    "Andrew Chafin",
+    "Andrew Faulkner",
+    "Andrew Heaney",
+    "Andrew Knizner",
+    "Andrew McCutchen",
+    "Andrew Romine",
+    "Andy Ibáñez",
+    "Anthony Bass",
+    "Anthony Ranaudo",
+    "Ariel Jurado",
+    "Aroldis Chapman",
+    "Asdrúbal Cabrera",
+    "Austin Bibens-Dirkx",
+    "Austin Hedges",
+    "Austin Pruitt",
+    "Austin Wynns",
+    "Bartolo Colon",
+    "Ben Peoples",
+    "Billy McKinney",
+    "Blaine Crim",
+    "Bobby Wilson",
+    "Brad Miller",
+    "Brandon Mann",
+    "Brandon Nimmo",
+    "Brett Martin",
+    "Brett Nicholas",
+    "Brett de Geus",
+    "Brock Burke",
+    "Brock Holt",
+    "Bryan Holaday",
+    "Bubba Thompson",
+    "CD Pelham",
+    "Cal Quantrill",
+    "Caleb Boushley",
+    "Cam Cauley",
+    "Carl Edwards Jr.",
+    "Carlos Beltrán",
+    "Carlos Gómez",
+    "Carlos Pérez",
+    "Carlos Tocci",
+    "Carson Kelly",
+    "Carter Baumler",
+    "Cesár Ramos",
+    "Charlie Culberson",
+    "Chase Anderson",
+    "Chase Silseth",
+    "Chi Chi González",
+    "Chris Martin",
+    "Chris Paddack",
+    "Chris Stratton",
+    "Codi Heuer",
+    "Cody Bradford",
+    "Cody Freeman",
+    "Colby Lewis",
+    "Cole Hamels",
+    "Cole Ragans",
+    "Cole Winn",
+    "Connor Sadzeck",
+    "Corey Kluber",
+    "Corey Seager",
+    "Cory Gearrin",
+    "Curtis Terry",
+    "DJ Peters",
+    "Dallas Keuchel",
+    "Dane Dunning",
+    "Daniel Robert",
+    "Danny Coulombe",
+    "Danny Jansen",
+    "Danny Santana",
+    "Dario Alvarez",
+    "David Carpenter",
+    "David Dahl",
+    "David Robertson",
+    "Davis Wendzel",
+    "Delino DeShields",
+    "Demarcus Evans",
+    "Dennis Santana",
+    "Derek Dietrich",
+    "Derek Hill",
+    "Derek Holland",
+    "Dillon Gee",
+    "Donovan Solano",
+    "Doug Fister",
+    "Drew Anderson",
+    "Drew Hutchison",
+    "Drew Robinson",
+    "Drew Smyly",
+    "Drew Stubbs",
+    "Dustin Harris",
+    "Dylan Moore",
+    "Eddie Butler",
+    "Edinson Volquez",
+    "Eli White",
+    "Elias Díaz",
+    "Elier Hernandez",
+    "Elvis Andrus",
+    "Emiliano Teodo",
+    "Emmanuel Clase",
+    "Ernesto Frieri",
+    "Evan Carter",
+    "Ezequiel Duran",
+    "Garrett Richards",
+    "Gavin Collyer",
+    "Gerson Garabito",
+    "Glenn Otto Jr.",
+    "Grant Anderson",
+    "Greg Holland",
+    "Hanser Alberto",
+    "Hoby Milner",
+    "Hunter Pence",
+    "Hunter Wood",
+    "Hyeon-Jong Yang",
+    "Ian Desmond",
+    "Ian Gibaut",
+    "Ian Kennedy",
+    "Isiah Kiner-Falefa",
+    "J.P. Martínez",
+    "Jack Leiter",
+    "Jacob Latz",
+    "Jacob Webb",
+    "Jacob deGrom",
+    "Jake Burger",
+    "Jake Diekman",
+    "Jakob Junis",
+    "Jalen Beeks",
+    "Jared Hoying",
+    "Jared Walsh",
+    "Jarred Kelenic",
+    "Jason Grilli",
+    "Jason Martin",
+    "Jeanmar Gómez",
+    "Jeff Mathis",
+    "Jeffrey Springs",
+    "Jeremy Jeffress",
+    "Jesse Biddle",
+    "Jesse Chavez",
+    "Jesus Tinoco",
+    "Jhan Mariñez",
+    "Jharel Cotton",
+    "Jimmy Herget",
+    "Joc Pederson",
+    "Joe Barlow",
+    "Joe Palumbo",
+    "Joe Ross",
+    "Joely Rodríguez",
+    "Joey Gallo",
+    "John Hicks",
+    "John King",
+    "Jon Gray",
+    "Jonah Bride",
+    "Jonah Heim",
+    "Jonathan Hernández",
+    "Jonathan Lucroy",
+    "Jonathan Ornelas",
+    "Jordan Lyles",
+    "Jordan Montgomery",
+    "Jose Corniell",
+    "Jose Trevino",
+    "Josh Jung",
+    "Josh Sborz",
+    "Josh Smith",
+    "José Leclerc",
+    "José Ureña",
+    "Juan Centeno",
+    "Juan Nicasio",
+    "Jurickson Profar",
+    "Justin Foscue",
+    "Justin Ruggiano",
+    "Keone Kela",
+    "Kevin Jepsen",
+    "Kevin Pillar",
+    "Kevin Plawecki",
+    "Khris Davis",
+    "Kirby Yates",
+    "Kohei Arihara",
+    "Kolby Allard",
+    "Kole Calhoun",
+    "Kumar Rocker",
+    "Kyle Bird",
+    "Kyle Cody",
+    "Kyle Dowdy",
+    "Kyle Gibson",
+    "Kyle Higashioka",
+    "Kyle Lohse",
+    "Lance Lynn",
+    "Leody Taveras",
+    "Locke St. John",
+    "Logan Forsythe",
+    "Logan O'Hoppe",
+    "Lucas Harrell",
+    "Luis Curvelo",
+    "Luis García",
+    "Luke Farrell",
+    "Luke Jackson",
+    "MacKenzie Gore",
+    "Marc Church",
+    "Marco Gonzales",
+    "Marcus Semien",
+    "Mark Mathias",
+    "Martín Pérez",
+    "Matt Bush",
+    "Matt Duffy",
+    "Matt Festa",
+    "Matt Moore",
+    "Max Scherzer",
+    "Meibrys Viloria",
+    "Merrill Kelly",
+    "Michael Helman",
+    "Michael Lorenzen",
+    "Michael Roth",
+    "Miguel González",
+    "Mike Foltynewicz",
+    "Mike Hauschild",
+    "Mike Minor",
+    "Mike Napoli",
+    "Mitch Garver",
+    "Mitch Moreland",
+    "Nathan Eovaldi",
+    "Nathaniel Lowe",
+    "Nick Ahmed",
+    "Nick Gardewine",
+    "Nick Goody",
+    "Nick Martinez",
+    "Nick Snyder",
+    "Nick Solak",
+    "Nicky Lopez",
+    "Nolan Kingham",
+    "Nomar Mazara",
+    "Owen White",
+    "Paolo Espino",
+    "Patrick Corbin",
+    "Patrick Wisdom",
+    "Pedro Payano",
+    "Pete Fairbanks",
+    "Pete Kozma",
+    "Peyton Gray",
+    "Phil Gosselin",
+    "Phil Klein",
+    "Phil Maton",
+    "Phillips Valdez",
+    "Preston Claiborne",
+    "Prince Fielder",
+    "Rafael Montero",
+    "Renato Núñez",
+    "Ricardo Rodríguez",
+    "Rob Refsnyder",
+    "Robbie Grossman",
+    "Robby Ahlstrom",
+    "Robert Garcia",
+    "Robinson Chirinos",
+    "Ronald Guzmán",
+    "Rougned Odor",
+    "Rowdy Tellez",
+    "Ryan Dorow",
+    "Ryan Rua",
+    "Sam Dyson",
+    "Sam Haggerty",
+    "Sam Huff",
+    "Sandro Fabian",
+    "Sandy León",
+    "Scott Heineman",
+    "Shaun Anderson",
+    "Shawn Armstrong",
+    "Shawn Kelley",
+    "Shawn Tolleson",
+    "Shelby Miller",
+    "Sherten Apostel",
+    "Shin-Soo Choo",
+    "Spencer Howard",
+    "Spencer Patton",
+    "Steele Walker",
+    "Steven Duggar",
+    "Tanner Scheppers",
+    "Taylor Guerrieri",
+    "Taylor Hearn",
+    "Tim Federowicz",
+    "Todd Frazier",
+    "Tom Wilhelmsen",
+    "Tony Barnette",
+    "Travis Jankowski",
+    "Trevor Williams",
+    "Tucker Barnhart",
+    "Tyler Alexander",
+    "Tyler Mahle",
+    "Tyson Miller",
+    "Tyson Ross",
+    "Walter Pennington",
+    "Wei-Chieh Huang",
+    "Wes Benjamin",
+    "Will Middlebrooks",
+    "Will Smith",
+    "Willie Calhoun",
+    "Winston Santos",
+    "Wyatt Langford",
+    "Yadiel Rivera",
+    "Yerry Rodríguez",
+    "Yohander Méndez",
+    "Yohel Pozo",
+    "Yonny Hernández",
+    "Yovani Gallardo",
+    "Yu Darvish",
+    "Zac Curtis",
+    "Zach Reks"
+  ]
+}

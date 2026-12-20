@@ -1,0 +1,109 @@
+....
+----------------------------------------------------------------------
+Ran 4 tests in 0.623s
+
+OK
+.......
+----------------------------------------------------------------------
+Ran 7 tests in 3.128s
+
+OK
+F.F..FFFF......
+======================================================================
+FAIL: test_a_different_year_cannot_reassign_an_established_game (test_prepared_120_publication.PublicationIntegrity.test_a_different_year_cannot_reassign_an_established_game)
+----------------------------------------------------------------------
+AssertionError: Calendar differs from exact authorized before/after: dist/pop/schedule.json
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Users/connorwillmott/Documents/Codex/2026-11-28/continue-building-my-game-go-figure-2/work/requested-themes-2026-12-19/tests/test_prepared_120_publication.py", line 103, in test_a_different_year_cannot_reassign_an_established_game
+    with self.assertRaisesRegex(AssertionError, 'Established calendar prefix changed'):
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: "Established calendar prefix changed" does not match "Calendar differs from exact authorized before/after: dist/pop/schedule.json"
+
+======================================================================
+FAIL: test_append_gap_is_rejected_even_if_plan_and_calendar_agree (test_prepared_120_publication.PublicationIntegrity.test_append_gap_is_rejected_even_if_plan_and_calendar_agree)
+----------------------------------------------------------------------
+AssertionError: Calendar differs from exact authorized before/after: dist/content/manifest.json
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Users/connorwillmott/Documents/Codex/2026-11-28/continue-building-my-game-go-figure-2/work/requested-themes-2026-12-19/tests/test_prepared_120_publication.py", line 115, in test_append_gap_is_rejected_even_if_plan_and_calendar_agree
+    with self.assertRaisesRegex(AssertionError, 'not consecutive'):
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: "not consecutive" does not match "Calendar differs from exact authorized before/after: dist/content/manifest.json"
+
+======================================================================
+FAIL: test_gap_in_a_later_extension_is_rejected_by_ongoing_ci (test_prepared_120_publication.PublicationIntegrity.test_gap_in_a_later_extension_is_rejected_by_ongoing_ci)
+----------------------------------------------------------------------
+AssertionError: Calendar differs from exact authorized before/after: dist/content/manifest.json
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Users/connorwillmott/Documents/Codex/2026-11-28/continue-building-my-game-go-figure-2/work/requested-themes-2026-12-19/tests/test_prepared_120_publication.py", line 90, in test_gap_in_a_later_extension_is_rejected_by_ongoing_ci
+    with self.assertRaisesRegex(AssertionError, 'append is not consecutive'):
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: "append is not consecutive" does not match "Calendar differs from exact authorized before/after: dist/content/manifest.json"
+
+======================================================================
+FAIL: test_held_edition_cannot_replace_a_planned_release (test_prepared_120_publication.PublicationIntegrity.test_held_edition_cannot_replace_a_planned_release)
+----------------------------------------------------------------------
+AssertionError: Calendar differs from exact authorized before/after: dist/content/manifest.json
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Users/connorwillmott/Documents/Codex/2026-11-28/continue-building-my-game-go-figure-2/work/requested-themes-2026-12-19/tests/test_prepared_120_publication.py", line 126, in test_held_edition_cannot_replace_a_planned_release
+    with self.assertRaisesRegex(AssertionError, 'absent from manifest|another edition|duplicate/missing'):
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: "absent from manifest|another edition|duplicate/missing" does not match "Calendar differs from exact authorized before/after: dist/content/manifest.json"
+
+======================================================================
+FAIL: test_later_history_metadata_and_old_prefix_are_still_protected (test_prepared_120_publication.PublicationIntegrity.test_later_history_metadata_and_old_prefix_are_still_protected)
+----------------------------------------------------------------------
+AssertionError: Calendar differs from exact authorized before/after: dist/history/schedule.json
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Users/connorwillmott/Documents/Codex/2026-11-28/continue-building-my-game-go-figure-2/work/requested-themes-2026-12-19/tests/test_prepared_120_publication.py", line 82, in test_later_history_metadata_and_old_prefix_are_still_protected
+    with self.assertRaisesRegex(AssertionError, 'Established calendar'):
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: "Established calendar" does not match "Calendar differs from exact authorized before/after: dist/history/schedule.json"
+
+======================================================================
+FAIL: test_later_world_and_history_releases_are_allowed_only_in_ongoing_mode (test_prepared_120_publication.PublicationIntegrity.test_later_world_and_history_releases_are_allowed_only_in_ongoing_mode)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/connorwillmott/Documents/Codex/2026-11-28/continue-building-my-game-go-figure-2/work/requested-themes-2026-12-19/tests/test_prepared_120_publication.py", line 70, in test_later_world_and_history_releases_are_allowed_only_in_ongoing_mode
+    a.validate_protected(store)
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^
+  File "/Users/connorwillmott/Documents/Codex/2026-11-28/continue-building-my-game-go-figure-2/work/requested-themes-2026-12-19/scripts/audit_prepared_120_publication.py", line 98, in validate_protected
+    current = historical(path, current, s.read)
+  File "/Users/connorwillmott/Documents/Codex/2026-11-28/continue-building-my-game-go-figure-2/work/requested-themes-2026-12-19/scripts/daily_calendar_revision.py", line 52, in historical
+    def historical(path,current,read=read_file):return transform(path,current,read,inverse=True)
+                                                       ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/connorwillmott/Documents/Codex/2026-11-28/continue-building-my-game-go-figure-2/work/requested-themes-2026-12-19/scripts/daily_calendar_revision.py", line 33, in transform
+    current=curated_historical(path,current,read)
+  File "/Users/connorwillmott/Documents/Codex/2026-11-28/continue-building-my-game-go-figure-2/work/requested-themes-2026-12-19/scripts/curated_publication.py", line 170, in for_legacy_audit
+    if any(identity(r)in admitted for r in current[key]):return historical(path,current,read)
+                                                                ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "/Users/connorwillmott/Documents/Codex/2026-11-28/continue-building-my-game-go-figure-2/work/requested-themes-2026-12-19/scripts/curated_publication.py", line 156, in historical
+    return transform(path, current, read, inverse=True)
+  File "/Users/connorwillmott/Documents/Codex/2026-11-28/continue-building-my-game-go-figure-2/work/requested-themes-2026-12-19/scripts/curated_publication.py", line 147, in transform
+    assert current == before or current == after, 'Calendar differs from exact authorized before/after: ' + path
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Calendar differs from exact authorized before/after: dist/content/manifest.json
+
+----------------------------------------------------------------------
+Ran 15 tests in 9.579s
+
+FAILED (failures=6)
+............
+----------------------------------------------------------------------
+Ran 12 tests in 1.032s
+
+OK

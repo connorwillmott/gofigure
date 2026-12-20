@@ -1,0 +1,171 @@
+{
+  "completedAt": "2026-12-20T20:28:13.362945+00:00",
+  "status": "Verified exact2-file ASCII metadata transport with fail-closed explicit readers; no runtime/catalog/game payload/schedule/registry changes.",
+  "excludedLooseFiles": [
+    "content/curated-2026-12-20-publication/release.json",
+    "content/curated-2026-12-20-publication/revisions/before-team-spacing-release.json"
+  ],
+  "archiveManifest": "content/curated-2026-12-20-publication/metadata-archive/manifest.json",
+  "archiveManifestSha256": "73a2bc64931370abf7ccd37ce47a4cb757c0859555ca69e81fc38d1867eb7a16",
+  "archiveBytes": 825249,
+  "archiveSha256": "f1437336f128d7091293d02d984bfd3f6021344d4f52b2dcd2acca3e4cd73bc5",
+  "parts": [
+    {
+      "file": "part-0001.b64",
+      "bytes": 262145,
+      "sha256": "86caaa38e6aec1407ecc1f583e8eadf3e5237484b79e40093ff9ffbea95cf55c",
+      "path": "content/curated-2026-12-20-publication/metadata-archive/part-0001.b64"
+    },
+    {
+      "file": "part-0002.b64",
+      "bytes": 262145,
+      "sha256": "c211233a5eea546b7dff49308b772c58f9a287137c858c44bad091ca683901d9",
+      "path": "content/curated-2026-12-20-publication/metadata-archive/part-0002.b64"
+    },
+    {
+      "file": "part-0003.b64",
+      "bytes": 262145,
+      "sha256": "485514abc67a73b9ab5bec497c9f4db3a1c47ca46da1fa0d7428d976e2a77a0f",
+      "path": "content/curated-2026-12-20-publication/metadata-archive/part-0003.b64"
+    },
+    {
+      "file": "part-0004.b64",
+      "bytes": 262145,
+      "sha256": "9e5900227f06cd3648d9d527c5d5892c6c219b85428d46a618a84f4da093a995",
+      "path": "content/curated-2026-12-20-publication/metadata-archive/part-0004.b64"
+    },
+    {
+      "file": "part-0005.b64",
+      "bytes": 51757,
+      "sha256": "4a8d87c85ee25c0caf2bfa33147b45fd1162bca7900031eabae00f90e3092d4f",
+      "path": "content/curated-2026-12-20-publication/metadata-archive/part-0005.b64"
+    }
+  ],
+  "exactMetadataMembers": [
+    {
+      "file": "release.json",
+      "bytes": 3053963,
+      "sha256": "74daaa78c15484978f19682f32bf2527946629c111be62b4bf1aae87cdbdcc93",
+      "canonicalSha256": "687707dfef1af2f9ca2216388bd4ee20141427003369f443ecd8fd2d1a3c5eca"
+    },
+    {
+      "file": "revisions/before-team-spacing-release.json",
+      "bytes": 3007957,
+      "sha256": "fce1b86eb6a950bc8684942056cdf5c653be94a2feff67d40cd545da98d4c3af",
+      "canonicalSha256": "f969817967689698066f4179b102d163e3053fdf4e0a71253510d869996eaf42"
+    }
+  ],
+  "canonicalReleaseUnchanged": "687707dfef1af2f9ca2216388bd4ee20141427003369f443ecd8fd2d1a3c5eca",
+  "libraryManifestUnchanged": "97ebcc5a666f26a5379b622f5122f3c891359552290c6ee5277377103a49a8e9",
+  "uiHashUnchanged": "98033f3aa9f29d7f18703127524e901d385383246c4f2f9fbb4d23c9bef42e14",
+  "historicalBrowserVerificationBytesUnchanged": true,
+  "historicalBrowserVerificationSha256": "d3190d7d984d6f96a54463dd3a0886b02c5fe3cfd9e882007c1f9a6fdb346fc8",
+  "fixtureReaderOverlay": {
+    "file": "fixtures.cjs",
+    "original": "metadata-archive/fixtures-before-transport.cjs",
+    "originalSha256": "326cb74451964aa0d4e49bb69f0dba855e715e4244b5273cc100d30fb6e6c7e0",
+    "currentSha256": "376a1cf617de232f4dc94ade5b6fbb373a1266c676b0872294b2412a7d827834",
+    "find": "function entries(){const p=read(",
+    "replace": "function entries(){require('./metadata-reader.cjs').ensure();const p=read(",
+    "scope": "Only exact verified metadata restoration before the previously executed entries function. Historical browser execution evidence remains unchanged."
+  },
+  "readerPins": {
+    "metadata_archive.py": "d76136178152fbf8e70e97d7d285f26bbc356a58711f002c07d8bb21e0c3fce3",
+    "metadata-reader.cjs": "428371a7f0244807c98c2b6f86d144d33170b2e5a2faad1132c2b702b4a46a0e"
+  },
+  "readers": [
+    "Python read_file/policy: verify configured archive before reads/existence fallback",
+    "lib/curated-publication.plan: explicit verified reader before missing-plan fallback",
+    "B/fixtures.entries: exact one-line reader adapter before release read",
+    "B/routes.audit: explicit reader before release read",
+    "B/validate_library.py: metadata then Library hydration before unchanged Library.validate"
+  ],
+  "coldExport": {
+    "newPrivateDraftSourceOutputRootsAbsent": true,
+    "standaloneNodeUnitPassed": 402,
+    "publicationTransportTestsPassed": 30,
+    "existingTestsRetained": 27,
+    "newMetadataTests": 3,
+    "coldConsumers": 23,
+    "allColdCommandsPassed": true,
+    "bothArchivesColdRestored": {
+      "metadataFiles": 2,
+      "LibrarySnapshots": 6480
+    },
+    "LibraryValidation": {
+      "datasets": 1075,
+      "questions": 1075,
+      "checkedSnapshots": 6480
+    },
+    "strictAdmission": {
+      "games": 215,
+      "rounds": 1075,
+      "protectedFiles": 271,
+      "unchangedBoundPublicFlows": 860
+    },
+    "note": "Every command started with both loose metadata files absent. Pure source/catalog commands that never read the plan need no hydration. New private authoring directories were absent."
+  },
+  "failClosedTests": [
+    "missing plan with damaged archive cannot return absent-plan fallback",
+    "JavaScript reader rejects damaged archive even with a configured plan",
+    "corrupt existing metadata is not overwritten or partly repaired",
+    "cold JavaScript restores both exact JSON byte streams and is idempotent"
+  ],
+  "changedSmallFiles": [
+    ".gitignore",
+    "lib/curated-publication.js",
+    "scripts/curated_publication.py",
+    "tests/test_curated_publication.py",
+    "content/curated-2026-12-20-publication/metadata_archive.py",
+    "content/curated-2026-12-20-publication/metadata-reader.cjs",
+    "content/curated-2026-12-20-publication/fixtures.cjs",
+    "content/curated-2026-12-20-publication/routes.cjs",
+    "content/curated-2026-12-20-publication/validate_library.py",
+    "content/curated-2026-12-20-publication/publication-lock.json",
+    "content/curated-2026-12-20-publication/README.md",
+    "content/curated-2026-12-20-publication/verification-local.json",
+    "content/curated-2026-12-20-publication/export-verification.json",
+    "content/curated-2026-12-20-publication/metadata-transport-verification.json",
+    "content/curated-2026-12-20-publication/metadata-archive/fixtures-before-transport.cjs",
+    "content/curated-2026-12-20-publication/metadata-archive/manifest.json",
+    "content/curated-2026-12-20-publication/metadata-archive/part-0001.b64",
+    "content/curated-2026-12-20-publication/metadata-archive/part-0002.b64",
+    "content/curated-2026-12-20-publication/metadata-archive/part-0003.b64",
+    "content/curated-2026-12-20-publication/metadata-archive/part-0004.b64",
+    "content/curated-2026-12-20-publication/metadata-archive/part-0005.b64",
+    "content/curated-2026-12-20-publication/browser-runs/metadata-cold-node-unit.log",
+    "content/curated-2026-12-20-publication/browser-runs/metadata-transport-tests.log",
+    "content/curated-2026-12-20-publication/browser-runs/metadata-transport-strict.log",
+    "content/curated-2026-12-20-publication/browser-runs/metadata-cold-consumers.json",
+    "content/curated-2026-12-20-publication/browser-runs/metadata-more-cold-audits.json",
+    "content/curated-2026-12-20-publication/browser-runs/metadata-library-both-cold.log"
+  ],
+  "logs": [
+    {
+      "file": "content/curated-2026-12-20-publication/browser-runs/metadata-cold-node-unit.log",
+      "sha256": "7eed2ee221f76d6b8613c0b979a44997fe3603ec8cb4d9c24bae7ef9655a1b50"
+    },
+    {
+      "file": "content/curated-2026-12-20-publication/browser-runs/metadata-transport-tests.log",
+      "sha256": "7a95eee9d529a5240edcbbf391df6e3395c190ac050cd29caac5e039c97c6a56"
+    },
+    {
+      "file": "content/curated-2026-12-20-publication/browser-runs/metadata-transport-strict.log",
+      "sha256": "dee0c25963b96132d354d881618191872441e1180d02830e65af263095739b3b"
+    },
+    {
+      "file": "content/curated-2026-12-20-publication/browser-runs/metadata-cold-consumers.json",
+      "sha256": "48c5531243c8444bc848cba33f2e91fee0692f330ee5ec8fc995e716a630a85f"
+    },
+    {
+      "file": "content/curated-2026-12-20-publication/browser-runs/metadata-more-cold-audits.json",
+      "sha256": "2f3bf1c5cbd31e9f5e91bf8462aeab51368b7932df9dba3dbbca8169adfff6a2"
+    },
+    {
+      "file": "content/curated-2026-12-20-publication/browser-runs/metadata-library-both-cold.log",
+      "sha256": "10059cf4fb1891683f07ddd959988810d36f67a8253c75353f3700c3fe37c8d7"
+    }
+  ],
+  "futureAuthoringNote": "After approved source/review/metadata generation, explicitly regenerate changed Library archive then metadata_archive.py --pack, bind appropriate actual browser receipts, and run strict admission. Do not loosen pins or use archive packing as content approval. README contains the full sequence.",
+  "noCommitOrRemoteWritesByThisTask": true
+}

@@ -1,0 +1,335 @@
+{
+  "id": "MLB-SEASON-2021",
+  "revision": 3,
+  "theme": "The 2021 Season",
+  "entity": "player",
+  "entities": "players",
+  "playerCatalog": "players/mlb-season-2021.json",
+  "questions": [
+    {
+      "type": "choice",
+      "answer": "Stolen bases",
+      "rows": [
+        [
+          "",
+          "Jazz Chisholm Jr.",
+          "23"
+        ],
+        [
+          "",
+          "Javier Báez",
+          "18"
+        ],
+        [
+          "",
+          "Carlos Correa",
+          "0"
+        ]
+      ],
+      "year": 2021,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=season&group=hitting&season=2021&sportIds=1&gameType=R&limit=5000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "questionNote": "MLB · 2021 regular season",
+      "detail": "MLB · 2021 regular season",
+      "options": [
+        "Stolen bases",
+        "Home runs",
+        "Doubles",
+        "Walks"
+      ],
+      "sourceQuery": "mlb-season-2021-hitting",
+      "statKey": "stolenBases",
+      "playerIds": [
+        665862,
+        595879,
+        621043
+      ],
+      "alternativeStats": {
+        "homeRuns": [
+          18,
+          31,
+          26
+        ],
+        "doubles": [
+          20,
+          18,
+          34
+        ],
+        "baseOnBalls": [
+          34,
+          28,
+          75
+        ]
+      },
+      "sourceArtifact": "drafts/requested-themes-2026-12-19/sources/mlb/mlb-season-2021-hitting.json.gz"
+    },
+    {
+      "type": "choice",
+      "answer": "Saves",
+      "rows": [
+        [
+          "",
+          "Liam Hendriks",
+          "38"
+        ],
+        [
+          "",
+          "Josh Hader",
+          "34"
+        ],
+        [
+          "",
+          "Gerrit Cole",
+          "0"
+        ]
+      ],
+      "year": 2021,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=season&group=pitching&season=2021&sportIds=1&gameType=R&limit=5000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "questionNote": "MLB · 2021 regular season",
+      "detail": "MLB · 2021 regular season",
+      "options": [
+        "Saves",
+        "Wins",
+        "Starts",
+        "Losses"
+      ],
+      "sourceQuery": "mlb-season-2021-pitching",
+      "statKey": "p_saves",
+      "playerIds": [
+        521230,
+        623352,
+        543037
+      ],
+      "sourceArtifact": "drafts/requested-themes-2026-12-19/sources/mlb/mlb-season-2021-pitching.json.gz",
+      "alternativeStats": {
+        "p_wins": [
+          8,
+          4,
+          16
+        ],
+        "p_gamesStarted": [
+          0,
+          0,
+          30
+        ],
+        "p_losses": [
+          3,
+          2,
+          8
+        ]
+      }
+    },
+    {
+      "type": "odd-one-out",
+      "answer": "Doubles",
+      "rows": [
+        [
+          "",
+          "Bryce Harper",
+          "42"
+        ],
+        [
+          "",
+          "Trea Turner",
+          "34"
+        ],
+        [
+          "",
+          "Teoscar Hernández",
+          "29"
+        ],
+        [
+          "",
+          "Adolis García",
+          "26"
+        ]
+      ],
+      "year": 2021,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=season&group=hitting&season=2021&sportIds=1&gameType=R&limit=5000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "questionNote": "MLB · 2021 regular season",
+      "detail": "MLB · 2021 regular season",
+      "options": [],
+      "sourceQuery": "mlb-season-2021-hitting",
+      "statKey": "doubles",
+      "playerIds": [
+        547180,
+        607208,
+        606192,
+        666969
+      ],
+      "oddPrompt": "Who had the fewest?",
+      "oddThreshold": "26",
+      "oddOut": {
+        "country": "Justin Turner",
+        "flag": "",
+        "value": "22",
+        "rank": 5
+      },
+      "oddPlayerId": 457759,
+      "entityPlural": "players",
+      "sourceArtifact": "drafts/requested-themes-2026-12-19/sources/mlb/mlb-season-2021-hitting.json.gz",
+      "comparisonPrompt": "Who had the fewest?",
+      "comparisonOrderLabel": "Highest to lowest"
+    },
+    {
+      "type": "ranking",
+      "answer": "Innings pitched",
+      "rows": [
+        [
+          "",
+          "Zack Wheeler",
+          "213.1"
+        ],
+        [
+          "",
+          "Nathan Eovaldi",
+          "182.1"
+        ],
+        [
+          "",
+          "Dallas Keuchel",
+          "162.0"
+        ],
+        [
+          "",
+          "Framber Valdez",
+          "134.2"
+        ]
+      ],
+      "year": 2021,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=season&group=pitching&season=2021&sportIds=1&gameType=R&limit=5000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "questionNote": "MLB · 2021 regular season",
+      "detail": "MLB · 2021 regular season",
+      "options": [],
+      "sourceQuery": "mlb-season-2021-pitching",
+      "statKey": "p_inningsPitched",
+      "playerIds": [
+        554430,
+        543135,
+        572971,
+        664285
+      ],
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "rankingTitle": "Innings pitched · MLB · 2021 regular season",
+      "rankingPrompt": "Rank from highest to lowest",
+      "sourceArtifact": "drafts/requested-themes-2026-12-19/sources/mlb/mlb-season-2021-pitching.json.gz"
+    },
+    {
+      "type": "country-board",
+      "answer": "Runs scored",
+      "rows": [
+        [
+          "",
+          "Vladimir Guerrero Jr.",
+          "123",
+          1
+        ],
+        [
+          "",
+          "Bo Bichette",
+          "121",
+          2
+        ],
+        [
+          "",
+          "Freddie Freeman",
+          "120",
+          3
+        ],
+        [
+          "",
+          "Jose Altuve",
+          "117",
+          4
+        ],
+        [
+          "",
+          "Marcus Semien",
+          "115",
+          5
+        ],
+        [
+          "",
+          "José Ramírez",
+          "111",
+          6
+        ],
+        [
+          "",
+          "Juan Soto",
+          "111",
+          6
+        ],
+        [
+          "",
+          "Mitch Haniger",
+          "110",
+          8
+        ]
+      ],
+      "year": 2021,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=season&group=hitting&season=2021&sportIds=1&gameType=R&limit=5000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "questionNote": "MLB · 2021 regular season",
+      "detail": "MLB · 2021 regular season",
+      "options": [],
+      "sourceQuery": "mlb-season-2021-hitting",
+      "statKey": "runs",
+      "playerIds": [
+        665489,
+        666182,
+        518692,
+        514888,
+        543760,
+        608070,
+        665742,
+        571745
+      ],
+      "boardLimit": 8,
+      "boardTitle": "Top 8 MLB players · runs scored · MLB · 2021 regular season",
+      "prompt": "Name up to five of the top 8 MLB players for runs scored in 2021.",
+      "suggestions": false,
+      "entityPlural": "players",
+      "maxGuesses": 5,
+      "boardHintNote": "All ties at the cutoff are included.",
+      "sourceArtifact": "drafts/requested-themes-2026-12-19/sources/mlb/mlb-season-2021-hitting.json.gz"
+    }
+  ],
+  "aliases": {
+    "albert almora": "albert almora jr",
+    "alfonso rivas": "alfonso rivas iii",
+    "bernardo flores": "bernardo flores jr",
+    "carl edwards": "carl edwards jr",
+    "daniel lynch": "daniel lynch iv",
+    "duane underwood": "duane underwood jr",
+    "fernando tatis": "fernando tatis jr",
+    "glenn otto": "glenn otto jr",
+    "jackie bradley": "jackie bradley jr",
+    "jazz chisholm": "jazz chisholm jr",
+    "lamonte wade": "lamonte wade jr",
+    "lance mccullers": "lance mccullers jr",
+    "lou trivino": "lou trivino iii",
+    "lourdes gurriel": "lourdes gurriel jr",
+    "luis robert": "luis robert jr",
+    "mike wright": "mike wright jr",
+    "ralph garza": "ralph garza jr",
+    "richie martin": "richie martin jr",
+    "ronald acuna": "ronald acuna jr",
+    "sean kazmar": "sean kazmar jr",
+    "shed long": "shed long jr",
+    "steven souza": "steven souza jr",
+    "troy stokes": "troy stokes jr",
+    "vladimir guerrero": "vladimir guerrero jr",
+    "kike hernandez": "enrique hernandez",
+    "javy baez": "javier baez",
+    "mike stanton": "giancarlo stanton"
+  }
+}

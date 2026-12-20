@@ -333,7 +333,8 @@ def validate_publication(s, baseline, sources, release_lock=False):
             calendar_path = 'dist/content/manifest.json' if game == 'country' else f'dist/{game}/schedule.json'
             key = 'releaseSchedule' if game == 'country' else 'releases'
             old_count = len(baseline['calendars'][calendar_path][key])
-            later = s.read(calendar_path)[key][old_count + COUNTS[game]:]
+            from curated_publication import for_legacy_audit
+            later = for_legacy_audit(calendar_path,s.read(calendar_path),s.read)[key][old_count + COUNTS[game]:]
             require(not release_lock and any(r.get('edition', r.get('id')) == ident for r in later), 'Held edition leaked into this publication: ' + ident)
     for path, expected in s.read(BASE + '/required-assets.json').items():
         require(sha(s.bytes('dist/' + path.lstrip('/'))) == expected, 'Required public asset changed: ' + path)

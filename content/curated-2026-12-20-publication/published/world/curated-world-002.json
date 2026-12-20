@@ -1,0 +1,581 @@
+{
+  "schemaVersion": 1,
+  "revision": 3,
+  "id": "CURATED-WORLD-002",
+  "themeId": "curated-world-air-travel",
+  "theme": "Air Travel",
+  "status": "private curated candidate",
+  "questions": [
+    {
+      "totalMeasure": false,
+      "type": "choice",
+      "answer": "Passengers on domestic flights",
+      "rows": [
+        [
+          "🇳🇴",
+          "Norway",
+          "39.1%",
+          1
+        ],
+        [
+          "🇳🇱",
+          "Netherlands",
+          "0.0%",
+          2
+        ],
+        [
+          "🇬🇷",
+          "Greece",
+          "14.7%",
+          3
+        ],
+        [
+          "🇸🇪",
+          "Sweden",
+          "13.7%",
+          4
+        ],
+        [
+          "🇱🇺",
+          "Luxembourg",
+          "0.0%",
+          5
+        ],
+        [
+          "🇨🇿",
+          "Czechia",
+          "0.1%",
+          6
+        ],
+        [
+          "🇵🇹",
+          "Portugal",
+          "9.9%",
+          7
+        ],
+        [
+          "🇫🇮",
+          "Finland",
+          "10.0%",
+          8
+        ],
+        [
+          "🇩🇰",
+          "Denmark",
+          "4.7%",
+          9
+        ],
+        [
+          "🇧🇪",
+          "Belgium",
+          "0.0%",
+          10
+        ]
+      ],
+      "year": "2025",
+      "source": "https://ec.europa.eu/eurostat/databrowser/view/avia_paoc/default/table?lang=en",
+      "attribution": "Eurostat / European Commission",
+      "detail": "Domestic passengers as a percentage of all passengers carried, from Eurostat’s matching 2025 air-transport series. Tiny domestic shares can round to 0.0%. A busy international transfer hub can still have almost no domestic flights.",
+      "indicatorCode": "REQUESTED.domestic_air_passenger_share",
+      "options": [
+        "Passengers on domestic flights",
+        "Passengers changing planes",
+        "Passengers using low-cost airlines",
+        "Flights cancelled"
+      ],
+      "questionNote": "European air travel · percentage",
+      "unitFormat": {
+        "prefix": "",
+        "suffix": "",
+        "hideInQuestion": false
+      },
+      "metricFamily": "air-travel",
+      "sourceScope": "world",
+      "sourceMetric": "domestic_air_passenger_share",
+      "rankingTitle": "Passengers on domestic flights",
+      "clueSample": true,
+      "explanation": "Norway’s long distances and difficult terrain make domestic flying useful. A tiny country such as Luxembourg needs almost no domestic flights; a major transfer hub such as the Netherlands could not have virtually no connecting passengers.",
+      "tidbit": "A busy international airport can serve almost no domestic passengers. In this comparison the Netherlands rounds to zero, while Norway’s domestic journeys account for roughly two in every five passengers carried.",
+      "periodLabel": "2025",
+      "sourceKeys": [
+        "curated-2026-12-20/CURATED-WORLD-002/q1"
+      ],
+      "sourceVersions": {
+        "curated-2026-12-20/CURATED-WORLD-002/q1": "b89d094e369da464e53f90447842d8ce1bb7f499782249a491f5688256a254bb"
+      }
+    },
+    {
+      "totalMeasure": false,
+      "type": "choice",
+      "answer": "Passengers per commercial flight",
+      "rows": [
+        [
+          "🇲🇹",
+          "Malta",
+          "154",
+          1
+        ],
+        [
+          "🇨🇾",
+          "Cyprus",
+          "155",
+          2
+        ],
+        [
+          "🇫🇮",
+          "Finland",
+          "115",
+          3
+        ],
+        [
+          "🇵🇹",
+          "Portugal",
+          "153",
+          4
+        ],
+        [
+          "🇧🇪",
+          "Belgium",
+          "143",
+          5
+        ],
+        [
+          "🇩🇰",
+          "Denmark",
+          "128",
+          6
+        ],
+        [
+          "🇨🇿",
+          "Czechia",
+          "141",
+          7
+        ],
+        [
+          "🇷🇴",
+          "Romania",
+          "148",
+          8
+        ],
+        [
+          "🇭🇺",
+          "Hungary",
+          "166",
+          9
+        ],
+        [
+          "🇭🇷",
+          "Croatia",
+          "124",
+          10
+        ]
+      ],
+      "year": "2025",
+      "source": "https://ec.europa.eu/eurostat/databrowser/view/avia_paoc/default/table?lang=en",
+      "attribution": "Eurostat / European Commission",
+      "detail": "Passengers on board divided by commercial passenger flights, using matching Eurostat 2025 totals. These are average passenger loads, rather than seat capacities. Cargo-only flights are excluded.",
+      "indicatorCode": "REQUESTED.passengers_per_commercial_flight",
+      "options": [
+        "Passengers per commercial flight",
+        "Passenger flights per 100 residents each year",
+        "Airports per million residents",
+        "Average domestic flight distance in km"
+      ],
+      "questionNote": "European air travel · country figures",
+      "unitFormat": {
+        "prefix": "",
+        "suffix": "",
+        "hideInQuestion": false
+      },
+      "metricFamily": "air-travel",
+      "sourceScope": "world",
+      "sourceMetric": "passengers_per_commercial_flight",
+      "rankingTitle": "Passengers per commercial flight",
+      "clueSample": true,
+      "explanation": "Roughly a hundred or two hundred people fits a passenger aircraft. These are average loads across flights, not the number of seats on every plane; regional services can bring a country’s average down.",
+      "tidbit": "This is an average passenger load, not an aircraft’s maximum seating. Dividing passengers by flights mixes small regional services and larger aircraft into one country figure.",
+      "periodLabel": "2025",
+      "sourceKeys": [
+        "curated-2026-12-20/CURATED-WORLD-002/q2"
+      ],
+      "sourceVersions": {
+        "curated-2026-12-20/CURATED-WORLD-002/q2": "92210512317aecb76267ac3a245376d00e27e4a24830a7933ee14f502cc84c4e"
+      }
+    },
+    {
+      "totalMeasure": false,
+      "type": "free",
+      "answer": "Which airport does not serve the London area?",
+      "rows": [
+        [
+          "",
+          "Heathrow",
+          "London area",
+          1
+        ],
+        [
+          "",
+          "Gatwick",
+          "London area",
+          2
+        ],
+        [
+          "",
+          "Stansted",
+          "London area",
+          3
+        ],
+        [
+          "",
+          "Luton",
+          "London area",
+          4
+        ]
+      ],
+      "year": "Current airport geography",
+      "source": "https://www.visitlondon.com/traveller-information/travel-to-london/airport",
+      "attribution": "Visit London",
+      "detail": "Heathrow, Gatwick, Stansted and Luton serve the London area in the United Kingdom. Schiphol serves Amsterdam in the Netherlands. Serving London does not mean an airport is within the city boundary.",
+      "indicatorCode": "REQUESTED.london_airports_group",
+      "options": [
+        "Which airport does not serve the London area?"
+      ],
+      "questionNote": "",
+      "unitFormat": {
+        "prefix": "",
+        "suffix": "",
+        "hideInQuestion": false
+      },
+      "metricFamily": "air-travel",
+      "sourceScope": "world",
+      "sourceMetric": "london_airports_group",
+      "rankingTitle": "Which airport does not serve the London area?",
+      "clueSample": false,
+      "explanation": "Heathrow, Gatwick, Stansted and Luton serve the London area in the United Kingdom. Schiphol serves Amsterdam in the Netherlands. Serving London does not mean an airport is within the city boundary.",
+      "comparisonPrompt": "Which airport does not serve the London area?",
+      "oddRule": "Which airport does not serve the London area?",
+      "oddOut": {
+        "flag": "",
+        "country": "Schiphol",
+        "value": "Amsterdam",
+        "rank": null
+      },
+      "tidbit": "An airport can serve a city without sitting inside its boundary. London’s airport catchment includes several separate towns, while Schiphol serves Amsterdam across the North Sea.",
+      "periodLabel": "Airport geography"
+    },
+    {
+      "totalMeasure": false,
+      "type": "free",
+      "answer": "The eight A380 airline home countries",
+      "rows": [
+        [
+          "🇦🇺",
+          "Australia",
+          "Current A380 operator",
+          1
+        ],
+        [
+          "🇩🇪",
+          "Germany",
+          "Current A380 operator",
+          2
+        ],
+        [
+          "🇯🇵",
+          "Japan",
+          "Current A380 operator",
+          3
+        ],
+        [
+          "🇶🇦",
+          "Qatar",
+          "Current A380 operator",
+          4
+        ],
+        [
+          "🇸🇬",
+          "Singapore",
+          "Current A380 operator",
+          5
+        ],
+        [
+          "🇰🇷",
+          "South Korea",
+          "Current A380 operator",
+          6
+        ],
+        [
+          "🇦🇪",
+          "United Arab Emirates",
+          "Current A380 operator",
+          7
+        ],
+        [
+          "🇬🇧",
+          "United Kingdom",
+          "Current A380 operator",
+          8
+        ]
+      ],
+      "year": "Airbus current list · December 2026",
+      "source": "https://www.airbus.com/en/products-services/commercial-aircraft/passenger-aircraft/a380",
+      "attribution": "Airbus",
+      "detail": "Airbus lists ten current A380 operators, based in these eight countries. Emirates and Etihad share one country slot; Korean Air and Asiana share another. Airbus calls the A380 the largest passenger plane ever built. No US airline appears on this current list; countries an A380 visits do not automatically qualify.",
+      "indicatorCode": "REQUESTED.current_a380_operator_countries",
+      "options": [
+        "The eight A380 airline home countries"
+      ],
+      "questionNote": "",
+      "unitFormat": {
+        "prefix": "",
+        "suffix": "",
+        "hideInQuestion": false
+      },
+      "metricFamily": "air-travel",
+      "sourceScope": "world",
+      "sourceMetric": "current_a380_operator_countries",
+      "rankingTitle": "The eight A380 airline home countries",
+      "clueSample": false,
+      "explanation": "Airbus lists ten current A380 operators, based in these eight countries. Emirates and Etihad share one country slot; Korean Air and Asiana share another. Airbus calls the A380 the largest passenger plane ever built. No US airline appears on this current list; countries an A380 visits do not automatically qualify.",
+      "boardLimit": 8,
+      "hideBoardValues": true,
+      "suggestions": false,
+      "boardTitle": "The eight A380 airline home countries",
+      "boardContext": "Name five countries home to airlines on Airbus’s current A380 operator list. December 2026 list; count airline home countries, not flight destinations. Former operators excluded.",
+      "assistData": {
+        "source": "https://www.airbus.com/en/products-services/commercial-aircraft/passenger-aircraft/a380",
+        "year": "Airbus current list · December2026",
+        "geographySource": "https://unstats.un.org/unsd/methodology/m49/overview/",
+        "countries": {
+          "AU": {
+            "name": "Australia",
+            "continent": "Oceania",
+            "rank": 1
+          },
+          "DE": {
+            "name": "Germany",
+            "continent": "Europe",
+            "rank": 2
+          },
+          "JP": {
+            "name": "Japan",
+            "continent": "Asia",
+            "rank": 3
+          },
+          "QA": {
+            "name": "Qatar",
+            "continent": "Asia",
+            "rank": 4
+          },
+          "SG": {
+            "name": "Singapore",
+            "continent": "Asia",
+            "rank": 5
+          },
+          "KR": {
+            "name": "South Korea",
+            "continent": "Asia",
+            "rank": 6
+          },
+          "AE": {
+            "name": "United Arab Emirates",
+            "continent": "Asia",
+            "rank": 7
+          },
+          "GB": {
+            "name": "United Kingdom",
+            "continent": "Europe",
+            "rank": 8
+          }
+        }
+      },
+      "unrankedBoard": true,
+      "boardHintNote": "Continents follow UN M49.",
+      "tidbit": "Airbus’s ten listed operators reduce to eight home countries because two pairs share countries. An A380 landing somewhere does not mean an airline based there operates one.",
+      "periodLabel": "Dec 2026 operator list",
+      "sourceKeys": [
+        "curated-2026-12-20/CURATED-WORLD-002/q5"
+      ],
+      "sourceVersions": {
+        "curated-2026-12-20/CURATED-WORLD-002/q5": "968a31656f79eef1656078538c2fe37a3695d169dac5ee034de541f958d4bab0"
+      }
+    },
+    {
+      "totalMeasure": false,
+      "type": "ranking",
+      "answer": "Airport elevation",
+      "rows": [
+        [
+          "🇧🇴",
+          "El Alto · La Paz",
+          "4,058 m",
+          1
+        ],
+        [
+          "🇵🇪",
+          "Cusco · Velasco Astete",
+          "3,310 m",
+          2
+        ],
+        [
+          "🇳🇵",
+          "Kathmandu · Tribhuvan",
+          "1,338 m",
+          3
+        ],
+        [
+          "🇳🇱",
+          "Amsterdam · Schiphol",
+          "-3 m",
+          4
+        ]
+      ],
+      "year": "Published airport reference elevations",
+      "source": "https://www.icao.int/sites/default/files/SAM/AIG/Documents/Final%20Reports/BOL07MAR19RF.pdf",
+      "attribution": "Airport authorities / aviation publications",
+      "detail": "Published airport heights above mean sea level, rounded to metres: El Alto about 4,058 m, Cusco 3,310 m, Kathmandu 1,338 m and Schiphol about 3 m below sea level. Cusco is far higher than Kathmandu, despite Nepal’s higher mountains.",
+      "indicatorCode": "REQUESTED.airport_reference_elevation",
+      "options": [
+        "Airport elevation · highest first"
+      ],
+      "questionNote": "Selected reference values · Airport elevation",
+      "unitFormat": {
+        "prefix": "",
+        "suffix": "",
+        "hideInQuestion": false
+      },
+      "metricFamily": "air-travel",
+      "sourceScope": "world",
+      "sourceMetric": "airport_reference_elevation",
+      "rankingTitle": "Airport elevation",
+      "clueSample": false,
+      "explanation": "Airport reference heights above mean sea level, rounded to the nearest metre: El Alto about 4,058 m; Cusco 3,310 m; Kathmandu 1,338 m; Schiphol about 3 m below sea level. The Andean airport at Cusco is much higher than Kathmandu, despite Nepal’s higher mountains. These compare published airport references, not the elevation of the whole city.",
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "contextPeriod": "Published airport reference elevations",
+      "sourceLinks": [
+        {
+          "label": "El Alto · La Paz",
+          "url": "https://www.icao.int/sites/default/files/SAM/AIG/Documents/Final%20Reports/BOL07MAR19RF.pdf"
+        },
+        {
+          "label": "Cusco · Velasco Astete",
+          "url": "https://portalapp.corpac.gob.pe/Storage/tbl_fichas_tecnicas/fld_1097_Ficha_tenica_file/7-Km6Ag8Zq5Of2Kp4.pdf"
+        },
+        {
+          "label": "Kathmandu · Tribhuvan",
+          "url": "https://www.tiairport.com.np/public/index.php/airport-guide"
+        },
+        {
+          "label": "Amsterdam · Schiphol",
+          "url": "https://eaip.lvnl.nl/AIRAC%20AMDT%2010-2026_2026_10_01/eAIP/EH-AD%202%20EHAM%201-en-GB.html"
+        }
+      ],
+      "tidbit": "Nepal has the world’s highest mountains, but Kathmandu’s airport is much lower than Cusco’s. The ranking compares airport reference heights, rather than the highest ground in each country.",
+      "prompt": "Rank these airports by elevation, highest first.",
+      "clue": "Rank these airports by elevation, highest first.",
+      "rankingPrompt": "Rank these airports by elevation, highest first.",
+      "periodLabel": "Airport reference elevations",
+      "evidenceSources": [
+        {
+          "label": "El Alto · La Paz",
+          "url": "https://www.icao.int/sites/default/files/SAM/AIG/Documents/Final%20Reports/BOL07MAR19RF.pdf"
+        },
+        {
+          "label": "Cusco · Velasco Astete",
+          "url": "https://portalapp.corpac.gob.pe/Storage/tbl_fichas_tecnicas/fld_1097_Ficha_tenica_file/7-Km6Ag8Zq5Of2Kp4.pdf"
+        },
+        {
+          "label": "Kathmandu · Tribhuvan",
+          "url": "https://www.tiairport.com.np/public/index.php/airport-guide"
+        },
+        {
+          "label": "Amsterdam · Schiphol",
+          "url": "https://eaip.lvnl.nl/AIRAC%20AMDT%2010-2026_2026_10_01/eAIP/EH-AD%202%20EHAM%201-en-GB.html"
+        }
+      ],
+      "sourceKeys": [
+        "curated-2026-12-20/CURATED-WORLD-002/q4"
+      ],
+      "sourceVersions": {
+        "curated-2026-12-20/CURATED-WORLD-002/q4": "9e4bcec6166d03569338f0671edec84efcaa344497f9ae8bac8bb3354b3eec8a"
+      }
+    }
+  ],
+  "countryGames": {
+    "oddOneOut": {
+      "totalMeasure": false,
+      "type": "odd-one-out",
+      "answer": "Which airport does not serve the London area?",
+      "rows": [
+        [
+          "",
+          "Heathrow",
+          "London area",
+          1
+        ],
+        [
+          "",
+          "Gatwick",
+          "London area",
+          2
+        ],
+        [
+          "",
+          "Stansted",
+          "London area",
+          3
+        ],
+        [
+          "",
+          "Luton",
+          "London area",
+          4
+        ]
+      ],
+      "year": "Current airport geography",
+      "source": "https://www.visitlondon.com/traveller-information/travel-to-london/airport",
+      "attribution": "Visit London",
+      "detail": "Heathrow, Gatwick, Stansted and Luton serve the London area in the United Kingdom. Schiphol serves Amsterdam in the Netherlands. Serving London does not mean an airport is within the city boundary.",
+      "indicatorCode": "REQUESTED.london_airports_group",
+      "options": [
+        "Which airport does not serve the London area?"
+      ],
+      "questionNote": "",
+      "unitFormat": {
+        "prefix": "",
+        "suffix": "",
+        "hideInQuestion": false
+      },
+      "metricFamily": "air-travel",
+      "sourceScope": "world",
+      "sourceMetric": "london_airports_group",
+      "rankingTitle": "Which airport does not serve the London area?",
+      "clueSample": false,
+      "explanation": "Heathrow, Gatwick, Stansted and Luton serve the London area in the United Kingdom. Schiphol serves Amsterdam in the Netherlands. Serving London does not mean an airport is within the city boundary.",
+      "comparisonPrompt": "Which airport does not serve the London area?",
+      "oddRule": "Which airport does not serve the London area?",
+      "oddOut": {
+        "flag": "",
+        "country": "Schiphol",
+        "value": "Amsterdam",
+        "rank": null
+      },
+      "tidbit": "An airport can serve a city without sitting inside its boundary. London’s airport catchment includes several separate towns, while Schiphol serves Amsterdam across the North Sea.",
+      "periodLabel": "Airport geography",
+      "sourceKeys": [
+        "curated-2026-12-20/CURATED-WORLD-002/q3"
+      ],
+      "sourceVersions": {
+        "curated-2026-12-20/CURATED-WORLD-002/q3": "d5c86e3928a72778256a3d5e43b68e6e5dea6299bf166718cd6ba7faae9a9c50"
+      }
+    }
+  },
+  "category": "world",
+  "gameFamily": "country",
+  "editorialNotes": "Keep the more specific aviation game: domestic share and passenger load require different observations; the airport ranking has a useful Cusco/Kathmandu inversion and the A380 ending has a clear operator-home-country rule. All first-two examples have ten rows. A380 board is the complete current Airbus operator list checked19December2026; refresh for a future scheduling date. One earlier UK board answer."
+}

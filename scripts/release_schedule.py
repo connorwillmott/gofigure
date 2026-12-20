@@ -153,6 +153,9 @@ def available_dates(calendar_path, today):
         if folder.name != "nfl" and payload.get("id") != edition:
             continue
         if folder.name in ("nfl", "mlb"):
+            if isinstance(payload.get('guessNames'), list) and payload['guessNames']:
+                available.add(day)
+                continue
             picker = payload.get("playerCatalog")
             if folder.name == "nfl":
                 picker = "teams.json" if payload.get("entity") == "team" else picker or "players.json"

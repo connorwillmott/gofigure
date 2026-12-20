@@ -1,0 +1,330 @@
+{
+  "id": "REQ-NFL-THE-2024-SEASON",
+  "revision": 1,
+  "theme": "The 2024 season",
+  "entity": "player",
+  "entities": "players",
+  "playerCatalog": "drafts/requested-themes-2026-12-19/nfl/catalogs/all-player-names.json",
+  "questions": [
+    {
+      "type": "choice",
+      "answer": "Rushing touchdowns",
+      "rows": [
+        [
+          "",
+          "Derrick Henry",
+          "16"
+        ],
+        [
+          "",
+          "James Cook",
+          "16"
+        ],
+        [
+          "",
+          "Josh Jacobs",
+          "15"
+        ],
+        [
+          "",
+          "Bijan Robinson",
+          "14"
+        ]
+      ],
+      "year": 2024,
+      "source": "https://github.com/nflverse/nflverse-data/releases/download/stats_player/stats_player_week_2024.csv",
+      "attribution": "nflverse; full regular-season player-game data",
+      "questionNote": "2024 regular season",
+      "detail": "2024 regular season",
+      "options": [
+        "Rushing touchdowns",
+        "Receiving targets",
+        "Receptions",
+        "First downs on catches"
+      ],
+      "statKey": "rushing_tds",
+      "playerIds": [
+        "00-0032764",
+        "00-0037248",
+        "00-0035700",
+        "00-0038542"
+      ],
+      "sourceArtifacts": [
+        "drafts/requested-themes-2026-12-19/sources/nfl/stats_player_week_2024.csv.gz"
+      ],
+      "alternativeStats": {
+        "Receiving targets": [
+          22,
+          38,
+          43,
+          72
+        ],
+        "Receptions": [
+          19,
+          32,
+          36,
+          61
+        ],
+        "First downs on catches": [
+          11,
+          14,
+          15,
+          20
+        ]
+      }
+    },
+    {
+      "type": "choice",
+      "answer": "Passing interceptions",
+      "rows": [
+        [
+          "",
+          "Baker Mayfield",
+          "16"
+        ],
+        [
+          "",
+          "Kirk Cousins",
+          "16"
+        ],
+        [
+          "",
+          "Geno Smith",
+          "15"
+        ],
+        [
+          "",
+          "Aaron Rodgers",
+          "11"
+        ]
+      ],
+      "year": 2024,
+      "source": "https://github.com/nflverse/nflverse-data/releases/download/stats_player/stats_player_week_2024.csv",
+      "attribution": "nflverse; full regular-season player-game data",
+      "questionNote": "2024 regular season",
+      "detail": "2024 regular season",
+      "options": [
+        "Passing interceptions",
+        "Pass attempts",
+        "Times sacked",
+        "Passing touchdowns"
+      ],
+      "statKey": "passing_interceptions",
+      "playerIds": [
+        "00-0034855",
+        "00-0029604",
+        "00-0030565",
+        "00-0023459"
+      ],
+      "sourceArtifacts": [
+        "drafts/requested-themes-2026-12-19/sources/nfl/stats_player_week_2024.csv.gz"
+      ],
+      "alternativeStats": {
+        "Pass attempts": [
+          570,
+          453,
+          578,
+          584
+        ],
+        "Times sacked": [
+          40,
+          28,
+          50,
+          40
+        ],
+        "Passing touchdowns": [
+          41,
+          18,
+          21,
+          28
+        ]
+      }
+    },
+    {
+      "type": "odd-one-out",
+      "answer": "Sacks",
+      "rows": [
+        [
+          "",
+          "Trey Hendrickson",
+          "17.5"
+        ],
+        [
+          "",
+          "Myles Garrett",
+          "14.0"
+        ],
+        [
+          "",
+          "Nik Bonitto",
+          "13.5"
+        ],
+        [
+          "",
+          "Danielle Hunter",
+          "12.0"
+        ]
+      ],
+      "year": 2024,
+      "source": "https://github.com/nflverse/nflverse-data/releases/download/stats_player/stats_player_week_2024.csv",
+      "attribution": "nflverse; full regular-season player-game data",
+      "questionNote": "2024 regular season",
+      "detail": "2024 regular season",
+      "options": [],
+      "statKey": "def_sacks",
+      "playerIds": [
+        "00-0033935",
+        "00-0033868",
+        "00-0037249",
+        "00-0031565"
+      ],
+      "sourceArtifacts": [
+        "drafts/requested-themes-2026-12-19/sources/nfl/stats_player_week_2024.csv.gz"
+      ],
+      "oddRule": false,
+      "oddOut": {
+        "country": "Andrew Van Ginkel",
+        "flag": "",
+        "value": "11.5",
+        "rank": 5
+      },
+      "oddThreshold": 12,
+      "comparisonPrompt": "Who had the fewest?",
+      "comparisonLabel": "Sacks · 2024 regular season",
+      "comparisonOrderLabel": "Highest to lowest",
+      "comparisonResult": "Andrew Van Ginkel had the fewest among these five players."
+    },
+    {
+      "type": "ranking",
+      "answer": "Receiving yards",
+      "rows": [
+        [
+          "",
+          "Ja'Marr Chase",
+          "1,708"
+        ],
+        [
+          "",
+          "Justin Jefferson",
+          "1,533"
+        ],
+        [
+          "",
+          "Drake London",
+          "1,271"
+        ],
+        [
+          "",
+          "Malik Nabers",
+          "1,204"
+        ]
+      ],
+      "year": 2024,
+      "source": "https://github.com/nflverse/nflverse-data/releases/download/stats_player/stats_player_week_2024.csv",
+      "attribution": "nflverse; full regular-season player-game data",
+      "questionNote": "2024 regular season",
+      "detail": "2024 regular season",
+      "options": [],
+      "statKey": "receiving_yards",
+      "playerIds": [
+        "00-0036900",
+        "00-0036322",
+        "00-0037238",
+        "00-0039337"
+      ],
+      "sourceArtifacts": [
+        "drafts/requested-themes-2026-12-19/sources/nfl/stats_player_week_2024.csv.gz"
+      ],
+      "rankingTitle": "Receiving yards · 2024 regular season",
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "type": "country-board",
+      "answer": "Defensive interceptions",
+      "rows": [
+        [
+          "",
+          "Kerby Joseph",
+          "9"
+        ],
+        [
+          "",
+          "Xavier McKinney",
+          "8"
+        ],
+        [
+          "",
+          "Byron Murphy",
+          "6"
+        ],
+        [
+          "",
+          "C.J. Gardner-Johnson",
+          "6"
+        ],
+        [
+          "",
+          "Marlon Humphrey",
+          "6"
+        ],
+        [
+          "",
+          "Amani Hooker",
+          "5"
+        ],
+        [
+          "",
+          "Calen Bullock",
+          "5"
+        ],
+        [
+          "",
+          "Derek Stingley Jr.",
+          "5"
+        ],
+        [
+          "",
+          "Donte Jackson",
+          "5"
+        ]
+      ],
+      "year": 2024,
+      "source": "https://github.com/nflverse/nflverse-data/releases/download/stats_player/stats_player_week_2024.csv",
+      "attribution": "nflverse; full regular-season player-game data",
+      "questionNote": "2024 regular season",
+      "detail": "2024 regular season",
+      "options": [],
+      "statKey": "def_interceptions",
+      "playerIds": [
+        "00-0037667",
+        "00-0036388",
+        "00-0035236",
+        "00-0035253",
+        "00-0033281",
+        "00-0035632",
+        "00-0039838",
+        "00-0037237",
+        "00-0034356"
+      ],
+      "sourceArtifacts": [
+        "drafts/requested-themes-2026-12-19/sources/nfl/stats_player_week_2024.csv.gz"
+      ],
+      "prompt": "Name five of the top 9 for defensive interceptions.",
+      "boardTitle": "Top 9 · defensive interceptions · 2024 regular season",
+      "boardLimit": 9,
+      "boardContext": "2024 regular season",
+      "suggestions": true
+    }
+  ],
+  "aliases": {
+    "to": "terrell owens",
+    "t o": "terrell owens",
+    "cmc": "christian mccaffrey",
+    "megatron": "calvin johnson"
+  }
+}

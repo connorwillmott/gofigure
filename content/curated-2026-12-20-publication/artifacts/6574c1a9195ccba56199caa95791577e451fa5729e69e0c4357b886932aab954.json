@@ -1,0 +1,311 @@
+{
+  "id": "MLB-ROYALS-2016-2026",
+  "revision": 2,
+  "theme": "Royals, 2016–2026",
+  "entity": "player",
+  "entities": "players",
+  "playerCatalog": "players/mlb-royals-2016-2026.json",
+  "questions": [
+    {
+      "type": "choice",
+      "answer": "Stolen bases",
+      "rows": [
+        [
+          "",
+          "Lorenzo Cain",
+          "40"
+        ],
+        [
+          "",
+          "Alcides Escobar",
+          "29"
+        ],
+        [
+          "",
+          "Salvador Perez",
+          "5"
+        ]
+      ],
+      "year": 2026,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=byDateRange&group=hitting&startDate=2016-01-01&endDate=2026-12-31&teamId=118&sportIds=1&gameType=R&limit=5000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "questionNote": "Royals only · 2016–2026 regular seasons",
+      "detail": "Royals only · 2016–2026 regular seasons · Only production for this franchise in these seasons; other clubs and postseason games are excluded.",
+      "options": [
+        "Stolen bases",
+        "Home runs",
+        "Doubles",
+        "Walks"
+      ],
+      "sourceQuery": "mlb-royals-2016-2026-hitting",
+      "statKey": "stolenBases",
+      "playerIds": [
+        456715,
+        444876,
+        521692
+      ],
+      "alternativeStats": {
+        "homeRuns": [
+          24,
+          17,
+          259
+        ],
+        "doubles": [
+          46,
+          82,
+          242
+        ],
+        "baseOnBalls": [
+          85,
+          71,
+          221
+        ]
+      },
+      "sourceArtifact": "drafts/requested-themes-2026-12-19/sources/mlb/mlb-royals-2016-2026-hitting.json.gz"
+    },
+    {
+      "type": "choice",
+      "answer": "Wins",
+      "rows": [
+        [
+          "",
+          "Danny Duffy",
+          "44"
+        ],
+        [
+          "",
+          "Scott Barlow",
+          "20"
+        ],
+        [
+          "",
+          "Joakim Soria",
+          "9"
+        ]
+      ],
+      "year": 2026,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=byDateRange&group=pitching&startDate=2016-01-01&endDate=2026-12-31&teamId=118&sportIds=1&gameType=R&limit=5000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "questionNote": "Royals only · 2016–2026 regular seasons",
+      "detail": "Royals only · 2016–2026 regular seasons · Only production for this franchise in these seasons; other clubs and postseason games are excluded.",
+      "options": [
+        "Wins",
+        "Saves",
+        "Starts",
+        "Losses"
+      ],
+      "sourceQuery": "mlb-royals-2016-2026-pitching",
+      "statKey": "p_wins",
+      "playerIds": [
+        518633,
+        605130,
+        465657
+      ],
+      "alternativeStats": {
+        "p_saves": [
+          0,
+          56,
+          2
+        ],
+        "p_gamesStarted": [
+          124,
+          0,
+          0
+        ],
+        "p_losses": [
+          38,
+          16,
+          11
+        ]
+      },
+      "sourceArtifact": "drafts/requested-themes-2026-12-19/sources/mlb/mlb-royals-2016-2026-pitching.json.gz"
+    },
+    {
+      "type": "odd-one-out",
+      "answer": "Innings pitched",
+      "rows": [
+        [
+          "",
+          "Michael Wacha",
+          "540.0"
+        ],
+        [
+          "",
+          "Zack Greinke",
+          "279.1"
+        ],
+        [
+          "",
+          "Will Smith",
+          "41.1"
+        ],
+        [
+          "",
+          "Aroldis Chapman",
+          "29.1"
+        ]
+      ],
+      "year": 2026,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=byDateRange&group=pitching&startDate=2016-01-01&endDate=2026-12-31&teamId=118&sportIds=1&gameType=R&limit=5000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "questionNote": "Royals only · 2016–2026 regular seasons",
+      "detail": "Royals only · 2016–2026 regular seasons · Only production for this franchise in these seasons; other clubs and postseason games are excluded.",
+      "options": [],
+      "sourceQuery": "mlb-royals-2016-2026-pitching",
+      "statKey": "p_inningsPitched",
+      "playerIds": [
+        608379,
+        425844,
+        519293,
+        547973
+      ],
+      "oddPrompt": "Who pitched the fewest innings?",
+      "oddThreshold": "29.1",
+      "oddOut": {
+        "country": "Craig Kimbrel",
+        "flag": "",
+        "value": "12.1",
+        "rank": 5
+      },
+      "oddPlayerId": 518886,
+      "entityPlural": "players",
+      "sourceArtifact": "drafts/requested-themes-2026-12-19/sources/mlb/mlb-royals-2016-2026-pitching.json.gz",
+      "comparisonPrompt": "Who pitched the fewest innings?",
+      "comparisonOrderLabel": "Highest to lowest"
+    },
+    {
+      "type": "ranking",
+      "answer": "Total bases",
+      "rows": [
+        [
+          "",
+          "Eric Hosmer",
+          "562"
+        ],
+        [
+          "",
+          "Ryan O'Hearn",
+          "374"
+        ],
+        [
+          "",
+          "Carlos Santana",
+          "253"
+        ],
+        [
+          "",
+          "Jarrod Dyson",
+          "154"
+        ]
+      ],
+      "year": 2026,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=byDateRange&group=hitting&startDate=2016-01-01&endDate=2026-12-31&teamId=118&sportIds=1&gameType=R&limit=5000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "questionNote": "Royals only · 2016–2026 regular seasons",
+      "detail": "Royals only · 2016–2026 regular seasons · Only production for this franchise in these seasons; other clubs and postseason games are excluded.",
+      "options": [],
+      "sourceQuery": "mlb-royals-2016-2026-hitting",
+      "statKey": "totalBases",
+      "playerIds": [
+        543333,
+        656811,
+        467793,
+        502481
+      ],
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "rankingTitle": "Total bases · Royals only · 2016–2026 regular seasons",
+      "rankingPrompt": "Rank from highest to lowest",
+      "sourceArtifact": "drafts/requested-themes-2026-12-19/sources/mlb/mlb-royals-2016-2026-hitting.json.gz"
+    },
+    {
+      "type": "country-board",
+      "answer": "RBIs",
+      "rows": [
+        [
+          "",
+          "Salvador Perez",
+          "815",
+          1
+        ],
+        [
+          "",
+          "Bobby Witt Jr.",
+          "427",
+          2
+        ],
+        [
+          "",
+          "Whit Merrifield",
+          "387",
+          3
+        ],
+        [
+          "",
+          "Vinnie Pasquantino",
+          "325",
+          4
+        ],
+        [
+          "",
+          "Hunter Dozier",
+          "235",
+          5
+        ],
+        [
+          "",
+          "Alex Gordon",
+          "226",
+          6
+        ],
+        [
+          "",
+          "Maikel Garcia",
+          "222",
+          7
+        ],
+        [
+          "",
+          "Jorge Soler",
+          "212",
+          8
+        ]
+      ],
+      "year": 2026,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=byDateRange&group=hitting&startDate=2016-01-01&endDate=2026-12-31&teamId=118&sportIds=1&gameType=R&limit=5000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "questionNote": "Royals only · 2016–2026 regular seasons",
+      "detail": "Royals only · 2016–2026 regular seasons · Only production for this franchise in these seasons; other clubs and postseason games are excluded.",
+      "options": [],
+      "sourceQuery": "mlb-royals-2016-2026-hitting",
+      "statKey": "rbi",
+      "playerIds": [
+        521692,
+        677951,
+        593160,
+        686469,
+        641531,
+        460086,
+        672580,
+        624585
+      ],
+      "boardLimit": 8,
+      "boardTitle": "Top 8 Royals players · rbis · Royals only · 2016–2026 regular seasons",
+      "prompt": "Name up to five of the top 8 Royals players for rbis in 2016–2026.",
+      "suggestions": false,
+      "entityPlural": "players",
+      "maxGuesses": 5,
+      "boardHintNote": "All ties at the cutoff are included.",
+      "sourceArtifact": "drafts/requested-themes-2026-12-19/sources/mlb/mlb-royals-2016-2026-hitting.json.gz"
+    }
+  ],
+  "aliases": {
+    "bobby witt": "bobby witt jr",
+    "daniel lynch": "daniel lynch iv",
+    "jackie bradley": "jackie bradley jr"
+  }
+}

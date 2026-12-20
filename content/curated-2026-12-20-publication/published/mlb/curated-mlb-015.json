@@ -1,0 +1,683 @@
+{
+  "id": "CURATED-MLB-015",
+  "revision": 1,
+  "theme": "Orioles, 2016–2026",
+  "entity": "player",
+  "entities": "players",
+  "questions": [
+    {
+      "type": "choice",
+      "answer": "Stolen bases",
+      "rows": [
+        [
+          "",
+          "Jorge Mateo",
+          "100"
+        ],
+        [
+          "",
+          "Gunnar Henderson",
+          "72"
+        ],
+        [
+          "",
+          "Mark Trumbo",
+          "3"
+        ]
+      ],
+      "year": "2016–2026",
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=byDateRange&group=hitting&startDate=2016-01-01&endDate=2026-12-31&teamId=110&sportIds=1&gameType=R&limit=5000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "questionNote": "Orioles only · 2016–2026 regular seasons",
+      "detail": "Orioles only · 2016–2026 regular seasons · Only production for this franchise in these seasons; other clubs and postseason games are excluded.",
+      "options": [
+        "Stolen bases",
+        "Home runs",
+        "Doubles",
+        "Walks"
+      ],
+      "sourceQuery": "mlb-orioles-2016-2026-hitting",
+      "statKey": "stolenBases",
+      "playerIds": [
+        622761,
+        683002,
+        444432
+      ],
+      "alternativeStats": {
+        "homeRuns": [
+          28,
+          110,
+          87
+        ],
+        "doubles": [
+          64,
+          128,
+          64
+        ],
+        "baseOnBalls": [
+          70,
+          279,
+          119
+        ]
+      },
+      "sourceArtifact": "drafts/requested-themes-2026-12-19/sources/mlb/mlb-orioles-2016-2026-hitting.json.gz",
+      "tidbit": "Gunnar Henderson hit 110 homers and stole 72 bases. Mark Trumbo combined 87 home runs with 3 steals.",
+      "tidbitSourceArtifacts": [
+        "drafts/requested-themes-2026-12-19/sources/mlb/mlb-orioles-2016-2026-hitting.json.gz"
+      ],
+      "sourceKeys": [
+        "curated-2026-12-20/CURATED-MLB-015/q1"
+      ],
+      "sourceVersions": {
+        "curated-2026-12-20/CURATED-MLB-015/q1": "8ca9571eb049670561b78f0d9cee97bb37c06d0e39f8fe11cb637722e7191b1f"
+      }
+    },
+    {
+      "type": "choice",
+      "answer": "Hits allowed",
+      "rows": [
+        [
+          "",
+          "Félix Bautista",
+          "88"
+        ],
+        [
+          "",
+          "Charlie Morton",
+          "110"
+        ],
+        [
+          "",
+          "Ryan Helsley",
+          "13"
+        ]
+      ],
+      "year": "2016–2026",
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=byDateRange&group=pitching&startDate=2016-01-01&endDate=2026-12-31&teamId=110&sportIds=1&gameType=R&limit=5000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "questionNote": "Orioles only · 2016–2026 regular seasons",
+      "detail": "Orioles only · 2016–2026 regular seasons · Only production for this franchise in these seasons; other clubs and postseason games are excluded.",
+      "options": [
+        "Hits allowed",
+        "Strikeouts",
+        "Walks issued",
+        "Runs allowed"
+      ],
+      "sourceQuery": "mlb-orioles-2016-2026-pitching",
+      "statKey": "p_hits",
+      "playerIds": [
+        642585,
+        450203,
+        664854
+      ],
+      "alternativeStats": {
+        "p_strikeOuts": [
+          251,
+          101,
+          21
+        ],
+        "p_baseOnBalls": [
+          73,
+          48,
+          9
+        ],
+        "p_runs": [
+          45,
+          63,
+          9
+        ]
+      },
+      "sourceArtifact": "drafts/requested-themes-2026-12-19/sources/mlb/mlb-orioles-2016-2026-pitching.json.gz",
+      "tidbit": "Félix Bautista struck out 251 batters in 163 innings. Charlie Morton had 101 strikeouts in 101⅓ innings: 13.9 versus 9.0 per nine innings.",
+      "tidbitSourceArtifacts": [
+        "drafts/requested-themes-2026-12-19/sources/mlb/mlb-orioles-2016-2026-pitching.json.gz"
+      ],
+      "sourceKeys": [
+        "curated-2026-12-20/CURATED-MLB-015/q2"
+      ],
+      "sourceVersions": {
+        "curated-2026-12-20/CURATED-MLB-015/q2": "b12cf6af10333683eb32abb0f6813d3943bbe674d11b70d3c3e8c5c702271701"
+      }
+    },
+    {
+      "type": "odd-one-out",
+      "answer": "Strikeouts",
+      "rows": [
+        [
+          "",
+          "Dylan Bundy",
+          "602"
+        ],
+        [
+          "",
+          "Kevin Gausman",
+          "457"
+        ],
+        [
+          "",
+          "Trevor Rogers",
+          "272"
+        ],
+        [
+          "",
+          "Jorge López",
+          "208"
+        ]
+      ],
+      "year": "2016–2026",
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=byDateRange&group=pitching&startDate=2016-01-01&endDate=2026-12-31&teamId=110&sportIds=1&gameType=R&limit=5000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "questionNote": "Orioles only · 2016–2026 regular seasons",
+      "detail": "Orioles only · 2016–2026 regular seasons · Only production for this franchise in these seasons; other clubs and postseason games are excluded.",
+      "options": [],
+      "sourceQuery": "mlb-orioles-2016-2026-pitching",
+      "statKey": "p_strikeOuts",
+      "playerIds": [
+        605164,
+        592332,
+        669432,
+        605347
+      ],
+      "oddPrompt": "Who had the fewest?",
+      "oddThreshold": "208",
+      "oddOut": {
+        "country": "Alex Cobb",
+        "flag": "",
+        "value": "148",
+        "rank": 5
+      },
+      "oddPlayerId": 502171,
+      "entityPlural": "players",
+      "sourceArtifact": "drafts/requested-themes-2026-12-19/sources/mlb/mlb-orioles-2016-2026-pitching.json.gz",
+      "comparisonPrompt": "Who had the fewest?",
+      "comparisonOrderLabel": "Highest to lowest",
+      "tidbit": "Alex Cobb made 41 starts in 41 pitching appearances here. His 148 strikeouts came over 217 innings, or 6.1 per nine innings.",
+      "tidbitSourceArtifacts": [
+        "drafts/requested-themes-2026-12-19/sources/mlb/mlb-orioles-2016-2026-pitching.json.gz"
+      ],
+      "sourceKeys": [
+        "curated-2026-12-20/CURATED-MLB-015/q3"
+      ],
+      "sourceVersions": {
+        "curated-2026-12-20/CURATED-MLB-015/q3": "e02a9ee64e40dbd4db661be765f1a4f681a2383c42f57e0a893a87f7491d42cc"
+      }
+    },
+    {
+      "type": "ranking",
+      "answer": "Home runs",
+      "rows": [
+        [
+          "",
+          "Jonathan Schoop",
+          "74"
+        ],
+        [
+          "",
+          "Pete Alonso",
+          "43"
+        ],
+        [
+          "",
+          "Rio Ruiz",
+          "24"
+        ],
+        [
+          "",
+          "Caleb Joseph",
+          "11"
+        ]
+      ],
+      "year": "2016–2026",
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=byDateRange&group=hitting&startDate=2016-01-01&endDate=2026-12-31&teamId=110&sportIds=1&gameType=R&limit=5000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "questionNote": "Orioles only · 2016–2026 regular seasons",
+      "detail": "Orioles only · 2016–2026 regular seasons · Only production for this franchise in these seasons; other clubs and postseason games are excluded.",
+      "options": [],
+      "sourceQuery": "mlb-orioles-2016-2026-hitting",
+      "statKey": "homeRuns",
+      "playerIds": [
+        570731,
+        624413,
+        547004,
+        543376
+      ],
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "rankingTitle": "Home runs · Orioles only · 2016–2026 regular seasons",
+      "rankingPrompt": "Rank from highest to lowest",
+      "sourceArtifact": "drafts/requested-themes-2026-12-19/sources/mlb/mlb-orioles-2016-2026-hitting.json.gz",
+      "tidbit": "Jonathan Schoop averaged 0.18 home runs per game, totaling 74 across 407 games. Rio Ruiz averaged 0.11, with 24 in 213; their opportunities differed as well as their output.",
+      "tidbitSourceArtifacts": [
+        "drafts/requested-themes-2026-12-19/sources/mlb/mlb-orioles-2016-2026-hitting.json.gz"
+      ],
+      "sourceKeys": [
+        "curated-2026-12-20/CURATED-MLB-015/q4"
+      ],
+      "sourceVersions": {
+        "curated-2026-12-20/CURATED-MLB-015/q4": "586d5160770650fa28b67b42eabc8280201173a500d0935d5ddee8675be2145a"
+      }
+    },
+    {
+      "type": "country-board",
+      "answer": "RBIs",
+      "rows": [
+        [
+          "",
+          "Anthony Santander",
+          "435",
+          1
+        ],
+        [
+          "",
+          "Ryan Mountcastle",
+          "364",
+          2
+        ],
+        [
+          "",
+          "Trey Mancini",
+          "350",
+          3
+        ],
+        [
+          "",
+          "Cedric Mullins",
+          "327",
+          4
+        ],
+        [
+          "",
+          "Gunnar Henderson",
+          "319",
+          5
+        ],
+        [
+          "",
+          "Adley Rutschman",
+          "277",
+          6
+        ],
+        [
+          "",
+          "Manny Machado",
+          "256",
+          7
+        ],
+        [
+          "",
+          "Austin Hays",
+          "242",
+          8
+        ]
+      ],
+      "year": "2016–2026",
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=byDateRange&group=hitting&startDate=2016-01-01&endDate=2026-12-31&teamId=110&sportIds=1&gameType=R&limit=5000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "questionNote": "Orioles only · 2016–2026 regular seasons",
+      "detail": "Orioles only · 2016–2026 regular seasons · Only production for this franchise in these seasons; other clubs and postseason games are excluded.",
+      "options": [],
+      "sourceQuery": "mlb-orioles-2016-2026-hitting",
+      "statKey": "rbi",
+      "playerIds": [
+        623993,
+        663624,
+        641820,
+        656775,
+        683002,
+        668939,
+        592518,
+        669720
+      ],
+      "boardLimit": 8,
+      "boardTitle": "Top 8 Orioles players · rbis · Orioles only · 2016–2026 regular seasons",
+      "prompt": "Name up to five of the top 8 Orioles players for rbis in 2016–2026.",
+      "suggestions": false,
+      "entityPlural": "players",
+      "maxGuesses": 5,
+      "boardHintNote": "All ties at the cutoff are included.",
+      "sourceArtifact": "drafts/requested-themes-2026-12-19/sources/mlb/mlb-orioles-2016-2026-hitting.json.gz",
+      "tidbit": "Anthony Santander struck out 2.8 times per walk (644 strikeouts, 226 walks). For Adley Rutschman, it was 1.4; Adley Rutschman’s totals were 387 strikeouts and 285 walks.",
+      "tidbitSourceArtifacts": [
+        "drafts/requested-themes-2026-12-19/sources/mlb/mlb-orioles-2016-2026-hitting.json.gz"
+      ],
+      "sourceKeys": [
+        "curated-2026-12-20/CURATED-MLB-015/q5"
+      ],
+      "sourceVersions": {
+        "curated-2026-12-20/CURATED-MLB-015/q5": "b0e6a230b55a9a9931e6fa797b6d595c61a931e42e9403a7010dfd2316174529"
+      }
+    }
+  ],
+  "aliases": {
+    "dwight smith": "dwight smith jr",
+    "lou trivino": "lou trivino iii",
+    "luis robert": "luis robert jr",
+    "mike wright": "mike wright jr",
+    "richie martin": "richie martin jr"
+  },
+  "gameFamily": "mlb",
+  "guessNames": [
+    "Aaron Brooks",
+    "Aaron Hicks",
+    "Adam Frazier",
+    "Adam Jones",
+    "Adam Plutko",
+    "Adley Rutschman",
+    "Albert Suárez",
+    "Alec Asher",
+    "Alex Cobb",
+    "Alex Hoppe",
+    "Alex Jackson",
+    "Alex Wells",
+    "Andrew Cashner",
+    "Andrew Kittredge",
+    "Andrew Susac",
+    "Andrew Velazquez",
+    "Anthony Bemboom",
+    "Anthony Nunez",
+    "Anthony Santander",
+    "Aríel Miranda",
+    "Asher Wojciechowski",
+    "Ashur Tolliver",
+    "Austin Hays",
+    "Austin Slater",
+    "Austin Voth",
+    "Austin Wynns",
+    "Beau Sulser",
+    "Blaze Alexander",
+    "Brad Brach",
+    "Branden Kline",
+    "Brandon Waddell",
+    "Brandon Young",
+    "Brett Phillips",
+    "Breyvic Valera",
+    "Brian Duensing",
+    "Brian Matusz",
+    "Brooks Kriske",
+    "Bruce Zimmermann",
+    "Bryan Baker",
+    "Bryan Holaday",
+    "Burch Smith",
+    "Cade Povich",
+    "Caleb Joseph",
+    "Cam Sanders",
+    "Cameron Foster",
+    "Cameron Weston",
+    "Carlos Narváez",
+    "Carson Fulmer",
+    "Carson Ragsdale",
+    "Cedric Mullins",
+    "Chadwick Tromp",
+    "Chance Sisco",
+    "Chandler Shepherd",
+    "Charlie Morton",
+    "Chayce McDermott",
+    "Chaz Roe",
+    "Chris Bassitt",
+    "Chris Davis",
+    "Chris Ellis",
+    "Chris Owings",
+    "Chris Tillman",
+    "Chris Vallimont",
+    "Christian Encarnacion-Strand",
+    "Christian Franklin",
+    "Cionel Pérez",
+    "Coby Mayo",
+    "Cody Carroll",
+    "Cody Poteet",
+    "Cody Sedlock",
+    "Colby Rasmus",
+    "Cole Irvin",
+    "Cole Sulser",
+    "Colin Selby",
+    "Colton Cowser",
+    "Conner Greene",
+    "Connor Norby",
+    "Cooper Hummel",
+    "Corban Joseph",
+    "Corbin Burnes",
+    "Corbin Martin",
+    "Craig Gentry",
+    "Craig Kimbrel",
+    "Cristian Pache",
+    "César Valdez",
+    "DJ Stewart",
+    "DL Hall",
+    "Dan Straily",
+    "Daniel Johnson",
+    "Danny Coulombe",
+    "Danny Valencia",
+    "Dariel Álvarez",
+    "Darren O'Day",
+    "David Bañuelos",
+    "David Hess",
+    "David Washington",
+    "Dean Kremer",
+    "Denyi Reyes",
+    "Dietrich Enns",
+    "Dillon Tate",
+    "Dilson Herrera",
+    "Domingo Leyba",
+    "Donnie Hart",
+    "Drew Jackson",
+    "Drew Stubbs",
+    "Dusten Knight",
+    "Dwight Smith Jr.",
+    "Dylan Beavers",
+    "Dylan Bundy",
+    "Dylan Carlson",
+    "Eduard Bazardo",
+    "Edwin Jackson",
+    "Eloy Jiménez",
+    "Elvin Rodríguez",
+    "Emmanuel Rivera",
+    "Engelb Vielma",
+    "Eric Hanhold",
+    "Evan Phillips",
+    "Fernando Abad",
+    "Francisco Peña",
+    "Freddy Galvis",
+    "Félix Bautista",
+    "Gabriel Ynoa",
+    "Gary Sánchez",
+    "Grant Wolfram",
+    "Grayson Rodriguez",
+    "Greg Allen",
+    "Gregory Soto",
+    "Gunnar Henderson",
+    "Hanser Alberto",
+    "Heston Kjerstad",
+    "Hunter Harvey",
+    "Hyun Soo Kim",
+    "Isaac Mattson",
+    "J.J. Hardy",
+    "Jace Peterson",
+    "Jack Flaherty",
+    "Jackson Holliday",
+    "Jacob Stallings",
+    "Jacob Webb",
+    "Jahmai Jones",
+    "Jake Reed",
+    "Jake Rogers",
+    "James McCann",
+    "Jay Flaa",
+    "Jayson Aquino",
+    "Jeremiah Jackson",
+    "Jeremy Hellickson",
+    "Jesús Aguilar",
+    "Jesús Sucre",
+    "Jhan Mariñez",
+    "Jimmy Yacabonis",
+    "Joey Krehbiel",
+    "Joey Ortiz",
+    "Joey Rickard",
+    "John Andreoli",
+    "John Means",
+    "Johnathan Rodríguez",
+    "Johnny Giavotella",
+    "Jonathan Araúz",
+    "Jonathan Heasley",
+    "Jonathan Schoop",
+    "Jonathan Villar",
+    "Jordan Lyles",
+    "Jordan Westburg",
+    "Jordyn Adams",
+    "Jorge López",
+    "Jorge Mateo",
+    "Jose Espada",
+    "Jose Iglesias",
+    "Josh Lester",
+    "Josh Lucas",
+    "Josh Rogers",
+    "Josh Walker",
+    "José Barrero",
+    "José Castillo",
+    "José Rondon",
+    "Julio Borbon",
+    "Kade Strowd",
+    "Keegan Akin",
+    "Kelvin Gutiérrez",
+    "Keon Broxton",
+    "Kevin Gausman",
+    "Konner Wade",
+    "Kyle Bradish",
+    "Kyle Gibson",
+    "Kyle Stowers",
+    "Leody Taveras",
+    "Livan Soto",
+    "Logan Allen",
+    "Logan Gillaspie",
+    "Logan Ondrusek",
+    "Logan Verrett",
+    "Lou Trivino III",
+    "Louis Head",
+    "Luis De León",
+    "Luis Ortiz",
+    "Luis Robert Jr.",
+    "Luis Sardinas",
+    "Luis Vázquez",
+    "Mac Sceroler",
+    "Maikel Franco",
+    "Manny Barreda",
+    "Manny Machado",
+    "Marcos Diplán",
+    "Mark Kolozsvary",
+    "Mark Trumbo",
+    "Mason Williams",
+    "Matt Bowman",
+    "Matt Harvey",
+    "Matt Krook",
+    "Matt Wieters",
+    "Matt Wotherspoon",
+    "Maverick Handley",
+    "Michael Bourn",
+    "Michael Siani",
+    "Mickey Jannis",
+    "Miguel Castro",
+    "Mike Baumann",
+    "Mike Wright Jr.",
+    "Mychal Givens",
+    "Nate Karns",
+    "Nestor Cortes",
+    "Nick Ciuffo",
+    "Nick Maton",
+    "Nick Raquet",
+    "Nick Vespi",
+    "Nolan Reimold",
+    "Odrisamer Despaigne",
+    "Oliver Drake",
+    "Parker Bridwell",
+    "Pat Valaika",
+    "Paul Fry",
+    "Paul Janish",
+    "Pedro Araújo",
+    "Pedro Severino",
+    "Pedro Álvarez",
+    "Pete Alonso",
+    "Ramón Laureano",
+    "Ramón Urías",
+    "Rece Hinds",
+    "Reed Garrett",
+    "Renato Núñez",
+    "Richard Bleier",
+    "Richard Rodríguez",
+    "Richie Martin Jr.",
+    "Rico Garcia",
+    "Rio Ruiz",
+    "Roansy Contreras",
+    "Robinson Chirinos",
+    "Rougned Odor",
+    "Rubén Tejada",
+    "Ryan Eades",
+    "Ryan Flaherty",
+    "Ryan Helsley",
+    "Ryan McKenna",
+    "Ryan Meisinger",
+    "Ryan Mountcastle",
+    "Ryan Noda",
+    "Ryan O'Hearn",
+    "Rylan Bannon",
+    "Sam Huff",
+    "Samuel Basallo",
+    "Scott Blewett",
+    "Sean Gilmartin",
+    "Seranthony Domínguez",
+    "Seth Smith",
+    "Shane Baz",
+    "Shaun Anderson",
+    "Shawn Armstrong",
+    "Shawn Dubin",
+    "Shintaro Fujinami",
+    "Spenser Watkins",
+    "Stefan Crichton",
+    "Steve Pearce",
+    "Stevie Wilkerson",
+    "T.J. McFarland",
+    "Tanner Scott",
+    "Tayler Scott",
+    "Taylor Ward",
+    "Terrin Vavra",
+    "Thomas Eshelman",
+    "Thyago Vieira",
+    "Tim Beckham",
+    "Tommy Hunter",
+    "Tommy Milone",
+    "Tomoyuki Sugano",
+    "Tony Kemp",
+    "Travis Lakins",
+    "Trevor Rogers",
+    "Trey Gibson",
+    "Trey Mancini",
+    "Tucker Davidson",
+    "Ty Blach",
+    "Tyler Nevin",
+    "Tyler O'Neill",
+    "Tyler Wells",
+    "Tyler Wilson",
+    "Ubaldo Jiménez",
+    "Vance Worley",
+    "Vidal Bruján",
+    "Vidal Nuño",
+    "Vimael Machín",
+    "Vinny Nittoli",
+    "Wade LeBlanc",
+    "Wade Miley",
+    "Welington Castillo",
+    "Weston Wilson",
+    "Yaramil Hiraldo",
+    "Yefry Ramírez",
+    "Yennier Cano",
+    "Yohan Ramírez",
+    "Yohel Pozo",
+    "Yovani Gallardo",
+    "Yusniel Díaz",
+    "Zac Lowther",
+    "Zach Eflin",
+    "Zack Britton",
+    "Zack Burdi"
+  ]
+}

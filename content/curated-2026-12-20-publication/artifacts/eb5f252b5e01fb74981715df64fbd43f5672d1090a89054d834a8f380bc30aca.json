@@ -1,0 +1,309 @@
+{
+  "id": "MLB-ROYALS-2006-2016",
+  "revision": 4,
+  "theme": "Royals, 2006–2016",
+  "entity": "player",
+  "entities": "players",
+  "playerCatalog": "players/mlb-royals-2006-2016.json",
+  "questions": [
+    {
+      "type": "choice",
+      "answer": "Home runs",
+      "rows": [
+        [
+          "",
+          "Billy Butler",
+          "127"
+        ],
+        [
+          "",
+          "Kendrys Morales",
+          "52"
+        ],
+        [
+          "",
+          "Jarrod Dyson",
+          "7"
+        ]
+      ],
+      "year": 2016,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=byDateRange&group=hitting&startDate=2006-01-01&endDate=2016-12-31&teamId=118&sportIds=1&gameType=R&limit=5000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "questionNote": "Royals only · 2006–2016 regular seasons",
+      "detail": "Royals only · 2006–2016 regular seasons · Only production for this franchise in these seasons; other clubs and postseason games are excluded.",
+      "options": [
+        "Home runs",
+        "Stolen bases",
+        "Doubles",
+        "Walks"
+      ],
+      "sourceQuery": "mlb-royals-2006-2016-hitting",
+      "statKey": "homeRuns",
+      "playerIds": [
+        456714,
+        434778,
+        502481
+      ],
+      "sourceArtifact": "drafts/requested-themes-2026-12-19/sources/mlb/mlb-royals-2006-2016-hitting.json.gz",
+      "alternativeStats": {
+        "stolenBases": [
+          5,
+          0,
+          176
+        ],
+        "doubles": [
+          276,
+          65,
+          48
+        ],
+        "baseOnBalls": [
+          427,
+          106,
+          126
+        ]
+      }
+    },
+    {
+      "type": "choice",
+      "answer": "Starts",
+      "rows": [
+        [
+          "",
+          "James Shields",
+          "68"
+        ],
+        [
+          "",
+          "Wade Davis",
+          "24"
+        ],
+        [
+          "",
+          "Joakim Soria",
+          "0"
+        ]
+      ],
+      "year": 2016,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=byDateRange&group=pitching&startDate=2006-01-01&endDate=2016-12-31&teamId=118&sportIds=1&gameType=R&limit=5000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "questionNote": "Royals only · 2006–2016 regular seasons",
+      "detail": "Royals only · 2006–2016 regular seasons · Only production for this franchise in these seasons; other clubs and postseason games are excluded.",
+      "options": [
+        "Saves",
+        "Wins",
+        "Losses",
+        "Starts"
+      ],
+      "sourceQuery": "mlb-royals-2006-2016-pitching",
+      "statKey": "p_gamesStarted",
+      "playerIds": [
+        448306,
+        451584,
+        465657
+      ],
+      "sourceArtifact": "drafts/requested-themes-2026-12-19/sources/mlb/mlb-royals-2006-2016-pitching.json.gz",
+      "alternativeStats": {
+        "p_saves": [
+          0,
+          47,
+          161
+        ],
+        "p_wins": [
+          27,
+          27,
+          18
+        ],
+        "p_losses": [
+          17,
+          15,
+          23
+        ]
+      }
+    },
+    {
+      "type": "odd-one-out",
+      "answer": "Stolen bases",
+      "rows": [
+        [
+          "",
+          "Jarrod Dyson",
+          "176"
+        ],
+        [
+          "",
+          "Lorenzo Cain",
+          "94"
+        ],
+        [
+          "",
+          "Mike Aviles",
+          "33"
+        ],
+        [
+          "",
+          "Norichika Aoki",
+          "17"
+        ]
+      ],
+      "year": 2016,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=byDateRange&group=hitting&startDate=2006-01-01&endDate=2016-12-31&teamId=118&sportIds=1&gameType=R&limit=5000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "questionNote": "Royals only · 2006–2016 regular seasons",
+      "detail": "Royals only · 2006–2016 regular seasons · Only production for this franchise in these seasons; other clubs and postseason games are excluded.",
+      "options": [],
+      "sourceQuery": "mlb-royals-2006-2016-hitting",
+      "statKey": "stolenBases",
+      "playerIds": [
+        502481,
+        456715,
+        449107,
+        493114
+      ],
+      "oddPrompt": "Who had the fewest?",
+      "oddThreshold": "17",
+      "oddOut": {
+        "country": "Raul Ibanez",
+        "flag": "",
+        "value": "0",
+        "rank": 5
+      },
+      "oddPlayerId": 116380,
+      "entityPlural": "players",
+      "sourceArtifact": "drafts/requested-themes-2026-12-19/sources/mlb/mlb-royals-2006-2016-hitting.json.gz",
+      "comparisonPrompt": "Who had the fewest?",
+      "comparisonOrderLabel": "Highest to lowest"
+    },
+    {
+      "type": "ranking",
+      "answer": "Wins",
+      "rows": [
+        [
+          "",
+          "Zack Greinke",
+          "47"
+        ],
+        [
+          "",
+          "Jason Vargas",
+          "16"
+        ],
+        [
+          "",
+          "Ervin Santana",
+          "9"
+        ],
+        [
+          "",
+          "Joel Peralta",
+          "3"
+        ]
+      ],
+      "year": 2016,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=byDateRange&group=pitching&startDate=2006-01-01&endDate=2016-12-31&teamId=118&sportIds=1&gameType=R&limit=5000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "questionNote": "Royals only · 2006–2016 regular seasons",
+      "detail": "Royals only · 2006–2016 regular seasons · Only production for this franchise in these seasons; other clubs and postseason games are excluded.",
+      "options": [],
+      "sourceQuery": "mlb-royals-2006-2016-pitching",
+      "statKey": "p_wins",
+      "playerIds": [
+        425844,
+        450306,
+        429722,
+        407908
+      ],
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "rankingTitle": "Wins · Royals only · 2006–2016 regular seasons",
+      "rankingPrompt": "Rank from highest to lowest",
+      "sourceArtifact": "drafts/requested-themes-2026-12-19/sources/mlb/mlb-royals-2006-2016-pitching.json.gz"
+    },
+    {
+      "type": "country-board",
+      "answer": "RBIs",
+      "rows": [
+        [
+          "",
+          "Billy Butler",
+          "628",
+          1
+        ],
+        [
+          "",
+          "Alex Gordon",
+          "563",
+          2
+        ],
+        [
+          "",
+          "Eric Hosmer",
+          "472",
+          3
+        ],
+        [
+          "",
+          "Salvador Perez",
+          "343",
+          4
+        ],
+        [
+          "",
+          "Alcides Escobar",
+          "302",
+          5
+        ],
+        [
+          "",
+          "David DeJesus",
+          "295",
+          6
+        ],
+        [
+          "",
+          "Mike Moustakas",
+          "294",
+          7
+        ],
+        [
+          "",
+          "Lorenzo Cain",
+          "259",
+          8
+        ]
+      ],
+      "year": 2016,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=byDateRange&group=hitting&startDate=2006-01-01&endDate=2016-12-31&teamId=118&sportIds=1&gameType=R&limit=5000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "questionNote": "Royals only · 2006–2016 regular seasons",
+      "detail": "Royals only · 2006–2016 regular seasons · Only production for this franchise in these seasons; other clubs and postseason games are excluded.",
+      "options": [],
+      "sourceQuery": "mlb-royals-2006-2016-hitting",
+      "statKey": "rbi",
+      "playerIds": [
+        456714,
+        460086,
+        543333,
+        521692,
+        444876,
+        430203,
+        519058,
+        456715
+      ],
+      "boardLimit": 8,
+      "boardTitle": "Top 8 Royals players · rbis · Royals only · 2006–2016 regular seasons",
+      "prompt": "Name up to five of the top 8 Royals players for rbis in 2006–2016.",
+      "suggestions": false,
+      "entityPlural": "players",
+      "maxGuesses": 5,
+      "boardHintNote": "All ties at the cutoff are included.",
+      "sourceArtifact": "drafts/requested-themes-2026-12-19/sources/mlb/mlb-royals-2006-2016-hitting.json.gz"
+    }
+  ],
+  "aliases": {
+    "tony pena": "tony pena jr"
+  }
+}

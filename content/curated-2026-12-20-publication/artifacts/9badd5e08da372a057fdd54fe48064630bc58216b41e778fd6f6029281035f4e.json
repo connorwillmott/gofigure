@@ -1,0 +1,311 @@
+{
+  "id": "MLB-ASTROS-2016-2026",
+  "revision": 3,
+  "theme": "Astros, 2016–2026",
+  "entity": "player",
+  "entities": "players",
+  "playerCatalog": "players/mlb-astros-2016-2026.json",
+  "questions": [
+    {
+      "type": "choice",
+      "answer": "Home runs",
+      "rows": [
+        [
+          "",
+          "Evan Gattis",
+          "69"
+        ],
+        [
+          "",
+          "Josh Reddick",
+          "48"
+        ],
+        [
+          "",
+          "Carlos Gómez",
+          "5"
+        ]
+      ],
+      "year": 2026,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=byDateRange&group=hitting&startDate=2016-01-01&endDate=2026-12-31&teamId=117&sportIds=1&gameType=R&limit=5000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "questionNote": "Astros only · 2016–2026 regular seasons",
+      "detail": "Astros only · 2016–2026 regular seasons · Only production for this franchise in these seasons; other clubs and postseason games are excluded.",
+      "options": [
+        "Home runs",
+        "Stolen bases",
+        "Doubles",
+        "Walks"
+      ],
+      "sourceQuery": "mlb-astros-2016-2026-hitting",
+      "statKey": "homeRuns",
+      "playerIds": [
+        594828,
+        502210,
+        460576
+      ],
+      "alternativeStats": {
+        "stolenBases": [
+          3,
+          20,
+          13
+        ],
+        "doubles": [
+          58,
+          77,
+          16
+        ],
+        "baseOnBalls": [
+          94,
+          148,
+          21
+        ]
+      },
+      "sourceArtifact": "drafts/requested-themes-2026-12-19/sources/mlb/mlb-astros-2016-2026-hitting.json.gz"
+    },
+    {
+      "type": "choice",
+      "answer": "Starts",
+      "rows": [
+        [
+          "",
+          "Justin Verlander",
+          "130"
+        ],
+        [
+          "",
+          "Gerrit Cole",
+          "65"
+        ],
+        [
+          "",
+          "Ryan Pressly",
+          "0"
+        ]
+      ],
+      "year": 2026,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=byDateRange&group=pitching&startDate=2016-01-01&endDate=2026-12-31&teamId=117&sportIds=1&gameType=R&limit=5000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "questionNote": "Astros only · 2016–2026 regular seasons",
+      "detail": "Astros only · 2016–2026 regular seasons · Only production for this franchise in these seasons; other clubs and postseason games are excluded.",
+      "options": [
+        "Losses",
+        "Starts",
+        "Saves",
+        "Wins"
+      ],
+      "sourceQuery": "mlb-astros-2016-2026-pitching",
+      "statKey": "p_gamesStarted",
+      "playerIds": [
+        434378,
+        543037,
+        519151
+      ],
+      "sourceArtifact": "drafts/requested-themes-2026-12-19/sources/mlb/mlb-astros-2016-2026-pitching.json.gz",
+      "alternativeStats": {
+        "p_losses": [
+          28,
+          10,
+          20
+        ],
+        "p_saves": [
+          0,
+          0,
+          111
+        ],
+        "p_wins": [
+          73,
+          35,
+          18
+        ]
+      }
+    },
+    {
+      "type": "odd-one-out",
+      "answer": "Stolen bases",
+      "rows": [
+        [
+          "",
+          "Myles Straw",
+          "33"
+        ],
+        [
+          "",
+          "Mauricio Dubón",
+          "15"
+        ],
+        [
+          "",
+          "Michael Brantley",
+          "7"
+        ],
+        [
+          "",
+          "Yainer Diaz",
+          "3"
+        ]
+      ],
+      "year": 2026,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=byDateRange&group=hitting&startDate=2016-01-01&endDate=2026-12-31&teamId=117&sportIds=1&gameType=R&limit=5000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "questionNote": "Astros only · 2016–2026 regular seasons",
+      "detail": "Astros only · 2016–2026 regular seasons · Only production for this franchise in these seasons; other clubs and postseason games are excluded.",
+      "options": [],
+      "sourceQuery": "mlb-astros-2016-2026-hitting",
+      "statKey": "stolenBases",
+      "playerIds": [
+        664702,
+        643289,
+        488726,
+        673237
+      ],
+      "oddPrompt": "Who had the fewest?",
+      "oddThreshold": "3",
+      "oddOut": {
+        "country": "Victor Caratini",
+        "flag": "",
+        "value": "1",
+        "rank": 5
+      },
+      "oddPlayerId": 605170,
+      "entityPlural": "players",
+      "sourceArtifact": "drafts/requested-themes-2026-12-19/sources/mlb/mlb-astros-2016-2026-hitting.json.gz",
+      "comparisonPrompt": "Who had the fewest?",
+      "comparisonOrderLabel": "Highest to lowest"
+    },
+    {
+      "type": "ranking",
+      "answer": "Doubles",
+      "rows": [
+        [
+          "",
+          "Alex Bregman",
+          "265"
+        ],
+        [
+          "",
+          "Carlos Correa",
+          "158"
+        ],
+        [
+          "",
+          "Michael Brantley",
+          "100"
+        ],
+        [
+          "",
+          "Josh Reddick",
+          "77"
+        ]
+      ],
+      "year": 2026,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=byDateRange&group=hitting&startDate=2016-01-01&endDate=2026-12-31&teamId=117&sportIds=1&gameType=R&limit=5000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "questionNote": "Astros only · 2016–2026 regular seasons",
+      "detail": "Astros only · 2016–2026 regular seasons · Only production for this franchise in these seasons; other clubs and postseason games are excluded.",
+      "options": [],
+      "sourceQuery": "mlb-astros-2016-2026-hitting",
+      "statKey": "doubles",
+      "playerIds": [
+        608324,
+        621043,
+        488726,
+        502210
+      ],
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "rankingTitle": "Doubles · Astros only · 2016–2026 regular seasons",
+      "rankingPrompt": "Rank from highest to lowest",
+      "sourceArtifact": "drafts/requested-themes-2026-12-19/sources/mlb/mlb-astros-2016-2026-hitting.json.gz"
+    },
+    {
+      "type": "country-board",
+      "answer": "Hits",
+      "rows": [
+        [
+          "",
+          "Jose Altuve",
+          "1,689",
+          1
+        ],
+        [
+          "",
+          "Alex Bregman",
+          "1,132",
+          2
+        ],
+        [
+          "",
+          "Yordan Alvarez",
+          "907",
+          3
+        ],
+        [
+          "",
+          "Yuli Gurriel",
+          "866",
+          4
+        ],
+        [
+          "",
+          "Carlos Correa",
+          "765",
+          5
+        ],
+        [
+          "",
+          "Jeremy Peña",
+          "718",
+          6
+        ],
+        [
+          "",
+          "George Springer",
+          "657",
+          7
+        ],
+        [
+          "",
+          "Kyle Tucker",
+          "615",
+          8
+        ]
+      ],
+      "year": 2026,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=byDateRange&group=hitting&startDate=2016-01-01&endDate=2026-12-31&teamId=117&sportIds=1&gameType=R&limit=5000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "questionNote": "Astros only · 2016–2026 regular seasons",
+      "detail": "Astros only · 2016–2026 regular seasons · Only production for this franchise in these seasons; other clubs and postseason games are excluded.",
+      "options": [],
+      "sourceQuery": "mlb-astros-2016-2026-hitting",
+      "statKey": "hits",
+      "playerIds": [
+        514888,
+        608324,
+        670541,
+        493329,
+        621043,
+        665161,
+        543807,
+        663656
+      ],
+      "boardLimit": 8,
+      "boardTitle": "Top 8 Astros players · hits · Astros only · 2016–2026 regular seasons",
+      "prompt": "Name up to five of the top 8 Astros players for hits in 2016–2026.",
+      "suggestions": false,
+      "entityPlural": "players",
+      "maxGuesses": 5,
+      "boardHintNote": "All ties at the cutoff are included.",
+      "sourceArtifact": "drafts/requested-themes-2026-12-19/sources/mlb/mlb-astros-2016-2026-hitting.json.gz"
+    }
+  ],
+  "aliases": {
+    "lamonte wade": "lamonte wade jr",
+    "lance mccullers": "lance mccullers jr",
+    "ralph garza": "ralph garza jr"
+  }
+}

@@ -86,6 +86,10 @@ def outputs():
     for r in all_releases:
         if r['edition'].startswith('GF60-'):
             pending['content/review-status.json']['games'][r['edition']]=dict(approved=True,approvalBasis='explicit-release-request',approvedAt='2026-12-14',automatedValidation=True)
+        if r['edition'].startswith(('CURATED-','HOLIDAY-')):
+            from curated_publication import policy
+            assert any(e['id']==r['edition'] and e['game']=='country' for e in policy()['admissions'])
+            pending['content/review-status.json']['games'][r['edition']]=dict(approved=True,approvalBasis='explicit-release-request',approvedAt='2026-12-20',automatedValidation=True,sourceRegistry='content/curated-2026-12-20-publication/library/manifest.json')
     return pending
 
 def main():

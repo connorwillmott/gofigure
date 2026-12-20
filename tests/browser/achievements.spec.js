@@ -57,3 +57,13 @@ test('new hidden round awards stay undisclosed until earned, then show owners ho
 test('the home Account settings link opens the existing account dialog',async({page})=>{
  await fixture(page);await page.goto('/');await page.locator('[data-home-account-toggle]').click();await page.getByRole('link',{name:'Account settings',exact:true}).click();await expect(page.locator('#account-dialog')).toBeVisible();await expect(page.locator('#display-name')).not.toHaveValue('');await page.getByRole('button',{name:'Close account',exact:true}).click();await expect(page.getByRole('heading',{name:'Achievements',exact:true})).toBeVisible();
 });
+
+for(const width of [320,390,1280])test(`first-to-last badges stay hidden until earned and explain the two rules at ${width}px`,async({page})=>{
+ await page.setViewportSize({width,height:840});await fixture(page,{empty:true});let stats={wins:1,lastPlaces:1};
+ await page.route('**/api/social?action=achievements',r=>r.fulfill({json:stats}));await page.goto('/profile/');await page.locator('.achievement-collection > summary').click();
+ for(const id of ['mighty-have-fallen','the-full-range'])await expect(page.locator(`[data-badge="${id}"]`)).toHaveCount(0);
+ stats={overnightFalls:1,firstToLasts:1};await page.reload();await page.locator('.achievement-collection > summary').click();
+ for(const id of ['mighty-have-fallen','the-full-range']){const award=require('../../dist/achievements').lookup(id),row=page.locator('.achievement-item').filter({has:page.locator(`[data-badge="${id}"]`)});await expect(row.locator('small')).toHaveText(award.unlock);await expect(row.locator('p')).toHaveText(award.description);}
+ expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
+ await page.locator('.achievement-collection').screenshot({path:`outputs/first-to-last/badges-${width}.png`});
+});

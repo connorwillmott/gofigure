@@ -453,3 +453,11 @@ test('scorecard links use the canonical game route without edition selection', (
   assert.doesNotMatch(game, /shareUrl\.searchParams\.set\("day"/);
   assert.doesNotMatch(game, /history\.replaceState/);
 });
+
+
+test('category exception reveals use simple unordered checks without a decorative heading',()=>{
+ const code=fs.readFileSync(path.join(root,'dist/game.js'),'utf8');
+ assert.doesNotMatch(code,/The exception and the rule/);
+ assert.match(code,/<ul class="board pop-rule-results" aria-label="Category check">/);
+ assert.match(code,/odd \? "×" : "✓"/);
+});

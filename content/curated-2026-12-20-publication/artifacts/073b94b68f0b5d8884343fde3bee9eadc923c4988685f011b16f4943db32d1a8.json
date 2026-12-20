@@ -1,0 +1,310 @@
+{
+  "id": "MLB-REDS-2016-2026",
+  "revision": 2,
+  "theme": "Reds, 2016–2026",
+  "entity": "player",
+  "entities": "players",
+  "playerCatalog": "players/mlb-reds-2016-2026.json",
+  "questions": [
+    {
+      "type": "choice",
+      "answer": "Home runs",
+      "rows": [
+        [
+          "",
+          "Yasiel Puig",
+          "22"
+        ],
+        [
+          "",
+          "Nathaniel Lowe",
+          "12"
+        ],
+        [
+          "",
+          "Luis Castillo",
+          "0"
+        ]
+      ],
+      "year": 2026,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=byDateRange&group=hitting&startDate=2016-01-01&endDate=2026-12-31&teamId=113&sportIds=1&gameType=R&limit=5000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "questionNote": "Reds only · 2016–2026 regular seasons",
+      "detail": "Reds only · 2016–2026 regular seasons · Only production for this franchise in these seasons; other clubs and postseason games are excluded.",
+      "options": [
+        "Home runs",
+        "Stolen bases",
+        "Doubles",
+        "Walks"
+      ],
+      "sourceQuery": "mlb-reds-2016-2026-hitting",
+      "statKey": "homeRuns",
+      "playerIds": [
+        624577,
+        663993,
+        622491
+      ],
+      "alternativeStats": {
+        "stolenBases": [
+          14,
+          0,
+          0
+        ],
+        "doubles": [
+          15,
+          17,
+          4
+        ],
+        "baseOnBalls": [
+          23,
+          28,
+          4
+        ]
+      },
+      "sourceArtifact": "drafts/requested-themes-2026-12-19/sources/mlb/mlb-reds-2016-2026-hitting.json.gz"
+    },
+    {
+      "type": "choice",
+      "answer": "Saves",
+      "rows": [
+        [
+          "",
+          "Raisel Iglesias",
+          "106"
+        ],
+        [
+          "",
+          "Hunter Greene",
+          "0"
+        ],
+        [
+          "",
+          "Bronson Arroyo",
+          "0"
+        ]
+      ],
+      "year": 2026,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=byDateRange&group=pitching&startDate=2016-01-01&endDate=2026-12-31&teamId=113&sportIds=1&gameType=R&limit=5000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "questionNote": "Reds only · 2016–2026 regular seasons",
+      "detail": "Reds only · 2016–2026 regular seasons · Only production for this franchise in these seasons; other clubs and postseason games are excluded.",
+      "options": [
+        "Saves",
+        "Wins",
+        "Starts",
+        "Losses"
+      ],
+      "sourceQuery": "mlb-reds-2016-2026-pitching",
+      "statKey": "p_saves",
+      "playerIds": [
+        628452,
+        668881,
+        276520
+      ],
+      "alternativeStats": {
+        "p_wins": [
+          15,
+          27,
+          3
+        ],
+        "p_gamesStarted": [
+          5,
+          96,
+          14
+        ],
+        "p_losses": [
+          25,
+          31,
+          6
+        ]
+      },
+      "sourceArtifact": "drafts/requested-themes-2026-12-19/sources/mlb/mlb-reds-2016-2026-pitching.json.gz"
+    },
+    {
+      "type": "odd-one-out",
+      "answer": "Pitching appearances",
+      "rows": [
+        [
+          "",
+          "Michael Lorenzen",
+          "268"
+        ],
+        [
+          "",
+          "Buck Farmer",
+          "176"
+        ],
+        [
+          "",
+          "Nick Lodolo",
+          "97"
+        ],
+        [
+          "",
+          "Sonny Gray",
+          "68"
+        ]
+      ],
+      "year": 2026,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=byDateRange&group=pitching&startDate=2016-01-01&endDate=2026-12-31&teamId=113&sportIds=1&gameType=R&limit=5000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "questionNote": "Reds only · 2016–2026 regular seasons",
+      "detail": "Reds only · 2016–2026 regular seasons · Only production for this franchise in these seasons; other clubs and postseason games are excluded.",
+      "options": [],
+      "sourceQuery": "mlb-reds-2016-2026-pitching",
+      "statKey": "p_gamesPlayed",
+      "playerIds": [
+        547179,
+        571656,
+        666157,
+        543243
+      ],
+      "oddPrompt": "Who had the fewest?",
+      "oddThreshold": "68",
+      "oddOut": {
+        "country": "Dan Straily",
+        "flag": "",
+        "value": "34",
+        "rank": 5
+      },
+      "oddPlayerId": 573185,
+      "entityPlural": "players",
+      "sourceArtifact": "drafts/requested-themes-2026-12-19/sources/mlb/mlb-reds-2016-2026-pitching.json.gz",
+      "comparisonPrompt": "Who had the fewest?",
+      "comparisonOrderLabel": "Highest to lowest"
+    },
+    {
+      "type": "ranking",
+      "answer": "Starts",
+      "rows": [
+        [
+          "",
+          "Andrew Abbott",
+          "107"
+        ],
+        [
+          "",
+          "Vladimir Gutierrez",
+          "30"
+        ],
+        [
+          "",
+          "Lucas Sims",
+          "4"
+        ],
+        [
+          "",
+          "Emilio Pagán",
+          "1"
+        ]
+      ],
+      "year": 2026,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=byDateRange&group=pitching&startDate=2016-01-01&endDate=2026-12-31&teamId=113&sportIds=1&gameType=R&limit=5000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "questionNote": "Reds only · 2016–2026 regular seasons",
+      "detail": "Reds only · 2016–2026 regular seasons · Only production for this franchise in these seasons; other clubs and postseason games are excluded.",
+      "options": [],
+      "sourceQuery": "mlb-reds-2016-2026-pitching",
+      "statKey": "p_gamesStarted",
+      "playerIds": [
+        671096,
+        661269,
+        608371,
+        641941
+      ],
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "rankingTitle": "Starts · Reds only · 2016–2026 regular seasons",
+      "rankingPrompt": "Rank from highest to lowest",
+      "sourceArtifact": "drafts/requested-themes-2026-12-19/sources/mlb/mlb-reds-2016-2026-pitching.json.gz"
+    },
+    {
+      "type": "country-board",
+      "answer": "Total bases",
+      "rows": [
+        [
+          "",
+          "Joey Votto",
+          "1,600",
+          1
+        ],
+        [
+          "",
+          "Eugenio Suárez",
+          "1,581",
+          2
+        ],
+        [
+          "",
+          "Elly De La Cruz",
+          "1,015",
+          3
+        ],
+        [
+          "",
+          "Tyler Stephenson",
+          "913",
+          4
+        ],
+        [
+          "",
+          "Spencer Steer",
+          "884",
+          5
+        ],
+        [
+          "",
+          "Jonathan India",
+          "784",
+          6
+        ],
+        [
+          "",
+          "Tucker Barnhart",
+          "749",
+          7
+        ],
+        [
+          "",
+          "TJ Friedl",
+          "732",
+          8
+        ]
+      ],
+      "year": 2026,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=byDateRange&group=hitting&startDate=2016-01-01&endDate=2026-12-31&teamId=113&sportIds=1&gameType=R&limit=5000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "questionNote": "Reds only · 2016–2026 regular seasons",
+      "detail": "Reds only · 2016–2026 regular seasons · Only production for this franchise in these seasons; other clubs and postseason games are excluded.",
+      "options": [],
+      "sourceQuery": "mlb-reds-2016-2026-hitting",
+      "statKey": "totalBases",
+      "playerIds": [
+        458015,
+        553993,
+        682829,
+        663886,
+        668715,
+        663697,
+        571466,
+        670770
+      ],
+      "boardLimit": 8,
+      "boardTitle": "Top 8 Reds players · total bases · Reds only · 2016–2026 regular seasons",
+      "prompt": "Name up to five of the top 8 Reds players for total bases in 2016–2026.",
+      "suggestions": false,
+      "entityPlural": "players",
+      "maxGuesses": 5,
+      "boardHintNote": "All ties at the cutoff are included.",
+      "sourceArtifact": "drafts/requested-themes-2026-12-19/sources/mlb/mlb-reds-2016-2026-hitting.json.gz"
+    }
+  ],
+  "aliases": {
+    "albert almora": "albert almora jr",
+    "ivan de jesus": "ivan de jesus jr"
+  }
+}

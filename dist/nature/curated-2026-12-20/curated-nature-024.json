@@ -1,0 +1,406 @@
+{
+  "id": "CURATED-NATURE-024",
+  "revision": 2,
+  "gameFamily": "nature-science",
+  "area": "Nature & Science",
+  "theme": "Weather",
+  "entity": "answer",
+  "entities": "answers",
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "Why can a breeze feel less cooling when the air is very humid?",
+      "answer": "Sweat evaporates more slowly",
+      "questionNote": "",
+      "options": [
+        "Sweat evaporates more slowly",
+        "Moist air prevents heat leaving by radiation",
+        "The breeze makes skin produce less sweat",
+        "Humid air reduces blood flow near the skin"
+      ],
+      "rows": [],
+      "source": "https://www.weather.gov/media/owlie/heatwave.pdf#page=2",
+      "attribution": "NOAA National Weather Service · heat and evaporation",
+      "detail": "Evaporating sweat removes heat from the body. Higher relative humidity slows that evaporation, reducing this route for cooling even when air is moving. The heat index combines temperature and humidity because a thermometer reading alone does not describe this effect.",
+      "year": "",
+      "hideRows": true,
+      "clue": "Why can a breeze feel less cooling when the air is very humid?",
+      "additionalSources": [
+        {
+          "url": "https://www.weather.gov/safety/heat-index",
+          "label": "NWS · heat index combines air temperature and humidity"
+        }
+      ],
+      "reviewScope": "Private final curation candidate; not independently approved",
+      "tidbit": "Sweat cools most effectively when it evaporates. Humidity can therefore change how hot the same air temperature feels, which is why weather reports use a separate heat-index measure.",
+      "sourceKeys": [
+        "curated-2026-12-20/CURATED-NATURE-024/q1"
+      ],
+      "sourceVersions": {
+        "curated-2026-12-20/CURATED-NATURE-024/q1": "470675ba64c02ad439d8c20f3e97cf6b19ae5221eae4b5fcd368d4ea4ce49c5c"
+      }
+    },
+    {
+      "type": "choice",
+      "prompt": "In sunshine, a weather station reads higher after its white shield falls off. Why?",
+      "answer": "More sunlight heats the exposed sensor",
+      "questionNote": "",
+      "options": [
+        "More sunlight heats the exposed sensor",
+        "The air pressure automatically rises",
+        "The thermometer starts correcting for humidity",
+        "Extra ventilation cools the sensor more strongly"
+      ],
+      "rows": [],
+      "source": "https://www.nist.gov/how-do-you-measure-it/how-do-you-measure-air-temperature-accurately",
+      "attribution": "NIST · accurate air-temperature measurement",
+      "detail": "The shelter reflects solar radiation so the sensor measures air temperature rather than being warmed directly by sunshine. Removing it can make the sensor warmer than the surrounding air. A proper shield also allows air to circulate; simply sealing a thermometer inside a box is not the solution.",
+      "year": "",
+      "hideRows": true,
+      "additionalSources": [
+        {
+          "url": "https://www.weather.gov/media/epz/mesonet/CWOP-WMO8.pdf#page=58",
+          "label": "WMO guide · white radiation shields and ventilation"
+        }
+      ],
+      "clue": "In sunshine, a weather station reads higher after its white shield falls off. Why?",
+      "reviewScope": "Private final curation candidate; not independently approved",
+      "tidbit": "The thermometer should follow the air, not act like an object warming in the Sun. White reflective surfaces and ventilation help separate the air’s temperature from direct solar heating.",
+      "sourceKeys": [
+        "curated-2026-12-20/CURATED-NATURE-024/q2"
+      ],
+      "sourceVersions": {
+        "curated-2026-12-20/CURATED-NATURE-024/q2": "bca37328dbb0fb947855b5a39e331477ea78b82f7bdaf19422a3183f99a301b1"
+      }
+    },
+    {
+      "type": "odd-one-out",
+      "prompt": "Four fall from clouds as precipitation. Which forms on a surface instead?",
+      "answer": "Dew",
+      "questionNote": "",
+      "options": [],
+      "rows": [
+        [
+          "",
+          "Rain",
+          "Fits"
+        ],
+        [
+          "",
+          "Snow",
+          "Fits"
+        ],
+        [
+          "",
+          "Hail",
+          "Fits"
+        ],
+        [
+          "",
+          "Drizzle",
+          "Fits"
+        ]
+      ],
+      "source": "https://www.noaa.gov/jetstream/synoptic/types-of-weather-phenomena",
+      "attribution": "NOAA precipitation definitions; Met Office · dew",
+      "detail": "Rain, snow, hail and drizzle are forms of precipitation falling from clouds. Dew forms when water vapour condenses onto a cool surface, such as grass or a car roof. A wet surface therefore does not by itself prove that rain has fallen.",
+      "year": "",
+      "oddOut": {
+        "country": "Dew",
+        "flag": "",
+        "value": "Exception"
+      },
+      "oddRule": "Four fall from clouds as precipitation. Which forms on a surface instead?",
+      "comparisonPrompt": "Four fall from clouds as precipitation. Which forms on a surface instead?",
+      "comparisonResult": "Dew condenses on a surface; rain, snow, hail and drizzle fall from clouds.",
+      "clue": "Four fall from clouds as precipitation. Which forms on a surface instead?",
+      "additionalSources": [
+        {
+          "url": "https://weather.metoffice.gov.uk/learn-about/weather/types-of-weather/temperature/dew",
+          "label": "Met Office · dew forms on cooled surfaces"
+        },
+        {
+          "url": "https://www.weather.gov/media/mhx/CoCoWeb_TrainingSlideshow_2020.pdf#page=58",
+          "label": "NWS observer training · dew is not precipitation"
+        }
+      ],
+      "reviewScope": "Private final curation candidate; not independently approved",
+      "tidbit": "Dew can wet grass after a rain-free night. It forms directly on a cooled surface, so an observer should not count it as rainfall collected from the sky.",
+      "sourceKeys": [
+        "curated-2026-12-20/CURATED-NATURE-024/q3"
+      ],
+      "sourceVersions": {
+        "curated-2026-12-20/CURATED-NATURE-024/q3": "5bb111588aaa4b51394e5218500e09141e90882eb398aa150c73d5104e0cab02"
+      }
+    },
+    {
+      "type": "ranking",
+      "prompt": "Rank these UK city stations by average annual rainfall, wettest first.",
+      "answer": "Average annual rainfall",
+      "questionNote": "Met Office station averages · same 1991–2020 period · station names shown",
+      "options": [],
+      "rows": [
+        [
+          "",
+          "Glasgow — Springburn",
+          "1,153.45 mm"
+        ],
+        [
+          "",
+          "Belfast — Newforge",
+          "938.70 mm"
+        ],
+        [
+          "",
+          "Edinburgh — Gogarbank",
+          "784.29 mm"
+        ],
+        [
+          "",
+          "London — Heathrow",
+          "614.98 mm"
+        ]
+      ],
+      "source": "https://www.metoffice.gov.uk/research/climate/maps-and-data/location-specific-long-term-averages/gcuvzy6wz",
+      "attribution": "Met Office · location-specific 1991–2020 climate averages",
+      "detail": "The same-period annual rainfall means are Glasgow Springburn 1,153.45 mm, Belfast Newforge 938.70 mm, Edinburgh Gogarbank 784.29 mm and Heathrow 614.98 mm. These are named-station comparisons, not averages over each entire city. The Met Office uses a standard 30-year reference period and can estimate missing months from related stations.",
+      "year": "",
+      "rankingTitle": "Average annual rainfall",
+      "rankingDirection": "descending",
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "clue": "Rank these UK city stations by average annual rainfall, wettest first.",
+      "rankingPrompt": "Put the wettest station first",
+      "direction": "descending",
+      "additionalSources": [
+        {
+          "url": "https://www.metoffice.gov.uk/research/climate/maps-and-data/location-specific-long-term-averages/gcey951u6",
+          "label": "Belfast Newforge · 938.70 mm"
+        },
+        {
+          "url": "https://www.metoffice.gov.uk/research/climate/maps-and-data/location-specific-long-term-averages/gcvw5vmsn",
+          "label": "Edinburgh Gogarbank · 784.29 mm"
+        },
+        {
+          "url": "https://www.metoffice.gov.uk/research/climate/maps-and-data/location-specific-long-term-averages/gcpsvg3nc",
+          "label": "Heathrow · 614.98 mm"
+        }
+      ],
+      "reviewScope": "Private final curation candidate; not independently approved",
+      "tidbit": "These named Glasgow and London stations differ by almost a factor of two, while Belfast sits between Glasgow and Edinburgh. A rainy-day reputation is not the same as a measured annual rainfall total.",
+      "sourceKeys": [
+        "curated-2026-12-20/CURATED-NATURE-024/q4"
+      ],
+      "sourceVersions": {
+        "curated-2026-12-20/CURATED-NATURE-024/q4": "06e43795b6161f39f93079df950a8750345af1fba5fda27cb08a72f6d048b294"
+      }
+    },
+    {
+      "type": "country-board",
+      "prompt": "Name five of the ten main cloud types.",
+      "clue": "Name five of the ten main cloud types.",
+      "answer": "Name five of the ten main cloud types.",
+      "boardTitle": "Name five of the ten main cloud types.",
+      "questionNote": "",
+      "rows": [
+        [
+          "",
+          "Cirrus",
+          ""
+        ],
+        [
+          "",
+          "Cirrostratus",
+          ""
+        ],
+        [
+          "",
+          "Cirrocumulus",
+          ""
+        ],
+        [
+          "",
+          "Altostratus",
+          ""
+        ],
+        [
+          "",
+          "Altocumulus",
+          ""
+        ],
+        [
+          "",
+          "Nimbostratus",
+          ""
+        ],
+        [
+          "",
+          "Stratocumulus",
+          ""
+        ],
+        [
+          "",
+          "Stratus",
+          ""
+        ],
+        [
+          "",
+          "Cumulus",
+          ""
+        ],
+        [
+          "",
+          "Cumulonimbus",
+          ""
+        ]
+      ],
+      "options": [],
+      "detail": "The ten are cirrus, cirrostratus, cirrocumulus, altostratus, altocumulus, nimbostratus, stratocumulus, stratus, cumulus and cumulonimbus. The names describe height, shape and rain: cirro- is high, alto- middle, and nimbo- rain-bearing. This is the genus-level set. Thundercloud is accepted for cumulonimbus, and fog for surface-level stratus; a more general variant name may need clarification rather than costing a guess.",
+      "year": "",
+      "boardLimit": 10,
+      "unrankedBoard": true,
+      "hideBoardValues": true,
+      "boardClues": [],
+      "boardContext": "Ten main cloud genera · species and shape variants share their parent type",
+      "suggestions": false,
+      "askForDetail": [
+        "nimbus",
+        "mammatus",
+        "lenticular",
+        "mackerel sky",
+        "contrail",
+        "pyrocumulus",
+        "mist",
+        "rain cloud",
+        "ice cloud"
+      ],
+      "source": "https://weather.metoffice.gov.uk/learn-about/weather/types-of-weather/clouds",
+      "attribution": "Met Office · ten WMO cloud genera",
+      "guessNames": [
+        "Cirrus",
+        "Cirrostratus",
+        "Cirrocumulus",
+        "Altostratus",
+        "Altocumulus",
+        "Nimbostratus",
+        "Stratocumulus",
+        "Stratus",
+        "Cumulus",
+        "Cumulonimbus",
+        "Nimbus",
+        "Mammatus",
+        "Lenticular",
+        "Mackerel sky",
+        "Contrail",
+        "Pyrocumulus",
+        "Haze",
+        "Smoke",
+        "Sleet",
+        "Dew",
+        "Rainbow",
+        "Virga"
+      ],
+      "aliases": {
+        "cirrus cloud": "cirrus",
+        "cumulus cloud": "cumulus",
+        "stratus cloud": "stratus",
+        "cirro stratus": "cirrostratus",
+        "cirro cumulus": "cirrocumulus",
+        "alto stratus": "altostratus",
+        "alto cumulus": "altocumulus",
+        "nimbo stratus": "nimbostratus",
+        "strato cumulus": "stratocumulus",
+        "cumulo nimbus": "cumulonimbus",
+        "thundercloud": "cumulonimbus",
+        "thunderclouds": "cumulonimbus",
+        "thunderstorm cloud": "cumulonimbus",
+        "anvil cloud": "cumulonimbus",
+        "fog": "stratus",
+        "ground fog": "stratus",
+        "cumulus humilis": "cumulus",
+        "cumulus congestus": "cumulus",
+        "cumulus mediocris": "cumulus",
+        "cumulus fractus": "cumulus",
+        "stratus nebulosus": "stratus",
+        "stratus fractus": "stratus"
+      },
+      "literalAliases": {},
+      "closedSetReason": "Complete ten-genus WMO model listed in full by the Met Office; species/variants do not add answer slots.",
+      "additionalSources": [
+        {
+          "url": "https://weather.metoffice.gov.uk/learn-about/weather/types-of-weather/clouds/low-level-clouds",
+          "label": "Met Office · species, thundercloud/anvil, fog as surface stratus"
+        },
+        {
+          "url": "https://www.weather.gov.hk/en/education/weather/clouds/00099-the-classification-and-nomenclature-of-clouds-1.html",
+          "label": "Hong Kong Observatory · complete ten genera"
+        }
+      ],
+      "reviewScope": "Private final curation candidate; not independently approved",
+      "tidbit": "Cloud names work like building blocks. Cumulus means heaped and stratus means layered; adding a height or rain-bearing part can describe a cloud before you learn its full name.",
+      "sourceKeys": [
+        "curated-2026-12-20/CURATED-NATURE-024/q5"
+      ],
+      "sourceVersions": {
+        "curated-2026-12-20/CURATED-NATURE-024/q5": "a8f2e49619a0c9d920d2d98bcaa149aa6a6f0b773e04d640d26389c21d12535e"
+      }
+    }
+  ],
+  "guessNames": [
+    "Cirrus",
+    "Cirrostratus",
+    "Cirrocumulus",
+    "Altostratus",
+    "Altocumulus",
+    "Nimbostratus",
+    "Stratocumulus",
+    "Stratus",
+    "Cumulus",
+    "Cumulonimbus",
+    "Nimbus",
+    "Mammatus",
+    "Lenticular",
+    "Mackerel sky",
+    "Contrail",
+    "Pyrocumulus",
+    "Haze",
+    "Smoke",
+    "Sleet",
+    "Dew",
+    "Rainbow",
+    "Virga"
+  ],
+  "aliases": {
+    "cirrus cloud": "cirrus",
+    "cumulus cloud": "cumulus",
+    "stratus cloud": "stratus",
+    "cirro stratus": "cirrostratus",
+    "cirro cumulus": "cirrocumulus",
+    "alto stratus": "altostratus",
+    "alto cumulus": "altocumulus",
+    "nimbo stratus": "nimbostratus",
+    "strato cumulus": "stratocumulus",
+    "cumulo nimbus": "cumulonimbus",
+    "thundercloud": "cumulonimbus",
+    "thunderclouds": "cumulonimbus",
+    "thunderstorm cloud": "cumulonimbus",
+    "anvil cloud": "cumulonimbus",
+    "fog": "stratus",
+    "ground fog": "stratus",
+    "cumulus humilis": "cumulus",
+    "cumulus congestus": "cumulus",
+    "cumulus mediocris": "cumulus",
+    "cumulus fractus": "cumulus",
+    "stratus nebulosus": "stratus",
+    "stratus fractus": "stratus"
+  },
+  "group": "Earth & weather",
+  "literalAliases": {},
+  "extraPhrases": [],
+  "category": "nature",
+  "editorialNotes": "Combine the useful humid-breeze observation with sensor shielding, a surface-dew exception and a newly sourced common-period rainfall comparison. Keep the complete ten-cloud model with forgiving ordinary labels. The precipitation odd-one-out is accessible and the likeliest four-round-removal candidate if it feels like filler. No final cloud-genus names appear earlier. The board provides familiar cumulus/cirrus/stratus starts and accepts thundercloud and fog; a fifth still needs another genus or compound. All rainfall stations use 1991–2020, not mixed reference periods."
+}

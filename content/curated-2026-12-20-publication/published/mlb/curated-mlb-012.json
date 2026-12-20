@@ -1,0 +1,655 @@
+{
+  "id": "CURATED-MLB-012",
+  "revision": 1,
+  "theme": "Diamondbacks, 2016–2026",
+  "entity": "player",
+  "entities": "players",
+  "questions": [
+    {
+      "type": "choice",
+      "answer": "Home runs",
+      "rows": [
+        [
+          "",
+          "Nolan Arenado",
+          "30"
+        ],
+        [
+          "",
+          "Evan Longoria",
+          "11"
+        ],
+        [
+          "",
+          "Zack Greinke",
+          "3"
+        ]
+      ],
+      "year": "2016–2026",
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=byDateRange&group=hitting&startDate=2016-01-01&endDate=2026-12-31&teamId=109&sportIds=1&gameType=R&limit=5000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "questionNote": "Diamondbacks only · 2016–2026 regular seasons",
+      "detail": "Diamondbacks only · 2016–2026 regular seasons · Only production for this franchise in these seasons; other clubs and postseason games are excluded.",
+      "options": [
+        "Home runs",
+        "Stolen bases",
+        "Doubles",
+        "Walks"
+      ],
+      "sourceQuery": "mlb-diamondbacks-2016-2026-hitting",
+      "statKey": "homeRuns",
+      "playerIds": [
+        571448,
+        446334,
+        425844
+      ],
+      "alternativeStats": {
+        "stolenBases": [
+          4,
+          0,
+          5
+        ],
+        "doubles": [
+          25,
+          9,
+          13
+        ],
+        "baseOnBalls": [
+          52,
+          23,
+          10
+        ]
+      },
+      "sourceArtifact": "drafts/requested-themes-2026-12-19/sources/mlb/mlb-diamondbacks-2016-2026-hitting.json.gz",
+      "tidbit": "Nolan Arenado hit 30 homers and stole 4 bases. Evan Longoria combined 11 home runs with 0 steals.",
+      "tidbitSourceArtifacts": [
+        "drafts/requested-themes-2026-12-19/sources/mlb/mlb-diamondbacks-2016-2026-hitting.json.gz"
+      ],
+      "sourceKeys": [
+        "curated-2026-12-20/CURATED-MLB-012/q1"
+      ],
+      "sourceVersions": {
+        "curated-2026-12-20/CURATED-MLB-012/q1": "ada1d5dacdcc46e94344e19796de7c7be774578243efd68e145bd22f74b44645"
+      }
+    },
+    {
+      "type": "choice",
+      "answer": "Hits allowed",
+      "rows": [
+        [
+          "",
+          "Shelby Miller",
+          "195"
+        ],
+        [
+          "",
+          "Andrew Chafin",
+          "203"
+        ],
+        [
+          "",
+          "Zack Greinke",
+          "631"
+        ]
+      ],
+      "year": "2016–2026",
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=byDateRange&group=pitching&startDate=2016-01-01&endDate=2026-12-31&teamId=109&sportIds=1&gameType=R&limit=5000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "questionNote": "Diamondbacks only · 2016–2026 regular seasons",
+      "detail": "Diamondbacks only · 2016–2026 regular seasons · Only production for this franchise in these seasons; other clubs and postseason games are excluded.",
+      "options": [
+        "Hits allowed",
+        "Strikeouts",
+        "Walks issued",
+        "Runs allowed"
+      ],
+      "sourceQuery": "mlb-diamondbacks-2016-2026-pitching",
+      "statKey": "p_hits",
+      "playerIds": [
+        571946,
+        605177,
+        425844
+      ],
+      "alternativeStats": {
+        "p_strikeOuts": [
+          149,
+          269,
+          683
+        ],
+        "p_baseOnBalls": [
+          73,
+          97,
+          150
+        ],
+        "p_runs": [
+          114,
+          103,
+          285
+        ]
+      },
+      "sourceArtifact": "drafts/requested-themes-2026-12-19/sources/mlb/mlb-diamondbacks-2016-2026-pitching.json.gz",
+      "tidbit": "Andrew Chafin struck out 269 batters in 217 innings. Shelby Miller had 149 strikeouts in 175⅓ innings: 11.2 versus 7.6 per nine innings.",
+      "tidbitSourceArtifacts": [
+        "drafts/requested-themes-2026-12-19/sources/mlb/mlb-diamondbacks-2016-2026-pitching.json.gz"
+      ],
+      "sourceKeys": [
+        "curated-2026-12-20/CURATED-MLB-012/q2"
+      ],
+      "sourceVersions": {
+        "curated-2026-12-20/CURATED-MLB-012/q2": "a40fed78645d920f7b5a4a9065e8d4d7e26cc8cc6d9556a61490b230f89607c2"
+      }
+    },
+    {
+      "type": "odd-one-out",
+      "prompt": "Who had the fewest strikeouts over the 2016–2026 regular seasons combined for the Arizona Diamondbacks?",
+      "answer": "Strikeouts",
+      "questionNote": "",
+      "options": [],
+      "rows": [
+        [
+          "",
+          "Zac Gallen",
+          "1,081"
+        ],
+        [
+          "",
+          "Merrill Kelly",
+          "978"
+        ],
+        [
+          "",
+          "Robbie Ray",
+          "879"
+        ],
+        [
+          "",
+          "Zack Greinke",
+          "683"
+        ]
+      ],
+      "source": "https://statsapi.mlb.com/api/v1/stats?sportIds=1&gameType=R&limit=10000&playerPool=ALL&stats=byDateRange&group=pitching&startDate=2016-01-01&endDate=2026-12-31&teamId=109",
+      "attribution": "MLB Stats API",
+      "detail": "Zac Gallen: 1,081; Merrill Kelly: 978; Robbie Ray: 879; Zack Greinke: 683; Patrick Corbin: 555.",
+      "year": "2016–2026",
+      "evidenceSources": [],
+      "oddOut": {
+        "country": "Patrick Corbin",
+        "flag": "",
+        "value": "555"
+      },
+      "oddThreshold": true,
+      "comparisonPrompt": "Who had the fewest strikeouts over the 2016–2026 regular seasons combined for the Arizona Diamondbacks?",
+      "comparisonLabel": "Fewest",
+      "comparisonOrderLabel": "Highest to lowest",
+      "comparisonResult": "Zac Gallen: 1,081; Merrill Kelly: 978; Robbie Ray: 879; Zack Greinke: 683; Patrick Corbin: 555.",
+      "clue": "Who had the fewest strikeouts over the 2016–2026 regular seasons combined for the Arizona Diamondbacks?",
+      "statKey": "p_strikeOuts",
+      "playerIds": [
+        "668678",
+        "518876",
+        "592662",
+        "425844"
+      ],
+      "oddPlayerId": "571578",
+      "sourceArtifact": "drafts/requested-themes-2026-12-19/sources/mlb/mlb-diamondbacks-2016-2026-pitching.json.gz",
+      "tidbit": "Patrick Corbin made 89 starts in 102 pitching appearances here. His 555 strikeouts came over 545⅓ innings, or 9.2 per nine innings.",
+      "tidbitSourceArtifacts": [
+        "drafts/requested-themes-2026-12-19/sources/mlb/mlb-diamondbacks-2016-2026-pitching.json.gz"
+      ],
+      "sourceKeys": [
+        "curated-2026-12-20/CURATED-MLB-012/q3"
+      ],
+      "sourceVersions": {
+        "curated-2026-12-20/CURATED-MLB-012/q3": "cd613cf90cc6995835e8b485a4f420d0f7e2d7454cd05dc38b1bdcb7d12a9962"
+      }
+    },
+    {
+      "type": "ranking",
+      "answer": "Wins",
+      "rows": [
+        [
+          "",
+          "Zac Gallen",
+          "68"
+        ],
+        [
+          "",
+          "Eduardo Rodriguez",
+          "28"
+        ],
+        [
+          "",
+          "Madison Bumgarner",
+          "15"
+        ],
+        [
+          "",
+          "T.J. McFarland",
+          "6"
+        ]
+      ],
+      "year": "2016–2026",
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=byDateRange&group=pitching&startDate=2016-01-01&endDate=2026-12-31&teamId=109&sportIds=1&gameType=R&limit=5000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "questionNote": "Diamondbacks only · 2016–2026 regular seasons",
+      "detail": "Diamondbacks only · 2016–2026 regular seasons · Only production for this franchise in these seasons; other clubs and postseason games are excluded.",
+      "options": [],
+      "sourceQuery": "mlb-diamondbacks-2016-2026-pitching",
+      "statKey": "p_wins",
+      "playerIds": [
+        668678,
+        593958,
+        518516,
+        519008
+      ],
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "rankingTitle": "Wins · Diamondbacks only · 2016–2026 regular seasons",
+      "rankingPrompt": "Rank from highest to lowest",
+      "sourceArtifact": "drafts/requested-themes-2026-12-19/sources/mlb/mlb-diamondbacks-2016-2026-pitching.json.gz",
+      "tidbit": "Zac Gallen struck out 9.0 batters per nine innings; Madison Bumgarner struck out 6.8. Their 1,081 and 276 strikeouts came across 1,076⅓ and 363⅓ innings respectively.",
+      "tidbitSourceArtifacts": [
+        "drafts/requested-themes-2026-12-19/sources/mlb/mlb-diamondbacks-2016-2026-pitching.json.gz"
+      ],
+      "sourceKeys": [
+        "curated-2026-12-20/CURATED-MLB-012/q4"
+      ],
+      "sourceVersions": {
+        "curated-2026-12-20/CURATED-MLB-012/q4": "260bdef669b9c4fcf8bf9a62fffabefbf81c457dc74bcaa59c6231db74afbcdb"
+      }
+    },
+    {
+      "type": "country-board",
+      "answer": "Hits",
+      "rows": [
+        [
+          "",
+          "Ketel Marte",
+          "1,238",
+          1
+        ],
+        [
+          "",
+          "David Peralta",
+          "722",
+          2
+        ],
+        [
+          "",
+          "Christian Walker",
+          "716",
+          3
+        ],
+        [
+          "",
+          "Corbin Carroll",
+          "609",
+          4
+        ],
+        [
+          "",
+          "Geraldo Perdomo",
+          "604",
+          5
+        ],
+        [
+          "",
+          "Nick Ahmed",
+          "569",
+          6
+        ],
+        [
+          "",
+          "Paul Goldschmidt",
+          "510",
+          7
+        ],
+        [
+          "",
+          "Lourdes Gurriel Jr.",
+          "450",
+          8
+        ]
+      ],
+      "year": "2016–2026",
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=byDateRange&group=hitting&startDate=2016-01-01&endDate=2026-12-31&teamId=109&sportIds=1&gameType=R&limit=5000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "questionNote": "Diamondbacks only · 2016–2026 regular seasons",
+      "detail": "Diamondbacks only · 2016–2026 regular seasons · Only production for this franchise in these seasons; other clubs and postseason games are excluded.",
+      "options": [],
+      "sourceQuery": "mlb-diamondbacks-2016-2026-hitting",
+      "statKey": "hits",
+      "playerIds": [
+        606466,
+        444482,
+        572233,
+        682998,
+        672695,
+        605113,
+        502671,
+        666971
+      ],
+      "boardLimit": 8,
+      "boardTitle": "Top 8 Diamondbacks players · hits · Diamondbacks only · 2016–2026 regular seasons",
+      "prompt": "Name up to five of the top 8 Diamondbacks players for hits in 2016–2026.",
+      "suggestions": false,
+      "entityPlural": "players",
+      "maxGuesses": 5,
+      "boardHintNote": "All ties at the cutoff are included.",
+      "sourceArtifact": "drafts/requested-themes-2026-12-19/sources/mlb/mlb-diamondbacks-2016-2026-hitting.json.gz",
+      "tidbit": "Corbin Carroll hit 60 triples to Ketel Marte’s 41, despite trailing 104–190 in home runs. Three-base hits were a more prominent part of Corbin Carroll’s production.",
+      "tidbitSourceArtifacts": [
+        "drafts/requested-themes-2026-12-19/sources/mlb/mlb-diamondbacks-2016-2026-hitting.json.gz"
+      ],
+      "sourceKeys": [
+        "curated-2026-12-20/CURATED-MLB-012/q5"
+      ],
+      "sourceVersions": {
+        "curated-2026-12-20/CURATED-MLB-012/q5": "30ef0107a2fb7b77baaf659c846dca8d5599d24ce806bdaae4456123fd5228f0"
+      }
+    }
+  ],
+  "aliases": {
+    "lourdes gurriel": "lourdes gurriel jr",
+    "rickie weeks": "rickie weeks jr",
+    "steven souza": "steven souza jr"
+  },
+  "gameFamily": "mlb",
+  "guessNames": [
+    "A.J. Puk",
+    "AJ Pollock",
+    "Abraham Almonte",
+    "Adam Jones",
+    "Adam Loewen",
+    "Adam Rosales",
+    "Adrian Del Castillo",
+    "Alek Thomas",
+    "Alex Avila",
+    "Alex Young",
+    "Andrew Chafin",
+    "Andrew Hoffmann",
+    "Andrew Saalfrank",
+    "Andrew Young",
+    "Anthony Banda",
+    "Anthony DeSclafani",
+    "Anthony Misiewicz",
+    "Anthony Swarzak",
+    "Aramis Garcia",
+    "Archie Bradley",
+    "Artie Lewicki",
+    "Asdrúbal Cabrera",
+    "Austin Adams",
+    "Austin Pope",
+    "Blake Swihart",
+    "Blake Walston",
+    "Blaze Alexander",
+    "Brad Boxberger",
+    "Brad Ziegler",
+    "Braden Shipley",
+    "Brandon Drury",
+    "Brandon Hughes",
+    "Brandon Pfaadt",
+    "Brandyn Garcia",
+    "Brandyn Sittinger",
+    "Brett de Geus",
+    "Bryan Holaday",
+    "Bryce Jarvis",
+    "Buddy Kennedy",
+    "Caleb Joseph",
+    "Caleb Smith",
+    "Carlos Santana",
+    "Carlos Vargas",
+    "Carson Kelly",
+    "Casey Kelly",
+    "Chris Devenski",
+    "Chris Herrmann",
+    "Chris Iannetta",
+    "Chris Owings",
+    "Chris Stewart",
+    "Christian Montes De Oca",
+    "Christian Walker",
+    "Clay Buchholz",
+    "Cole Sulser",
+    "Connor Kaiser",
+    "Cooper Hummel",
+    "Corbin Burnes",
+    "Corbin Carroll",
+    "Corbin Martin",
+    "Cristian Mena",
+    "Dallas Keuchel",
+    "Daniel Descalso",
+    "Daniel Hudson",
+    "Daulton Varsho",
+    "David Hernandez",
+    "David Peralta",
+    "Dennis Santana",
+    "Derek Law",
+    "Deven Marrero",
+    "Diego Castillo",
+    "Domingo Leyba",
+    "Dominic Canzone",
+    "Dominic Fletcher",
+    "Dominic Leone",
+    "Drew Ellis",
+    "Drey Jameson",
+    "Dylan Floro",
+    "Eduardo Escobar",
+    "Eduardo Rodriguez",
+    "Edwin Escobar",
+    "Edwin Uceta",
+    "Emmanuel Rivera",
+    "Enrique Burgos",
+    "Eugenio Suárez",
+    "Evan Longoria",
+    "Evan Marshall",
+    "Fernando Rodney",
+    "Fernando Salas",
+    "Gabriel Moreno",
+    "Garrett Hampson",
+    "Geraldo Perdomo",
+    "Gerardo Carrillo",
+    "Grayson Greiner",
+    "Greg Holland",
+    "Grégor Blanco",
+    "Henry Ramos",
+    "Humberto Castellanos",
+    "Humberto Mejía",
+    "Héctor Rondón",
+    "Ian Kennedy",
+    "Ildemaro Vargas",
+    "J.B. Bukauskas",
+    "J.B. Wendelken",
+    "J.D. Martinez",
+    "J.J. Hoover",
+    "J.P. Feyereisen",
+    "Jace Peterson",
+    "Jack Reinheimer",
+    "Jake Barrett",
+    "Jake Diekman",
+    "Jake Faria",
+    "Jake Hager",
+    "Jake Lamb",
+    "Jake McCarthy",
+    "Jake Woodford",
+    "Jalen Beeks",
+    "James McCann",
+    "James Sherfy",
+    "Jarrod Dyson",
+    "Jean Segura",
+    "Jeff Brigham",
+    "Jeff Mathis",
+    "Jeremy Beasley",
+    "Jeremy Hazelbaker",
+    "Jesús Sánchez",
+    "Joakim Soria",
+    "Joc Pederson",
+    "Joe Jacques",
+    "Joe Mantiply",
+    "Joe Ross",
+    "Joel Payamps",
+    "Joey Krehbiel",
+    "John Curtiss",
+    "John Ryan Murphy",
+    "Jon Duplantier",
+    "Jon Jay",
+    "Jonathan Loáisiga",
+    "Jordan Lawlar",
+    "Jordan Luplow",
+    "Jordan Montgomery",
+    "Jordan Weems",
+    "Jorge Barrosa",
+    "Jorge De La Rosa",
+    "Jose Cabrera",
+    "Jose Campos",
+    "Jose Fernandez",
+    "Jose Herrera",
+    "Josh Bell",
+    "Josh Collmenter",
+    "Josh Naylor",
+    "Josh Reddick",
+    "Josh Rojas",
+    "Josh VanMeter",
+    "José Castillo",
+    "José Ruiz",
+    "Juan Burgos",
+    "Juan Morillo",
+    "Junior Guerra",
+    "Justin Martinez",
+    "Kade Strowd",
+    "Keith Hessler",
+    "Kendall Graveman",
+    "Ketel Marte",
+    "Keury Mella",
+    "Kevin Cron",
+    "Kevin Ginkel",
+    "Kevin Newman",
+    "Keynan Middleton",
+    "Kohl Drake",
+    "Kole Calhoun",
+    "Kris Medlen",
+    "Kristopher Negrón",
+    "Kyle Backhus",
+    "Kyle Drabek",
+    "Kyle Jensen",
+    "Kyle Lewis",
+    "Kyle Nelson",
+    "Lars Nootbaar",
+    "Logan Allen",
+    "Lourdes Gurriel Jr.",
+    "LuJames Groover",
+    "Luis Frías",
+    "Luis Guillorme",
+    "Luke Weaver",
+    "Luken Baker",
+    "Madison Bumgarner",
+    "Mark Melancon",
+    "Matt Andriese",
+    "Matt Bowman",
+    "Matt Buschmann",
+    "Matt Davidson",
+    "Matt Grace",
+    "Matt Koch",
+    "Matt Peacock",
+    "Max Kepler",
+    "Merrill Kelly",
+    "Michael Bourn",
+    "Michael Soroka",
+    "Miguel Aguilar",
+    "Miguel Castro",
+    "Mike Freeman",
+    "Mike Leake",
+    "Mitch Bratt",
+    "Mitch Haniger",
+    "Nabil Crismatt",
+    "Nick Ahmed",
+    "Nick Heath",
+    "Nolan Arenado",
+    "Noé Ramirez",
+    "Oliver Pérez",
+    "Patrick Corbin",
+    "Patrick Kivlehan",
+    "Paul Fry",
+    "Paul Goldschmidt",
+    "Paul Sewald",
+    "Pavin Smith",
+    "Peter O'Brien",
+    "Peter Solomon",
+    "Peter Strzelecki",
+    "Phil Gosselin",
+    "Philip Abner",
+    "Randal Grichuk",
+    "Randall Delgado",
+    "Rey Fuentes",
+    "Reyes Moronta",
+    "Rickie Weeks Jr.",
+    "Riley Smith",
+    "Robbie Ray",
+    "Robby Scott",
+    "Rubby De La Rosa",
+    "Ryan Buchter",
+    "Ryan Thompson",
+    "Ryan Waldschmidt",
+    "Ryne Nelson",
+    "Scott McGough",
+    "Sean Poppen",
+    "Seby Zavala",
+    "Sergio Alcántara",
+    "Seth Beer",
+    "Seth Frankoff",
+    "Shelby Miller",
+    "Silvino Bracho",
+    "Slade Cecconi",
+    "Starling Marte",
+    "Stefan Crichton",
+    "Stephen Vogt",
+    "Steve Hathaway",
+    "Steven Souza Jr.",
+    "Stone Garrett",
+    "Stuart Fairchild",
+    "Sócrates Brito",
+    "T.J. McFarland",
+    "Taijuan Walker",
+    "Tayler Scott",
+    "Taylor Clarke",
+    "Taylor Rashi",
+    "Taylor Widener",
+    "Thyago Vieira",
+    "Tim Locastro",
+    "Tim Tawa",
+    "Tom Wilhelmsen",
+    "Tommy Henry",
+    "Tommy Pham",
+    "Tommy Troy",
+    "Travis Bergen",
+    "Trevor Richards",
+    "Tristin English",
+    "Troy Scribner",
+    "Tucker Barnhart",
+    "Tuffy Gosewisch",
+    "Tyler Clippard",
+    "Tyler Gilbert",
+    "Tyler Holton",
+    "Tyler Locklear",
+    "Tyler Wagner",
+    "Welington Castillo",
+    "Wilmer Difo",
+    "Wilmer Flores",
+    "Wyatt Mathisen",
+    "Yasmany Tomás",
+    "Yilber Díaz",
+    "Yoan López",
+    "Yonny Hernández",
+    "Yoshihisa Hirano",
+    "Zac Curtis",
+    "Zac Gallen",
+    "Zach Davies",
+    "Zack Godley",
+    "Zack Greinke",
+    "Zack Littell",
+    "Óscar Hernández"
+  ]
+}

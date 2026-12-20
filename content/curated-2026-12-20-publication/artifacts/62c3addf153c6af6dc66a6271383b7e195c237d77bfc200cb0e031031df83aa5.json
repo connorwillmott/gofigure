@@ -1,0 +1,324 @@
+{
+  "id": "REQ-NFL-THE-2026-SEASON",
+  "revision": 1,
+  "theme": "The 2026 season",
+  "entity": "player",
+  "entities": "players",
+  "playerCatalog": "drafts/requested-themes-2026-12-19/nfl/catalogs/all-player-names.json",
+  "questions": [
+    {
+      "type": "choice",
+      "answer": "Rushing touchdowns",
+      "rows": [
+        [
+          "",
+          "Jahmyr Gibbs",
+          "17"
+        ],
+        [
+          "",
+          "James Cook",
+          "13"
+        ],
+        [
+          "",
+          "Javonte Williams",
+          "12"
+        ],
+        [
+          "",
+          "Christian McCaffrey",
+          "11"
+        ]
+      ],
+      "year": 2026,
+      "source": "https://github.com/nflverse/nflverse-data/releases/download/stats_player/stats_player_week_2026.csv",
+      "attribution": "nflverse; full regular-season player-game data",
+      "questionNote": "2026 regular season · through Week 14 of 2026",
+      "detail": "2026 regular season · through Week 14 of 2026",
+      "options": [
+        "Rushing touchdowns",
+        "Receiving touchdowns",
+        "Receiving targets",
+        "First downs on catches"
+      ],
+      "statKey": "rushing_tds",
+      "playerIds": [
+        "00-0039139",
+        "00-0037248",
+        "00-0036997",
+        "00-0033280"
+      ],
+      "sourceArtifacts": [
+        "drafts/requested-themes-2026-12-19/sources/nfl/stats_player_week_2026.csv.gz"
+      ],
+      "alternativeStats": {
+        "Receiving touchdowns": [
+          2,
+          1,
+          3,
+          5
+        ],
+        "Receiving targets": [
+          68,
+          27,
+          39,
+          70
+        ],
+        "First downs on catches": [
+          21,
+          8,
+          11,
+          24
+        ]
+      }
+    },
+    {
+      "type": "choice",
+      "answer": "Passing touchdowns",
+      "rows": [
+        [
+          "",
+          "Joe Burrow",
+          "30"
+        ],
+        [
+          "",
+          "Brock Purdy",
+          "29"
+        ],
+        [
+          "",
+          "Dak Prescott",
+          "28"
+        ],
+        [
+          "",
+          "C.J. Stroud",
+          "26"
+        ]
+      ],
+      "year": 2026,
+      "source": "https://github.com/nflverse/nflverse-data/releases/download/stats_player/stats_player_week_2026.csv",
+      "attribution": "nflverse; full regular-season player-game data",
+      "questionNote": "2026 regular season · through Week 14 of 2026",
+      "detail": "2026 regular season · through Week 14 of 2026",
+      "options": [
+        "Passing touchdowns",
+        "Rushing yards",
+        "Pass attempts",
+        "Times sacked"
+      ],
+      "statKey": "passing_tds",
+      "playerIds": [
+        "00-0036442",
+        "00-0037834",
+        "00-0033077",
+        "00-0039163"
+      ],
+      "sourceArtifacts": [
+        "drafts/requested-themes-2026-12-19/sources/nfl/stats_player_week_2026.csv.gz"
+      ],
+      "alternativeStats": {
+        "Rushing yards": [
+          139,
+          260,
+          158,
+          188
+        ],
+        "Pass attempts": [
+          476,
+          352,
+          472,
+          478
+        ],
+        "Times sacked": [
+          28,
+          18,
+          20,
+          28
+        ]
+      }
+    },
+    {
+      "type": "odd-one-out",
+      "answer": "Receiving yards",
+      "rows": [
+        [
+          "",
+          "Jaxon Smith-Njigba",
+          "1,548"
+        ],
+        [
+          "",
+          "CeeDee Lamb",
+          "1,341"
+        ],
+        [
+          "",
+          "Ja'Marr Chase",
+          "1,176"
+        ],
+        [
+          "",
+          "Chris Olave",
+          "1,150"
+        ]
+      ],
+      "year": 2026,
+      "source": "https://github.com/nflverse/nflverse-data/releases/download/stats_player/stats_player_week_2026.csv",
+      "attribution": "nflverse; full regular-season player-game data",
+      "questionNote": "2026 regular season · through Week 14 of 2026",
+      "detail": "2026 regular season · through Week 14 of 2026",
+      "options": [],
+      "statKey": "receiving_yards",
+      "playerIds": [
+        "00-0038543",
+        "00-0036358",
+        "00-0036900",
+        "00-0037239"
+      ],
+      "sourceArtifacts": [
+        "drafts/requested-themes-2026-12-19/sources/nfl/stats_player_week_2026.csv.gz"
+      ],
+      "oddRule": false,
+      "oddOut": {
+        "country": "Christian Watson",
+        "flag": "",
+        "value": "1,132",
+        "rank": 5
+      },
+      "oddThreshold": 1150,
+      "comparisonPrompt": "Who had the fewest?",
+      "comparisonLabel": "Receiving yards · 2026 regular season · through Week 14 of 2026",
+      "comparisonOrderLabel": "Highest to lowest",
+      "comparisonResult": "Christian Watson had the fewest among these five players."
+    },
+    {
+      "type": "ranking",
+      "answer": "Receptions",
+      "rows": [
+        [
+          "",
+          "Trey McBride",
+          "96"
+        ],
+        [
+          "",
+          "Amon-Ra St. Brown",
+          "93"
+        ],
+        [
+          "",
+          "Justin Jefferson",
+          "75"
+        ],
+        [
+          "",
+          "Puka Nacua",
+          "70"
+        ]
+      ],
+      "year": 2026,
+      "source": "https://github.com/nflverse/nflverse-data/releases/download/stats_player/stats_player_week_2026.csv",
+      "attribution": "nflverse; full regular-season player-game data",
+      "questionNote": "2026 regular season · through Week 14 of 2026",
+      "detail": "2026 regular season · through Week 14 of 2026",
+      "options": [],
+      "statKey": "receptions",
+      "playerIds": [
+        "00-0037744",
+        "00-0036963",
+        "00-0036322",
+        "00-0039075"
+      ],
+      "sourceArtifacts": [
+        "drafts/requested-themes-2026-12-19/sources/nfl/stats_player_week_2026.csv.gz"
+      ],
+      "rankingTitle": "Receptions · 2026 regular season · through Week 14 of 2026",
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "type": "country-board",
+      "answer": "Sacks",
+      "rows": [
+        [
+          "",
+          "Boye Mafe",
+          "13.5"
+        ],
+        [
+          "",
+          "David Bailey",
+          "12.5"
+        ],
+        [
+          "",
+          "Greg Rousseau",
+          "12.0"
+        ],
+        [
+          "",
+          "Will Anderson Jr.",
+          "11.5"
+        ],
+        [
+          "",
+          "Carl Granderson",
+          "10.5"
+        ],
+        [
+          "",
+          "Andrew Van Ginkel",
+          "10.0"
+        ],
+        [
+          "",
+          "Jeffery Simmons",
+          "10.0"
+        ],
+        [
+          "",
+          "Mike Green",
+          "10.0"
+        ]
+      ],
+      "year": 2026,
+      "source": "https://github.com/nflverse/nflverse-data/releases/download/stats_player/stats_player_week_2026.csv",
+      "attribution": "nflverse; full regular-season player-game data",
+      "questionNote": "2026 regular season · through Week 14 of 2026",
+      "detail": "2026 regular season · through Week 14 of 2026",
+      "options": [],
+      "statKey": "def_sacks",
+      "playerIds": [
+        "00-0038133",
+        "00-0041026",
+        "00-0036914",
+        "00-0039108",
+        "00-0035402",
+        "00-0035272",
+        "00-0035643",
+        "00-0040722"
+      ],
+      "sourceArtifacts": [
+        "drafts/requested-themes-2026-12-19/sources/nfl/stats_player_week_2026.csv.gz"
+      ],
+      "prompt": "Name five of the top 8 for sacks.",
+      "boardTitle": "Top 8 · sacks · 2026 regular season · through Week 14 of 2026",
+      "boardLimit": 8,
+      "boardContext": "2026 regular season · through Week 14 of 2026",
+      "suggestions": true
+    }
+  ],
+  "aliases": {
+    "to": "terrell owens",
+    "t o": "terrell owens",
+    "cmc": "christian mccaffrey",
+    "megatron": "calvin johnson"
+  }
+}

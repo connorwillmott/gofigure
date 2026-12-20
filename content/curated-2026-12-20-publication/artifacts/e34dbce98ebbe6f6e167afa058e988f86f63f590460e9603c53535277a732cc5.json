@@ -1,0 +1,329 @@
+{
+  "id": "MLB-SEASON-2020",
+  "revision": 2,
+  "theme": "The 2020 Season",
+  "entity": "player",
+  "entities": "players",
+  "playerCatalog": "players/mlb-season-2020.json",
+  "questions": [
+    {
+      "type": "choice",
+      "answer": "Home runs",
+      "rows": [
+        [
+          "",
+          "Aaron Judge",
+          "9"
+        ],
+        [
+          "",
+          "Francisco Lindor",
+          "8"
+        ],
+        [
+          "",
+          "Luis Arraez",
+          "0"
+        ]
+      ],
+      "year": 2020,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=season&group=hitting&season=2020&sportIds=1&gameType=R&limit=5000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "questionNote": "MLB · 2020 regular season",
+      "detail": "MLB · 2020 regular season",
+      "options": [
+        "Home runs",
+        "Stolen bases",
+        "Doubles",
+        "Walks"
+      ],
+      "sourceQuery": "mlb-season-2020-hitting",
+      "statKey": "homeRuns",
+      "playerIds": [
+        592450,
+        596019,
+        650333
+      ],
+      "alternativeStats": {
+        "stolenBases": [
+          0,
+          6,
+          0
+        ],
+        "doubles": [
+          3,
+          13,
+          9
+        ],
+        "baseOnBalls": [
+          10,
+          24,
+          8
+        ]
+      },
+      "sourceArtifact": "drafts/requested-themes-2026-12-19/sources/mlb/mlb-season-2020-hitting.json.gz"
+    },
+    {
+      "type": "choice",
+      "answer": "Saves",
+      "rows": [
+        [
+          "",
+          "Josh Hader",
+          "13"
+        ],
+        [
+          "",
+          "Ryan Helsley",
+          "1"
+        ],
+        [
+          "",
+          "Aaron Nola",
+          "0"
+        ]
+      ],
+      "year": 2020,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=season&group=pitching&season=2020&sportIds=1&gameType=R&limit=5000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "questionNote": "MLB · 2020 regular season",
+      "detail": "MLB · 2020 regular season",
+      "options": [
+        "Saves",
+        "Wins",
+        "Starts",
+        "Losses"
+      ],
+      "sourceQuery": "mlb-season-2020-pitching",
+      "statKey": "p_saves",
+      "playerIds": [
+        623352,
+        664854,
+        605400
+      ],
+      "alternativeStats": {
+        "p_wins": [
+          1,
+          1,
+          5
+        ],
+        "p_gamesStarted": [
+          0,
+          0,
+          12
+        ],
+        "p_losses": [
+          2,
+          1,
+          5
+        ]
+      },
+      "sourceArtifact": "drafts/requested-themes-2026-12-19/sources/mlb/mlb-season-2020-pitching.json.gz"
+    },
+    {
+      "type": "odd-one-out",
+      "answer": "Doubles",
+      "rows": [
+        [
+          "",
+          "Rafael Devers",
+          "16"
+        ],
+        [
+          "",
+          "Manny Machado",
+          "12"
+        ],
+        [
+          "",
+          "Robinson Canó",
+          "9"
+        ],
+        [
+          "",
+          "Nelson Cruz",
+          "6"
+        ]
+      ],
+      "year": 2020,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=season&group=hitting&season=2020&sportIds=1&gameType=R&limit=5000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "questionNote": "MLB · 2020 regular season",
+      "detail": "MLB · 2020 regular season",
+      "options": [],
+      "sourceQuery": "mlb-season-2020-hitting",
+      "statKey": "doubles",
+      "playerIds": [
+        646240,
+        592518,
+        429664,
+        443558
+      ],
+      "oddPrompt": "Who had the fewest?",
+      "oddThreshold": "6",
+      "oddOut": {
+        "country": "Miguel Cabrera",
+        "flag": "",
+        "value": "4",
+        "rank": 5
+      },
+      "oddPlayerId": 408234,
+      "entityPlural": "players",
+      "sourceArtifact": "drafts/requested-themes-2026-12-19/sources/mlb/mlb-season-2020-hitting.json.gz",
+      "comparisonPrompt": "Who had the fewest?",
+      "comparisonOrderLabel": "Highest to lowest"
+    },
+    {
+      "type": "ranking",
+      "answer": "Stolen bases",
+      "rows": [
+        [
+          "",
+          "Bryce Harper",
+          "8"
+        ],
+        [
+          "",
+          "Marcus Semien",
+          "4"
+        ],
+        [
+          "",
+          "Tommy Edman",
+          "2"
+        ],
+        [
+          "",
+          "Josh Reddick",
+          "1"
+        ]
+      ],
+      "year": 2020,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=season&group=hitting&season=2020&sportIds=1&gameType=R&limit=5000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "questionNote": "MLB · 2020 regular season",
+      "detail": "MLB · 2020 regular season",
+      "options": [],
+      "sourceQuery": "mlb-season-2020-hitting",
+      "statKey": "stolenBases",
+      "playerIds": [
+        547180,
+        543760,
+        669242,
+        502210
+      ],
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "rankingTitle": "Stolen bases · MLB · 2020 regular season",
+      "rankingPrompt": "Rank from highest to lowest",
+      "sourceArtifact": "drafts/requested-themes-2026-12-19/sources/mlb/mlb-season-2020-hitting.json.gz"
+    },
+    {
+      "type": "country-board",
+      "answer": "Runs scored",
+      "rows": [
+        [
+          "",
+          "Freddie Freeman",
+          "51",
+          1
+        ],
+        [
+          "",
+          "Fernando Tatis Jr.",
+          "50",
+          2
+        ],
+        [
+          "",
+          "Dansby Swanson",
+          "49",
+          3
+        ],
+        [
+          "",
+          "Mookie Betts",
+          "47",
+          4
+        ],
+        [
+          "",
+          "Ronald Acuña Jr.",
+          "46",
+          5
+        ],
+        [
+          "",
+          "Trea Turner",
+          "46",
+          5
+        ],
+        [
+          "",
+          "José Ramírez",
+          "45",
+          7
+        ],
+        [
+          "",
+          "Tim Anderson",
+          "45",
+          7
+        ]
+      ],
+      "year": 2020,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=season&group=hitting&season=2020&sportIds=1&gameType=R&limit=5000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "questionNote": "MLB · 2020 regular season",
+      "detail": "MLB · 2020 regular season",
+      "options": [],
+      "sourceQuery": "mlb-season-2020-hitting",
+      "statKey": "runs",
+      "playerIds": [
+        518692,
+        665487,
+        621020,
+        605141,
+        660670,
+        607208,
+        608070,
+        641313
+      ],
+      "boardLimit": 8,
+      "boardTitle": "Top 8 MLB players · runs scored · MLB · 2020 regular season",
+      "prompt": "Name up to five of the top 8 MLB players for runs scored in 2020.",
+      "suggestions": false,
+      "entityPlural": "players",
+      "maxGuesses": 5,
+      "boardHintNote": "All ties at the cutoff are included.",
+      "sourceArtifact": "drafts/requested-themes-2026-12-19/sources/mlb/mlb-season-2020-hitting.json.gz"
+    }
+  ],
+  "aliases": {
+    "albert almora": "albert almora jr",
+    "bernardo flores": "bernardo flores jr",
+    "carl edwards": "carl edwards jr",
+    "duane underwood": "duane underwood jr",
+    "dwight smith": "dwight smith jr",
+    "fernando tatis": "fernando tatis jr",
+    "jackie bradley": "jackie bradley jr",
+    "jazz chisholm": "jazz chisholm jr",
+    "lamonte wade": "lamonte wade jr",
+    "lance mccullers": "lance mccullers jr",
+    "lou trivino": "lou trivino iii",
+    "lourdes gurriel": "lourdes gurriel jr",
+    "luis robert": "luis robert jr",
+    "ronald acuna": "ronald acuna jr",
+    "shed long": "shed long jr",
+    "steven souza": "steven souza jr",
+    "vladimir guerrero": "vladimir guerrero jr",
+    "dee gordon": "dee strange gordon",
+    "kike hernandez": "enrique hernandez",
+    "javy baez": "javier baez",
+    "mike stanton": "giancarlo stanton"
+  }
+}

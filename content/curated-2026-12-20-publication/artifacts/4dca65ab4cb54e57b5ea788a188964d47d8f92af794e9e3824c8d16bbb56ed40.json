@@ -1,0 +1,203 @@
+{
+  "checkedAt": "2026-12-20",
+  "stage": "Primary-source replay and exact raw data for two targeted ranking rewrites; not player/browser approval.",
+  "europeanParliament": {
+    "period": "2024–2029 parliamentary term",
+    "primaryGuide": "https://elections.europa.eu/en/how-elections-work/",
+    "primaryLaw": "https://eur-lex.europa.eu/eli/dec/2023/2061/oj/eng",
+    "successfulLawAlternate": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32023D2061",
+    "directEliResult": "Bot-verification page; no source proof inferred from that response. Official CELEX HTML succeeded.",
+    "observed": "Guide lists Germany96 France81 Italy76 Spain61. Decision2023/2061 Article3 explicitly fixes national allocations for2024–2029; Article1 sets a six-seat minimum and96-seat maximum and defines degressive proportionality.",
+    "completeNationalAllocation": {
+      "Belgium": 22,
+      "Bulgaria": 17,
+      "Czechia": 21,
+      "Denmark": 15,
+      "Germany": 96,
+      "Estonia": 7,
+      "Ireland": 14,
+      "Greece": 21,
+      "Spain": 61,
+      "France": 81,
+      "Croatia": 12,
+      "Italy": 76,
+      "Cyprus": 6,
+      "Latvia": 9,
+      "Lithuania": 11,
+      "Luxembourg": 6,
+      "Hungary": 21,
+      "Malta": 6,
+      "Netherlands": 31,
+      "Austria": 20,
+      "Poland": 53,
+      "Portugal": 21,
+      "Romania": 33,
+      "Slovenia": 9,
+      "Slovakia": 15,
+      "Finland": 15,
+      "Sweden": 21
+    },
+    "sum": 720,
+    "selectedOrder": [
+      "Germany",
+      "France",
+      "Italy",
+      "Spain"
+    ]
+  },
+  "foodVitaminC": {
+    "rawFile": "sources/nature/usda-foundation-2026-10-29.zip",
+    "rawFileSha256": "dd414cc9f1a132626bad354ef6655972c78b44aff14f16114dc899708663c579",
+    "member": "FoodData_Central_foundation_food_json_2026-10-29.json",
+    "source": "https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_foundation_food_json_2026-10-29.zip",
+    "recordCount": 424,
+    "definition": "Nutrient1162, Vitamin C total ascorbic acid, mg per100g edible food. All four source descriptions explicitly say raw. No absent nutrient field was converted to zero.",
+    "selectedRecords": [
+      {
+        "fdcId": 2258590,
+        "description": "Peppers, bell, red, raw",
+        "nutrient": {
+          "type": "FoodNutrient",
+          "id": 27791428,
+          "nutrient": {
+            "id": 1162,
+            "number": "401",
+            "name": "Vitamin C, total ascorbic acid",
+            "rank": 6300,
+            "unitName": "mg"
+          },
+          "dataPoints": 9,
+          "foodNutrientDerivation": {
+            "code": "A",
+            "description": "Analytical",
+            "foodNutrientSource": {
+              "id": 1,
+              "code": "1",
+              "description": "Analytical or derived from analytical"
+            }
+          },
+          "max": 220,
+          "min": 116,
+          "median": 130,
+          "amount": 142
+        },
+        "sourceRecordCanonicalSha256": "a655c6abba8cdf03fb092f1f5ee81256995f3e0a18d758dac64fa2e0186aaf7b"
+      },
+      {
+        "fdcId": 747447,
+        "description": "Broccoli, raw",
+        "nutrient": {
+          "type": "FoodNutrient",
+          "id": 8524331,
+          "nutrient": {
+            "id": 1162,
+            "number": "401",
+            "name": "Vitamin C, total ascorbic acid",
+            "rank": 6300,
+            "unitName": "mg"
+          },
+          "dataPoints": 5,
+          "foodNutrientDerivation": {
+            "code": "A",
+            "description": "Analytical",
+            "foodNutrientSource": {
+              "id": 1,
+              "code": "1",
+              "description": "Analytical or derived from analytical"
+            }
+          },
+          "max": 105,
+          "min": 56.7,
+          "median": 99.3,
+          "amount": 91.3
+        },
+        "sourceRecordCanonicalSha256": "c7a666daf699a55797ff66cbf2cb9801c18b2e06332671f23ccde044793a3085"
+      },
+      {
+        "fdcId": 746771,
+        "description": "Oranges, raw, navels",
+        "nutrient": {
+          "type": "FoodNutrient",
+          "id": 8515059,
+          "nutrient": {
+            "id": 1162,
+            "number": "401",
+            "name": "Vitamin C, total ascorbic acid",
+            "rank": 6300,
+            "unitName": "mg"
+          },
+          "dataPoints": 8,
+          "foodNutrientDerivation": {
+            "code": "A",
+            "description": "Analytical",
+            "foodNutrientSource": {
+              "id": 1,
+              "code": "1",
+              "description": "Analytical or derived from analytical"
+            }
+          },
+          "max": 65.6,
+          "min": 51.8,
+          "median": 58.0,
+          "amount": 59.1
+        },
+        "sourceRecordCanonicalSha256": "9bb72cd79f8a78fc0f63c70cdb11bba2984f0ae8065a12060d1b0d4937a77a82"
+      },
+      {
+        "fdcId": 2346407,
+        "description": "Cabbage, green, raw",
+        "nutrient": {
+          "type": "FoodNutrient",
+          "id": 28912093,
+          "nutrient": {
+            "id": 1162,
+            "number": "401",
+            "name": "Vitamin C, total ascorbic acid",
+            "rank": 6300,
+            "unitName": "mg"
+          },
+          "dataPoints": 8,
+          "foodNutrientDerivation": {
+            "code": "A",
+            "description": "Analytical",
+            "foodNutrientSource": {
+              "id": 1,
+              "code": "1",
+              "description": "Analytical or derived from analytical"
+            }
+          },
+          "max": 56.3,
+          "min": 34.8,
+          "median": 39.6,
+          "amount": 40.3
+        },
+        "sourceRecordCanonicalSha256": "88bec4819f0243de72ad7ada9f6f4f9295e66f3e19892710d4757adc41d70b8f"
+      }
+    ],
+    "ratioPepperToOrange": 2.4027072758037225,
+    "tidbitSources": [
+      {
+        "url": "https://ods.od.nih.gov/factsheets/VitaminC-Consumer/",
+        "observation": "NIH consumer sheet says the body needs vitamin C to make collagen. Freshly read; no health recommendation is made."
+      },
+      {
+        "url": "https://www.gelatine.org/en/gelatine/manufacturing.html",
+        "observation": "Existing first-round primary source identifies gelatin as derived from animal collagen; the new tidbit connects the nutrient role to that same structural protein."
+      }
+    ]
+  },
+  "noveltyScreen": {
+    "publicReference": "drafts/requested-themes-2026-12-19/review/current-catalog-reference.json",
+    "publicReferenceSha256": "fe41a5c044de02ee68354c37a0820e473751e2a8e8c0ffaab3ee5679660fb756",
+    "publicQueuedRounds": 995,
+    "librarySnapshots": 2200,
+    "rejectedCandidate": "Dietary fibre per100g repeats published NAT-912 Q4, Fibre in100g raw fruit; it was not used.",
+    "vitaminCReferenceMatch": "Vitamin C appears only as a wrong option in current NAT-912 Q1. The actual played/queued correct measure there is calories; current NAT-912 Q5 is fresh-fruit availability.",
+    "archivedReuse": "Unused library new-domains/NAT-912/5 is an older vitamin-C fruit board, replaced before the actual current calendar version. Reusing its broad unused property once is permitted; this new round instead uses explicit raw vegetables/fruit and fresh Foundation values. No current final round uses vitamin-C quantity as its task.",
+    "parliamentSearch": "No parliamentary-seat/MEP task found in995reference rounds or existing final payloads. Institutional History accession dates are deliberately removed from this EU round."
+  },
+  "limitations": [
+    "The saved raw USDA ZIP is a full retained primary artifact. The fresh web primary observations above are recorded as paraphrases, not a newly downloaded full HTML cache.",
+    "Seat totals are national allocations for the term, independent of party results or vacancies. Food values are reference foods rather than universal values for every cultivar or storage condition."
+  ]
+}

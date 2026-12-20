@@ -1,0 +1,1441 @@
+{
+  "id": "requested/world/the-olympics/2026",
+  "created": "2026-12-19",
+  "game": "country",
+  "theme": "The Olympics",
+  "publication": "Private draft only; not scheduled or published",
+  "status": {
+    "data": "Author source extraction and replay recorded below; independent factual review not performed",
+    "schema": "Passed author-run current World shape, actual catalog and canonical matcher checks. Familiar alias holds are separate.",
+    "editorial": "Author self-review only",
+    "independent": "not performed",
+    "ui": "Root-owned current UI integration; not performed by this author"
+  },
+  "rounds": {
+    "1": {
+      "sourceFile": "paris-medal-records.json",
+      "publisher": "French Ministry responsible for Sports",
+      "rawRecordCount": 1044,
+      "goldRecordCount": 329,
+      "period": "Paris2024",
+      "records": [
+        {
+          "code": "UZ",
+          "noc": "UZB",
+          "subject": "Uzbekistan",
+          "raw_value": 8
+        },
+        {
+          "code": "HU",
+          "noc": "HUN",
+          "subject": "Hungary",
+          "raw_value": 6
+        },
+        {
+          "code": "KE",
+          "noc": "KEN",
+          "subject": "Kenya",
+          "raw_value": 4
+        },
+        {
+          "code": "BR",
+          "noc": "BRA",
+          "subject": "Brazil",
+          "raw_value": 3
+        },
+        {
+          "code": "CU",
+          "noc": "CUB",
+          "subject": "Cuba",
+          "raw_value": 2
+        },
+        {
+          "code": "IE",
+          "noc": "IRL",
+          "subject": "Ireland",
+          "raw_value": 4
+        },
+        {
+          "code": "ES",
+          "noc": "ESP",
+          "subject": "Spain",
+          "raw_value": 5
+        },
+        {
+          "code": "NZ",
+          "noc": "NZL",
+          "subject": "New Zealand",
+          "raw_value": 10
+        },
+        {
+          "code": "NO",
+          "noc": "NOR",
+          "subject": "Norway",
+          "raw_value": 4
+        },
+        {
+          "code": "SE",
+          "noc": "SWE",
+          "subject": "Sweden",
+          "raw_value": 4
+        }
+      ],
+      "fullCountryGoldCounts": {
+        "JPN": 20,
+        "AUS": 18,
+        "CHN": 40,
+        "GRE": 1,
+        "RSA": 1,
+        "USA": 40,
+        "NED": 15,
+        "AZE": 2,
+        "CAN": 9,
+        "KOR": 13,
+        "FRA": 16,
+        "ITA": 12,
+        "POL": 1,
+        "CUB": 2,
+        "DEN": 2,
+        "GBR": 14,
+        "BEL": 3,
+        "KEN": 4,
+        "GER": 12,
+        "NZL": 10,
+        "EGY": 1,
+        "IRI": 3,
+        "BRN": 2,
+        "ROU": 3,
+        "GEO": 3,
+        "UZB": 8,
+        "BUL": 3,
+        "UKR": 3,
+        "SWE": 4,
+        "HUN": 6,
+        "PAK": 1,
+        "TPE": 2,
+        "DOM": 1,
+        "JAM": 1,
+        "BRA": 3,
+        "PHI": 2,
+        "SLO": 2,
+        "POR": 1,
+        "ESP": 5,
+        "SRB": 3,
+        "IRL": 4,
+        "NOR": 4,
+        "CZE": 3,
+        "CRO": 2,
+        "ETH": 1,
+        "DMA": 1,
+        "KAZ": 1,
+        "INA": 2,
+        "HKG": 2,
+        "LCA": 1,
+        "MAR": 1,
+        "THA": 1,
+        "ARG": 1,
+        "ISR": 1,
+        "TUN": 1,
+        "GUA": 1,
+        "ALG": 2,
+        "ECU": 1,
+        "BOT": 1,
+        "AIN": 1,
+        "CHI": 1,
+        "UGA": 1,
+        "SUI": 1,
+        "AUT": 2
+      },
+      "scope": "One record per medal-event award; no team-athlete multiplication. Source medal_date field is not used because its date presentation is not needed for this comparison."
+    },
+    "2": {
+      "sourceFile": "paris-athlete-roster.json",
+      "metadataFile": "paris-gouv-metadata.json",
+      "publisher": "French Ministry responsible for Sports",
+      "rawEntryRows": 12625,
+      "distinctPeople": 10697,
+      "deduplicationKey": [
+        "national_olympic_committee",
+        "preferred_family_name",
+        "preferred_given_name",
+        "date_of_birth"
+      ],
+      "genderConflictCount": 0,
+      "records": [
+        {
+          "code": "NG",
+          "noc": "NGR",
+          "subject": "Nigeria",
+          "women": 62,
+          "men": 23,
+          "uniqueEnteredAthletes": 85,
+          "raw_value": 72.94117647058823
+        },
+        {
+          "code": "QA",
+          "noc": "QAT",
+          "subject": "Qatar",
+          "women": 1,
+          "men": 13,
+          "uniqueEnteredAthletes": 14,
+          "raw_value": 7.142857142857143
+        },
+        {
+          "code": "BR",
+          "noc": "BRA",
+          "subject": "Brazil",
+          "women": 153,
+          "men": 122,
+          "uniqueEnteredAthletes": 275,
+          "raw_value": 55.63636363636363
+        },
+        {
+          "code": "IN",
+          "noc": "IND",
+          "subject": "India",
+          "women": 45,
+          "men": 65,
+          "uniqueEnteredAthletes": 110,
+          "raw_value": 40.90909090909091
+        },
+        {
+          "code": "IR",
+          "noc": "IRI",
+          "subject": "Iran",
+          "women": 11,
+          "men": 29,
+          "uniqueEnteredAthletes": 40,
+          "raw_value": 27.5
+        },
+        {
+          "code": "MX",
+          "noc": "MEX",
+          "subject": "Mexico",
+          "women": 62,
+          "men": 44,
+          "uniqueEnteredAthletes": 106,
+          "raw_value": 58.490566037735846
+        },
+        {
+          "code": "PK",
+          "noc": "PAK",
+          "subject": "Pakistan",
+          "women": 3,
+          "men": 4,
+          "uniqueEnteredAthletes": 7,
+          "raw_value": 42.857142857142854
+        },
+        {
+          "code": "EG",
+          "noc": "EGY",
+          "subject": "Egypt",
+          "women": 51,
+          "men": 97,
+          "uniqueEnteredAthletes": 148,
+          "raw_value": 34.45945945945946
+        },
+        {
+          "code": "AU",
+          "noc": "AUS",
+          "subject": "Australia",
+          "women": 255,
+          "men": 202,
+          "uniqueEnteredAthletes": 457,
+          "raw_value": 55.798687089715536
+        },
+        {
+          "code": "IE",
+          "noc": "IRL",
+          "subject": "Ireland",
+          "women": 64,
+          "men": 69,
+          "uniqueEnteredAthletes": 133,
+          "raw_value": 48.1203007518797
+        }
+      ],
+      "allNocCounts": {
+        "EGY": {
+          "M": 97,
+          "F": 51
+        },
+        "EOR": {
+          "M": 24,
+          "F": 13
+        },
+        "ERI": {
+          "M": 8,
+          "F": 3
+        },
+        "ESP": {
+          "M": 190,
+          "F": 190
+        },
+        "EST": {
+          "M": 16,
+          "F": 8
+        },
+        "ETH": {
+          "M": 16,
+          "F": 16
+        },
+        "FIJ": {
+          "M": 17,
+          "F": 16
+        },
+        "FIN": {
+          "M": 23,
+          "F": 33
+        },
+        "FRA": {
+          "M": 289,
+          "F": 281
+        },
+        "CHN": {
+          "F": 255,
+          "M": 131
+        },
+        "CIV": {
+          "F": 9,
+          "M": 4
+        },
+        "CMR": {
+          "M": 2,
+          "F": 4
+        },
+        "COD": {
+          "F": 3,
+          "M": 3
+        },
+        "COL": {
+          "M": 37,
+          "F": 50
+        },
+        "CPV": {
+          "F": 3,
+          "M": 4
+        },
+        "CRC": {
+          "F": 3,
+          "M": 3
+        },
+        "CRO": {
+          "M": 58,
+          "F": 15
+        },
+        "CUB": {
+          "M": 34,
+          "F": 26
+        },
+        "CYP": {
+          "F": 9,
+          "M": 6
+        },
+        "CZE": {
+          "M": 61,
+          "F": 49
+        },
+        "DEN": {
+          "F": 67,
+          "M": 53
+        },
+        "DJI": {
+          "M": 5,
+          "F": 2
+        },
+        "DMA": {
+          "M": 2,
+          "F": 2
+        },
+        "DOM": {
+          "M": 33,
+          "F": 24
+        },
+        "ECU": {
+          "M": 16,
+          "F": 24
+        },
+        "AUS": {
+          "F": 255,
+          "M": 202
+        },
+        "AUT": {
+          "F": 37,
+          "M": 44
+        },
+        "AZE": {
+          "M": 28,
+          "F": 20
+        },
+        "BAH": {
+          "M": 10,
+          "F": 8
+        },
+        "BAN": {
+          "F": 1,
+          "M": 4
+        },
+        "BAR": {
+          "F": 2,
+          "M": 2
+        },
+        "BDI": {
+          "F": 3,
+          "M": 3
+        },
+        "BEL": {
+          "M": 83,
+          "F": 82
+        },
+        "BEN": {
+          "M": 3,
+          "F": 2
+        },
+        "BER": {
+          "M": 4,
+          "F": 4
+        },
+        "BHU": {
+          "F": 1,
+          "M": 2
+        },
+        "BIH": {
+          "M": 2,
+          "F": 3
+        },
+        "BOT": {
+          "M": 11,
+          "F": 2
+        },
+        "BRA": {
+          "M": 122,
+          "F": 153
+        },
+        "GAB": {
+          "F": 3,
+          "M": 2
+        },
+        "GAM": {
+          "M": 4,
+          "F": 3
+        },
+        "GBR": {
+          "M": 155,
+          "F": 171
+        },
+        "GEO": {
+          "M": 21,
+          "F": 7
+        },
+        "GEQ": {
+          "F": 1,
+          "M": 2
+        },
+        "GER": {
+          "F": 210,
+          "M": 218
+        },
+        "GHA": {
+          "F": 2,
+          "M": 6
+        },
+        "GRE": {
+          "F": 41,
+          "M": 59
+        },
+        "GRN": {
+          "M": 4,
+          "F": 2
+        },
+        "GUA": {
+          "F": 6,
+          "M": 10
+        },
+        "GUI": {
+          "F": 5,
+          "M": 18
+        },
+        "ITA": {
+          "F": 184,
+          "M": 195
+        },
+        "IVB": {
+          "M": 3,
+          "F": 1
+        },
+        "JAM": {
+          "M": 32,
+          "F": 31
+        },
+        "JOR": {
+          "M": 9,
+          "F": 3
+        },
+        "JPN": {
+          "M": 218,
+          "F": 191
+        },
+        "KAZ": {
+          "M": 53,
+          "F": 25
+        },
+        "KEN": {
+          "M": 38,
+          "F": 32
+        },
+        "KGZ": {
+          "F": 5,
+          "M": 11
+        },
+        "KIR": {
+          "F": 1,
+          "M": 2
+        },
+        "KOR": {
+          "F": 76,
+          "M": 65
+        },
+        "KOS": {
+          "F": 7,
+          "M": 2
+        },
+        "KSA": {
+          "M": 6,
+          "F": 3
+        },
+        "KUW": {
+          "M": 5,
+          "F": 4
+        },
+        "LAO": {
+          "F": 3,
+          "M": 1
+        },
+        "LAT": {
+          "M": 16,
+          "F": 13
+        },
+        "LBA": {
+          "M": 5,
+          "F": 1
+        },
+        "LBN": {
+          "M": 5,
+          "F": 4
+        },
+        "LBR": {
+          "M": 5,
+          "F": 3
+        },
+        "LCA": {
+          "M": 3,
+          "F": 1
+        },
+        "LTU": {
+          "F": 24,
+          "M": 27
+        },
+        "LUX": {
+          "M": 7,
+          "F": 6
+        },
+        "MAD": {
+          "F": 4,
+          "M": 3
+        },
+        "MAR": {
+          "M": 42,
+          "F": 18
+        },
+        "MAS": {
+          "F": 13,
+          "M": 13
+        },
+        "MDA": {
+          "F": 12,
+          "M": 14
+        },
+        "MDV": {
+          "F": 3,
+          "M": 2
+        },
+        "MEX": {
+          "F": 62,
+          "M": 44
+        },
+        "AFG": {
+          "F": 3,
+          "M": 3
+        },
+        "AIN": {
+          "F": 17,
+          "M": 15
+        },
+        "ALB": {
+          "M": 5,
+          "F": 3
+        },
+        "ALG": {
+          "M": 27,
+          "F": 17
+        },
+        "ANG": {
+          "F": 16,
+          "M": 8
+        },
+        "ANT": {
+          "F": 2,
+          "M": 3
+        },
+        "ARG": {
+          "M": 103,
+          "F": 33
+        },
+        "ARM": {
+          "F": 2,
+          "M": 13
+        },
+        "ARU": {
+          "F": 2,
+          "M": 4
+        },
+        "NED": {
+          "M": 111,
+          "F": 164
+        },
+        "NEP": {
+          "F": 4,
+          "M": 3
+        },
+        "NGR": {
+          "M": 23,
+          "F": 62
+        },
+        "NIG": {
+          "F": 2,
+          "M": 5
+        },
+        "NOR": {
+          "M": 56,
+          "F": 49
+        },
+        "NZL": {
+          "M": 98,
+          "F": 97
+        },
+        "PAK": {
+          "M": 4,
+          "F": 3
+        },
+        "PAN": {
+          "F": 5,
+          "M": 3
+        },
+        "PAR": {
+          "M": 22,
+          "F": 6
+        },
+        "PER": {
+          "M": 8,
+          "F": 16
+        },
+        "PHI": {
+          "F": 15,
+          "M": 7
+        },
+        "PLE": {
+          "F": 2,
+          "M": 6
+        },
+        "PLW": {
+          "F": 2,
+          "M": 1
+        },
+        "PNG": {
+          "F": 2,
+          "M": 5
+        },
+        "POL": {
+          "M": 96,
+          "F": 115
+        },
+        "UGA": {
+          "M": 12,
+          "F": 13
+        },
+        "UKR": {
+          "M": 71,
+          "F": 68
+        },
+        "URU": {
+          "M": 21,
+          "F": 4
+        },
+        "USA": {
+          "M": 278,
+          "F": 315
+        },
+        "UZB": {
+          "M": 54,
+          "F": 31
+        },
+        "VEN": {
+          "F": 14,
+          "M": 17
+        },
+        "VIE": {
+          "F": 12,
+          "M": 4
+        },
+        "VIN": {
+          "M": 2,
+          "F": 2
+        },
+        "YEM": {
+          "M": 3,
+          "F": 1
+        },
+        "ZAM": {
+          "M": 8,
+          "F": 20
+        },
+        "ZIM": {
+          "M": 5,
+          "F": 2
+        },
+        "SWE": {
+          "M": 57,
+          "F": 60
+        },
+        "SYR": {
+          "M": 5,
+          "F": 1
+        },
+        "TAN": {
+          "F": 3,
+          "M": 4
+        },
+        "TGA": {
+          "M": 2,
+          "F": 2
+        },
+        "THA": {
+          "M": 23,
+          "F": 28
+        },
+        "TJK": {
+          "M": 11,
+          "F": 3
+        },
+        "TOG": {
+          "M": 2,
+          "F": 3
+        },
+        "TPE": {
+          "M": 26,
+          "F": 34
+        },
+        "TTO": {
+          "M": 10,
+          "F": 7
+        },
+        "TUN": {
+          "M": 12,
+          "F": 14
+        },
+        "TUR": {
+          "M": 47,
+          "F": 53
+        },
+        "TUV": {
+          "M": 1,
+          "F": 1
+        },
+        "UAE": {
+          "M": 9,
+          "F": 4
+        },
+        "GUY": {
+          "F": 3,
+          "M": 2
+        },
+        "HKG": {
+          "F": 18,
+          "M": 16
+        },
+        "HON": {
+          "M": 3,
+          "F": 1
+        },
+        "HUN": {
+          "M": 87,
+          "F": 82
+        },
+        "INA": {
+          "M": 16,
+          "F": 13
+        },
+        "IND": {
+          "M": 65,
+          "F": 45
+        },
+        "IRI": {
+          "M": 29,
+          "F": 11
+        },
+        "MGL": {
+          "F": 18,
+          "M": 14
+        },
+        "MHL": {
+          "F": 2,
+          "M": 2
+        },
+        "MKD": {
+          "M": 4,
+          "F": 2
+        },
+        "MLI": {
+          "M": 21,
+          "F": 2
+        },
+        "MLT": {
+          "M": 3,
+          "F": 2
+        },
+        "MNE": {
+          "M": 16,
+          "F": 3
+        },
+        "MON": {
+          "M": 3,
+          "F": 3
+        },
+        "MOZ": {
+          "F": 4,
+          "M": 3
+        },
+        "MRI": {
+          "M": 7,
+          "F": 6
+        },
+        "MTN": {
+          "F": 1,
+          "M": 1
+        },
+        "MYA": {
+          "M": 1,
+          "F": 1
+        },
+        "NCA": {
+          "F": 6,
+          "M": 1
+        },
+        "BRN": {
+          "M": 6,
+          "F": 8
+        },
+        "BUL": {
+          "M": 21,
+          "F": 25
+        },
+        "BUR": {
+          "M": 5,
+          "F": 3
+        },
+        "CAN": {
+          "M": 123,
+          "F": 191
+        },
+        "CAY": {
+          "F": 2,
+          "M": 2
+        },
+        "CHA": {
+          "F": 1,
+          "M": 2
+        },
+        "CHI": {
+          "M": 30,
+          "F": 18
+        },
+        "IRL": {
+          "M": 69,
+          "F": 64
+        },
+        "IRQ": {
+          "M": 21
+        },
+        "ISR": {
+          "M": 54,
+          "F": 33
+        },
+        "ISV": {
+          "M": 4,
+          "F": 1
+        },
+        "POR": {
+          "F": 36,
+          "M": 36
+        },
+        "PRK": {
+          "M": 4,
+          "F": 10
+        },
+        "PUR": {
+          "M": 27,
+          "F": 24
+        },
+        "QAT": {
+          "M": 13,
+          "F": 1
+        },
+        "ROU": {
+          "M": 51,
+          "F": 55
+        },
+        "RSA": {
+          "M": 74,
+          "F": 60
+        },
+        "RWA": {
+          "M": 3,
+          "F": 5
+        },
+        "SAM": {
+          "M": 20,
+          "F": 4
+        },
+        "SEN": {
+          "F": 4,
+          "M": 7
+        },
+        "SGP": {
+          "M": 7,
+          "F": 16
+        },
+        "SLE": {
+          "F": 3,
+          "M": 1
+        },
+        "SLO": {
+          "F": 44,
+          "M": 46
+        },
+        "SMR": {
+          "F": 3,
+          "M": 2
+        },
+        "SOM": {
+          "M": 1
+        },
+        "SRB": {
+          "F": 43,
+          "M": 69
+        },
+        "STP": {
+          "F": 2,
+          "M": 1
+        },
+        "SUI": {
+          "M": 65,
+          "F": 61
+        },
+        "SUR": {
+          "M": 4,
+          "F": 1
+        },
+        "SVK": {
+          "M": 14,
+          "F": 14
+        },
+        "SKN": {
+          "F": 1,
+          "M": 2
+        },
+        "SRI": {
+          "M": 3,
+          "F": 3
+        },
+        "SSD": {
+          "M": 13,
+          "F": 1
+        },
+        "SUD": {
+          "M": 3,
+          "F": 1
+        },
+        "SWZ": {
+          "M": 2,
+          "F": 1
+        },
+        "TKM": {
+          "M": 3,
+          "F": 3
+        },
+        "TLS": {
+          "M": 2,
+          "F": 2
+        },
+        "VAN": {
+          "F": 4,
+          "M": 2
+        },
+        "GBS": {
+          "M": 6
+        },
+        "GUM": {
+          "F": 7,
+          "M": 1
+        },
+        "HAI": {
+          "M": 4,
+          "F": 3
+        },
+        "ISL": {
+          "M": 2,
+          "F": 3
+        },
+        "BOL": {
+          "M": 2,
+          "F": 2
+        },
+        "BRU": {
+          "M": 2,
+          "F": 1
+        },
+        "CAF": {
+          "F": 2,
+          "M": 2
+        },
+        "COM": {
+          "M": 3,
+          "F": 1
+        },
+        "CGO": {
+          "F": 2,
+          "M": 2
+        },
+        "NAM": {
+          "F": 2,
+          "M": 2
+        },
+        "FSM": {
+          "M": 2,
+          "F": 1
+        },
+        "ESA": {
+          "M": 6,
+          "F": 1
+        },
+        "LIE": {
+          "M": 1
+        },
+        "AND": {
+          "M": 1,
+          "F": 1
+        },
+        "ASA": {
+          "M": 1,
+          "F": 1
+        },
+        "NRU": {
+          "M": 1
+        },
+        "BIZ": {
+          "M": 1
+        },
+        "CAM": {
+          "M": 2,
+          "F": 1
+        },
+        "SEY": {
+          "M": 2,
+          "F": 1
+        },
+        "SOL": {
+          "F": 2
+        },
+        "COK": {
+          "F": 1,
+          "M": 1
+        },
+        "OMA": {
+          "M": 3,
+          "F": 1
+        },
+        "LES": {
+          "M": 1,
+          "F": 2
+        },
+        "MAW": {
+          "M": 1,
+          "F": 2
+        }
+      },
+      "scope": "Registered Olympic entry list, not actual starter/finisher counts; includes repeated event rows before deduplication. Dataset title mentions Paralympic, but actual file sport codes match Olympic sports; no Para codes used."
+    },
+    "3": {
+      "sourceFiles": [
+        "olympics-official-web-cache-a.txt",
+        "olympics-official-web-cache-b.txt",
+        "olympics-official-web-cache-c.txt"
+      ],
+      "source": "https://stillmed.olympics.com/media/Documents/Olympic-Games/Factsheets/The-Games-of-the-Olympiad.pdf",
+      "completeSummerHostCountryLabels": [
+        [
+          "GR",
+          "Greece"
+        ],
+        [
+          "FR",
+          "France"
+        ],
+        [
+          "US",
+          "United States"
+        ],
+        [
+          "GB",
+          "United Kingdom"
+        ],
+        [
+          "SE",
+          "Sweden"
+        ],
+        [
+          "BE",
+          "Belgium"
+        ],
+        [
+          "NL",
+          "Netherlands"
+        ],
+        [
+          "DE",
+          "Germany"
+        ],
+        [
+          "FI",
+          "Finland"
+        ],
+        [
+          "AU",
+          "Australia"
+        ],
+        [
+          "IT",
+          "Italy"
+        ],
+        [
+          "JP",
+          "Japan"
+        ],
+        [
+          "MX",
+          "Mexico"
+        ],
+        [
+          "CA",
+          "Canada"
+        ],
+        [
+          "USSR",
+          "USSR"
+        ],
+        [
+          "KR",
+          "South Korea"
+        ],
+        [
+          "ES",
+          "Spain"
+        ],
+        [
+          "CN",
+          "China"
+        ],
+        [
+          "BR",
+          "Brazil"
+        ]
+      ],
+      "exception": "Portugal"
+    },
+    "4": {
+      "sourceFiles": [
+        "football-players-rule.html",
+        "olympic-sports-rules-primary-cache.txt",
+        "handball-elalto-primary-search.txt"
+      ],
+      "records": [
+        {
+          "subject": "Football",
+          "raw_value": 11,
+          "unit": "players per full team in play",
+          "source": "https://www.theifab.com/laws/latest/the-players/"
+        },
+        {
+          "subject": "Indoor handball",
+          "raw_value": 7,
+          "unit": "players per full team in play",
+          "source": "https://www.olympics.com/ioc/news/handball-game-rules-regulations-how-to-play"
+        },
+        {
+          "subject": "Indoor volleyball",
+          "raw_value": 6,
+          "unit": "players per full team in play",
+          "source": "https://www.fivb.com/volleyball/the-game/basic-rules/"
+        },
+        {
+          "subject": "Basketball",
+          "raw_value": 5,
+          "unit": "players per full team in play",
+          "source": "https://about.fiba.basketball/en/our-sport/basketball"
+        }
+      ],
+      "scope": "Standard indoor/team versions represented atParis2024; no historical outdoor11-player handball or3x3 basketball."
+    },
+    "5": {
+      "sourceFiles": [
+        "olympics-official-web-cache-a.txt",
+        "olympics-official-web-cache-b.txt",
+        "olympics-official-web-cache-c.txt"
+      ],
+      "sources": [
+        "https://stillmed.olympics.com/media/Documents/Olympic-Games/Factsheets/The-Games-of-the-Olympiad.pdf",
+        "https://stillmed.olympics.com/media/Documents/Olympic-Games/Factsheets/The-Olympic-Winter-Games.pdf"
+      ],
+      "sourcePublicationDates": [
+        "Summer:30March2026",
+        "Winter:16July2026"
+      ],
+      "completeSummerHostCountries": [
+        [
+          "GR",
+          "Greece"
+        ],
+        [
+          "FR",
+          "France"
+        ],
+        [
+          "US",
+          "United States"
+        ],
+        [
+          "GB",
+          "United Kingdom"
+        ],
+        [
+          "SE",
+          "Sweden"
+        ],
+        [
+          "BE",
+          "Belgium"
+        ],
+        [
+          "NL",
+          "Netherlands"
+        ],
+        [
+          "DE",
+          "Germany"
+        ],
+        [
+          "FI",
+          "Finland"
+        ],
+        [
+          "AU",
+          "Australia"
+        ],
+        [
+          "IT",
+          "Italy"
+        ],
+        [
+          "JP",
+          "Japan"
+        ],
+        [
+          "MX",
+          "Mexico"
+        ],
+        [
+          "CA",
+          "Canada"
+        ],
+        [
+          "USSR",
+          "USSR"
+        ],
+        [
+          "KR",
+          "South Korea"
+        ],
+        [
+          "ES",
+          "Spain"
+        ],
+        [
+          "CN",
+          "China"
+        ],
+        [
+          "BR",
+          "Brazil"
+        ]
+      ],
+      "completeWinterHostCountries": [
+        [
+          "FR",
+          "France"
+        ],
+        [
+          "CH",
+          "Switzerland"
+        ],
+        [
+          "US",
+          "United States"
+        ],
+        [
+          "DE",
+          "Germany"
+        ],
+        [
+          "NO",
+          "Norway"
+        ],
+        [
+          "IT",
+          "Italy"
+        ],
+        [
+          "AT",
+          "Austria"
+        ],
+        [
+          "JP",
+          "Japan"
+        ],
+        [
+          "YUG",
+          "Yugoslavia"
+        ],
+        [
+          "CA",
+          "Canada"
+        ],
+        [
+          "RU",
+          "Russia"
+        ],
+        [
+          "KR",
+          "South Korea"
+        ],
+        [
+          "CN",
+          "China"
+        ]
+      ],
+      "formula": "Intersection of the complete host-country designation sets; only Games actuallyheld through2026",
+      "resultCount": 8,
+      "members": [
+        [
+          "US",
+          "United States",
+          "Both seasons",
+          "North America"
+        ],
+        [
+          "FR",
+          "France",
+          "Both seasons",
+          "Europe"
+        ],
+        [
+          "DE",
+          "Germany",
+          "Both seasons",
+          "Europe"
+        ],
+        [
+          "IT",
+          "Italy",
+          "Both seasons",
+          "Europe"
+        ],
+        [
+          "JP",
+          "Japan",
+          "Both seasons",
+          "Asia"
+        ],
+        [
+          "CA",
+          "Canada",
+          "Both seasons",
+          "North America"
+        ],
+        [
+          "KR",
+          "South Korea",
+          "Both seasons",
+          "Asia"
+        ],
+        [
+          "CN",
+          "China",
+          "Both seasons",
+          "Asia"
+        ]
+      ],
+      "originalBriefCorrection": "Original seven-country hypothesis omittedSouthKorea; corrected to eight after complete IOC host comparison.",
+      "historicalScope": "USSR and Russia separate;1936Germany follows source label.1956Stockholm equestrian hosting does not change qualifying set."
+    }
+  },
+  "selfReview": {
+    "themeFit": "All five rounds concern Olympic competition, delegation composition, host history, sport formats, and both-season host-country recall.",
+    "opener1Clue": "Small gold counts contrast with much larger entered-athlete delegations. Kenya’s four golds all in athletics distinguish gold medals from sports with a medal.",
+    "opener2Clue": "Nigeria’s majority-women delegation versus Qatar’s one woman is a participation-composition observation, distinct from performance. A very high Nigeria figure cannot be its medal-winning share; Nigeria won noParis2024medals.",
+    "secondMCIsFiller": false,
+    "fourRoundsBetter": "Both MCs add different observations. The first is a more straightforward medal-count pattern; judge a four-round removal only after independent play.",
+    "rankingDecision": "Football11 and basketball5 anchor the ends; handball7 versus volleyball6 creates the real middle decision without requiring exact historical dates.",
+    "boardStarts": [
+      "United States",
+      "France",
+      "Japan"
+    ],
+    "harderFifth": "Canada/Italy/Germany/SouthKorea/China supply several legitimate fifth paths; not tested with players.",
+    "temptingMiss": "Switzerland or Norway",
+    "earlyBoardCountryMentions": [],
+    "holds": [
+      "Independent factual/editorial and actual UI review pending.",
+      "Entry-list scope must remain explicit; do not relabel Q2 as actual competed-athlete totals.",
+      "Country labels in host board are historical IOC labels, not all locations merged into today’s borders.",
+      "Q3 Summer-host question is deliberately approachable."
+    ],
+    "roundByRoundCriticalPass": [
+      "Q1 single-digit national gold totals differ from full delegation counts; Kenya and Uzbekistan provide familiar athletics/combat-sport routes.",
+      "Q2 women’s share contrasts Qatar/Nigeria and reflects delegation composition, not dates. It requires reasoning about a registration list, not exact personal statistics.",
+      "Summer-host exception Portugal is accessible; four positive members have familiar Olympic cities.",
+      "Football11 anchors one end; handball7 versus volleyball6 is the real middle choice. Basketball5 can also be an easy anchor.",
+      "Both-season host countries are familiar enough for starts, but winter-only Switzerland/Norway are tempting misses. SouthKorea is the often-forgotten eighth; Russia/USSR labels must be stated before guessing."
+    ]
+  },
+  "payloadSha256": "6a386328555fe20b49d1794c5e4e9100014b6294b7ed79538c43eccc892d0101",
+  "copyPolish": "polish_additional.py: publisher names and player-facing copy; source extraction and answer data retained.",
+  "novelty": {
+    "decision": "Different actual questions from scheduled History Olympic Games.",
+    "matches": "History HIS-912 on15December uses historical athlete totals, first women’s city, hemisphere hosts,1960s/70s athlete totals and first ten Summer host cities. This uses Paris2024 golds/women registrations, Summer host countries, team sizes and both-season host-country intersection.",
+    "scheduling": "Keep apart from HIS-912 because broad theme/host geography recur, despite distinct answers."
+  },
+  "periodSummary": [
+    "Paris2024 deliberately historical results/registered-athlete entry list",
+    "Host-country intersection through completed2026 Games",
+    "Standard current full-team rules"
+  ]
+}

@@ -9,7 +9,7 @@ window.GoFigureCatalog=(async()=>{
  const manifest={releaseSchedule:schedule.releases.map(({id,date})=>({edition:id,date})),timeZone:schedule.timeZone};
  if(!release){document.querySelector('#game').innerHTML='<section class="welcome"><h2>Today’s Baseball game is not scheduled yet</h2><p>Check back soon for the next daily puzzle.</p></section>';return {manifest,sport:'baseball',edition:null,gameDate:today,payload:null};}
  const payload=await read(release.file);if(payload.id!==release.id)throw Error('Scheduled MLB edition does not match its data.');
- payload.guessNames=await read(payload.playerCatalog);
+ if(!Array.isArray(payload.guessNames)||!payload.guessNames.length)payload.guessNames=await read(payload.playerCatalog||'players.json');
  return {manifest,sport:'baseball',edition:payload.id,gameDate:release.date,themeLabel:release.themeLabel,payload,shareReferral:!!window.GoFigureUrlContext?.shareReferral};
 })().catch(error=>{
   if (!window.GoFigureUrlContext?.reviewMode) window.GoFigureAnalytics?.track("game_load_failed", {game_id: "mlb", stage: "catalog", reason: error?.name === "TypeError" ? "network" : "service", will_retry: false});console.error('Go Figure Baseball could not load:',error);document.querySelector('#game').innerHTML='<p role="alert">The Baseball puzzle couldn’t load. Check your connection and reload.</p>';return {payload:null};});

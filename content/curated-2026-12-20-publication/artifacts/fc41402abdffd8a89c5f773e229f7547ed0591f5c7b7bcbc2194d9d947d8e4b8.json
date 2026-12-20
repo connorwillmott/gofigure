@@ -1,0 +1,307 @@
+{
+  "id": "MLB-GIANTS-2006-2016",
+  "revision": 3,
+  "theme": "Giants, 2006–2016",
+  "entity": "player",
+  "entities": "players",
+  "playerCatalog": "players/mlb-giants-2006-2016.json",
+  "questions": [
+    {
+      "type": "choice",
+      "answer": "Stolen bases",
+      "rows": [
+        [
+          "",
+          "Ángel Pagán",
+          "81"
+        ],
+        [
+          "",
+          "Buster Posey",
+          "14"
+        ],
+        [
+          "",
+          "Barry Bonds",
+          "8"
+        ]
+      ],
+      "year": 2016,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=byDateRange&group=hitting&startDate=2006-01-01&endDate=2016-12-31&teamId=137&sportIds=1&gameType=R&limit=5000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "questionNote": "Giants only · 2006–2016 regular seasons",
+      "detail": "Giants only · 2006–2016 regular seasons · Only production for this franchise in these seasons; other clubs and postseason games are excluded.",
+      "options": [
+        "Stolen bases",
+        "Home runs",
+        "Doubles",
+        "Walks"
+      ],
+      "sourceQuery": "mlb-giants-2006-2016-hitting",
+      "statKey": "stolenBases",
+      "playerIds": [
+        434636,
+        457763,
+        111188
+      ],
+      "sourceArtifact": "drafts/requested-themes-2026-12-19/sources/mlb/mlb-giants-2006-2016-hitting.json.gz",
+      "alternativeStats": {
+        "homeRuns": [
+          31,
+          116,
+          54
+        ],
+        "doubles": [
+          120,
+          190,
+          37
+        ],
+        "baseOnBalls": [
+          170,
+          344,
+          247
+        ]
+      }
+    },
+    {
+      "type": "choice",
+      "answer": "Saves",
+      "rows": [
+        [
+          "",
+          "Brian Wilson",
+          "171"
+        ],
+        [
+          "",
+          "Sergio Romo",
+          "84"
+        ],
+        [
+          "",
+          "Matt Cain",
+          "0"
+        ]
+      ],
+      "year": 2016,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=byDateRange&group=pitching&startDate=2006-01-01&endDate=2016-12-31&teamId=137&sportIds=1&gameType=R&limit=5000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "questionNote": "Giants only · 2006–2016 regular seasons",
+      "detail": "Giants only · 2006–2016 regular seasons · Only production for this franchise in these seasons; other clubs and postseason games are excluded.",
+      "options": [
+        "Saves",
+        "Wins",
+        "Starts",
+        "Losses"
+      ],
+      "sourceQuery": "mlb-giants-2006-2016-pitching",
+      "statKey": "p_saves",
+      "playerIds": [
+        451216,
+        489265,
+        430912
+      ],
+      "alternativeStats": {
+        "p_wins": [
+          20,
+          32,
+          99
+        ],
+        "p_gamesStarted": [
+          0,
+          0,
+          301
+        ],
+        "p_losses": [
+          20,
+          26,
+          106
+        ]
+      },
+      "sourceArtifact": "drafts/requested-themes-2026-12-19/sources/mlb/mlb-giants-2006-2016-pitching.json.gz"
+    },
+    {
+      "type": "odd-one-out",
+      "answer": "Innings pitched",
+      "rows": [
+        [
+          "",
+          "Tim Lincecum",
+          "1643.2"
+        ],
+        [
+          "",
+          "Madison Bumgarner",
+          "1397.2"
+        ],
+        [
+          "",
+          "Jake Peavy",
+          "308.0"
+        ],
+        [
+          "",
+          "Randy Johnson",
+          "96.0"
+        ]
+      ],
+      "year": 2016,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=byDateRange&group=pitching&startDate=2006-01-01&endDate=2016-12-31&teamId=137&sportIds=1&gameType=R&limit=5000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "questionNote": "Giants only · 2006–2016 regular seasons · Will Smith is the pitcher",
+      "detail": "Giants only · 2006–2016 regular seasons · Only production for this franchise in these seasons; other clubs and postseason games are excluded. · Will Smith is the pitcher",
+      "options": [],
+      "sourceQuery": "mlb-giants-2006-2016-pitching",
+      "statKey": "p_inningsPitched",
+      "playerIds": [
+        453311,
+        518516,
+        408241,
+        116615
+      ],
+      "oddPrompt": "Who pitched the fewest innings?",
+      "oddThreshold": "96.0",
+      "oddOut": {
+        "country": "Will Smith",
+        "flag": "",
+        "value": "18.1",
+        "rank": 5
+      },
+      "oddPlayerId": 519293,
+      "entityPlural": "players",
+      "sourceArtifact": "drafts/requested-themes-2026-12-19/sources/mlb/mlb-giants-2006-2016-pitching.json.gz",
+      "comparisonPrompt": "Who pitched the fewest innings?",
+      "comparisonOrderLabel": "Highest to lowest"
+    },
+    {
+      "type": "ranking",
+      "answer": "Home runs",
+      "rows": [
+        [
+          "",
+          "Barry Bonds",
+          "54"
+        ],
+        [
+          "",
+          "Juan Uribe",
+          "40"
+        ],
+        [
+          "",
+          "Aubrey Huff",
+          "39"
+        ],
+        [
+          "",
+          "Michael Morse",
+          "16"
+        ]
+      ],
+      "year": 2016,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=byDateRange&group=hitting&startDate=2006-01-01&endDate=2016-12-31&teamId=137&sportIds=1&gameType=R&limit=5000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "questionNote": "Giants only · 2006–2016 regular seasons",
+      "detail": "Giants only · 2006–2016 regular seasons · Only production for this franchise in these seasons; other clubs and postseason games are excluded.",
+      "options": [],
+      "sourceQuery": "mlb-giants-2006-2016-hitting",
+      "statKey": "homeRuns",
+      "playerIds": [
+        111188,
+        346874,
+        333492,
+        434604
+      ],
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "rankingTitle": "Home runs · Giants only · 2006–2016 regular seasons",
+      "rankingPrompt": "Rank from highest to lowest",
+      "sourceArtifact": "drafts/requested-themes-2026-12-19/sources/mlb/mlb-giants-2006-2016-hitting.json.gz"
+    },
+    {
+      "type": "country-board",
+      "answer": "RBIs",
+      "rows": [
+        [
+          "",
+          "Buster Posey",
+          "527",
+          1
+        ],
+        [
+          "",
+          "Pablo Sandoval",
+          "462",
+          2
+        ],
+        [
+          "",
+          "Brandon Crawford",
+          "346",
+          3
+        ],
+        [
+          "",
+          "Brandon Belt",
+          "318",
+          4
+        ],
+        [
+          "",
+          "Hunter Pence",
+          "315",
+          5
+        ],
+        [
+          "",
+          "Bengie Molina",
+          "273",
+          6
+        ],
+        [
+          "",
+          "Randy Winn",
+          "236",
+          7
+        ],
+        [
+          "",
+          "Ángel Pagán",
+          "205",
+          8
+        ]
+      ],
+      "year": 2016,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=byDateRange&group=hitting&startDate=2006-01-01&endDate=2016-12-31&teamId=137&sportIds=1&gameType=R&limit=5000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "questionNote": "Giants only · 2006–2016 regular seasons",
+      "detail": "Giants only · 2006–2016 regular seasons · Only production for this franchise in these seasons; other clubs and postseason games are excluded.",
+      "options": [],
+      "sourceQuery": "mlb-giants-2006-2016-hitting",
+      "statKey": "rbi",
+      "playerIds": [
+        457763,
+        467055,
+        543063,
+        474832,
+        452254,
+        134260,
+        133160,
+        434636
+      ],
+      "boardLimit": 8,
+      "boardTitle": "Top 8 Giants players · rbis · Giants only · 2006–2016 regular seasons",
+      "prompt": "Name up to five of the top 8 Giants players for rbis in 2006–2016.",
+      "suggestions": false,
+      "entityPlural": "players",
+      "maxGuesses": 5,
+      "boardHintNote": "All ties at the cutoff are included.",
+      "sourceArtifact": "drafts/requested-themes-2026-12-19/sources/mlb/mlb-giants-2006-2016-hitting.json.gz"
+    }
+  ],
+  "aliases": {}
+}

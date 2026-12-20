@@ -1,0 +1,625 @@
+{
+  "id": "CURATED-MLB-021",
+  "revision": 1,
+  "theme": "Rockies, 2016–2026",
+  "entity": "player",
+  "entities": "players",
+  "questions": [
+    {
+      "type": "choice",
+      "answer": "Doubles",
+      "rows": [
+        [
+          "",
+          "Nolan Arenado",
+          "156"
+        ],
+        [
+          "",
+          "Raimel Tapia",
+          "71"
+        ],
+        [
+          "",
+          "Brenton Doyle",
+          "68"
+        ]
+      ],
+      "year": "2016–2026",
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=byDateRange&group=hitting&startDate=2016-01-01&endDate=2026-12-31&teamId=115&sportIds=1&gameType=R&limit=5000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "questionNote": "Rockies only · 2016–2026 regular seasons",
+      "detail": "Rockies only · 2016–2026 regular seasons · Only production for this franchise in these seasons; other clubs and postseason games are excluded.",
+      "options": [
+        "Doubles",
+        "Home runs",
+        "Stolen bases",
+        "Walks"
+      ],
+      "sourceQuery": "mlb-rockies-2016-2026-hitting",
+      "statKey": "doubles",
+      "playerIds": [
+        571448,
+        606132,
+        686668
+      ],
+      "alternativeStats": {
+        "homeRuns": [
+          165,
+          19,
+          49
+        ],
+        "stolenBases": [
+          10,
+          45,
+          79
+        ],
+        "baseOnBalls": [
+          280,
+          87,
+          110
+        ]
+      },
+      "sourceArtifact": "drafts/requested-themes-2026-12-19/sources/mlb/mlb-rockies-2016-2026-hitting.json.gz",
+      "tidbit": "Nolan Arenado hit 165 homers and stole 10 bases. Brenton Doyle combined 49 home runs with 79 steals.",
+      "tidbitSourceArtifacts": [
+        "drafts/requested-themes-2026-12-19/sources/mlb/mlb-rockies-2016-2026-hitting.json.gz"
+      ],
+      "sourceKeys": [
+        "curated-2026-12-20/CURATED-MLB-021/q1"
+      ],
+      "sourceVersions": {
+        "curated-2026-12-20/CURATED-MLB-021/q1": "a00fca80bb7d5b7e4acc9e4444892ab1fdbf5caea30a2b75a10b3315225ce8e4"
+      }
+    },
+    {
+      "type": "choice",
+      "answer": "Runs allowed",
+      "rows": [
+        [
+          "",
+          "Adam Ottavino",
+          "64"
+        ],
+        [
+          "",
+          "Daniel Bard",
+          "96"
+        ],
+        [
+          "",
+          "Wade Davis",
+          "83"
+        ]
+      ],
+      "year": "2016–2026",
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=byDateRange&group=pitching&startDate=2016-01-01&endDate=2026-12-31&teamId=115&sportIds=1&gameType=R&limit=5000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "questionNote": "Rockies only · 2016–2026 regular seasons",
+      "detail": "Rockies only · 2016–2026 regular seasons",
+      "options": [
+        "Runs allowed",
+        "Strikeouts",
+        "Hits allowed",
+        "Walks issued"
+      ],
+      "sourceQuery": "mlb-rockies-2016-2026-pitching",
+      "statKey": "p_runs",
+      "playerIds": [
+        493603,
+        453268,
+        451584
+      ],
+      "sourceArtifact": "drafts/requested-themes-2026-12-19/sources/mlb/mlb-rockies-2016-2026-pitching.json.gz",
+      "alternativeStats": {
+        "Strikeouts": [
+          210,
+          223,
+          123
+        ],
+        "Hits allowed": [
+          107,
+          161,
+          103
+        ],
+        "Walks issued": [
+          82,
+          120,
+          58
+        ]
+      },
+      "tidbit": "Adam Ottavino allowed 64 runs, of which 59 were earned. ERA uses earned runs; unearned runs still count against the team even though they do not enter that calculation.",
+      "tidbitSourceArtifacts": [
+        "drafts/requested-themes-2026-12-19/sources/mlb/mlb-rockies-2016-2026-pitching.json.gz"
+      ],
+      "sourceKeys": [
+        "curated-2026-12-20/CURATED-MLB-021/q2"
+      ],
+      "sourceVersions": {
+        "curated-2026-12-20/CURATED-MLB-021/q2": "ddeac1dbb7e8f76f8f8196fe51cf4dbf57274bd2dace7fd24118bc3f7cc91f87"
+      }
+    },
+    {
+      "type": "odd-one-out",
+      "answer": "Hits",
+      "rows": [
+        [
+          "",
+          "DJ LeMahieu",
+          "528"
+        ],
+        [
+          "",
+          "Ian Desmond",
+          "337"
+        ],
+        [
+          "",
+          "Gerardo Parra",
+          "328"
+        ],
+        [
+          "",
+          "David Dahl",
+          "268"
+        ]
+      ],
+      "year": "2016–2026",
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=byDateRange&group=hitting&startDate=2016-01-01&endDate=2026-12-31&teamId=115&sportIds=1&gameType=R&limit=5000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "questionNote": "Rockies only · 2016–2026 regular seasons",
+      "detail": "Rockies only · 2016–2026 regular seasons · DJ LeMahieu: 528; Ian Desmond: 337; Gerardo Parra: 328; David Dahl: 268; Kris Bryant: 154.",
+      "options": [],
+      "sourceQuery": "mlb-rockies-2016-2026-hitting",
+      "statKey": "hits",
+      "playerIds": [
+        518934,
+        435622,
+        467827,
+        621311
+      ],
+      "oddPrompt": "Who had the fewest?",
+      "oddThreshold": "268",
+      "oddOut": {
+        "country": "Kris Bryant",
+        "flag": "",
+        "value": "154",
+        "rank": 5
+      },
+      "oddPlayerId": 592178,
+      "entityPlural": "players",
+      "sourceArtifact": "drafts/requested-themes-2026-12-19/sources/mlb/mlb-rockies-2016-2026-hitting.json.gz",
+      "comparisonPrompt": "Who had the fewest?",
+      "comparisonOrderLabel": "Highest to lowest",
+      "comparisonLabel": "Hits · Rockies only · 2016–2026 regular seasons",
+      "comparisonResult": "Kris Bryant had the lowest hits of these five.",
+      "tidbit": "DJ LeMahieu hit 14 triples to Ian Desmond’s 13, despite trailing 34–49 in home runs. Three-base hits were a more prominent part of DJ LeMahieu’s production.",
+      "tidbitSourceArtifacts": [
+        "drafts/requested-themes-2026-12-19/sources/mlb/mlb-rockies-2016-2026-hitting.json.gz"
+      ],
+      "sourceKeys": [
+        "curated-2026-12-20/CURATED-MLB-021/q3"
+      ],
+      "sourceVersions": {
+        "curated-2026-12-20/CURATED-MLB-021/q3": "69d28f9e74331781beddd1e4d48aa53c81ab78509a77d3138b94032eba23c9c2"
+      }
+    },
+    {
+      "type": "ranking",
+      "answer": "ERA",
+      "rows": [
+        [
+          "",
+          "Jeff Hoffman",
+          "6.40"
+        ],
+        [
+          "",
+          "Kyle Freeland",
+          "4.75"
+        ],
+        [
+          "",
+          "Tyler Anderson",
+          "4.69"
+        ],
+        [
+          "",
+          "Jon Gray",
+          "4.54"
+        ]
+      ],
+      "year": "2016–2026",
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=byDateRange&group=pitching&startDate=2016-01-01&endDate=2026-12-31&teamId=115&sportIds=1&gameType=R&limit=5000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "questionNote": "Rockies only · 2016–2026 regular seasons",
+      "detail": "Rockies only · 2016–2026 regular seasons · Only production for this franchise in these seasons; other clubs and postseason games are excluded.",
+      "options": [],
+      "sourceQuery": "mlb-rockies-2016-2026-pitching",
+      "statKey": "p_era",
+      "playerIds": [
+        656546,
+        607536,
+        542881,
+        592351
+      ],
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "rankingTitle": "Rockies ERA · highest to lowest · 2016–2026",
+      "rankingPrompt": "Rank from highest to lowest",
+      "sourceArtifact": "drafts/requested-themes-2026-12-19/sources/mlb/mlb-rockies-2016-2026-pitching.json.gz",
+      "tidbit": "Jeff Hoffman’s ERA uses 164 earned runs over 230⅔ innings. ERA scales that record to nine innings; it does not count all runs charged to the pitcher.",
+      "tidbitSourceArtifacts": [
+        "drafts/requested-themes-2026-12-19/sources/mlb/mlb-rockies-2016-2026-pitching.json.gz"
+      ],
+      "sourceKeys": [
+        "curated-2026-12-20/CURATED-MLB-021/q4"
+      ],
+      "sourceVersions": {
+        "curated-2026-12-20/CURATED-MLB-021/q4": "fb0282e19b47943357b90a438a6e40023d712c3291428031f04982c6b4d6f17e"
+      }
+    },
+    {
+      "type": "country-board",
+      "prompt": "Find up to 5 of 10 answers",
+      "clue": "Name five of the top 10 players by runs batted in over the 2016–2026 regular seasons combined for the Colorado Rockies.",
+      "answer": "RBIs",
+      "boardTitle": "Top 10 · rbis · 2016–2026 regular seasons combined for the Colorado Rockies",
+      "questionNote": "2016–2026 regular seasons combined for the Colorado Rockies",
+      "rows": [
+        [
+          "",
+          "Charlie Blackmon",
+          "632",
+          1
+        ],
+        [
+          "",
+          "Nolan Arenado",
+          "517",
+          2
+        ],
+        [
+          "",
+          "Ryan McMahon",
+          "452",
+          3
+        ],
+        [
+          "",
+          "Trevor Story",
+          "450",
+          4
+        ],
+        [
+          "",
+          "Hunter Goodman",
+          "232",
+          5
+        ],
+        [
+          "",
+          "Ezequiel Tovar",
+          "230",
+          6
+        ],
+        [
+          "",
+          "C.J. Cron",
+          "226",
+          7
+        ],
+        [
+          "",
+          "Carlos González",
+          "221",
+          8
+        ],
+        [
+          "",
+          "Elias Díaz",
+          "212",
+          9
+        ],
+        [
+          "",
+          "Brendan Rodgers",
+          "197",
+          10
+        ]
+      ],
+      "options": [],
+      "detail": "Charlie Blackmon led with 632. The last spot was 197; Ian Desmond was next with 193.",
+      "year": "2016–2026",
+      "boardLimit": 10,
+      "unrankedBoard": false,
+      "hideBoardValues": false,
+      "boardClues": [],
+      "boardContext": "",
+      "suggestions": false,
+      "askForDetail": [],
+      "source": "https://statsapi.mlb.com/api/v1/stats?sportIds=1&gameType=R&limit=10000&playerPool=ALL&stats=byDateRange&group=hitting&startDate=2016-01-01&endDate=2026-12-31&teamId=115",
+      "attribution": "MLB Stats API",
+      "evidenceSources": [],
+      "statKey": "rbi",
+      "playerIds": [
+        "453568",
+        "571448",
+        "641857",
+        "596115",
+        "696100",
+        "678662",
+        "543068",
+        "471865",
+        "553869",
+        "663898"
+      ],
+      "maxGuesses": 5,
+      "sourceArtifact": "drafts/requested-themes-2026-12-19/sources/mlb/mlb-rockies-2016-2026-hitting.json.gz",
+      "tidbit": "Elias Díaz drove in 212 runs with 48 homers; Trevor Story drove in 450 with 158. Elias Díaz’s line also included 81 doubles; Trevor Story had 180.",
+      "tidbitSourceArtifacts": [
+        "drafts/requested-themes-2026-12-19/sources/mlb/mlb-rockies-2016-2026-hitting.json.gz"
+      ],
+      "sourceKeys": [
+        "curated-2026-12-20/CURATED-MLB-021/q5"
+      ],
+      "sourceVersions": {
+        "curated-2026-12-20/CURATED-MLB-021/q5": "de3d77d5fc76933e632b6a2c3f106893f07de4dac948f4cf147f931264f38423"
+      }
+    }
+  ],
+  "aliases": {},
+  "gameFamily": "mlb",
+  "guessNames": [
+    "AJ Ramos",
+    "Aaron Schunk",
+    "Adael Amador",
+    "Adam Ottavino",
+    "Alan Trejo",
+    "Alex Colomé",
+    "Alexi Amarista",
+    "Angel Chivilli",
+    "Anthony Molina",
+    "Antonio Santos",
+    "Antonio Senzatela",
+    "Ashton Goudeau",
+    "Austin Gomber",
+    "Austin Nola",
+    "Austin Wynns",
+    "Ben Bowden",
+    "Ben Paulsen",
+    "Blaine Crim",
+    "Blair Calvo",
+    "Blake Adams",
+    "Blas Castaño",
+    "Boone Logan",
+    "Brad Hand",
+    "Bradley Blalock",
+    "Brandon Barnes",
+    "Braxton Fulford",
+    "Brendan Rodgers",
+    "Brennan Bernardino",
+    "Brent Suter",
+    "Brenton Doyle",
+    "Brett Sullivan",
+    "Brian Serven",
+    "Brooks Pounders",
+    "Bryan Shaw",
+    "C.J. Cron",
+    "Cal Quantrill",
+    "Carlos Estévez",
+    "Carlos González",
+    "Carson Palmquist",
+    "Chad Bettis",
+    "Chad Kuhl",
+    "Chad Qualls",
+    "Chad Smith",
+    "Chad Stevens",
+    "Charlie Blackmon",
+    "Chase Anderson",
+    "Chase Dollander",
+    "Chasen Shreve",
+    "Chi Chi González",
+    "Chris Flexen",
+    "Chris Iannetta",
+    "Chris Owings",
+    "Chris Rusin",
+    "Christian Bergman",
+    "Coco Montes",
+    "Cole Carrigg",
+    "Cole Tucker",
+    "Colton Welker",
+    "Connor Joe",
+    "Connor Kaiser",
+    "Connor Norby",
+    "Connor Seabold",
+    "Cristhian Adames",
+    "DJ Johnson",
+    "DJ LeMahieu",
+    "Dakota Hudson",
+    "Daniel Bard",
+    "Daniel Castro",
+    "Daniel Descalso",
+    "Daniel Murphy",
+    "David Dahl",
+    "David Hale",
+    "Dinelson Lamet",
+    "Dom Nuñez",
+    "Drew Butera",
+    "Drew Romo",
+    "Dugan Darnell",
+    "Dustin Garneau",
+    "Eddie Butler",
+    "Edouard Julien",
+    "Eiberson Castellano",
+    "Elehuris Montero",
+    "Elias Díaz",
+    "Evan Justice",
+    "Ezequiel Tovar",
+    "Fernando Abad",
+    "Gabriel Hughes",
+    "Garrett Hampson",
+    "Gavin Hollowell",
+    "Geoff Hartlieb",
+    "Gerardo Parra",
+    "Germán Márquez",
+    "Gonzalez Germen",
+    "Greg Holland",
+    "Greg Jones",
+    "Harold Castro",
+    "Harrison Musgrave",
+    "Hunter Goodman",
+    "Ian Desmond",
+    "Jacob Stallings",
+    "Jaden Hill",
+    "Jairo Díaz",
+    "Jake Bird",
+    "Jake Cave",
+    "Jake McCarthy",
+    "Jake McGee",
+    "Jalen Beeks",
+    "James Pazos",
+    "Jason Gurka",
+    "Jason Motte",
+    "Jeff Criswell",
+    "Jeff Hoffman",
+    "Jerry Vasto",
+    "Jesus Tinoco",
+    "Jhoulys Chacín",
+    "Jimmy Herget",
+    "Joe Harvey",
+    "John Brebbia",
+    "John Curtiss",
+    "Jon Gray",
+    "Jonathan Lucroy",
+    "Jordan Beck",
+    "Jordan Lyles",
+    "Jordan Patterson",
+    "Jordan Romano",
+    "Jordan Sheffield",
+    "Jorge Alfaro",
+    "Jorge De La Rosa",
+    "Jose Iglesias",
+    "Jose Quintana",
+    "Josh Rogers",
+    "Joshua Fuentes",
+    "José Mujica",
+    "José Ureña",
+    "Juan Mejia",
+    "Julian Fernández",
+    "Jurickson Profar",
+    "Justin Bruihl",
+    "Justin Lawrence",
+    "Justin Miller",
+    "Karl Kauffmann",
+    "Keegan Thompson",
+    "Keston Hiura",
+    "Kevin Pillar",
+    "Kris Bryant",
+    "Kyle Farmer",
+    "Kyle Freeland",
+    "Kyle Karros",
+    "Lucas Gilbreath",
+    "Luis Peralta",
+    "Mark Manfredi",
+    "Mark Reynolds",
+    "Mason Adams",
+    "Matt Adams",
+    "Matt Carasiti",
+    "Matt Holliday",
+    "Matt Kemp",
+    "Matt Koch",
+    "McCade Brown",
+    "Michael Lorenzen",
+    "Michael Toglia",
+    "Mickey Moniak",
+    "Miguel Castro",
+    "Mike Dunn",
+    "Mike Moustakas",
+    "Mike Tauchman",
+    "Mychal Givens",
+    "Nick Anderson",
+    "Nick Frasso",
+    "Nick Hundley",
+    "Nick Martini",
+    "Nick Mears",
+    "Noah Davis",
+    "Noel Cuevas",
+    "Nolan Arenado",
+    "Nolan Jones",
+    "Orlando Arcia",
+    "Owen Miller",
+    "Parker Mushinski",
+    "Pat Neshek",
+    "Pat Valaika",
+    "Peter Lambert",
+    "Phillip Diehl",
+    "Pierce Johnson",
+    "Rafael Ynoa",
+    "Raimel Tapia",
+    "Randal Grichuk",
+    "Rico Garcia",
+    "Riley Pint",
+    "Rio Ruiz",
+    "Roansy Contreras",
+    "Robert Stephenson",
+    "Ryan Castellani",
+    "Ryan Feltner",
+    "Ryan Hanigan",
+    "Ryan McMahon",
+    "Ryan Raburn",
+    "Ryan Ritter",
+    "Ryan Rolison",
+    "Ryan Vilade",
+    "Sam Hilliard",
+    "Sam Howard",
+    "Sammy Peralta",
+    "Scott Alexander",
+    "Scott Oberg",
+    "Sean Bouchard",
+    "Sean Sullivan",
+    "Seth Halvorsen",
+    "Seunghwan Oh",
+    "Shane Carle",
+    "Stephen Cardullo",
+    "Sterlin Thompson",
+    "TJ Rumfield",
+    "TJ Shook",
+    "Tanner Gordon",
+    "Taylor Motter",
+    "Thairo Estrada",
+    "Tim Melville",
+    "Tom Murphy",
+    "Tommy Doyle",
+    "Tomoyuki Sugano",
+    "Tony Wolters",
+    "Trevor Story",
+    "Troy Johnston",
+    "Ty Blach",
+    "Tyler Anderson",
+    "Tyler Chatwood",
+    "Tyler Freeman",
+    "Tyler Kinley",
+    "Valente Bellozo",
+    "Victor Vodnik",
+    "Vimael Machín",
+    "Wade Davis",
+    "Warming Bernabel",
+    "Welinton Herrera",
+    "Wes Parsons",
+    "Willi Castro",
+    "Wynton Bernard",
+    "Yanquiel Fernández",
+    "Yency Almonte",
+    "Yohan Flande",
+    "Yonathan Daza",
+    "Yonder Alonso",
+    "Zac Rosscup",
+    "Zac Veen",
+    "Zach Agnos"
+  ]
+}

@@ -33,7 +33,7 @@ for(const width of [320,390,1280])test(`Global Today / Yesterday works in previe
  await board.locator('.mine [data-score-key]').click();
  if(width!==320){await board.screenshot({path:path.join(output,width===390?'phone-yesterday.png':'desktop-yesterday.png')});await board.scrollIntoViewIfNeeded();await page.screenshot({path:path.join(output,width===390?'phone-context.png':'desktop-context.png')});}
  await board.getByLabel('Game',{exact:true}).selectOption('nfl');await expect(board.getByRole('table')).toContainText('14/15');await expect(board.locator('.leaderboard-day')).toContainText('Yesterday');
- await board.getByRole('button',{name:'Next day',exact:true}).click();await expect.poll(()=>calls.at(-1).day).toBe('today');await expect(board.locator('.leaderboard-day')).toContainText('Today Wed, Dec 16');
+ await board.getByRole('button',{name:'Next day',exact:true}).click();await expect.poll(()=>calls.filter(c=>c.action==='world-leaderboard').at(-1).day).toBe('today');await expect(board.locator('.leaderboard-day')).toContainText('Today Wed, Dec 16');
  await page.getByRole('button',{name:'Collapse leaderboard'}).click();await expect(preview.getByRole('button',{name:'Next day',exact:true})).toBeDisabled();
  await preview.getByRole('button',{name:'Previous day',exact:true}).click();await expect(preview.locator('.leaderboard-day-heading strong')).toHaveText('Yesterday');await page.reload();await expect(preview.getByRole('button',{name:'Next day',exact:true})).toBeDisabled();expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
 });

@@ -1,0 +1,336 @@
+{
+  "id": "REQ-NFL-THE-2025-SEASON",
+  "revision": 1,
+  "theme": "The 2025 season",
+  "entity": "player",
+  "entities": "players",
+  "playerCatalog": "drafts/requested-themes-2026-12-19/nfl/catalogs/all-player-names.json",
+  "questions": [
+    {
+      "type": "choice",
+      "answer": "Passing interceptions",
+      "rows": [
+        [
+          "",
+          "Geno Smith",
+          "17"
+        ],
+        [
+          "",
+          "Sam Darnold",
+          "14"
+        ],
+        [
+          "",
+          "Justin Herbert",
+          "13"
+        ],
+        [
+          "",
+          "Trevor Lawrence",
+          "12"
+        ]
+      ],
+      "year": 2025,
+      "source": "https://github.com/nflverse/nflverse-data/releases/download/stats_player/stats_player_week_2025.csv",
+      "attribution": "nflverse; full regular-season player-game data",
+      "questionNote": "2025 regular season",
+      "detail": "2025 regular season",
+      "options": [
+        "Passing interceptions",
+        "Passing touchdowns",
+        "Completed passes",
+        "Pass attempts"
+      ],
+      "statKey": "passing_interceptions",
+      "playerIds": [
+        "00-0030565",
+        "00-0034869",
+        "00-0036355",
+        "00-0036971"
+      ],
+      "sourceArtifacts": [
+        "drafts/requested-themes-2026-12-19/sources/nfl/stats_player_week_2025.csv.gz"
+      ],
+      "alternativeStats": {
+        "Passing touchdowns": [
+          19,
+          25,
+          26,
+          29
+        ],
+        "Completed passes": [
+          302,
+          323,
+          340,
+          341
+        ],
+        "Pass attempts": [
+          448,
+          477,
+          512,
+          560
+        ]
+      }
+    },
+    {
+      "type": "choice",
+      "answer": "Rushing touchdowns",
+      "rows": [
+        [
+          "",
+          "Jonathan Taylor",
+          "18"
+        ],
+        [
+          "",
+          "Derrick Henry",
+          "16"
+        ],
+        [
+          "",
+          "Jahmyr Gibbs",
+          "13"
+        ],
+        [
+          "",
+          "Christian McCaffrey",
+          "10"
+        ]
+      ],
+      "year": 2025,
+      "source": "https://github.com/nflverse/nflverse-data/releases/download/stats_player/stats_player_week_2025.csv",
+      "attribution": "nflverse; full regular-season player-game data",
+      "questionNote": "2025 regular season",
+      "detail": "2025 regular season",
+      "options": [
+        "Rushing touchdowns",
+        "Receiving targets",
+        "Receptions",
+        "First downs on catches"
+      ],
+      "statKey": "rushing_tds",
+      "playerIds": [
+        "00-0036223",
+        "00-0032764",
+        "00-0039139",
+        "00-0033280"
+      ],
+      "sourceArtifacts": [
+        "drafts/requested-themes-2026-12-19/sources/nfl/stats_player_week_2025.csv.gz"
+      ],
+      "alternativeStats": {
+        "Receiving targets": [
+          55,
+          21,
+          94,
+          129
+        ],
+        "Receptions": [
+          46,
+          15,
+          77,
+          102
+        ],
+        "First downs on catches": [
+          15,
+          4,
+          28,
+          48
+        ]
+      }
+    },
+    {
+      "type": "odd-one-out",
+      "answer": "Receiving yards",
+      "rows": [
+        [
+          "",
+          "Jaxon Smith-Njigba",
+          "1,793"
+        ],
+        [
+          "",
+          "Puka Nacua",
+          "1,715"
+        ],
+        [
+          "",
+          "George Pickens",
+          "1,429"
+        ],
+        [
+          "",
+          "Ja'Marr Chase",
+          "1,412"
+        ]
+      ],
+      "year": 2025,
+      "source": "https://github.com/nflverse/nflverse-data/releases/download/stats_player/stats_player_week_2025.csv",
+      "attribution": "nflverse; full regular-season player-game data",
+      "questionNote": "2025 regular season",
+      "detail": "2025 regular season",
+      "options": [],
+      "statKey": "receiving_yards",
+      "playerIds": [
+        "00-0038543",
+        "00-0039075",
+        "00-0037247",
+        "00-0036900"
+      ],
+      "sourceArtifacts": [
+        "drafts/requested-themes-2026-12-19/sources/nfl/stats_player_week_2025.csv.gz"
+      ],
+      "oddRule": false,
+      "oddOut": {
+        "country": "Amon-Ra St. Brown",
+        "flag": "",
+        "value": "1,401",
+        "rank": 5
+      },
+      "oddThreshold": 1412,
+      "comparisonPrompt": "Who had the fewest?",
+      "comparisonLabel": "Receiving yards · 2025 regular season",
+      "comparisonOrderLabel": "Highest to lowest",
+      "comparisonResult": "Amon-Ra St. Brown had the fewest among these five players."
+    },
+    {
+      "type": "ranking",
+      "answer": "Receptions",
+      "rows": [
+        [
+          "",
+          "Trey McBride",
+          "126"
+        ],
+        [
+          "",
+          "Chris Olave",
+          "100"
+        ],
+        [
+          "",
+          "Kyle Pitts",
+          "88"
+        ],
+        [
+          "",
+          "Justin Jefferson",
+          "84"
+        ]
+      ],
+      "year": 2025,
+      "source": "https://github.com/nflverse/nflverse-data/releases/download/stats_player/stats_player_week_2025.csv",
+      "attribution": "nflverse; full regular-season player-game data",
+      "questionNote": "2025 regular season",
+      "detail": "2025 regular season",
+      "options": [],
+      "statKey": "receptions",
+      "playerIds": [
+        "00-0037744",
+        "00-0037239",
+        "00-0036970",
+        "00-0036322"
+      ],
+      "sourceArtifacts": [
+        "drafts/requested-themes-2026-12-19/sources/nfl/stats_player_week_2025.csv.gz"
+      ],
+      "rankingTitle": "Receptions · 2025 regular season",
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "type": "country-board",
+      "answer": "Sacks",
+      "rows": [
+        [
+          "",
+          "Myles Garrett",
+          "23.0"
+        ],
+        [
+          "",
+          "Brian Burns",
+          "16.5"
+        ],
+        [
+          "",
+          "Danielle Hunter",
+          "15.0"
+        ],
+        [
+          "",
+          "Aidan Hutchinson",
+          "14.5"
+        ],
+        [
+          "",
+          "Nik Bonitto",
+          "14.0"
+        ],
+        [
+          "",
+          "Tuli Tuipulotu",
+          "13.0"
+        ],
+        [
+          "",
+          "Micah Parsons",
+          "12.5"
+        ],
+        [
+          "",
+          "Byron Young",
+          "12.0"
+        ],
+        [
+          "",
+          "Josh Sweat",
+          "12.0"
+        ],
+        [
+          "",
+          "Will Anderson Jr.",
+          "12.0"
+        ]
+      ],
+      "year": 2025,
+      "source": "https://github.com/nflverse/nflverse-data/releases/download/stats_player/stats_player_week_2025.csv",
+      "attribution": "nflverse; full regular-season player-game data",
+      "questionNote": "2025 regular season",
+      "detail": "2025 regular season",
+      "options": [],
+      "statKey": "def_sacks",
+      "playerIds": [
+        "00-0033868",
+        "00-0035713",
+        "00-0031565",
+        "00-0037236",
+        "00-0037249",
+        "00-0039111",
+        "00-0036932",
+        "00-0039137",
+        "00-0034381",
+        "00-0039108"
+      ],
+      "sourceArtifacts": [
+        "drafts/requested-themes-2026-12-19/sources/nfl/stats_player_week_2025.csv.gz"
+      ],
+      "prompt": "Name five of the top 10 for sacks.",
+      "boardTitle": "Top 10 · sacks · 2025 regular season",
+      "boardLimit": 10,
+      "boardContext": "2025 regular season",
+      "suggestions": true
+    }
+  ],
+  "aliases": {
+    "to": "terrell owens",
+    "t o": "terrell owens",
+    "cmc": "christian mccaffrey",
+    "megatron": "calvin johnson"
+  }
+}

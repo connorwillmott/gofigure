@@ -1,0 +1,313 @@
+{
+  "id": "MLB-MARLINS-2016-2026",
+  "revision": 3,
+  "theme": "Marlins, 2016–2026",
+  "entity": "player",
+  "entities": "players",
+  "playerCatalog": "players/mlb-marlins-2016-2026.json",
+  "questions": [
+    {
+      "type": "choice",
+      "answer": "Walks",
+      "rows": [
+        [
+          "",
+          "Christian Yelich",
+          "152"
+        ],
+        [
+          "",
+          "Marcell Ozuna",
+          "107"
+        ],
+        [
+          "",
+          "J.T. Realmuto",
+          "102"
+        ]
+      ],
+      "year": 2026,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=byDateRange&group=hitting&startDate=2016-01-01&endDate=2026-12-31&teamId=146&sportIds=1&gameType=R&limit=5000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "questionNote": "Marlins only · 2016–2026 regular seasons",
+      "detail": "Marlins only · 2016–2026 regular seasons · Only production for this franchise in these seasons; other clubs and postseason games are excluded.",
+      "options": [
+        "Walks",
+        "Home runs",
+        "Stolen bases",
+        "Doubles"
+      ],
+      "sourceQuery": "mlb-marlins-2016-2026-hitting",
+      "statKey": "baseOnBalls",
+      "playerIds": [
+        592885,
+        542303,
+        592663
+      ],
+      "alternativeStats": {
+        "homeRuns": [
+          39,
+          60,
+          49
+        ],
+        "stolenBases": [
+          25,
+          1,
+          23
+        ],
+        "doubles": [
+          74,
+          53,
+          92
+        ]
+      },
+      "sourceArtifact": "drafts/requested-themes-2026-12-19/sources/mlb/mlb-marlins-2016-2026-hitting.json.gz"
+    },
+    {
+      "type": "choice",
+      "answer": "Saves",
+      "rows": [
+        [
+          "",
+          "AJ Ramos",
+          "60"
+        ],
+        [
+          "",
+          "Tanner Scott",
+          "50"
+        ],
+        [
+          "",
+          "Pablo López",
+          "0"
+        ]
+      ],
+      "year": 2026,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=byDateRange&group=pitching&startDate=2016-01-01&endDate=2026-12-31&teamId=146&sportIds=1&gameType=R&limit=5000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "questionNote": "Marlins only · 2016–2026 regular seasons",
+      "detail": "Marlins only · 2016–2026 regular seasons · Only production for this franchise in these seasons; other clubs and postseason games are excluded.",
+      "options": [
+        "Wins",
+        "Starts",
+        "Losses",
+        "Saves"
+      ],
+      "sourceQuery": "mlb-marlins-2016-2026-pitching",
+      "statKey": "p_saves",
+      "playerIds": [
+        573109,
+        656945,
+        641154
+      ],
+      "sourceArtifact": "drafts/requested-themes-2026-12-19/sources/mlb/mlb-marlins-2016-2026-pitching.json.gz",
+      "alternativeStats": {
+        "p_wins": [
+          3,
+          19,
+          28
+        ],
+        "p_gamesStarted": [
+          0,
+          0,
+          94
+        ],
+        "p_losses": [
+          8,
+          15,
+          31
+        ]
+      }
+    },
+    {
+      "type": "odd-one-out",
+      "answer": "Triples",
+      "rows": [
+        [
+          "",
+          "Derek Dietrich",
+          "12"
+        ],
+        [
+          "",
+          "Ichiro Suzuki",
+          "5"
+        ],
+        [
+          "",
+          "Luis Arraez",
+          "4"
+        ],
+        [
+          "",
+          "Agustín Ramírez",
+          "2"
+        ]
+      ],
+      "year": 2026,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=byDateRange&group=hitting&startDate=2016-01-01&endDate=2026-12-31&teamId=146&sportIds=1&gameType=R&limit=5000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "questionNote": "Marlins only · 2016–2026 regular seasons",
+      "detail": "Marlins only · 2016–2026 regular seasons · Only production for this franchise in these seasons; other clubs and postseason games are excluded.",
+      "options": [],
+      "sourceQuery": "mlb-marlins-2016-2026-hitting",
+      "statKey": "triples",
+      "playerIds": [
+        518618,
+        400085,
+        650333,
+        682663
+      ],
+      "oddPrompt": "Who had the fewest?",
+      "oddThreshold": "2",
+      "oddOut": {
+        "country": "Giancarlo Stanton",
+        "flag": "",
+        "value": "1",
+        "rank": 5
+      },
+      "oddPlayerId": 519317,
+      "entityPlural": "players",
+      "sourceArtifact": "drafts/requested-themes-2026-12-19/sources/mlb/mlb-marlins-2016-2026-hitting.json.gz",
+      "comparisonPrompt": "Who had the fewest?",
+      "comparisonOrderLabel": "Highest to lowest"
+    },
+    {
+      "type": "ranking",
+      "answer": "Strikeouts",
+      "rows": [
+        [
+          "",
+          "Sandy Alcantara",
+          "1,074"
+        ],
+        [
+          "",
+          "Pablo López",
+          "489"
+        ],
+        [
+          "",
+          "Trevor Rogers",
+          "406"
+        ],
+        [
+          "",
+          "José Ureña",
+          "378"
+        ]
+      ],
+      "year": 2026,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=byDateRange&group=pitching&startDate=2016-01-01&endDate=2026-12-31&teamId=146&sportIds=1&gameType=R&limit=5000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "questionNote": "Marlins only · 2016–2026 regular seasons",
+      "detail": "Marlins only · 2016–2026 regular seasons · Only production for this franchise in these seasons; other clubs and postseason games are excluded.",
+      "options": [],
+      "sourceQuery": "mlb-marlins-2016-2026-pitching",
+      "statKey": "p_strikeOuts",
+      "playerIds": [
+        645261,
+        641154,
+        669432,
+        570632
+      ],
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "rankingTitle": "Strikeouts · Marlins only · 2016–2026 regular seasons",
+      "rankingPrompt": "Rank from highest to lowest",
+      "sourceArtifact": "drafts/requested-themes-2026-12-19/sources/mlb/mlb-marlins-2016-2026-pitching.json.gz"
+    },
+    {
+      "type": "country-board",
+      "answer": "Stolen bases",
+      "rows": [
+        [
+          "",
+          "Jon Berti",
+          "91",
+          1
+        ],
+        [
+          "",
+          "Dee Strange-Gordon",
+          "90",
+          2
+        ],
+        [
+          "",
+          "Xavier Edwards",
+          "84",
+          3
+        ],
+        [
+          "",
+          "Jazz Chisholm Jr.",
+          "81",
+          4
+        ],
+        [
+          "",
+          "Otto Lopez",
+          "69",
+          5
+        ],
+        [
+          "",
+          "Miguel Rojas",
+          "46",
+          6
+        ],
+        [
+          "",
+          "Jakob Marsee",
+          "37",
+          7
+        ],
+        [
+          "",
+          "Esteury Ruiz",
+          "34",
+          8
+        ]
+      ],
+      "year": 2026,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=byDateRange&group=hitting&startDate=2016-01-01&endDate=2026-12-31&teamId=146&sportIds=1&gameType=R&limit=5000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "questionNote": "Marlins only · 2016–2026 regular seasons",
+      "detail": "Marlins only · 2016–2026 regular seasons · Only production for this franchise in these seasons; other clubs and postseason games are excluded.",
+      "options": [],
+      "sourceQuery": "mlb-marlins-2016-2026-hitting",
+      "statKey": "stolenBases",
+      "playerIds": [
+        542932,
+        543829,
+        669364,
+        665862,
+        672640,
+        500743,
+        805300,
+        665923
+      ],
+      "boardLimit": 8,
+      "boardTitle": "Top 8 Marlins players · stolen bases · Marlins only · 2016–2026 regular seasons",
+      "prompt": "Name up to five of the top 8 Marlins players for stolen bases in 2016–2026.",
+      "suggestions": false,
+      "entityPlural": "players",
+      "maxGuesses": 5,
+      "boardHintNote": "All ties at the cutoff are included.",
+      "sourceArtifact": "drafts/requested-themes-2026-12-19/sources/mlb/mlb-marlins-2016-2026-hitting.json.gz"
+    }
+  ],
+  "aliases": {
+    "jazz chisholm": "jazz chisholm jr",
+    "steve lombardozzi": "steve lombardozzi jr",
+    "victor mesa": "victor mesa jr",
+    "dee gordon": "dee strange gordon",
+    "mike stanton": "giancarlo stanton"
+  }
+}

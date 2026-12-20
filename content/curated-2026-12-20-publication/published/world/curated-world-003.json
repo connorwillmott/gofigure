@@ -1,0 +1,545 @@
+{
+  "schemaVersion": 1,
+  "revision": 3,
+  "id": "CURATED-WORLD-003",
+  "themeId": "curated-world-money",
+  "theme": "Money",
+  "status": "private curated candidate",
+  "questions": [
+    {
+      "totalMeasure": false,
+      "type": "choice",
+      "answer": "Currency units for US$1",
+      "rows": [
+        [
+          "🇯🇵",
+          "Japan",
+          "161.3",
+          1
+        ],
+        [
+          "🇰🇷",
+          "South Korea",
+          "1,349.9",
+          2
+        ],
+        [
+          "🇮🇳",
+          "India",
+          "92.4",
+          3
+        ],
+        [
+          "🇨🇦",
+          "Canada",
+          "1.4",
+          4
+        ],
+        [
+          "🇳🇿",
+          "New Zealand",
+          "1.9",
+          5
+        ],
+        [
+          "🇸🇬",
+          "Singapore",
+          "1.3",
+          6
+        ],
+        [
+          "🇳🇴",
+          "Norway",
+          "10.0",
+          7
+        ],
+        [
+          "🇸🇪",
+          "Sweden",
+          "10.5",
+          8
+        ],
+        [
+          "🇩🇰",
+          "Denmark",
+          "7.0",
+          9
+        ],
+        [
+          "🇹🇭",
+          "Thailand",
+          "34.1",
+          10
+        ]
+      ],
+      "year": "18 December 2026",
+      "source": "https://www.imf.org/external/np/fin/data/rms_mth.aspx?reportType=REP",
+      "attribution": "International Monetary Fund",
+      "detail": "Local currency units for one US dollar at the same IMF reference date. One dollar buys many yen or won, but only about one to two Canadian, Singapore or New Zealand dollars. These are reference rates, rather than retail travel-money rates. Displayed exchange rates are rounded to one decimal; the original source precision is retained in the evidence.",
+      "indicatorCode": "REQUESTED.currency_units_per_usd",
+      "options": [
+        "Currency units for US$1",
+        "US dollars for one currency unit",
+        "Annual inflation (%)",
+        "Cash banknotes per resident"
+      ],
+      "questionNote": "Money figures · same reference date",
+      "unitFormat": {
+        "prefix": "",
+        "suffix": "",
+        "hideInQuestion": false
+      },
+      "metricFamily": "money",
+      "sourceScope": "world",
+      "sourceMetric": "currency_units_per_usd",
+      "rankingTitle": "Currency units for US$1",
+      "clueSample": true,
+      "explanation": "One dollar buys many yen or won but only about one to two Canadian, Singapore or New Zealand dollars. These compare currency units, not the price of a country’s goods.",
+      "displayPrecision": 1,
+      "tidbit": "A large exchange-rate number can reflect the size of a currency unit rather than national wealth. One US dollar buys many yen or won, but only a few units of several other currencies.",
+      "periodLabel": "18 Dec 2026",
+      "sourceKeys": [
+        "curated-2026-12-20/CURATED-WORLD-003/q1"
+      ],
+      "sourceVersions": {
+        "curated-2026-12-20/CURATED-WORLD-003/q1": "492a41f7a9cb88111a602b6ac5e3b2f7f88b8d714471808c7b64e794dfddd751"
+      }
+    },
+    {
+      "totalMeasure": false,
+      "type": "choice",
+      "answer": "Card payments per resident per year",
+      "rows": [
+        [
+          "🇸🇪",
+          "Sweden",
+          "388",
+          1
+        ],
+        [
+          "🇮🇳",
+          "India",
+          "4",
+          2
+        ],
+        [
+          "🇰🇷",
+          "South Korea",
+          "570",
+          3
+        ],
+        [
+          "🇩🇪",
+          "Germany",
+          "157",
+          4
+        ],
+        [
+          "🇦🇺",
+          "Australia",
+          "570",
+          5
+        ],
+        [
+          "🇫🇷",
+          "France",
+          "313",
+          6
+        ],
+        [
+          "🇪🇸",
+          "Spain",
+          "240",
+          7
+        ],
+        [
+          "🇨🇭",
+          "Switzerland",
+          "285",
+          8
+        ],
+        [
+          "🇸🇬",
+          "Singapore",
+          "379",
+          9
+        ],
+        [
+          "🇮🇹",
+          "Italy",
+          "140",
+          10
+        ]
+      ],
+      "year": "2024",
+      "source": "https://data.bis.org/topics/CPMI_CT/tables-and-dashboards/BIS,CPMI_CT6C,1.0",
+      "attribution": "Bank for International Settlements",
+      "detail": "Annual debit, credit and charge-card payments divided by population, rounded to whole payments. Cash withdrawals, e-money and bank transfers are excluded. The latest complete BIS comparison available in its April 2026 release covers 2024.",
+      "indicatorCode": "REQUESTED.card_payments_per_resident",
+      "options": [
+        "Card payments per resident per year",
+        "Cash withdrawals per resident per year",
+        "Payment cards issued per 100 residents",
+        "Bank branches per million residents"
+      ],
+      "questionNote": "Retail payments and banking · country figures",
+      "unitFormat": {
+        "prefix": "",
+        "suffix": "",
+        "hideInQuestion": false
+      },
+      "metricFamily": "money",
+      "sourceScope": "world",
+      "sourceMetric": "card_payments_per_resident",
+      "rankingTitle": "Card payments per resident per year",
+      "clueSample": true,
+      "explanation": "Sweden and South Korea make hundreds of card payments per person; that is different from owning hundreds of cards. India’s many phone-based bank transfers, such as UPI, are not card payments, so a low card figure does not mean little digital payment activity.",
+      "tidbit": "A card-payment count is different from a digital-payment count. India’s phone-based bank transfers such as UPI are excluded here, so few card payments do not mean few electronic payments.",
+      "periodLabel": "2024",
+      "sourceKeys": [
+        "curated-2026-12-20/CURATED-WORLD-003/q2"
+      ],
+      "sourceVersions": {
+        "curated-2026-12-20/CURATED-WORLD-003/q2": "6e93287db55875ea4ace45bd41035e48246458fbc4d574ab11e931277bda3e62"
+      }
+    },
+    {
+      "totalMeasure": false,
+      "type": "free",
+      "answer": "Which country does not issue a currency called a dollar?",
+      "rows": [
+        [
+          "🇨🇦",
+          "Canada",
+          "Canadian dollar",
+          1
+        ],
+        [
+          "🇦🇺",
+          "Australia",
+          "Australian dollar",
+          2
+        ],
+        [
+          "🇳🇿",
+          "New Zealand",
+          "New Zealand dollar",
+          3
+        ],
+        [
+          "🇸🇬",
+          "Singapore",
+          "Singapore dollar",
+          4
+        ]
+      ],
+      "year": "Current ISO list · September 2026",
+      "source": "https://www.six-group.com/en/products-services/financial-information/market-reference-data/data-standards.html",
+      "attribution": "SIX · ISO 4217 maintenance agency",
+      "detail": "Canada, Australia, New Zealand and Singapore each issue a different national currency called a dollar. Switzerland uses the Swiss franc. The four dollars are not interchangeable currencies.",
+      "indicatorCode": "REQUESTED.dollar_currency_group",
+      "options": [
+        "Which country does not issue a currency called a dollar?"
+      ],
+      "questionNote": "",
+      "unitFormat": {
+        "prefix": "",
+        "suffix": "",
+        "hideInQuestion": false
+      },
+      "metricFamily": "money",
+      "sourceScope": "world",
+      "sourceMetric": "dollar_currency_group",
+      "rankingTitle": "Which country does not issue a currency called a dollar?",
+      "clueSample": false,
+      "explanation": "Canada, Australia, New Zealand and Singapore each issue a different national currency called a dollar. Switzerland uses the Swiss franc. The four dollars are not interchangeable currencies.",
+      "comparisonPrompt": "Which country does not issue a currency called a dollar?",
+      "oddRule": "Which country does not issue a currency called a dollar?",
+      "oddOut": {
+        "flag": "🇨🇭",
+        "country": "Switzerland",
+        "value": "Swiss franc",
+        "rank": null
+      },
+      "tidbit": "Several countries use the word “dollar” for separate currencies. Their banknotes and exchange rates differ; a Canadian dollar and a Singapore dollar are not interchangeable units.",
+      "periodLabel": "Sep 2026 ISO list"
+    },
+    {
+      "totalMeasure": false,
+      "type": "free",
+      "answer": "The eight peso countries",
+      "rows": [
+        [
+          "🇦🇷",
+          "Argentina",
+          "Peso",
+          1
+        ],
+        [
+          "🇨🇱",
+          "Chile",
+          "Peso",
+          2
+        ],
+        [
+          "🇨🇴",
+          "Colombia",
+          "Peso",
+          3
+        ],
+        [
+          "🇨🇺",
+          "Cuba",
+          "Peso",
+          4
+        ],
+        [
+          "🇩🇴",
+          "Dominican Republic",
+          "Peso",
+          5
+        ],
+        [
+          "🇲🇽",
+          "Mexico",
+          "Peso",
+          6
+        ],
+        [
+          "🇵🇭",
+          "Philippines",
+          "Peso",
+          7
+        ],
+        [
+          "🇺🇾",
+          "Uruguay",
+          "Peso",
+          8
+        ]
+      ],
+      "year": "ISO list published 17 September 2026",
+      "source": "https://www.six-group.com/en/products-services/financial-information/market-reference-data/data-standards.html",
+      "attribution": "SIX · ISO 4217 maintenance agency",
+      "detail": "The complete current ISO 4217 list contains peso currency entries for these eight countries. Uruguay appears twice because its indexed peso unit is also listed; that still makes one country slot. The Philippine peso is the only Asian member. Spain’s current currency is the euro and Peru’s is the sol.",
+      "indicatorCode": "REQUESTED.current_peso_countries",
+      "options": [
+        "The eight peso countries"
+      ],
+      "questionNote": "",
+      "unitFormat": {
+        "prefix": "",
+        "suffix": "",
+        "hideInQuestion": false
+      },
+      "metricFamily": "money",
+      "sourceScope": "world",
+      "sourceMetric": "current_peso_countries",
+      "rankingTitle": "The eight peso countries",
+      "clueSample": false,
+      "explanation": "The complete current ISO 4217 list contains peso currency entries for these eight countries. Uruguay appears twice because its indexed peso unit is also listed; that still makes one country slot. The Philippine peso is the only Asian member. Spain’s current currency is the euro and Peru’s is the sol.",
+      "boardLimit": 8,
+      "hideBoardValues": true,
+      "suggestions": false,
+      "boardTitle": "The eight peso countries",
+      "boardContext": "Name five countries with a current national currency called a peso. Current ISO list; former peso users do not count.",
+      "assistData": {
+        "source": "https://www.six-group.com/en/products-services/financial-information/market-reference-data/data-standards.html",
+        "year": "ISO list published 17 September 2026",
+        "geographySource": "https://unstats.un.org/unsd/methodology/m49/overview/",
+        "countries": {
+          "AR": {
+            "name": "Argentina",
+            "continent": "South America",
+            "rank": 1
+          },
+          "CL": {
+            "name": "Chile",
+            "continent": "South America",
+            "rank": 2
+          },
+          "CO": {
+            "name": "Colombia",
+            "continent": "South America",
+            "rank": 3
+          },
+          "CU": {
+            "name": "Cuba",
+            "continent": "North America",
+            "rank": 4
+          },
+          "DO": {
+            "name": "Dominican Republic",
+            "continent": "North America",
+            "rank": 5
+          },
+          "MX": {
+            "name": "Mexico",
+            "continent": "North America",
+            "rank": 6
+          },
+          "PH": {
+            "name": "Philippines",
+            "continent": "Asia",
+            "rank": 7
+          },
+          "UY": {
+            "name": "Uruguay",
+            "continent": "South America",
+            "rank": 8
+          }
+        }
+      },
+      "unrankedBoard": true,
+      "tidbit": "The peso countries span two continents: seven are in the Americas and one is in Asia. Uruguay’s separately listed indexed peso unit still creates only one country answer.",
+      "periodLabel": "17 Sep 2026 ISO list",
+      "sourceKeys": [
+        "curated-2026-12-20/CURATED-WORLD-003/q5"
+      ],
+      "sourceVersions": {
+        "curated-2026-12-20/CURATED-WORLD-003/q5": "fa22109f515aae61cae73e8b03130c1795466cdb52db56b94ff55b89766dfbf5"
+      }
+    },
+    {
+      "totalMeasure": false,
+      "type": "ranking",
+      "answer": "Value of one currency unit",
+      "rows": [
+        [
+          "🇰🇼",
+          "Kuwaiti dinar",
+          "US$3.2237",
+          1
+        ],
+        [
+          "🇬🇧",
+          "British pound",
+          "US$1.2732",
+          2
+        ],
+        [
+          "🇨🇭",
+          "Swiss franc",
+          "US$1.1508",
+          3
+        ],
+        [
+          "🇯🇵",
+          "Japanese yen",
+          "US$0.0062",
+          4
+        ]
+      ],
+      "year": "17 December 2026",
+      "source": "https://www.imf.org/external/np/fin/data/rms_mth.aspx?reportType=REP",
+      "attribution": "International Monetary Fund",
+      "detail": "The US-dollar value of one unit of each currency on 17 December 2026: the latest date in the saved IMF table with all four reported. A currency’s unit value does not measure national wealth.",
+      "indicatorCode": "REQUESTED.usd_value_per_currency_unit",
+      "options": [
+        "Value of one currency unit · most US dollars first"
+      ],
+      "questionNote": "Selected reference values · Value of one currency unit",
+      "unitFormat": {
+        "prefix": "",
+        "suffix": "",
+        "hideInQuestion": false
+      },
+      "metricFamily": "money",
+      "sourceScope": "world",
+      "sourceMetric": "usd_value_per_currency_unit",
+      "rankingTitle": "Value of one currency unit",
+      "clueSample": false,
+      "explanation": "One unit of each named currency converted to US dollars at the same IMF reference date. The dinar and franc/yen quotes are inverted from local units per dollar; the pound is already quoted in dollars per pound. 17 December is the latest date in the saved table with all four currencies reported. A high unit value does not measure national wealth.",
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "contextPeriod": "17 December 2026",
+      "tidbit": "A currency’s unit can be worth more dollars without its country being wealthier. This ranking compares one named unit of each currency at a common dated reference rate.",
+      "prompt": "Rank these currencies by the US-dollar value of one unit, most first.",
+      "clue": "Rank these currencies by the US-dollar value of one unit, most first.",
+      "rankingPrompt": "Rank these currencies by the US-dollar value of one unit, most first.",
+      "periodLabel": "17 Dec 2026",
+      "sourceKeys": [
+        "curated-2026-12-20/CURATED-WORLD-003/q4"
+      ],
+      "sourceVersions": {
+        "curated-2026-12-20/CURATED-WORLD-003/q4": "fe8439ed80b0f088614869d97c183365c98b818a6e2eb166c1d760bdcdfb8e9c"
+      }
+    }
+  ],
+  "countryGames": {
+    "oddOneOut": {
+      "totalMeasure": false,
+      "type": "odd-one-out",
+      "answer": "Which country does not issue a currency called a dollar?",
+      "rows": [
+        [
+          "🇨🇦",
+          "Canada",
+          "Canadian dollar",
+          1
+        ],
+        [
+          "🇦🇺",
+          "Australia",
+          "Australian dollar",
+          2
+        ],
+        [
+          "🇳🇿",
+          "New Zealand",
+          "New Zealand dollar",
+          3
+        ],
+        [
+          "🇸🇬",
+          "Singapore",
+          "Singapore dollar",
+          4
+        ]
+      ],
+      "year": "Current ISO list · September 2026",
+      "source": "https://www.six-group.com/en/products-services/financial-information/market-reference-data/data-standards.html",
+      "attribution": "SIX · ISO 4217 maintenance agency",
+      "detail": "Canada, Australia, New Zealand and Singapore each issue a different national currency called a dollar. Switzerland uses the Swiss franc. The four dollars are not interchangeable currencies.",
+      "indicatorCode": "REQUESTED.dollar_currency_group",
+      "options": [
+        "Which country does not issue a currency called a dollar?"
+      ],
+      "questionNote": "",
+      "unitFormat": {
+        "prefix": "",
+        "suffix": "",
+        "hideInQuestion": false
+      },
+      "metricFamily": "money",
+      "sourceScope": "world",
+      "sourceMetric": "dollar_currency_group",
+      "rankingTitle": "Which country does not issue a currency called a dollar?",
+      "clueSample": false,
+      "explanation": "Canada, Australia, New Zealand and Singapore each issue a different national currency called a dollar. Switzerland uses the Swiss franc. The four dollars are not interchangeable currencies.",
+      "comparisonPrompt": "Which country does not issue a currency called a dollar?",
+      "oddRule": "Which country does not issue a currency called a dollar?",
+      "oddOut": {
+        "flag": "🇨🇭",
+        "country": "Switzerland",
+        "value": "Swiss franc",
+        "rank": null
+      },
+      "tidbit": "Several countries use the word “dollar” for separate currencies. Their banknotes and exchange rates differ; a Canadian dollar and a Singapore dollar are not interchangeable units.",
+      "periodLabel": "Sep 2026 ISO list",
+      "sourceKeys": [
+        "curated-2026-12-20/CURATED-WORLD-003/q3"
+      ],
+      "sourceVersions": {
+        "curated-2026-12-20/CURATED-WORLD-003/q3": "9ae67f6d431a4330fd982b22005a78aafa788a625a8a26897119d4a937dd5e5a"
+      }
+    }
+  },
+  "category": "world",
+  "gameFamily": "country",
+  "editorialNotes": "Keep the stronger everyday-money version: exchange-rate direction and payment behaviour offer distinct clues, the franc/pound middle is a real decision and the complete ISO peso cohort has familiar starts. Q4 revisits exchange values as a different comparison; no second money game is retained. Both first-two rows have ten examples; dated FX fixes are historical snapshots, not retail travel rates."
+}

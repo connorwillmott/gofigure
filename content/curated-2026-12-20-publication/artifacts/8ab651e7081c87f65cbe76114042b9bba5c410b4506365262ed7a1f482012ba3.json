@@ -1,0 +1,310 @@
+{
+  "id": "MLB-BREWERS-2016-2026",
+  "revision": 4,
+  "theme": "Brewers, 2016–2026",
+  "entity": "player",
+  "entities": "players",
+  "playerCatalog": "players/mlb-brewers-2016-2026.json",
+  "questions": [
+    {
+      "type": "choice",
+      "answer": "Stolen bases",
+      "rows": [
+        [
+          "",
+          "Christian Yelich",
+          "160"
+        ],
+        [
+          "",
+          "Lorenzo Cain",
+          "63"
+        ],
+        [
+          "",
+          "Rowdy Tellez",
+          "2"
+        ]
+      ],
+      "year": 2026,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=byDateRange&group=hitting&startDate=2016-01-01&endDate=2026-12-31&teamId=158&sportIds=1&gameType=R&limit=5000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "questionNote": "Brewers only · 2016–2026 regular seasons",
+      "detail": "Brewers only · 2016–2026 regular seasons · Only production for this franchise in these seasons; other clubs and postseason games are excluded.",
+      "options": [
+        "Walks",
+        "Stolen bases",
+        "Home runs",
+        "Doubles"
+      ],
+      "sourceQuery": "mlb-brewers-2016-2026-hitting",
+      "statKey": "stolenBases",
+      "playerIds": [
+        592885,
+        456715,
+        642133
+      ],
+      "sourceArtifact": "drafts/requested-themes-2026-12-19/sources/mlb/mlb-brewers-2016-2026-hitting.json.gz",
+      "alternativeStats": {
+        "baseOnBalls": [
+          583,
+          158,
+          111
+        ],
+        "homeRuns": [
+          186,
+          30,
+          55
+        ],
+        "doubles": [
+          204,
+          74,
+          42
+        ]
+      }
+    },
+    {
+      "type": "choice",
+      "answer": "Saves",
+      "rows": [
+        [
+          "",
+          "Josh Hader",
+          "125"
+        ],
+        [
+          "",
+          "Devin Williams",
+          "68"
+        ],
+        [
+          "",
+          "Corbin Burnes",
+          "2"
+        ]
+      ],
+      "year": 2026,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=byDateRange&group=pitching&startDate=2016-01-01&endDate=2026-12-31&teamId=158&sportIds=1&gameType=R&limit=5000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "questionNote": "Brewers only · 2016–2026 regular seasons",
+      "detail": "Brewers only · 2016–2026 regular seasons · Only production for this franchise in these seasons; other clubs and postseason games are excluded.",
+      "options": [
+        "Saves",
+        "Wins",
+        "Starts",
+        "Losses"
+      ],
+      "sourceQuery": "mlb-brewers-2016-2026-pitching",
+      "statKey": "p_saves",
+      "playerIds": [
+        623352,
+        642207,
+        669203
+      ],
+      "alternativeStats": {
+        "p_wins": [
+          17,
+          27,
+          45
+        ],
+        "p_gamesStarted": [
+          0,
+          0,
+          106
+        ],
+        "p_losses": [
+          17,
+          10,
+          27
+        ]
+      },
+      "sourceArtifact": "drafts/requested-themes-2026-12-19/sources/mlb/mlb-brewers-2016-2026-pitching.json.gz"
+    },
+    {
+      "type": "odd-one-out",
+      "answer": "Home runs",
+      "rows": [
+        [
+          "",
+          "Christian Yelich",
+          "186"
+        ],
+        [
+          "",
+          "William Contreras",
+          "75"
+        ],
+        [
+          "",
+          "Rowdy Tellez",
+          "55"
+        ],
+        [
+          "",
+          "Rhys Hoskins",
+          "38"
+        ]
+      ],
+      "year": 2026,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=byDateRange&group=hitting&startDate=2016-01-01&endDate=2026-12-31&teamId=158&sportIds=1&gameType=R&limit=5000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "questionNote": "Brewers only · 2016–2026 regular seasons",
+      "detail": "Brewers only · 2016–2026 regular seasons · Only production for this franchise in these seasons; other clubs and postseason games are excluded.",
+      "options": [],
+      "sourceQuery": "mlb-brewers-2016-2026-hitting",
+      "statKey": "homeRuns",
+      "playerIds": [
+        592885,
+        661388,
+        642133,
+        656555
+      ],
+      "oddPrompt": "Who had the fewest?",
+      "oddThreshold": "38",
+      "oddOut": {
+        "country": "Lorenzo Cain",
+        "flag": "",
+        "value": "30",
+        "rank": 5
+      },
+      "oddPlayerId": 456715,
+      "entityPlural": "players",
+      "sourceArtifact": "drafts/requested-themes-2026-12-19/sources/mlb/mlb-brewers-2016-2026-hitting.json.gz",
+      "comparisonPrompt": "Who had the fewest?",
+      "comparisonOrderLabel": "Highest to lowest"
+    },
+    {
+      "type": "ranking",
+      "answer": "Strikeouts",
+      "rows": [
+        [
+          "",
+          "Freddy Peralta",
+          "1,153"
+        ],
+        [
+          "",
+          "Brandon Woodruff",
+          "918"
+        ],
+        [
+          "",
+          "Corbin Burnes",
+          "870"
+        ],
+        [
+          "",
+          "Josh Hader",
+          "541"
+        ]
+      ],
+      "year": 2026,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=byDateRange&group=pitching&startDate=2016-01-01&endDate=2026-12-31&teamId=158&sportIds=1&gameType=R&limit=5000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "questionNote": "Brewers only · 2016–2026 regular seasons",
+      "detail": "Brewers only · 2016–2026 regular seasons · Only production for this franchise in these seasons; other clubs and postseason games are excluded.",
+      "options": [],
+      "sourceQuery": "mlb-brewers-2016-2026-pitching",
+      "statKey": "p_strikeOuts",
+      "playerIds": [
+        642547,
+        605540,
+        669203,
+        623352
+      ],
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "rankingTitle": "Strikeouts · Brewers only · 2016–2026 regular seasons",
+      "rankingPrompt": "Rank from highest to lowest",
+      "sourceArtifact": "drafts/requested-themes-2026-12-19/sources/mlb/mlb-brewers-2016-2026-pitching.json.gz"
+    },
+    {
+      "type": "country-board",
+      "answer": "Total bases",
+      "rows": [
+        [
+          "",
+          "Christian Yelich",
+          "1,934",
+          1
+        ],
+        [
+          "",
+          "William Contreras",
+          "986",
+          2
+        ],
+        [
+          "",
+          "Willy Adames",
+          "955",
+          3
+        ],
+        [
+          "",
+          "Ryan Braun",
+          "945",
+          4
+        ],
+        [
+          "",
+          "Brice Turang",
+          "832",
+          5
+        ],
+        [
+          "",
+          "Jackson Chourio",
+          "753",
+          6
+        ],
+        [
+          "",
+          "Travis Shaw",
+          "637",
+          7
+        ],
+        [
+          "",
+          "Orlando Arcia",
+          "631",
+          8
+        ]
+      ],
+      "year": 2026,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=byDateRange&group=hitting&startDate=2016-01-01&endDate=2026-12-31&teamId=158&sportIds=1&gameType=R&limit=5000&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "questionNote": "Brewers only · 2016–2026 regular seasons",
+      "detail": "Brewers only · 2016–2026 regular seasons · Only production for this franchise in these seasons; other clubs and postseason games are excluded.",
+      "options": [],
+      "sourceQuery": "mlb-brewers-2016-2026-hitting",
+      "statKey": "totalBases",
+      "playerIds": [
+        592885,
+        661388,
+        642715,
+        460075,
+        668930,
+        694192,
+        543768,
+        606115
+      ],
+      "boardLimit": 8,
+      "boardTitle": "Top 8 Brewers players · total bases · Brewers only · 2016–2026 regular seasons",
+      "prompt": "Name up to five of the top 8 Brewers players for total bases in 2016–2026.",
+      "suggestions": false,
+      "entityPlural": "players",
+      "maxGuesses": 5,
+      "boardHintNote": "All ties at the cutoff are included.",
+      "sourceArtifact": "drafts/requested-themes-2026-12-19/sources/mlb/mlb-brewers-2016-2026-hitting.json.gz"
+    }
+  ],
+  "aliases": {
+    "jackie bradley": "jackie bradley jr",
+    "lance mccullers": "lance mccullers jr"
+  }
+}

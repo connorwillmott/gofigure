@@ -1,0 +1,416 @@
+{
+  "id": "MLB-HALL-OF-FAME-PITCHERS",
+  "revision": 2,
+  "theme": "Hall of Fame Pitchers",
+  "entity": "player",
+  "entities": "players",
+  "playerCatalog": "players/mlb-hall-of-fame-pitchers.json",
+  "questions": [
+    {
+      "type": "choice",
+      "answer": "Saves",
+      "rows": [
+        [
+          "",
+          "Mariano Rivera",
+          "652"
+        ],
+        [
+          "",
+          "John Smoltz",
+          "154"
+        ],
+        [
+          "",
+          "Greg Maddux",
+          "0"
+        ]
+      ],
+      "year": 2026,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=career&group=pitching&sportIds=1&gameType=R&limit=500&sortStat=gamesPlayed&order=desc&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "questionNote": "Hall of Fame pitchers inducted through 2026 · MLB regular-season careers",
+      "detail": "Hall of Fame pitchers inducted through 2026 · MLB regular-season careers",
+      "options": [
+        "Saves",
+        "Wins",
+        "Starts",
+        "Losses"
+      ],
+      "sourceQuery": "career-pitching-gamesPlayed",
+      "statKey": "p_saves",
+      "playerIds": [
+        121250,
+        122477,
+        118120
+      ],
+      "sourceArtifacts": [
+        "drafts/requested-themes-2026-12-19/sources/mlb/career-pitching-gamesPlayed.json.gz"
+      ],
+      "sourceArtifact": "drafts/requested-themes-2026-12-19/sources/mlb/career-pitching-gamesPlayed.json.gz",
+      "sources": [
+        "https://statsapi.mlb.com/api/v1/stats?stats=career&group=pitching&sportIds=1&gameType=R&limit=500&sortStat=gamesPlayed&order=desc&playerPool=ALL"
+      ],
+      "alternativeStats": {
+        "p_wins": [
+          82,
+          213,
+          355
+        ],
+        "p_gamesStarted": [
+          10,
+          481,
+          740
+        ],
+        "p_losses": [
+          60,
+          155,
+          227
+        ]
+      }
+    },
+    {
+      "type": "choice",
+      "answer": "Losses",
+      "rows": [
+        [
+          "",
+          "Nolan Ryan",
+          "292"
+        ],
+        [
+          "",
+          "Warren Spahn",
+          "245"
+        ],
+        [
+          "",
+          "Sandy Koufax",
+          "87"
+        ]
+      ],
+      "year": 2026,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=career&group=pitching&sportIds=1&gameType=R&limit=500&sortStat=strikeOuts&order=desc&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "questionNote": "Hall of Fame pitchers inducted through 2026 · MLB regular-season careers",
+      "detail": "Hall of Fame pitchers inducted through 2026 · MLB regular-season careers",
+      "options": [
+        "Losses",
+        "Wins",
+        "Starts",
+        "Saves"
+      ],
+      "sourceQuery": "career-pitching-strikeOuts",
+      "statKey": "p_losses",
+      "playerIds": [
+        121597,
+        122557,
+        117277
+      ],
+      "sourceArtifacts": [
+        "drafts/requested-themes-2026-12-19/sources/mlb/career-pitching-strikeOuts.json.gz"
+      ],
+      "sourceArtifact": "drafts/requested-themes-2026-12-19/sources/mlb/career-pitching-strikeOuts.json.gz",
+      "sources": [
+        "https://statsapi.mlb.com/api/v1/stats?stats=career&group=pitching&sportIds=1&gameType=R&limit=500&sortStat=strikeOuts&order=desc&playerPool=ALL"
+      ],
+      "alternativeStats": {
+        "p_wins": [
+          324,
+          363,
+          165
+        ],
+        "p_gamesStarted": [
+          773,
+          665,
+          314
+        ],
+        "p_saves": [
+          3,
+          29,
+          9
+        ]
+      }
+    },
+    {
+      "type": "odd-one-out",
+      "answer": "ERA",
+      "rows": [
+        [
+          "",
+          "Jack Morris",
+          "3.90"
+        ],
+        [
+          "",
+          "Mike Mussina",
+          "3.68"
+        ],
+        [
+          "",
+          "Tom Glavine",
+          "3.54"
+        ],
+        [
+          "",
+          "Pedro Martínez",
+          "2.93"
+        ]
+      ],
+      "year": 2026,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=career&group=pitching&sportIds=1&gameType=R&limit=500&sortStat=strikeOuts&order=desc&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "questionNote": "Hall of Fame pitchers inducted through 2026 · MLB regular-season careers · Every listed pitcher had at least 1,500 career innings",
+      "detail": "Hall of Fame pitchers inducted through 2026 · MLB regular-season careers",
+      "options": [],
+      "sourceQuery": "career-pitching-strikeOuts",
+      "statKey": "p_era",
+      "playerIds": [
+        119399,
+        119608,
+        114849,
+        118377
+      ],
+      "sourceArtifacts": [
+        "drafts/requested-themes-2026-12-19/sources/mlb/career-pitching-strikeOuts.json.gz"
+      ],
+      "sourceArtifact": "drafts/requested-themes-2026-12-19/sources/mlb/career-pitching-strikeOuts.json.gz",
+      "sources": [
+        "https://statsapi.mlb.com/api/v1/stats?stats=career&group=pitching&sportIds=1&gameType=R&limit=500&sortStat=strikeOuts&order=desc&playerPool=ALL"
+      ],
+      "oddPrompt": "Who had the lowest?",
+      "oddThreshold": "2.93",
+      "oddOut": {
+        "country": "Sandy Koufax",
+        "flag": "",
+        "value": "2.76",
+        "rank": 5
+      },
+      "oddPlayerId": 117277,
+      "entityPlural": "players",
+      "comparisonPrompt": "Who had the lowest?",
+      "comparisonOrderLabel": "Highest to lowest"
+    },
+    {
+      "type": "ranking",
+      "answer": "Pitching appearances",
+      "rows": [
+        [
+          "",
+          "Dennis Eckersley",
+          "1,071"
+        ],
+        [
+          "",
+          "Trevor Hoffman",
+          "1,034"
+        ],
+        [
+          "",
+          "Lee Smith",
+          "1,022"
+        ],
+        [
+          "",
+          "Billy Wagner",
+          "853"
+        ]
+      ],
+      "year": 2026,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=career&group=pitching&sportIds=1&gameType=R&limit=500&sortStat=gamesPlayed&order=desc&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "questionNote": "Hall of Fame pitchers inducted through 2026 · MLB regular-season careers",
+      "detail": "Hall of Fame pitchers inducted through 2026 · MLB regular-season careers",
+      "options": [],
+      "sourceQuery": "career-pitching-gamesPlayed",
+      "statKey": "p_gamesPlayed",
+      "playerIds": [
+        113726,
+        116034,
+        122426,
+        123790
+      ],
+      "sourceArtifacts": [
+        "drafts/requested-themes-2026-12-19/sources/mlb/career-pitching-gamesPlayed.json.gz"
+      ],
+      "sourceArtifact": "drafts/requested-themes-2026-12-19/sources/mlb/career-pitching-gamesPlayed.json.gz",
+      "sources": [
+        "https://statsapi.mlb.com/api/v1/stats?stats=career&group=pitching&sportIds=1&gameType=R&limit=500&sortStat=gamesPlayed&order=desc&playerPool=ALL"
+      ],
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "rankingTitle": "Pitching appearances · MLB regular-season careers",
+      "rankingPrompt": "Rank from highest to lowest"
+    },
+    {
+      "type": "country-board",
+      "answer": "Strikeouts",
+      "rows": [
+        [
+          "",
+          "Nolan Ryan",
+          "5,714",
+          1
+        ],
+        [
+          "",
+          "Randy Johnson",
+          "4,875",
+          2
+        ],
+        [
+          "",
+          "Steve Carlton",
+          "4,136",
+          3
+        ],
+        [
+          "",
+          "Bert Blyleven",
+          "3,701",
+          4
+        ],
+        [
+          "",
+          "Tom Seaver",
+          "3,640",
+          5
+        ],
+        [
+          "",
+          "Don Sutton",
+          "3,574",
+          6
+        ],
+        [
+          "",
+          "Gaylord Perry",
+          "3,534",
+          7
+        ],
+        [
+          "",
+          "Walter Johnson",
+          "3,508",
+          8
+        ]
+      ],
+      "year": 2026,
+      "source": "https://statsapi.mlb.com/api/v1/stats?stats=career&group=pitching&sportIds=1&gameType=R&limit=500&sortStat=strikeOuts&order=desc&playerPool=ALL",
+      "attribution": "MLB Stats API",
+      "questionNote": "Hall of Fame pitchers inducted through 2026 · MLB regular-season careers",
+      "detail": "Hall of Fame pitchers inducted through 2026 · MLB regular-season careers",
+      "options": [],
+      "sourceQuery": "career-pitching-strikeOuts",
+      "statKey": "p_strikeOuts",
+      "playerIds": [
+        121597,
+        116615,
+        112008,
+        111126,
+        121961,
+        123006,
+        120438,
+        116635
+      ],
+      "boardLimit": 8,
+      "boardTitle": "Top 8 Hall of Fame pitchers · career strikeouts · inducted through 2026",
+      "prompt": "Top 8 Hall of Fame pitchers · career strikeouts · inducted through 2026",
+      "suggestions": false,
+      "maxGuesses": 5,
+      "entityPlural": "players",
+      "sourceArtifact": "drafts/requested-themes-2026-12-19/sources/mlb/career-pitching-strikeOuts.json.gz",
+      "sourceArtifacts": [
+        "drafts/requested-themes-2026-12-19/sources/mlb/career-pitching-strikeOuts.json.gz",
+        "drafts/requested-themes-2026-12-19/sources/mlb/hall-of-fame-membership.json.gz"
+      ],
+      "teamsByPlayer": {
+        "Nolan Ryan": [
+          {
+            "name": "Los Angeles Angels",
+            "logo": "/mlb/logos/108-4a170c27f5e7.svg"
+          }
+        ],
+        "Randy Johnson": [
+          {
+            "name": "Seattle Mariners",
+            "logo": "/mlb/logos/136-f188c625546a.svg"
+          }
+        ],
+        "Steve Carlton": [
+          {
+            "name": "Philadelphia Phillies",
+            "logo": "/mlb/logos/143-f040f1bde9f3.svg"
+          }
+        ],
+        "Bert Blyleven": [
+          {
+            "name": "Minnesota Twins",
+            "logo": "/mlb/logos/142-f99663c80f55.svg"
+          }
+        ],
+        "Tom Seaver": [
+          {
+            "name": "New York Mets",
+            "logo": "/mlb/logos/121-f094dc950ef2.svg"
+          }
+        ],
+        "Don Sutton": [
+          {
+            "name": "Los Angeles Dodgers",
+            "logo": "/mlb/logos/119-da9326eb8455.svg"
+          }
+        ],
+        "Gaylord Perry": [
+          {
+            "name": "San Francisco Giants",
+            "logo": "/mlb/logos/137-0f1e0235767d.svg"
+          }
+        ],
+        "Walter Johnson": [
+          {
+            "name": "Minnesota Twins",
+            "logo": "/mlb/logos/142-f99663c80f55.svg"
+          }
+        ]
+      }
+    }
+  ],
+  "aliases": {
+    "eddie collins sr": "eddie collins",
+    "tristram speaker": "tris speaker",
+    "tim raines sr": "tim raines",
+    "dusty baker jr": "dusty baker",
+    "rich gossage": "goose gossage",
+    "nolan ryan jr": "nolan ryan",
+    "cal ripken": "cal ripken jr",
+    "garry templeton": "garry templeton sr",
+    "gary matthews": "gary matthews sr",
+    "tony pena": "tony pena sr",
+    "eric young": "eric young sr",
+    "earl averill": "earl averill sr",
+    "john mayberry": "john mayberry sr",
+    "hal trosky": "hal trosky sr",
+    "ronald acuna": "ronald acuna jr",
+    "fernando tatis": "fernando tatis jr",
+    "sandy alomar": "sandy alomar sr",
+    "ivan de jesus": "ivan de jesus sr",
+    "jazz chisholm": "jazz chisholm jr",
+    "tony la russa": "tony la russa jr",
+    "lance mccullers": "lance mccullers sr",
+    "lou trivino": "lou trivino iii",
+    "mel stottlemyre": "mel stottlemyre sr",
+    "jim bagby": "jim bagby sr",
+    "ross grimsley": "ross grimsley jr",
+    "the big unit": "randy johnson",
+    "big unit": "randy johnson",
+    "big papi": "david ortiz",
+    "big hurt": "frank thomas",
+    "k rod": "francisco rodriguez",
+    "francisco k rod rodriguez": "francisco rodriguez"
+  }
+}
