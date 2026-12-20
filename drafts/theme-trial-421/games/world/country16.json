@@ -1,0 +1,542 @@
+{
+  "id": "LOCAL-COUNTRY16",
+  "revision": 3,
+  "gameFamily": "country",
+  "theme": "European Integration",
+  "entity": "country",
+  "entities": "countries",
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "What happened in each country in the year shown?",
+      "answer": "Year of entry into the EU or EEC",
+      "questionNote": "",
+      "options": [
+        "Year of entry into the EU or EEC",
+        "Year of euro cash adoption",
+        "Independence year",
+        "First appearance at the Olympics"
+      ],
+      "rows": [
+        [
+          "🇩🇪",
+          "Germany",
+          "1958"
+        ],
+        [
+          "🇦🇹",
+          "Austria",
+          "1995"
+        ],
+        [
+          "🇫🇷",
+          "France",
+          "1958"
+        ],
+        [
+          "🇩🇰",
+          "Denmark",
+          "1973"
+        ],
+        [
+          "🇮🇪",
+          "Ireland",
+          "1973"
+        ],
+        [
+          "🇪🇸",
+          "Spain",
+          "1986"
+        ],
+        [
+          "🇵🇹",
+          "Portugal",
+          "1986"
+        ],
+        [
+          "🇬🇷",
+          "Greece",
+          "1981"
+        ]
+      ],
+      "source": "https://enlargement.ec.europa.eu/enlargement-policy/history-enlargement-6-27-members_en",
+      "attribution": "enlargement.ec.europa.eu",
+      "detail": "Austria has the highest figure in this sample; Germany has the lowest. countries joining in waves, including Spain and Portugal together.",
+      "year": "Through 2026",
+      "evidenceSources": [
+        {
+          "url": "https://www.consilium.europa.eu/en/infographics/2004-enlargement-facts-and-figures/",
+          "label": "www.consilium.europa.eu"
+        }
+      ],
+      "hideRows": false,
+      "clueSample": true,
+      "clue": "What happened in each country in the year shown?",
+      "visibleRows": 4
+    },
+    {
+      "type": "choice",
+      "prompt": "What do these numbers show for each country (2025)?",
+      "answer": "Exports of goods and services in billions of US dollars",
+      "questionNote": "",
+      "options": [
+        "Exports of goods and services in billions of US dollars",
+        "GDP in billions of dollars",
+        "Population in millions",
+        "Annual air passengers in millions"
+      ],
+      "rows": [
+        [
+          "🇬🇷",
+          "Greece",
+          "111"
+        ],
+        [
+          "🇩🇪",
+          "Germany",
+          "2,042"
+        ],
+        [
+          "🇫🇷",
+          "France",
+          "1,124"
+        ],
+        [
+          "🇩🇰",
+          "Denmark",
+          "324"
+        ],
+        [
+          "🇮🇪",
+          "Ireland",
+          "1,011"
+        ],
+        [
+          "🇪🇸",
+          "Spain",
+          "698"
+        ],
+        [
+          "🇵🇹",
+          "Portugal",
+          "151"
+        ],
+        [
+          "🇦🇹",
+          "Austria",
+          "317"
+        ]
+      ],
+      "source": "https://data.worldbank.org/indicator/NE.EXP.GNFS.CD?end=2025&start=2025",
+      "attribution": "data.worldbank.org",
+      "detail": "Germany has the highest figure in this sample; Greece has the lowest. economies that sell heavily abroad, including small trading hubs.",
+      "year": "2025",
+      "evidenceSources": [],
+      "hideRows": false,
+      "clueSample": true,
+      "clue": "What do these numbers show for each country (2025)?",
+      "visibleRows": 4
+    },
+    {
+      "type": "odd-one-out",
+      "prompt": "Four were already in the European Community by 1980. Which is the odd one out?",
+      "answer": "Four were already in the European Community by 1980.",
+      "questionNote": "",
+      "options": [],
+      "rows": [
+        [
+          "🇩🇰",
+          "Denmark",
+          "Fits"
+        ],
+        [
+          "🇮🇪",
+          "Ireland",
+          "Fits"
+        ],
+        [
+          "🇬🇧",
+          "United Kingdom",
+          "Fits"
+        ],
+        [
+          "🇫🇷",
+          "France",
+          "Fits"
+        ]
+      ],
+      "source": "https://github.com/mledoze/countries",
+      "attribution": "github.com",
+      "detail": "Denmark, Ireland and Britain joined in 1973. Spain entered with Portugal in 1986.",
+      "year": "",
+      "evidenceSources": [
+        {
+          "url": "https://api.worldbank.org/v2/country?format=json&per_page=400",
+          "label": "api.worldbank.org · 2"
+        },
+        {
+          "url": "https://enlargement.ec.europa.eu/enlargement-policy/history-enlargement-6-27-members_en",
+          "label": "enlargement.ec.europa.eu · 3"
+        },
+        {
+          "url": "https://european-union.europa.eu/institutions-law-budget/euro/countries-using-euro_en",
+          "label": "european-union.europa.eu · 4"
+        },
+        {
+          "url": "https://enlargement.ec.europa.eu/enlargement-policy/history-enlargement-6-27-members_en",
+          "label": "enlargement.ec.europa.eu · 5"
+        }
+      ],
+      "oddOut": {
+        "country": "Spain",
+        "flag": "🇪🇸",
+        "value": "Exception"
+      },
+      "oddRule": true,
+      "comparisonPrompt": "Four were already in the European Community by 1980. Which is the odd one out?",
+      "comparisonResult": "Denmark, Ireland and Britain joined in 1973. Spain entered with Portugal in 1986.",
+      "reviewRule": "",
+      "clue": "Four were already in the European Community by 1980. Which is the odd one out?"
+    },
+    {
+      "type": "country-board",
+      "prompt": "Find up to 5 of 6 answers",
+      "answer": "Founders of the European Economic Community in 1957",
+      "questionNote": "",
+      "options": [],
+      "rows": [
+        [
+          "🇩🇪",
+          "Germany",
+          "83,644,257",
+          1
+        ],
+        [
+          "🇫🇷",
+          "France",
+          "66,746,398",
+          2
+        ],
+        [
+          "🇮🇹",
+          "Italy",
+          "58,926,166",
+          3
+        ],
+        [
+          "🇳🇱",
+          "Netherlands",
+          "18,448,770",
+          4
+        ],
+        [
+          "🇧🇪",
+          "Belgium",
+          "11,774,647",
+          5
+        ],
+        [
+          "🇱🇺",
+          "Luxembourg",
+          "687,442",
+          6
+        ]
+      ],
+      "source": "https://enlargement.ec.europa.eu/enlargement-policy/history-enlargement-6-27-members_en",
+      "attribution": "enlargement.ec.europa.eu",
+      "detail": "Three of the six were the smaller Benelux countries. Count West Germany as Germany. Countries are shown in order of projected 2026 population.",
+      "year": "",
+      "evidenceSources": [
+        {
+          "url": "https://ourworldindata.org/grapher/population-with-un-projections",
+          "label": "ourworldindata.org · 2"
+        }
+      ],
+      "boardLimit": 6,
+      "unrankedBoard": false,
+      "hideBoardValues": false,
+      "boardTitle": "Name five countries that founded the European Economic Community in 1957.",
+      "boardClues": [],
+      "boardContext": "",
+      "suggestions": "browse",
+      "completeGroup": true,
+      "askForDetail": [
+        "congo",
+        "korea",
+        "virgin islands"
+      ],
+      "clue": "Name five countries that founded the European Economic Community in 1957.",
+      "assistData": {
+        "geographySource": "https://unstats.un.org/unsd/methodology/m49/overview/",
+        "countries": {
+          "DE": {
+            "continent": "Europe"
+          },
+          "FR": {
+            "continent": "Europe"
+          },
+          "IT": {
+            "continent": "Europe"
+          },
+          "NL": {
+            "continent": "Europe"
+          },
+          "BE": {
+            "continent": "Europe"
+          },
+          "LU": {
+            "continent": "Europe"
+          }
+        }
+      }
+    },
+    {
+      "type": "ranking",
+      "prompt": "Rank the countries by imports plus exports as a share of GDP in 2025, highest first.",
+      "answer": "Trade as a share of GDP",
+      "questionNote": "",
+      "options": [],
+      "rows": [
+        [
+          "🇮🇪",
+          "Ireland",
+          "256.2%"
+        ],
+        [
+          "🇦🇹",
+          "Austria",
+          "107.4%"
+        ],
+        [
+          "🇵🇱",
+          "Poland",
+          "97.3%"
+        ],
+        [
+          "🇪🇸",
+          "Spain",
+          "69.1%"
+        ]
+      ],
+      "source": "https://data.worldbank.org/indicator/NE.TRD.GNFS.ZS?end=2025&start=2025",
+      "attribution": "data.worldbank.org",
+      "detail": "Austria comes in just ahead of Poland.",
+      "year": "",
+      "evidenceSources": [],
+      "rankingTitle": "Trade as a share of GDP",
+      "rankingDirection": "descending",
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "clue": "Rank the countries by imports plus exports as a share of GDP in 2025, highest first."
+    }
+  ],
+  "guessNames": [],
+  "aliases": {},
+  "reviewStatus": "Private trial; owner review pending",
+  "origin": "New sequence · World research",
+  "countryGames": {
+    "oddOneOut": {
+      "type": "odd-one-out",
+      "prompt": "Four were already in the European Community by 1980. Which is the odd one out?",
+      "answer": "Four were already in the European Community by 1980.",
+      "questionNote": "",
+      "options": [],
+      "rows": [
+        [
+          "🇩🇰",
+          "Denmark",
+          "Fits"
+        ],
+        [
+          "🇮🇪",
+          "Ireland",
+          "Fits"
+        ],
+        [
+          "🇬🇧",
+          "United Kingdom",
+          "Fits"
+        ],
+        [
+          "🇫🇷",
+          "France",
+          "Fits"
+        ]
+      ],
+      "source": "https://github.com/mledoze/countries",
+      "attribution": "github.com",
+      "detail": "Denmark, Ireland and Britain joined in 1973. Spain entered with Portugal in 1986.",
+      "year": "",
+      "evidenceSources": [
+        {
+          "url": "https://api.worldbank.org/v2/country?format=json&per_page=400",
+          "label": "api.worldbank.org · 2"
+        },
+        {
+          "url": "https://enlargement.ec.europa.eu/enlargement-policy/history-enlargement-6-27-members_en",
+          "label": "enlargement.ec.europa.eu · 3"
+        },
+        {
+          "url": "https://european-union.europa.eu/institutions-law-budget/euro/countries-using-euro_en",
+          "label": "european-union.europa.eu · 4"
+        },
+        {
+          "url": "https://enlargement.ec.europa.eu/enlargement-policy/history-enlargement-6-27-members_en",
+          "label": "enlargement.ec.europa.eu · 5"
+        }
+      ],
+      "oddOut": {
+        "country": "Spain",
+        "flag": "🇪🇸",
+        "value": "Exception"
+      },
+      "oddRule": true,
+      "comparisonPrompt": "Four were already in the European Community by 1980. Which is the odd one out?",
+      "comparisonResult": "Denmark, Ireland and Britain joined in 1973. Spain entered with Portugal in 1986.",
+      "reviewRule": "",
+      "clue": "Four were already in the European Community by 1980. Which is the odd one out?"
+    }
+  },
+  "countryAliases": {
+    "DE": [
+      "West Germany",
+      "Federal Republic of Germany"
+    ],
+    "US": [
+      "U.S.",
+      "U.S.A.",
+      "U S of A",
+      "United States of America",
+      "USA"
+    ],
+    "GB": [
+      "U.K."
+    ],
+    "AE": [
+      "UAE",
+      "U.A.E.",
+      "Emirates"
+    ],
+    "KR": [
+      "ROK",
+      "S Korea",
+      "Republic of Korea"
+    ],
+    "KP": [
+      "DPRK",
+      "N Korea",
+      "D.P.R.K."
+    ],
+    "CN": [
+      "PRC",
+      "P.R.C."
+    ],
+    "CD": [
+      "D.R.C.",
+      "D.R. Congo",
+      "DRC",
+      "Congo Kinshasa",
+      "Democratic Republic of the Congo"
+    ],
+    "CG": [
+      "Congo Republic",
+      "Congo Brazzaville",
+      "Republic of Congo"
+    ],
+    "NL": [
+      "Holland",
+      "Netherlands"
+    ],
+    "NZ": [
+      "NZ",
+      "N.Z.",
+      "Aotearoa"
+    ],
+    "VN": [
+      "Viet Nam"
+    ],
+    "MM": [
+      "Burma"
+    ],
+    "BA": [
+      "Bosnia",
+      "Bosnia Herzegovina"
+    ],
+    "TL": [
+      "East Timor"
+    ],
+    "SZ": [
+      "Swaziland"
+    ],
+    "MK": [
+      "Macedonia",
+      "Republic of North Macedonia"
+    ],
+    "LA": [
+      "Lao PDR"
+    ],
+    "CZ": [
+      "Czech Republic",
+      "Czechia"
+    ],
+    "TT": [
+      "Trinidad and Tobago"
+    ],
+    "CF": [
+      "Central African Republic",
+      "C.A.R."
+    ],
+    "CI": [
+      "Côte d’Ivoire",
+      "Ivory Coast"
+    ],
+    "CV": [
+      "Cabo Verde"
+    ],
+    "DO": [
+      "Dominican Rep"
+    ],
+    "SA": [
+      "KSA"
+    ],
+    "ZA": [
+      "RSA"
+    ],
+    "BN": [
+      "Brunei Darussalam"
+    ],
+    "PG": [
+      "PNG"
+    ],
+    "TR": [
+      "Türkiye",
+      "Turkey"
+    ],
+    "KG": [
+      "Kyrgyz Republic"
+    ],
+    "TZ": [
+      "United Republic of Tanzania"
+    ],
+    "VA": [
+      "Holy See",
+      "Vatican"
+    ],
+    "BS": [
+      "Bahamas"
+    ],
+    "GM": [
+      "Gambia"
+    ],
+    "IE": [
+      "Republic of Ireland"
+    ],
+    "RU": [
+      "Russian Federation"
+    ]
+  }
+}

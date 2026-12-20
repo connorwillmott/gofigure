@@ -1,0 +1,360 @@
+{
+  "id": "LOCAL-HISTORY08",
+  "revision": 1,
+  "gameFamily": "history",
+  "theme": "Built to Last",
+  "entity": "answer",
+  "entities": "answers",
+  "questions": [
+    {
+      "additionalSources": [],
+      "answer": "Protected site area, in square kilometres",
+      "attribution": "UNESCO",
+      "detail": "UNESCO property areas converted from hectares to square kilometres. The Memphis property covers the pyramid fields from Giza to Dahshur. Machu Picchu, Angkor and Tikal include surrounding landscapes, not just the footprints of their buildings.",
+      "evidenceSources": [],
+      "hideRows": false,
+      "options": [
+        "Protected site area, in square kilometres",
+        "Years since construction",
+        "Height of the tallest building in meters",
+        "Annual snowfall in centimeters"
+      ],
+      "prompt": "What do these figures measure at each World Heritage site?",
+      "questionNote": "",
+      "rows": [
+        [
+          "",
+          "Memphis and its pyramids",
+          "163.6"
+        ],
+        [
+          "",
+          "Machu Picchu",
+          "381.6"
+        ],
+        [
+          "",
+          "Angkor",
+          "401.0"
+        ],
+        [
+          "",
+          "Tikal",
+          "576.0"
+        ]
+      ],
+      "source": "https://data.unesco.org/api/explore/v2.1/catalog/datasets/whc001/exports/json?lang=en&timezone=UTC",
+      "sourceKeys": [
+        "unesco-open-data"
+      ],
+      "sourceVersions": {
+        "unesco-open-data": "4631c88f54932dd2e9709fb34d98473f2c43b14b3e779d5cef62d20f3d52699a"
+      },
+      "type": "choice",
+      "year": "UNESCO reference · 2026",
+      "clue": "What do these figures measure at each World Heritage site?"
+    },
+    {
+      "additionalSources": [],
+      "answer": "Guide ships into harbor",
+      "attribution": "National Geographic",
+      "detail": "Its light helped sailors find their way toward Alexandria’s harbor. Pharos, the island where it stood, gave its name to the lighthouse.",
+      "evidenceSources": [],
+      "hideRows": true,
+      "options": [
+        "Guide ships into harbor",
+        "Store fresh water",
+        "Mark the winter solstice",
+        "House the royal treasury"
+      ],
+      "prompt": "What was the main purpose of the tower on the island of Pharos in ancient Alexandria?",
+      "questionNote": "",
+      "rows": [],
+      "source": "https://education.nationalgeographic.org/resource/seven-wonders-ancient-world/",
+      "sourceKeys": [
+        "ancient-wonders"
+      ],
+      "sourceVersions": {
+        "ancient-wonders": "75407656ee5c4ab4ab877ef15825b8d15e93f29071a288a3f3bce12f5d18ea76"
+      },
+      "type": "choice",
+      "year": "",
+      "clue": "What was the main purpose of the tower on the island of Pharos in ancient Alexandria?"
+    },
+    {
+      "additionalSources": [],
+      "answer": "Parthenon",
+      "attribution": "UNESCO",
+      "detail": "The Parthenon stands on the Acropolis in Athens. Karnak, Luxor Temple, Abu Simbel and the Valley of the Kings are in Egypt.",
+      "evidenceSources": [],
+      "oddOut": {
+        "country": "Parthenon",
+        "flag": "",
+        "value": "Athens, Greece"
+      },
+      "oddRule": true,
+      "options": [],
+      "prompt": "Four landmarks are in Egypt. Which one isn’t?",
+      "questionNote": "",
+      "rows": [
+        [
+          "",
+          "Karnak",
+          "Egypt"
+        ],
+        [
+          "",
+          "Luxor Temple",
+          "Egypt"
+        ],
+        [
+          "",
+          "Abu Simbel",
+          "Egypt"
+        ],
+        [
+          "",
+          "Valley of the Kings",
+          "Egypt"
+        ]
+      ],
+      "source": "https://data.unesco.org/api/explore/v2.1/catalog/datasets/whc001/exports/json?lang=en&timezone=UTC",
+      "sourceKeys": [
+        "unesco-open-data"
+      ],
+      "sourceVersions": {
+        "unesco-open-data": "4631c88f54932dd2e9709fb34d98473f2c43b14b3e779d5cef62d20f3d52699a"
+      },
+      "type": "odd-one-out",
+      "year": "",
+      "clue": "Four landmarks are in Egypt. Which one isn’t?",
+      "comparisonPrompt": "Four landmarks are in Egypt. Which one isn’t?"
+    },
+    {
+      "additionalSources": [
+        {
+          "label": "Metropolitan Museum of Art",
+          "url": "https://www.metmuseum.org/toah/ht/05/eust"
+        },
+        {
+          "label": "National Park Service",
+          "url": "https://www.nps.gov/stli/learn/statue-of-liberty-facts.htm"
+        }
+      ],
+      "answer": "Monuments · built or dedicated",
+      "attribution": "UNESCO",
+      "detail": "The Parthenon dates to fifth-century BCE Athens, the Colosseum opened in 80 CE, the Taj Mahal was built between 1631 and 1648, and the Statue of Liberty was dedicated in 1886.",
+      "evidenceSources": [],
+      "options": [],
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "prompt": "Order these landmarks by when they were completed or dedicated, earliest first.",
+      "questionNote": "",
+      "rankingDirection": "ascending",
+      "rankingTitle": "Monuments · built or dedicated",
+      "rows": [
+        [
+          "",
+          "Parthenon",
+          "5th century BCE"
+        ],
+        [
+          "",
+          "Colosseum",
+          "80 CE"
+        ],
+        [
+          "",
+          "Taj Mahal",
+          "1648"
+        ],
+        [
+          "",
+          "Statue of Liberty",
+          "1886"
+        ]
+      ],
+      "source": "https://data.unesco.org/api/explore/v2.1/catalog/datasets/whc001/exports/json?lang=en&timezone=UTC",
+      "sourceKeys": [
+        "unesco-open-data",
+        "roman-met-web",
+        "liberty-facts"
+      ],
+      "sourceVersions": {
+        "liberty-facts": "36b2c78220f8c63a1229b794436b1e83b16e1876bbd5abd54ef53e4e904a89bc",
+        "roman-met-web": "4c9be2c07646f44b122cb18458ab17051912de9852bf92817a32008d522ccfe1",
+        "unesco-open-data": "4631c88f54932dd2e9709fb34d98473f2c43b14b3e779d5cef62d20f3d52699a"
+      },
+      "type": "ranking",
+      "year": "",
+      "clue": "Order these landmarks by when they were completed or dedicated, earliest first."
+    },
+    {
+      "additionalSources": [],
+      "answer": "Name five of the Seven Wonders of the Ancient World.",
+      "attribution": "National Geographic",
+      "boardClues": [],
+      "boardLimit": 7,
+      "boardTitle": "Name five of the Seven Wonders of the Ancient World.",
+      "closedSetReason": "",
+      "detail": "This is the traditional Greek-era list, not the modern New 7 Wonders vote. The Hanging Gardens belong to the traditional list, although their location and even their existence remain debated.",
+      "evidenceSources": [],
+      "hideBoardValues": true,
+      "options": [],
+      "prompt": "Find up to 5 of 7 answers",
+      "questionNote": "",
+      "rows": [
+        [
+          "",
+          "Great Pyramid of Giza",
+          ""
+        ],
+        [
+          "",
+          "Hanging Gardens of Babylon",
+          ""
+        ],
+        [
+          "",
+          "Statue of Zeus at Olympia",
+          ""
+        ],
+        [
+          "",
+          "Temple of Artemis at Ephesus",
+          ""
+        ],
+        [
+          "",
+          "Mausoleum at Halicarnassus",
+          ""
+        ],
+        [
+          "",
+          "Colossus of Rhodes",
+          ""
+        ],
+        [
+          "",
+          "Lighthouse of Alexandria",
+          ""
+        ]
+      ],
+      "source": "https://education.nationalgeographic.org/resource/seven-wonders-ancient-world/",
+      "sourceKeys": [
+        "ancient-wonders"
+      ],
+      "sourceVersions": {
+        "ancient-wonders": "75407656ee5c4ab4ab877ef15825b8d15e93f29071a288a3f3bce12f5d18ea76"
+      },
+      "type": "country-board",
+      "unrankedBoard": true,
+      "year": "",
+      "suggestions": "spelling",
+      "boardContext": "",
+      "clue": "Name five of the Seven Wonders of the Ancient World."
+    }
+  ],
+  "guessNames": [
+    "Abu Simbel",
+    "Angkor Wat",
+    "Arc de Triomphe",
+    "Big Ben",
+    "Chichen Itza",
+    "Christ the Redeemer",
+    "Colosseum",
+    "Colossus of Rhodes",
+    "Eiffel Tower",
+    "Forbidden City",
+    "Great Pyramid of Giza",
+    "Great Wall of China",
+    "Hagia Sophia",
+    "Hanging Gardens of Babylon",
+    "Karnak",
+    "Leaning Tower of Pisa",
+    "Lighthouse of Alexandria",
+    "Louvre",
+    "Luxor Temple",
+    "Machu Picchu",
+    "Mausoleum at Halicarnassus",
+    "Pantheon",
+    "Parthenon",
+    "Petra",
+    "Pont du Gard",
+    "Sphinx",
+    "Statue of Liberty",
+    "Statue of Zeus at Olympia",
+    "Stonehenge",
+    "Sydney Opera House",
+    "Taj Mahal",
+    "Temple of Artemis at Ephesus",
+    "Terracotta Army",
+    "Tower Bridge",
+    "Valley of the Kings"
+  ],
+  "aliases": {
+    "alexandria lighthouse": "lighthouse of alexandria",
+    "artemis": "temple of artemis at ephesus",
+    "colossus": "colossus of rhodes",
+    "gardens of babylon": "hanging gardens of babylon",
+    "giza": "great pyramid of giza",
+    "great pyramid": "great pyramid of giza",
+    "hanging gardens": "hanging gardens of babylon",
+    "lighthouse": "lighthouse of alexandria",
+    "mausoleum": "mausoleum at halicarnassus",
+    "olympian zeus": "statue of zeus at olympia",
+    "pharos": "lighthouse of alexandria",
+    "pyramid of giza": "great pyramid of giza",
+    "pyramid of khufu": "great pyramid of giza",
+    "rhodes": "colossus of rhodes",
+    "statue of zeus": "statue of zeus at olympia",
+    "temple of artemis": "temple of artemis at ephesus",
+    "temple of diana": "temple of artemis at ephesus",
+    "tomb of mausolus": "mausoleum at halicarnassus",
+    "zeus": "statue of zeus at olympia",
+    "pyramids of giza": "great pyramid of giza",
+    "giza pyramid": "great pyramid of giza",
+    "giza pyramids": "great pyramid of giza",
+    "great pyramid at giza": "great pyramid of giza",
+    "great pyramids of giza": "great pyramid of giza",
+    "khufus pyramid": "great pyramid of giza",
+    "pyramid of cheops": "great pyramid of giza",
+    "pharos of alexandria": "lighthouse of alexandria",
+    "great lighthouse of alexandria": "lighthouse of alexandria",
+    "mausoleum of halicarnassus": "mausoleum at halicarnassus",
+    "mausoleum of mausolus": "mausoleum at halicarnassus",
+    "babylons hanging gardens": "hanging gardens of babylon",
+    "statue of zeus in olympia": "statue of zeus at olympia",
+    "zeus at olympia": "statue of zeus at olympia"
+  },
+  "reviewStatus": "Private trial; owner review pending",
+  "origin": "Unscheduled library adaptation · HIS-001",
+  "literalAliases": {},
+  "basisHashes": [
+    "1fd697ca57088d6650adec140989018bff07c3db53d02547e7fedf425e024b43",
+    "aab8031fe6f80cefca78251b5d249912daf442a40e173e765872352c1e50d2ad",
+    "fb82c233f7d33976ce382d06992aa324f4b3c9cc3f6174625153aac7acf37a4f",
+    "68cd3f7a1aeb71c60eed99cd0757a3b03dba5c2c79d83009eceafb9936fb964e",
+    "b4f4a9ee875aa82eb4841dc192cf8745ccbc57f0e42ed21dc9a2cdf321974609"
+  ],
+  "extraPhrases": [
+    "babylons hanging gardens",
+    "giza pyramid",
+    "giza pyramids",
+    "great lighthouse of alexandria",
+    "great pyramid at giza",
+    "great pyramids of giza",
+    "khufus pyramid",
+    "mausoleum of halicarnassus",
+    "mausoleum of mausolus",
+    "pharos of alexandria",
+    "pyramid of cheops",
+    "pyramids of giza",
+    "statue of zeus in olympia",
+    "zeus at olympia"
+  ]
+}

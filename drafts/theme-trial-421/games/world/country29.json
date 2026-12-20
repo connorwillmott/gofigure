@@ -1,0 +1,575 @@
+{
+  "id": "LOCAL-COUNTRY29",
+  "revision": 4,
+  "gameFamily": "country",
+  "theme": "European Currencies",
+  "entity": "country",
+  "entities": "countries",
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "What do these numbers show for each country (2025)?",
+      "answer": "Trade as a share of GDP",
+      "questionNote": "",
+      "options": [
+        "Trade as a share of GDP",
+        "Exports as a share of GDP",
+        "People using the internet",
+        "Public spending as a share of GDP"
+      ],
+      "rows": [
+        [
+          "🇫🇷",
+          "France",
+          "67.2%"
+        ],
+        [
+          "🇩🇰",
+          "Denmark",
+          "129.2%"
+        ],
+        [
+          "🇩🇪",
+          "Germany",
+          "78.5%"
+        ],
+        [
+          "🇸🇪",
+          "Sweden",
+          "104.3%"
+        ],
+        [
+          "🇭🇷",
+          "Croatia",
+          "101.0%"
+        ],
+        [
+          "🇷🇴",
+          "Romania",
+          "76.2%"
+        ],
+        [
+          "🇧🇬",
+          "Bulgaria",
+          "102.5%"
+        ],
+        [
+          "🇨🇿",
+          "Czech Republic (Czechia)",
+          "128.0%"
+        ]
+      ],
+      "source": "https://data.worldbank.org/indicator/NE.TRD.GNFS.ZS?end=2025&start=2025",
+      "attribution": "data.worldbank.org",
+      "detail": "Denmark has the highest figure in this sample; France has the lowest. trade hubs where imports and exports together can exceed GDP.",
+      "year": "2025",
+      "evidenceSources": [],
+      "hideRows": false,
+      "clueSample": true,
+      "clue": "What do these numbers show for each country (2025)?",
+      "visibleRows": 4
+    },
+    {
+      "type": "choice",
+      "prompt": "What do these numbers show for each country?",
+      "answer": "Old currency units per euro at the switch",
+      "questionNote": "",
+      "options": [
+        "Old currency units per euro at the switch",
+        "Annual inflation in the switch year (%)",
+        "Value of the largest euro note issued locally",
+        "Years between joining the EU and using the euro"
+      ],
+      "rows": [
+        [
+          "🇸🇮",
+          "Slovenia",
+          "239.64"
+        ],
+        [
+          "🇪🇪",
+          "Estonia",
+          "15.65"
+        ],
+        [
+          "🇱🇻",
+          "Latvia",
+          "0.70"
+        ],
+        [
+          "🇲🇹",
+          "Malta",
+          "0.43"
+        ],
+        [
+          "🇨🇾",
+          "Cyprus",
+          "0.59"
+        ],
+        [
+          "🇭🇷",
+          "Croatia",
+          "7.53"
+        ],
+        [
+          "🇱🇹",
+          "Lithuania",
+          "3.45"
+        ],
+        [
+          "🇸🇰",
+          "Slovakia",
+          "30.13"
+        ]
+      ],
+      "source": "https://www.ecb.europa.eu/euro/intro/html/index.en.html",
+      "attribution": "ecb.europa.eu",
+      "detail": "One euro bought almost 240 Slovenian tolars but less than half a Maltese lira. A bigger number meant a smaller old unit.",
+      "year": "",
+      "evidenceSources": [],
+      "hideRows": false,
+      "clueSample": true,
+      "clue": "What do these numbers show for each country?",
+      "visibleRows": 4
+    },
+    {
+      "type": "odd-one-out",
+      "prompt": "Four use a currency called a dollar. Which is the odd one out?",
+      "answer": "Four use a currency called a dollar.",
+      "questionNote": "",
+      "options": [],
+      "rows": [
+        [
+          "🇨🇦",
+          "Canada",
+          "Fits"
+        ],
+        [
+          "🇦🇺",
+          "Australia",
+          "Fits"
+        ],
+        [
+          "🇸🇬",
+          "Singapore",
+          "Fits"
+        ],
+        [
+          "🇳🇿",
+          "New Zealand",
+          "Fits"
+        ]
+      ],
+      "source": "https://github.com/mledoze/countries",
+      "attribution": "github.com",
+      "detail": "South Africa uses the rand. Each of the other four has its own dollar.",
+      "year": "",
+      "evidenceSources": [
+        {
+          "url": "https://api.worldbank.org/v2/country?format=json&per_page=400",
+          "label": "api.worldbank.org · 2"
+        },
+        {
+          "url": "https://www.ecb.europa.eu/euro/changeover/2002/html/index.ga.html",
+          "label": "ecb.europa.eu · 3"
+        },
+        {
+          "url": "https://european-union.europa.eu/institutions-law-budget/euro/countries-using-euro_en",
+          "label": "european-union.europa.eu · 4"
+        },
+        {
+          "url": "https://enlargement.ec.europa.eu/enlargement-policy/history-enlargement-6-27-members_en",
+          "label": "enlargement.ec.europa.eu · 5"
+        }
+      ],
+      "oddOut": {
+        "country": "South Africa",
+        "flag": "🇿🇦",
+        "value": "Exception"
+      },
+      "oddRule": true,
+      "comparisonPrompt": "Four use a currency called a dollar. Which is the odd one out?",
+      "comparisonResult": "South Africa uses the rand. Each of the other four has its own dollar.",
+      "reviewRule": "",
+      "clue": "Four use a currency called a dollar. Which is the odd one out?"
+    },
+    {
+      "type": "country-board",
+      "prompt": "Find up to 5 of 12 answers",
+      "answer": "Members of the EU that introduced euro cash in January 2002",
+      "questionNote": "",
+      "options": [],
+      "rows": [
+        [
+          "🇩🇪",
+          "Germany",
+          "83,644,257",
+          1
+        ],
+        [
+          "🇫🇷",
+          "France",
+          "66,746,398",
+          2
+        ],
+        [
+          "🇮🇹",
+          "Italy",
+          "58,926,166",
+          3
+        ],
+        [
+          "🇪🇸",
+          "Spain",
+          "47,850,792",
+          4
+        ],
+        [
+          "🇳🇱",
+          "Netherlands",
+          "18,448,770",
+          5
+        ],
+        [
+          "🇧🇪",
+          "Belgium",
+          "11,774,647",
+          6
+        ],
+        [
+          "🇵🇹",
+          "Portugal",
+          "10,395,366",
+          7
+        ],
+        [
+          "🇬🇷",
+          "Greece",
+          "9,897,119",
+          8
+        ],
+        [
+          "🇦🇹",
+          "Austria",
+          "9,107,265",
+          9
+        ],
+        [
+          "🇫🇮",
+          "Finland",
+          "5,621,731",
+          10
+        ],
+        [
+          "🇮🇪",
+          "Ireland",
+          "5,356,945",
+          11
+        ],
+        [
+          "🇱🇺",
+          "Luxembourg",
+          "687,442",
+          12
+        ]
+      ],
+      "source": "https://www.ecb.europa.eu/euro/changeover/2002/html/index.ga.html",
+      "attribution": "ecb.europa.eu",
+      "detail": "Monaco also introduced euro cash that January under a monetary agreement. It isn’t an EU member. Countries are shown in order of projected 2026 population.",
+      "year": "",
+      "evidenceSources": [
+        {
+          "url": "https://ourworldindata.org/grapher/population-with-un-projections",
+          "label": "ourworldindata.org · 2"
+        }
+      ],
+      "boardLimit": 12,
+      "unrankedBoard": false,
+      "hideBoardValues": false,
+      "boardTitle": "Name five EU countries that introduced euro notes and coins in January 2002.",
+      "boardClues": [],
+      "boardContext": "",
+      "suggestions": "browse",
+      "completeGroup": true,
+      "askForDetail": [
+        "congo",
+        "korea",
+        "virgin islands"
+      ],
+      "clue": "Name five EU countries that introduced euro notes and coins in January 2002.",
+      "assistData": {
+        "geographySource": "https://unstats.un.org/unsd/methodology/m49/overview/",
+        "countries": {
+          "DE": {
+            "continent": "Europe"
+          },
+          "FR": {
+            "continent": "Europe"
+          },
+          "IT": {
+            "continent": "Europe"
+          },
+          "ES": {
+            "continent": "Europe"
+          },
+          "NL": {
+            "continent": "Europe"
+          },
+          "BE": {
+            "continent": "Europe"
+          },
+          "PT": {
+            "continent": "Europe"
+          },
+          "GR": {
+            "continent": "Europe"
+          },
+          "AT": {
+            "continent": "Europe"
+          },
+          "FI": {
+            "continent": "Europe"
+          },
+          "IE": {
+            "continent": "Europe"
+          },
+          "LU": {
+            "continent": "Europe"
+          }
+        }
+      }
+    },
+    {
+      "type": "ranking",
+      "prompt": "Order the countries by when they first used euro cash, most recent first.",
+      "answer": "First year using euro cash",
+      "questionNote": "",
+      "options": [],
+      "rows": [
+        [
+          "🇧🇬",
+          "Bulgaria",
+          "2026"
+        ],
+        [
+          "🇭🇷",
+          "Croatia",
+          "2023"
+        ],
+        [
+          "🇱🇹",
+          "Lithuania",
+          "2015"
+        ],
+        [
+          "🇸🇰",
+          "Slovakia",
+          "2009"
+        ]
+      ],
+      "source": "https://www.ecb.europa.eu/euro/changeover/2002/html/index.ga.html",
+      "attribution": "ecb.europa.eu",
+      "detail": "Croatia comes in just ahead of Lithuania.",
+      "year": "",
+      "evidenceSources": [
+        {
+          "url": "https://european-union.europa.eu/institutions-law-budget/euro/countries-using-euro_en",
+          "label": "european-union.europa.eu · 2"
+        }
+      ],
+      "rankingTitle": "First year using euro cash",
+      "rankingDirection": "descending",
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "clue": "Order the countries by when they first used euro cash, most recent first."
+    }
+  ],
+  "guessNames": [],
+  "aliases": {},
+  "reviewStatus": "Private trial; owner review pending",
+  "origin": "New sequence · World research",
+  "countryGames": {
+    "oddOneOut": {
+      "type": "odd-one-out",
+      "prompt": "Four use a currency whose name means crown. Which uses the złoty?",
+      "answer": "Poland",
+      "questionNote": "",
+      "options": [],
+      "rows": [
+        [
+          "🇩🇰",
+          "Denmark",
+          "Fits"
+        ],
+        [
+          "🇸🇪",
+          "Sweden",
+          "Fits"
+        ],
+        [
+          "🇳🇴",
+          "Norway",
+          "Fits"
+        ],
+        [
+          "🇨🇿",
+          "Czech Republic (Czechia)",
+          "Fits"
+        ]
+      ],
+      "source": "https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html",
+      "attribution": "ecb.europa.eu",
+      "detail": "Denmark and Norway use a krone, Sweden a krona and Czechia a koruna. Poland uses the złoty.",
+      "year": "",
+      "evidenceSources": [],
+      "oddOut": {
+        "country": "Poland",
+        "flag": "🇵🇱",
+        "value": "Exception"
+      },
+      "oddRule": true,
+      "comparisonPrompt": "Four use a currency whose name means crown. Which uses the złoty?",
+      "comparisonResult": "Denmark and Norway use a krone, Sweden a krona and Czechia a koruna. Poland uses the złoty.",
+      "reviewRule": "",
+      "clue": "Four use a currency whose name means crown. Which uses the złoty?"
+    }
+  },
+  "countryAliases": {
+    "US": [
+      "U.S.",
+      "U.S.A.",
+      "U S of A",
+      "United States of America",
+      "USA"
+    ],
+    "GB": [
+      "U.K."
+    ],
+    "AE": [
+      "UAE",
+      "U.A.E.",
+      "Emirates"
+    ],
+    "KR": [
+      "ROK",
+      "S Korea",
+      "Republic of Korea"
+    ],
+    "KP": [
+      "DPRK",
+      "N Korea",
+      "D.P.R.K."
+    ],
+    "CN": [
+      "PRC",
+      "P.R.C."
+    ],
+    "CD": [
+      "D.R.C.",
+      "D.R. Congo",
+      "DRC",
+      "Congo Kinshasa",
+      "Democratic Republic of the Congo"
+    ],
+    "CG": [
+      "Congo Republic",
+      "Congo Brazzaville",
+      "Republic of Congo"
+    ],
+    "NL": [
+      "Holland",
+      "Netherlands"
+    ],
+    "NZ": [
+      "NZ",
+      "N.Z.",
+      "Aotearoa"
+    ],
+    "VN": [
+      "Viet Nam"
+    ],
+    "MM": [
+      "Burma"
+    ],
+    "BA": [
+      "Bosnia",
+      "Bosnia Herzegovina"
+    ],
+    "TL": [
+      "East Timor"
+    ],
+    "SZ": [
+      "Swaziland"
+    ],
+    "MK": [
+      "Macedonia",
+      "Republic of North Macedonia"
+    ],
+    "LA": [
+      "Lao PDR"
+    ],
+    "CZ": [
+      "Czech Republic",
+      "Czechia"
+    ],
+    "TT": [
+      "Trinidad and Tobago"
+    ],
+    "CF": [
+      "Central African Republic",
+      "C.A.R."
+    ],
+    "CI": [
+      "Côte d’Ivoire",
+      "Ivory Coast"
+    ],
+    "CV": [
+      "Cabo Verde"
+    ],
+    "DO": [
+      "Dominican Rep"
+    ],
+    "SA": [
+      "KSA"
+    ],
+    "ZA": [
+      "RSA"
+    ],
+    "BN": [
+      "Brunei Darussalam"
+    ],
+    "PG": [
+      "PNG"
+    ],
+    "TR": [
+      "Türkiye",
+      "Turkey"
+    ],
+    "KG": [
+      "Kyrgyz Republic"
+    ],
+    "TZ": [
+      "United Republic of Tanzania"
+    ],
+    "VA": [
+      "Holy See",
+      "Vatican"
+    ],
+    "BS": [
+      "Bahamas"
+    ],
+    "GM": [
+      "Gambia"
+    ],
+    "IE": [
+      "Republic of Ireland"
+    ],
+    "RU": [
+      "Russian Federation"
+    ]
+  }
+}

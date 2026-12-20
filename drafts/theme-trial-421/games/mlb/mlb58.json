@@ -1,0 +1,313 @@
+{
+  "id": "LOCAL-THEMES-MLB58",
+  "revision": 1,
+  "gameFamily": "mlb",
+  "theme": "The Brewers from 2006 to 2016",
+  "entity": "player",
+  "entities": "players",
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "Which batting stat do these numbers show over the 2006–2016 regular seasons combined for the Milwaukee Brewers?",
+      "answer": "Walks",
+      "questionNote": "",
+      "options": [
+        "Walks",
+        "Strikeouts",
+        "Home runs",
+        "Stolen bases"
+      ],
+      "rows": [
+        [
+          "",
+          "Bill Hall",
+          "159"
+        ],
+        [
+          "",
+          "Yuniesky Betancourt",
+          "30"
+        ],
+        [
+          "",
+          "Jason Kendall",
+          "96"
+        ],
+        [
+          "",
+          "Prince Fielder",
+          "564"
+        ]
+      ],
+      "source": "https://statsapi.mlb.com/api/v1/stats?sportIds=1&gameType=R&limit=10000&playerPool=ALL&stats=byDateRange&group=hitting&startDate=2006-01-01&endDate=2016-12-31&teamId=158",
+      "attribution": "statsapi.mlb.com",
+      "detail": "Prince Fielder had 564, compared with 30 for Yuniesky Betancourt. Patience and pitchers avoiding a dangerous hitter can both produce walks.",
+      "year": "2025–2026",
+      "evidenceSources": [],
+      "hideRows": false,
+      "clue": "Which batting stat do these numbers show over the 2006–2016 regular seasons combined for the Milwaukee Brewers?"
+    },
+    {
+      "type": "choice",
+      "prompt": "Which pitching stat do these numbers show over the 2006–2016 regular seasons combined for the Milwaukee Brewers?",
+      "answer": "Starts",
+      "questionNote": "",
+      "options": [
+        "Starts",
+        "Wins",
+        "Saves",
+        "Losses"
+      ],
+      "rows": [
+        [
+          "",
+          "Mike Fiers",
+          "56"
+        ],
+        [
+          "",
+          "Tyler Thornburg",
+          "10"
+        ],
+        [
+          "",
+          "Yovani Gallardo",
+          "211"
+        ],
+        [
+          "",
+          "Jimmy Nelson",
+          "75"
+        ]
+      ],
+      "source": "https://statsapi.mlb.com/api/v1/stats?sportIds=1&gameType=R&limit=10000&playerPool=ALL&stats=byDateRange&group=pitching&startDate=2006-01-01&endDate=2016-12-31&teamId=158",
+      "attribution": "statsapi.mlb.com",
+      "detail": "Yovani Gallardo had 211, compared with 10 for Tyler Thornburg. A rotation starter opens games; a reliever can appear more often without a start.",
+      "year": "2025–2026",
+      "evidenceSources": [],
+      "hideRows": false,
+      "clue": "Which pitching stat do these numbers show over the 2006–2016 regular seasons combined for the Milwaukee Brewers?"
+    },
+    {
+      "type": "odd-one-out",
+      "prompt": "Who had the fewest strikeouts over the 2006–2016 regular seasons combined for the Milwaukee Brewers?",
+      "answer": "Wily Peralta",
+      "questionNote": "",
+      "options": [],
+      "rows": [
+        [
+          "",
+          "Yovani Gallardo",
+          "1,226"
+        ],
+        [
+          "",
+          "Dave Bush",
+          "605"
+        ],
+        [
+          "",
+          "Marco Estrada",
+          "489"
+        ],
+        [
+          "",
+          "Manny Parra",
+          "479"
+        ]
+      ],
+      "source": "https://statsapi.mlb.com/api/v1/stats?sportIds=1&gameType=R&limit=10000&playerPool=ALL&stats=byDateRange&group=pitching&startDate=2006-01-01&endDate=2016-12-31&teamId=158",
+      "attribution": "statsapi.mlb.com",
+      "detail": "Yovani Gallardo: 1,226; Dave Bush: 605; Marco Estrada: 489; Manny Parra: 479; Wily Peralta: 459.",
+      "year": "2025–2026",
+      "evidenceSources": [],
+      "oddOut": {
+        "country": "Wily Peralta",
+        "flag": "",
+        "value": "459"
+      },
+      "oddThreshold": true,
+      "comparisonPrompt": "Who had the fewest strikeouts over the 2006–2016 regular seasons combined for the Milwaukee Brewers?",
+      "comparisonLabel": "Fewest",
+      "comparisonOrderLabel": "Highest to lowest",
+      "comparisonResult": "Yovani Gallardo: 1,226; Dave Bush: 605; Marco Estrada: 489; Manny Parra: 479; Wily Peralta: 459.",
+      "clue": "Who had the fewest strikeouts over the 2006–2016 regular seasons combined for the Milwaukee Brewers?"
+    },
+    {
+      "type": "ranking",
+      "prompt": "Rank these performances by strikeouts over the 2006–2016 regular seasons combined for the Milwaukee Brewers, most first.",
+      "answer": "Rank these performances by strikeouts over the 2006–2016 regular seasons combined for the Milwaukee Brewers, most first.",
+      "questionNote": "",
+      "options": [],
+      "rows": [
+        [
+          "",
+          "Yovani Gallardo",
+          "1,226"
+        ],
+        [
+          "",
+          "John Axford",
+          "318"
+        ],
+        [
+          "",
+          "Jim Henderson",
+          "137"
+        ],
+        [
+          "",
+          "Trevor Hoffman",
+          "78"
+        ]
+      ],
+      "source": "https://statsapi.mlb.com/api/v1/stats?sportIds=1&gameType=R&limit=10000&playerPool=ALL&stats=byDateRange&group=pitching&startDate=2006-01-01&endDate=2016-12-31&teamId=158",
+      "attribution": "statsapi.mlb.com",
+      "detail": "Yovani Gallardo led this group with 1,226. Trevor Hoffman had 78.",
+      "year": "",
+      "evidenceSources": [],
+      "rankingTitle": "",
+      "rankingDirection": "descending",
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "clue": "Rank these performances by strikeouts over the 2006–2016 regular seasons combined for the Milwaukee Brewers, most first."
+    },
+    {
+      "type": "country-board",
+      "prompt": "Find up to 5 of 10 answers",
+      "clue": "Name five of the top 10 players by home runs over the 2006–2016 regular seasons combined for the Milwaukee Brewers.",
+      "answer": "Name five of the top 10 players by home runs over the 2006–2016 regular seasons combined for the Milwaukee Brewers.",
+      "boardTitle": "Name five of the top 10 players by home runs over the 2006–2016 regular seasons combined for the Milwaukee Brewers.",
+      "questionNote": "",
+      "rows": [
+        [
+          "",
+          "Ryan Braun",
+          "285",
+          1
+        ],
+        [
+          "",
+          "Prince Fielder",
+          "228",
+          2
+        ],
+        [
+          "",
+          "Corey Hart",
+          "152",
+          3
+        ],
+        [
+          "",
+          "Rickie Weeks Jr.",
+          "135",
+          4
+        ],
+        [
+          "",
+          "Carlos Gómez",
+          "87",
+          5
+        ],
+        [
+          "",
+          "Jonathan Lucroy",
+          "79",
+          6
+        ],
+        [
+          "",
+          "Bill Hall",
+          "70",
+          7
+        ],
+        [
+          "",
+          "J.J. Hardy",
+          "66",
+          8
+        ],
+        [
+          "",
+          "Aramis Ramirez",
+          "65",
+          9
+        ],
+        [
+          "",
+          "Khris Davis",
+          "60",
+          10
+        ]
+      ],
+      "options": [],
+      "detail": "Ryan Braun led with 285. The last spot was 60; Casey McGehee was next with 52.",
+      "year": "",
+      "boardLimit": 10,
+      "unrankedBoard": false,
+      "hideBoardValues": false,
+      "boardClues": [],
+      "boardContext": "",
+      "suggestions": "browse",
+      "askForDetail": [],
+      "source": "https://statsapi.mlb.com/api/v1/stats?sportIds=1&gameType=R&limit=10000&playerPool=ALL&stats=byDateRange&group=hitting&startDate=2006-01-01&endDate=2016-12-31&teamId=158",
+      "attribution": "statsapi.mlb.com",
+      "evidenceSources": []
+    }
+  ],
+  "guessNames": [
+    "Angel Sánchez",
+    "Billy Hamilton",
+    "Chris Barnwell",
+    "Chris Demaria",
+    "Chris Mabeus",
+    "Drew T. Anderson",
+    "Édgar González",
+    "Eric Farris",
+    "Francisco Rodríguez",
+    "Hiram Burgos",
+    "Jesús Sánchez",
+    "Joe Winkelsas",
+    "Johnny Hellweg",
+    "José Álvarez",
+    "José Suarez",
+    "Josh Prince",
+    "Juan Pablo Pérez",
+    "Luis De Los Santos",
+    "Luis Marté",
+    "Mark Rogers",
+    "Mel Stocker",
+    "Miguel González",
+    "Mike McClendon",
+    "Ricardo Rodriguez",
+    "Sean Halton",
+    "Taylor Green",
+    "Zach Braddock"
+  ],
+  "aliases": {
+    "simpson": "chandler simpson",
+    "stewart": "sal stewart",
+    "harper": "bryce harper",
+    "turner": "trea turner",
+    "jose martinez": "jose a martinez",
+    "hamilton": "billy hamilton",
+    "howard": "ryan howard",
+    "graves": "danny graves",
+    "shaw": "jeff shaw",
+    "butler": "brett butler",
+    "murray": "eddie murray",
+    "nolan ryan": "nolan ryan jr",
+    "parker": "dave parker",
+    "dusty baker": "dusty baker jr"
+  },
+  "reviewStatus": "Private trial; owner review pending",
+  "origin": "New sequence · season tables",
+  "extraPhrases": [],
+  "literalAliases": {},
+  "$reviewCatalog": "catalogs/mlb.json"
+}

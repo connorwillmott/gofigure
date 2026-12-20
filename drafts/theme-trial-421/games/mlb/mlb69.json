@@ -1,0 +1,307 @@
+{
+  "id": "LOCAL-THEMES-MLB69",
+  "revision": 1,
+  "gameFamily": "mlb",
+  "theme": "The Rangers from 2006 to 2016",
+  "entity": "player",
+  "entities": "players",
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "Which batting stat do these numbers show over the 2006–2016 regular seasons combined for the Texas Rangers?",
+      "answer": "Home runs",
+      "questionNote": "",
+      "options": [
+        "Home runs",
+        "Stolen bases",
+        "Doubles",
+        "Walks"
+      ],
+      "rows": [
+        [
+          "",
+          "Adrian Beltré",
+          "167"
+        ],
+        [
+          "",
+          "Craig Gentry",
+          "4"
+        ],
+        [
+          "",
+          "Shin-Soo Choo",
+          "42"
+        ],
+        [
+          "",
+          "David Murphy",
+          "85"
+        ]
+      ],
+      "source": "https://statsapi.mlb.com/api/v1/stats?sportIds=1&gameType=R&limit=10000&playerPool=ALL&stats=byDateRange&group=hitting&startDate=2006-01-01&endDate=2016-12-31&teamId=140",
+      "attribution": "statsapi.mlb.com",
+      "detail": "Adrian Beltré had 167, compared with 4 for Craig Gentry. All four totals use the same measure and scope.",
+      "year": "2025–2026",
+      "evidenceSources": [],
+      "hideRows": false,
+      "clue": "Which batting stat do these numbers show over the 2006–2016 regular seasons combined for the Texas Rangers?"
+    },
+    {
+      "type": "choice",
+      "prompt": "Which pitching stat do these numbers show over the 2006–2016 regular seasons combined for the Texas Rangers?",
+      "answer": "Saves",
+      "questionNote": "",
+      "options": [
+        "Saves",
+        "Wins",
+        "Starts",
+        "Losses"
+      ],
+      "rows": [
+        [
+          "",
+          "Frank Francisco",
+          "32"
+        ],
+        [
+          "",
+          "Keone Kela",
+          "1"
+        ],
+        [
+          "",
+          "Neftalí Feliz",
+          "93"
+        ],
+        [
+          "",
+          "Tanner Scheppers",
+          "3"
+        ]
+      ],
+      "source": "https://statsapi.mlb.com/api/v1/stats?sportIds=1&gameType=R&limit=10000&playerPool=ALL&stats=byDateRange&group=pitching&startDate=2006-01-01&endDate=2016-12-31&teamId=140",
+      "attribution": "statsapi.mlb.com",
+      "detail": "Neftalí Feliz had 93, compared with 1 for Keone Kela. A reliever can finish a game without being credited with the win.",
+      "year": "2025–2026",
+      "evidenceSources": [],
+      "hideRows": false,
+      "clue": "Which pitching stat do these numbers show over the 2006–2016 regular seasons combined for the Texas Rangers?"
+    },
+    {
+      "type": "odd-one-out",
+      "prompt": "Who had the fewest strikeouts over the 2006–2016 regular seasons combined for the Texas Rangers?",
+      "answer": "Kevin Millwood",
+      "questionNote": "",
+      "options": [],
+      "rows": [
+        [
+          "",
+          "Yu Darvish",
+          "812"
+        ],
+        [
+          "",
+          "Colby Lewis",
+          "806"
+        ],
+        [
+          "",
+          "Derek Holland",
+          "790"
+        ],
+        [
+          "",
+          "C.J. Wilson",
+          "607"
+        ]
+      ],
+      "source": "https://statsapi.mlb.com/api/v1/stats?sportIds=1&gameType=R&limit=10000&playerPool=ALL&stats=byDateRange&group=pitching&startDate=2006-01-01&endDate=2016-12-31&teamId=140",
+      "attribution": "statsapi.mlb.com",
+      "detail": "Yu Darvish: 812; Colby Lewis: 806; Derek Holland: 790; C.J. Wilson: 607; Kevin Millwood: 528.",
+      "year": "2025–2026",
+      "evidenceSources": [],
+      "oddOut": {
+        "country": "Kevin Millwood",
+        "flag": "",
+        "value": "528"
+      },
+      "oddThreshold": true,
+      "comparisonPrompt": "Who had the fewest strikeouts over the 2006–2016 regular seasons combined for the Texas Rangers?",
+      "comparisonLabel": "Fewest",
+      "comparisonOrderLabel": "Highest to lowest",
+      "comparisonResult": "Yu Darvish: 812; Colby Lewis: 806; Derek Holland: 790; C.J. Wilson: 607; Kevin Millwood: 528.",
+      "clue": "Who had the fewest strikeouts over the 2006–2016 regular seasons combined for the Texas Rangers?"
+    },
+    {
+      "type": "ranking",
+      "prompt": "Rank these performances by wins over the 2006–2016 regular seasons combined for the Texas Rangers, most first.",
+      "answer": "Rank these performances by wins over the 2006–2016 regular seasons combined for the Texas Rangers, most first.",
+      "questionNote": "",
+      "options": [],
+      "rows": [
+        [
+          "",
+          "Colby Lewis",
+          "65"
+        ],
+        [
+          "",
+          "Alexi Ogando",
+          "28"
+        ],
+        [
+          "",
+          "Shawn Tolleson",
+          "11"
+        ],
+        [
+          "",
+          "Eddie Guardado",
+          "4"
+        ]
+      ],
+      "source": "https://statsapi.mlb.com/api/v1/stats?sportIds=1&gameType=R&limit=10000&playerPool=ALL&stats=byDateRange&group=pitching&startDate=2006-01-01&endDate=2016-12-31&teamId=140",
+      "attribution": "statsapi.mlb.com",
+      "detail": "Colby Lewis led this group with 65. Eddie Guardado had 4.",
+      "year": "",
+      "evidenceSources": [],
+      "rankingTitle": "",
+      "rankingDirection": "descending",
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "clue": "Rank these performances by wins over the 2006–2016 regular seasons combined for the Texas Rangers, most first."
+    },
+    {
+      "type": "country-board",
+      "prompt": "Find up to 5 of 10 answers",
+      "clue": "Name five of the top 10 players by runs batted in over the 2006–2016 regular seasons combined for the Texas Rangers.",
+      "answer": "Name five of the top 10 players by runs batted in over the 2006–2016 regular seasons combined for the Texas Rangers.",
+      "boardTitle": "Name five of the top 10 players by runs batted in over the 2006–2016 regular seasons combined for the Texas Rangers.",
+      "questionNote": "",
+      "rows": [
+        [
+          "",
+          "Michael Young",
+          "611",
+          1
+        ],
+        [
+          "",
+          "Adrian Beltré",
+          "563",
+          2
+        ],
+        [
+          "",
+          "Ian Kinsler",
+          "539",
+          3
+        ],
+        [
+          "",
+          "Josh Hamilton",
+          "531",
+          4
+        ],
+        [
+          "",
+          "Nelson Cruz",
+          "489",
+          5
+        ],
+        [
+          "",
+          "Elvis Andrus",
+          "436",
+          6
+        ],
+        [
+          "",
+          "David Murphy",
+          "362",
+          7
+        ],
+        [
+          "",
+          "Mitch Moreland",
+          "354",
+          8
+        ],
+        [
+          "",
+          "Hank Blalock",
+          "226",
+          9
+        ],
+        [
+          "",
+          "Marlon Byrd",
+          "212",
+          10
+        ]
+      ],
+      "options": [],
+      "detail": "Michael Young led with 611. The last spot was 212; Rougned Odor was next with 197.",
+      "year": "",
+      "boardLimit": 10,
+      "unrankedBoard": false,
+      "hideBoardValues": false,
+      "boardClues": [],
+      "boardContext": "",
+      "suggestions": "browse",
+      "askForDetail": [],
+      "source": "https://statsapi.mlb.com/api/v1/stats?sportIds=1&gameType=R&limit=10000&playerPool=ALL&stats=byDateRange&group=hitting&startDate=2006-01-01&endDate=2016-12-31&teamId=140",
+      "attribution": "statsapi.mlb.com",
+      "evidenceSources": []
+    }
+  ],
+  "guessNames": [
+    "Angel Sánchez",
+    "Billy Hamilton",
+    "Chris McGuiness",
+    "Drew Meyer",
+    "Édgar González",
+    "Engel Beltre",
+    "Francisco Rodríguez",
+    "Jesús Sánchez",
+    "Joe Ortiz",
+    "John Rheinecker",
+    "José Álvarez",
+    "José Suarez",
+    "Kevin Mahar",
+    "Luis De Los Santos",
+    "Luis Marté",
+    "Luis Martinez",
+    "Miguel González",
+    "Ricardo Rodriguez",
+    "Ross Wolf",
+    "Willie Eyre",
+    "Yoshinori Tateyama"
+  ],
+  "aliases": {
+    "simpson": "chandler simpson",
+    "stewart": "sal stewart",
+    "harper": "bryce harper",
+    "turner": "trea turner",
+    "jose martinez": "jose a martinez",
+    "hamilton": "billy hamilton",
+    "howard": "ryan howard",
+    "graves": "danny graves",
+    "shaw": "jeff shaw",
+    "butler": "brett butler",
+    "murray": "eddie murray",
+    "nolan ryan": "nolan ryan jr",
+    "parker": "dave parker",
+    "dusty baker": "dusty baker jr"
+  },
+  "reviewStatus": "Private trial; owner review pending",
+  "origin": "New sequence · season tables",
+  "extraPhrases": [],
+  "literalAliases": {},
+  "$reviewCatalog": "catalogs/mlb.json"
+}

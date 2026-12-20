@@ -1,0 +1,297 @@
+{
+  "id": "LOCAL-THEMES-MLB37",
+  "revision": 1,
+  "gameFamily": "mlb",
+  "theme": "The Cardinals from 2016 to 2026",
+  "entity": "player",
+  "entities": "players",
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "Which batting stat do these numbers show over the 2016–2026 regular seasons combined for the St. Louis Cardinals?",
+      "answer": "Walks",
+      "questionNote": "",
+      "options": [
+        "Walks",
+        "Strikeouts",
+        "Home runs",
+        "Stolen bases"
+      ],
+      "rows": [
+        [
+          "",
+          "Dylan Carlson",
+          "148"
+        ],
+        [
+          "",
+          "José A. Martínez",
+          "118"
+        ],
+        [
+          "",
+          "Matt Carpenter",
+          "428"
+        ],
+        [
+          "",
+          "Dexter Fowler",
+          "185"
+        ]
+      ],
+      "source": "https://statsapi.mlb.com/api/v1/stats?sportIds=1&gameType=R&limit=10000&playerPool=ALL&stats=byDateRange&group=hitting&startDate=2016-01-01&endDate=2026-12-31&teamId=138",
+      "attribution": "statsapi.mlb.com",
+      "detail": "Matt Carpenter had 428, compared with 118 for José A. Martínez. Patience and pitchers avoiding a dangerous hitter can both produce walks.",
+      "year": "2025–2026",
+      "evidenceSources": [],
+      "hideRows": false,
+      "clue": "Which batting stat do these numbers show over the 2016–2026 regular seasons combined for the St. Louis Cardinals?"
+    },
+    {
+      "type": "choice",
+      "prompt": "Which pitching stat do these numbers show over the 2016–2026 regular seasons combined for the St. Louis Cardinals?",
+      "answer": "Saves",
+      "questionNote": "",
+      "options": [
+        "Saves",
+        "Wins",
+        "Starts",
+        "Losses"
+      ],
+      "rows": [
+        [
+          "",
+          "Ryan Helsley",
+          "105"
+        ],
+        [
+          "",
+          "Génesis Cabrera",
+          "3"
+        ],
+        [
+          "",
+          "Jordan Hicks",
+          "28"
+        ],
+        [
+          "",
+          "Dakota Hudson",
+          "1"
+        ]
+      ],
+      "source": "https://statsapi.mlb.com/api/v1/stats?sportIds=1&gameType=R&limit=10000&playerPool=ALL&stats=byDateRange&group=pitching&startDate=2016-01-01&endDate=2026-12-31&teamId=138",
+      "attribution": "statsapi.mlb.com",
+      "detail": "Ryan Helsley had 105, compared with 1 for Dakota Hudson. A reliever can finish a game without being credited with the win.",
+      "year": "2025–2026",
+      "evidenceSources": [],
+      "hideRows": false,
+      "clue": "Which pitching stat do these numbers show over the 2016–2026 regular seasons combined for the St. Louis Cardinals?"
+    },
+    {
+      "type": "odd-one-out",
+      "prompt": "Who had the fewest strikeouts over the 2016–2026 regular seasons combined for the St. Louis Cardinals?",
+      "answer": "Michael Wacha",
+      "questionNote": "",
+      "options": [],
+      "rows": [
+        [
+          "",
+          "Adam Wainwright",
+          "876"
+        ],
+        [
+          "",
+          "Miles Mikolas",
+          "833"
+        ],
+        [
+          "",
+          "Jack Flaherty",
+          "706"
+        ],
+        [
+          "",
+          "Carlos Martinez",
+          "635"
+        ]
+      ],
+      "source": "https://statsapi.mlb.com/api/v1/stats?sportIds=1&gameType=R&limit=10000&playerPool=ALL&stats=byDateRange&group=pitching&startDate=2016-01-01&endDate=2026-12-31&teamId=138",
+      "attribution": "statsapi.mlb.com",
+      "detail": "Adam Wainwright: 876; Miles Mikolas: 833; Jack Flaherty: 706; Carlos Martinez: 635; Michael Wacha: 447.",
+      "year": "2025–2026",
+      "evidenceSources": [],
+      "oddOut": {
+        "country": "Michael Wacha",
+        "flag": "",
+        "value": "447"
+      },
+      "oddThreshold": true,
+      "comparisonPrompt": "Who had the fewest strikeouts over the 2016–2026 regular seasons combined for the St. Louis Cardinals?",
+      "comparisonLabel": "Fewest",
+      "comparisonOrderLabel": "Highest to lowest",
+      "comparisonResult": "Adam Wainwright: 876; Miles Mikolas: 833; Jack Flaherty: 706; Carlos Martinez: 635; Michael Wacha: 447.",
+      "clue": "Who had the fewest strikeouts over the 2016–2026 regular seasons combined for the St. Louis Cardinals?"
+    },
+    {
+      "type": "ranking",
+      "prompt": "Rank these performances by wins over the 2016–2026 regular seasons combined for the St. Louis Cardinals, most first.",
+      "answer": "Rank these performances by wins over the 2016–2026 regular seasons combined for the St. Louis Cardinals, most first.",
+      "questionNote": "",
+      "options": [],
+      "rows": [
+        [
+          "",
+          "Adam Wainwright",
+          "79"
+        ],
+        [
+          "",
+          "John Gant",
+          "22"
+        ],
+        [
+          "",
+          "Seunghwan Oh",
+          "7"
+        ],
+        [
+          "",
+          "Tyler Webb",
+          "3"
+        ]
+      ],
+      "source": "https://statsapi.mlb.com/api/v1/stats?sportIds=1&gameType=R&limit=10000&playerPool=ALL&stats=byDateRange&group=pitching&startDate=2016-01-01&endDate=2026-12-31&teamId=138",
+      "attribution": "statsapi.mlb.com",
+      "detail": "Adam Wainwright led this group with 79. Tyler Webb had 3.",
+      "year": "",
+      "evidenceSources": [],
+      "rankingTitle": "",
+      "rankingDirection": "descending",
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "clue": "Rank these performances by wins over the 2016–2026 regular seasons combined for the St. Louis Cardinals, most first."
+    },
+    {
+      "type": "country-board",
+      "prompt": "Find up to 5 of 10 answers",
+      "clue": "Name five of the top 10 players by home runs over the 2016–2026 regular seasons combined for the St. Louis Cardinals.",
+      "answer": "Name five of the top 10 players by home runs over the 2016–2026 regular seasons combined for the St. Louis Cardinals.",
+      "boardTitle": "Name five of the top 10 players by home runs over the 2016–2026 regular seasons combined for the St. Louis Cardinals.",
+      "questionNote": "",
+      "rows": [
+        [
+          "",
+          "Paul Goldschmidt",
+          "153",
+          1
+        ],
+        [
+          "",
+          "Nolan Arenado",
+          "118",
+          2
+        ],
+        [
+          "",
+          "Paul DeJong",
+          "115",
+          3
+        ],
+        [
+          "",
+          "Matt Carpenter",
+          "106",
+          4
+        ],
+        [
+          "",
+          "Nolan Gorman",
+          "83",
+          5
+        ],
+        [
+          "",
+          "Tyler O'Neill",
+          "78",
+          6
+        ],
+        [
+          "",
+          "Yadier Molina",
+          "76",
+          7
+        ],
+        [
+          "",
+          "Alec Burleson",
+          "74",
+          8
+        ],
+        [
+          "",
+          "Jedd Gyorko",
+          "63",
+          9
+        ],
+        [
+          "",
+          "Lars Nootbaar",
+          "61",
+          10
+        ]
+      ],
+      "options": [],
+      "detail": "Paul Goldschmidt led with 153. The last spot was 61; Jordan Walker was next with 56.",
+      "year": "",
+      "boardLimit": 10,
+      "unrankedBoard": false,
+      "hideBoardValues": false,
+      "boardClues": [],
+      "boardContext": "",
+      "suggestions": "browse",
+      "askForDetail": [],
+      "source": "https://statsapi.mlb.com/api/v1/stats?sportIds=1&gameType=R&limit=10000&playerPool=ALL&stats=byDateRange&group=hitting&startDate=2016-01-01&endDate=2026-12-31&teamId=138",
+      "attribution": "statsapi.mlb.com",
+      "evidenceSources": []
+    }
+  ],
+  "guessNames": [
+    "Angel Sánchez",
+    "Billy Hamilton",
+    "Édgar González",
+    "Francisco Rodríguez",
+    "Jesús Sánchez",
+    "José Álvarez",
+    "José Suarez",
+    "Luis De Los Santos",
+    "Luis Marté",
+    "Miguel González",
+    "Ricardo Rodriguez"
+  ],
+  "aliases": {
+    "simpson": "chandler simpson",
+    "stewart": "sal stewart",
+    "harper": "bryce harper",
+    "turner": "trea turner",
+    "jose martinez": "jose a martinez",
+    "hamilton": "billy hamilton",
+    "howard": "ryan howard",
+    "graves": "danny graves",
+    "shaw": "jeff shaw",
+    "butler": "brett butler",
+    "murray": "eddie murray",
+    "nolan ryan": "nolan ryan jr",
+    "parker": "dave parker",
+    "dusty baker": "dusty baker jr"
+  },
+  "reviewStatus": "Private trial; owner review pending",
+  "origin": "New sequence · season tables",
+  "extraPhrases": [],
+  "literalAliases": {},
+  "$reviewCatalog": "catalogs/mlb.json"
+}

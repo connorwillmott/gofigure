@@ -1,0 +1,297 @@
+{
+  "id": "LOCAL-THEMES-MLB30",
+  "revision": 1,
+  "gameFamily": "mlb",
+  "theme": "The Mets from 2016 to 2026",
+  "entity": "player",
+  "entities": "players",
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "Which batting stat do these numbers show over the 2016–2026 regular seasons combined for the New York Mets?",
+      "answer": "Home runs",
+      "questionNote": "",
+      "options": [
+        "Home runs",
+        "Stolen bases",
+        "Doubles",
+        "Walks"
+      ],
+      "rows": [
+        [
+          "",
+          "Luis Guillorme",
+          "5"
+        ],
+        [
+          "",
+          "Starling Marte",
+          "37"
+        ],
+        [
+          "",
+          "Mark Vientos",
+          "67"
+        ],
+        [
+          "",
+          "Pete Alonso",
+          "264"
+        ]
+      ],
+      "source": "https://statsapi.mlb.com/api/v1/stats?sportIds=1&gameType=R&limit=10000&playerPool=ALL&stats=byDateRange&group=hitting&startDate=2016-01-01&endDate=2026-12-31&teamId=121",
+      "attribution": "statsapi.mlb.com",
+      "detail": "Pete Alonso had 264, compared with 5 for Luis Guillorme. All four totals use the same measure and scope.",
+      "year": "2025–2026",
+      "evidenceSources": [],
+      "hideRows": false,
+      "clue": "Which batting stat do these numbers show over the 2016–2026 regular seasons combined for the New York Mets?"
+    },
+    {
+      "type": "choice",
+      "prompt": "Which pitching stat do these numbers show over the 2016–2026 regular seasons combined for the New York Mets?",
+      "answer": "Starts",
+      "questionNote": "",
+      "options": [
+        "Starts",
+        "Wins",
+        "Saves",
+        "Losses"
+      ],
+      "rows": [
+        [
+          "",
+          "Huascar Brazobán",
+          "9"
+        ],
+        [
+          "",
+          "Sean Manaea",
+          "63"
+        ],
+        [
+          "",
+          "Jacob deGrom",
+          "157"
+        ],
+        [
+          "",
+          "Jerry Blevins",
+          "1"
+        ]
+      ],
+      "source": "https://statsapi.mlb.com/api/v1/stats?sportIds=1&gameType=R&limit=10000&playerPool=ALL&stats=byDateRange&group=pitching&startDate=2016-01-01&endDate=2026-12-31&teamId=121",
+      "attribution": "statsapi.mlb.com",
+      "detail": "Jacob deGrom had 157, compared with 1 for Jerry Blevins. A rotation starter opens games; a reliever can appear more often without a start.",
+      "year": "2025–2026",
+      "evidenceSources": [],
+      "hideRows": false,
+      "clue": "Which pitching stat do these numbers show over the 2016–2026 regular seasons combined for the New York Mets?"
+    },
+    {
+      "type": "odd-one-out",
+      "prompt": "Who had the fewest strikeouts over the 2016–2026 regular seasons combined for the New York Mets?",
+      "answer": "Steven Matz",
+      "questionNote": "",
+      "options": [],
+      "rows": [
+        [
+          "",
+          "Jacob deGrom",
+          "1,258"
+        ],
+        [
+          "",
+          "David Peterson",
+          "677"
+        ],
+        [
+          "",
+          "Noah Syndergaard",
+          "611"
+        ],
+        [
+          "",
+          "Edwin Díaz",
+          "538"
+        ]
+      ],
+      "source": "https://statsapi.mlb.com/api/v1/stats?sportIds=1&gameType=R&limit=10000&playerPool=ALL&stats=byDateRange&group=pitching&startDate=2016-01-01&endDate=2026-12-31&teamId=121",
+      "attribution": "statsapi.mlb.com",
+      "detail": "Jacob deGrom: 1,258; David Peterson: 677; Noah Syndergaard: 611; Edwin Díaz: 538; Steven Matz: 518.",
+      "year": "2025–2026",
+      "evidenceSources": [],
+      "oddOut": {
+        "country": "Steven Matz",
+        "flag": "",
+        "value": "518"
+      },
+      "oddThreshold": true,
+      "comparisonPrompt": "Who had the fewest strikeouts over the 2016–2026 regular seasons combined for the New York Mets?",
+      "comparisonLabel": "Fewest",
+      "comparisonOrderLabel": "Highest to lowest",
+      "comparisonResult": "Jacob deGrom: 1,258; David Peterson: 677; Noah Syndergaard: 611; Edwin Díaz: 538; Steven Matz: 518.",
+      "clue": "Who had the fewest strikeouts over the 2016–2026 regular seasons combined for the New York Mets?"
+    },
+    {
+      "type": "ranking",
+      "prompt": "Rank these performances by strikeouts over the 2016–2026 regular seasons combined for the New York Mets, most first.",
+      "answer": "Rank these performances by strikeouts over the 2016–2026 regular seasons combined for the New York Mets, most first.",
+      "questionNote": "",
+      "options": [],
+      "rows": [
+        [
+          "",
+          "Jacob deGrom",
+          "1,258"
+        ],
+        [
+          "",
+          "Tylor Megill",
+          "435"
+        ],
+        [
+          "",
+          "Reed Garrett",
+          "163"
+        ],
+        [
+          "",
+          "Trevor May",
+          "113"
+        ]
+      ],
+      "source": "https://statsapi.mlb.com/api/v1/stats?sportIds=1&gameType=R&limit=10000&playerPool=ALL&stats=byDateRange&group=pitching&startDate=2016-01-01&endDate=2026-12-31&teamId=121",
+      "attribution": "statsapi.mlb.com",
+      "detail": "Jacob deGrom led this group with 1,258. Trevor May had 113.",
+      "year": "",
+      "evidenceSources": [],
+      "rankingTitle": "",
+      "rankingDirection": "descending",
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "clue": "Rank these performances by strikeouts over the 2016–2026 regular seasons combined for the New York Mets, most first."
+    },
+    {
+      "type": "country-board",
+      "prompt": "Find up to 5 of 10 answers",
+      "clue": "Name five of the top 10 players by runs batted in over the 2016–2026 regular seasons combined for the New York Mets.",
+      "answer": "Name five of the top 10 players by runs batted in over the 2016–2026 regular seasons combined for the New York Mets.",
+      "boardTitle": "Name five of the top 10 players by runs batted in over the 2016–2026 regular seasons combined for the New York Mets.",
+      "questionNote": "",
+      "rows": [
+        [
+          "",
+          "Pete Alonso",
+          "712",
+          1
+        ],
+        [
+          "",
+          "Francisco Lindor",
+          "494",
+          2
+        ],
+        [
+          "",
+          "Brandon Nimmo",
+          "463",
+          3
+        ],
+        [
+          "",
+          "Michael Conforto",
+          "370",
+          4
+        ],
+        [
+          "",
+          "Jeff McNeil",
+          "367",
+          5
+        ],
+        [
+          "",
+          "Mark Vientos",
+          "198",
+          6
+        ],
+        [
+          "",
+          "Francisco Alvarez",
+          "186",
+          7
+        ],
+        [
+          "",
+          "Asdrúbal Cabrera",
+          "179",
+          8
+        ],
+        [
+          "",
+          "Dominic Smith",
+          "179",
+          8
+        ],
+        [
+          "",
+          "Juan Soto",
+          "173",
+          10
+        ]
+      ],
+      "options": [],
+      "detail": "Pete Alonso led with 712. The last spot was 173; Starling Marte was next with 165.",
+      "year": "",
+      "boardLimit": 10,
+      "unrankedBoard": false,
+      "hideBoardValues": false,
+      "boardClues": [],
+      "boardContext": "",
+      "suggestions": "browse",
+      "askForDetail": [],
+      "source": "https://statsapi.mlb.com/api/v1/stats?sportIds=1&gameType=R&limit=10000&playerPool=ALL&stats=byDateRange&group=hitting&startDate=2016-01-01&endDate=2026-12-31&teamId=121",
+      "attribution": "statsapi.mlb.com",
+      "evidenceSources": []
+    }
+  ],
+  "guessNames": [
+    "Angel Sánchez",
+    "Billy Hamilton",
+    "Édgar González",
+    "Francisco Rodríguez",
+    "Jesús Sánchez",
+    "José Álvarez",
+    "José Suarez",
+    "Luis De Los Santos",
+    "Luis Marté",
+    "Miguel González",
+    "Ricardo Rodriguez"
+  ],
+  "aliases": {
+    "simpson": "chandler simpson",
+    "stewart": "sal stewart",
+    "harper": "bryce harper",
+    "turner": "trea turner",
+    "jose martinez": "jose a martinez",
+    "hamilton": "billy hamilton",
+    "howard": "ryan howard",
+    "graves": "danny graves",
+    "shaw": "jeff shaw",
+    "butler": "brett butler",
+    "murray": "eddie murray",
+    "nolan ryan": "nolan ryan jr",
+    "parker": "dave parker",
+    "dusty baker": "dusty baker jr"
+  },
+  "reviewStatus": "Private trial; owner review pending",
+  "origin": "New sequence · season tables",
+  "extraPhrases": [],
+  "literalAliases": {},
+  "$reviewCatalog": "catalogs/mlb.json"
+}

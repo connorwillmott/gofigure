@@ -1,0 +1,297 @@
+{
+  "id": "LOCAL-THEMES-MLB32",
+  "revision": 1,
+  "gameFamily": "mlb",
+  "theme": "The Phillies from 2016 to 2026",
+  "entity": "player",
+  "entities": "players",
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "Which batting stat do these numbers show over the 2016–2026 regular seasons combined for the Philadelphia Phillies?",
+      "answer": "Home runs",
+      "questionNote": "",
+      "options": [
+        "Home runs",
+        "Stolen bases",
+        "Doubles",
+        "Walks"
+      ],
+      "rows": [
+        [
+          "",
+          "Jean Segura",
+          "43"
+        ],
+        [
+          "",
+          "Nick Castellanos",
+          "82"
+        ],
+        [
+          "",
+          "Kyle Schwarber",
+          "232"
+        ],
+        [
+          "",
+          "Andrew Knapp",
+          "13"
+        ]
+      ],
+      "source": "https://statsapi.mlb.com/api/v1/stats?sportIds=1&gameType=R&limit=10000&playerPool=ALL&stats=byDateRange&group=hitting&startDate=2016-01-01&endDate=2026-12-31&teamId=143",
+      "attribution": "statsapi.mlb.com",
+      "detail": "Kyle Schwarber had 232, compared with 13 for Andrew Knapp. All four totals use the same measure and scope.",
+      "year": "2025–2026",
+      "evidenceSources": [],
+      "hideRows": false,
+      "clue": "Which batting stat do these numbers show over the 2016–2026 regular seasons combined for the Philadelphia Phillies?"
+    },
+    {
+      "type": "choice",
+      "prompt": "Which pitching stat do these numbers show over the 2016–2026 regular seasons combined for the Philadelphia Phillies?",
+      "answer": "Starts",
+      "questionNote": "",
+      "options": [
+        "Starts",
+        "Wins",
+        "Saves",
+        "Losses"
+      ],
+      "rows": [
+        [
+          "",
+          "Tim Mayza",
+          "6"
+        ],
+        [
+          "",
+          "Aaron Nola",
+          "305"
+        ],
+        [
+          "",
+          "Taijuan Walker",
+          "71"
+        ],
+        [
+          "",
+          "Andrew Bellatti",
+          "1"
+        ]
+      ],
+      "source": "https://statsapi.mlb.com/api/v1/stats?sportIds=1&gameType=R&limit=10000&playerPool=ALL&stats=byDateRange&group=pitching&startDate=2016-01-01&endDate=2026-12-31&teamId=143",
+      "attribution": "statsapi.mlb.com",
+      "detail": "Aaron Nola had 305, compared with 1 for Andrew Bellatti. A rotation starter opens games; a reliever can appear more often without a start.",
+      "year": "2025–2026",
+      "evidenceSources": [],
+      "hideRows": false,
+      "clue": "Which pitching stat do these numbers show over the 2016–2026 regular seasons combined for the Philadelphia Phillies?"
+    },
+    {
+      "type": "odd-one-out",
+      "prompt": "Who had the fewest strikeouts over the 2016–2026 regular seasons combined for the Philadelphia Phillies?",
+      "answer": "Vince Velasquez",
+      "questionNote": "",
+      "options": [],
+      "rows": [
+        [
+          "",
+          "Aaron Nola",
+          "1,985"
+        ],
+        [
+          "",
+          "Zack Wheeler",
+          "1,287"
+        ],
+        [
+          "",
+          "Cristopher Sánchez",
+          "740"
+        ],
+        [
+          "",
+          "Ranger Suarez",
+          "705"
+        ]
+      ],
+      "source": "https://statsapi.mlb.com/api/v1/stats?sportIds=1&gameType=R&limit=10000&playerPool=ALL&stats=byDateRange&group=pitching&startDate=2016-01-01&endDate=2026-12-31&teamId=143",
+      "attribution": "statsapi.mlb.com",
+      "detail": "Aaron Nola: 1,985; Zack Wheeler: 1,287; Cristopher Sánchez: 740; Ranger Suarez: 705; Vince Velasquez: 642.",
+      "year": "2025–2026",
+      "evidenceSources": [],
+      "oddOut": {
+        "country": "Vince Velasquez",
+        "flag": "",
+        "value": "642"
+      },
+      "oddThreshold": true,
+      "comparisonPrompt": "Who had the fewest strikeouts over the 2016–2026 regular seasons combined for the Philadelphia Phillies?",
+      "comparisonLabel": "Fewest",
+      "comparisonOrderLabel": "Highest to lowest",
+      "comparisonResult": "Aaron Nola: 1,985; Zack Wheeler: 1,287; Cristopher Sánchez: 740; Ranger Suarez: 705; Vince Velasquez: 642.",
+      "clue": "Who had the fewest strikeouts over the 2016–2026 regular seasons combined for the Philadelphia Phillies?"
+    },
+    {
+      "type": "ranking",
+      "prompt": "Rank these performances by strikeouts over the 2016–2026 regular seasons combined for the Philadelphia Phillies, most first.",
+      "answer": "Rank these performances by strikeouts over the 2016–2026 regular seasons combined for the Philadelphia Phillies, most first.",
+      "questionNote": "",
+      "options": [],
+      "rows": [
+        [
+          "",
+          "Aaron Nola",
+          "1,985"
+        ],
+        [
+          "",
+          "Héctor Neris",
+          "478"
+        ],
+        [
+          "",
+          "Jeff Hoffman",
+          "158"
+        ],
+        [
+          "",
+          "Pat Neshek",
+          "69"
+        ]
+      ],
+      "source": "https://statsapi.mlb.com/api/v1/stats?sportIds=1&gameType=R&limit=10000&playerPool=ALL&stats=byDateRange&group=pitching&startDate=2016-01-01&endDate=2026-12-31&teamId=143",
+      "attribution": "statsapi.mlb.com",
+      "detail": "Aaron Nola led this group with 1,985. Pat Neshek had 69.",
+      "year": "",
+      "evidenceSources": [],
+      "rankingTitle": "",
+      "rankingDirection": "descending",
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "clue": "Rank these performances by strikeouts over the 2016–2026 regular seasons combined for the Philadelphia Phillies, most first."
+    },
+    {
+      "type": "country-board",
+      "prompt": "Find up to 5 of 10 answers",
+      "clue": "Name five of the top 10 players by hits over the 2016–2026 regular seasons combined for the Philadelphia Phillies.",
+      "answer": "Name five of the top 10 players by hits over the 2016–2026 regular seasons combined for the Philadelphia Phillies.",
+      "boardTitle": "Name five of the top 10 players by hits over the 2016–2026 regular seasons combined for the Philadelphia Phillies.",
+      "questionNote": "",
+      "rows": [
+        [
+          "",
+          "Bryce Harper",
+          "1,034",
+          1
+        ],
+        [
+          "",
+          "J.T. Realmuto",
+          "896",
+          2
+        ],
+        [
+          "",
+          "Alec Bohm",
+          "894",
+          3
+        ],
+        [
+          "",
+          "Kyle Schwarber",
+          "663",
+          4
+        ],
+        [
+          "",
+          "Trea Turner",
+          "654",
+          5
+        ],
+        [
+          "",
+          "Bryson Stott",
+          "653",
+          6
+        ],
+        [
+          "",
+          "Odúbel Herrera",
+          "644",
+          7
+        ],
+        [
+          "",
+          "César Hernández",
+          "635",
+          8
+        ],
+        [
+          "",
+          "Nick Castellanos",
+          "599",
+          9
+        ],
+        [
+          "",
+          "Rhys Hoskins",
+          "588",
+          10
+        ]
+      ],
+      "options": [],
+      "detail": "Bryce Harper led with 1,034. The last spot was 588; Brandon Marsh was next with 496.",
+      "year": "",
+      "boardLimit": 10,
+      "unrankedBoard": false,
+      "hideBoardValues": false,
+      "boardClues": [],
+      "boardContext": "",
+      "suggestions": "browse",
+      "askForDetail": [],
+      "source": "https://statsapi.mlb.com/api/v1/stats?sportIds=1&gameType=R&limit=10000&playerPool=ALL&stats=byDateRange&group=hitting&startDate=2016-01-01&endDate=2026-12-31&teamId=143",
+      "attribution": "statsapi.mlb.com",
+      "evidenceSources": []
+    }
+  ],
+  "guessNames": [
+    "Angel Sánchez",
+    "Billy Hamilton",
+    "Édgar González",
+    "Francisco Rodríguez",
+    "Jesús Sánchez",
+    "José Álvarez",
+    "José Suarez",
+    "Luis De Los Santos",
+    "Luis Marté",
+    "Miguel González",
+    "Ricardo Rodriguez"
+  ],
+  "aliases": {
+    "simpson": "chandler simpson",
+    "stewart": "sal stewart",
+    "harper": "bryce harper",
+    "turner": "trea turner",
+    "jose martinez": "jose a martinez",
+    "hamilton": "billy hamilton",
+    "howard": "ryan howard",
+    "graves": "danny graves",
+    "shaw": "jeff shaw",
+    "butler": "brett butler",
+    "murray": "eddie murray",
+    "nolan ryan": "nolan ryan jr",
+    "parker": "dave parker",
+    "dusty baker": "dusty baker jr"
+  },
+  "reviewStatus": "Private trial; owner review pending",
+  "origin": "New sequence · season tables",
+  "extraPhrases": [],
+  "literalAliases": {},
+  "$reviewCatalog": "catalogs/mlb.json"
+}

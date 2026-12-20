@@ -1,0 +1,581 @@
+{
+  "id": "LOCAL-COUNTRY55",
+  "revision": 3,
+  "gameFamily": "country",
+  "theme": "China and Its Neighbors",
+  "entity": "country",
+  "entities": "countries",
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "What do these numbers show for each country (2024)?",
+      "answer": "Electricity from coal",
+      "questionNote": "",
+      "options": [
+        "Electricity from coal",
+        "Land under forest",
+        "Jobs in farming",
+        "Electricity from hydropower"
+      ],
+      "rows": [
+        [
+          "🇹🇭",
+          "Thailand",
+          "15.5%"
+        ],
+        [
+          "🇮🇩",
+          "Indonesia",
+          "70.5%"
+        ],
+        [
+          "🇨🇳",
+          "China",
+          "58.6%"
+        ],
+        [
+          "🇰🇷",
+          "South Korea",
+          "31.2%"
+        ],
+        [
+          "🇯🇵",
+          "Japan",
+          "28.7%"
+        ],
+        [
+          "🇲🇾",
+          "Malaysia",
+          "43.1%"
+        ],
+        [
+          "🇰🇭",
+          "Cambodia",
+          "52.9%"
+        ],
+        [
+          "🇧🇩",
+          "Bangladesh",
+          "20.0%"
+        ]
+      ],
+      "source": "https://data.worldbank.org/indicator/EG.ELC.COAL.ZS?end=2024&start=2024",
+      "attribution": "data.worldbank.org",
+      "detail": "Indonesia has the highest figure in this sample; Thailand has the lowest. coal mining and the power plants it supplies.",
+      "year": "2024",
+      "evidenceSources": [],
+      "hideRows": false,
+      "clueSample": true,
+      "clue": "What do these numbers show for each country (2024)?",
+      "visibleRows": 4
+    },
+    {
+      "type": "choice",
+      "prompt": "What do these numbers show for each country (2023)?",
+      "answer": "Health spending per person in US dollars",
+      "questionNote": "",
+      "options": [
+        "Health spending per person in US dollars",
+        "GDP per person in dollars",
+        "People per square km",
+        "Annual births per 1,000 people"
+      ],
+      "rows": [
+        [
+          "🇧🇩",
+          "Bangladesh",
+          "53"
+        ],
+        [
+          "🇯🇵",
+          "Japan",
+          "3,638"
+        ],
+        [
+          "🇨🇳",
+          "China",
+          "763"
+        ],
+        [
+          "🇰🇷",
+          "South Korea",
+          "3,044"
+        ],
+        [
+          "🇹🇭",
+          "Thailand",
+          "327"
+        ],
+        [
+          "🇲🇾",
+          "Malaysia",
+          "450"
+        ],
+        [
+          "🇮🇩",
+          "Indonesia",
+          "132"
+        ],
+        [
+          "🇰🇭",
+          "Cambodia",
+          "115"
+        ]
+      ],
+      "source": "https://data.worldbank.org/indicator/SH.XPD.CHEX.PC.CD?end=2023&start=2023",
+      "attribution": "data.worldbank.org",
+      "detail": "Japan has the highest figure in this sample; Bangladesh has the lowest. wealthy countries with high medical costs.",
+      "year": "2023",
+      "evidenceSources": [],
+      "hideRows": false,
+      "clueSample": true,
+      "clue": "What do these numbers show for each country (2023)?",
+      "visibleRows": 4
+    },
+    {
+      "type": "odd-one-out",
+      "prompt": "Four share a land border with Vietnam or Thailand. Which is the odd one out?",
+      "answer": "Four share a land border with Vietnam or Thailand.",
+      "questionNote": "",
+      "options": [],
+      "rows": [
+        [
+          "🇨🇳",
+          "China",
+          "Fits"
+        ],
+        [
+          "🇲🇾",
+          "Malaysia",
+          "Fits"
+        ],
+        [
+          "🇰🇭",
+          "Cambodia",
+          "Fits"
+        ],
+        [
+          "🇱🇦",
+          "Laos",
+          "Fits"
+        ]
+      ],
+      "source": "https://github.com/mledoze/countries",
+      "attribution": "github.com",
+      "detail": "Singapore is linked to Malaysia by bridges, but has no border with Thailand or Vietnam. China borders Vietnam to the north.",
+      "year": "",
+      "evidenceSources": [
+        {
+          "url": "https://api.worldbank.org/v2/country?format=json&per_page=400",
+          "label": "api.worldbank.org · 2"
+        },
+        {
+          "url": "https://github.com/mledoze/countries",
+          "label": "github.com · 3"
+        }
+      ],
+      "oddOut": {
+        "country": "Singapore",
+        "flag": "🇸🇬",
+        "value": "Exception"
+      },
+      "oddRule": true,
+      "comparisonPrompt": "Four share a land border with Vietnam or Thailand. Which is the odd one out?",
+      "comparisonResult": "Singapore is linked to Malaysia by bridges, but has no border with Thailand or Vietnam. China borders Vietnam to the north.",
+      "reviewRule": "",
+      "clue": "Four share a land border with Vietnam or Thailand. Which is the odd one out?"
+    },
+    {
+      "type": "country-board",
+      "prompt": "Find up to 5 of 14 answers",
+      "answer": "Countries with a land border with mainland China",
+      "questionNote": "",
+      "options": [],
+      "rows": [
+        [
+          "🇮🇳",
+          "India",
+          "1,476,625,571",
+          1
+        ],
+        [
+          "🇵🇰",
+          "Pakistan",
+          "259,299,792",
+          2
+        ],
+        [
+          "🇷🇺",
+          "Russia",
+          "143,394,457",
+          3
+        ],
+        [
+          "🇻🇳",
+          "Vietnam",
+          "102,177,434",
+          4
+        ],
+        [
+          "🇲🇲",
+          "Myanmar (Burma)",
+          "55,184,826",
+          5
+        ],
+        [
+          "🇦🇫",
+          "Afghanistan",
+          "45,047,067",
+          6
+        ],
+        [
+          "🇳🇵",
+          "Nepal",
+          "29,629,406",
+          7
+        ],
+        [
+          "🇰🇵",
+          "North Korea",
+          "26,633,693",
+          8
+        ],
+        [
+          "🇰🇿",
+          "Kazakhstan",
+          "21,083,624",
+          9
+        ],
+        [
+          "🇹🇯",
+          "Tajikistan",
+          "10,978,600",
+          10
+        ],
+        [
+          "🇱🇦",
+          "Laos",
+          "7,974,024",
+          11
+        ],
+        [
+          "🇰🇬",
+          "Kyrgyzstan",
+          "7,400,471",
+          12
+        ],
+        [
+          "🇲🇳",
+          "Mongolia",
+          "3,556,796",
+          13
+        ],
+        [
+          "🇧🇹",
+          "Bhutan",
+          "802,219",
+          14
+        ]
+      ],
+      "source": "https://github.com/mledoze/countries",
+      "attribution": "github.com",
+      "detail": "Mongolia has only two neighbors, China and Russia. China has fourteen. Countries are shown in order of projected 2026 population.",
+      "year": "",
+      "evidenceSources": [
+        {
+          "url": "https://ourworldindata.org/grapher/population-with-un-projections",
+          "label": "ourworldindata.org · 2"
+        }
+      ],
+      "boardLimit": 14,
+      "unrankedBoard": false,
+      "hideBoardValues": false,
+      "boardTitle": "Name five countries that share a land border with mainland China.",
+      "boardClues": [],
+      "boardContext": "",
+      "suggestions": "browse",
+      "completeGroup": true,
+      "askForDetail": [
+        "congo",
+        "korea",
+        "virgin islands"
+      ],
+      "clue": "Name five countries that share a land border with mainland China.",
+      "assistData": {
+        "geographySource": "https://unstats.un.org/unsd/methodology/m49/overview/",
+        "countries": {
+          "IN": {
+            "continent": "Asia"
+          },
+          "PK": {
+            "continent": "Asia"
+          },
+          "RU": {
+            "continent": "Europe"
+          },
+          "VN": {
+            "continent": "Asia"
+          },
+          "MM": {
+            "continent": "Asia"
+          },
+          "AF": {
+            "continent": "Asia"
+          },
+          "NP": {
+            "continent": "Asia"
+          },
+          "KP": {
+            "continent": "Asia"
+          },
+          "KZ": {
+            "continent": "Asia"
+          },
+          "TJ": {
+            "continent": "Asia"
+          },
+          "LA": {
+            "continent": "Asia"
+          },
+          "KG": {
+            "continent": "Asia"
+          },
+          "MN": {
+            "continent": "Asia"
+          },
+          "BT": {
+            "continent": "Asia"
+          }
+        }
+      }
+    },
+    {
+      "type": "ranking",
+      "prompt": "Rank these countries by the number of other countries they border in 2026, most first.",
+      "answer": "Rank these countries by the number of other countries they border in 2026, most first.",
+      "questionNote": "",
+      "options": [],
+      "rows": [
+        [
+          "🇨🇳",
+          "China",
+          "14"
+        ],
+        [
+          "🇹🇭",
+          "Thailand",
+          "4"
+        ],
+        [
+          "🇰🇭",
+          "Cambodia",
+          "3"
+        ],
+        [
+          "🇰🇷",
+          "South Korea",
+          "1"
+        ]
+      ],
+      "source": "https://github.com/mledoze/countries",
+      "attribution": "github.com",
+      "detail": "China leads this group; South Korea is last. Values use one source and period.",
+      "year": "2026",
+      "evidenceSources": [],
+      "rankingTitle": "",
+      "rankingDirection": "descending",
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "clue": "Rank these countries by the number of other countries they border in 2026, most first."
+    }
+  ],
+  "guessNames": [],
+  "aliases": {},
+  "reviewStatus": "Private trial; owner review pending",
+  "origin": "New sequence · World research",
+  "countryGames": {
+    "oddOneOut": {
+      "type": "odd-one-out",
+      "prompt": "Four countries have a Pacific coast or a coast on one of its seas. Which is landlocked?",
+      "answer": "Mongolia",
+      "questionNote": "",
+      "options": [],
+      "rows": [
+        [
+          "🇨🇳",
+          "China",
+          "Fits"
+        ],
+        [
+          "🇯🇵",
+          "Japan",
+          "Fits"
+        ],
+        [
+          "🇰🇷",
+          "South Korea",
+          "Fits"
+        ],
+        [
+          "🇵🇭",
+          "Philippines",
+          "Fits"
+        ]
+      ],
+      "source": "https://github.com/mledoze/countries",
+      "attribution": "github.com",
+      "detail": "Mongolia is landlocked. China, Japan, South Korea and the Philippines all reach the Pacific system.",
+      "year": "",
+      "evidenceSources": [],
+      "oddOut": {
+        "country": "Mongolia",
+        "flag": "🇲🇳",
+        "value": "Exception"
+      },
+      "oddRule": true,
+      "comparisonPrompt": "Four countries have a Pacific coast or a coast on one of its seas. Which is landlocked?",
+      "comparisonResult": "Mongolia is landlocked. China, Japan, South Korea and the Philippines all reach the Pacific system.",
+      "reviewRule": "",
+      "clue": "Four countries have a Pacific coast or a coast on one of its seas. Which is landlocked?"
+    }
+  },
+  "countryAliases": {
+    "KP": [
+      "DPRK",
+      "Democratic People’s Republic of Korea",
+      "N Korea",
+      "D.P.R.K."
+    ],
+    "US": [
+      "U.S.",
+      "U.S.A.",
+      "U S of A",
+      "United States of America",
+      "USA"
+    ],
+    "GB": [
+      "U.K."
+    ],
+    "AE": [
+      "UAE",
+      "U.A.E.",
+      "Emirates"
+    ],
+    "KR": [
+      "ROK",
+      "S Korea",
+      "Republic of Korea"
+    ],
+    "CN": [
+      "PRC",
+      "P.R.C."
+    ],
+    "CD": [
+      "D.R.C.",
+      "D.R. Congo",
+      "DRC",
+      "Congo Kinshasa",
+      "Democratic Republic of the Congo"
+    ],
+    "CG": [
+      "Congo Republic",
+      "Congo Brazzaville",
+      "Republic of Congo"
+    ],
+    "NL": [
+      "Holland",
+      "Netherlands"
+    ],
+    "NZ": [
+      "NZ",
+      "N.Z.",
+      "Aotearoa"
+    ],
+    "VN": [
+      "Viet Nam"
+    ],
+    "MM": [
+      "Burma"
+    ],
+    "BA": [
+      "Bosnia",
+      "Bosnia Herzegovina"
+    ],
+    "TL": [
+      "East Timor"
+    ],
+    "SZ": [
+      "Swaziland"
+    ],
+    "MK": [
+      "Macedonia",
+      "Republic of North Macedonia"
+    ],
+    "LA": [
+      "Lao PDR"
+    ],
+    "CZ": [
+      "Czech Republic",
+      "Czechia"
+    ],
+    "TT": [
+      "Trinidad and Tobago"
+    ],
+    "CF": [
+      "Central African Republic",
+      "C.A.R."
+    ],
+    "CI": [
+      "Côte d’Ivoire",
+      "Ivory Coast"
+    ],
+    "CV": [
+      "Cabo Verde"
+    ],
+    "DO": [
+      "Dominican Rep"
+    ],
+    "SA": [
+      "KSA"
+    ],
+    "ZA": [
+      "RSA"
+    ],
+    "BN": [
+      "Brunei Darussalam"
+    ],
+    "PG": [
+      "PNG"
+    ],
+    "TR": [
+      "Türkiye",
+      "Turkey"
+    ],
+    "KG": [
+      "Kyrgyz Republic"
+    ],
+    "TZ": [
+      "United Republic of Tanzania"
+    ],
+    "VA": [
+      "Holy See",
+      "Vatican"
+    ],
+    "BS": [
+      "Bahamas"
+    ],
+    "GM": [
+      "Gambia"
+    ],
+    "IE": [
+      "Republic of Ireland"
+    ],
+    "RU": [
+      "Russian Federation"
+    ]
+  }
+}

@@ -1,0 +1,297 @@
+{
+  "id": "LOCAL-THEMES-MLB23",
+  "revision": 1,
+  "gameFamily": "mlb",
+  "theme": "The Astros from 2016 to 2026",
+  "entity": "player",
+  "entities": "players",
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "Which batting stat do these numbers show over the 2016–2026 regular seasons combined for the Houston Astros?",
+      "answer": "Home runs",
+      "questionNote": "",
+      "options": [
+        "Home runs",
+        "Stolen bases",
+        "Doubles",
+        "Walks"
+      ],
+      "rows": [
+        [
+          "",
+          "Yuli Gurriel",
+          "94"
+        ],
+        [
+          "",
+          "Jose Altuve",
+          "235"
+        ],
+        [
+          "",
+          "Mauricio Dubón",
+          "24"
+        ],
+        [
+          "",
+          "Marwin Gonzalez",
+          "55"
+        ]
+      ],
+      "source": "https://statsapi.mlb.com/api/v1/stats?sportIds=1&gameType=R&limit=10000&playerPool=ALL&stats=byDateRange&group=hitting&startDate=2016-01-01&endDate=2026-12-31&teamId=117",
+      "attribution": "statsapi.mlb.com",
+      "detail": "Jose Altuve had 235, compared with 24 for Mauricio Dubón. All four totals use the same measure and scope.",
+      "year": "2025–2026",
+      "evidenceSources": [],
+      "hideRows": false,
+      "clue": "Which batting stat do these numbers show over the 2016–2026 regular seasons combined for the Houston Astros?"
+    },
+    {
+      "type": "choice",
+      "prompt": "Which pitching stat do these numbers show over the 2016–2026 regular seasons combined for the Houston Astros?",
+      "answer": "Saves",
+      "questionNote": "",
+      "options": [
+        "Saves",
+        "Wins",
+        "Starts",
+        "Losses"
+      ],
+      "rows": [
+        [
+          "",
+          "Phil Maton",
+          "1"
+        ],
+        [
+          "",
+          "Ryne Stanek",
+          "3"
+        ],
+        [
+          "",
+          "Ryan Pressly",
+          "111"
+        ],
+        [
+          "",
+          "Luke Gregerson",
+          "16"
+        ]
+      ],
+      "source": "https://statsapi.mlb.com/api/v1/stats?sportIds=1&gameType=R&limit=10000&playerPool=ALL&stats=byDateRange&group=pitching&startDate=2016-01-01&endDate=2026-12-31&teamId=117",
+      "attribution": "statsapi.mlb.com",
+      "detail": "Ryan Pressly had 111, compared with 1 for Phil Maton. A reliever can finish a game without being credited with the win.",
+      "year": "2025–2026",
+      "evidenceSources": [],
+      "hideRows": false,
+      "clue": "Which pitching stat do these numbers show over the 2016–2026 regular seasons combined for the Houston Astros?"
+    },
+    {
+      "type": "odd-one-out",
+      "prompt": "Who had the fewest strikeouts over the 2016–2026 regular seasons combined for the Houston Astros?",
+      "answer": "Cristian Javier",
+      "questionNote": "",
+      "options": [],
+      "rows": [
+        [
+          "",
+          "Framber Valdez",
+          "1,053"
+        ],
+        [
+          "",
+          "Justin Verlander",
+          "962"
+        ],
+        [
+          "",
+          "Lance McCullers Jr.",
+          "775"
+        ],
+        [
+          "",
+          "Hunter Brown",
+          "709"
+        ]
+      ],
+      "source": "https://statsapi.mlb.com/api/v1/stats?sportIds=1&gameType=R&limit=10000&playerPool=ALL&stats=byDateRange&group=pitching&startDate=2016-01-01&endDate=2026-12-31&teamId=117",
+      "attribution": "statsapi.mlb.com",
+      "detail": "Framber Valdez: 1,053; Justin Verlander: 962; Lance McCullers Jr.: 775; Hunter Brown: 709; Cristian Javier: 657.",
+      "year": "2025–2026",
+      "evidenceSources": [],
+      "oddOut": {
+        "country": "Cristian Javier",
+        "flag": "",
+        "value": "657"
+      },
+      "oddThreshold": true,
+      "comparisonPrompt": "Who had the fewest strikeouts over the 2016–2026 regular seasons combined for the Houston Astros?",
+      "comparisonLabel": "Fewest",
+      "comparisonOrderLabel": "Highest to lowest",
+      "comparisonResult": "Framber Valdez: 1,053; Justin Verlander: 962; Lance McCullers Jr.: 775; Hunter Brown: 709; Cristian Javier: 657.",
+      "clue": "Who had the fewest strikeouts over the 2016–2026 regular seasons combined for the Houston Astros?"
+    },
+    {
+      "type": "ranking",
+      "prompt": "Rank these performances by wins over the 2016–2026 regular seasons combined for the Houston Astros, most first.",
+      "answer": "Rank these performances by wins over the 2016–2026 regular seasons combined for the Houston Astros, most first.",
+      "questionNote": "",
+      "options": [],
+      "rows": [
+        [
+          "",
+          "Framber Valdez",
+          "81"
+        ],
+        [
+          "",
+          "Bryan Abreu",
+          "22"
+        ],
+        [
+          "",
+          "Bryan King",
+          "9"
+        ],
+        [
+          "",
+          "Ken Giles",
+          "3"
+        ]
+      ],
+      "source": "https://statsapi.mlb.com/api/v1/stats?sportIds=1&gameType=R&limit=10000&playerPool=ALL&stats=byDateRange&group=pitching&startDate=2016-01-01&endDate=2026-12-31&teamId=117",
+      "attribution": "statsapi.mlb.com",
+      "detail": "Framber Valdez led this group with 81. Ken Giles had 3.",
+      "year": "",
+      "evidenceSources": [],
+      "rankingTitle": "",
+      "rankingDirection": "descending",
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "clue": "Rank these performances by wins over the 2016–2026 regular seasons combined for the Houston Astros, most first."
+    },
+    {
+      "type": "country-board",
+      "prompt": "Find up to 5 of 10 answers",
+      "clue": "Name five of the top 10 players by hits over the 2016–2026 regular seasons combined for the Houston Astros.",
+      "answer": "Name five of the top 10 players by hits over the 2016–2026 regular seasons combined for the Houston Astros.",
+      "boardTitle": "Name five of the top 10 players by hits over the 2016–2026 regular seasons combined for the Houston Astros.",
+      "questionNote": "",
+      "rows": [
+        [
+          "",
+          "Jose Altuve",
+          "1,689",
+          1
+        ],
+        [
+          "",
+          "Alex Bregman",
+          "1,132",
+          2
+        ],
+        [
+          "",
+          "Yordan Alvarez",
+          "907",
+          3
+        ],
+        [
+          "",
+          "Yuli Gurriel",
+          "866",
+          4
+        ],
+        [
+          "",
+          "Carlos Correa",
+          "765",
+          5
+        ],
+        [
+          "",
+          "Jeremy Peña",
+          "718",
+          6
+        ],
+        [
+          "",
+          "George Springer",
+          "657",
+          7
+        ],
+        [
+          "",
+          "Kyle Tucker",
+          "615",
+          8
+        ],
+        [
+          "",
+          "Yainer Diaz",
+          "513",
+          9
+        ],
+        [
+          "",
+          "Michael Brantley",
+          "461",
+          10
+        ]
+      ],
+      "options": [],
+      "detail": "Jose Altuve led with 1,689. The last spot was 461; Josh Reddick was next with 439.",
+      "year": "",
+      "boardLimit": 10,
+      "unrankedBoard": false,
+      "hideBoardValues": false,
+      "boardClues": [],
+      "boardContext": "",
+      "suggestions": "browse",
+      "askForDetail": [],
+      "source": "https://statsapi.mlb.com/api/v1/stats?sportIds=1&gameType=R&limit=10000&playerPool=ALL&stats=byDateRange&group=hitting&startDate=2016-01-01&endDate=2026-12-31&teamId=117",
+      "attribution": "statsapi.mlb.com",
+      "evidenceSources": []
+    }
+  ],
+  "guessNames": [
+    "Angel Sánchez",
+    "Billy Hamilton",
+    "Édgar González",
+    "Francisco Rodríguez",
+    "Jesús Sánchez",
+    "José Álvarez",
+    "José Suarez",
+    "Luis De Los Santos",
+    "Luis Marté",
+    "Miguel González",
+    "Ricardo Rodriguez"
+  ],
+  "aliases": {
+    "simpson": "chandler simpson",
+    "stewart": "sal stewart",
+    "harper": "bryce harper",
+    "turner": "trea turner",
+    "jose martinez": "jose a martinez",
+    "hamilton": "billy hamilton",
+    "howard": "ryan howard",
+    "graves": "danny graves",
+    "shaw": "jeff shaw",
+    "butler": "brett butler",
+    "murray": "eddie murray",
+    "nolan ryan": "nolan ryan jr",
+    "parker": "dave parker",
+    "dusty baker": "dusty baker jr"
+  },
+  "reviewStatus": "Private trial; owner review pending",
+  "origin": "New sequence · season tables",
+  "extraPhrases": [],
+  "literalAliases": {},
+  "$reviewCatalog": "catalogs/mlb.json"
+}

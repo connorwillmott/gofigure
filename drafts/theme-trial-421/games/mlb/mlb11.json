@@ -1,0 +1,297 @@
+{
+  "id": "LOCAL-THEMES-MLB11",
+  "revision": 1,
+  "gameFamily": "mlb",
+  "theme": "The 2026 MLB Season",
+  "entity": "player",
+  "entities": "players",
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "Which batting stat do these numbers show in the 2026 regular season?",
+      "answer": "Home runs",
+      "questionNote": "",
+      "options": [
+        "Home runs",
+        "Stolen bases",
+        "Doubles",
+        "Walks"
+      ],
+      "rows": [
+        [
+          "",
+          "Bryce Harper",
+          "29"
+        ],
+        [
+          "",
+          "Michael Busch",
+          "20"
+        ],
+        [
+          "",
+          "Nico Hoerner",
+          "8"
+        ],
+        [
+          "",
+          "Pete Crow-Armstrong",
+          "45"
+        ]
+      ],
+      "source": "https://statsapi.mlb.com/api/v1/stats?sportIds=1&gameType=R&limit=10000&playerPool=ALL&stats=season&group=hitting&season=2026",
+      "attribution": "statsapi.mlb.com",
+      "detail": "Pete Crow-Armstrong had 45, compared with 8 for Nico Hoerner. All four totals use the same measure and scope.",
+      "year": "2025–2026",
+      "evidenceSources": [],
+      "hideRows": false,
+      "clue": "Which batting stat do these numbers show in the 2026 regular season?"
+    },
+    {
+      "type": "choice",
+      "prompt": "Which pitching stat do these numbers show in the 2026 regular season?",
+      "answer": "Saves",
+      "questionNote": "",
+      "options": [
+        "Saves",
+        "Wins",
+        "Starts",
+        "Losses"
+      ],
+      "rows": [
+        [
+          "",
+          "Kevin Ginkel",
+          "3"
+        ],
+        [
+          "",
+          "Louis Varland",
+          "35"
+        ],
+        [
+          "",
+          "Mason Fluharty",
+          "1"
+        ],
+        [
+          "",
+          "Kevin Kelly",
+          "4"
+        ]
+      ],
+      "source": "https://statsapi.mlb.com/api/v1/stats?sportIds=1&gameType=R&limit=10000&playerPool=ALL&stats=season&group=pitching&season=2026",
+      "attribution": "statsapi.mlb.com",
+      "detail": "Louis Varland had 35, compared with 1 for Mason Fluharty. A reliever can finish a game without being credited with the win.",
+      "year": "2025–2026",
+      "evidenceSources": [],
+      "hideRows": false,
+      "clue": "Which pitching stat do these numbers show in the 2026 regular season?"
+    },
+    {
+      "type": "odd-one-out",
+      "prompt": "Who had the fewest strikeouts in the 2026 regular season?",
+      "answer": "Cristopher Sánchez",
+      "questionNote": "",
+      "options": [],
+      "rows": [
+        [
+          "",
+          "Jacob Misiorowski",
+          "252"
+        ],
+        [
+          "",
+          "Gavin Williams",
+          "248"
+        ],
+        [
+          "",
+          "Cam Schlittler",
+          "239"
+        ],
+        [
+          "",
+          "Dylan Cease",
+          "239"
+        ]
+      ],
+      "source": "https://statsapi.mlb.com/api/v1/stats?sportIds=1&gameType=R&limit=10000&playerPool=ALL&stats=season&group=pitching&season=2026",
+      "attribution": "statsapi.mlb.com",
+      "detail": "Jacob Misiorowski: 252; Gavin Williams: 248; Cam Schlittler: 239; Dylan Cease: 239; Cristopher Sánchez: 231.",
+      "year": "2025–2026",
+      "evidenceSources": [],
+      "oddOut": {
+        "country": "Cristopher Sánchez",
+        "flag": "",
+        "value": "231"
+      },
+      "oddThreshold": true,
+      "comparisonPrompt": "Who had the fewest strikeouts in the 2026 regular season?",
+      "comparisonLabel": "Fewest",
+      "comparisonOrderLabel": "Highest to lowest",
+      "comparisonResult": "Jacob Misiorowski: 252; Gavin Williams: 248; Cam Schlittler: 239; Dylan Cease: 239; Cristopher Sánchez: 231.",
+      "clue": "Who had the fewest strikeouts in the 2026 regular season?"
+    },
+    {
+      "type": "ranking",
+      "prompt": "Rank these performances by wins in the 2026 regular season, most first.",
+      "answer": "Rank these performances by wins in the 2026 regular season, most first.",
+      "questionNote": "",
+      "options": [],
+      "rows": [
+        [
+          "",
+          "Aaron Ashby",
+          "13"
+        ],
+        [
+          "",
+          "Brock Burke",
+          "6"
+        ],
+        [
+          "",
+          "Brennan Bernardino",
+          "4"
+        ],
+        [
+          "",
+          "Justin Bruihl",
+          "1"
+        ]
+      ],
+      "source": "https://statsapi.mlb.com/api/v1/stats?sportIds=1&gameType=R&limit=10000&playerPool=ALL&stats=season&group=pitching&season=2026",
+      "attribution": "statsapi.mlb.com",
+      "detail": "Aaron Ashby led this group with 13. Justin Bruihl had 1.",
+      "year": "",
+      "evidenceSources": [],
+      "rankingTitle": "",
+      "rankingDirection": "descending",
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "clue": "Rank these performances by wins in the 2026 regular season, most first."
+    },
+    {
+      "type": "country-board",
+      "prompt": "Find up to 5 of 10 answers",
+      "clue": "Name five of the top 10 players by walks in the 2026 regular season.",
+      "answer": "Name five of the top 10 players by walks in the 2026 regular season.",
+      "boardTitle": "Name five of the top 10 players by walks in the 2026 regular season.",
+      "questionNote": "",
+      "rows": [
+        [
+          "",
+          "Yordan Alvarez",
+          "109",
+          1
+        ],
+        [
+          "",
+          "Bryce Harper",
+          "107",
+          2
+        ],
+        [
+          "",
+          "Mike Trout",
+          "107",
+          2
+        ],
+        [
+          "",
+          "Kyle Schwarber",
+          "105",
+          4
+        ],
+        [
+          "",
+          "James Wood",
+          "102",
+          5
+        ],
+        [
+          "",
+          "Miguel Vargas",
+          "101",
+          6
+        ],
+        [
+          "",
+          "Taylor Ward",
+          "99",
+          7
+        ],
+        [
+          "",
+          "Geraldo Perdomo",
+          "96",
+          8
+        ],
+        [
+          "",
+          "Kevin McGonigle",
+          "95",
+          9
+        ],
+        [
+          "",
+          "Jake Bauers",
+          "94",
+          10
+        ]
+      ],
+      "options": [],
+      "detail": "Yordan Alvarez led with 109. The last spot was 94; Michael Busch was next with 92.",
+      "year": "",
+      "boardLimit": 10,
+      "unrankedBoard": false,
+      "hideBoardValues": false,
+      "boardClues": [],
+      "boardContext": "",
+      "suggestions": "browse",
+      "askForDetail": [],
+      "source": "https://statsapi.mlb.com/api/v1/stats?sportIds=1&gameType=R&limit=10000&playerPool=ALL&stats=season&group=hitting&season=2026",
+      "attribution": "statsapi.mlb.com",
+      "evidenceSources": []
+    }
+  ],
+  "guessNames": [
+    "Angel Sánchez",
+    "Billy Hamilton",
+    "Édgar González",
+    "Francisco Rodríguez",
+    "Jesús Sánchez",
+    "José Álvarez",
+    "José Suarez",
+    "Luis De Los Santos",
+    "Luis Marté",
+    "Miguel González",
+    "Ricardo Rodriguez"
+  ],
+  "aliases": {
+    "simpson": "chandler simpson",
+    "stewart": "sal stewart",
+    "harper": "bryce harper",
+    "turner": "trea turner",
+    "jose martinez": "jose a martinez",
+    "hamilton": "billy hamilton",
+    "howard": "ryan howard",
+    "graves": "danny graves",
+    "shaw": "jeff shaw",
+    "butler": "brett butler",
+    "murray": "eddie murray",
+    "nolan ryan": "nolan ryan jr",
+    "parker": "dave parker",
+    "dusty baker": "dusty baker jr"
+  },
+  "reviewStatus": "Private trial; owner review pending",
+  "origin": "New sequence · season tables",
+  "extraPhrases": [],
+  "literalAliases": {},
+  "$reviewCatalog": "catalogs/mlb.json"
+}

@@ -1,0 +1,366 @@
+{
+  "id": "LOCAL-HISTORY11",
+  "revision": 4,
+  "gameFamily": "history",
+  "theme": "British Monarchs",
+  "entity": "answer",
+  "entities": "answers",
+  "questions": [
+    {
+      "additionalSources": [],
+      "answer": "Age when they became monarch",
+      "attribution": "UK Parliament",
+      "detail": "These are completed years of age at accession, calculated from Parliament’s birth and reign-start dates. George III became king at 22; William IV had to wait until 64. Accession is when the reign begins, rather than the later coronation ceremony.",
+      "evidenceSources": [
+        {
+          "label": "UK Parliament · reference 1",
+          "url": "https://api.parliament.uk/regnal-years/reigns"
+        },
+        {
+          "label": "UK Parliament · reference 2",
+          "url": "https://api.parliament.uk/regnal-years/monarchs/"
+        }
+      ],
+      "hideRows": false,
+      "options": [
+        "Age when they became monarch",
+        "Age when they died",
+        "Years on the throne",
+        "Age at their first marriage"
+      ],
+      "prompt": "What do these numbers show about each British monarch?",
+      "questionNote": "",
+      "rows": [
+        [
+          "",
+          "George III",
+          "22"
+        ],
+        [
+          "",
+          "George IV",
+          "57"
+        ],
+        [
+          "",
+          "William IV",
+          "64"
+        ],
+        [
+          "",
+          "Edward VII",
+          "59"
+        ]
+      ],
+      "source": "https://api.parliament.uk/regnal-years/reigns",
+      "sourceKeys": [
+        "royal-reigns",
+        "royal-birthdays"
+      ],
+      "sourceVersions": {
+        "royal-birthdays": "3ca0226684f46087becbbb0b4b10d29700a5e5961dce371a357307a2bd712e38",
+        "royal-reigns": "82f928c2df1d80a51065a8d77ebb440ca1e70e772ef9422182a9bbb7b2970e59"
+      },
+      "type": "choice",
+      "year": "",
+      "clue": "What do these numbers show about each British monarch?"
+    },
+    {
+      "type": "choice",
+      "prompt": "Why did Britain’s royal family adopt the name Windsor in 1917?",
+      "answer": "To drop a German name",
+      "questionNote": "",
+      "options": [
+        "To drop a German name",
+        "To mark a coronation",
+        "To claim a French throne",
+        "To unite England and Scotland"
+      ],
+      "rows": [],
+      "source": "https://www.royal.uk/coronation-guide",
+      "attribution": "royal.uk",
+      "detail": "During World War I, George V replaced Saxe-Coburg and Gotha with the name of a royal castle.",
+      "year": "",
+      "evidenceSources": [
+        {
+          "url": "https://www.royal.uk/george-v?page=1",
+          "label": "royal.uk · 2"
+        }
+      ],
+      "hideRows": true
+    },
+    {
+      "type": "odd-one-out",
+      "prompt": "Four became monarchs of England. Which is the odd one out?",
+      "answer": "Arthur Tudor",
+      "questionNote": "",
+      "options": [],
+      "rows": [
+        [
+          "",
+          "Richard I",
+          "Fits"
+        ],
+        [
+          "",
+          "Henry V",
+          "Fits"
+        ],
+        [
+          "",
+          "Mary I",
+          "Fits"
+        ],
+        [
+          "",
+          "Edward I",
+          "Fits"
+        ]
+      ],
+      "source": "https://www.royal.uk/henry-viii?page=1",
+      "attribution": "royal.uk",
+      "detail": "Henry VII’s eldest son Arthur died before his father. His younger brother went on to rule as Henry VIII.",
+      "year": "",
+      "evidenceSources": [
+        {
+          "url": "https://www.royal.uk/kings-and-queens-1066",
+          "label": "royal.uk · 2"
+        }
+      ],
+      "oddOut": {
+        "country": "Arthur Tudor",
+        "flag": "",
+        "value": "Exception"
+      },
+      "oddRule": true,
+      "comparisonPrompt": "Four became monarchs of England. Which is the odd one out?",
+      "comparisonResult": "Henry VII’s eldest son Arthur died before his father. His younger brother went on to rule as Henry VIII.",
+      "clue": "Four became monarchs of England. Which is the odd one out?"
+    },
+    {
+      "additionalSources": [
+        {
+          "label": "UK Parliament",
+          "url": "https://api.parliament.uk/regnal-years/reigns"
+        }
+      ],
+      "answer": "Start of reign",
+      "attribution": "The Royal Household",
+      "detail": "Order is based on when each reign began, not the ruler’s birth or coronation.",
+      "evidenceSources": [],
+      "options": [],
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "prompt": "Order these monarchs by the start of their reigns, earliest first.",
+      "questionNote": "",
+      "rankingDirection": "ascending",
+      "rankingTitle": "Start of reign",
+      "rows": [
+        [
+          "",
+          "Henry VIII",
+          "1509"
+        ],
+        [
+          "",
+          "Elizabeth I",
+          "1558"
+        ],
+        [
+          "",
+          "Anne",
+          "1702"
+        ],
+        [
+          "",
+          "William IV",
+          "1830"
+        ]
+      ],
+      "source": "https://www.royal.uk/kings-and-queens-1066",
+      "sourceKeys": [
+        "royal-family",
+        "royal-reigns"
+      ],
+      "sourceVersions": {
+        "royal-family": "d975efed03d646d2c878fb660f00c7af1e9a2aaccb97995718e311cd5ad82bf9",
+        "royal-reigns": "82f928c2df1d80a51065a8d77ebb440ca1e70e772ef9422182a9bbb7b2970e59"
+      },
+      "type": "ranking",
+      "year": "",
+      "clue": "Order these monarchs by the start of their reigns, earliest first."
+    },
+    {
+      "additionalSources": [],
+      "answer": "Name five British monarchs whose reigns began from 1837 through 2026.",
+      "attribution": "UK Parliament",
+      "boardClues": [],
+      "boardLimit": 7,
+      "boardTitle": "Name five British monarchs whose reigns began from 1837 through 2026.",
+      "closedSetReason": "",
+      "detail": "William IV was still king for part of 1837, but his reign began in 1830. Victoria took the throne in June 1837.",
+      "evidenceSources": [],
+      "hideBoardValues": false,
+      "options": [],
+      "prompt": "Find up to 5 of 7 answers",
+      "questionNote": "",
+      "rows": [
+        [
+          "",
+          "Victoria",
+          "20 June 1837"
+        ],
+        [
+          "",
+          "Edward VII",
+          "22 January 1901"
+        ],
+        [
+          "",
+          "George V",
+          "6 May 1910"
+        ],
+        [
+          "",
+          "Edward VIII",
+          "20 January 1936"
+        ],
+        [
+          "",
+          "George VI",
+          "11 December 1936"
+        ],
+        [
+          "",
+          "Elizabeth II",
+          "6 February 1952"
+        ],
+        [
+          "",
+          "Charles III",
+          "8 September 2022"
+        ]
+      ],
+      "source": "https://api.parliament.uk/regnal-years/reigns",
+      "sourceKeys": [
+        "royal-reigns"
+      ],
+      "sourceVersions": {
+        "royal-reigns": "82f928c2df1d80a51065a8d77ebb440ca1e70e772ef9422182a9bbb7b2970e59"
+      },
+      "type": "country-board",
+      "unrankedBoard": false,
+      "year": "",
+      "suggestions": "spelling",
+      "boardContext": "",
+      "askForDetail": [
+        "george",
+        "edward",
+        "king george",
+        "king edward",
+        "elizabeth",
+        "queen elizabeth"
+      ],
+      "clue": "Name five British monarchs whose reigns began from 1837 through 2026."
+    }
+  ],
+  "guessNames": [
+    "Anne",
+    "Charles III",
+    "Edward I",
+    "Edward VII",
+    "Edward VIII",
+    "Elizabeth I",
+    "Elizabeth II",
+    "Elizabeth of York",
+    "George III",
+    "George IV",
+    "George V",
+    "George VI",
+    "Henry V",
+    "Henry VIII",
+    "King Arthur",
+    "Louis XIV",
+    "Louis XVI",
+    "Mary I",
+    "Mary II",
+    "Napoleon",
+    "Prince Philip",
+    "Queen Camilla",
+    "Richard I",
+    "Victoria",
+    "William III",
+    "William IV"
+  ],
+  "aliases": {
+    "charles 3": "charles iii",
+    "edward 7": "edward vii",
+    "edward 8": "edward viii",
+    "elizabeth 2": "elizabeth ii",
+    "george 5": "george v",
+    "george 6": "george vi",
+    "king charles iii": "charles iii",
+    "queen elizabeth ii": "elizabeth ii",
+    "queen victoria": "victoria",
+    "elizabeth the second": "elizabeth ii",
+    "queen elizabeth the second": "elizabeth ii",
+    "queen elizabeth 2": "elizabeth ii",
+    "elizabeth 2nd": "elizabeth ii",
+    "qeii": "elizabeth ii",
+    "qe2": "elizabeth ii",
+    "charles the third": "charles iii",
+    "king charles the third": "charles iii",
+    "king charles 3": "charles iii",
+    "charles 3rd": "charles iii",
+    "edward the seventh": "edward vii",
+    "edward 7th": "edward vii",
+    "king edward vii": "edward vii",
+    "edward the eighth": "edward viii",
+    "edward 8th": "edward viii",
+    "king edward viii": "edward viii",
+    "george the fifth": "george v",
+    "george 5th": "george v",
+    "king george v": "george v",
+    "george the sixth": "george vi",
+    "george 6th": "george vi",
+    "king george vi": "george vi"
+  },
+  "reviewStatus": "Private trial; owner review pending",
+  "origin": "Unscheduled library adaptation · HIS-005",
+  "literalAliases": {},
+  "basisHashes": [
+    "6c08bad262d60b33ad347ae182b7f0118147e2b1cae758cfd901887e3bc62257",
+    "17a4d283179f50024ca37cdfc8405cad7abb1d2d86f2068b4f9cad268019d978",
+    "745c15addfb858ac39dcd9a41f31d8f101367cda73183aae95f29597d670e4dd",
+    "a48791508f349ef1c4f08d9693aac87fe0c83afe0b3c59a2cef0f725fa452c32",
+    "9d7932db98eebbe0ac47df50ffff9115996e26e61632b81f81314d83010776e5"
+  ],
+  "extraPhrases": [
+    "charles 3rd",
+    "charles the third",
+    "edward 7th",
+    "edward 8th",
+    "edward the eighth",
+    "edward the seventh",
+    "elizabeth 2nd",
+    "elizabeth the second",
+    "george 5th",
+    "george 6th",
+    "george the fifth",
+    "george the sixth",
+    "king charles 3",
+    "king charles the third",
+    "king edward vii",
+    "king edward viii",
+    "king george v",
+    "king george vi",
+    "qe2",
+    "qeii",
+    "queen elizabeth 2",
+    "queen elizabeth the second"
+  ]
+}

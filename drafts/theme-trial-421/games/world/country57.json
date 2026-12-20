@@ -1,0 +1,509 @@
+{
+  "id": "LOCAL-COUNTRY57",
+  "revision": 2,
+  "gameFamily": "country",
+  "theme": "South America’s Geography",
+  "entity": "country",
+  "entities": "countries",
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "What do these numbers show for each country (2025)?",
+      "answer": "Rural residents",
+      "questionNote": "",
+      "options": [
+        "Rural residents",
+        "All residents",
+        "People over 65",
+        "Tourist arrivals"
+      ],
+      "rows": [
+        [
+          "🇺🇾",
+          "Uruguay",
+          "147,108"
+        ],
+        [
+          "🇧🇷",
+          "Brazil",
+          "25,160,173"
+        ],
+        [
+          "🇪🇨",
+          "Ecuador",
+          "6,695,598"
+        ],
+        [
+          "🇬🇾",
+          "Guyana",
+          "614,522"
+        ],
+        [
+          "🇸🇷",
+          "Suriname",
+          "218,901"
+        ],
+        [
+          "🇵🇾",
+          "Paraguay",
+          "2,076,589"
+        ]
+      ],
+      "source": "https://data.worldbank.org/indicator/SP.RUR.TOTL?end=2025&start=2025",
+      "attribution": "data.worldbank.org",
+      "detail": "Brazil has the highest figure in this sample; Uruguay has the lowest. residents outside urban areas, including farming communities.",
+      "year": "2025",
+      "evidenceSources": [],
+      "hideRows": false,
+      "clueSample": true,
+      "clue": "What do these numbers show for each country (2025)?",
+      "visibleRows": 4
+    },
+    {
+      "type": "choice",
+      "prompt": "What do these numbers show for each country (2026)?",
+      "answer": "Capital’s distance from Brasília in km",
+      "questionNote": "",
+      "options": [
+        "Capital’s distance from Brasília in km",
+        "Length of national highways in km",
+        "Average altitude in meters",
+        "Population density"
+      ],
+      "rows": [
+        [
+          "🇧🇷",
+          "Brazil",
+          "0"
+        ],
+        [
+          "🇪🇨",
+          "Ecuador",
+          "3,776"
+        ],
+        [
+          "🇺🇾",
+          "Uruguay",
+          "2,275"
+        ],
+        [
+          "🇬🇾",
+          "Guyana",
+          "2,752"
+        ],
+        [
+          "🇸🇷",
+          "Suriname",
+          "2,531"
+        ],
+        [
+          "🇵🇾",
+          "Paraguay",
+          "1,462"
+        ]
+      ],
+      "source": "https://api.worldbank.org/v2/country?format=json&per_page=400",
+      "attribution": "api.worldbank.org",
+      "detail": "Ecuador has the highest figure in this sample; Brazil has the lowest. straight-line distance from Brasília across the globe.",
+      "year": "2026",
+      "evidenceSources": [],
+      "hideRows": false,
+      "clueSample": true,
+      "clue": "What do these numbers show for each country (2026)?",
+      "visibleRows": 4
+    },
+    {
+      "type": "odd-one-out",
+      "prompt": "Four have an Atlantic coast in mainland South America. Which is the odd one out?",
+      "answer": "Four have an Atlantic coast in mainland South America.",
+      "questionNote": "",
+      "options": [],
+      "rows": [
+        [
+          "🇧🇷",
+          "Brazil",
+          "Fits"
+        ],
+        [
+          "🇺🇾",
+          "Uruguay",
+          "Fits"
+        ],
+        [
+          "🇬🇾",
+          "Guyana",
+          "Fits"
+        ],
+        [
+          "🇸🇷",
+          "Suriname",
+          "Fits"
+        ]
+      ],
+      "source": "https://github.com/mledoze/countries",
+      "attribution": "github.com",
+      "detail": "Paraguay reaches the Atlantic by river. Guyana and Suriname sit on the continent’s northern Atlantic coast.",
+      "year": "",
+      "evidenceSources": [
+        {
+          "url": "https://api.worldbank.org/v2/country?format=json&per_page=400",
+          "label": "api.worldbank.org · 2"
+        },
+        {
+          "url": "https://data.worldbank.org/indicator/AG.LND.TOTL.K2?end=2024&start=2024",
+          "label": "data.worldbank.org · 3"
+        }
+      ],
+      "oddOut": {
+        "country": "Paraguay",
+        "flag": "🇵🇾",
+        "value": "Exception"
+      },
+      "oddRule": true,
+      "comparisonPrompt": "Four have an Atlantic coast in mainland South America. Which is the odd one out?",
+      "comparisonResult": "Paraguay reaches the Atlantic by river. Guyana and Suriname sit on the continent’s northern Atlantic coast.",
+      "reviewRule": "",
+      "clue": "Four have an Atlantic coast in mainland South America. Which is the odd one out?"
+    },
+    {
+      "type": "country-board",
+      "prompt": "Find up to 5 of 8 answers",
+      "answer": "Largest countries in South America by land area",
+      "questionNote": "",
+      "options": [],
+      "rows": [
+        [
+          "🇧🇷",
+          "Brazil",
+          "8,358,140 km²",
+          1
+        ],
+        [
+          "🇦🇷",
+          "Argentina",
+          "2,736,690 km²",
+          2
+        ],
+        [
+          "🇵🇪",
+          "Peru",
+          "1,280,000 km²",
+          3
+        ],
+        [
+          "🇨🇴",
+          "Colombia",
+          "1,109,500 km²",
+          4
+        ],
+        [
+          "🇧🇴",
+          "Bolivia",
+          "1,087,959 km²",
+          5
+        ],
+        [
+          "🇻🇪",
+          "Venezuela",
+          "882,050 km²",
+          6
+        ],
+        [
+          "🇨🇱",
+          "Chile",
+          "742,032 km²",
+          7
+        ],
+        [
+          "🇵🇾",
+          "Paraguay",
+          "396,012 km²",
+          8
+        ]
+      ],
+      "source": "https://data.worldbank.org/indicator/AG.LND.TOTL.K2?end=2024&start=2024",
+      "attribution": "data.worldbank.org",
+      "detail": "Brazil takes up nearly half the continent. Ecuador is next on this list.",
+      "year": "2024",
+      "evidenceSources": [],
+      "boardLimit": 8,
+      "unrankedBoard": false,
+      "hideBoardValues": false,
+      "boardTitle": "Name five of the ten largest South American countries by land area in 2024.",
+      "boardClues": [],
+      "boardContext": "",
+      "suggestions": "browse",
+      "askForDetail": [
+        "congo",
+        "korea",
+        "virgin islands"
+      ],
+      "clue": "Name five of the ten largest South American countries by land area in 2024.",
+      "assistData": {
+        "geographySource": "https://unstats.un.org/unsd/methodology/m49/overview/",
+        "countries": {
+          "BR": {
+            "continent": "South America"
+          },
+          "AR": {
+            "continent": "South America"
+          },
+          "PE": {
+            "continent": "South America"
+          },
+          "CO": {
+            "continent": "South America"
+          },
+          "BO": {
+            "continent": "South America"
+          },
+          "VE": {
+            "continent": "South America"
+          },
+          "CL": {
+            "continent": "South America"
+          },
+          "PY": {
+            "continent": "South America"
+          }
+        }
+      }
+    },
+    {
+      "type": "ranking",
+      "prompt": "Rank the countries by projected population in 2026, largest first.",
+      "answer": "Projected population",
+      "questionNote": "",
+      "options": [],
+      "rows": [
+        [
+          "🇪🇨",
+          "Ecuador",
+          "18,444,504"
+        ],
+        [
+          "🇺🇾",
+          "Uruguay",
+          "3,382,539"
+        ],
+        [
+          "🇬🇾",
+          "Guyana",
+          "840,888"
+        ],
+        [
+          "🇸🇷",
+          "Suriname",
+          "645,265"
+        ]
+      ],
+      "source": "https://ourworldindata.org/grapher/population-with-un-projections",
+      "attribution": "ourworldindata.org",
+      "detail": "Uruguay comes in just ahead of Guyana.",
+      "year": "",
+      "evidenceSources": [],
+      "rankingTitle": "Projected population",
+      "rankingDirection": "descending",
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "clue": "Rank the countries by projected population in 2026, largest first."
+    }
+  ],
+  "guessNames": [],
+  "aliases": {},
+  "reviewStatus": "Private trial; owner review pending",
+  "origin": "New sequence · World research",
+  "countryGames": {
+    "oddOneOut": {
+      "type": "odd-one-out",
+      "prompt": "Four have an Atlantic coast in mainland South America. Which is the odd one out?",
+      "answer": "Four have an Atlantic coast in mainland South America.",
+      "questionNote": "",
+      "options": [],
+      "rows": [
+        [
+          "🇧🇷",
+          "Brazil",
+          "Fits"
+        ],
+        [
+          "🇺🇾",
+          "Uruguay",
+          "Fits"
+        ],
+        [
+          "🇬🇾",
+          "Guyana",
+          "Fits"
+        ],
+        [
+          "🇸🇷",
+          "Suriname",
+          "Fits"
+        ]
+      ],
+      "source": "https://github.com/mledoze/countries",
+      "attribution": "github.com",
+      "detail": "Paraguay reaches the Atlantic by river. Guyana and Suriname sit on the continent’s northern Atlantic coast.",
+      "year": "",
+      "evidenceSources": [
+        {
+          "url": "https://api.worldbank.org/v2/country?format=json&per_page=400",
+          "label": "api.worldbank.org · 2"
+        },
+        {
+          "url": "https://data.worldbank.org/indicator/AG.LND.TOTL.K2?end=2024&start=2024",
+          "label": "data.worldbank.org · 3"
+        }
+      ],
+      "oddOut": {
+        "country": "Paraguay",
+        "flag": "🇵🇾",
+        "value": "Exception"
+      },
+      "oddRule": true,
+      "comparisonPrompt": "Four have an Atlantic coast in mainland South America. Which is the odd one out?",
+      "comparisonResult": "Paraguay reaches the Atlantic by river. Guyana and Suriname sit on the continent’s northern Atlantic coast.",
+      "reviewRule": "",
+      "clue": "Four have an Atlantic coast in mainland South America. Which is the odd one out?"
+    }
+  },
+  "countryAliases": {
+    "US": [
+      "U.S.",
+      "U.S.A.",
+      "U S of A",
+      "United States of America",
+      "USA"
+    ],
+    "GB": [
+      "U.K."
+    ],
+    "AE": [
+      "UAE",
+      "U.A.E.",
+      "Emirates"
+    ],
+    "KR": [
+      "ROK",
+      "S Korea",
+      "Republic of Korea"
+    ],
+    "KP": [
+      "DPRK",
+      "N Korea",
+      "D.P.R.K."
+    ],
+    "CN": [
+      "PRC",
+      "P.R.C."
+    ],
+    "CD": [
+      "D.R.C.",
+      "D.R. Congo",
+      "DRC",
+      "Congo Kinshasa",
+      "Democratic Republic of the Congo"
+    ],
+    "CG": [
+      "Congo Republic",
+      "Congo Brazzaville",
+      "Republic of Congo"
+    ],
+    "NL": [
+      "Holland",
+      "Netherlands"
+    ],
+    "NZ": [
+      "NZ",
+      "N.Z.",
+      "Aotearoa"
+    ],
+    "VN": [
+      "Viet Nam"
+    ],
+    "MM": [
+      "Burma"
+    ],
+    "BA": [
+      "Bosnia",
+      "Bosnia Herzegovina"
+    ],
+    "TL": [
+      "East Timor"
+    ],
+    "SZ": [
+      "Swaziland"
+    ],
+    "MK": [
+      "Macedonia",
+      "Republic of North Macedonia"
+    ],
+    "LA": [
+      "Lao PDR"
+    ],
+    "CZ": [
+      "Czech Republic",
+      "Czechia"
+    ],
+    "TT": [
+      "Trinidad and Tobago"
+    ],
+    "CF": [
+      "Central African Republic",
+      "C.A.R."
+    ],
+    "CI": [
+      "Côte d’Ivoire",
+      "Ivory Coast"
+    ],
+    "CV": [
+      "Cabo Verde"
+    ],
+    "DO": [
+      "Dominican Rep"
+    ],
+    "SA": [
+      "KSA"
+    ],
+    "ZA": [
+      "RSA"
+    ],
+    "BN": [
+      "Brunei Darussalam"
+    ],
+    "PG": [
+      "PNG"
+    ],
+    "TR": [
+      "Türkiye",
+      "Turkey"
+    ],
+    "KG": [
+      "Kyrgyz Republic"
+    ],
+    "TZ": [
+      "United Republic of Tanzania"
+    ],
+    "VA": [
+      "Holy See",
+      "Vatican"
+    ],
+    "BS": [
+      "Bahamas"
+    ],
+    "GM": [
+      "Gambia"
+    ],
+    "IE": [
+      "Republic of Ireland"
+    ],
+    "RU": [
+      "Russian Federation"
+    ]
+  }
+}

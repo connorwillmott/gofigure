@@ -1,0 +1,297 @@
+{
+  "id": "LOCAL-THEMES-MLB24",
+  "revision": 1,
+  "gameFamily": "mlb",
+  "theme": "The Royals from 2016 to 2026",
+  "entity": "player",
+  "entities": "players",
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "Which batting stat do these numbers show over the 2016–2026 regular seasons combined for the Kansas City Royals?",
+      "answer": "Home runs",
+      "questionNote": "",
+      "options": [
+        "Home runs",
+        "Stolen bases",
+        "Doubles",
+        "Walks"
+      ],
+      "rows": [
+        [
+          "",
+          "Salvador Perez",
+          "259"
+        ],
+        [
+          "",
+          "Mike Moustakas",
+          "65"
+        ],
+        [
+          "",
+          "Nicky Lopez",
+          "5"
+        ],
+        [
+          "",
+          "Maikel Garcia",
+          "30"
+        ]
+      ],
+      "source": "https://statsapi.mlb.com/api/v1/stats?sportIds=1&gameType=R&limit=10000&playerPool=ALL&stats=byDateRange&group=hitting&startDate=2016-01-01&endDate=2026-12-31&teamId=118",
+      "attribution": "statsapi.mlb.com",
+      "detail": "Salvador Perez had 259, compared with 5 for Nicky Lopez. All four totals use the same measure and scope.",
+      "year": "2025–2026",
+      "evidenceSources": [],
+      "hideRows": false,
+      "clue": "Which batting stat do these numbers show over the 2016–2026 regular seasons combined for the Kansas City Royals?"
+    },
+    {
+      "type": "choice",
+      "prompt": "Which pitching stat do these numbers show over the 2016–2026 regular seasons combined for the Kansas City Royals?",
+      "answer": "Starts",
+      "questionNote": "",
+      "options": [
+        "Starts",
+        "Wins",
+        "Saves",
+        "Losses"
+      ],
+      "rows": [
+        [
+          "",
+          "Kris Bubic",
+          "89"
+        ],
+        [
+          "",
+          "Josh Staumont",
+          "1"
+        ],
+        [
+          "",
+          "Brady Singer",
+          "124"
+        ],
+        [
+          "",
+          "Kyle Zimmer",
+          "3"
+        ]
+      ],
+      "source": "https://statsapi.mlb.com/api/v1/stats?sportIds=1&gameType=R&limit=10000&playerPool=ALL&stats=byDateRange&group=pitching&startDate=2016-01-01&endDate=2026-12-31&teamId=118",
+      "attribution": "statsapi.mlb.com",
+      "detail": "Brady Singer had 124, compared with 1 for Josh Staumont. A rotation starter opens games; a reliever can appear more often without a start.",
+      "year": "2025–2026",
+      "evidenceSources": [],
+      "hideRows": false,
+      "clue": "Which pitching stat do these numbers show over the 2016–2026 regular seasons combined for the Kansas City Royals?"
+    },
+    {
+      "type": "odd-one-out",
+      "prompt": "Who had the fewest strikeouts over the 2016–2026 regular seasons combined for the Kansas City Royals?",
+      "answer": "Kris Bubic",
+      "questionNote": "",
+      "options": [],
+      "rows": [
+        [
+          "",
+          "Danny Duffy",
+          "696"
+        ],
+        [
+          "",
+          "Brady Singer",
+          "645"
+        ],
+        [
+          "",
+          "Ian Kennedy",
+          "508"
+        ],
+        [
+          "",
+          "Brad Keller",
+          "506"
+        ]
+      ],
+      "source": "https://statsapi.mlb.com/api/v1/stats?sportIds=1&gameType=R&limit=10000&playerPool=ALL&stats=byDateRange&group=pitching&startDate=2016-01-01&endDate=2026-12-31&teamId=118",
+      "attribution": "statsapi.mlb.com",
+      "detail": "Danny Duffy: 696; Brady Singer: 645; Ian Kennedy: 508; Brad Keller: 506; Kris Bubic: 495.",
+      "year": "2025–2026",
+      "evidenceSources": [],
+      "oddOut": {
+        "country": "Kris Bubic",
+        "flag": "",
+        "value": "495"
+      },
+      "oddThreshold": true,
+      "comparisonPrompt": "Who had the fewest strikeouts over the 2016–2026 regular seasons combined for the Kansas City Royals?",
+      "comparisonLabel": "Fewest",
+      "comparisonOrderLabel": "Highest to lowest",
+      "comparisonResult": "Danny Duffy: 696; Brady Singer: 645; Ian Kennedy: 508; Brad Keller: 506; Kris Bubic: 495.",
+      "clue": "Who had the fewest strikeouts over the 2016–2026 regular seasons combined for the Kansas City Royals?"
+    },
+    {
+      "type": "ranking",
+      "prompt": "Rank these performances by strikeouts over the 2016–2026 regular seasons combined for the Kansas City Royals, most first.",
+      "answer": "Rank these performances by strikeouts over the 2016–2026 regular seasons combined for the Kansas City Royals, most first.",
+      "questionNote": "",
+      "options": [],
+      "rows": [
+        [
+          "",
+          "Danny Duffy",
+          "696"
+        ],
+        [
+          "",
+          "Daniel Lynch IV",
+          "351"
+        ],
+        [
+          "",
+          "Joakim Soria",
+          "132"
+        ],
+        [
+          "",
+          "Peter Moylan",
+          "80"
+        ]
+      ],
+      "source": "https://statsapi.mlb.com/api/v1/stats?sportIds=1&gameType=R&limit=10000&playerPool=ALL&stats=byDateRange&group=pitching&startDate=2016-01-01&endDate=2026-12-31&teamId=118",
+      "attribution": "statsapi.mlb.com",
+      "detail": "Danny Duffy led this group with 696. Peter Moylan had 80.",
+      "year": "",
+      "evidenceSources": [],
+      "rankingTitle": "",
+      "rankingDirection": "descending",
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "clue": "Rank these performances by strikeouts over the 2016–2026 regular seasons combined for the Kansas City Royals, most first."
+    },
+    {
+      "type": "country-board",
+      "prompt": "Find up to 5 of 10 answers",
+      "clue": "Name five of the top 10 players by runs batted in over the 2016–2026 regular seasons combined for the Kansas City Royals.",
+      "answer": "Name five of the top 10 players by runs batted in over the 2016–2026 regular seasons combined for the Kansas City Royals.",
+      "boardTitle": "Name five of the top 10 players by runs batted in over the 2016–2026 regular seasons combined for the Kansas City Royals.",
+      "questionNote": "",
+      "rows": [
+        [
+          "",
+          "Salvador Perez",
+          "815",
+          1
+        ],
+        [
+          "",
+          "Bobby Witt Jr.",
+          "427",
+          2
+        ],
+        [
+          "",
+          "Whit Merrifield",
+          "387",
+          3
+        ],
+        [
+          "",
+          "Vinnie Pasquantino",
+          "325",
+          4
+        ],
+        [
+          "",
+          "Hunter Dozier",
+          "235",
+          5
+        ],
+        [
+          "",
+          "Alex Gordon",
+          "226",
+          6
+        ],
+        [
+          "",
+          "Maikel Garcia",
+          "222",
+          7
+        ],
+        [
+          "",
+          "Jorge Soler",
+          "212",
+          8
+        ],
+        [
+          "",
+          "Eric Hosmer",
+          "198",
+          9
+        ],
+        [
+          "",
+          "Michael Massey",
+          "187",
+          10
+        ]
+      ],
+      "options": [],
+      "detail": "Salvador Perez led with 815. The last spot was 187; Kyle Isbel was next with 168.",
+      "year": "",
+      "boardLimit": 10,
+      "unrankedBoard": false,
+      "hideBoardValues": false,
+      "boardClues": [],
+      "boardContext": "",
+      "suggestions": "browse",
+      "askForDetail": [],
+      "source": "https://statsapi.mlb.com/api/v1/stats?sportIds=1&gameType=R&limit=10000&playerPool=ALL&stats=byDateRange&group=hitting&startDate=2016-01-01&endDate=2026-12-31&teamId=118",
+      "attribution": "statsapi.mlb.com",
+      "evidenceSources": []
+    }
+  ],
+  "guessNames": [
+    "Angel Sánchez",
+    "Billy Hamilton",
+    "Édgar González",
+    "Francisco Rodríguez",
+    "Jesús Sánchez",
+    "José Álvarez",
+    "José Suarez",
+    "Luis De Los Santos",
+    "Luis Marté",
+    "Miguel González",
+    "Ricardo Rodriguez"
+  ],
+  "aliases": {
+    "simpson": "chandler simpson",
+    "stewart": "sal stewart",
+    "harper": "bryce harper",
+    "turner": "trea turner",
+    "jose martinez": "jose a martinez",
+    "hamilton": "billy hamilton",
+    "howard": "ryan howard",
+    "graves": "danny graves",
+    "shaw": "jeff shaw",
+    "butler": "brett butler",
+    "murray": "eddie murray",
+    "nolan ryan": "nolan ryan jr",
+    "parker": "dave parker",
+    "dusty baker": "dusty baker jr"
+  },
+  "reviewStatus": "Private trial; owner review pending",
+  "origin": "New sequence · season tables",
+  "extraPhrases": [],
+  "literalAliases": {},
+  "$reviewCatalog": "catalogs/mlb.json"
+}

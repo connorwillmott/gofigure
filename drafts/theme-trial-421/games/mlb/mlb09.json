@@ -1,0 +1,297 @@
+{
+  "id": "LOCAL-THEMES-MLB09",
+  "revision": 1,
+  "gameFamily": "mlb",
+  "theme": "The 2024 MLB Season",
+  "entity": "player",
+  "entities": "players",
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "Which batting stat do these numbers show in the 2024 regular season?",
+      "answer": "Home runs",
+      "questionNote": "",
+      "options": [
+        "Home runs",
+        "Stolen bases",
+        "Doubles",
+        "Walks"
+      ],
+      "rows": [
+        [
+          "",
+          "Anthony Volpe",
+          "12"
+        ],
+        [
+          "",
+          "Jurickson Profar",
+          "24"
+        ],
+        [
+          "",
+          "Aaron Judge",
+          "58"
+        ],
+        [
+          "",
+          "Willy Adames",
+          "32"
+        ]
+      ],
+      "source": "https://statsapi.mlb.com/api/v1/stats?sportIds=1&gameType=R&limit=10000&playerPool=ALL&stats=season&group=hitting&season=2024",
+      "attribution": "statsapi.mlb.com",
+      "detail": "Aaron Judge had 58, compared with 12 for Anthony Volpe. All four totals use the same measure and scope.",
+      "year": "2025–2026",
+      "evidenceSources": [],
+      "hideRows": false,
+      "clue": "Which batting stat do these numbers show in the 2024 regular season?"
+    },
+    {
+      "type": "choice",
+      "prompt": "Which pitching stat do these numbers show in the 2024 regular season?",
+      "answer": "Saves",
+      "questionNote": "",
+      "options": [
+        "Saves",
+        "Wins",
+        "Starts",
+        "Losses"
+      ],
+      "rows": [
+        [
+          "",
+          "Emmanuel Clase",
+          "47"
+        ],
+        [
+          "",
+          "Yennier Cano",
+          "5"
+        ],
+        [
+          "",
+          "Hunter Strickland",
+          "1"
+        ],
+        [
+          "",
+          "Bryan Abreu",
+          "1"
+        ]
+      ],
+      "source": "https://statsapi.mlb.com/api/v1/stats?sportIds=1&gameType=R&limit=10000&playerPool=ALL&stats=season&group=pitching&season=2024",
+      "attribution": "statsapi.mlb.com",
+      "detail": "Emmanuel Clase had 47, compared with 1 for Hunter Strickland. A reliever can finish a game without being credited with the win.",
+      "year": "2025–2026",
+      "evidenceSources": [],
+      "hideRows": false,
+      "clue": "Which pitching stat do these numbers show in the 2024 regular season?"
+    },
+    {
+      "type": "odd-one-out",
+      "prompt": "Who had the fewest strikeouts in the 2024 regular season?",
+      "answer": "Cole Ragans",
+      "questionNote": "",
+      "options": [],
+      "rows": [
+        [
+          "",
+          "Tarik Skubal",
+          "228"
+        ],
+        [
+          "",
+          "Chris Sale",
+          "225"
+        ],
+        [
+          "",
+          "Dylan Cease",
+          "224"
+        ],
+        [
+          "",
+          "Zack Wheeler",
+          "224"
+        ]
+      ],
+      "source": "https://statsapi.mlb.com/api/v1/stats?sportIds=1&gameType=R&limit=10000&playerPool=ALL&stats=season&group=pitching&season=2024",
+      "attribution": "statsapi.mlb.com",
+      "detail": "Tarik Skubal: 228; Chris Sale: 225; Dylan Cease: 224; Zack Wheeler: 224; Cole Ragans: 223.",
+      "year": "2025–2026",
+      "evidenceSources": [],
+      "oddOut": {
+        "country": "Cole Ragans",
+        "flag": "",
+        "value": "223"
+      },
+      "oddThreshold": true,
+      "comparisonPrompt": "Who had the fewest strikeouts in the 2024 regular season?",
+      "comparisonLabel": "Fewest",
+      "comparisonOrderLabel": "Highest to lowest",
+      "comparisonResult": "Tarik Skubal: 228; Chris Sale: 225; Dylan Cease: 224; Zack Wheeler: 224; Cole Ragans: 223.",
+      "clue": "Who had the fewest strikeouts in the 2024 regular season?"
+    },
+    {
+      "type": "ranking",
+      "prompt": "Rank these performances by wins in the 2024 regular season, most first.",
+      "answer": "Rank these performances by wins in the 2024 regular season, most first.",
+      "questionNote": "",
+      "options": [],
+      "rows": [
+        [
+          "",
+          "Ryan Walker",
+          "10"
+        ],
+        [
+          "",
+          "Joe Mantiply",
+          "6"
+        ],
+        [
+          "",
+          "Emmanuel Clase",
+          "4"
+        ],
+        [
+          "",
+          "T.J. McFarland",
+          "2"
+        ]
+      ],
+      "source": "https://statsapi.mlb.com/api/v1/stats?sportIds=1&gameType=R&limit=10000&playerPool=ALL&stats=season&group=pitching&season=2024",
+      "attribution": "statsapi.mlb.com",
+      "detail": "Ryan Walker led this group with 10. T.J. McFarland had 2.",
+      "year": "",
+      "evidenceSources": [],
+      "rankingTitle": "",
+      "rankingDirection": "descending",
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "clue": "Rank these performances by wins in the 2024 regular season, most first."
+    },
+    {
+      "type": "country-board",
+      "prompt": "Find up to 5 of 10 answers",
+      "clue": "Name five of the top 10 players by stolen bases in the 2024 regular season.",
+      "answer": "Name five of the top 10 players by stolen bases in the 2024 regular season.",
+      "boardTitle": "Name five of the top 10 players by stolen bases in the 2024 regular season.",
+      "questionNote": "",
+      "rows": [
+        [
+          "",
+          "Elly De La Cruz",
+          "67",
+          1
+        ],
+        [
+          "",
+          "Shohei Ohtani",
+          "59",
+          2
+        ],
+        [
+          "",
+          "Brice Turang",
+          "50",
+          3
+        ],
+        [
+          "",
+          "José Caballero",
+          "44",
+          4
+        ],
+        [
+          "",
+          "José Ramírez",
+          "41",
+          5
+        ],
+        [
+          "",
+          "Jazz Chisholm Jr.",
+          "40",
+          6
+        ],
+        [
+          "",
+          "Maikel Garcia",
+          "37",
+          7
+        ],
+        [
+          "",
+          "Corbin Carroll",
+          "35",
+          8
+        ],
+        [
+          "",
+          "Jarren Duran",
+          "34",
+          9
+        ],
+        [
+          "",
+          "Victor Robles",
+          "34",
+          9
+        ]
+      ],
+      "options": [],
+      "detail": "Elly De La Cruz led with 67. The last spot was 34; David Hamilton was next with 33.",
+      "year": "",
+      "boardLimit": 10,
+      "unrankedBoard": false,
+      "hideBoardValues": false,
+      "boardClues": [],
+      "boardContext": "",
+      "suggestions": "browse",
+      "askForDetail": [],
+      "source": "https://statsapi.mlb.com/api/v1/stats?sportIds=1&gameType=R&limit=10000&playerPool=ALL&stats=season&group=hitting&season=2024",
+      "attribution": "statsapi.mlb.com",
+      "evidenceSources": []
+    }
+  ],
+  "guessNames": [
+    "Angel Sánchez",
+    "Billy Hamilton",
+    "Édgar González",
+    "Francisco Rodríguez",
+    "Jesús Sánchez",
+    "José Álvarez",
+    "José Suarez",
+    "Luis De Los Santos",
+    "Luis Marté",
+    "Miguel González",
+    "Ricardo Rodriguez"
+  ],
+  "aliases": {
+    "simpson": "chandler simpson",
+    "stewart": "sal stewart",
+    "harper": "bryce harper",
+    "turner": "trea turner",
+    "jose martinez": "jose a martinez",
+    "hamilton": "billy hamilton",
+    "howard": "ryan howard",
+    "graves": "danny graves",
+    "shaw": "jeff shaw",
+    "butler": "brett butler",
+    "murray": "eddie murray",
+    "nolan ryan": "nolan ryan jr",
+    "parker": "dave parker",
+    "dusty baker": "dusty baker jr"
+  },
+  "reviewStatus": "Private trial; owner review pending",
+  "origin": "New sequence · season tables",
+  "extraPhrases": [],
+  "literalAliases": {},
+  "$reviewCatalog": "catalogs/mlb.json"
+}

@@ -1,0 +1,301 @@
+{
+  "id": "LOCAL-THEMES-MLB44",
+  "revision": 1,
+  "gameFamily": "mlb",
+  "theme": "The Braves from 2006 to 2016",
+  "entity": "player",
+  "entities": "players",
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "Which batting stat do these numbers show over the 2006–2016 regular seasons combined for the Atlanta Braves?",
+      "answer": "Home runs",
+      "questionNote": "",
+      "options": [
+        "Home runs",
+        "Stolen bases",
+        "Doubles",
+        "Walks"
+      ],
+      "rows": [
+        [
+          "",
+          "Brian McCann",
+          "171"
+        ],
+        [
+          "",
+          "Omar Infante",
+          "13"
+        ],
+        [
+          "",
+          "Andruw Jones",
+          "67"
+        ],
+        [
+          "",
+          "Edgar Renteria",
+          "26"
+        ]
+      ],
+      "source": "https://statsapi.mlb.com/api/v1/stats?sportIds=1&gameType=R&limit=10000&playerPool=ALL&stats=byDateRange&group=hitting&startDate=2006-01-01&endDate=2016-12-31&teamId=144",
+      "attribution": "statsapi.mlb.com",
+      "detail": "Brian McCann had 171, compared with 13 for Omar Infante. All four totals use the same measure and scope.",
+      "year": "2025–2026",
+      "evidenceSources": [],
+      "hideRows": false,
+      "clue": "Which batting stat do these numbers show over the 2006–2016 regular seasons combined for the Atlanta Braves?"
+    },
+    {
+      "type": "choice",
+      "prompt": "Which pitching stat do these numbers show over the 2006–2016 regular seasons combined for the Atlanta Braves?",
+      "answer": "Starts",
+      "questionNote": "",
+      "options": [
+        "Starts",
+        "Wins",
+        "Saves",
+        "Losses"
+      ],
+      "rows": [
+        [
+          "",
+          "Mike Foltynewicz",
+          "37"
+        ],
+        [
+          "",
+          "Tim Hudson",
+          "214"
+        ],
+        [
+          "",
+          "John Smoltz",
+          "72"
+        ],
+        [
+          "",
+          "Oscar Villarreal",
+          "4"
+        ]
+      ],
+      "source": "https://statsapi.mlb.com/api/v1/stats?sportIds=1&gameType=R&limit=10000&playerPool=ALL&stats=byDateRange&group=pitching&startDate=2006-01-01&endDate=2016-12-31&teamId=144",
+      "attribution": "statsapi.mlb.com",
+      "detail": "Tim Hudson had 214, compared with 4 for Oscar Villarreal. A rotation starter opens games; a reliever can appear more often without a start.",
+      "year": "2025–2026",
+      "evidenceSources": [],
+      "hideRows": false,
+      "clue": "Which pitching stat do these numbers show over the 2006–2016 regular seasons combined for the Atlanta Braves?"
+    },
+    {
+      "type": "odd-one-out",
+      "prompt": "Who had the fewest strikeouts over the 2006–2016 regular seasons combined for the Atlanta Braves?",
+      "answer": "Jair Jurrjens",
+      "questionNote": "",
+      "options": [],
+      "rows": [
+        [
+          "",
+          "Tim Hudson",
+          "882"
+        ],
+        [
+          "",
+          "Julio Teheran",
+          "709"
+        ],
+        [
+          "",
+          "Tommy Hanson",
+          "592"
+        ],
+        [
+          "",
+          "Mike Minor",
+          "566"
+        ]
+      ],
+      "source": "https://statsapi.mlb.com/api/v1/stats?sportIds=1&gameType=R&limit=10000&playerPool=ALL&stats=byDateRange&group=pitching&startDate=2006-01-01&endDate=2016-12-31&teamId=144",
+      "attribution": "statsapi.mlb.com",
+      "detail": "Tim Hudson: 882; Julio Teheran: 709; Tommy Hanson: 592; Mike Minor: 566; Jair Jurrjens: 486.",
+      "year": "2025–2026",
+      "evidenceSources": [],
+      "oddOut": {
+        "country": "Jair Jurrjens",
+        "flag": "",
+        "value": "486"
+      },
+      "oddThreshold": true,
+      "comparisonPrompt": "Who had the fewest strikeouts over the 2006–2016 regular seasons combined for the Atlanta Braves?",
+      "comparisonLabel": "Fewest",
+      "comparisonOrderLabel": "Highest to lowest",
+      "comparisonResult": "Tim Hudson: 882; Julio Teheran: 709; Tommy Hanson: 592; Mike Minor: 566; Jair Jurrjens: 486.",
+      "clue": "Who had the fewest strikeouts over the 2006–2016 regular seasons combined for the Atlanta Braves?"
+    },
+    {
+      "type": "ranking",
+      "prompt": "Rank these performances by strikeouts over the 2006–2016 regular seasons combined for the Atlanta Braves, most first.",
+      "answer": "Rank these performances by strikeouts over the 2006–2016 regular seasons combined for the Atlanta Braves, most first.",
+      "questionNote": "",
+      "options": [],
+      "rows": [
+        [
+          "",
+          "Tim Hudson",
+          "882"
+        ],
+        [
+          "",
+          "Jonny Venters",
+          "258"
+        ],
+        [
+          "",
+          "Anthony Varvaro",
+          "137"
+        ],
+        [
+          "",
+          "Jim Johnson",
+          "101"
+        ]
+      ],
+      "source": "https://statsapi.mlb.com/api/v1/stats?sportIds=1&gameType=R&limit=10000&playerPool=ALL&stats=byDateRange&group=pitching&startDate=2006-01-01&endDate=2016-12-31&teamId=144",
+      "attribution": "statsapi.mlb.com",
+      "detail": "Tim Hudson led this group with 882. Jim Johnson had 101.",
+      "year": "",
+      "evidenceSources": [],
+      "rankingTitle": "",
+      "rankingDirection": "descending",
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "clue": "Rank these performances by strikeouts over the 2006–2016 regular seasons combined for the Atlanta Braves, most first."
+    },
+    {
+      "type": "country-board",
+      "prompt": "Find up to 5 of 10 answers",
+      "clue": "Name five of the top 10 players by hits over the 2006–2016 regular seasons combined for the Atlanta Braves.",
+      "answer": "Name five of the top 10 players by hits over the 2006–2016 regular seasons combined for the Atlanta Braves.",
+      "boardTitle": "Name five of the top 10 players by hits over the 2006–2016 regular seasons combined for the Atlanta Braves.",
+      "questionNote": "",
+      "rows": [
+        [
+          "",
+          "Brian McCann",
+          "1,020",
+          1
+        ],
+        [
+          "",
+          "Freddie Freeman",
+          "949",
+          2
+        ],
+        [
+          "",
+          "Chipper Jones",
+          "915",
+          3
+        ],
+        [
+          "",
+          "Martín Prado",
+          "752",
+          4
+        ],
+        [
+          "",
+          "Jason Heyward",
+          "644",
+          5
+        ],
+        [
+          "",
+          "Jeff Francoeur",
+          "640",
+          6
+        ],
+        [
+          "",
+          "Andrelton Simmons",
+          "472",
+          7
+        ],
+        [
+          "",
+          "Yunel Escobar",
+          "472",
+          7
+        ],
+        [
+          "",
+          "Matt Diaz",
+          "457",
+          9
+        ],
+        [
+          "",
+          "Kelly Johnson",
+          "445",
+          10
+        ]
+      ],
+      "options": [],
+      "detail": "Brian McCann led with 1,020. The last spot was 445; Dan Uggla was next with 356.",
+      "year": "",
+      "boardLimit": 10,
+      "unrankedBoard": false,
+      "hideBoardValues": false,
+      "boardClues": [],
+      "boardContext": "",
+      "suggestions": "browse",
+      "askForDetail": [],
+      "source": "https://statsapi.mlb.com/api/v1/stats?sportIds=1&gameType=R&limit=10000&playerPool=ALL&stats=byDateRange&group=hitting&startDate=2006-01-01&endDate=2016-12-31&teamId=144",
+      "attribution": "statsapi.mlb.com",
+      "evidenceSources": []
+    }
+  ],
+  "guessNames": [
+    "Angel Sánchez",
+    "Billy Hamilton",
+    "Édgar González",
+    "Francisco Rodríguez",
+    "J.C. Boscan",
+    "Jesús Sánchez",
+    "José Álvarez",
+    "José Suarez",
+    "Ken Ray",
+    "Kevin Barry",
+    "Luis De Los Santos",
+    "Luis Marté",
+    "Miguel González",
+    "Ricardo Rodriguez",
+    "Scott Thorman"
+  ],
+  "aliases": {
+    "simpson": "chandler simpson",
+    "stewart": "sal stewart",
+    "harper": "bryce harper",
+    "turner": "trea turner",
+    "jose martinez": "jose a martinez",
+    "hamilton": "billy hamilton",
+    "howard": "ryan howard",
+    "graves": "danny graves",
+    "shaw": "jeff shaw",
+    "butler": "brett butler",
+    "murray": "eddie murray",
+    "nolan ryan": "nolan ryan jr",
+    "parker": "dave parker",
+    "dusty baker": "dusty baker jr"
+  },
+  "reviewStatus": "Private trial; owner review pending",
+  "origin": "New sequence · season tables",
+  "extraPhrases": [],
+  "literalAliases": {},
+  "$reviewCatalog": "catalogs/mlb.json"
+}

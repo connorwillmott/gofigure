@@ -1,0 +1,315 @@
+{
+  "id": "LOCAL-THEMES-MLB62",
+  "revision": 1,
+  "gameFamily": "mlb",
+  "theme": "The Phillies from 2006 to 2016",
+  "entity": "player",
+  "entities": "players",
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "Which batting stat do these numbers show over the 2006–2016 regular seasons combined for the Philadelphia Phillies?",
+      "answer": "Home runs",
+      "questionNote": "",
+      "options": [
+        "Home runs",
+        "Stolen bases",
+        "Doubles",
+        "Walks"
+      ],
+      "rows": [
+        [
+          "",
+          "Raul Ibanez",
+          "70"
+        ],
+        [
+          "",
+          "Ryan Howard",
+          "358"
+        ],
+        [
+          "",
+          "Greg Dobbs",
+          "29"
+        ],
+        [
+          "",
+          "Cole Hamels",
+          "1"
+        ]
+      ],
+      "source": "https://statsapi.mlb.com/api/v1/stats?sportIds=1&gameType=R&limit=10000&playerPool=ALL&stats=byDateRange&group=hitting&startDate=2006-01-01&endDate=2016-12-31&teamId=143",
+      "attribution": "statsapi.mlb.com",
+      "detail": "Ryan Howard had 358, compared with 1 for Cole Hamels. All four totals use the same measure and scope.",
+      "year": "2025–2026",
+      "evidenceSources": [],
+      "hideRows": false,
+      "clue": "Which batting stat do these numbers show over the 2006–2016 regular seasons combined for the Philadelphia Phillies?"
+    },
+    {
+      "type": "choice",
+      "prompt": "Which pitching stat do these numbers show over the 2006–2016 regular seasons combined for the Philadelphia Phillies?",
+      "answer": "Starts",
+      "questionNote": "",
+      "options": [
+        "Starts",
+        "Wins",
+        "Saves",
+        "Losses"
+      ],
+      "rows": [
+        [
+          "",
+          "Ryan Madson",
+          "17"
+        ],
+        [
+          "",
+          "Cole Hamels",
+          "294"
+        ],
+        [
+          "",
+          "Aaron Fultz",
+          "1"
+        ],
+        [
+          "",
+          "Brett Myers",
+          "74"
+        ]
+      ],
+      "source": "https://statsapi.mlb.com/api/v1/stats?sportIds=1&gameType=R&limit=10000&playerPool=ALL&stats=byDateRange&group=pitching&startDate=2006-01-01&endDate=2016-12-31&teamId=143",
+      "attribution": "statsapi.mlb.com",
+      "detail": "Cole Hamels had 294, compared with 1 for Aaron Fultz. A rotation starter opens games; a reliever can appear more often without a start.",
+      "year": "2025–2026",
+      "evidenceSources": [],
+      "hideRows": false,
+      "clue": "Which pitching stat do these numbers show over the 2006–2016 regular seasons combined for the Philadelphia Phillies?"
+    },
+    {
+      "type": "odd-one-out",
+      "prompt": "Who had the fewest strikeouts over the 2006–2016 regular seasons combined for the Philadelphia Phillies?",
+      "answer": "Joe Blanton",
+      "questionNote": "",
+      "options": [],
+      "rows": [
+        [
+          "",
+          "Cole Hamels",
+          "1,844"
+        ],
+        [
+          "",
+          "Cliff Lee",
+          "813"
+        ],
+        [
+          "",
+          "Kyle Kendrick",
+          "622"
+        ],
+        [
+          "",
+          "Roy Halladay",
+          "622"
+        ]
+      ],
+      "source": "https://statsapi.mlb.com/api/v1/stats?sportIds=1&gameType=R&limit=10000&playerPool=ALL&stats=byDateRange&group=pitching&startDate=2006-01-01&endDate=2016-12-31&teamId=143",
+      "attribution": "statsapi.mlb.com",
+      "detail": "Cole Hamels: 1,844; Cliff Lee: 813; Kyle Kendrick: 622; Roy Halladay: 622; Joe Blanton: 496.",
+      "year": "2025–2026",
+      "evidenceSources": [],
+      "oddOut": {
+        "country": "Joe Blanton",
+        "flag": "",
+        "value": "496"
+      },
+      "oddThreshold": true,
+      "comparisonPrompt": "Who had the fewest strikeouts over the 2006–2016 regular seasons combined for the Philadelphia Phillies?",
+      "comparisonLabel": "Fewest",
+      "comparisonOrderLabel": "Highest to lowest",
+      "comparisonResult": "Cole Hamels: 1,844; Cliff Lee: 813; Kyle Kendrick: 622; Roy Halladay: 622; Joe Blanton: 496.",
+      "clue": "Who had the fewest strikeouts over the 2006–2016 regular seasons combined for the Philadelphia Phillies?"
+    },
+    {
+      "type": "ranking",
+      "prompt": "Rank these performances by strikeouts over the 2006–2016 regular seasons combined for the Philadelphia Phillies, most first.",
+      "answer": "Rank these performances by strikeouts over the 2006–2016 regular seasons combined for the Philadelphia Phillies, most first.",
+      "questionNote": "",
+      "options": [],
+      "rows": [
+        [
+          "",
+          "Cole Hamels",
+          "1,844"
+        ],
+        [
+          "",
+          "Antonio Bastardo",
+          "324"
+        ],
+        [
+          "",
+          "Héctor Neris",
+          "144"
+        ],
+        [
+          "",
+          "Jeanmar Gómez",
+          "97"
+        ]
+      ],
+      "source": "https://statsapi.mlb.com/api/v1/stats?sportIds=1&gameType=R&limit=10000&playerPool=ALL&stats=byDateRange&group=pitching&startDate=2006-01-01&endDate=2016-12-31&teamId=143",
+      "attribution": "statsapi.mlb.com",
+      "detail": "Cole Hamels led this group with 1,844. Jeanmar Gómez had 97.",
+      "year": "",
+      "evidenceSources": [],
+      "rankingTitle": "",
+      "rankingDirection": "descending",
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "clue": "Rank these performances by strikeouts over the 2006–2016 regular seasons combined for the Philadelphia Phillies, most first."
+    },
+    {
+      "type": "country-board",
+      "prompt": "Find up to 5 of 10 answers",
+      "clue": "Name five of the top 10 players by hits over the 2006–2016 regular seasons combined for the Philadelphia Phillies.",
+      "answer": "Name five of the top 10 players by hits over the 2006–2016 regular seasons combined for the Philadelphia Phillies.",
+      "boardTitle": "Name five of the top 10 players by hits over the 2006–2016 regular seasons combined for the Philadelphia Phillies.",
+      "questionNote": "",
+      "rows": [
+        [
+          "",
+          "Jimmy Rollins",
+          "1,402",
+          1
+        ],
+        [
+          "",
+          "Ryan Howard",
+          "1,374",
+          2
+        ],
+        [
+          "",
+          "Chase Utley",
+          "1,362",
+          3
+        ],
+        [
+          "",
+          "Shane Victorino",
+          "993",
+          4
+        ],
+        [
+          "",
+          "Carlos Ruiz",
+          "898",
+          5
+        ],
+        [
+          "",
+          "Jayson Werth",
+          "507",
+          6
+        ],
+        [
+          "",
+          "Raul Ibanez",
+          "421",
+          7
+        ],
+        [
+          "",
+          "Freddy Galvis",
+          "400",
+          8
+        ],
+        [
+          "",
+          "Domonic Brown",
+          "391",
+          9
+        ],
+        [
+          "",
+          "Ben Revere",
+          "389",
+          10
+        ]
+      ],
+      "options": [],
+      "detail": "Jimmy Rollins led with 1,402. The last spot was 389; Pat Burrell was next with 374.",
+      "year": "",
+      "boardLimit": 10,
+      "unrankedBoard": false,
+      "hideBoardValues": false,
+      "boardClues": [],
+      "boardContext": "",
+      "suggestions": "browse",
+      "askForDetail": [],
+      "source": "https://statsapi.mlb.com/api/v1/stats?sportIds=1&gameType=R&limit=10000&playerPool=ALL&stats=byDateRange&group=hitting&startDate=2006-01-01&endDate=2016-12-31&teamId=143",
+      "attribution": "statsapi.mlb.com",
+      "evidenceSources": []
+    }
+  ],
+  "guessNames": [
+    "Anderson Garcia",
+    "Angel Sánchez",
+    "Billy Hamilton",
+    "Casper Wells",
+    "Chris Roberson",
+    "David Herndon",
+    "Édgar González",
+    "Fabio Castro",
+    "Francisco Del Rosario",
+    "Francisco Rodríguez",
+    "Jeremy Horst",
+    "Jesús Sánchez",
+    "Joe Bisenius",
+    "José Álvarez",
+    "José Suarez",
+    "Juan Pablo Pérez",
+    "Luis De Los Santos",
+    "Luis Marté",
+    "Matt Smith",
+    "Mauricio Robles",
+    "Michael Schwimer",
+    "Michael Stutes",
+    "Miguel González",
+    "Ricardo Rodriguez",
+    "Scott Mathieson",
+    "Steve Susdorf",
+    "Steven Lerud",
+    "Tyson Brummett",
+    "Yoel Hernandez"
+  ],
+  "aliases": {
+    "simpson": "chandler simpson",
+    "stewart": "sal stewart",
+    "harper": "bryce harper",
+    "turner": "trea turner",
+    "jose martinez": "jose a martinez",
+    "hamilton": "billy hamilton",
+    "howard": "ryan howard",
+    "graves": "danny graves",
+    "shaw": "jeff shaw",
+    "butler": "brett butler",
+    "murray": "eddie murray",
+    "nolan ryan": "nolan ryan jr",
+    "parker": "dave parker",
+    "dusty baker": "dusty baker jr"
+  },
+  "reviewStatus": "Private trial; owner review pending",
+  "origin": "New sequence · season tables",
+  "extraPhrases": [],
+  "literalAliases": {},
+  "$reviewCatalog": "catalogs/mlb.json"
+}

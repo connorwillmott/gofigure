@@ -1,0 +1,297 @@
+{
+  "id": "LOCAL-THEMES-MLB25",
+  "revision": 1,
+  "gameFamily": "mlb",
+  "theme": "The Angels from 2016 to 2026",
+  "entity": "player",
+  "entities": "players",
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "Which batting stat do these numbers show over the 2016–2026 regular seasons combined for the Los Angeles Angels?",
+      "answer": "Walks",
+      "questionNote": "",
+      "options": [
+        "Walks",
+        "Strikeouts",
+        "Home runs",
+        "Stolen bases"
+      ],
+      "rows": [
+        [
+          "",
+          "Matt Thaiss",
+          "97"
+        ],
+        [
+          "",
+          "Mike Trout",
+          "813"
+        ],
+        [
+          "",
+          "Albert Pujols",
+          "169"
+        ],
+        [
+          "",
+          "Mickey Moniak",
+          "31"
+        ]
+      ],
+      "source": "https://statsapi.mlb.com/api/v1/stats?sportIds=1&gameType=R&limit=10000&playerPool=ALL&stats=byDateRange&group=hitting&startDate=2016-01-01&endDate=2026-12-31&teamId=108",
+      "attribution": "statsapi.mlb.com",
+      "detail": "Mike Trout had 813, compared with 31 for Mickey Moniak. Patience and pitchers avoiding a dangerous hitter can both produce walks.",
+      "year": "2025–2026",
+      "evidenceSources": [],
+      "hideRows": false,
+      "clue": "Which batting stat do these numbers show over the 2016–2026 regular seasons combined for the Los Angeles Angels?"
+    },
+    {
+      "type": "choice",
+      "prompt": "Which pitching stat do these numbers show over the 2016–2026 regular seasons combined for the Los Angeles Angels?",
+      "answer": "Saves",
+      "questionNote": "",
+      "options": [
+        "Saves",
+        "Wins",
+        "Starts",
+        "Losses"
+      ],
+      "rows": [
+        [
+          "",
+          "Cam Bedrosian",
+          "9"
+        ],
+        [
+          "",
+          "Hunter Strickland",
+          "2"
+        ],
+        [
+          "",
+          "Noé Ramirez",
+          "1"
+        ],
+        [
+          "",
+          "Carlos Estévez",
+          "51"
+        ]
+      ],
+      "source": "https://statsapi.mlb.com/api/v1/stats?sportIds=1&gameType=R&limit=10000&playerPool=ALL&stats=byDateRange&group=pitching&startDate=2016-01-01&endDate=2026-12-31&teamId=108",
+      "attribution": "statsapi.mlb.com",
+      "detail": "Carlos Estévez had 51, compared with 1 for Noé Ramirez. A reliever can finish a game without being credited with the win.",
+      "year": "2025–2026",
+      "evidenceSources": [],
+      "hideRows": false,
+      "clue": "Which pitching stat do these numbers show over the 2016–2026 regular seasons combined for the Los Angeles Angels?"
+    },
+    {
+      "type": "odd-one-out",
+      "prompt": "Who had the fewest strikeouts over the 2016–2026 regular seasons combined for the Los Angeles Angels?",
+      "answer": "José Soriano",
+      "questionNote": "",
+      "options": [],
+      "rows": [
+        [
+          "",
+          "Reid Detmers",
+          "709"
+        ],
+        [
+          "",
+          "Patrick Sandoval",
+          "529"
+        ],
+        [
+          "",
+          "Andrew Heaney",
+          "515"
+        ],
+        [
+          "",
+          "Griffin Canning",
+          "483"
+        ]
+      ],
+      "source": "https://statsapi.mlb.com/api/v1/stats?sportIds=1&gameType=R&limit=10000&playerPool=ALL&stats=byDateRange&group=pitching&startDate=2016-01-01&endDate=2026-12-31&teamId=108",
+      "attribution": "statsapi.mlb.com",
+      "detail": "Reid Detmers: 709; Patrick Sandoval: 529; Andrew Heaney: 515; Griffin Canning: 483; José Soriano: 432.",
+      "year": "2025–2026",
+      "evidenceSources": [],
+      "oddOut": {
+        "country": "José Soriano",
+        "flag": "",
+        "value": "432"
+      },
+      "oddThreshold": true,
+      "comparisonPrompt": "Who had the fewest strikeouts over the 2016–2026 regular seasons combined for the Los Angeles Angels?",
+      "comparisonLabel": "Fewest",
+      "comparisonOrderLabel": "Highest to lowest",
+      "comparisonResult": "Reid Detmers: 709; Patrick Sandoval: 529; Andrew Heaney: 515; Griffin Canning: 483; José Soriano: 432.",
+      "clue": "Who had the fewest strikeouts over the 2016–2026 regular seasons combined for the Los Angeles Angels?"
+    },
+    {
+      "type": "ranking",
+      "prompt": "Rank these performances by wins over the 2016–2026 regular seasons combined for the Los Angeles Angels, most first.",
+      "answer": "Rank these performances by wins over the 2016–2026 regular seasons combined for the Los Angeles Angels, most first.",
+      "questionNote": "",
+      "options": [],
+      "rows": [
+        [
+          "",
+          "Reid Detmers",
+          "28"
+        ],
+        [
+          "",
+          "Noé Ramirez",
+          "13"
+        ],
+        [
+          "",
+          "Keynan Middleton",
+          "6"
+        ],
+        [
+          "",
+          "Aaron Loup",
+          "2"
+        ]
+      ],
+      "source": "https://statsapi.mlb.com/api/v1/stats?sportIds=1&gameType=R&limit=10000&playerPool=ALL&stats=byDateRange&group=pitching&startDate=2016-01-01&endDate=2026-12-31&teamId=108",
+      "attribution": "statsapi.mlb.com",
+      "detail": "Reid Detmers led this group with 28. Aaron Loup had 2.",
+      "year": "",
+      "evidenceSources": [],
+      "rankingTitle": "",
+      "rankingDirection": "descending",
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "clue": "Rank these performances by wins over the 2016–2026 regular seasons combined for the Los Angeles Angels, most first."
+    },
+    {
+      "type": "country-board",
+      "prompt": "Find up to 5 of 10 answers",
+      "clue": "Name five of the top 10 players by home runs over the 2016–2026 regular seasons combined for the Los Angeles Angels.",
+      "answer": "Name five of the top 10 players by home runs over the 2016–2026 regular seasons combined for the Los Angeles Angels.",
+      "boardTitle": "Name five of the top 10 players by home runs over the 2016–2026 regular seasons combined for the Los Angeles Angels.",
+      "questionNote": "",
+      "rows": [
+        [
+          "",
+          "Mike Trout",
+          "287",
+          1
+        ],
+        [
+          "",
+          "Shohei Ohtani",
+          "171",
+          2
+        ],
+        [
+          "",
+          "Taylor Ward",
+          "113",
+          3
+        ],
+        [
+          "",
+          "Albert Pujols",
+          "107",
+          4
+        ],
+        [
+          "",
+          "Jo Adell",
+          "91",
+          5
+        ],
+        [
+          "",
+          "Kole Calhoun",
+          "89",
+          6
+        ],
+        [
+          "",
+          "Zach Neto",
+          "85",
+          7
+        ],
+        [
+          "",
+          "Justin Upton",
+          "75",
+          8
+        ],
+        [
+          "",
+          "Luis Rengifo",
+          "62",
+          9
+        ],
+        [
+          "",
+          "Jared Walsh",
+          "58",
+          10
+        ]
+      ],
+      "options": [],
+      "detail": "Mike Trout led with 287. The last spot was 58; Logan O'Hoppe was next with 57.",
+      "year": "",
+      "boardLimit": 10,
+      "unrankedBoard": false,
+      "hideBoardValues": false,
+      "boardClues": [],
+      "boardContext": "",
+      "suggestions": "browse",
+      "askForDetail": [],
+      "source": "https://statsapi.mlb.com/api/v1/stats?sportIds=1&gameType=R&limit=10000&playerPool=ALL&stats=byDateRange&group=hitting&startDate=2016-01-01&endDate=2026-12-31&teamId=108",
+      "attribution": "statsapi.mlb.com",
+      "evidenceSources": []
+    }
+  ],
+  "guessNames": [
+    "Angel Sánchez",
+    "Billy Hamilton",
+    "Édgar González",
+    "Francisco Rodríguez",
+    "Jesús Sánchez",
+    "José Álvarez",
+    "José Suarez",
+    "Luis De Los Santos",
+    "Luis Marté",
+    "Miguel González",
+    "Ricardo Rodriguez"
+  ],
+  "aliases": {
+    "simpson": "chandler simpson",
+    "stewart": "sal stewart",
+    "harper": "bryce harper",
+    "turner": "trea turner",
+    "jose martinez": "jose a martinez",
+    "hamilton": "billy hamilton",
+    "howard": "ryan howard",
+    "graves": "danny graves",
+    "shaw": "jeff shaw",
+    "butler": "brett butler",
+    "murray": "eddie murray",
+    "nolan ryan": "nolan ryan jr",
+    "parker": "dave parker",
+    "dusty baker": "dusty baker jr"
+  },
+  "reviewStatus": "Private trial; owner review pending",
+  "origin": "New sequence · season tables",
+  "extraPhrases": [],
+  "literalAliases": {},
+  "$reviewCatalog": "catalogs/mlb.json"
+}

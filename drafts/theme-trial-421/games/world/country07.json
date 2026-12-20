@@ -1,0 +1,505 @@
+{
+  "id": "LOCAL-COUNTRY07",
+  "revision": 3,
+  "gameFamily": "country",
+  "theme": "South America",
+  "entity": "country",
+  "entities": "countries",
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "What do these numbers show for each country (2026)?",
+      "answer": "Capital’s distance from Brasília in km",
+      "questionNote": "",
+      "options": [
+        "Capital’s distance from Brasília in km",
+        "Length of national highways in km",
+        "Average altitude in meters",
+        "Population density"
+      ],
+      "rows": [
+        [
+          "🇧🇷",
+          "Brazil",
+          "0"
+        ],
+        [
+          "🇪🇨",
+          "Ecuador",
+          "3,776"
+        ],
+        [
+          "🇨🇱",
+          "Chile",
+          "3,011"
+        ],
+        [
+          "🇵🇪",
+          "Peru",
+          "3,166"
+        ],
+        [
+          "🇨🇴",
+          "Colombia",
+          "3,664"
+        ]
+      ],
+      "source": "https://api.worldbank.org/v2/country?format=json&per_page=400",
+      "attribution": "api.worldbank.org",
+      "detail": "Ecuador has the highest figure in this sample; Brazil has the lowest. straight-line distance from Brasília across the globe.",
+      "year": "2026",
+      "evidenceSources": [],
+      "hideRows": false,
+      "clueSample": true,
+      "clue": "What do these numbers show for each country (2026)?",
+      "visibleRows": 4
+    },
+    {
+      "type": "choice",
+      "prompt": "What do these numbers show for each country (2024)?",
+      "answer": "Land covered by forest",
+      "questionNote": "",
+      "options": [
+        "Land covered by forest",
+        "People living in cities",
+        "Workers in farming",
+        "Electricity from coal"
+      ],
+      "rows": [
+        [
+          "🇨🇱",
+          "Chile",
+          "24.5%"
+        ],
+        [
+          "🇧🇷",
+          "Brazil",
+          "58.5%"
+        ],
+        [
+          "🇪🇨",
+          "Ecuador",
+          "49.7%"
+        ],
+        [
+          "🇵🇪",
+          "Peru",
+          "52.7%"
+        ],
+        [
+          "🇨🇴",
+          "Colombia",
+          "53.7%"
+        ]
+      ],
+      "source": "https://data.worldbank.org/indicator/AG.LND.FRST.ZS?end=2024&start=2024",
+      "attribution": "data.worldbank.org",
+      "detail": "Brazil has the highest figure in this sample; Chile has the lowest. dense woodland versus dry or heavily farmed land.",
+      "year": "2024",
+      "evidenceSources": [],
+      "hideRows": false,
+      "clueSample": true,
+      "clue": "What do these numbers show for each country (2024)?",
+      "visibleRows": 4
+    },
+    {
+      "type": "odd-one-out",
+      "prompt": "Four have a land border with a Portuguese-speaking country. Which is the odd one out?",
+      "answer": "Four have a land border with a Portuguese-speaking country.",
+      "questionNote": "",
+      "options": [],
+      "rows": [
+        [
+          "🇪🇸",
+          "Spain",
+          "Fits"
+        ],
+        [
+          "🇿🇦",
+          "South Africa",
+          "Fits"
+        ],
+        [
+          "🇳🇦",
+          "Namibia",
+          "Fits"
+        ],
+        [
+          "🇫🇷",
+          "France",
+          "Fits"
+        ]
+      ],
+      "source": "https://github.com/mledoze/countries",
+      "attribution": "github.com",
+      "detail": "Spain borders Portugal, South Africa borders Mozambique and Namibia borders Angola. France meets Brazil in French Guiana. Chile has no such neighbor.",
+      "year": "",
+      "evidenceSources": [
+        {
+          "url": "https://api.worldbank.org/v2/country?format=json&per_page=400",
+          "label": "api.worldbank.org · 2"
+        },
+        {
+          "url": "https://github.com/mledoze/countries",
+          "label": "github.com · 3"
+        }
+      ],
+      "oddOut": {
+        "country": "Chile",
+        "flag": "🇨🇱",
+        "value": "Exception"
+      },
+      "oddRule": true,
+      "comparisonPrompt": "Four have a land border with a Portuguese-speaking country. Which is the odd one out?",
+      "comparisonResult": "Spain borders Portugal, South Africa borders Mozambique and Namibia borders Angola. France meets Brazil in French Guiana. Chile has no such neighbor.",
+      "reviewRule": "",
+      "clue": "Four have a land border with a Portuguese-speaking country. Which is the odd one out?"
+    },
+    {
+      "type": "country-board",
+      "prompt": "Find up to 5 of 9 answers",
+      "answer": "Independent South American countries that border Brazil",
+      "questionNote": "",
+      "options": [],
+      "rows": [
+        [
+          "🇨🇴",
+          "Colombia",
+          "53,936,231",
+          1
+        ],
+        [
+          "🇦🇷",
+          "Argentina",
+          "46,003,732",
+          2
+        ],
+        [
+          "🇵🇪",
+          "Peru",
+          "34,922,145",
+          3
+        ],
+        [
+          "🇻🇪",
+          "Venezuela",
+          "28,633,721",
+          4
+        ],
+        [
+          "🇧🇴",
+          "Bolivia",
+          "12,749,296",
+          5
+        ],
+        [
+          "🇵🇾",
+          "Paraguay",
+          "7,095,273",
+          6
+        ],
+        [
+          "🇺🇾",
+          "Uruguay",
+          "3,382,539",
+          7
+        ],
+        [
+          "🇬🇾",
+          "Guyana",
+          "840,888",
+          8
+        ],
+        [
+          "🇸🇷",
+          "Suriname",
+          "645,265",
+          9
+        ]
+      ],
+      "source": "https://github.com/mledoze/countries",
+      "attribution": "github.com",
+      "detail": "French Guiana borders Brazil too. It’s part of France, so it doesn’t add a tenth independent South American country. Countries are shown in order of projected 2026 population.",
+      "year": "",
+      "evidenceSources": [
+        {
+          "url": "https://ourworldindata.org/grapher/population-with-un-projections",
+          "label": "ourworldindata.org · 2"
+        }
+      ],
+      "boardLimit": 9,
+      "unrankedBoard": false,
+      "hideBoardValues": false,
+      "boardTitle": "Name five independent South American countries that border Brazil.",
+      "boardClues": [],
+      "boardContext": "",
+      "suggestions": "browse",
+      "completeGroup": true,
+      "askForDetail": [
+        "congo",
+        "korea",
+        "virgin islands"
+      ],
+      "clue": "Name five independent South American countries that border Brazil.",
+      "assistData": {
+        "geographySource": "https://unstats.un.org/unsd/methodology/m49/overview/",
+        "countries": {
+          "CO": {
+            "continent": "South America"
+          },
+          "AR": {
+            "continent": "South America"
+          },
+          "PE": {
+            "continent": "South America"
+          },
+          "VE": {
+            "continent": "South America"
+          },
+          "BO": {
+            "continent": "South America"
+          },
+          "PY": {
+            "continent": "South America"
+          },
+          "UY": {
+            "continent": "South America"
+          },
+          "GY": {
+            "continent": "South America"
+          },
+          "SR": {
+            "continent": "South America"
+          }
+        }
+      }
+    },
+    {
+      "type": "ranking",
+      "prompt": "Order these South American countries by their capitals, north to south.",
+      "answer": "Order these South American countries by their capitals, north to south.",
+      "questionNote": "",
+      "options": [],
+      "rows": [
+        [
+          "🇨🇴",
+          "Colombia",
+          "4.6"
+        ],
+        [
+          "🇵🇪",
+          "Peru",
+          "-12.1"
+        ],
+        [
+          "🇧🇷",
+          "Brazil",
+          "-15.8"
+        ],
+        [
+          "🇨🇱",
+          "Chile",
+          "-33.5"
+        ]
+      ],
+      "source": "https://api.worldbank.org/v2/country?format=json&per_page=400",
+      "attribution": "api.worldbank.org",
+      "detail": "Colombia leads this group; Chile is last. Values use one source and period.",
+      "year": "2026",
+      "evidenceSources": [],
+      "rankingTitle": "",
+      "rankingDirection": "descending",
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "clue": "Order these South American countries by their capitals, north to south."
+    }
+  ],
+  "guessNames": [],
+  "aliases": {},
+  "reviewStatus": "Private trial; owner review pending",
+  "origin": "New sequence · World research",
+  "countryGames": {
+    "oddOneOut": {
+      "type": "odd-one-out",
+      "prompt": "Four countries use Spanish as their main national language. Which uses Portuguese?",
+      "answer": "Brazil",
+      "questionNote": "",
+      "options": [],
+      "rows": [
+        [
+          "🇨🇱",
+          "Chile",
+          "Fits"
+        ],
+        [
+          "🇪🇨",
+          "Ecuador",
+          "Fits"
+        ],
+        [
+          "🇵🇪",
+          "Peru",
+          "Fits"
+        ],
+        [
+          "🇨🇴",
+          "Colombia",
+          "Fits"
+        ]
+      ],
+      "source": "https://github.com/mledoze/countries",
+      "attribution": "github.com",
+      "detail": "Brazil uses Portuguese. The other four primarily use Spanish.",
+      "year": "",
+      "evidenceSources": [],
+      "oddOut": {
+        "country": "Brazil",
+        "flag": "🇧🇷",
+        "value": "Exception"
+      },
+      "oddRule": true,
+      "comparisonPrompt": "Four countries use Spanish as their main national language. Which uses Portuguese?",
+      "comparisonResult": "Brazil uses Portuguese. The other four primarily use Spanish.",
+      "reviewRule": "",
+      "clue": "Four countries use Spanish as their main national language. Which uses Portuguese?"
+    }
+  },
+  "countryAliases": {
+    "US": [
+      "U.S.",
+      "U.S.A.",
+      "U S of A",
+      "United States of America",
+      "USA"
+    ],
+    "GB": [
+      "U.K."
+    ],
+    "AE": [
+      "UAE",
+      "U.A.E.",
+      "Emirates"
+    ],
+    "KR": [
+      "ROK",
+      "S Korea",
+      "Republic of Korea"
+    ],
+    "KP": [
+      "DPRK",
+      "N Korea",
+      "D.P.R.K."
+    ],
+    "CN": [
+      "PRC",
+      "P.R.C."
+    ],
+    "CD": [
+      "D.R.C.",
+      "D.R. Congo",
+      "DRC",
+      "Congo Kinshasa",
+      "Democratic Republic of the Congo"
+    ],
+    "CG": [
+      "Congo Republic",
+      "Congo Brazzaville",
+      "Republic of Congo"
+    ],
+    "NL": [
+      "Holland",
+      "Netherlands"
+    ],
+    "NZ": [
+      "NZ",
+      "N.Z.",
+      "Aotearoa"
+    ],
+    "VN": [
+      "Viet Nam"
+    ],
+    "MM": [
+      "Burma"
+    ],
+    "BA": [
+      "Bosnia",
+      "Bosnia Herzegovina"
+    ],
+    "TL": [
+      "East Timor"
+    ],
+    "SZ": [
+      "Swaziland"
+    ],
+    "MK": [
+      "Macedonia",
+      "Republic of North Macedonia"
+    ],
+    "LA": [
+      "Lao PDR"
+    ],
+    "CZ": [
+      "Czech Republic",
+      "Czechia"
+    ],
+    "TT": [
+      "Trinidad and Tobago"
+    ],
+    "CF": [
+      "Central African Republic",
+      "C.A.R."
+    ],
+    "CI": [
+      "Côte d’Ivoire",
+      "Ivory Coast"
+    ],
+    "CV": [
+      "Cabo Verde"
+    ],
+    "DO": [
+      "Dominican Rep"
+    ],
+    "SA": [
+      "KSA"
+    ],
+    "ZA": [
+      "RSA"
+    ],
+    "BN": [
+      "Brunei Darussalam"
+    ],
+    "PG": [
+      "PNG"
+    ],
+    "TR": [
+      "Türkiye",
+      "Turkey"
+    ],
+    "KG": [
+      "Kyrgyz Republic"
+    ],
+    "TZ": [
+      "United Republic of Tanzania"
+    ],
+    "VA": [
+      "Holy See",
+      "Vatican"
+    ],
+    "BS": [
+      "Bahamas"
+    ],
+    "GM": [
+      "Gambia"
+    ],
+    "IE": [
+      "Republic of Ireland"
+    ],
+    "RU": [
+      "Russian Federation"
+    ]
+  }
+}

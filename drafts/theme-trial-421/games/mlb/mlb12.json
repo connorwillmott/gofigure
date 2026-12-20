@@ -1,0 +1,297 @@
+{
+  "id": "LOCAL-THEMES-MLB12",
+  "revision": 1,
+  "gameFamily": "mlb",
+  "theme": "The D-backs from 2016 to 2026",
+  "entity": "player",
+  "entities": "players",
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "Which batting stat do these numbers show over the 2016–2026 regular seasons combined for the Arizona Diamondbacks?",
+      "answer": "Home runs",
+      "questionNote": "",
+      "options": [
+        "Home runs",
+        "Stolen bases",
+        "Doubles",
+        "Walks"
+      ],
+      "rows": [
+        [
+          "",
+          "Ildemaro Vargas",
+          "19"
+        ],
+        [
+          "",
+          "Gabriel Moreno",
+          "37"
+        ],
+        [
+          "",
+          "Eduardo Escobar",
+          "69"
+        ],
+        [
+          "",
+          "Ketel Marte",
+          "190"
+        ]
+      ],
+      "source": "https://statsapi.mlb.com/api/v1/stats?sportIds=1&gameType=R&limit=10000&playerPool=ALL&stats=byDateRange&group=hitting&startDate=2016-01-01&endDate=2026-12-31&teamId=109",
+      "attribution": "statsapi.mlb.com",
+      "detail": "Ketel Marte had 190, compared with 19 for Ildemaro Vargas. All four totals use the same measure and scope.",
+      "year": "2025–2026",
+      "evidenceSources": [],
+      "hideRows": false,
+      "clue": "Which batting stat do these numbers show over the 2016–2026 regular seasons combined for the Arizona Diamondbacks?"
+    },
+    {
+      "type": "choice",
+      "prompt": "Which pitching stat do these numbers show over the 2016–2026 regular seasons combined for the Arizona Diamondbacks?",
+      "answer": "Starts",
+      "questionNote": "",
+      "options": [
+        "Starts",
+        "Wins",
+        "Saves",
+        "Losses"
+      ],
+      "rows": [
+        [
+          "",
+          "T.J. McFarland",
+          "1"
+        ],
+        [
+          "",
+          "Merrill Kelly",
+          "191"
+        ],
+        [
+          "",
+          "Patrick Corbin",
+          "89"
+        ],
+        [
+          "",
+          "Randall Delgado",
+          "5"
+        ]
+      ],
+      "source": "https://statsapi.mlb.com/api/v1/stats?sportIds=1&gameType=R&limit=10000&playerPool=ALL&stats=byDateRange&group=pitching&startDate=2016-01-01&endDate=2026-12-31&teamId=109",
+      "attribution": "statsapi.mlb.com",
+      "detail": "Merrill Kelly had 191, compared with 1 for T.J. McFarland. A rotation starter opens games; a reliever can appear more often without a start.",
+      "year": "2025–2026",
+      "evidenceSources": [],
+      "hideRows": false,
+      "clue": "Which pitching stat do these numbers show over the 2016–2026 regular seasons combined for the Arizona Diamondbacks?"
+    },
+    {
+      "type": "odd-one-out",
+      "prompt": "Who had the fewest strikeouts over the 2016–2026 regular seasons combined for the Arizona Diamondbacks?",
+      "answer": "Patrick Corbin",
+      "questionNote": "",
+      "options": [],
+      "rows": [
+        [
+          "",
+          "Zac Gallen",
+          "1,081"
+        ],
+        [
+          "",
+          "Merrill Kelly",
+          "978"
+        ],
+        [
+          "",
+          "Robbie Ray",
+          "879"
+        ],
+        [
+          "",
+          "Zack Greinke",
+          "683"
+        ]
+      ],
+      "source": "https://statsapi.mlb.com/api/v1/stats?sportIds=1&gameType=R&limit=10000&playerPool=ALL&stats=byDateRange&group=pitching&startDate=2016-01-01&endDate=2026-12-31&teamId=109",
+      "attribution": "statsapi.mlb.com",
+      "detail": "Zac Gallen: 1,081; Merrill Kelly: 978; Robbie Ray: 879; Zack Greinke: 683; Patrick Corbin: 555.",
+      "year": "2025–2026",
+      "evidenceSources": [],
+      "oddOut": {
+        "country": "Patrick Corbin",
+        "flag": "",
+        "value": "555"
+      },
+      "oddThreshold": true,
+      "comparisonPrompt": "Who had the fewest strikeouts over the 2016–2026 regular seasons combined for the Arizona Diamondbacks?",
+      "comparisonLabel": "Fewest",
+      "comparisonOrderLabel": "Highest to lowest",
+      "comparisonResult": "Zac Gallen: 1,081; Merrill Kelly: 978; Robbie Ray: 879; Zack Greinke: 683; Patrick Corbin: 555.",
+      "clue": "Who had the fewest strikeouts over the 2016–2026 regular seasons combined for the Arizona Diamondbacks?"
+    },
+    {
+      "type": "ranking",
+      "prompt": "Rank these performances by strikeouts over the 2016–2026 regular seasons combined for the Arizona Diamondbacks, most first.",
+      "answer": "Rank these performances by strikeouts over the 2016–2026 regular seasons combined for the Arizona Diamondbacks, most first.",
+      "questionNote": "",
+      "options": [],
+      "rows": [
+        [
+          "",
+          "Zac Gallen",
+          "1,081"
+        ],
+        [
+          "",
+          "Ryne Nelson",
+          "436"
+        ],
+        [
+          "",
+          "Ryan Thompson",
+          "126"
+        ],
+        [
+          "",
+          "Jorge De La Rosa",
+          "72"
+        ]
+      ],
+      "source": "https://statsapi.mlb.com/api/v1/stats?sportIds=1&gameType=R&limit=10000&playerPool=ALL&stats=byDateRange&group=pitching&startDate=2016-01-01&endDate=2026-12-31&teamId=109",
+      "attribution": "statsapi.mlb.com",
+      "detail": "Zac Gallen led this group with 1,081. Jorge De La Rosa had 72.",
+      "year": "",
+      "evidenceSources": [],
+      "rankingTitle": "",
+      "rankingDirection": "descending",
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "clue": "Rank these performances by strikeouts over the 2016–2026 regular seasons combined for the Arizona Diamondbacks, most first."
+    },
+    {
+      "type": "country-board",
+      "prompt": "Find up to 5 of 10 answers",
+      "clue": "Name five of the top 10 players by runs batted in over the 2016–2026 regular seasons combined for the Arizona Diamondbacks.",
+      "answer": "Name five of the top 10 players by runs batted in over the 2016–2026 regular seasons combined for the Arizona Diamondbacks.",
+      "boardTitle": "Name five of the top 10 players by runs batted in over the 2016–2026 regular seasons combined for the Arizona Diamondbacks.",
+      "questionNote": "",
+      "rows": [
+        [
+          "",
+          "Ketel Marte",
+          "613",
+          1
+        ],
+        [
+          "",
+          "Christian Walker",
+          "442",
+          2
+        ],
+        [
+          "",
+          "David Peralta",
+          "354",
+          3
+        ],
+        [
+          "",
+          "Corbin Carroll",
+          "326",
+          4
+        ],
+        [
+          "",
+          "Paul Goldschmidt",
+          "298",
+          5
+        ],
+        [
+          "",
+          "Geraldo Perdomo",
+          "284",
+          6
+        ],
+        [
+          "",
+          "Nick Ahmed",
+          "284",
+          6
+        ],
+        [
+          "",
+          "Lourdes Gurriel Jr.",
+          "259",
+          8
+        ],
+        [
+          "",
+          "Jake Lamb",
+          "258",
+          9
+        ],
+        [
+          "",
+          "Eduardo Escobar",
+          "224",
+          10
+        ]
+      ],
+      "options": [],
+      "detail": "Ketel Marte led with 613. The last spot was 224; Gabriel Moreno was next with 218.",
+      "year": "",
+      "boardLimit": 10,
+      "unrankedBoard": false,
+      "hideBoardValues": false,
+      "boardClues": [],
+      "boardContext": "",
+      "suggestions": "browse",
+      "askForDetail": [],
+      "source": "https://statsapi.mlb.com/api/v1/stats?sportIds=1&gameType=R&limit=10000&playerPool=ALL&stats=byDateRange&group=hitting&startDate=2016-01-01&endDate=2026-12-31&teamId=109",
+      "attribution": "statsapi.mlb.com",
+      "evidenceSources": []
+    }
+  ],
+  "guessNames": [
+    "Angel Sánchez",
+    "Billy Hamilton",
+    "Édgar González",
+    "Francisco Rodríguez",
+    "Jesús Sánchez",
+    "José Álvarez",
+    "José Suarez",
+    "Luis De Los Santos",
+    "Luis Marté",
+    "Miguel González",
+    "Ricardo Rodriguez"
+  ],
+  "aliases": {
+    "simpson": "chandler simpson",
+    "stewart": "sal stewart",
+    "harper": "bryce harper",
+    "turner": "trea turner",
+    "jose martinez": "jose a martinez",
+    "hamilton": "billy hamilton",
+    "howard": "ryan howard",
+    "graves": "danny graves",
+    "shaw": "jeff shaw",
+    "butler": "brett butler",
+    "murray": "eddie murray",
+    "nolan ryan": "nolan ryan jr",
+    "parker": "dave parker",
+    "dusty baker": "dusty baker jr"
+  },
+  "reviewStatus": "Private trial; owner review pending",
+  "origin": "New sequence · season tables",
+  "extraPhrases": [],
+  "literalAliases": {},
+  "$reviewCatalog": "catalogs/mlb.json"
+}

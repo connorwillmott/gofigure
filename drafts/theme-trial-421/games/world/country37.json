@@ -1,0 +1,519 @@
+{
+  "id": "LOCAL-COUNTRY37",
+  "revision": 2,
+  "gameFamily": "country",
+  "theme": "The Southern Hemisphere",
+  "entity": "country",
+  "entities": "countries",
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "What do these numbers show for each country (2026)?",
+      "answer": "Capital’s distance from the equator in km",
+      "questionNote": "",
+      "options": [
+        "Capital’s distance from the equator in km",
+        "Average elevation in meters",
+        "Annual rainfall in mm",
+        "Rail network in km"
+      ],
+      "rows": [
+        [
+          "🇮🇩",
+          "Indonesia",
+          "689"
+        ],
+        [
+          "🇿🇦",
+          "South Africa",
+          "2,863"
+        ],
+        [
+          "🇧🇷",
+          "Brazil",
+          "1,755"
+        ],
+        [
+          "🇵🇪",
+          "Peru",
+          "1,345"
+        ],
+        [
+          "🇧🇼",
+          "Botswana",
+          "2,741"
+        ],
+        [
+          "🇿🇲",
+          "Zambia",
+          "1,712"
+        ],
+        [
+          "🇦🇴",
+          "Angola",
+          "980"
+        ]
+      ],
+      "source": "https://api.worldbank.org/v2/country?format=json&per_page=400",
+      "attribution": "api.worldbank.org",
+      "detail": "South Africa has the highest figure in this sample; Indonesia has the lowest. cities near zero on both sides of the equator.",
+      "year": "2026",
+      "evidenceSources": [],
+      "hideRows": false,
+      "clueSample": true,
+      "clue": "What do these numbers show for each country (2026)?",
+      "visibleRows": 4
+    },
+    {
+      "type": "choice",
+      "prompt": "What do these numbers show for each country (2021)?",
+      "answer": "Electricity from renewable sources",
+      "questionNote": "",
+      "options": [
+        "Electricity from renewable sources",
+        "Population living in cities",
+        "Households with internet",
+        "People of working age"
+      ],
+      "rows": [
+        [
+          "🇧🇼",
+          "Botswana",
+          "0.2%"
+        ],
+        [
+          "🇿🇲",
+          "Zambia",
+          "92.0%"
+        ],
+        [
+          "🇧🇷",
+          "Brazil",
+          "77.4%"
+        ],
+        [
+          "🇵🇪",
+          "Peru",
+          "61.8%"
+        ],
+        [
+          "🇿🇦",
+          "South Africa",
+          "6.4%"
+        ],
+        [
+          "🇦🇴",
+          "Angola",
+          "91.2%"
+        ],
+        [
+          "🇮🇩",
+          "Indonesia",
+          "15.5%"
+        ]
+      ],
+      "source": "https://data.worldbank.org/indicator/EG.ELC.RNEW.ZS?end=2021&start=2021",
+      "attribution": "data.worldbank.org",
+      "detail": "Zambia has the highest figure in this sample; Botswana has the lowest. waterfalls, wind and geothermal energy.",
+      "year": "2021",
+      "evidenceSources": [],
+      "hideRows": false,
+      "clueSample": true,
+      "clue": "What do these numbers show for each country (2021)?",
+      "visibleRows": 4
+    },
+    {
+      "type": "odd-one-out",
+      "prompt": "Four have capitals south of the equator. Which is the odd one out?",
+      "answer": "Four have capitals south of the equator.",
+      "questionNote": "",
+      "options": [],
+      "rows": [
+        [
+          "🇿🇦",
+          "South Africa",
+          "Fits"
+        ],
+        [
+          "🇧🇷",
+          "Brazil",
+          "Fits"
+        ],
+        [
+          "🇵🇪",
+          "Peru",
+          "Fits"
+        ],
+        [
+          "🇪🇨",
+          "Ecuador",
+          "Fits"
+        ]
+      ],
+      "source": "https://github.com/mledoze/countries",
+      "attribution": "github.com",
+      "detail": "Quito is just south of the equator. Accra is on the northern side, even though it is on Africa’s south-facing coast.",
+      "year": "",
+      "evidenceSources": [
+        {
+          "url": "https://api.worldbank.org/v2/country?format=json&per_page=400",
+          "label": "api.worldbank.org · 2"
+        },
+        {
+          "url": "https://api.worldbank.org/v2/country?format=json&per_page=400",
+          "label": "api.worldbank.org · 3"
+        }
+      ],
+      "oddOut": {
+        "country": "Ghana",
+        "flag": "🇬🇭",
+        "value": "Exception"
+      },
+      "oddRule": true,
+      "comparisonPrompt": "Four have capitals south of the equator. Which is the odd one out?",
+      "comparisonResult": "Quito is just south of the equator. Accra is on the northern side, even though it is on Africa’s south-facing coast.",
+      "reviewRule": "",
+      "clue": "Four have capitals south of the equator. Which is the odd one out?"
+    },
+    {
+      "type": "country-board",
+      "prompt": "Find up to 5 of 8 answers",
+      "answer": "Countries with the southernmost capitals",
+      "questionNote": "",
+      "options": [],
+      "rows": [
+        [
+          "🇳🇿",
+          "New Zealand",
+          "-41.3°",
+          1
+        ],
+        [
+          "🇦🇺",
+          "Australia",
+          "-35.3°",
+          2
+        ],
+        [
+          "🇺🇾",
+          "Uruguay",
+          "-34.9°",
+          3
+        ],
+        [
+          "🇦🇷",
+          "Argentina",
+          "-34.6°",
+          4
+        ],
+        [
+          "🇨🇱",
+          "Chile",
+          "-33.5°",
+          5
+        ],
+        [
+          "🇱🇸",
+          "Lesotho",
+          "-29.5°",
+          6
+        ],
+        [
+          "🇸🇿",
+          "Eswatini",
+          "-26.5°",
+          7
+        ],
+        [
+          "🇲🇿",
+          "Mozambique",
+          "-26.0°",
+          8
+        ]
+      ],
+      "source": "https://api.worldbank.org/v2/country?format=json&per_page=400",
+      "attribution": "api.worldbank.org",
+      "detail": "Wellington is farther south than Canberra, Buenos Aires or Santiago. South Africa is next on this list.",
+      "year": "2026",
+      "evidenceSources": [],
+      "boardLimit": 8,
+      "unrankedBoard": false,
+      "hideBoardValues": false,
+      "boardTitle": "Name five of the eight UN members with the southernmost capitals in 2026.",
+      "boardClues": [],
+      "boardContext": "",
+      "suggestions": "browse",
+      "askForDetail": [
+        "congo",
+        "korea",
+        "virgin islands"
+      ],
+      "clue": "Name five of the eight UN members with the southernmost capitals in 2026.",
+      "assistData": {
+        "geographySource": "https://unstats.un.org/unsd/methodology/m49/overview/",
+        "countries": {
+          "NZ": {
+            "continent": "Oceania"
+          },
+          "AU": {
+            "continent": "Oceania"
+          },
+          "UY": {
+            "continent": "South America"
+          },
+          "AR": {
+            "continent": "South America"
+          },
+          "CL": {
+            "continent": "South America"
+          },
+          "LS": {
+            "continent": "Africa"
+          },
+          "SZ": {
+            "continent": "Africa"
+          },
+          "MZ": {
+            "continent": "Africa"
+          }
+        }
+      }
+    },
+    {
+      "type": "ranking",
+      "prompt": "Order the countries by the location of their capitals, north to south.",
+      "answer": "Capital latitude · north to south",
+      "questionNote": "",
+      "options": [],
+      "rows": [
+        [
+          "🇮🇩",
+          "Indonesia",
+          "-6.2"
+        ],
+        [
+          "🇵🇪",
+          "Peru",
+          "-12.1"
+        ],
+        [
+          "🇧🇷",
+          "Brazil",
+          "-15.8"
+        ],
+        [
+          "🇿🇦",
+          "South Africa",
+          "-25.7"
+        ]
+      ],
+      "source": "https://api.worldbank.org/v2/country?format=json&per_page=400",
+      "attribution": "api.worldbank.org",
+      "detail": "The capitals are Jakarta, Lima, Brasília and Pretoria, in that order.",
+      "year": "",
+      "evidenceSources": [],
+      "rankingTitle": "Capital latitude · north to south",
+      "rankingDirection": "descending",
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "clue": "Order the countries by the location of their capitals, north to south."
+    }
+  ],
+  "guessNames": [],
+  "aliases": {},
+  "reviewStatus": "Private trial; owner review pending",
+  "origin": "New sequence · World research",
+  "countryGames": {
+    "oddOneOut": {
+      "type": "odd-one-out",
+      "prompt": "Four have capitals south of the equator. Which is the odd one out?",
+      "answer": "Four have capitals south of the equator.",
+      "questionNote": "",
+      "options": [],
+      "rows": [
+        [
+          "🇿🇦",
+          "South Africa",
+          "Fits"
+        ],
+        [
+          "🇧🇷",
+          "Brazil",
+          "Fits"
+        ],
+        [
+          "🇵🇪",
+          "Peru",
+          "Fits"
+        ],
+        [
+          "🇪🇨",
+          "Ecuador",
+          "Fits"
+        ]
+      ],
+      "source": "https://github.com/mledoze/countries",
+      "attribution": "github.com",
+      "detail": "Quito is just south of the equator. Accra is on the northern side, even though it is on Africa’s south-facing coast.",
+      "year": "",
+      "evidenceSources": [
+        {
+          "url": "https://api.worldbank.org/v2/country?format=json&per_page=400",
+          "label": "api.worldbank.org · 2"
+        },
+        {
+          "url": "https://api.worldbank.org/v2/country?format=json&per_page=400",
+          "label": "api.worldbank.org · 3"
+        }
+      ],
+      "oddOut": {
+        "country": "Ghana",
+        "flag": "🇬🇭",
+        "value": "Exception"
+      },
+      "oddRule": true,
+      "comparisonPrompt": "Four have capitals south of the equator. Which is the odd one out?",
+      "comparisonResult": "Quito is just south of the equator. Accra is on the northern side, even though it is on Africa’s south-facing coast.",
+      "reviewRule": "",
+      "clue": "Four have capitals south of the equator. Which is the odd one out?"
+    }
+  },
+  "countryAliases": {
+    "US": [
+      "U.S.",
+      "U.S.A.",
+      "U S of A",
+      "United States of America",
+      "USA"
+    ],
+    "GB": [
+      "U.K."
+    ],
+    "AE": [
+      "UAE",
+      "U.A.E.",
+      "Emirates"
+    ],
+    "KR": [
+      "ROK",
+      "S Korea",
+      "Republic of Korea"
+    ],
+    "KP": [
+      "DPRK",
+      "N Korea",
+      "D.P.R.K."
+    ],
+    "CN": [
+      "PRC",
+      "P.R.C."
+    ],
+    "CD": [
+      "D.R.C.",
+      "D.R. Congo",
+      "DRC",
+      "Congo Kinshasa",
+      "Democratic Republic of the Congo"
+    ],
+    "CG": [
+      "Congo Republic",
+      "Congo Brazzaville",
+      "Republic of Congo"
+    ],
+    "NL": [
+      "Holland",
+      "Netherlands"
+    ],
+    "NZ": [
+      "NZ",
+      "N.Z.",
+      "Aotearoa"
+    ],
+    "VN": [
+      "Viet Nam"
+    ],
+    "MM": [
+      "Burma"
+    ],
+    "BA": [
+      "Bosnia",
+      "Bosnia Herzegovina"
+    ],
+    "TL": [
+      "East Timor"
+    ],
+    "SZ": [
+      "Swaziland"
+    ],
+    "MK": [
+      "Macedonia",
+      "Republic of North Macedonia"
+    ],
+    "LA": [
+      "Lao PDR"
+    ],
+    "CZ": [
+      "Czech Republic",
+      "Czechia"
+    ],
+    "TT": [
+      "Trinidad and Tobago"
+    ],
+    "CF": [
+      "Central African Republic",
+      "C.A.R."
+    ],
+    "CI": [
+      "Côte d’Ivoire",
+      "Ivory Coast"
+    ],
+    "CV": [
+      "Cabo Verde"
+    ],
+    "DO": [
+      "Dominican Rep"
+    ],
+    "SA": [
+      "KSA"
+    ],
+    "ZA": [
+      "RSA"
+    ],
+    "BN": [
+      "Brunei Darussalam"
+    ],
+    "PG": [
+      "PNG"
+    ],
+    "TR": [
+      "Türkiye",
+      "Turkey"
+    ],
+    "KG": [
+      "Kyrgyz Republic"
+    ],
+    "TZ": [
+      "United Republic of Tanzania"
+    ],
+    "VA": [
+      "Holy See",
+      "Vatican"
+    ],
+    "BS": [
+      "Bahamas"
+    ],
+    "GM": [
+      "Gambia"
+    ],
+    "IE": [
+      "Republic of Ireland"
+    ],
+    "RU": [
+      "Russian Federation"
+    ]
+  }
+}

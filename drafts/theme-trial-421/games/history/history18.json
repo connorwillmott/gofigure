@@ -1,0 +1,276 @@
+{
+  "id": "LOCAL-HISTORY18",
+  "revision": 2,
+  "gameFamily": "history",
+  "theme": "World Heritage",
+  "entity": "answer",
+  "entities": "answers",
+  "questions": [
+    {
+      "additionalSources": [],
+      "answer": "Visits during the year",
+      "attribution": "irma.nps.gov",
+      "detail": "NPS recreation visits in 2023: 4,501,382 at Yellowstone, 3,897,070 at Yosemite, 4,733,705 at Grand Canyon and 810,189 at Everglades. All four parks are also World Heritage sites. The count is visits, not different people.",
+      "evidenceSources": [],
+      "hideRows": false,
+      "options": [
+        "Visits during the year",
+        "Land area, in acres",
+        "Overnight camping stays",
+        "Entrance-fee income, in US dollars"
+      ],
+      "prompt": "What do these 2023 figures show for each US national park?",
+      "questionNote": "",
+      "rows": [
+        [
+          "",
+          "Yellowstone",
+          "4.5M"
+        ],
+        [
+          "",
+          "Yosemite",
+          "3.9M"
+        ],
+        [
+          "",
+          "Grand Canyon",
+          "4.7M"
+        ],
+        [
+          "",
+          "Everglades",
+          "810.2K"
+        ]
+      ],
+      "source": "https://irma.nps.gov/DataStore/FileSource/Get/2304344?filename=Statistical+abstract+2023.pdf",
+      "sourceKeys": [
+        "nps-visits-2023"
+      ],
+      "sourceVersions": {
+        "nps-visits-2023": "d1c457e33b6698153d788dda6095587fd0217e9f8ebade41022d8ea9c3f2c912"
+      },
+      "type": "choice",
+      "year": "2023",
+      "clue": "What do these 2023 figures show for each US national park?"
+    },
+    {
+      "type": "choice",
+      "prompt": "Which monument was built as a tomb for a ruler’s wife?",
+      "answer": "Taj Mahal",
+      "questionNote": "",
+      "options": [
+        "Taj Mahal",
+        "Angkor Wat",
+        "Parthenon",
+        "Colosseum"
+      ],
+      "rows": [],
+      "source": "https://2021-2025.state.gov/countries-areas/cambodia/cb-lgflag/",
+      "attribution": "2021-2025.state.gov",
+      "detail": "The white marble mausoleum was commissioned by Shah Jahan for Mumtaz Mahal.",
+      "year": "",
+      "evidenceSources": [
+        {
+          "url": "https://whc.unesco.org/en/decisions/2127/",
+          "label": "whc.unesco.org · 2"
+        }
+      ],
+      "hideRows": true
+    },
+    {
+      "type": "odd-one-out",
+      "prompt": "Four are cultural World Heritage sites. Which is the odd one out?",
+      "answer": "Grand Canyon",
+      "questionNote": "",
+      "options": [],
+      "rows": [
+        [
+          "",
+          "Angkor",
+          "Fits"
+        ],
+        [
+          "",
+          "Taj Mahal",
+          "Fits"
+        ],
+        [
+          "",
+          "Stonehenge",
+          "Fits"
+        ],
+        [
+          "",
+          "Sydney Opera House",
+          "Fits"
+        ]
+      ],
+      "source": "https://data.unesco.org/api/explore/v2.1/catalog/datasets/whc001/exports/json?lang=en&timezone=UTC",
+      "attribution": "data.unesco.org",
+      "detail": "The canyon was recognized for natural features. The other four owe their place on the list to human construction.",
+      "year": "",
+      "evidenceSources": [
+        {
+          "url": "https://whc.unesco.org/en/decisions/2127/",
+          "label": "whc.unesco.org · 2"
+        }
+      ],
+      "oddOut": {
+        "country": "Grand Canyon",
+        "flag": "",
+        "value": "Exception"
+      },
+      "oddRule": true,
+      "comparisonPrompt": "Four are cultural World Heritage sites. Which is the odd one out?",
+      "comparisonResult": "The canyon was recognized for natural features. The other four owe their place on the list to human construction.",
+      "clue": "Four are cultural World Heritage sites. Which is the odd one out?"
+    },
+    {
+      "additionalSources": [],
+      "answer": "Landmarks · construction periods",
+      "attribution": "UNESCO",
+      "detail": "Stonehenge belongs to prehistoric times. Angkor’s surviving Khmer capitals date from the 9th–15th centuries. The Taj Mahal was built in 1631–1648, and Sydney Opera House opened in 1973. These are the places’ building periods, not when UNESCO listed them.",
+      "evidenceSources": [],
+      "options": [],
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "prompt": "Order these sites by when they were built, earliest first.",
+      "questionNote": "",
+      "rankingDirection": "ascending",
+      "rankingTitle": "Landmarks · construction periods",
+      "rows": [
+        [
+          "",
+          "Stonehenge",
+          "Prehistoric"
+        ],
+        [
+          "",
+          "Angkor’s main temples",
+          "9th–15th centuries"
+        ],
+        [
+          "",
+          "Taj Mahal",
+          "1631–1648"
+        ],
+        [
+          "",
+          "Sydney Opera House",
+          "1973"
+        ]
+      ],
+      "source": "https://data.unesco.org/api/explore/v2.1/catalog/datasets/whc001/exports/json?lang=en&timezone=UTC",
+      "sourceKeys": [
+        "unesco-open-data"
+      ],
+      "sourceVersions": {
+        "unesco-open-data": "4631c88f54932dd2e9709fb34d98473f2c43b14b3e779d5cef62d20f3d52699a"
+      },
+      "type": "ranking",
+      "year": "",
+      "clue": "Order these sites by when they were built, earliest first."
+    },
+    {
+      "type": "country-board",
+      "prompt": "Find up to 5 of 7 answers",
+      "clue": "Name five of the New Seven Wonders of the World chosen in 2007.",
+      "answer": "Name five of the New Seven Wonders of the World chosen in 2007.",
+      "boardTitle": "Name five of the New Seven Wonders of the World chosen in 2007.",
+      "questionNote": "",
+      "rows": [
+        [
+          "",
+          "Great Wall of China",
+          ""
+        ],
+        [
+          "",
+          "Petra",
+          ""
+        ],
+        [
+          "",
+          "Chichén Itzá",
+          ""
+        ],
+        [
+          "",
+          "Christ the Redeemer",
+          ""
+        ],
+        [
+          "",
+          "Colosseum",
+          ""
+        ],
+        [
+          "",
+          "Machu Picchu",
+          ""
+        ],
+        [
+          "",
+          "Taj Mahal",
+          ""
+        ]
+      ],
+      "options": [],
+      "detail": "This public vote selected a modern group of wonders. The Great Pyramid was given honorary status separately, rather than taking one of the seven spots.",
+      "year": "",
+      "boardLimit": 7,
+      "unrankedBoard": true,
+      "hideBoardValues": true,
+      "boardClues": [],
+      "boardContext": "",
+      "suggestions": "spelling",
+      "askForDetail": [],
+      "source": "https://world.new7wonders.com/lisbon-on-07-07-2007/",
+      "attribution": "world.new7wonders.com",
+      "evidenceSources": []
+    }
+  ],
+  "guessNames": [
+    "Great Wall of China",
+    "Petra",
+    "Chichén Itzá",
+    "Christ the Redeemer",
+    "Colosseum",
+    "Machu Picchu",
+    "Taj Mahal",
+    "Great Pyramid of Giza",
+    "Stonehenge",
+    "Eiffel Tower",
+    "Angkor Wat",
+    "Hanging Gardens of Babylon",
+    "Statue of Liberty",
+    "Sydney Opera House"
+  ],
+  "aliases": {
+    "great wall": "great wall of china",
+    "chinese wall": "great wall of china",
+    "chichen itza": "chichen itza",
+    "christ redeemer": "christ the redeemer",
+    "cristo redentor": "christ the redeemer",
+    "christ the redeemer statue": "christ the redeemer",
+    "coliseum": "colosseum",
+    "roman colosseum": "colosseum",
+    "taj": "taj mahal"
+  },
+  "reviewStatus": "Private trial; owner review pending",
+  "origin": "Unscheduled library adaptation · HIS-017",
+  "literalAliases": {},
+  "basisHashes": [
+    "e5cf347ef8ab26198dbfc6e592e54a1d6454df5202e567c2dc87454eadfdc30f",
+    "a10c68cf2128c32aba437e1bc82c73555c990d69363551c77b8bb6b61d43ee0f",
+    "e987fb796bfe8efe20c760b5e75d729d8d74e0cf3f8df2bfd1e4a0c6e01dfe15",
+    "7e53dba7ab8e31d4bb0c04b3d5870d7a6845ca07c2ed442b41395df4fe303400",
+    "cc5a7a67c1265f25ad33ed16b921cfb819f03efb4b39b9cfeec1764296c5ec8b"
+  ],
+  "extraPhrases": []
+}

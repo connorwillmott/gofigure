@@ -1,0 +1,306 @@
+{
+  "id": "LOCAL-THEMES-MLB50",
+  "revision": 1,
+  "gameFamily": "mlb",
+  "theme": "The Guardians from 2006 to 2016",
+  "entity": "player",
+  "entities": "players",
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "Which batting stat do these numbers show over the 2006–2016 regular seasons combined for the Cleveland Guardians?",
+      "answer": "Home runs",
+      "questionNote": "",
+      "options": [
+        "Home runs",
+        "Stolen bases",
+        "Doubles",
+        "Walks"
+      ],
+      "rows": [
+        [
+          "",
+          "Jhonny Peralta",
+          "75"
+        ],
+        [
+          "",
+          "Kelly Shoppach",
+          "43"
+        ],
+        [
+          "",
+          "Michael Bourn",
+          "9"
+        ],
+        [
+          "",
+          "Carlos Santana",
+          "151"
+        ]
+      ],
+      "source": "https://statsapi.mlb.com/api/v1/stats?sportIds=1&gameType=R&limit=10000&playerPool=ALL&stats=byDateRange&group=hitting&startDate=2006-01-01&endDate=2016-12-31&teamId=114",
+      "attribution": "statsapi.mlb.com",
+      "detail": "Carlos Santana had 151, compared with 9 for Michael Bourn. All four totals use the same measure and scope.",
+      "year": "2025–2026",
+      "evidenceSources": [],
+      "hideRows": false,
+      "clue": "Which batting stat do these numbers show over the 2006–2016 regular seasons combined for the Cleveland Guardians?"
+    },
+    {
+      "type": "choice",
+      "prompt": "Which pitching stat do these numbers show over the 2006–2016 regular seasons combined for the Cleveland Guardians?",
+      "answer": "Starts",
+      "questionNote": "",
+      "options": [
+        "Starts",
+        "Wins",
+        "Saves",
+        "Losses"
+      ],
+      "rows": [
+        [
+          "",
+          "Justin Masterson",
+          "154"
+        ],
+        [
+          "",
+          "Tom Mastny",
+          "1"
+        ],
+        [
+          "",
+          "Zach McAllister",
+          "68"
+        ],
+        [
+          "",
+          "Trevor Bauer",
+          "88"
+        ]
+      ],
+      "source": "https://statsapi.mlb.com/api/v1/stats?sportIds=1&gameType=R&limit=10000&playerPool=ALL&stats=byDateRange&group=pitching&startDate=2006-01-01&endDate=2016-12-31&teamId=114",
+      "attribution": "statsapi.mlb.com",
+      "detail": "Justin Masterson had 154, compared with 1 for Tom Mastny. A rotation starter opens games; a reliever can appear more often without a start.",
+      "year": "2025–2026",
+      "evidenceSources": [],
+      "hideRows": false,
+      "clue": "Which pitching stat do these numbers show over the 2006–2016 regular seasons combined for the Cleveland Guardians?"
+    },
+    {
+      "type": "odd-one-out",
+      "prompt": "Who had the fewest strikeouts over the 2006–2016 regular seasons combined for the Cleveland Guardians?",
+      "answer": "Danny Salazar",
+      "questionNote": "",
+      "options": [],
+      "rows": [
+        [
+          "",
+          "Corey Kluber",
+          "936"
+        ],
+        [
+          "",
+          "Justin Masterson",
+          "797"
+        ],
+        [
+          "",
+          "Carlos Carrasco",
+          "670"
+        ],
+        [
+          "",
+          "Roberto Hernandez",
+          "567"
+        ]
+      ],
+      "source": "https://statsapi.mlb.com/api/v1/stats?sportIds=1&gameType=R&limit=10000&playerPool=ALL&stats=byDateRange&group=pitching&startDate=2006-01-01&endDate=2016-12-31&teamId=114",
+      "attribution": "statsapi.mlb.com",
+      "detail": "Corey Kluber: 936; Justin Masterson: 797; Carlos Carrasco: 670; Roberto Hernandez: 567; Danny Salazar: 541.",
+      "year": "2025–2026",
+      "evidenceSources": [],
+      "oddOut": {
+        "country": "Danny Salazar",
+        "flag": "",
+        "value": "541"
+      },
+      "oddThreshold": true,
+      "comparisonPrompt": "Who had the fewest strikeouts over the 2006–2016 regular seasons combined for the Cleveland Guardians?",
+      "comparisonLabel": "Fewest",
+      "comparisonOrderLabel": "Highest to lowest",
+      "comparisonResult": "Corey Kluber: 936; Justin Masterson: 797; Carlos Carrasco: 670; Roberto Hernandez: 567; Danny Salazar: 541.",
+      "clue": "Who had the fewest strikeouts over the 2006–2016 regular seasons combined for the Cleveland Guardians?"
+    },
+    {
+      "type": "ranking",
+      "prompt": "Rank these performances by strikeouts over the 2006–2016 regular seasons combined for the Cleveland Guardians, most first.",
+      "answer": "Rank these performances by strikeouts over the 2006–2016 regular seasons combined for the Cleveland Guardians, most first.",
+      "questionNote": "",
+      "options": [],
+      "rows": [
+        [
+          "",
+          "Corey Kluber",
+          "936"
+        ],
+        [
+          "",
+          "Josh Tomlin",
+          "457"
+        ],
+        [
+          "",
+          "Rafael Betancourt",
+          "224"
+        ],
+        [
+          "",
+          "Kyle Crockett",
+          "60"
+        ]
+      ],
+      "source": "https://statsapi.mlb.com/api/v1/stats?sportIds=1&gameType=R&limit=10000&playerPool=ALL&stats=byDateRange&group=pitching&startDate=2006-01-01&endDate=2016-12-31&teamId=114",
+      "attribution": "statsapi.mlb.com",
+      "detail": "Corey Kluber led this group with 936. Kyle Crockett had 60.",
+      "year": "",
+      "evidenceSources": [],
+      "rankingTitle": "",
+      "rankingDirection": "descending",
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "clue": "Rank these performances by strikeouts over the 2006–2016 regular seasons combined for the Cleveland Guardians, most first."
+    },
+    {
+      "type": "country-board",
+      "prompt": "Find up to 5 of 10 answers",
+      "clue": "Name five of the top 10 players by hits over the 2006–2016 regular seasons combined for the Cleveland Guardians.",
+      "answer": "Name five of the top 10 players by hits over the 2006–2016 regular seasons combined for the Cleveland Guardians.",
+      "boardTitle": "Name five of the top 10 players by hits over the 2006–2016 regular seasons combined for the Cleveland Guardians.",
+      "questionNote": "",
+      "rows": [
+        [
+          "",
+          "Asdrúbal Cabrera",
+          "933",
+          1
+        ],
+        [
+          "",
+          "Michael Brantley",
+          "918",
+          2
+        ],
+        [
+          "",
+          "Carlos Santana",
+          "847",
+          3
+        ],
+        [
+          "",
+          "Jason Kipnis",
+          "808",
+          4
+        ],
+        [
+          "",
+          "Shin-Soo Choo",
+          "736",
+          5
+        ],
+        [
+          "",
+          "Grady Sizemore",
+          "729",
+          6
+        ],
+        [
+          "",
+          "Jhonny Peralta",
+          "698",
+          7
+        ],
+        [
+          "",
+          "Travis Hafner",
+          "667",
+          8
+        ],
+        [
+          "",
+          "Victor Martinez",
+          "531",
+          9
+        ],
+        [
+          "",
+          "Lonnie Chisenhall",
+          "483",
+          10
+        ]
+      ],
+      "options": [],
+      "detail": "Asdrúbal Cabrera led with 933. The last spot was 483; Ryan Garko was next with 397.",
+      "year": "",
+      "boardLimit": 10,
+      "unrankedBoard": false,
+      "hideBoardValues": false,
+      "boardClues": [],
+      "boardContext": "",
+      "suggestions": "browse",
+      "askForDetail": [],
+      "source": "https://statsapi.mlb.com/api/v1/stats?sportIds=1&gameType=R&limit=10000&playerPool=ALL&stats=byDateRange&group=hitting&startDate=2006-01-01&endDate=2016-12-31&teamId=114",
+      "attribution": "statsapi.mlb.com",
+      "evidenceSources": []
+    }
+  ],
+  "guessNames": [
+    "Angel Sánchez",
+    "Billy Hamilton",
+    "Édgar González",
+    "Francisco Rodríguez",
+    "Jason Donald",
+    "Jerad Head",
+    "Jesús Sánchez",
+    "Jordan Brown",
+    "José Álvarez",
+    "José Suarez",
+    "Josh Judy",
+    "Luis De Los Santos",
+    "Luis Marté",
+    "Miguel González",
+    "Mike Rouse",
+    "Ricardo Rodriguez",
+    "Russ Canzler",
+    "Scott Barnes",
+    "Scott Maine",
+    "Thomas Neal"
+  ],
+  "aliases": {
+    "simpson": "chandler simpson",
+    "stewart": "sal stewart",
+    "harper": "bryce harper",
+    "turner": "trea turner",
+    "jose martinez": "jose a martinez",
+    "hamilton": "billy hamilton",
+    "howard": "ryan howard",
+    "graves": "danny graves",
+    "shaw": "jeff shaw",
+    "butler": "brett butler",
+    "murray": "eddie murray",
+    "nolan ryan": "nolan ryan jr",
+    "parker": "dave parker",
+    "dusty baker": "dusty baker jr"
+  },
+  "reviewStatus": "Private trial; owner review pending",
+  "origin": "New sequence · season tables",
+  "extraPhrases": [],
+  "literalAliases": {},
+  "$reviewCatalog": "catalogs/mlb.json"
+}

@@ -1,0 +1,297 @@
+{
+  "id": "LOCAL-THEMES-MLB08",
+  "revision": 1,
+  "gameFamily": "mlb",
+  "theme": "The 2023 MLB Season",
+  "entity": "player",
+  "entities": "players",
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "Which batting stat do these numbers show in the 2023 regular season?",
+      "answer": "Home runs",
+      "questionNote": "",
+      "options": [
+        "Home runs",
+        "Stolen bases",
+        "Doubles",
+        "Walks"
+      ],
+      "rows": [
+        [
+          "",
+          "Eugenio Suárez",
+          "22"
+        ],
+        [
+          "",
+          "Steven Kwan",
+          "5"
+        ],
+        [
+          "",
+          "Matt Olson",
+          "54"
+        ],
+        [
+          "",
+          "Francisco Lindor",
+          "31"
+        ]
+      ],
+      "source": "https://statsapi.mlb.com/api/v1/stats?sportIds=1&gameType=R&limit=10000&playerPool=ALL&stats=season&group=hitting&season=2023",
+      "attribution": "statsapi.mlb.com",
+      "detail": "Matt Olson had 54, compared with 5 for Steven Kwan. All four totals use the same measure and scope.",
+      "year": "2025–2026",
+      "evidenceSources": [],
+      "hideRows": false,
+      "clue": "Which batting stat do these numbers show in the 2023 regular season?"
+    },
+    {
+      "type": "choice",
+      "prompt": "Which pitching stat do these numbers show in the 2023 regular season?",
+      "answer": "Starts",
+      "questionNote": "",
+      "options": [
+        "Starts",
+        "Wins",
+        "Saves",
+        "Losses"
+      ],
+      "rows": [
+        [
+          "",
+          "Matt Strahm",
+          "10"
+        ],
+        [
+          "",
+          "Brent Suter",
+          "2"
+        ],
+        [
+          "",
+          "Michael Fulmer",
+          "1"
+        ],
+        [
+          "",
+          "Sam Moll",
+          "1"
+        ]
+      ],
+      "source": "https://statsapi.mlb.com/api/v1/stats?sportIds=1&gameType=R&limit=10000&playerPool=ALL&stats=season&group=pitching&season=2023",
+      "attribution": "statsapi.mlb.com",
+      "detail": "Matt Strahm had 10, compared with 1 for Michael Fulmer. A rotation starter opens games; a reliever can appear more often without a start.",
+      "year": "2025–2026",
+      "evidenceSources": [],
+      "hideRows": false,
+      "clue": "Which pitching stat do these numbers show in the 2023 regular season?"
+    },
+    {
+      "type": "odd-one-out",
+      "prompt": "Who had the fewest strikeouts in the 2023 regular season?",
+      "answer": "Gerrit Cole",
+      "questionNote": "",
+      "options": [],
+      "rows": [
+        [
+          "",
+          "Spencer Strider",
+          "281"
+        ],
+        [
+          "",
+          "Kevin Gausman",
+          "237"
+        ],
+        [
+          "",
+          "Blake Snell",
+          "234"
+        ],
+        [
+          "",
+          "Pablo López",
+          "234"
+        ]
+      ],
+      "source": "https://statsapi.mlb.com/api/v1/stats?sportIds=1&gameType=R&limit=10000&playerPool=ALL&stats=season&group=pitching&season=2023",
+      "attribution": "statsapi.mlb.com",
+      "detail": "Spencer Strider: 281; Kevin Gausman: 237; Blake Snell: 234; Pablo López: 234; Gerrit Cole: 222.",
+      "year": "2025–2026",
+      "evidenceSources": [],
+      "oddOut": {
+        "country": "Gerrit Cole",
+        "flag": "",
+        "value": "222"
+      },
+      "oddThreshold": true,
+      "comparisonPrompt": "Who had the fewest strikeouts in the 2023 regular season?",
+      "comparisonLabel": "Fewest",
+      "comparisonOrderLabel": "Highest to lowest",
+      "comparisonResult": "Spencer Strider: 281; Kevin Gausman: 237; Blake Snell: 234; Pablo López: 234; Gerrit Cole: 222.",
+      "clue": "Who had the fewest strikeouts in the 2023 regular season?"
+    },
+    {
+      "type": "ranking",
+      "prompt": "Rank these performances by strikeouts in the 2023 regular season, most first.",
+      "answer": "Rank these performances by strikeouts in the 2023 regular season, most first.",
+      "questionNote": "",
+      "options": [],
+      "rows": [
+        [
+          "",
+          "Matt Brash",
+          "107"
+        ],
+        [
+          "",
+          "Héctor Neris",
+          "77"
+        ],
+        [
+          "",
+          "Yennier Cano",
+          "65"
+        ],
+        [
+          "",
+          "Jason Foley",
+          "55"
+        ]
+      ],
+      "source": "https://statsapi.mlb.com/api/v1/stats?sportIds=1&gameType=R&limit=10000&playerPool=ALL&stats=season&group=pitching&season=2023",
+      "attribution": "statsapi.mlb.com",
+      "detail": "Matt Brash led this group with 107. Jason Foley had 55.",
+      "year": "",
+      "evidenceSources": [],
+      "rankingTitle": "",
+      "rankingDirection": "descending",
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "clue": "Rank these performances by strikeouts in the 2023 regular season, most first."
+    },
+    {
+      "type": "country-board",
+      "prompt": "Find up to 5 of 10 answers",
+      "clue": "Name five of the top 10 players by hits in the 2023 regular season.",
+      "answer": "Name five of the top 10 players by hits in the 2023 regular season.",
+      "boardTitle": "Name five of the top 10 players by hits in the 2023 regular season.",
+      "questionNote": "",
+      "rows": [
+        [
+          "",
+          "Ronald Acuña Jr.",
+          "217",
+          1
+        ],
+        [
+          "",
+          "Freddie Freeman",
+          "211",
+          2
+        ],
+        [
+          "",
+          "Luis Arraez",
+          "203",
+          3
+        ],
+        [
+          "",
+          "Marcus Semien",
+          "185",
+          4
+        ],
+        [
+          "",
+          "Julio Rodríguez",
+          "180",
+          5
+        ],
+        [
+          "",
+          "Austin Riley",
+          "179",
+          6
+        ],
+        [
+          "",
+          "Mookie Betts",
+          "179",
+          6
+        ],
+        [
+          "",
+          "Bobby Witt Jr.",
+          "177",
+          8
+        ],
+        [
+          "",
+          "Bo Bichette",
+          "175",
+          9
+        ],
+        [
+          "",
+          "Nico Hoerner",
+          "175",
+          9
+        ]
+      ],
+      "options": [],
+      "detail": "Ronald Acuña Jr. led with 217. The last spot was 175; Yandy Díaz was next with 173.",
+      "year": "",
+      "boardLimit": 10,
+      "unrankedBoard": false,
+      "hideBoardValues": false,
+      "boardClues": [],
+      "boardContext": "",
+      "suggestions": "browse",
+      "askForDetail": [],
+      "source": "https://statsapi.mlb.com/api/v1/stats?sportIds=1&gameType=R&limit=10000&playerPool=ALL&stats=season&group=hitting&season=2023",
+      "attribution": "statsapi.mlb.com",
+      "evidenceSources": []
+    }
+  ],
+  "guessNames": [
+    "Angel Sánchez",
+    "Billy Hamilton",
+    "Édgar González",
+    "Francisco Rodríguez",
+    "Jesús Sánchez",
+    "José Álvarez",
+    "José Suarez",
+    "Luis De Los Santos",
+    "Luis Marté",
+    "Miguel González",
+    "Ricardo Rodriguez"
+  ],
+  "aliases": {
+    "simpson": "chandler simpson",
+    "stewart": "sal stewart",
+    "harper": "bryce harper",
+    "turner": "trea turner",
+    "jose martinez": "jose a martinez",
+    "hamilton": "billy hamilton",
+    "howard": "ryan howard",
+    "graves": "danny graves",
+    "shaw": "jeff shaw",
+    "butler": "brett butler",
+    "murray": "eddie murray",
+    "nolan ryan": "nolan ryan jr",
+    "parker": "dave parker",
+    "dusty baker": "dusty baker jr"
+  },
+  "reviewStatus": "Private trial; owner review pending",
+  "origin": "New sequence · season tables",
+  "extraPhrases": [],
+  "literalAliases": {},
+  "$reviewCatalog": "catalogs/mlb.json"
+}

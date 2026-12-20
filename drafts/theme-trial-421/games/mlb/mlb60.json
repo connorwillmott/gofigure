@@ -1,0 +1,310 @@
+{
+  "id": "LOCAL-THEMES-MLB60",
+  "revision": 1,
+  "gameFamily": "mlb",
+  "theme": "The Mets from 2006 to 2016",
+  "entity": "player",
+  "entities": "players",
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "Which batting stat do these numbers show over the 2006–2016 regular seasons combined for the New York Mets?",
+      "answer": "Home runs",
+      "questionNote": "",
+      "options": [
+        "Home runs",
+        "Stolen bases",
+        "Doubles",
+        "Walks"
+      ],
+      "rows": [
+        [
+          "",
+          "David Wright",
+          "201"
+        ],
+        [
+          "",
+          "Ike Davis",
+          "68"
+        ],
+        [
+          "",
+          "Luis Castillo",
+          "5"
+        ],
+        [
+          "",
+          "Kirk Nieuwenhuis",
+          "17"
+        ]
+      ],
+      "source": "https://statsapi.mlb.com/api/v1/stats?sportIds=1&gameType=R&limit=10000&playerPool=ALL&stats=byDateRange&group=hitting&startDate=2006-01-01&endDate=2016-12-31&teamId=121",
+      "attribution": "statsapi.mlb.com",
+      "detail": "David Wright had 201, compared with 5 for Luis Castillo. All four totals use the same measure and scope.",
+      "year": "2025–2026",
+      "evidenceSources": [],
+      "hideRows": false,
+      "clue": "Which batting stat do these numbers show over the 2006–2016 regular seasons combined for the New York Mets?"
+    },
+    {
+      "type": "choice",
+      "prompt": "Which pitching stat do these numbers show over the 2006–2016 regular seasons combined for the New York Mets?",
+      "answer": "Starts",
+      "questionNote": "",
+      "options": [
+        "Starts",
+        "Wins",
+        "Saves",
+        "Losses"
+      ],
+      "rows": [
+        [
+          "",
+          "Jeurys Familia",
+          "1"
+        ],
+        [
+          "",
+          "Jonathon Niese",
+          "179"
+        ],
+        [
+          "",
+          "R.A. Dickey",
+          "91"
+        ],
+        [
+          "",
+          "Jorge Sosa",
+          "14"
+        ]
+      ],
+      "source": "https://statsapi.mlb.com/api/v1/stats?sportIds=1&gameType=R&limit=10000&playerPool=ALL&stats=byDateRange&group=pitching&startDate=2006-01-01&endDate=2016-12-31&teamId=121",
+      "attribution": "statsapi.mlb.com",
+      "detail": "Jonathon Niese had 179, compared with 1 for Jeurys Familia. A rotation starter opens games; a reliever can appear more often without a start.",
+      "year": "2025–2026",
+      "evidenceSources": [],
+      "hideRows": false,
+      "clue": "Which pitching stat do these numbers show over the 2006–2016 regular seasons combined for the New York Mets?"
+    },
+    {
+      "type": "odd-one-out",
+      "prompt": "Who had the fewest strikeouts over the 2006–2016 regular seasons combined for the New York Mets?",
+      "answer": "Oliver Pérez",
+      "questionNote": "",
+      "options": [],
+      "rows": [
+        [
+          "",
+          "Jonathon Niese",
+          "838"
+        ],
+        [
+          "",
+          "Johan Santana",
+          "607"
+        ],
+        [
+          "",
+          "Matt Harvey",
+          "525"
+        ],
+        [
+          "",
+          "Mike Pelfrey",
+          "506"
+        ]
+      ],
+      "source": "https://statsapi.mlb.com/api/v1/stats?sportIds=1&gameType=R&limit=10000&playerPool=ALL&stats=byDateRange&group=pitching&startDate=2006-01-01&endDate=2016-12-31&teamId=121",
+      "attribution": "statsapi.mlb.com",
+      "detail": "Jonathon Niese: 838; Johan Santana: 607; Matt Harvey: 525; Mike Pelfrey: 506; Oliver Pérez: 494.",
+      "year": "2025–2026",
+      "evidenceSources": [],
+      "oddOut": {
+        "country": "Oliver Pérez",
+        "flag": "",
+        "value": "494"
+      },
+      "oddThreshold": true,
+      "comparisonPrompt": "Who had the fewest strikeouts over the 2006–2016 regular seasons combined for the New York Mets?",
+      "comparisonLabel": "Fewest",
+      "comparisonOrderLabel": "Highest to lowest",
+      "comparisonResult": "Jonathon Niese: 838; Johan Santana: 607; Matt Harvey: 525; Mike Pelfrey: 506; Oliver Pérez: 494.",
+      "clue": "Who had the fewest strikeouts over the 2006–2016 regular seasons combined for the New York Mets?"
+    },
+    {
+      "type": "ranking",
+      "prompt": "Rank these performances by strikeouts over the 2006–2016 regular seasons combined for the New York Mets, most first.",
+      "answer": "Rank these performances by strikeouts over the 2006–2016 regular seasons combined for the New York Mets, most first.",
+      "questionNote": "",
+      "options": [],
+      "rows": [
+        [
+          "",
+          "Jonathon Niese",
+          "838"
+        ],
+        [
+          "",
+          "Jeurys Familia",
+          "261"
+        ],
+        [
+          "",
+          "Manny Acosta",
+          "134"
+        ],
+        [
+          "",
+          "Scott Rice",
+          "54"
+        ]
+      ],
+      "source": "https://statsapi.mlb.com/api/v1/stats?sportIds=1&gameType=R&limit=10000&playerPool=ALL&stats=byDateRange&group=pitching&startDate=2006-01-01&endDate=2016-12-31&teamId=121",
+      "attribution": "statsapi.mlb.com",
+      "detail": "Jonathon Niese led this group with 838. Scott Rice had 54.",
+      "year": "",
+      "evidenceSources": [],
+      "rankingTitle": "",
+      "rankingDirection": "descending",
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "clue": "Rank these performances by strikeouts over the 2006–2016 regular seasons combined for the New York Mets, most first."
+    },
+    {
+      "type": "country-board",
+      "prompt": "Find up to 5 of 10 answers",
+      "clue": "Name five of the top 10 players by runs batted in over the 2006–2016 regular seasons combined for the New York Mets.",
+      "answer": "Name five of the top 10 players by runs batted in over the 2006–2016 regular seasons combined for the New York Mets.",
+      "boardTitle": "Name five of the top 10 players by runs batted in over the 2006–2016 regular seasons combined for the New York Mets.",
+      "questionNote": "",
+      "rows": [
+        [
+          "",
+          "David Wright",
+          "828",
+          1
+        ],
+        [
+          "",
+          "Carlos Beltrán",
+          "481",
+          2
+        ],
+        [
+          "",
+          "Daniel Murphy",
+          "402",
+          3
+        ],
+        [
+          "",
+          "José Reyes",
+          "343",
+          4
+        ],
+        [
+          "",
+          "Lucas Duda",
+          "341",
+          5
+        ],
+        [
+          "",
+          "Carlos Delgado",
+          "339",
+          6
+        ],
+        [
+          "",
+          "Ike Davis",
+          "224",
+          7
+        ],
+        [
+          "",
+          "Curtis Granderson",
+          "195",
+          8
+        ],
+        [
+          "",
+          "Ángel Pagán",
+          "170",
+          9
+        ],
+        [
+          "",
+          "Wilmer Flores",
+          "150",
+          10
+        ]
+      ],
+      "options": [],
+      "detail": "David Wright led with 828. The last spot was 150; Rubén Tejada was next with 148.",
+      "year": "",
+      "boardLimit": 10,
+      "unrankedBoard": false,
+      "hideBoardValues": false,
+      "boardClues": [],
+      "boardContext": "",
+      "suggestions": "browse",
+      "askForDetail": [],
+      "source": "https://statsapi.mlb.com/api/v1/stats?sportIds=1&gameType=R&limit=10000&playerPool=ALL&stats=byDateRange&group=hitting&startDate=2006-01-01&endDate=2016-12-31&teamId=121",
+      "attribution": "statsapi.mlb.com",
+      "evidenceSources": []
+    }
+  ],
+  "guessNames": [
+    "Alay Soler",
+    "Angel Sánchez",
+    "Billy Hamilton",
+    "Brad Emaus",
+    "Chris Schwinden",
+    "Édgar González",
+    "Elvin Ramirez",
+    "Francisco Rodríguez",
+    "Hisanori Takahashi",
+    "Jack Egbert",
+    "Jeremy Hefner",
+    "Jésus Feliciano",
+    "Jesús Sánchez",
+    "José Álvarez",
+    "José Suarez",
+    "Luis De Los Santos",
+    "Luis Marté",
+    "Miguel González",
+    "Mike Nickeas",
+    "Ricardo Rodriguez",
+    "Robert Carson",
+    "Ryota Igarashi",
+    "Willie Collazo",
+    "Zach Lutz"
+  ],
+  "aliases": {
+    "simpson": "chandler simpson",
+    "stewart": "sal stewart",
+    "harper": "bryce harper",
+    "turner": "trea turner",
+    "jose martinez": "jose a martinez",
+    "hamilton": "billy hamilton",
+    "howard": "ryan howard",
+    "graves": "danny graves",
+    "shaw": "jeff shaw",
+    "butler": "brett butler",
+    "murray": "eddie murray",
+    "nolan ryan": "nolan ryan jr",
+    "parker": "dave parker",
+    "dusty baker": "dusty baker jr"
+  },
+  "reviewStatus": "Private trial; owner review pending",
+  "origin": "New sequence · season tables",
+  "extraPhrases": [],
+  "literalAliases": {},
+  "$reviewCatalog": "catalogs/mlb.json"
+}

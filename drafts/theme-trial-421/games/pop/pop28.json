@@ -1,0 +1,243 @@
+{
+  "id": "LOCAL-POP28",
+  "revision": 4,
+  "gameFamily": "pop",
+  "theme": "Scrabble",
+  "entity": "answer",
+  "entities": "answers",
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "In Scrabble, a blank stands for Z on a triple-letter square. How many points does that tile add?",
+      "answer": "0",
+      "questionNote": "",
+      "options": [
+        "0",
+        "10",
+        "20",
+        "30"
+      ],
+      "rows": [],
+      "source": "https://www.hasbro.com/common/instruct/scrabble.pdf#page=2",
+      "attribution": "hasbro.com",
+      "detail": "You can use a blank as any letter, but even three times its value is still zero.",
+      "year": "",
+      "evidenceSources": [
+        {
+          "url": "https://hasbro-apac-eng.custhelp.com/app/answers/detail/a_id/976/~/what-is-the-total-face-value-of-all-the-scrabble-tiles%3F",
+          "label": "hasbro-apac-eng.custhelp.com · 2"
+        }
+      ],
+      "hideRows": true
+    },
+    {
+      "type": "choice",
+      "prompt": "In Scrabble, a word on a double-word square is extended onto a new double-word square. Which squares give a bonus?",
+      "answer": "Only the newly covered square",
+      "questionNote": "",
+      "options": [
+        "Only the newly covered square",
+        "Both squares multiply the score",
+        "Only the first square",
+        "Neither square counts"
+      ],
+      "rows": [],
+      "source": "https://www.hasbro.com/common/instruct/scrabble.pdf#page=2",
+      "attribution": "hasbro.com",
+      "detail": "A premium square works only on the turn a tile first covers it.",
+      "year": "",
+      "evidenceSources": [],
+      "hideRows": true,
+      "clue": "In Scrabble, a word on a double-word square is extended onto a new double-word square. Which squares give a bonus?"
+    },
+    {
+      "type": "odd-one-out",
+      "prompt": "Four tiles have the same point value in English Scrabble. Which one is different?",
+      "answer": "Letter G",
+      "questionNote": "",
+      "options": [],
+      "rows": [
+        [
+          "",
+          "Letter B",
+          "Fits"
+        ],
+        [
+          "",
+          "Letter C",
+          "Fits"
+        ],
+        [
+          "",
+          "Letter M",
+          "Fits"
+        ],
+        [
+          "",
+          "Letter P",
+          "Fits"
+        ]
+      ],
+      "source": "https://hasbro-apac-eng.custhelp.com/app/answers/detail/a_id/976/~/what-is-the-total-face-value-of-all-the-scrabble-tiles%3F",
+      "attribution": "hasbro-apac-eng.custhelp.com",
+      "detail": "B, C, M and P score three each. G scores two, just like D.",
+      "year": "",
+      "evidenceSources": [],
+      "oddOut": {
+        "country": "Letter G",
+        "flag": "",
+        "value": "Exception"
+      },
+      "oddRule": true,
+      "comparisonPrompt": "Four tiles have the same point value in English Scrabble. Which one is different?",
+      "comparisonResult": "B, C, M and P score three each. G scores two, just like D.",
+      "clue": "Four tiles have the same point value in English Scrabble. Which one is different?"
+    },
+    {
+      "type": "ranking",
+      "prompt": "Rank these words by English Scrabble score without bonuses or blanks, highest first.",
+      "answer": "English Scrabble scores · no bonuses or blanks",
+      "questionNote": "",
+      "options": [],
+      "rows": [
+        [
+          "",
+          "COMB",
+          "10"
+        ],
+        [
+          "",
+          "BREAD",
+          "8"
+        ],
+        [
+          "",
+          "RADIO",
+          "6"
+        ],
+        [
+          "",
+          "NOTE",
+          "4"
+        ]
+      ],
+      "source": "https://hasbro-apac-eng.custhelp.com/app/answers/detail/a_id/976/~/what-is-the-total-face-value-of-all-the-scrabble-tiles%3F",
+      "attribution": "hasbro-apac-eng.custhelp.com",
+      "detail": "COMB has three tiles worth three each. RADIO gets just one extra point from D.",
+      "year": "",
+      "evidenceSources": [],
+      "rankingTitle": "English Scrabble scores · no bonuses or blanks",
+      "rankingDirection": "descending",
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "clue": "Rank these words by English Scrabble score without bonuses or blanks, highest first."
+    },
+    {
+      "type": "country-board",
+      "prompt": "Find up to 5 of 10 answers",
+      "answer": "Name five letters worth at least four points each in English Scrabble.",
+      "questionNote": "",
+      "options": [],
+      "rows": [
+        [
+          "",
+          "F",
+          ""
+        ],
+        [
+          "",
+          "H",
+          ""
+        ],
+        [
+          "",
+          "V",
+          ""
+        ],
+        [
+          "",
+          "W",
+          ""
+        ],
+        [
+          "",
+          "Y",
+          ""
+        ],
+        [
+          "",
+          "K",
+          ""
+        ],
+        [
+          "",
+          "J",
+          ""
+        ],
+        [
+          "",
+          "X",
+          ""
+        ],
+        [
+          "",
+          "Q",
+          ""
+        ],
+        [
+          "",
+          "Z",
+          ""
+        ]
+      ],
+      "source": "https://hasbro-apac-eng.custhelp.com/app/answers/detail/a_id/976/~/what-is-the-total-face-value-of-all-the-scrabble-tiles%3F",
+      "attribution": "hasbro-apac-eng.custhelp.com",
+      "detail": "F, H, V, W and Y are worth four. K scores five, J and X eight, Q and Z ten.",
+      "year": "",
+      "evidenceSources": [],
+      "boardLimit": 10,
+      "unrankedBoard": true,
+      "hideBoardValues": true,
+      "boardTitle": "Name five letters worth at least four points each in English Scrabble.",
+      "boardClues": [],
+      "boardContext": "",
+      "suggestions": "spelling",
+      "clue": "Name five letters worth at least four points each in English Scrabble."
+    }
+  ],
+  "guessNames": [
+    "F",
+    "H",
+    "V",
+    "W",
+    "Y",
+    "K",
+    "J",
+    "X",
+    "Q",
+    "Z",
+    "A",
+    "B",
+    "C",
+    "D",
+    "E",
+    "G",
+    "I",
+    "L",
+    "M",
+    "N",
+    "O",
+    "P",
+    "R",
+    "S",
+    "T",
+    "U"
+  ],
+  "aliases": {},
+  "reviewStatus": "Private trial; owner review pending",
+  "origin": "New sequence · editorial trial"
+}

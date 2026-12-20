@@ -1,0 +1,297 @@
+{
+  "id": "LOCAL-THEMES-MLB29",
+  "revision": 1,
+  "gameFamily": "mlb",
+  "theme": "The Twins from 2016 to 2026",
+  "entity": "player",
+  "entities": "players",
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "Which batting stat do these numbers show over the 2016–2026 regular seasons combined for the Minnesota Twins?",
+      "answer": "Home runs",
+      "questionNote": "",
+      "options": [
+        "Home runs",
+        "Stolen bases",
+        "Doubles",
+        "Walks"
+      ],
+      "rows": [
+        [
+          "",
+          "Ehire Adrianza",
+          "13"
+        ],
+        [
+          "",
+          "Eduardo Escobar",
+          "42"
+        ],
+        [
+          "",
+          "Byron Buxton",
+          "191"
+        ],
+        [
+          "",
+          "Ryan Jeffers",
+          "82"
+        ]
+      ],
+      "source": "https://statsapi.mlb.com/api/v1/stats?sportIds=1&gameType=R&limit=10000&playerPool=ALL&stats=byDateRange&group=hitting&startDate=2016-01-01&endDate=2026-12-31&teamId=142",
+      "attribution": "statsapi.mlb.com",
+      "detail": "Byron Buxton had 191, compared with 13 for Ehire Adrianza. All four totals use the same measure and scope.",
+      "year": "2025–2026",
+      "evidenceSources": [],
+      "hideRows": false,
+      "clue": "Which batting stat do these numbers show over the 2016–2026 regular seasons combined for the Minnesota Twins?"
+    },
+    {
+      "type": "choice",
+      "prompt": "Which pitching stat do these numbers show over the 2016–2026 regular seasons combined for the Minnesota Twins?",
+      "answer": "Saves",
+      "questionNote": "",
+      "options": [
+        "Saves",
+        "Wins",
+        "Starts",
+        "Losses"
+      ],
+      "rows": [
+        [
+          "",
+          "Kody Funderburk",
+          "3"
+        ],
+        [
+          "",
+          "Ryan Pressly",
+          "1"
+        ],
+        [
+          "",
+          "Jhoan Duran",
+          "74"
+        ],
+        [
+          "",
+          "Matt Belisle",
+          "9"
+        ]
+      ],
+      "source": "https://statsapi.mlb.com/api/v1/stats?sportIds=1&gameType=R&limit=10000&playerPool=ALL&stats=byDateRange&group=pitching&startDate=2016-01-01&endDate=2026-12-31&teamId=142",
+      "attribution": "statsapi.mlb.com",
+      "detail": "Jhoan Duran had 74, compared with 1 for Ryan Pressly. A reliever can finish a game without being credited with the win.",
+      "year": "2025–2026",
+      "evidenceSources": [],
+      "hideRows": false,
+      "clue": "Which pitching stat do these numbers show over the 2016–2026 regular seasons combined for the Minnesota Twins?"
+    },
+    {
+      "type": "odd-one-out",
+      "prompt": "Who had the fewest strikeouts over the 2016–2026 regular seasons combined for the Minnesota Twins?",
+      "answer": "Pablo López",
+      "questionNote": "",
+      "options": [],
+      "rows": [
+        [
+          "",
+          "Joe Ryan",
+          "878"
+        ],
+        [
+          "",
+          "José Berríos",
+          "779"
+        ],
+        [
+          "",
+          "Bailey Ober",
+          "700"
+        ],
+        [
+          "",
+          "Kyle Gibson",
+          "564"
+        ]
+      ],
+      "source": "https://statsapi.mlb.com/api/v1/stats?sportIds=1&gameType=R&limit=10000&playerPool=ALL&stats=byDateRange&group=pitching&startDate=2016-01-01&endDate=2026-12-31&teamId=142",
+      "attribution": "statsapi.mlb.com",
+      "detail": "Joe Ryan: 878; José Berríos: 779; Bailey Ober: 700; Kyle Gibson: 564; Pablo López: 505.",
+      "year": "2025–2026",
+      "evidenceSources": [],
+      "oddOut": {
+        "country": "Pablo López",
+        "flag": "",
+        "value": "505"
+      },
+      "oddThreshold": true,
+      "comparisonPrompt": "Who had the fewest strikeouts over the 2016–2026 regular seasons combined for the Minnesota Twins?",
+      "comparisonLabel": "Fewest",
+      "comparisonOrderLabel": "Highest to lowest",
+      "comparisonResult": "Joe Ryan: 878; José Berríos: 779; Bailey Ober: 700; Kyle Gibson: 564; Pablo López: 505.",
+      "clue": "Who had the fewest strikeouts over the 2016–2026 regular seasons combined for the Minnesota Twins?"
+    },
+    {
+      "type": "ranking",
+      "prompt": "Rank these performances by wins over the 2016–2026 regular seasons combined for the Minnesota Twins, most first.",
+      "answer": "Rank these performances by wins over the 2016–2026 regular seasons combined for the Minnesota Twins, most first.",
+      "questionNote": "",
+      "options": [],
+      "rows": [
+        [
+          "",
+          "José Berríos",
+          "55"
+        ],
+        [
+          "",
+          "Taylor Rogers",
+          "23"
+        ],
+        [
+          "",
+          "Trevor Hildenberger",
+          "9"
+        ],
+        [
+          "",
+          "Brandon Kintzler",
+          "2"
+        ]
+      ],
+      "source": "https://statsapi.mlb.com/api/v1/stats?sportIds=1&gameType=R&limit=10000&playerPool=ALL&stats=byDateRange&group=pitching&startDate=2016-01-01&endDate=2026-12-31&teamId=142",
+      "attribution": "statsapi.mlb.com",
+      "detail": "José Berríos led this group with 55. Brandon Kintzler had 2.",
+      "year": "",
+      "evidenceSources": [],
+      "rankingTitle": "",
+      "rankingDirection": "descending",
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "clue": "Rank these performances by wins over the 2016–2026 regular seasons combined for the Minnesota Twins, most first."
+    },
+    {
+      "type": "country-board",
+      "prompt": "Find up to 5 of 10 answers",
+      "clue": "Name five of the top 10 players by hits over the 2016–2026 regular seasons combined for the Minnesota Twins.",
+      "answer": "Name five of the top 10 players by hits over the 2016–2026 regular seasons combined for the Minnesota Twins.",
+      "boardTitle": "Name five of the top 10 players by hits over the 2016–2026 regular seasons combined for the Minnesota Twins.",
+      "questionNote": "",
+      "rows": [
+        [
+          "",
+          "Max Kepler",
+          "892",
+          1
+        ],
+        [
+          "",
+          "Jorge Polanco",
+          "844",
+          2
+        ],
+        [
+          "",
+          "Byron Buxton",
+          "835",
+          3
+        ],
+        [
+          "",
+          "Eddie Rosario",
+          "617",
+          4
+        ],
+        [
+          "",
+          "Miguel Sanó",
+          "510",
+          5
+        ],
+        [
+          "",
+          "Ryan Jeffers",
+          "473",
+          6
+        ],
+        [
+          "",
+          "Carlos Correa",
+          "459",
+          7
+        ],
+        [
+          "",
+          "Trevor Larnach",
+          "455",
+          8
+        ],
+        [
+          "",
+          "Luis Arraez",
+          "444",
+          9
+        ],
+        [
+          "",
+          "Joe Mauer",
+          "426",
+          10
+        ]
+      ],
+      "options": [],
+      "detail": "Max Kepler led with 892. The last spot was 426; Brian Dozier was next with 425.",
+      "year": "",
+      "boardLimit": 10,
+      "unrankedBoard": false,
+      "hideBoardValues": false,
+      "boardClues": [],
+      "boardContext": "",
+      "suggestions": "browse",
+      "askForDetail": [],
+      "source": "https://statsapi.mlb.com/api/v1/stats?sportIds=1&gameType=R&limit=10000&playerPool=ALL&stats=byDateRange&group=hitting&startDate=2016-01-01&endDate=2026-12-31&teamId=142",
+      "attribution": "statsapi.mlb.com",
+      "evidenceSources": []
+    }
+  ],
+  "guessNames": [
+    "Angel Sánchez",
+    "Billy Hamilton",
+    "Édgar González",
+    "Francisco Rodríguez",
+    "Jesús Sánchez",
+    "José Álvarez",
+    "José Suarez",
+    "Luis De Los Santos",
+    "Luis Marté",
+    "Miguel González",
+    "Ricardo Rodriguez"
+  ],
+  "aliases": {
+    "simpson": "chandler simpson",
+    "stewart": "sal stewart",
+    "harper": "bryce harper",
+    "turner": "trea turner",
+    "jose martinez": "jose a martinez",
+    "hamilton": "billy hamilton",
+    "howard": "ryan howard",
+    "graves": "danny graves",
+    "shaw": "jeff shaw",
+    "butler": "brett butler",
+    "murray": "eddie murray",
+    "nolan ryan": "nolan ryan jr",
+    "parker": "dave parker",
+    "dusty baker": "dusty baker jr"
+  },
+  "reviewStatus": "Private trial; owner review pending",
+  "origin": "New sequence · season tables",
+  "extraPhrases": [],
+  "literalAliases": {},
+  "$reviewCatalog": "catalogs/mlb.json"
+}

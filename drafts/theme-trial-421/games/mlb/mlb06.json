@@ -1,0 +1,285 @@
+{
+  "id": "LOCAL-THEMES-MLB06",
+  "revision": 1,
+  "gameFamily": "mlb",
+  "theme": "The 2021 MLB Season",
+  "entity": "player",
+  "entities": "players",
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "Which batting stat do these numbers show in the 2021 regular season?",
+      "answer": "Home runs",
+      "questionNote": "",
+      "options": [
+        "Home runs",
+        "Stolen bases",
+        "Doubles",
+        "Walks"
+      ],
+      "rows": [
+        [
+          "",
+          "Nathaniel Lowe",
+          "18"
+        ],
+        [
+          "",
+          "Paul Goldschmidt",
+          "31"
+        ],
+        [
+          "",
+          "Salvador Perez",
+          "48"
+        ],
+        [
+          "",
+          "David Fletcher",
+          "2"
+        ]
+      ],
+      "source": "https://statsapi.mlb.com/api/v1/stats?sportIds=1&gameType=R&limit=10000&playerPool=ALL&stats=season&group=hitting&season=2021",
+      "attribution": "statsapi.mlb.com",
+      "detail": "Salvador Perez had 48, compared with 2 for David Fletcher. All four totals use the same measure and scope.",
+      "year": "2025–2026",
+      "evidenceSources": [],
+      "hideRows": false,
+      "clue": "Which batting stat do these numbers show in the 2021 regular season?"
+    },
+    {
+      "type": "choice",
+      "prompt": "Which pitching stat do these numbers show in the 2021 regular season?",
+      "answer": "Starts",
+      "questionNote": "",
+      "options": [
+        "Starts",
+        "Wins",
+        "Saves",
+        "Losses"
+      ],
+      "rows": [
+        [
+          "",
+          "Ross Detwiler",
+          "5"
+        ],
+        [
+          "",
+          "Anthony Bass",
+          "1"
+        ],
+        [
+          "",
+          "Zack Littell",
+          "2"
+        ],
+        [
+          "",
+          "Lucas Luetge",
+          "1"
+        ]
+      ],
+      "source": "https://statsapi.mlb.com/api/v1/stats?sportIds=1&gameType=R&limit=10000&playerPool=ALL&stats=season&group=pitching&season=2021",
+      "attribution": "statsapi.mlb.com",
+      "detail": "Ross Detwiler had 5, compared with 1 for Anthony Bass. A rotation starter opens games; a reliever can appear more often without a start.",
+      "year": "2025–2026",
+      "evidenceSources": [],
+      "hideRows": false,
+      "clue": "Which pitching stat do these numbers show in the 2021 regular season?"
+    },
+    {
+      "type": "odd-one-out",
+      "prompt": "Who had the fewest strikeouts in the 2021 regular season?",
+      "answer": "Corbin Burnes",
+      "questionNote": "",
+      "options": [],
+      "rows": [
+        [
+          "",
+          "Robbie Ray",
+          "248"
+        ],
+        [
+          "",
+          "Zack Wheeler",
+          "247"
+        ],
+        [
+          "",
+          "Gerrit Cole",
+          "243"
+        ],
+        [
+          "",
+          "Max Scherzer",
+          "236"
+        ]
+      ],
+      "source": "https://statsapi.mlb.com/api/v1/stats?sportIds=1&gameType=R&limit=10000&playerPool=ALL&stats=season&group=pitching&season=2021",
+      "attribution": "statsapi.mlb.com",
+      "detail": "Robbie Ray: 248; Zack Wheeler: 247; Gerrit Cole: 243; Max Scherzer: 236; Corbin Burnes: 234.",
+      "year": "2025–2026",
+      "evidenceSources": [],
+      "oddOut": {
+        "country": "Corbin Burnes",
+        "flag": "",
+        "value": "234"
+      },
+      "oddThreshold": true,
+      "comparisonPrompt": "Who had the fewest strikeouts in the 2021 regular season?",
+      "comparisonLabel": "Fewest",
+      "comparisonOrderLabel": "Highest to lowest",
+      "comparisonResult": "Robbie Ray: 248; Zack Wheeler: 247; Gerrit Cole: 243; Max Scherzer: 236; Corbin Burnes: 234.",
+      "clue": "Who had the fewest strikeouts in the 2021 regular season?"
+    },
+    {
+      "type": "ranking",
+      "prompt": "Rank these performances by strikeouts in the 2021 regular season, most first.",
+      "answer": "Rank these performances by strikeouts in the 2021 regular season, most first.",
+      "questionNote": "",
+      "options": [],
+      "rows": [
+        [
+          "",
+          "Héctor Neris",
+          "98"
+        ],
+        [
+          "",
+          "Brad Boxberger",
+          "83"
+        ],
+        [
+          "",
+          "Lou Trivino III",
+          "67"
+        ],
+        [
+          "",
+          "Yusmeiro Petit",
+          "37"
+        ]
+      ],
+      "source": "https://statsapi.mlb.com/api/v1/stats?sportIds=1&gameType=R&limit=10000&playerPool=ALL&stats=season&group=pitching&season=2021",
+      "attribution": "statsapi.mlb.com",
+      "detail": "Héctor Neris led this group with 98. Yusmeiro Petit had 37.",
+      "year": "",
+      "evidenceSources": [],
+      "rankingTitle": "",
+      "rankingDirection": "descending",
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "clue": "Rank these performances by strikeouts in the 2021 regular season, most first."
+    },
+    {
+      "type": "country-board",
+      "prompt": "Find up to 5 of 8 answers",
+      "clue": "Name five of the top 8 players by doubles in the 2021 regular season.",
+      "answer": "Name five of the top 8 players by doubles in the 2021 regular season.",
+      "boardTitle": "Name five of the top 8 players by doubles in the 2021 regular season.",
+      "questionNote": "",
+      "rows": [
+        [
+          "",
+          "Bryce Harper",
+          "42",
+          1
+        ],
+        [
+          "",
+          "J.D. Martinez",
+          "42",
+          1
+        ],
+        [
+          "",
+          "Jeimer Candelario",
+          "42",
+          1
+        ],
+        [
+          "",
+          "Whit Merrifield",
+          "42",
+          1
+        ],
+        [
+          "",
+          "Tommy Edman",
+          "41",
+          5
+        ],
+        [
+          "",
+          "Ozzie Albies",
+          "40",
+          6
+        ],
+        [
+          "",
+          "Marcus Semien",
+          "39",
+          7
+        ],
+        [
+          "",
+          "Nick Castellanos",
+          "38",
+          8
+        ]
+      ],
+      "options": [],
+      "detail": "Bryce Harper led with 42. The last spot was 38; Cedric Mullins was next with 37.",
+      "year": "",
+      "boardLimit": 8,
+      "unrankedBoard": false,
+      "hideBoardValues": false,
+      "boardClues": [],
+      "boardContext": "",
+      "suggestions": "browse",
+      "askForDetail": [],
+      "source": "https://statsapi.mlb.com/api/v1/stats?sportIds=1&gameType=R&limit=10000&playerPool=ALL&stats=season&group=hitting&season=2021",
+      "attribution": "statsapi.mlb.com",
+      "evidenceSources": []
+    }
+  ],
+  "guessNames": [
+    "Angel Sánchez",
+    "Billy Hamilton",
+    "Édgar González",
+    "Francisco Rodríguez",
+    "Jesús Sánchez",
+    "José Álvarez",
+    "José Suarez",
+    "Luis De Los Santos",
+    "Luis Marté",
+    "Miguel González",
+    "Ricardo Rodriguez"
+  ],
+  "aliases": {
+    "simpson": "chandler simpson",
+    "stewart": "sal stewart",
+    "harper": "bryce harper",
+    "turner": "trea turner",
+    "jose martinez": "jose a martinez",
+    "hamilton": "billy hamilton",
+    "howard": "ryan howard",
+    "graves": "danny graves",
+    "shaw": "jeff shaw",
+    "butler": "brett butler",
+    "murray": "eddie murray",
+    "nolan ryan": "nolan ryan jr",
+    "parker": "dave parker",
+    "dusty baker": "dusty baker jr"
+  },
+  "reviewStatus": "Private trial; owner review pending",
+  "origin": "New sequence · season tables",
+  "extraPhrases": [],
+  "literalAliases": {},
+  "$reviewCatalog": "catalogs/mlb.json"
+}

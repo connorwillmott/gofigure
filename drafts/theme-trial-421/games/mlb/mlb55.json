@@ -1,0 +1,304 @@
+{
+  "id": "LOCAL-THEMES-MLB55",
+  "revision": 1,
+  "gameFamily": "mlb",
+  "theme": "The Angels from 2006 to 2016",
+  "entity": "player",
+  "entities": "players",
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "Which batting stat do these numbers show over the 2006–2016 regular seasons combined for the Los Angeles Angels?",
+      "answer": "Walks",
+      "questionNote": "",
+      "options": [
+        "Walks",
+        "Strikeouts",
+        "Home runs",
+        "Stolen bases"
+      ],
+      "rows": [
+        [
+          "",
+          "Mike Trout",
+          "477"
+        ],
+        [
+          "",
+          "Garret Anderson",
+          "94"
+        ],
+        [
+          "",
+          "Maicer Izturis",
+          "211"
+        ],
+        [
+          "",
+          "Gary Matthews Jr.",
+          "140"
+        ]
+      ],
+      "source": "https://statsapi.mlb.com/api/v1/stats?sportIds=1&gameType=R&limit=10000&playerPool=ALL&stats=byDateRange&group=hitting&startDate=2006-01-01&endDate=2016-12-31&teamId=108",
+      "attribution": "statsapi.mlb.com",
+      "detail": "Mike Trout had 477, compared with 94 for Garret Anderson. Patience and pitchers avoiding a dangerous hitter can both produce walks.",
+      "year": "2025–2026",
+      "evidenceSources": [],
+      "hideRows": false,
+      "clue": "Which batting stat do these numbers show over the 2006–2016 regular seasons combined for the Los Angeles Angels?"
+    },
+    {
+      "type": "choice",
+      "prompt": "Which pitching stat do these numbers show over the 2006–2016 regular seasons combined for the Los Angeles Angels?",
+      "answer": "Saves",
+      "questionNote": "",
+      "options": [
+        "Saves",
+        "Wins",
+        "Starts",
+        "Losses"
+      ],
+      "rows": [
+        [
+          "",
+          "Mike Morin",
+          "1"
+        ],
+        [
+          "",
+          "Francisco Rodríguez",
+          "149"
+        ],
+        [
+          "",
+          "Michael Kohn",
+          "2"
+        ],
+        [
+          "",
+          "Fernando Rodney",
+          "17"
+        ]
+      ],
+      "source": "https://statsapi.mlb.com/api/v1/stats?sportIds=1&gameType=R&limit=10000&playerPool=ALL&stats=byDateRange&group=pitching&startDate=2006-01-01&endDate=2016-12-31&teamId=108",
+      "attribution": "statsapi.mlb.com",
+      "detail": "Francisco Rodríguez had 149, compared with 1 for Mike Morin. A reliever can finish a game without being credited with the win.",
+      "year": "2025–2026",
+      "evidenceSources": [],
+      "hideRows": false,
+      "clue": "Which pitching stat do these numbers show over the 2006–2016 regular seasons combined for the Los Angeles Angels?"
+    },
+    {
+      "type": "odd-one-out",
+      "prompt": "Who had the fewest strikeouts over the 2006–2016 regular seasons combined for the Los Angeles Angels?",
+      "answer": "Garrett Richards",
+      "questionNote": "",
+      "options": [],
+      "rows": [
+        [
+          "",
+          "Jered Weaver",
+          "1,598"
+        ],
+        [
+          "",
+          "Ervin Santana",
+          "1,068"
+        ],
+        [
+          "",
+          "John Lackey",
+          "638"
+        ],
+        [
+          "",
+          "C.J. Wilson",
+          "622"
+        ]
+      ],
+      "source": "https://statsapi.mlb.com/api/v1/stats?sportIds=1&gameType=R&limit=10000&playerPool=ALL&stats=byDateRange&group=pitching&startDate=2006-01-01&endDate=2016-12-31&teamId=108",
+      "attribution": "statsapi.mlb.com",
+      "detail": "Jered Weaver: 1,598; Ervin Santana: 1,068; John Lackey: 638; C.J. Wilson: 622; Garrett Richards: 531.",
+      "year": "2025–2026",
+      "evidenceSources": [],
+      "oddOut": {
+        "country": "Garrett Richards",
+        "flag": "",
+        "value": "531"
+      },
+      "oddThreshold": true,
+      "comparisonPrompt": "Who had the fewest strikeouts over the 2006–2016 regular seasons combined for the Los Angeles Angels?",
+      "comparisonLabel": "Fewest",
+      "comparisonOrderLabel": "Highest to lowest",
+      "comparisonResult": "Jered Weaver: 1,598; Ervin Santana: 1,068; John Lackey: 638; C.J. Wilson: 622; Garrett Richards: 531.",
+      "clue": "Who had the fewest strikeouts over the 2006–2016 regular seasons combined for the Los Angeles Angels?"
+    },
+    {
+      "type": "ranking",
+      "prompt": "Rank these performances by wins over the 2006–2016 regular seasons combined for the Los Angeles Angels, most first.",
+      "answer": "Rank these performances by wins over the 2006–2016 regular seasons combined for the Los Angeles Angels, most first.",
+      "questionNote": "",
+      "options": [],
+      "rows": [
+        [
+          "",
+          "Jered Weaver",
+          "150"
+        ],
+        [
+          "",
+          "Darren Oliver",
+          "15"
+        ],
+        [
+          "",
+          "Jordan Walden",
+          "8"
+        ],
+        [
+          "",
+          "Jose Alvarez",
+          "5"
+        ]
+      ],
+      "source": "https://statsapi.mlb.com/api/v1/stats?sportIds=1&gameType=R&limit=10000&playerPool=ALL&stats=byDateRange&group=pitching&startDate=2006-01-01&endDate=2016-12-31&teamId=108",
+      "attribution": "statsapi.mlb.com",
+      "detail": "Jered Weaver led this group with 150. Jose Alvarez had 5.",
+      "year": "",
+      "evidenceSources": [],
+      "rankingTitle": "",
+      "rankingDirection": "descending",
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "clue": "Rank these performances by wins over the 2006–2016 regular seasons combined for the Los Angeles Angels, most first."
+    },
+    {
+      "type": "country-board",
+      "prompt": "Find up to 5 of 10 answers",
+      "clue": "Name five of the top 10 players by home runs over the 2006–2016 regular seasons combined for the Los Angeles Angels.",
+      "answer": "Name five of the top 10 players by home runs over the 2006–2016 regular seasons combined for the Los Angeles Angels.",
+      "boardTitle": "Name five of the top 10 players by home runs over the 2006–2016 regular seasons combined for the Los Angeles Angels.",
+      "questionNote": "",
+      "rows": [
+        [
+          "",
+          "Mike Trout",
+          "168",
+          1
+        ],
+        [
+          "",
+          "Albert Pujols",
+          "146",
+          2
+        ],
+        [
+          "",
+          "Torii Hunter",
+          "105",
+          3
+        ],
+        [
+          "",
+          "Vladimir Guerrero",
+          "102",
+          4
+        ],
+        [
+          "",
+          "Mark Trumbo",
+          "95",
+          5
+        ],
+        [
+          "",
+          "Mike Napoli",
+          "92",
+          6
+        ],
+        [
+          "",
+          "Kendrys Morales",
+          "79",
+          7
+        ],
+        [
+          "",
+          "Howie Kendrick",
+          "78",
+          8
+        ],
+        [
+          "",
+          "Juan Rivera",
+          "77",
+          9
+        ],
+        [
+          "",
+          "Kole Calhoun",
+          "69",
+          10
+        ]
+      ],
+      "options": [],
+      "detail": "Mike Trout led with 168. The last spot was 69; Erick Aybar was next with 48.",
+      "year": "",
+      "boardLimit": 10,
+      "unrankedBoard": false,
+      "hideBoardValues": false,
+      "boardClues": [],
+      "boardContext": "",
+      "suggestions": "browse",
+      "askForDetail": [],
+      "source": "https://statsapi.mlb.com/api/v1/stats?sportIds=1&gameType=R&limit=10000&playerPool=ALL&stats=byDateRange&group=hitting&startDate=2006-01-01&endDate=2016-12-31&teamId=108",
+      "attribution": "statsapi.mlb.com",
+      "evidenceSources": []
+    }
+  ],
+  "guessNames": [
+    "Angel Sánchez",
+    "Billy Hamilton",
+    "Bobby Cassevah",
+    "Édgar González",
+    "Francisco Rodriguez",
+    "Hisanori Takahashi",
+    "Jeremy Moore",
+    "Jesús Sánchez",
+    "José Álvarez",
+    "José Suarez",
+    "Luis De Los Santos",
+    "Luis Marté",
+    "Miguel González",
+    "Nick Gorneault",
+    "Ricardo Rodriguez",
+    "Robert Coello",
+    "Scott Cousins",
+    "Tommy Murphy"
+  ],
+  "aliases": {
+    "simpson": "chandler simpson",
+    "stewart": "sal stewart",
+    "harper": "bryce harper",
+    "turner": "trea turner",
+    "jose martinez": "jose a martinez",
+    "hamilton": "billy hamilton",
+    "howard": "ryan howard",
+    "graves": "danny graves",
+    "shaw": "jeff shaw",
+    "butler": "brett butler",
+    "murray": "eddie murray",
+    "nolan ryan": "nolan ryan jr",
+    "parker": "dave parker",
+    "dusty baker": "dusty baker jr"
+  },
+  "reviewStatus": "Private trial; owner review pending",
+  "origin": "New sequence · season tables",
+  "extraPhrases": [],
+  "literalAliases": {},
+  "$reviewCatalog": "catalogs/mlb.json"
+}

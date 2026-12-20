@@ -1,0 +1,564 @@
+{
+  "id": "LOCAL-COUNTRY58",
+  "revision": 2,
+  "gameFamily": "country",
+  "theme": "European Society",
+  "entity": "country",
+  "entities": "countries",
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "What do these numbers show for each country (2025)?",
+      "answer": "People aged 65 or older",
+      "questionNote": "",
+      "options": [
+        "People aged 65 or older",
+        "People under 15",
+        "Workers in farming",
+        "Annual population growth"
+      ],
+      "rows": [
+        [
+          "🇱🇺",
+          "Luxembourg",
+          "15.8%"
+        ],
+        [
+          "🇵🇹",
+          "Portugal",
+          "24.9%"
+        ],
+        [
+          "🇩🇰",
+          "Denmark",
+          "21.1%"
+        ],
+        [
+          "🇮🇪",
+          "Ireland",
+          "16.2%"
+        ],
+        [
+          "🇬🇷",
+          "Greece",
+          "24.4%"
+        ],
+        [
+          "🇦🇹",
+          "Austria",
+          "21.1%"
+        ],
+        [
+          "🇫🇮",
+          "Finland",
+          "24.2%"
+        ],
+        [
+          "🇸🇪",
+          "Sweden",
+          "20.9%"
+        ]
+      ],
+      "source": "https://data.worldbank.org/indicator/SP.POP.65UP.TO.ZS?end=2025&start=2025",
+      "attribution": "data.worldbank.org",
+      "detail": "Portugal has the highest figure in this sample; Luxembourg has the lowest. long lifespans and smaller recent generations.",
+      "year": "2025",
+      "evidenceSources": [],
+      "hideRows": false,
+      "clueSample": true,
+      "clue": "What do these numbers show for each country (2025)?",
+      "visibleRows": 4
+    },
+    {
+      "type": "choice",
+      "prompt": "What do these numbers show for each country (2021)?",
+      "answer": "Electricity from nuclear power",
+      "questionNote": "",
+      "options": [
+        "Electricity from nuclear power",
+        "Electricity from coal",
+        "Land covered by forests",
+        "Electricity from hydropower"
+      ],
+      "rows": [
+        [
+          "🇱🇺",
+          "Luxembourg",
+          "0.0%"
+        ],
+        [
+          "🇫🇮",
+          "Finland",
+          "32.7%"
+        ],
+        [
+          "🇩🇰",
+          "Denmark",
+          "0.0%"
+        ],
+        [
+          "🇮🇪",
+          "Ireland",
+          "0.0%"
+        ],
+        [
+          "🇵🇹",
+          "Portugal",
+          "0.0%"
+        ],
+        [
+          "🇬🇷",
+          "Greece",
+          "0.0%"
+        ],
+        [
+          "🇦🇹",
+          "Austria",
+          "0.0%"
+        ],
+        [
+          "🇸🇪",
+          "Sweden",
+          "30.8%"
+        ]
+      ],
+      "source": "https://data.worldbank.org/indicator/EG.ELC.NUCL.ZS?end=2021&start=2021",
+      "attribution": "data.worldbank.org",
+      "detail": "Finland has the highest figure in this sample; Luxembourg has the lowest. countries with major nuclear programs and countries without any operating reactors.",
+      "year": "2021",
+      "evidenceSources": [],
+      "hideRows": false,
+      "clueSample": true,
+      "clue": "What do these numbers show for each country (2021)?",
+      "visibleRows": 4
+    },
+    {
+      "type": "odd-one-out",
+      "prompt": "Four are EU members outside the euro area in December 2026. Which is the odd one out?",
+      "answer": "Four are EU members outside the euro area in December 2026.",
+      "questionNote": "",
+      "options": [],
+      "rows": [
+        [
+          "🇩🇰",
+          "Denmark",
+          "Fits"
+        ],
+        [
+          "🇭🇺",
+          "Hungary",
+          "Fits"
+        ],
+        [
+          "🇨🇿",
+          "Czech Republic (Czechia)",
+          "Fits"
+        ],
+        [
+          "🇸🇪",
+          "Sweden",
+          "Fits"
+        ]
+      ],
+      "source": "https://github.com/mledoze/countries",
+      "attribution": "github.com",
+      "detail": "Bulgaria adopted the euro in January 2026. Denmark still uses the krone.",
+      "year": "",
+      "evidenceSources": [
+        {
+          "url": "https://api.worldbank.org/v2/country?format=json&per_page=400",
+          "label": "api.worldbank.org · 2"
+        },
+        {
+          "url": "https://ourworldindata.org/grapher/population-with-un-projections",
+          "label": "ourworldindata.org · 3"
+        },
+        {
+          "url": "https://european-union.europa.eu/institutions-law-budget/euro/countries-using-euro_en",
+          "label": "european-union.europa.eu · 4"
+        },
+        {
+          "url": "https://enlargement.ec.europa.eu/enlargement-policy/history-enlargement-6-27-members_en",
+          "label": "enlargement.ec.europa.eu · 5"
+        }
+      ],
+      "oddOut": {
+        "country": "Bulgaria",
+        "flag": "🇧🇬",
+        "value": "Exception"
+      },
+      "oddRule": true,
+      "comparisonPrompt": "Four are EU members outside the euro area in December 2026. Which is the odd one out?",
+      "comparisonResult": "Bulgaria adopted the euro in January 2026. Denmark still uses the krone.",
+      "reviewRule": "",
+      "clue": "Four are EU members outside the euro area in December 2026. Which is the odd one out?"
+    },
+    {
+      "type": "country-board",
+      "prompt": "Find up to 5 of 10 answers",
+      "answer": "Largest EU countries by population in 2026",
+      "questionNote": "",
+      "options": [],
+      "rows": [
+        [
+          "🇩🇪",
+          "Germany",
+          "83,644,257 people",
+          1
+        ],
+        [
+          "🇫🇷",
+          "France",
+          "66,746,398 people",
+          2
+        ],
+        [
+          "🇮🇹",
+          "Italy",
+          "58,926,166 people",
+          3
+        ],
+        [
+          "🇪🇸",
+          "Spain",
+          "47,850,792 people",
+          4
+        ],
+        [
+          "🇵🇱",
+          "Poland",
+          "37,843,196 people",
+          5
+        ],
+        [
+          "🇷🇴",
+          "Romania",
+          "18,800,600 people",
+          6
+        ],
+        [
+          "🇳🇱",
+          "Netherlands",
+          "18,448,770 people",
+          7
+        ],
+        [
+          "🇧🇪",
+          "Belgium",
+          "11,774,647 people",
+          8
+        ],
+        [
+          "🇸🇪",
+          "Sweden",
+          "10,701,038 people",
+          9
+        ],
+        [
+          "🇨🇿",
+          "Czech Republic (Czechia)",
+          "10,527,784 people",
+          10
+        ]
+      ],
+      "source": "https://ourworldindata.org/grapher/population-with-un-projections",
+      "attribution": "ourworldindata.org",
+      "detail": "The Netherlands fits more people into a much smaller area than several of the countries below it. Portugal is next on this list.",
+      "year": "2026",
+      "evidenceSources": [],
+      "boardLimit": 10,
+      "unrankedBoard": false,
+      "hideBoardValues": false,
+      "boardTitle": "Name five of the ten most populous EU countries in 2026.",
+      "boardClues": [],
+      "boardContext": "",
+      "suggestions": "browse",
+      "yearInTitle": true,
+      "askForDetail": [
+        "congo",
+        "korea",
+        "virgin islands"
+      ],
+      "clue": "Name five of the ten most populous EU countries in 2026.",
+      "assistData": {
+        "geographySource": "https://unstats.un.org/unsd/methodology/m49/overview/",
+        "countries": {
+          "DE": {
+            "continent": "Europe"
+          },
+          "FR": {
+            "continent": "Europe"
+          },
+          "IT": {
+            "continent": "Europe"
+          },
+          "ES": {
+            "continent": "Europe"
+          },
+          "PL": {
+            "continent": "Europe"
+          },
+          "RO": {
+            "continent": "Europe"
+          },
+          "NL": {
+            "continent": "Europe"
+          },
+          "BE": {
+            "continent": "Europe"
+          },
+          "SE": {
+            "continent": "Europe"
+          },
+          "CZ": {
+            "continent": "Europe"
+          }
+        }
+      }
+    },
+    {
+      "type": "ranking",
+      "prompt": "Rank the countries by life expectancy at birth in 2024, longest first.",
+      "answer": "Life expectancy at birth",
+      "questionNote": "",
+      "options": [],
+      "rows": [
+        [
+          "🇮🇪",
+          "Ireland",
+          "83.0"
+        ],
+        [
+          "🇵🇹",
+          "Portugal",
+          "82.4"
+        ],
+        [
+          "🇬🇷",
+          "Greece",
+          "81.8"
+        ],
+        [
+          "🇧🇬",
+          "Bulgaria",
+          "75.8"
+        ]
+      ],
+      "source": "https://data.worldbank.org/indicator/SP.DYN.LE00.IN?end=2024&start=2024",
+      "attribution": "data.worldbank.org",
+      "detail": "Portugal comes in just ahead of Greece.",
+      "year": "",
+      "evidenceSources": [],
+      "rankingTitle": "Life expectancy at birth",
+      "rankingDirection": "descending",
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "clue": "Rank the countries by life expectancy at birth in 2024, longest first."
+    }
+  ],
+  "guessNames": [],
+  "aliases": {},
+  "reviewStatus": "Private trial; owner review pending",
+  "origin": "New sequence · World research",
+  "countryGames": {
+    "oddOneOut": {
+      "type": "odd-one-out",
+      "prompt": "Four are EU members outside the euro area in December 2026. Which is the odd one out?",
+      "answer": "Four are EU members outside the euro area in December 2026.",
+      "questionNote": "",
+      "options": [],
+      "rows": [
+        [
+          "🇩🇰",
+          "Denmark",
+          "Fits"
+        ],
+        [
+          "🇭🇺",
+          "Hungary",
+          "Fits"
+        ],
+        [
+          "🇨🇿",
+          "Czech Republic (Czechia)",
+          "Fits"
+        ],
+        [
+          "🇸🇪",
+          "Sweden",
+          "Fits"
+        ]
+      ],
+      "source": "https://github.com/mledoze/countries",
+      "attribution": "github.com",
+      "detail": "Bulgaria adopted the euro in January 2026. Denmark still uses the krone.",
+      "year": "",
+      "evidenceSources": [
+        {
+          "url": "https://api.worldbank.org/v2/country?format=json&per_page=400",
+          "label": "api.worldbank.org · 2"
+        },
+        {
+          "url": "https://ourworldindata.org/grapher/population-with-un-projections",
+          "label": "ourworldindata.org · 3"
+        },
+        {
+          "url": "https://european-union.europa.eu/institutions-law-budget/euro/countries-using-euro_en",
+          "label": "european-union.europa.eu · 4"
+        },
+        {
+          "url": "https://enlargement.ec.europa.eu/enlargement-policy/history-enlargement-6-27-members_en",
+          "label": "enlargement.ec.europa.eu · 5"
+        }
+      ],
+      "oddOut": {
+        "country": "Bulgaria",
+        "flag": "🇧🇬",
+        "value": "Exception"
+      },
+      "oddRule": true,
+      "comparisonPrompt": "Four are EU members outside the euro area in December 2026. Which is the odd one out?",
+      "comparisonResult": "Bulgaria adopted the euro in January 2026. Denmark still uses the krone.",
+      "reviewRule": "",
+      "clue": "Four are EU members outside the euro area in December 2026. Which is the odd one out?"
+    }
+  },
+  "countryAliases": {
+    "US": [
+      "U.S.",
+      "U.S.A.",
+      "U S of A",
+      "United States of America",
+      "USA"
+    ],
+    "GB": [
+      "U.K."
+    ],
+    "AE": [
+      "UAE",
+      "U.A.E.",
+      "Emirates"
+    ],
+    "KR": [
+      "ROK",
+      "S Korea",
+      "Republic of Korea"
+    ],
+    "KP": [
+      "DPRK",
+      "N Korea",
+      "D.P.R.K."
+    ],
+    "CN": [
+      "PRC",
+      "P.R.C."
+    ],
+    "CD": [
+      "D.R.C.",
+      "D.R. Congo",
+      "DRC",
+      "Congo Kinshasa",
+      "Democratic Republic of the Congo"
+    ],
+    "CG": [
+      "Congo Republic",
+      "Congo Brazzaville",
+      "Republic of Congo"
+    ],
+    "NL": [
+      "Holland",
+      "Netherlands"
+    ],
+    "NZ": [
+      "NZ",
+      "N.Z.",
+      "Aotearoa"
+    ],
+    "VN": [
+      "Viet Nam"
+    ],
+    "MM": [
+      "Burma"
+    ],
+    "BA": [
+      "Bosnia",
+      "Bosnia Herzegovina"
+    ],
+    "TL": [
+      "East Timor"
+    ],
+    "SZ": [
+      "Swaziland"
+    ],
+    "MK": [
+      "Macedonia",
+      "Republic of North Macedonia"
+    ],
+    "LA": [
+      "Lao PDR"
+    ],
+    "CZ": [
+      "Czech Republic",
+      "Czechia"
+    ],
+    "TT": [
+      "Trinidad and Tobago"
+    ],
+    "CF": [
+      "Central African Republic",
+      "C.A.R."
+    ],
+    "CI": [
+      "Côte d’Ivoire",
+      "Ivory Coast"
+    ],
+    "CV": [
+      "Cabo Verde"
+    ],
+    "DO": [
+      "Dominican Rep"
+    ],
+    "SA": [
+      "KSA"
+    ],
+    "ZA": [
+      "RSA"
+    ],
+    "BN": [
+      "Brunei Darussalam"
+    ],
+    "PG": [
+      "PNG"
+    ],
+    "TR": [
+      "Türkiye",
+      "Turkey"
+    ],
+    "KG": [
+      "Kyrgyz Republic"
+    ],
+    "TZ": [
+      "United Republic of Tanzania"
+    ],
+    "VA": [
+      "Holy See",
+      "Vatican"
+    ],
+    "BS": [
+      "Bahamas"
+    ],
+    "GM": [
+      "Gambia"
+    ],
+    "IE": [
+      "Republic of Ireland"
+    ],
+    "RU": [
+      "Russian Federation"
+    ]
+  }
+}

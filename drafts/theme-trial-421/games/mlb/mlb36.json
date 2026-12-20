@@ -1,0 +1,297 @@
+{
+  "id": "LOCAL-THEMES-MLB36",
+  "revision": 1,
+  "gameFamily": "mlb",
+  "theme": "The Mariners from 2016 to 2026",
+  "entity": "player",
+  "entities": "players",
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "Which batting stat do these numbers show over the 2016–2026 regular seasons combined for the Seattle Mariners?",
+      "answer": "Home runs",
+      "questionNote": "",
+      "options": [
+        "Home runs",
+        "Stolen bases",
+        "Doubles",
+        "Walks"
+      ],
+      "rows": [
+        [
+          "",
+          "Robinson Canó",
+          "72"
+        ],
+        [
+          "",
+          "Cal Raleigh",
+          "176"
+        ],
+        [
+          "",
+          "Jorge Polanco",
+          "42"
+        ],
+        [
+          "",
+          "Dee Strange-Gordon",
+          "7"
+        ]
+      ],
+      "source": "https://statsapi.mlb.com/api/v1/stats?sportIds=1&gameType=R&limit=10000&playerPool=ALL&stats=byDateRange&group=hitting&startDate=2016-01-01&endDate=2026-12-31&teamId=136",
+      "attribution": "statsapi.mlb.com",
+      "detail": "Cal Raleigh had 176, compared with 7 for Dee Strange-Gordon. All four totals use the same measure and scope.",
+      "year": "2025–2026",
+      "evidenceSources": [],
+      "hideRows": false,
+      "clue": "Which batting stat do these numbers show over the 2016–2026 regular seasons combined for the Seattle Mariners?"
+    },
+    {
+      "type": "choice",
+      "prompt": "Which pitching stat do these numbers show over the 2016–2026 regular seasons combined for the Seattle Mariners?",
+      "answer": "Starts",
+      "questionNote": "",
+      "options": [
+        "Starts",
+        "Wins",
+        "Saves",
+        "Losses"
+      ],
+      "rows": [
+        [
+          "",
+          "Erik Swanson",
+          "11"
+        ],
+        [
+          "",
+          "Logan Gilbert",
+          "178"
+        ],
+        [
+          "",
+          "Nick Vincent",
+          "1"
+        ],
+        [
+          "",
+          "Félix Hernández",
+          "84"
+        ]
+      ],
+      "source": "https://statsapi.mlb.com/api/v1/stats?sportIds=1&gameType=R&limit=10000&playerPool=ALL&stats=byDateRange&group=pitching&startDate=2016-01-01&endDate=2026-12-31&teamId=136",
+      "attribution": "statsapi.mlb.com",
+      "detail": "Logan Gilbert had 178, compared with 1 for Nick Vincent. A rotation starter opens games; a reliever can appear more often without a start.",
+      "year": "2025–2026",
+      "evidenceSources": [],
+      "hideRows": false,
+      "clue": "Which pitching stat do these numbers show over the 2016–2026 regular seasons combined for the Seattle Mariners?"
+    },
+    {
+      "type": "odd-one-out",
+      "prompt": "Who had the fewest strikeouts over the 2016–2026 regular seasons combined for the Seattle Mariners?",
+      "answer": "Bryan Woo",
+      "questionNote": "",
+      "options": [],
+      "rows": [
+        [
+          "",
+          "Logan Gilbert",
+          "1,089"
+        ],
+        [
+          "",
+          "George Kirby",
+          "769"
+        ],
+        [
+          "",
+          "Luis Castillo",
+          "719"
+        ],
+        [
+          "",
+          "Marco Gonzales",
+          "631"
+        ]
+      ],
+      "source": "https://statsapi.mlb.com/api/v1/stats?sportIds=1&gameType=R&limit=10000&playerPool=ALL&stats=byDateRange&group=pitching&startDate=2016-01-01&endDate=2026-12-31&teamId=136",
+      "attribution": "statsapi.mlb.com",
+      "detail": "Logan Gilbert: 1,089; George Kirby: 769; Luis Castillo: 719; Marco Gonzales: 631; Bryan Woo: 567.",
+      "year": "2025–2026",
+      "evidenceSources": [],
+      "oddOut": {
+        "country": "Bryan Woo",
+        "flag": "",
+        "value": "567"
+      },
+      "oddThreshold": true,
+      "comparisonPrompt": "Who had the fewest strikeouts over the 2016–2026 regular seasons combined for the Seattle Mariners?",
+      "comparisonLabel": "Fewest",
+      "comparisonOrderLabel": "Highest to lowest",
+      "comparisonResult": "Logan Gilbert: 1,089; George Kirby: 769; Luis Castillo: 719; Marco Gonzales: 631; Bryan Woo: 567.",
+      "clue": "Who had the fewest strikeouts over the 2016–2026 regular seasons combined for the Seattle Mariners?"
+    },
+    {
+      "type": "ranking",
+      "prompt": "Rank these performances by strikeouts over the 2016–2026 regular seasons combined for the Seattle Mariners, most first.",
+      "answer": "Rank these performances by strikeouts over the 2016–2026 regular seasons combined for the Seattle Mariners, most first.",
+      "questionNote": "",
+      "options": [],
+      "rows": [
+        [
+          "",
+          "Logan Gilbert",
+          "1,089"
+        ],
+        [
+          "",
+          "Andrés Muñoz",
+          "413"
+        ],
+        [
+          "",
+          "Erik Swanson",
+          "166"
+        ],
+        [
+          "",
+          "Anthony Misiewicz",
+          "86"
+        ]
+      ],
+      "source": "https://statsapi.mlb.com/api/v1/stats?sportIds=1&gameType=R&limit=10000&playerPool=ALL&stats=byDateRange&group=pitching&startDate=2016-01-01&endDate=2026-12-31&teamId=136",
+      "attribution": "statsapi.mlb.com",
+      "detail": "Logan Gilbert led this group with 1,089. Anthony Misiewicz had 86.",
+      "year": "",
+      "evidenceSources": [],
+      "rankingTitle": "",
+      "rankingDirection": "descending",
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "clue": "Rank these performances by strikeouts over the 2016–2026 regular seasons combined for the Seattle Mariners, most first."
+    },
+    {
+      "type": "country-board",
+      "prompt": "Find up to 5 of 10 answers",
+      "clue": "Name five of the top 10 players by runs batted in over the 2016–2026 regular seasons combined for the Seattle Mariners.",
+      "answer": "Name five of the top 10 players by runs batted in over the 2016–2026 regular seasons combined for the Seattle Mariners.",
+      "boardTitle": "Name five of the top 10 players by runs batted in over the 2016–2026 regular seasons combined for the Seattle Mariners.",
+      "questionNote": "",
+      "rows": [
+        [
+          "",
+          "Kyle Seager",
+          "469",
+          1
+        ],
+        [
+          "",
+          "Cal Raleigh",
+          "445",
+          2
+        ],
+        [
+          "",
+          "Julio Rodríguez",
+          "412",
+          3
+        ],
+        [
+          "",
+          "J.P. Crawford",
+          "366",
+          4
+        ],
+        [
+          "",
+          "Mitch Haniger",
+          "350",
+          5
+        ],
+        [
+          "",
+          "Nelson Cruz",
+          "321",
+          6
+        ],
+        [
+          "",
+          "Ty France",
+          "258",
+          7
+        ],
+        [
+          "",
+          "Robinson Canó",
+          "250",
+          8
+        ],
+        [
+          "",
+          "Eugenio Suárez",
+          "214",
+          9
+        ],
+        [
+          "",
+          "Dylan Moore",
+          "192",
+          10
+        ]
+      ],
+      "options": [],
+      "detail": "Kyle Seager led with 469. The last spot was 192; Randy Arozarena was next with 178.",
+      "year": "",
+      "boardLimit": 10,
+      "unrankedBoard": false,
+      "hideBoardValues": false,
+      "boardClues": [],
+      "boardContext": "",
+      "suggestions": "browse",
+      "askForDetail": [],
+      "source": "https://statsapi.mlb.com/api/v1/stats?sportIds=1&gameType=R&limit=10000&playerPool=ALL&stats=byDateRange&group=hitting&startDate=2016-01-01&endDate=2026-12-31&teamId=136",
+      "attribution": "statsapi.mlb.com",
+      "evidenceSources": []
+    }
+  ],
+  "guessNames": [
+    "Angel Sánchez",
+    "Billy Hamilton",
+    "Édgar González",
+    "Francisco Rodríguez",
+    "Jesús Sánchez",
+    "José Álvarez",
+    "José Suarez",
+    "Luis De Los Santos",
+    "Luis Marté",
+    "Miguel González",
+    "Ricardo Rodriguez"
+  ],
+  "aliases": {
+    "simpson": "chandler simpson",
+    "stewart": "sal stewart",
+    "harper": "bryce harper",
+    "turner": "trea turner",
+    "jose martinez": "jose a martinez",
+    "hamilton": "billy hamilton",
+    "howard": "ryan howard",
+    "graves": "danny graves",
+    "shaw": "jeff shaw",
+    "butler": "brett butler",
+    "murray": "eddie murray",
+    "nolan ryan": "nolan ryan jr",
+    "parker": "dave parker",
+    "dusty baker": "dusty baker jr"
+  },
+  "reviewStatus": "Private trial; owner review pending",
+  "origin": "New sequence · season tables",
+  "extraPhrases": [],
+  "literalAliases": {},
+  "$reviewCatalog": "catalogs/mlb.json"
+}

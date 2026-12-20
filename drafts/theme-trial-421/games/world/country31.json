@@ -1,0 +1,512 @@
+{
+  "id": "LOCAL-COUNTRY31",
+  "revision": 2,
+  "gameFamily": "country",
+  "theme": "Southeast Asia",
+  "entity": "country",
+  "entities": "countries",
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "What do these numbers show for each country (2025)?",
+      "answer": "Workers in industry",
+      "questionNote": "",
+      "options": [
+        "Workers in industry",
+        "People living in cities",
+        "Jobs in agriculture",
+        "People aged 65 and over"
+      ],
+      "rows": [
+        [
+          "🇧🇩",
+          "Bangladesh",
+          "18.0%"
+        ],
+        [
+          "🇻🇳",
+          "Vietnam",
+          "34.8%"
+        ],
+        [
+          "🇵🇭",
+          "Philippines",
+          "20.0%"
+        ],
+        [
+          "🇲🇾",
+          "Malaysia",
+          "26.0%"
+        ],
+        [
+          "🇰🇭",
+          "Cambodia",
+          "28.9%"
+        ],
+        [
+          "🇧🇳",
+          "Brunei",
+          "20.4%"
+        ],
+        [
+          "🇯🇵",
+          "Japan",
+          "23.2%"
+        ],
+        [
+          "🇰🇷",
+          "South Korea",
+          "23.4%"
+        ]
+      ],
+      "source": "https://data.worldbank.org/indicator/SL.IND.EMPL.ZS?end=2025&start=2025",
+      "attribution": "data.worldbank.org",
+      "detail": "Vietnam has the highest figure in this sample; Bangladesh has the lowest. manufacturing and construction hubs where industry still employs a large share of workers.",
+      "year": "2025",
+      "evidenceSources": [],
+      "hideRows": false,
+      "clueSample": true,
+      "clue": "What do these numbers show for each country (2025)?",
+      "visibleRows": 4
+    },
+    {
+      "type": "choice",
+      "prompt": "What do these numbers show for each country (2024)?",
+      "answer": "People using the internet",
+      "questionNote": "",
+      "options": [
+        "People using the internet",
+        "People under 15",
+        "Workers in farming",
+        "Forest cover"
+      ],
+      "rows": [
+        [
+          "🇧🇩",
+          "Bangladesh",
+          "53.4%"
+        ],
+        [
+          "🇲🇾",
+          "Malaysia",
+          "98.0%"
+        ],
+        [
+          "🇵🇭",
+          "Philippines",
+          "67.3%"
+        ],
+        [
+          "🇻🇳",
+          "Vietnam",
+          "84.2%"
+        ],
+        [
+          "🇰🇭",
+          "Cambodia",
+          "68.5%"
+        ],
+        [
+          "🇧🇳",
+          "Brunei",
+          "96.3%"
+        ],
+        [
+          "🇯🇵",
+          "Japan",
+          "85.5%"
+        ],
+        [
+          "🇰🇷",
+          "South Korea",
+          "97.9%"
+        ]
+      ],
+      "source": "https://data.worldbank.org/indicator/IT.NET.USER.ZS?end=2024&start=2024",
+      "attribution": "data.worldbank.org",
+      "detail": "Malaysia has the highest figure in this sample; Bangladesh has the lowest. places where nearly everyone is connected.",
+      "year": "2024",
+      "evidenceSources": [],
+      "hideRows": false,
+      "clueSample": true,
+      "clue": "What do these numbers show for each country (2024)?",
+      "visibleRows": 4
+    },
+    {
+      "type": "odd-one-out",
+      "prompt": "Four are island countries in Asia. Which is the odd one out?",
+      "answer": "Four are island countries in Asia.",
+      "questionNote": "",
+      "options": [],
+      "rows": [
+        [
+          "🇯🇵",
+          "Japan",
+          "Fits"
+        ],
+        [
+          "🇱🇰",
+          "Sri Lanka",
+          "Fits"
+        ],
+        [
+          "🇵🇭",
+          "Philippines",
+          "Fits"
+        ],
+        [
+          "🇲🇻",
+          "Maldives",
+          "Fits"
+        ]
+      ],
+      "source": "https://github.com/mledoze/countries",
+      "attribution": "github.com",
+      "detail": "Malaysia is partly on Borneo, but part is on the Asian mainland. The other four have no continental mainland.",
+      "year": "",
+      "evidenceSources": [
+        {
+          "url": "https://api.worldbank.org/v2/country?format=json&per_page=400",
+          "label": "api.worldbank.org · 2"
+        },
+        {
+          "url": "https://asean.org/the-founding-of-asean/",
+          "label": "asean.org · 3"
+        }
+      ],
+      "oddOut": {
+        "country": "Malaysia",
+        "flag": "🇲🇾",
+        "value": "Exception"
+      },
+      "oddRule": true,
+      "comparisonPrompt": "Four are island countries in Asia. Which is the odd one out?",
+      "comparisonResult": "Malaysia is partly on Borneo, but part is on the Asian mainland. The other four have no continental mainland.",
+      "reviewRule": "",
+      "clue": "Four are island countries in Asia. Which is the odd one out?"
+    },
+    {
+      "type": "country-board",
+      "prompt": "Find up to 5 of 5 answers",
+      "answer": "Founding members of ASEAN in 1967",
+      "questionNote": "",
+      "options": [],
+      "rows": [
+        [
+          "🇮🇩",
+          "Indonesia",
+          "287,886,782",
+          1
+        ],
+        [
+          "🇵🇭",
+          "Philippines",
+          "117,724,473",
+          2
+        ],
+        [
+          "🇹🇭",
+          "Thailand",
+          "71,559,619",
+          3
+        ],
+        [
+          "🇲🇾",
+          "Malaysia",
+          "36,385,116",
+          4
+        ],
+        [
+          "🇸🇬",
+          "Singapore",
+          "5,905,748",
+          5
+        ]
+      ],
+      "source": "https://asean.org/the-founding-of-asean/",
+      "attribution": "asean.org",
+      "detail": "The original five signed the Bangkok Declaration. Membership later more than doubled. Countries are shown in order of projected 2026 population.",
+      "year": "",
+      "evidenceSources": [
+        {
+          "url": "https://asean.org/forging-a-new-era-timor-leste-admitted-into-asean",
+          "label": "asean.org · 2"
+        },
+        {
+          "url": "https://ourworldindata.org/grapher/population-with-un-projections",
+          "label": "ourworldindata.org · 3"
+        }
+      ],
+      "boardLimit": 5,
+      "unrankedBoard": false,
+      "hideBoardValues": false,
+      "boardTitle": "Which five countries founded ASEAN in 1967?",
+      "boardClues": [],
+      "boardContext": "",
+      "suggestions": "browse",
+      "completeGroup": true,
+      "askForDetail": [
+        "congo",
+        "korea",
+        "virgin islands"
+      ],
+      "clue": "Which five countries founded ASEAN in 1967?",
+      "assistData": {
+        "geographySource": "https://unstats.un.org/unsd/methodology/m49/overview/",
+        "countries": {
+          "ID": {
+            "continent": "Asia"
+          },
+          "PH": {
+            "continent": "Asia"
+          },
+          "TH": {
+            "continent": "Asia"
+          },
+          "MY": {
+            "continent": "Asia"
+          },
+          "SG": {
+            "continent": "Asia"
+          }
+        }
+      }
+    },
+    {
+      "type": "ranking",
+      "prompt": "Order the countries by the location of their capitals, north to south.",
+      "answer": "Capital latitude · north to south",
+      "questionNote": "",
+      "options": [],
+      "rows": [
+        [
+          "🇲🇲",
+          "Myanmar (Burma)",
+          "21.9"
+        ],
+        [
+          "🇻🇳",
+          "Vietnam",
+          "21.0"
+        ],
+        [
+          "🇱🇦",
+          "Laos",
+          "18.6"
+        ],
+        [
+          "🇰🇭",
+          "Cambodia",
+          "11.6"
+        ]
+      ],
+      "source": "https://api.worldbank.org/v2/country?format=json&per_page=400",
+      "attribution": "api.worldbank.org",
+      "detail": "The capitals are Naypyidaw, Hanoi, Vientiane and Phnom Penh, in that order.",
+      "year": "",
+      "evidenceSources": [],
+      "rankingTitle": "Capital latitude · north to south",
+      "rankingDirection": "descending",
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "clue": "Order the countries by the location of their capitals, north to south."
+    }
+  ],
+  "guessNames": [],
+  "aliases": {},
+  "reviewStatus": "Private trial; owner review pending",
+  "origin": "New sequence · World research",
+  "countryGames": {
+    "oddOneOut": {
+      "type": "odd-one-out",
+      "prompt": "Four are island countries in Asia. Which is the odd one out?",
+      "answer": "Four are island countries in Asia.",
+      "questionNote": "",
+      "options": [],
+      "rows": [
+        [
+          "🇯🇵",
+          "Japan",
+          "Fits"
+        ],
+        [
+          "🇱🇰",
+          "Sri Lanka",
+          "Fits"
+        ],
+        [
+          "🇵🇭",
+          "Philippines",
+          "Fits"
+        ],
+        [
+          "🇲🇻",
+          "Maldives",
+          "Fits"
+        ]
+      ],
+      "source": "https://github.com/mledoze/countries",
+      "attribution": "github.com",
+      "detail": "Malaysia is partly on Borneo, but part is on the Asian mainland. The other four have no continental mainland.",
+      "year": "",
+      "evidenceSources": [
+        {
+          "url": "https://api.worldbank.org/v2/country?format=json&per_page=400",
+          "label": "api.worldbank.org · 2"
+        },
+        {
+          "url": "https://asean.org/the-founding-of-asean/",
+          "label": "asean.org · 3"
+        }
+      ],
+      "oddOut": {
+        "country": "Malaysia",
+        "flag": "🇲🇾",
+        "value": "Exception"
+      },
+      "oddRule": true,
+      "comparisonPrompt": "Four are island countries in Asia. Which is the odd one out?",
+      "comparisonResult": "Malaysia is partly on Borneo, but part is on the Asian mainland. The other four have no continental mainland.",
+      "reviewRule": "",
+      "clue": "Four are island countries in Asia. Which is the odd one out?"
+    }
+  },
+  "countryAliases": {
+    "US": [
+      "U.S.",
+      "U.S.A.",
+      "U S of A",
+      "United States of America",
+      "USA"
+    ],
+    "GB": [
+      "U.K."
+    ],
+    "AE": [
+      "UAE",
+      "U.A.E.",
+      "Emirates"
+    ],
+    "KR": [
+      "ROK",
+      "S Korea",
+      "Republic of Korea"
+    ],
+    "KP": [
+      "DPRK",
+      "N Korea",
+      "D.P.R.K."
+    ],
+    "CN": [
+      "PRC",
+      "P.R.C."
+    ],
+    "CD": [
+      "D.R.C.",
+      "D.R. Congo",
+      "DRC",
+      "Congo Kinshasa",
+      "Democratic Republic of the Congo"
+    ],
+    "CG": [
+      "Congo Republic",
+      "Congo Brazzaville",
+      "Republic of Congo"
+    ],
+    "NL": [
+      "Holland",
+      "Netherlands"
+    ],
+    "NZ": [
+      "NZ",
+      "N.Z.",
+      "Aotearoa"
+    ],
+    "VN": [
+      "Viet Nam"
+    ],
+    "MM": [
+      "Burma"
+    ],
+    "BA": [
+      "Bosnia",
+      "Bosnia Herzegovina"
+    ],
+    "TL": [
+      "East Timor"
+    ],
+    "SZ": [
+      "Swaziland"
+    ],
+    "MK": [
+      "Macedonia",
+      "Republic of North Macedonia"
+    ],
+    "LA": [
+      "Lao PDR"
+    ],
+    "CZ": [
+      "Czech Republic",
+      "Czechia"
+    ],
+    "TT": [
+      "Trinidad and Tobago"
+    ],
+    "CF": [
+      "Central African Republic",
+      "C.A.R."
+    ],
+    "CI": [
+      "Côte d’Ivoire",
+      "Ivory Coast"
+    ],
+    "CV": [
+      "Cabo Verde"
+    ],
+    "DO": [
+      "Dominican Rep"
+    ],
+    "SA": [
+      "KSA"
+    ],
+    "ZA": [
+      "RSA"
+    ],
+    "BN": [
+      "Brunei Darussalam"
+    ],
+    "PG": [
+      "PNG"
+    ],
+    "TR": [
+      "Türkiye",
+      "Turkey"
+    ],
+    "KG": [
+      "Kyrgyz Republic"
+    ],
+    "TZ": [
+      "United Republic of Tanzania"
+    ],
+    "VA": [
+      "Holy See",
+      "Vatican"
+    ],
+    "BS": [
+      "Bahamas"
+    ],
+    "GM": [
+      "Gambia"
+    ],
+    "IE": [
+      "Republic of Ireland"
+    ],
+    "RU": [
+      "Russian Federation"
+    ]
+  }
+}

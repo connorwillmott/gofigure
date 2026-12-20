@@ -1,0 +1,309 @@
+{
+  "id": "LOCAL-THEMES-MLB59",
+  "revision": 1,
+  "gameFamily": "mlb",
+  "theme": "The Twins from 2006 to 2016",
+  "entity": "player",
+  "entities": "players",
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "Which batting stat do these numbers show over the 2006–2016 regular seasons combined for the Minnesota Twins?",
+      "answer": "Home runs",
+      "questionNote": "",
+      "options": [
+        "Home runs",
+        "Stolen bases",
+        "Doubles",
+        "Walks"
+      ],
+      "rows": [
+        [
+          "",
+          "Danny Valencia",
+          "24"
+        ],
+        [
+          "",
+          "Josh Willingham",
+          "61"
+        ],
+        [
+          "",
+          "Nick Punto",
+          "6"
+        ],
+        [
+          "",
+          "Justin Morneau",
+          "176"
+        ]
+      ],
+      "source": "https://statsapi.mlb.com/api/v1/stats?sportIds=1&gameType=R&limit=10000&playerPool=ALL&stats=byDateRange&group=hitting&startDate=2006-01-01&endDate=2016-12-31&teamId=142",
+      "attribution": "statsapi.mlb.com",
+      "detail": "Justin Morneau had 176, compared with 6 for Nick Punto. All four totals use the same measure and scope.",
+      "year": "2025–2026",
+      "evidenceSources": [],
+      "hideRows": false,
+      "clue": "Which batting stat do these numbers show over the 2006–2016 regular seasons combined for the Minnesota Twins?"
+    },
+    {
+      "type": "choice",
+      "prompt": "Which pitching stat do these numbers show over the 2006–2016 regular seasons combined for the Minnesota Twins?",
+      "answer": "Saves",
+      "questionNote": "",
+      "options": [
+        "Saves",
+        "Wins",
+        "Starts",
+        "Losses"
+      ],
+      "rows": [
+        [
+          "",
+          "Jared Burton",
+          "10"
+        ],
+        [
+          "",
+          "Casey Fien",
+          "1"
+        ],
+        [
+          "",
+          "Joe Nathan",
+          "173"
+        ],
+        [
+          "",
+          "Craig Breslow",
+          "1"
+        ]
+      ],
+      "source": "https://statsapi.mlb.com/api/v1/stats?sportIds=1&gameType=R&limit=10000&playerPool=ALL&stats=byDateRange&group=pitching&startDate=2006-01-01&endDate=2016-12-31&teamId=142",
+      "attribution": "statsapi.mlb.com",
+      "detail": "Joe Nathan had 173, compared with 1 for Casey Fien. A reliever can finish a game without being credited with the win.",
+      "year": "2025–2026",
+      "evidenceSources": [],
+      "hideRows": false,
+      "clue": "Which pitching stat do these numbers show over the 2006–2016 regular seasons combined for the Minnesota Twins?"
+    },
+    {
+      "type": "odd-one-out",
+      "prompt": "Who had the fewest strikeouts over the 2006–2016 regular seasons combined for the Minnesota Twins?",
+      "answer": "Brian Duensing",
+      "questionNote": "",
+      "options": [],
+      "rows": [
+        [
+          "",
+          "Francisco Liriano",
+          "755"
+        ],
+        [
+          "",
+          "Scott Baker",
+          "738"
+        ],
+        [
+          "",
+          "Glen Perkins",
+          "502"
+        ],
+        [
+          "",
+          "Johan Santana",
+          "480"
+        ]
+      ],
+      "source": "https://statsapi.mlb.com/api/v1/stats?sportIds=1&gameType=R&limit=10000&playerPool=ALL&stats=byDateRange&group=pitching&startDate=2006-01-01&endDate=2016-12-31&teamId=142",
+      "attribution": "statsapi.mlb.com",
+      "detail": "Francisco Liriano: 755; Scott Baker: 738; Glen Perkins: 502; Johan Santana: 480; Brian Duensing: 428.",
+      "year": "2025–2026",
+      "evidenceSources": [],
+      "oddOut": {
+        "country": "Brian Duensing",
+        "flag": "",
+        "value": "428"
+      },
+      "oddThreshold": true,
+      "comparisonPrompt": "Who had the fewest strikeouts over the 2006–2016 regular seasons combined for the Minnesota Twins?",
+      "comparisonLabel": "Fewest",
+      "comparisonOrderLabel": "Highest to lowest",
+      "comparisonResult": "Francisco Liriano: 755; Scott Baker: 738; Glen Perkins: 502; Johan Santana: 480; Brian Duensing: 428.",
+      "clue": "Who had the fewest strikeouts over the 2006–2016 regular seasons combined for the Minnesota Twins?"
+    },
+    {
+      "type": "ranking",
+      "prompt": "Rank these performances by wins over the 2006–2016 regular seasons combined for the Minnesota Twins, most first.",
+      "answer": "Rank these performances by wins over the 2006–2016 regular seasons combined for the Minnesota Twins, most first.",
+      "questionNote": "",
+      "options": [],
+      "rows": [
+        [
+          "",
+          "Scott Baker",
+          "60"
+        ],
+        [
+          "",
+          "Jesse Crain",
+          "18"
+        ],
+        [
+          "",
+          "Juan Rincon",
+          "8"
+        ],
+        [
+          "",
+          "Jose Mijares",
+          "3"
+        ]
+      ],
+      "source": "https://statsapi.mlb.com/api/v1/stats?sportIds=1&gameType=R&limit=10000&playerPool=ALL&stats=byDateRange&group=pitching&startDate=2006-01-01&endDate=2016-12-31&teamId=142",
+      "attribution": "statsapi.mlb.com",
+      "detail": "Scott Baker led this group with 60. Jose Mijares had 3.",
+      "year": "",
+      "evidenceSources": [],
+      "rankingTitle": "",
+      "rankingDirection": "descending",
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "clue": "Rank these performances by wins over the 2006–2016 regular seasons combined for the Minnesota Twins, most first."
+    },
+    {
+      "type": "country-board",
+      "prompt": "Find up to 5 of 10 answers",
+      "clue": "Name five of the top 10 players by hits over the 2006–2016 regular seasons combined for the Minnesota Twins.",
+      "answer": "Name five of the top 10 players by hits over the 2006–2016 regular seasons combined for the Minnesota Twins.",
+      "boardTitle": "Name five of the top 10 players by hits over the 2006–2016 regular seasons combined for the Minnesota Twins.",
+      "questionNote": "",
+      "rows": [
+        [
+          "",
+          "Joe Mauer",
+          "1,649",
+          1
+        ],
+        [
+          "",
+          "Justin Morneau",
+          "1,101",
+          2
+        ],
+        [
+          "",
+          "Michael Cuddyer",
+          "848",
+          3
+        ],
+        [
+          "",
+          "Jason Kubel",
+          "711",
+          4
+        ],
+        [
+          "",
+          "Denard Span",
+          "669",
+          5
+        ],
+        [
+          "",
+          "Brian Dozier",
+          "668",
+          6
+        ],
+        [
+          "",
+          "Trevor Plouffe",
+          "651",
+          7
+        ],
+        [
+          "",
+          "Delmon Young",
+          "530",
+          8
+        ],
+        [
+          "",
+          "Nick Punto",
+          "470",
+          9
+        ],
+        [
+          "",
+          "Torii Hunter",
+          "452",
+          10
+        ]
+      ],
+      "options": [],
+      "detail": "Joe Mauer led with 1,649. The last spot was 452; Alexi Casilla was next with 395.",
+      "year": "",
+      "boardLimit": 10,
+      "unrankedBoard": false,
+      "hideBoardValues": false,
+      "boardClues": [],
+      "boardContext": "",
+      "suggestions": "browse",
+      "askForDetail": [],
+      "source": "https://statsapi.mlb.com/api/v1/stats?sportIds=1&gameType=R&limit=10000&playerPool=ALL&stats=byDateRange&group=hitting&startDate=2006-01-01&endDate=2016-12-31&teamId=142",
+      "attribution": "statsapi.mlb.com",
+      "evidenceSources": []
+    }
+  ],
+  "guessNames": [
+    "Alex Burnett",
+    "Angel Sánchez",
+    "Billy Hamilton",
+    "Brian Dinkelman",
+    "Dusty Hughes",
+    "Édgar González",
+    "Erik Komatsu",
+    "Francisco Rodríguez",
+    "Jesús Sánchez",
+    "Jim Hoey",
+    "Joe Benson",
+    "José Álvarez",
+    "José Suarez",
+    "Josh Rabe",
+    "Luis De Los Santos",
+    "Luis Marté",
+    "Luke Hughes",
+    "Miguel González",
+    "Rene Tosoni",
+    "Ricardo Rodriguez",
+    "Tommy Watkins",
+    "Tsuyoshi Nishioka",
+    "Willie Eyre"
+  ],
+  "aliases": {
+    "simpson": "chandler simpson",
+    "stewart": "sal stewart",
+    "harper": "bryce harper",
+    "turner": "trea turner",
+    "jose martinez": "jose a martinez",
+    "hamilton": "billy hamilton",
+    "howard": "ryan howard",
+    "graves": "danny graves",
+    "shaw": "jeff shaw",
+    "butler": "brett butler",
+    "murray": "eddie murray",
+    "nolan ryan": "nolan ryan jr",
+    "parker": "dave parker",
+    "dusty baker": "dusty baker jr"
+  },
+  "reviewStatus": "Private trial; owner review pending",
+  "origin": "New sequence · season tables",
+  "extraPhrases": [],
+  "literalAliases": {},
+  "$reviewCatalog": "catalogs/mlb.json"
+}

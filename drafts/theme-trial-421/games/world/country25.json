@@ -1,0 +1,517 @@
+{
+  "id": "LOCAL-COUNTRY25",
+  "revision": 2,
+  "gameFamily": "country",
+  "theme": "The Gulf Region",
+  "entity": "country",
+  "entities": "countries",
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "What do these numbers show for each country (2024)?",
+      "answer": "Greenhouse gases per person in tonnes of CO₂ equivalent",
+      "questionNote": "",
+      "options": [
+        "Greenhouse gases per person in tonnes of CO₂ equivalent",
+        "Births per 1,000 people",
+        "Mean annual temperature in °C",
+        "People per household"
+      ],
+      "rows": [
+        [
+          "🇵🇰",
+          "Pakistan",
+          "2.1"
+        ],
+        [
+          "🇶🇦",
+          "Qatar",
+          "56.9"
+        ],
+        [
+          "🇴🇲",
+          "Oman",
+          "25.0"
+        ],
+        [
+          "🇮🇷",
+          "Iran",
+          "11.5"
+        ],
+        [
+          "🇮🇶",
+          "Iraq",
+          "9.0"
+        ],
+        [
+          "🇪🇬",
+          "Egypt",
+          "3.3"
+        ],
+        [
+          "🇹🇷",
+          "Turkey (Türkiye)",
+          "6.8"
+        ],
+        [
+          "🇯🇴",
+          "Jordan",
+          "3.0"
+        ]
+      ],
+      "source": "https://data.worldbank.org/indicator/EN.GHG.ALL.PC.CE.AR5?end=2024&start=2024",
+      "attribution": "data.worldbank.org",
+      "detail": "Qatar has the highest figure in this sample; Pakistan has the lowest. oil and gas production in countries with relatively few residents.",
+      "year": "2024",
+      "evidenceSources": [],
+      "hideRows": false,
+      "clueSample": true,
+      "clue": "What do these numbers show for each country (2024)?",
+      "visibleRows": 4
+    },
+    {
+      "type": "choice",
+      "prompt": "What do these numbers show for each country (2024)?",
+      "answer": "People with electricity at home",
+      "questionNote": "",
+      "options": [
+        "People with electricity at home",
+        "People living in cities",
+        "Adults with a degree",
+        "Workers in service jobs"
+      ],
+      "rows": [
+        [
+          "🇵🇰",
+          "Pakistan",
+          "95.7%"
+        ],
+        [
+          "🇯🇴",
+          "Jordan",
+          "100.0%"
+        ],
+        [
+          "🇶🇦",
+          "Qatar",
+          "100.0%"
+        ],
+        [
+          "🇴🇲",
+          "Oman",
+          "100.0%"
+        ],
+        [
+          "🇮🇷",
+          "Iran",
+          "100.0%"
+        ],
+        [
+          "🇮🇶",
+          "Iraq",
+          "100.0%"
+        ],
+        [
+          "🇪🇬",
+          "Egypt",
+          "100.0%"
+        ],
+        [
+          "🇹🇷",
+          "Turkey (Türkiye)",
+          "100.0%"
+        ]
+      ],
+      "source": "https://data.worldbank.org/indicator/EG.ELC.ACCS.ZS?end=2024&start=2024",
+      "attribution": "data.worldbank.org",
+      "detail": "Jordan has the highest figure in this sample; Pakistan has the lowest. places where even rural homes are connected.",
+      "year": "2024",
+      "evidenceSources": [],
+      "hideRows": false,
+      "clueSample": true,
+      "clue": "What do these numbers show for each country (2024)?",
+      "visibleRows": 4
+    },
+    {
+      "type": "odd-one-out",
+      "prompt": "Four have a coast on the Arabian Sea or one of its gulfs. Which is the odd one out?",
+      "answer": "Four have a coast on the Arabian Sea or one of its gulfs.",
+      "questionNote": "",
+      "options": [],
+      "rows": [
+        [
+          "🇮🇳",
+          "India",
+          "Fits"
+        ],
+        [
+          "🇵🇰",
+          "Pakistan",
+          "Fits"
+        ],
+        [
+          "🇮🇷",
+          "Iran",
+          "Fits"
+        ],
+        [
+          "🇴🇲",
+          "Oman",
+          "Fits"
+        ]
+      ],
+      "source": "https://github.com/mledoze/countries",
+      "attribution": "github.com",
+      "detail": "Jordan has a short coastline on the Gulf of Aqaba, an arm of the Red Sea. Iran faces the Gulf of Oman.",
+      "year": "",
+      "evidenceSources": [
+        {
+          "url": "https://api.worldbank.org/v2/country?format=json&per_page=400",
+          "label": "api.worldbank.org · 2"
+        },
+        {
+          "url": "https://www.gcc-sg.org/en/AboutUs/Pages/PrimaryLaw.aspx",
+          "label": "gcc-sg.org · 3"
+        }
+      ],
+      "oddOut": {
+        "country": "Jordan",
+        "flag": "🇯🇴",
+        "value": "Exception"
+      },
+      "oddRule": true,
+      "comparisonPrompt": "Four have a coast on the Arabian Sea or one of its gulfs. Which is the odd one out?",
+      "comparisonResult": "Jordan has a short coastline on the Gulf of Aqaba, an arm of the Red Sea. Iran faces the Gulf of Oman.",
+      "reviewRule": "",
+      "clue": "Four have a coast on the Arabian Sea or one of its gulfs. Which is the odd one out?"
+    },
+    {
+      "type": "country-board",
+      "prompt": "Find up to 5 of 6 answers",
+      "answer": "Countries in the Gulf Cooperation Council",
+      "questionNote": "",
+      "options": [],
+      "rows": [
+        [
+          "🇸🇦",
+          "Saudi Arabia",
+          "35,165,789",
+          1
+        ],
+        [
+          "🇦🇪",
+          "United Arab Emirates",
+          "11,574,684",
+          2
+        ],
+        [
+          "🇴🇲",
+          "Oman",
+          "5,671,455",
+          3
+        ],
+        [
+          "🇰🇼",
+          "Kuwait",
+          "5,102,771",
+          4
+        ],
+        [
+          "🇶🇦",
+          "Qatar",
+          "3,173,568",
+          5
+        ],
+        [
+          "🇧🇭",
+          "Bahrain",
+          "1,675,573",
+          6
+        ]
+      ],
+      "source": "https://www.gcc-sg.org/en/AboutUs/Pages/PrimaryLaw.aspx",
+      "attribution": "gcc-sg.org",
+      "detail": "Iraq and Iran have Gulf coastlines but neither belongs to the council. Countries are shown in order of projected 2026 population.",
+      "year": "",
+      "evidenceSources": [
+        {
+          "url": "https://ourworldindata.org/grapher/population-with-un-projections",
+          "label": "ourworldindata.org · 2"
+        }
+      ],
+      "boardLimit": 6,
+      "unrankedBoard": false,
+      "hideBoardValues": false,
+      "boardTitle": "Name five of the six countries in the Gulf Cooperation Council.",
+      "boardClues": [],
+      "boardContext": "",
+      "suggestions": "browse",
+      "completeGroup": true,
+      "askForDetail": [
+        "congo",
+        "korea",
+        "virgin islands"
+      ],
+      "clue": "Name five of the six countries in the Gulf Cooperation Council.",
+      "assistData": {
+        "geographySource": "https://unstats.un.org/unsd/methodology/m49/overview/",
+        "countries": {
+          "SA": {
+            "continent": "Asia"
+          },
+          "AE": {
+            "continent": "Asia"
+          },
+          "OM": {
+            "continent": "Asia"
+          },
+          "KW": {
+            "continent": "Asia"
+          },
+          "QA": {
+            "continent": "Asia"
+          },
+          "BH": {
+            "continent": "Asia"
+          }
+        }
+      }
+    },
+    {
+      "type": "ranking",
+      "prompt": "Rank the countries by the share of electricity generated from natural gas in 2024, highest first.",
+      "answer": "Electricity from natural gas",
+      "questionNote": "",
+      "options": [],
+      "rows": [
+        [
+          "🇩🇿",
+          "Algeria",
+          "99.0%"
+        ],
+        [
+          "🇪🇬",
+          "Egypt",
+          "76.9%"
+        ],
+        [
+          "🇵🇰",
+          "Pakistan",
+          "30.6%"
+        ],
+        [
+          "🇹🇷",
+          "Turkey (Türkiye)",
+          "18.9%"
+        ]
+      ],
+      "source": "https://data.worldbank.org/indicator/EG.ELC.NGAS.ZS?end=2024&start=2024",
+      "attribution": "data.worldbank.org",
+      "detail": "Egypt comes in just ahead of Pakistan.",
+      "year": "",
+      "evidenceSources": [],
+      "rankingTitle": "Electricity from natural gas",
+      "rankingDirection": "descending",
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "clue": "Rank the countries by the share of electricity generated from natural gas in 2024, highest first."
+    }
+  ],
+  "guessNames": [],
+  "aliases": {},
+  "reviewStatus": "Private trial; owner review pending",
+  "origin": "New sequence · World research",
+  "countryGames": {
+    "oddOneOut": {
+      "type": "odd-one-out",
+      "prompt": "Four have a coast on the Arabian Sea or one of its gulfs. Which is the odd one out?",
+      "answer": "Four have a coast on the Arabian Sea or one of its gulfs.",
+      "questionNote": "",
+      "options": [],
+      "rows": [
+        [
+          "🇮🇳",
+          "India",
+          "Fits"
+        ],
+        [
+          "🇵🇰",
+          "Pakistan",
+          "Fits"
+        ],
+        [
+          "🇮🇷",
+          "Iran",
+          "Fits"
+        ],
+        [
+          "🇴🇲",
+          "Oman",
+          "Fits"
+        ]
+      ],
+      "source": "https://github.com/mledoze/countries",
+      "attribution": "github.com",
+      "detail": "Jordan has a short coastline on the Gulf of Aqaba, an arm of the Red Sea. Iran faces the Gulf of Oman.",
+      "year": "",
+      "evidenceSources": [
+        {
+          "url": "https://api.worldbank.org/v2/country?format=json&per_page=400",
+          "label": "api.worldbank.org · 2"
+        },
+        {
+          "url": "https://www.gcc-sg.org/en/AboutUs/Pages/PrimaryLaw.aspx",
+          "label": "gcc-sg.org · 3"
+        }
+      ],
+      "oddOut": {
+        "country": "Jordan",
+        "flag": "🇯🇴",
+        "value": "Exception"
+      },
+      "oddRule": true,
+      "comparisonPrompt": "Four have a coast on the Arabian Sea or one of its gulfs. Which is the odd one out?",
+      "comparisonResult": "Jordan has a short coastline on the Gulf of Aqaba, an arm of the Red Sea. Iran faces the Gulf of Oman.",
+      "reviewRule": "",
+      "clue": "Four have a coast on the Arabian Sea or one of its gulfs. Which is the odd one out?"
+    }
+  },
+  "countryAliases": {
+    "US": [
+      "U.S.",
+      "U.S.A.",
+      "U S of A",
+      "United States of America",
+      "USA"
+    ],
+    "GB": [
+      "U.K."
+    ],
+    "AE": [
+      "UAE",
+      "U.A.E.",
+      "Emirates"
+    ],
+    "KR": [
+      "ROK",
+      "S Korea",
+      "Republic of Korea"
+    ],
+    "KP": [
+      "DPRK",
+      "N Korea",
+      "D.P.R.K."
+    ],
+    "CN": [
+      "PRC",
+      "P.R.C."
+    ],
+    "CD": [
+      "D.R.C.",
+      "D.R. Congo",
+      "DRC",
+      "Congo Kinshasa",
+      "Democratic Republic of the Congo"
+    ],
+    "CG": [
+      "Congo Republic",
+      "Congo Brazzaville",
+      "Republic of Congo"
+    ],
+    "NL": [
+      "Holland",
+      "Netherlands"
+    ],
+    "NZ": [
+      "NZ",
+      "N.Z.",
+      "Aotearoa"
+    ],
+    "VN": [
+      "Viet Nam"
+    ],
+    "MM": [
+      "Burma"
+    ],
+    "BA": [
+      "Bosnia",
+      "Bosnia Herzegovina"
+    ],
+    "TL": [
+      "East Timor"
+    ],
+    "SZ": [
+      "Swaziland"
+    ],
+    "MK": [
+      "Macedonia",
+      "Republic of North Macedonia"
+    ],
+    "LA": [
+      "Lao PDR"
+    ],
+    "CZ": [
+      "Czech Republic",
+      "Czechia"
+    ],
+    "TT": [
+      "Trinidad and Tobago"
+    ],
+    "CF": [
+      "Central African Republic",
+      "C.A.R."
+    ],
+    "CI": [
+      "Côte d’Ivoire",
+      "Ivory Coast"
+    ],
+    "CV": [
+      "Cabo Verde"
+    ],
+    "DO": [
+      "Dominican Rep"
+    ],
+    "SA": [
+      "KSA"
+    ],
+    "ZA": [
+      "RSA"
+    ],
+    "BN": [
+      "Brunei Darussalam"
+    ],
+    "PG": [
+      "PNG"
+    ],
+    "TR": [
+      "Türkiye",
+      "Turkey"
+    ],
+    "KG": [
+      "Kyrgyz Republic"
+    ],
+    "TZ": [
+      "United Republic of Tanzania"
+    ],
+    "VA": [
+      "Holy See",
+      "Vatican"
+    ],
+    "BS": [
+      "Bahamas"
+    ],
+    "GM": [
+      "Gambia"
+    ],
+    "IE": [
+      "Republic of Ireland"
+    ],
+    "RU": [
+      "Russian Federation"
+    ]
+  }
+}

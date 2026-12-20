@@ -1,0 +1,275 @@
+{
+  "id": "LOCAL-POP43",
+  "revision": 2,
+  "gameFamily": "pop",
+  "theme": "Poker",
+  "entity": "answer",
+  "entities": "answers",
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "In Texas Hold’em, how many cards can you choose from once the river is dealt?",
+      "answer": "Seven",
+      "questionNote": "",
+      "options": [
+        "Seven",
+        "Five",
+        "Six",
+        "Nine"
+      ],
+      "rows": [],
+      "source": "https://www.pokerstars.com/poker/learn/lesson/texas-holdem-rules/",
+      "attribution": "pokerstars.com",
+      "detail": "You have two private cards and five shared cards. Only five of the seven make your final hand.",
+      "year": "",
+      "evidenceSources": [],
+      "hideRows": true
+    },
+    {
+      "type": "choice",
+      "prompt": "In Texas Hold’em, what happens when the five community cards make the best hand for everyone left?",
+      "answer": "The players split the pot",
+      "questionNote": "",
+      "options": [
+        "The players split the pot",
+        "The highest private card wins",
+        "The player who bet first wins",
+        "Another community card is dealt"
+      ],
+      "rows": [],
+      "source": "https://www.pokerstars.com/poker/learn/lesson/texas-holdem-rules/",
+      "attribution": "pokerstars.com",
+      "detail": "Only the best five cards count. A sixth card cannot break an exact tie.",
+      "year": "",
+      "evidenceSources": [
+        {
+          "url": "https://www.pokerstars.com/poker/games/rules/hand-rankings/",
+          "label": "pokerstars.com · 2"
+        }
+      ],
+      "hideRows": true
+    },
+    {
+      "type": "odd-one-out",
+      "prompt": "Four sets of cards can form a straight. Which one can’t?",
+      "answer": "Q K A 2 3",
+      "questionNote": "",
+      "options": [],
+      "rows": [
+        [
+          "",
+          "A 2 3 4 5",
+          "Ace low"
+        ],
+        [
+          "",
+          "10 J Q K A",
+          "Ace high"
+        ],
+        [
+          "",
+          "6 7 8 9 10",
+          "Six to ten"
+        ],
+        [
+          "",
+          "8 9 10 J Q",
+          "Eight to queen"
+        ]
+      ],
+      "source": "https://www.pokerstars.com/poker/games/rules/hand-rankings/",
+      "attribution": "pokerstars.com",
+      "detail": "An ace can be high or low. It cannot wrap the order from king back to two.",
+      "year": "",
+      "evidenceSources": [],
+      "oddOut": {
+        "country": "Q K A 2 3",
+        "flag": "",
+        "value": "Wraps around"
+      },
+      "oddRule": true,
+      "comparisonPrompt": "Four sets of cards can form a straight. Which one can’t?",
+      "comparisonResult": "An ace can be high or low. It cannot wrap the order from king back to two.",
+      "clue": "Four sets of cards can form a straight. Which one can’t?"
+    },
+    {
+      "type": "ranking",
+      "prompt": "Put these Texas Hold’em actions in order, first to last.",
+      "answer": "Texas Hold’em actions",
+      "questionNote": "",
+      "options": [],
+      "rows": [
+        [
+          "",
+          "Post the blinds",
+          "Before the deal"
+        ],
+        [
+          "",
+          "Deal private cards",
+          "Pre-flop"
+        ],
+        [
+          "",
+          "Reveal the flop",
+          "First three shared cards"
+        ],
+        [
+          "",
+          "Reveal the river",
+          "Last shared card"
+        ]
+      ],
+      "source": "https://www.pokerstars.com/poker/learn/lesson/texas-holdem-rules/",
+      "attribution": "pokerstars.com",
+      "detail": "The turn is the missing step between the flop and the river.",
+      "year": "",
+      "evidenceSources": [],
+      "rankingTitle": "Texas Hold’em actions",
+      "rankingDirection": "descending",
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "clue": "Put these Texas Hold’em actions in order, first to last."
+    },
+    {
+      "type": "country-board",
+      "prompt": "Find up to 5 of 9 answers",
+      "answer": "Name five types of poker hands.",
+      "questionNote": "",
+      "options": [],
+      "rows": [
+        [
+          "",
+          "High card",
+          ""
+        ],
+        [
+          "",
+          "One pair",
+          ""
+        ],
+        [
+          "",
+          "Two pair",
+          ""
+        ],
+        [
+          "",
+          "Three of a kind",
+          ""
+        ],
+        [
+          "",
+          "Straight",
+          ""
+        ],
+        [
+          "",
+          "Flush",
+          ""
+        ],
+        [
+          "",
+          "Full house",
+          ""
+        ],
+        [
+          "",
+          "Four of a kind",
+          ""
+        ],
+        [
+          "",
+          "Straight flush",
+          ""
+        ]
+      ],
+      "source": "https://www.pokerstars.com/poker/games/rules/hand-rankings/",
+      "attribution": "pokerstars.com",
+      "detail": "A royal flush is the highest straight flush, so they count as one hand on this board.",
+      "year": "",
+      "evidenceSources": [
+        {
+          "url": "https://www.pagat.com/poker/rules/ranking.html",
+          "label": "pagat.com · 2"
+        }
+      ],
+      "boardLimit": 9,
+      "unrankedBoard": true,
+      "hideBoardValues": true,
+      "boardTitle": "Name five types of poker hands.",
+      "boardClues": [],
+      "boardContext": "",
+      "suggestions": "spelling",
+      "feedbackByGroup": true,
+      "clue": "Name five types of poker hands."
+    }
+  ],
+  "guessNames": [
+    "Blackjack",
+    "Five of a kind",
+    "Flush",
+    "Four of a kind",
+    "Full house",
+    "High card",
+    "One pair",
+    "Run",
+    "Straight",
+    "Straight flush",
+    "Three of a kind",
+    "Two pair"
+  ],
+  "aliases": {
+    "pair": "one pair",
+    "two pairs": "two pair",
+    "trips": "three of a kind",
+    "set": "three of a kind",
+    "boat": "full house",
+    "quads": "four of a kind",
+    "royal flush": "straight flush",
+    "3 of a kind": "three of a kind",
+    "3 of kind": "three of a kind",
+    "three of kind": "three of a kind",
+    "three of a kind hand": "three of a kind",
+    "three of a kind trips": "three of a kind",
+    "triples": "three of a kind",
+    "three of a kind set": "three of a kind",
+    "4 of a kind": "four of a kind",
+    "4 of kind": "four of a kind",
+    "four of kind": "four of a kind",
+    "four of a kind quads": "four of a kind",
+    "1 pair": "one pair",
+    "a pair": "one pair",
+    "2 pair": "two pair",
+    "2 pairs": "two pair",
+    "full boat": "full house",
+    "fullhouse": "full house",
+    "highcard": "high card"
+  },
+  "reviewStatus": "Private trial; owner review pending",
+  "origin": "New sequence · editorial trial",
+  "extraPhrases": [
+    "1 pair",
+    "2 pair",
+    "2 pairs",
+    "3 of a kind",
+    "3 of kind",
+    "4 of a kind",
+    "4 of kind",
+    "a pair",
+    "four of a kind quads",
+    "four of kind",
+    "full boat",
+    "fullhouse",
+    "highcard",
+    "three of a kind hand",
+    "three of a kind set",
+    "three of a kind trips",
+    "three of kind",
+    "triples"
+  ]
+}

@@ -1,0 +1,297 @@
+{
+  "id": "LOCAL-THEMES-MLB39",
+  "revision": 1,
+  "gameFamily": "mlb",
+  "theme": "The Rangers from 2016 to 2026",
+  "entity": "player",
+  "entities": "players",
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "Which batting stat do these numbers show over the 2016–2026 regular seasons combined for the Texas Rangers?",
+      "answer": "Home runs",
+      "questionNote": "",
+      "options": [
+        "Home runs",
+        "Stolen bases",
+        "Doubles",
+        "Walks"
+      ],
+      "rows": [
+        [
+          "",
+          "Robinson Chirinos",
+          "44"
+        ],
+        [
+          "",
+          "Delino DeShields",
+          "16"
+        ],
+        [
+          "",
+          "Nomar Mazara",
+          "79"
+        ],
+        [
+          "",
+          "Adolis García",
+          "141"
+        ]
+      ],
+      "source": "https://statsapi.mlb.com/api/v1/stats?sportIds=1&gameType=R&limit=10000&playerPool=ALL&stats=byDateRange&group=hitting&startDate=2016-01-01&endDate=2026-12-31&teamId=140",
+      "attribution": "statsapi.mlb.com",
+      "detail": "Adolis García had 141, compared with 16 for Delino DeShields. All four totals use the same measure and scope.",
+      "year": "2025–2026",
+      "evidenceSources": [],
+      "hideRows": false,
+      "clue": "Which batting stat do these numbers show over the 2016–2026 regular seasons combined for the Texas Rangers?"
+    },
+    {
+      "type": "choice",
+      "prompt": "Which pitching stat do these numbers show over the 2016–2026 regular seasons combined for the Texas Rangers?",
+      "answer": "Saves",
+      "questionNote": "",
+      "options": [
+        "Saves",
+        "Wins",
+        "Starts",
+        "Losses"
+      ],
+      "rows": [
+        [
+          "",
+          "Josh Sborz",
+          "1"
+        ],
+        [
+          "",
+          "José Leclerc",
+          "41"
+        ],
+        [
+          "",
+          "Jesse Chavez",
+          "2"
+        ],
+        [
+          "",
+          "Matt Bush",
+          "12"
+        ]
+      ],
+      "source": "https://statsapi.mlb.com/api/v1/stats?sportIds=1&gameType=R&limit=10000&playerPool=ALL&stats=byDateRange&group=pitching&startDate=2016-01-01&endDate=2026-12-31&teamId=140",
+      "attribution": "statsapi.mlb.com",
+      "detail": "José Leclerc had 41, compared with 1 for Josh Sborz. A reliever can finish a game without being credited with the win.",
+      "year": "2025–2026",
+      "evidenceSources": [],
+      "hideRows": false,
+      "clue": "Which pitching stat do these numbers show over the 2016–2026 regular seasons combined for the Texas Rangers?"
+    },
+    {
+      "type": "odd-one-out",
+      "prompt": "Who had the fewest strikeouts over the 2016–2026 regular seasons combined for the Texas Rangers?",
+      "answer": "Jacob deGrom",
+      "questionNote": "",
+      "options": [],
+      "rows": [
+        [
+          "",
+          "Nathan Eovaldi",
+          "571"
+        ],
+        [
+          "",
+          "Martín Pérez",
+          "532"
+        ],
+        [
+          "",
+          "Dane Dunning",
+          "492"
+        ],
+        [
+          "",
+          "José Leclerc",
+          "473"
+        ]
+      ],
+      "source": "https://statsapi.mlb.com/api/v1/stats?sportIds=1&gameType=R&limit=10000&playerPool=ALL&stats=byDateRange&group=pitching&startDate=2016-01-01&endDate=2026-12-31&teamId=140",
+      "attribution": "statsapi.mlb.com",
+      "detail": "Nathan Eovaldi: 571; Martín Pérez: 532; Dane Dunning: 492; José Leclerc: 473; Jacob deGrom: 445.",
+      "year": "2025–2026",
+      "evidenceSources": [],
+      "oddOut": {
+        "country": "Jacob deGrom",
+        "flag": "",
+        "value": "445"
+      },
+      "oddThreshold": true,
+      "comparisonPrompt": "Who had the fewest strikeouts over the 2016–2026 regular seasons combined for the Texas Rangers?",
+      "comparisonLabel": "Fewest",
+      "comparisonOrderLabel": "Highest to lowest",
+      "comparisonResult": "Nathan Eovaldi: 571; Martín Pérez: 532; Dane Dunning: 492; José Leclerc: 473; Jacob deGrom: 445.",
+      "clue": "Who had the fewest strikeouts over the 2016–2026 regular seasons combined for the Texas Rangers?"
+    },
+    {
+      "type": "ranking",
+      "prompt": "Rank these performances by wins over the 2016–2026 regular seasons combined for the Texas Rangers, most first.",
+      "answer": "Rank these performances by wins over the 2016–2026 regular seasons combined for the Texas Rangers, most first.",
+      "questionNote": "",
+      "options": [],
+      "rows": [
+        [
+          "",
+          "Martín Pérez",
+          "47"
+        ],
+        [
+          "",
+          "Keone Kela",
+          "12"
+        ],
+        [
+          "",
+          "Brett Martin",
+          "8"
+        ],
+        [
+          "",
+          "Chris Martin",
+          "4"
+        ]
+      ],
+      "source": "https://statsapi.mlb.com/api/v1/stats?sportIds=1&gameType=R&limit=10000&playerPool=ALL&stats=byDateRange&group=pitching&startDate=2016-01-01&endDate=2026-12-31&teamId=140",
+      "attribution": "statsapi.mlb.com",
+      "detail": "Martín Pérez led this group with 47. Chris Martin had 4.",
+      "year": "",
+      "evidenceSources": [],
+      "rankingTitle": "",
+      "rankingDirection": "descending",
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "clue": "Rank these performances by wins over the 2016–2026 regular seasons combined for the Texas Rangers, most first."
+    },
+    {
+      "type": "country-board",
+      "prompt": "Find up to 5 of 10 answers",
+      "clue": "Name five of the top 10 players by runs batted in over the 2016–2026 regular seasons combined for the Texas Rangers.",
+      "answer": "Name five of the top 10 players by runs batted in over the 2016–2026 regular seasons combined for the Texas Rangers.",
+      "boardTitle": "Name five of the top 10 players by runs batted in over the 2016–2026 regular seasons combined for the Texas Rangers.",
+      "questionNote": "",
+      "rows": [
+        [
+          "",
+          "Adolis García",
+          "458",
+          1
+        ],
+        [
+          "",
+          "Corey Seager",
+          "354",
+          2
+        ],
+        [
+          "",
+          "Rougned Odor",
+          "349",
+          3
+        ],
+        [
+          "",
+          "Marcus Semien",
+          "319",
+          4
+        ],
+        [
+          "",
+          "Nomar Mazara",
+          "308",
+          5
+        ],
+        [
+          "",
+          "Joey Gallo",
+          "303",
+          6
+        ],
+        [
+          "",
+          "Nathaniel Lowe",
+          "299",
+          7
+        ],
+        [
+          "",
+          "Jonah Heim",
+          "277",
+          8
+        ],
+        [
+          "",
+          "Elvis Andrus",
+          "269",
+          9
+        ],
+        [
+          "",
+          "Adrian Beltré",
+          "240",
+          10
+        ]
+      ],
+      "options": [],
+      "detail": "Adolis García led with 458. The last spot was 240; Shin-Soo Choo was next with 233.",
+      "year": "",
+      "boardLimit": 10,
+      "unrankedBoard": false,
+      "hideBoardValues": false,
+      "boardClues": [],
+      "boardContext": "",
+      "suggestions": "browse",
+      "askForDetail": [],
+      "source": "https://statsapi.mlb.com/api/v1/stats?sportIds=1&gameType=R&limit=10000&playerPool=ALL&stats=byDateRange&group=hitting&startDate=2016-01-01&endDate=2026-12-31&teamId=140",
+      "attribution": "statsapi.mlb.com",
+      "evidenceSources": []
+    }
+  ],
+  "guessNames": [
+    "Angel Sánchez",
+    "Billy Hamilton",
+    "Édgar González",
+    "Francisco Rodríguez",
+    "Jesús Sánchez",
+    "José Álvarez",
+    "José Suarez",
+    "Luis De Los Santos",
+    "Luis Marté",
+    "Miguel González",
+    "Ricardo Rodriguez"
+  ],
+  "aliases": {
+    "simpson": "chandler simpson",
+    "stewart": "sal stewart",
+    "harper": "bryce harper",
+    "turner": "trea turner",
+    "jose martinez": "jose a martinez",
+    "hamilton": "billy hamilton",
+    "howard": "ryan howard",
+    "graves": "danny graves",
+    "shaw": "jeff shaw",
+    "butler": "brett butler",
+    "murray": "eddie murray",
+    "nolan ryan": "nolan ryan jr",
+    "parker": "dave parker",
+    "dusty baker": "dusty baker jr"
+  },
+  "reviewStatus": "Private trial; owner review pending",
+  "origin": "New sequence · season tables",
+  "extraPhrases": [],
+  "literalAliases": {},
+  "$reviewCatalog": "catalogs/mlb.json"
+}

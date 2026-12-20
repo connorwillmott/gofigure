@@ -1,0 +1,297 @@
+{
+  "id": "LOCAL-THEMES-MLB40",
+  "revision": 1,
+  "gameFamily": "mlb",
+  "theme": "The Blue Jays from 2016 to 2026",
+  "entity": "player",
+  "entities": "players",
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "Which batting stat do these numbers show over the 2016–2026 regular seasons combined for the Toronto Blue Jays?",
+      "answer": "Walks",
+      "questionNote": "",
+      "options": [
+        "Walks",
+        "Strikeouts",
+        "Home runs",
+        "Stolen bases"
+      ],
+      "rows": [
+        [
+          "",
+          "Myles Straw",
+          "46"
+        ],
+        [
+          "",
+          "Bo Bichette",
+          "187"
+        ],
+        [
+          "",
+          "Matt Chapman",
+          "130"
+        ],
+        [
+          "",
+          "Vladimir Guerrero Jr.",
+          "486"
+        ]
+      ],
+      "source": "https://statsapi.mlb.com/api/v1/stats?sportIds=1&gameType=R&limit=10000&playerPool=ALL&stats=byDateRange&group=hitting&startDate=2016-01-01&endDate=2026-12-31&teamId=141",
+      "attribution": "statsapi.mlb.com",
+      "detail": "Vladimir Guerrero Jr. had 486, compared with 46 for Myles Straw. Patience and pitchers avoiding a dangerous hitter can both produce walks.",
+      "year": "2025–2026",
+      "evidenceSources": [],
+      "hideRows": false,
+      "clue": "Which batting stat do these numbers show over the 2016–2026 regular seasons combined for the Toronto Blue Jays?"
+    },
+    {
+      "type": "choice",
+      "prompt": "Which pitching stat do these numbers show over the 2016–2026 regular seasons combined for the Toronto Blue Jays?",
+      "answer": "Starts",
+      "questionNote": "",
+      "options": [
+        "Starts",
+        "Wins",
+        "Saves",
+        "Losses"
+      ],
+      "rows": [
+        [
+          "",
+          "J.A. Happ",
+          "77"
+        ],
+        [
+          "",
+          "Kevin Gausman",
+          "148"
+        ],
+        [
+          "",
+          "Ryan Tepera",
+          "1"
+        ],
+        [
+          "",
+          "Braydon Fisher",
+          "11"
+        ]
+      ],
+      "source": "https://statsapi.mlb.com/api/v1/stats?sportIds=1&gameType=R&limit=10000&playerPool=ALL&stats=byDateRange&group=pitching&startDate=2016-01-01&endDate=2026-12-31&teamId=141",
+      "attribution": "statsapi.mlb.com",
+      "detail": "Kevin Gausman had 148, compared with 1 for Ryan Tepera. A rotation starter opens games; a reliever can appear more often without a start.",
+      "year": "2025–2026",
+      "evidenceSources": [],
+      "hideRows": false,
+      "clue": "Which pitching stat do these numbers show over the 2016–2026 regular seasons combined for the Toronto Blue Jays?"
+    },
+    {
+      "type": "odd-one-out",
+      "prompt": "Who had the fewest strikeouts over the 2016–2026 regular seasons combined for the Toronto Blue Jays?",
+      "answer": "Marco Estrada",
+      "questionNote": "",
+      "options": [],
+      "rows": [
+        [
+          "",
+          "Kevin Gausman",
+          "920"
+        ],
+        [
+          "",
+          "José Berríos",
+          "702"
+        ],
+        [
+          "",
+          "Chris Bassitt",
+          "520"
+        ],
+        [
+          "",
+          "Marcus Stroman",
+          "506"
+        ]
+      ],
+      "source": "https://statsapi.mlb.com/api/v1/stats?sportIds=1&gameType=R&limit=10000&playerPool=ALL&stats=byDateRange&group=pitching&startDate=2016-01-01&endDate=2026-12-31&teamId=141",
+      "attribution": "statsapi.mlb.com",
+      "detail": "Kevin Gausman: 920; José Berríos: 702; Chris Bassitt: 520; Marcus Stroman: 506; Marco Estrada: 444.",
+      "year": "2025–2026",
+      "evidenceSources": [],
+      "oddOut": {
+        "country": "Marco Estrada",
+        "flag": "",
+        "value": "444"
+      },
+      "oddThreshold": true,
+      "comparisonPrompt": "Who had the fewest strikeouts over the 2016–2026 regular seasons combined for the Toronto Blue Jays?",
+      "comparisonLabel": "Fewest",
+      "comparisonOrderLabel": "Highest to lowest",
+      "comparisonResult": "Kevin Gausman: 920; José Berríos: 702; Chris Bassitt: 520; Marcus Stroman: 506; Marco Estrada: 444.",
+      "clue": "Who had the fewest strikeouts over the 2016–2026 regular seasons combined for the Toronto Blue Jays?"
+    },
+    {
+      "type": "ranking",
+      "prompt": "Rank these performances by strikeouts over the 2016–2026 regular seasons combined for the Toronto Blue Jays, most first.",
+      "answer": "Rank these performances by strikeouts over the 2016–2026 regular seasons combined for the Toronto Blue Jays, most first.",
+      "questionNote": "",
+      "options": [],
+      "rows": [
+        [
+          "",
+          "Kevin Gausman",
+          "920"
+        ],
+        [
+          "",
+          "Joe Biagini",
+          "262"
+        ],
+        [
+          "",
+          "Braydon Fisher",
+          "136"
+        ],
+        [
+          "",
+          "Chad Green",
+          "97"
+        ]
+      ],
+      "source": "https://statsapi.mlb.com/api/v1/stats?sportIds=1&gameType=R&limit=10000&playerPool=ALL&stats=byDateRange&group=pitching&startDate=2016-01-01&endDate=2026-12-31&teamId=141",
+      "attribution": "statsapi.mlb.com",
+      "detail": "Kevin Gausman led this group with 920. Chad Green had 97.",
+      "year": "",
+      "evidenceSources": [],
+      "rankingTitle": "",
+      "rankingDirection": "descending",
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "clue": "Rank these performances by strikeouts over the 2016–2026 regular seasons combined for the Toronto Blue Jays, most first."
+    },
+    {
+      "type": "country-board",
+      "prompt": "Find up to 5 of 10 answers",
+      "clue": "Name five of the top 10 players by home runs over the 2016–2026 regular seasons combined for the Toronto Blue Jays.",
+      "answer": "Name five of the top 10 players by home runs over the 2016–2026 regular seasons combined for the Toronto Blue Jays.",
+      "boardTitle": "Name five of the top 10 players by home runs over the 2016–2026 regular seasons combined for the Toronto Blue Jays.",
+      "questionNote": "",
+      "rows": [
+        [
+          "",
+          "Vladimir Guerrero Jr.",
+          "192",
+          1
+        ],
+        [
+          "",
+          "George Springer",
+          "134",
+          2
+        ],
+        [
+          "",
+          "Teoscar Hernández",
+          "129",
+          3
+        ],
+        [
+          "",
+          "Bo Bichette",
+          "111",
+          4
+        ],
+        [
+          "",
+          "Justin Smoak",
+          "99",
+          5
+        ],
+        [
+          "",
+          "Randal Grichuk",
+          "90",
+          6
+        ],
+        [
+          "",
+          "Josh Donaldson",
+          "75",
+          7
+        ],
+        [
+          "",
+          "Danny Jansen",
+          "71",
+          8
+        ],
+        [
+          "",
+          "Lourdes Gurriel Jr.",
+          "68",
+          9
+        ],
+        [
+          "",
+          "Daulton Varsho",
+          "65",
+          10
+        ]
+      ],
+      "options": [],
+      "detail": "Vladimir Guerrero Jr. led with 192. The last spot was 65; Alejandro Kirk was next with 61.",
+      "year": "",
+      "boardLimit": 10,
+      "unrankedBoard": false,
+      "hideBoardValues": false,
+      "boardClues": [],
+      "boardContext": "",
+      "suggestions": "browse",
+      "askForDetail": [],
+      "source": "https://statsapi.mlb.com/api/v1/stats?sportIds=1&gameType=R&limit=10000&playerPool=ALL&stats=byDateRange&group=hitting&startDate=2016-01-01&endDate=2026-12-31&teamId=141",
+      "attribution": "statsapi.mlb.com",
+      "evidenceSources": []
+    }
+  ],
+  "guessNames": [
+    "Angel Sánchez",
+    "Billy Hamilton",
+    "Édgar González",
+    "Francisco Rodríguez",
+    "Jesús Sánchez",
+    "José Álvarez",
+    "José Suarez",
+    "Luis De Los Santos",
+    "Luis Marté",
+    "Miguel González",
+    "Ricardo Rodriguez"
+  ],
+  "aliases": {
+    "simpson": "chandler simpson",
+    "stewart": "sal stewart",
+    "harper": "bryce harper",
+    "turner": "trea turner",
+    "jose martinez": "jose a martinez",
+    "hamilton": "billy hamilton",
+    "howard": "ryan howard",
+    "graves": "danny graves",
+    "shaw": "jeff shaw",
+    "butler": "brett butler",
+    "murray": "eddie murray",
+    "nolan ryan": "nolan ryan jr",
+    "parker": "dave parker",
+    "dusty baker": "dusty baker jr"
+  },
+  "reviewStatus": "Private trial; owner review pending",
+  "origin": "New sequence · season tables",
+  "extraPhrases": [],
+  "literalAliases": {},
+  "$reviewCatalog": "catalogs/mlb.json"
+}

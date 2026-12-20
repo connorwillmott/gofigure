@@ -1,0 +1,309 @@
+{
+  "id": "LOCAL-THEMES-MLB70",
+  "revision": 1,
+  "gameFamily": "mlb",
+  "theme": "The Blue Jays from 2006 to 2016",
+  "entity": "player",
+  "entities": "players",
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "Which batting stat do these numbers show over the 2006–2016 regular seasons combined for the Toronto Blue Jays?",
+      "answer": "Walks",
+      "questionNote": "",
+      "options": [
+        "Walks",
+        "Strikeouts",
+        "Home runs",
+        "Stolen bases"
+      ],
+      "rows": [
+        [
+          "",
+          "Josh Donaldson",
+          "182"
+        ],
+        [
+          "",
+          "John McDonald",
+          "52"
+        ],
+        [
+          "",
+          "Brett Lawrie",
+          "95"
+        ],
+        [
+          "",
+          "José Bautista",
+          "719"
+        ]
+      ],
+      "source": "https://statsapi.mlb.com/api/v1/stats?sportIds=1&gameType=R&limit=10000&playerPool=ALL&stats=byDateRange&group=hitting&startDate=2006-01-01&endDate=2016-12-31&teamId=141",
+      "attribution": "statsapi.mlb.com",
+      "detail": "José Bautista had 719, compared with 52 for John McDonald. Patience and pitchers avoiding a dangerous hitter can both produce walks.",
+      "year": "2025–2026",
+      "evidenceSources": [],
+      "hideRows": false,
+      "clue": "Which batting stat do these numbers show over the 2006–2016 regular seasons combined for the Toronto Blue Jays?"
+    },
+    {
+      "type": "choice",
+      "prompt": "Which pitching stat do these numbers show over the 2006–2016 regular seasons combined for the Toronto Blue Jays?",
+      "answer": "Starts",
+      "questionNote": "",
+      "options": [
+        "Starts",
+        "Wins",
+        "Saves",
+        "Losses"
+      ],
+      "rows": [
+        [
+          "",
+          "J.A. Happ",
+          "82"
+        ],
+        [
+          "",
+          "Luis Pérez",
+          "4"
+        ],
+        [
+          "",
+          "R.A. Dickey",
+          "130"
+        ],
+        [
+          "",
+          "Brian Tallet",
+          "31"
+        ]
+      ],
+      "source": "https://statsapi.mlb.com/api/v1/stats?sportIds=1&gameType=R&limit=10000&playerPool=ALL&stats=byDateRange&group=pitching&startDate=2006-01-01&endDate=2016-12-31&teamId=141",
+      "attribution": "statsapi.mlb.com",
+      "detail": "R.A. Dickey had 130, compared with 4 for Luis Pérez. A rotation starter opens games; a reliever can appear more often without a start.",
+      "year": "2025–2026",
+      "evidenceSources": [],
+      "hideRows": false,
+      "clue": "Which pitching stat do these numbers show over the 2006–2016 regular seasons combined for the Toronto Blue Jays?"
+    },
+    {
+      "type": "odd-one-out",
+      "prompt": "Who had the fewest strikeouts over the 2006–2016 regular seasons combined for the Toronto Blue Jays?",
+      "answer": "Brandon Morrow",
+      "questionNote": "",
+      "options": [],
+      "rows": [
+        [
+          "",
+          "Roy Halladay",
+          "685"
+        ],
+        [
+          "",
+          "Ricky Romero",
+          "622"
+        ],
+        [
+          "",
+          "R.A. Dickey",
+          "602"
+        ],
+        [
+          "",
+          "Brett Cecil",
+          "585"
+        ]
+      ],
+      "source": "https://statsapi.mlb.com/api/v1/stats?sportIds=1&gameType=R&limit=10000&playerPool=ALL&stats=byDateRange&group=pitching&startDate=2006-01-01&endDate=2016-12-31&teamId=141",
+      "attribution": "statsapi.mlb.com",
+      "detail": "Roy Halladay: 685; Ricky Romero: 622; R.A. Dickey: 602; Brett Cecil: 585; Brandon Morrow: 561.",
+      "year": "2025–2026",
+      "evidenceSources": [],
+      "oddOut": {
+        "country": "Brandon Morrow",
+        "flag": "",
+        "value": "561"
+      },
+      "oddThreshold": true,
+      "comparisonPrompt": "Who had the fewest strikeouts over the 2006–2016 regular seasons combined for the Toronto Blue Jays?",
+      "comparisonLabel": "Fewest",
+      "comparisonOrderLabel": "Highest to lowest",
+      "comparisonResult": "Roy Halladay: 685; Ricky Romero: 622; R.A. Dickey: 602; Brett Cecil: 585; Brandon Morrow: 561.",
+      "clue": "Who had the fewest strikeouts over the 2006–2016 regular seasons combined for the Toronto Blue Jays?"
+    },
+    {
+      "type": "ranking",
+      "prompt": "Rank these performances by strikeouts over the 2006–2016 regular seasons combined for the Toronto Blue Jays, most first.",
+      "answer": "Rank these performances by strikeouts over the 2006–2016 regular seasons combined for the Toronto Blue Jays, most first.",
+      "questionNote": "",
+      "options": [],
+      "rows": [
+        [
+          "",
+          "Roy Halladay",
+          "685"
+        ],
+        [
+          "",
+          "Casey Janssen",
+          "368"
+        ],
+        [
+          "",
+          "Shawn Camp",
+          "167"
+        ],
+        [
+          "",
+          "Darren Oliver",
+          "92"
+        ]
+      ],
+      "source": "https://statsapi.mlb.com/api/v1/stats?sportIds=1&gameType=R&limit=10000&playerPool=ALL&stats=byDateRange&group=pitching&startDate=2006-01-01&endDate=2016-12-31&teamId=141",
+      "attribution": "statsapi.mlb.com",
+      "detail": "Roy Halladay led this group with 685. Darren Oliver had 92.",
+      "year": "",
+      "evidenceSources": [],
+      "rankingTitle": "",
+      "rankingDirection": "descending",
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "clue": "Rank these performances by strikeouts over the 2006–2016 regular seasons combined for the Toronto Blue Jays, most first."
+    },
+    {
+      "type": "country-board",
+      "prompt": "Find up to 5 of 10 answers",
+      "clue": "Name five of the top 10 players by home runs over the 2006–2016 regular seasons combined for the Toronto Blue Jays.",
+      "answer": "Name five of the top 10 players by home runs over the 2006–2016 regular seasons combined for the Toronto Blue Jays.",
+      "boardTitle": "Name five of the top 10 players by home runs over the 2006–2016 regular seasons combined for the Toronto Blue Jays.",
+      "questionNote": "",
+      "rows": [
+        [
+          "",
+          "José Bautista",
+          "265",
+          1
+        ],
+        [
+          "",
+          "Edwin Encarnación",
+          "239",
+          2
+        ],
+        [
+          "",
+          "Adam Lind",
+          "146",
+          3
+        ],
+        [
+          "",
+          "Vernon Wells",
+          "114",
+          4
+        ],
+        [
+          "",
+          "Aaron Hill",
+          "93",
+          5
+        ],
+        [
+          "",
+          "Lyle Overbay",
+          "83",
+          6
+        ],
+        [
+          "",
+          "Josh Donaldson",
+          "78",
+          7
+        ],
+        [
+          "",
+          "Alex Rios",
+          "70",
+          8
+        ],
+        [
+          "",
+          "Colby Rasmus",
+          "66",
+          9
+        ],
+        [
+          "",
+          "J.P. Arencibia",
+          "64",
+          10
+        ]
+      ],
+      "options": [],
+      "detail": "José Bautista led with 265. The last spot was 64; Troy Glaus was next with 58.",
+      "year": "",
+      "boardLimit": 10,
+      "unrankedBoard": false,
+      "hideBoardValues": false,
+      "boardClues": [],
+      "boardContext": "",
+      "suggestions": "browse",
+      "askForDetail": [],
+      "source": "https://statsapi.mlb.com/api/v1/stats?sportIds=1&gameType=R&limit=10000&playerPool=ALL&stats=byDateRange&group=hitting&startDate=2006-01-01&endDate=2016-12-31&teamId=141",
+      "attribution": "statsapi.mlb.com",
+      "evidenceSources": []
+    }
+  ],
+  "guessNames": [
+    "Angel Sánchez",
+    "Billy Hamilton",
+    "Chad Beck",
+    "David Cooper",
+    "Édgar González",
+    "Francisco Del Rosario",
+    "Francisco Rodríguez",
+    "Jesús Sánchez",
+    "Joel Carreño",
+    "John Hattig",
+    "Jordan De Jong",
+    "José Álvarez",
+    "José Suarez",
+    "Juan Pablo Pérez",
+    "Luis De Los Santos",
+    "Luis Marté",
+    "Luis Pérez",
+    "Miguel González",
+    "Mike Nickeas",
+    "Ricardo Rodriguez",
+    "Robert Coello",
+    "Rommie Lewis",
+    "Zach Stewart"
+  ],
+  "aliases": {
+    "simpson": "chandler simpson",
+    "stewart": "sal stewart",
+    "harper": "bryce harper",
+    "turner": "trea turner",
+    "jose martinez": "jose a martinez",
+    "hamilton": "billy hamilton",
+    "howard": "ryan howard",
+    "graves": "danny graves",
+    "shaw": "jeff shaw",
+    "butler": "brett butler",
+    "murray": "eddie murray",
+    "nolan ryan": "nolan ryan jr",
+    "parker": "dave parker",
+    "dusty baker": "dusty baker jr"
+  },
+  "reviewStatus": "Private trial; owner review pending",
+  "origin": "New sequence · season tables",
+  "extraPhrases": [],
+  "literalAliases": {},
+  "$reviewCatalog": "catalogs/mlb.json"
+}

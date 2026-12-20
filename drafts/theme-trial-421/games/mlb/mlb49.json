@@ -1,0 +1,312 @@
+{
+  "id": "LOCAL-THEMES-MLB49",
+  "revision": 1,
+  "gameFamily": "mlb",
+  "theme": "The Reds from 2006 to 2016",
+  "entity": "player",
+  "entities": "players",
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "Which batting stat do these numbers show over the 2006–2016 regular seasons combined for the Cincinnati Reds?",
+      "answer": "Walks",
+      "questionNote": "",
+      "options": [
+        "Walks",
+        "Strikeouts",
+        "Home runs",
+        "Stolen bases"
+      ],
+      "rows": [
+        [
+          "",
+          "Joey Votto",
+          "862"
+        ],
+        [
+          "",
+          "Billy Hamilton",
+          "100"
+        ],
+        [
+          "",
+          "Javier Valentin",
+          "46"
+        ],
+        [
+          "",
+          "Ken Griffey Jr.",
+          "185"
+        ]
+      ],
+      "source": "https://statsapi.mlb.com/api/v1/stats?sportIds=1&gameType=R&limit=10000&playerPool=ALL&stats=byDateRange&group=hitting&startDate=2006-01-01&endDate=2016-12-31&teamId=113",
+      "attribution": "statsapi.mlb.com",
+      "detail": "Joey Votto had 862, compared with 46 for Javier Valentin. Patience and pitchers avoiding a dangerous hitter can both produce walks.",
+      "year": "2025–2026",
+      "evidenceSources": [],
+      "hideRows": false,
+      "clue": "Which batting stat do these numbers show over the 2006–2016 regular seasons combined for the Cincinnati Reds?"
+    },
+    {
+      "type": "choice",
+      "prompt": "Which pitching stat do these numbers show over the 2006–2016 regular seasons combined for the Cincinnati Reds?",
+      "answer": "Saves",
+      "questionNote": "",
+      "options": [
+        "Saves",
+        "Wins",
+        "Starts",
+        "Losses"
+      ],
+      "rows": [
+        [
+          "",
+          "Todd Coffey",
+          "8"
+        ],
+        [
+          "",
+          "Sam LeCure",
+          "1"
+        ],
+        [
+          "",
+          "Francisco Cordero",
+          "150"
+        ],
+        [
+          "",
+          "Logan Ondrusek",
+          "2"
+        ]
+      ],
+      "source": "https://statsapi.mlb.com/api/v1/stats?sportIds=1&gameType=R&limit=10000&playerPool=ALL&stats=byDateRange&group=pitching&startDate=2006-01-01&endDate=2016-12-31&teamId=113",
+      "attribution": "statsapi.mlb.com",
+      "detail": "Francisco Cordero had 150, compared with 1 for Sam LeCure. A reliever can finish a game without being credited with the win.",
+      "year": "2025–2026",
+      "evidenceSources": [],
+      "hideRows": false,
+      "clue": "Which pitching stat do these numbers show over the 2006–2016 regular seasons combined for the Cincinnati Reds?"
+    },
+    {
+      "type": "odd-one-out",
+      "prompt": "Who had the fewest strikeouts over the 2006–2016 regular seasons combined for the Cincinnati Reds?",
+      "answer": "Mike Leake",
+      "questionNote": "",
+      "options": [],
+      "rows": [
+        [
+          "",
+          "Johnny Cueto",
+          "1,115"
+        ],
+        [
+          "",
+          "Bronson Arroyo",
+          "1,112"
+        ],
+        [
+          "",
+          "Homer Bailey",
+          "859"
+        ],
+        [
+          "",
+          "Aaron Harang",
+          "811"
+        ]
+      ],
+      "source": "https://statsapi.mlb.com/api/v1/stats?sportIds=1&gameType=R&limit=10000&playerPool=ALL&stats=byDateRange&group=pitching&startDate=2006-01-01&endDate=2016-12-31&teamId=113",
+      "attribution": "statsapi.mlb.com",
+      "detail": "Johnny Cueto: 1,115; Bronson Arroyo: 1,112; Homer Bailey: 859; Aaron Harang: 811; Mike Leake: 701.",
+      "year": "2025–2026",
+      "evidenceSources": [],
+      "oddOut": {
+        "country": "Mike Leake",
+        "flag": "",
+        "value": "701"
+      },
+      "oddThreshold": true,
+      "comparisonPrompt": "Who had the fewest strikeouts over the 2006–2016 regular seasons combined for the Cincinnati Reds?",
+      "comparisonLabel": "Fewest",
+      "comparisonOrderLabel": "Highest to lowest",
+      "comparisonResult": "Johnny Cueto: 1,115; Bronson Arroyo: 1,112; Homer Bailey: 859; Aaron Harang: 811; Mike Leake: 701.",
+      "clue": "Who had the fewest strikeouts over the 2006–2016 regular seasons combined for the Cincinnati Reds?"
+    },
+    {
+      "type": "ranking",
+      "prompt": "Rank these performances by wins over the 2006–2016 regular seasons combined for the Cincinnati Reds, most first.",
+      "answer": "Rank these performances by wins over the 2006–2016 regular seasons combined for the Cincinnati Reds, most first.",
+      "questionNote": "",
+      "options": [],
+      "rows": [
+        [
+          "",
+          "Bronson Arroyo",
+          "105"
+        ],
+        [
+          "",
+          "Logan Ondrusek",
+          "21"
+        ],
+        [
+          "",
+          "Tony Cingrani",
+          "11"
+        ],
+        [
+          "",
+          "Manny Parra",
+          "3"
+        ]
+      ],
+      "source": "https://statsapi.mlb.com/api/v1/stats?sportIds=1&gameType=R&limit=10000&playerPool=ALL&stats=byDateRange&group=pitching&startDate=2006-01-01&endDate=2016-12-31&teamId=113",
+      "attribution": "statsapi.mlb.com",
+      "detail": "Bronson Arroyo led this group with 105. Manny Parra had 3.",
+      "year": "",
+      "evidenceSources": [],
+      "rankingTitle": "",
+      "rankingDirection": "descending",
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "clue": "Rank these performances by wins over the 2006–2016 regular seasons combined for the Cincinnati Reds, most first."
+    },
+    {
+      "type": "country-board",
+      "prompt": "Find up to 5 of 10 answers",
+      "clue": "Name five of the top 10 players by home runs over the 2006–2016 regular seasons combined for the Cincinnati Reds.",
+      "answer": "Name five of the top 10 players by home runs over the 2006–2016 regular seasons combined for the Cincinnati Reds.",
+      "boardTitle": "Name five of the top 10 players by home runs over the 2006–2016 regular seasons combined for the Cincinnati Reds.",
+      "questionNote": "",
+      "rows": [
+        [
+          "",
+          "Jay Bruce",
+          "233",
+          1
+        ],
+        [
+          "",
+          "Joey Votto",
+          "221",
+          2
+        ],
+        [
+          "",
+          "Brandon Phillips",
+          "191",
+          3
+        ],
+        [
+          "",
+          "Adam Dunn",
+          "112",
+          4
+        ],
+        [
+          "",
+          "Todd Frazier",
+          "108",
+          5
+        ],
+        [
+          "",
+          "Ken Griffey Jr.",
+          "72",
+          6
+        ],
+        [
+          "",
+          "Edwin Encarnación",
+          "62",
+          7
+        ],
+        [
+          "",
+          "Drew Stubbs",
+          "59",
+          8
+        ],
+        [
+          "",
+          "Zack Cozart",
+          "58",
+          9
+        ],
+        [
+          "",
+          "Chris Heisey",
+          "50",
+          10
+        ]
+      ],
+      "options": [],
+      "detail": "Jay Bruce led with 233. The last spot was 50; Jonny Gomes was next with 49.",
+      "year": "",
+      "boardLimit": 10,
+      "unrankedBoard": false,
+      "hideBoardValues": false,
+      "boardClues": [],
+      "boardContext": "",
+      "suggestions": "browse",
+      "askForDetail": [],
+      "source": "https://statsapi.mlb.com/api/v1/stats?sportIds=1&gameType=R&limit=10000&playerPool=ALL&stats=byDateRange&group=hitting&startDate=2006-01-01&endDate=2016-12-31&teamId=113",
+      "attribution": "statsapi.mlb.com",
+      "evidenceSources": []
+    }
+  ],
+  "guessNames": [
+    "Angel Sánchez",
+    "Billy Hamilton",
+    "Bobby Livingston",
+    "Brad Salmon",
+    "Dave Sappelt",
+    "Denis Phipps",
+    "Derrick Robinson",
+    "Édgar González",
+    "Enerio Del Rosario",
+    "Enrique Cruz",
+    "Francisco Rodríguez",
+    "Henry Alejandro Rodriguez",
+    "Jeremy Horst",
+    "Jesús Sánchez",
+    "Jon Coutlangus",
+    "Jordan Smith",
+    "José Álvarez",
+    "José Suarez",
+    "Justin Freeman",
+    "Luis De Los Santos",
+    "Luis Marté",
+    "Marcus McBeth",
+    "Miguel González",
+    "Mike Costanzo",
+    "Ricardo Rodriguez",
+    "Tom Shearn"
+  ],
+  "aliases": {
+    "simpson": "chandler simpson",
+    "stewart": "sal stewart",
+    "harper": "bryce harper",
+    "turner": "trea turner",
+    "jose martinez": "jose a martinez",
+    "hamilton": "billy hamilton",
+    "howard": "ryan howard",
+    "graves": "danny graves",
+    "shaw": "jeff shaw",
+    "butler": "brett butler",
+    "murray": "eddie murray",
+    "nolan ryan": "nolan ryan jr",
+    "parker": "dave parker",
+    "dusty baker": "dusty baker jr"
+  },
+  "reviewStatus": "Private trial; owner review pending",
+  "origin": "New sequence · season tables",
+  "extraPhrases": [],
+  "literalAliases": {},
+  "$reviewCatalog": "catalogs/mlb.json"
+}

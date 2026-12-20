@@ -1,0 +1,311 @@
+{
+  "id": "LOCAL-THEMES-MLB61",
+  "revision": 1,
+  "gameFamily": "mlb",
+  "theme": "The Yankees from 2006 to 2016",
+  "entity": "player",
+  "entities": "players",
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "Which batting stat do these numbers show over the 2006–2016 regular seasons combined for the New York Yankees?",
+      "answer": "Walks",
+      "questionNote": "",
+      "options": [
+        "Walks",
+        "Strikeouts",
+        "Home runs",
+        "Stolen bases"
+      ],
+      "rows": [
+        [
+          "",
+          "Jorge Posada",
+          "308"
+        ],
+        [
+          "",
+          "Brian McCann",
+          "138"
+        ],
+        [
+          "",
+          "Eduardo Núñez",
+          "51"
+        ],
+        [
+          "",
+          "Alex Rodriguez",
+          "608"
+        ]
+      ],
+      "source": "https://statsapi.mlb.com/api/v1/stats?sportIds=1&gameType=R&limit=10000&playerPool=ALL&stats=byDateRange&group=hitting&startDate=2006-01-01&endDate=2016-12-31&teamId=147",
+      "attribution": "statsapi.mlb.com",
+      "detail": "Alex Rodriguez had 608, compared with 51 for Eduardo Núñez. Patience and pitchers avoiding a dangerous hitter can both produce walks.",
+      "year": "2025–2026",
+      "evidenceSources": [],
+      "hideRows": false,
+      "clue": "Which batting stat do these numbers show over the 2006–2016 regular seasons combined for the New York Yankees?"
+    },
+    {
+      "type": "choice",
+      "prompt": "Which pitching stat do these numbers show over the 2006–2016 regular seasons combined for the New York Yankees?",
+      "answer": "Saves",
+      "questionNote": "",
+      "options": [
+        "Saves",
+        "Wins",
+        "Starts",
+        "Losses"
+      ],
+      "rows": [
+        [
+          "",
+          "David Phelps",
+          "1"
+        ],
+        [
+          "",
+          "Boone Logan",
+          "1"
+        ],
+        [
+          "",
+          "Mariano Rivera",
+          "273"
+        ],
+        [
+          "",
+          "Adam Warren",
+          "5"
+        ]
+      ],
+      "source": "https://statsapi.mlb.com/api/v1/stats?sportIds=1&gameType=R&limit=10000&playerPool=ALL&stats=byDateRange&group=pitching&startDate=2006-01-01&endDate=2016-12-31&teamId=147",
+      "attribution": "statsapi.mlb.com",
+      "detail": "Mariano Rivera had 273, compared with 1 for David Phelps. A reliever can finish a game without being credited with the win.",
+      "year": "2025–2026",
+      "evidenceSources": [],
+      "hideRows": false,
+      "clue": "Which pitching stat do these numbers show over the 2006–2016 regular seasons combined for the New York Yankees?"
+    },
+    {
+      "type": "odd-one-out",
+      "prompt": "Who had the fewest strikeouts over the 2006–2016 regular seasons combined for the New York Yankees?",
+      "answer": "David Robertson",
+      "questionNote": "",
+      "options": [],
+      "rows": [
+        [
+          "",
+          "CC Sabathia",
+          "1,333"
+        ],
+        [
+          "",
+          "Andy Pettitte",
+          "745"
+        ],
+        [
+          "",
+          "Phil Hughes",
+          "656"
+        ],
+        [
+          "",
+          "Iván Nova",
+          "543"
+        ]
+      ],
+      "source": "https://statsapi.mlb.com/api/v1/stats?sportIds=1&gameType=R&limit=10000&playerPool=ALL&stats=byDateRange&group=pitching&startDate=2006-01-01&endDate=2016-12-31&teamId=147",
+      "attribution": "statsapi.mlb.com",
+      "detail": "CC Sabathia: 1,333; Andy Pettitte: 745; Phil Hughes: 656; Iván Nova: 543; David Robertson: 524.",
+      "year": "2025–2026",
+      "evidenceSources": [],
+      "oddOut": {
+        "country": "David Robertson",
+        "flag": "",
+        "value": "524"
+      },
+      "oddThreshold": true,
+      "comparisonPrompt": "Who had the fewest strikeouts over the 2006–2016 regular seasons combined for the New York Yankees?",
+      "comparisonLabel": "Fewest",
+      "comparisonOrderLabel": "Highest to lowest",
+      "comparisonResult": "CC Sabathia: 1,333; Andy Pettitte: 745; Phil Hughes: 656; Iván Nova: 543; David Robertson: 524.",
+      "clue": "Who had the fewest strikeouts over the 2006–2016 regular seasons combined for the New York Yankees?"
+    },
+    {
+      "type": "ranking",
+      "prompt": "Rank these performances by wins over the 2006–2016 regular seasons combined for the New York Yankees, most first.",
+      "answer": "Rank these performances by wins over the 2006–2016 regular seasons combined for the New York Yankees, most first.",
+      "questionNote": "",
+      "options": [],
+      "rows": [
+        [
+          "",
+          "CC Sabathia",
+          "106"
+        ],
+        [
+          "",
+          "David Robertson",
+          "25"
+        ],
+        [
+          "",
+          "Jose Veras",
+          "8"
+        ],
+        [
+          "",
+          "Ron Villone",
+          "3"
+        ]
+      ],
+      "source": "https://statsapi.mlb.com/api/v1/stats?sportIds=1&gameType=R&limit=10000&playerPool=ALL&stats=byDateRange&group=pitching&startDate=2006-01-01&endDate=2016-12-31&teamId=147",
+      "attribution": "statsapi.mlb.com",
+      "detail": "CC Sabathia led this group with 106. Ron Villone had 3.",
+      "year": "",
+      "evidenceSources": [],
+      "rankingTitle": "",
+      "rankingDirection": "descending",
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "clue": "Rank these performances by wins over the 2006–2016 regular seasons combined for the New York Yankees, most first."
+    },
+    {
+      "type": "country-board",
+      "prompt": "Find up to 5 of 10 answers",
+      "clue": "Name five of the top 10 players by home runs over the 2006–2016 regular seasons combined for the New York Yankees.",
+      "answer": "Name five of the top 10 players by home runs over the 2006–2016 regular seasons combined for the New York Yankees.",
+      "boardTitle": "Name five of the top 10 players by home runs over the 2006–2016 regular seasons combined for the New York Yankees.",
+      "questionNote": "",
+      "rows": [
+        [
+          "",
+          "Alex Rodriguez",
+          "267",
+          1
+        ],
+        [
+          "",
+          "Mark Teixeira",
+          "206",
+          2
+        ],
+        [
+          "",
+          "Robinson Canó",
+          "190",
+          3
+        ],
+        [
+          "",
+          "Curtis Granderson",
+          "115",
+          4
+        ],
+        [
+          "",
+          "Nick Swisher",
+          "105",
+          5
+        ],
+        [
+          "",
+          "Jorge Posada",
+          "100",
+          6
+        ],
+        [
+          "",
+          "Derek Jeter",
+          "91",
+          7
+        ],
+        [
+          "",
+          "Jason Giambi",
+          "83",
+          8
+        ],
+        [
+          "",
+          "Johnny Damon",
+          "77",
+          9
+        ],
+        [
+          "",
+          "Hideki Matsui",
+          "70",
+          10
+        ]
+      ],
+      "options": [],
+      "detail": "Alex Rodriguez led with 267. The last spot was 70; Brian McCann was next with 69.",
+      "year": "",
+      "boardLimit": 10,
+      "unrankedBoard": false,
+      "hideBoardValues": false,
+      "boardClues": [],
+      "boardContext": "",
+      "suggestions": "browse",
+      "askForDetail": [],
+      "source": "https://statsapi.mlb.com/api/v1/stats?sportIds=1&gameType=R&limit=10000&playerPool=ALL&stats=byDateRange&group=hitting&startDate=2006-01-01&endDate=2016-12-31&teamId=147",
+      "attribution": "statsapi.mlb.com",
+      "evidenceSources": []
+    }
+  ],
+  "guessNames": [
+    "Angel Sánchez",
+    "Billy Hamilton",
+    "Brandon Laird",
+    "Bronson Sardinha",
+    "Chris Basak",
+    "Cody Eppley",
+    "Colin Curtis",
+    "Colter Bean",
+    "D.J. Mitchell",
+    "David Adams",
+    "Édgar González",
+    "Francisco Rodríguez",
+    "Jeff Marquez",
+    "Jesús Sánchez",
+    "José Álvarez",
+    "José Suarez",
+    "Kevin Russo",
+    "Kevin Thompson",
+    "Luis De Los Santos",
+    "Luis Marté",
+    "Matt Smith",
+    "Melky Mesa",
+    "Miguel González",
+    "Ricardo Rodriguez",
+    "Thomas Neal"
+  ],
+  "aliases": {
+    "simpson": "chandler simpson",
+    "stewart": "sal stewart",
+    "harper": "bryce harper",
+    "turner": "trea turner",
+    "jose martinez": "jose a martinez",
+    "hamilton": "billy hamilton",
+    "howard": "ryan howard",
+    "graves": "danny graves",
+    "shaw": "jeff shaw",
+    "butler": "brett butler",
+    "murray": "eddie murray",
+    "nolan ryan": "nolan ryan jr",
+    "parker": "dave parker",
+    "dusty baker": "dusty baker jr"
+  },
+  "reviewStatus": "Private trial; owner review pending",
+  "origin": "New sequence · season tables",
+  "extraPhrases": [],
+  "literalAliases": {},
+  "$reviewCatalog": "catalogs/mlb.json"
+}

@@ -1,0 +1,554 @@
+{
+  "id": "LOCAL-COUNTRY42",
+  "revision": 2,
+  "gameFamily": "country",
+  "theme": "Population Growth",
+  "entity": "country",
+  "entities": "countries",
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "What do these numbers show for each country (2026)?",
+      "answer": "2026 population divided by 1950 population",
+      "questionNote": "",
+      "options": [
+        "2026 population divided by 1950 population",
+        "Births per woman",
+        "People per household",
+        "Average years of schooling"
+      ],
+      "rows": [
+        [
+          "🇦🇪",
+          "United Arab Emirates",
+          "155.3"
+        ],
+        [
+          "🇲🇽",
+          "Mexico",
+          "4.8"
+        ],
+        [
+          "🇯🇵",
+          "Japan",
+          "1.4"
+        ],
+        [
+          "🇳🇿",
+          "New Zealand",
+          "2.8"
+        ],
+        [
+          "🇸🇦",
+          "Saudi Arabia",
+          "20.6"
+        ],
+        [
+          "🇶🇦",
+          "Qatar",
+          "130.6"
+        ],
+        [
+          "🇰🇪",
+          "Kenya",
+          "10.2"
+        ],
+        [
+          "🇬🇭",
+          "Ghana",
+          "7.0"
+        ]
+      ],
+      "source": "https://ourworldindata.org/grapher/population-with-un-projections",
+      "attribution": "ourworldindata.org",
+      "detail": "The clue is how many times larger the population is than in 1950. These figures use UN population estimates and projections.",
+      "year": "2026",
+      "evidenceSources": [],
+      "hideRows": false,
+      "clueSample": true,
+      "clue": "What do these numbers show for each country (2026)?",
+      "visibleRows": 4
+    },
+    {
+      "type": "choice",
+      "prompt": "What do these numbers show for each country (2024)?",
+      "answer": "Births per woman",
+      "questionNote": "",
+      "options": [
+        "Births per woman",
+        "Cars per household",
+        "Hospital beds per 1,000 people",
+        "Doctors per 1,000 people"
+      ],
+      "rows": [
+        [
+          "🇰🇷",
+          "South Korea",
+          "0.7"
+        ],
+        [
+          "🇳🇪",
+          "Niger",
+          "5.9"
+        ],
+        [
+          "🇲🇽",
+          "Mexico",
+          "1.9"
+        ],
+        [
+          "🇫🇷",
+          "France",
+          "1.6"
+        ],
+        [
+          "🇮🇹",
+          "Italy",
+          "1.2"
+        ],
+        [
+          "🇲🇦",
+          "Morocco",
+          "2.2"
+        ],
+        [
+          "🇸🇬",
+          "Singapore",
+          "1.0"
+        ],
+        [
+          "🇺🇾",
+          "Uruguay",
+          "1.4"
+        ]
+      ],
+      "source": "https://data.worldbank.org/indicator/SP.DYN.TFRT.IN?end=2024&start=2024",
+      "attribution": "data.worldbank.org",
+      "detail": "The clue is the contrast between growing families and countries with shrinking school rolls.",
+      "year": "2024",
+      "evidenceSources": [],
+      "hideRows": false,
+      "clueSample": true,
+      "clue": "What do these numbers show for each country (2024)?",
+      "visibleRows": 4
+    },
+    {
+      "type": "odd-one-out",
+      "prompt": "Four have more residents in 2026 than in 2000. Which is the odd one out?",
+      "answer": "Four have more residents in 2026 than in 2000.",
+      "questionNote": "",
+      "options": [],
+      "rows": [
+        [
+          "🇨🇦",
+          "Canada",
+          "Fits"
+        ],
+        [
+          "🇦🇺",
+          "Australia",
+          "Fits"
+        ],
+        [
+          "🇵🇭",
+          "Philippines",
+          "Fits"
+        ],
+        [
+          "🇲🇽",
+          "Mexico",
+          "Fits"
+        ]
+      ],
+      "source": "https://github.com/mledoze/countries",
+      "attribution": "github.com",
+      "detail": "Japan’s population is below its 2000 level. The others have continued to grow overall.",
+      "year": "",
+      "evidenceSources": [
+        {
+          "url": "https://api.worldbank.org/v2/country?format=json&per_page=400",
+          "label": "api.worldbank.org · 2"
+        },
+        {
+          "url": "https://ourworldindata.org/grapher/population-with-un-projections",
+          "label": "ourworldindata.org · 3"
+        },
+        {
+          "url": "https://ourworldindata.org/grapher/population-with-un-projections"
+        }
+      ],
+      "oddOut": {
+        "country": "Japan",
+        "flag": "🇯🇵",
+        "value": "Exception"
+      },
+      "oddRule": true,
+      "comparisonPrompt": "Four have more residents in 2026 than in 2000. Which is the odd one out?",
+      "comparisonResult": "Japan’s population is below its 2000 level. The others have continued to grow overall.",
+      "reviewRule": "",
+      "clue": "Four have more residents in 2026 than in 2000. Which is the odd one out?"
+    },
+    {
+      "type": "country-board",
+      "prompt": "Find up to 5 of 10 answers",
+      "answer": "Which UN member countries added the most people from 2000 to 2026?",
+      "questionNote": "",
+      "options": [],
+      "rows": [
+        [
+          "🇮🇳",
+          "India",
+          "418,702,840 people",
+          1
+        ],
+        [
+          "🇨🇳",
+          "China",
+          "143,332,916 people",
+          2
+        ],
+        [
+          "🇳🇬",
+          "Nigeria",
+          "116,049,345 people",
+          3
+        ],
+        [
+          "🇵🇰",
+          "Pakistan",
+          "104,420,668 people",
+          4
+        ],
+        [
+          "🇮🇩",
+          "Indonesia",
+          "71,808,993 people",
+          5
+        ],
+        [
+          "🇪🇹",
+          "Ethiopia",
+          "71,490,689 people",
+          6
+        ],
+        [
+          "🇺🇸",
+          "United States",
+          "67,551,358 people",
+          7
+        ],
+        [
+          "🇨🇩",
+          "DR Congo (Congo-Kinshasa)",
+          "65,944,717 people",
+          8
+        ],
+        [
+          "🇪🇬",
+          "Egypt",
+          "47,017,891 people",
+          9
+        ],
+        [
+          "🇧🇩",
+          "Bangladesh",
+          "43,273,736 people",
+          10
+        ]
+      ],
+      "source": "https://ourworldindata.org/grapher/population-with-un-projections",
+      "attribution": "ourworldindata.org",
+      "detail": "The board measures extra residents. A smaller country can grow faster in percentage terms yet miss out. Brazil is next on this list.",
+      "year": "2026",
+      "evidenceSources": [],
+      "boardLimit": 10,
+      "unrankedBoard": false,
+      "hideBoardValues": false,
+      "boardTitle": "Name five of the ten UN members that added the most people from 2000 to 2026.",
+      "boardClues": [],
+      "boardContext": "",
+      "suggestions": "browse",
+      "yearInTitle": true,
+      "askForDetail": [
+        "congo",
+        "korea",
+        "virgin islands"
+      ],
+      "clue": "Name five of the ten UN members that added the most people from 2000 to 2026.",
+      "assistData": {
+        "geographySource": "https://unstats.un.org/unsd/methodology/m49/overview/",
+        "countries": {
+          "IN": {
+            "continent": "Asia"
+          },
+          "CN": {
+            "continent": "Asia"
+          },
+          "NG": {
+            "continent": "Africa"
+          },
+          "PK": {
+            "continent": "Asia"
+          },
+          "ID": {
+            "continent": "Asia"
+          },
+          "ET": {
+            "continent": "Africa"
+          },
+          "US": {
+            "continent": "North America"
+          },
+          "CD": {
+            "continent": "Africa"
+          },
+          "EG": {
+            "continent": "Africa"
+          },
+          "BD": {
+            "continent": "Asia"
+          }
+        }
+      }
+    },
+    {
+      "type": "ranking",
+      "prompt": "Rank the countries by percentage growth in population from 2000 to 2026, highest first.",
+      "answer": "Population change since 2000",
+      "questionNote": "",
+      "options": [],
+      "rows": [
+        [
+          "🇿🇦",
+          "South Africa",
+          "38.8%"
+        ],
+        [
+          "🇹🇷",
+          "Turkey (Türkiye)",
+          "34.4%"
+        ],
+        [
+          "🇫🇷",
+          "France",
+          "12.2%"
+        ],
+        [
+          "🇰🇷",
+          "South Korea",
+          "10.3%"
+        ]
+      ],
+      "source": "https://ourworldindata.org/grapher/population-with-un-projections",
+      "attribution": "ourworldindata.org",
+      "detail": "Turkey (Türkiye) comes in just ahead of France.",
+      "year": "",
+      "evidenceSources": [],
+      "rankingTitle": "Population change since 2000",
+      "rankingDirection": "descending",
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "clue": "Rank the countries by percentage growth in population from 2000 to 2026, highest first."
+    }
+  ],
+  "guessNames": [],
+  "aliases": {},
+  "reviewStatus": "Private trial; owner review pending",
+  "origin": "New sequence · World research",
+  "countryGames": {
+    "oddOneOut": {
+      "type": "odd-one-out",
+      "prompt": "Four have more residents in 2026 than in 2000. Which is the odd one out?",
+      "answer": "Four have more residents in 2026 than in 2000.",
+      "questionNote": "",
+      "options": [],
+      "rows": [
+        [
+          "🇨🇦",
+          "Canada",
+          "Fits"
+        ],
+        [
+          "🇦🇺",
+          "Australia",
+          "Fits"
+        ],
+        [
+          "🇵🇭",
+          "Philippines",
+          "Fits"
+        ],
+        [
+          "🇲🇽",
+          "Mexico",
+          "Fits"
+        ]
+      ],
+      "source": "https://github.com/mledoze/countries",
+      "attribution": "github.com",
+      "detail": "Japan’s population is below its 2000 level. The others have continued to grow overall.",
+      "year": "",
+      "evidenceSources": [
+        {
+          "url": "https://api.worldbank.org/v2/country?format=json&per_page=400",
+          "label": "api.worldbank.org · 2"
+        },
+        {
+          "url": "https://ourworldindata.org/grapher/population-with-un-projections",
+          "label": "ourworldindata.org · 3"
+        },
+        {
+          "url": "https://ourworldindata.org/grapher/population-with-un-projections"
+        }
+      ],
+      "oddOut": {
+        "country": "Japan",
+        "flag": "🇯🇵",
+        "value": "Exception"
+      },
+      "oddRule": true,
+      "comparisonPrompt": "Four have more residents in 2026 than in 2000. Which is the odd one out?",
+      "comparisonResult": "Japan’s population is below its 2000 level. The others have continued to grow overall.",
+      "reviewRule": "",
+      "clue": "Four have more residents in 2026 than in 2000. Which is the odd one out?"
+    }
+  },
+  "countryAliases": {
+    "US": [
+      "U.S.",
+      "U.S.A.",
+      "U S of A",
+      "United States of America",
+      "USA"
+    ],
+    "GB": [
+      "U.K."
+    ],
+    "AE": [
+      "UAE",
+      "U.A.E.",
+      "Emirates"
+    ],
+    "KR": [
+      "ROK",
+      "S Korea",
+      "Republic of Korea"
+    ],
+    "KP": [
+      "DPRK",
+      "N Korea",
+      "D.P.R.K."
+    ],
+    "CN": [
+      "PRC",
+      "P.R.C."
+    ],
+    "CD": [
+      "D.R.C.",
+      "D.R. Congo",
+      "DRC",
+      "Congo Kinshasa",
+      "Democratic Republic of the Congo"
+    ],
+    "CG": [
+      "Congo Republic",
+      "Congo Brazzaville",
+      "Republic of Congo"
+    ],
+    "NL": [
+      "Holland",
+      "Netherlands"
+    ],
+    "NZ": [
+      "NZ",
+      "N.Z.",
+      "Aotearoa"
+    ],
+    "VN": [
+      "Viet Nam"
+    ],
+    "MM": [
+      "Burma"
+    ],
+    "BA": [
+      "Bosnia",
+      "Bosnia Herzegovina"
+    ],
+    "TL": [
+      "East Timor"
+    ],
+    "SZ": [
+      "Swaziland"
+    ],
+    "MK": [
+      "Macedonia",
+      "Republic of North Macedonia"
+    ],
+    "LA": [
+      "Lao PDR"
+    ],
+    "CZ": [
+      "Czech Republic",
+      "Czechia"
+    ],
+    "TT": [
+      "Trinidad and Tobago"
+    ],
+    "CF": [
+      "Central African Republic",
+      "C.A.R."
+    ],
+    "CI": [
+      "Côte d’Ivoire",
+      "Ivory Coast"
+    ],
+    "CV": [
+      "Cabo Verde"
+    ],
+    "DO": [
+      "Dominican Rep"
+    ],
+    "SA": [
+      "KSA"
+    ],
+    "ZA": [
+      "RSA"
+    ],
+    "BN": [
+      "Brunei Darussalam"
+    ],
+    "PG": [
+      "PNG"
+    ],
+    "TR": [
+      "Türkiye",
+      "Turkey"
+    ],
+    "KG": [
+      "Kyrgyz Republic"
+    ],
+    "TZ": [
+      "United Republic of Tanzania"
+    ],
+    "VA": [
+      "Holy See",
+      "Vatican"
+    ],
+    "BS": [
+      "Bahamas"
+    ],
+    "GM": [
+      "Gambia"
+    ],
+    "IE": [
+      "Republic of Ireland"
+    ],
+    "RU": [
+      "Russian Federation"
+    ]
+  }
+}

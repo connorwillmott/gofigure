@@ -1,0 +1,311 @@
+{
+  "id": "LOCAL-THEMES-MLB71",
+  "revision": 1,
+  "gameFamily": "mlb",
+  "theme": "The Nationals from 2006 to 2016",
+  "entity": "player",
+  "entities": "players",
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "Which batting stat do these numbers show over the 2006–2016 regular seasons combined for the Washington Nationals?",
+      "answer": "Home runs",
+      "questionNote": "",
+      "options": [
+        "Home runs",
+        "Stolen bases",
+        "Doubles",
+        "Walks"
+      ],
+      "rows": [
+        [
+          "",
+          "Ryan Zimmerman",
+          "215"
+        ],
+        [
+          "",
+          "Felipe López",
+          "13"
+        ],
+        [
+          "",
+          "Ronnie Belliard",
+          "27"
+        ],
+        [
+          "",
+          "Adam LaRoche",
+          "82"
+        ]
+      ],
+      "source": "https://statsapi.mlb.com/api/v1/stats?sportIds=1&gameType=R&limit=10000&playerPool=ALL&stats=byDateRange&group=hitting&startDate=2006-01-01&endDate=2016-12-31&teamId=120",
+      "attribution": "statsapi.mlb.com",
+      "detail": "Ryan Zimmerman had 215, compared with 13 for Felipe López. All four totals use the same measure and scope.",
+      "year": "2025–2026",
+      "evidenceSources": [],
+      "hideRows": false,
+      "clue": "Which batting stat do these numbers show over the 2006–2016 regular seasons combined for the Washington Nationals?"
+    },
+    {
+      "type": "choice",
+      "prompt": "Which pitching stat do these numbers show over the 2006–2016 regular seasons combined for the Washington Nationals?",
+      "answer": "Saves",
+      "questionNote": "",
+      "options": [
+        "Saves",
+        "Wins",
+        "Starts",
+        "Losses"
+      ],
+      "rows": [
+        [
+          "",
+          "Joel Hanrahan",
+          "14"
+        ],
+        [
+          "",
+          "Craig Stammen",
+          "1"
+        ],
+        [
+          "",
+          "Drew Storen",
+          "95"
+        ],
+        [
+          "",
+          "Tom Gorzelanny",
+          "1"
+        ]
+      ],
+      "source": "https://statsapi.mlb.com/api/v1/stats?sportIds=1&gameType=R&limit=10000&playerPool=ALL&stats=byDateRange&group=pitching&startDate=2006-01-01&endDate=2016-12-31&teamId=120",
+      "attribution": "statsapi.mlb.com",
+      "detail": "Drew Storen had 95, compared with 1 for Craig Stammen. A reliever can finish a game without being credited with the win.",
+      "year": "2025–2026",
+      "evidenceSources": [],
+      "hideRows": false,
+      "clue": "Which pitching stat do these numbers show over the 2006–2016 regular seasons combined for the Washington Nationals?"
+    },
+    {
+      "type": "odd-one-out",
+      "prompt": "Who had the fewest strikeouts over the 2006–2016 regular seasons combined for the Washington Nationals?",
+      "answer": "Tyler Clippard",
+      "questionNote": "",
+      "options": [],
+      "rows": [
+        [
+          "",
+          "Stephen Strasburg",
+          "1,084"
+        ],
+        [
+          "",
+          "Jordan Zimmermann",
+          "903"
+        ],
+        [
+          "",
+          "Gio Gonzalez",
+          "901"
+        ],
+        [
+          "",
+          "Max Scherzer",
+          "560"
+        ]
+      ],
+      "source": "https://statsapi.mlb.com/api/v1/stats?sportIds=1&gameType=R&limit=10000&playerPool=ALL&stats=byDateRange&group=pitching&startDate=2006-01-01&endDate=2016-12-31&teamId=120",
+      "attribution": "statsapi.mlb.com",
+      "detail": "Stephen Strasburg: 1,084; Jordan Zimmermann: 903; Gio Gonzalez: 901; Max Scherzer: 560; Tyler Clippard: 530.",
+      "year": "2025–2026",
+      "evidenceSources": [],
+      "oddOut": {
+        "country": "Tyler Clippard",
+        "flag": "",
+        "value": "530"
+      },
+      "oddThreshold": true,
+      "comparisonPrompt": "Who had the fewest strikeouts over the 2006–2016 regular seasons combined for the Washington Nationals?",
+      "comparisonLabel": "Fewest",
+      "comparisonOrderLabel": "Highest to lowest",
+      "comparisonResult": "Stephen Strasburg: 1,084; Jordan Zimmermann: 903; Gio Gonzalez: 901; Max Scherzer: 560; Tyler Clippard: 530.",
+      "clue": "Who had the fewest strikeouts over the 2006–2016 regular seasons combined for the Washington Nationals?"
+    },
+    {
+      "type": "ranking",
+      "prompt": "Rank these performances by wins over the 2006–2016 regular seasons combined for the Washington Nationals, most first.",
+      "answer": "Rank these performances by wins over the 2006–2016 regular seasons combined for the Washington Nationals, most first.",
+      "questionNote": "",
+      "options": [],
+      "rows": [
+        [
+          "",
+          "Jordan Zimmermann",
+          "70"
+        ],
+        [
+          "",
+          "Craig Stammen",
+          "26"
+        ],
+        [
+          "",
+          "Chad Cordero",
+          "10"
+        ],
+        [
+          "",
+          "Henry Alberto Rodriguez",
+          "4"
+        ]
+      ],
+      "source": "https://statsapi.mlb.com/api/v1/stats?sportIds=1&gameType=R&limit=10000&playerPool=ALL&stats=byDateRange&group=pitching&startDate=2006-01-01&endDate=2016-12-31&teamId=120",
+      "attribution": "statsapi.mlb.com",
+      "detail": "Jordan Zimmermann led this group with 70. Henry Alberto Rodriguez had 4.",
+      "year": "",
+      "evidenceSources": [],
+      "rankingTitle": "",
+      "rankingDirection": "descending",
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "clue": "Rank these performances by wins over the 2006–2016 regular seasons combined for the Washington Nationals, most first."
+    },
+    {
+      "type": "country-board",
+      "prompt": "Find up to 5 of 10 answers",
+      "clue": "Name five of the top 10 players by hits over the 2006–2016 regular seasons combined for the Washington Nationals.",
+      "answer": "Name five of the top 10 players by hits over the 2006–2016 regular seasons combined for the Washington Nationals.",
+      "boardTitle": "Name five of the top 10 players by hits over the 2006–2016 regular seasons combined for the Washington Nationals.",
+      "questionNote": "",
+      "rows": [
+        [
+          "",
+          "Ryan Zimmerman",
+          "1,482",
+          1
+        ],
+        [
+          "",
+          "Ian Desmond",
+          "917",
+          2
+        ],
+        [
+          "",
+          "Jayson Werth",
+          "724",
+          3
+        ],
+        [
+          "",
+          "Bryce Harper",
+          "651",
+          4
+        ],
+        [
+          "",
+          "Danny Espinosa",
+          "598",
+          5
+        ],
+        [
+          "",
+          "Wilson Ramos",
+          "566",
+          6
+        ],
+        [
+          "",
+          "Anthony Rendon",
+          "504",
+          7
+        ],
+        [
+          "",
+          "Cristian Guzman",
+          "481",
+          8
+        ],
+        [
+          "",
+          "Adam LaRoche",
+          "430",
+          9
+        ],
+        [
+          "",
+          "Denard Span",
+          "428",
+          10
+        ]
+      ],
+      "options": [],
+      "detail": "Ryan Zimmerman led with 1,482. The last spot was 428; Michael Morse was next with 366.",
+      "year": "",
+      "boardLimit": 10,
+      "unrankedBoard": false,
+      "hideBoardValues": false,
+      "boardClues": [],
+      "boardContext": "",
+      "suggestions": "browse",
+      "askForDetail": [],
+      "source": "https://statsapi.mlb.com/api/v1/stats?sportIds=1&gameType=R&limit=10000&playerPool=ALL&stats=byDateRange&group=hitting&startDate=2006-01-01&endDate=2016-12-31&teamId=120",
+      "attribution": "statsapi.mlb.com",
+      "evidenceSources": []
+    }
+  ],
+  "guessNames": [
+    "Angel Sánchez",
+    "Atahualpa Severino",
+    "Beltran Perez",
+    "Billy Hamilton",
+    "Brandon Harper",
+    "Brett Campbell",
+    "Brian Broderick",
+    "Christian Garcia",
+    "Cole Kimball",
+    "Édgar González",
+    "Erik Davis",
+    "Francisco Rodríguez",
+    "Jesse English",
+    "Jesús Sánchez",
+    "Joe Bisenius",
+    "José Álvarez",
+    "José Suarez",
+    "Luis Atilano",
+    "Luis De Los Santos",
+    "Luis Marté",
+    "Melvin Dorta",
+    "Miguel González",
+    "Ricardo Rodriguez",
+    "Santiago Ramirez",
+    "Yunesky Maya"
+  ],
+  "aliases": {
+    "simpson": "chandler simpson",
+    "stewart": "sal stewart",
+    "harper": "bryce harper",
+    "turner": "trea turner",
+    "jose martinez": "jose a martinez",
+    "hamilton": "billy hamilton",
+    "howard": "ryan howard",
+    "graves": "danny graves",
+    "shaw": "jeff shaw",
+    "butler": "brett butler",
+    "murray": "eddie murray",
+    "nolan ryan": "nolan ryan jr",
+    "parker": "dave parker",
+    "dusty baker": "dusty baker jr"
+  },
+  "reviewStatus": "Private trial; owner review pending",
+  "origin": "New sequence · season tables",
+  "extraPhrases": [],
+  "literalAliases": {},
+  "$reviewCatalog": "catalogs/mlb.json"
+}

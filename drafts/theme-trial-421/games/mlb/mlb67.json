@@ -1,0 +1,314 @@
+{
+  "id": "LOCAL-THEMES-MLB67",
+  "revision": 1,
+  "gameFamily": "mlb",
+  "theme": "The Cardinals from 2006 to 2016",
+  "entity": "player",
+  "entities": "players",
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "Which batting stat do these numbers show over the 2006–2016 regular seasons combined for the St. Louis Cardinals?",
+      "answer": "Walks",
+      "questionNote": "",
+      "options": [
+        "Walks",
+        "Strikeouts",
+        "Home runs",
+        "Stolen bases"
+      ],
+      "rows": [
+        [
+          "",
+          "Chris Duncan",
+          "160"
+        ],
+        [
+          "",
+          "Daniel Descalso",
+          "114"
+        ],
+        [
+          "",
+          "Adam Wainwright",
+          "21"
+        ],
+        [
+          "",
+          "Albert Pujols",
+          "574"
+        ]
+      ],
+      "source": "https://statsapi.mlb.com/api/v1/stats?sportIds=1&gameType=R&limit=10000&playerPool=ALL&stats=byDateRange&group=hitting&startDate=2006-01-01&endDate=2016-12-31&teamId=138",
+      "attribution": "statsapi.mlb.com",
+      "detail": "Albert Pujols had 574, compared with 21 for Adam Wainwright. Patience and pitchers avoiding a dangerous hitter can both produce walks.",
+      "year": "2025–2026",
+      "evidenceSources": [],
+      "hideRows": false,
+      "clue": "Which batting stat do these numbers show over the 2006–2016 regular seasons combined for the St. Louis Cardinals?"
+    },
+    {
+      "type": "choice",
+      "prompt": "Which pitching stat do these numbers show over the 2006–2016 regular seasons combined for the St. Louis Cardinals?",
+      "answer": "Saves",
+      "questionNote": "",
+      "options": [
+        "Saves",
+        "Wins",
+        "Starts",
+        "Losses"
+      ],
+      "rows": [
+        [
+          "",
+          "Trevor Rosenthal",
+          "110"
+        ],
+        [
+          "",
+          "Randy Choate",
+          "1"
+        ],
+        [
+          "",
+          "Dennys Reyes",
+          "2"
+        ],
+        [
+          "",
+          "Seunghwan Oh",
+          "19"
+        ]
+      ],
+      "source": "https://statsapi.mlb.com/api/v1/stats?sportIds=1&gameType=R&limit=10000&playerPool=ALL&stats=byDateRange&group=pitching&startDate=2006-01-01&endDate=2016-12-31&teamId=138",
+      "attribution": "statsapi.mlb.com",
+      "detail": "Trevor Rosenthal had 110, compared with 1 for Randy Choate. A reliever can finish a game without being credited with the win.",
+      "year": "2025–2026",
+      "evidenceSources": [],
+      "hideRows": false,
+      "clue": "Which pitching stat do these numbers show over the 2006–2016 regular seasons combined for the St. Louis Cardinals?"
+    },
+    {
+      "type": "odd-one-out",
+      "prompt": "Who had the fewest strikeouts over the 2006–2016 regular seasons combined for the St. Louis Cardinals?",
+      "answer": "Kyle Lohse",
+      "questionNote": "",
+      "options": [],
+      "rows": [
+        [
+          "",
+          "Adam Wainwright",
+          "1,487"
+        ],
+        [
+          "",
+          "Lance Lynn",
+          "766"
+        ],
+        [
+          "",
+          "Jaime García",
+          "723"
+        ],
+        [
+          "",
+          "Chris Carpenter",
+          "720"
+        ]
+      ],
+      "source": "https://statsapi.mlb.com/api/v1/stats?sportIds=1&gameType=R&limit=10000&playerPool=ALL&stats=byDateRange&group=pitching&startDate=2006-01-01&endDate=2016-12-31&teamId=138",
+      "attribution": "statsapi.mlb.com",
+      "detail": "Adam Wainwright: 1,487; Lance Lynn: 766; Jaime García: 723; Chris Carpenter: 720; Kyle Lohse: 504.",
+      "year": "2025–2026",
+      "evidenceSources": [],
+      "oddOut": {
+        "country": "Kyle Lohse",
+        "flag": "",
+        "value": "504"
+      },
+      "oddThreshold": true,
+      "comparisonPrompt": "Who had the fewest strikeouts over the 2006–2016 regular seasons combined for the St. Louis Cardinals?",
+      "comparisonLabel": "Fewest",
+      "comparisonOrderLabel": "Highest to lowest",
+      "comparisonResult": "Adam Wainwright: 1,487; Lance Lynn: 766; Jaime García: 723; Chris Carpenter: 720; Kyle Lohse: 504.",
+      "clue": "Who had the fewest strikeouts over the 2006–2016 regular seasons combined for the St. Louis Cardinals?"
+    },
+    {
+      "type": "ranking",
+      "prompt": "Rank these performances by wins over the 2006–2016 regular seasons combined for the St. Louis Cardinals, most first.",
+      "answer": "Rank these performances by wins over the 2006–2016 regular seasons combined for the St. Louis Cardinals, most first.",
+      "questionNote": "",
+      "options": [],
+      "rows": [
+        [
+          "",
+          "Adam Wainwright",
+          "134"
+        ],
+        [
+          "",
+          "Ryan Franklin",
+          "21"
+        ],
+        [
+          "",
+          "Russ Springer",
+          "10"
+        ],
+        [
+          "",
+          "Trever Miller",
+          "4"
+        ]
+      ],
+      "source": "https://statsapi.mlb.com/api/v1/stats?sportIds=1&gameType=R&limit=10000&playerPool=ALL&stats=byDateRange&group=pitching&startDate=2006-01-01&endDate=2016-12-31&teamId=138",
+      "attribution": "statsapi.mlb.com",
+      "detail": "Adam Wainwright led this group with 134. Trever Miller had 4.",
+      "year": "",
+      "evidenceSources": [],
+      "rankingTitle": "",
+      "rankingDirection": "descending",
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "clue": "Rank these performances by wins over the 2006–2016 regular seasons combined for the St. Louis Cardinals, most first."
+    },
+    {
+      "type": "country-board",
+      "prompt": "Find up to 5 of 10 answers",
+      "clue": "Name five of the top 10 players by home runs over the 2006–2016 regular seasons combined for the St. Louis Cardinals.",
+      "answer": "Name five of the top 10 players by home runs over the 2006–2016 regular seasons combined for the St. Louis Cardinals.",
+      "boardTitle": "Name five of the top 10 players by home runs over the 2006–2016 regular seasons combined for the St. Louis Cardinals.",
+      "questionNote": "",
+      "rows": [
+        [
+          "",
+          "Albert Pujols",
+          "244",
+          1
+        ],
+        [
+          "",
+          "Matt Holliday",
+          "156",
+          2
+        ],
+        [
+          "",
+          "Yadier Molina",
+          "98",
+          3
+        ],
+        [
+          "",
+          "Ryan Ludwick",
+          "84",
+          4
+        ],
+        [
+          "",
+          "Matt Carpenter",
+          "74",
+          5
+        ],
+        [
+          "",
+          "Allen Craig",
+          "57",
+          6
+        ],
+        [
+          "",
+          "Carlos Beltrán",
+          "56",
+          7
+        ],
+        [
+          "",
+          "Matt Adams",
+          "55",
+          8
+        ],
+        [
+          "",
+          "Chris Duncan",
+          "54",
+          9
+        ],
+        [
+          "",
+          "Colby Rasmus",
+          "50",
+          10
+        ]
+      ],
+      "options": [],
+      "detail": "Albert Pujols led with 244. The last spot was 50; Rick Ankiel was next with 47.",
+      "year": "",
+      "boardLimit": 10,
+      "unrankedBoard": false,
+      "hideBoardValues": false,
+      "boardClues": [],
+      "boardContext": "",
+      "suggestions": "browse",
+      "askForDetail": [],
+      "source": "https://statsapi.mlb.com/api/v1/stats?sportIds=1&gameType=R&limit=10000&playerPool=ALL&stats=byDateRange&group=hitting&startDate=2006-01-01&endDate=2016-12-31&teamId=138",
+      "attribution": "statsapi.mlb.com",
+      "evidenceSources": []
+    }
+  ],
+  "guessNames": [
+    "Adron Chambers",
+    "Andy Cavazos",
+    "Angel Sánchez",
+    "Barret Browning",
+    "Billy Hamilton",
+    "Brian Esposito",
+    "Brock Peterson",
+    "C.J. Fick",
+    "Dennis Dove",
+    "Édgar González",
+    "Eduardo Sanchez",
+    "Erik Komatsu",
+    "Evan MacLane",
+    "Francisco Rodríguez",
+    "Jermaine Curtis",
+    "Jesús Sánchez",
+    "John Gast",
+    "John Nelson",
+    "José Álvarez",
+    "José Suarez",
+    "Luis De Los Santos",
+    "Luis Marté",
+    "Mark Hamilton",
+    "Miguel González",
+    "Ricardo Rodriguez",
+    "Steven Hill",
+    "Troy Cate",
+    "Victor Marte"
+  ],
+  "aliases": {
+    "simpson": "chandler simpson",
+    "stewart": "sal stewart",
+    "harper": "bryce harper",
+    "turner": "trea turner",
+    "jose martinez": "jose a martinez",
+    "hamilton": "billy hamilton",
+    "howard": "ryan howard",
+    "graves": "danny graves",
+    "shaw": "jeff shaw",
+    "butler": "brett butler",
+    "murray": "eddie murray",
+    "nolan ryan": "nolan ryan jr",
+    "parker": "dave parker",
+    "dusty baker": "dusty baker jr"
+  },
+  "reviewStatus": "Private trial; owner review pending",
+  "origin": "New sequence · season tables",
+  "extraPhrases": [],
+  "literalAliases": {},
+  "$reviewCatalog": "catalogs/mlb.json"
+}

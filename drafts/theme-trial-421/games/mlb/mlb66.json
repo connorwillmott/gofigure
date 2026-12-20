@@ -1,0 +1,308 @@
+{
+  "id": "LOCAL-THEMES-MLB66",
+  "revision": 1,
+  "gameFamily": "mlb",
+  "theme": "The Mariners from 2006 to 2016",
+  "entity": "player",
+  "entities": "players",
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "Which batting stat do these numbers show over the 2006–2016 regular seasons combined for the Seattle Mariners?",
+      "answer": "Home runs",
+      "questionNote": "",
+      "options": [
+        "Home runs",
+        "Stolen bases",
+        "Doubles",
+        "Walks"
+      ],
+      "rows": [
+        [
+          "",
+          "Kyle Seager",
+          "126"
+        ],
+        [
+          "",
+          "Jose Lopez",
+          "73"
+        ],
+        [
+          "",
+          "Willie Bloomquist",
+          "4"
+        ],
+        [
+          "",
+          "Brad Miller",
+          "29"
+        ]
+      ],
+      "source": "https://statsapi.mlb.com/api/v1/stats?sportIds=1&gameType=R&limit=10000&playerPool=ALL&stats=byDateRange&group=hitting&startDate=2006-01-01&endDate=2016-12-31&teamId=136",
+      "attribution": "statsapi.mlb.com",
+      "detail": "Kyle Seager had 126, compared with 4 for Willie Bloomquist. All four totals use the same measure and scope.",
+      "year": "2025–2026",
+      "evidenceSources": [],
+      "hideRows": false,
+      "clue": "Which batting stat do these numbers show over the 2006–2016 regular seasons combined for the Seattle Mariners?"
+    },
+    {
+      "type": "choice",
+      "prompt": "Which pitching stat do these numbers show over the 2006–2016 regular seasons combined for the Seattle Mariners?",
+      "answer": "Starts",
+      "questionNote": "",
+      "options": [
+        "Starts",
+        "Wins",
+        "Saves",
+        "Losses"
+      ],
+      "rows": [
+        [
+          "",
+          "David Pauley",
+          "15"
+        ],
+        [
+          "",
+          "Félix Hernández",
+          "347"
+        ],
+        [
+          "",
+          "Miguel Batista",
+          "52"
+        ],
+        [
+          "",
+          "Tom Wilhelmsen",
+          "2"
+        ]
+      ],
+      "source": "https://statsapi.mlb.com/api/v1/stats?sportIds=1&gameType=R&limit=10000&playerPool=ALL&stats=byDateRange&group=pitching&startDate=2006-01-01&endDate=2016-12-31&teamId=136",
+      "attribution": "statsapi.mlb.com",
+      "detail": "Félix Hernández had 347, compared with 2 for Tom Wilhelmsen. A rotation starter opens games; a reliever can appear more often without a start.",
+      "year": "2025–2026",
+      "evidenceSources": [],
+      "hideRows": false,
+      "clue": "Which pitching stat do these numbers show over the 2006–2016 regular seasons combined for the Seattle Mariners?"
+    },
+    {
+      "type": "odd-one-out",
+      "prompt": "Who had the fewest strikeouts over the 2006–2016 regular seasons combined for the Seattle Mariners?",
+      "answer": "Taijuan Walker",
+      "questionNote": "",
+      "options": [],
+      "rows": [
+        [
+          "",
+          "Félix Hernández",
+          "2,187"
+        ],
+        [
+          "",
+          "Hisashi Iwakuma",
+          "698"
+        ],
+        [
+          "",
+          "Jason Vargas",
+          "442"
+        ],
+        [
+          "",
+          "Jarrod Washburn",
+          "383"
+        ]
+      ],
+      "source": "https://statsapi.mlb.com/api/v1/stats?sportIds=1&gameType=R&limit=10000&playerPool=ALL&stats=byDateRange&group=pitching&startDate=2006-01-01&endDate=2016-12-31&teamId=136",
+      "attribution": "statsapi.mlb.com",
+      "detail": "Félix Hernández: 2,187; Hisashi Iwakuma: 698; Jason Vargas: 442; Jarrod Washburn: 383; Taijuan Walker: 322.",
+      "year": "2025–2026",
+      "evidenceSources": [],
+      "oddOut": {
+        "country": "Taijuan Walker",
+        "flag": "",
+        "value": "322"
+      },
+      "oddThreshold": true,
+      "comparisonPrompt": "Who had the fewest strikeouts over the 2006–2016 regular seasons combined for the Seattle Mariners?",
+      "comparisonLabel": "Fewest",
+      "comparisonOrderLabel": "Highest to lowest",
+      "comparisonResult": "Félix Hernández: 2,187; Hisashi Iwakuma: 698; Jason Vargas: 442; Jarrod Washburn: 383; Taijuan Walker: 322.",
+      "clue": "Who had the fewest strikeouts over the 2006–2016 regular seasons combined for the Seattle Mariners?"
+    },
+    {
+      "type": "ranking",
+      "prompt": "Rank these performances by strikeouts over the 2006–2016 regular seasons combined for the Seattle Mariners, most first.",
+      "answer": "Rank these performances by strikeouts over the 2006–2016 regular seasons combined for the Seattle Mariners, most first.",
+      "questionNote": "",
+      "options": [],
+      "rows": [
+        [
+          "",
+          "Félix Hernández",
+          "2,187"
+        ],
+        [
+          "",
+          "J.J. Putz",
+          "242"
+        ],
+        [
+          "",
+          "Sean Green",
+          "130"
+        ],
+        [
+          "",
+          "Lucas Luetge",
+          "74"
+        ]
+      ],
+      "source": "https://statsapi.mlb.com/api/v1/stats?sportIds=1&gameType=R&limit=10000&playerPool=ALL&stats=byDateRange&group=pitching&startDate=2006-01-01&endDate=2016-12-31&teamId=136",
+      "attribution": "statsapi.mlb.com",
+      "detail": "Félix Hernández led this group with 2,187. Lucas Luetge had 74.",
+      "year": "",
+      "evidenceSources": [],
+      "rankingTitle": "",
+      "rankingDirection": "descending",
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "clue": "Rank these performances by strikeouts over the 2006–2016 regular seasons combined for the Seattle Mariners, most first."
+    },
+    {
+      "type": "country-board",
+      "prompt": "Find up to 5 of 10 answers",
+      "clue": "Name five of the top 10 players by runs batted in over the 2006–2016 regular seasons combined for the Seattle Mariners.",
+      "answer": "Name five of the top 10 players by runs batted in over the 2006–2016 regular seasons combined for the Seattle Mariners.",
+      "boardTitle": "Name five of the top 10 players by runs batted in over the 2006–2016 regular seasons combined for the Seattle Mariners.",
+      "questionNote": "",
+      "rows": [
+        [
+          "",
+          "Kyle Seager",
+          "437",
+          1
+        ],
+        [
+          "",
+          "Raul Ibanez",
+          "403",
+          2
+        ],
+        [
+          "",
+          "Jose Lopez",
+          "384",
+          3
+        ],
+        [
+          "",
+          "Ichiro Suzuki",
+          "323",
+          4
+        ],
+        [
+          "",
+          "Adrian Beltré",
+          "309",
+          5
+        ],
+        [
+          "",
+          "Franklin Gutierrez",
+          "268",
+          6
+        ],
+        [
+          "",
+          "Robinson Canó",
+          "264",
+          7
+        ],
+        [
+          "",
+          "Dustin Ackley",
+          "201",
+          8
+        ],
+        [
+          "",
+          "Justin Smoak",
+          "200",
+          9
+        ],
+        [
+          "",
+          "Richie Sexson",
+          "200",
+          9
+        ]
+      ],
+      "options": [],
+      "detail": "Kyle Seager led with 437. The last spot was 200; Kenji Johjima was next with 198.",
+      "year": "",
+      "boardLimit": 10,
+      "unrankedBoard": false,
+      "hideBoardValues": false,
+      "boardClues": [],
+      "boardContext": "",
+      "suggestions": "browse",
+      "askForDetail": [],
+      "source": "https://statsapi.mlb.com/api/v1/stats?sportIds=1&gameType=R&limit=10000&playerPool=ALL&stats=byDateRange&group=hitting&startDate=2006-01-01&endDate=2016-12-31&teamId=136",
+      "attribution": "statsapi.mlb.com",
+      "evidenceSources": []
+    }
+  ],
+  "guessNames": [
+    "Alex Liddi",
+    "Angel Sánchez",
+    "Billy Hamilton",
+    "Brandon Bantz",
+    "Casper Wells",
+    "Chance Ruffin",
+    "Édgar González",
+    "Emiliano Fruto",
+    "Francisco Rodríguez",
+    "Greg Halman",
+    "Jesús Sánchez",
+    "José Álvarez",
+    "José Suarez",
+    "Luis De Los Santos",
+    "Luis Marté",
+    "Luke French",
+    "Matt Mangini",
+    "Miguel González",
+    "Mike Wilson",
+    "Oswaldo Navarro",
+    "Ricardo Rodriguez",
+    "Trayvon Robinson"
+  ],
+  "aliases": {
+    "simpson": "chandler simpson",
+    "stewart": "sal stewart",
+    "harper": "bryce harper",
+    "turner": "trea turner",
+    "jose martinez": "jose a martinez",
+    "hamilton": "billy hamilton",
+    "howard": "ryan howard",
+    "graves": "danny graves",
+    "shaw": "jeff shaw",
+    "butler": "brett butler",
+    "murray": "eddie murray",
+    "nolan ryan": "nolan ryan jr",
+    "parker": "dave parker",
+    "dusty baker": "dusty baker jr"
+  },
+  "reviewStatus": "Private trial; owner review pending",
+  "origin": "New sequence · season tables",
+  "extraPhrases": [],
+  "literalAliases": {},
+  "$reviewCatalog": "catalogs/mlb.json"
+}

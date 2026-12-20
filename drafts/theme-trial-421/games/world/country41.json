@@ -1,0 +1,535 @@
+{
+  "id": "LOCAL-COUNTRY41",
+  "revision": 2,
+  "gameFamily": "country",
+  "theme": "Island Countries",
+  "entity": "country",
+  "entities": "countries",
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "What do these numbers show for each country (2024)?",
+      "answer": "Land under permanent crops",
+      "questionNote": "",
+      "options": [
+        "Land under permanent crops",
+        "Adults over 65",
+        "People living in towns",
+        "Internet use"
+      ],
+      "rows": [
+        [
+          "🇮🇪",
+          "Ireland",
+          "0.0%"
+        ],
+        [
+          "🇹🇻",
+          "Tuvalu",
+          "100.0%"
+        ],
+        [
+          "🇯🇲",
+          "Jamaica",
+          "6.4%"
+        ],
+        [
+          "🇭🇹",
+          "Haiti",
+          "10.9%"
+        ],
+        [
+          "🇵🇭",
+          "Philippines",
+          "19.0%"
+        ],
+        [
+          "🇯🇵",
+          "Japan",
+          "0.7%"
+        ],
+        [
+          "🇫🇯",
+          "Fiji",
+          "3.4%"
+        ],
+        [
+          "🇳🇿",
+          "New Zealand",
+          "0.3%"
+        ]
+      ],
+      "source": "https://data.worldbank.org/indicator/AG.LND.CROP.ZS?end=2024&start=2024",
+      "attribution": "data.worldbank.org",
+      "detail": "Tuvalu has the highest figure in this sample; Ireland has the lowest. long-lived crops such as coconut palms and coffee trees, instead of wheat planted anew each year.",
+      "year": "2024",
+      "evidenceSources": [],
+      "hideRows": false,
+      "clueSample": true,
+      "clue": "What do these numbers show for each country (2024)?",
+      "visibleRows": 4
+    },
+    {
+      "type": "choice",
+      "prompt": "What do these numbers show for each country (2023)?",
+      "answer": "Passengers carried by national airlines, millions",
+      "questionNote": "",
+      "options": [
+        "Passengers carried by national airlines, millions",
+        "Annual visitors in millions",
+        "Residents in millions",
+        "Vehicles in millions"
+      ],
+      "rows": [
+        [
+          "🇭🇹",
+          "Haiti",
+          "0.1"
+        ],
+        [
+          "🇮🇪",
+          "Ireland",
+          "192.5"
+        ],
+        [
+          "🇮🇸",
+          "Iceland",
+          "4.3"
+        ],
+        [
+          "🇵🇭",
+          "Philippines",
+          "41.5"
+        ],
+        [
+          "🇯🇵",
+          "Japan",
+          "120.3"
+        ],
+        [
+          "🇫🇯",
+          "Fiji",
+          "2.2"
+        ],
+        [
+          "🇳🇿",
+          "New Zealand",
+          "15.0"
+        ],
+        [
+          "🇨🇾",
+          "Cyprus",
+          "0.7"
+        ]
+      ],
+      "source": "https://data.worldbank.org/indicator/IS.AIR.PSGR?end=2023&start=2023",
+      "attribution": "data.worldbank.org",
+      "detail": "Ireland has the highest figure in this sample; Haiti has the lowest. airline hubs that serve many more people than live there.",
+      "year": "2023",
+      "evidenceSources": [],
+      "hideRows": false,
+      "clueSample": true,
+      "clue": "What do these numbers show for each country (2023)?",
+      "visibleRows": 4
+    },
+    {
+      "type": "odd-one-out",
+      "prompt": "Four occupy part of an island shared with another country. Which is the odd one out?",
+      "answer": "Four occupy part of an island shared with another country.",
+      "questionNote": "",
+      "options": [],
+      "rows": [
+        [
+          "🇮🇪",
+          "Ireland",
+          "Fits"
+        ],
+        [
+          "🇭🇹",
+          "Haiti",
+          "Fits"
+        ],
+        [
+          "🇮🇩",
+          "Indonesia",
+          "Fits"
+        ],
+        [
+          "🇲🇾",
+          "Malaysia",
+          "Fits"
+        ]
+      ],
+      "source": "https://github.com/mledoze/countries",
+      "attribution": "github.com",
+      "detail": "Ireland shares its island with the UK, Haiti shares Hispaniola, and Malaysia and Indonesia share Borneo. Jamaica occupies its entire main island.",
+      "year": "",
+      "evidenceSources": [
+        {
+          "url": "https://api.worldbank.org/v2/country?format=json&per_page=400",
+          "label": "api.worldbank.org · 2"
+        },
+        {
+          "url": "https://ourworldindata.org/grapher/population-with-un-projections",
+          "label": "ourworldindata.org · 3"
+        }
+      ],
+      "oddOut": {
+        "country": "Jamaica",
+        "flag": "🇯🇲",
+        "value": "Exception"
+      },
+      "oddRule": true,
+      "comparisonPrompt": "Four occupy part of an island shared with another country. Which is the odd one out?",
+      "comparisonResult": "Ireland shares its island with the UK, Haiti shares Hispaniola, and Malaysia and Indonesia share Borneo. Jamaica occupies its entire main island.",
+      "reviewRule": "",
+      "clue": "Four occupy part of an island shared with another country. Which is the odd one out?"
+    },
+    {
+      "type": "country-board",
+      "prompt": "Find up to 5 of 8 answers",
+      "answer": "Most populous independent Caribbean island nations in 2026",
+      "questionNote": "",
+      "options": [],
+      "rows": [
+        [
+          "🇭🇹",
+          "Haiti",
+          "12,037,515 people",
+          1
+        ],
+        [
+          "🇩🇴",
+          "Dominican Republic",
+          "11,609,499 people",
+          2
+        ],
+        [
+          "🇨🇺",
+          "Cuba",
+          "10,892,659 people",
+          3
+        ],
+        [
+          "🇯🇲",
+          "Jamaica",
+          "2,833,408 people",
+          4
+        ],
+        [
+          "🇹🇹",
+          "Trinidad and Tobago",
+          "1,513,272 people",
+          5
+        ],
+        [
+          "🇧🇸",
+          "Bahamas",
+          "404,634 people",
+          6
+        ],
+        [
+          "🇧🇧",
+          "Barbados",
+          "282,728 people",
+          7
+        ],
+        [
+          "🇱🇨",
+          "St. Lucia",
+          "180,496 people",
+          8
+        ]
+      ],
+      "source": "https://ourworldindata.org/grapher/population-with-un-projections",
+      "attribution": "ourworldindata.org",
+      "detail": "Haiti and the Dominican Republic share the island of Hispaniola. Grenada is next on this list.",
+      "year": "2026",
+      "evidenceSources": [],
+      "boardLimit": 8,
+      "unrankedBoard": false,
+      "hideBoardValues": false,
+      "boardTitle": "Name five of the eight most populous independent Caribbean island countries in 2026.",
+      "boardClues": [],
+      "boardContext": "",
+      "suggestions": "browse",
+      "yearInTitle": true,
+      "askForDetail": [
+        "congo",
+        "korea",
+        "virgin islands"
+      ],
+      "clue": "Name five of the eight most populous independent Caribbean island countries in 2026.",
+      "assistData": {
+        "geographySource": "https://unstats.un.org/unsd/methodology/m49/overview/",
+        "countries": {
+          "HT": {
+            "continent": "North America"
+          },
+          "DO": {
+            "continent": "North America"
+          },
+          "CU": {
+            "continent": "North America"
+          },
+          "JM": {
+            "continent": "North America"
+          },
+          "TT": {
+            "continent": "North America"
+          },
+          "BS": {
+            "continent": "North America"
+          },
+          "BB": {
+            "continent": "North America"
+          },
+          "LC": {
+            "continent": "North America"
+          }
+        }
+      }
+    },
+    {
+      "type": "ranking",
+      "prompt": "Rank the countries by population density in 2026, highest first.",
+      "answer": "People per km² of land",
+      "questionNote": "",
+      "options": [],
+      "rows": [
+        [
+          "🇸🇬",
+          "Singapore",
+          "8,148"
+        ],
+        [
+          "🇲🇺",
+          "Mauritius",
+          "633"
+        ],
+        [
+          "🇨🇾",
+          "Cyprus",
+          "150"
+        ],
+        [
+          "🇮🇸",
+          "Iceland",
+          "4"
+        ]
+      ],
+      "source": "https://ourworldindata.org/grapher/population-with-un-projections",
+      "attribution": "ourworldindata.org",
+      "detail": "Mauritius comes in just ahead of Cyprus.",
+      "year": "",
+      "evidenceSources": [
+        {
+          "url": "https://data.worldbank.org/indicator/AG.LND.TOTL.K2?end=2024&start=2024",
+          "label": "data.worldbank.org · 2"
+        }
+      ],
+      "rankingTitle": "People per km² of land",
+      "rankingDirection": "descending",
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "clue": "Rank the countries by population density in 2026, highest first."
+    }
+  ],
+  "guessNames": [],
+  "aliases": {},
+  "reviewStatus": "Private trial; owner review pending",
+  "origin": "New sequence · World research",
+  "countryGames": {
+    "oddOneOut": {
+      "type": "odd-one-out",
+      "prompt": "Four occupy part of an island shared with another country. Which is the odd one out?",
+      "answer": "Four occupy part of an island shared with another country.",
+      "questionNote": "",
+      "options": [],
+      "rows": [
+        [
+          "🇮🇪",
+          "Ireland",
+          "Fits"
+        ],
+        [
+          "🇭🇹",
+          "Haiti",
+          "Fits"
+        ],
+        [
+          "🇮🇩",
+          "Indonesia",
+          "Fits"
+        ],
+        [
+          "🇲🇾",
+          "Malaysia",
+          "Fits"
+        ]
+      ],
+      "source": "https://github.com/mledoze/countries",
+      "attribution": "github.com",
+      "detail": "Ireland shares its island with the UK, Haiti shares Hispaniola, and Malaysia and Indonesia share Borneo. Jamaica occupies its entire main island.",
+      "year": "",
+      "evidenceSources": [
+        {
+          "url": "https://api.worldbank.org/v2/country?format=json&per_page=400",
+          "label": "api.worldbank.org · 2"
+        },
+        {
+          "url": "https://ourworldindata.org/grapher/population-with-un-projections",
+          "label": "ourworldindata.org · 3"
+        }
+      ],
+      "oddOut": {
+        "country": "Jamaica",
+        "flag": "🇯🇲",
+        "value": "Exception"
+      },
+      "oddRule": true,
+      "comparisonPrompt": "Four occupy part of an island shared with another country. Which is the odd one out?",
+      "comparisonResult": "Ireland shares its island with the UK, Haiti shares Hispaniola, and Malaysia and Indonesia share Borneo. Jamaica occupies its entire main island.",
+      "reviewRule": "",
+      "clue": "Four occupy part of an island shared with another country. Which is the odd one out?"
+    }
+  },
+  "countryAliases": {
+    "US": [
+      "U.S.",
+      "U.S.A.",
+      "U S of A",
+      "United States of America",
+      "USA"
+    ],
+    "GB": [
+      "U.K."
+    ],
+    "AE": [
+      "UAE",
+      "U.A.E.",
+      "Emirates"
+    ],
+    "KR": [
+      "ROK",
+      "S Korea",
+      "Republic of Korea"
+    ],
+    "KP": [
+      "DPRK",
+      "N Korea",
+      "D.P.R.K."
+    ],
+    "CN": [
+      "PRC",
+      "P.R.C."
+    ],
+    "CD": [
+      "D.R.C.",
+      "D.R. Congo",
+      "DRC",
+      "Congo Kinshasa",
+      "Democratic Republic of the Congo"
+    ],
+    "CG": [
+      "Congo Republic",
+      "Congo Brazzaville",
+      "Republic of Congo"
+    ],
+    "NL": [
+      "Holland",
+      "Netherlands"
+    ],
+    "NZ": [
+      "NZ",
+      "N.Z.",
+      "Aotearoa"
+    ],
+    "VN": [
+      "Viet Nam"
+    ],
+    "MM": [
+      "Burma"
+    ],
+    "BA": [
+      "Bosnia",
+      "Bosnia Herzegovina"
+    ],
+    "TL": [
+      "East Timor"
+    ],
+    "SZ": [
+      "Swaziland"
+    ],
+    "MK": [
+      "Macedonia",
+      "Republic of North Macedonia"
+    ],
+    "LA": [
+      "Lao PDR"
+    ],
+    "CZ": [
+      "Czech Republic",
+      "Czechia"
+    ],
+    "TT": [
+      "Trinidad and Tobago"
+    ],
+    "CF": [
+      "Central African Republic",
+      "C.A.R."
+    ],
+    "CI": [
+      "Côte d’Ivoire",
+      "Ivory Coast"
+    ],
+    "CV": [
+      "Cabo Verde"
+    ],
+    "DO": [
+      "Dominican Rep"
+    ],
+    "SA": [
+      "KSA"
+    ],
+    "ZA": [
+      "RSA"
+    ],
+    "BN": [
+      "Brunei Darussalam"
+    ],
+    "PG": [
+      "PNG"
+    ],
+    "TR": [
+      "Türkiye",
+      "Turkey"
+    ],
+    "KG": [
+      "Kyrgyz Republic"
+    ],
+    "TZ": [
+      "United Republic of Tanzania"
+    ],
+    "VA": [
+      "Holy See",
+      "Vatican"
+    ],
+    "BS": [
+      "Bahamas"
+    ],
+    "GM": [
+      "Gambia"
+    ],
+    "IE": [
+      "Republic of Ireland"
+    ],
+    "RU": [
+      "Russian Federation"
+    ]
+  }
+}

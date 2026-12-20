@@ -1,0 +1,548 @@
+{
+  "id": "LOCAL-COUNTRY27",
+  "revision": 3,
+  "gameFamily": "country",
+  "theme": "Fishing",
+  "entity": "country",
+  "entities": "countries",
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "What do these numbers show for each country (2024)?",
+      "answer": "Wild fish catch in tonnes",
+      "questionNote": "",
+      "options": [
+        "Wild fish catch in tonnes",
+        "Land area in km²",
+        "Residents",
+        "Cars sold"
+      ],
+      "rows": [
+        [
+          "🇩🇪",
+          "Germany",
+          "186,393"
+        ],
+        [
+          "🇲🇽",
+          "Mexico",
+          "1,920,827"
+        ],
+        [
+          "🇩🇰",
+          "Denmark",
+          "467,775"
+        ],
+        [
+          "🇳🇱",
+          "Netherlands",
+          "296,838"
+        ],
+        [
+          "🇳🇿",
+          "New Zealand",
+          "324,447"
+        ],
+        [
+          "🇮🇸",
+          "Iceland",
+          "1,008,804"
+        ],
+        [
+          "🇬🇧",
+          "United Kingdom",
+          "755,323"
+        ],
+        [
+          "🇦🇷",
+          "Argentina",
+          "905,930"
+        ]
+      ],
+      "source": "https://data.worldbank.org/indicator/ER.FSH.CAPT.MT?end=2024&start=2024",
+      "attribution": "data.worldbank.org",
+      "detail": "Mexico has the highest figure in this sample; Germany has the lowest. major fishing grounds and fishing fleets.",
+      "year": "2024",
+      "evidenceSources": [],
+      "hideRows": false,
+      "clueSample": true,
+      "clue": "What do these numbers show for each country (2024)?",
+      "visibleRows": 4
+    },
+    {
+      "type": "choice",
+      "prompt": "What do these numbers show for each country (2024)?",
+      "answer": "Fish produced in tonnes, farmed and wild",
+      "questionNote": "",
+      "options": [
+        "Fish produced in tonnes, farmed and wild",
+        "Cereal harvest in tonnes",
+        "Visitors per year",
+        "Number of urban residents"
+      ],
+      "rows": [
+        [
+          "🇩🇪",
+          "Germany",
+          "219,046"
+        ],
+        [
+          "🇲🇽",
+          "Mexico",
+          "2,194,566"
+        ],
+        [
+          "🇩🇰",
+          "Denmark",
+          "496,186"
+        ],
+        [
+          "🇳🇱",
+          "Netherlands",
+          "330,214"
+        ],
+        [
+          "🇳🇿",
+          "New Zealand",
+          "423,325"
+        ],
+        [
+          "🇮🇸",
+          "Iceland",
+          "1,063,593"
+        ],
+        [
+          "🇬🇧",
+          "United Kingdom",
+          "981,329"
+        ],
+        [
+          "🇦🇷",
+          "Argentina",
+          "918,105"
+        ]
+      ],
+      "source": "https://data.worldbank.org/indicator/ER.FSH.PROD.MT?end=2024&start=2024",
+      "attribution": "data.worldbank.org",
+      "detail": "Mexico has the highest figure in this sample; Germany has the lowest. fish farms as well as fishing fleets.",
+      "year": "2024",
+      "evidenceSources": [],
+      "hideRows": false,
+      "clueSample": true,
+      "clue": "What do these numbers show for each country (2024)?",
+      "visibleRows": 4
+    },
+    {
+      "type": "odd-one-out",
+      "prompt": "Four have a coast on the North Atlantic. Which is the odd one out?",
+      "answer": "Four have a coast on the North Atlantic.",
+      "questionNote": "",
+      "options": [],
+      "rows": [
+        [
+          "🇮🇸",
+          "Iceland",
+          "Fits"
+        ],
+        [
+          "🇵🇹",
+          "Portugal",
+          "Fits"
+        ],
+        [
+          "🇲🇦",
+          "Morocco",
+          "Fits"
+        ],
+        [
+          "🇮🇪",
+          "Ireland",
+          "Fits"
+        ]
+      ],
+      "source": "https://github.com/mledoze/countries",
+      "attribution": "github.com",
+      "detail": "Algeria faces the Mediterranean. Morocco also has a long Atlantic coast.",
+      "year": "",
+      "evidenceSources": [
+        {
+          "url": "https://api.worldbank.org/v2/country?format=json&per_page=400",
+          "label": "api.worldbank.org · 2"
+        },
+        {
+          "url": "https://data.worldbank.org/indicator/ER.FSH.CAPT.MT?end=2024&start=2024",
+          "label": "data.worldbank.org · 3"
+        }
+      ],
+      "oddOut": {
+        "country": "Algeria",
+        "flag": "🇩🇿",
+        "value": "Exception"
+      },
+      "oddRule": true,
+      "comparisonPrompt": "Four have a coast on the North Atlantic. Which is the odd one out?",
+      "comparisonResult": "Algeria faces the Mediterranean. Morocco also has a long Atlantic coast.",
+      "reviewRule": "",
+      "clue": "Four have a coast on the North Atlantic. Which is the odd one out?"
+    },
+    {
+      "type": "country-board",
+      "prompt": "Find up to 5 of 10 answers",
+      "answer": "Which countries caught the most wild fish by weight in 2024?",
+      "questionNote": "",
+      "options": [],
+      "rows": [
+        [
+          "🇨🇳",
+          "China",
+          "13,262,322 tonnes",
+          1
+        ],
+        [
+          "🇮🇩",
+          "Indonesia",
+          "7,817,070 tonnes",
+          2
+        ],
+        [
+          "🇮🇳",
+          "India",
+          "6,356,492 tonnes",
+          3
+        ],
+        [
+          "🇵🇪",
+          "Peru",
+          "5,764,701 tonnes",
+          4
+        ],
+        [
+          "🇷🇺",
+          "Russia",
+          "5,018,710 tonnes",
+          5
+        ],
+        [
+          "🇺🇸",
+          "United States",
+          "4,213,780 tonnes",
+          6
+        ],
+        [
+          "🇻🇳",
+          "Vietnam",
+          "3,433,839 tonnes",
+          7
+        ],
+        [
+          "🇯🇵",
+          "Japan",
+          "2,848,387 tonnes",
+          8
+        ],
+        [
+          "🇨🇱",
+          "Chile",
+          "2,527,787 tonnes",
+          9
+        ],
+        [
+          "🇳🇴",
+          "Norway",
+          "2,329,285 tonnes",
+          10
+        ]
+      ],
+      "source": "https://data.worldbank.org/indicator/ER.FSH.CAPT.MT?end=2024&start=2024",
+      "attribution": "data.worldbank.org",
+      "detail": "Peru’s Pacific fishery puts it ahead of several much more populous countries. Bangladesh is next on this list.",
+      "year": "2024",
+      "evidenceSources": [],
+      "boardLimit": 10,
+      "unrankedBoard": false,
+      "hideBoardValues": false,
+      "boardTitle": "Name five of the ten countries that caught the most wild fish by weight in 2024, including inland catches.",
+      "boardClues": [],
+      "boardContext": "",
+      "suggestions": "browse",
+      "yearInTitle": true,
+      "askForDetail": [
+        "congo",
+        "korea",
+        "virgin islands"
+      ],
+      "clue": "Name five of the ten countries that caught the most wild fish by weight in 2024, including inland catches.",
+      "assistData": {
+        "geographySource": "https://unstats.un.org/unsd/methodology/m49/overview/",
+        "countries": {
+          "CN": {
+            "continent": "Asia"
+          },
+          "ID": {
+            "continent": "Asia"
+          },
+          "IN": {
+            "continent": "Asia"
+          },
+          "PE": {
+            "continent": "South America"
+          },
+          "RU": {
+            "continent": "Europe"
+          },
+          "US": {
+            "continent": "North America"
+          },
+          "VN": {
+            "continent": "Asia"
+          },
+          "JP": {
+            "continent": "Asia"
+          },
+          "CL": {
+            "continent": "South America"
+          },
+          "NO": {
+            "continent": "Europe"
+          }
+        }
+      }
+    },
+    {
+      "type": "ranking",
+      "prompt": "Rank these countries by farmed fish production in 2024, most first.",
+      "answer": "Rank these countries by farmed fish production in 2024, most first.",
+      "questionNote": "",
+      "options": [],
+      "rows": [
+        [
+          "🇨🇳",
+          "China",
+          "81,949,673"
+        ],
+        [
+          "🇮🇳",
+          "India",
+          "12,094,195"
+        ],
+        [
+          "🇧🇩",
+          "Bangladesh",
+          "2,978,650"
+        ],
+        [
+          "🇪🇬",
+          "Egypt",
+          "1,600,134"
+        ]
+      ],
+      "source": "https://data.worldbank.org/indicator/ER.FSH.PROD.MT?end=2024&start=2024",
+      "attribution": "data.worldbank.org",
+      "detail": "China leads this group; Egypt is last. Values use one source and period.",
+      "year": "2024",
+      "evidenceSources": [],
+      "rankingTitle": "",
+      "rankingDirection": "descending",
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "clue": "Rank these countries by farmed fish production in 2024, most first."
+    }
+  ],
+  "guessNames": [],
+  "aliases": {},
+  "reviewStatus": "Private trial; owner review pending",
+  "origin": "New sequence · World research",
+  "countryGames": {
+    "oddOneOut": {
+      "type": "odd-one-out",
+      "prompt": "Four have a coast on the North Atlantic. Which is the odd one out?",
+      "answer": "Four have a coast on the North Atlantic.",
+      "questionNote": "",
+      "options": [],
+      "rows": [
+        [
+          "🇮🇸",
+          "Iceland",
+          "Fits"
+        ],
+        [
+          "🇵🇹",
+          "Portugal",
+          "Fits"
+        ],
+        [
+          "🇲🇦",
+          "Morocco",
+          "Fits"
+        ],
+        [
+          "🇮🇪",
+          "Ireland",
+          "Fits"
+        ]
+      ],
+      "source": "https://github.com/mledoze/countries",
+      "attribution": "github.com",
+      "detail": "Algeria faces the Mediterranean. Morocco also has a long Atlantic coast.",
+      "year": "",
+      "evidenceSources": [
+        {
+          "url": "https://api.worldbank.org/v2/country?format=json&per_page=400",
+          "label": "api.worldbank.org · 2"
+        },
+        {
+          "url": "https://data.worldbank.org/indicator/ER.FSH.CAPT.MT?end=2024&start=2024",
+          "label": "data.worldbank.org · 3"
+        }
+      ],
+      "oddOut": {
+        "country": "Algeria",
+        "flag": "🇩🇿",
+        "value": "Exception"
+      },
+      "oddRule": true,
+      "comparisonPrompt": "Four have a coast on the North Atlantic. Which is the odd one out?",
+      "comparisonResult": "Algeria faces the Mediterranean. Morocco also has a long Atlantic coast.",
+      "reviewRule": "",
+      "clue": "Four have a coast on the North Atlantic. Which is the odd one out?"
+    }
+  },
+  "countryAliases": {
+    "US": [
+      "U.S.",
+      "U.S.A.",
+      "U S of A",
+      "United States of America",
+      "USA"
+    ],
+    "GB": [
+      "U.K."
+    ],
+    "AE": [
+      "UAE",
+      "U.A.E.",
+      "Emirates"
+    ],
+    "KR": [
+      "ROK",
+      "S Korea",
+      "Republic of Korea"
+    ],
+    "KP": [
+      "DPRK",
+      "N Korea",
+      "D.P.R.K."
+    ],
+    "CN": [
+      "PRC",
+      "P.R.C."
+    ],
+    "CD": [
+      "D.R.C.",
+      "D.R. Congo",
+      "DRC",
+      "Congo Kinshasa",
+      "Democratic Republic of the Congo"
+    ],
+    "CG": [
+      "Congo Republic",
+      "Congo Brazzaville",
+      "Republic of Congo"
+    ],
+    "NL": [
+      "Holland",
+      "Netherlands"
+    ],
+    "NZ": [
+      "NZ",
+      "N.Z.",
+      "Aotearoa"
+    ],
+    "VN": [
+      "Viet Nam"
+    ],
+    "MM": [
+      "Burma"
+    ],
+    "BA": [
+      "Bosnia",
+      "Bosnia Herzegovina"
+    ],
+    "TL": [
+      "East Timor"
+    ],
+    "SZ": [
+      "Swaziland"
+    ],
+    "MK": [
+      "Macedonia",
+      "Republic of North Macedonia"
+    ],
+    "LA": [
+      "Lao PDR"
+    ],
+    "CZ": [
+      "Czech Republic",
+      "Czechia"
+    ],
+    "TT": [
+      "Trinidad and Tobago"
+    ],
+    "CF": [
+      "Central African Republic",
+      "C.A.R."
+    ],
+    "CI": [
+      "Côte d’Ivoire",
+      "Ivory Coast"
+    ],
+    "CV": [
+      "Cabo Verde"
+    ],
+    "DO": [
+      "Dominican Rep"
+    ],
+    "SA": [
+      "KSA"
+    ],
+    "ZA": [
+      "RSA"
+    ],
+    "BN": [
+      "Brunei Darussalam"
+    ],
+    "PG": [
+      "PNG"
+    ],
+    "TR": [
+      "Türkiye",
+      "Turkey"
+    ],
+    "KG": [
+      "Kyrgyz Republic"
+    ],
+    "TZ": [
+      "United Republic of Tanzania"
+    ],
+    "VA": [
+      "Holy See",
+      "Vatican"
+    ],
+    "BS": [
+      "Bahamas"
+    ],
+    "GM": [
+      "Gambia"
+    ],
+    "IE": [
+      "Republic of Ireland"
+    ],
+    "RU": [
+      "Russian Federation"
+    ]
+  }
+}

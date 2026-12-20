@@ -1,0 +1,297 @@
+{
+  "id": "LOCAL-THEMES-MLB33",
+  "revision": 1,
+  "gameFamily": "mlb",
+  "theme": "The Pirates from 2016 to 2026",
+  "entity": "player",
+  "entities": "players",
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "Which batting stat do these numbers show over the 2016–2026 regular seasons combined for the Pittsburgh Pirates?",
+      "answer": "Home runs",
+      "questionNote": "",
+      "options": [
+        "Home runs",
+        "Stolen bases",
+        "Doubles",
+        "Walks"
+      ],
+      "rows": [
+        [
+          "",
+          "Jack Suwinski",
+          "57"
+        ],
+        [
+          "",
+          "Bryan Reynolds",
+          "155"
+        ],
+        [
+          "",
+          "John Jaso",
+          "18"
+        ],
+        [
+          "",
+          "Henry Davis",
+          "25"
+        ]
+      ],
+      "source": "https://statsapi.mlb.com/api/v1/stats?sportIds=1&gameType=R&limit=10000&playerPool=ALL&stats=byDateRange&group=hitting&startDate=2016-01-01&endDate=2026-12-31&teamId=134",
+      "attribution": "statsapi.mlb.com",
+      "detail": "Bryan Reynolds had 155, compared with 18 for John Jaso. All four totals use the same measure and scope.",
+      "year": "2025–2026",
+      "evidenceSources": [],
+      "hideRows": false,
+      "clue": "Which batting stat do these numbers show over the 2016–2026 regular seasons combined for the Pittsburgh Pirates?"
+    },
+    {
+      "type": "choice",
+      "prompt": "Which pitching stat do these numbers show over the 2016–2026 regular seasons combined for the Pittsburgh Pirates?",
+      "answer": "Saves",
+      "questionNote": "",
+      "options": [
+        "Saves",
+        "Wins",
+        "Starts",
+        "Losses"
+      ],
+      "rows": [
+        [
+          "",
+          "David Bednar",
+          "101"
+        ],
+        [
+          "",
+          "Gregory Soto",
+          "16"
+        ],
+        [
+          "",
+          "Steven Brault",
+          "1"
+        ],
+        [
+          "",
+          "Carmen Mlodzinski",
+          "3"
+        ]
+      ],
+      "source": "https://statsapi.mlb.com/api/v1/stats?sportIds=1&gameType=R&limit=10000&playerPool=ALL&stats=byDateRange&group=pitching&startDate=2016-01-01&endDate=2026-12-31&teamId=134",
+      "attribution": "statsapi.mlb.com",
+      "detail": "David Bednar had 101, compared with 1 for Steven Brault. A reliever can finish a game without being credited with the win.",
+      "year": "2025–2026",
+      "evidenceSources": [],
+      "hideRows": false,
+      "clue": "Which pitching stat do these numbers show over the 2016–2026 regular seasons combined for the Pittsburgh Pirates?"
+    },
+    {
+      "type": "odd-one-out",
+      "prompt": "Who had the fewest strikeouts over the 2016–2026 regular seasons combined for the Pittsburgh Pirates?",
+      "answer": "Chad Kuhl",
+      "questionNote": "",
+      "options": [],
+      "rows": [
+        [
+          "",
+          "Mitch Keller",
+          "926"
+        ],
+        [
+          "",
+          "Paul Skenes",
+          "586"
+        ],
+        [
+          "",
+          "Jameson Taillon",
+          "419"
+        ],
+        [
+          "",
+          "Trevor Williams",
+          "416"
+        ]
+      ],
+      "source": "https://statsapi.mlb.com/api/v1/stats?sportIds=1&gameType=R&limit=10000&playerPool=ALL&stats=byDateRange&group=pitching&startDate=2016-01-01&endDate=2026-12-31&teamId=134",
+      "attribution": "statsapi.mlb.com",
+      "detail": "Mitch Keller: 926; Paul Skenes: 586; Jameson Taillon: 419; Trevor Williams: 416; Chad Kuhl: 395.",
+      "year": "2025–2026",
+      "evidenceSources": [],
+      "oddOut": {
+        "country": "Chad Kuhl",
+        "flag": "",
+        "value": "395"
+      },
+      "oddThreshold": true,
+      "comparisonPrompt": "Who had the fewest strikeouts over the 2016–2026 regular seasons combined for the Pittsburgh Pirates?",
+      "comparisonLabel": "Fewest",
+      "comparisonOrderLabel": "Highest to lowest",
+      "comparisonResult": "Mitch Keller: 926; Paul Skenes: 586; Jameson Taillon: 419; Trevor Williams: 416; Chad Kuhl: 395.",
+      "clue": "Who had the fewest strikeouts over the 2016–2026 regular seasons combined for the Pittsburgh Pirates?"
+    },
+    {
+      "type": "ranking",
+      "prompt": "Rank these performances by wins over the 2016–2026 regular seasons combined for the Pittsburgh Pirates, most first.",
+      "answer": "Rank these performances by wins over the 2016–2026 regular seasons combined for the Pittsburgh Pirates, most first.",
+      "questionNote": "",
+      "options": [],
+      "rows": [
+        [
+          "",
+          "Mitch Keller",
+          "48"
+        ],
+        [
+          "",
+          "Felipe Vázquez",
+          "15"
+        ],
+        [
+          "",
+          "Tony Watson",
+          "7"
+        ],
+        [
+          "",
+          "Colin Holderman",
+          "4"
+        ]
+      ],
+      "source": "https://statsapi.mlb.com/api/v1/stats?sportIds=1&gameType=R&limit=10000&playerPool=ALL&stats=byDateRange&group=pitching&startDate=2016-01-01&endDate=2026-12-31&teamId=134",
+      "attribution": "statsapi.mlb.com",
+      "detail": "Mitch Keller led this group with 48. Colin Holderman had 4.",
+      "year": "",
+      "evidenceSources": [],
+      "rankingTitle": "",
+      "rankingDirection": "descending",
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "clue": "Rank these performances by wins over the 2016–2026 regular seasons combined for the Pittsburgh Pirates, most first."
+    },
+    {
+      "type": "country-board",
+      "prompt": "Find up to 5 of 10 answers",
+      "clue": "Name five of the top 10 players by runs batted in over the 2016–2026 regular seasons combined for the Pittsburgh Pirates.",
+      "answer": "Name five of the top 10 players by runs batted in over the 2016–2026 regular seasons combined for the Pittsburgh Pirates.",
+      "boardTitle": "Name five of the top 10 players by runs batted in over the 2016–2026 regular seasons combined for the Pittsburgh Pirates.",
+      "questionNote": "",
+      "rows": [
+        [
+          "",
+          "Bryan Reynolds",
+          "556",
+          1
+        ],
+        [
+          "",
+          "Andrew McCutchen",
+          "317",
+          2
+        ],
+        [
+          "",
+          "Josh Bell",
+          "309",
+          3
+        ],
+        [
+          "",
+          "Gregory Polanco",
+          "277",
+          4
+        ],
+        [
+          "",
+          "Oneil Cruz",
+          "265",
+          5
+        ],
+        [
+          "",
+          "Starling Marte",
+          "231",
+          6
+        ],
+        [
+          "",
+          "Adam Frazier",
+          "225",
+          7
+        ],
+        [
+          "",
+          "Ke'Bryan Hayes",
+          "212",
+          8
+        ],
+        [
+          "",
+          "Colin Moran",
+          "211",
+          9
+        ],
+        [
+          "",
+          "Jordy Mercer",
+          "156",
+          10
+        ]
+      ],
+      "options": [],
+      "detail": "Bryan Reynolds led with 556. The last spot was 156; Nick Gonzales was next with 153.",
+      "year": "",
+      "boardLimit": 10,
+      "unrankedBoard": false,
+      "hideBoardValues": false,
+      "boardClues": [],
+      "boardContext": "",
+      "suggestions": "browse",
+      "askForDetail": [],
+      "source": "https://statsapi.mlb.com/api/v1/stats?sportIds=1&gameType=R&limit=10000&playerPool=ALL&stats=byDateRange&group=hitting&startDate=2016-01-01&endDate=2026-12-31&teamId=134",
+      "attribution": "statsapi.mlb.com",
+      "evidenceSources": []
+    }
+  ],
+  "guessNames": [
+    "Angel Sánchez",
+    "Billy Hamilton",
+    "Édgar González",
+    "Francisco Rodríguez",
+    "Jesús Sánchez",
+    "José Álvarez",
+    "José Suarez",
+    "Luis De Los Santos",
+    "Luis Marté",
+    "Miguel González",
+    "Ricardo Rodriguez"
+  ],
+  "aliases": {
+    "simpson": "chandler simpson",
+    "stewart": "sal stewart",
+    "harper": "bryce harper",
+    "turner": "trea turner",
+    "jose martinez": "jose a martinez",
+    "hamilton": "billy hamilton",
+    "howard": "ryan howard",
+    "graves": "danny graves",
+    "shaw": "jeff shaw",
+    "butler": "brett butler",
+    "murray": "eddie murray",
+    "nolan ryan": "nolan ryan jr",
+    "parker": "dave parker",
+    "dusty baker": "dusty baker jr"
+  },
+  "reviewStatus": "Private trial; owner review pending",
+  "origin": "New sequence · season tables",
+  "extraPhrases": [],
+  "literalAliases": {},
+  "$reviewCatalog": "catalogs/mlb.json"
+}

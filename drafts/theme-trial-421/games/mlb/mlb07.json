@@ -1,0 +1,297 @@
+{
+  "id": "LOCAL-THEMES-MLB07",
+  "revision": 1,
+  "gameFamily": "mlb",
+  "theme": "The 2022 MLB Season",
+  "entity": "player",
+  "entities": "players",
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "Which batting stat do these numbers show in the 2022 regular season?",
+      "answer": "Walks",
+      "questionNote": "",
+      "options": [
+        "Walks",
+        "Strikeouts",
+        "Home runs",
+        "Stolen bases"
+      ],
+      "rows": [
+        [
+          "",
+          "José Ramírez",
+          "69"
+        ],
+        [
+          "",
+          "Bo Bichette",
+          "41"
+        ],
+        [
+          "",
+          "Aaron Judge",
+          "111"
+        ],
+        [
+          "",
+          "Austin Riley",
+          "57"
+        ]
+      ],
+      "source": "https://statsapi.mlb.com/api/v1/stats?sportIds=1&gameType=R&limit=10000&playerPool=ALL&stats=season&group=hitting&season=2022",
+      "attribution": "statsapi.mlb.com",
+      "detail": "Aaron Judge had 111, compared with 41 for Bo Bichette. Patience and pitchers avoiding a dangerous hitter can both produce walks.",
+      "year": "2025–2026",
+      "evidenceSources": [],
+      "hideRows": false,
+      "clue": "Which batting stat do these numbers show in the 2022 regular season?"
+    },
+    {
+      "type": "choice",
+      "prompt": "Which pitching stat do these numbers show in the 2022 regular season?",
+      "answer": "Saves",
+      "questionNote": "",
+      "options": [
+        "Saves",
+        "Wins",
+        "Starts",
+        "Losses"
+      ],
+      "rows": [
+        [
+          "",
+          "Emmanuel Clase",
+          "42"
+        ],
+        [
+          "",
+          "Brad Boxberger",
+          "1"
+        ],
+        [
+          "",
+          "Rafael Montero",
+          "14"
+        ],
+        [
+          "",
+          "Héctor Neris",
+          "3"
+        ]
+      ],
+      "source": "https://statsapi.mlb.com/api/v1/stats?sportIds=1&gameType=R&limit=10000&playerPool=ALL&stats=season&group=pitching&season=2022",
+      "attribution": "statsapi.mlb.com",
+      "detail": "Emmanuel Clase had 42, compared with 1 for Brad Boxberger. A reliever can finish a game without being credited with the win.",
+      "year": "2025–2026",
+      "evidenceSources": [],
+      "hideRows": false,
+      "clue": "Which pitching stat do these numbers show in the 2022 regular season?"
+    },
+    {
+      "type": "odd-one-out",
+      "prompt": "Who had the fewest strikeouts in the 2022 regular season?",
+      "answer": "Dylan Cease",
+      "questionNote": "",
+      "options": [],
+      "rows": [
+        [
+          "",
+          "Gerrit Cole",
+          "257"
+        ],
+        [
+          "",
+          "Corbin Burnes",
+          "243"
+        ],
+        [
+          "",
+          "Carlos Rodón",
+          "237"
+        ],
+        [
+          "",
+          "Aaron Nola",
+          "235"
+        ]
+      ],
+      "source": "https://statsapi.mlb.com/api/v1/stats?sportIds=1&gameType=R&limit=10000&playerPool=ALL&stats=season&group=pitching&season=2022",
+      "attribution": "statsapi.mlb.com",
+      "detail": "Gerrit Cole: 257; Corbin Burnes: 243; Carlos Rodón: 237; Aaron Nola: 235; Dylan Cease: 227.",
+      "year": "2025–2026",
+      "evidenceSources": [],
+      "oddOut": {
+        "country": "Dylan Cease",
+        "flag": "",
+        "value": "227"
+      },
+      "oddThreshold": true,
+      "comparisonPrompt": "Who had the fewest strikeouts in the 2022 regular season?",
+      "comparisonLabel": "Fewest",
+      "comparisonOrderLabel": "Highest to lowest",
+      "comparisonResult": "Gerrit Cole: 257; Corbin Burnes: 243; Carlos Rodón: 237; Aaron Nola: 235; Dylan Cease: 227.",
+      "clue": "Who had the fewest strikeouts in the 2022 regular season?"
+    },
+    {
+      "type": "ranking",
+      "prompt": "Rank these performances by wins in the 2022 regular season, most first.",
+      "answer": "Rank these performances by wins in the 2022 regular season, most first.",
+      "questionNote": "",
+      "options": [],
+      "rows": [
+        [
+          "",
+          "Adam Cimber",
+          "10"
+        ],
+        [
+          "",
+          "Dylan Coleman",
+          "5"
+        ],
+        [
+          "",
+          "Anthony Bass",
+          "4"
+        ],
+        [
+          "",
+          "Steve Cishek",
+          "1"
+        ]
+      ],
+      "source": "https://statsapi.mlb.com/api/v1/stats?sportIds=1&gameType=R&limit=10000&playerPool=ALL&stats=season&group=pitching&season=2022",
+      "attribution": "statsapi.mlb.com",
+      "detail": "Adam Cimber led this group with 10. Steve Cishek had 1.",
+      "year": "",
+      "evidenceSources": [],
+      "rankingTitle": "",
+      "rankingDirection": "descending",
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "clue": "Rank these performances by wins in the 2022 regular season, most first."
+    },
+    {
+      "type": "country-board",
+      "prompt": "Find up to 5 of 10 answers",
+      "clue": "Name five of the top 10 players by home runs in the 2022 regular season.",
+      "answer": "Name five of the top 10 players by home runs in the 2022 regular season.",
+      "boardTitle": "Name five of the top 10 players by home runs in the 2022 regular season.",
+      "questionNote": "",
+      "rows": [
+        [
+          "",
+          "Aaron Judge",
+          "62",
+          1
+        ],
+        [
+          "",
+          "Kyle Schwarber",
+          "46",
+          2
+        ],
+        [
+          "",
+          "Mike Trout",
+          "40",
+          3
+        ],
+        [
+          "",
+          "Pete Alonso",
+          "40",
+          3
+        ],
+        [
+          "",
+          "Austin Riley",
+          "38",
+          5
+        ],
+        [
+          "",
+          "Yordan Alvarez",
+          "37",
+          6
+        ],
+        [
+          "",
+          "Christian Walker",
+          "36",
+          7
+        ],
+        [
+          "",
+          "Mookie Betts",
+          "35",
+          8
+        ],
+        [
+          "",
+          "Paul Goldschmidt",
+          "35",
+          8
+        ],
+        [
+          "",
+          "Rowdy Tellez",
+          "35",
+          8
+        ]
+      ],
+      "options": [],
+      "detail": "Aaron Judge led with 62. The last spot was 35; Matt Olson was next with 34.",
+      "year": "",
+      "boardLimit": 10,
+      "unrankedBoard": false,
+      "hideBoardValues": false,
+      "boardClues": [],
+      "boardContext": "",
+      "suggestions": "browse",
+      "askForDetail": [],
+      "source": "https://statsapi.mlb.com/api/v1/stats?sportIds=1&gameType=R&limit=10000&playerPool=ALL&stats=season&group=hitting&season=2022",
+      "attribution": "statsapi.mlb.com",
+      "evidenceSources": []
+    }
+  ],
+  "guessNames": [
+    "Angel Sánchez",
+    "Billy Hamilton",
+    "Édgar González",
+    "Francisco Rodríguez",
+    "Jesús Sánchez",
+    "José Álvarez",
+    "José Suarez",
+    "Luis De Los Santos",
+    "Luis Marté",
+    "Miguel González",
+    "Ricardo Rodriguez"
+  ],
+  "aliases": {
+    "simpson": "chandler simpson",
+    "stewart": "sal stewart",
+    "harper": "bryce harper",
+    "turner": "trea turner",
+    "jose martinez": "jose a martinez",
+    "hamilton": "billy hamilton",
+    "howard": "ryan howard",
+    "graves": "danny graves",
+    "shaw": "jeff shaw",
+    "butler": "brett butler",
+    "murray": "eddie murray",
+    "nolan ryan": "nolan ryan jr",
+    "parker": "dave parker",
+    "dusty baker": "dusty baker jr"
+  },
+  "reviewStatus": "Private trial; owner review pending",
+  "origin": "New sequence · season tables",
+  "extraPhrases": [],
+  "literalAliases": {},
+  "$reviewCatalog": "catalogs/mlb.json"
+}

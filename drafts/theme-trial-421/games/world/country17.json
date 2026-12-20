@@ -1,0 +1,511 @@
+{
+  "id": "LOCAL-COUNTRY17",
+  "revision": 2,
+  "gameFamily": "country",
+  "theme": "Landlocked Countries",
+  "entity": "country",
+  "entities": "countries",
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "What do these numbers show for each country (2026)?",
+      "answer": "Countries sharing a land border",
+      "questionNote": "",
+      "options": [
+        "Countries sharing a land border",
+        "Official languages",
+        "Letters in the capital’s name",
+        "Mainland time zones"
+      ],
+      "rows": [
+        [
+          "🇳🇵",
+          "Nepal",
+          "2"
+        ],
+        [
+          "🇷🇸",
+          "Serbia",
+          "8"
+        ],
+        [
+          "🇨🇭",
+          "Switzerland",
+          "5"
+        ],
+        [
+          "🇦🇹",
+          "Austria",
+          "8"
+        ],
+        [
+          "🇭🇺",
+          "Hungary",
+          "7"
+        ],
+        [
+          "🇨🇿",
+          "Czech Republic (Czechia)",
+          "4"
+        ],
+        [
+          "🇸🇰",
+          "Slovakia",
+          "5"
+        ],
+        [
+          "🇲🇰",
+          "North Macedonia",
+          "5"
+        ]
+      ],
+      "source": "https://github.com/mledoze/countries",
+      "attribution": "github.com",
+      "detail": "Serbia has the highest figure in this sample; Nepal has the lowest. land frontiers rather than coastline.",
+      "year": "2026",
+      "evidenceSources": [],
+      "hideRows": false,
+      "clueSample": true,
+      "clue": "What do these numbers show for each country (2026)?",
+      "visibleRows": 4
+    },
+    {
+      "type": "choice",
+      "prompt": "What do these numbers show for each country (2024)?",
+      "answer": "Wild fish catch in tonnes",
+      "questionNote": "",
+      "options": [
+        "Wild fish catch in tonnes",
+        "Land area in km²",
+        "Residents",
+        "Cars sold"
+      ],
+      "rows": [
+        [
+          "🇲🇰",
+          "North Macedonia",
+          "138"
+        ],
+        [
+          "🇳🇵",
+          "Nepal",
+          "21,000"
+        ],
+        [
+          "🇨🇭",
+          "Switzerland",
+          "1,551"
+        ],
+        [
+          "🇦🇹",
+          "Austria",
+          "350"
+        ],
+        [
+          "🇭🇺",
+          "Hungary",
+          "4,744"
+        ],
+        [
+          "🇨🇿",
+          "Czech Republic (Czechia)",
+          "3,450"
+        ],
+        [
+          "🇸🇰",
+          "Slovakia",
+          "1,516"
+        ],
+        [
+          "🇷🇸",
+          "Serbia",
+          "2,495"
+        ]
+      ],
+      "source": "https://data.worldbank.org/indicator/ER.FSH.CAPT.MT?end=2024&start=2024",
+      "attribution": "data.worldbank.org",
+      "detail": "Nepal has the highest figure in this sample; North Macedonia has the lowest. major fishing grounds and fishing fleets.",
+      "year": "2024",
+      "evidenceSources": [],
+      "hideRows": false,
+      "clueSample": true,
+      "clue": "What do these numbers show for each country (2024)?",
+      "visibleRows": 4
+    },
+    {
+      "type": "odd-one-out",
+      "prompt": "Four share a land border with Austria. Which is the odd one out?",
+      "answer": "Four share a land border with Austria.",
+      "questionNote": "",
+      "options": [],
+      "rows": [
+        [
+          "🇭🇺",
+          "Hungary",
+          "Neighbors"
+        ],
+        [
+          "🇨🇿",
+          "Czech Republic (Czechia)",
+          "Neighbors"
+        ],
+        [
+          "🇮🇹",
+          "Italy",
+          "Neighbors"
+        ],
+        [
+          "🇸🇮",
+          "Slovenia",
+          "Neighbors"
+        ]
+      ],
+      "source": "https://github.com/mledoze/countries",
+      "attribution": "github.com",
+      "detail": "Poland borders both Czechia and Slovakia. Neither border reaches Austria.",
+      "year": "",
+      "evidenceSources": [],
+      "oddOut": {
+        "country": "Poland",
+        "flag": "🇵🇱",
+        "value": "No border"
+      },
+      "oddRule": true,
+      "comparisonPrompt": "Four share a land border with Austria. Which is the odd one out?",
+      "comparisonResult": "Poland borders both Czechia and Slovakia. Neither border reaches Austria.",
+      "reviewRule": "",
+      "clue": "Four share a land border with Austria. Which is the odd one out?"
+    },
+    {
+      "type": "country-board",
+      "prompt": "Find up to 5 of 8 answers",
+      "answer": "Largest landlocked countries by land area",
+      "questionNote": "",
+      "options": [],
+      "rows": [
+        [
+          "🇰🇿",
+          "Kazakhstan",
+          "2,699,700 km²",
+          1
+        ],
+        [
+          "🇲🇳",
+          "Mongolia",
+          "1,558,501 km²",
+          2
+        ],
+        [
+          "🇳🇪",
+          "Niger",
+          "1,266,700 km²",
+          3
+        ],
+        [
+          "🇹🇩",
+          "Chad",
+          "1,259,200 km²",
+          4
+        ],
+        [
+          "🇲🇱",
+          "Mali",
+          "1,220,190 km²",
+          5
+        ],
+        [
+          "🇪🇹",
+          "Ethiopia",
+          "1,122,135 km²",
+          6
+        ],
+        [
+          "🇧🇴",
+          "Bolivia",
+          "1,087,959 km²",
+          7
+        ],
+        [
+          "🇿🇲",
+          "Zambia",
+          "743,390 km²",
+          8
+        ]
+      ],
+      "source": "https://data.worldbank.org/indicator/AG.LND.TOTL.K2?end=2024&start=2024",
+      "attribution": "data.worldbank.org",
+      "detail": "Kazakhstan has a coast on the Caspian Sea but no direct route to the open ocean. Afghanistan is next on this list.",
+      "year": "2024",
+      "evidenceSources": [],
+      "boardLimit": 8,
+      "unrankedBoard": false,
+      "hideBoardValues": false,
+      "boardTitle": "Name five of the eight largest landlocked UN members by land area in 2024.",
+      "boardClues": [],
+      "boardContext": "",
+      "suggestions": "browse",
+      "askForDetail": [
+        "congo",
+        "korea",
+        "virgin islands"
+      ],
+      "clue": "Name five of the eight largest landlocked UN members by land area in 2024.",
+      "assistData": {
+        "geographySource": "https://unstats.un.org/unsd/methodology/m49/overview/",
+        "countries": {
+          "KZ": {
+            "continent": "Asia"
+          },
+          "MN": {
+            "continent": "Asia"
+          },
+          "NE": {
+            "continent": "Africa"
+          },
+          "TD": {
+            "continent": "Africa"
+          },
+          "ML": {
+            "continent": "Africa"
+          },
+          "ET": {
+            "continent": "Africa"
+          },
+          "BO": {
+            "continent": "South America"
+          },
+          "ZM": {
+            "continent": "Africa"
+          }
+        }
+      }
+    },
+    {
+      "type": "ranking",
+      "prompt": "Rank these landlocked countries by railway length in 2021, longest first.",
+      "answer": "Rank these landlocked countries by railway length in 2021, longest first.",
+      "questionNote": "",
+      "options": [],
+      "rows": [
+        [
+          "🇰🇿",
+          "Kazakhstan",
+          "16,006"
+        ],
+        [
+          "🇭🇺",
+          "Hungary",
+          "8,037"
+        ],
+        [
+          "🇦🇹",
+          "Austria",
+          "4,962"
+        ],
+        [
+          "🇲🇳",
+          "Mongolia",
+          "1,821"
+        ]
+      ],
+      "source": "https://data.worldbank.org/indicator/IS.RRS.TOTL.KM?end=2021&start=2021",
+      "attribution": "data.worldbank.org",
+      "detail": "Kazakhstan leads this group; Mongolia is last. Values use one source and period.",
+      "year": "2021",
+      "evidenceSources": [],
+      "rankingTitle": "",
+      "rankingDirection": "descending",
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "clue": "Rank these landlocked countries by railway length in 2021, longest first."
+    }
+  ],
+  "guessNames": [],
+  "aliases": {},
+  "reviewStatus": "Private trial; owner review pending",
+  "origin": "New sequence · World research",
+  "countryGames": {
+    "oddOneOut": {
+      "type": "odd-one-out",
+      "prompt": "Four are landlocked countries in Europe. Which has a Baltic coast?",
+      "answer": "Poland",
+      "questionNote": "",
+      "options": [],
+      "rows": [
+        [
+          "🇦🇹",
+          "Austria",
+          "Fits"
+        ],
+        [
+          "🇭🇺",
+          "Hungary",
+          "Fits"
+        ],
+        [
+          "🇨🇿",
+          "Czech Republic (Czechia)",
+          "Fits"
+        ],
+        [
+          "🇨🇭",
+          "Switzerland",
+          "Fits"
+        ]
+      ],
+      "source": "https://github.com/mledoze/countries",
+      "attribution": "github.com",
+      "detail": "Poland has a Baltic Sea coastline. The other four have no coast on an ocean or its connected seas.",
+      "year": "",
+      "evidenceSources": [],
+      "oddOut": {
+        "country": "Poland",
+        "flag": "🇵🇱",
+        "value": "Exception"
+      },
+      "oddRule": true,
+      "comparisonPrompt": "Four are landlocked countries in Europe. Which has a Baltic coast?",
+      "comparisonResult": "Poland has a Baltic Sea coastline. The other four have no coast on an ocean or its connected seas.",
+      "reviewRule": "",
+      "clue": "Four are landlocked countries in Europe. Which has a Baltic coast?"
+    }
+  },
+  "countryAliases": {
+    "US": [
+      "U.S.",
+      "U.S.A.",
+      "U S of A",
+      "United States of America",
+      "USA"
+    ],
+    "GB": [
+      "U.K."
+    ],
+    "AE": [
+      "UAE",
+      "U.A.E.",
+      "Emirates"
+    ],
+    "KR": [
+      "ROK",
+      "S Korea",
+      "Republic of Korea"
+    ],
+    "KP": [
+      "DPRK",
+      "N Korea",
+      "D.P.R.K."
+    ],
+    "CN": [
+      "PRC",
+      "P.R.C."
+    ],
+    "CD": [
+      "D.R.C.",
+      "D.R. Congo",
+      "DRC",
+      "Congo Kinshasa",
+      "Democratic Republic of the Congo"
+    ],
+    "CG": [
+      "Congo Republic",
+      "Congo Brazzaville",
+      "Republic of Congo"
+    ],
+    "NL": [
+      "Holland",
+      "Netherlands"
+    ],
+    "NZ": [
+      "NZ",
+      "N.Z.",
+      "Aotearoa"
+    ],
+    "VN": [
+      "Viet Nam"
+    ],
+    "MM": [
+      "Burma"
+    ],
+    "BA": [
+      "Bosnia",
+      "Bosnia Herzegovina"
+    ],
+    "TL": [
+      "East Timor"
+    ],
+    "SZ": [
+      "Swaziland"
+    ],
+    "MK": [
+      "Macedonia",
+      "Republic of North Macedonia"
+    ],
+    "LA": [
+      "Lao PDR"
+    ],
+    "CZ": [
+      "Czech Republic",
+      "Czechia"
+    ],
+    "TT": [
+      "Trinidad and Tobago"
+    ],
+    "CF": [
+      "Central African Republic",
+      "C.A.R."
+    ],
+    "CI": [
+      "Côte d’Ivoire",
+      "Ivory Coast"
+    ],
+    "CV": [
+      "Cabo Verde"
+    ],
+    "DO": [
+      "Dominican Rep"
+    ],
+    "SA": [
+      "KSA"
+    ],
+    "ZA": [
+      "RSA"
+    ],
+    "BN": [
+      "Brunei Darussalam"
+    ],
+    "PG": [
+      "PNG"
+    ],
+    "TR": [
+      "Türkiye",
+      "Turkey"
+    ],
+    "KG": [
+      "Kyrgyz Republic"
+    ],
+    "TZ": [
+      "United Republic of Tanzania"
+    ],
+    "VA": [
+      "Holy See",
+      "Vatican"
+    ],
+    "BS": [
+      "Bahamas"
+    ],
+    "GM": [
+      "Gambia"
+    ],
+    "IE": [
+      "Republic of Ireland"
+    ],
+    "RU": [
+      "Russian Federation"
+    ]
+  }
+}

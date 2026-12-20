@@ -1,0 +1,297 @@
+{
+  "id": "LOCAL-THEMES-MLB21",
+  "revision": 1,
+  "gameFamily": "mlb",
+  "theme": "The Rockies from 2016 to 2026",
+  "entity": "player",
+  "entities": "players",
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "Which batting stat do these numbers show over the 2016–2026 regular seasons combined for the Colorado Rockies?",
+      "answer": "Home runs",
+      "questionNote": "",
+      "options": [
+        "Home runs",
+        "Stolen bases",
+        "Doubles",
+        "Walks"
+      ],
+      "rows": [
+        [
+          "",
+          "Charlie Blackmon",
+          "182"
+        ],
+        [
+          "",
+          "Sam Hilliard",
+          "41"
+        ],
+        [
+          "",
+          "Yonathan Daza",
+          "4"
+        ],
+        [
+          "",
+          "Ezequiel Tovar",
+          "64"
+        ]
+      ],
+      "source": "https://statsapi.mlb.com/api/v1/stats?sportIds=1&gameType=R&limit=10000&playerPool=ALL&stats=byDateRange&group=hitting&startDate=2016-01-01&endDate=2026-12-31&teamId=115",
+      "attribution": "statsapi.mlb.com",
+      "detail": "Charlie Blackmon had 182, compared with 4 for Yonathan Daza. All four totals use the same measure and scope.",
+      "year": "2025–2026",
+      "evidenceSources": [],
+      "hideRows": false,
+      "clue": "Which batting stat do these numbers show over the 2016–2026 regular seasons combined for the Colorado Rockies?"
+    },
+    {
+      "type": "choice",
+      "prompt": "Which pitching stat do these numbers show over the 2016–2026 regular seasons combined for the Colorado Rockies?",
+      "answer": "Saves",
+      "questionNote": "",
+      "options": [
+        "Saves",
+        "Wins",
+        "Starts",
+        "Losses"
+      ],
+      "rows": [
+        [
+          "",
+          "Jake Bird",
+          "1"
+        ],
+        [
+          "",
+          "Justin Lawrence",
+          "14"
+        ],
+        [
+          "",
+          "Chris Rusin",
+          "2"
+        ],
+        [
+          "",
+          "Daniel Bard",
+          "61"
+        ]
+      ],
+      "source": "https://statsapi.mlb.com/api/v1/stats?sportIds=1&gameType=R&limit=10000&playerPool=ALL&stats=byDateRange&group=pitching&startDate=2016-01-01&endDate=2026-12-31&teamId=115",
+      "attribution": "statsapi.mlb.com",
+      "detail": "Daniel Bard had 61, compared with 1 for Jake Bird. A reliever can finish a game without being credited with the win.",
+      "year": "2025–2026",
+      "evidenceSources": [],
+      "hideRows": false,
+      "clue": "Which pitching stat do these numbers show over the 2016–2026 regular seasons combined for the Colorado Rockies?"
+    },
+    {
+      "type": "odd-one-out",
+      "prompt": "Who had the fewest strikeouts over the 2016–2026 regular seasons combined for the Colorado Rockies?",
+      "answer": "Austin Gomber",
+      "questionNote": "",
+      "options": [],
+      "rows": [
+        [
+          "",
+          "Germán Márquez",
+          "1,069"
+        ],
+        [
+          "",
+          "Kyle Freeland",
+          "1,052"
+        ],
+        [
+          "",
+          "Jon Gray",
+          "809"
+        ],
+        [
+          "",
+          "Antonio Senzatela",
+          "577"
+        ]
+      ],
+      "source": "https://statsapi.mlb.com/api/v1/stats?sportIds=1&gameType=R&limit=10000&playerPool=ALL&stats=byDateRange&group=pitching&startDate=2016-01-01&endDate=2026-12-31&teamId=115",
+      "attribution": "statsapi.mlb.com",
+      "detail": "Germán Márquez: 1,069; Kyle Freeland: 1,052; Jon Gray: 809; Antonio Senzatela: 577; Austin Gomber: 445.",
+      "year": "2025–2026",
+      "evidenceSources": [],
+      "oddOut": {
+        "country": "Austin Gomber",
+        "flag": "",
+        "value": "445"
+      },
+      "oddThreshold": true,
+      "comparisonPrompt": "Who had the fewest strikeouts over the 2016–2026 regular seasons combined for the Colorado Rockies?",
+      "comparisonLabel": "Fewest",
+      "comparisonOrderLabel": "Highest to lowest",
+      "comparisonResult": "Germán Márquez: 1,069; Kyle Freeland: 1,052; Jon Gray: 809; Antonio Senzatela: 577; Austin Gomber: 445.",
+      "clue": "Who had the fewest strikeouts over the 2016–2026 regular seasons combined for the Colorado Rockies?"
+    },
+    {
+      "type": "ranking",
+      "prompt": "Rank these performances by wins over the 2016–2026 regular seasons combined for the Colorado Rockies, most first.",
+      "answer": "Rank these performances by wins over the 2016–2026 regular seasons combined for the Colorado Rockies, most first.",
+      "questionNote": "",
+      "options": [],
+      "rows": [
+        [
+          "",
+          "Kyle Freeland",
+          "69"
+        ],
+        [
+          "",
+          "Carlos Estévez",
+          "18"
+        ],
+        [
+          "",
+          "Adam Ottavino",
+          "9"
+        ],
+        [
+          "",
+          "Jake McGee",
+          "4"
+        ]
+      ],
+      "source": "https://statsapi.mlb.com/api/v1/stats?sportIds=1&gameType=R&limit=10000&playerPool=ALL&stats=byDateRange&group=pitching&startDate=2016-01-01&endDate=2026-12-31&teamId=115",
+      "attribution": "statsapi.mlb.com",
+      "detail": "Kyle Freeland led this group with 69. Jake McGee had 4.",
+      "year": "",
+      "evidenceSources": [],
+      "rankingTitle": "",
+      "rankingDirection": "descending",
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "clue": "Rank these performances by wins over the 2016–2026 regular seasons combined for the Colorado Rockies, most first."
+    },
+    {
+      "type": "country-board",
+      "prompt": "Find up to 5 of 10 answers",
+      "clue": "Name five of the top 10 players by runs batted in over the 2016–2026 regular seasons combined for the Colorado Rockies.",
+      "answer": "Name five of the top 10 players by runs batted in over the 2016–2026 regular seasons combined for the Colorado Rockies.",
+      "boardTitle": "Name five of the top 10 players by runs batted in over the 2016–2026 regular seasons combined for the Colorado Rockies.",
+      "questionNote": "",
+      "rows": [
+        [
+          "",
+          "Charlie Blackmon",
+          "632",
+          1
+        ],
+        [
+          "",
+          "Nolan Arenado",
+          "517",
+          2
+        ],
+        [
+          "",
+          "Ryan McMahon",
+          "452",
+          3
+        ],
+        [
+          "",
+          "Trevor Story",
+          "450",
+          4
+        ],
+        [
+          "",
+          "Hunter Goodman",
+          "232",
+          5
+        ],
+        [
+          "",
+          "Ezequiel Tovar",
+          "230",
+          6
+        ],
+        [
+          "",
+          "C.J. Cron",
+          "226",
+          7
+        ],
+        [
+          "",
+          "Carlos González",
+          "221",
+          8
+        ],
+        [
+          "",
+          "Elias Díaz",
+          "212",
+          9
+        ],
+        [
+          "",
+          "Brendan Rodgers",
+          "197",
+          10
+        ]
+      ],
+      "options": [],
+      "detail": "Charlie Blackmon led with 632. The last spot was 197; Ian Desmond was next with 193.",
+      "year": "",
+      "boardLimit": 10,
+      "unrankedBoard": false,
+      "hideBoardValues": false,
+      "boardClues": [],
+      "boardContext": "",
+      "suggestions": "browse",
+      "askForDetail": [],
+      "source": "https://statsapi.mlb.com/api/v1/stats?sportIds=1&gameType=R&limit=10000&playerPool=ALL&stats=byDateRange&group=hitting&startDate=2016-01-01&endDate=2026-12-31&teamId=115",
+      "attribution": "statsapi.mlb.com",
+      "evidenceSources": []
+    }
+  ],
+  "guessNames": [
+    "Angel Sánchez",
+    "Billy Hamilton",
+    "Édgar González",
+    "Francisco Rodríguez",
+    "Jesús Sánchez",
+    "José Álvarez",
+    "José Suarez",
+    "Luis De Los Santos",
+    "Luis Marté",
+    "Miguel González",
+    "Ricardo Rodriguez"
+  ],
+  "aliases": {
+    "simpson": "chandler simpson",
+    "stewart": "sal stewart",
+    "harper": "bryce harper",
+    "turner": "trea turner",
+    "jose martinez": "jose a martinez",
+    "hamilton": "billy hamilton",
+    "howard": "ryan howard",
+    "graves": "danny graves",
+    "shaw": "jeff shaw",
+    "butler": "brett butler",
+    "murray": "eddie murray",
+    "nolan ryan": "nolan ryan jr",
+    "parker": "dave parker",
+    "dusty baker": "dusty baker jr"
+  },
+  "reviewStatus": "Private trial; owner review pending",
+  "origin": "New sequence · season tables",
+  "extraPhrases": [],
+  "literalAliases": {},
+  "$reviewCatalog": "catalogs/mlb.json"
+}

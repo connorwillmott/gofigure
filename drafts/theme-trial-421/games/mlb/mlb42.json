@@ -1,0 +1,310 @@
+{
+  "id": "LOCAL-THEMES-MLB42",
+  "revision": 1,
+  "gameFamily": "mlb",
+  "theme": "The D-backs from 2006 to 2016",
+  "entity": "player",
+  "entities": "players",
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "Which batting stat do these numbers show over the 2006–2016 regular seasons combined for the Arizona Diamondbacks?",
+      "answer": "Home runs",
+      "questionNote": "",
+      "options": [
+        "Home runs",
+        "Stolen bases",
+        "Doubles",
+        "Walks"
+      ],
+      "rows": [
+        [
+          "",
+          "Augie Ojeda",
+          "2"
+        ],
+        [
+          "",
+          "Eric Byrnes",
+          "61"
+        ],
+        [
+          "",
+          "AJ Pollock",
+          "39"
+        ],
+        [
+          "",
+          "Paul Goldschmidt",
+          "140"
+        ]
+      ],
+      "source": "https://statsapi.mlb.com/api/v1/stats?sportIds=1&gameType=R&limit=10000&playerPool=ALL&stats=byDateRange&group=hitting&startDate=2006-01-01&endDate=2016-12-31&teamId=109",
+      "attribution": "statsapi.mlb.com",
+      "detail": "Paul Goldschmidt had 140, compared with 2 for Augie Ojeda. All four totals use the same measure and scope.",
+      "year": "2025–2026",
+      "evidenceSources": [],
+      "hideRows": false,
+      "clue": "Which batting stat do these numbers show over the 2006–2016 regular seasons combined for the Arizona Diamondbacks?"
+    },
+    {
+      "type": "choice",
+      "prompt": "Which pitching stat do these numbers show over the 2006–2016 regular seasons combined for the Arizona Diamondbacks?",
+      "answer": "Starts",
+      "questionNote": "",
+      "options": [
+        "Starts",
+        "Wins",
+        "Saves",
+        "Losses"
+      ],
+      "rows": [
+        [
+          "",
+          "Andrew Chafin",
+          "3"
+        ],
+        [
+          "",
+          "Josh Collmenter",
+          "75"
+        ],
+        [
+          "",
+          "Rubby De La Rosa",
+          "42"
+        ],
+        [
+          "",
+          "Ian Kennedy",
+          "119"
+        ]
+      ],
+      "source": "https://statsapi.mlb.com/api/v1/stats?sportIds=1&gameType=R&limit=10000&playerPool=ALL&stats=byDateRange&group=pitching&startDate=2006-01-01&endDate=2016-12-31&teamId=109",
+      "attribution": "statsapi.mlb.com",
+      "detail": "Ian Kennedy had 119, compared with 3 for Andrew Chafin. A rotation starter opens games; a reliever can appear more often without a start.",
+      "year": "2025–2026",
+      "evidenceSources": [],
+      "hideRows": false,
+      "clue": "Which pitching stat do these numbers show over the 2006–2016 regular seasons combined for the Arizona Diamondbacks?"
+    },
+    {
+      "type": "odd-one-out",
+      "prompt": "Who had the fewest strikeouts over the 2006–2016 regular seasons combined for the Arizona Diamondbacks?",
+      "answer": "Patrick Corbin",
+      "questionNote": "",
+      "options": [],
+      "rows": [
+        [
+          "",
+          "Ian Kennedy",
+          "661"
+        ],
+        [
+          "",
+          "Dan Haren",
+          "570"
+        ],
+        [
+          "",
+          "Brandon Webb",
+          "557"
+        ],
+        [
+          "",
+          "Wade Miley",
+          "499"
+        ]
+      ],
+      "source": "https://statsapi.mlb.com/api/v1/stats?sportIds=1&gameType=R&limit=10000&playerPool=ALL&stats=byDateRange&group=pitching&startDate=2006-01-01&endDate=2016-12-31&teamId=109",
+      "attribution": "statsapi.mlb.com",
+      "detail": "Ian Kennedy: 661; Dan Haren: 570; Brandon Webb: 557; Wade Miley: 499; Patrick Corbin: 473.",
+      "year": "2025–2026",
+      "evidenceSources": [],
+      "oddOut": {
+        "country": "Patrick Corbin",
+        "flag": "",
+        "value": "473"
+      },
+      "oddThreshold": true,
+      "comparisonPrompt": "Who had the fewest strikeouts over the 2006–2016 regular seasons combined for the Arizona Diamondbacks?",
+      "comparisonLabel": "Fewest",
+      "comparisonOrderLabel": "Highest to lowest",
+      "comparisonResult": "Ian Kennedy: 661; Dan Haren: 570; Brandon Webb: 557; Wade Miley: 499; Patrick Corbin: 473.",
+      "clue": "Who had the fewest strikeouts over the 2006–2016 regular seasons combined for the Arizona Diamondbacks?"
+    },
+    {
+      "type": "ranking",
+      "prompt": "Rank these performances by strikeouts over the 2006–2016 regular seasons combined for the Arizona Diamondbacks, most first.",
+      "answer": "Rank these performances by strikeouts over the 2006–2016 regular seasons combined for the Arizona Diamondbacks, most first.",
+      "questionNote": "",
+      "options": [],
+      "rows": [
+        [
+          "",
+          "Ian Kennedy",
+          "661"
+        ],
+        [
+          "",
+          "Randall Delgado",
+          "306"
+        ],
+        [
+          "",
+          "Jose Valverde",
+          "147"
+        ],
+        [
+          "",
+          "Doug Slaten",
+          "55"
+        ]
+      ],
+      "source": "https://statsapi.mlb.com/api/v1/stats?sportIds=1&gameType=R&limit=10000&playerPool=ALL&stats=byDateRange&group=pitching&startDate=2006-01-01&endDate=2016-12-31&teamId=109",
+      "attribution": "statsapi.mlb.com",
+      "detail": "Ian Kennedy led this group with 661. Doug Slaten had 55.",
+      "year": "",
+      "evidenceSources": [],
+      "rankingTitle": "",
+      "rankingDirection": "descending",
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "clue": "Rank these performances by strikeouts over the 2006–2016 regular seasons combined for the Arizona Diamondbacks, most first."
+    },
+    {
+      "type": "country-board",
+      "prompt": "Find up to 5 of 10 answers",
+      "clue": "Name five of the top 10 players by runs batted in over the 2006–2016 regular seasons combined for the Arizona Diamondbacks.",
+      "answer": "Name five of the top 10 players by runs batted in over the 2006–2016 regular seasons combined for the Arizona Diamondbacks.",
+      "boardTitle": "Name five of the top 10 players by runs batted in over the 2006–2016 regular seasons combined for the Arizona Diamondbacks.",
+      "questionNote": "",
+      "rows": [
+        [
+          "",
+          "Paul Goldschmidt",
+          "507",
+          1
+        ],
+        [
+          "",
+          "Miguel Montero",
+          "448",
+          2
+        ],
+        [
+          "",
+          "Chris Young",
+          "408",
+          3
+        ],
+        [
+          "",
+          "Justin Upton",
+          "363",
+          4
+        ],
+        [
+          "",
+          "Mark Reynolds",
+          "346",
+          5
+        ],
+        [
+          "",
+          "Stephen Drew",
+          "333",
+          6
+        ],
+        [
+          "",
+          "Gerardo Parra",
+          "250",
+          7
+        ],
+        [
+          "",
+          "Aaron Hill",
+          "241",
+          8
+        ],
+        [
+          "",
+          "Conor Jackson",
+          "239",
+          9
+        ],
+        [
+          "",
+          "Eric Byrnes",
+          "216",
+          10
+        ]
+      ],
+      "options": [],
+      "detail": "Paul Goldschmidt led with 507. The last spot was 216; Chris Snyder was next with 197.",
+      "year": "",
+      "boardLimit": 10,
+      "unrankedBoard": false,
+      "hideBoardValues": false,
+      "boardClues": [],
+      "boardContext": "",
+      "suggestions": "browse",
+      "askForDetail": [],
+      "source": "https://statsapi.mlb.com/api/v1/stats?sportIds=1&gameType=R&limit=10000&playerPool=ALL&stats=byDateRange&group=hitting&startDate=2006-01-01&endDate=2016-12-31&teamId=109",
+      "attribution": "statsapi.mlb.com",
+      "evidenceSources": []
+    }
+  ],
+  "guessNames": [
+    "Angel Sánchez",
+    "Barry Enright",
+    "Bill Murphy",
+    "Billy Hamilton",
+    "Charles Brewer",
+    "Daniel Stange",
+    "Édgar González",
+    "Francisco Rodríguez",
+    "Jarrod Parker",
+    "Jesús Sánchez",
+    "Jordan Norberto",
+    "José Álvarez",
+    "José Suarez",
+    "Konrad Schmidt",
+    "Luis De Los Santos",
+    "Luis Marté",
+    "Matt Langwell",
+    "Miguel González",
+    "Mike Schultz",
+    "Rafael Rodriguez",
+    "Ricardo Rodriguez",
+    "Sam Demel",
+    "Tyler Graham",
+    "Zach Kroenke"
+  ],
+  "aliases": {
+    "simpson": "chandler simpson",
+    "stewart": "sal stewart",
+    "harper": "bryce harper",
+    "turner": "trea turner",
+    "jose martinez": "jose a martinez",
+    "hamilton": "billy hamilton",
+    "howard": "ryan howard",
+    "graves": "danny graves",
+    "shaw": "jeff shaw",
+    "butler": "brett butler",
+    "murray": "eddie murray",
+    "nolan ryan": "nolan ryan jr",
+    "parker": "dave parker",
+    "dusty baker": "dusty baker jr"
+  },
+  "reviewStatus": "Private trial; owner review pending",
+  "origin": "New sequence · season tables",
+  "extraPhrases": [],
+  "literalAliases": {},
+  "$reviewCatalog": "catalogs/mlb.json"
+}

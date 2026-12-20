@@ -1,0 +1,291 @@
+{
+  "id": "LOCAL-THEMES-MLB27",
+  "revision": 1,
+  "gameFamily": "mlb",
+  "theme": "The Marlins from 2016 to 2026",
+  "entity": "player",
+  "entities": "players",
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "Which batting stat do these numbers show over the 2016–2026 regular seasons combined for the Miami Marlins?",
+      "answer": "Home runs",
+      "questionNote": "",
+      "options": [
+        "Home runs",
+        "Stolen bases",
+        "Doubles",
+        "Walks"
+      ],
+      "rows": [
+        [
+          "",
+          "Starlin Castro",
+          "34"
+        ],
+        [
+          "",
+          "Xavier Edwards",
+          "10"
+        ],
+        [
+          "",
+          "Jesús Sánchez",
+          "69"
+        ],
+        [
+          "",
+          "Garrett Cooper",
+          "52"
+        ]
+      ],
+      "source": "https://statsapi.mlb.com/api/v1/stats?sportIds=1&gameType=R&limit=10000&playerPool=ALL&stats=byDateRange&group=hitting&startDate=2016-01-01&endDate=2026-12-31&teamId=146",
+      "attribution": "statsapi.mlb.com",
+      "detail": "Jesús Sánchez had 69, compared with 10 for Xavier Edwards. All four totals use the same measure and scope.",
+      "year": "2025–2026",
+      "evidenceSources": [],
+      "hideRows": false,
+      "clue": "Which batting stat do these numbers show over the 2016–2026 regular seasons combined for the Miami Marlins?"
+    },
+    {
+      "type": "choice",
+      "prompt": "Which pitching stat do these numbers show over the 2016–2026 regular seasons combined for the Miami Marlins?",
+      "answer": "Saves",
+      "questionNote": "",
+      "options": [
+        "Saves",
+        "Wins",
+        "Starts",
+        "Losses"
+      ],
+      "rows": [
+        [
+          "",
+          "José Ureña",
+          "4"
+        ],
+        [
+          "",
+          "Richard Bleier",
+          "1"
+        ],
+        [
+          "",
+          "Anthony Bender",
+          "16"
+        ],
+        [
+          "",
+          "AJ Ramos",
+          "60"
+        ]
+      ],
+      "source": "https://statsapi.mlb.com/api/v1/stats?sportIds=1&gameType=R&limit=10000&playerPool=ALL&stats=byDateRange&group=pitching&startDate=2016-01-01&endDate=2026-12-31&teamId=146",
+      "attribution": "statsapi.mlb.com",
+      "detail": "AJ Ramos had 60, compared with 1 for Richard Bleier. A reliever can finish a game without being credited with the win.",
+      "year": "2025–2026",
+      "evidenceSources": [],
+      "hideRows": false,
+      "clue": "Which pitching stat do these numbers show over the 2016–2026 regular seasons combined for the Miami Marlins?"
+    },
+    {
+      "type": "odd-one-out",
+      "prompt": "Who had the fewest strikeouts over the 2016–2026 regular seasons combined for the Miami Marlins?",
+      "answer": "Trevor Rogers",
+      "questionNote": "",
+      "options": [],
+      "rows": [
+        [
+          "",
+          "Sandy Alcantara",
+          "1,074"
+        ],
+        [
+          "",
+          "Pablo López",
+          "489"
+        ],
+        [
+          "",
+          "Edward Cabrera",
+          "478"
+        ],
+        [
+          "",
+          "Jesús Luzardo",
+          "444"
+        ]
+      ],
+      "source": "https://statsapi.mlb.com/api/v1/stats?sportIds=1&gameType=R&limit=10000&playerPool=ALL&stats=byDateRange&group=pitching&startDate=2016-01-01&endDate=2026-12-31&teamId=146",
+      "attribution": "statsapi.mlb.com",
+      "detail": "Sandy Alcantara: 1,074; Pablo López: 489; Edward Cabrera: 478; Jesús Luzardo: 444; Trevor Rogers: 406.",
+      "year": "2025–2026",
+      "evidenceSources": [],
+      "oddOut": {
+        "country": "Trevor Rogers",
+        "flag": "",
+        "value": "406"
+      },
+      "oddThreshold": true,
+      "comparisonPrompt": "Who had the fewest strikeouts over the 2016–2026 regular seasons combined for the Miami Marlins?",
+      "comparisonLabel": "Fewest",
+      "comparisonOrderLabel": "Highest to lowest",
+      "comparisonResult": "Sandy Alcantara: 1,074; Pablo López: 489; Edward Cabrera: 478; Jesús Luzardo: 444; Trevor Rogers: 406.",
+      "clue": "Who had the fewest strikeouts over the 2016–2026 regular seasons combined for the Miami Marlins?"
+    },
+    {
+      "type": "ranking",
+      "prompt": "Rank these performances by wins over the 2016–2026 regular seasons combined for the Miami Marlins, most first.",
+      "answer": "Rank these performances by wins over the 2016–2026 regular seasons combined for the Miami Marlins, most first.",
+      "questionNote": "",
+      "options": [],
+      "rows": [
+        [
+          "",
+          "Sandy Alcantara",
+          "65"
+        ],
+        [
+          "",
+          "Anthony Bender",
+          "13"
+        ],
+        [
+          "",
+          "Jarlín García",
+          "8"
+        ],
+        [
+          "",
+          "Tyron Guerrero",
+          "2"
+        ]
+      ],
+      "source": "https://statsapi.mlb.com/api/v1/stats?sportIds=1&gameType=R&limit=10000&playerPool=ALL&stats=byDateRange&group=pitching&startDate=2016-01-01&endDate=2026-12-31&teamId=146",
+      "attribution": "statsapi.mlb.com",
+      "detail": "Sandy Alcantara led this group with 65. Tyron Guerrero had 2.",
+      "year": "",
+      "evidenceSources": [],
+      "rankingTitle": "",
+      "rankingDirection": "descending",
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "clue": "Rank these performances by wins over the 2016–2026 regular seasons combined for the Miami Marlins, most first."
+    },
+    {
+      "type": "country-board",
+      "prompt": "Find up to 5 of 9 answers",
+      "clue": "Name five of the top 9 players by runs batted in over the 2016–2026 regular seasons combined for the Miami Marlins.",
+      "answer": "Name five of the top 9 players by runs batted in over the 2016–2026 regular seasons combined for the Miami Marlins.",
+      "boardTitle": "Name five of the top 9 players by runs batted in over the 2016–2026 regular seasons combined for the Miami Marlins.",
+      "questionNote": "",
+      "rows": [
+        [
+          "",
+          "Miguel Rojas",
+          "243",
+          1
+        ],
+        [
+          "",
+          "Brian Anderson",
+          "233",
+          2
+        ],
+        [
+          "",
+          "Jesús Sánchez",
+          "226",
+          3
+        ],
+        [
+          "",
+          "Giancarlo Stanton",
+          "206",
+          4
+        ],
+        [
+          "",
+          "Jazz Chisholm Jr.",
+          "205",
+          5
+        ],
+        [
+          "",
+          "Garrett Cooper",
+          "201",
+          6
+        ],
+        [
+          "",
+          "Marcell Ozuna",
+          "200",
+          7
+        ],
+        [
+          "",
+          "Bryan De La Cruz",
+          "191",
+          8
+        ],
+        [
+          "",
+          "Justin Bour",
+          "188",
+          9
+        ]
+      ],
+      "options": [],
+      "detail": "Miguel Rojas led with 243. The last spot was 188; J.T. Realmuto was next with 187.",
+      "year": "",
+      "boardLimit": 9,
+      "unrankedBoard": false,
+      "hideBoardValues": false,
+      "boardClues": [],
+      "boardContext": "",
+      "suggestions": "browse",
+      "askForDetail": [],
+      "source": "https://statsapi.mlb.com/api/v1/stats?sportIds=1&gameType=R&limit=10000&playerPool=ALL&stats=byDateRange&group=hitting&startDate=2016-01-01&endDate=2026-12-31&teamId=146",
+      "attribution": "statsapi.mlb.com",
+      "evidenceSources": []
+    }
+  ],
+  "guessNames": [
+    "Angel Sánchez",
+    "Billy Hamilton",
+    "Édgar González",
+    "Francisco Rodríguez",
+    "Jesús Sánchez",
+    "José Álvarez",
+    "José Suarez",
+    "Luis De Los Santos",
+    "Luis Marté",
+    "Miguel González",
+    "Ricardo Rodriguez"
+  ],
+  "aliases": {
+    "simpson": "chandler simpson",
+    "stewart": "sal stewart",
+    "harper": "bryce harper",
+    "turner": "trea turner",
+    "jose martinez": "jose a martinez",
+    "hamilton": "billy hamilton",
+    "howard": "ryan howard",
+    "graves": "danny graves",
+    "shaw": "jeff shaw",
+    "butler": "brett butler",
+    "murray": "eddie murray",
+    "nolan ryan": "nolan ryan jr",
+    "parker": "dave parker",
+    "dusty baker": "dusty baker jr"
+  },
+  "reviewStatus": "Private trial; owner review pending",
+  "origin": "New sequence · season tables",
+  "extraPhrases": [],
+  "literalAliases": {},
+  "$reviewCatalog": "catalogs/mlb.json"
+}

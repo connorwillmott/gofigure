@@ -1,0 +1,530 @@
+{
+  "id": "LOCAL-COUNTRY09",
+  "revision": 4,
+  "gameFamily": "country",
+  "theme": "Country Names",
+  "entity": "country",
+  "entities": "countries",
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "What do these numbers show about each country’s capital?",
+      "answer": "Position of the capital’s first letter in the alphabet (A = 1)",
+      "questionNote": "",
+      "options": [
+        "Position of the capital’s first letter in the alphabet (A = 1)",
+        "Letters in the capital’s name",
+        "Letters in the country’s name",
+        "International calling code"
+      ],
+      "rows": [
+        [
+          "🇬🇭",
+          "Ghana",
+          "1"
+        ],
+        [
+          "🇦🇹",
+          "Austria",
+          "22"
+        ],
+        [
+          "🇯🇵",
+          "Japan",
+          "20"
+        ],
+        [
+          "🇨🇦",
+          "Canada",
+          "15"
+        ],
+        [
+          "🇵🇪",
+          "Peru",
+          "12"
+        ],
+        [
+          "🇩🇪",
+          "Germany",
+          "2"
+        ],
+        [
+          "🇪🇸",
+          "Spain",
+          "13"
+        ],
+        [
+          "🇰🇪",
+          "Kenya",
+          "14"
+        ]
+      ],
+      "source": "https://github.com/mledoze/countries",
+      "attribution": "github.com",
+      "detail": "Austria has the highest figure in this sample; Ghana has the lowest. The names and scope are the same throughout the comparison..",
+      "year": "Current capitals",
+      "evidenceSources": [],
+      "hideRows": false,
+      "clueSample": true,
+      "clue": "What do these numbers show about each country’s capital?",
+      "visibleRows": 4
+    },
+    {
+      "type": "choice",
+      "prompt": "What do these numbers count in the English names?",
+      "answer": "Letters in the country name",
+      "questionNote": "",
+      "options": [
+        "Letters in the country name",
+        "Letters in the capital’s name",
+        "Land neighbors",
+        "Years of primary school"
+      ],
+      "rows": [
+        [
+          "🇯🇵",
+          "Japan",
+          "5"
+        ],
+        [
+          "🇸🇬",
+          "Singapore",
+          "9"
+        ],
+        [
+          "🇧🇷",
+          "Brazil",
+          "6"
+        ],
+        [
+          "🇪🇬",
+          "Egypt",
+          "5"
+        ],
+        [
+          "🇮🇳",
+          "India",
+          "5"
+        ],
+        [
+          "🇵🇹",
+          "Portugal",
+          "8"
+        ],
+        [
+          "🇫🇷",
+          "France",
+          "6"
+        ],
+        [
+          "🇸🇪",
+          "Sweden",
+          "6"
+        ]
+      ],
+      "source": "https://github.com/mledoze/countries",
+      "attribution": "github.com",
+      "detail": "Singapore has the highest figure in this sample; Japan has the lowest. the name on your screen, ignoring spaces.",
+      "year": "2026",
+      "evidenceSources": [],
+      "hideRows": false,
+      "clueSample": true,
+      "clue": "What do these numbers count in the English names?",
+      "visibleRows": 4
+    },
+    {
+      "type": "odd-one-out",
+      "prompt": "Four countries and their capitals start with the same letter. Which pair doesn’t?",
+      "answer": "Four have capitals starting with the same letter as the country.",
+      "questionNote": "",
+      "options": [],
+      "rows": [
+        [
+          "🇲🇽",
+          "Mexico",
+          "Fits"
+        ],
+        [
+          "🇧🇷",
+          "Brazil",
+          "Fits"
+        ],
+        [
+          "🇱🇺",
+          "Luxembourg",
+          "Fits"
+        ],
+        [
+          "🇵🇦",
+          "Panama",
+          "Fits"
+        ]
+      ],
+      "source": "https://github.com/mledoze/countries",
+      "attribution": "github.com",
+      "detail": "Mexico City, Brasília, Luxembourg and Panama City match. Argentina’s capital is Buenos Aires.",
+      "year": "",
+      "evidenceSources": [
+        {
+          "url": "https://api.worldbank.org/v2/country?format=json&per_page=400",
+          "label": "api.worldbank.org · 2"
+        },
+        {
+          "url": "https://github.com/mledoze/countries",
+          "label": "github.com · 3"
+        }
+      ],
+      "oddOut": {
+        "country": "Argentina",
+        "flag": "🇦🇷",
+        "value": "Exception"
+      },
+      "oddRule": true,
+      "comparisonPrompt": "Four countries and their capitals start with the same letter. Which pair doesn’t?",
+      "comparisonResult": "Mexico City, Brasília, Luxembourg and Panama City match. Argentina’s capital is Buenos Aires.",
+      "reviewRule": "",
+      "clue": "Four countries and their capitals start with the same letter. Which pair doesn’t?"
+    },
+    {
+      "type": "country-board",
+      "prompt": "Find up to 5 of 7 answers",
+      "answer": "UN member countries whose common English names end in “land”",
+      "questionNote": "",
+      "options": [],
+      "rows": [
+        [
+          "🇹🇭",
+          "Thailand",
+          "71,559,619",
+          1
+        ],
+        [
+          "🇵🇱",
+          "Poland",
+          "37,843,196",
+          2
+        ],
+        [
+          "🇨🇭",
+          "Switzerland",
+          "9,007,794",
+          3
+        ],
+        [
+          "🇫🇮",
+          "Finland",
+          "5,621,731",
+          4
+        ],
+        [
+          "🇮🇪",
+          "Ireland",
+          "5,356,945",
+          5
+        ],
+        [
+          "🇳🇿",
+          "New Zealand",
+          "5,287,477",
+          6
+        ],
+        [
+          "🇮🇸",
+          "Iceland",
+          "402,332",
+          7
+        ]
+      ],
+      "source": "https://github.com/mledoze/countries",
+      "attribution": "github.com",
+      "detail": "The ending turns up as far apart as northern Europe and the South Pacific. Countries are shown in order of projected 2026 population.",
+      "year": "",
+      "evidenceSources": [
+        {
+          "url": "https://ourworldindata.org/grapher/population-with-un-projections",
+          "label": "ourworldindata.org · 2"
+        },
+        {
+          "url": "https://www.un.org/en/about-us/member-states",
+          "label": "www.un.org"
+        }
+      ],
+      "boardLimit": 7,
+      "unrankedBoard": false,
+      "hideBoardValues": false,
+      "boardTitle": "Which UN members have common English names ending in “land”? Name five.",
+      "boardClues": [],
+      "boardContext": "",
+      "suggestions": "browse",
+      "completeGroup": true,
+      "askForDetail": [
+        "congo",
+        "korea",
+        "virgin islands"
+      ],
+      "clue": "Which UN members have common English names ending in “land”? Name five.",
+      "assistData": {
+        "geographySource": "https://unstats.un.org/unsd/methodology/m49/overview/",
+        "countries": {
+          "TH": {
+            "continent": "Asia"
+          },
+          "PL": {
+            "continent": "Europe"
+          },
+          "CH": {
+            "continent": "Europe"
+          },
+          "FI": {
+            "continent": "Europe"
+          },
+          "IE": {
+            "continent": "Europe"
+          },
+          "NZ": {
+            "continent": "Oceania"
+          },
+          "IS": {
+            "continent": "Europe"
+          }
+        }
+      }
+    },
+    {
+      "type": "ranking",
+      "prompt": "Rank the countries by the number of letters in their capital’s English name, longest first.",
+      "answer": "Letters in the capital’s name",
+      "questionNote": "",
+      "options": [],
+      "rows": [
+        [
+          "🇩🇰",
+          "Denmark",
+          "10"
+        ],
+        [
+          "🇦🇺",
+          "Australia",
+          "8"
+        ],
+        [
+          "🇯🇵",
+          "Japan",
+          "5"
+        ],
+        [
+          "🇮🇹",
+          "Italy",
+          "4"
+        ]
+      ],
+      "source": "https://github.com/mledoze/countries",
+      "attribution": "github.com",
+      "detail": "The capitals are Copenhagen, Canberra, Tokyo and Rome, in that order.",
+      "year": "",
+      "evidenceSources": [],
+      "rankingTitle": "Letters in the capital’s name",
+      "rankingDirection": "descending",
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "clue": "Rank the countries by the number of letters in their capital’s English name, longest first."
+    }
+  ],
+  "guessNames": [],
+  "aliases": {},
+  "reviewStatus": "Private trial; owner review pending",
+  "origin": "New sequence · World research",
+  "countryGames": {
+    "oddOneOut": {
+      "type": "odd-one-out",
+      "prompt": "Four countries and their capitals start with the same letter. Which pair doesn’t?",
+      "answer": "Four have capitals starting with the same letter as the country.",
+      "questionNote": "",
+      "options": [],
+      "rows": [
+        [
+          "🇲🇽",
+          "Mexico",
+          "Fits"
+        ],
+        [
+          "🇧🇷",
+          "Brazil",
+          "Fits"
+        ],
+        [
+          "🇱🇺",
+          "Luxembourg",
+          "Fits"
+        ],
+        [
+          "🇵🇦",
+          "Panama",
+          "Fits"
+        ]
+      ],
+      "source": "https://github.com/mledoze/countries",
+      "attribution": "github.com",
+      "detail": "Mexico City, Brasília, Luxembourg and Panama City match. Argentina’s capital is Buenos Aires.",
+      "year": "",
+      "evidenceSources": [
+        {
+          "url": "https://api.worldbank.org/v2/country?format=json&per_page=400",
+          "label": "api.worldbank.org · 2"
+        },
+        {
+          "url": "https://github.com/mledoze/countries",
+          "label": "github.com · 3"
+        }
+      ],
+      "oddOut": {
+        "country": "Argentina",
+        "flag": "🇦🇷",
+        "value": "Exception"
+      },
+      "oddRule": true,
+      "comparisonPrompt": "Four countries and their capitals start with the same letter. Which pair doesn’t?",
+      "comparisonResult": "Mexico City, Brasília, Luxembourg and Panama City match. Argentina’s capital is Buenos Aires.",
+      "reviewRule": "",
+      "clue": "Four countries and their capitals start with the same letter. Which pair doesn’t?"
+    }
+  },
+  "countryAliases": {
+    "US": [
+      "U.S.",
+      "U.S.A.",
+      "U S of A",
+      "United States of America",
+      "USA"
+    ],
+    "GB": [
+      "U.K."
+    ],
+    "AE": [
+      "UAE",
+      "U.A.E.",
+      "Emirates"
+    ],
+    "KR": [
+      "ROK",
+      "S Korea",
+      "Republic of Korea"
+    ],
+    "KP": [
+      "DPRK",
+      "N Korea",
+      "D.P.R.K."
+    ],
+    "CN": [
+      "PRC",
+      "P.R.C."
+    ],
+    "CD": [
+      "D.R.C.",
+      "D.R. Congo",
+      "DRC",
+      "Congo Kinshasa",
+      "Democratic Republic of the Congo"
+    ],
+    "CG": [
+      "Congo Republic",
+      "Congo Brazzaville",
+      "Republic of Congo"
+    ],
+    "NL": [
+      "Holland",
+      "Netherlands"
+    ],
+    "NZ": [
+      "NZ",
+      "N.Z.",
+      "Aotearoa"
+    ],
+    "VN": [
+      "Viet Nam"
+    ],
+    "MM": [
+      "Burma"
+    ],
+    "BA": [
+      "Bosnia",
+      "Bosnia Herzegovina"
+    ],
+    "TL": [
+      "East Timor"
+    ],
+    "SZ": [
+      "Swaziland"
+    ],
+    "MK": [
+      "Macedonia",
+      "Republic of North Macedonia"
+    ],
+    "LA": [
+      "Lao PDR"
+    ],
+    "CZ": [
+      "Czech Republic",
+      "Czechia"
+    ],
+    "TT": [
+      "Trinidad and Tobago"
+    ],
+    "CF": [
+      "Central African Republic",
+      "C.A.R."
+    ],
+    "CI": [
+      "Côte d’Ivoire",
+      "Ivory Coast"
+    ],
+    "CV": [
+      "Cabo Verde"
+    ],
+    "DO": [
+      "Dominican Rep"
+    ],
+    "SA": [
+      "KSA"
+    ],
+    "ZA": [
+      "RSA"
+    ],
+    "BN": [
+      "Brunei Darussalam"
+    ],
+    "PG": [
+      "PNG"
+    ],
+    "TR": [
+      "Türkiye",
+      "Turkey"
+    ],
+    "KG": [
+      "Kyrgyz Republic"
+    ],
+    "TZ": [
+      "United Republic of Tanzania"
+    ],
+    "VA": [
+      "Holy See",
+      "Vatican"
+    ],
+    "BS": [
+      "Bahamas"
+    ],
+    "GM": [
+      "Gambia"
+    ],
+    "IE": [
+      "Republic of Ireland"
+    ],
+    "RU": [
+      "Russian Federation"
+    ]
+  }
+}

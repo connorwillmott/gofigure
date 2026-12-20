@@ -1,0 +1,297 @@
+{
+  "id": "LOCAL-THEMES-MLB34",
+  "revision": 1,
+  "gameFamily": "mlb",
+  "theme": "The Padres from 2016 to 2026",
+  "entity": "player",
+  "entities": "players",
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "Which batting stat do these numbers show over the 2016–2026 regular seasons combined for the San Diego Padres?",
+      "answer": "Walks",
+      "questionNote": "",
+      "options": [
+        "Walks",
+        "Strikeouts",
+        "Home runs",
+        "Stolen bases"
+      ],
+      "rows": [
+        [
+          "",
+          "Craig Stammen",
+          "2"
+        ],
+        [
+          "",
+          "Manny Machado",
+          "443"
+        ],
+        [
+          "",
+          "Travis Jankowski",
+          "90"
+        ],
+        [
+          "",
+          "Xander Bogaerts",
+          "209"
+        ]
+      ],
+      "source": "https://statsapi.mlb.com/api/v1/stats?sportIds=1&gameType=R&limit=10000&playerPool=ALL&stats=byDateRange&group=hitting&startDate=2016-01-01&endDate=2026-12-31&teamId=135",
+      "attribution": "statsapi.mlb.com",
+      "detail": "Manny Machado had 443, compared with 2 for Craig Stammen. Patience and pitchers avoiding a dangerous hitter can both produce walks.",
+      "year": "2025–2026",
+      "evidenceSources": [],
+      "hideRows": false,
+      "clue": "Which batting stat do these numbers show over the 2016–2026 regular seasons combined for the San Diego Padres?"
+    },
+    {
+      "type": "choice",
+      "prompt": "Which pitching stat do these numbers show over the 2016–2026 regular seasons combined for the San Diego Padres?",
+      "answer": "Starts",
+      "questionNote": "",
+      "options": [
+        "Starts",
+        "Wins",
+        "Saves",
+        "Losses"
+      ],
+      "rows": [
+        [
+          "",
+          "Dinelson Lamet",
+          "56"
+        ],
+        [
+          "",
+          "Yu Darvish",
+          "115"
+        ],
+        [
+          "",
+          "Steven Wilson",
+          "1"
+        ],
+        [
+          "",
+          "Craig Stammen",
+          "5"
+        ]
+      ],
+      "source": "https://statsapi.mlb.com/api/v1/stats?sportIds=1&gameType=R&limit=10000&playerPool=ALL&stats=byDateRange&group=pitching&startDate=2016-01-01&endDate=2026-12-31&teamId=135",
+      "attribution": "statsapi.mlb.com",
+      "detail": "Yu Darvish had 115, compared with 1 for Steven Wilson. A rotation starter opens games; a reliever can appear more often without a start.",
+      "year": "2025–2026",
+      "evidenceSources": [],
+      "hideRows": false,
+      "clue": "Which pitching stat do these numbers show over the 2016–2026 regular seasons combined for the San Diego Padres?"
+    },
+    {
+      "type": "odd-one-out",
+      "prompt": "Who had the fewest strikeouts over the 2016–2026 regular seasons combined for the San Diego Padres?",
+      "answer": "Michael King",
+      "questionNote": "",
+      "options": [],
+      "rows": [
+        [
+          "",
+          "Yu Darvish",
+          "683"
+        ],
+        [
+          "",
+          "Joe Musgrove",
+          "585"
+        ],
+        [
+          "",
+          "Blake Snell",
+          "575"
+        ],
+        [
+          "",
+          "Dylan Cease",
+          "439"
+        ]
+      ],
+      "source": "https://statsapi.mlb.com/api/v1/stats?sportIds=1&gameType=R&limit=10000&playerPool=ALL&stats=byDateRange&group=pitching&startDate=2016-01-01&endDate=2026-12-31&teamId=135",
+      "attribution": "statsapi.mlb.com",
+      "detail": "Yu Darvish: 683; Joe Musgrove: 585; Blake Snell: 575; Dylan Cease: 439; Michael King: 436.",
+      "year": "2025–2026",
+      "evidenceSources": [],
+      "oddOut": {
+        "country": "Michael King",
+        "flag": "",
+        "value": "436"
+      },
+      "oddThreshold": true,
+      "comparisonPrompt": "Who had the fewest strikeouts over the 2016–2026 regular seasons combined for the San Diego Padres?",
+      "comparisonLabel": "Fewest",
+      "comparisonOrderLabel": "Highest to lowest",
+      "comparisonResult": "Yu Darvish: 683; Joe Musgrove: 585; Blake Snell: 575; Dylan Cease: 439; Michael King: 436.",
+      "clue": "Who had the fewest strikeouts over the 2016–2026 regular seasons combined for the San Diego Padres?"
+    },
+    {
+      "type": "ranking",
+      "prompt": "Rank these performances by strikeouts over the 2016–2026 regular seasons combined for the San Diego Padres, most first.",
+      "answer": "Rank these performances by strikeouts over the 2016–2026 regular seasons combined for the San Diego Padres, most first.",
+      "questionNote": "",
+      "options": [],
+      "rows": [
+        [
+          "",
+          "Yu Darvish",
+          "683"
+        ],
+        [
+          "",
+          "Jeremiah Estrada",
+          "240"
+        ],
+        [
+          "",
+          "Pierce Johnson",
+          "125"
+        ],
+        [
+          "",
+          "Brandon Maurer",
+          "110"
+        ]
+      ],
+      "source": "https://statsapi.mlb.com/api/v1/stats?sportIds=1&gameType=R&limit=10000&playerPool=ALL&stats=byDateRange&group=pitching&startDate=2016-01-01&endDate=2026-12-31&teamId=135",
+      "attribution": "statsapi.mlb.com",
+      "detail": "Yu Darvish led this group with 683. Brandon Maurer had 110.",
+      "year": "",
+      "evidenceSources": [],
+      "rankingTitle": "",
+      "rankingDirection": "descending",
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "clue": "Rank these performances by strikeouts over the 2016–2026 regular seasons combined for the San Diego Padres, most first."
+    },
+    {
+      "type": "country-board",
+      "prompt": "Find up to 5 of 10 answers",
+      "clue": "Name five of the top 10 players by home runs over the 2016–2026 regular seasons combined for the San Diego Padres.",
+      "answer": "Name five of the top 10 players by home runs over the 2016–2026 regular seasons combined for the San Diego Padres.",
+      "boardTitle": "Name five of the top 10 players by home runs over the 2016–2026 regular seasons combined for the San Diego Padres.",
+      "questionNote": "",
+      "rows": [
+        [
+          "",
+          "Manny Machado",
+          "224",
+          1
+        ],
+        [
+          "",
+          "Fernando Tatis Jr.",
+          "177",
+          2
+        ],
+        [
+          "",
+          "Wil Myers",
+          "126",
+          3
+        ],
+        [
+          "",
+          "Hunter Renfroe",
+          "89",
+          4
+        ],
+        [
+          "",
+          "Jake Cronenworth",
+          "87",
+          5
+        ],
+        [
+          "",
+          "Eric Hosmer",
+          "69",
+          6
+        ],
+        [
+          "",
+          "Jackson Merrill",
+          "66",
+          7
+        ],
+        [
+          "",
+          "Trent Grisham",
+          "55",
+          8
+        ],
+        [
+          "",
+          "Xander Bogaerts",
+          "54",
+          9
+        ],
+        [
+          "",
+          "Jurickson Profar",
+          "51",
+          10
+        ]
+      ],
+      "options": [],
+      "detail": "Manny Machado led with 224. The last spot was 51; Ha-Seong Kim was next with 47.",
+      "year": "",
+      "boardLimit": 10,
+      "unrankedBoard": false,
+      "hideBoardValues": false,
+      "boardClues": [],
+      "boardContext": "",
+      "suggestions": "browse",
+      "askForDetail": [],
+      "source": "https://statsapi.mlb.com/api/v1/stats?sportIds=1&gameType=R&limit=10000&playerPool=ALL&stats=byDateRange&group=hitting&startDate=2016-01-01&endDate=2026-12-31&teamId=135",
+      "attribution": "statsapi.mlb.com",
+      "evidenceSources": []
+    }
+  ],
+  "guessNames": [
+    "Angel Sánchez",
+    "Billy Hamilton",
+    "Édgar González",
+    "Francisco Rodríguez",
+    "Jesús Sánchez",
+    "José Álvarez",
+    "José Suarez",
+    "Luis De Los Santos",
+    "Luis Marté",
+    "Miguel González",
+    "Ricardo Rodriguez"
+  ],
+  "aliases": {
+    "simpson": "chandler simpson",
+    "stewart": "sal stewart",
+    "harper": "bryce harper",
+    "turner": "trea turner",
+    "jose martinez": "jose a martinez",
+    "hamilton": "billy hamilton",
+    "howard": "ryan howard",
+    "graves": "danny graves",
+    "shaw": "jeff shaw",
+    "butler": "brett butler",
+    "murray": "eddie murray",
+    "nolan ryan": "nolan ryan jr",
+    "parker": "dave parker",
+    "dusty baker": "dusty baker jr"
+  },
+  "reviewStatus": "Private trial; owner review pending",
+  "origin": "New sequence · season tables",
+  "extraPhrases": [],
+  "literalAliases": {},
+  "$reviewCatalog": "catalogs/mlb.json"
+}

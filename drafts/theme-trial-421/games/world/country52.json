@@ -1,0 +1,548 @@
+{
+  "id": "LOCAL-COUNTRY52",
+  "revision": 2,
+  "gameFamily": "country",
+  "theme": "The World Economy",
+  "entity": "country",
+  "entities": "countries",
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "What do these numbers show for each country (2025)?",
+      "answer": "GDP in billions of US dollars",
+      "questionNote": "",
+      "options": [
+        "GDP in billions of US dollars",
+        "Income per person in dollars",
+        "Railway length in km",
+        "Population in millions"
+      ],
+      "rows": [
+        [
+          "🇺🇸",
+          "United States",
+          "30,770"
+        ],
+        [
+          "🇧🇷",
+          "Brazil",
+          "2,280"
+        ],
+        [
+          "🇦🇺",
+          "Australia",
+          "1,799"
+        ],
+        [
+          "🇳🇿",
+          "New Zealand",
+          "264"
+        ],
+        [
+          "🇮🇸",
+          "Iceland",
+          "39"
+        ],
+        [
+          "🇵🇱",
+          "Poland",
+          "1,035"
+        ],
+        [
+          "🇸🇪",
+          "Sweden",
+          "669"
+        ],
+        [
+          "🇩🇰",
+          "Denmark",
+          "463"
+        ]
+      ],
+      "source": "https://data.worldbank.org/indicator/NY.GDP.MKTP.CD?end=2025&start=2025",
+      "attribution": "data.worldbank.org",
+      "detail": "The clue is large economies with very different population sizes.",
+      "year": "2025",
+      "evidenceSources": [],
+      "hideRows": false,
+      "clueSample": true,
+      "clue": "What do these numbers show for each country (2025)?",
+      "visibleRows": 4
+    },
+    {
+      "type": "choice",
+      "prompt": "What do these numbers show for each country (2025)?",
+      "answer": "Service jobs as a share of all jobs",
+      "questionNote": "",
+      "options": [
+        "Service jobs as a share of all jobs",
+        "Land used for farming",
+        "Jobs in factories",
+        "People under 30"
+      ],
+      "rows": [
+        [
+          "🇱🇺",
+          "Luxembourg",
+          "91.5%"
+        ],
+        [
+          "🇦🇺",
+          "Australia",
+          "78.5%"
+        ],
+        [
+          "🇹🇭",
+          "Thailand",
+          "49.2%"
+        ],
+        [
+          "🇪🇹",
+          "Ethiopia",
+          "33.4%"
+        ],
+        [
+          "🇲🇾",
+          "Malaysia",
+          "64.9%"
+        ],
+        [
+          "🇰🇪",
+          "Kenya",
+          "41.7%"
+        ],
+        [
+          "🇦🇷",
+          "Argentina",
+          "71.8%"
+        ],
+        [
+          "🇧🇩",
+          "Bangladesh",
+          "37.7%"
+        ]
+      ],
+      "source": "https://data.worldbank.org/indicator/SL.SRV.EMPL.ZS?end=2025&start=2025",
+      "attribution": "data.worldbank.org",
+      "detail": "The clue is banking, tourism and other service industries.",
+      "year": "2025",
+      "evidenceSources": [],
+      "hideRows": false,
+      "clueSample": true,
+      "clue": "What do these numbers show for each country (2025)?",
+      "visibleRows": 4
+    },
+    {
+      "type": "odd-one-out",
+      "prompt": "Four are individual members of the G20. Which is the odd one out?",
+      "answer": "Four are individual members of the G20.",
+      "questionNote": "",
+      "options": [],
+      "rows": [
+        [
+          "🇦🇺",
+          "Australia",
+          "Fits"
+        ],
+        [
+          "🇰🇷",
+          "South Korea",
+          "Fits"
+        ],
+        [
+          "🇲🇽",
+          "Mexico",
+          "Fits"
+        ],
+        [
+          "🇹🇷",
+          "Turkey (Türkiye)",
+          "Fits"
+        ]
+      ],
+      "source": "https://github.com/mledoze/countries",
+      "attribution": "github.com",
+      "detail": "New Zealand sits across the Tasman Sea from G20 member Australia but lacks its own seat.",
+      "year": "",
+      "evidenceSources": [
+        {
+          "url": "https://api.worldbank.org/v2/country?format=json&per_page=400",
+          "label": "api.worldbank.org · 2"
+        },
+        {
+          "url": "https://data.worldbank.org/indicator/NY.GDP.MKTP.CD?end=2025&start=2025",
+          "label": "data.worldbank.org · 3"
+        }
+      ],
+      "oddOut": {
+        "country": "New Zealand",
+        "flag": "🇳🇿",
+        "value": "Exception"
+      },
+      "oddRule": true,
+      "comparisonPrompt": "Four are individual members of the G20. Which is the odd one out?",
+      "comparisonResult": "New Zealand sits across the Tasman Sea from G20 member Australia but lacks its own seat.",
+      "reviewRule": "",
+      "clue": "Four are individual members of the G20. Which is the odd one out?"
+    },
+    {
+      "type": "country-board",
+      "prompt": "Find up to 5 of 10 answers",
+      "answer": "Countries with the largest economies by GDP in current US dollars in 2025",
+      "questionNote": "",
+      "options": [],
+      "rows": [
+        [
+          "🇺🇸",
+          "United States",
+          "30,770 billion US$",
+          1
+        ],
+        [
+          "🇨🇳",
+          "China",
+          "19,498 billion US$",
+          2
+        ],
+        [
+          "🇩🇪",
+          "Germany",
+          "5,051 billion US$",
+          3
+        ],
+        [
+          "🇯🇵",
+          "Japan",
+          "4,435 billion US$",
+          4
+        ],
+        [
+          "🇬🇧",
+          "United Kingdom",
+          "4,003 billion US$",
+          5
+        ],
+        [
+          "🇮🇳",
+          "India",
+          "3,956 billion US$",
+          6
+        ],
+        [
+          "🇫🇷",
+          "France",
+          "3,366 billion US$",
+          7
+        ],
+        [
+          "🇷🇺",
+          "Russia",
+          "2,561 billion US$",
+          8
+        ],
+        [
+          "🇮🇹",
+          "Italy",
+          "2,552 billion US$",
+          9
+        ],
+        [
+          "🇨🇦",
+          "Canada",
+          "2,320 billion US$",
+          10
+        ]
+      ],
+      "source": "https://data.worldbank.org/indicator/NY.GDP.MKTP.CD?end=2025&start=2025",
+      "attribution": "data.worldbank.org",
+      "detail": "Exchange rates can move a country up or down even when its factories produce the same amount. Brazil is next on this list.",
+      "year": "2025",
+      "evidenceSources": [],
+      "boardLimit": 10,
+      "unrankedBoard": false,
+      "hideBoardValues": false,
+      "boardTitle": "Name five of the ten UN members with the largest GDP in current US dollars in 2025.",
+      "boardClues": [],
+      "boardContext": "",
+      "suggestions": "browse",
+      "yearInTitle": true,
+      "askForDetail": [
+        "congo",
+        "korea",
+        "virgin islands"
+      ],
+      "clue": "Name five of the ten UN members with the largest GDP in current US dollars in 2025.",
+      "assistData": {
+        "geographySource": "https://unstats.un.org/unsd/methodology/m49/overview/",
+        "countries": {
+          "US": {
+            "continent": "North America"
+          },
+          "CN": {
+            "continent": "Asia"
+          },
+          "DE": {
+            "continent": "Europe"
+          },
+          "JP": {
+            "continent": "Asia"
+          },
+          "GB": {
+            "continent": "Europe"
+          },
+          "IN": {
+            "continent": "Asia"
+          },
+          "FR": {
+            "continent": "Europe"
+          },
+          "RU": {
+            "continent": "Europe"
+          },
+          "IT": {
+            "continent": "Europe"
+          },
+          "CA": {
+            "continent": "North America"
+          }
+        }
+      }
+    },
+    {
+      "type": "ranking",
+      "prompt": "Rank the countries by total value of goods and services exported in 2025, highest first.",
+      "answer": "Exports of goods and services in billions of US dollars",
+      "questionNote": "",
+      "options": [],
+      "rows": [
+        [
+          "🇳🇱",
+          "Netherlands",
+          "1,075"
+        ],
+        [
+          "🇰🇷",
+          "South Korea",
+          "857"
+        ],
+        [
+          "🇲🇽",
+          "Mexico",
+          "727"
+        ],
+        [
+          "🇪🇸",
+          "Spain",
+          "698"
+        ]
+      ],
+      "source": "https://data.worldbank.org/indicator/NE.EXP.GNFS.CD?end=2025&start=2025",
+      "attribution": "data.worldbank.org",
+      "detail": "South Korea comes in just ahead of Mexico.",
+      "year": "",
+      "evidenceSources": [],
+      "rankingTitle": "Exports of goods and services in billions of US dollars",
+      "rankingDirection": "descending",
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "clue": "Rank the countries by total value of goods and services exported in 2025, highest first."
+    }
+  ],
+  "guessNames": [],
+  "aliases": {},
+  "reviewStatus": "Private trial; owner review pending",
+  "origin": "New sequence · World research",
+  "countryGames": {
+    "oddOneOut": {
+      "type": "odd-one-out",
+      "prompt": "Four are individual members of the G20. Which is the odd one out?",
+      "answer": "Four are individual members of the G20.",
+      "questionNote": "",
+      "options": [],
+      "rows": [
+        [
+          "🇦🇺",
+          "Australia",
+          "Fits"
+        ],
+        [
+          "🇰🇷",
+          "South Korea",
+          "Fits"
+        ],
+        [
+          "🇲🇽",
+          "Mexico",
+          "Fits"
+        ],
+        [
+          "🇹🇷",
+          "Turkey (Türkiye)",
+          "Fits"
+        ]
+      ],
+      "source": "https://github.com/mledoze/countries",
+      "attribution": "github.com",
+      "detail": "New Zealand sits across the Tasman Sea from G20 member Australia but lacks its own seat.",
+      "year": "",
+      "evidenceSources": [
+        {
+          "url": "https://api.worldbank.org/v2/country?format=json&per_page=400",
+          "label": "api.worldbank.org · 2"
+        },
+        {
+          "url": "https://data.worldbank.org/indicator/NY.GDP.MKTP.CD?end=2025&start=2025",
+          "label": "data.worldbank.org · 3"
+        }
+      ],
+      "oddOut": {
+        "country": "New Zealand",
+        "flag": "🇳🇿",
+        "value": "Exception"
+      },
+      "oddRule": true,
+      "comparisonPrompt": "Four are individual members of the G20. Which is the odd one out?",
+      "comparisonResult": "New Zealand sits across the Tasman Sea from G20 member Australia but lacks its own seat.",
+      "reviewRule": "",
+      "clue": "Four are individual members of the G20. Which is the odd one out?"
+    }
+  },
+  "countryAliases": {
+    "US": [
+      "U.S.",
+      "U.S.A.",
+      "U S of A",
+      "United States of America",
+      "USA"
+    ],
+    "GB": [
+      "U.K."
+    ],
+    "AE": [
+      "UAE",
+      "U.A.E.",
+      "Emirates"
+    ],
+    "KR": [
+      "ROK",
+      "S Korea",
+      "Republic of Korea"
+    ],
+    "KP": [
+      "DPRK",
+      "N Korea",
+      "D.P.R.K."
+    ],
+    "CN": [
+      "PRC",
+      "P.R.C."
+    ],
+    "CD": [
+      "D.R.C.",
+      "D.R. Congo",
+      "DRC",
+      "Congo Kinshasa",
+      "Democratic Republic of the Congo"
+    ],
+    "CG": [
+      "Congo Republic",
+      "Congo Brazzaville",
+      "Republic of Congo"
+    ],
+    "NL": [
+      "Holland",
+      "Netherlands"
+    ],
+    "NZ": [
+      "NZ",
+      "N.Z.",
+      "Aotearoa"
+    ],
+    "VN": [
+      "Viet Nam"
+    ],
+    "MM": [
+      "Burma"
+    ],
+    "BA": [
+      "Bosnia",
+      "Bosnia Herzegovina"
+    ],
+    "TL": [
+      "East Timor"
+    ],
+    "SZ": [
+      "Swaziland"
+    ],
+    "MK": [
+      "Macedonia",
+      "Republic of North Macedonia"
+    ],
+    "LA": [
+      "Lao PDR"
+    ],
+    "CZ": [
+      "Czech Republic",
+      "Czechia"
+    ],
+    "TT": [
+      "Trinidad and Tobago"
+    ],
+    "CF": [
+      "Central African Republic",
+      "C.A.R."
+    ],
+    "CI": [
+      "Côte d’Ivoire",
+      "Ivory Coast"
+    ],
+    "CV": [
+      "Cabo Verde"
+    ],
+    "DO": [
+      "Dominican Rep"
+    ],
+    "SA": [
+      "KSA"
+    ],
+    "ZA": [
+      "RSA"
+    ],
+    "BN": [
+      "Brunei Darussalam"
+    ],
+    "PG": [
+      "PNG"
+    ],
+    "TR": [
+      "Türkiye",
+      "Turkey"
+    ],
+    "KG": [
+      "Kyrgyz Republic"
+    ],
+    "TZ": [
+      "United Republic of Tanzania"
+    ],
+    "VA": [
+      "Holy See",
+      "Vatican"
+    ],
+    "BS": [
+      "Bahamas"
+    ],
+    "GM": [
+      "Gambia"
+    ],
+    "IE": [
+      "Republic of Ireland"
+    ],
+    "RU": [
+      "Russian Federation"
+    ]
+  }
+}

@@ -1,0 +1,312 @@
+{
+  "id": "LOCAL-THEMES-MLB63",
+  "revision": 1,
+  "gameFamily": "mlb",
+  "theme": "The Pirates from 2006 to 2016",
+  "entity": "player",
+  "entities": "players",
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "Which batting stat do these numbers show over the 2006–2016 regular seasons combined for the Pittsburgh Pirates?",
+      "answer": "Home runs",
+      "questionNote": "",
+      "options": [
+        "Home runs",
+        "Stolen bases",
+        "Doubles",
+        "Walks"
+      ],
+      "rows": [
+        [
+          "",
+          "Ronny Cedeno",
+          "15"
+        ],
+        [
+          "",
+          "Adam LaRoche",
+          "58"
+        ],
+        [
+          "",
+          "Andrew McCutchen",
+          "175"
+        ],
+        [
+          "",
+          "Jack Wilson",
+          "25"
+        ]
+      ],
+      "source": "https://statsapi.mlb.com/api/v1/stats?sportIds=1&gameType=R&limit=10000&playerPool=ALL&stats=byDateRange&group=hitting&startDate=2006-01-01&endDate=2016-12-31&teamId=134",
+      "attribution": "statsapi.mlb.com",
+      "detail": "Andrew McCutchen had 175, compared with 15 for Ronny Cedeno. All four totals use the same measure and scope.",
+      "year": "2025–2026",
+      "evidenceSources": [],
+      "hideRows": false,
+      "clue": "Which batting stat do these numbers show over the 2006–2016 regular seasons combined for the Pittsburgh Pirates?"
+    },
+    {
+      "type": "choice",
+      "prompt": "Which pitching stat do these numbers show over the 2006–2016 regular seasons combined for the Pittsburgh Pirates?",
+      "answer": "Saves",
+      "questionNote": "",
+      "options": [
+        "Saves",
+        "Wins",
+        "Starts",
+        "Losses"
+      ],
+      "rows": [
+        [
+          "",
+          "Arquimedes Caminero",
+          "1"
+        ],
+        [
+          "",
+          "Shawn Chacon",
+          "1"
+        ],
+        [
+          "",
+          "Mark Melancon",
+          "130"
+        ],
+        [
+          "",
+          "Damaso Marte",
+          "5"
+        ]
+      ],
+      "source": "https://statsapi.mlb.com/api/v1/stats?sportIds=1&gameType=R&limit=10000&playerPool=ALL&stats=byDateRange&group=pitching&startDate=2006-01-01&endDate=2016-12-31&teamId=134",
+      "attribution": "statsapi.mlb.com",
+      "detail": "Mark Melancon had 130, compared with 1 for Arquimedes Caminero. A reliever can finish a game without being credited with the win.",
+      "year": "2025–2026",
+      "evidenceSources": [],
+      "hideRows": false,
+      "clue": "Which pitching stat do these numbers show over the 2006–2016 regular seasons combined for the Pittsburgh Pirates?"
+    },
+    {
+      "type": "odd-one-out",
+      "prompt": "Who had the fewest strikeouts over the 2006–2016 regular seasons combined for the Pittsburgh Pirates?",
+      "answer": "Ian Snell",
+      "questionNote": "",
+      "options": [],
+      "rows": [
+        [
+          "",
+          "Paul Maholm",
+          "679"
+        ],
+        [
+          "",
+          "Francisco Liriano",
+          "659"
+        ],
+        [
+          "",
+          "Charlie Morton",
+          "563"
+        ],
+        [
+          "",
+          "Gerrit Cole",
+          "538"
+        ]
+      ],
+      "source": "https://statsapi.mlb.com/api/v1/stats?sportIds=1&gameType=R&limit=10000&playerPool=ALL&stats=byDateRange&group=pitching&startDate=2006-01-01&endDate=2016-12-31&teamId=134",
+      "attribution": "statsapi.mlb.com",
+      "detail": "Paul Maholm: 679; Francisco Liriano: 659; Charlie Morton: 563; Gerrit Cole: 538; Ian Snell: 533.",
+      "year": "2025–2026",
+      "evidenceSources": [],
+      "oddOut": {
+        "country": "Ian Snell",
+        "flag": "",
+        "value": "533"
+      },
+      "oddThreshold": true,
+      "comparisonPrompt": "Who had the fewest strikeouts over the 2006–2016 regular seasons combined for the Pittsburgh Pirates?",
+      "comparisonLabel": "Fewest",
+      "comparisonOrderLabel": "Highest to lowest",
+      "comparisonResult": "Paul Maholm: 679; Francisco Liriano: 659; Charlie Morton: 563; Gerrit Cole: 538; Ian Snell: 533.",
+      "clue": "Who had the fewest strikeouts over the 2006–2016 regular seasons combined for the Pittsburgh Pirates?"
+    },
+    {
+      "type": "ranking",
+      "prompt": "Rank these performances by wins over the 2006–2016 regular seasons combined for the Pittsburgh Pirates, most first.",
+      "answer": "Rank these performances by wins over the 2006–2016 regular seasons combined for the Pittsburgh Pirates, most first.",
+      "questionNote": "",
+      "options": [],
+      "rows": [
+        [
+          "",
+          "Paul Maholm",
+          "50"
+        ],
+        [
+          "",
+          "Jeff Karstens",
+          "23"
+        ],
+        [
+          "",
+          "Daniel McCutchen",
+          "8"
+        ],
+        [
+          "",
+          "Jason Grilli",
+          "3"
+        ]
+      ],
+      "source": "https://statsapi.mlb.com/api/v1/stats?sportIds=1&gameType=R&limit=10000&playerPool=ALL&stats=byDateRange&group=pitching&startDate=2006-01-01&endDate=2016-12-31&teamId=134",
+      "attribution": "statsapi.mlb.com",
+      "detail": "Paul Maholm led this group with 50. Jason Grilli had 3.",
+      "year": "",
+      "evidenceSources": [],
+      "rankingTitle": "",
+      "rankingDirection": "descending",
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "clue": "Rank these performances by wins over the 2006–2016 regular seasons combined for the Pittsburgh Pirates, most first."
+    },
+    {
+      "type": "country-board",
+      "prompt": "Find up to 5 of 10 answers",
+      "clue": "Name five of the top 10 players by runs batted in over the 2006–2016 regular seasons combined for the Pittsburgh Pirates.",
+      "answer": "Name five of the top 10 players by runs batted in over the 2006–2016 regular seasons combined for the Pittsburgh Pirates.",
+      "boardTitle": "Name five of the top 10 players by runs batted in over the 2006–2016 regular seasons combined for the Pittsburgh Pirates.",
+      "questionNote": "",
+      "rows": [
+        [
+          "",
+          "Andrew McCutchen",
+          "637",
+          1
+        ],
+        [
+          "",
+          "Neil Walker",
+          "418",
+          2
+        ],
+        [
+          "",
+          "Pedro Álvarez",
+          "401",
+          3
+        ],
+        [
+          "",
+          "Garrett Jones",
+          "325",
+          4
+        ],
+        [
+          "",
+          "Jason Bay",
+          "257",
+          5
+        ],
+        [
+          "",
+          "Freddy Sanchez",
+          "252",
+          6
+        ],
+        [
+          "",
+          "Starling Marte",
+          "235",
+          7
+        ],
+        [
+          "",
+          "Ryan Doumit",
+          "231",
+          8
+        ],
+        [
+          "",
+          "Adam LaRoche",
+          "213",
+          9
+        ],
+        [
+          "",
+          "Josh Harrison",
+          "185",
+          10
+        ]
+      ],
+      "options": [],
+      "detail": "Andrew McCutchen led with 637. The last spot was 185; Nate McLouth was next with 184.",
+      "year": "",
+      "boardLimit": 10,
+      "unrankedBoard": false,
+      "hideBoardValues": false,
+      "boardClues": [],
+      "boardContext": "",
+      "suggestions": "browse",
+      "askForDetail": [],
+      "source": "https://statsapi.mlb.com/api/v1/stats?sportIds=1&gameType=R&limit=10000&playerPool=ALL&stats=byDateRange&group=hitting&startDate=2006-01-01&endDate=2016-12-31&teamId=134",
+      "attribution": "statsapi.mlb.com",
+      "evidenceSources": []
+    }
+  ],
+  "guessNames": [
+    "Angel Sánchez",
+    "Argenis Diaz",
+    "Billy Hamilton",
+    "Brian Rogers",
+    "Daniel Moskos",
+    "Édgar González",
+    "Francisco Rodríguez",
+    "Hisanori Takahashi",
+    "Jesús Sánchez",
+    "John Raynor",
+    "José Álvarez",
+    "José Suarez",
+    "Josh Sharpless",
+    "Joshua Rodriguez",
+    "Juan Pablo Pérez",
+    "Kyle McPherson",
+    "Luis De Los Santos",
+    "Luis Marté",
+    "Masumi Kuwata",
+    "Michael Crotta",
+    "Miguel González",
+    "Ricardo Rodriguez",
+    "Ryan Reid",
+    "Shane Youman",
+    "Yamaico Navarro",
+    "Yurendell Decaster"
+  ],
+  "aliases": {
+    "simpson": "chandler simpson",
+    "stewart": "sal stewart",
+    "harper": "bryce harper",
+    "turner": "trea turner",
+    "jose martinez": "jose a martinez",
+    "hamilton": "billy hamilton",
+    "howard": "ryan howard",
+    "graves": "danny graves",
+    "shaw": "jeff shaw",
+    "butler": "brett butler",
+    "murray": "eddie murray",
+    "nolan ryan": "nolan ryan jr",
+    "parker": "dave parker",
+    "dusty baker": "dusty baker jr"
+  },
+  "reviewStatus": "Private trial; owner review pending",
+  "origin": "New sequence · season tables",
+  "extraPhrases": [],
+  "literalAliases": {},
+  "$reviewCatalog": "catalogs/mlb.json"
+}

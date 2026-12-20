@@ -1,0 +1,297 @@
+{
+  "id": "LOCAL-THEMES-MLB15",
+  "revision": 1,
+  "gameFamily": "mlb",
+  "theme": "The Orioles from 2016 to 2026",
+  "entity": "player",
+  "entities": "players",
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "Which batting stat do these numbers show over the 2016–2026 regular seasons combined for the Baltimore Orioles?",
+      "answer": "Home runs",
+      "questionNote": "",
+      "options": [
+        "Home runs",
+        "Stolen bases",
+        "Doubles",
+        "Walks"
+      ],
+      "rows": [
+        [
+          "",
+          "Chris Davis",
+          "92"
+        ],
+        [
+          "",
+          "Anthony Santander",
+          "155"
+        ],
+        [
+          "",
+          "Renato Núñez",
+          "50"
+        ],
+        [
+          "",
+          "Ryan McKenna",
+          "8"
+        ]
+      ],
+      "source": "https://statsapi.mlb.com/api/v1/stats?sportIds=1&gameType=R&limit=10000&playerPool=ALL&stats=byDateRange&group=hitting&startDate=2016-01-01&endDate=2026-12-31&teamId=110",
+      "attribution": "statsapi.mlb.com",
+      "detail": "Anthony Santander had 155, compared with 8 for Ryan McKenna. All four totals use the same measure and scope.",
+      "year": "2025–2026",
+      "evidenceSources": [],
+      "hideRows": false,
+      "clue": "Which batting stat do these numbers show over the 2016–2026 regular seasons combined for the Baltimore Orioles?"
+    },
+    {
+      "type": "choice",
+      "prompt": "Which pitching stat do these numbers show over the 2016–2026 regular seasons combined for the Baltimore Orioles?",
+      "answer": "Saves",
+      "questionNote": "",
+      "options": [
+        "Saves",
+        "Wins",
+        "Starts",
+        "Losses"
+      ],
+      "rows": [
+        [
+          "",
+          "Andrew Kittredge",
+          "11"
+        ],
+        [
+          "",
+          "Félix Bautista",
+          "67"
+        ],
+        [
+          "",
+          "Tanner Scott",
+          "1"
+        ],
+        [
+          "",
+          "Cionel Pérez",
+          "6"
+        ]
+      ],
+      "source": "https://statsapi.mlb.com/api/v1/stats?sportIds=1&gameType=R&limit=10000&playerPool=ALL&stats=byDateRange&group=pitching&startDate=2016-01-01&endDate=2026-12-31&teamId=110",
+      "attribution": "statsapi.mlb.com",
+      "detail": "Félix Bautista had 67, compared with 1 for Tanner Scott. A reliever can finish a game without being credited with the win.",
+      "year": "2025–2026",
+      "evidenceSources": [],
+      "hideRows": false,
+      "clue": "Which pitching stat do these numbers show over the 2016–2026 regular seasons combined for the Baltimore Orioles?"
+    },
+    {
+      "type": "odd-one-out",
+      "prompt": "Who had the fewest strikeouts over the 2016–2026 regular seasons combined for the Baltimore Orioles?",
+      "answer": "Keegan Akin",
+      "questionNote": "",
+      "options": [],
+      "rows": [
+        [
+          "",
+          "Dean Kremer",
+          "616"
+        ],
+        [
+          "",
+          "Dylan Bundy",
+          "602"
+        ],
+        [
+          "",
+          "Kyle Bradish",
+          "521"
+        ],
+        [
+          "",
+          "Kevin Gausman",
+          "457"
+        ]
+      ],
+      "source": "https://statsapi.mlb.com/api/v1/stats?sportIds=1&gameType=R&limit=10000&playerPool=ALL&stats=byDateRange&group=pitching&startDate=2016-01-01&endDate=2026-12-31&teamId=110",
+      "attribution": "statsapi.mlb.com",
+      "detail": "Dean Kremer: 616; Dylan Bundy: 602; Kyle Bradish: 521; Kevin Gausman: 457; Keegan Akin: 394.",
+      "year": "2025–2026",
+      "evidenceSources": [],
+      "oddOut": {
+        "country": "Keegan Akin",
+        "flag": "",
+        "value": "394"
+      },
+      "oddThreshold": true,
+      "comparisonPrompt": "Who had the fewest strikeouts over the 2016–2026 regular seasons combined for the Baltimore Orioles?",
+      "comparisonLabel": "Fewest",
+      "comparisonOrderLabel": "Highest to lowest",
+      "comparisonResult": "Dean Kremer: 616; Dylan Bundy: 602; Kyle Bradish: 521; Kevin Gausman: 457; Keegan Akin: 394.",
+      "clue": "Who had the fewest strikeouts over the 2016–2026 regular seasons combined for the Baltimore Orioles?"
+    },
+    {
+      "type": "ranking",
+      "prompt": "Rank these performances by wins over the 2016–2026 regular seasons combined for the Baltimore Orioles, most first.",
+      "answer": "Rank these performances by wins over the 2016–2026 regular seasons combined for the Baltimore Orioles, most first.",
+      "questionNote": "",
+      "options": [],
+      "rows": [
+        [
+          "",
+          "Dean Kremer",
+          "42"
+        ],
+        [
+          "",
+          "Brad Brach",
+          "15"
+        ],
+        [
+          "",
+          "Richard Bleier",
+          "8"
+        ],
+        [
+          "",
+          "Zack Britton",
+          "5"
+        ]
+      ],
+      "source": "https://statsapi.mlb.com/api/v1/stats?sportIds=1&gameType=R&limit=10000&playerPool=ALL&stats=byDateRange&group=pitching&startDate=2016-01-01&endDate=2026-12-31&teamId=110",
+      "attribution": "statsapi.mlb.com",
+      "detail": "Dean Kremer led this group with 42. Zack Britton had 5.",
+      "year": "",
+      "evidenceSources": [],
+      "rankingTitle": "",
+      "rankingDirection": "descending",
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "clue": "Rank these performances by wins over the 2016–2026 regular seasons combined for the Baltimore Orioles, most first."
+    },
+    {
+      "type": "country-board",
+      "prompt": "Find up to 5 of 10 answers",
+      "clue": "Name five of the top 10 players by runs batted in over the 2016–2026 regular seasons combined for the Baltimore Orioles.",
+      "answer": "Name five of the top 10 players by runs batted in over the 2016–2026 regular seasons combined for the Baltimore Orioles.",
+      "boardTitle": "Name five of the top 10 players by runs batted in over the 2016–2026 regular seasons combined for the Baltimore Orioles.",
+      "questionNote": "",
+      "rows": [
+        [
+          "",
+          "Anthony Santander",
+          "435",
+          1
+        ],
+        [
+          "",
+          "Ryan Mountcastle",
+          "364",
+          2
+        ],
+        [
+          "",
+          "Trey Mancini",
+          "350",
+          3
+        ],
+        [
+          "",
+          "Cedric Mullins",
+          "327",
+          4
+        ],
+        [
+          "",
+          "Gunnar Henderson",
+          "319",
+          5
+        ],
+        [
+          "",
+          "Adley Rutschman",
+          "277",
+          6
+        ],
+        [
+          "",
+          "Manny Machado",
+          "256",
+          7
+        ],
+        [
+          "",
+          "Austin Hays",
+          "242",
+          8
+        ],
+        [
+          "",
+          "Chris Davis",
+          "231",
+          9
+        ],
+        [
+          "",
+          "Jonathan Schoop",
+          "227",
+          10
+        ]
+      ],
+      "options": [],
+      "detail": "Anthony Santander led with 435. The last spot was 227; Mark Trumbo was next with 220.",
+      "year": "",
+      "boardLimit": 10,
+      "unrankedBoard": false,
+      "hideBoardValues": false,
+      "boardClues": [],
+      "boardContext": "",
+      "suggestions": "browse",
+      "askForDetail": [],
+      "source": "https://statsapi.mlb.com/api/v1/stats?sportIds=1&gameType=R&limit=10000&playerPool=ALL&stats=byDateRange&group=hitting&startDate=2016-01-01&endDate=2026-12-31&teamId=110",
+      "attribution": "statsapi.mlb.com",
+      "evidenceSources": []
+    }
+  ],
+  "guessNames": [
+    "Angel Sánchez",
+    "Billy Hamilton",
+    "Édgar González",
+    "Francisco Rodríguez",
+    "Jesús Sánchez",
+    "José Álvarez",
+    "José Suarez",
+    "Luis De Los Santos",
+    "Luis Marté",
+    "Miguel González",
+    "Ricardo Rodriguez"
+  ],
+  "aliases": {
+    "simpson": "chandler simpson",
+    "stewart": "sal stewart",
+    "harper": "bryce harper",
+    "turner": "trea turner",
+    "jose martinez": "jose a martinez",
+    "hamilton": "billy hamilton",
+    "howard": "ryan howard",
+    "graves": "danny graves",
+    "shaw": "jeff shaw",
+    "butler": "brett butler",
+    "murray": "eddie murray",
+    "nolan ryan": "nolan ryan jr",
+    "parker": "dave parker",
+    "dusty baker": "dusty baker jr"
+  },
+  "reviewStatus": "Private trial; owner review pending",
+  "origin": "New sequence · season tables",
+  "extraPhrases": [],
+  "literalAliases": {},
+  "$reviewCatalog": "catalogs/mlb.json"
+}

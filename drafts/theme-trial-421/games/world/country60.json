@@ -1,0 +1,570 @@
+{
+  "id": "LOCAL-COUNTRY60",
+  "revision": 2,
+  "gameFamily": "country",
+  "theme": "International Sport",
+  "entity": "country",
+  "entities": "countries",
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "What do these numbers show for each country (2024)?",
+      "answer": "Gold medals at the Paris Olympics",
+      "questionNote": "",
+      "options": [
+        "Gold medals at the Paris Olympics",
+        "Total medals at Paris 2024",
+        "Summer Olympic sports entered",
+        "Silver medals at Paris 2024"
+      ],
+      "rows": [
+        [
+          "🇺🇸",
+          "United States",
+          "40"
+        ],
+        [
+          "🇯🇵",
+          "Japan",
+          "20"
+        ],
+        [
+          "🇦🇺",
+          "Australia",
+          "18"
+        ],
+        [
+          "🇰🇷",
+          "South Korea",
+          "13"
+        ],
+        [
+          "🇨🇳",
+          "China",
+          "40"
+        ],
+        [
+          "🇳🇱",
+          "Netherlands",
+          "15"
+        ],
+        [
+          "🇬🇧",
+          "United Kingdom",
+          "14"
+        ],
+        [
+          "🇫🇷",
+          "France",
+          "16"
+        ]
+      ],
+      "source": "https://www.olympics.com.au/games/paris-2024/medal-table/",
+      "attribution": "olympics.com.au",
+      "detail": "The clue is the tie between the US and China and a total too small for their full teams.",
+      "year": "2024",
+      "evidenceSources": [],
+      "hideRows": false,
+      "clueSample": true,
+      "clue": "What do these numbers show for each country (2024)?",
+      "visibleRows": 4
+    },
+    {
+      "type": "choice",
+      "prompt": "What do these numbers count for each country through 2026?",
+      "answer": "Men’s World Cup titles",
+      "questionNote": "",
+      "options": [
+        "Men’s World Cup titles",
+        "Men’s World Cup final defeats",
+        "Men’s World Cups hosted",
+        "Men’s continental titles"
+      ],
+      "rows": [
+        [
+          "🇪🇸",
+          "Spain",
+          "2"
+        ],
+        [
+          "🇦🇷",
+          "Argentina",
+          "3"
+        ],
+        [
+          "🇩🇪",
+          "Germany",
+          "4"
+        ],
+        [
+          "🇳🇱",
+          "Netherlands",
+          "0"
+        ],
+        [
+          "🇮🇹",
+          "Italy",
+          "4"
+        ],
+        [
+          "🇧🇪",
+          "Belgium",
+          "0"
+        ],
+        [
+          "🇸🇪",
+          "Sweden",
+          "0"
+        ],
+        [
+          "🇲🇽",
+          "Mexico",
+          "0"
+        ]
+      ],
+      "source": "https://www.fifa.com/en/tournaments/mens/worldcup/canadamexicousa2026/articles/spain-argentina-final-report-highlights",
+      "attribution": "fifa.com",
+      "detail": "The clue is Brazil’s five trophies and Spain’s second win in 2026.",
+      "year": "Through 2026",
+      "evidenceSources": [
+        {
+          "url": "https://www.fifa.com/en/tournaments/mens/worldcup/articles/teams-most-wins-titles-trophies?ftag=YHF4eb9d17",
+          "label": "fifa.com · 2"
+        }
+      ],
+      "hideRows": false,
+      "clueSample": true,
+      "clue": "What do these numbers count for each country through 2026?",
+      "visibleRows": 4
+    },
+    {
+      "type": "odd-one-out",
+      "prompt": "Four have reached a men’s World Cup final. Which is the odd one out?",
+      "answer": "Four have reached a men’s World Cup final.",
+      "questionNote": "",
+      "options": [],
+      "rows": [
+        [
+          "🇧🇷",
+          "Brazil",
+          "Fits"
+        ],
+        [
+          "🇦🇷",
+          "Argentina",
+          "Fits"
+        ],
+        [
+          "🇳🇱",
+          "Netherlands",
+          "Fits"
+        ],
+        [
+          "🇭🇷",
+          "Croatia",
+          "Fits"
+        ]
+      ],
+      "source": "https://github.com/mledoze/countries",
+      "attribution": "github.com",
+      "detail": "Portugal’s men reached the semifinals in 1966 and 2006. Croatia went one round further in 2018.",
+      "year": "",
+      "evidenceSources": [
+        {
+          "url": "https://api.worldbank.org/v2/country?format=json&per_page=400",
+          "label": "api.worldbank.org · 2"
+        },
+        {
+          "url": "https://www.conmebol.com/asociaciones-miembro/",
+          "label": "conmebol.com · 3"
+        },
+        {
+          "url": "https://www.fifa.com/en/tournaments/mens/worldcup",
+          "label": "fifa.com · 4"
+        }
+      ],
+      "oddOut": {
+        "country": "Portugal",
+        "flag": "🇵🇹",
+        "value": "Exception"
+      },
+      "oddRule": true,
+      "comparisonPrompt": "Four have reached a men’s World Cup final. Which is the odd one out?",
+      "comparisonResult": "Portugal’s men reached the semifinals in 1966 and 2006. Croatia went one round further in 2018.",
+      "reviewRule": "",
+      "clue": "Four have reached a men’s World Cup final. Which is the odd one out?"
+    },
+    {
+      "type": "country-board",
+      "prompt": "Find up to 5 of 10 answers",
+      "answer": "Which South American countries belong to CONMEBOL, the continent’s soccer confederation?",
+      "questionNote": "",
+      "options": [],
+      "rows": [
+        [
+          "🇧🇷",
+          "Brazil",
+          "213,562,666",
+          1
+        ],
+        [
+          "🇨🇴",
+          "Colombia",
+          "53,936,231",
+          2
+        ],
+        [
+          "🇦🇷",
+          "Argentina",
+          "46,003,732",
+          3
+        ],
+        [
+          "🇵🇪",
+          "Peru",
+          "34,922,145",
+          4
+        ],
+        [
+          "🇻🇪",
+          "Venezuela",
+          "28,633,721",
+          5
+        ],
+        [
+          "🇨🇱",
+          "Chile",
+          "19,945,850",
+          6
+        ],
+        [
+          "🇪🇨",
+          "Ecuador",
+          "18,444,504",
+          7
+        ],
+        [
+          "🇧🇴",
+          "Bolivia",
+          "12,749,296",
+          8
+        ],
+        [
+          "🇵🇾",
+          "Paraguay",
+          "7,095,273",
+          9
+        ],
+        [
+          "🇺🇾",
+          "Uruguay",
+          "3,382,539",
+          10
+        ]
+      ],
+      "source": "https://www.conmebol.com/asociaciones-miembro/",
+      "attribution": "conmebol.com",
+      "detail": "Guyana and Suriname play in CONCACAF despite being in South America. Countries are shown in order of projected 2026 population.",
+      "year": "",
+      "evidenceSources": [
+        {
+          "url": "https://ourworldindata.org/grapher/population-with-un-projections",
+          "label": "ourworldindata.org · 2"
+        }
+      ],
+      "boardLimit": 10,
+      "unrankedBoard": false,
+      "hideBoardValues": false,
+      "boardTitle": "Name five South American countries in CONMEBOL, the continent’s soccer confederation.",
+      "boardClues": [],
+      "boardContext": "",
+      "suggestions": "browse",
+      "completeGroup": true,
+      "askForDetail": [
+        "congo",
+        "korea",
+        "virgin islands"
+      ],
+      "clue": "Name five South American countries in CONMEBOL, the continent’s soccer confederation.",
+      "assistData": {
+        "geographySource": "https://unstats.un.org/unsd/methodology/m49/overview/",
+        "countries": {
+          "BR": {
+            "continent": "South America"
+          },
+          "CO": {
+            "continent": "South America"
+          },
+          "AR": {
+            "continent": "South America"
+          },
+          "PE": {
+            "continent": "South America"
+          },
+          "VE": {
+            "continent": "South America"
+          },
+          "CL": {
+            "continent": "South America"
+          },
+          "EC": {
+            "continent": "South America"
+          },
+          "BO": {
+            "continent": "South America"
+          },
+          "PY": {
+            "continent": "South America"
+          },
+          "UY": {
+            "continent": "South America"
+          }
+        }
+      }
+    },
+    {
+      "type": "ranking",
+      "prompt": "Order the countries by when they hosted the men’s World Cup from 1990 to 2026, most recent first.",
+      "answer": "Men’s World Cup host year",
+      "questionNote": "",
+      "options": [],
+      "rows": [
+        [
+          "🇧🇷",
+          "Brazil",
+          "2014"
+        ],
+        [
+          "🇿🇦",
+          "South Africa",
+          "2010"
+        ],
+        [
+          "🇰🇷",
+          "South Korea",
+          "2002"
+        ],
+        [
+          "🇫🇷",
+          "France",
+          "1998"
+        ]
+      ],
+      "source": "https://www.fifa.com/en/tournaments/mens/worldcup",
+      "attribution": "fifa.com",
+      "detail": "Brazil hosted in 2014, four years after South Africa. South Korea shared the 2002 tournament with Japan, and France hosted in 1998.",
+      "year": "",
+      "evidenceSources": [
+        {
+          "url": "https://www.fifa.com/en/tournaments/mens/worldcup"
+        }
+      ],
+      "rankingTitle": "Men’s World Cup host year",
+      "rankingDirection": "descending",
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "clue": "Order the countries by when they hosted the men’s World Cup from 1990 to 2026, most recent first."
+    }
+  ],
+  "guessNames": [],
+  "aliases": {},
+  "reviewStatus": "Private trial; owner review pending",
+  "origin": "New sequence · World research",
+  "countryGames": {
+    "oddOneOut": {
+      "type": "odd-one-out",
+      "prompt": "Four have reached a men’s World Cup final. Which is the odd one out?",
+      "answer": "Four have reached a men’s World Cup final.",
+      "questionNote": "",
+      "options": [],
+      "rows": [
+        [
+          "🇧🇷",
+          "Brazil",
+          "Fits"
+        ],
+        [
+          "🇦🇷",
+          "Argentina",
+          "Fits"
+        ],
+        [
+          "🇳🇱",
+          "Netherlands",
+          "Fits"
+        ],
+        [
+          "🇭🇷",
+          "Croatia",
+          "Fits"
+        ]
+      ],
+      "source": "https://github.com/mledoze/countries",
+      "attribution": "github.com",
+      "detail": "Portugal’s men reached the semifinals in 1966 and 2006. Croatia went one round further in 2018.",
+      "year": "",
+      "evidenceSources": [
+        {
+          "url": "https://api.worldbank.org/v2/country?format=json&per_page=400",
+          "label": "api.worldbank.org · 2"
+        },
+        {
+          "url": "https://www.conmebol.com/asociaciones-miembro/",
+          "label": "conmebol.com · 3"
+        },
+        {
+          "url": "https://www.fifa.com/en/tournaments/mens/worldcup",
+          "label": "fifa.com · 4"
+        }
+      ],
+      "oddOut": {
+        "country": "Portugal",
+        "flag": "🇵🇹",
+        "value": "Exception"
+      },
+      "oddRule": true,
+      "comparisonPrompt": "Four have reached a men’s World Cup final. Which is the odd one out?",
+      "comparisonResult": "Portugal’s men reached the semifinals in 1966 and 2006. Croatia went one round further in 2018.",
+      "reviewRule": "",
+      "clue": "Four have reached a men’s World Cup final. Which is the odd one out?"
+    }
+  },
+  "countryAliases": {
+    "US": [
+      "U.S.",
+      "U.S.A.",
+      "U S of A",
+      "United States of America",
+      "USA"
+    ],
+    "GB": [
+      "U.K."
+    ],
+    "AE": [
+      "UAE",
+      "U.A.E.",
+      "Emirates"
+    ],
+    "KR": [
+      "ROK",
+      "S Korea",
+      "Republic of Korea"
+    ],
+    "KP": [
+      "DPRK",
+      "N Korea",
+      "D.P.R.K."
+    ],
+    "CN": [
+      "PRC",
+      "P.R.C."
+    ],
+    "CD": [
+      "D.R.C.",
+      "D.R. Congo",
+      "DRC",
+      "Congo Kinshasa",
+      "Democratic Republic of the Congo"
+    ],
+    "CG": [
+      "Congo Republic",
+      "Congo Brazzaville",
+      "Republic of Congo"
+    ],
+    "NL": [
+      "Holland",
+      "Netherlands"
+    ],
+    "NZ": [
+      "NZ",
+      "N.Z.",
+      "Aotearoa"
+    ],
+    "VN": [
+      "Viet Nam"
+    ],
+    "MM": [
+      "Burma"
+    ],
+    "BA": [
+      "Bosnia",
+      "Bosnia Herzegovina"
+    ],
+    "TL": [
+      "East Timor"
+    ],
+    "SZ": [
+      "Swaziland"
+    ],
+    "MK": [
+      "Macedonia",
+      "Republic of North Macedonia"
+    ],
+    "LA": [
+      "Lao PDR"
+    ],
+    "CZ": [
+      "Czech Republic",
+      "Czechia"
+    ],
+    "TT": [
+      "Trinidad and Tobago"
+    ],
+    "CF": [
+      "Central African Republic",
+      "C.A.R."
+    ],
+    "CI": [
+      "Côte d’Ivoire",
+      "Ivory Coast"
+    ],
+    "CV": [
+      "Cabo Verde"
+    ],
+    "DO": [
+      "Dominican Rep"
+    ],
+    "SA": [
+      "KSA"
+    ],
+    "ZA": [
+      "RSA"
+    ],
+    "BN": [
+      "Brunei Darussalam"
+    ],
+    "PG": [
+      "PNG"
+    ],
+    "TR": [
+      "Türkiye",
+      "Turkey"
+    ],
+    "KG": [
+      "Kyrgyz Republic"
+    ],
+    "TZ": [
+      "United Republic of Tanzania"
+    ],
+    "VA": [
+      "Holy See",
+      "Vatican"
+    ],
+    "BS": [
+      "Bahamas"
+    ],
+    "GM": [
+      "Gambia"
+    ],
+    "IE": [
+      "Republic of Ireland"
+    ],
+    "RU": [
+      "Russian Federation"
+    ]
+  }
+}

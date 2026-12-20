@@ -1,0 +1,297 @@
+{
+  "id": "LOCAL-THEMES-MLB10",
+  "revision": 1,
+  "gameFamily": "mlb",
+  "theme": "The 2025 MLB Season",
+  "entity": "player",
+  "entities": "players",
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "Which batting stat do these numbers show in the 2025 regular season?",
+      "answer": "Home runs",
+      "questionNote": "",
+      "options": [
+        "Home runs",
+        "Stolen bases",
+        "Doubles",
+        "Walks"
+      ],
+      "rows": [
+        [
+          "",
+          "Cal Raleigh",
+          "60"
+        ],
+        [
+          "",
+          "Maikel Garcia",
+          "16"
+        ],
+        [
+          "",
+          "Manny Machado",
+          "27"
+        ],
+        [
+          "",
+          "Vinnie Pasquantino",
+          "32"
+        ]
+      ],
+      "source": "https://statsapi.mlb.com/api/v1/stats?sportIds=1&gameType=R&limit=10000&playerPool=ALL&stats=season&group=hitting&season=2025",
+      "attribution": "statsapi.mlb.com",
+      "detail": "Cal Raleigh had 60, compared with 16 for Maikel Garcia. All four totals use the same measure and scope.",
+      "year": "2025–2026",
+      "evidenceSources": [],
+      "hideRows": false,
+      "clue": "Which batting stat do these numbers show in the 2025 regular season?"
+    },
+    {
+      "type": "choice",
+      "prompt": "Which pitching stat do these numbers show in the 2025 regular season?",
+      "answer": "Starts",
+      "questionNote": "",
+      "options": [
+        "Starts",
+        "Wins",
+        "Saves",
+        "Losses"
+      ],
+      "rows": [
+        [
+          "",
+          "Tyler Holton",
+          "6"
+        ],
+        [
+          "",
+          "Shawn Armstrong",
+          "2"
+        ],
+        [
+          "",
+          "Scott Barlow",
+          "1"
+        ],
+        [
+          "",
+          "Brad Keller",
+          "1"
+        ]
+      ],
+      "source": "https://statsapi.mlb.com/api/v1/stats?sportIds=1&gameType=R&limit=10000&playerPool=ALL&stats=season&group=pitching&season=2025",
+      "attribution": "statsapi.mlb.com",
+      "detail": "Tyler Holton had 6, compared with 1 for Scott Barlow. A rotation starter opens games; a reliever can appear more often without a start.",
+      "year": "2025–2026",
+      "evidenceSources": [],
+      "hideRows": false,
+      "clue": "Which pitching stat do these numbers show in the 2025 regular season?"
+    },
+    {
+      "type": "odd-one-out",
+      "prompt": "Who had the fewest strikeouts in the 2025 regular season?",
+      "answer": "Dylan Cease",
+      "questionNote": "",
+      "options": [],
+      "rows": [
+        [
+          "",
+          "Garrett Crochet",
+          "255"
+        ],
+        [
+          "",
+          "Tarik Skubal",
+          "241"
+        ],
+        [
+          "",
+          "Logan Webb",
+          "224"
+        ],
+        [
+          "",
+          "Jesús Luzardo",
+          "216"
+        ]
+      ],
+      "source": "https://statsapi.mlb.com/api/v1/stats?sportIds=1&gameType=R&limit=10000&playerPool=ALL&stats=season&group=pitching&season=2025",
+      "attribution": "statsapi.mlb.com",
+      "detail": "Garrett Crochet: 255; Tarik Skubal: 241; Logan Webb: 224; Jesús Luzardo: 216; Dylan Cease: 215.",
+      "year": "2025–2026",
+      "evidenceSources": [],
+      "oddOut": {
+        "country": "Dylan Cease",
+        "flag": "",
+        "value": "215"
+      },
+      "oddThreshold": true,
+      "comparisonPrompt": "Who had the fewest strikeouts in the 2025 regular season?",
+      "comparisonLabel": "Fewest",
+      "comparisonOrderLabel": "Highest to lowest",
+      "comparisonResult": "Garrett Crochet: 255; Tarik Skubal: 241; Logan Webb: 224; Jesús Luzardo: 216; Dylan Cease: 215.",
+      "clue": "Who had the fewest strikeouts in the 2025 regular season?"
+    },
+    {
+      "type": "ranking",
+      "prompt": "Rank these performances by strikeouts in the 2025 regular season, most first.",
+      "answer": "Rank these performances by strikeouts in the 2025 regular season, most first.",
+      "questionNote": "",
+      "options": [],
+      "rows": [
+        [
+          "",
+          "Jeremiah Estrada",
+          "108"
+        ],
+        [
+          "",
+          "Eduard Bazardo",
+          "82"
+        ],
+        [
+          "",
+          "Tyler Kinley",
+          "73"
+        ],
+        [
+          "",
+          "Tyler Rogers",
+          "48"
+        ]
+      ],
+      "source": "https://statsapi.mlb.com/api/v1/stats?sportIds=1&gameType=R&limit=10000&playerPool=ALL&stats=season&group=pitching&season=2025",
+      "attribution": "statsapi.mlb.com",
+      "detail": "Jeremiah Estrada led this group with 108. Tyler Rogers had 48.",
+      "year": "",
+      "evidenceSources": [],
+      "rankingTitle": "",
+      "rankingDirection": "descending",
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "clue": "Rank these performances by strikeouts in the 2025 regular season, most first."
+    },
+    {
+      "type": "country-board",
+      "prompt": "Find up to 5 of 10 answers",
+      "clue": "Name five of the top 10 players by runs batted in in the 2025 regular season.",
+      "answer": "Name five of the top 10 players by runs batted in in the 2025 regular season.",
+      "boardTitle": "Name five of the top 10 players by runs batted in in the 2025 regular season.",
+      "questionNote": "",
+      "rows": [
+        [
+          "",
+          "Kyle Schwarber",
+          "132",
+          1
+        ],
+        [
+          "",
+          "Pete Alonso",
+          "126",
+          2
+        ],
+        [
+          "",
+          "Cal Raleigh",
+          "125",
+          3
+        ],
+        [
+          "",
+          "Eugenio Suárez",
+          "118",
+          4
+        ],
+        [
+          "",
+          "Aaron Judge",
+          "114",
+          5
+        ],
+        [
+          "",
+          "Vinnie Pasquantino",
+          "113",
+          6
+        ],
+        [
+          "",
+          "Riley Greene",
+          "111",
+          7
+        ],
+        [
+          "",
+          "Junior Caminero",
+          "110",
+          8
+        ],
+        [
+          "",
+          "Rafael Devers",
+          "109",
+          9
+        ],
+        [
+          "",
+          "Juan Soto",
+          "105",
+          10
+        ]
+      ],
+      "options": [],
+      "detail": "Kyle Schwarber led with 132. The last spot was 105; Christian Yelich was next with 103.",
+      "year": "",
+      "boardLimit": 10,
+      "unrankedBoard": false,
+      "hideBoardValues": false,
+      "boardClues": [],
+      "boardContext": "",
+      "suggestions": "browse",
+      "askForDetail": [],
+      "source": "https://statsapi.mlb.com/api/v1/stats?sportIds=1&gameType=R&limit=10000&playerPool=ALL&stats=season&group=hitting&season=2025",
+      "attribution": "statsapi.mlb.com",
+      "evidenceSources": []
+    }
+  ],
+  "guessNames": [
+    "Angel Sánchez",
+    "Billy Hamilton",
+    "Édgar González",
+    "Francisco Rodríguez",
+    "Jesús Sánchez",
+    "José Álvarez",
+    "José Suarez",
+    "Luis De Los Santos",
+    "Luis Marté",
+    "Miguel González",
+    "Ricardo Rodriguez"
+  ],
+  "aliases": {
+    "simpson": "chandler simpson",
+    "stewart": "sal stewart",
+    "harper": "bryce harper",
+    "turner": "trea turner",
+    "jose martinez": "jose a martinez",
+    "hamilton": "billy hamilton",
+    "howard": "ryan howard",
+    "graves": "danny graves",
+    "shaw": "jeff shaw",
+    "butler": "brett butler",
+    "murray": "eddie murray",
+    "nolan ryan": "nolan ryan jr",
+    "parker": "dave parker",
+    "dusty baker": "dusty baker jr"
+  },
+  "reviewStatus": "Private trial; owner review pending",
+  "origin": "New sequence · season tables",
+  "extraPhrases": [],
+  "literalAliases": {},
+  "$reviewCatalog": "catalogs/mlb.json"
+}

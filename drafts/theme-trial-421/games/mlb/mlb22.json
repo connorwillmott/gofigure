@@ -1,0 +1,297 @@
+{
+  "id": "LOCAL-THEMES-MLB22",
+  "revision": 1,
+  "gameFamily": "mlb",
+  "theme": "The Tigers from 2016 to 2026",
+  "entity": "player",
+  "entities": "players",
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "Which batting stat do these numbers show over the 2016–2026 regular seasons combined for the Detroit Tigers?",
+      "answer": "Walks",
+      "questionNote": "",
+      "options": [
+        "Walks",
+        "Strikeouts",
+        "Home runs",
+        "Stolen bases"
+      ],
+      "rows": [
+        [
+          "",
+          "Javier Báez",
+          "78"
+        ],
+        [
+          "",
+          "Niko Goodrum",
+          "135"
+        ],
+        [
+          "",
+          "Miguel Cabrera",
+          "322"
+        ],
+        [
+          "",
+          "Harold Castro",
+          "45"
+        ]
+      ],
+      "source": "https://statsapi.mlb.com/api/v1/stats?sportIds=1&gameType=R&limit=10000&playerPool=ALL&stats=byDateRange&group=hitting&startDate=2016-01-01&endDate=2026-12-31&teamId=116",
+      "attribution": "statsapi.mlb.com",
+      "detail": "Miguel Cabrera had 322, compared with 45 for Harold Castro. Patience and pitchers avoiding a dangerous hitter can both produce walks.",
+      "year": "2025–2026",
+      "evidenceSources": [],
+      "hideRows": false,
+      "clue": "Which batting stat do these numbers show over the 2016–2026 regular seasons combined for the Detroit Tigers?"
+    },
+    {
+      "type": "choice",
+      "prompt": "Which pitching stat do these numbers show over the 2016–2026 regular seasons combined for the Detroit Tigers?",
+      "answer": "Starts",
+      "questionNote": "",
+      "options": [
+        "Starts",
+        "Wins",
+        "Saves",
+        "Losses"
+      ],
+      "rows": [
+        [
+          "",
+          "Kyle Funkhouser",
+          "2"
+        ],
+        [
+          "",
+          "Tarik Skubal",
+          "150"
+        ],
+        [
+          "",
+          "Gregory Soto",
+          "7"
+        ],
+        [
+          "",
+          "Keider Montero",
+          "53"
+        ]
+      ],
+      "source": "https://statsapi.mlb.com/api/v1/stats?sportIds=1&gameType=R&limit=10000&playerPool=ALL&stats=byDateRange&group=pitching&startDate=2016-01-01&endDate=2026-12-31&teamId=116",
+      "attribution": "statsapi.mlb.com",
+      "detail": "Tarik Skubal had 150, compared with 2 for Kyle Funkhouser. A rotation starter opens games; a reliever can appear more often without a start.",
+      "year": "2025–2026",
+      "evidenceSources": [],
+      "hideRows": false,
+      "clue": "Which pitching stat do these numbers show over the 2016–2026 regular seasons combined for the Detroit Tigers?"
+    },
+    {
+      "type": "odd-one-out",
+      "prompt": "Who had the fewest strikeouts over the 2016–2026 regular seasons combined for the Detroit Tigers?",
+      "answer": "Justin Verlander",
+      "questionNote": "",
+      "options": [],
+      "rows": [
+        [
+          "",
+          "Tarik Skubal",
+          "1,005"
+        ],
+        [
+          "",
+          "Matthew Boyd",
+          "789"
+        ],
+        [
+          "",
+          "Michael Fulmer",
+          "488"
+        ],
+        [
+          "",
+          "Casey Mize",
+          "450"
+        ]
+      ],
+      "source": "https://statsapi.mlb.com/api/v1/stats?sportIds=1&gameType=R&limit=10000&playerPool=ALL&stats=byDateRange&group=pitching&startDate=2016-01-01&endDate=2026-12-31&teamId=116",
+      "attribution": "statsapi.mlb.com",
+      "detail": "Tarik Skubal: 1,005; Matthew Boyd: 789; Michael Fulmer: 488; Casey Mize: 450; Justin Verlander: 437.",
+      "year": "2025–2026",
+      "evidenceSources": [],
+      "oddOut": {
+        "country": "Justin Verlander",
+        "flag": "",
+        "value": "437"
+      },
+      "oddThreshold": true,
+      "comparisonPrompt": "Who had the fewest strikeouts over the 2016–2026 regular seasons combined for the Detroit Tigers?",
+      "comparisonLabel": "Fewest",
+      "comparisonOrderLabel": "Highest to lowest",
+      "comparisonResult": "Tarik Skubal: 1,005; Matthew Boyd: 789; Michael Fulmer: 488; Casey Mize: 450; Justin Verlander: 437.",
+      "clue": "Who had the fewest strikeouts over the 2016–2026 regular seasons combined for the Detroit Tigers?"
+    },
+    {
+      "type": "ranking",
+      "prompt": "Rank these performances by strikeouts over the 2016–2026 regular seasons combined for the Detroit Tigers, most first.",
+      "answer": "Rank these performances by strikeouts over the 2016–2026 regular seasons combined for the Detroit Tigers, most first.",
+      "questionNote": "",
+      "options": [],
+      "rows": [
+        [
+          "",
+          "Tarik Skubal",
+          "1,005"
+        ],
+        [
+          "",
+          "Tyler Alexander",
+          "273"
+        ],
+        [
+          "",
+          "Beau Brieske",
+          "194"
+        ],
+        [
+          "",
+          "Daniel Stumpf",
+          "98"
+        ]
+      ],
+      "source": "https://statsapi.mlb.com/api/v1/stats?sportIds=1&gameType=R&limit=10000&playerPool=ALL&stats=byDateRange&group=pitching&startDate=2016-01-01&endDate=2026-12-31&teamId=116",
+      "attribution": "statsapi.mlb.com",
+      "detail": "Tarik Skubal led this group with 1,005. Daniel Stumpf had 98.",
+      "year": "",
+      "evidenceSources": [],
+      "rankingTitle": "",
+      "rankingDirection": "descending",
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "clue": "Rank these performances by strikeouts over the 2016–2026 regular seasons combined for the Detroit Tigers, most first."
+    },
+    {
+      "type": "country-board",
+      "prompt": "Find up to 5 of 10 answers",
+      "clue": "Name five of the top 10 players by home runs over the 2016–2026 regular seasons combined for the Detroit Tigers.",
+      "answer": "Name five of the top 10 players by home runs over the 2016–2026 regular seasons combined for the Detroit Tigers.",
+      "boardTitle": "Name five of the top 10 players by home runs over the 2016–2026 regular seasons combined for the Detroit Tigers.",
+      "questionNote": "",
+      "rows": [
+        [
+          "",
+          "Spencer Torkelson",
+          "106",
+          1
+        ],
+        [
+          "",
+          "Miguel Cabrera",
+          "103",
+          2
+        ],
+        [
+          "",
+          "Riley Greene",
+          "97",
+          3
+        ],
+        [
+          "",
+          "Kerry Carpenter",
+          "83",
+          4
+        ],
+        [
+          "",
+          "Nick Castellanos",
+          "78",
+          5
+        ],
+        [
+          "",
+          "Jeimer Candelario",
+          "65",
+          6
+        ],
+        [
+          "",
+          "Justin Upton",
+          "59",
+          7
+        ],
+        [
+          "",
+          "Ian Kinsler",
+          "50",
+          8
+        ],
+        [
+          "",
+          "Jake Rogers",
+          "47",
+          9
+        ],
+        [
+          "",
+          "Javier Báez",
+          "47",
+          9
+        ]
+      ],
+      "options": [],
+      "detail": "Spencer Torkelson led with 106. The last spot was 47; Victor Martinez was next with 46.",
+      "year": "",
+      "boardLimit": 10,
+      "unrankedBoard": false,
+      "hideBoardValues": false,
+      "boardClues": [],
+      "boardContext": "",
+      "suggestions": "browse",
+      "askForDetail": [],
+      "source": "https://statsapi.mlb.com/api/v1/stats?sportIds=1&gameType=R&limit=10000&playerPool=ALL&stats=byDateRange&group=hitting&startDate=2016-01-01&endDate=2026-12-31&teamId=116",
+      "attribution": "statsapi.mlb.com",
+      "evidenceSources": []
+    }
+  ],
+  "guessNames": [
+    "Angel Sánchez",
+    "Billy Hamilton",
+    "Édgar González",
+    "Francisco Rodríguez",
+    "Jesús Sánchez",
+    "José Álvarez",
+    "José Suarez",
+    "Luis De Los Santos",
+    "Luis Marté",
+    "Miguel González",
+    "Ricardo Rodriguez"
+  ],
+  "aliases": {
+    "simpson": "chandler simpson",
+    "stewart": "sal stewart",
+    "harper": "bryce harper",
+    "turner": "trea turner",
+    "jose martinez": "jose a martinez",
+    "hamilton": "billy hamilton",
+    "howard": "ryan howard",
+    "graves": "danny graves",
+    "shaw": "jeff shaw",
+    "butler": "brett butler",
+    "murray": "eddie murray",
+    "nolan ryan": "nolan ryan jr",
+    "parker": "dave parker",
+    "dusty baker": "dusty baker jr"
+  },
+  "reviewStatus": "Private trial; owner review pending",
+  "origin": "New sequence · season tables",
+  "extraPhrases": [],
+  "literalAliases": {},
+  "$reviewCatalog": "catalogs/mlb.json"
+}

@@ -1,0 +1,301 @@
+{
+  "id": "LOCAL-THEMES-MLB68",
+  "revision": 1,
+  "gameFamily": "mlb",
+  "theme": "The Rays from 2006 to 2016",
+  "entity": "player",
+  "entities": "players",
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "Which batting stat do these numbers show over the 2006–2016 regular seasons combined for the Tampa Bay Rays?",
+      "answer": "Home runs",
+      "questionNote": "",
+      "options": [
+        "Home runs",
+        "Stolen bases",
+        "Doubles",
+        "Walks"
+      ],
+      "rows": [
+        [
+          "",
+          "Willy Aybar",
+          "28"
+        ],
+        [
+          "",
+          "José Molina",
+          "10"
+        ],
+        [
+          "",
+          "Evan Longoria",
+          "241"
+        ],
+        [
+          "",
+          "Desmond Jennings",
+          "55"
+        ]
+      ],
+      "source": "https://statsapi.mlb.com/api/v1/stats?sportIds=1&gameType=R&limit=10000&playerPool=ALL&stats=byDateRange&group=hitting&startDate=2006-01-01&endDate=2016-12-31&teamId=139",
+      "attribution": "statsapi.mlb.com",
+      "detail": "Evan Longoria had 241, compared with 10 for José Molina. All four totals use the same measure and scope.",
+      "year": "2025–2026",
+      "evidenceSources": [],
+      "hideRows": false,
+      "clue": "Which batting stat do these numbers show over the 2006–2016 regular seasons combined for the Tampa Bay Rays?"
+    },
+    {
+      "type": "choice",
+      "prompt": "Which pitching stat do these numbers show over the 2006–2016 regular seasons combined for the Tampa Bay Rays?",
+      "answer": "Starts",
+      "questionNote": "",
+      "options": [
+        "Starts",
+        "Wins",
+        "Saves",
+        "Losses"
+      ],
+      "rows": [
+        [
+          "",
+          "Matt Garza",
+          "94"
+        ],
+        [
+          "",
+          "James Shields",
+          "217"
+        ],
+        [
+          "",
+          "Jason Hammel",
+          "28"
+        ],
+        [
+          "",
+          "Enny Romero",
+          "1"
+        ]
+      ],
+      "source": "https://statsapi.mlb.com/api/v1/stats?sportIds=1&gameType=R&limit=10000&playerPool=ALL&stats=byDateRange&group=pitching&startDate=2006-01-01&endDate=2016-12-31&teamId=139",
+      "attribution": "statsapi.mlb.com",
+      "detail": "James Shields had 217, compared with 1 for Enny Romero. A rotation starter opens games; a reliever can appear more often without a start.",
+      "year": "2025–2026",
+      "evidenceSources": [],
+      "hideRows": false,
+      "clue": "Which pitching stat do these numbers show over the 2006–2016 regular seasons combined for the Tampa Bay Rays?"
+    },
+    {
+      "type": "odd-one-out",
+      "prompt": "Who had the fewest strikeouts over the 2006–2016 regular seasons combined for the Tampa Bay Rays?",
+      "answer": "Jake Odorizzi",
+      "questionNote": "",
+      "options": [],
+      "rows": [
+        [
+          "",
+          "James Shields",
+          "1,250"
+        ],
+        [
+          "",
+          "David Price",
+          "1,065"
+        ],
+        [
+          "",
+          "Chris Archer",
+          "795"
+        ],
+        [
+          "",
+          "Scott Kazmir",
+          "659"
+        ]
+      ],
+      "source": "https://statsapi.mlb.com/api/v1/stats?sportIds=1&gameType=R&limit=10000&playerPool=ALL&stats=byDateRange&group=pitching&startDate=2006-01-01&endDate=2016-12-31&teamId=139",
+      "attribution": "statsapi.mlb.com",
+      "detail": "James Shields: 1,250; David Price: 1,065; Chris Archer: 795; Scott Kazmir: 659; Jake Odorizzi: 512.",
+      "year": "2025–2026",
+      "evidenceSources": [],
+      "oddOut": {
+        "country": "Jake Odorizzi",
+        "flag": "",
+        "value": "512"
+      },
+      "oddThreshold": true,
+      "comparisonPrompt": "Who had the fewest strikeouts over the 2006–2016 regular seasons combined for the Tampa Bay Rays?",
+      "comparisonLabel": "Fewest",
+      "comparisonOrderLabel": "Highest to lowest",
+      "comparisonResult": "James Shields: 1,250; David Price: 1,065; Chris Archer: 795; Scott Kazmir: 659; Jake Odorizzi: 512.",
+      "clue": "Who had the fewest strikeouts over the 2006–2016 regular seasons combined for the Tampa Bay Rays?"
+    },
+    {
+      "type": "ranking",
+      "prompt": "Rank these performances by strikeouts over the 2006–2016 regular seasons combined for the Tampa Bay Rays, most first.",
+      "answer": "Rank these performances by strikeouts over the 2006–2016 regular seasons combined for the Tampa Bay Rays, most first.",
+      "questionNote": "",
+      "options": [],
+      "rows": [
+        [
+          "",
+          "James Shields",
+          "1,250"
+        ],
+        [
+          "",
+          "J.P. Howell",
+          "321"
+        ],
+        [
+          "",
+          "Fernando Rodney",
+          "158"
+        ],
+        [
+          "",
+          "Lance Cormier",
+          "66"
+        ]
+      ],
+      "source": "https://statsapi.mlb.com/api/v1/stats?sportIds=1&gameType=R&limit=10000&playerPool=ALL&stats=byDateRange&group=pitching&startDate=2006-01-01&endDate=2016-12-31&teamId=139",
+      "attribution": "statsapi.mlb.com",
+      "detail": "James Shields led this group with 1,250. Lance Cormier had 66.",
+      "year": "",
+      "evidenceSources": [],
+      "rankingTitle": "",
+      "rankingDirection": "descending",
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "clue": "Rank these performances by strikeouts over the 2006–2016 regular seasons combined for the Tampa Bay Rays, most first."
+    },
+    {
+      "type": "country-board",
+      "prompt": "Find up to 5 of 10 answers",
+      "clue": "Name five of the top 10 players by hits over the 2006–2016 regular seasons combined for the Tampa Bay Rays.",
+      "answer": "Name five of the top 10 players by hits over the 2006–2016 regular seasons combined for the Tampa Bay Rays.",
+      "boardTitle": "Name five of the top 10 players by hits over the 2006–2016 regular seasons combined for the Tampa Bay Rays.",
+      "questionNote": "",
+      "rows": [
+        [
+          "",
+          "Evan Longoria",
+          "1,311",
+          1
+        ],
+        [
+          "",
+          "Ben Zobrist",
+          "1,016",
+          2
+        ],
+        [
+          "",
+          "B.J. Upton",
+          "869",
+          3
+        ],
+        [
+          "",
+          "Carl Crawford",
+          "857",
+          4
+        ],
+        [
+          "",
+          "Carlos Pena",
+          "559",
+          5
+        ],
+        [
+          "",
+          "Desmond Jennings",
+          "508",
+          6
+        ],
+        [
+          "",
+          "Matt Joyce",
+          "485",
+          7
+        ],
+        [
+          "",
+          "James Loney",
+          "439",
+          8
+        ],
+        [
+          "",
+          "Jason Bartlett",
+          "409",
+          9
+        ],
+        [
+          "",
+          "Akinori Iwamura",
+          "379",
+          10
+        ]
+      ],
+      "options": [],
+      "detail": "Evan Longoria led with 1,311. The last spot was 379; Dioner Navarro was next with 367.",
+      "year": "",
+      "boardLimit": 10,
+      "unrankedBoard": false,
+      "hideBoardValues": false,
+      "boardClues": [],
+      "boardContext": "",
+      "suggestions": "browse",
+      "askForDetail": [],
+      "source": "https://statsapi.mlb.com/api/v1/stats?sportIds=1&gameType=R&limit=10000&playerPool=ALL&stats=byDateRange&group=hitting&startDate=2006-01-01&endDate=2016-12-31&teamId=139",
+      "attribution": "statsapi.mlb.com",
+      "evidenceSources": []
+    }
+  ],
+  "guessNames": [
+    "Angel Sánchez",
+    "Billy Hamilton",
+    "Édgar González",
+    "Francisco Rodríguez",
+    "Jesús Sánchez",
+    "Joel Guzman",
+    "José Álvarez",
+    "José Suarez",
+    "Luis De Los Santos",
+    "Luis Marté",
+    "Miguel González",
+    "Ricardo Rodriguez",
+    "Ruddy Lugo",
+    "Russ Canzler",
+    "Will Rhymes"
+  ],
+  "aliases": {
+    "simpson": "chandler simpson",
+    "stewart": "sal stewart",
+    "harper": "bryce harper",
+    "turner": "trea turner",
+    "jose martinez": "jose a martinez",
+    "hamilton": "billy hamilton",
+    "howard": "ryan howard",
+    "graves": "danny graves",
+    "shaw": "jeff shaw",
+    "butler": "brett butler",
+    "murray": "eddie murray",
+    "nolan ryan": "nolan ryan jr",
+    "parker": "dave parker",
+    "dusty baker": "dusty baker jr"
+  },
+  "reviewStatus": "Private trial; owner review pending",
+  "origin": "New sequence · season tables",
+  "extraPhrases": [],
+  "literalAliases": {},
+  "$reviewCatalog": "catalogs/mlb.json"
+}

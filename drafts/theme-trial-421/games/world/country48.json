@@ -1,0 +1,514 @@
+{
+  "id": "LOCAL-COUNTRY48",
+  "revision": 2,
+  "gameFamily": "country",
+  "theme": "The United Nations",
+  "entity": "country",
+  "entities": "countries",
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "What do the years shown for each country represent?",
+      "answer": "Year of admission to the United Nations",
+      "questionNote": "",
+      "options": [
+        "Year of admission to the United Nations",
+        "Year of independence",
+        "First Olympic appearance",
+        "Year of entry into the EU"
+      ],
+      "rows": [
+        [
+          "🇧🇷",
+          "Brazil",
+          "1945"
+        ],
+        [
+          "🇩🇪",
+          "Germany",
+          "1973"
+        ],
+        [
+          "🇯🇵",
+          "Japan",
+          "1956"
+        ],
+        [
+          "🇨🇭",
+          "Switzerland",
+          "2002"
+        ],
+        [
+          "🇰🇷",
+          "South Korea",
+          "1991"
+        ],
+        [
+          "🇸🇬",
+          "Singapore",
+          "1965"
+        ],
+        [
+          "🇰🇪",
+          "Kenya",
+          "1963"
+        ],
+        [
+          "🇸🇪",
+          "Sweden",
+          "1946"
+        ]
+      ],
+      "source": "https://www.un.org/en/about-us/growth-in-un-membership",
+      "attribution": "un.org",
+      "detail": "The clue is the founding group in 1945 and Switzerland waiting until 2002.",
+      "year": "Through 2026",
+      "evidenceSources": [],
+      "hideRows": false,
+      "clueSample": true,
+      "clue": "What do the years shown for each country represent?",
+      "visibleRows": 4
+    },
+    {
+      "type": "choice",
+      "prompt": "What do these numbers show for each country (2025–2027)?",
+      "answer": "Share of the UN regular budget assigned to the country",
+      "questionNote": "",
+      "options": [
+        "Share of the UN regular budget assigned to the country",
+        "Share of the world population",
+        "Share of UN member countries",
+        "Share of the UN’s land area"
+      ],
+      "rows": [
+        [
+          "🇦🇺",
+          "Australia",
+          "2.040%"
+        ],
+        [
+          "🇺🇸",
+          "United States",
+          "22.000%"
+        ],
+        [
+          "🇨🇳",
+          "China",
+          "20.004%"
+        ],
+        [
+          "🇯🇵",
+          "Japan",
+          "6.930%"
+        ],
+        [
+          "🇩🇪",
+          "Germany",
+          "5.692%"
+        ],
+        [
+          "🇮🇹",
+          "Italy",
+          "2.813%"
+        ],
+        [
+          "🇨🇦",
+          "Canada",
+          "2.543%"
+        ],
+        [
+          "🇰🇷",
+          "South Korea",
+          "2.349%"
+        ]
+      ],
+      "source": "https://mandates.un.org/mandate/A/RES/79/249",
+      "attribution": "mandates.un.org",
+      "detail": "United States has the highest figure in this sample; Australia has the lowest. The names and scope are the same throughout the comparison..",
+      "year": "2025–2027",
+      "evidenceSources": [],
+      "hideRows": false,
+      "clueSample": true,
+      "clue": "What do these numbers show for each country (2025–2027)?",
+      "visibleRows": 4
+    },
+    {
+      "type": "odd-one-out",
+      "prompt": "Four were original UN members in 1945. Which is the odd one out?",
+      "answer": "Four were original UN members in 1945.",
+      "questionNote": "",
+      "options": [],
+      "rows": [
+        [
+          "🇲🇽",
+          "Mexico",
+          "Fits"
+        ],
+        [
+          "🇮🇳",
+          "India",
+          "Fits"
+        ],
+        [
+          "🇨🇦",
+          "Canada",
+          "Fits"
+        ],
+        [
+          "🇦🇺",
+          "Australia",
+          "Fits"
+        ]
+      ],
+      "source": "https://github.com/mledoze/countries",
+      "attribution": "github.com",
+      "detail": "India was a member before independence. Both German states joined in 1973.",
+      "year": "",
+      "evidenceSources": [
+        {
+          "url": "https://api.worldbank.org/v2/country?format=json&per_page=400",
+          "label": "api.worldbank.org · 2"
+        },
+        {
+          "url": "https://main.un.org/securitycouncil/en/content/current-members",
+          "label": "main.un.org · 3"
+        },
+        {
+          "url": "https://www.un.org/en/about-us/growth-in-un-membership"
+        }
+      ],
+      "oddOut": {
+        "country": "Germany",
+        "flag": "🇩🇪",
+        "value": "Exception"
+      },
+      "oddRule": true,
+      "comparisonPrompt": "Four were original UN members in 1945. Which is the odd one out?",
+      "comparisonResult": "India was a member before independence. Both German states joined in 1973.",
+      "reviewRule": "",
+      "clue": "Four were original UN members in 1945. Which is the odd one out?"
+    },
+    {
+      "type": "country-board",
+      "prompt": "Find up to 5 of 5 answers",
+      "answer": "Permanent members of the UN Security Council",
+      "questionNote": "",
+      "options": [],
+      "rows": [
+        [
+          "🇨🇳",
+          "China",
+          "1,412,914,090",
+          1
+        ],
+        [
+          "🇺🇸",
+          "United States",
+          "349,035,484",
+          2
+        ],
+        [
+          "🇷🇺",
+          "Russia",
+          "143,394,457",
+          3
+        ],
+        [
+          "🇬🇧",
+          "United Kingdom",
+          "69,931,528",
+          4
+        ],
+        [
+          "🇫🇷",
+          "France",
+          "66,746,398",
+          5
+        ]
+      ],
+      "source": "https://main.un.org/securitycouncil/en/content/current-members",
+      "attribution": "main.un.org",
+      "detail": "Ten other countries sit on the council at any given time, each for a two-year term. Countries are shown in order of projected 2026 population.",
+      "year": "",
+      "evidenceSources": [
+        {
+          "url": "https://ourworldindata.org/grapher/population-with-un-projections",
+          "label": "ourworldindata.org · 2"
+        }
+      ],
+      "boardLimit": 5,
+      "unrankedBoard": false,
+      "hideBoardValues": false,
+      "boardTitle": "Which five countries have permanent seats on the UN Security Council?",
+      "boardClues": [],
+      "boardContext": "",
+      "suggestions": "browse",
+      "completeGroup": true,
+      "askForDetail": [
+        "congo",
+        "korea",
+        "virgin islands"
+      ],
+      "clue": "Which five countries have permanent seats on the UN Security Council?",
+      "assistData": {
+        "geographySource": "https://unstats.un.org/unsd/methodology/m49/overview/",
+        "countries": {
+          "CN": {
+            "continent": "Asia"
+          },
+          "US": {
+            "continent": "North America"
+          },
+          "RU": {
+            "continent": "Europe"
+          },
+          "GB": {
+            "continent": "Europe"
+          },
+          "FR": {
+            "continent": "Europe"
+          }
+        }
+      }
+    },
+    {
+      "type": "ranking",
+      "prompt": "Order the countries by the location of their named UN office, north to south.",
+      "answer": "Order the countries by the location of their named UN office, north to south.",
+      "questionNote": "",
+      "options": [],
+      "rows": [
+        [
+          "🇦🇹",
+          "Austria · Vienna",
+          "About 48.2° N"
+        ],
+        [
+          "🇨🇭",
+          "Switzerland · Geneva",
+          "About 46.2° N"
+        ],
+        [
+          "🇺🇸",
+          "United States · New York",
+          "About 40.7° N"
+        ],
+        [
+          "🇰🇪",
+          "Kenya · Nairobi",
+          "About 1.3° S"
+        ]
+      ],
+      "source": "https://www.un.org/en/about-us/un-system",
+      "attribution": "un.org",
+      "detail": "These are the UN’s four main office cities, not necessarily the host country’s capital.",
+      "year": "",
+      "evidenceSources": [],
+      "rankingTitle": "",
+      "rankingDirection": "descending",
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "clue": "Order the countries by the location of their named UN office, north to south."
+    }
+  ],
+  "guessNames": [],
+  "aliases": {},
+  "reviewStatus": "Private trial; owner review pending",
+  "origin": "New sequence · World research",
+  "countryGames": {
+    "oddOneOut": {
+      "type": "odd-one-out",
+      "prompt": "Four were original UN members in 1945. Which is the odd one out?",
+      "answer": "Four were original UN members in 1945.",
+      "questionNote": "",
+      "options": [],
+      "rows": [
+        [
+          "🇲🇽",
+          "Mexico",
+          "Fits"
+        ],
+        [
+          "🇮🇳",
+          "India",
+          "Fits"
+        ],
+        [
+          "🇨🇦",
+          "Canada",
+          "Fits"
+        ],
+        [
+          "🇦🇺",
+          "Australia",
+          "Fits"
+        ]
+      ],
+      "source": "https://github.com/mledoze/countries",
+      "attribution": "github.com",
+      "detail": "India was a member before independence. Both German states joined in 1973.",
+      "year": "",
+      "evidenceSources": [
+        {
+          "url": "https://api.worldbank.org/v2/country?format=json&per_page=400",
+          "label": "api.worldbank.org · 2"
+        },
+        {
+          "url": "https://main.un.org/securitycouncil/en/content/current-members",
+          "label": "main.un.org · 3"
+        },
+        {
+          "url": "https://www.un.org/en/about-us/growth-in-un-membership"
+        }
+      ],
+      "oddOut": {
+        "country": "Germany",
+        "flag": "🇩🇪",
+        "value": "Exception"
+      },
+      "oddRule": true,
+      "comparisonPrompt": "Four were original UN members in 1945. Which is the odd one out?",
+      "comparisonResult": "India was a member before independence. Both German states joined in 1973.",
+      "reviewRule": "",
+      "clue": "Four were original UN members in 1945. Which is the odd one out?"
+    }
+  },
+  "countryAliases": {
+    "US": [
+      "U.S.",
+      "U.S.A.",
+      "U S of A",
+      "United States of America",
+      "USA"
+    ],
+    "GB": [
+      "U.K."
+    ],
+    "AE": [
+      "UAE",
+      "U.A.E.",
+      "Emirates"
+    ],
+    "KR": [
+      "ROK",
+      "S Korea",
+      "Republic of Korea"
+    ],
+    "KP": [
+      "DPRK",
+      "N Korea",
+      "D.P.R.K."
+    ],
+    "CN": [
+      "PRC",
+      "P.R.C."
+    ],
+    "CD": [
+      "D.R.C.",
+      "D.R. Congo",
+      "DRC",
+      "Congo Kinshasa",
+      "Democratic Republic of the Congo"
+    ],
+    "CG": [
+      "Congo Republic",
+      "Congo Brazzaville",
+      "Republic of Congo"
+    ],
+    "NL": [
+      "Holland",
+      "Netherlands"
+    ],
+    "NZ": [
+      "NZ",
+      "N.Z.",
+      "Aotearoa"
+    ],
+    "VN": [
+      "Viet Nam"
+    ],
+    "MM": [
+      "Burma"
+    ],
+    "BA": [
+      "Bosnia",
+      "Bosnia Herzegovina"
+    ],
+    "TL": [
+      "East Timor"
+    ],
+    "SZ": [
+      "Swaziland"
+    ],
+    "MK": [
+      "Macedonia",
+      "Republic of North Macedonia"
+    ],
+    "LA": [
+      "Lao PDR"
+    ],
+    "CZ": [
+      "Czech Republic",
+      "Czechia"
+    ],
+    "TT": [
+      "Trinidad and Tobago"
+    ],
+    "CF": [
+      "Central African Republic",
+      "C.A.R."
+    ],
+    "CI": [
+      "Côte d’Ivoire",
+      "Ivory Coast"
+    ],
+    "CV": [
+      "Cabo Verde"
+    ],
+    "DO": [
+      "Dominican Rep"
+    ],
+    "SA": [
+      "KSA"
+    ],
+    "ZA": [
+      "RSA"
+    ],
+    "BN": [
+      "Brunei Darussalam"
+    ],
+    "PG": [
+      "PNG"
+    ],
+    "TR": [
+      "Türkiye",
+      "Turkey"
+    ],
+    "KG": [
+      "Kyrgyz Republic"
+    ],
+    "TZ": [
+      "United Republic of Tanzania"
+    ],
+    "VA": [
+      "Holy See",
+      "Vatican"
+    ],
+    "BS": [
+      "Bahamas"
+    ],
+    "GM": [
+      "Gambia"
+    ],
+    "IE": [
+      "Republic of Ireland"
+    ],
+    "RU": [
+      "Russian Federation"
+    ]
+  }
+}

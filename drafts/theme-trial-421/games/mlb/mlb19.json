@@ -1,0 +1,297 @@
+{
+  "id": "LOCAL-THEMES-MLB19",
+  "revision": 1,
+  "gameFamily": "mlb",
+  "theme": "The Reds from 2016 to 2026",
+  "entity": "player",
+  "entities": "players",
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "Which batting stat do these numbers show over the 2016–2026 regular seasons combined for the Cincinnati Reds?",
+      "answer": "Walks",
+      "questionNote": "",
+      "options": [
+        "Walks",
+        "Strikeouts",
+        "Home runs",
+        "Stolen bases"
+      ],
+      "rows": [
+        [
+          "",
+          "Michael Lorenzen",
+          "7"
+        ],
+        [
+          "",
+          "Will Benson",
+          "112"
+        ],
+        [
+          "",
+          "Joey Votto",
+          "611"
+        ],
+        [
+          "",
+          "Tucker Barnhart",
+          "217"
+        ]
+      ],
+      "source": "https://statsapi.mlb.com/api/v1/stats?sportIds=1&gameType=R&limit=10000&playerPool=ALL&stats=byDateRange&group=hitting&startDate=2016-01-01&endDate=2026-12-31&teamId=113",
+      "attribution": "statsapi.mlb.com",
+      "detail": "Joey Votto had 611, compared with 7 for Michael Lorenzen. Patience and pitchers avoiding a dangerous hitter can both produce walks.",
+      "year": "2025–2026",
+      "evidenceSources": [],
+      "hideRows": false,
+      "clue": "Which batting stat do these numbers show over the 2016–2026 regular seasons combined for the Cincinnati Reds?"
+    },
+    {
+      "type": "choice",
+      "prompt": "Which pitching stat do these numbers show over the 2016–2026 regular seasons combined for the Cincinnati Reds?",
+      "answer": "Saves",
+      "questionNote": "",
+      "options": [
+        "Saves",
+        "Wins",
+        "Starts",
+        "Losses"
+      ],
+      "rows": [
+        [
+          "",
+          "Raisel Iglesias",
+          "106"
+        ],
+        [
+          "",
+          "Sam Moll",
+          "1"
+        ],
+        [
+          "",
+          "Lucas Sims",
+          "12"
+        ],
+        [
+          "",
+          "Justin Wilson",
+          "2"
+        ]
+      ],
+      "source": "https://statsapi.mlb.com/api/v1/stats?sportIds=1&gameType=R&limit=10000&playerPool=ALL&stats=byDateRange&group=pitching&startDate=2016-01-01&endDate=2026-12-31&teamId=113",
+      "attribution": "statsapi.mlb.com",
+      "detail": "Raisel Iglesias had 106, compared with 1 for Sam Moll. A reliever can finish a game without being credited with the win.",
+      "year": "2025–2026",
+      "evidenceSources": [],
+      "hideRows": false,
+      "clue": "Which pitching stat do these numbers show over the 2016–2026 regular seasons combined for the Cincinnati Reds?"
+    },
+    {
+      "type": "odd-one-out",
+      "prompt": "Who had the fewest strikeouts over the 2016–2026 regular seasons combined for the Cincinnati Reds?",
+      "answer": "Andrew Abbott",
+      "questionNote": "",
+      "options": [],
+      "rows": [
+        [
+          "",
+          "Luis Castillo",
+          "860"
+        ],
+        [
+          "",
+          "Hunter Greene",
+          "650"
+        ],
+        [
+          "",
+          "Tyler Mahle",
+          "637"
+        ],
+        [
+          "",
+          "Nick Lodolo",
+          "539"
+        ]
+      ],
+      "source": "https://statsapi.mlb.com/api/v1/stats?sportIds=1&gameType=R&limit=10000&playerPool=ALL&stats=byDateRange&group=pitching&startDate=2016-01-01&endDate=2026-12-31&teamId=113",
+      "attribution": "statsapi.mlb.com",
+      "detail": "Luis Castillo: 860; Hunter Greene: 650; Tyler Mahle: 637; Nick Lodolo: 539; Andrew Abbott: 514.",
+      "year": "2025–2026",
+      "evidenceSources": [],
+      "oddOut": {
+        "country": "Andrew Abbott",
+        "flag": "",
+        "value": "514"
+      },
+      "oddThreshold": true,
+      "comparisonPrompt": "Who had the fewest strikeouts over the 2016–2026 regular seasons combined for the Cincinnati Reds?",
+      "comparisonLabel": "Fewest",
+      "comparisonOrderLabel": "Highest to lowest",
+      "comparisonResult": "Luis Castillo: 860; Hunter Greene: 650; Tyler Mahle: 637; Nick Lodolo: 539; Andrew Abbott: 514.",
+      "clue": "Who had the fewest strikeouts over the 2016–2026 regular seasons combined for the Cincinnati Reds?"
+    },
+    {
+      "type": "ranking",
+      "prompt": "Rank these performances by wins over the 2016–2026 regular seasons combined for the Cincinnati Reds, most first.",
+      "answer": "Rank these performances by wins over the 2016–2026 regular seasons combined for the Cincinnati Reds, most first.",
+      "questionNote": "",
+      "options": [],
+      "rows": [
+        [
+          "",
+          "Luis Castillo",
+          "44"
+        ],
+        [
+          "",
+          "Alexis Díaz",
+          "18"
+        ],
+        [
+          "",
+          "Tony Santillan",
+          "9"
+        ],
+        [
+          "",
+          "Fernando Cruz",
+          "4"
+        ]
+      ],
+      "source": "https://statsapi.mlb.com/api/v1/stats?sportIds=1&gameType=R&limit=10000&playerPool=ALL&stats=byDateRange&group=pitching&startDate=2016-01-01&endDate=2026-12-31&teamId=113",
+      "attribution": "statsapi.mlb.com",
+      "detail": "Luis Castillo led this group with 44. Fernando Cruz had 4.",
+      "year": "",
+      "evidenceSources": [],
+      "rankingTitle": "",
+      "rankingDirection": "descending",
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "clue": "Rank these performances by wins over the 2016–2026 regular seasons combined for the Cincinnati Reds, most first."
+    },
+    {
+      "type": "country-board",
+      "prompt": "Find up to 5 of 10 answers",
+      "clue": "Name five of the top 10 players by home runs over the 2016–2026 regular seasons combined for the Cincinnati Reds.",
+      "answer": "Name five of the top 10 players by home runs over the 2016–2026 regular seasons combined for the Cincinnati Reds.",
+      "boardTitle": "Name five of the top 10 players by home runs over the 2016–2026 regular seasons combined for the Cincinnati Reds.",
+      "questionNote": "",
+      "rows": [
+        [
+          "",
+          "Eugenio Suárez",
+          "202",
+          1
+        ],
+        [
+          "",
+          "Joey Votto",
+          "164",
+          2
+        ],
+        [
+          "",
+          "Elly De La Cruz",
+          "90",
+          3
+        ],
+        [
+          "",
+          "Spencer Steer",
+          "82",
+          4
+        ],
+        [
+          "",
+          "Adam Duvall",
+          "79",
+          5
+        ],
+        [
+          "",
+          "Tyler Stephenson",
+          "78",
+          6
+        ],
+        [
+          "",
+          "Jesse Winker",
+          "66",
+          7
+        ],
+        [
+          "",
+          "Jonathan India",
+          "63",
+          8
+        ],
+        [
+          "",
+          "Scott Schebler",
+          "58",
+          9
+        ],
+        [
+          "",
+          "TJ Friedl",
+          "58",
+          9
+        ]
+      ],
+      "options": [],
+      "detail": "Eugenio Suárez led with 202. The last spot was 58; Scooter Gennett was next with 50.",
+      "year": "",
+      "boardLimit": 10,
+      "unrankedBoard": false,
+      "hideBoardValues": false,
+      "boardClues": [],
+      "boardContext": "",
+      "suggestions": "browse",
+      "askForDetail": [],
+      "source": "https://statsapi.mlb.com/api/v1/stats?sportIds=1&gameType=R&limit=10000&playerPool=ALL&stats=byDateRange&group=hitting&startDate=2016-01-01&endDate=2026-12-31&teamId=113",
+      "attribution": "statsapi.mlb.com",
+      "evidenceSources": []
+    }
+  ],
+  "guessNames": [
+    "Angel Sánchez",
+    "Billy Hamilton",
+    "Édgar González",
+    "Francisco Rodríguez",
+    "Jesús Sánchez",
+    "José Álvarez",
+    "José Suarez",
+    "Luis De Los Santos",
+    "Luis Marté",
+    "Miguel González",
+    "Ricardo Rodriguez"
+  ],
+  "aliases": {
+    "simpson": "chandler simpson",
+    "stewart": "sal stewart",
+    "harper": "bryce harper",
+    "turner": "trea turner",
+    "jose martinez": "jose a martinez",
+    "hamilton": "billy hamilton",
+    "howard": "ryan howard",
+    "graves": "danny graves",
+    "shaw": "jeff shaw",
+    "butler": "brett butler",
+    "murray": "eddie murray",
+    "nolan ryan": "nolan ryan jr",
+    "parker": "dave parker",
+    "dusty baker": "dusty baker jr"
+  },
+  "reviewStatus": "Private trial; owner review pending",
+  "origin": "New sequence · season tables",
+  "extraPhrases": [],
+  "literalAliases": {},
+  "$reviewCatalog": "catalogs/mlb.json"
+}

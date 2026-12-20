@@ -1,0 +1,530 @@
+{
+  "id": "LOCAL-COUNTRY39",
+  "revision": 3,
+  "gameFamily": "country",
+  "theme": "Farming Around the World",
+  "entity": "country",
+  "entities": "countries",
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "What do these numbers show for each country (2024)?",
+      "answer": "Cereal yield in kg per hectare",
+      "questionNote": "",
+      "options": [
+        "Cereal yield in kg per hectare",
+        "Annual income per person in dollars",
+        "Rail network in km",
+        "People per square km"
+      ],
+      "rows": [
+        [
+          "🇰🇪",
+          "Kenya",
+          "1,693"
+        ],
+        [
+          "🇻🇳",
+          "Vietnam",
+          "6,038"
+        ],
+        [
+          "🇧🇷",
+          "Brazil",
+          "5,003"
+        ],
+        [
+          "🇨🇴",
+          "Colombia",
+          "4,422"
+        ],
+        [
+          "🇪🇹",
+          "Ethiopia",
+          "2,632"
+        ],
+        [
+          "🇬🇹",
+          "Guatemala",
+          "2,238"
+        ],
+        [
+          "🇭🇳",
+          "Honduras",
+          "1,887"
+        ],
+        [
+          "🇨🇷",
+          "Costa Rica",
+          "3,807"
+        ]
+      ],
+      "source": "https://data.worldbank.org/indicator/AG.YLD.CREL.KG?end=2024&start=2024",
+      "attribution": "data.worldbank.org",
+      "detail": "Vietnam has the highest figure in this sample; Kenya has the lowest. harvest per unit of farmland, which favors intensive farming.",
+      "year": "2024",
+      "evidenceSources": [],
+      "hideRows": false,
+      "clueSample": true,
+      "clue": "What do these numbers show for each country (2024)?",
+      "visibleRows": 4
+    },
+    {
+      "type": "choice",
+      "prompt": "What do these numbers show for each country (2024)?",
+      "answer": "Land used for agriculture",
+      "questionNote": "",
+      "options": [
+        "Land used for agriculture",
+        "Forest cover",
+        "Workers in manufacturing",
+        "People under 15"
+      ],
+      "rows": [
+        [
+          "🇧🇷",
+          "Brazil",
+          "28.4%"
+        ],
+        [
+          "🇰🇪",
+          "Kenya",
+          "50.0%"
+        ],
+        [
+          "🇻🇳",
+          "Vietnam",
+          "39.2%"
+        ],
+        [
+          "🇨🇴",
+          "Colombia",
+          "36.5%"
+        ],
+        [
+          "🇪🇹",
+          "Ethiopia",
+          "34.3%"
+        ],
+        [
+          "🇬🇹",
+          "Guatemala",
+          "46.0%"
+        ],
+        [
+          "🇭🇳",
+          "Honduras",
+          "28.5%"
+        ],
+        [
+          "🇨🇷",
+          "Costa Rica",
+          "31.4%"
+        ]
+      ],
+      "source": "https://data.worldbank.org/indicator/AG.LND.AGRI.ZS?end=2024&start=2024",
+      "attribution": "data.worldbank.org",
+      "detail": "Kenya has the highest figure in this sample; Brazil has the lowest. pasture as well as land planted with crops.",
+      "year": "2024",
+      "evidenceSources": [],
+      "hideRows": false,
+      "clueSample": true,
+      "clue": "What do these numbers show for each country (2024)?",
+      "visibleRows": 4
+    },
+    {
+      "type": "odd-one-out",
+      "prompt": "Four have their national capital between the tropics. Which is the odd one out?",
+      "answer": "Four have their national capital between the tropics.",
+      "questionNote": "",
+      "options": [],
+      "rows": [
+        [
+          "🇹🇭",
+          "Thailand",
+          "Tropical"
+        ],
+        [
+          "🇵🇭",
+          "Philippines",
+          "Tropical"
+        ],
+        [
+          "🇳🇬",
+          "Nigeria",
+          "Tropical"
+        ],
+        [
+          "🇰🇪",
+          "Kenya",
+          "Tropical"
+        ]
+      ],
+      "source": "https://api.worldbank.org/v2/country?format=json&per_page=400",
+      "attribution": "api.worldbank.org",
+      "detail": "The Tropic of Cancer crosses Egypt, but Cairo lies well to its north. Nairobi is just south of the equator.",
+      "year": "",
+      "evidenceSources": [],
+      "oddOut": {
+        "country": "Egypt",
+        "flag": "🇪🇬",
+        "value": "North of the tropics"
+      },
+      "oddRule": true,
+      "comparisonPrompt": "Four have their national capital between the tropics. Which is the odd one out?",
+      "comparisonResult": "The Tropic of Cancer crosses Egypt, but Cairo lies well to its north. Nairobi is just south of the equator.",
+      "reviewRule": "",
+      "clue": "Four have their national capital between the tropics. Which is the odd one out?"
+    },
+    {
+      "type": "country-board",
+      "prompt": "Find up to 5 of 10 answers",
+      "answer": "Which countries harvested the most grain by weight in 2024?",
+      "questionNote": "",
+      "options": [],
+      "rows": [
+        [
+          "🇨🇳",
+          "China",
+          "651,355,743 tonnes",
+          1
+        ],
+        [
+          "🇺🇸",
+          "United States",
+          "454,987,916 tonnes",
+          2
+        ],
+        [
+          "🇮🇳",
+          "India",
+          "391,123,858 tonnes",
+          3
+        ],
+        [
+          "🇧🇷",
+          "Brazil",
+          "138,980,899 tonnes",
+          4
+        ],
+        [
+          "🇷🇺",
+          "Russia",
+          "120,400,172 tonnes",
+          5
+        ],
+        [
+          "🇦🇷",
+          "Argentina",
+          "85,727,346 tonnes",
+          6
+        ],
+        [
+          "🇮🇩",
+          "Indonesia",
+          "68,281,639 tonnes",
+          7
+        ],
+        [
+          "🇧🇩",
+          "Bangladesh",
+          "66,347,851 tonnes",
+          8
+        ],
+        [
+          "🇨🇦",
+          "Canada",
+          "63,660,405 tonnes",
+          9
+        ],
+        [
+          "🇵🇰",
+          "Pakistan",
+          "55,933,133 tonnes",
+          10
+        ]
+      ],
+      "source": "https://data.worldbank.org/indicator/AG.PRD.CREL.MT?end=2024&start=2024",
+      "attribution": "data.worldbank.org",
+      "detail": "Rice, wheat and corn all count. A tonne of grain counts the same regardless of crop. Ukraine is next on this list.",
+      "year": "2024",
+      "evidenceSources": [],
+      "boardLimit": 10,
+      "unrankedBoard": false,
+      "hideBoardValues": false,
+      "boardTitle": "Name five of the ten countries that harvested the most grain by weight in 2024.",
+      "boardClues": [],
+      "boardContext": "",
+      "suggestions": "browse",
+      "yearInTitle": true,
+      "askForDetail": [
+        "congo",
+        "korea",
+        "virgin islands"
+      ],
+      "clue": "Name five of the ten countries that harvested the most grain by weight in 2024.",
+      "assistData": {
+        "geographySource": "https://unstats.un.org/unsd/methodology/m49/overview/",
+        "countries": {
+          "CN": {
+            "continent": "Asia"
+          },
+          "US": {
+            "continent": "North America"
+          },
+          "IN": {
+            "continent": "Asia"
+          },
+          "BR": {
+            "continent": "South America"
+          },
+          "RU": {
+            "continent": "Europe"
+          },
+          "AR": {
+            "continent": "South America"
+          },
+          "ID": {
+            "continent": "Asia"
+          },
+          "BD": {
+            "continent": "Asia"
+          },
+          "CA": {
+            "continent": "North America"
+          },
+          "PK": {
+            "continent": "Asia"
+          }
+        }
+      }
+    },
+    {
+      "type": "ranking",
+      "prompt": "Rank the countries by the share of workers in agriculture in 2025, highest first.",
+      "answer": "Share of workers in agriculture",
+      "questionNote": "",
+      "options": [],
+      "rows": [
+        [
+          "🇪🇹",
+          "Ethiopia",
+          "60.1%"
+        ],
+        [
+          "🇻🇳",
+          "Vietnam",
+          "25.0%"
+        ],
+        [
+          "🇲🇽",
+          "Mexico",
+          "11.4%"
+        ],
+        [
+          "🇦🇺",
+          "Australia",
+          "2.2%"
+        ]
+      ],
+      "source": "https://data.worldbank.org/indicator/SL.AGR.EMPL.ZS?end=2025&start=2025",
+      "attribution": "data.worldbank.org",
+      "detail": "A large grain harvest doesn’t always take a large workforce. Mechanized farms can cover huge areas with relatively few people.",
+      "year": "",
+      "evidenceSources": [],
+      "rankingTitle": "Share of workers in agriculture",
+      "rankingDirection": "descending",
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "clue": "Rank the countries by the share of workers in agriculture in 2025, highest first."
+    }
+  ],
+  "guessNames": [],
+  "aliases": {},
+  "reviewStatus": "Private trial; owner review pending",
+  "origin": "New sequence · World research",
+  "countryGames": {
+    "oddOneOut": {
+      "type": "odd-one-out",
+      "prompt": "Four were among the ten largest coffee producers in FAO’s 2024 totals. Which wasn’t?",
+      "answer": "Egypt",
+      "questionNote": "",
+      "options": [],
+      "rows": [
+        [
+          "🇧🇷",
+          "Brazil",
+          "Fits"
+        ],
+        [
+          "🇨🇴",
+          "Colombia",
+          "Fits"
+        ],
+        [
+          "🇻🇳",
+          "Vietnam",
+          "Fits"
+        ],
+        [
+          "🇪🇹",
+          "Ethiopia",
+          "Fits"
+        ]
+      ],
+      "source": "https://www.fao.org/faostat/en/#data/QCL",
+      "attribution": "fao.org",
+      "detail": "Brazil, Colombia, Vietnam and Ethiopia were all major coffee producers. Egypt was not among the top ten.",
+      "year": "",
+      "evidenceSources": [],
+      "oddOut": {
+        "country": "Egypt",
+        "flag": "🇪🇬",
+        "value": "Exception"
+      },
+      "oddRule": true,
+      "comparisonPrompt": "Four were among the ten largest coffee producers in FAO’s 2024 totals. Which wasn’t?",
+      "comparisonResult": "Brazil, Colombia, Vietnam and Ethiopia were all major coffee producers. Egypt was not among the top ten.",
+      "reviewRule": "",
+      "clue": "Four were among the ten largest coffee producers in FAO’s 2024 totals. Which wasn’t?"
+    }
+  },
+  "countryAliases": {
+    "US": [
+      "U.S.",
+      "U.S.A.",
+      "U S of A",
+      "United States of America",
+      "USA"
+    ],
+    "GB": [
+      "U.K."
+    ],
+    "AE": [
+      "UAE",
+      "U.A.E.",
+      "Emirates"
+    ],
+    "KR": [
+      "ROK",
+      "S Korea",
+      "Republic of Korea"
+    ],
+    "KP": [
+      "DPRK",
+      "N Korea",
+      "D.P.R.K."
+    ],
+    "CN": [
+      "PRC",
+      "P.R.C."
+    ],
+    "CD": [
+      "D.R.C.",
+      "D.R. Congo",
+      "DRC",
+      "Congo Kinshasa",
+      "Democratic Republic of the Congo"
+    ],
+    "CG": [
+      "Congo Republic",
+      "Congo Brazzaville",
+      "Republic of Congo"
+    ],
+    "NL": [
+      "Holland",
+      "Netherlands"
+    ],
+    "NZ": [
+      "NZ",
+      "N.Z.",
+      "Aotearoa"
+    ],
+    "VN": [
+      "Viet Nam"
+    ],
+    "MM": [
+      "Burma"
+    ],
+    "BA": [
+      "Bosnia",
+      "Bosnia Herzegovina"
+    ],
+    "TL": [
+      "East Timor"
+    ],
+    "SZ": [
+      "Swaziland"
+    ],
+    "MK": [
+      "Macedonia",
+      "Republic of North Macedonia"
+    ],
+    "LA": [
+      "Lao PDR"
+    ],
+    "CZ": [
+      "Czech Republic",
+      "Czechia"
+    ],
+    "TT": [
+      "Trinidad and Tobago"
+    ],
+    "CF": [
+      "Central African Republic",
+      "C.A.R."
+    ],
+    "CI": [
+      "Côte d’Ivoire",
+      "Ivory Coast"
+    ],
+    "CV": [
+      "Cabo Verde"
+    ],
+    "DO": [
+      "Dominican Rep"
+    ],
+    "SA": [
+      "KSA"
+    ],
+    "ZA": [
+      "RSA"
+    ],
+    "BN": [
+      "Brunei Darussalam"
+    ],
+    "PG": [
+      "PNG"
+    ],
+    "TR": [
+      "Türkiye",
+      "Turkey"
+    ],
+    "KG": [
+      "Kyrgyz Republic"
+    ],
+    "TZ": [
+      "United Republic of Tanzania"
+    ],
+    "VA": [
+      "Holy See",
+      "Vatican"
+    ],
+    "BS": [
+      "Bahamas"
+    ],
+    "GM": [
+      "Gambia"
+    ],
+    "IE": [
+      "Republic of Ireland"
+    ],
+    "RU": [
+      "Russian Federation"
+    ]
+  }
+}

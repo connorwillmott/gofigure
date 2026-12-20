@@ -1,0 +1,297 @@
+{
+  "id": "LOCAL-THEMES-MLB35",
+  "revision": 1,
+  "gameFamily": "mlb",
+  "theme": "The Giants from 2016 to 2026",
+  "entity": "player",
+  "entities": "players",
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "Which batting stat do these numbers show over the 2016–2026 regular seasons combined for the San Francisco Giants?",
+      "answer": "Home runs",
+      "questionNote": "",
+      "options": [
+        "Home runs",
+        "Stolen bases",
+        "Doubles",
+        "Walks"
+      ],
+      "rows": [
+        [
+          "",
+          "Hunter Pence",
+          "32"
+        ],
+        [
+          "",
+          "Mike Yastrzemski",
+          "114"
+        ],
+        [
+          "",
+          "Matt Chapman",
+          "55"
+        ],
+        [
+          "",
+          "Gorkys Hernández",
+          "17"
+        ]
+      ],
+      "source": "https://statsapi.mlb.com/api/v1/stats?sportIds=1&gameType=R&limit=10000&playerPool=ALL&stats=byDateRange&group=hitting&startDate=2016-01-01&endDate=2026-12-31&teamId=137",
+      "attribution": "statsapi.mlb.com",
+      "detail": "Mike Yastrzemski had 114, compared with 17 for Gorkys Hernández. All four totals use the same measure and scope.",
+      "year": "2025–2026",
+      "evidenceSources": [],
+      "hideRows": false,
+      "clue": "Which batting stat do these numbers show over the 2016–2026 regular seasons combined for the San Francisco Giants?"
+    },
+    {
+      "type": "choice",
+      "prompt": "Which pitching stat do these numbers show over the 2016–2026 regular seasons combined for the San Francisco Giants?",
+      "answer": "Saves",
+      "questionNote": "",
+      "options": [
+        "Saves",
+        "Wins",
+        "Starts",
+        "Losses"
+      ],
+      "rows": [
+        [
+          "",
+          "Reyes Moronta",
+          "1"
+        ],
+        [
+          "",
+          "Cory Gearrin",
+          "4"
+        ],
+        [
+          "",
+          "Hunter Strickland",
+          "18"
+        ],
+        [
+          "",
+          "Camilo Doval",
+          "107"
+        ]
+      ],
+      "source": "https://statsapi.mlb.com/api/v1/stats?sportIds=1&gameType=R&limit=10000&playerPool=ALL&stats=byDateRange&group=pitching&startDate=2016-01-01&endDate=2026-12-31&teamId=137",
+      "attribution": "statsapi.mlb.com",
+      "detail": "Camilo Doval had 107, compared with 1 for Reyes Moronta. A reliever can finish a game without being credited with the win.",
+      "year": "2025–2026",
+      "evidenceSources": [],
+      "hideRows": false,
+      "clue": "Which pitching stat do these numbers show over the 2016–2026 regular seasons combined for the San Francisco Giants?"
+    },
+    {
+      "type": "odd-one-out",
+      "prompt": "Who had the fewest strikeouts over the 2016–2026 regular seasons combined for the San Francisco Giants?",
+      "answer": "Alex Wood",
+      "questionNote": "",
+      "options": [],
+      "rows": [
+        [
+          "",
+          "Logan Webb",
+          "1,128"
+        ],
+        [
+          "",
+          "Madison Bumgarner",
+          "664"
+        ],
+        [
+          "",
+          "Jeff Samardzija",
+          "548"
+        ],
+        [
+          "",
+          "Johnny Cueto",
+          "539"
+        ]
+      ],
+      "source": "https://statsapi.mlb.com/api/v1/stats?sportIds=1&gameType=R&limit=10000&playerPool=ALL&stats=byDateRange&group=pitching&startDate=2016-01-01&endDate=2026-12-31&teamId=137",
+      "attribution": "statsapi.mlb.com",
+      "detail": "Logan Webb: 1,128; Madison Bumgarner: 664; Jeff Samardzija: 548; Johnny Cueto: 539; Alex Wood: 357.",
+      "year": "2025–2026",
+      "evidenceSources": [],
+      "oddOut": {
+        "country": "Alex Wood",
+        "flag": "",
+        "value": "357"
+      },
+      "oddThreshold": true,
+      "comparisonPrompt": "Who had the fewest strikeouts over the 2016–2026 regular seasons combined for the San Francisco Giants?",
+      "comparisonLabel": "Fewest",
+      "comparisonOrderLabel": "Highest to lowest",
+      "comparisonResult": "Logan Webb: 1,128; Madison Bumgarner: 664; Jeff Samardzija: 548; Johnny Cueto: 539; Alex Wood: 357.",
+      "clue": "Who had the fewest strikeouts over the 2016–2026 regular seasons combined for the San Francisco Giants?"
+    },
+    {
+      "type": "ranking",
+      "prompt": "Rank these performances by wins over the 2016–2026 regular seasons combined for the San Francisco Giants, most first.",
+      "answer": "Rank these performances by wins over the 2016–2026 regular seasons combined for the San Francisco Giants, most first.",
+      "questionNote": "",
+      "options": [],
+      "rows": [
+        [
+          "",
+          "Logan Webb",
+          "78"
+        ],
+        [
+          "",
+          "Tony Watson",
+          "11"
+        ],
+        [
+          "",
+          "Dominic Leone",
+          "8"
+        ],
+        [
+          "",
+          "George Kontos",
+          "3"
+        ]
+      ],
+      "source": "https://statsapi.mlb.com/api/v1/stats?sportIds=1&gameType=R&limit=10000&playerPool=ALL&stats=byDateRange&group=pitching&startDate=2016-01-01&endDate=2026-12-31&teamId=137",
+      "attribution": "statsapi.mlb.com",
+      "detail": "Logan Webb led this group with 78. George Kontos had 3.",
+      "year": "",
+      "evidenceSources": [],
+      "rankingTitle": "",
+      "rankingDirection": "descending",
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "clue": "Rank these performances by wins over the 2016–2026 regular seasons combined for the San Francisco Giants, most first."
+    },
+    {
+      "type": "country-board",
+      "prompt": "Find up to 5 of 10 answers",
+      "clue": "Name five of the top 10 players by hits over the 2016–2026 regular seasons combined for the San Francisco Giants.",
+      "answer": "Name five of the top 10 players by hits over the 2016–2026 regular seasons combined for the San Francisco Giants.",
+      "boardTitle": "Name five of the top 10 players by hits over the 2016–2026 regular seasons combined for the San Francisco Giants.",
+      "questionNote": "",
+      "rows": [
+        [
+          "",
+          "Brandon Crawford",
+          "869",
+          1
+        ],
+        [
+          "",
+          "Brandon Belt",
+          "654",
+          2
+        ],
+        [
+          "",
+          "Buster Posey",
+          "650",
+          3
+        ],
+        [
+          "",
+          "Mike Yastrzemski",
+          "617",
+          4
+        ],
+        [
+          "",
+          "Wilmer Flores",
+          "535",
+          5
+        ],
+        [
+          "",
+          "Joe Panik",
+          "430",
+          6
+        ],
+        [
+          "",
+          "Evan Longoria",
+          "412",
+          7
+        ],
+        [
+          "",
+          "Heliot Ramos",
+          "375",
+          8
+        ],
+        [
+          "",
+          "Thairo Estrada",
+          "373",
+          9
+        ],
+        [
+          "",
+          "Austin Slater",
+          "354",
+          10
+        ]
+      ],
+      "options": [],
+      "detail": "Brandon Crawford led with 869. The last spot was 354; LaMonte Wade Jr. was next with 350.",
+      "year": "",
+      "boardLimit": 10,
+      "unrankedBoard": false,
+      "hideBoardValues": false,
+      "boardClues": [],
+      "boardContext": "",
+      "suggestions": "browse",
+      "askForDetail": [],
+      "source": "https://statsapi.mlb.com/api/v1/stats?sportIds=1&gameType=R&limit=10000&playerPool=ALL&stats=byDateRange&group=hitting&startDate=2016-01-01&endDate=2026-12-31&teamId=137",
+      "attribution": "statsapi.mlb.com",
+      "evidenceSources": []
+    }
+  ],
+  "guessNames": [
+    "Angel Sánchez",
+    "Billy Hamilton",
+    "Édgar González",
+    "Francisco Rodríguez",
+    "Jesús Sánchez",
+    "José Álvarez",
+    "José Suarez",
+    "Luis De Los Santos",
+    "Luis Marté",
+    "Miguel González",
+    "Ricardo Rodriguez"
+  ],
+  "aliases": {
+    "simpson": "chandler simpson",
+    "stewart": "sal stewart",
+    "harper": "bryce harper",
+    "turner": "trea turner",
+    "jose martinez": "jose a martinez",
+    "hamilton": "billy hamilton",
+    "howard": "ryan howard",
+    "graves": "danny graves",
+    "shaw": "jeff shaw",
+    "butler": "brett butler",
+    "murray": "eddie murray",
+    "nolan ryan": "nolan ryan jr",
+    "parker": "dave parker",
+    "dusty baker": "dusty baker jr"
+  },
+  "reviewStatus": "Private trial; owner review pending",
+  "origin": "New sequence · season tables",
+  "extraPhrases": [],
+  "literalAliases": {},
+  "$reviewCatalog": "catalogs/mlb.json"
+}

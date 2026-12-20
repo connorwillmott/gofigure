@@ -1,0 +1,308 @@
+{
+  "id": "LOCAL-THEMES-MLB74",
+  "revision": 1,
+  "gameFamily": "mlb",
+  "theme": "Hall of Fame Hitters",
+  "entity": "player",
+  "entities": "players",
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "Which batting stat do these numbers show over their MLB regular-season careers, through 2026?",
+      "answer": "Walks",
+      "questionNote": "",
+      "options": [
+        "Walks",
+        "Strikeouts",
+        "Home runs",
+        "Stolen bases"
+      ],
+      "rows": [
+        [
+          "",
+          "Ichiro Suzuki",
+          "647"
+        ],
+        [
+          "",
+          "Babe Ruth",
+          "2,062"
+        ],
+        [
+          "",
+          "Frank Robinson",
+          "1,420"
+        ],
+        [
+          "",
+          "Cal Ripken Jr.",
+          "1,129"
+        ]
+      ],
+      "source": "https://statsapi.mlb.com/api/v1/stats?sportIds=1&gameType=R&limit=10000&playerPool=ALL&stats=career&group=hitting",
+      "attribution": "statsapi.mlb.com",
+      "detail": "Babe Ruth had 2,062, compared with 647 for Ichiro Suzuki. Patience and pitchers avoiding a dangerous hitter can both produce walks.",
+      "year": "2025–2026",
+      "evidenceSources": [],
+      "hideRows": false,
+      "clue": "Which batting stat do these numbers show over their MLB regular-season careers, through 2026?"
+    },
+    {
+      "type": "choice",
+      "prompt": "Which batting stat do these numbers show over their MLB regular-season careers, through 2026?",
+      "answer": "Hits",
+      "questionNote": "",
+      "options": [
+        "Hits",
+        "Runs scored",
+        "Runs batted in",
+        "Walks"
+      ],
+      "rows": [
+        [
+          "",
+          "Todd Helton",
+          "2,519"
+        ],
+        [
+          "",
+          "Frank Robinson",
+          "2,943"
+        ],
+        [
+          "",
+          "Derek Jeter",
+          "3,465"
+        ],
+        [
+          "",
+          "Andruw Jones",
+          "1,933"
+        ]
+      ],
+      "source": "https://statsapi.mlb.com/api/v1/stats?sportIds=1&gameType=R&limit=10000&playerPool=ALL&stats=career&group=hitting",
+      "attribution": "statsapi.mlb.com",
+      "detail": "Derek Jeter had 3,465, compared with 1,933 for Andruw Jones. All four totals use the same measure and scope.",
+      "year": "2025–2026",
+      "evidenceSources": [],
+      "hideRows": false,
+      "clue": "Which batting stat do these numbers show over their MLB regular-season careers, through 2026?"
+    },
+    {
+      "type": "odd-one-out",
+      "prompt": "Who had the fewest home runs over their MLB regular-season careers, through 2026?",
+      "answer": "Frank Thomas",
+      "questionNote": "",
+      "options": [],
+      "rows": [
+        [
+          "",
+          "Babe Ruth",
+          "714"
+        ],
+        [
+          "",
+          "Frank Robinson",
+          "586"
+        ],
+        [
+          "",
+          "Mickey Mantle",
+          "536"
+        ],
+        [
+          "",
+          "Jimmie Foxx",
+          "534"
+        ]
+      ],
+      "source": "https://statsapi.mlb.com/api/v1/stats?sportIds=1&gameType=R&limit=10000&playerPool=ALL&stats=career&group=hitting",
+      "attribution": "statsapi.mlb.com",
+      "detail": "Babe Ruth: 714; Frank Robinson: 586; Mickey Mantle: 536; Jimmie Foxx: 534; Frank Thomas: 521.",
+      "year": "2025–2026",
+      "evidenceSources": [],
+      "oddOut": {
+        "country": "Frank Thomas",
+        "flag": "",
+        "value": "521"
+      },
+      "oddThreshold": true,
+      "comparisonPrompt": "Who had the fewest home runs over their MLB regular-season careers, through 2026?",
+      "comparisonLabel": "Fewest",
+      "comparisonOrderLabel": "Highest to lowest",
+      "comparisonResult": "Babe Ruth: 714; Frank Robinson: 586; Mickey Mantle: 536; Jimmie Foxx: 534; Frank Thomas: 521.",
+      "clue": "Who had the fewest home runs over their MLB regular-season careers, through 2026?"
+    },
+    {
+      "type": "ranking",
+      "prompt": "Rank these performances by games played over their MLB regular-season careers, through 2026, most first.",
+      "answer": "Rank these performances by games played over their MLB regular-season careers, through 2026, most first.",
+      "questionNote": "",
+      "options": [],
+      "rows": [
+        [
+          "",
+          "Eddie Murray",
+          "3,026"
+        ],
+        [
+          "",
+          "Willie McCovey",
+          "2,588"
+        ],
+        [
+          "",
+          "Eddie Mathews",
+          "2,391"
+        ],
+        [
+          "",
+          "Andruw Jones",
+          "2,196"
+        ]
+      ],
+      "source": "https://statsapi.mlb.com/api/v1/stats?sportIds=1&gameType=R&limit=10000&playerPool=ALL&stats=career&group=hitting",
+      "attribution": "statsapi.mlb.com",
+      "detail": "Eddie Murray led this group with 3,026. Andruw Jones had 2,196.",
+      "year": "",
+      "evidenceSources": [],
+      "rankingTitle": "",
+      "rankingDirection": "descending",
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "clue": "Rank these performances by games played over their MLB regular-season careers, through 2026, most first."
+    },
+    {
+      "type": "country-board",
+      "prompt": "Find up to 5 of 10 answers",
+      "clue": "Name five of the top 10 players by home runs over their MLB regular-season careers, through 2026 among Hall of Famers.",
+      "answer": "Name five of the top 10 players by home runs over their MLB regular-season careers, through 2026 among Hall of Famers.",
+      "boardTitle": "Name five of the top 10 players by home runs over their MLB regular-season careers, through 2026 among Hall of Famers.",
+      "questionNote": "",
+      "rows": [
+        [
+          "",
+          "Hank Aaron",
+          "755",
+          1
+        ],
+        [
+          "",
+          "Babe Ruth",
+          "714",
+          2
+        ],
+        [
+          "",
+          "Willie Mays",
+          "660",
+          3
+        ],
+        [
+          "",
+          "Ken Griffey Jr.",
+          "630",
+          4
+        ],
+        [
+          "",
+          "Jim Thome",
+          "612",
+          5
+        ],
+        [
+          "",
+          "Frank Robinson",
+          "586",
+          6
+        ],
+        [
+          "",
+          "Harmon Killebrew",
+          "573",
+          7
+        ],
+        [
+          "",
+          "Reggie Jackson",
+          "563",
+          8
+        ],
+        [
+          "",
+          "Mike Schmidt",
+          "548",
+          9
+        ],
+        [
+          "",
+          "David Ortiz",
+          "541",
+          10
+        ]
+      ],
+      "options": [],
+      "detail": "Hank Aaron led with 755. The last spot was 541; Mickey Mantle was next with 536.",
+      "year": "",
+      "boardLimit": 10,
+      "unrankedBoard": false,
+      "hideBoardValues": false,
+      "boardClues": [],
+      "boardContext": "",
+      "suggestions": "browse",
+      "askForDetail": [],
+      "source": "https://statsapi.mlb.com/api/v1/stats?sportIds=1&gameType=R&limit=10000&playerPool=ALL&stats=career&group=hitting",
+      "attribution": "statsapi.mlb.com",
+      "evidenceSources": []
+    }
+  ],
+  "guessNames": [
+    "Angel Sánchez",
+    "Babe Ruth",
+    "Billy Hamilton",
+    "Eddie Mathews",
+    "Édgar González",
+    "Ernie Banks",
+    "Francisco Rodríguez",
+    "Frank Robinson",
+    "Hank Aaron",
+    "Harmon Killebrew",
+    "Jesús Sánchez",
+    "Jimmie Foxx",
+    "José Álvarez",
+    "José Suarez",
+    "Luis De Los Santos",
+    "Luis Marté",
+    "Mickey Mantle",
+    "Miguel González",
+    "Ricardo Rodriguez",
+    "Ted Williams",
+    "Willie Mays",
+    "Willie McCovey"
+  ],
+  "aliases": {
+    "simpson": "chandler simpson",
+    "stewart": "sal stewart",
+    "harper": "bryce harper",
+    "turner": "trea turner",
+    "jose martinez": "jose a martinez",
+    "hamilton": "billy hamilton",
+    "howard": "ryan howard",
+    "graves": "danny graves",
+    "shaw": "jeff shaw",
+    "butler": "brett butler",
+    "murray": "eddie murray",
+    "nolan ryan": "nolan ryan jr",
+    "parker": "dave parker",
+    "dusty baker": "dusty baker jr"
+  },
+  "reviewStatus": "Private trial; owner review pending",
+  "origin": "New sequence · season tables",
+  "extraPhrases": [],
+  "literalAliases": {},
+  "$reviewCatalog": "catalogs/mlb.json"
+}

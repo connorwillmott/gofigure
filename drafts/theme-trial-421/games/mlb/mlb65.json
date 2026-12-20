@@ -1,0 +1,305 @@
+{
+  "id": "LOCAL-THEMES-MLB65",
+  "revision": 1,
+  "gameFamily": "mlb",
+  "theme": "The Giants from 2006 to 2016",
+  "entity": "player",
+  "entities": "players",
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "Which batting stat do these numbers show over the 2006–2016 regular seasons combined for the San Francisco Giants?",
+      "answer": "Home runs",
+      "questionNote": "",
+      "options": [
+        "Home runs",
+        "Stolen bases",
+        "Doubles",
+        "Walks"
+      ],
+      "rows": [
+        [
+          "",
+          "Nate Schierholtz",
+          "23"
+        ],
+        [
+          "",
+          "Buster Posey",
+          "116"
+        ],
+        [
+          "",
+          "Aaron Rowand",
+          "43"
+        ],
+        [
+          "",
+          "Joaquin Arias",
+          "7"
+        ]
+      ],
+      "source": "https://statsapi.mlb.com/api/v1/stats?sportIds=1&gameType=R&limit=10000&playerPool=ALL&stats=byDateRange&group=hitting&startDate=2006-01-01&endDate=2016-12-31&teamId=137",
+      "attribution": "statsapi.mlb.com",
+      "detail": "Buster Posey had 116, compared with 7 for Joaquin Arias. All four totals use the same measure and scope.",
+      "year": "2025–2026",
+      "evidenceSources": [],
+      "hideRows": false,
+      "clue": "Which batting stat do these numbers show over the 2006–2016 regular seasons combined for the San Francisco Giants?"
+    },
+    {
+      "type": "choice",
+      "prompt": "Which pitching stat do these numbers show over the 2006–2016 regular seasons combined for the San Francisco Giants?",
+      "answer": "Saves",
+      "questionNote": "",
+      "options": [
+        "Saves",
+        "Wins",
+        "Starts",
+        "Losses"
+      ],
+      "rows": [
+        [
+          "",
+          "Tim Lincecum",
+          "1"
+        ],
+        [
+          "",
+          "Brian Wilson",
+          "171"
+        ],
+        [
+          "",
+          "Guillermo Mota",
+          "2"
+        ],
+        [
+          "",
+          "Javier López",
+          "10"
+        ]
+      ],
+      "source": "https://statsapi.mlb.com/api/v1/stats?sportIds=1&gameType=R&limit=10000&playerPool=ALL&stats=byDateRange&group=pitching&startDate=2006-01-01&endDate=2016-12-31&teamId=137",
+      "attribution": "statsapi.mlb.com",
+      "detail": "Brian Wilson had 171, compared with 1 for Tim Lincecum. A reliever can finish a game without being credited with the win.",
+      "year": "2025–2026",
+      "evidenceSources": [],
+      "hideRows": false,
+      "clue": "Which pitching stat do these numbers show over the 2006–2016 regular seasons combined for the San Francisco Giants?"
+    },
+    {
+      "type": "odd-one-out",
+      "prompt": "Who had the fewest strikeouts over the 2006–2016 regular seasons combined for the San Francisco Giants?",
+      "answer": "Jonathan Sánchez",
+      "questionNote": "",
+      "options": [],
+      "rows": [
+        [
+          "",
+          "Tim Lincecum",
+          "1,704"
+        ],
+        [
+          "",
+          "Matt Cain",
+          "1,589"
+        ],
+        [
+          "",
+          "Madison Bumgarner",
+          "1,381"
+        ],
+        [
+          "",
+          "Barry Zito",
+          "787"
+        ]
+      ],
+      "source": "https://statsapi.mlb.com/api/v1/stats?sportIds=1&gameType=R&limit=10000&playerPool=ALL&stats=byDateRange&group=pitching&startDate=2006-01-01&endDate=2016-12-31&teamId=137",
+      "attribution": "statsapi.mlb.com",
+      "detail": "Tim Lincecum: 1,704; Matt Cain: 1,589; Madison Bumgarner: 1,381; Barry Zito: 787; Jonathan Sánchez: 736.",
+      "year": "2025–2026",
+      "evidenceSources": [],
+      "oddOut": {
+        "country": "Jonathan Sánchez",
+        "flag": "",
+        "value": "736"
+      },
+      "oddThreshold": true,
+      "comparisonPrompt": "Who had the fewest strikeouts over the 2006–2016 regular seasons combined for the San Francisco Giants?",
+      "comparisonLabel": "Fewest",
+      "comparisonOrderLabel": "Highest to lowest",
+      "comparisonResult": "Tim Lincecum: 1,704; Matt Cain: 1,589; Madison Bumgarner: 1,381; Barry Zito: 787; Jonathan Sánchez: 736.",
+      "clue": "Who had the fewest strikeouts over the 2006–2016 regular seasons combined for the San Francisco Giants?"
+    },
+    {
+      "type": "ranking",
+      "prompt": "Rank these performances by wins over the 2006–2016 regular seasons combined for the San Francisco Giants, most first.",
+      "answer": "Rank these performances by wins over the 2006–2016 regular seasons combined for the San Francisco Giants, most first.",
+      "questionNote": "",
+      "options": [],
+      "rows": [
+        [
+          "",
+          "Tim Lincecum",
+          "108"
+        ],
+        [
+          "",
+          "Santiago Casilla",
+          "32"
+        ],
+        [
+          "",
+          "Brad Hennessey",
+          "10"
+        ],
+        [
+          "",
+          "Guillermo Mota",
+          "3"
+        ]
+      ],
+      "source": "https://statsapi.mlb.com/api/v1/stats?sportIds=1&gameType=R&limit=10000&playerPool=ALL&stats=byDateRange&group=pitching&startDate=2006-01-01&endDate=2016-12-31&teamId=137",
+      "attribution": "statsapi.mlb.com",
+      "detail": "Tim Lincecum led this group with 108. Guillermo Mota had 3.",
+      "year": "",
+      "evidenceSources": [],
+      "rankingTitle": "",
+      "rankingDirection": "descending",
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "clue": "Rank these performances by wins over the 2006–2016 regular seasons combined for the San Francisco Giants, most first."
+    },
+    {
+      "type": "country-board",
+      "prompt": "Find up to 5 of 10 answers",
+      "clue": "Name five of the top 10 players by hits over the 2006–2016 regular seasons combined for the San Francisco Giants.",
+      "answer": "Name five of the top 10 players by hits over the 2006–2016 regular seasons combined for the San Francisco Giants.",
+      "boardTitle": "Name five of the top 10 players by hits over the 2006–2016 regular seasons combined for the San Francisco Giants.",
+      "questionNote": "",
+      "rows": [
+        [
+          "",
+          "Buster Posey",
+          "1,005",
+          1
+        ],
+        [
+          "",
+          "Pablo Sandoval",
+          "946",
+          2
+        ],
+        [
+          "",
+          "Brandon Crawford",
+          "675",
+          3
+        ],
+        [
+          "",
+          "Randy Winn",
+          "652",
+          4
+        ],
+        [
+          "",
+          "Brandon Belt",
+          "641",
+          5
+        ],
+        [
+          "",
+          "Ángel Pagán",
+          "639",
+          6
+        ],
+        [
+          "",
+          "Hunter Pence",
+          "577",
+          7
+        ],
+        [
+          "",
+          "Bengie Molina",
+          "474",
+          8
+        ],
+        [
+          "",
+          "Grégor Blanco",
+          "467",
+          9
+        ],
+        [
+          "",
+          "Aaron Rowand",
+          "432",
+          10
+        ]
+      ],
+      "options": [],
+      "detail": "Buster Posey led with 1,005. The last spot was 432; Omar Vizquel was next with 356.",
+      "year": "",
+      "boardLimit": 10,
+      "unrankedBoard": false,
+      "hideBoardValues": false,
+      "boardClues": [],
+      "boardContext": "",
+      "suggestions": "browse",
+      "askForDetail": [],
+      "source": "https://statsapi.mlb.com/api/v1/stats?sportIds=1&gameType=R&limit=10000&playerPool=ALL&stats=byDateRange&group=hitting&startDate=2006-01-01&endDate=2016-12-31&teamId=137",
+      "attribution": "statsapi.mlb.com",
+      "evidenceSources": []
+    }
+  ],
+  "guessNames": [
+    "Angel Sánchez",
+    "Billy Hamilton",
+    "Brett Pill",
+    "Chad Santos",
+    "Darren Ford",
+    "Édgar González",
+    "Francisco Peguero",
+    "Francisco Rodríguez",
+    "Guillermo Moscoso",
+    "Jesús Sánchez",
+    "José Álvarez",
+    "José Suarez",
+    "Kensuke Tanaka",
+    "Luis De Los Santos",
+    "Luis Marté",
+    "Miguel González",
+    "Ricardo Rodriguez",
+    "Sandy Rosario",
+    "Steve Edlefsen"
+  ],
+  "aliases": {
+    "simpson": "chandler simpson",
+    "stewart": "sal stewart",
+    "harper": "bryce harper",
+    "turner": "trea turner",
+    "jose martinez": "jose a martinez",
+    "hamilton": "billy hamilton",
+    "howard": "ryan howard",
+    "graves": "danny graves",
+    "shaw": "jeff shaw",
+    "butler": "brett butler",
+    "murray": "eddie murray",
+    "nolan ryan": "nolan ryan jr",
+    "parker": "dave parker",
+    "dusty baker": "dusty baker jr"
+  },
+  "reviewStatus": "Private trial; owner review pending",
+  "origin": "New sequence · season tables",
+  "extraPhrases": [],
+  "literalAliases": {},
+  "$reviewCatalog": "catalogs/mlb.json"
+}

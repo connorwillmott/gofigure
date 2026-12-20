@@ -1,0 +1,313 @@
+{
+  "id": "LOCAL-THEMES-MLB53",
+  "revision": 1,
+  "gameFamily": "mlb",
+  "theme": "The Astros from 2006 to 2016",
+  "entity": "player",
+  "entities": "players",
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "Which batting stat do these numbers show over the 2006–2016 regular seasons combined for the Houston Astros?",
+      "answer": "Home runs",
+      "questionNote": "",
+      "options": [
+        "Home runs",
+        "Stolen bases",
+        "Doubles",
+        "Walks"
+      ],
+      "rows": [
+        [
+          "",
+          "Geoff Blum",
+          "26"
+        ],
+        [
+          "",
+          "Jose Altuve",
+          "60"
+        ],
+        [
+          "",
+          "Brad Ausmus",
+          "8"
+        ],
+        [
+          "",
+          "Lance Berkman",
+          "146"
+        ]
+      ],
+      "source": "https://statsapi.mlb.com/api/v1/stats?sportIds=1&gameType=R&limit=10000&playerPool=ALL&stats=byDateRange&group=hitting&startDate=2006-01-01&endDate=2016-12-31&teamId=117",
+      "attribution": "statsapi.mlb.com",
+      "detail": "Lance Berkman had 146, compared with 8 for Brad Ausmus. All four totals use the same measure and scope.",
+      "year": "2025–2026",
+      "evidenceSources": [],
+      "hideRows": false,
+      "clue": "Which batting stat do these numbers show over the 2006–2016 regular seasons combined for the Houston Astros?"
+    },
+    {
+      "type": "choice",
+      "prompt": "Which pitching stat do these numbers show over the 2006–2016 regular seasons combined for the Houston Astros?",
+      "answer": "Saves",
+      "questionNote": "",
+      "options": [
+        "Saves",
+        "Wins",
+        "Starts",
+        "Losses"
+      ],
+      "rows": [
+        [
+          "",
+          "Dave Borkowski",
+          "1"
+        ],
+        [
+          "",
+          "Dan Wheeler",
+          "20"
+        ],
+        [
+          "",
+          "Chris Sampson",
+          "3"
+        ],
+        [
+          "",
+          "Jose Valverde",
+          "69"
+        ]
+      ],
+      "source": "https://statsapi.mlb.com/api/v1/stats?sportIds=1&gameType=R&limit=10000&playerPool=ALL&stats=byDateRange&group=pitching&startDate=2006-01-01&endDate=2016-12-31&teamId=117",
+      "attribution": "statsapi.mlb.com",
+      "detail": "Jose Valverde had 69, compared with 1 for Dave Borkowski. A reliever can finish a game without being credited with the win.",
+      "year": "2025–2026",
+      "evidenceSources": [],
+      "hideRows": false,
+      "clue": "Which pitching stat do these numbers show over the 2006–2016 regular seasons combined for the Houston Astros?"
+    },
+    {
+      "type": "odd-one-out",
+      "prompt": "Who had the fewest strikeouts over the 2006–2016 regular seasons combined for the Houston Astros?",
+      "answer": "Collin McHugh",
+      "questionNote": "",
+      "options": [],
+      "rows": [
+        [
+          "",
+          "Wandy Rodriguez",
+          "1,013"
+        ],
+        [
+          "",
+          "Roy Oswalt",
+          "743"
+        ],
+        [
+          "",
+          "Dallas Keuchel",
+          "667"
+        ],
+        [
+          "",
+          "Bud Norris",
+          "643"
+        ]
+      ],
+      "source": "https://statsapi.mlb.com/api/v1/stats?sportIds=1&gameType=R&limit=10000&playerPool=ALL&stats=byDateRange&group=pitching&startDate=2006-01-01&endDate=2016-12-31&teamId=117",
+      "attribution": "statsapi.mlb.com",
+      "detail": "Wandy Rodriguez: 1,013; Roy Oswalt: 743; Dallas Keuchel: 667; Bud Norris: 643; Collin McHugh: 505.",
+      "year": "2025–2026",
+      "evidenceSources": [],
+      "oddOut": {
+        "country": "Collin McHugh",
+        "flag": "",
+        "value": "505"
+      },
+      "oddThreshold": true,
+      "comparisonPrompt": "Who had the fewest strikeouts over the 2006–2016 regular seasons combined for the Houston Astros?",
+      "comparisonLabel": "Fewest",
+      "comparisonOrderLabel": "Highest to lowest",
+      "comparisonResult": "Wandy Rodriguez: 1,013; Roy Oswalt: 743; Dallas Keuchel: 667; Bud Norris: 643; Collin McHugh: 505.",
+      "clue": "Who had the fewest strikeouts over the 2006–2016 regular seasons combined for the Houston Astros?"
+    },
+    {
+      "type": "ranking",
+      "prompt": "Rank these performances by wins over the 2006–2016 regular seasons combined for the Houston Astros, most first.",
+      "answer": "Rank these performances by wins over the 2006–2016 regular seasons combined for the Houston Astros, most first.",
+      "questionNote": "",
+      "options": [],
+      "rows": [
+        [
+          "",
+          "Wandy Rodriguez",
+          "70"
+        ],
+        [
+          "",
+          "Wilton Lopez",
+          "13"
+        ],
+        [
+          "",
+          "Dave Borkowski",
+          "8"
+        ],
+        [
+          "",
+          "Trever Miller",
+          "2"
+        ]
+      ],
+      "source": "https://statsapi.mlb.com/api/v1/stats?sportIds=1&gameType=R&limit=10000&playerPool=ALL&stats=byDateRange&group=pitching&startDate=2006-01-01&endDate=2016-12-31&teamId=117",
+      "attribution": "statsapi.mlb.com",
+      "detail": "Wandy Rodriguez led this group with 70. Trever Miller had 2.",
+      "year": "",
+      "evidenceSources": [],
+      "rankingTitle": "",
+      "rankingDirection": "descending",
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "clue": "Rank these performances by wins over the 2006–2016 regular seasons combined for the Houston Astros, most first."
+    },
+    {
+      "type": "country-board",
+      "prompt": "Find up to 5 of 10 answers",
+      "clue": "Name five of the top 10 players by hits over the 2006–2016 regular seasons combined for the Houston Astros.",
+      "answer": "Name five of the top 10 players by hits over the 2006–2016 regular seasons combined for the Houston Astros.",
+      "boardTitle": "Name five of the top 10 players by hits over the 2006–2016 regular seasons combined for the Houston Astros.",
+      "questionNote": "",
+      "rows": [
+        [
+          "",
+          "Jose Altuve",
+          "1,046",
+          1
+        ],
+        [
+          "",
+          "Carlos Lee",
+          "894",
+          2
+        ],
+        [
+          "",
+          "Hunter Pence",
+          "768",
+          3
+        ],
+        [
+          "",
+          "Lance Berkman",
+          "697",
+          4
+        ],
+        [
+          "",
+          "Michael Bourn",
+          "552",
+          5
+        ],
+        [
+          "",
+          "Jason Castro",
+          "469",
+          6
+        ],
+        [
+          "",
+          "Marwin Gonzalez",
+          "391",
+          7
+        ],
+        [
+          "",
+          "Miguel Tejada",
+          "378",
+          8
+        ],
+        [
+          "",
+          "George Springer",
+          "343",
+          9
+        ],
+        [
+          "",
+          "Chris Carter",
+          "306",
+          10
+        ]
+      ],
+      "options": [],
+      "detail": "Jose Altuve led with 1,046. The last spot was 306; Chris Johnson was next with 297.",
+      "year": "",
+      "boardLimit": 10,
+      "unrankedBoard": false,
+      "hideBoardValues": false,
+      "boardClues": [],
+      "boardContext": "",
+      "suggestions": "browse",
+      "askForDetail": [],
+      "source": "https://statsapi.mlb.com/api/v1/stats?sportIds=1&gameType=R&limit=10000&playerPool=ALL&stats=byDateRange&group=hitting&startDate=2006-01-01&endDate=2016-12-31&teamId=117",
+      "attribution": "statsapi.mlb.com",
+      "evidenceSources": []
+    }
+  ],
+  "guessNames": [
+    "Aneury Rodriguez",
+    "Angel Sanchez",
+    "Billy Hamilton",
+    "Brandon Laird",
+    "Brian Esposito",
+    "C.J. Fick",
+    "Cody Clark",
+    "Édgar González",
+    "Enerio Del Rosario",
+    "Francisco Rodríguez",
+    "Hector Gimenez",
+    "Henry Sosa",
+    "Henry Villar",
+    "Jesús Sánchez",
+    "José Álvarez",
+    "Jose G. Valdez",
+    "José Suarez",
+    "Juan Abreu",
+    "Kyle Weiland",
+    "Lance Pendleton",
+    "Luis De Los Santos",
+    "Luis Marté",
+    "Mickey Storey",
+    "Miguel González",
+    "Oswaldo Navarro",
+    "Philip Barzilla",
+    "Ricardo Rodriguez"
+  ],
+  "aliases": {
+    "simpson": "chandler simpson",
+    "stewart": "sal stewart",
+    "harper": "bryce harper",
+    "turner": "trea turner",
+    "jose martinez": "jose a martinez",
+    "hamilton": "billy hamilton",
+    "howard": "ryan howard",
+    "graves": "danny graves",
+    "shaw": "jeff shaw",
+    "butler": "brett butler",
+    "murray": "eddie murray",
+    "nolan ryan": "nolan ryan jr",
+    "parker": "dave parker",
+    "dusty baker": "dusty baker jr"
+  },
+  "reviewStatus": "Private trial; owner review pending",
+  "origin": "New sequence · season tables",
+  "extraPhrases": [],
+  "literalAliases": {},
+  "$reviewCatalog": "catalogs/mlb.json"
+}

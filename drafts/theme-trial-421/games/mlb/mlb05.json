@@ -1,0 +1,285 @@
+{
+  "id": "LOCAL-THEMES-MLB05",
+  "revision": 1,
+  "gameFamily": "mlb",
+  "theme": "The 2020 MLB Season",
+  "entity": "player",
+  "entities": "players",
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "Which batting stat do these numbers show in the 2020 regular season?",
+      "answer": "Home runs",
+      "questionNote": "",
+      "options": [
+        "Home runs",
+        "Stolen bases",
+        "Doubles",
+        "Walks"
+      ],
+      "rows": [
+        [
+          "",
+          "Starling Marte",
+          "6"
+        ],
+        [
+          "",
+          "Vladimir Guerrero Jr.",
+          "9"
+        ],
+        [
+          "",
+          "José Abreu",
+          "19"
+        ],
+        [
+          "",
+          "Freddie Freeman",
+          "13"
+        ]
+      ],
+      "source": "https://statsapi.mlb.com/api/v1/stats?sportIds=1&gameType=R&limit=10000&playerPool=ALL&stats=season&group=hitting&season=2020",
+      "attribution": "statsapi.mlb.com",
+      "detail": "José Abreu had 19, compared with 6 for Starling Marte. All four totals use the same measure and scope.",
+      "year": "2025–2026",
+      "evidenceSources": [],
+      "hideRows": false,
+      "clue": "Which batting stat do these numbers show in the 2020 regular season?"
+    },
+    {
+      "type": "choice",
+      "prompt": "Which pitching stat do these numbers show in the 2020 regular season?",
+      "answer": "Saves",
+      "questionNote": "",
+      "options": [
+        "Saves",
+        "Wins",
+        "Starts",
+        "Losses"
+      ],
+      "rows": [
+        [
+          "",
+          "Kenley Jansen",
+          "11"
+        ],
+        [
+          "",
+          "Nik Turley",
+          "1"
+        ],
+        [
+          "",
+          "James Karinchak",
+          "1"
+        ],
+        [
+          "",
+          "Ty Buttrey",
+          "5"
+        ]
+      ],
+      "source": "https://statsapi.mlb.com/api/v1/stats?sportIds=1&gameType=R&limit=10000&playerPool=ALL&stats=season&group=pitching&season=2020",
+      "attribution": "statsapi.mlb.com",
+      "detail": "Kenley Jansen had 11, compared with 1 for Nik Turley. A reliever can finish a game without being credited with the win.",
+      "year": "2025–2026",
+      "evidenceSources": [],
+      "hideRows": false,
+      "clue": "Which pitching stat do these numbers show in the 2020 regular season?"
+    },
+    {
+      "type": "odd-one-out",
+      "prompt": "Who had the fewest strikeouts in the 2020 regular season?",
+      "answer": "Aaron Nola",
+      "questionNote": "",
+      "options": [],
+      "rows": [
+        [
+          "",
+          "Shane Bieber",
+          "122"
+        ],
+        [
+          "",
+          "Jacob deGrom",
+          "104"
+        ],
+        [
+          "",
+          "Trevor Bauer",
+          "100"
+        ],
+        [
+          "",
+          "Lucas Giolito",
+          "97"
+        ]
+      ],
+      "source": "https://statsapi.mlb.com/api/v1/stats?sportIds=1&gameType=R&limit=10000&playerPool=ALL&stats=season&group=pitching&season=2020",
+      "attribution": "statsapi.mlb.com",
+      "detail": "Shane Bieber: 122; Jacob deGrom: 104; Trevor Bauer: 100; Lucas Giolito: 97; Aaron Nola: 96.",
+      "year": "2025–2026",
+      "evidenceSources": [],
+      "oddOut": {
+        "country": "Aaron Nola",
+        "flag": "",
+        "value": "96"
+      },
+      "oddThreshold": true,
+      "comparisonPrompt": "Who had the fewest strikeouts in the 2020 regular season?",
+      "comparisonLabel": "Fewest",
+      "comparisonOrderLabel": "Highest to lowest",
+      "comparisonResult": "Shane Bieber: 122; Jacob deGrom: 104; Trevor Bauer: 100; Lucas Giolito: 97; Aaron Nola: 96.",
+      "clue": "Who had the fewest strikeouts in the 2020 regular season?"
+    },
+    {
+      "type": "ranking",
+      "prompt": "Rank these performances by wins in the 2020 regular season, most first.",
+      "answer": "Rank these performances by wins in the 2020 regular season, most first.",
+      "questionNote": "",
+      "options": [],
+      "rows": [
+        [
+          "",
+          "Pete Fairbanks",
+          "6"
+        ],
+        [
+          "",
+          "José Cisnero",
+          "3"
+        ],
+        [
+          "",
+          "Ty Buttrey",
+          "2"
+        ],
+        [
+          "",
+          "Jimmy Cordero",
+          "1"
+        ]
+      ],
+      "source": "https://statsapi.mlb.com/api/v1/stats?sportIds=1&gameType=R&limit=10000&playerPool=ALL&stats=season&group=pitching&season=2020",
+      "attribution": "statsapi.mlb.com",
+      "detail": "Pete Fairbanks led this group with 6. Jimmy Cordero had 1.",
+      "year": "",
+      "evidenceSources": [],
+      "rankingTitle": "",
+      "rankingDirection": "descending",
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "clue": "Rank these performances by wins in the 2020 regular season, most first."
+    },
+    {
+      "type": "country-board",
+      "prompt": "Find up to 5 of 8 answers",
+      "clue": "Name five of the top 8 players by walks in the 2020 regular season.",
+      "answer": "Name five of the top 8 players by walks in the 2020 regular season.",
+      "boardTitle": "Name five of the top 8 players by walks in the 2020 regular season.",
+      "questionNote": "",
+      "rows": [
+        [
+          "",
+          "Bryce Harper",
+          "49",
+          1
+        ],
+        [
+          "",
+          "Carlos Santana",
+          "47",
+          2
+        ],
+        [
+          "",
+          "Christian Yelich",
+          "46",
+          3
+        ],
+        [
+          "",
+          "Freddie Freeman",
+          "45",
+          4
+        ],
+        [
+          "",
+          "Aaron Hicks",
+          "41",
+          5
+        ],
+        [
+          "",
+          "Cavan Biggio",
+          "41",
+          5
+        ],
+        [
+          "",
+          "Juan Soto",
+          "41",
+          5
+        ],
+        [
+          "",
+          "Max Muncy",
+          "39",
+          8
+        ]
+      ],
+      "options": [],
+      "detail": "Bryce Harper led with 49. The last spot was 39; Anthony Rendon was next with 38.",
+      "year": "",
+      "boardLimit": 8,
+      "unrankedBoard": false,
+      "hideBoardValues": false,
+      "boardClues": [],
+      "boardContext": "",
+      "suggestions": "browse",
+      "askForDetail": [],
+      "source": "https://statsapi.mlb.com/api/v1/stats?sportIds=1&gameType=R&limit=10000&playerPool=ALL&stats=season&group=hitting&season=2020",
+      "attribution": "statsapi.mlb.com",
+      "evidenceSources": []
+    }
+  ],
+  "guessNames": [
+    "Angel Sánchez",
+    "Billy Hamilton",
+    "Édgar González",
+    "Francisco Rodríguez",
+    "Jesús Sánchez",
+    "José Álvarez",
+    "José Suarez",
+    "Luis De Los Santos",
+    "Luis Marté",
+    "Miguel González",
+    "Ricardo Rodriguez"
+  ],
+  "aliases": {
+    "simpson": "chandler simpson",
+    "stewart": "sal stewart",
+    "harper": "bryce harper",
+    "turner": "trea turner",
+    "jose martinez": "jose a martinez",
+    "hamilton": "billy hamilton",
+    "howard": "ryan howard",
+    "graves": "danny graves",
+    "shaw": "jeff shaw",
+    "butler": "brett butler",
+    "murray": "eddie murray",
+    "nolan ryan": "nolan ryan jr",
+    "parker": "dave parker",
+    "dusty baker": "dusty baker jr"
+  },
+  "reviewStatus": "Private trial; owner review pending",
+  "origin": "New sequence · season tables",
+  "extraPhrases": [],
+  "literalAliases": {},
+  "$reviewCatalog": "catalogs/mlb.json"
+}

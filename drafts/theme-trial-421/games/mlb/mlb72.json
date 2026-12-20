@@ -1,0 +1,298 @@
+{
+  "id": "LOCAL-THEMES-MLB72",
+  "revision": 1,
+  "gameFamily": "mlb",
+  "theme": "The Yankees Dynasty from 1996 to 2000",
+  "entity": "player",
+  "entities": "players",
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "Which batting stat do these numbers show over the 1996–2000 regular seasons for the Yankees?",
+      "answer": "Walks",
+      "questionNote": "",
+      "options": [
+        "Walks",
+        "Strikeouts",
+        "Home runs",
+        "Stolen bases"
+      ],
+      "rows": [
+        [
+          "",
+          "Cecil Fielder",
+          "75"
+        ],
+        [
+          "",
+          "Bernie Williams",
+          "400"
+        ],
+        [
+          "",
+          "Chad Curtis",
+          "154"
+        ],
+        [
+          "",
+          "Mariano Duncan",
+          "15"
+        ]
+      ],
+      "source": "https://statsapi.mlb.com/api/v1/stats?sportIds=1&gameType=R&limit=10000&playerPool=ALL&stats=byDateRange&group=hitting&startDate=1996-01-01&endDate=2000-12-31&teamId=147",
+      "attribution": "statsapi.mlb.com",
+      "detail": "Bernie Williams had 400, compared with 15 for Mariano Duncan. Patience and pitchers avoiding a dangerous hitter can both produce walks.",
+      "year": "2025–2026",
+      "evidenceSources": [],
+      "hideRows": false,
+      "clue": "Which batting stat do these numbers show over the 1996–2000 regular seasons for the Yankees?"
+    },
+    {
+      "type": "choice",
+      "prompt": "Which pitching stat do these numbers show over the 1996–2000 regular seasons for the Yankees?",
+      "answer": "Starts",
+      "questionNote": "",
+      "options": [
+        "Starts",
+        "Wins",
+        "Saves",
+        "Losses"
+      ],
+      "rows": [
+        [
+          "",
+          "Jason Grimsley",
+          "4"
+        ],
+        [
+          "",
+          "Andy Pettitte",
+          "164"
+        ],
+        [
+          "",
+          "Ramiro Mendoza",
+          "55"
+        ],
+        [
+          "",
+          "Mike Stanton",
+          "1"
+        ]
+      ],
+      "source": "https://statsapi.mlb.com/api/v1/stats?sportIds=1&gameType=R&limit=10000&playerPool=ALL&stats=byDateRange&group=pitching&startDate=1996-01-01&endDate=2000-12-31&teamId=147",
+      "attribution": "statsapi.mlb.com",
+      "detail": "Andy Pettitte had 164, compared with 1 for Mike Stanton. A rotation starter opens games; a reliever can appear more often without a start.",
+      "year": "2025–2026",
+      "evidenceSources": [],
+      "hideRows": false,
+      "clue": "Which pitching stat do these numbers show over the 1996–2000 regular seasons for the Yankees?"
+    },
+    {
+      "type": "odd-one-out",
+      "prompt": "Who had the fewest strikeouts over the 1996–2000 regular seasons for the Yankees?",
+      "answer": "Mariano Rivera",
+      "questionNote": "",
+      "options": [],
+      "rows": [
+        [
+          "",
+          "David Cone",
+          "799"
+        ],
+        [
+          "",
+          "Andy Pettitte",
+          "720"
+        ],
+        [
+          "",
+          "Orlando Hernandez",
+          "429"
+        ],
+        [
+          "",
+          "Roger Clemens",
+          "351"
+        ]
+      ],
+      "source": "https://statsapi.mlb.com/api/v1/stats?sportIds=1&gameType=R&limit=10000&playerPool=ALL&stats=byDateRange&group=pitching&startDate=1996-01-01&endDate=2000-12-31&teamId=147",
+      "attribution": "statsapi.mlb.com",
+      "detail": "David Cone: 799; Andy Pettitte: 720; Orlando Hernandez: 429; Roger Clemens: 351; Mariano Rivera: 344.",
+      "year": "2025–2026",
+      "evidenceSources": [],
+      "oddOut": {
+        "country": "Mariano Rivera",
+        "flag": "",
+        "value": "344"
+      },
+      "oddThreshold": true,
+      "comparisonPrompt": "Who had the fewest strikeouts over the 1996–2000 regular seasons for the Yankees?",
+      "comparisonLabel": "Fewest",
+      "comparisonOrderLabel": "Highest to lowest",
+      "comparisonResult": "David Cone: 799; Andy Pettitte: 720; Orlando Hernandez: 429; Roger Clemens: 351; Mariano Rivera: 344.",
+      "clue": "Who had the fewest strikeouts over the 1996–2000 regular seasons for the Yankees?"
+    },
+    {
+      "type": "ranking",
+      "prompt": "Rank these performances by strikeouts over the 1996–2000 regular seasons for the Yankees, most first.",
+      "answer": "Rank these performances by strikeouts over the 1996–2000 regular seasons for the Yankees, most first.",
+      "questionNote": "",
+      "options": [],
+      "rows": [
+        [
+          "",
+          "David Cone",
+          "799"
+        ],
+        [
+          "",
+          "Hideki Irabu",
+          "315"
+        ],
+        [
+          "",
+          "Brian Boehringer",
+          "90"
+        ],
+        [
+          "",
+          "Darren Holmes",
+          "31"
+        ]
+      ],
+      "source": "https://statsapi.mlb.com/api/v1/stats?sportIds=1&gameType=R&limit=10000&playerPool=ALL&stats=byDateRange&group=pitching&startDate=1996-01-01&endDate=2000-12-31&teamId=147",
+      "attribution": "statsapi.mlb.com",
+      "detail": "David Cone led this group with 799. Darren Holmes had 31.",
+      "year": "",
+      "evidenceSources": [],
+      "rankingTitle": "",
+      "rankingDirection": "descending",
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "clue": "Rank these performances by strikeouts over the 1996–2000 regular seasons for the Yankees, most first."
+    },
+    {
+      "type": "country-board",
+      "prompt": "Find up to 5 of 10 answers",
+      "clue": "Name five of the top 10 players by home runs over the 1996–2000 regular seasons for the Yankees.",
+      "answer": "Name five of the top 10 players by home runs over the 1996–2000 regular seasons for the Yankees.",
+      "boardTitle": "Name five of the top 10 players by home runs over the 1996–2000 regular seasons for the Yankees.",
+      "questionNote": "",
+      "rows": [
+        [
+          "",
+          "Tino Martinez",
+          "141",
+          1
+        ],
+        [
+          "",
+          "Bernie Williams",
+          "131",
+          2
+        ],
+        [
+          "",
+          "Paul O'Neill",
+          "101",
+          3
+        ],
+        [
+          "",
+          "Derek Jeter",
+          "78",
+          4
+        ],
+        [
+          "",
+          "Jorge Posada",
+          "63",
+          5
+        ],
+        [
+          "",
+          "Scott Brosius",
+          "52",
+          6
+        ],
+        [
+          "",
+          "Chuck Knoblauch",
+          "40",
+          7
+        ],
+        [
+          "",
+          "Darryl Strawberry",
+          "38",
+          8
+        ],
+        [
+          "",
+          "Chad Curtis",
+          "27",
+          9
+        ],
+        [
+          "",
+          "Shane Spencer",
+          "27",
+          9
+        ]
+      ],
+      "options": [],
+      "detail": "Tino Martinez led with 141. The last spot was 27; Cecil Fielder was next with 26.",
+      "year": "",
+      "boardLimit": 10,
+      "unrankedBoard": false,
+      "hideBoardValues": false,
+      "boardClues": [],
+      "boardContext": "",
+      "suggestions": "browse",
+      "askForDetail": [],
+      "source": "https://statsapi.mlb.com/api/v1/stats?sportIds=1&gameType=R&limit=10000&playerPool=ALL&stats=byDateRange&group=hitting&startDate=1996-01-01&endDate=2000-12-31&teamId=147",
+      "attribution": "statsapi.mlb.com",
+      "evidenceSources": []
+    }
+  ],
+  "guessNames": [
+    "Angel Sánchez",
+    "Billy Hamilton",
+    "Édgar González",
+    "Francisco Rodríguez",
+    "Jesús Sánchez",
+    "José Álvarez",
+    "José Suarez",
+    "Luis De Los Santos",
+    "Luis Marté",
+    "Matt Howard",
+    "Miguel González",
+    "Ricardo Rodriguez"
+  ],
+  "aliases": {
+    "simpson": "chandler simpson",
+    "stewart": "sal stewart",
+    "harper": "bryce harper",
+    "turner": "trea turner",
+    "jose martinez": "jose a martinez",
+    "hamilton": "billy hamilton",
+    "howard": "ryan howard",
+    "graves": "danny graves",
+    "shaw": "jeff shaw",
+    "butler": "brett butler",
+    "murray": "eddie murray",
+    "nolan ryan": "nolan ryan jr",
+    "parker": "dave parker",
+    "dusty baker": "dusty baker jr"
+  },
+  "reviewStatus": "Private trial; owner review pending",
+  "origin": "New sequence · season tables",
+  "extraPhrases": [],
+  "literalAliases": {},
+  "$reviewCatalog": "catalogs/mlb.json"
+}

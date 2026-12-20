@@ -1,0 +1,562 @@
+{
+  "id": "LOCAL-COUNTRY53",
+  "revision": 3,
+  "gameFamily": "country",
+  "theme": "The Equator",
+  "entity": "country",
+  "entities": "countries",
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "What do these numbers show for each country (2026)?",
+      "answer": "Capital’s distance from the equator in km",
+      "questionNote": "",
+      "options": [
+        "Capital’s distance from the equator in km",
+        "Average elevation in meters",
+        "Annual rainfall in mm",
+        "Rail network in km"
+      ],
+      "rows": [
+        [
+          "🇺🇬",
+          "Uganda",
+          "35"
+        ],
+        [
+          "🇹🇭",
+          "Thailand",
+          "1,527"
+        ],
+        [
+          "🇬🇦",
+          "Gabon",
+          "43"
+        ],
+        [
+          "🇬🇭",
+          "Ghana",
+          "619"
+        ],
+        [
+          "🇸🇬",
+          "Singapore",
+          "143"
+        ],
+        [
+          "🇲🇾",
+          "Malaysia",
+          "347"
+        ],
+        [
+          "🇨🇷",
+          "Costa Rica",
+          "1,072"
+        ],
+        [
+          "🇵🇦",
+          "Panama",
+          "1,000"
+        ]
+      ],
+      "source": "https://api.worldbank.org/v2/country?format=json&per_page=400",
+      "attribution": "api.worldbank.org",
+      "detail": "Thailand has the highest figure in this sample; Uganda has the lowest. cities near zero on both sides of the equator.",
+      "year": "2026",
+      "evidenceSources": [],
+      "hideRows": false,
+      "clueSample": true,
+      "clue": "What do these numbers show for each country (2026)?",
+      "visibleRows": 4
+    },
+    {
+      "type": "choice",
+      "prompt": "What do these numbers show for each country (2024)?",
+      "answer": "Land covered by forest",
+      "questionNote": "",
+      "options": [
+        "Land covered by forest",
+        "People living in cities",
+        "Workers in farming",
+        "Electricity from coal"
+      ],
+      "rows": [
+        [
+          "🇺🇬",
+          "Uganda",
+          "11.9%"
+        ],
+        [
+          "🇬🇦",
+          "Gabon",
+          "91.4%"
+        ],
+        [
+          "🇬🇭",
+          "Ghana",
+          "30.9%"
+        ],
+        [
+          "🇸🇬",
+          "Singapore",
+          "21.8%"
+        ],
+        [
+          "🇲🇾",
+          "Malaysia",
+          "57.7%"
+        ],
+        [
+          "🇹🇭",
+          "Thailand",
+          "38.7%"
+        ],
+        [
+          "🇨🇷",
+          "Costa Rica",
+          "59.1%"
+        ],
+        [
+          "🇵🇦",
+          "Panama",
+          "62.2%"
+        ]
+      ],
+      "source": "https://data.worldbank.org/indicator/AG.LND.FRST.ZS?end=2024&start=2024",
+      "attribution": "data.worldbank.org",
+      "detail": "Gabon has the highest figure in this sample; Uganda has the lowest. dense woodland versus dry or heavily farmed land.",
+      "year": "2024",
+      "evidenceSources": [],
+      "hideRows": false,
+      "clueSample": true,
+      "clue": "What do these numbers show for each country (2024)?",
+      "visibleRows": 4
+    },
+    {
+      "type": "odd-one-out",
+      "prompt": "Four lie entirely north of the equator. Which is the odd one out?",
+      "answer": "Four lie entirely north of the equator.",
+      "questionNote": "",
+      "options": [],
+      "rows": [
+        [
+          "🇬🇭",
+          "Ghana",
+          "Fits"
+        ],
+        [
+          "🇮🇳",
+          "India",
+          "Fits"
+        ],
+        [
+          "🇱🇰",
+          "Sri Lanka",
+          "Fits"
+        ],
+        [
+          "🇹🇭",
+          "Thailand",
+          "Fits"
+        ]
+      ],
+      "source": "https://github.com/mledoze/countries",
+      "attribution": "github.com",
+      "detail": "Tanzania is south of the equator, including the summit of Kilimanjaro. Sri Lanka lies north of the line.",
+      "year": "",
+      "evidenceSources": [
+        {
+          "url": "https://api.worldbank.org/v2/country?format=json&per_page=400",
+          "label": "api.worldbank.org · 2"
+        },
+        {
+          "url": "https://en.wikipedia.org/wiki/Equator",
+          "label": "en.wikipedia.org · 3"
+        }
+      ],
+      "oddOut": {
+        "country": "Tanzania",
+        "flag": "🇹🇿",
+        "value": "Exception"
+      },
+      "oddRule": true,
+      "comparisonPrompt": "Four lie entirely north of the equator. Which is the odd one out?",
+      "comparisonResult": "Tanzania is south of the equator, including the summit of Kilimanjaro. Sri Lanka lies north of the line.",
+      "reviewRule": "",
+      "clue": "Four lie entirely north of the equator. Which is the odd one out?"
+    },
+    {
+      "type": "country-board",
+      "prompt": "Find up to 5 of 11 answers",
+      "answer": "Countries the equator crosses on land",
+      "questionNote": "",
+      "options": [],
+      "rows": [
+        [
+          "🇮🇩",
+          "Indonesia",
+          "287,886,782",
+          1
+        ],
+        [
+          "🇧🇷",
+          "Brazil",
+          "213,562,666",
+          2
+        ],
+        [
+          "🇨🇩",
+          "DR Congo (Congo-Kinshasa)",
+          "116,452,162",
+          3
+        ],
+        [
+          "🇰🇪",
+          "Kenya",
+          "58,636,406",
+          4
+        ],
+        [
+          "🇨🇴",
+          "Colombia",
+          "53,936,231",
+          5
+        ],
+        [
+          "🇺🇬",
+          "Uganda",
+          "52,761,469",
+          6
+        ],
+        [
+          "🇸🇴",
+          "Somalia",
+          "20,305,912",
+          7
+        ],
+        [
+          "🇪🇨",
+          "Ecuador",
+          "18,444,504",
+          8
+        ],
+        [
+          "🇨🇬",
+          "Republic of the Congo (Congo-Brazzaville)",
+          "6,637,786",
+          9
+        ],
+        [
+          "🇬🇦",
+          "Gabon",
+          "2,647,400",
+          10
+        ],
+        [
+          "🇸🇹",
+          "São Tomé and Príncipe",
+          "245,000",
+          11
+        ]
+      ],
+      "source": "https://en.wikipedia.org/wiki/Equator",
+      "attribution": "en.wikipedia.org",
+      "detail": "The equator crosses a small island in São Tomé and Príncipe. Ocean-only crossings are excluded. Countries are shown in order of projected 2026 population.",
+      "year": "",
+      "evidenceSources": [
+        {
+          "url": "https://ourworldindata.org/grapher/population-with-un-projections",
+          "label": "ourworldindata.org · 2"
+        }
+      ],
+      "boardLimit": 11,
+      "unrankedBoard": false,
+      "hideBoardValues": false,
+      "boardTitle": "Name five countries where the equator crosses land.",
+      "boardClues": [],
+      "boardContext": "",
+      "suggestions": "browse",
+      "completeGroup": true,
+      "askForDetail": [
+        "congo",
+        "korea",
+        "virgin islands"
+      ],
+      "clue": "Name five countries where the equator crosses land.",
+      "assistData": {
+        "geographySource": "https://unstats.un.org/unsd/methodology/m49/overview/",
+        "countries": {
+          "ID": {
+            "continent": "Asia"
+          },
+          "BR": {
+            "continent": "South America"
+          },
+          "CD": {
+            "continent": "Africa"
+          },
+          "KE": {
+            "continent": "Africa"
+          },
+          "CO": {
+            "continent": "South America"
+          },
+          "UG": {
+            "continent": "Africa"
+          },
+          "SO": {
+            "continent": "Africa"
+          },
+          "EC": {
+            "continent": "South America"
+          },
+          "CG": {
+            "continent": "Africa"
+          },
+          "GA": {
+            "continent": "Africa"
+          },
+          "ST": {
+            "continent": "Africa"
+          }
+        }
+      }
+    },
+    {
+      "type": "ranking",
+      "prompt": "Order the countries by the location of their capitals, north to south.",
+      "answer": "Capital latitude · north to south",
+      "questionNote": "",
+      "options": [],
+      "rows": [
+        [
+          "🇳🇵",
+          "Nepal",
+          "28 °"
+        ],
+        [
+          "🇵🇦",
+          "Panama",
+          "9 °"
+        ],
+        [
+          "🇬🇭",
+          "Ghana",
+          "6 °"
+        ],
+        [
+          "🇸🇬",
+          "Singapore",
+          "1 °"
+        ]
+      ],
+      "source": "https://api.worldbank.org/v2/country?format=json&per_page=400",
+      "attribution": "api.worldbank.org",
+      "detail": "Kathmandu is farthest north. Panama City and Accra both sit less than ten degrees north of the equator. Singapore is closest.",
+      "year": "",
+      "evidenceSources": [],
+      "rankingTitle": "Capital latitude · north to south",
+      "rankingDirection": "descending",
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "clue": "Order the countries by the location of their capitals, north to south."
+    }
+  ],
+  "guessNames": [],
+  "aliases": {},
+  "reviewStatus": "Private trial; owner review pending",
+  "origin": "New sequence · World research",
+  "countryGames": {
+    "oddOneOut": {
+      "type": "odd-one-out",
+      "prompt": "Four lie entirely north of the equator. Which is the odd one out?",
+      "answer": "Four lie entirely north of the equator.",
+      "questionNote": "",
+      "options": [],
+      "rows": [
+        [
+          "🇬🇭",
+          "Ghana",
+          "Fits"
+        ],
+        [
+          "🇮🇳",
+          "India",
+          "Fits"
+        ],
+        [
+          "🇱🇰",
+          "Sri Lanka",
+          "Fits"
+        ],
+        [
+          "🇹🇭",
+          "Thailand",
+          "Fits"
+        ]
+      ],
+      "source": "https://github.com/mledoze/countries",
+      "attribution": "github.com",
+      "detail": "Tanzania is south of the equator, including the summit of Kilimanjaro. Sri Lanka lies north of the line.",
+      "year": "",
+      "evidenceSources": [
+        {
+          "url": "https://api.worldbank.org/v2/country?format=json&per_page=400",
+          "label": "api.worldbank.org · 2"
+        },
+        {
+          "url": "https://en.wikipedia.org/wiki/Equator",
+          "label": "en.wikipedia.org · 3"
+        }
+      ],
+      "oddOut": {
+        "country": "Tanzania",
+        "flag": "🇹🇿",
+        "value": "Exception"
+      },
+      "oddRule": true,
+      "comparisonPrompt": "Four lie entirely north of the equator. Which is the odd one out?",
+      "comparisonResult": "Tanzania is south of the equator, including the summit of Kilimanjaro. Sri Lanka lies north of the line.",
+      "reviewRule": "",
+      "clue": "Four lie entirely north of the equator. Which is the odd one out?"
+    }
+  },
+  "countryAliases": {
+    "CG": [
+      "Congo Republic",
+      "Congo Brazzaville",
+      "Republic of Congo"
+    ],
+    "CD": [
+      "Congo Kinshasa",
+      "DRC",
+      "D.R.C.",
+      "D.R. Congo",
+      "Democratic Republic of the Congo"
+    ],
+    "US": [
+      "U.S.",
+      "U.S.A.",
+      "U S of A",
+      "United States of America",
+      "USA"
+    ],
+    "GB": [
+      "U.K."
+    ],
+    "AE": [
+      "UAE",
+      "U.A.E.",
+      "Emirates"
+    ],
+    "KR": [
+      "ROK",
+      "S Korea",
+      "Republic of Korea"
+    ],
+    "KP": [
+      "DPRK",
+      "N Korea",
+      "D.P.R.K."
+    ],
+    "CN": [
+      "PRC",
+      "P.R.C."
+    ],
+    "NL": [
+      "Holland",
+      "Netherlands"
+    ],
+    "NZ": [
+      "NZ",
+      "N.Z.",
+      "Aotearoa"
+    ],
+    "VN": [
+      "Viet Nam"
+    ],
+    "MM": [
+      "Burma"
+    ],
+    "BA": [
+      "Bosnia",
+      "Bosnia Herzegovina"
+    ],
+    "TL": [
+      "East Timor"
+    ],
+    "SZ": [
+      "Swaziland"
+    ],
+    "MK": [
+      "Macedonia",
+      "Republic of North Macedonia"
+    ],
+    "LA": [
+      "Lao PDR"
+    ],
+    "CZ": [
+      "Czech Republic",
+      "Czechia"
+    ],
+    "TT": [
+      "Trinidad and Tobago"
+    ],
+    "CF": [
+      "Central African Republic",
+      "C.A.R."
+    ],
+    "CI": [
+      "Côte d’Ivoire",
+      "Ivory Coast"
+    ],
+    "CV": [
+      "Cabo Verde"
+    ],
+    "DO": [
+      "Dominican Rep"
+    ],
+    "SA": [
+      "KSA"
+    ],
+    "ZA": [
+      "RSA"
+    ],
+    "BN": [
+      "Brunei Darussalam"
+    ],
+    "PG": [
+      "PNG"
+    ],
+    "TR": [
+      "Türkiye",
+      "Turkey"
+    ],
+    "KG": [
+      "Kyrgyz Republic"
+    ],
+    "TZ": [
+      "United Republic of Tanzania"
+    ],
+    "VA": [
+      "Holy See",
+      "Vatican"
+    ],
+    "BS": [
+      "Bahamas"
+    ],
+    "GM": [
+      "Gambia"
+    ],
+    "IE": [
+      "Republic of Ireland"
+    ],
+    "RU": [
+      "Russian Federation"
+    ]
+  }
+}

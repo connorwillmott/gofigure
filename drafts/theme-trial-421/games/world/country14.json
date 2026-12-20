@@ -1,0 +1,518 @@
+{
+  "id": "LOCAL-COUNTRY14",
+  "revision": 2,
+  "gameFamily": "country",
+  "theme": "Central America",
+  "entity": "country",
+  "entities": "countries",
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "What do these numbers show for each country (2024)?",
+      "answer": "Container traffic in millions of TEUs",
+      "questionNote": "",
+      "options": [
+        "Container traffic in millions of TEUs",
+        "Airline passengers in millions",
+        "Residents in millions",
+        "Cars on the road in millions"
+      ],
+      "rows": [
+        [
+          "🇨🇷",
+          "Costa Rica",
+          "1.7"
+        ],
+        [
+          "🇺🇸",
+          "United States",
+          "59.7"
+        ],
+        [
+          "🇵🇦",
+          "Panama",
+          "9.6"
+        ],
+        [
+          "🇲🇽",
+          "Mexico",
+          "9.3"
+        ],
+        [
+          "🇨🇴",
+          "Colombia",
+          "5.2"
+        ],
+        [
+          "🇪🇨",
+          "Ecuador",
+          "2.6"
+        ],
+        [
+          "🇯🇲",
+          "Jamaica",
+          "2.3"
+        ],
+        [
+          "🇩🇴",
+          "Dominican Republic",
+          "2.1"
+        ]
+      ],
+      "source": "https://data.worldbank.org/indicator/IS.SHP.GOOD.TU?end=2024&start=2024",
+      "attribution": "data.worldbank.org",
+      "detail": "United States has the highest figure in this sample; Costa Rica has the lowest. large ports that transfer cargo between ships.",
+      "year": "2024",
+      "evidenceSources": [],
+      "hideRows": false,
+      "clueSample": true,
+      "clue": "What do these numbers show for each country (2024)?",
+      "visibleRows": 4
+    },
+    {
+      "type": "choice",
+      "prompt": "What do these numbers show for each country (2026)?",
+      "answer": "Capital longitude",
+      "questionNote": "",
+      "options": [
+        "Capital longitude",
+        "Capital latitude",
+        "Annual temperature in °C",
+        "Altitude in meters"
+      ],
+      "rows": [
+        [
+          "🇲🇽",
+          "Mexico",
+          "-99.1"
+        ],
+        [
+          "🇩🇴",
+          "Dominican Republic",
+          "-69.9"
+        ],
+        [
+          "🇨🇷",
+          "Costa Rica",
+          "-84.0"
+        ],
+        [
+          "🇵🇦",
+          "Panama",
+          "-79.5"
+        ],
+        [
+          "🇨🇴",
+          "Colombia",
+          "-74.1"
+        ],
+        [
+          "🇪🇨",
+          "Ecuador",
+          "-78.5"
+        ],
+        [
+          "🇨🇺",
+          "Cuba",
+          "-82.4"
+        ],
+        [
+          "🇯🇲",
+          "Jamaica",
+          "-76.8"
+        ]
+      ],
+      "source": "https://api.worldbank.org/v2/country?format=json&per_page=400",
+      "attribution": "api.worldbank.org",
+      "detail": "Dominican Republic has the highest figure in this sample; Mexico has the lowest. negative values west of Greenwich and values beyond 90°.",
+      "year": "2026",
+      "evidenceSources": [],
+      "hideRows": false,
+      "clueSample": true,
+      "clue": "What do these numbers show for each country (2026)?",
+      "visibleRows": 4
+    },
+    {
+      "type": "odd-one-out",
+      "prompt": "Four touch both the Caribbean Sea and the Pacific Ocean. Which is the odd one out?",
+      "answer": "Four touch both the Caribbean Sea and the Pacific Ocean.",
+      "questionNote": "",
+      "options": [],
+      "rows": [
+        [
+          "🇲🇽",
+          "Mexico",
+          "Both coasts"
+        ],
+        [
+          "🇨🇷",
+          "Costa Rica",
+          "Both coasts"
+        ],
+        [
+          "🇨🇴",
+          "Colombia",
+          "Both coasts"
+        ],
+        [
+          "🇵🇦",
+          "Panama",
+          "Both coasts"
+        ]
+      ],
+      "source": "https://github.com/mledoze/countries",
+      "attribution": "github.com",
+      "detail": "Ecuador faces the Pacific. Colombia reaches both oceans, as do the other three countries farther north.",
+      "year": "",
+      "evidenceSources": [
+        {
+          "url": "https://pancanal.com/en/history-of-the-panama-canal/",
+          "label": "pancanal.com · 2"
+        }
+      ],
+      "oddOut": {
+        "country": "Ecuador",
+        "flag": "🇪🇨",
+        "value": "Pacific only"
+      },
+      "oddRule": true,
+      "comparisonPrompt": "Four touch both the Caribbean Sea and the Pacific Ocean. Which is the odd one out?",
+      "comparisonResult": "Ecuador faces the Pacific. Colombia reaches both oceans, as do the other three countries farther north.",
+      "reviewRule": "",
+      "clue": "Four touch both the Caribbean Sea and the Pacific Ocean. Which is the odd one out?"
+    },
+    {
+      "type": "country-board",
+      "prompt": "Find up to 5 of 7 answers",
+      "answer": "The seven countries of Central America",
+      "questionNote": "",
+      "options": [],
+      "rows": [
+        [
+          "🇬🇹",
+          "Guatemala",
+          "18,967,983",
+          1
+        ],
+        [
+          "🇭🇳",
+          "Honduras",
+          "11,184,761",
+          2
+        ],
+        [
+          "🇳🇮",
+          "Nicaragua",
+          "7,097,332",
+          3
+        ],
+        [
+          "🇸🇻",
+          "El Salvador",
+          "6,391,255",
+          4
+        ],
+        [
+          "🇨🇷",
+          "Costa Rica",
+          "5,174,781",
+          5
+        ],
+        [
+          "🇵🇦",
+          "Panama",
+          "4,625,719",
+          6
+        ],
+        [
+          "🇧🇿",
+          "Belize",
+          "428,658",
+          7
+        ]
+      ],
+      "source": "https://www.britannica.com/place/Central-America",
+      "attribution": "britannica.com",
+      "detail": "Belize is the only one with English as its official language. Countries are shown in order of projected 2026 population.",
+      "year": "",
+      "evidenceSources": [
+        {
+          "url": "https://ourworldindata.org/grapher/population-with-un-projections",
+          "label": "ourworldindata.org · 2"
+        }
+      ],
+      "boardLimit": 7,
+      "unrankedBoard": false,
+      "hideBoardValues": false,
+      "boardTitle": "Name five of the seven countries in Central America.",
+      "boardClues": [],
+      "boardContext": "",
+      "suggestions": "browse",
+      "completeGroup": true,
+      "askForDetail": [
+        "congo",
+        "korea",
+        "virgin islands"
+      ],
+      "clue": "Name five of the seven countries in Central America.",
+      "assistData": {
+        "geographySource": "https://unstats.un.org/unsd/methodology/m49/overview/",
+        "countries": {
+          "GT": {
+            "continent": "North America"
+          },
+          "HN": {
+            "continent": "North America"
+          },
+          "NI": {
+            "continent": "North America"
+          },
+          "SV": {
+            "continent": "North America"
+          },
+          "CR": {
+            "continent": "North America"
+          },
+          "PA": {
+            "continent": "North America"
+          },
+          "BZ": {
+            "continent": "North America"
+          }
+        }
+      }
+    },
+    {
+      "type": "ranking",
+      "prompt": "Rank these countries by passengers carried by their national airlines in 2023, most first.",
+      "answer": "Rank these countries by passengers carried by their national airlines in 2023, most first.",
+      "questionNote": "",
+      "options": [],
+      "rows": [
+        [
+          "🇲🇽",
+          "Mexico",
+          "78.8"
+        ],
+        [
+          "🇨🇴",
+          "Colombia",
+          "42.4"
+        ],
+        [
+          "🇵🇦",
+          "Panama",
+          "15.8"
+        ],
+        [
+          "🇨🇷",
+          "Costa Rica",
+          "2.0"
+        ]
+      ],
+      "source": "https://data.worldbank.org/indicator/IS.AIR.PSGR?end=2023&start=2023",
+      "attribution": "data.worldbank.org",
+      "detail": "Mexico leads this group; Costa Rica is last. Values use one source and period.",
+      "year": "2023",
+      "evidenceSources": [],
+      "rankingTitle": "",
+      "rankingDirection": "descending",
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "clue": "Rank these countries by passengers carried by their national airlines in 2023, most first."
+    }
+  ],
+  "guessNames": [],
+  "aliases": {},
+  "reviewStatus": "Private trial; owner review pending",
+  "origin": "New sequence · World research",
+  "countryGames": {
+    "oddOneOut": {
+      "type": "odd-one-out",
+      "prompt": "Four touch both the Caribbean Sea and the Pacific Ocean. Which is the odd one out?",
+      "answer": "Four touch both the Caribbean Sea and the Pacific Ocean.",
+      "questionNote": "",
+      "options": [],
+      "rows": [
+        [
+          "🇲🇽",
+          "Mexico",
+          "Both coasts"
+        ],
+        [
+          "🇨🇷",
+          "Costa Rica",
+          "Both coasts"
+        ],
+        [
+          "🇨🇴",
+          "Colombia",
+          "Both coasts"
+        ],
+        [
+          "🇵🇦",
+          "Panama",
+          "Both coasts"
+        ]
+      ],
+      "source": "https://github.com/mledoze/countries",
+      "attribution": "github.com",
+      "detail": "Ecuador faces the Pacific. Colombia reaches both oceans, as do the other three countries farther north.",
+      "year": "",
+      "evidenceSources": [
+        {
+          "url": "https://pancanal.com/en/history-of-the-panama-canal/",
+          "label": "pancanal.com · 2"
+        }
+      ],
+      "oddOut": {
+        "country": "Ecuador",
+        "flag": "🇪🇨",
+        "value": "Pacific only"
+      },
+      "oddRule": true,
+      "comparisonPrompt": "Four touch both the Caribbean Sea and the Pacific Ocean. Which is the odd one out?",
+      "comparisonResult": "Ecuador faces the Pacific. Colombia reaches both oceans, as do the other three countries farther north.",
+      "reviewRule": "",
+      "clue": "Four touch both the Caribbean Sea and the Pacific Ocean. Which is the odd one out?"
+    }
+  },
+  "countryAliases": {
+    "US": [
+      "U.S.",
+      "U.S.A.",
+      "U S of A",
+      "United States of America",
+      "USA"
+    ],
+    "GB": [
+      "U.K."
+    ],
+    "AE": [
+      "UAE",
+      "U.A.E.",
+      "Emirates"
+    ],
+    "KR": [
+      "ROK",
+      "S Korea",
+      "Republic of Korea"
+    ],
+    "KP": [
+      "DPRK",
+      "N Korea",
+      "D.P.R.K."
+    ],
+    "CN": [
+      "PRC",
+      "P.R.C."
+    ],
+    "CD": [
+      "D.R.C.",
+      "D.R. Congo",
+      "DRC",
+      "Congo Kinshasa",
+      "Democratic Republic of the Congo"
+    ],
+    "CG": [
+      "Congo Republic",
+      "Congo Brazzaville",
+      "Republic of Congo"
+    ],
+    "NL": [
+      "Holland",
+      "Netherlands"
+    ],
+    "NZ": [
+      "NZ",
+      "N.Z.",
+      "Aotearoa"
+    ],
+    "VN": [
+      "Viet Nam"
+    ],
+    "MM": [
+      "Burma"
+    ],
+    "BA": [
+      "Bosnia",
+      "Bosnia Herzegovina"
+    ],
+    "TL": [
+      "East Timor"
+    ],
+    "SZ": [
+      "Swaziland"
+    ],
+    "MK": [
+      "Macedonia",
+      "Republic of North Macedonia"
+    ],
+    "LA": [
+      "Lao PDR"
+    ],
+    "CZ": [
+      "Czech Republic",
+      "Czechia"
+    ],
+    "TT": [
+      "Trinidad and Tobago"
+    ],
+    "CF": [
+      "Central African Republic",
+      "C.A.R."
+    ],
+    "CI": [
+      "Côte d’Ivoire",
+      "Ivory Coast"
+    ],
+    "CV": [
+      "Cabo Verde"
+    ],
+    "DO": [
+      "Dominican Rep"
+    ],
+    "SA": [
+      "KSA"
+    ],
+    "ZA": [
+      "RSA"
+    ],
+    "BN": [
+      "Brunei Darussalam"
+    ],
+    "PG": [
+      "PNG"
+    ],
+    "TR": [
+      "Türkiye",
+      "Turkey"
+    ],
+    "KG": [
+      "Kyrgyz Republic"
+    ],
+    "TZ": [
+      "United Republic of Tanzania"
+    ],
+    "VA": [
+      "Holy See",
+      "Vatican"
+    ],
+    "BS": [
+      "Bahamas"
+    ],
+    "GM": [
+      "Gambia"
+    ],
+    "IE": [
+      "Republic of Ireland"
+    ],
+    "RU": [
+      "Russian Federation"
+    ]
+  }
+}

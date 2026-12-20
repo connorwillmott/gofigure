@@ -1,0 +1,296 @@
+{
+  "id": "LOCAL-THEMES-MLB54",
+  "revision": 1,
+  "gameFamily": "mlb",
+  "theme": "The Royals from 2006 to 2016",
+  "entity": "player",
+  "entities": "players",
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "Which batting stat do these numbers show over the 2006–2016 regular seasons combined for the Kansas City Royals?",
+      "answer": "Home runs",
+      "questionNote": "",
+      "options": [
+        "Home runs",
+        "Stolen bases",
+        "Doubles",
+        "Walks"
+      ],
+      "rows": [
+        [
+          "",
+          "Chris Getz",
+          "1"
+        ],
+        [
+          "",
+          "Alex Gordon",
+          "151"
+        ],
+        [
+          "",
+          "Mark Teahen",
+          "52"
+        ],
+        [
+          "",
+          "Mike Aviles",
+          "24"
+        ]
+      ],
+      "source": "https://statsapi.mlb.com/api/v1/stats?sportIds=1&gameType=R&limit=10000&playerPool=ALL&stats=byDateRange&group=hitting&startDate=2006-01-01&endDate=2016-12-31&teamId=118",
+      "attribution": "statsapi.mlb.com",
+      "detail": "Alex Gordon had 151, compared with 1 for Chris Getz. All four totals use the same measure and scope.",
+      "year": "2025–2026",
+      "evidenceSources": [],
+      "hideRows": false,
+      "clue": "Which batting stat do these numbers show over the 2006–2016 regular seasons combined for the Kansas City Royals?"
+    },
+    {
+      "type": "choice",
+      "prompt": "Which pitching stat do these numbers show over the 2006–2016 regular seasons combined for the Kansas City Royals?",
+      "answer": "Starts",
+      "questionNote": "",
+      "options": [
+        "Starts",
+        "Wins",
+        "Saves",
+        "Losses"
+      ],
+      "rows": [
+        [
+          "",
+          "Gil Meche",
+          "100"
+        ],
+        [
+          "",
+          "Luke Hochevar",
+          "128"
+        ],
+        [
+          "",
+          "Ambiorix Burgos",
+          "1"
+        ],
+        [
+          "",
+          "Wade Davis",
+          "24"
+        ]
+      ],
+      "source": "https://statsapi.mlb.com/api/v1/stats?sportIds=1&gameType=R&limit=10000&playerPool=ALL&stats=byDateRange&group=pitching&startDate=2006-01-01&endDate=2016-12-31&teamId=118",
+      "attribution": "statsapi.mlb.com",
+      "detail": "Luke Hochevar had 128, compared with 1 for Ambiorix Burgos. A rotation starter opens games; a reliever can appear more often without a start.",
+      "year": "2025–2026",
+      "evidenceSources": [],
+      "hideRows": false,
+      "clue": "Which pitching stat do these numbers show over the 2006–2016 regular seasons combined for the Kansas City Royals?"
+    },
+    {
+      "type": "odd-one-out",
+      "prompt": "Who had the fewest strikeouts over the 2006–2016 regular seasons combined for the Kansas City Royals?",
+      "answer": "Gil Meche",
+      "questionNote": "",
+      "options": [],
+      "rows": [
+        [
+          "",
+          "Zack Greinke",
+          "717"
+        ],
+        [
+          "",
+          "Luke Hochevar",
+          "702"
+        ],
+        [
+          "",
+          "Danny Duffy",
+          "540"
+        ],
+        [
+          "",
+          "Bruce Chen",
+          "494"
+        ]
+      ],
+      "source": "https://statsapi.mlb.com/api/v1/stats?sportIds=1&gameType=R&limit=10000&playerPool=ALL&stats=byDateRange&group=pitching&startDate=2006-01-01&endDate=2016-12-31&teamId=118",
+      "attribution": "statsapi.mlb.com",
+      "detail": "Zack Greinke: 717; Luke Hochevar: 702; Danny Duffy: 540; Bruce Chen: 494; Gil Meche: 475.",
+      "year": "2025–2026",
+      "evidenceSources": [],
+      "oddOut": {
+        "country": "Gil Meche",
+        "flag": "",
+        "value": "475"
+      },
+      "oddThreshold": true,
+      "comparisonPrompt": "Who had the fewest strikeouts over the 2006–2016 regular seasons combined for the Kansas City Royals?",
+      "comparisonLabel": "Fewest",
+      "comparisonOrderLabel": "Highest to lowest",
+      "comparisonResult": "Zack Greinke: 717; Luke Hochevar: 702; Danny Duffy: 540; Bruce Chen: 494; Gil Meche: 475.",
+      "clue": "Who had the fewest strikeouts over the 2006–2016 regular seasons combined for the Kansas City Royals?"
+    },
+    {
+      "type": "ranking",
+      "prompt": "Rank these performances by strikeouts over the 2006–2016 regular seasons combined for the Kansas City Royals, most first.",
+      "answer": "Rank these performances by strikeouts over the 2006–2016 regular seasons combined for the Kansas City Royals, most first.",
+      "questionNote": "",
+      "options": [],
+      "rows": [
+        [
+          "",
+          "Zack Greinke",
+          "717"
+        ],
+        [
+          "",
+          "Joakim Soria",
+          "409"
+        ],
+        [
+          "",
+          "Aaron Crow",
+          "208"
+        ],
+        [
+          "",
+          "Ron Mahay",
+          "83"
+        ]
+      ],
+      "source": "https://statsapi.mlb.com/api/v1/stats?sportIds=1&gameType=R&limit=10000&playerPool=ALL&stats=byDateRange&group=pitching&startDate=2006-01-01&endDate=2016-12-31&teamId=118",
+      "attribution": "statsapi.mlb.com",
+      "detail": "Zack Greinke led this group with 717. Ron Mahay had 83.",
+      "year": "",
+      "evidenceSources": [],
+      "rankingTitle": "",
+      "rankingDirection": "descending",
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "clue": "Rank these performances by strikeouts over the 2006–2016 regular seasons combined for the Kansas City Royals, most first."
+    },
+    {
+      "type": "country-board",
+      "prompt": "Find up to 5 of 9 answers",
+      "clue": "Name five of the top 9 players by runs batted in over the 2006–2016 regular seasons combined for the Kansas City Royals.",
+      "answer": "Name five of the top 9 players by runs batted in over the 2006–2016 regular seasons combined for the Kansas City Royals.",
+      "boardTitle": "Name five of the top 9 players by runs batted in over the 2006–2016 regular seasons combined for the Kansas City Royals.",
+      "questionNote": "",
+      "rows": [
+        [
+          "",
+          "Billy Butler",
+          "628",
+          1
+        ],
+        [
+          "",
+          "Alex Gordon",
+          "563",
+          2
+        ],
+        [
+          "",
+          "Eric Hosmer",
+          "472",
+          3
+        ],
+        [
+          "",
+          "Salvador Perez",
+          "343",
+          4
+        ],
+        [
+          "",
+          "Alcides Escobar",
+          "302",
+          5
+        ],
+        [
+          "",
+          "David DeJesus",
+          "295",
+          6
+        ],
+        [
+          "",
+          "Mike Moustakas",
+          "294",
+          7
+        ],
+        [
+          "",
+          "Lorenzo Cain",
+          "259",
+          8
+        ],
+        [
+          "",
+          "Mark Teahen",
+          "238",
+          9
+        ]
+      ],
+      "options": [],
+      "detail": "Billy Butler led with 628. The last spot was 238; Jose Guillen was next with 199.",
+      "year": "",
+      "boardLimit": 9,
+      "unrankedBoard": false,
+      "hideBoardValues": false,
+      "boardClues": [],
+      "boardContext": "",
+      "suggestions": "browse",
+      "askForDetail": [],
+      "source": "https://statsapi.mlb.com/api/v1/stats?sportIds=1&gameType=R&limit=10000&playerPool=ALL&stats=byDateRange&group=hitting&startDate=2006-01-01&endDate=2016-12-31&teamId=118",
+      "attribution": "statsapi.mlb.com",
+      "evidenceSources": []
+    }
+  ],
+  "guessNames": [
+    "Angel Sanchez",
+    "Billy Hamilton",
+    "Dusty Hughes",
+    "Édgar González",
+    "Francisco Rodríguez",
+    "Jesús Sánchez",
+    "José Álvarez",
+    "José Suarez",
+    "Kanekoa Texeira",
+    "Lucas May",
+    "Luis De Los Santos",
+    "Luis Marté",
+    "Miguel González",
+    "Ricardo Rodriguez",
+    "Victor Marte",
+    "Yamaico Navarro"
+  ],
+  "aliases": {
+    "simpson": "chandler simpson",
+    "stewart": "sal stewart",
+    "harper": "bryce harper",
+    "turner": "trea turner",
+    "jose martinez": "jose a martinez",
+    "hamilton": "billy hamilton",
+    "howard": "ryan howard",
+    "graves": "danny graves",
+    "shaw": "jeff shaw",
+    "butler": "brett butler",
+    "murray": "eddie murray",
+    "nolan ryan": "nolan ryan jr",
+    "parker": "dave parker",
+    "dusty baker": "dusty baker jr"
+  },
+  "reviewStatus": "Private trial; owner review pending",
+  "origin": "New sequence · season tables",
+  "extraPhrases": [],
+  "literalAliases": {},
+  "$reviewCatalog": "catalogs/mlb.json"
+}

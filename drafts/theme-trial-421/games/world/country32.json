@@ -1,0 +1,513 @@
+{
+  "id": "LOCAL-COUNTRY32",
+  "revision": 2,
+  "gameFamily": "country",
+  "theme": "Major Economies",
+  "entity": "country",
+  "entities": "countries",
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "What do these numbers show for each country (2025)?",
+      "answer": "GDP in billions of US dollars",
+      "questionNote": "",
+      "options": [
+        "GDP in billions of US dollars",
+        "Income per person in dollars",
+        "Railway length in km",
+        "Population in millions"
+      ],
+      "rows": [
+        [
+          "🇭🇷",
+          "Croatia",
+          "105"
+        ],
+        [
+          "🇪🇸",
+          "Spain",
+          "1,906"
+        ],
+        [
+          "🇵🇱",
+          "Poland",
+          "1,035"
+        ],
+        [
+          "🇸🇪",
+          "Sweden",
+          "669"
+        ],
+        [
+          "🇧🇪",
+          "Belgium",
+          "725"
+        ],
+        [
+          "🇩🇰",
+          "Denmark",
+          "463"
+        ],
+        [
+          "🇬🇷",
+          "Greece",
+          "281"
+        ],
+        [
+          "🇷🇴",
+          "Romania",
+          "429"
+        ]
+      ],
+      "source": "https://data.worldbank.org/indicator/NY.GDP.MKTP.CD?end=2025&start=2025",
+      "attribution": "data.worldbank.org",
+      "detail": "Spain has the highest figure in this sample; Croatia has the lowest. large economies with very different population sizes.",
+      "year": "2025",
+      "evidenceSources": [],
+      "hideRows": false,
+      "clueSample": true,
+      "clue": "What do these numbers show for each country (2025)?",
+      "visibleRows": 4
+    },
+    {
+      "type": "choice",
+      "prompt": "What do these numbers show for each country (2025)?",
+      "answer": "GDP per person in US dollars",
+      "questionNote": "",
+      "options": [
+        "GDP per person in US dollars",
+        "Annual visitors in thousands",
+        "Population per square km",
+        "Lengths of road networks in km"
+      ],
+      "rows": [
+        [
+          "🇪🇹",
+          "Ethiopia",
+          "933"
+        ],
+        [
+          "🇨🇭",
+          "Switzerland",
+          "114,769"
+        ],
+        [
+          "🇮🇳",
+          "India",
+          "2,702"
+        ],
+        [
+          "🇦🇺",
+          "Australia",
+          "65,130"
+        ],
+        [
+          "🇸🇬",
+          "Singapore",
+          "98,814"
+        ],
+        [
+          "🇸🇦",
+          "Saudi Arabia",
+          "34,537"
+        ],
+        [
+          "🇹🇷",
+          "Turkey (Türkiye)",
+          "18,599"
+        ],
+        [
+          "🇧🇷",
+          "Brazil",
+          "10,713"
+        ]
+      ],
+      "source": "https://data.worldbank.org/indicator/NY.GDP.PCAP.CD?end=2025&start=2025",
+      "attribution": "data.worldbank.org",
+      "detail": "Switzerland has the highest figure in this sample; Ethiopia has the lowest. high incomes even in small countries.",
+      "year": "2025",
+      "evidenceSources": [],
+      "hideRows": false,
+      "clueSample": true,
+      "clue": "What do these numbers show for each country (2025)?",
+      "visibleRows": 4
+    },
+    {
+      "type": "odd-one-out",
+      "prompt": "Four hold permanent seats on the UN Security Council. Which is the odd one out?",
+      "answer": "Four hold permanent seats on the UN Security Council.",
+      "questionNote": "",
+      "options": [],
+      "rows": [
+        [
+          "🇫🇷",
+          "France",
+          "Permanent"
+        ],
+        [
+          "🇬🇧",
+          "United Kingdom",
+          "Permanent"
+        ],
+        [
+          "🇨🇳",
+          "China",
+          "Permanent"
+        ],
+        [
+          "🇷🇺",
+          "Russia",
+          "Permanent"
+        ]
+      ],
+      "source": "https://main.un.org/securitycouncil/en/content/current-members",
+      "attribution": "main.un.org",
+      "detail": "India has served elected terms on the council. Only the five permanent members hold veto power.",
+      "year": "",
+      "evidenceSources": [
+        {
+          "url": "https://www.un.org/en/about-us/un-charter/full-text",
+          "label": "un.org · 2"
+        }
+      ],
+      "oddOut": {
+        "country": "India",
+        "flag": "🇮🇳",
+        "value": "Elected terms"
+      },
+      "oddRule": true,
+      "comparisonPrompt": "Four hold permanent seats on the UN Security Council. Which is the odd one out?",
+      "comparisonResult": "India has served elected terms on the council. Only the five permanent members hold veto power.",
+      "reviewRule": "",
+      "clue": "Four hold permanent seats on the UN Security Council. Which is the odd one out?"
+    },
+    {
+      "type": "country-board",
+      "prompt": "Find up to 5 of 7 answers",
+      "answer": "G7 countries",
+      "questionNote": "",
+      "options": [],
+      "rows": [
+        [
+          "🇺🇸",
+          "United States",
+          "349,035,484",
+          1
+        ],
+        [
+          "🇯🇵",
+          "Japan",
+          "122,427,730",
+          2
+        ],
+        [
+          "🇩🇪",
+          "Germany",
+          "83,644,257",
+          3
+        ],
+        [
+          "🇬🇧",
+          "United Kingdom",
+          "69,931,528",
+          4
+        ],
+        [
+          "🇫🇷",
+          "France",
+          "66,746,398",
+          5
+        ],
+        [
+          "🇮🇹",
+          "Italy",
+          "58,926,166",
+          6
+        ],
+        [
+          "🇨🇦",
+          "Canada",
+          "40,467,724",
+          7
+        ]
+      ],
+      "source": "https://www.consilium.europa.eu/en/meetings/international-summit/2026/06/15-17/",
+      "attribution": "consilium.europa.eu",
+      "detail": "The European Union also participates, but the seven are individual countries. Countries are shown in order of projected 2026 population.",
+      "year": "",
+      "evidenceSources": [
+        {
+          "url": "https://ourworldindata.org/grapher/population-with-un-projections",
+          "label": "ourworldindata.org · 2"
+        }
+      ],
+      "boardLimit": 7,
+      "unrankedBoard": false,
+      "hideBoardValues": false,
+      "boardTitle": "Name five of the G7 countries.",
+      "boardClues": [],
+      "boardContext": "",
+      "suggestions": "browse",
+      "completeGroup": true,
+      "askForDetail": [
+        "congo",
+        "korea",
+        "virgin islands"
+      ],
+      "clue": "Name five of the G7 countries.",
+      "assistData": {
+        "geographySource": "https://unstats.un.org/unsd/methodology/m49/overview/",
+        "countries": {
+          "US": {
+            "continent": "North America"
+          },
+          "JP": {
+            "continent": "Asia"
+          },
+          "DE": {
+            "continent": "Europe"
+          },
+          "GB": {
+            "continent": "Europe"
+          },
+          "FR": {
+            "continent": "Europe"
+          },
+          "IT": {
+            "continent": "Europe"
+          },
+          "CA": {
+            "continent": "North America"
+          }
+        }
+      }
+    },
+    {
+      "type": "ranking",
+      "prompt": "Rank these countries by the value of goods and services exported in 2025, highest first.",
+      "answer": "Rank these countries by the value of goods and services exported in 2025, highest first.",
+      "questionNote": "",
+      "options": [],
+      "rows": [
+        [
+          "🇨🇳",
+          "China",
+          "4,108"
+        ],
+        [
+          "🇳🇱",
+          "Netherlands",
+          "1,075"
+        ],
+        [
+          "🇰🇷",
+          "South Korea",
+          "857"
+        ],
+        [
+          "🇲🇽",
+          "Mexico",
+          "727"
+        ]
+      ],
+      "source": "https://data.worldbank.org/indicator/NE.EXP.GNFS.CD?end=2025&start=2025",
+      "attribution": "data.worldbank.org",
+      "detail": "China leads this group; Mexico is last. Values use one source and period.",
+      "year": "2025",
+      "evidenceSources": [],
+      "rankingTitle": "",
+      "rankingDirection": "descending",
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "clue": "Rank these countries by the value of goods and services exported in 2025, highest first."
+    }
+  ],
+  "guessNames": [],
+  "aliases": {},
+  "reviewStatus": "Private trial; owner review pending",
+  "origin": "New sequence · World research",
+  "countryGames": {
+    "oddOneOut": {
+      "type": "odd-one-out",
+      "prompt": "Four are individual G20 members. Which is not?",
+      "answer": "Singapore",
+      "questionNote": "",
+      "options": [],
+      "rows": [
+        [
+          "🇦🇺",
+          "Australia",
+          "Fits"
+        ],
+        [
+          "🇰🇷",
+          "South Korea",
+          "Fits"
+        ],
+        [
+          "🇮🇳",
+          "India",
+          "Fits"
+        ],
+        [
+          "🇮🇩",
+          "Indonesia",
+          "Fits"
+        ]
+      ],
+      "source": "https://www.g20.org/",
+      "attribution": "g20.org",
+      "detail": "Singapore is often invited to G20 meetings but is not an individual member. The other four are members.",
+      "year": "",
+      "evidenceSources": [],
+      "oddOut": {
+        "country": "Singapore",
+        "flag": "🇸🇬",
+        "value": "Exception"
+      },
+      "oddRule": true,
+      "comparisonPrompt": "Four are individual G20 members. Which is not?",
+      "comparisonResult": "Singapore is often invited to G20 meetings but is not an individual member. The other four are members.",
+      "reviewRule": "",
+      "clue": "Four are individual G20 members. Which is not?"
+    }
+  },
+  "countryAliases": {
+    "US": [
+      "U.S.",
+      "U.S.A.",
+      "U S of A",
+      "United States of America",
+      "USA"
+    ],
+    "GB": [
+      "U.K."
+    ],
+    "AE": [
+      "UAE",
+      "U.A.E.",
+      "Emirates"
+    ],
+    "KR": [
+      "ROK",
+      "S Korea",
+      "Republic of Korea"
+    ],
+    "KP": [
+      "DPRK",
+      "N Korea",
+      "D.P.R.K."
+    ],
+    "CN": [
+      "PRC",
+      "P.R.C."
+    ],
+    "CD": [
+      "D.R.C.",
+      "D.R. Congo",
+      "DRC",
+      "Congo Kinshasa",
+      "Democratic Republic of the Congo"
+    ],
+    "CG": [
+      "Congo Republic",
+      "Congo Brazzaville",
+      "Republic of Congo"
+    ],
+    "NL": [
+      "Holland",
+      "Netherlands"
+    ],
+    "NZ": [
+      "NZ",
+      "N.Z.",
+      "Aotearoa"
+    ],
+    "VN": [
+      "Viet Nam"
+    ],
+    "MM": [
+      "Burma"
+    ],
+    "BA": [
+      "Bosnia",
+      "Bosnia Herzegovina"
+    ],
+    "TL": [
+      "East Timor"
+    ],
+    "SZ": [
+      "Swaziland"
+    ],
+    "MK": [
+      "Macedonia",
+      "Republic of North Macedonia"
+    ],
+    "LA": [
+      "Lao PDR"
+    ],
+    "CZ": [
+      "Czech Republic",
+      "Czechia"
+    ],
+    "TT": [
+      "Trinidad and Tobago"
+    ],
+    "CF": [
+      "Central African Republic",
+      "C.A.R."
+    ],
+    "CI": [
+      "Côte d’Ivoire",
+      "Ivory Coast"
+    ],
+    "CV": [
+      "Cabo Verde"
+    ],
+    "DO": [
+      "Dominican Rep"
+    ],
+    "SA": [
+      "KSA"
+    ],
+    "ZA": [
+      "RSA"
+    ],
+    "BN": [
+      "Brunei Darussalam"
+    ],
+    "PG": [
+      "PNG"
+    ],
+    "TR": [
+      "Türkiye",
+      "Turkey"
+    ],
+    "KG": [
+      "Kyrgyz Republic"
+    ],
+    "TZ": [
+      "United Republic of Tanzania"
+    ],
+    "VA": [
+      "Holy See",
+      "Vatican"
+    ],
+    "BS": [
+      "Bahamas"
+    ],
+    "GM": [
+      "Gambia"
+    ],
+    "IE": [
+      "Republic of Ireland"
+    ],
+    "RU": [
+      "Russian Federation"
+    ]
+  }
+}

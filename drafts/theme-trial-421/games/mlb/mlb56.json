@@ -1,0 +1,307 @@
+{
+  "id": "LOCAL-THEMES-MLB56",
+  "revision": 1,
+  "gameFamily": "mlb",
+  "theme": "The Dodgers from 2006 to 2016",
+  "entity": "player",
+  "entities": "players",
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "Which batting stat do these numbers show over the 2006–2016 regular seasons combined for the Los Angeles Dodgers?",
+      "answer": "Home runs",
+      "questionNote": "",
+      "options": [
+        "Home runs",
+        "Stolen bases",
+        "Doubles",
+        "Walks"
+      ],
+      "rows": [
+        [
+          "",
+          "Juan Pierre",
+          "1"
+        ],
+        [
+          "",
+          "Joc Pederson",
+          "51"
+        ],
+        [
+          "",
+          "Nomar Garciaparra",
+          "35"
+        ],
+        [
+          "",
+          "Matt Kemp",
+          "182"
+        ]
+      ],
+      "source": "https://statsapi.mlb.com/api/v1/stats?sportIds=1&gameType=R&limit=10000&playerPool=ALL&stats=byDateRange&group=hitting&startDate=2006-01-01&endDate=2016-12-31&teamId=119",
+      "attribution": "statsapi.mlb.com",
+      "detail": "Matt Kemp had 182, compared with 1 for Juan Pierre. All four totals use the same measure and scope.",
+      "year": "2025–2026",
+      "evidenceSources": [],
+      "hideRows": false,
+      "clue": "Which batting stat do these numbers show over the 2006–2016 regular seasons combined for the Los Angeles Dodgers?"
+    },
+    {
+      "type": "choice",
+      "prompt": "Which pitching stat do these numbers show over the 2006–2016 regular seasons combined for the Los Angeles Dodgers?",
+      "answer": "Starts",
+      "questionNote": "",
+      "options": [
+        "Starts",
+        "Wins",
+        "Saves",
+        "Losses"
+      ],
+      "rows": [
+        [
+          "",
+          "Ted Lilly",
+          "58"
+        ],
+        [
+          "",
+          "Clayton Kershaw",
+          "263"
+        ],
+        [
+          "",
+          "Joe Blanton",
+          "10"
+        ],
+        [
+          "",
+          "Jamey Wright",
+          "1"
+        ]
+      ],
+      "source": "https://statsapi.mlb.com/api/v1/stats?sportIds=1&gameType=R&limit=10000&playerPool=ALL&stats=byDateRange&group=pitching&startDate=2006-01-01&endDate=2016-12-31&teamId=119",
+      "attribution": "statsapi.mlb.com",
+      "detail": "Clayton Kershaw had 263, compared with 1 for Jamey Wright. A rotation starter opens games; a reliever can appear more often without a start.",
+      "year": "2025–2026",
+      "evidenceSources": [],
+      "hideRows": false,
+      "clue": "Which pitching stat do these numbers show over the 2006–2016 regular seasons combined for the Los Angeles Dodgers?"
+    },
+    {
+      "type": "odd-one-out",
+      "prompt": "Who had the fewest strikeouts over the 2006–2016 regular seasons combined for the Los Angeles Dodgers?",
+      "answer": "Hiroki Kuroda",
+      "questionNote": "",
+      "options": [],
+      "rows": [
+        [
+          "",
+          "Clayton Kershaw",
+          "1,918"
+        ],
+        [
+          "",
+          "Chad Billingsley",
+          "1,037"
+        ],
+        [
+          "",
+          "Kenley Jansen",
+          "632"
+        ],
+        [
+          "",
+          "Zack Greinke",
+          "555"
+        ]
+      ],
+      "source": "https://statsapi.mlb.com/api/v1/stats?sportIds=1&gameType=R&limit=10000&playerPool=ALL&stats=byDateRange&group=pitching&startDate=2006-01-01&endDate=2016-12-31&teamId=119",
+      "attribution": "statsapi.mlb.com",
+      "detail": "Clayton Kershaw: 1,918; Chad Billingsley: 1,037; Kenley Jansen: 632; Zack Greinke: 555; Hiroki Kuroda: 523.",
+      "year": "2025–2026",
+      "evidenceSources": [],
+      "oddOut": {
+        "country": "Hiroki Kuroda",
+        "flag": "",
+        "value": "523"
+      },
+      "oddThreshold": true,
+      "comparisonPrompt": "Who had the fewest strikeouts over the 2006–2016 regular seasons combined for the Los Angeles Dodgers?",
+      "comparisonLabel": "Fewest",
+      "comparisonOrderLabel": "Highest to lowest",
+      "comparisonResult": "Clayton Kershaw: 1,918; Chad Billingsley: 1,037; Kenley Jansen: 632; Zack Greinke: 555; Hiroki Kuroda: 523.",
+      "clue": "Who had the fewest strikeouts over the 2006–2016 regular seasons combined for the Los Angeles Dodgers?"
+    },
+    {
+      "type": "ranking",
+      "prompt": "Rank these performances by strikeouts over the 2006–2016 regular seasons combined for the Los Angeles Dodgers, most first.",
+      "answer": "Rank these performances by strikeouts over the 2006–2016 regular seasons combined for the Los Angeles Dodgers, most first.",
+      "questionNote": "",
+      "options": [],
+      "rows": [
+        [
+          "",
+          "Clayton Kershaw",
+          "1,918"
+        ],
+        [
+          "",
+          "Hung-Chih Kuo",
+          "335"
+        ],
+        [
+          "",
+          "Joe Beimel",
+          "101"
+        ],
+        [
+          "",
+          "Adam Liberatore",
+          "76"
+        ]
+      ],
+      "source": "https://statsapi.mlb.com/api/v1/stats?sportIds=1&gameType=R&limit=10000&playerPool=ALL&stats=byDateRange&group=pitching&startDate=2006-01-01&endDate=2016-12-31&teamId=119",
+      "attribution": "statsapi.mlb.com",
+      "detail": "Clayton Kershaw led this group with 1,918. Adam Liberatore had 76.",
+      "year": "",
+      "evidenceSources": [],
+      "rankingTitle": "",
+      "rankingDirection": "descending",
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "clue": "Rank these performances by strikeouts over the 2006–2016 regular seasons combined for the Los Angeles Dodgers, most first."
+    },
+    {
+      "type": "country-board",
+      "prompt": "Find up to 5 of 10 answers",
+      "clue": "Name five of the top 10 players by hits over the 2006–2016 regular seasons combined for the Los Angeles Dodgers.",
+      "answer": "Name five of the top 10 players by hits over the 2006–2016 regular seasons combined for the Los Angeles Dodgers.",
+      "boardTitle": "Name five of the top 10 players by hits over the 2006–2016 regular seasons combined for the Los Angeles Dodgers.",
+      "questionNote": "",
+      "rows": [
+        [
+          "",
+          "Andre Ethier",
+          "1,359",
+          1
+        ],
+        [
+          "",
+          "Matt Kemp",
+          "1,188",
+          2
+        ],
+        [
+          "",
+          "James Loney",
+          "872",
+          3
+        ],
+        [
+          "",
+          "Rafael Furcal",
+          "711",
+          4
+        ],
+        [
+          "",
+          "Adrián González",
+          "696",
+          5
+        ],
+        [
+          "",
+          "Russell Martin",
+          "638",
+          6
+        ],
+        [
+          "",
+          "Yasiel Puig",
+          "447",
+          7
+        ],
+        [
+          "",
+          "Juan Pierre",
+          "419",
+          8
+        ],
+        [
+          "",
+          "Jeff Kent",
+          "391",
+          9
+        ],
+        [
+          "",
+          "A.J. Ellis",
+          "385",
+          10
+        ]
+      ],
+      "options": [],
+      "detail": "Andre Ethier led with 1,359. The last spot was 385; Casey Blake was next with 366.",
+      "year": "",
+      "boardLimit": 10,
+      "unrankedBoard": false,
+      "hideBoardValues": false,
+      "boardClues": [],
+      "boardContext": "",
+      "suggestions": "browse",
+      "askForDetail": [],
+      "source": "https://statsapi.mlb.com/api/v1/stats?sportIds=1&gameType=R&limit=10000&playerPool=ALL&stats=byDateRange&group=hitting&startDate=2006-01-01&endDate=2016-12-31&teamId=119",
+      "attribution": "statsapi.mlb.com",
+      "evidenceSources": []
+    }
+  ],
+  "guessNames": [
+    "Alex Castellanos",
+    "Angel Sánchez",
+    "Billy Hamilton",
+    "Carlos Monasterios",
+    "Édgar González",
+    "Eric Hull",
+    "Francisco Rodríguez",
+    "Hector Gimenez",
+    "Jesús Sánchez",
+    "Joel Guzman",
+    "John Ely",
+    "John Lindsey",
+    "Jon Link",
+    "José Álvarez",
+    "José Suarez",
+    "Luis De Los Santos",
+    "Luis Marté",
+    "Miguel González",
+    "Onelki Garcia",
+    "Ricardo Rodriguez",
+    "Russell Mitchell"
+  ],
+  "aliases": {
+    "simpson": "chandler simpson",
+    "stewart": "sal stewart",
+    "harper": "bryce harper",
+    "turner": "trea turner",
+    "jose martinez": "jose a martinez",
+    "hamilton": "billy hamilton",
+    "howard": "ryan howard",
+    "graves": "danny graves",
+    "shaw": "jeff shaw",
+    "butler": "brett butler",
+    "murray": "eddie murray",
+    "nolan ryan": "nolan ryan jr",
+    "parker": "dave parker",
+    "dusty baker": "dusty baker jr"
+  },
+  "reviewStatus": "Private trial; owner review pending",
+  "origin": "New sequence · season tables",
+  "extraPhrases": [],
+  "literalAliases": {},
+  "$reviewCatalog": "catalogs/mlb.json"
+}

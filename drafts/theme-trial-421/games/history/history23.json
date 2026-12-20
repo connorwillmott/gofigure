@@ -1,0 +1,358 @@
+{
+  "id": "LOCAL-HISTORY23",
+  "revision": 4,
+  "gameFamily": "history",
+  "theme": "Museums",
+  "entity": "answer",
+  "entities": "answers",
+  "questions": [
+    {
+      "additionalSources": [],
+      "answer": "Visits during the year",
+      "attribution": "TEA/AECOM",
+      "detail": "These are 2023 attendance totals from the TEA/AECOM report:5.364 million,4.400 million,4.180 million and 3.830 million visits. The figures count visits, not unique people.",
+      "evidenceSources": [],
+      "hideRows": false,
+      "options": [
+        "Visits during the year",
+        "Objects in the collections",
+        "Annual spending, in US dollars",
+        "Total floor area, in square feet"
+      ],
+      "prompt": "What do these 2023 figures show for each museum?",
+      "questionNote": "",
+      "rows": [
+        [
+          "",
+          "Metropolitan Museum of Art",
+          "5.4M"
+        ],
+        [
+          "",
+          "Smithsonian Natural History Museum",
+          "4.4M"
+        ],
+        [
+          "",
+          "National Museum of Korea",
+          "4.2M"
+        ],
+        [
+          "",
+          "National Gallery of Art, Washington",
+          "3.8M"
+        ]
+      ],
+      "source": "https://aecom.com/wp-content/uploads/documents/reports/AECOM-Theme-Index-2023.pdf",
+      "sourceKeys": [
+        "tea-museums-2023"
+      ],
+      "sourceVersions": {
+        "tea-museums-2023": "fc33ea0921dc886d2bf75a9aef954a9847c9862e33de244c38e8e8886d041336"
+      },
+      "type": "choice",
+      "year": "2023",
+      "clue": "What do these 2023 figures show for each museum?"
+    },
+    {
+      "type": "choice",
+      "prompt": "What made the Rosetta Stone useful to scholars who couldn’t read hieroglyphs?",
+      "answer": "A version in a script they knew",
+      "questionNote": "",
+      "options": [
+        "A version in a script they knew",
+        "A labeled drawing for each word",
+        "A complete Egyptian alphabet",
+        "A map of where it was found"
+      ],
+      "rows": [],
+      "source": "https://www.britishmuseum.org/sites/default/files/2024-06/Museum_explorers_Ancient_Egypt.pdf",
+      "attribution": "britishmuseum.org",
+      "detail": "The decree also appeared in ancient Greek, giving scholars a way to compare the same names and ideas.",
+      "year": "",
+      "evidenceSources": [
+        {
+          "url": "https://www.louvre.fr/en/explore/the-palace/ideal-greek-beauty",
+          "label": "louvre.fr · 2"
+        }
+      ],
+      "hideRows": true
+    },
+    {
+      "type": "odd-one-out",
+      "prompt": "Four of these paintings are by Vincent van Gogh. Which is the odd one out?",
+      "answer": "Water Lilies",
+      "questionNote": "",
+      "options": [],
+      "rows": [
+        [
+          "",
+          "Sunflowers",
+          "Fits"
+        ],
+        [
+          "",
+          "Irises",
+          "Fits"
+        ],
+        [
+          "",
+          "Almond Blossom",
+          "Fits"
+        ],
+        [
+          "",
+          "Wheatfield with Crows",
+          "Fits"
+        ]
+      ],
+      "source": "https://www.vangoghmuseum.nl/en/about/collaborate/van-gogh-museum-brand-licenses/a-z/beddinghouse-x-van-gogh-museum",
+      "attribution": "vangoghmuseum.nl",
+      "detail": "Claude Monet painted his water lilies at Giverny. Van Gogh painted his almond blossoms to celebrate the birth of his nephew.",
+      "year": "",
+      "evidenceSources": [
+        {
+          "url": "https://www.vangoghmuseum.nl/en/collection/s0149v1962",
+          "label": "vangoghmuseum.nl · 2"
+        },
+        {
+          "url": "https://www.moma.org/collection/works/80298",
+          "label": "moma.org · 3"
+        }
+      ],
+      "oddOut": {
+        "country": "Water Lilies",
+        "flag": "",
+        "value": "Exception"
+      },
+      "oddRule": true,
+      "comparisonPrompt": "Four of these paintings are by Vincent van Gogh. Which is the odd one out?",
+      "comparisonResult": "Claude Monet painted his water lilies at Giverny. Van Gogh painted his almond blossoms to celebrate the birth of his nephew.",
+      "clue": "Four of these paintings are by Vincent van Gogh. Which is the odd one out?"
+    },
+    {
+      "type": "ranking",
+      "prompt": "Order these paintings by when they were made, earliest first.",
+      "answer": "Paintings · date created",
+      "questionNote": "",
+      "options": [],
+      "rows": [
+        [
+          "",
+          "Mona Lisa",
+          "Early 1500s"
+        ],
+        [
+          "",
+          "Girl with a Pearl Earring",
+          "c. 1665"
+        ],
+        [
+          "",
+          "The Starry Night",
+          "1889"
+        ],
+        [
+          "",
+          "Guernica",
+          "1937"
+        ]
+      ],
+      "source": "https://www.museoreinasofia.es/colecciones/obra/guernica/",
+      "attribution": "museoreinasofia.es",
+      "detail": "Vermeer painted his girl more than a century after Leonardo’s portrait. Picasso painted Guernica during the Spanish Civil War.",
+      "year": "",
+      "evidenceSources": [
+        {
+          "url": "https://www.mauritshuis.nl/en/our-collection/artworks/670-girl-with-a-pearl-earring/",
+          "label": "mauritshuis.nl · 2"
+        }
+      ],
+      "rankingTitle": "Paintings · date created",
+      "rankingDirection": "ascending",
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "clue": "Order these paintings by when they were made, earliest first."
+    },
+    {
+      "additionalSources": [],
+      "answer": "Name five of Europe’s ten most visited museums in 2023.",
+      "attribution": "TEA/AECOM",
+      "boardClues": [],
+      "boardLimit": 10,
+      "boardTitle": "Name five of Europe’s ten most visited museums in 2023.",
+      "closedSetReason": "",
+      "detail": "The ten highest European entries in the TEA/AECOM 2023 museum attendance report. These are visits, not unique visitors; some totals are estimates. The next museum is London’s Science Museum at about 3.0 million visits. Museum groups follow the report’s definitions.",
+      "evidenceSources": [],
+      "hideBoardValues": false,
+      "options": [],
+      "prompt": "Find up to 5 of 10 answers",
+      "questionNote": "",
+      "rows": [
+        [
+          "",
+          "Louvre",
+          "8.9M visits"
+        ],
+        [
+          "",
+          "Vatican Museums",
+          "6.8M visits"
+        ],
+        [
+          "",
+          "British Museum",
+          "5.8M visits"
+        ],
+        [
+          "",
+          "Natural History Museum, London",
+          "5.7M visits"
+        ],
+        [
+          "",
+          "Tate Modern",
+          "4.7M visits"
+        ],
+        [
+          "",
+          "Musée d’Orsay",
+          "3.9M visits"
+        ],
+        [
+          "",
+          "Prado",
+          "3.3M visits"
+        ],
+        [
+          "",
+          "Hermitage",
+          "3.3M visits"
+        ],
+        [
+          "",
+          "Victoria and Albert Museum",
+          "3.1M visits"
+        ],
+        [
+          "",
+          "National Gallery, London",
+          "3.1M visits"
+        ]
+      ],
+      "source": "https://aecom.com/wp-content/uploads/documents/reports/AECOM-Theme-Index-2023.pdf",
+      "sourceKeys": [
+        "tea-museums-2023"
+      ],
+      "sourceVersions": {
+        "tea-museums-2023": "fc33ea0921dc886d2bf75a9aef954a9847c9862e33de244c38e8e8886d041336"
+      },
+      "type": "country-board",
+      "unrankedBoard": false,
+      "year": "2023 visits",
+      "suggestions": "spelling",
+      "boardContext": "",
+      "clue": "Name five of Europe’s ten most visited museums in 2023."
+    }
+  ],
+  "guessNames": [
+    "Acropolis Museum",
+    "American Museum of Natural History",
+    "Ashmolean",
+    "British Museum",
+    "Centre Pompidou",
+    "Guggenheim Bilbao",
+    "Hermitage",
+    "Humboldt Forum",
+    "Louvre",
+    "Mauritshuis",
+    "Metropolitan Museum of Art",
+    "MoMA",
+    "Musée d’Orsay",
+    "National Gallery, London",
+    "National Gallery of Art, Washington",
+    "National Museum of China",
+    "National Museum of Korea",
+    "National Museum of Scotland",
+    "Natural History Museum, London",
+    "Prado",
+    "Reina Sofía",
+    "Rijksmuseum",
+    "Science Museum, London",
+    "Smithsonian National Museum of Natural History",
+    "State Russian Museum",
+    "Tate Modern",
+    "Tretyakov Gallery",
+    "Uffizi",
+    "Vatican Museums",
+    "Victoria and Albert Museum"
+  ],
+  "aliases": {
+    "hermitage museum": "hermitage",
+    "london national gallery": "national gallery london",
+    "london natural history museum": "natural history museum london",
+    "louvre museum": "louvre",
+    "met": "metropolitan museum of art",
+    "musee d orsay": "musee dorsay",
+    "musee orsay": "musee dorsay",
+    "museo del prado": "prado",
+    "nhm london": "natural history museum london",
+    "orsay": "musee dorsay",
+    "orsay museum": "musee dorsay",
+    "prado museum": "prado",
+    "state hermitage": "hermitage",
+    "state hermitage museum": "hermitage",
+    "tate modern museum": "tate modern",
+    "v a": "victoria and albert museum",
+    "v a museum": "victoria and albert museum",
+    "v and a": "victoria and albert museum",
+    "v and a museum": "victoria and albert museum",
+    "vatican": "vatican museums",
+    "vatican museum": "vatican museums",
+    "victoria albert": "victoria and albert museum",
+    "le louvre": "louvre",
+    "musee du louvre": "louvre",
+    "paris louvre": "louvre",
+    "musei vaticani": "vatican museums",
+    "british museum london": "british museum",
+    "london museum of natural history": "natural history museum london",
+    "natural history museum of london": "natural history museum london",
+    "nhm": "natural history museum london",
+    "museo nacional del prado": "prado",
+    "madrid prado": "prado",
+    "d orsay": "musee dorsay",
+    "victoria albert museum": "victoria and albert museum",
+    "national gallery in london": "national gallery london",
+    "national gallery of london": "national gallery london"
+  },
+  "reviewStatus": "Private trial; owner review pending",
+  "origin": "Unscheduled library adaptation · HIS-026",
+  "literalAliases": {},
+  "basisHashes": [
+    "13a3ce92c357f300860ca738493f10152cc43f42f394891983bd6947b78826be",
+    "95dc5d337269e7fbb707d309ee833cce619b6aaed58311542cada58c5834cf5b",
+    "d76add4b5a7e2d466cac9e55eec6125af4f905cdef5948960a54fc8347144f1e",
+    "6018d3b67d3f15d5f80a1bdf7928a7a7a51a421ca9628e00fb27232261fc589b",
+    "758ad656b7da8bcee5f9e3a68261d25342913b279766e72a9510f0ea237fa6d8"
+  ],
+  "extraPhrases": [
+    "british museum london",
+    "d orsay",
+    "le louvre",
+    "london museum of natural history",
+    "madrid prado",
+    "musee du louvre",
+    "musei vaticani",
+    "museo nacional del prado",
+    "national gallery in london",
+    "national gallery of london",
+    "natural history museum of london",
+    "nhm",
+    "paris louvre",
+    "victoria albert museum"
+  ]
+}

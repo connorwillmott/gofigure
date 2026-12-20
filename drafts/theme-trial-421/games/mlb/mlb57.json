@@ -1,0 +1,323 @@
+{
+  "id": "LOCAL-THEMES-MLB57",
+  "revision": 1,
+  "gameFamily": "mlb",
+  "theme": "The Marlins from 2006 to 2016",
+  "entity": "player",
+  "entities": "players",
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "Which batting stat do these numbers show over the 2006–2016 regular seasons combined for the Miami Marlins?",
+      "answer": "Home runs",
+      "questionNote": "",
+      "options": [
+        "Home runs",
+        "Stolen bases",
+        "Doubles",
+        "Walks"
+      ],
+      "rows": [
+        [
+          "",
+          "Wes Helms",
+          "22"
+        ],
+        [
+          "",
+          "Giancarlo Stanton",
+          "208"
+        ],
+        [
+          "",
+          "Emilio Bonifácio",
+          "7"
+        ],
+        [
+          "",
+          "Marcell Ozuna",
+          "59"
+        ]
+      ],
+      "source": "https://statsapi.mlb.com/api/v1/stats?sportIds=1&gameType=R&limit=10000&playerPool=ALL&stats=byDateRange&group=hitting&startDate=2006-01-01&endDate=2016-12-31&teamId=146",
+      "attribution": "statsapi.mlb.com",
+      "detail": "Giancarlo Stanton had 208, compared with 7 for Emilio Bonifácio. All four totals use the same measure and scope.",
+      "year": "2025–2026",
+      "evidenceSources": [],
+      "hideRows": false,
+      "clue": "Which batting stat do these numbers show over the 2006–2016 regular seasons combined for the Miami Marlins?"
+    },
+    {
+      "type": "choice",
+      "prompt": "Which pitching stat do these numbers show over the 2006–2016 regular seasons combined for the Miami Marlins?",
+      "answer": "Saves",
+      "questionNote": "",
+      "options": [
+        "Saves",
+        "Wins",
+        "Starts",
+        "Losses"
+      ],
+      "rows": [
+        [
+          "",
+          "Bryan Morris",
+          "1"
+        ],
+        [
+          "",
+          "Steve Cishek",
+          "94"
+        ],
+        [
+          "",
+          "Heath Bell",
+          "19"
+        ],
+        [
+          "",
+          "Edward Mujica",
+          "2"
+        ]
+      ],
+      "source": "https://statsapi.mlb.com/api/v1/stats?sportIds=1&gameType=R&limit=10000&playerPool=ALL&stats=byDateRange&group=pitching&startDate=2006-01-01&endDate=2016-12-31&teamId=146",
+      "attribution": "statsapi.mlb.com",
+      "detail": "Steve Cishek had 94, compared with 1 for Bryan Morris. A reliever can finish a game without being credited with the win.",
+      "year": "2025–2026",
+      "evidenceSources": [],
+      "hideRows": false,
+      "clue": "Which pitching stat do these numbers show over the 2006–2016 regular seasons combined for the Miami Marlins?"
+    },
+    {
+      "type": "odd-one-out",
+      "prompt": "Who had the fewest strikeouts over the 2006–2016 regular seasons combined for the Miami Marlins?",
+      "answer": "Tom Koehler",
+      "questionNote": "",
+      "options": [],
+      "rows": [
+        [
+          "",
+          "Ricky Nolasco",
+          "1,001"
+        ],
+        [
+          "",
+          "Josh Johnson",
+          "822"
+        ],
+        [
+          "",
+          "Aníbal Sánchez",
+          "676"
+        ],
+        [
+          "",
+          "José Fernández",
+          "589"
+        ]
+      ],
+      "source": "https://statsapi.mlb.com/api/v1/stats?sportIds=1&gameType=R&limit=10000&playerPool=ALL&stats=byDateRange&group=pitching&startDate=2006-01-01&endDate=2016-12-31&teamId=146",
+      "attribution": "statsapi.mlb.com",
+      "detail": "Ricky Nolasco: 1,001; Josh Johnson: 822; Aníbal Sánchez: 676; José Fernández: 589; Tom Koehler: 542.",
+      "year": "2025–2026",
+      "evidenceSources": [],
+      "oddOut": {
+        "country": "Tom Koehler",
+        "flag": "",
+        "value": "542"
+      },
+      "oddThreshold": true,
+      "comparisonPrompt": "Who had the fewest strikeouts over the 2006–2016 regular seasons combined for the Miami Marlins?",
+      "comparisonLabel": "Fewest",
+      "comparisonOrderLabel": "Highest to lowest",
+      "comparisonResult": "Ricky Nolasco: 1,001; Josh Johnson: 822; Aníbal Sánchez: 676; José Fernández: 589; Tom Koehler: 542.",
+      "clue": "Who had the fewest strikeouts over the 2006–2016 regular seasons combined for the Miami Marlins?"
+    },
+    {
+      "type": "ranking",
+      "prompt": "Rank these performances by wins over the 2006–2016 regular seasons combined for the Miami Marlins, most first.",
+      "answer": "Rank these performances by wins over the 2006–2016 regular seasons combined for the Miami Marlins, most first.",
+      "questionNote": "",
+      "options": [],
+      "rows": [
+        [
+          "",
+          "Ricky Nolasco",
+          "81"
+        ],
+        [
+          "",
+          "Burke Badenhop",
+          "13"
+        ],
+        [
+          "",
+          "Juan Carlos Oviedo",
+          "9"
+        ],
+        [
+          "",
+          "Dan Jennings",
+          "3"
+        ]
+      ],
+      "source": "https://statsapi.mlb.com/api/v1/stats?sportIds=1&gameType=R&limit=10000&playerPool=ALL&stats=byDateRange&group=pitching&startDate=2006-01-01&endDate=2016-12-31&teamId=146",
+      "attribution": "statsapi.mlb.com",
+      "detail": "Ricky Nolasco led this group with 81. Dan Jennings had 3.",
+      "year": "",
+      "evidenceSources": [],
+      "rankingTitle": "",
+      "rankingDirection": "descending",
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "clue": "Rank these performances by wins over the 2006–2016 regular seasons combined for the Miami Marlins, most first."
+    },
+    {
+      "type": "country-board",
+      "prompt": "Find up to 5 of 10 answers",
+      "clue": "Name five of the top 10 players by runs batted in over the 2006–2016 regular seasons combined for the Miami Marlins.",
+      "answer": "Name five of the top 10 players by runs batted in over the 2006–2016 regular seasons combined for the Miami Marlins.",
+      "boardTitle": "Name five of the top 10 players by runs batted in over the 2006–2016 regular seasons combined for the Miami Marlins.",
+      "questionNote": "",
+      "rows": [
+        [
+          "",
+          "Giancarlo Stanton",
+          "540",
+          1
+        ],
+        [
+          "",
+          "Hanley Ramirez",
+          "482",
+          2
+        ],
+        [
+          "",
+          "Dan Uggla",
+          "465",
+          3
+        ],
+        [
+          "",
+          "Cody Ross",
+          "297",
+          4
+        ],
+        [
+          "",
+          "Jorge Cantu",
+          "249",
+          5
+        ],
+        [
+          "",
+          "Marcell Ozuna",
+          "237",
+          6
+        ],
+        [
+          "",
+          "Miguel Cabrera",
+          "233",
+          7
+        ],
+        [
+          "",
+          "Mike Jacobs",
+          "224",
+          8
+        ],
+        [
+          "",
+          "Josh Willingham",
+          "214",
+          9
+        ],
+        [
+          "",
+          "Christian Yelich",
+          "212",
+          10
+        ]
+      ],
+      "options": [],
+      "detail": "Giancarlo Stanton led with 540. The last spot was 212; Jeremy Hermida was next with 199.",
+      "year": "",
+      "boardLimit": 10,
+      "unrankedBoard": false,
+      "hideBoardValues": false,
+      "boardClues": [],
+      "boardContext": "",
+      "suggestions": "browse",
+      "askForDetail": [],
+      "source": "https://statsapi.mlb.com/api/v1/stats?sportIds=1&gameType=R&limit=10000&playerPool=ALL&stats=byDateRange&group=hitting&startDate=2006-01-01&endDate=2016-12-31&teamId=146",
+      "attribution": "statsapi.mlb.com",
+      "evidenceSources": []
+    }
+  ],
+  "guessNames": [
+    "Adalberto Mendez",
+    "Alex Sanabia",
+    "Angel Sánchez",
+    "Billy Hamilton",
+    "Brad Davis",
+    "Brett Sinkbeil",
+    "Bryan Petersen",
+    "Chris Seddon",
+    "Daniel Barone",
+    "Duane Below",
+    "Édgar González",
+    "Edgar Olmos",
+    "Elih Villanueva",
+    "Eric Reed",
+    "Francisco Rodríguez",
+    "Harvey Garcia",
+    "Hunter Jones",
+    "Jay Buente",
+    "Jesús Sánchez",
+    "Joe Mahoney",
+    "Jordan Brown",
+    "José Álvarez",
+    "Jose Ceda",
+    "Jose Garcia",
+    "José Suarez",
+    "Kevin Mattison",
+    "Kyle Skipworth",
+    "Luis De Los Santos",
+    "Luis Marté",
+    "Mauro Zarate",
+    "Miguel González",
+    "Ozzie Martínez",
+    "Ricardo Rodriguez",
+    "Ross Wolf",
+    "Sandy Rosario",
+    "Scott Cousins",
+    "Steve Ames"
+  ],
+  "aliases": {
+    "simpson": "chandler simpson",
+    "stewart": "sal stewart",
+    "harper": "bryce harper",
+    "turner": "trea turner",
+    "jose martinez": "jose a martinez",
+    "hamilton": "billy hamilton",
+    "howard": "ryan howard",
+    "graves": "danny graves",
+    "shaw": "jeff shaw",
+    "butler": "brett butler",
+    "murray": "eddie murray",
+    "nolan ryan": "nolan ryan jr",
+    "parker": "dave parker",
+    "dusty baker": "dusty baker jr"
+  },
+  "reviewStatus": "Private trial; owner review pending",
+  "origin": "New sequence · season tables",
+  "extraPhrases": [],
+  "literalAliases": {},
+  "$reviewCatalog": "catalogs/mlb.json"
+}

@@ -1,0 +1,294 @@
+{
+  "id": "LOCAL-POP45",
+  "revision": 4,
+  "gameFamily": "pop",
+  "theme": "UNO",
+  "entity": "answer",
+  "entities": "answers",
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "You’re down to one card and forget to say “UNO.” How long do the others have to call you out?",
+      "answer": "Until the next player starts their turn",
+      "questionNote": "",
+      "options": [
+        "Until the next player starts their turn",
+        "Until the next player ends their turn",
+        "Until your next turn starts",
+        "Until you play your last card"
+      ],
+      "rows": [],
+      "source": "https://service.mattel.com/instruction_sheets/UNO%20Basic%20IS.pdf#page=1",
+      "attribution": "service.mattel.com",
+      "detail": "If someone catches you before the next turn starts, you have to draw two cards. After that, you’re safe.",
+      "year": "",
+      "evidenceSources": [],
+      "hideRows": true,
+      "clue": "You’re down to one card and forget to say “UNO.” How long do the others have to call you out?"
+    },
+    {
+      "type": "choice",
+      "prompt": "In classic UNO, you draw a playable card instead of playing from your hand. What can you play now?",
+      "answer": "Only the card you drew",
+      "questionNote": "",
+      "options": [
+        "Only the card you drew",
+        "Any card in your hand",
+        "Two matching cards",
+        "Nothing until the next turn"
+      ],
+      "rows": [],
+      "source": "https://service.mattel.com/instruction_sheets/HHL33-UNO%20Wild-Eng.pdf#page=2",
+      "attribution": "service.mattel.com",
+      "detail": "You may play the drawn card immediately, but can’t switch back to an older card.",
+      "year": "",
+      "evidenceSources": [
+        {
+          "url": "https://service.mattel.com/instruction_sheets/W2085-UNO.pdf#page=2",
+          "label": "service.mattel.com · 2"
+        }
+      ],
+      "hideRows": true,
+      "clue": "In classic UNO, you draw a playable card instead of playing from your hand. What can you play now?"
+    },
+    {
+      "type": "odd-one-out",
+      "prompt": "Four hands are worth the same number of points in classic UNO. Which one is different?",
+      "answer": "Green 8 and blue 5",
+      "questionNote": "",
+      "options": [],
+      "rows": [
+        [
+          "",
+          "Red 8 and blue 4",
+          "Fits"
+        ],
+        [
+          "",
+          "Green 9 and yellow 3",
+          "Fits"
+        ],
+        [
+          "",
+          "Blue 5 and red 7",
+          "Fits"
+        ],
+        [
+          "",
+          "Yellow 6 and green 6",
+          "Fits"
+        ]
+      ],
+      "source": "https://service.mattel.com/instruction_sheets/B0001-Eng.pdf#page=1",
+      "attribution": "service.mattel.com",
+      "detail": "Number cards count at face value. Four hands add to 12, while 8 and 5 add to 13.",
+      "year": "",
+      "evidenceSources": [],
+      "oddOut": {
+        "country": "Green 8 and blue 5",
+        "flag": "",
+        "value": "Exception"
+      },
+      "oddRule": true,
+      "comparisonPrompt": "Four hands are worth the same number of points in classic UNO. Which one is different?",
+      "comparisonResult": "Number cards count at face value. Four hands add to 12, while 8 and 5 add to 13.",
+      "clue": "Four hands are worth the same number of points in classic UNO. Which one is different?"
+    },
+    {
+      "type": "ranking",
+      "prompt": "Order these UNO versions by their first release, earliest first.",
+      "answer": "Order these UNO versions by their first release, earliest first.",
+      "questionNote": "",
+      "options": [],
+      "rows": [
+        [
+          "",
+          "Classic UNO",
+          "1971"
+        ],
+        [
+          "",
+          "UNO Attack",
+          "1998"
+        ],
+        [
+          "",
+          "UNO Dare",
+          "2014"
+        ],
+        [
+          "",
+          "UNO Flip",
+          "2019"
+        ]
+      ],
+      "source": "https://corporate.mattel.com/brand-portfolio/uno",
+      "attribution": "corporate.mattel.com",
+      "detail": "The card game came first. Attack added a card launcher; Dare and Flip introduced later twists.",
+      "year": "",
+      "evidenceSources": [],
+      "rankingTitle": "",
+      "rankingDirection": "descending",
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "clue": "Order these UNO versions by their first release, earliest first."
+    },
+    {
+      "type": "country-board",
+      "prompt": "Find up to 5 of 5 answers",
+      "answer": "What are the five special card types in classic UNO, excluding blank and customizable cards?",
+      "questionNote": "",
+      "options": [],
+      "rows": [
+        [
+          "",
+          "Skip",
+          ""
+        ],
+        [
+          "",
+          "Reverse",
+          ""
+        ],
+        [
+          "",
+          "Draw Two",
+          ""
+        ],
+        [
+          "",
+          "Wild",
+          ""
+        ],
+        [
+          "",
+          "Wild Draw Four",
+          ""
+        ]
+      ],
+      "source": "https://service.mattel.com/instruction_sheets/HHL33-UNO%20Wild-Eng.pdf#page=2",
+      "attribution": "service.mattel.com",
+      "detail": "Two of the five let you choose the next color.",
+      "year": "",
+      "evidenceSources": [],
+      "boardLimit": 5,
+      "unrankedBoard": true,
+      "hideBoardValues": true,
+      "boardTitle": "What are the five special card types in classic UNO, excluding blank and customizable cards?",
+      "boardClues": [],
+      "boardContext": "",
+      "suggestions": "spelling",
+      "askForDetail": [
+        "draw"
+      ],
+      "clue": "What are the five special card types in classic UNO, excluding blank and customizable cards?"
+    }
+  ],
+  "guessNames": [
+    "Draw One",
+    "Draw Two",
+    "Reverse",
+    "Shuffle Hands",
+    "Skip",
+    "Swap Hands",
+    "Wild",
+    "Wild Draw Four",
+    "0",
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6",
+    "7",
+    "8",
+    "9"
+  ],
+  "aliases": {
+    "skip a turn": "skip",
+    "switch direction": "reverse",
+    "draw 2": "draw two",
+    "plus two": "draw two",
+    "plus 2": "draw two",
+    "wild card": "wild",
+    "change color": "wild",
+    "wild draw 4": "wild draw four",
+    "draw four": "wild draw four",
+    "draw 4": "wild draw four",
+    "plus 4": "wild draw four",
+    "skip turn": "skip",
+    "skip card": "skip",
+    "miss a turn": "skip",
+    "skip a player": "skip",
+    "reverse card": "reverse",
+    "switch directions": "reverse",
+    "reverse direction": "reverse",
+    "change colour": "wild",
+    "colour change": "wild",
+    "color change": "wild",
+    "wildcard": "wild",
+    "draw two card": "draw two",
+    "draw 2 card": "draw two",
+    "draw2": "draw two",
+    "plus two card": "draw two",
+    "pick up two": "draw two",
+    "pick up 2": "draw two",
+    "plus four": "wild draw four",
+    "plus four card": "wild draw four",
+    "wild plus four": "wild draw four",
+    "wild plus 4": "wild draw four",
+    "wild draw four card": "wild draw four",
+    "wild draw4": "wild draw four",
+    "wild 4": "wild draw four",
+    "draw4": "wild draw four",
+    "pick up 4": "wild draw four",
+    "pick up four": "wild draw four",
+    "draw four wild": "wild draw four",
+    "draw 4 wild": "wild draw four"
+  },
+  "reviewStatus": "Private trial; owner review pending",
+  "origin": "New sequence · editorial trial",
+  "literalAliases": {
+    "+2": "Draw Two",
+    "+4": "Wild Draw Four",
+    "wild +4": "Wild Draw Four",
+    "+4 wild": "Wild Draw Four",
+    "+4 card": "Wild Draw Four",
+    "+2 card": "Draw Two"
+  },
+  "extraPhrases": [
+    "change colour",
+    "color change",
+    "colour change",
+    "draw 2 card",
+    "draw 4 wild",
+    "draw four wild",
+    "draw two card",
+    "draw2",
+    "draw4",
+    "miss a turn",
+    "pick up 2",
+    "pick up 4",
+    "pick up four",
+    "pick up two",
+    "plus four",
+    "plus four card",
+    "plus two card",
+    "reverse card",
+    "reverse direction",
+    "skip a player",
+    "skip card",
+    "skip turn",
+    "switch directions",
+    "wild 4",
+    "wild draw four card",
+    "wild draw4",
+    "wild plus 4",
+    "wild plus four",
+    "wildcard"
+  ]
+}

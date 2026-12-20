@@ -1,0 +1,529 @@
+{
+  "id": "LOCAL-COUNTRY56",
+  "revision": 3,
+  "gameFamily": "country",
+  "theme": "Countries from A to Z",
+  "entity": "country",
+  "entities": "countries",
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "What do these numbers count in the English names?",
+      "answer": "Vowels in the English country name (A, E, I, O, U)",
+      "questionNote": "",
+      "options": [
+        "Vowels in the English country name (A, E, I, O, U)",
+        "Consonants in the English country name",
+        "Letters in the English capital name",
+        "Words in the English country name"
+      ],
+      "rows": [
+        [
+          "🇯🇵",
+          "Japan",
+          "2"
+        ],
+        [
+          "🇦🇪",
+          "United Arab Emirates",
+          "9"
+        ],
+        [
+          "🇦🇱",
+          "Albania",
+          "4"
+        ],
+        [
+          "🇳🇬",
+          "Nigeria",
+          "4"
+        ],
+        [
+          "🇦🇹",
+          "Austria",
+          "4"
+        ],
+        [
+          "🇨🇴",
+          "Colombia",
+          "4"
+        ],
+        [
+          "🇿🇦",
+          "South Africa",
+          "5"
+        ],
+        [
+          "🇸🇬",
+          "Singapore",
+          "4"
+        ]
+      ],
+      "source": "https://github.com/mledoze/countries",
+      "attribution": "github.com",
+      "detail": "United Arab Emirates has the highest figure in this sample; Japan has the lowest. The names and scope are the same throughout the comparison..",
+      "year": "Current names",
+      "evidenceSources": [],
+      "hideRows": false,
+      "clueSample": true,
+      "clue": "What do these numbers count in the English names?",
+      "visibleRows": 4
+    },
+    {
+      "type": "choice",
+      "prompt": "What happened in each country in the year shown?",
+      "answer": "Year its present name entered international use",
+      "questionNote": "",
+      "options": [
+        "Year its present name entered international use",
+        "Year of joining the UN",
+        "Year of independence",
+        "First year using the euro"
+      ],
+      "rows": [
+        [
+          "🇬🇭",
+          "Ghana",
+          "1957"
+        ],
+        [
+          "🇨🇩",
+          "DR Congo (Congo-Kinshasa)",
+          "1997"
+        ],
+        [
+          "🇧🇫",
+          "Burkina Faso",
+          "1984"
+        ],
+        [
+          "🇲🇲",
+          "Myanmar (Burma)",
+          "1989"
+        ],
+        [
+          "🇱🇰",
+          "Sri Lanka",
+          "1972"
+        ],
+        [
+          "🇿🇼",
+          "Zimbabwe",
+          "1980"
+        ],
+        [
+          "🇻🇺",
+          "Vanuatu",
+          "1980"
+        ],
+        [
+          "🇧🇼",
+          "Botswana",
+          "1966"
+        ]
+      ],
+      "source": "https://www.gov.uk/government/publications/country-names/timeline-of-country-name-changes-in-hmg-use-1919-to-present",
+      "attribution": "gov.uk",
+      "detail": "DR Congo (Congo-Kinshasa) has the highest figure in this sample; Ghana has the lowest. The names and scope are the same throughout the comparison..",
+      "year": "Through 2026",
+      "evidenceSources": [],
+      "hideRows": false,
+      "clueSample": true,
+      "clue": "What happened in each country in the year shown?",
+      "visibleRows": 4
+    },
+    {
+      "type": "odd-one-out",
+      "prompt": "Four have capitals beginning with A. Which is the odd one out?",
+      "answer": "Four have capitals beginning with A.",
+      "questionNote": "",
+      "options": [],
+      "rows": [
+        [
+          "🇬🇷",
+          "Greece",
+          "Fits"
+        ],
+        [
+          "🇳🇱",
+          "Netherlands",
+          "Fits"
+        ],
+        [
+          "🇹🇷",
+          "Turkey (Türkiye)",
+          "Fits"
+        ],
+        [
+          "🇬🇭",
+          "Ghana",
+          "Fits"
+        ]
+      ],
+      "source": "https://github.com/mledoze/countries",
+      "attribution": "github.com",
+      "detail": "Athens, Amsterdam, Ankara and Accra begin with A. Australia’s capital is Canberra.",
+      "year": "",
+      "evidenceSources": [
+        {
+          "url": "https://api.worldbank.org/v2/country?format=json&per_page=400",
+          "label": "api.worldbank.org · 2"
+        },
+        {
+          "url": "https://ourworldindata.org/grapher/population-with-un-projections",
+          "label": "ourworldindata.org · 3"
+        }
+      ],
+      "oddOut": {
+        "country": "Australia",
+        "flag": "🇦🇺",
+        "value": "Exception"
+      },
+      "oddRule": true,
+      "comparisonPrompt": "Four have capitals beginning with A. Which is the odd one out?",
+      "comparisonResult": "Athens, Amsterdam, Ankara and Accra begin with A. Australia’s capital is Canberra.",
+      "reviewRule": "",
+      "clue": "Four have capitals beginning with A. Which is the odd one out?"
+    },
+    {
+      "type": "country-board",
+      "prompt": "Find up to 5 of 8 answers",
+      "answer": "Most populous UN members with an English name starting with A",
+      "questionNote": "",
+      "options": [],
+      "rows": [
+        [
+          "🇩🇿",
+          "Algeria",
+          "48,028,337 people",
+          1
+        ],
+        [
+          "🇦🇷",
+          "Argentina",
+          "46,003,732 people",
+          2
+        ],
+        [
+          "🇦🇫",
+          "Afghanistan",
+          "45,047,067 people",
+          3
+        ],
+        [
+          "🇦🇴",
+          "Angola",
+          "40,215,180 people",
+          4
+        ],
+        [
+          "🇦🇺",
+          "Australia",
+          "27,227,097 people",
+          5
+        ],
+        [
+          "🇦🇿",
+          "Azerbaijan",
+          "10,454,854 people",
+          6
+        ],
+        [
+          "🇦🇹",
+          "Austria",
+          "9,107,265 people",
+          7
+        ],
+        [
+          "🇦🇲",
+          "Armenia",
+          "2,930,918 people",
+          8
+        ]
+      ],
+      "source": "https://ourworldindata.org/grapher/population-with-un-projections",
+      "attribution": "ourworldindata.org",
+      "detail": "Algeria and Argentina both outrank Australia by population. Albania is next on this list.",
+      "year": "2026",
+      "evidenceSources": [],
+      "boardLimit": 8,
+      "unrankedBoard": false,
+      "hideBoardValues": false,
+      "boardTitle": "Of the UN members whose English names start with A, name five of the eight most populous in 2026.",
+      "boardClues": [],
+      "boardContext": "",
+      "suggestions": "browse",
+      "askForDetail": [
+        "congo",
+        "korea",
+        "virgin islands"
+      ],
+      "clue": "Of the UN members whose English names start with A, name five of the eight most populous in 2026.",
+      "assistData": {
+        "geographySource": "https://unstats.un.org/unsd/methodology/m49/overview/",
+        "countries": {
+          "DZ": {
+            "continent": "Africa"
+          },
+          "AR": {
+            "continent": "South America"
+          },
+          "AF": {
+            "continent": "Asia"
+          },
+          "AO": {
+            "continent": "Africa"
+          },
+          "AU": {
+            "continent": "Oceania"
+          },
+          "AZ": {
+            "continent": "Asia"
+          },
+          "AT": {
+            "continent": "Europe"
+          },
+          "AM": {
+            "continent": "Asia"
+          }
+        }
+      }
+    },
+    {
+      "type": "ranking",
+      "prompt": "Rank these countries by the letters in their capital’s common English name, longest first.",
+      "answer": "Rank these countries by the letters in their capital’s common English name, longest first.",
+      "questionNote": "",
+      "options": [],
+      "rows": [
+        [
+          "🇲🇽",
+          "Mexico · Mexico City",
+          "10 letters"
+        ],
+        [
+          "🇮🇳",
+          "India · New Delhi",
+          "8 letters"
+        ],
+        [
+          "🇯🇵",
+          "Japan · Tokyo",
+          "5 letters"
+        ],
+        [
+          "🇮🇹",
+          "Italy · Rome",
+          "4 letters"
+        ]
+      ],
+      "source": "https://github.com/mledoze/countries",
+      "attribution": "github.com",
+      "detail": "Spaces do not count. Capital knowledge comes first; then compare the spellings.",
+      "year": "",
+      "evidenceSources": [],
+      "rankingTitle": "",
+      "rankingDirection": "descending",
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "clue": "Rank these countries by the letters in their capital’s common English name, longest first."
+    }
+  ],
+  "guessNames": [],
+  "aliases": {},
+  "reviewStatus": "Private trial; owner review pending",
+  "origin": "New sequence · World research",
+  "countryGames": {
+    "oddOneOut": {
+      "type": "odd-one-out",
+      "prompt": "Four have capitals beginning with A. Which is the odd one out?",
+      "answer": "Four have capitals beginning with A.",
+      "questionNote": "",
+      "options": [],
+      "rows": [
+        [
+          "🇬🇷",
+          "Greece",
+          "Fits"
+        ],
+        [
+          "🇳🇱",
+          "Netherlands",
+          "Fits"
+        ],
+        [
+          "🇹🇷",
+          "Turkey (Türkiye)",
+          "Fits"
+        ],
+        [
+          "🇬🇭",
+          "Ghana",
+          "Fits"
+        ]
+      ],
+      "source": "https://github.com/mledoze/countries",
+      "attribution": "github.com",
+      "detail": "Athens, Amsterdam, Ankara and Accra begin with A. Australia’s capital is Canberra.",
+      "year": "",
+      "evidenceSources": [
+        {
+          "url": "https://api.worldbank.org/v2/country?format=json&per_page=400",
+          "label": "api.worldbank.org · 2"
+        },
+        {
+          "url": "https://ourworldindata.org/grapher/population-with-un-projections",
+          "label": "ourworldindata.org · 3"
+        }
+      ],
+      "oddOut": {
+        "country": "Australia",
+        "flag": "🇦🇺",
+        "value": "Exception"
+      },
+      "oddRule": true,
+      "comparisonPrompt": "Four have capitals beginning with A. Which is the odd one out?",
+      "comparisonResult": "Athens, Amsterdam, Ankara and Accra begin with A. Australia’s capital is Canberra.",
+      "reviewRule": "",
+      "clue": "Four have capitals beginning with A. Which is the odd one out?"
+    }
+  },
+  "countryAliases": {
+    "US": [
+      "U.S.",
+      "U.S.A.",
+      "U S of A",
+      "United States of America",
+      "USA"
+    ],
+    "GB": [
+      "U.K."
+    ],
+    "AE": [
+      "UAE",
+      "U.A.E.",
+      "Emirates"
+    ],
+    "KR": [
+      "ROK",
+      "S Korea",
+      "Republic of Korea"
+    ],
+    "KP": [
+      "DPRK",
+      "N Korea",
+      "D.P.R.K."
+    ],
+    "CN": [
+      "PRC",
+      "P.R.C."
+    ],
+    "CD": [
+      "D.R.C.",
+      "D.R. Congo",
+      "DRC",
+      "Congo Kinshasa",
+      "Democratic Republic of the Congo"
+    ],
+    "CG": [
+      "Congo Republic",
+      "Congo Brazzaville",
+      "Republic of Congo"
+    ],
+    "NL": [
+      "Holland",
+      "Netherlands"
+    ],
+    "NZ": [
+      "NZ",
+      "N.Z.",
+      "Aotearoa"
+    ],
+    "VN": [
+      "Viet Nam"
+    ],
+    "MM": [
+      "Burma"
+    ],
+    "BA": [
+      "Bosnia",
+      "Bosnia Herzegovina"
+    ],
+    "TL": [
+      "East Timor"
+    ],
+    "SZ": [
+      "Swaziland"
+    ],
+    "MK": [
+      "Macedonia",
+      "Republic of North Macedonia"
+    ],
+    "LA": [
+      "Lao PDR"
+    ],
+    "CZ": [
+      "Czech Republic",
+      "Czechia"
+    ],
+    "TT": [
+      "Trinidad and Tobago"
+    ],
+    "CF": [
+      "Central African Republic",
+      "C.A.R."
+    ],
+    "CI": [
+      "Côte d’Ivoire",
+      "Ivory Coast"
+    ],
+    "CV": [
+      "Cabo Verde"
+    ],
+    "DO": [
+      "Dominican Rep"
+    ],
+    "SA": [
+      "KSA"
+    ],
+    "ZA": [
+      "RSA"
+    ],
+    "BN": [
+      "Brunei Darussalam"
+    ],
+    "PG": [
+      "PNG"
+    ],
+    "TR": [
+      "Türkiye",
+      "Turkey"
+    ],
+    "KG": [
+      "Kyrgyz Republic"
+    ],
+    "TZ": [
+      "United Republic of Tanzania"
+    ],
+    "VA": [
+      "Holy See",
+      "Vatican"
+    ],
+    "BS": [
+      "Bahamas"
+    ],
+    "GM": [
+      "Gambia"
+    ],
+    "IE": [
+      "Republic of Ireland"
+    ],
+    "RU": [
+      "Russian Federation"
+    ]
+  }
+}

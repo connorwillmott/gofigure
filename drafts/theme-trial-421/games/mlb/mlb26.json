@@ -1,0 +1,297 @@
+{
+  "id": "LOCAL-THEMES-MLB26",
+  "revision": 1,
+  "gameFamily": "mlb",
+  "theme": "The Dodgers from 2016 to 2026",
+  "entity": "player",
+  "entities": "players",
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "Which batting stat do these numbers show over the 2016–2026 regular seasons combined for the Los Angeles Dodgers?",
+      "answer": "Home runs",
+      "questionNote": "",
+      "options": [
+        "Home runs",
+        "Stolen bases",
+        "Doubles",
+        "Walks"
+      ],
+      "rows": [
+        [
+          "",
+          "Max Muncy",
+          "238"
+        ],
+        [
+          "",
+          "Andy Pages",
+          "63"
+        ],
+        [
+          "",
+          "Miguel Rojas",
+          "22"
+        ],
+        [
+          "",
+          "Freddie Freeman",
+          "112"
+        ]
+      ],
+      "source": "https://statsapi.mlb.com/api/v1/stats?sportIds=1&gameType=R&limit=10000&playerPool=ALL&stats=byDateRange&group=hitting&startDate=2016-01-01&endDate=2026-12-31&teamId=119",
+      "attribution": "statsapi.mlb.com",
+      "detail": "Max Muncy had 238, compared with 22 for Miguel Rojas. All four totals use the same measure and scope.",
+      "year": "2025–2026",
+      "evidenceSources": [],
+      "hideRows": false,
+      "clue": "Which batting stat do these numbers show over the 2016–2026 regular seasons combined for the Los Angeles Dodgers?"
+    },
+    {
+      "type": "choice",
+      "prompt": "Which pitching stat do these numbers show over the 2016–2026 regular seasons combined for the Los Angeles Dodgers?",
+      "answer": "Starts",
+      "questionNote": "",
+      "options": [
+        "Starts",
+        "Wins",
+        "Saves",
+        "Losses"
+      ],
+      "rows": [
+        [
+          "",
+          "Clayton Kershaw",
+          "209"
+        ],
+        [
+          "",
+          "Victor González",
+          "3"
+        ],
+        [
+          "",
+          "Hyun Jin Ryu",
+          "69"
+        ],
+        [
+          "",
+          "Alex Vesia",
+          "1"
+        ]
+      ],
+      "source": "https://statsapi.mlb.com/api/v1/stats?sportIds=1&gameType=R&limit=10000&playerPool=ALL&stats=byDateRange&group=pitching&startDate=2016-01-01&endDate=2026-12-31&teamId=119",
+      "attribution": "statsapi.mlb.com",
+      "detail": "Clayton Kershaw had 209, compared with 1 for Alex Vesia. A rotation starter opens games; a reliever can appear more often without a start.",
+      "year": "2025–2026",
+      "evidenceSources": [],
+      "hideRows": false,
+      "clue": "Which pitching stat do these numbers show over the 2016–2026 regular seasons combined for the Los Angeles Dodgers?"
+    },
+    {
+      "type": "odd-one-out",
+      "prompt": "Who had the fewest strikeouts over the 2016–2026 regular seasons combined for the Los Angeles Dodgers?",
+      "answer": "Kenley Jansen",
+      "questionNote": "",
+      "options": [],
+      "rows": [
+        [
+          "",
+          "Clayton Kershaw",
+          "1,306"
+        ],
+        [
+          "",
+          "Walker Buehler",
+          "754"
+        ],
+        [
+          "",
+          "Julio Urías",
+          "710"
+        ],
+        [
+          "",
+          "Kenta Maeda",
+          "641"
+        ]
+      ],
+      "source": "https://statsapi.mlb.com/api/v1/stats?sportIds=1&gameType=R&limit=10000&playerPool=ALL&stats=byDateRange&group=pitching&startDate=2016-01-01&endDate=2026-12-31&teamId=119",
+      "attribution": "statsapi.mlb.com",
+      "detail": "Clayton Kershaw: 1,306; Walker Buehler: 754; Julio Urías: 710; Kenta Maeda: 641; Kenley Jansen: 494.",
+      "year": "2025–2026",
+      "evidenceSources": [],
+      "oddOut": {
+        "country": "Kenley Jansen",
+        "flag": "",
+        "value": "494"
+      },
+      "oddThreshold": true,
+      "comparisonPrompt": "Who had the fewest strikeouts over the 2016–2026 regular seasons combined for the Los Angeles Dodgers?",
+      "comparisonLabel": "Fewest",
+      "comparisonOrderLabel": "Highest to lowest",
+      "comparisonResult": "Clayton Kershaw: 1,306; Walker Buehler: 754; Julio Urías: 710; Kenta Maeda: 641; Kenley Jansen: 494.",
+      "clue": "Who had the fewest strikeouts over the 2016–2026 regular seasons combined for the Los Angeles Dodgers?"
+    },
+    {
+      "type": "ranking",
+      "prompt": "Rank these performances by strikeouts over the 2016–2026 regular seasons combined for the Los Angeles Dodgers, most first.",
+      "answer": "Rank these performances by strikeouts over the 2016–2026 regular seasons combined for the Los Angeles Dodgers, most first.",
+      "questionNote": "",
+      "options": [],
+      "rows": [
+        [
+          "",
+          "Clayton Kershaw",
+          "1,306"
+        ],
+        [
+          "",
+          "Ross Stripling",
+          "404"
+        ],
+        [
+          "",
+          "Jack Dreyer",
+          "147"
+        ],
+        [
+          "",
+          "Scott Alexander",
+          "82"
+        ]
+      ],
+      "source": "https://statsapi.mlb.com/api/v1/stats?sportIds=1&gameType=R&limit=10000&playerPool=ALL&stats=byDateRange&group=pitching&startDate=2016-01-01&endDate=2026-12-31&teamId=119",
+      "attribution": "statsapi.mlb.com",
+      "detail": "Clayton Kershaw led this group with 1,306. Scott Alexander had 82.",
+      "year": "",
+      "evidenceSources": [],
+      "rankingTitle": "",
+      "rankingDirection": "descending",
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "clue": "Rank these performances by strikeouts over the 2016–2026 regular seasons combined for the Los Angeles Dodgers, most first."
+    },
+    {
+      "type": "country-board",
+      "prompt": "Find up to 5 of 10 answers",
+      "clue": "Name five of the top 10 players by hits over the 2016–2026 regular seasons combined for the Los Angeles Dodgers.",
+      "answer": "Name five of the top 10 players by hits over the 2016–2026 regular seasons combined for the Los Angeles Dodgers.",
+      "boardTitle": "Name five of the top 10 players by hits over the 2016–2026 regular seasons combined for the Los Angeles Dodgers.",
+      "questionNote": "",
+      "rows": [
+        [
+          "",
+          "Mookie Betts",
+          "925",
+          1
+        ],
+        [
+          "",
+          "Freddie Freeman",
+          "894",
+          2
+        ],
+        [
+          "",
+          "Justin Turner",
+          "877",
+          3
+        ],
+        [
+          "",
+          "Max Muncy",
+          "836",
+          4
+        ],
+        [
+          "",
+          "Chris Taylor",
+          "790",
+          5
+        ],
+        [
+          "",
+          "Will Smith",
+          "722",
+          6
+        ],
+        [
+          "",
+          "Corey Seager",
+          "685",
+          7
+        ],
+        [
+          "",
+          "Cody Bellinger",
+          "652",
+          8
+        ],
+        [
+          "",
+          "Enrique Hernández",
+          "532",
+          9
+        ],
+        [
+          "",
+          "Shohei Ohtani",
+          "513",
+          10
+        ]
+      ],
+      "options": [],
+      "detail": "Mookie Betts led with 925. The last spot was 513; Teoscar Hernández was next with 404.",
+      "year": "",
+      "boardLimit": 10,
+      "unrankedBoard": false,
+      "hideBoardValues": false,
+      "boardClues": [],
+      "boardContext": "",
+      "suggestions": "browse",
+      "askForDetail": [],
+      "source": "https://statsapi.mlb.com/api/v1/stats?sportIds=1&gameType=R&limit=10000&playerPool=ALL&stats=byDateRange&group=hitting&startDate=2016-01-01&endDate=2026-12-31&teamId=119",
+      "attribution": "statsapi.mlb.com",
+      "evidenceSources": []
+    }
+  ],
+  "guessNames": [
+    "Angel Sánchez",
+    "Billy Hamilton",
+    "Édgar González",
+    "Francisco Rodríguez",
+    "Jesús Sánchez",
+    "José Álvarez",
+    "José Suarez",
+    "Luis De Los Santos",
+    "Luis Marté",
+    "Miguel González",
+    "Ricardo Rodriguez"
+  ],
+  "aliases": {
+    "simpson": "chandler simpson",
+    "stewart": "sal stewart",
+    "harper": "bryce harper",
+    "turner": "trea turner",
+    "jose martinez": "jose a martinez",
+    "hamilton": "billy hamilton",
+    "howard": "ryan howard",
+    "graves": "danny graves",
+    "shaw": "jeff shaw",
+    "butler": "brett butler",
+    "murray": "eddie murray",
+    "nolan ryan": "nolan ryan jr",
+    "parker": "dave parker",
+    "dusty baker": "dusty baker jr"
+  },
+  "reviewStatus": "Private trial; owner review pending",
+  "origin": "New sequence · season tables",
+  "extraPhrases": [],
+  "literalAliases": {},
+  "$reviewCatalog": "catalogs/mlb.json"
+}

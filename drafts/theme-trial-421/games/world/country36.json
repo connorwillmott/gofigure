@@ -1,0 +1,526 @@
+{
+  "id": "LOCAL-COUNTRY36",
+  "revision": 3,
+  "gameFamily": "country",
+  "theme": "Central Asia",
+  "entity": "country",
+  "entities": "countries",
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "What do these numbers show for each country (2026)?",
+      "answer": "Countries sharing a land border",
+      "questionNote": "",
+      "options": [
+        "Countries sharing a land border",
+        "Official languages",
+        "Letters in the capital’s name",
+        "Mainland time zones"
+      ],
+      "rows": [
+        [
+          "🇲🇳",
+          "Mongolia",
+          "2"
+        ],
+        [
+          "🇨🇳",
+          "China",
+          "14"
+        ],
+        [
+          "🇰🇿",
+          "Kazakhstan",
+          "5"
+        ],
+        [
+          "🇰🇬",
+          "Kyrgyzstan",
+          "4"
+        ],
+        [
+          "🇮🇷",
+          "Iran",
+          "7"
+        ],
+        [
+          "🇮🇳",
+          "India",
+          "6"
+        ],
+        [
+          "🇳🇵",
+          "Nepal",
+          "2"
+        ],
+        [
+          "🇦🇲",
+          "Armenia",
+          "4"
+        ]
+      ],
+      "source": "https://github.com/mledoze/countries",
+      "attribution": "github.com",
+      "detail": "China has the highest figure in this sample; Mongolia has the lowest. land frontiers rather than coastline.",
+      "year": "2026",
+      "evidenceSources": [],
+      "hideRows": false,
+      "clueSample": true,
+      "clue": "What do these numbers show for each country (2026)?",
+      "visibleRows": 4
+    },
+    {
+      "type": "choice",
+      "prompt": "What do these numbers show for each country (2024)?",
+      "answer": "Electricity from hydropower",
+      "questionNote": "",
+      "options": [
+        "Electricity from hydropower",
+        "Forest cover",
+        "Jobs in farming",
+        "Population under 15"
+      ],
+      "rows": [
+        [
+          "🇲🇳",
+          "Mongolia",
+          "0.6%"
+        ],
+        [
+          "🇳🇵",
+          "Nepal",
+          "98.7%"
+        ],
+        [
+          "🇰🇿",
+          "Kazakhstan",
+          "9.1%"
+        ],
+        [
+          "🇰🇬",
+          "Kyrgyzstan",
+          "87.8%"
+        ],
+        [
+          "🇨🇳",
+          "China",
+          "13.9%"
+        ],
+        [
+          "🇮🇷",
+          "Iran",
+          "4.3%"
+        ],
+        [
+          "🇮🇳",
+          "India",
+          "7.7%"
+        ],
+        [
+          "🇦🇲",
+          "Armenia",
+          "21.9%"
+        ]
+      ],
+      "source": "https://data.worldbank.org/indicator/EG.ELC.HYRO.ZS?end=2024&start=2024",
+      "attribution": "data.worldbank.org",
+      "detail": "Nepal has the highest figure in this sample; Mongolia has the lowest. steep rivers and large dams.",
+      "year": "2024",
+      "evidenceSources": [],
+      "hideRows": false,
+      "clueSample": true,
+      "clue": "What do these numbers show for each country (2024)?",
+      "visibleRows": 4
+    },
+    {
+      "type": "odd-one-out",
+      "prompt": "Four have a land border with Iran. Which is the odd one out?",
+      "answer": "Four have a land border with Iran.",
+      "questionNote": "",
+      "options": [],
+      "rows": [
+        [
+          "🇹🇷",
+          "Turkey (Türkiye)",
+          "Fits"
+        ],
+        [
+          "🇮🇶",
+          "Iraq",
+          "Fits"
+        ],
+        [
+          "🇦🇲",
+          "Armenia",
+          "Fits"
+        ],
+        [
+          "🇦🇿",
+          "Azerbaijan",
+          "Fits"
+        ]
+      ],
+      "source": "https://github.com/mledoze/countries",
+      "attribution": "github.com",
+      "detail": "Armenia and Azerbaijan both border Iran to the north. India lies farther east and has no border with Iran.",
+      "year": "",
+      "evidenceSources": [
+        {
+          "url": "https://api.worldbank.org/v2/country?format=json&per_page=400",
+          "label": "api.worldbank.org · 2"
+        },
+        {
+          "url": "https://github.com/mledoze/countries",
+          "label": "github.com · 3"
+        }
+      ],
+      "oddOut": {
+        "country": "India",
+        "flag": "🇮🇳",
+        "value": "Exception"
+      },
+      "oddRule": true,
+      "comparisonPrompt": "Four have a land border with Iran. Which is the odd one out?",
+      "comparisonResult": "Armenia and Azerbaijan both border Iran to the north. India lies farther east and has no border with Iran.",
+      "reviewRule": "",
+      "clue": "Four have a land border with Iran. Which is the odd one out?"
+    },
+    {
+      "type": "country-board",
+      "prompt": "Find up to 5 of 7 answers",
+      "answer": "Countries in the UN whose English names end in “stan”",
+      "questionNote": "",
+      "options": [],
+      "rows": [
+        [
+          "🇵🇰",
+          "Pakistan",
+          "259,299,792",
+          1
+        ],
+        [
+          "🇦🇫",
+          "Afghanistan",
+          "45,047,067",
+          2
+        ],
+        [
+          "🇺🇿",
+          "Uzbekistan",
+          "37,724,225",
+          3
+        ],
+        [
+          "🇰🇿",
+          "Kazakhstan",
+          "21,083,624",
+          4
+        ],
+        [
+          "🇹🇯",
+          "Tajikistan",
+          "10,978,600",
+          5
+        ],
+        [
+          "🇹🇲",
+          "Turkmenistan",
+          "7,736,632",
+          6
+        ],
+        [
+          "🇰🇬",
+          "Kyrgyzstan",
+          "7,400,471",
+          7
+        ]
+      ],
+      "source": "https://github.com/mledoze/countries",
+      "attribution": "github.com",
+      "detail": "Five are in Central Asia. Afghanistan and Pakistan complete the set. Countries are shown in order of projected 2026 population.",
+      "year": "",
+      "evidenceSources": [
+        {
+          "url": "https://ourworldindata.org/grapher/population-with-un-projections",
+          "label": "ourworldindata.org · 2"
+        }
+      ],
+      "boardLimit": 7,
+      "unrankedBoard": false,
+      "hideBoardValues": false,
+      "boardTitle": "Which UN members have English names ending in “stan”? Name five.",
+      "boardClues": [],
+      "boardContext": "",
+      "suggestions": "browse",
+      "completeGroup": true,
+      "askForDetail": [
+        "congo",
+        "korea",
+        "virgin islands"
+      ],
+      "clue": "Which UN members have English names ending in “stan”? Name five.",
+      "assistData": {
+        "geographySource": "https://unstats.un.org/unsd/methodology/m49/overview/",
+        "countries": {
+          "PK": {
+            "continent": "Asia"
+          },
+          "AF": {
+            "continent": "Asia"
+          },
+          "UZ": {
+            "continent": "Asia"
+          },
+          "KZ": {
+            "continent": "Asia"
+          },
+          "TJ": {
+            "continent": "Asia"
+          },
+          "TM": {
+            "continent": "Asia"
+          },
+          "KG": {
+            "continent": "Asia"
+          }
+        }
+      }
+    },
+    {
+      "type": "ranking",
+      "prompt": "Rank the countries by projected population in 2026, largest first.",
+      "answer": "Projected population in 2026",
+      "questionNote": "",
+      "options": [],
+      "rows": [
+        [
+          "🇮🇷",
+          "Iran",
+          "93,168,492 people"
+        ],
+        [
+          "🇳🇵",
+          "Nepal",
+          "29,629,406 people"
+        ],
+        [
+          "🇰🇿",
+          "Kazakhstan",
+          "21,083,624 people"
+        ],
+        [
+          "🇲🇳",
+          "Mongolia",
+          "3,556,796 people"
+        ]
+      ],
+      "source": "https://ourworldindata.org/grapher/population-with-un-projections",
+      "attribution": "ourworldindata.org",
+      "detail": "Nepal has about 8.5 million more people than Kazakhstan, even though Kazakhstan covers far more land.",
+      "year": "",
+      "evidenceSources": [],
+      "rankingTitle": "Projected population in 2026",
+      "rankingDirection": "descending",
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "clue": "Rank the countries by projected population in 2026, largest first."
+    }
+  ],
+  "guessNames": [],
+  "aliases": {},
+  "reviewStatus": "Private trial; owner review pending",
+  "origin": "New sequence · World research",
+  "countryGames": {
+    "oddOneOut": {
+      "type": "odd-one-out",
+      "prompt": "Four have a land border with Iran. Which is the odd one out?",
+      "answer": "Four have a land border with Iran.",
+      "questionNote": "",
+      "options": [],
+      "rows": [
+        [
+          "🇹🇷",
+          "Turkey (Türkiye)",
+          "Fits"
+        ],
+        [
+          "🇮🇶",
+          "Iraq",
+          "Fits"
+        ],
+        [
+          "🇦🇲",
+          "Armenia",
+          "Fits"
+        ],
+        [
+          "🇦🇿",
+          "Azerbaijan",
+          "Fits"
+        ]
+      ],
+      "source": "https://github.com/mledoze/countries",
+      "attribution": "github.com",
+      "detail": "Armenia and Azerbaijan both border Iran to the north. India lies farther east and has no border with Iran.",
+      "year": "",
+      "evidenceSources": [
+        {
+          "url": "https://api.worldbank.org/v2/country?format=json&per_page=400",
+          "label": "api.worldbank.org · 2"
+        },
+        {
+          "url": "https://github.com/mledoze/countries",
+          "label": "github.com · 3"
+        }
+      ],
+      "oddOut": {
+        "country": "India",
+        "flag": "🇮🇳",
+        "value": "Exception"
+      },
+      "oddRule": true,
+      "comparisonPrompt": "Four have a land border with Iran. Which is the odd one out?",
+      "comparisonResult": "Armenia and Azerbaijan both border Iran to the north. India lies farther east and has no border with Iran.",
+      "reviewRule": "",
+      "clue": "Four have a land border with Iran. Which is the odd one out?"
+    }
+  },
+  "countryAliases": {
+    "US": [
+      "U.S.",
+      "U.S.A.",
+      "U S of A",
+      "United States of America",
+      "USA"
+    ],
+    "GB": [
+      "U.K."
+    ],
+    "AE": [
+      "UAE",
+      "U.A.E.",
+      "Emirates"
+    ],
+    "KR": [
+      "ROK",
+      "S Korea",
+      "Republic of Korea"
+    ],
+    "KP": [
+      "DPRK",
+      "N Korea",
+      "D.P.R.K."
+    ],
+    "CN": [
+      "PRC",
+      "P.R.C."
+    ],
+    "CD": [
+      "D.R.C.",
+      "D.R. Congo",
+      "DRC",
+      "Congo Kinshasa",
+      "Democratic Republic of the Congo"
+    ],
+    "CG": [
+      "Congo Republic",
+      "Congo Brazzaville",
+      "Republic of Congo"
+    ],
+    "NL": [
+      "Holland",
+      "Netherlands"
+    ],
+    "NZ": [
+      "NZ",
+      "N.Z.",
+      "Aotearoa"
+    ],
+    "VN": [
+      "Viet Nam"
+    ],
+    "MM": [
+      "Burma"
+    ],
+    "BA": [
+      "Bosnia",
+      "Bosnia Herzegovina"
+    ],
+    "TL": [
+      "East Timor"
+    ],
+    "SZ": [
+      "Swaziland"
+    ],
+    "MK": [
+      "Macedonia",
+      "Republic of North Macedonia"
+    ],
+    "LA": [
+      "Lao PDR"
+    ],
+    "CZ": [
+      "Czech Republic",
+      "Czechia"
+    ],
+    "TT": [
+      "Trinidad and Tobago"
+    ],
+    "CF": [
+      "Central African Republic",
+      "C.A.R."
+    ],
+    "CI": [
+      "Côte d’Ivoire",
+      "Ivory Coast"
+    ],
+    "CV": [
+      "Cabo Verde"
+    ],
+    "DO": [
+      "Dominican Rep"
+    ],
+    "SA": [
+      "KSA"
+    ],
+    "ZA": [
+      "RSA"
+    ],
+    "BN": [
+      "Brunei Darussalam"
+    ],
+    "PG": [
+      "PNG"
+    ],
+    "TR": [
+      "Türkiye",
+      "Turkey"
+    ],
+    "KG": [
+      "Kyrgyz Republic"
+    ],
+    "TZ": [
+      "United Republic of Tanzania"
+    ],
+    "VA": [
+      "Holy See",
+      "Vatican"
+    ],
+    "BS": [
+      "Bahamas"
+    ],
+    "GM": [
+      "Gambia"
+    ],
+    "IE": [
+      "Republic of Ireland"
+    ],
+    "RU": [
+      "Russian Federation"
+    ]
+  }
+}

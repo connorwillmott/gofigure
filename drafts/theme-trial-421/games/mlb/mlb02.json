@@ -1,0 +1,297 @@
+{
+  "id": "LOCAL-THEMES-MLB02",
+  "revision": 1,
+  "gameFamily": "mlb",
+  "theme": "The 2017 MLB Season",
+  "entity": "player",
+  "entities": "players",
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "Which batting stat do these numbers show in the 2017 regular season?",
+      "answer": "Home runs",
+      "questionNote": "",
+      "options": [
+        "Home runs",
+        "Stolen bases",
+        "Doubles",
+        "Walks"
+      ],
+      "rows": [
+        [
+          "",
+          "Francisco Lindor",
+          "33"
+        ],
+        [
+          "",
+          "Dee Strange-Gordon",
+          "2"
+        ],
+        [
+          "",
+          "Elvis Andrus",
+          "20"
+        ],
+        [
+          "",
+          "Giancarlo Stanton",
+          "59"
+        ]
+      ],
+      "source": "https://statsapi.mlb.com/api/v1/stats?sportIds=1&gameType=R&limit=10000&playerPool=ALL&stats=season&group=hitting&season=2017",
+      "attribution": "statsapi.mlb.com",
+      "detail": "Giancarlo Stanton had 59, compared with 2 for Dee Strange-Gordon. All four totals use the same measure and scope.",
+      "year": "2025–2026",
+      "evidenceSources": [],
+      "hideRows": false,
+      "clue": "Which batting stat do these numbers show in the 2017 regular season?"
+    },
+    {
+      "type": "choice",
+      "prompt": "Which pitching stat do these numbers show in the 2017 regular season?",
+      "answer": "Starts",
+      "questionNote": "",
+      "options": [
+        "Starts",
+        "Wins",
+        "Saves",
+        "Losses"
+      ],
+      "rows": [
+        [
+          "",
+          "Joe Musgrove",
+          "15"
+        ],
+        [
+          "",
+          "Miguel Castro",
+          "1"
+        ],
+        [
+          "",
+          "Alex Claudio",
+          "1"
+        ],
+        [
+          "",
+          "Brad Peacock",
+          "21"
+        ]
+      ],
+      "source": "https://statsapi.mlb.com/api/v1/stats?sportIds=1&gameType=R&limit=10000&playerPool=ALL&stats=season&group=pitching&season=2017",
+      "attribution": "statsapi.mlb.com",
+      "detail": "Brad Peacock had 21, compared with 1 for Miguel Castro. A rotation starter opens games; a reliever can appear more often without a start.",
+      "year": "2025–2026",
+      "evidenceSources": [],
+      "hideRows": false,
+      "clue": "Which pitching stat do these numbers show in the 2017 regular season?"
+    },
+    {
+      "type": "odd-one-out",
+      "prompt": "Who had the fewest strikeouts in the 2017 regular season?",
+      "answer": "Jacob deGrom",
+      "questionNote": "",
+      "options": [],
+      "rows": [
+        [
+          "",
+          "Chris Sale",
+          "308"
+        ],
+        [
+          "",
+          "Max Scherzer",
+          "268"
+        ],
+        [
+          "",
+          "Corey Kluber",
+          "265"
+        ],
+        [
+          "",
+          "Chris Archer",
+          "249"
+        ]
+      ],
+      "source": "https://statsapi.mlb.com/api/v1/stats?sportIds=1&gameType=R&limit=10000&playerPool=ALL&stats=season&group=pitching&season=2017",
+      "attribution": "statsapi.mlb.com",
+      "detail": "Chris Sale: 308; Max Scherzer: 268; Corey Kluber: 265; Chris Archer: 249; Jacob deGrom: 239.",
+      "year": "2025–2026",
+      "evidenceSources": [],
+      "oddOut": {
+        "country": "Jacob deGrom",
+        "flag": "",
+        "value": "239"
+      },
+      "oddThreshold": true,
+      "comparisonPrompt": "Who had the fewest strikeouts in the 2017 regular season?",
+      "comparisonLabel": "Fewest",
+      "comparisonOrderLabel": "Highest to lowest",
+      "comparisonResult": "Chris Sale: 308; Max Scherzer: 268; Corey Kluber: 265; Chris Archer: 249; Jacob deGrom: 239.",
+      "clue": "Who had the fewest strikeouts in the 2017 regular season?"
+    },
+    {
+      "type": "ranking",
+      "prompt": "Rank these performances by strikeouts in the 2017 regular season, most first.",
+      "answer": "Rank these performances by strikeouts in the 2017 regular season, most first.",
+      "questionNote": "",
+      "options": [],
+      "rows": [
+        [
+          "",
+          "Corey Knebel",
+          "126"
+        ],
+        [
+          "",
+          "Ryan Tepera",
+          "81"
+        ],
+        [
+          "",
+          "Jerry Blevins",
+          "69"
+        ],
+        [
+          "",
+          "Brandon Kintzler",
+          "39"
+        ]
+      ],
+      "source": "https://statsapi.mlb.com/api/v1/stats?sportIds=1&gameType=R&limit=10000&playerPool=ALL&stats=season&group=pitching&season=2017",
+      "attribution": "statsapi.mlb.com",
+      "detail": "Corey Knebel led this group with 126. Brandon Kintzler had 39.",
+      "year": "",
+      "evidenceSources": [],
+      "rankingTitle": "",
+      "rankingDirection": "descending",
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "clue": "Rank these performances by strikeouts in the 2017 regular season, most first."
+    },
+    {
+      "type": "country-board",
+      "prompt": "Find up to 5 of 10 answers",
+      "clue": "Name five of the top 10 players by hits in the 2017 regular season.",
+      "answer": "Name five of the top 10 players by hits in the 2017 regular season.",
+      "boardTitle": "Name five of the top 10 players by hits in the 2017 regular season.",
+      "questionNote": "",
+      "rows": [
+        [
+          "",
+          "Charlie Blackmon",
+          "213",
+          1
+        ],
+        [
+          "",
+          "Jose Altuve",
+          "204",
+          2
+        ],
+        [
+          "",
+          "Dee Strange-Gordon",
+          "201",
+          3
+        ],
+        [
+          "",
+          "Ender Inciarte",
+          "201",
+          3
+        ],
+        [
+          "",
+          "Eric Hosmer",
+          "192",
+          5
+        ],
+        [
+          "",
+          "Elvis Andrus",
+          "191",
+          6
+        ],
+        [
+          "",
+          "Marcell Ozuna",
+          "191",
+          6
+        ],
+        [
+          "",
+          "DJ LeMahieu",
+          "189",
+          8
+        ],
+        [
+          "",
+          "José Abreu",
+          "189",
+          8
+        ],
+        [
+          "",
+          "Nolan Arenado",
+          "187",
+          10
+        ]
+      ],
+      "options": [],
+      "detail": "Charlie Blackmon led with 213. The last spot was 187; José Ramírez was next with 186.",
+      "year": "",
+      "boardLimit": 10,
+      "unrankedBoard": false,
+      "hideBoardValues": false,
+      "boardClues": [],
+      "boardContext": "",
+      "suggestions": "browse",
+      "askForDetail": [],
+      "source": "https://statsapi.mlb.com/api/v1/stats?sportIds=1&gameType=R&limit=10000&playerPool=ALL&stats=season&group=hitting&season=2017",
+      "attribution": "statsapi.mlb.com",
+      "evidenceSources": []
+    }
+  ],
+  "guessNames": [
+    "Angel Sánchez",
+    "Billy Hamilton",
+    "Édgar González",
+    "Francisco Rodríguez",
+    "Jesús Sánchez",
+    "José Álvarez",
+    "José Suarez",
+    "Luis De Los Santos",
+    "Luis Marté",
+    "Miguel González",
+    "Ricardo Rodriguez"
+  ],
+  "aliases": {
+    "simpson": "chandler simpson",
+    "stewart": "sal stewart",
+    "harper": "bryce harper",
+    "turner": "trea turner",
+    "jose martinez": "jose a martinez",
+    "hamilton": "billy hamilton",
+    "howard": "ryan howard",
+    "graves": "danny graves",
+    "shaw": "jeff shaw",
+    "butler": "brett butler",
+    "murray": "eddie murray",
+    "nolan ryan": "nolan ryan jr",
+    "parker": "dave parker",
+    "dusty baker": "dusty baker jr"
+  },
+  "reviewStatus": "Private trial; owner review pending",
+  "origin": "New sequence · season tables",
+  "extraPhrases": [],
+  "literalAliases": {},
+  "$reviewCatalog": "catalogs/mlb.json"
+}

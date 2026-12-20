@@ -1,0 +1,297 @@
+{
+  "id": "LOCAL-THEMES-MLB38",
+  "revision": 1,
+  "gameFamily": "mlb",
+  "theme": "The Rays from 2016 to 2026",
+  "entity": "player",
+  "entities": "players",
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "Which batting stat do these numbers show over the 2016–2026 regular seasons combined for the Tampa Bay Rays?",
+      "answer": "Home runs",
+      "questionNote": "",
+      "options": [
+        "Home runs",
+        "Stolen bases",
+        "Doubles",
+        "Walks"
+      ],
+      "rows": [
+        [
+          "",
+          "Kevin Kiermaier",
+          "62"
+        ],
+        [
+          "",
+          "Brandon Lowe",
+          "157"
+        ],
+        [
+          "",
+          "Brad Miller",
+          "44"
+        ],
+        [
+          "",
+          "Manuel Margot",
+          "19"
+        ]
+      ],
+      "source": "https://statsapi.mlb.com/api/v1/stats?sportIds=1&gameType=R&limit=10000&playerPool=ALL&stats=byDateRange&group=hitting&startDate=2016-01-01&endDate=2026-12-31&teamId=139",
+      "attribution": "statsapi.mlb.com",
+      "detail": "Brandon Lowe had 157, compared with 19 for Manuel Margot. All four totals use the same measure and scope.",
+      "year": "2025–2026",
+      "evidenceSources": [],
+      "hideRows": false,
+      "clue": "Which batting stat do these numbers show over the 2016–2026 regular seasons combined for the Tampa Bay Rays?"
+    },
+    {
+      "type": "choice",
+      "prompt": "Which pitching stat do these numbers show over the 2016–2026 regular seasons combined for the Tampa Bay Rays?",
+      "answer": "Starts",
+      "questionNote": "",
+      "options": [
+        "Starts",
+        "Wins",
+        "Saves",
+        "Losses"
+      ],
+      "rows": [
+        [
+          "",
+          "José Alvarado",
+          "1"
+        ],
+        [
+          "",
+          "Andrew Kittredge",
+          "15"
+        ],
+        [
+          "",
+          "Drew Rasmussen",
+          "111"
+        ],
+        [
+          "",
+          "Ryan Yarbrough",
+          "59"
+        ]
+      ],
+      "source": "https://statsapi.mlb.com/api/v1/stats?sportIds=1&gameType=R&limit=10000&playerPool=ALL&stats=byDateRange&group=pitching&startDate=2016-01-01&endDate=2026-12-31&teamId=139",
+      "attribution": "statsapi.mlb.com",
+      "detail": "Drew Rasmussen had 111, compared with 1 for José Alvarado. A rotation starter opens games; a reliever can appear more often without a start.",
+      "year": "2025–2026",
+      "evidenceSources": [],
+      "hideRows": false,
+      "clue": "Which pitching stat do these numbers show over the 2016–2026 regular seasons combined for the Tampa Bay Rays?"
+    },
+    {
+      "type": "odd-one-out",
+      "prompt": "Who had the fewest strikeouts over the 2016–2026 regular seasons combined for the Tampa Bay Rays?",
+      "answer": "Tyler Glasnow",
+      "questionNote": "",
+      "options": [],
+      "rows": [
+        [
+          "",
+          "Blake Snell",
+          "648"
+        ],
+        [
+          "",
+          "Chris Archer",
+          "605"
+        ],
+        [
+          "",
+          "Shane McClanahan",
+          "562"
+        ],
+        [
+          "",
+          "Drew Rasmussen",
+          "556"
+        ]
+      ],
+      "source": "https://statsapi.mlb.com/api/v1/stats?sportIds=1&gameType=R&limit=10000&playerPool=ALL&stats=byDateRange&group=pitching&startDate=2016-01-01&endDate=2026-12-31&teamId=139",
+      "attribution": "statsapi.mlb.com",
+      "detail": "Blake Snell: 648; Chris Archer: 605; Shane McClanahan: 562; Drew Rasmussen: 556; Tyler Glasnow: 526.",
+      "year": "2025–2026",
+      "evidenceSources": [],
+      "oddOut": {
+        "country": "Tyler Glasnow",
+        "flag": "",
+        "value": "526"
+      },
+      "oddThreshold": true,
+      "comparisonPrompt": "Who had the fewest strikeouts over the 2016–2026 regular seasons combined for the Tampa Bay Rays?",
+      "comparisonLabel": "Fewest",
+      "comparisonOrderLabel": "Highest to lowest",
+      "comparisonResult": "Blake Snell: 648; Chris Archer: 605; Shane McClanahan: 562; Drew Rasmussen: 556; Tyler Glasnow: 526.",
+      "clue": "Who had the fewest strikeouts over the 2016–2026 regular seasons combined for the Tampa Bay Rays?"
+    },
+    {
+      "type": "ranking",
+      "prompt": "Rank these performances by strikeouts over the 2016–2026 regular seasons combined for the Tampa Bay Rays, most first.",
+      "answer": "Rank these performances by strikeouts over the 2016–2026 regular seasons combined for the Tampa Bay Rays, most first.",
+      "questionNote": "",
+      "options": [],
+      "rows": [
+        [
+          "",
+          "Blake Snell",
+          "648"
+        ],
+        [
+          "",
+          "Garrett Cleavinger",
+          "246"
+        ],
+        [
+          "",
+          "Ryne Stanek",
+          "171"
+        ],
+        [
+          "",
+          "Ryan Thompson",
+          "111"
+        ]
+      ],
+      "source": "https://statsapi.mlb.com/api/v1/stats?sportIds=1&gameType=R&limit=10000&playerPool=ALL&stats=byDateRange&group=pitching&startDate=2016-01-01&endDate=2026-12-31&teamId=139",
+      "attribution": "statsapi.mlb.com",
+      "detail": "Blake Snell led this group with 648. Ryan Thompson had 111.",
+      "year": "",
+      "evidenceSources": [],
+      "rankingTitle": "",
+      "rankingDirection": "descending",
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "clue": "Rank these performances by strikeouts over the 2016–2026 regular seasons combined for the Tampa Bay Rays, most first."
+    },
+    {
+      "type": "country-board",
+      "prompt": "Find up to 5 of 10 answers",
+      "clue": "Name five of the top 10 players by hits over the 2016–2026 regular seasons combined for the Tampa Bay Rays.",
+      "answer": "Name five of the top 10 players by hits over the 2016–2026 regular seasons combined for the Tampa Bay Rays.",
+      "boardTitle": "Name five of the top 10 players by hits over the 2016–2026 regular seasons combined for the Tampa Bay Rays.",
+      "questionNote": "",
+      "rows": [
+        [
+          "",
+          "Yandy Díaz",
+          "1,062",
+          1
+        ],
+        [
+          "",
+          "Brandon Lowe",
+          "657",
+          2
+        ],
+        [
+          "",
+          "Kevin Kiermaier",
+          "536",
+          3
+        ],
+        [
+          "",
+          "Randy Arozarena",
+          "531",
+          4
+        ],
+        [
+          "",
+          "Junior Caminero",
+          "378",
+          5
+        ],
+        [
+          "",
+          "Joey Wendle",
+          "371",
+          6
+        ],
+        [
+          "",
+          "Josh Lowe",
+          "349",
+          7
+        ],
+        [
+          "",
+          "Taylor Walls",
+          "347",
+          8
+        ],
+        [
+          "",
+          "Jonathan Aranda",
+          "341",
+          9
+        ],
+        [
+          "",
+          "Evan Longoria",
+          "333",
+          10
+        ]
+      ],
+      "options": [],
+      "detail": "Yandy Díaz led with 1,062. The last spot was 333; Ji Man Choi was next with 320.",
+      "year": "",
+      "boardLimit": 10,
+      "unrankedBoard": false,
+      "hideBoardValues": false,
+      "boardClues": [],
+      "boardContext": "",
+      "suggestions": "browse",
+      "askForDetail": [],
+      "source": "https://statsapi.mlb.com/api/v1/stats?sportIds=1&gameType=R&limit=10000&playerPool=ALL&stats=byDateRange&group=hitting&startDate=2016-01-01&endDate=2026-12-31&teamId=139",
+      "attribution": "statsapi.mlb.com",
+      "evidenceSources": []
+    }
+  ],
+  "guessNames": [
+    "Angel Sánchez",
+    "Billy Hamilton",
+    "Édgar González",
+    "Francisco Rodríguez",
+    "Jesús Sánchez",
+    "José Álvarez",
+    "José Suarez",
+    "Luis De Los Santos",
+    "Luis Marté",
+    "Miguel González",
+    "Ricardo Rodriguez"
+  ],
+  "aliases": {
+    "simpson": "chandler simpson",
+    "stewart": "sal stewart",
+    "harper": "bryce harper",
+    "turner": "trea turner",
+    "jose martinez": "jose a martinez",
+    "hamilton": "billy hamilton",
+    "howard": "ryan howard",
+    "graves": "danny graves",
+    "shaw": "jeff shaw",
+    "butler": "brett butler",
+    "murray": "eddie murray",
+    "nolan ryan": "nolan ryan jr",
+    "parker": "dave parker",
+    "dusty baker": "dusty baker jr"
+  },
+  "reviewStatus": "Private trial; owner review pending",
+  "origin": "New sequence · season tables",
+  "extraPhrases": [],
+  "literalAliases": {},
+  "$reviewCatalog": "catalogs/mlb.json"
+}

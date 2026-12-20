@@ -1,0 +1,419 @@
+{
+  "id": "LOCAL-HISTORY13",
+  "revision": 2,
+  "gameFamily": "history",
+  "theme": "Shakespeare",
+  "entity": "answer",
+  "entities": "answers",
+  "questions": [
+    {
+      "additionalSources": [],
+      "answer": "Words in the full play",
+      "attribution": "Open Source Shakespeare",
+      "detail": "Word counts in Open Source Shakespeare’s digital text collection. A word count is different from a line count or a count of unique words. Counts can differ between editions, so every row uses the same collection.",
+      "evidenceSources": [],
+      "hideRows": false,
+      "options": [
+        "Words in the full play",
+        "Lines of text",
+        "Different words used",
+        "Letters in the full play"
+      ],
+      "prompt": "What do these numbers count in each Shakespeare play?",
+      "questionNote": "",
+      "rows": [
+        [
+          "",
+          "All's Well That Ends Well",
+          "23,009"
+        ],
+        [
+          "",
+          "As You Like It",
+          "21,690"
+        ],
+        [
+          "",
+          "Much Ado about Nothing",
+          "21,157"
+        ],
+        [
+          "",
+          "Twelfth Night",
+          "19,837"
+        ]
+      ],
+      "source": "https://www.opensourceshakespeare.org/views/plays/plays_numwords.php",
+      "sourceKeys": [
+        "openshakespeare-word-counts"
+      ],
+      "sourceVersions": {
+        "openshakespeare-word-counts": "33bc71871fee9d44ee69a7c1b8ff4d7b27075048110d294928e911943507ca4f"
+      },
+      "type": "choice",
+      "year": "",
+      "clue": "What do these numbers count in each Shakespeare play?"
+    },
+    {
+      "type": "choice",
+      "prompt": "What would we lack if no copy of Shakespeare’s First Folio had survived?",
+      "answer": "The earliest printed texts of many plays",
+      "questionNote": "",
+      "options": [
+        "The earliest printed texts of many plays",
+        "The only record of his name",
+        "All of his sonnets",
+        "Every play printed during his life"
+      ],
+      "rows": [],
+      "source": "https://www.folger.edu/explore/shakespeare-in-print/first-folio/",
+      "attribution": "folger.edu",
+      "detail": "Eighteen plays appeared in print for the first time in the Folio, including The Tempest.",
+      "year": "",
+      "evidenceSources": [
+        {
+          "url": "https://www.folger.edu/explore/shakespeare-in-print/first-folio/",
+          "label": "folger.edu · 2"
+        }
+      ],
+      "hideRows": true
+    },
+    {
+      "type": "odd-one-out",
+      "prompt": "Four were grouped as comedies in Shakespeare’s First Folio. Which is the odd one out?",
+      "answer": "Richard III",
+      "questionNote": "",
+      "options": [],
+      "rows": [
+        [
+          "",
+          "Much Ado About Nothing",
+          "Fits"
+        ],
+        [
+          "",
+          "Twelfth Night",
+          "Fits"
+        ],
+        [
+          "",
+          "A Midsummer Night’s Dream",
+          "Fits"
+        ],
+        [
+          "",
+          "The Tempest",
+          "Fits"
+        ]
+      ],
+      "source": "https://www.rsc.org.uk/doctor-faustus/",
+      "attribution": "rsc.org.uk",
+      "detail": "Richard III is a history. The Folio placed The Tempest first among the comedies.",
+      "year": "",
+      "evidenceSources": [
+        {
+          "url": "https://www.folger.edu/explore/shakespeare-in-print/first-folio/",
+          "label": "folger.edu · 2"
+        }
+      ],
+      "oddOut": {
+        "country": "Richard III",
+        "flag": "",
+        "value": "Exception"
+      },
+      "oddRule": true,
+      "comparisonPrompt": "Four were grouped as comedies in Shakespeare’s First Folio. Which is the odd one out?",
+      "comparisonResult": "Richard III is a history. The Folio placed The Tempest first among the comedies.",
+      "clue": "Four were grouped as comedies in Shakespeare’s First Folio. Which is the odd one out?"
+    },
+    {
+      "additionalSources": [],
+      "answer": "First printed · year",
+      "attribution": "Folger Shakespeare Library",
+      "detail": "These are first printings, not first performances or the dates the plays were written. The Tempest first appeared in the 1623 First Folio.",
+      "evidenceSources": [
+        {
+          "label": "Folger Shakespeare Library · reference 1",
+          "url": "https://www.folger.edu/explore/shakespeares-works/romeo-and-juliet/an-introduction-to-this-text/"
+        },
+        {
+          "label": "Folger Shakespeare Library · reference 2",
+          "url": "https://www.folger.edu/explore/shakespeares-works/a-midsummer-nights-dream/an-introduction-to-this-text/"
+        },
+        {
+          "label": "Folger Shakespeare Library · reference 3",
+          "url": "https://www.folger.edu/explore/shakespeares-works/king-lear/an-introduction-to-this-text/"
+        },
+        {
+          "label": "Folger Shakespeare Library · reference 4",
+          "url": "https://www.folger.edu/explore/shakespeare-in-print/first-folio/"
+        }
+      ],
+      "options": [],
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "prompt": "Order these plays by when they first appeared in print, earliest first.",
+      "questionNote": "",
+      "rankingDirection": "ascending",
+      "rankingTitle": "First printed · year",
+      "rows": [
+        [
+          "",
+          "Romeo and Juliet",
+          "1597"
+        ],
+        [
+          "",
+          "A Midsummer Night’s Dream",
+          "1600"
+        ],
+        [
+          "",
+          "King Lear",
+          "1608"
+        ],
+        [
+          "",
+          "The Tempest",
+          "1623"
+        ]
+      ],
+      "source": "https://www.folger.edu/explore/shakespeares-works/romeo-and-juliet/an-introduction-to-this-text/",
+      "sourceKeys": [
+        "folger-romeo-print",
+        "folger-midsummer-print",
+        "folger-lear-print",
+        "folgers-folio"
+      ],
+      "sourceVersions": {
+        "folger-lear-print": "db006faa70d634e5cb1c4f6c2282fe06a4e4f2d40ef031c3f9df2c85fdad2a80",
+        "folger-midsummer-print": "1101de9bc44e55f514a08051ea7a2a0fb5e4d879a1c39381a482bf2490be073f",
+        "folger-romeo-print": "f50c4b0f32cb42f020d638ad1e8f46983452f7a940883abf8cb170c198fed9f0",
+        "folgers-folio": "91a09eba464f2ab3fc708b4d0692dbd0742f2e2b39037fee76b659d4fc09e6e9"
+      },
+      "type": "ranking",
+      "year": "",
+      "clue": "Order these plays by when they first appeared in print, earliest first."
+    },
+    {
+      "additionalSources": [],
+      "answer": "Name five plays listed as tragedies in Shakespeare’s First Folio of 1623.",
+      "attribution": "Folger Shakespeare Library",
+      "boardClues": [],
+      "boardLimit": 12,
+      "boardTitle": "Name five plays listed as tragedies in Shakespeare’s First Folio of 1623.",
+      "closedSetReason": "Complete historical category including the printed Troilus and Cressida. A ten-title subset would unfairly omit valid tragedies.",
+      "detail": "The eleven tragedies on the First Folio’s contents page, plus Troilus and Cressida, which was printed between the histories and tragedies. This is the historical grouping: Cymbeline is often called a romance today. Either full titles or distinctive short names count.",
+      "evidenceSources": [
+        {
+          "label": "Folger Shakespeare Library · reference 1",
+          "url": "https://www.folger.edu/explore/shakespeare-in-print/first-folio/"
+        },
+        {
+          "label": "Folger Shakespeare Library · reference 2",
+          "url": "https://www.folger.edu/explore/shakespeares-works/"
+        },
+        {
+          "label": "Folger Shakespeare Library · reference 3",
+          "url": "https://www.folger.edu/explore/shakespeares-works/troilus-and-cressida/an-introduction-to-this-text/"
+        }
+      ],
+      "hideBoardValues": true,
+      "options": [],
+      "prompt": "Find up to 5 of 12 answers",
+      "questionNote": "",
+      "rows": [
+        [
+          "",
+          "Coriolanus",
+          ""
+        ],
+        [
+          "",
+          "Titus Andronicus",
+          ""
+        ],
+        [
+          "",
+          "Romeo and Juliet",
+          ""
+        ],
+        [
+          "",
+          "Timon of Athens",
+          ""
+        ],
+        [
+          "",
+          "Julius Caesar",
+          ""
+        ],
+        [
+          "",
+          "Macbeth",
+          ""
+        ],
+        [
+          "",
+          "Hamlet",
+          ""
+        ],
+        [
+          "",
+          "King Lear",
+          ""
+        ],
+        [
+          "",
+          "Othello",
+          ""
+        ],
+        [
+          "",
+          "Antony and Cleopatra",
+          ""
+        ],
+        [
+          "",
+          "Cymbeline",
+          ""
+        ],
+        [
+          "",
+          "Troilus and Cressida",
+          ""
+        ]
+      ],
+      "source": "https://www.folger.edu/explore/shakespeare-in-print/first-folio/",
+      "sourceKeys": [
+        "folgers-folio",
+        "folger-works",
+        "folger-tragedies-text"
+      ],
+      "sourceVersions": {
+        "folger-tragedies-text": "3f54af0d70600b3f2dbedb47b9db4adbf6ed9db7ef99f08601244e58781c2ccb",
+        "folger-works": "c5b9d7bd986bf63b936ecc37c25db0124dedd5a9d8a7740e985429aa5e9ac361",
+        "folgers-folio": "91a09eba464f2ab3fc708b4d0692dbd0742f2e2b39037fee76b659d4fc09e6e9"
+      },
+      "type": "country-board",
+      "unrankedBoard": true,
+      "year": "First Folio · 1623",
+      "suggestions": "spelling",
+      "boardContext": "",
+      "clue": "Name five plays listed as tragedies in Shakespeare’s First Folio of 1623."
+    }
+  ],
+  "guessNames": [
+    "A Midsummer Night’s Dream",
+    "The Alchemist",
+    "All’s Well That Ends Well",
+    "Antony and Cleopatra",
+    "As You Like It",
+    "The Comedy of Errors",
+    "Coriolanus",
+    "Cymbeline",
+    "Doctor Faustus",
+    "The Duchess of Malfi",
+    "Hamlet",
+    "Henry IV, Part 1",
+    "Henry IV, Part 2",
+    "Henry V",
+    "Henry VI, Part 1",
+    "Henry VI, Part 2",
+    "Henry VI, Part 3",
+    "Henry VIII",
+    "Julius Caesar",
+    "King John",
+    "King Lear",
+    "Love’s Labor’s Lost",
+    "Macbeth",
+    "Measure for Measure",
+    "The Merchant of Venice",
+    "The Merry Wives of Windsor",
+    "Much Ado About Nothing",
+    "Othello",
+    "Pericles",
+    "Richard II",
+    "Richard III",
+    "Romeo and Juliet",
+    "The Spanish Tragedy",
+    "The Taming of the Shrew",
+    "The Tempest",
+    "Timon of Athens",
+    "Titus Andronicus",
+    "Troilus and Cressida",
+    "Twelfth Night",
+    "The Two Gentlemen of Verona",
+    "The Two Noble Kinsmen",
+    "Volpone",
+    "The Winter’s Tale"
+  ],
+  "aliases": {
+    "1 henry 4": "henry iv part 1",
+    "1 henry 6": "henry vi part 1",
+    "1 henry iv": "henry iv part 1",
+    "1 henry vi": "henry vi part 1",
+    "2 henry 4": "henry iv part 2",
+    "2 henry 6": "henry vi part 2",
+    "2 henry iv": "henry iv part 2",
+    "2 henry vi": "henry vi part 2",
+    "3 henry 6": "henry vi part 3",
+    "3 henry vi": "henry vi part 3",
+    "anthony and cleopatra": "antony and cleopatra",
+    "antony cleopatra": "antony and cleopatra",
+    "caesar": "julius caesar",
+    "henry 4 1": "henry iv part 1",
+    "henry 4 2": "henry iv part 2",
+    "henry 4 part 1": "henry iv part 1",
+    "henry 4 part 2": "henry iv part 2",
+    "henry 5": "henry v",
+    "henry 6 1": "henry vi part 1",
+    "henry 6 2": "henry vi part 2",
+    "henry 6 3": "henry vi part 3",
+    "henry 6 part 1": "henry vi part 1",
+    "henry 6 part 2": "henry vi part 2",
+    "henry 6 part 3": "henry vi part 3",
+    "henry 8": "henry viii",
+    "henry iv 1": "henry iv part 1",
+    "henry iv 2": "henry iv part 2",
+    "henry iv part one": "henry iv part 1",
+    "henry iv part two": "henry iv part 2",
+    "henry the eighth": "henry viii",
+    "henry the fifth": "henry v",
+    "henry vi 1": "henry vi part 1",
+    "henry vi 2": "henry vi part 2",
+    "henry vi 3": "henry vi part 3",
+    "henry vi part one": "henry vi part 1",
+    "henry vi part three": "henry vi part 3",
+    "henry vi part two": "henry vi part 2",
+    "henryiv part 1": "henry iv part 1",
+    "henryiv part 2": "henry iv part 2",
+    "henryvi part 1": "henry vi part 1",
+    "henryvi part 2": "henry vi part 2",
+    "henryvi part 3": "henry vi part 3",
+    "king john of england": "king john",
+    "lear": "king lear",
+    "richard 2": "richard ii",
+    "richard 3": "richard iii",
+    "richard the second": "richard ii",
+    "richard the third": "richard iii",
+    "romeo juliet": "romeo and juliet",
+    "timon": "timon of athens",
+    "titus": "titus andronicus",
+    "troilus cressida": "troilus and cressida"
+  },
+  "reviewStatus": "Private trial; owner review pending",
+  "origin": "Unscheduled library adaptation · HIS-011",
+  "literalAliases": {},
+  "basisHashes": [
+    "bc43a02ecf7fde661f2348ad17e03a1d92a712dffb935973b30f8592da46092a",
+    "7430e534899476c9f1eaa93ea40a621832f8fdf0b830cfefc1f6e2f10405588c",
+    "75ecd13e59bd8233ad0e5b0b2650063a55903566eb1b56638cc398e3a90a3275",
+    "81e2a0ac343e664908946ef0a2dcaf9e71939d181108f992cbd87f1a749262d8",
+    "c525d658c5f72c2829412046c57bc98506559424c95fe70597a5b6fc4867471b"
+  ]
+}

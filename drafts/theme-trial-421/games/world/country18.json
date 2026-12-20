@@ -1,0 +1,565 @@
+{
+  "id": "LOCAL-COUNTRY18",
+  "revision": 2,
+  "gameFamily": "country",
+  "theme": "The Olympic Games",
+  "entity": "country",
+  "entities": "countries",
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "What happened in each country in the year shown?",
+      "answer": "Most recent year hosting the Summer Olympics",
+      "questionNote": "",
+      "options": [
+        "Most recent year hosting the Summer Olympics",
+        "Men’s World Cup host year",
+        "Year of a men’s World Cup win",
+        "Winter Olympic host year"
+      ],
+      "rows": [
+        [
+          "🇪🇸",
+          "Spain",
+          "1992"
+        ],
+        [
+          "🇧🇷",
+          "Brazil",
+          "2016"
+        ],
+        [
+          "🇦🇺",
+          "Australia",
+          "2000"
+        ],
+        [
+          "🇬🇷",
+          "Greece",
+          "2004"
+        ],
+        [
+          "🇲🇽",
+          "Mexico",
+          "1968"
+        ],
+        [
+          "🇧🇪",
+          "Belgium",
+          "1920"
+        ],
+        [
+          "🇫🇮",
+          "Finland",
+          "1952"
+        ],
+        [
+          "🇨🇦",
+          "Canada",
+          "1976"
+        ]
+      ],
+      "source": "https://www.olympics.com/ioc/olympic-legacy/living-legacy",
+      "attribution": "olympics.com",
+      "detail": "Barcelona, Rio, Sydney and Athens were Summer Olympic hosts. Their opening years all fall in the same four-year cycle.",
+      "year": "1920 to 2024",
+      "evidenceSources": [
+        {
+          "url": "https://www.olympedia.org/editions/results",
+          "label": "Olympedia"
+        }
+      ],
+      "hideRows": false,
+      "clueSample": true,
+      "clue": "What happened in each country in the year shown?",
+      "visibleRows": 4
+    },
+    {
+      "type": "choice",
+      "prompt": "What do these numbers show for each country (2026)?",
+      "answer": "Winter Olympic medals",
+      "questionNote": "",
+      "options": [
+        "Winter Olympic medals",
+        "Winter Olympic gold medals",
+        "Winter Olympic sports entered",
+        "Winter Olympic silver medals"
+      ],
+      "rows": [
+        [
+          "🇨🇭",
+          "Switzerland",
+          "23"
+        ],
+        [
+          "🇨🇦",
+          "Canada",
+          "21"
+        ],
+        [
+          "🇫🇷",
+          "France",
+          "23"
+        ],
+        [
+          "🇳🇴",
+          "Norway",
+          "41"
+        ],
+        [
+          "🇳🇿",
+          "New Zealand",
+          "3"
+        ],
+        [
+          "🇨🇿",
+          "Czech Republic (Czechia)",
+          "5"
+        ],
+        [
+          "🇸🇪",
+          "Sweden",
+          "18"
+        ],
+        [
+          "🇵🇱",
+          "Poland",
+          "4"
+        ]
+      ],
+      "source": "https://www.nbcolympics.com/news/final-medal-count-2026-milan-cortina-winter-olympics-and-paralympics",
+      "attribution": "nbcolympics.com",
+      "detail": "Switzerland and France tied, and Norway led the field. These figures count every medal color at the 2026 Winter Games.",
+      "year": "2026",
+      "evidenceSources": [
+        {
+          "url": "https://www.olympedia.org/editions/72",
+          "label": "Olympedia"
+        }
+      ],
+      "hideRows": false,
+      "clueSample": true,
+      "clue": "What do these numbers show for each country (2026)?",
+      "visibleRows": 4
+    },
+    {
+      "type": "odd-one-out",
+      "prompt": "Four are home to a past Winter Olympic host city. Which is the odd one out?",
+      "answer": "Four are home to a past Winter Olympic host city.",
+      "questionNote": "",
+      "options": [],
+      "rows": [
+        [
+          "🇳🇴",
+          "Norway",
+          "Fits"
+        ],
+        [
+          "🇨🇭",
+          "Switzerland",
+          "Fits"
+        ],
+        [
+          "🇦🇹",
+          "Austria",
+          "Fits"
+        ],
+        [
+          "🇧🇦",
+          "Bosnia and Herzegovina",
+          "Fits"
+        ]
+      ],
+      "source": "https://github.com/mledoze/countries",
+      "attribution": "github.com",
+      "detail": "Sarajevo hosted in 1984 as part of Yugoslavia. Finland hosted the Summer Games in Helsinki but never the Winter Games.",
+      "year": "",
+      "evidenceSources": [
+        {
+          "url": "https://api.worldbank.org/v2/country?format=json&per_page=400",
+          "label": "api.worldbank.org · 2"
+        },
+        {
+          "url": "https://www.olympics.com.au/games/paris-2024/medal-table/",
+          "label": "olympics.com.au · 3"
+        },
+        {
+          "url": "https://www.olympics.com/en/olympic-games/olympic-results",
+          "label": "olympics.com · 4"
+        }
+      ],
+      "oddOut": {
+        "country": "Finland",
+        "flag": "🇫🇮",
+        "value": "Exception"
+      },
+      "oddRule": true,
+      "comparisonPrompt": "Four are home to a past Winter Olympic host city. Which is the odd one out?",
+      "comparisonResult": "Sarajevo hosted in 1984 as part of Yugoslavia. Finland hosted the Summer Games in Helsinki but never the Winter Games.",
+      "reviewRule": "",
+      "clue": "Four are home to a past Winter Olympic host city. Which is the odd one out?"
+    },
+    {
+      "type": "country-board",
+      "prompt": "Find up to 5 of 10 answers",
+      "answer": "Countries with the most gold medals at Paris 2024",
+      "questionNote": "",
+      "options": [],
+      "rows": [
+        [
+          "🇺🇸",
+          "United States",
+          "40",
+          1
+        ],
+        [
+          "🇨🇳",
+          "China",
+          "40",
+          1
+        ],
+        [
+          "🇯🇵",
+          "Japan",
+          "20",
+          3
+        ],
+        [
+          "🇦🇺",
+          "Australia",
+          "18",
+          4
+        ],
+        [
+          "🇫🇷",
+          "France",
+          "16",
+          5
+        ],
+        [
+          "🇳🇱",
+          "Netherlands",
+          "15",
+          6
+        ],
+        [
+          "🇬🇧",
+          "United Kingdom",
+          "14",
+          7
+        ],
+        [
+          "🇰🇷",
+          "South Korea",
+          "13",
+          8
+        ],
+        [
+          "🇮🇹",
+          "Italy",
+          "12",
+          9
+        ],
+        [
+          "🇩🇪",
+          "Germany",
+          "12",
+          9
+        ]
+      ],
+      "source": "https://www.olympics.com.au/games/paris-2024/medal-table/",
+      "attribution": "olympics.com.au",
+      "detail": "The US and China tied on 40 golds. Both finished with twice Japan’s total.",
+      "year": "",
+      "evidenceSources": [],
+      "boardLimit": 10,
+      "unrankedBoard": false,
+      "hideBoardValues": false,
+      "boardTitle": "Name five of the ten countries that won the most gold medals at Paris 2024.",
+      "boardClues": [],
+      "boardContext": "",
+      "suggestions": "browse",
+      "askForDetail": [
+        "congo",
+        "korea",
+        "virgin islands"
+      ],
+      "clue": "Name five of the ten countries that won the most gold medals at Paris 2024.",
+      "assistData": {
+        "geographySource": "https://unstats.un.org/unsd/methodology/m49/overview/",
+        "countries": {
+          "US": {
+            "continent": "North America"
+          },
+          "CN": {
+            "continent": "Asia"
+          },
+          "JP": {
+            "continent": "Asia"
+          },
+          "AU": {
+            "continent": "Oceania"
+          },
+          "FR": {
+            "continent": "Europe"
+          },
+          "NL": {
+            "continent": "Europe"
+          },
+          "GB": {
+            "continent": "Europe"
+          },
+          "KR": {
+            "continent": "Asia"
+          },
+          "IT": {
+            "continent": "Europe"
+          },
+          "DE": {
+            "continent": "Europe"
+          }
+        }
+      }
+    },
+    {
+      "type": "ranking",
+      "prompt": "Order the countries by when they first hosted the Winter Olympics, most recent first.",
+      "answer": "Year of first Winter Olympics hosted",
+      "questionNote": "",
+      "options": [],
+      "rows": [
+        [
+          "🇨🇦",
+          "Canada",
+          "1988"
+        ],
+        [
+          "🇦🇹",
+          "Austria",
+          "1964"
+        ],
+        [
+          "🇨🇭",
+          "Switzerland",
+          "1928"
+        ],
+        [
+          "🇫🇷",
+          "France",
+          "1924"
+        ]
+      ],
+      "source": "https://www.olympics.com/en/olympic-games/olympic-results",
+      "attribution": "olympics.com",
+      "detail": "Chamonix hosted the first Winter Games. St. Moritz followed four years later. Calgary came long after Montreal’s Summer Games.",
+      "year": "",
+      "evidenceSources": [],
+      "rankingTitle": "Year of first Winter Olympics hosted",
+      "rankingDirection": "descending",
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "clue": "Order the countries by when they first hosted the Winter Olympics, most recent first."
+    }
+  ],
+  "guessNames": [],
+  "aliases": {},
+  "reviewStatus": "Private trial; owner review pending",
+  "origin": "New sequence · World research",
+  "countryGames": {
+    "oddOneOut": {
+      "type": "odd-one-out",
+      "prompt": "Four are home to a past Winter Olympic host city. Which is the odd one out?",
+      "answer": "Four are home to a past Winter Olympic host city.",
+      "questionNote": "",
+      "options": [],
+      "rows": [
+        [
+          "🇳🇴",
+          "Norway",
+          "Fits"
+        ],
+        [
+          "🇨🇭",
+          "Switzerland",
+          "Fits"
+        ],
+        [
+          "🇦🇹",
+          "Austria",
+          "Fits"
+        ],
+        [
+          "🇧🇦",
+          "Bosnia and Herzegovina",
+          "Fits"
+        ]
+      ],
+      "source": "https://github.com/mledoze/countries",
+      "attribution": "github.com",
+      "detail": "Sarajevo hosted in 1984 as part of Yugoslavia. Finland hosted the Summer Games in Helsinki but never the Winter Games.",
+      "year": "",
+      "evidenceSources": [
+        {
+          "url": "https://api.worldbank.org/v2/country?format=json&per_page=400",
+          "label": "api.worldbank.org · 2"
+        },
+        {
+          "url": "https://www.olympics.com.au/games/paris-2024/medal-table/",
+          "label": "olympics.com.au · 3"
+        },
+        {
+          "url": "https://www.olympics.com/en/olympic-games/olympic-results",
+          "label": "olympics.com · 4"
+        }
+      ],
+      "oddOut": {
+        "country": "Finland",
+        "flag": "🇫🇮",
+        "value": "Exception"
+      },
+      "oddRule": true,
+      "comparisonPrompt": "Four are home to a past Winter Olympic host city. Which is the odd one out?",
+      "comparisonResult": "Sarajevo hosted in 1984 as part of Yugoslavia. Finland hosted the Summer Games in Helsinki but never the Winter Games.",
+      "reviewRule": "",
+      "clue": "Four are home to a past Winter Olympic host city. Which is the odd one out?"
+    }
+  },
+  "countryAliases": {
+    "US": [
+      "U.S.",
+      "U.S.A.",
+      "U S of A",
+      "United States of America",
+      "USA"
+    ],
+    "GB": [
+      "U.K."
+    ],
+    "AE": [
+      "UAE",
+      "U.A.E.",
+      "Emirates"
+    ],
+    "KR": [
+      "ROK",
+      "S Korea",
+      "Republic of Korea"
+    ],
+    "KP": [
+      "DPRK",
+      "N Korea",
+      "D.P.R.K."
+    ],
+    "CN": [
+      "PRC",
+      "P.R.C."
+    ],
+    "CD": [
+      "D.R.C.",
+      "D.R. Congo",
+      "DRC",
+      "Congo Kinshasa",
+      "Democratic Republic of the Congo"
+    ],
+    "CG": [
+      "Congo Republic",
+      "Congo Brazzaville",
+      "Republic of Congo"
+    ],
+    "NL": [
+      "Holland",
+      "Netherlands"
+    ],
+    "NZ": [
+      "NZ",
+      "N.Z.",
+      "Aotearoa"
+    ],
+    "VN": [
+      "Viet Nam"
+    ],
+    "MM": [
+      "Burma"
+    ],
+    "BA": [
+      "Bosnia",
+      "Bosnia Herzegovina"
+    ],
+    "TL": [
+      "East Timor"
+    ],
+    "SZ": [
+      "Swaziland"
+    ],
+    "MK": [
+      "Macedonia",
+      "Republic of North Macedonia"
+    ],
+    "LA": [
+      "Lao PDR"
+    ],
+    "CZ": [
+      "Czech Republic",
+      "Czechia"
+    ],
+    "TT": [
+      "Trinidad and Tobago"
+    ],
+    "CF": [
+      "Central African Republic",
+      "C.A.R."
+    ],
+    "CI": [
+      "Côte d’Ivoire",
+      "Ivory Coast"
+    ],
+    "CV": [
+      "Cabo Verde"
+    ],
+    "DO": [
+      "Dominican Rep"
+    ],
+    "SA": [
+      "KSA"
+    ],
+    "ZA": [
+      "RSA"
+    ],
+    "BN": [
+      "Brunei Darussalam"
+    ],
+    "PG": [
+      "PNG"
+    ],
+    "TR": [
+      "Türkiye",
+      "Turkey"
+    ],
+    "KG": [
+      "Kyrgyz Republic"
+    ],
+    "TZ": [
+      "United Republic of Tanzania"
+    ],
+    "VA": [
+      "Holy See",
+      "Vatican"
+    ],
+    "BS": [
+      "Bahamas"
+    ],
+    "GM": [
+      "Gambia"
+    ],
+    "IE": [
+      "Republic of Ireland"
+    ],
+    "RU": [
+      "Russian Federation"
+    ]
+  }
+}

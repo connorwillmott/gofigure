@@ -1,0 +1,520 @@
+{
+  "id": "LOCAL-COUNTRY03",
+  "revision": 2,
+  "gameFamily": "country",
+  "theme": "World Cup Countries",
+  "entity": "country",
+  "entities": "countries",
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "What do these numbers count for each country through 2026?",
+      "answer": "Men’s World Cup titles",
+      "questionNote": "",
+      "options": [
+        "Men’s World Cup titles",
+        "Men’s World Cup final defeats",
+        "Men’s World Cups hosted",
+        "Men’s continental titles"
+      ],
+      "rows": [
+        [
+          "🇧🇷",
+          "Brazil",
+          "5"
+        ],
+        [
+          "🇦🇷",
+          "Argentina",
+          "3"
+        ],
+        [
+          "🇮🇹",
+          "Italy",
+          "4"
+        ],
+        [
+          "🇳🇱",
+          "Netherlands",
+          "0"
+        ],
+        [
+          "🇵🇹",
+          "Portugal",
+          "0"
+        ],
+        [
+          "🇺🇾",
+          "Uruguay",
+          "2"
+        ],
+        [
+          "🇧🇪",
+          "Belgium",
+          "0"
+        ],
+        [
+          "🇸🇪",
+          "Sweden",
+          "0"
+        ]
+      ],
+      "source": "https://www.fifa.com/en/tournaments/mens/worldcup/canadamexicousa2026/articles/spain-argentina-final-report-highlights",
+      "attribution": "fifa.com",
+      "detail": "The clue is Brazil’s five trophies and Spain’s second win in 2026.",
+      "year": "Through 2026",
+      "evidenceSources": [
+        {
+          "url": "https://www.fifa.com/en/tournaments/mens/worldcup/articles/teams-most-wins-titles-trophies?ftag=YHF4eb9d17",
+          "label": "fifa.com · 2"
+        }
+      ],
+      "hideRows": false,
+      "clueSample": true,
+      "clue": "What do these numbers count for each country through 2026?",
+      "visibleRows": 4
+    },
+    {
+      "type": "choice",
+      "prompt": "What do the years shown for each country represent?",
+      "answer": "Most recent men’s World Cup as host",
+      "questionNote": "",
+      "options": [
+        "Most recent men’s World Cup as host",
+        "Summer Olympic host year",
+        "Year of a men’s World Cup win",
+        "Winter Olympic host year"
+      ],
+      "rows": [
+        [
+          "🇿🇦",
+          "South Africa",
+          "2010"
+        ],
+        [
+          "🇨🇦",
+          "Canada",
+          "2026"
+        ],
+        [
+          "🇫🇷",
+          "France",
+          "1998"
+        ],
+        [
+          "🇲🇽",
+          "Mexico",
+          "2026"
+        ],
+        [
+          "🇷🇺",
+          "Russia",
+          "2018"
+        ],
+        [
+          "🇶🇦",
+          "Qatar",
+          "2022"
+        ]
+      ],
+      "source": "https://www.fifa.com/en/tournaments/mens/worldcup",
+      "attribution": "fifa.com",
+      "detail": "The clue is the 2026 co-hosts and the first African host in 2010.",
+      "year": "1990 to 2026",
+      "evidenceSources": [
+        {
+          "url": "https://www.fifa.com/en/articles/world-cup-2026-host-country-mexico-guide"
+        }
+      ],
+      "hideRows": false,
+      "clueSample": true,
+      "clue": "What do the years shown for each country represent?",
+      "visibleRows": 4
+    },
+    {
+      "type": "odd-one-out",
+      "prompt": "Four have staged a men’s World Cup final. Which is the odd one out?",
+      "answer": "Four have staged a men’s World Cup final.",
+      "questionNote": "",
+      "options": [],
+      "rows": [
+        [
+          "🇧🇷",
+          "Brazil",
+          "Fits"
+        ],
+        [
+          "🇮🇹",
+          "Italy",
+          "Fits"
+        ],
+        [
+          "🇫🇷",
+          "France",
+          "Fits"
+        ],
+        [
+          "🇦🇷",
+          "Argentina",
+          "Fits"
+        ]
+      ],
+      "source": "https://github.com/mledoze/countries",
+      "attribution": "github.com",
+      "detail": "The Netherlands has played in three finals but has never staged one.",
+      "year": "",
+      "evidenceSources": [
+        {
+          "url": "https://api.worldbank.org/v2/country?format=json&per_page=400",
+          "label": "api.worldbank.org · 2"
+        },
+        {
+          "url": "https://www.fifa.com/en/tournaments/womens/womensworldcup/articles/womens-world-cup-all-time-ranking-teams",
+          "label": "fifa.com · 3"
+        },
+        {
+          "url": "https://www.fifa.com/en/tournaments/mens/worldcup",
+          "label": "fifa.com · 4"
+        }
+      ],
+      "oddOut": {
+        "country": "Netherlands",
+        "flag": "🇳🇱",
+        "value": "Exception"
+      },
+      "oddRule": true,
+      "comparisonPrompt": "Four have staged a men’s World Cup final. Which is the odd one out?",
+      "comparisonResult": "The Netherlands has played in three finals but has never staged one.",
+      "reviewRule": "",
+      "clue": "Four have staged a men’s World Cup final. Which is the odd one out?"
+    },
+    {
+      "type": "country-board",
+      "prompt": "Find up to 5 of 5 answers",
+      "answer": "Winners of the Women’s World Cup through 2023",
+      "questionNote": "",
+      "options": [],
+      "rows": [
+        [
+          "🇺🇸",
+          "United States",
+          "349,035,484",
+          1
+        ],
+        [
+          "🇯🇵",
+          "Japan",
+          "122,427,730",
+          2
+        ],
+        [
+          "🇩🇪",
+          "Germany",
+          "83,644,257",
+          3
+        ],
+        [
+          "🇪🇸",
+          "Spain",
+          "47,850,792",
+          4
+        ],
+        [
+          "🇳🇴",
+          "Norway",
+          "5,652,986",
+          5
+        ]
+      ],
+      "source": "https://www.fifa.com/en/tournaments/womens/womensworldcup/articles/womens-world-cup-all-time-ranking-teams",
+      "attribution": "fifa.com",
+      "detail": "Spain became the fifth different winner. The United States had already won four times. Countries are shown in order of projected 2026 population.",
+      "year": "",
+      "evidenceSources": [
+        {
+          "url": "https://ourworldindata.org/grapher/population-with-un-projections",
+          "label": "ourworldindata.org · 2"
+        }
+      ],
+      "boardLimit": 5,
+      "unrankedBoard": false,
+      "hideBoardValues": false,
+      "boardTitle": "Which five countries won the Women’s World Cup from 1991 through 2023?",
+      "boardClues": [],
+      "boardContext": "",
+      "suggestions": "browse",
+      "completeGroup": true,
+      "askForDetail": [
+        "congo",
+        "korea",
+        "virgin islands"
+      ],
+      "clue": "Which five countries won the Women’s World Cup from 1991 through 2023?",
+      "assistData": {
+        "geographySource": "https://unstats.un.org/unsd/methodology/m49/overview/",
+        "countries": {
+          "US": {
+            "continent": "North America"
+          },
+          "JP": {
+            "continent": "Asia"
+          },
+          "DE": {
+            "continent": "Europe"
+          },
+          "ES": {
+            "continent": "Europe"
+          },
+          "NO": {
+            "continent": "Europe"
+          }
+        }
+      }
+    },
+    {
+      "type": "ranking",
+      "prompt": "Order the countries by their first men’s World Cup win, most recent first.",
+      "answer": "Year of first men’s World Cup title",
+      "questionNote": "",
+      "options": [],
+      "rows": [
+        [
+          "🇦🇷",
+          "Argentina",
+          "1978"
+        ],
+        [
+          "🇧🇷",
+          "Brazil",
+          "1958"
+        ],
+        [
+          "🇮🇹",
+          "Italy",
+          "1934"
+        ],
+        [
+          "🇺🇾",
+          "Uruguay",
+          "1930"
+        ]
+      ],
+      "source": "https://www.fifa.com/en/tournaments/mens/worldcup",
+      "attribution": "fifa.com",
+      "detail": "Uruguay won the first tournament at home. Italy won the next edition, and Brazil had to wait until Pelé’s debut.",
+      "year": "",
+      "evidenceSources": [
+        {
+          "url": "https://www.fifa.com/en/tournaments/mens/worldcup/articles/teams-most-wins-titles-trophies?ftag=YHF4eb9d17",
+          "label": "fifa.com · 2"
+        }
+      ],
+      "rankingTitle": "Year of first men’s World Cup title",
+      "rankingDirection": "descending",
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "clue": "Order the countries by their first men’s World Cup win, most recent first."
+    }
+  ],
+  "guessNames": [],
+  "aliases": {},
+  "reviewStatus": "Private trial; owner review pending",
+  "origin": "New sequence · World research",
+  "countryGames": {
+    "oddOneOut": {
+      "type": "odd-one-out",
+      "prompt": "Four have staged a men’s World Cup final. Which is the odd one out?",
+      "answer": "Four have staged a men’s World Cup final.",
+      "questionNote": "",
+      "options": [],
+      "rows": [
+        [
+          "🇧🇷",
+          "Brazil",
+          "Fits"
+        ],
+        [
+          "🇮🇹",
+          "Italy",
+          "Fits"
+        ],
+        [
+          "🇫🇷",
+          "France",
+          "Fits"
+        ],
+        [
+          "🇦🇷",
+          "Argentina",
+          "Fits"
+        ]
+      ],
+      "source": "https://github.com/mledoze/countries",
+      "attribution": "github.com",
+      "detail": "The Netherlands has played in three finals but has never staged one.",
+      "year": "",
+      "evidenceSources": [
+        {
+          "url": "https://api.worldbank.org/v2/country?format=json&per_page=400",
+          "label": "api.worldbank.org · 2"
+        },
+        {
+          "url": "https://www.fifa.com/en/tournaments/womens/womensworldcup/articles/womens-world-cup-all-time-ranking-teams",
+          "label": "fifa.com · 3"
+        },
+        {
+          "url": "https://www.fifa.com/en/tournaments/mens/worldcup",
+          "label": "fifa.com · 4"
+        }
+      ],
+      "oddOut": {
+        "country": "Netherlands",
+        "flag": "🇳🇱",
+        "value": "Exception"
+      },
+      "oddRule": true,
+      "comparisonPrompt": "Four have staged a men’s World Cup final. Which is the odd one out?",
+      "comparisonResult": "The Netherlands has played in three finals but has never staged one.",
+      "reviewRule": "",
+      "clue": "Four have staged a men’s World Cup final. Which is the odd one out?"
+    }
+  },
+  "countryAliases": {
+    "US": [
+      "U.S.",
+      "U.S.A.",
+      "U S of A",
+      "United States of America",
+      "USA"
+    ],
+    "GB": [
+      "U.K."
+    ],
+    "AE": [
+      "UAE",
+      "U.A.E.",
+      "Emirates"
+    ],
+    "KR": [
+      "ROK",
+      "S Korea",
+      "Republic of Korea"
+    ],
+    "KP": [
+      "DPRK",
+      "N Korea",
+      "D.P.R.K."
+    ],
+    "CN": [
+      "PRC",
+      "P.R.C."
+    ],
+    "CD": [
+      "D.R.C.",
+      "D.R. Congo",
+      "DRC",
+      "Congo Kinshasa",
+      "Democratic Republic of the Congo"
+    ],
+    "CG": [
+      "Congo Republic",
+      "Congo Brazzaville",
+      "Republic of Congo"
+    ],
+    "NL": [
+      "Holland",
+      "Netherlands"
+    ],
+    "NZ": [
+      "NZ",
+      "N.Z.",
+      "Aotearoa"
+    ],
+    "VN": [
+      "Viet Nam"
+    ],
+    "MM": [
+      "Burma"
+    ],
+    "BA": [
+      "Bosnia",
+      "Bosnia Herzegovina"
+    ],
+    "TL": [
+      "East Timor"
+    ],
+    "SZ": [
+      "Swaziland"
+    ],
+    "MK": [
+      "Macedonia",
+      "Republic of North Macedonia"
+    ],
+    "LA": [
+      "Lao PDR"
+    ],
+    "CZ": [
+      "Czech Republic",
+      "Czechia"
+    ],
+    "TT": [
+      "Trinidad and Tobago"
+    ],
+    "CF": [
+      "Central African Republic",
+      "C.A.R."
+    ],
+    "CI": [
+      "Côte d’Ivoire",
+      "Ivory Coast"
+    ],
+    "CV": [
+      "Cabo Verde"
+    ],
+    "DO": [
+      "Dominican Rep"
+    ],
+    "SA": [
+      "KSA"
+    ],
+    "ZA": [
+      "RSA"
+    ],
+    "BN": [
+      "Brunei Darussalam"
+    ],
+    "PG": [
+      "PNG"
+    ],
+    "TR": [
+      "Türkiye",
+      "Turkey"
+    ],
+    "KG": [
+      "Kyrgyz Republic"
+    ],
+    "TZ": [
+      "United Republic of Tanzania"
+    ],
+    "VA": [
+      "Holy See",
+      "Vatican"
+    ],
+    "BS": [
+      "Bahamas"
+    ],
+    "GM": [
+      "Gambia"
+    ],
+    "IE": [
+      "Republic of Ireland"
+    ],
+    "RU": [
+      "Russian Federation"
+    ]
+  }
+}

@@ -1,0 +1,543 @@
+{
+  "id": "LOCAL-COUNTRY01",
+  "revision": 1,
+  "gameFamily": "country",
+  "theme": "Europe",
+  "entity": "country",
+  "entities": "countries",
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "What do these numbers show for each country (2026)?",
+      "answer": "International calling code",
+      "questionNote": "",
+      "options": [
+        "International calling code",
+        "People per km²",
+        "Population in millions",
+        "Capital elevation in meters"
+      ],
+      "rows": [
+        [
+          "🇬🇷",
+          "Greece",
+          "30"
+        ],
+        [
+          "🇵🇹",
+          "Portugal",
+          "351"
+        ],
+        [
+          "🇬🇧",
+          "United Kingdom",
+          "44"
+        ],
+        [
+          "🇫🇷",
+          "France",
+          "33"
+        ],
+        [
+          "🇪🇸",
+          "Spain",
+          "34"
+        ],
+        [
+          "🇮🇹",
+          "Italy",
+          "39"
+        ],
+        [
+          "🇩🇪",
+          "Germany",
+          "49"
+        ],
+        [
+          "🇳🇴",
+          "Norway",
+          "47"
+        ]
+      ],
+      "source": "https://www.itu.int/oth/t0202/en",
+      "attribution": "itu.int",
+      "detail": "Portugal has the highest figure in this sample; Greece has the lowest. the digits that follow a plus sign in phone numbers.",
+      "year": "2026",
+      "evidenceSources": [
+        {
+          "url": "https://github.com/mledoze/countries",
+          "label": "github.com"
+        }
+      ],
+      "hideRows": false,
+      "clueSample": true,
+      "clue": "What do these numbers show for each country (2026)?",
+      "visibleRows": 4
+    },
+    {
+      "type": "choice",
+      "prompt": "What do these numbers show for each country (2026)?",
+      "answer": "Projected population",
+      "questionNote": "",
+      "options": [
+        "Projected population",
+        "Number of urban residents",
+        "Annual tourist arrivals",
+        "Size of the labor force"
+      ],
+      "rows": [
+        [
+          "🇳🇴",
+          "Norway",
+          "5,652,986"
+        ],
+        [
+          "🇩🇪",
+          "Germany",
+          "83,644,257"
+        ],
+        [
+          "🇬🇧",
+          "United Kingdom",
+          "69,931,528"
+        ],
+        [
+          "🇫🇷",
+          "France",
+          "66,746,398"
+        ],
+        [
+          "🇪🇸",
+          "Spain",
+          "47,850,792"
+        ],
+        [
+          "🇮🇹",
+          "Italy",
+          "58,926,166"
+        ],
+        [
+          "🇵🇹",
+          "Portugal",
+          "10,395,366"
+        ],
+        [
+          "🇬🇷",
+          "Greece",
+          "9,897,119"
+        ]
+      ],
+      "source": "https://ourworldindata.org/grapher/population-with-un-projections",
+      "attribution": "ourworldindata.org",
+      "detail": "Germany has the highest figure in this sample; Norway has the lowest. countries with many residents even without huge tourism or manufacturing sectors.",
+      "year": "2026",
+      "evidenceSources": [],
+      "hideRows": false,
+      "clueSample": true,
+      "clue": "What do these numbers show for each country (2026)?",
+      "visibleRows": 4
+    },
+    {
+      "type": "odd-one-out",
+      "prompt": "Which country had the smallest land area in 2024?",
+      "answer": "Land area",
+      "questionNote": "",
+      "options": [],
+      "rows": [
+        [
+          "🇷🇺",
+          "Russia",
+          "16.38M km²",
+          1
+        ],
+        [
+          "🇦🇷",
+          "Argentina",
+          "2.74M km²",
+          2
+        ],
+        [
+          "🇰🇿",
+          "Kazakhstan",
+          "2.70M km²",
+          3
+        ],
+        [
+          "🇮🇩",
+          "Indonesia",
+          "1.89M km²",
+          4
+        ]
+      ],
+      "source": "https://data.worldbank.org/indicator/AG.LND.TOTL.K2?end=2024&start=2024",
+      "attribution": "data.worldbank.org",
+      "detail": "Netherlands has the lowest figure here at 33,670 km². Russia has the highest at 16,376,870 km².",
+      "year": "2024",
+      "evidenceSources": [],
+      "oddOut": {
+        "flag": "🇳🇱",
+        "country": "Netherlands",
+        "value": "33.7K km²",
+        "rank": 5
+      },
+      "oddThreshold": true,
+      "comparisonPrompt": "Which country had the smallest land area in 2024?",
+      "comparisonLabel": "Lowest",
+      "comparisonOrderLabel": "Highest to lowest",
+      "comparisonResult": "Netherlands has the lowest figure here at 33,670 km². Russia has the highest at 16,376,870 km².",
+      "clue": "Which country had the smallest land area in 2024?"
+    },
+    {
+      "type": "country-board",
+      "prompt": "Find up to 5 of 9 answers",
+      "answer": "Countries that share a land border with Germany",
+      "questionNote": "",
+      "options": [],
+      "rows": [
+        [
+          "🇫🇷",
+          "France",
+          "66,746,398",
+          1
+        ],
+        [
+          "🇵🇱",
+          "Poland",
+          "37,843,196",
+          2
+        ],
+        [
+          "🇳🇱",
+          "Netherlands",
+          "18,448,770",
+          3
+        ],
+        [
+          "🇧🇪",
+          "Belgium",
+          "11,774,647",
+          4
+        ],
+        [
+          "🇨🇿",
+          "Czech Republic (Czechia)",
+          "10,527,784",
+          5
+        ],
+        [
+          "🇦🇹",
+          "Austria",
+          "9,107,265",
+          6
+        ],
+        [
+          "🇨🇭",
+          "Switzerland",
+          "9,007,794",
+          7
+        ],
+        [
+          "🇩🇰",
+          "Denmark",
+          "6,023,518",
+          8
+        ],
+        [
+          "🇱🇺",
+          "Luxembourg",
+          "687,442",
+          9
+        ]
+      ],
+      "source": "https://github.com/mledoze/countries",
+      "attribution": "github.com",
+      "detail": "Denmark is Germany’s only land neighbor to the north. The tiny state of Luxembourg borders it to the west. Countries are shown in order of projected 2026 population.",
+      "year": "",
+      "evidenceSources": [
+        {
+          "url": "https://ourworldindata.org/grapher/population-with-un-projections",
+          "label": "ourworldindata.org · 2"
+        }
+      ],
+      "boardLimit": 9,
+      "unrankedBoard": false,
+      "hideBoardValues": false,
+      "boardTitle": "Name five countries that share a land border with Germany.",
+      "boardClues": [],
+      "boardContext": "",
+      "suggestions": "browse",
+      "completeGroup": true,
+      "askForDetail": [
+        "congo",
+        "korea",
+        "virgin islands"
+      ],
+      "clue": "Name five countries that share a land border with Germany.",
+      "assistData": {
+        "geographySource": "https://unstats.un.org/unsd/methodology/m49/overview/",
+        "countries": {
+          "FR": {
+            "continent": "Europe"
+          },
+          "PL": {
+            "continent": "Europe"
+          },
+          "NL": {
+            "continent": "Europe"
+          },
+          "BE": {
+            "continent": "Europe"
+          },
+          "CZ": {
+            "continent": "Europe"
+          },
+          "AT": {
+            "continent": "Europe"
+          },
+          "CH": {
+            "continent": "Europe"
+          },
+          "DK": {
+            "continent": "Europe"
+          },
+          "LU": {
+            "continent": "Europe"
+          }
+        }
+      }
+    },
+    {
+      "type": "ranking",
+      "prompt": "Rank these European countries by projected population density in 2026, most crowded first.",
+      "answer": "Rank these European countries by projected population density in 2026, most crowded first.",
+      "questionNote": "",
+      "options": [],
+      "rows": [
+        [
+          "🇬🇧",
+          "United Kingdom",
+          "289"
+        ],
+        [
+          "🇩🇪",
+          "Germany",
+          "239"
+        ],
+        [
+          "🇮🇹",
+          "Italy",
+          "199"
+        ],
+        [
+          "🇪🇸",
+          "Spain",
+          "96"
+        ]
+      ],
+      "source": "https://ourworldindata.org/grapher/population-with-un-projections",
+      "attribution": "ourworldindata.org",
+      "detail": "United Kingdom leads this group; Spain is last. Values use one source and period.",
+      "year": "2026",
+      "evidenceSources": [
+        {
+          "url": "https://data.worldbank.org/indicator/AG.LND.TOTL.K2?end=2024&start=2024",
+          "label": "data.worldbank.org"
+        }
+      ],
+      "rankingTitle": "",
+      "rankingDirection": "descending",
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "clue": "Rank these European countries by projected population density in 2026, most crowded first."
+    }
+  ],
+  "guessNames": [],
+  "aliases": {},
+  "reviewStatus": "Private trial; owner review pending",
+  "origin": "New sequence · World research",
+  "countryGames": {
+    "oddOneOut": {
+      "type": "odd-one-out",
+      "prompt": "Which of these countries had the smallest total land area in 2024?",
+      "answer": "Netherlands",
+      "questionNote": "",
+      "options": [],
+      "rows": [
+        [
+          "🇺🇦",
+          "Ukraine",
+          "579,400"
+        ],
+        [
+          "🇫🇷",
+          "France",
+          "538,950"
+        ],
+        [
+          "🇪🇸",
+          "Spain",
+          "499,686"
+        ],
+        [
+          "🇸🇪",
+          "Sweden",
+          "407,270"
+        ]
+      ],
+      "source": "https://data.worldbank.org/indicator/AG.LND.TOTL.K2",
+      "attribution": "data.worldbank.org",
+      "detail": "The Netherlands was much smaller by land area than the other four countries.",
+      "year": "2024",
+      "evidenceSources": [],
+      "oddOut": {
+        "country": "Netherlands",
+        "flag": "🇳🇱",
+        "value": "33,670"
+      },
+      "oddThreshold": true,
+      "comparisonPrompt": "Which of these countries had the smallest total land area in 2024?",
+      "comparisonLabel": "Lowest",
+      "comparisonOrderLabel": "Highest to lowest",
+      "comparisonResult": "The Netherlands was much smaller by land area than the other four countries.",
+      "clue": "Which of these countries had the smallest total land area in 2024?"
+    }
+  },
+  "countryAliases": {
+    "US": [
+      "U.S.",
+      "U.S.A.",
+      "U S of A",
+      "United States of America",
+      "USA"
+    ],
+    "GB": [
+      "U.K."
+    ],
+    "AE": [
+      "UAE",
+      "U.A.E.",
+      "Emirates"
+    ],
+    "KR": [
+      "ROK",
+      "S Korea",
+      "Republic of Korea"
+    ],
+    "KP": [
+      "DPRK",
+      "N Korea",
+      "D.P.R.K."
+    ],
+    "CN": [
+      "PRC",
+      "P.R.C."
+    ],
+    "CD": [
+      "D.R.C.",
+      "D.R. Congo",
+      "DRC",
+      "Congo Kinshasa",
+      "Democratic Republic of the Congo"
+    ],
+    "CG": [
+      "Congo Republic",
+      "Congo Brazzaville",
+      "Republic of Congo"
+    ],
+    "NL": [
+      "Holland",
+      "Netherlands"
+    ],
+    "NZ": [
+      "NZ",
+      "N.Z.",
+      "Aotearoa"
+    ],
+    "VN": [
+      "Viet Nam"
+    ],
+    "MM": [
+      "Burma"
+    ],
+    "BA": [
+      "Bosnia",
+      "Bosnia Herzegovina"
+    ],
+    "TL": [
+      "East Timor"
+    ],
+    "SZ": [
+      "Swaziland"
+    ],
+    "MK": [
+      "Macedonia",
+      "Republic of North Macedonia"
+    ],
+    "LA": [
+      "Lao PDR"
+    ],
+    "CZ": [
+      "Czech Republic",
+      "Czechia"
+    ],
+    "TT": [
+      "Trinidad and Tobago"
+    ],
+    "CF": [
+      "Central African Republic",
+      "C.A.R."
+    ],
+    "CI": [
+      "Côte d’Ivoire",
+      "Ivory Coast"
+    ],
+    "CV": [
+      "Cabo Verde"
+    ],
+    "DO": [
+      "Dominican Rep"
+    ],
+    "SA": [
+      "KSA"
+    ],
+    "ZA": [
+      "RSA"
+    ],
+    "BN": [
+      "Brunei Darussalam"
+    ],
+    "PG": [
+      "PNG"
+    ],
+    "TR": [
+      "Türkiye",
+      "Turkey"
+    ],
+    "KG": [
+      "Kyrgyz Republic"
+    ],
+    "TZ": [
+      "United Republic of Tanzania"
+    ],
+    "VA": [
+      "Holy See",
+      "Vatican"
+    ],
+    "BS": [
+      "Bahamas"
+    ],
+    "GM": [
+      "Gambia"
+    ],
+    "IE": [
+      "Republic of Ireland"
+    ],
+    "RU": [
+      "Russian Federation"
+    ]
+  }
+}

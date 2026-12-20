@@ -1,0 +1,543 @@
+{
+  "id": "LOCAL-COUNTRY21",
+  "revision": 3,
+  "gameFamily": "country",
+  "theme": "The Americas",
+  "entity": "country",
+  "entities": "countries",
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "What do these numbers show for each country (2025)?",
+      "answer": "Urban residents",
+      "questionNote": "",
+      "options": [
+        "Urban residents",
+        "All residents",
+        "Cars produced",
+        "Foreign visitors"
+      ],
+      "rows": [
+        [
+          "🇵🇦",
+          "Panama",
+          "3,023,846"
+        ],
+        [
+          "🇲🇽",
+          "Mexico",
+          "105,611,477"
+        ],
+        [
+          "🇪🇨",
+          "Ecuador",
+          "11,594,298"
+        ],
+        [
+          "🇨🇷",
+          "Costa Rica",
+          "4,108,283"
+        ],
+        [
+          "🇺🇾",
+          "Uruguay",
+          "3,237,580"
+        ],
+        [
+          "🇵🇾",
+          "Paraguay",
+          "4,936,489"
+        ],
+        [
+          "🇧🇴",
+          "Bolivia",
+          "9,003,957"
+        ]
+      ],
+      "source": "https://data.worldbank.org/indicator/SP.URB.TOTL?end=2025&start=2025",
+      "attribution": "data.worldbank.org",
+      "detail": "Mexico has the highest figure in this sample; Panama has the lowest. the population living in towns and cities.",
+      "year": "2025",
+      "evidenceSources": [],
+      "hideRows": false,
+      "clueSample": true,
+      "clue": "What do these numbers show for each country (2025)?",
+      "visibleRows": 4
+    },
+    {
+      "type": "choice",
+      "prompt": "What do these numbers show for each country (2025)?",
+      "answer": "Residents in cities of over a million",
+      "questionNote": "",
+      "options": [
+        "Residents in cities of over a million",
+        "Jobs in agriculture",
+        "Land covered by trees",
+        "Residents over age 65"
+      ],
+      "rows": [
+        [
+          "🇪🇨",
+          "Ecuador",
+          "28.8%"
+        ],
+        [
+          "🇺🇾",
+          "Uruguay",
+          "52.8%"
+        ],
+        [
+          "🇲🇽",
+          "Mexico",
+          "42.7%"
+        ],
+        [
+          "🇨🇷",
+          "Costa Rica",
+          "29.2%"
+        ],
+        [
+          "🇵🇦",
+          "Panama",
+          "44.9%"
+        ],
+        [
+          "🇵🇾",
+          "Paraguay",
+          "51.7%"
+        ],
+        [
+          "🇧🇴",
+          "Bolivia",
+          "42.5%"
+        ]
+      ],
+      "source": "https://data.worldbank.org/indicator/EN.URB.MCTY.TL.ZS?end=2025&start=2025",
+      "attribution": "data.worldbank.org",
+      "detail": "Uruguay has the highest figure in this sample; Ecuador has the lowest. large metropolitan hubs, even in small countries.",
+      "year": "2025",
+      "evidenceSources": [],
+      "hideRows": false,
+      "clueSample": true,
+      "clue": "What do these numbers show for each country (2025)?",
+      "visibleRows": 4
+    },
+    {
+      "type": "odd-one-out",
+      "prompt": "In four countries, the largest city isn’t the capital. Which country is the exception?",
+      "answer": "In four of these countries, the capital isn’t the largest city.",
+      "questionNote": "",
+      "options": [],
+      "rows": [
+        [
+          "🇺🇸",
+          "United States",
+          "Fits"
+        ],
+        [
+          "🇦🇺",
+          "Australia",
+          "Fits"
+        ],
+        [
+          "🇹🇷",
+          "Turkey (Türkiye)",
+          "Fits"
+        ],
+        [
+          "🇳🇿",
+          "New Zealand",
+          "Fits"
+        ]
+      ],
+      "source": "https://github.com/mledoze/countries",
+      "attribution": "github.com",
+      "detail": "Canberra is smaller than both Sydney and Melbourne. New York, Istanbul and Auckland also outsize their capitals. Mexico City is its country’s largest city.",
+      "year": "",
+      "evidenceSources": [
+        {
+          "url": "https://api.worldbank.org/v2/country?format=json&per_page=400",
+          "label": "api.worldbank.org · 2"
+        },
+        {
+          "url": "https://ourworldindata.org/grapher/population-with-un-projections",
+          "label": "ourworldindata.org · 3"
+        }
+      ],
+      "oddOut": {
+        "country": "Mexico",
+        "flag": "🇲🇽",
+        "value": "Exception"
+      },
+      "oddRule": true,
+      "comparisonPrompt": "In four countries, the largest city isn’t the capital. Which country is the exception?",
+      "comparisonResult": "Canberra is smaller than both Sydney and Melbourne. New York, Istanbul and Auckland also outsize their capitals. Mexico City is its country’s largest city.",
+      "reviewRule": "",
+      "clue": "In four countries, the largest city isn’t the capital. Which country is the exception?"
+    },
+    {
+      "type": "country-board",
+      "prompt": "Find up to 5 of 10 answers",
+      "answer": "Most populous countries in the Americas in 2026",
+      "questionNote": "",
+      "options": [],
+      "rows": [
+        [
+          "🇺🇸",
+          "United States",
+          "349,035,484 people",
+          1
+        ],
+        [
+          "🇧🇷",
+          "Brazil",
+          "213,562,666 people",
+          2
+        ],
+        [
+          "🇲🇽",
+          "Mexico",
+          "132,997,658 people",
+          3
+        ],
+        [
+          "🇨🇴",
+          "Colombia",
+          "53,936,231 people",
+          4
+        ],
+        [
+          "🇦🇷",
+          "Argentina",
+          "46,003,732 people",
+          5
+        ],
+        [
+          "🇨🇦",
+          "Canada",
+          "40,467,724 people",
+          6
+        ],
+        [
+          "🇵🇪",
+          "Peru",
+          "34,922,145 people",
+          7
+        ],
+        [
+          "🇻🇪",
+          "Venezuela",
+          "28,633,721 people",
+          8
+        ],
+        [
+          "🇨🇱",
+          "Chile",
+          "19,945,850 people",
+          9
+        ],
+        [
+          "🇬🇹",
+          "Guatemala",
+          "18,967,983 people",
+          10
+        ]
+      ],
+      "source": "https://ourworldindata.org/grapher/population-with-un-projections",
+      "attribution": "ourworldindata.org",
+      "detail": "Colombia has more people than Argentina or Canada. Ecuador is next on this list.",
+      "year": "2026",
+      "evidenceSources": [],
+      "boardLimit": 10,
+      "unrankedBoard": false,
+      "hideBoardValues": false,
+      "boardTitle": "Name five of the ten most populous UN members in the Americas in 2026.",
+      "boardClues": [],
+      "boardContext": "",
+      "suggestions": "browse",
+      "yearInTitle": true,
+      "askForDetail": [
+        "congo",
+        "korea",
+        "virgin islands"
+      ],
+      "clue": "Name five of the ten most populous UN members in the Americas in 2026.",
+      "assistData": {
+        "geographySource": "https://unstats.un.org/unsd/methodology/m49/overview/",
+        "countries": {
+          "US": {
+            "continent": "North America"
+          },
+          "BR": {
+            "continent": "South America"
+          },
+          "MX": {
+            "continent": "North America"
+          },
+          "CO": {
+            "continent": "South America"
+          },
+          "AR": {
+            "continent": "South America"
+          },
+          "CA": {
+            "continent": "North America"
+          },
+          "PE": {
+            "continent": "South America"
+          },
+          "VE": {
+            "continent": "South America"
+          },
+          "CL": {
+            "continent": "South America"
+          },
+          "GT": {
+            "continent": "North America"
+          }
+        }
+      }
+    },
+    {
+      "type": "ranking",
+      "prompt": "Rank the countries by population density in 2026, highest first.",
+      "answer": "People per km² of land",
+      "questionNote": "",
+      "options": [],
+      "rows": [
+        [
+          "🇨🇷",
+          "Costa Rica",
+          "102"
+        ],
+        [
+          "🇵🇦",
+          "Panama",
+          "62"
+        ],
+        [
+          "🇺🇾",
+          "Uruguay",
+          "19"
+        ],
+        [
+          "🇵🇾",
+          "Paraguay",
+          "18"
+        ]
+      ],
+      "source": "https://ourworldindata.org/grapher/population-with-un-projections",
+      "attribution": "ourworldindata.org",
+      "detail": "Panama comes in just ahead of Uruguay.",
+      "year": "",
+      "evidenceSources": [
+        {
+          "url": "https://data.worldbank.org/indicator/AG.LND.TOTL.K2?end=2024&start=2024",
+          "label": "data.worldbank.org · 2"
+        }
+      ],
+      "rankingTitle": "People per km² of land",
+      "rankingDirection": "descending",
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "clue": "Rank the countries by population density in 2026, highest first."
+    }
+  ],
+  "guessNames": [],
+  "aliases": {},
+  "reviewStatus": "Private trial; owner review pending",
+  "origin": "New sequence · World research",
+  "countryGames": {
+    "oddOneOut": {
+      "type": "odd-one-out",
+      "prompt": "In four countries, the largest city isn’t the capital. Which country is the exception?",
+      "answer": "In four of these countries, the capital isn’t the largest city.",
+      "questionNote": "",
+      "options": [],
+      "rows": [
+        [
+          "🇺🇸",
+          "United States",
+          "Fits"
+        ],
+        [
+          "🇦🇺",
+          "Australia",
+          "Fits"
+        ],
+        [
+          "🇹🇷",
+          "Turkey (Türkiye)",
+          "Fits"
+        ],
+        [
+          "🇳🇿",
+          "New Zealand",
+          "Fits"
+        ]
+      ],
+      "source": "https://github.com/mledoze/countries",
+      "attribution": "github.com",
+      "detail": "Canberra is smaller than both Sydney and Melbourne. New York, Istanbul and Auckland also outsize their capitals. Mexico City is its country’s largest city.",
+      "year": "",
+      "evidenceSources": [
+        {
+          "url": "https://api.worldbank.org/v2/country?format=json&per_page=400",
+          "label": "api.worldbank.org · 2"
+        },
+        {
+          "url": "https://ourworldindata.org/grapher/population-with-un-projections",
+          "label": "ourworldindata.org · 3"
+        }
+      ],
+      "oddOut": {
+        "country": "Mexico",
+        "flag": "🇲🇽",
+        "value": "Exception"
+      },
+      "oddRule": true,
+      "comparisonPrompt": "In four countries, the largest city isn’t the capital. Which country is the exception?",
+      "comparisonResult": "Canberra is smaller than both Sydney and Melbourne. New York, Istanbul and Auckland also outsize their capitals. Mexico City is its country’s largest city.",
+      "reviewRule": "",
+      "clue": "In four countries, the largest city isn’t the capital. Which country is the exception?"
+    }
+  },
+  "countryAliases": {
+    "US": [
+      "U.S.",
+      "U.S.A.",
+      "U S of A",
+      "United States of America",
+      "USA"
+    ],
+    "GB": [
+      "U.K."
+    ],
+    "AE": [
+      "UAE",
+      "U.A.E.",
+      "Emirates"
+    ],
+    "KR": [
+      "ROK",
+      "S Korea",
+      "Republic of Korea"
+    ],
+    "KP": [
+      "DPRK",
+      "N Korea",
+      "D.P.R.K."
+    ],
+    "CN": [
+      "PRC",
+      "P.R.C."
+    ],
+    "CD": [
+      "D.R.C.",
+      "D.R. Congo",
+      "DRC",
+      "Congo Kinshasa",
+      "Democratic Republic of the Congo"
+    ],
+    "CG": [
+      "Congo Republic",
+      "Congo Brazzaville",
+      "Republic of Congo"
+    ],
+    "NL": [
+      "Holland",
+      "Netherlands"
+    ],
+    "NZ": [
+      "NZ",
+      "N.Z.",
+      "Aotearoa"
+    ],
+    "VN": [
+      "Viet Nam"
+    ],
+    "MM": [
+      "Burma"
+    ],
+    "BA": [
+      "Bosnia",
+      "Bosnia Herzegovina"
+    ],
+    "TL": [
+      "East Timor"
+    ],
+    "SZ": [
+      "Swaziland"
+    ],
+    "MK": [
+      "Macedonia",
+      "Republic of North Macedonia"
+    ],
+    "LA": [
+      "Lao PDR"
+    ],
+    "CZ": [
+      "Czech Republic",
+      "Czechia"
+    ],
+    "TT": [
+      "Trinidad and Tobago"
+    ],
+    "CF": [
+      "Central African Republic",
+      "C.A.R."
+    ],
+    "CI": [
+      "Côte d’Ivoire",
+      "Ivory Coast"
+    ],
+    "CV": [
+      "Cabo Verde"
+    ],
+    "DO": [
+      "Dominican Rep"
+    ],
+    "SA": [
+      "KSA"
+    ],
+    "ZA": [
+      "RSA"
+    ],
+    "BN": [
+      "Brunei Darussalam"
+    ],
+    "PG": [
+      "PNG"
+    ],
+    "TR": [
+      "Türkiye",
+      "Turkey"
+    ],
+    "KG": [
+      "Kyrgyz Republic"
+    ],
+    "TZ": [
+      "United Republic of Tanzania"
+    ],
+    "VA": [
+      "Holy See",
+      "Vatican"
+    ],
+    "BS": [
+      "Bahamas"
+    ],
+    "GM": [
+      "Gambia"
+    ],
+    "IE": [
+      "Republic of Ireland"
+    ],
+    "RU": [
+      "Russian Federation"
+    ]
+  }
+}

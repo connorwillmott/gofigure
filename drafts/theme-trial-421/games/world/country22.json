@@ -1,0 +1,544 @@
+{
+  "id": "LOCAL-COUNTRY22",
+  "revision": 2,
+  "gameFamily": "country",
+  "theme": "Spanish America",
+  "entity": "country",
+  "entities": "countries",
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "What do these numbers show for each country (2025)?",
+      "answer": "Money sent home from abroad in billions of US dollars",
+      "questionNote": "",
+      "options": [
+        "Money sent home from abroad in billions of US dollars",
+        "GDP in billions of US dollars",
+        "Number of international airports",
+        "GDP per person in thousands of dollars"
+      ],
+      "rows": [
+        [
+          "🇫🇷",
+          "France",
+          "0.4"
+        ],
+        [
+          "🇲🇽",
+          "Mexico",
+          "62.5"
+        ],
+        [
+          "🇧🇷",
+          "Brazil",
+          "4.2"
+        ],
+        [
+          "🇬🇹",
+          "Guatemala",
+          "25.4"
+        ],
+        [
+          "🇭🇳",
+          "Honduras",
+          "11.9"
+        ],
+        [
+          "🇸🇻",
+          "El Salvador",
+          "10.1"
+        ],
+        [
+          "🇨🇷",
+          "Costa Rica",
+          "0.8"
+        ],
+        [
+          "🇵🇦",
+          "Panama",
+          "0.6"
+        ]
+      ],
+      "source": "https://data.worldbank.org/indicator/BX.TRF.PWKR.CD?end=2025&start=2025",
+      "attribution": "data.worldbank.org",
+      "detail": "Mexico has the highest figure in this sample; France has the lowest. countries with large communities working abroad, including India and Mexico.",
+      "year": "2025",
+      "evidenceSources": [],
+      "hideRows": false,
+      "clueSample": true,
+      "clue": "What do these numbers show for each country (2025)?",
+      "visibleRows": 4
+    },
+    {
+      "type": "choice",
+      "prompt": "What do these numbers show for each country (2025)?",
+      "answer": "Workers in agriculture",
+      "questionNote": "",
+      "options": [
+        "Workers in agriculture",
+        "Adults using the internet",
+        "People over 65",
+        "People living in cities"
+      ],
+      "rows": [
+        [
+          "🇫🇷",
+          "France",
+          "2.3%"
+        ],
+        [
+          "🇬🇹",
+          "Guatemala",
+          "29.1%"
+        ],
+        [
+          "🇧🇷",
+          "Brazil",
+          "7.6%"
+        ],
+        [
+          "🇵🇹",
+          "Portugal",
+          "2.8%"
+        ],
+        [
+          "🇪🇸",
+          "Spain",
+          "3.4%"
+        ],
+        [
+          "🇲🇽",
+          "Mexico",
+          "11.4%"
+        ],
+        [
+          "🇭🇳",
+          "Honduras",
+          "22.4%"
+        ],
+        [
+          "🇸🇻",
+          "El Salvador",
+          "13.9%"
+        ]
+      ],
+      "source": "https://data.worldbank.org/indicator/SL.AGR.EMPL.ZS?end=2025&start=2025",
+      "attribution": "data.worldbank.org",
+      "detail": "Guatemala has the highest figure in this sample; France has the lowest. economies where many families still work the land.",
+      "year": "2025",
+      "evidenceSources": [],
+      "hideRows": false,
+      "clueSample": true,
+      "clue": "What do these numbers show for each country (2025)?",
+      "visibleRows": 4
+    },
+    {
+      "type": "odd-one-out",
+      "prompt": "Four have Spanish as a main national language. Which is the odd one out?",
+      "answer": "Four have Spanish as a main national language.",
+      "questionNote": "",
+      "options": [],
+      "rows": [
+        [
+          "🇵🇦",
+          "Panama",
+          "Fits"
+        ],
+        [
+          "🇲🇽",
+          "Mexico",
+          "Fits"
+        ],
+        [
+          "🇨🇷",
+          "Costa Rica",
+          "Fits"
+        ],
+        [
+          "🇨🇺",
+          "Cuba",
+          "Fits"
+        ]
+      ],
+      "source": "https://github.com/mledoze/countries",
+      "attribution": "github.com",
+      "detail": "Brazil speaks Portuguese. The other four share Spanish despite lying on different shores.",
+      "year": "",
+      "evidenceSources": [
+        {
+          "url": "https://api.worldbank.org/v2/country?format=json&per_page=400",
+          "label": "api.worldbank.org · 2"
+        },
+        {
+          "url": "https://github.com/mledoze/countries",
+          "label": "github.com · 3"
+        }
+      ],
+      "oddOut": {
+        "country": "Brazil",
+        "flag": "🇧🇷",
+        "value": "Exception"
+      },
+      "oddRule": true,
+      "comparisonPrompt": "Four have Spanish as a main national language. Which is the odd one out?",
+      "comparisonResult": "Brazil speaks Portuguese. The other four share Spanish despite lying on different shores.",
+      "reviewRule": "",
+      "clue": "Four have Spanish as a main national language. Which is the odd one out?"
+    },
+    {
+      "type": "country-board",
+      "prompt": "Find up to 5 of 9 answers",
+      "answer": "Independent countries in South America where Spanish is the main national language",
+      "questionNote": "",
+      "options": [],
+      "rows": [
+        [
+          "🇨🇴",
+          "Colombia",
+          "53,936,231",
+          1
+        ],
+        [
+          "🇦🇷",
+          "Argentina",
+          "46,003,732",
+          2
+        ],
+        [
+          "🇵🇪",
+          "Peru",
+          "34,922,145",
+          3
+        ],
+        [
+          "🇻🇪",
+          "Venezuela",
+          "28,633,721",
+          4
+        ],
+        [
+          "🇨🇱",
+          "Chile",
+          "19,945,850",
+          5
+        ],
+        [
+          "🇪🇨",
+          "Ecuador",
+          "18,444,504",
+          6
+        ],
+        [
+          "🇧🇴",
+          "Bolivia",
+          "12,749,296",
+          7
+        ],
+        [
+          "🇵🇾",
+          "Paraguay",
+          "7,095,273",
+          8
+        ],
+        [
+          "🇺🇾",
+          "Uruguay",
+          "3,382,539",
+          9
+        ]
+      ],
+      "source": "https://github.com/mledoze/countries",
+      "attribution": "github.com",
+      "detail": "Brazil, Guyana and Suriname account for the other three independent countries. Countries are shown in order of projected 2026 population.",
+      "year": "",
+      "evidenceSources": [
+        {
+          "url": "https://ourworldindata.org/grapher/population-with-un-projections",
+          "label": "ourworldindata.org · 2"
+        }
+      ],
+      "boardLimit": 9,
+      "unrankedBoard": false,
+      "hideBoardValues": false,
+      "boardTitle": "Name five independent South American countries where Spanish is the main language.",
+      "boardClues": [],
+      "boardContext": "",
+      "suggestions": "browse",
+      "completeGroup": true,
+      "askForDetail": [
+        "congo",
+        "korea",
+        "virgin islands"
+      ],
+      "clue": "Name five independent South American countries where Spanish is the main language.",
+      "assistData": {
+        "geographySource": "https://unstats.un.org/unsd/methodology/m49/overview/",
+        "countries": {
+          "CO": {
+            "continent": "South America"
+          },
+          "AR": {
+            "continent": "South America"
+          },
+          "PE": {
+            "continent": "South America"
+          },
+          "VE": {
+            "continent": "South America"
+          },
+          "CL": {
+            "continent": "South America"
+          },
+          "EC": {
+            "continent": "South America"
+          },
+          "BO": {
+            "continent": "South America"
+          },
+          "PY": {
+            "continent": "South America"
+          },
+          "UY": {
+            "continent": "South America"
+          }
+        }
+      }
+    },
+    {
+      "type": "ranking",
+      "prompt": "Rank the countries by projected population in 2026, largest first.",
+      "answer": "Projected population",
+      "questionNote": "",
+      "options": [],
+      "rows": [
+        [
+          "🇲🇽",
+          "Mexico",
+          "132,997,658"
+        ],
+        [
+          "🇪🇸",
+          "Spain",
+          "47,850,792"
+        ],
+        [
+          "🇨🇺",
+          "Cuba",
+          "10,892,659"
+        ],
+        [
+          "🇵🇦",
+          "Panama",
+          "4,625,719"
+        ]
+      ],
+      "source": "https://ourworldindata.org/grapher/population-with-un-projections",
+      "attribution": "ourworldindata.org",
+      "detail": "Spain comes in just ahead of Cuba.",
+      "year": "",
+      "evidenceSources": [],
+      "rankingTitle": "Projected population",
+      "rankingDirection": "descending",
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "clue": "Rank the countries by projected population in 2026, largest first."
+    }
+  ],
+  "guessNames": [],
+  "aliases": {},
+  "reviewStatus": "Private trial; owner review pending",
+  "origin": "New sequence · World research",
+  "countryGames": {
+    "oddOneOut": {
+      "type": "odd-one-out",
+      "prompt": "Four have Spanish as a main national language. Which is the odd one out?",
+      "answer": "Four have Spanish as a main national language.",
+      "questionNote": "",
+      "options": [],
+      "rows": [
+        [
+          "🇵🇦",
+          "Panama",
+          "Fits"
+        ],
+        [
+          "🇲🇽",
+          "Mexico",
+          "Fits"
+        ],
+        [
+          "🇨🇷",
+          "Costa Rica",
+          "Fits"
+        ],
+        [
+          "🇨🇺",
+          "Cuba",
+          "Fits"
+        ]
+      ],
+      "source": "https://github.com/mledoze/countries",
+      "attribution": "github.com",
+      "detail": "Brazil speaks Portuguese. The other four share Spanish despite lying on different shores.",
+      "year": "",
+      "evidenceSources": [
+        {
+          "url": "https://api.worldbank.org/v2/country?format=json&per_page=400",
+          "label": "api.worldbank.org · 2"
+        },
+        {
+          "url": "https://github.com/mledoze/countries",
+          "label": "github.com · 3"
+        }
+      ],
+      "oddOut": {
+        "country": "Brazil",
+        "flag": "🇧🇷",
+        "value": "Exception"
+      },
+      "oddRule": true,
+      "comparisonPrompt": "Four have Spanish as a main national language. Which is the odd one out?",
+      "comparisonResult": "Brazil speaks Portuguese. The other four share Spanish despite lying on different shores.",
+      "reviewRule": "",
+      "clue": "Four have Spanish as a main national language. Which is the odd one out?"
+    }
+  },
+  "countryAliases": {
+    "US": [
+      "U.S.",
+      "U.S.A.",
+      "U S of A",
+      "United States of America",
+      "USA"
+    ],
+    "GB": [
+      "U.K."
+    ],
+    "AE": [
+      "UAE",
+      "U.A.E.",
+      "Emirates"
+    ],
+    "KR": [
+      "ROK",
+      "S Korea",
+      "Republic of Korea"
+    ],
+    "KP": [
+      "DPRK",
+      "N Korea",
+      "D.P.R.K."
+    ],
+    "CN": [
+      "PRC",
+      "P.R.C."
+    ],
+    "CD": [
+      "D.R.C.",
+      "D.R. Congo",
+      "DRC",
+      "Congo Kinshasa",
+      "Democratic Republic of the Congo"
+    ],
+    "CG": [
+      "Congo Republic",
+      "Congo Brazzaville",
+      "Republic of Congo"
+    ],
+    "NL": [
+      "Holland",
+      "Netherlands"
+    ],
+    "NZ": [
+      "NZ",
+      "N.Z.",
+      "Aotearoa"
+    ],
+    "VN": [
+      "Viet Nam"
+    ],
+    "MM": [
+      "Burma"
+    ],
+    "BA": [
+      "Bosnia",
+      "Bosnia Herzegovina"
+    ],
+    "TL": [
+      "East Timor"
+    ],
+    "SZ": [
+      "Swaziland"
+    ],
+    "MK": [
+      "Macedonia",
+      "Republic of North Macedonia"
+    ],
+    "LA": [
+      "Lao PDR"
+    ],
+    "CZ": [
+      "Czech Republic",
+      "Czechia"
+    ],
+    "TT": [
+      "Trinidad and Tobago"
+    ],
+    "CF": [
+      "Central African Republic",
+      "C.A.R."
+    ],
+    "CI": [
+      "Côte d’Ivoire",
+      "Ivory Coast"
+    ],
+    "CV": [
+      "Cabo Verde"
+    ],
+    "DO": [
+      "Dominican Rep"
+    ],
+    "SA": [
+      "KSA"
+    ],
+    "ZA": [
+      "RSA"
+    ],
+    "BN": [
+      "Brunei Darussalam"
+    ],
+    "PG": [
+      "PNG"
+    ],
+    "TR": [
+      "Türkiye",
+      "Turkey"
+    ],
+    "KG": [
+      "Kyrgyz Republic"
+    ],
+    "TZ": [
+      "United Republic of Tanzania"
+    ],
+    "VA": [
+      "Holy See",
+      "Vatican"
+    ],
+    "BS": [
+      "Bahamas"
+    ],
+    "GM": [
+      "Gambia"
+    ],
+    "IE": [
+      "Republic of Ireland"
+    ],
+    "RU": [
+      "Russian Federation"
+    ]
+  }
+}

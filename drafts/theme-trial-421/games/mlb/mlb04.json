@@ -1,0 +1,291 @@
+{
+  "id": "LOCAL-THEMES-MLB04",
+  "revision": 1,
+  "gameFamily": "mlb",
+  "theme": "The 2019 MLB Season",
+  "entity": "player",
+  "entities": "players",
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "Which batting stat do these numbers show in the 2019 regular season?",
+      "answer": "Home runs",
+      "questionNote": "",
+      "options": [
+        "Home runs",
+        "Stolen bases",
+        "Doubles",
+        "Walks"
+      ],
+      "rows": [
+        [
+          "",
+          "Pete Alonso",
+          "53"
+        ],
+        [
+          "",
+          "César Hernández",
+          "14"
+        ],
+        [
+          "",
+          "Paul Goldschmidt",
+          "34"
+        ],
+        [
+          "",
+          "Eric Hosmer",
+          "22"
+        ]
+      ],
+      "source": "https://statsapi.mlb.com/api/v1/stats?sportIds=1&gameType=R&limit=10000&playerPool=ALL&stats=season&group=hitting&season=2019",
+      "attribution": "statsapi.mlb.com",
+      "detail": "Pete Alonso had 53, compared with 14 for César Hernández. All four totals use the same measure and scope.",
+      "year": "2025–2026",
+      "evidenceSources": [],
+      "hideRows": false,
+      "clue": "Which batting stat do these numbers show in the 2019 regular season?"
+    },
+    {
+      "type": "choice",
+      "prompt": "Which pitching stat do these numbers show in the 2019 regular season?",
+      "answer": "Starts",
+      "questionNote": "",
+      "options": [
+        "Starts",
+        "Wins",
+        "Saves",
+        "Losses"
+      ],
+      "rows": [
+        [
+          "",
+          "Ryne Stanek",
+          "27"
+        ],
+        [
+          "",
+          "Héctor Rondón",
+          "1"
+        ],
+        [
+          "",
+          "José Leclerc",
+          "3"
+        ],
+        [
+          "",
+          "Buck Farmer",
+          "1"
+        ]
+      ],
+      "source": "https://statsapi.mlb.com/api/v1/stats?sportIds=1&gameType=R&limit=10000&playerPool=ALL&stats=season&group=pitching&season=2019",
+      "attribution": "statsapi.mlb.com",
+      "detail": "Ryne Stanek had 27, compared with 1 for Héctor Rondón. A rotation starter opens games; a reliever can appear more often without a start.",
+      "year": "2025–2026",
+      "evidenceSources": [],
+      "hideRows": false,
+      "clue": "Which pitching stat do these numbers show in the 2019 regular season?"
+    },
+    {
+      "type": "odd-one-out",
+      "prompt": "Who had the fewest strikeouts in the 2019 regular season?",
+      "answer": "Trevor Bauer",
+      "questionNote": "",
+      "options": [],
+      "rows": [
+        [
+          "",
+          "Gerrit Cole",
+          "326"
+        ],
+        [
+          "",
+          "Justin Verlander",
+          "300"
+        ],
+        [
+          "",
+          "Shane Bieber",
+          "259"
+        ],
+        [
+          "",
+          "Jacob deGrom",
+          "255"
+        ]
+      ],
+      "source": "https://statsapi.mlb.com/api/v1/stats?sportIds=1&gameType=R&limit=10000&playerPool=ALL&stats=season&group=pitching&season=2019",
+      "attribution": "statsapi.mlb.com",
+      "detail": "Gerrit Cole: 326; Justin Verlander: 300; Shane Bieber: 259; Jacob deGrom: 255; Trevor Bauer: 253.",
+      "year": "2025–2026",
+      "evidenceSources": [],
+      "oddOut": {
+        "country": "Trevor Bauer",
+        "flag": "",
+        "value": "253"
+      },
+      "oddThreshold": true,
+      "comparisonPrompt": "Who had the fewest strikeouts in the 2019 regular season?",
+      "comparisonLabel": "Fewest",
+      "comparisonOrderLabel": "Highest to lowest",
+      "comparisonResult": "Gerrit Cole: 326; Justin Verlander: 300; Shane Bieber: 259; Jacob deGrom: 255; Trevor Bauer: 253.",
+      "clue": "Who had the fewest strikeouts in the 2019 regular season?"
+    },
+    {
+      "type": "ranking",
+      "prompt": "Rank these performances by strikeouts in the 2019 regular season, most first.",
+      "answer": "Rank these performances by strikeouts in the 2019 regular season, most first.",
+      "questionNote": "",
+      "options": [],
+      "rows": [
+        [
+          "",
+          "Liam Hendriks",
+          "124"
+        ],
+        [
+          "",
+          "Jake Diekman",
+          "84"
+        ],
+        [
+          "",
+          "Andrew Miller",
+          "70"
+        ],
+        [
+          "",
+          "Alex Claudio",
+          "44"
+        ]
+      ],
+      "source": "https://statsapi.mlb.com/api/v1/stats?sportIds=1&gameType=R&limit=10000&playerPool=ALL&stats=season&group=pitching&season=2019",
+      "attribution": "statsapi.mlb.com",
+      "detail": "Liam Hendriks led this group with 124. Alex Claudio had 44.",
+      "year": "",
+      "evidenceSources": [],
+      "rankingTitle": "",
+      "rankingDirection": "descending",
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "clue": "Rank these performances by strikeouts in the 2019 regular season, most first."
+    },
+    {
+      "type": "country-board",
+      "prompt": "Find up to 5 of 9 answers",
+      "clue": "Name five of the top 9 players by runs batted in in the 2019 regular season.",
+      "answer": "Name five of the top 9 players by runs batted in in the 2019 regular season.",
+      "boardTitle": "Name five of the top 9 players by runs batted in in the 2019 regular season.",
+      "questionNote": "",
+      "rows": [
+        [
+          "",
+          "Anthony Rendon",
+          "126",
+          1
+        ],
+        [
+          "",
+          "José Abreu",
+          "123",
+          2
+        ],
+        [
+          "",
+          "Freddie Freeman",
+          "121",
+          3
+        ],
+        [
+          "",
+          "Pete Alonso",
+          "120",
+          4
+        ],
+        [
+          "",
+          "Eduardo Escobar",
+          "118",
+          5
+        ],
+        [
+          "",
+          "Nolan Arenado",
+          "118",
+          5
+        ],
+        [
+          "",
+          "Jorge Soler",
+          "117",
+          7
+        ],
+        [
+          "",
+          "Xander Bogaerts",
+          "117",
+          7
+        ],
+        [
+          "",
+          "Josh Bell",
+          "116",
+          9
+        ]
+      ],
+      "options": [],
+      "detail": "Anthony Rendon led with 126. The last spot was 116; Cody Bellinger was next with 115.",
+      "year": "",
+      "boardLimit": 9,
+      "unrankedBoard": false,
+      "hideBoardValues": false,
+      "boardClues": [],
+      "boardContext": "",
+      "suggestions": "browse",
+      "askForDetail": [],
+      "source": "https://statsapi.mlb.com/api/v1/stats?sportIds=1&gameType=R&limit=10000&playerPool=ALL&stats=season&group=hitting&season=2019",
+      "attribution": "statsapi.mlb.com",
+      "evidenceSources": []
+    }
+  ],
+  "guessNames": [
+    "Angel Sánchez",
+    "Billy Hamilton",
+    "Édgar González",
+    "Francisco Rodríguez",
+    "Jesús Sánchez",
+    "José Álvarez",
+    "José Suarez",
+    "Luis De Los Santos",
+    "Luis Marté",
+    "Miguel González",
+    "Ricardo Rodriguez"
+  ],
+  "aliases": {
+    "simpson": "chandler simpson",
+    "stewart": "sal stewart",
+    "harper": "bryce harper",
+    "turner": "trea turner",
+    "jose martinez": "jose a martinez",
+    "hamilton": "billy hamilton",
+    "howard": "ryan howard",
+    "graves": "danny graves",
+    "shaw": "jeff shaw",
+    "butler": "brett butler",
+    "murray": "eddie murray",
+    "nolan ryan": "nolan ryan jr",
+    "parker": "dave parker",
+    "dusty baker": "dusty baker jr"
+  },
+  "reviewStatus": "Private trial; owner review pending",
+  "origin": "New sequence · season tables",
+  "extraPhrases": [],
+  "literalAliases": {},
+  "$reviewCatalog": "catalogs/mlb.json"
+}

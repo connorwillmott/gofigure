@@ -1,0 +1,297 @@
+{
+  "id": "LOCAL-THEMES-MLB14",
+  "revision": 1,
+  "gameFamily": "mlb",
+  "theme": "The Braves from 2016 to 2026",
+  "entity": "player",
+  "entities": "players",
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "Which batting stat do these numbers show over the 2016–2026 regular seasons combined for the Atlanta Braves?",
+      "answer": "Home runs",
+      "questionNote": "",
+      "options": [
+        "Home runs",
+        "Stolen bases",
+        "Doubles",
+        "Walks"
+      ],
+      "rows": [
+        [
+          "",
+          "Eli White",
+          "16"
+        ],
+        [
+          "",
+          "Drake Baldwin",
+          "44"
+        ],
+        [
+          "",
+          "Ronald Acuña Jr.",
+          "206"
+        ],
+        [
+          "",
+          "Dansby Swanson",
+          "102"
+        ]
+      ],
+      "source": "https://statsapi.mlb.com/api/v1/stats?sportIds=1&gameType=R&limit=10000&playerPool=ALL&stats=byDateRange&group=hitting&startDate=2016-01-01&endDate=2026-12-31&teamId=144",
+      "attribution": "statsapi.mlb.com",
+      "detail": "Ronald Acuña Jr. had 206, compared with 16 for Eli White. All four totals use the same measure and scope.",
+      "year": "2025–2026",
+      "evidenceSources": [],
+      "hideRows": false,
+      "clue": "Which batting stat do these numbers show over the 2016–2026 regular seasons combined for the Atlanta Braves?"
+    },
+    {
+      "type": "choice",
+      "prompt": "Which pitching stat do these numbers show over the 2016–2026 regular seasons combined for the Atlanta Braves?",
+      "answer": "Starts",
+      "questionNote": "",
+      "options": [
+        "Starts",
+        "Wins",
+        "Saves",
+        "Losses"
+      ],
+      "rows": [
+        [
+          "",
+          "Max Fried",
+          "151"
+        ],
+        [
+          "",
+          "Dylan Dodd",
+          "7"
+        ],
+        [
+          "",
+          "Chris Sale",
+          "76"
+        ],
+        [
+          "",
+          "Dylan Lee",
+          "1"
+        ]
+      ],
+      "source": "https://statsapi.mlb.com/api/v1/stats?sportIds=1&gameType=R&limit=10000&playerPool=ALL&stats=byDateRange&group=pitching&startDate=2016-01-01&endDate=2026-12-31&teamId=144",
+      "attribution": "statsapi.mlb.com",
+      "detail": "Max Fried had 151, compared with 1 for Dylan Lee. A rotation starter opens games; a reliever can appear more often without a start.",
+      "year": "2025–2026",
+      "evidenceSources": [],
+      "hideRows": false,
+      "clue": "Which pitching stat do these numbers show over the 2016–2026 regular seasons combined for the Atlanta Braves?"
+    },
+    {
+      "type": "odd-one-out",
+      "prompt": "Who had the fewest strikeouts over the 2016–2026 regular seasons combined for the Atlanta Braves?",
+      "answer": "Chris Sale",
+      "questionNote": "",
+      "options": [],
+      "rows": [
+        [
+          "",
+          "Max Fried",
+          "863"
+        ],
+        [
+          "",
+          "Charlie Morton",
+          "772"
+        ],
+        [
+          "",
+          "Spencer Strider",
+          "672"
+        ],
+        [
+          "",
+          "Julio Teheran",
+          "642"
+        ]
+      ],
+      "source": "https://statsapi.mlb.com/api/v1/stats?sportIds=1&gameType=R&limit=10000&playerPool=ALL&stats=byDateRange&group=pitching&startDate=2016-01-01&endDate=2026-12-31&teamId=144",
+      "attribution": "statsapi.mlb.com",
+      "detail": "Max Fried: 863; Charlie Morton: 772; Spencer Strider: 672; Julio Teheran: 642; Chris Sale: 590.",
+      "year": "2025–2026",
+      "evidenceSources": [],
+      "oddOut": {
+        "country": "Chris Sale",
+        "flag": "",
+        "value": "590"
+      },
+      "oddThreshold": true,
+      "comparisonPrompt": "Who had the fewest strikeouts over the 2016–2026 regular seasons combined for the Atlanta Braves?",
+      "comparisonLabel": "Fewest",
+      "comparisonOrderLabel": "Highest to lowest",
+      "comparisonResult": "Max Fried: 863; Charlie Morton: 772; Spencer Strider: 672; Julio Teheran: 642; Chris Sale: 590.",
+      "clue": "Who had the fewest strikeouts over the 2016–2026 regular seasons combined for the Atlanta Braves?"
+    },
+    {
+      "type": "ranking",
+      "prompt": "Rank these performances by strikeouts over the 2016–2026 regular seasons combined for the Atlanta Braves, most first.",
+      "answer": "Rank these performances by strikeouts over the 2016–2026 regular seasons combined for the Atlanta Braves, most first.",
+      "questionNote": "",
+      "options": [],
+      "rows": [
+        [
+          "",
+          "Max Fried",
+          "863"
+        ],
+        [
+          "",
+          "Raisel Iglesias",
+          "303"
+        ],
+        [
+          "",
+          "Will Smith",
+          "146"
+        ],
+        [
+          "",
+          "José Ramírez",
+          "96"
+        ]
+      ],
+      "source": "https://statsapi.mlb.com/api/v1/stats?sportIds=1&gameType=R&limit=10000&playerPool=ALL&stats=byDateRange&group=pitching&startDate=2016-01-01&endDate=2026-12-31&teamId=144",
+      "attribution": "statsapi.mlb.com",
+      "detail": "Max Fried led this group with 863. José Ramírez had 96.",
+      "year": "",
+      "evidenceSources": [],
+      "rankingTitle": "",
+      "rankingDirection": "descending",
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "clue": "Rank these performances by strikeouts over the 2016–2026 regular seasons combined for the Atlanta Braves, most first."
+    },
+    {
+      "type": "country-board",
+      "prompt": "Find up to 5 of 10 answers",
+      "clue": "Name five of the top 10 players by hits over the 2016–2026 regular seasons combined for the Atlanta Braves.",
+      "answer": "Name five of the top 10 players by hits over the 2016–2026 regular seasons combined for the Atlanta Braves.",
+      "boardTitle": "Name five of the top 10 players by hits over the 2016–2026 regular seasons combined for the Atlanta Braves.",
+      "questionNote": "",
+      "rows": [
+        [
+          "",
+          "Ozzie Albies",
+          "1,232",
+          1
+        ],
+        [
+          "",
+          "Ronald Acuña Jr.",
+          "1,017",
+          2
+        ],
+        [
+          "",
+          "Austin Riley",
+          "974",
+          3
+        ],
+        [
+          "",
+          "Freddie Freeman",
+          "933",
+          4
+        ],
+        [
+          "",
+          "Matt Olson",
+          "795",
+          5
+        ],
+        [
+          "",
+          "Dansby Swanson",
+          "775",
+          6
+        ],
+        [
+          "",
+          "Michael Harris II",
+          "713",
+          7
+        ],
+        [
+          "",
+          "Marcell Ozuna",
+          "664",
+          8
+        ],
+        [
+          "",
+          "Nick Markakis",
+          "660",
+          9
+        ],
+        [
+          "",
+          "Ender Inciarte",
+          "599",
+          10
+        ]
+      ],
+      "options": [],
+      "detail": "Ozzie Albies led with 1,232. The last spot was 599; Travis d'Arnaud was next with 338.",
+      "year": "",
+      "boardLimit": 10,
+      "unrankedBoard": false,
+      "hideBoardValues": false,
+      "boardClues": [],
+      "boardContext": "",
+      "suggestions": "browse",
+      "askForDetail": [],
+      "source": "https://statsapi.mlb.com/api/v1/stats?sportIds=1&gameType=R&limit=10000&playerPool=ALL&stats=byDateRange&group=hitting&startDate=2016-01-01&endDate=2026-12-31&teamId=144",
+      "attribution": "statsapi.mlb.com",
+      "evidenceSources": []
+    }
+  ],
+  "guessNames": [
+    "Angel Sánchez",
+    "Billy Hamilton",
+    "Édgar González",
+    "Francisco Rodríguez",
+    "Jesús Sánchez",
+    "José Álvarez",
+    "José Suarez",
+    "Luis De Los Santos",
+    "Luis Marté",
+    "Miguel González",
+    "Ricardo Rodriguez"
+  ],
+  "aliases": {
+    "simpson": "chandler simpson",
+    "stewart": "sal stewart",
+    "harper": "bryce harper",
+    "turner": "trea turner",
+    "jose martinez": "jose a martinez",
+    "hamilton": "billy hamilton",
+    "howard": "ryan howard",
+    "graves": "danny graves",
+    "shaw": "jeff shaw",
+    "butler": "brett butler",
+    "murray": "eddie murray",
+    "nolan ryan": "nolan ryan jr",
+    "parker": "dave parker",
+    "dusty baker": "dusty baker jr"
+  },
+  "reviewStatus": "Private trial; owner review pending",
+  "origin": "New sequence · season tables",
+  "extraPhrases": [],
+  "literalAliases": {},
+  "$reviewCatalog": "catalogs/mlb.json"
+}

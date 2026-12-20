@@ -1,0 +1,297 @@
+{
+  "id": "LOCAL-THEMES-MLB18",
+  "revision": 1,
+  "gameFamily": "mlb",
+  "theme": "The White Sox from 2016 to 2026",
+  "entity": "player",
+  "entities": "players",
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "Which batting stat do these numbers show over the 2016–2026 regular seasons combined for the Chicago White Sox?",
+      "answer": "Home runs",
+      "questionNote": "",
+      "options": [
+        "Home runs",
+        "Stolen bases",
+        "Doubles",
+        "Walks"
+      ],
+      "rows": [
+        [
+          "",
+          "Lenyn Sosa",
+          "37"
+        ],
+        [
+          "",
+          "José Abreu",
+          "177"
+        ],
+        [
+          "",
+          "Omar Narváez",
+          "12"
+        ],
+        [
+          "",
+          "Andrew Benintendi",
+          "60"
+        ]
+      ],
+      "source": "https://statsapi.mlb.com/api/v1/stats?sportIds=1&gameType=R&limit=10000&playerPool=ALL&stats=byDateRange&group=hitting&startDate=2016-01-01&endDate=2026-12-31&teamId=145",
+      "attribution": "statsapi.mlb.com",
+      "detail": "José Abreu had 177, compared with 12 for Omar Narváez. All four totals use the same measure and scope.",
+      "year": "2025–2026",
+      "evidenceSources": [],
+      "hideRows": false,
+      "clue": "Which batting stat do these numbers show over the 2016–2026 regular seasons combined for the Chicago White Sox?"
+    },
+    {
+      "type": "choice",
+      "prompt": "Which pitching stat do these numbers show over the 2016–2026 regular seasons combined for the Chicago White Sox?",
+      "answer": "Starts",
+      "questionNote": "",
+      "options": [
+        "Starts",
+        "Wins",
+        "Saves",
+        "Losses"
+      ],
+      "rows": [
+        [
+          "",
+          "José Ruiz",
+          "1"
+        ],
+        [
+          "",
+          "Lucas Giolito",
+          "162"
+        ],
+        [
+          "",
+          "Lance Lynn",
+          "70"
+        ],
+        [
+          "",
+          "Tanner Banks",
+          "4"
+        ]
+      ],
+      "source": "https://statsapi.mlb.com/api/v1/stats?sportIds=1&gameType=R&limit=10000&playerPool=ALL&stats=byDateRange&group=pitching&startDate=2016-01-01&endDate=2026-12-31&teamId=145",
+      "attribution": "statsapi.mlb.com",
+      "detail": "Lucas Giolito had 162, compared with 1 for José Ruiz. A rotation starter opens games; a reliever can appear more often without a start.",
+      "year": "2025–2026",
+      "evidenceSources": [],
+      "hideRows": false,
+      "clue": "Which pitching stat do these numbers show over the 2016–2026 regular seasons combined for the Chicago White Sox?"
+    },
+    {
+      "type": "odd-one-out",
+      "prompt": "Who had the fewest strikeouts over the 2016–2026 regular seasons combined for the Chicago White Sox?",
+      "answer": "Lance Lynn",
+      "questionNote": "",
+      "options": [],
+      "rows": [
+        [
+          "",
+          "Lucas Giolito",
+          "993"
+        ],
+        [
+          "",
+          "Dylan Cease",
+          "792"
+        ],
+        [
+          "",
+          "Carlos Rodón",
+          "571"
+        ],
+        [
+          "",
+          "Reynaldo López",
+          "544"
+        ]
+      ],
+      "source": "https://statsapi.mlb.com/api/v1/stats?sportIds=1&gameType=R&limit=10000&playerPool=ALL&stats=byDateRange&group=pitching&startDate=2016-01-01&endDate=2026-12-31&teamId=145",
+      "attribution": "statsapi.mlb.com",
+      "detail": "Lucas Giolito: 993; Dylan Cease: 792; Carlos Rodón: 571; Reynaldo López: 544; Lance Lynn: 444.",
+      "year": "2025–2026",
+      "evidenceSources": [],
+      "oddOut": {
+        "country": "Lance Lynn",
+        "flag": "",
+        "value": "444"
+      },
+      "oddThreshold": true,
+      "comparisonPrompt": "Who had the fewest strikeouts over the 2016–2026 regular seasons combined for the Chicago White Sox?",
+      "comparisonLabel": "Fewest",
+      "comparisonOrderLabel": "Highest to lowest",
+      "comparisonResult": "Lucas Giolito: 993; Dylan Cease: 792; Carlos Rodón: 571; Reynaldo López: 544; Lance Lynn: 444.",
+      "clue": "Who had the fewest strikeouts over the 2016–2026 regular seasons combined for the Chicago White Sox?"
+    },
+    {
+      "type": "ranking",
+      "prompt": "Rank these performances by strikeouts over the 2016–2026 regular seasons combined for the Chicago White Sox, most first.",
+      "answer": "Rank these performances by strikeouts over the 2016–2026 regular seasons combined for the Chicago White Sox, most first.",
+      "questionNote": "",
+      "options": [],
+      "rows": [
+        [
+          "",
+          "Lucas Giolito",
+          "993"
+        ],
+        [
+          "",
+          "Liam Hendriks",
+          "201"
+        ],
+        [
+          "",
+          "Jordan Leasure",
+          "125"
+        ],
+        [
+          "",
+          "Dan Jennings",
+          "84"
+        ]
+      ],
+      "source": "https://statsapi.mlb.com/api/v1/stats?sportIds=1&gameType=R&limit=10000&playerPool=ALL&stats=byDateRange&group=pitching&startDate=2016-01-01&endDate=2026-12-31&teamId=145",
+      "attribution": "statsapi.mlb.com",
+      "detail": "Lucas Giolito led this group with 993. Dan Jennings had 84.",
+      "year": "",
+      "evidenceSources": [],
+      "rankingTitle": "",
+      "rankingDirection": "descending",
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "clue": "Rank these performances by strikeouts over the 2016–2026 regular seasons combined for the Chicago White Sox, most first."
+    },
+    {
+      "type": "country-board",
+      "prompt": "Find up to 5 of 10 answers",
+      "clue": "Name five of the top 10 players by runs batted in over the 2016–2026 regular seasons combined for the Chicago White Sox.",
+      "answer": "Name five of the top 10 players by runs batted in over the 2016–2026 regular seasons combined for the Chicago White Sox.",
+      "boardTitle": "Name five of the top 10 players by runs batted in over the 2016–2026 regular seasons combined for the Chicago White Sox.",
+      "questionNote": "",
+      "rows": [
+        [
+          "",
+          "José Abreu",
+          "655",
+          1
+        ],
+        [
+          "",
+          "Tim Anderson",
+          "338",
+          2
+        ],
+        [
+          "",
+          "Yoán Moncada",
+          "338",
+          2
+        ],
+        [
+          "",
+          "Luis Robert Jr.",
+          "298",
+          4
+        ],
+        [
+          "",
+          "Andrew Vaughn",
+          "293",
+          5
+        ],
+        [
+          "",
+          "Eloy Jiménez",
+          "291",
+          6
+        ],
+        [
+          "",
+          "Andrew Benintendi",
+          "250",
+          7
+        ],
+        [
+          "",
+          "Leury García",
+          "192",
+          8
+        ],
+        [
+          "",
+          "Avisaíl García",
+          "180",
+          9
+        ],
+        [
+          "",
+          "Yolmer Sánchez",
+          "179",
+          10
+        ]
+      ],
+      "options": [],
+      "detail": "José Abreu led with 655. The last spot was 179; Gavin Sheets was next with 175.",
+      "year": "",
+      "boardLimit": 10,
+      "unrankedBoard": false,
+      "hideBoardValues": false,
+      "boardClues": [],
+      "boardContext": "",
+      "suggestions": "browse",
+      "askForDetail": [],
+      "source": "https://statsapi.mlb.com/api/v1/stats?sportIds=1&gameType=R&limit=10000&playerPool=ALL&stats=byDateRange&group=hitting&startDate=2016-01-01&endDate=2026-12-31&teamId=145",
+      "attribution": "statsapi.mlb.com",
+      "evidenceSources": []
+    }
+  ],
+  "guessNames": [
+    "Angel Sánchez",
+    "Billy Hamilton",
+    "Édgar González",
+    "Francisco Rodríguez",
+    "Jesús Sánchez",
+    "José Álvarez",
+    "José Suarez",
+    "Luis De Los Santos",
+    "Luis Marté",
+    "Miguel González",
+    "Ricardo Rodriguez"
+  ],
+  "aliases": {
+    "simpson": "chandler simpson",
+    "stewart": "sal stewart",
+    "harper": "bryce harper",
+    "turner": "trea turner",
+    "jose martinez": "jose a martinez",
+    "hamilton": "billy hamilton",
+    "howard": "ryan howard",
+    "graves": "danny graves",
+    "shaw": "jeff shaw",
+    "butler": "brett butler",
+    "murray": "eddie murray",
+    "nolan ryan": "nolan ryan jr",
+    "parker": "dave parker",
+    "dusty baker": "dusty baker jr"
+  },
+  "reviewStatus": "Private trial; owner review pending",
+  "origin": "New sequence · season tables",
+  "extraPhrases": [],
+  "literalAliases": {},
+  "$reviewCatalog": "catalogs/mlb.json"
+}

@@ -1,0 +1,307 @@
+{
+  "id": "LOCAL-THEMES-MLB52",
+  "revision": 1,
+  "gameFamily": "mlb",
+  "theme": "The Tigers from 2006 to 2016",
+  "entity": "player",
+  "entities": "players",
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "Which batting stat do these numbers show over the 2006–2016 regular seasons combined for the Detroit Tigers?",
+      "answer": "Walks",
+      "questionNote": "",
+      "options": [
+        "Walks",
+        "Strikeouts",
+        "Home runs",
+        "Stolen bases"
+      ],
+      "rows": [
+        [
+          "",
+          "Omar Infante",
+          "52"
+        ],
+        [
+          "",
+          "Carlos Guillén",
+          "251"
+        ],
+        [
+          "",
+          "Ryan Raburn",
+          "111"
+        ],
+        [
+          "",
+          "Miguel Cabrera",
+          "689"
+        ]
+      ],
+      "source": "https://statsapi.mlb.com/api/v1/stats?sportIds=1&gameType=R&limit=10000&playerPool=ALL&stats=byDateRange&group=hitting&startDate=2006-01-01&endDate=2016-12-31&teamId=116",
+      "attribution": "statsapi.mlb.com",
+      "detail": "Miguel Cabrera had 689, compared with 52 for Omar Infante. Patience and pitchers avoiding a dangerous hitter can both produce walks.",
+      "year": "2025–2026",
+      "evidenceSources": [],
+      "hideRows": false,
+      "clue": "Which batting stat do these numbers show over the 2006–2016 regular seasons combined for the Detroit Tigers?"
+    },
+    {
+      "type": "choice",
+      "prompt": "Which pitching stat do these numbers show over the 2006–2016 regular seasons combined for the Detroit Tigers?",
+      "answer": "Starts",
+      "questionNote": "",
+      "options": [
+        "Starts",
+        "Wins",
+        "Saves",
+        "Losses"
+      ],
+      "rows": [
+        [
+          "",
+          "Armando Galarraga",
+          "77"
+        ],
+        [
+          "",
+          "Alex Wilson",
+          "1"
+        ],
+        [
+          "",
+          "Justin Verlander",
+          "350"
+        ],
+        [
+          "",
+          "Eddie Bonine",
+          "10"
+        ]
+      ],
+      "source": "https://statsapi.mlb.com/api/v1/stats?sportIds=1&gameType=R&limit=10000&playerPool=ALL&stats=byDateRange&group=pitching&startDate=2006-01-01&endDate=2016-12-31&teamId=116",
+      "attribution": "statsapi.mlb.com",
+      "detail": "Justin Verlander had 350, compared with 1 for Alex Wilson. A rotation starter opens games; a reliever can appear more often without a start.",
+      "year": "2025–2026",
+      "evidenceSources": [],
+      "hideRows": false,
+      "clue": "Which pitching stat do these numbers show over the 2006–2016 regular seasons combined for the Detroit Tigers?"
+    },
+    {
+      "type": "odd-one-out",
+      "prompt": "Who had the fewest strikeouts over the 2006–2016 regular seasons combined for the Detroit Tigers?",
+      "answer": "Jeremy Bonderman",
+      "questionNote": "",
+      "options": [],
+      "rows": [
+        [
+          "",
+          "Justin Verlander",
+          "2,190"
+        ],
+        [
+          "",
+          "Max Scherzer",
+          "1,081"
+        ],
+        [
+          "",
+          "Rick Porcello",
+          "655"
+        ],
+        [
+          "",
+          "Aníbal Sánchez",
+          "634"
+        ]
+      ],
+      "source": "https://statsapi.mlb.com/api/v1/stats?sportIds=1&gameType=R&limit=10000&playerPool=ALL&stats=byDateRange&group=pitching&startDate=2006-01-01&endDate=2016-12-31&teamId=116",
+      "attribution": "statsapi.mlb.com",
+      "detail": "Justin Verlander: 2,190; Max Scherzer: 1,081; Rick Porcello: 655; Aníbal Sánchez: 634; Jeremy Bonderman: 524.",
+      "year": "2025–2026",
+      "evidenceSources": [],
+      "oddOut": {
+        "country": "Jeremy Bonderman",
+        "flag": "",
+        "value": "524"
+      },
+      "oddThreshold": true,
+      "comparisonPrompt": "Who had the fewest strikeouts over the 2006–2016 regular seasons combined for the Detroit Tigers?",
+      "comparisonLabel": "Fewest",
+      "comparisonOrderLabel": "Highest to lowest",
+      "comparisonResult": "Justin Verlander: 2,190; Max Scherzer: 1,081; Rick Porcello: 655; Aníbal Sánchez: 634; Jeremy Bonderman: 524.",
+      "clue": "Who had the fewest strikeouts over the 2006–2016 regular seasons combined for the Detroit Tigers?"
+    },
+    {
+      "type": "ranking",
+      "prompt": "Rank these performances by strikeouts over the 2006–2016 regular seasons combined for the Detroit Tigers, most first.",
+      "answer": "Rank these performances by strikeouts over the 2006–2016 regular seasons combined for the Detroit Tigers, most first.",
+      "questionNote": "",
+      "options": [],
+      "rows": [
+        [
+          "",
+          "Justin Verlander",
+          "2,190"
+        ],
+        [
+          "",
+          "Al Alburquerque",
+          "276"
+        ],
+        [
+          "",
+          "Jose Valverde",
+          "199"
+        ],
+        [
+          "",
+          "Todd Jones",
+          "75"
+        ]
+      ],
+      "source": "https://statsapi.mlb.com/api/v1/stats?sportIds=1&gameType=R&limit=10000&playerPool=ALL&stats=byDateRange&group=pitching&startDate=2006-01-01&endDate=2016-12-31&teamId=116",
+      "attribution": "statsapi.mlb.com",
+      "detail": "Justin Verlander led this group with 2,190. Todd Jones had 75.",
+      "year": "",
+      "evidenceSources": [],
+      "rankingTitle": "",
+      "rankingDirection": "descending",
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "clue": "Rank these performances by strikeouts over the 2006–2016 regular seasons combined for the Detroit Tigers, most first."
+    },
+    {
+      "type": "country-board",
+      "prompt": "Find up to 5 of 10 answers",
+      "clue": "Name five of the top 10 players by home runs over the 2006–2016 regular seasons combined for the Detroit Tigers.",
+      "answer": "Name five of the top 10 players by home runs over the 2006–2016 regular seasons combined for the Detroit Tigers.",
+      "boardTitle": "Name five of the top 10 players by home runs over the 2006–2016 regular seasons combined for the Detroit Tigers.",
+      "questionNote": "",
+      "rows": [
+        [
+          "",
+          "Miguel Cabrera",
+          "308",
+          1
+        ],
+        [
+          "",
+          "Magglio Ordonez",
+          "99",
+          2
+        ],
+        [
+          "",
+          "Brandon Inge",
+          "96",
+          3
+        ],
+        [
+          "",
+          "Victor Martinez",
+          "96",
+          3
+        ],
+        [
+          "",
+          "Curtis Granderson",
+          "94",
+          5
+        ],
+        [
+          "",
+          "J.D. Martinez",
+          "83",
+          6
+        ],
+        [
+          "",
+          "Marcus Thames",
+          "82",
+          7
+        ],
+        [
+          "",
+          "Carlos Guillén",
+          "70",
+          8
+        ],
+        [
+          "",
+          "Alex Avila",
+          "66",
+          9
+        ],
+        [
+          "",
+          "Ian Kinsler",
+          "56",
+          10
+        ]
+      ],
+      "options": [],
+      "detail": "Miguel Cabrera led with 308. The last spot was 56; Prince Fielder was next with 55.",
+      "year": "",
+      "boardLimit": 10,
+      "unrankedBoard": false,
+      "hideBoardValues": false,
+      "boardClues": [],
+      "boardContext": "",
+      "suggestions": "browse",
+      "askForDetail": [],
+      "source": "https://statsapi.mlb.com/api/v1/stats?sportIds=1&gameType=R&limit=10000&playerPool=ALL&stats=byDateRange&group=hitting&startDate=2006-01-01&endDate=2016-12-31&teamId=116",
+      "attribution": "statsapi.mlb.com",
+      "evidenceSources": []
+    }
+  ],
+  "guessNames": [
+    "Andy Dirks",
+    "Andy Oliver",
+    "Angel Sánchez",
+    "Billy Hamilton",
+    "Brayan Villarreal",
+    "Casper Wells",
+    "Duane Below",
+    "Édgar González",
+    "Francisco Rodríguez",
+    "Fu-Te Ni",
+    "Jay Sborz",
+    "Jeff Frazier",
+    "Jesús Sánchez",
+    "José Álvarez",
+    "José Suarez",
+    "Luis De Los Santos",
+    "Luis Marte",
+    "Max St. Pierre",
+    "Miguel González",
+    "Ricardo Rodriguez",
+    "Will Rhymes"
+  ],
+  "aliases": {
+    "simpson": "chandler simpson",
+    "stewart": "sal stewart",
+    "harper": "bryce harper",
+    "turner": "trea turner",
+    "jose martinez": "jose a martinez",
+    "hamilton": "billy hamilton",
+    "howard": "ryan howard",
+    "graves": "danny graves",
+    "shaw": "jeff shaw",
+    "butler": "brett butler",
+    "murray": "eddie murray",
+    "nolan ryan": "nolan ryan jr",
+    "parker": "dave parker",
+    "dusty baker": "dusty baker jr"
+  },
+  "reviewStatus": "Private trial; owner review pending",
+  "origin": "New sequence · season tables",
+  "extraPhrases": [],
+  "literalAliases": {},
+  "$reviewCatalog": "catalogs/mlb.json"
+}

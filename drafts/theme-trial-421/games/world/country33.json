@@ -1,0 +1,499 @@
+{
+  "id": "LOCAL-COUNTRY33",
+  "revision": 2,
+  "gameFamily": "country",
+  "theme": "North Africa",
+  "entity": "country",
+  "entities": "countries",
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "What do these numbers show for each country (2026)?",
+      "answer": "Capital’s distance from Nairobi in km",
+      "questionNote": "",
+      "options": [
+        "Capital’s distance from Nairobi in km",
+        "Length of national highways in km",
+        "Average altitude in meters",
+        "Population density"
+      ],
+      "rows": [
+        [
+          "🇸🇩",
+          "Sudan",
+          "1,934"
+        ],
+        [
+          "🇸🇳",
+          "Senegal",
+          "6,230"
+        ],
+        [
+          "🇲🇦",
+          "Morocco",
+          "6,011"
+        ],
+        [
+          "🇪🇬",
+          "Egypt",
+          "3,539"
+        ],
+        [
+          "🇳🇪",
+          "Niger",
+          "4,164"
+        ],
+        [
+          "🇲🇱",
+          "Mali",
+          "5,155"
+        ],
+        [
+          "🇹🇩",
+          "Chad",
+          "2,827"
+        ],
+        [
+          "🇲🇷",
+          "Mauritania",
+          "6,165"
+        ]
+      ],
+      "source": "https://api.worldbank.org/v2/country?format=json&per_page=400",
+      "attribution": "api.worldbank.org",
+      "detail": "Senegal has the highest figure in this sample; Sudan has the lowest. straight-line distance from Nairobi across the globe.",
+      "year": "2026",
+      "evidenceSources": [],
+      "hideRows": false,
+      "clueSample": true,
+      "clue": "What do these numbers show for each country (2026)?",
+      "visibleRows": 4
+    },
+    {
+      "type": "choice",
+      "prompt": "What do these numbers show for each country (2024)?",
+      "answer": "Share of land that is arable",
+      "questionNote": "",
+      "options": [
+        "Share of land that is arable",
+        "Share of people in cities",
+        "Forest cover",
+        "Workers in industry"
+      ],
+      "rows": [
+        [
+          "🇲🇷",
+          "Mauritania",
+          "0.4%"
+        ],
+        [
+          "🇸🇳",
+          "Senegal",
+          "19.9%"
+        ],
+        [
+          "🇲🇦",
+          "Morocco",
+          "15.8%"
+        ],
+        [
+          "🇪🇬",
+          "Egypt",
+          "3.3%"
+        ],
+        [
+          "🇸🇩",
+          "Sudan",
+          "11.2%"
+        ],
+        [
+          "🇳🇪",
+          "Niger",
+          "14.0%"
+        ],
+        [
+          "🇲🇱",
+          "Mali",
+          "5.5%"
+        ],
+        [
+          "🇹🇩",
+          "Chad",
+          "4.2%"
+        ]
+      ],
+      "source": "https://data.worldbank.org/indicator/AG.LND.ARBL.ZS?end=2024&start=2024",
+      "attribution": "data.worldbank.org",
+      "detail": "Senegal has the highest figure in this sample; Mauritania has the lowest. cropland suitable for regular planting, excluding permanent pasture.",
+      "year": "2024",
+      "evidenceSources": [],
+      "hideRows": false,
+      "clueSample": true,
+      "clue": "What do these numbers show for each country (2024)?",
+      "visibleRows": 4
+    },
+    {
+      "type": "odd-one-out",
+      "prompt": "Four have shorelines on the Mediterranean. Which is the odd one out?",
+      "answer": "Four have shorelines on the Mediterranean.",
+      "questionNote": "",
+      "options": [],
+      "rows": [
+        [
+          "🇲🇦",
+          "Morocco",
+          "Fits"
+        ],
+        [
+          "🇹🇷",
+          "Turkey (Türkiye)",
+          "Fits"
+        ],
+        [
+          "🇱🇧",
+          "Lebanon",
+          "Fits"
+        ],
+        [
+          "🇭🇷",
+          "Croatia",
+          "Fits"
+        ]
+      ],
+      "source": "https://github.com/mledoze/countries",
+      "attribution": "github.com",
+      "detail": "Portugal faces the Atlantic, even though it shares the Iberian Peninsula with Spain.",
+      "year": "",
+      "evidenceSources": [
+        {
+          "url": "https://api.worldbank.org/v2/country?format=json&per_page=400",
+          "label": "api.worldbank.org · 2"
+        },
+        {
+          "url": "https://www.unep.org/unepmap/who-we-are/contracting-parties",
+          "label": "unep.org · 3"
+        }
+      ],
+      "oddOut": {
+        "country": "Portugal",
+        "flag": "🇵🇹",
+        "value": "Exception"
+      },
+      "oddRule": true,
+      "comparisonPrompt": "Four have shorelines on the Mediterranean. Which is the odd one out?",
+      "comparisonResult": "Portugal faces the Atlantic, even though it shares the Iberian Peninsula with Spain.",
+      "reviewRule": "",
+      "clue": "Four have shorelines on the Mediterranean. Which is the odd one out?"
+    },
+    {
+      "type": "country-board",
+      "prompt": "Find up to 5 of 5 answers",
+      "answer": "Countries in Africa with a Mediterranean coastline",
+      "questionNote": "",
+      "options": [],
+      "rows": [
+        [
+          "🇪🇬",
+          "Egypt",
+          "120,101,178",
+          1
+        ],
+        [
+          "🇩🇿",
+          "Algeria",
+          "48,028,337",
+          2
+        ],
+        [
+          "🇲🇦",
+          "Morocco",
+          "38,762,441",
+          3
+        ],
+        [
+          "🇹🇳",
+          "Tunisia",
+          "12,415,143",
+          4
+        ],
+        [
+          "🇱🇾",
+          "Libya",
+          "7,539,848",
+          5
+        ]
+      ],
+      "source": "https://www.unep.org/unepmap/who-we-are/contracting-parties",
+      "attribution": "unep.org",
+      "detail": "The Mediterranean runs along Egypt’s northern coast. Its eastern shore meets the Red Sea. Countries are shown in order of projected 2026 population.",
+      "year": "",
+      "evidenceSources": [
+        {
+          "url": "https://ourworldindata.org/grapher/population-with-un-projections",
+          "label": "ourworldindata.org · 2"
+        }
+      ],
+      "boardLimit": 5,
+      "unrankedBoard": false,
+      "hideBoardValues": false,
+      "boardTitle": "Which five African countries have a Mediterranean coastline?",
+      "boardClues": [],
+      "boardContext": "",
+      "suggestions": "browse",
+      "completeGroup": true,
+      "askForDetail": [
+        "congo",
+        "korea",
+        "virgin islands"
+      ],
+      "clue": "Which five African countries have a Mediterranean coastline?",
+      "assistData": {
+        "geographySource": "https://unstats.un.org/unsd/methodology/m49/overview/",
+        "countries": {
+          "EG": {
+            "continent": "Africa"
+          },
+          "DZ": {
+            "continent": "Africa"
+          },
+          "MA": {
+            "continent": "Africa"
+          },
+          "TN": {
+            "continent": "Africa"
+          },
+          "LY": {
+            "continent": "Africa"
+          }
+        }
+      }
+    },
+    {
+      "type": "ranking",
+      "prompt": "Rank these countries by their highest peak, tallest first.",
+      "answer": "Rank these countries by their highest peak, tallest first.",
+      "questionNote": "",
+      "options": [],
+      "rows": [
+        [
+          "🇲🇦",
+          "Morocco · Toubkal",
+          "4,167 m"
+        ],
+        [
+          "🇹🇩",
+          "Chad · Emi Koussi",
+          "3,415 m"
+        ],
+        [
+          "🇸🇩",
+          "Sudan · Deriba in the Marrah Mountains",
+          "3,042 m"
+        ],
+        [
+          "🇳🇪",
+          "Niger · Idoukal-n-Taghès",
+          "2,022 m"
+        ]
+      ],
+      "source": "https://www.cia.gov/the-world-factbook/field/elevation/",
+      "attribution": "cia.gov",
+      "detail": "The Atlas Mountains rise above the highest peaks in this comparison. The other three peaks lie in or near the Sahara.",
+      "year": "",
+      "evidenceSources": [],
+      "rankingTitle": "",
+      "rankingDirection": "descending",
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "clue": "Rank these countries by their highest peak, tallest first."
+    }
+  ],
+  "guessNames": [],
+  "aliases": {},
+  "reviewStatus": "Private trial; owner review pending",
+  "origin": "New sequence · World research",
+  "countryGames": {
+    "oddOneOut": {
+      "type": "odd-one-out",
+      "prompt": "Four countries have Arabic as an official language. Which does not?",
+      "answer": "Turkey (Türkiye)",
+      "questionNote": "",
+      "options": [],
+      "rows": [
+        [
+          "🇪🇬",
+          "Egypt",
+          "Fits"
+        ],
+        [
+          "🇲🇦",
+          "Morocco",
+          "Fits"
+        ],
+        [
+          "🇯🇴",
+          "Jordan",
+          "Fits"
+        ],
+        [
+          "🇱🇧",
+          "Lebanon",
+          "Fits"
+        ]
+      ],
+      "source": "https://github.com/mledoze/countries",
+      "attribution": "github.com",
+      "detail": "Turkey uses Turkish. Arabic is official in Egypt, Morocco, Jordan and Lebanon.",
+      "year": "",
+      "evidenceSources": [],
+      "oddOut": {
+        "country": "Turkey (Türkiye)",
+        "flag": "🇹🇷",
+        "value": "Exception"
+      },
+      "oddRule": true,
+      "comparisonPrompt": "Four countries have Arabic as an official language. Which does not?",
+      "comparisonResult": "Turkey uses Turkish. Arabic is official in Egypt, Morocco, Jordan and Lebanon.",
+      "reviewRule": "",
+      "clue": "Four countries have Arabic as an official language. Which does not?"
+    }
+  },
+  "countryAliases": {
+    "US": [
+      "U.S.",
+      "U.S.A.",
+      "U S of A",
+      "United States of America",
+      "USA"
+    ],
+    "GB": [
+      "U.K."
+    ],
+    "AE": [
+      "UAE",
+      "U.A.E.",
+      "Emirates"
+    ],
+    "KR": [
+      "ROK",
+      "S Korea",
+      "Republic of Korea"
+    ],
+    "KP": [
+      "DPRK",
+      "N Korea",
+      "D.P.R.K."
+    ],
+    "CN": [
+      "PRC",
+      "P.R.C."
+    ],
+    "CD": [
+      "D.R.C.",
+      "D.R. Congo",
+      "DRC",
+      "Congo Kinshasa",
+      "Democratic Republic of the Congo"
+    ],
+    "CG": [
+      "Congo Republic",
+      "Congo Brazzaville",
+      "Republic of Congo"
+    ],
+    "NL": [
+      "Holland",
+      "Netherlands"
+    ],
+    "NZ": [
+      "NZ",
+      "N.Z.",
+      "Aotearoa"
+    ],
+    "VN": [
+      "Viet Nam"
+    ],
+    "MM": [
+      "Burma"
+    ],
+    "BA": [
+      "Bosnia",
+      "Bosnia Herzegovina"
+    ],
+    "TL": [
+      "East Timor"
+    ],
+    "SZ": [
+      "Swaziland"
+    ],
+    "MK": [
+      "Macedonia",
+      "Republic of North Macedonia"
+    ],
+    "LA": [
+      "Lao PDR"
+    ],
+    "CZ": [
+      "Czech Republic",
+      "Czechia"
+    ],
+    "TT": [
+      "Trinidad and Tobago"
+    ],
+    "CF": [
+      "Central African Republic",
+      "C.A.R."
+    ],
+    "CI": [
+      "Côte d’Ivoire",
+      "Ivory Coast"
+    ],
+    "CV": [
+      "Cabo Verde"
+    ],
+    "DO": [
+      "Dominican Rep"
+    ],
+    "SA": [
+      "KSA"
+    ],
+    "ZA": [
+      "RSA"
+    ],
+    "BN": [
+      "Brunei Darussalam"
+    ],
+    "PG": [
+      "PNG"
+    ],
+    "TR": [
+      "Türkiye",
+      "Turkey"
+    ],
+    "KG": [
+      "Kyrgyz Republic"
+    ],
+    "TZ": [
+      "United Republic of Tanzania"
+    ],
+    "VA": [
+      "Holy See",
+      "Vatican"
+    ],
+    "BS": [
+      "Bahamas"
+    ],
+    "GM": [
+      "Gambia"
+    ],
+    "IE": [
+      "Republic of Ireland"
+    ],
+    "RU": [
+      "Russian Federation"
+    ]
+  }
+}

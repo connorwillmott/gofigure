@@ -1,0 +1,310 @@
+{
+  "id": "LOCAL-THEMES-MLB64",
+  "revision": 1,
+  "gameFamily": "mlb",
+  "theme": "The Padres from 2006 to 2016",
+  "entity": "player",
+  "entities": "players",
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "Which batting stat do these numbers show over the 2006–2016 regular seasons combined for the San Diego Padres?",
+      "answer": "Walks",
+      "questionNote": "",
+      "options": [
+        "Walks",
+        "Strikeouts",
+        "Home runs",
+        "Stolen bases"
+      ],
+      "rows": [
+        [
+          "",
+          "Adrián González",
+          "403"
+        ],
+        [
+          "",
+          "Josh Bard",
+          "95"
+        ],
+        [
+          "",
+          "Chris Denorfia",
+          "142"
+        ],
+        [
+          "",
+          "Matt Kemp",
+          "55"
+        ]
+      ],
+      "source": "https://statsapi.mlb.com/api/v1/stats?sportIds=1&gameType=R&limit=10000&playerPool=ALL&stats=byDateRange&group=hitting&startDate=2006-01-01&endDate=2016-12-31&teamId=135",
+      "attribution": "statsapi.mlb.com",
+      "detail": "Adrián González had 403, compared with 55 for Matt Kemp. Patience and pitchers avoiding a dangerous hitter can both produce walks.",
+      "year": "2025–2026",
+      "evidenceSources": [],
+      "hideRows": false,
+      "clue": "Which batting stat do these numbers show over the 2006–2016 regular seasons combined for the San Diego Padres?"
+    },
+    {
+      "type": "choice",
+      "prompt": "Which pitching stat do these numbers show over the 2006–2016 regular seasons combined for the San Diego Padres?",
+      "answer": "Starts",
+      "questionNote": "",
+      "options": [
+        "Starts",
+        "Wins",
+        "Saves",
+        "Losses"
+      ],
+      "rows": [
+        [
+          "",
+          "James Shields",
+          "44"
+        ],
+        [
+          "",
+          "Frank Garces",
+          "1"
+        ],
+        [
+          "",
+          "Ian Kennedy",
+          "73"
+        ],
+        [
+          "",
+          "Clayton Richard",
+          "116"
+        ]
+      ],
+      "source": "https://statsapi.mlb.com/api/v1/stats?sportIds=1&gameType=R&limit=10000&playerPool=ALL&stats=byDateRange&group=pitching&startDate=2006-01-01&endDate=2016-12-31&teamId=135",
+      "attribution": "statsapi.mlb.com",
+      "detail": "Clayton Richard had 116, compared with 1 for Frank Garces. A rotation starter opens games; a reliever can appear more often without a start.",
+      "year": "2025–2026",
+      "evidenceSources": [],
+      "hideRows": false,
+      "clue": "Which pitching stat do these numbers show over the 2006–2016 regular seasons combined for the San Diego Padres?"
+    },
+    {
+      "type": "odd-one-out",
+      "prompt": "Who had the fewest strikeouts over the 2006–2016 regular seasons combined for the San Diego Padres?",
+      "answer": "Ian Kennedy",
+      "questionNote": "",
+      "options": [],
+      "rows": [
+        [
+          "",
+          "Jake Peavy",
+          "713"
+        ],
+        [
+          "",
+          "Tyson Ross",
+          "531"
+        ],
+        [
+          "",
+          "Andrew Cashner",
+          "505"
+        ],
+        [
+          "",
+          "Chris Young",
+          "489"
+        ]
+      ],
+      "source": "https://statsapi.mlb.com/api/v1/stats?sportIds=1&gameType=R&limit=10000&playerPool=ALL&stats=byDateRange&group=pitching&startDate=2006-01-01&endDate=2016-12-31&teamId=135",
+      "attribution": "statsapi.mlb.com",
+      "detail": "Jake Peavy: 713; Tyson Ross: 531; Andrew Cashner: 505; Chris Young: 489; Ian Kennedy: 436.",
+      "year": "2025–2026",
+      "evidenceSources": [],
+      "oddOut": {
+        "country": "Ian Kennedy",
+        "flag": "",
+        "value": "436"
+      },
+      "oddThreshold": true,
+      "comparisonPrompt": "Who had the fewest strikeouts over the 2006–2016 regular seasons combined for the San Diego Padres?",
+      "comparisonLabel": "Fewest",
+      "comparisonOrderLabel": "Highest to lowest",
+      "comparisonResult": "Jake Peavy: 713; Tyson Ross: 531; Andrew Cashner: 505; Chris Young: 489; Ian Kennedy: 436.",
+      "clue": "Who had the fewest strikeouts over the 2006–2016 regular seasons combined for the San Diego Padres?"
+    },
+    {
+      "type": "ranking",
+      "prompt": "Rank these performances by strikeouts over the 2006–2016 regular seasons combined for the San Diego Padres, most first.",
+      "answer": "Rank these performances by strikeouts over the 2006–2016 regular seasons combined for the San Diego Padres, most first.",
+      "questionNote": "",
+      "options": [],
+      "rows": [
+        [
+          "",
+          "Jake Peavy",
+          "713"
+        ],
+        [
+          "",
+          "Mike Adams",
+          "241"
+        ],
+        [
+          "",
+          "Trevor Hoffman",
+          "140"
+        ],
+        [
+          "",
+          "Scott Linebrink",
+          "93"
+        ]
+      ],
+      "source": "https://statsapi.mlb.com/api/v1/stats?sportIds=1&gameType=R&limit=10000&playerPool=ALL&stats=byDateRange&group=pitching&startDate=2006-01-01&endDate=2016-12-31&teamId=135",
+      "attribution": "statsapi.mlb.com",
+      "detail": "Jake Peavy led this group with 713. Scott Linebrink had 93.",
+      "year": "",
+      "evidenceSources": [],
+      "rankingTitle": "",
+      "rankingDirection": "descending",
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "clue": "Rank these performances by strikeouts over the 2006–2016 regular seasons combined for the San Diego Padres, most first."
+    },
+    {
+      "type": "country-board",
+      "prompt": "Find up to 5 of 10 answers",
+      "clue": "Name five of the top 10 players by home runs over the 2006–2016 regular seasons combined for the San Diego Padres.",
+      "answer": "Name five of the top 10 players by home runs over the 2006–2016 regular seasons combined for the San Diego Padres.",
+      "boardTitle": "Name five of the top 10 players by home runs over the 2006–2016 regular seasons combined for the San Diego Padres.",
+      "questionNote": "",
+      "rows": [
+        [
+          "",
+          "Adrián González",
+          "161",
+          1
+        ],
+        [
+          "",
+          "Chase Headley",
+          "87",
+          2
+        ],
+        [
+          "",
+          "Will Venable",
+          "81",
+          3
+        ],
+        [
+          "",
+          "Kevin Kouzmanoff",
+          "59",
+          4
+        ],
+        [
+          "",
+          "Khalil Greene",
+          "52",
+          5
+        ],
+        [
+          "",
+          "Jedd Gyorko",
+          "49",
+          6
+        ],
+        [
+          "",
+          "Nick Hundley",
+          "47",
+          7
+        ],
+        [
+          "",
+          "Matt Kemp",
+          "46",
+          8
+        ],
+        [
+          "",
+          "Scott Hairston",
+          "45",
+          9
+        ],
+        [
+          "",
+          "Mike Cameron",
+          "43",
+          10
+        ]
+      ],
+      "options": [],
+      "detail": "Adrián González led with 161. The last spot was 43; Brian Giles was next with 41.",
+      "year": "",
+      "boardLimit": 10,
+      "unrankedBoard": false,
+      "hideBoardValues": false,
+      "boardClues": [],
+      "boardContext": "",
+      "suggestions": "browse",
+      "askForDetail": [],
+      "source": "https://statsapi.mlb.com/api/v1/stats?sportIds=1&gameType=R&limit=10000&playerPool=ALL&stats=byDateRange&group=hitting&startDate=2006-01-01&endDate=2016-12-31&teamId=135",
+      "attribution": "statsapi.mlb.com",
+      "evidenceSources": []
+    }
+  ],
+  "guessNames": [
+    "Andrew Werner",
+    "Angel Sánchez",
+    "Billy Hamilton",
+    "Blake Tekotte",
+    "Brian Sikorski",
+    "Chris Robinson",
+    "Colt Hynes",
+    "Cory Burns",
+    "Édgar González",
+    "Erik Hamren",
+    "Francisco Rodríguez",
+    "James Darnell",
+    "Jesús Sánchez",
+    "José Álvarez",
+    "José Suarez",
+    "Josh Spence",
+    "Lance Zawadzki",
+    "Luis De Los Santos",
+    "Luis Marté",
+    "Luis Martinez",
+    "Miguel González",
+    "Mike Thompson",
+    "Ricardo Rodriguez",
+    "Thad Weber"
+  ],
+  "aliases": {
+    "simpson": "chandler simpson",
+    "stewart": "sal stewart",
+    "harper": "bryce harper",
+    "turner": "trea turner",
+    "jose martinez": "jose a martinez",
+    "hamilton": "billy hamilton",
+    "howard": "ryan howard",
+    "graves": "danny graves",
+    "shaw": "jeff shaw",
+    "butler": "brett butler",
+    "murray": "eddie murray",
+    "nolan ryan": "nolan ryan jr",
+    "parker": "dave parker",
+    "dusty baker": "dusty baker jr"
+  },
+  "reviewStatus": "Private trial; owner review pending",
+  "origin": "New sequence · season tables",
+  "extraPhrases": [],
+  "literalAliases": {},
+  "$reviewCatalog": "catalogs/mlb.json"
+}

@@ -1,0 +1,297 @@
+{
+  "id": "LOCAL-THEMES-MLB16",
+  "revision": 1,
+  "gameFamily": "mlb",
+  "theme": "The Red Sox from 2016 to 2026",
+  "entity": "player",
+  "entities": "players",
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "Which batting stat do these numbers show over the 2016–2026 regular seasons combined for the Boston Red Sox?",
+      "answer": "Walks",
+      "questionNote": "",
+      "options": [
+        "Walks",
+        "Strikeouts",
+        "Home runs",
+        "Stolen bases"
+      ],
+      "rows": [
+        [
+          "",
+          "Jarren Duran",
+          "197"
+        ],
+        [
+          "",
+          "Ceddanne Rafaela",
+          "69"
+        ],
+        [
+          "",
+          "Rafael Devers",
+          "414"
+        ],
+        [
+          "",
+          "Brock Holt",
+          "111"
+        ]
+      ],
+      "source": "https://statsapi.mlb.com/api/v1/stats?sportIds=1&gameType=R&limit=10000&playerPool=ALL&stats=byDateRange&group=hitting&startDate=2016-01-01&endDate=2026-12-31&teamId=111",
+      "attribution": "statsapi.mlb.com",
+      "detail": "Rafael Devers had 414, compared with 69 for Ceddanne Rafaela. Patience and pitchers avoiding a dangerous hitter can both produce walks.",
+      "year": "2025–2026",
+      "evidenceSources": [],
+      "hideRows": false,
+      "clue": "Which batting stat do these numbers show over the 2016–2026 regular seasons combined for the Boston Red Sox?"
+    },
+    {
+      "type": "choice",
+      "prompt": "Which pitching stat do these numbers show over the 2016–2026 regular seasons combined for the Boston Red Sox?",
+      "answer": "Starts",
+      "questionNote": "",
+      "options": [
+        "Starts",
+        "Wins",
+        "Saves",
+        "Losses"
+      ],
+      "rows": [
+        [
+          "",
+          "Nathan Eovaldi",
+          "84"
+        ],
+        [
+          "",
+          "Brennan Bernardino",
+          "12"
+        ],
+        [
+          "",
+          "Eduardo Rodriguez",
+          "132"
+        ],
+        [
+          "",
+          "Ryan Brasier",
+          "1"
+        ]
+      ],
+      "source": "https://statsapi.mlb.com/api/v1/stats?sportIds=1&gameType=R&limit=10000&playerPool=ALL&stats=byDateRange&group=pitching&startDate=2016-01-01&endDate=2026-12-31&teamId=111",
+      "attribution": "statsapi.mlb.com",
+      "detail": "Eduardo Rodriguez had 132, compared with 1 for Ryan Brasier. A rotation starter opens games; a reliever can appear more often without a start.",
+      "year": "2025–2026",
+      "evidenceSources": [],
+      "hideRows": false,
+      "clue": "Which pitching stat do these numbers show over the 2016–2026 regular seasons combined for the Boston Red Sox?"
+    },
+    {
+      "type": "odd-one-out",
+      "prompt": "Who had the fewest strikeouts over the 2016–2026 regular seasons combined for the Boston Red Sox?",
+      "answer": "David Price",
+      "questionNote": "",
+      "options": [],
+      "rows": [
+        [
+          "",
+          "Chris Sale",
+          "945"
+        ],
+        [
+          "",
+          "Eduardo Rodriguez",
+          "794"
+        ],
+        [
+          "",
+          "Nick Pivetta",
+          "718"
+        ],
+        [
+          "",
+          "Rick Porcello",
+          "703"
+        ]
+      ],
+      "source": "https://statsapi.mlb.com/api/v1/stats?sportIds=1&gameType=R&limit=10000&playerPool=ALL&stats=byDateRange&group=pitching&startDate=2016-01-01&endDate=2026-12-31&teamId=111",
+      "attribution": "statsapi.mlb.com",
+      "detail": "Chris Sale: 945; Eduardo Rodriguez: 794; Nick Pivetta: 718; Rick Porcello: 703; David Price: 609.",
+      "year": "2025–2026",
+      "evidenceSources": [],
+      "oddOut": {
+        "country": "David Price",
+        "flag": "",
+        "value": "609"
+      },
+      "oddThreshold": true,
+      "comparisonPrompt": "Who had the fewest strikeouts over the 2016–2026 regular seasons combined for the Boston Red Sox?",
+      "comparisonLabel": "Fewest",
+      "comparisonOrderLabel": "Highest to lowest",
+      "comparisonResult": "Chris Sale: 945; Eduardo Rodriguez: 794; Nick Pivetta: 718; Rick Porcello: 703; David Price: 609.",
+      "clue": "Who had the fewest strikeouts over the 2016–2026 regular seasons combined for the Boston Red Sox?"
+    },
+    {
+      "type": "ranking",
+      "prompt": "Rank these performances by strikeouts over the 2016–2026 regular seasons combined for the Boston Red Sox, most first.",
+      "answer": "Rank these performances by strikeouts over the 2016–2026 regular seasons combined for the Boston Red Sox, most first.",
+      "questionNote": "",
+      "options": [],
+      "rows": [
+        [
+          "",
+          "Chris Sale",
+          "945"
+        ],
+        [
+          "",
+          "Tanner Houck",
+          "450"
+        ],
+        [
+          "",
+          "Greg Weissert",
+          "175"
+        ],
+        [
+          "",
+          "Justin Slaten",
+          "122"
+        ]
+      ],
+      "source": "https://statsapi.mlb.com/api/v1/stats?sportIds=1&gameType=R&limit=10000&playerPool=ALL&stats=byDateRange&group=pitching&startDate=2016-01-01&endDate=2026-12-31&teamId=111",
+      "attribution": "statsapi.mlb.com",
+      "detail": "Chris Sale led this group with 945. Justin Slaten had 122.",
+      "year": "",
+      "evidenceSources": [],
+      "rankingTitle": "",
+      "rankingDirection": "descending",
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "clue": "Rank these performances by strikeouts over the 2016–2026 regular seasons combined for the Boston Red Sox, most first."
+    },
+    {
+      "type": "country-board",
+      "prompt": "Find up to 5 of 10 answers",
+      "clue": "Name five of the top 10 players by home runs over the 2016–2026 regular seasons combined for the Boston Red Sox.",
+      "answer": "Name five of the top 10 players by home runs over the 2016–2026 regular seasons combined for the Boston Red Sox.",
+      "boardTitle": "Name five of the top 10 players by home runs over the 2016–2026 regular seasons combined for the Boston Red Sox.",
+      "questionNote": "",
+      "rows": [
+        [
+          "",
+          "Rafael Devers",
+          "215",
+          1
+        ],
+        [
+          "",
+          "Xander Bogaerts",
+          "136",
+          2
+        ],
+        [
+          "",
+          "J.D. Martinez",
+          "130",
+          3
+        ],
+        [
+          "",
+          "Mookie Betts",
+          "116",
+          4
+        ],
+        [
+          "",
+          "Jackie Bradley Jr.",
+          "87",
+          5
+        ],
+        [
+          "",
+          "Jarren Duran",
+          "70",
+          6
+        ],
+        [
+          "",
+          "Mitch Moreland",
+          "64",
+          7
+        ],
+        [
+          "",
+          "Wilyer Abreu",
+          "63",
+          8
+        ],
+        [
+          "",
+          "Hanley Ramirez",
+          "59",
+          9
+        ],
+        [
+          "",
+          "Christian Vázquez",
+          "53",
+          10
+        ]
+      ],
+      "options": [],
+      "detail": "Rafael Devers led with 215. The last spot was 53; Andrew Benintendi was next with 51.",
+      "year": "",
+      "boardLimit": 10,
+      "unrankedBoard": false,
+      "hideBoardValues": false,
+      "boardClues": [],
+      "boardContext": "",
+      "suggestions": "browse",
+      "askForDetail": [],
+      "source": "https://statsapi.mlb.com/api/v1/stats?sportIds=1&gameType=R&limit=10000&playerPool=ALL&stats=byDateRange&group=hitting&startDate=2016-01-01&endDate=2026-12-31&teamId=111",
+      "attribution": "statsapi.mlb.com",
+      "evidenceSources": []
+    }
+  ],
+  "guessNames": [
+    "Angel Sánchez",
+    "Billy Hamilton",
+    "Édgar González",
+    "Francisco Rodríguez",
+    "Jesús Sánchez",
+    "José Álvarez",
+    "José Suarez",
+    "Luis De Los Santos",
+    "Luis Marté",
+    "Miguel González",
+    "Ricardo Rodriguez"
+  ],
+  "aliases": {
+    "simpson": "chandler simpson",
+    "stewart": "sal stewart",
+    "harper": "bryce harper",
+    "turner": "trea turner",
+    "jose martinez": "jose a martinez",
+    "hamilton": "billy hamilton",
+    "howard": "ryan howard",
+    "graves": "danny graves",
+    "shaw": "jeff shaw",
+    "butler": "brett butler",
+    "murray": "eddie murray",
+    "nolan ryan": "nolan ryan jr",
+    "parker": "dave parker",
+    "dusty baker": "dusty baker jr"
+  },
+  "reviewStatus": "Private trial; owner review pending",
+  "origin": "New sequence · season tables",
+  "extraPhrases": [],
+  "literalAliases": {},
+  "$reviewCatalog": "catalogs/mlb.json"
+}

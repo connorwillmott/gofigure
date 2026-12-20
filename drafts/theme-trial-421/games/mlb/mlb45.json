@@ -1,0 +1,309 @@
+{
+  "id": "LOCAL-THEMES-MLB45",
+  "revision": 1,
+  "gameFamily": "mlb",
+  "theme": "The Orioles from 2006 to 2016",
+  "entity": "player",
+  "entities": "players",
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "Which batting stat do these numbers show over the 2006–2016 regular seasons combined for the Baltimore Orioles?",
+      "answer": "Home runs",
+      "questionNote": "",
+      "options": [
+        "Home runs",
+        "Stolen bases",
+        "Doubles",
+        "Walks"
+      ],
+      "rows": [
+        [
+          "",
+          "Luke Scott",
+          "84"
+        ],
+        [
+          "",
+          "Robert Andino",
+          "16"
+        ],
+        [
+          "",
+          "Kevin Millar",
+          "52"
+        ],
+        [
+          "",
+          "Adam Jones",
+          "222"
+        ]
+      ],
+      "source": "https://statsapi.mlb.com/api/v1/stats?sportIds=1&gameType=R&limit=10000&playerPool=ALL&stats=byDateRange&group=hitting&startDate=2006-01-01&endDate=2016-12-31&teamId=110",
+      "attribution": "statsapi.mlb.com",
+      "detail": "Adam Jones had 222, compared with 16 for Robert Andino. All four totals use the same measure and scope.",
+      "year": "2025–2026",
+      "evidenceSources": [],
+      "hideRows": false,
+      "clue": "Which batting stat do these numbers show over the 2006–2016 regular seasons combined for the Baltimore Orioles?"
+    },
+    {
+      "type": "choice",
+      "prompt": "Which pitching stat do these numbers show over the 2006–2016 regular seasons combined for the Baltimore Orioles?",
+      "answer": "Saves",
+      "questionNote": "",
+      "options": [
+        "Saves",
+        "Wins",
+        "Starts",
+        "Losses"
+      ],
+      "rows": [
+        [
+          "",
+          "Jim Johnson",
+          "122"
+        ],
+        [
+          "",
+          "Tommy Hunter",
+          "15"
+        ],
+        [
+          "",
+          "David Hernandez",
+          "2"
+        ],
+        [
+          "",
+          "Mark Hendrickson",
+          "1"
+        ]
+      ],
+      "source": "https://statsapi.mlb.com/api/v1/stats?sportIds=1&gameType=R&limit=10000&playerPool=ALL&stats=byDateRange&group=pitching&startDate=2006-01-01&endDate=2016-12-31&teamId=110",
+      "attribution": "statsapi.mlb.com",
+      "detail": "Jim Johnson had 122, compared with 1 for Mark Hendrickson. A reliever can finish a game without being credited with the win.",
+      "year": "2025–2026",
+      "evidenceSources": [],
+      "hideRows": false,
+      "clue": "Which pitching stat do these numbers show over the 2006–2016 regular seasons combined for the Baltimore Orioles?"
+    },
+    {
+      "type": "odd-one-out",
+      "prompt": "Who had the fewest strikeouts over the 2006–2016 regular seasons combined for the Baltimore Orioles?",
+      "answer": "Daniel Cabrera",
+      "questionNote": "",
+      "options": [],
+      "rows": [
+        [
+          "",
+          "Chris Tillman",
+          "771"
+        ],
+        [
+          "",
+          "Jeremy Guthrie",
+          "602"
+        ],
+        [
+          "",
+          "Wei-Yin Chen",
+          "547"
+        ],
+        [
+          "",
+          "Brian Matusz",
+          "460"
+        ]
+      ],
+      "source": "https://statsapi.mlb.com/api/v1/stats?sportIds=1&gameType=R&limit=10000&playerPool=ALL&stats=byDateRange&group=pitching&startDate=2006-01-01&endDate=2016-12-31&teamId=110",
+      "attribution": "statsapi.mlb.com",
+      "detail": "Chris Tillman: 771; Jeremy Guthrie: 602; Wei-Yin Chen: 547; Brian Matusz: 460; Daniel Cabrera: 418.",
+      "year": "2025–2026",
+      "evidenceSources": [],
+      "oddOut": {
+        "country": "Daniel Cabrera",
+        "flag": "",
+        "value": "418"
+      },
+      "oddThreshold": true,
+      "comparisonPrompt": "Who had the fewest strikeouts over the 2006–2016 regular seasons combined for the Baltimore Orioles?",
+      "comparisonLabel": "Fewest",
+      "comparisonOrderLabel": "Highest to lowest",
+      "comparisonResult": "Chris Tillman: 771; Jeremy Guthrie: 602; Wei-Yin Chen: 547; Brian Matusz: 460; Daniel Cabrera: 418.",
+      "clue": "Who had the fewest strikeouts over the 2006–2016 regular seasons combined for the Baltimore Orioles?"
+    },
+    {
+      "type": "ranking",
+      "prompt": "Rank these performances by wins over the 2006–2016 regular seasons combined for the Baltimore Orioles, most first.",
+      "answer": "Rank these performances by wins over the 2006–2016 regular seasons combined for the Baltimore Orioles, most first.",
+      "questionNote": "",
+      "options": [],
+      "rows": [
+        [
+          "",
+          "Chris Tillman",
+          "72"
+        ],
+        [
+          "",
+          "Brad Brach",
+          "22"
+        ],
+        [
+          "",
+          "Mark Hendrickson",
+          "8"
+        ],
+        [
+          "",
+          "Kevin Gregg",
+          "3"
+        ]
+      ],
+      "source": "https://statsapi.mlb.com/api/v1/stats?sportIds=1&gameType=R&limit=10000&playerPool=ALL&stats=byDateRange&group=pitching&startDate=2006-01-01&endDate=2016-12-31&teamId=110",
+      "attribution": "statsapi.mlb.com",
+      "detail": "Chris Tillman led this group with 72. Kevin Gregg had 3.",
+      "year": "",
+      "evidenceSources": [],
+      "rankingTitle": "",
+      "rankingDirection": "descending",
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "clue": "Rank these performances by wins over the 2006–2016 regular seasons combined for the Baltimore Orioles, most first."
+    },
+    {
+      "type": "country-board",
+      "prompt": "Find up to 5 of 10 answers",
+      "clue": "Name five of the top 10 players by runs batted in over the 2006–2016 regular seasons combined for the Baltimore Orioles.",
+      "answer": "Name five of the top 10 players by runs batted in over the 2006–2016 regular seasons combined for the Baltimore Orioles.",
+      "boardTitle": "Name five of the top 10 players by runs batted in over the 2006–2016 regular seasons combined for the Baltimore Orioles.",
+      "questionNote": "",
+      "rows": [
+        [
+          "",
+          "Adam Jones",
+          "730",
+          1
+        ],
+        [
+          "",
+          "Nick Markakis",
+          "658",
+          2
+        ],
+        [
+          "",
+          "Chris Davis",
+          "509",
+          3
+        ],
+        [
+          "",
+          "Matt Wieters",
+          "437",
+          4
+        ],
+        [
+          "",
+          "J.J. Hardy",
+          "361",
+          5
+        ],
+        [
+          "",
+          "Brian Roberts",
+          "326",
+          6
+        ],
+        [
+          "",
+          "Manny Machado",
+          "311",
+          7
+        ],
+        [
+          "",
+          "Melvin Mora",
+          "293",
+          8
+        ],
+        [
+          "",
+          "Aubrey Huff",
+          "252",
+          9
+        ],
+        [
+          "",
+          "Luke Scott",
+          "236",
+          10
+        ]
+      ],
+      "options": [],
+      "detail": "Adam Jones led with 730. The last spot was 236; Miguel Tejada was next with 220.",
+      "year": "",
+      "boardLimit": 10,
+      "unrankedBoard": false,
+      "hideBoardValues": false,
+      "boardClues": [],
+      "boardContext": "",
+      "suggestions": "browse",
+      "askForDetail": [],
+      "source": "https://statsapi.mlb.com/api/v1/stats?sportIds=1&gameType=R&limit=10000&playerPool=ALL&stats=byDateRange&group=hitting&startDate=2006-01-01&endDate=2016-12-31&teamId=110",
+      "attribution": "statsapi.mlb.com",
+      "evidenceSources": []
+    }
+  ],
+  "guessNames": [
+    "Angel Sánchez",
+    "Billy Hamilton",
+    "Blake Davis",
+    "Édgar González",
+    "Francisco Rodríguez",
+    "Frank Mata",
+    "Jesús Sánchez",
+    "Joe Mahoney",
+    "José Álvarez",
+    "José Suarez",
+    "Julio Manon",
+    "Kyle Hudson",
+    "Luis De Los Santos",
+    "Luis Exposito",
+    "Luis Marté",
+    "Matt Angle",
+    "Miguel González",
+    "Rhyne Hughes",
+    "Ricardo Rodriguez",
+    "Ryan Adams",
+    "Sendy Rleal",
+    "Xavier Avery",
+    "Yamaico Navarro"
+  ],
+  "aliases": {
+    "simpson": "chandler simpson",
+    "stewart": "sal stewart",
+    "harper": "bryce harper",
+    "turner": "trea turner",
+    "jose martinez": "jose a martinez",
+    "hamilton": "billy hamilton",
+    "howard": "ryan howard",
+    "graves": "danny graves",
+    "shaw": "jeff shaw",
+    "butler": "brett butler",
+    "murray": "eddie murray",
+    "nolan ryan": "nolan ryan jr",
+    "parker": "dave parker",
+    "dusty baker": "dusty baker jr"
+  },
+  "reviewStatus": "Private trial; owner review pending",
+  "origin": "New sequence · season tables",
+  "extraPhrases": [],
+  "literalAliases": {},
+  "$reviewCatalog": "catalogs/mlb.json"
+}

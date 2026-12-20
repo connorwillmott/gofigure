@@ -1,0 +1,307 @@
+{
+  "id": "LOCAL-THEMES-MLB51",
+  "revision": 1,
+  "gameFamily": "mlb",
+  "theme": "The Rockies from 2006 to 2016",
+  "entity": "player",
+  "entities": "players",
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "Which batting stat do these numbers show over the 2006–2016 regular seasons combined for the Colorado Rockies?",
+      "answer": "Home runs",
+      "questionNote": "",
+      "options": [
+        "Home runs",
+        "Stolen bases",
+        "Doubles",
+        "Walks"
+      ],
+      "rows": [
+        [
+          "",
+          "Eric Young Jr.",
+          "6"
+        ],
+        [
+          "",
+          "Carlos González",
+          "197"
+        ],
+        [
+          "",
+          "Ryan Spilborghs",
+          "42"
+        ],
+        [
+          "",
+          "Garrett Atkins",
+          "84"
+        ]
+      ],
+      "source": "https://statsapi.mlb.com/api/v1/stats?sportIds=1&gameType=R&limit=10000&playerPool=ALL&stats=byDateRange&group=hitting&startDate=2006-01-01&endDate=2016-12-31&teamId=115",
+      "attribution": "statsapi.mlb.com",
+      "detail": "Carlos González had 197, compared with 6 for Eric Young Jr.. All four totals use the same measure and scope.",
+      "year": "2025–2026",
+      "evidenceSources": [],
+      "hideRows": false,
+      "clue": "Which batting stat do these numbers show over the 2006–2016 regular seasons combined for the Colorado Rockies?"
+    },
+    {
+      "type": "choice",
+      "prompt": "Which pitching stat do these numbers show over the 2006–2016 regular seasons combined for the Colorado Rockies?",
+      "answer": "Saves",
+      "questionNote": "",
+      "options": [
+        "Saves",
+        "Wins",
+        "Starts",
+        "Losses"
+      ],
+      "rows": [
+        [
+          "",
+          "Boone Logan",
+          "1"
+        ],
+        [
+          "",
+          "Huston Street",
+          "84"
+        ],
+        [
+          "",
+          "Adam Ottavino",
+          "11"
+        ],
+        [
+          "",
+          "Justin Miller",
+          "1"
+        ]
+      ],
+      "source": "https://statsapi.mlb.com/api/v1/stats?sportIds=1&gameType=R&limit=10000&playerPool=ALL&stats=byDateRange&group=pitching&startDate=2006-01-01&endDate=2016-12-31&teamId=115",
+      "attribution": "statsapi.mlb.com",
+      "detail": "Huston Street had 84, compared with 1 for Boone Logan. A reliever can finish a game without being credited with the win.",
+      "year": "2025–2026",
+      "evidenceSources": [],
+      "hideRows": false,
+      "clue": "Which pitching stat do these numbers show over the 2006–2016 regular seasons combined for the Colorado Rockies?"
+    },
+    {
+      "type": "odd-one-out",
+      "prompt": "Who had the fewest strikeouts over the 2006–2016 regular seasons combined for the Colorado Rockies?",
+      "answer": "Aaron Cook",
+      "questionNote": "",
+      "options": [],
+      "rows": [
+        [
+          "",
+          "Jorge De La Rosa",
+          "985"
+        ],
+        [
+          "",
+          "Ubaldo Jiménez",
+          "773"
+        ],
+        [
+          "",
+          "Jeff Francis",
+          "582"
+        ],
+        [
+          "",
+          "Jhoulys Chacín",
+          "514"
+        ]
+      ],
+      "source": "https://statsapi.mlb.com/api/v1/stats?sportIds=1&gameType=R&limit=10000&playerPool=ALL&stats=byDateRange&group=pitching&startDate=2006-01-01&endDate=2016-12-31&teamId=115",
+      "attribution": "statsapi.mlb.com",
+      "detail": "Jorge De La Rosa: 985; Ubaldo Jiménez: 773; Jeff Francis: 582; Jhoulys Chacín: 514; Aaron Cook: 437.",
+      "year": "2025–2026",
+      "evidenceSources": [],
+      "oddOut": {
+        "country": "Aaron Cook",
+        "flag": "",
+        "value": "437"
+      },
+      "oddThreshold": true,
+      "comparisonPrompt": "Who had the fewest strikeouts over the 2006–2016 regular seasons combined for the Colorado Rockies?",
+      "comparisonLabel": "Fewest",
+      "comparisonOrderLabel": "Highest to lowest",
+      "comparisonResult": "Jorge De La Rosa: 985; Ubaldo Jiménez: 773; Jeff Francis: 582; Jhoulys Chacín: 514; Aaron Cook: 437.",
+      "clue": "Who had the fewest strikeouts over the 2006–2016 regular seasons combined for the Colorado Rockies?"
+    },
+    {
+      "type": "ranking",
+      "prompt": "Rank these performances by wins over the 2006–2016 regular seasons combined for the Colorado Rockies, most first.",
+      "answer": "Rank these performances by wins over the 2006–2016 regular seasons combined for the Colorado Rockies, most first.",
+      "questionNote": "",
+      "options": [],
+      "rows": [
+        [
+          "",
+          "Jorge De La Rosa",
+          "86"
+        ],
+        [
+          "",
+          "Rex Brothers",
+          "16"
+        ],
+        [
+          "",
+          "Adam Ottavino",
+          "9"
+        ],
+        [
+          "",
+          "Boone Logan",
+          "4"
+        ]
+      ],
+      "source": "https://statsapi.mlb.com/api/v1/stats?sportIds=1&gameType=R&limit=10000&playerPool=ALL&stats=byDateRange&group=pitching&startDate=2006-01-01&endDate=2016-12-31&teamId=115",
+      "attribution": "statsapi.mlb.com",
+      "detail": "Jorge De La Rosa led this group with 86. Boone Logan had 4.",
+      "year": "",
+      "evidenceSources": [],
+      "rankingTitle": "",
+      "rankingDirection": "descending",
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "clue": "Rank these performances by wins over the 2006–2016 regular seasons combined for the Colorado Rockies, most first."
+    },
+    {
+      "type": "country-board",
+      "prompt": "Find up to 5 of 10 answers",
+      "clue": "Name five of the top 10 players by runs batted in over the 2006–2016 regular seasons combined for the Colorado Rockies.",
+      "answer": "Name five of the top 10 players by runs batted in over the 2006–2016 regular seasons combined for the Colorado Rockies.",
+      "boardTitle": "Name five of the top 10 players by runs batted in over the 2006–2016 regular seasons combined for the Colorado Rockies.",
+      "questionNote": "",
+      "rows": [
+        [
+          "",
+          "Troy Tulowitzki",
+          "657",
+          1
+        ],
+        [
+          "",
+          "Carlos González",
+          "628",
+          2
+        ],
+        [
+          "",
+          "Todd Helton",
+          "491",
+          3
+        ],
+        [
+          "",
+          "Brad Hawpe",
+          "408",
+          4
+        ],
+        [
+          "",
+          "Garrett Atkins",
+          "378",
+          5
+        ],
+        [
+          "",
+          "Nolan Arenado",
+          "376",
+          6
+        ],
+        [
+          "",
+          "Matt Holliday",
+          "339",
+          7
+        ],
+        [
+          "",
+          "Charlie Blackmon",
+          "251",
+          8
+        ],
+        [
+          "",
+          "Wilin Rosario",
+          "241",
+          9
+        ],
+        [
+          "",
+          "Chris Iannetta",
+          "236",
+          10
+        ]
+      ],
+      "options": [],
+      "detail": "Troy Tulowitzki led with 657. The last spot was 236; Clint Barmes was next with 227.",
+      "year": "",
+      "boardLimit": 10,
+      "unrankedBoard": false,
+      "hideBoardValues": false,
+      "boardClues": [],
+      "boardContext": "",
+      "suggestions": "browse",
+      "askForDetail": [],
+      "source": "https://statsapi.mlb.com/api/v1/stats?sportIds=1&gameType=R&limit=10000&playerPool=ALL&stats=byDateRange&group=hitting&startDate=2006-01-01&endDate=2016-12-31&teamId=115",
+      "attribution": "statsapi.mlb.com",
+      "evidenceSources": []
+    }
+  ],
+  "guessNames": [
+    "Alan Johnson",
+    "Alex White",
+    "Alvin Colina",
+    "Angel Sánchez",
+    "Billy Hamilton",
+    "Cole Garner",
+    "Darren Clarke",
+    "Édgar González",
+    "Edgmer Escalona",
+    "Edwar Cabrera",
+    "Francisco Rodríguez",
+    "Guillermo Moscoso",
+    "Jesús Sánchez",
+    "José Álvarez",
+    "José Suarez",
+    "Luis De Los Santos",
+    "Luis Marté",
+    "Miguel González",
+    "Ricardo Rodriguez",
+    "Sean Barker",
+    "Zach McClellan"
+  ],
+  "aliases": {
+    "simpson": "chandler simpson",
+    "stewart": "sal stewart",
+    "harper": "bryce harper",
+    "turner": "trea turner",
+    "jose martinez": "jose a martinez",
+    "hamilton": "billy hamilton",
+    "howard": "ryan howard",
+    "graves": "danny graves",
+    "shaw": "jeff shaw",
+    "butler": "brett butler",
+    "murray": "eddie murray",
+    "nolan ryan": "nolan ryan jr",
+    "parker": "dave parker",
+    "dusty baker": "dusty baker jr"
+  },
+  "reviewStatus": "Private trial; owner review pending",
+  "origin": "New sequence · season tables",
+  "extraPhrases": [],
+  "literalAliases": {},
+  "$reviewCatalog": "catalogs/mlb.json"
+}

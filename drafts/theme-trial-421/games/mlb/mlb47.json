@@ -1,0 +1,315 @@
+{
+  "id": "LOCAL-THEMES-MLB47",
+  "revision": 1,
+  "gameFamily": "mlb",
+  "theme": "The Cubs from 2006 to 2016",
+  "entity": "player",
+  "entities": "players",
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "Which batting stat do these numbers show over the 2006–2016 regular seasons combined for the Chicago Cubs?",
+      "answer": "Home runs",
+      "questionNote": "",
+      "options": [
+        "Home runs",
+        "Stolen bases",
+        "Doubles",
+        "Walks"
+      ],
+      "rows": [
+        [
+          "",
+          "Alfonso Soriano",
+          "181"
+        ],
+        [
+          "",
+          "Starlin Castro",
+          "62"
+        ],
+        [
+          "",
+          "Chris Coghlan",
+          "26"
+        ],
+        [
+          "",
+          "Carlos Marmol",
+          "1"
+        ]
+      ],
+      "source": "https://statsapi.mlb.com/api/v1/stats?sportIds=1&gameType=R&limit=10000&playerPool=ALL&stats=byDateRange&group=hitting&startDate=2006-01-01&endDate=2016-12-31&teamId=112",
+      "attribution": "statsapi.mlb.com",
+      "detail": "Alfonso Soriano had 181, compared with 1 for Carlos Marmol. All four totals use the same measure and scope.",
+      "year": "2025–2026",
+      "evidenceSources": [],
+      "hideRows": false,
+      "clue": "Which batting stat do these numbers show over the 2006–2016 regular seasons combined for the Chicago Cubs?"
+    },
+    {
+      "type": "choice",
+      "prompt": "Which pitching stat do these numbers show over the 2006–2016 regular seasons combined for the Chicago Cubs?",
+      "answer": "Saves",
+      "questionNote": "",
+      "options": [
+        "Saves",
+        "Wins",
+        "Starts",
+        "Losses"
+      ],
+      "rows": [
+        [
+          "",
+          "Jeff Samardzija",
+          "1"
+        ],
+        [
+          "",
+          "Sean Marshall",
+          "7"
+        ],
+        [
+          "",
+          "Carlos Villanueva",
+          "2"
+        ],
+        [
+          "",
+          "Carlos Marmol",
+          "117"
+        ]
+      ],
+      "source": "https://statsapi.mlb.com/api/v1/stats?sportIds=1&gameType=R&limit=10000&playerPool=ALL&stats=byDateRange&group=pitching&startDate=2006-01-01&endDate=2016-12-31&teamId=112",
+      "attribution": "statsapi.mlb.com",
+      "detail": "Carlos Marmol had 117, compared with 1 for Jeff Samardzija. A reliever can finish a game without being credited with the win.",
+      "year": "2025–2026",
+      "evidenceSources": [],
+      "hideRows": false,
+      "clue": "Which pitching stat do these numbers show over the 2006–2016 regular seasons combined for the Chicago Cubs?"
+    },
+    {
+      "type": "odd-one-out",
+      "prompt": "Who had the fewest strikeouts over the 2006–2016 regular seasons combined for the Chicago Cubs?",
+      "answer": "Jake Arrieta",
+      "questionNote": "",
+      "options": [],
+      "rows": [
+        [
+          "",
+          "Ryan Dempster",
+          "963"
+        ],
+        [
+          "",
+          "Carlos Zambrano",
+          "887"
+        ],
+        [
+          "",
+          "Carlos Marmol",
+          "703"
+        ],
+        [
+          "",
+          "Jeff Samardzija",
+          "639"
+        ]
+      ],
+      "source": "https://statsapi.mlb.com/api/v1/stats?sportIds=1&gameType=R&limit=10000&playerPool=ALL&stats=byDateRange&group=pitching&startDate=2006-01-01&endDate=2016-12-31&teamId=112",
+      "attribution": "statsapi.mlb.com",
+      "detail": "Ryan Dempster: 963; Carlos Zambrano: 887; Carlos Marmol: 703; Jeff Samardzija: 639; Jake Arrieta: 630.",
+      "year": "2025–2026",
+      "evidenceSources": [],
+      "oddOut": {
+        "country": "Jake Arrieta",
+        "flag": "",
+        "value": "630"
+      },
+      "oddThreshold": true,
+      "comparisonPrompt": "Who had the fewest strikeouts over the 2006–2016 regular seasons combined for the Chicago Cubs?",
+      "comparisonLabel": "Fewest",
+      "comparisonOrderLabel": "Highest to lowest",
+      "comparisonResult": "Ryan Dempster: 963; Carlos Zambrano: 887; Carlos Marmol: 703; Jeff Samardzija: 639; Jake Arrieta: 630.",
+      "clue": "Who had the fewest strikeouts over the 2006–2016 regular seasons combined for the Chicago Cubs?"
+    },
+    {
+      "type": "ranking",
+      "prompt": "Rank these performances by wins over the 2006–2016 regular seasons combined for the Chicago Cubs, most first.",
+      "answer": "Rank these performances by wins over the 2006–2016 regular seasons combined for the Chicago Cubs, most first.",
+      "questionNote": "",
+      "options": [],
+      "rows": [
+        [
+          "",
+          "Carlos Zambrano",
+          "77"
+        ],
+        [
+          "",
+          "Jeff Samardzija",
+          "31"
+        ],
+        [
+          "",
+          "Pedro Strop",
+          "8"
+        ],
+        [
+          "",
+          "Will Ohman",
+          "3"
+        ]
+      ],
+      "source": "https://statsapi.mlb.com/api/v1/stats?sportIds=1&gameType=R&limit=10000&playerPool=ALL&stats=byDateRange&group=pitching&startDate=2006-01-01&endDate=2016-12-31&teamId=112",
+      "attribution": "statsapi.mlb.com",
+      "detail": "Carlos Zambrano led this group with 77. Will Ohman had 3.",
+      "year": "",
+      "evidenceSources": [],
+      "rankingTitle": "",
+      "rankingDirection": "descending",
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "clue": "Rank these performances by wins over the 2006–2016 regular seasons combined for the Chicago Cubs, most first."
+    },
+    {
+      "type": "country-board",
+      "prompt": "Find up to 5 of 10 answers",
+      "clue": "Name five of the top 10 players by hits over the 2006–2016 regular seasons combined for the Chicago Cubs.",
+      "answer": "Name five of the top 10 players by hits over the 2006–2016 regular seasons combined for the Chicago Cubs.",
+      "boardTitle": "Name five of the top 10 players by hits over the 2006–2016 regular seasons combined for the Chicago Cubs.",
+      "questionNote": "",
+      "rows": [
+        [
+          "",
+          "Starlin Castro",
+          "991",
+          1
+        ],
+        [
+          "",
+          "Alfonso Soriano",
+          "898",
+          2
+        ],
+        [
+          "",
+          "Aramis Ramirez",
+          "872",
+          3
+        ],
+        [
+          "",
+          "Anthony Rizzo",
+          "720",
+          4
+        ],
+        [
+          "",
+          "Derrek Lee",
+          "679",
+          5
+        ],
+        [
+          "",
+          "Ryan Theriot",
+          "646",
+          6
+        ],
+        [
+          "",
+          "Geovany Soto",
+          "460",
+          7
+        ],
+        [
+          "",
+          "Darwin Barney",
+          "455",
+          8
+        ],
+        [
+          "",
+          "Kosuke Fukudome",
+          "432",
+          9
+        ],
+        [
+          "",
+          "Kris Bryant",
+          "330",
+          10
+        ]
+      ],
+      "options": [],
+      "detail": "Starlin Castro led with 991. The last spot was 330; Marlon Byrd was next with 296.",
+      "year": "",
+      "boardLimit": 10,
+      "unrankedBoard": false,
+      "hideBoardValues": false,
+      "boardClues": [],
+      "boardContext": "",
+      "suggestions": "browse",
+      "askForDetail": [],
+      "source": "https://statsapi.mlb.com/api/v1/stats?sportIds=1&gameType=R&limit=10000&playerPool=ALL&stats=byDateRange&group=hitting&startDate=2006-01-01&endDate=2016-12-31&teamId=112",
+      "attribution": "statsapi.mlb.com",
+      "evidenceSources": []
+    }
+  ],
+  "guessNames": [
+    "Adrian Cardenas",
+    "Alberto Cabrera",
+    "Alex Burnett",
+    "Angel Sánchez",
+    "Billy Hamilton",
+    "Billy Petrick",
+    "Chang-Yong Lim",
+    "Dave Sappelt",
+    "Édgar González",
+    "Eduardo Sanchez",
+    "Francisco Rodríguez",
+    "Hisanori Takahashi",
+    "J.C. Boscan",
+    "Jaye Chapman",
+    "Jesús Sánchez",
+    "John Gaub",
+    "José Álvarez",
+    "José Suarez",
+    "Josh Vitters",
+    "Juan Mateo",
+    "Lendy Castillo",
+    "Luis De Los Santos",
+    "Luis Marté",
+    "Miguel González",
+    "Ricardo Rodriguez",
+    "Ryan O'Malley",
+    "Scott Maine",
+    "Thomas Diamond",
+    "Thomas Neal"
+  ],
+  "aliases": {
+    "simpson": "chandler simpson",
+    "stewart": "sal stewart",
+    "harper": "bryce harper",
+    "turner": "trea turner",
+    "jose martinez": "jose a martinez",
+    "hamilton": "billy hamilton",
+    "howard": "ryan howard",
+    "graves": "danny graves",
+    "shaw": "jeff shaw",
+    "butler": "brett butler",
+    "murray": "eddie murray",
+    "nolan ryan": "nolan ryan jr",
+    "parker": "dave parker",
+    "dusty baker": "dusty baker jr"
+  },
+  "reviewStatus": "Private trial; owner review pending",
+  "origin": "New sequence · season tables",
+  "extraPhrases": [],
+  "literalAliases": {},
+  "$reviewCatalog": "catalogs/mlb.json"
+}

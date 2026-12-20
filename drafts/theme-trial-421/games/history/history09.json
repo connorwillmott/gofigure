@@ -1,0 +1,568 @@
+{
+  "id": "LOCAL-HISTORY09",
+  "revision": 2,
+  "gameFamily": "history",
+  "theme": "Landmarks in the Americas",
+  "entity": "answer",
+  "entities": "answers",
+  "questions": [
+    {
+      "additionalSources": [],
+      "answer": "Visits during the year",
+      "attribution": "irma.nps.gov",
+      "detail": "NPS recreation visits in 2023: 3,739,607; 3,042,598; 2,431,195; and 2,422,836. These cover the named park units, not just people inside a particular building. Visits are not unique visitors.",
+      "evidenceSources": [],
+      "hideRows": false,
+      "options": [
+        "Visits during the year",
+        "Land area, in acres",
+        "Annual spending, in US dollars",
+        "Overnight camping stays"
+      ],
+      "prompt": "What do these 2023 figures show for each US landmark?",
+      "questionNote": "",
+      "rows": [
+        [
+          "",
+          "Statue of Liberty and Ellis Island",
+          "3.7M"
+        ],
+        [
+          "",
+          "Independence park · Philadelphia",
+          "3.0M"
+        ],
+        [
+          "",
+          "Mount Rushmore",
+          "2.4M"
+        ],
+        [
+          "",
+          "Gateway Arch",
+          "2.4M"
+        ]
+      ],
+      "source": "https://irma.nps.gov/DataStore/FileSource/Get/2304344?filename=Statistical+abstract+2023.pdf",
+      "sourceKeys": [
+        "nps-visits-2023"
+      ],
+      "sourceVersions": {
+        "nps-visits-2023": "d1c457e33b6698153d788dda6095587fd0217e9f8ebade41022d8ea9c3f2c912"
+      },
+      "type": "choice",
+      "year": "2023",
+      "clue": "What do these 2023 figures show for each US landmark?"
+    },
+    {
+      "type": "choice",
+      "prompt": "What problem was Brazil trying to solve by moving its capital away from Rio?",
+      "answer": "Growth was concentrated on the coast",
+      "questionNote": "",
+      "options": [
+        "Growth was concentrated on the coast",
+        "The national government lacked a port",
+        "The capital lay outside the tropics",
+        "The government wanted to be closer to Europe"
+      ],
+      "rows": [],
+      "source": "https://whc.unesco.org/en/list/445",
+      "attribution": "whc.unesco.org",
+      "detail": "The new city of Brasília pulled investment and transport links toward the interior.",
+      "year": "",
+      "evidenceSources": [],
+      "hideRows": true
+    },
+    {
+      "type": "odd-one-out",
+      "prompt": "Four are ancient sites in the Americas. Which is the odd one out?",
+      "answer": "Angkor Wat",
+      "questionNote": "",
+      "options": [],
+      "rows": [
+        [
+          "",
+          "Machu Picchu",
+          "Fits"
+        ],
+        [
+          "",
+          "Tiwanaku",
+          "Fits"
+        ],
+        [
+          "",
+          "Nasca Lines",
+          "Fits"
+        ],
+        [
+          "",
+          "Chichén Itzá",
+          "Fits"
+        ]
+      ],
+      "source": "https://data.unesco.org/api/explore/v2.1/catalog/datasets/whc001/exports/json?lang=en&timezone=UTC",
+      "attribution": "data.unesco.org",
+      "detail": "Angkor Wat is in Southeast Asia. The other sites are spread across the Andes and the Yucatán Peninsula.",
+      "year": "",
+      "evidenceSources": [
+        {
+          "url": "https://whc.unesco.org/en/faq/222",
+          "label": "whc.unesco.org · 2"
+        }
+      ],
+      "oddOut": {
+        "country": "Angkor Wat",
+        "flag": "",
+        "value": "Exception"
+      },
+      "oddRule": true,
+      "comparisonPrompt": "Four are ancient sites in the Americas. Which is the odd one out?",
+      "comparisonResult": "Angkor Wat is in Southeast Asia. The other sites are spread across the Andes and the Yucatán Peninsula.",
+      "clue": "Four are ancient sites in the Americas. Which is the odd one out?"
+    },
+    {
+      "additionalSources": [
+        {
+          "label": "New7Wonders",
+          "url": "https://world.new7wonders.com/wonders/cristo-redentor-1931-rio-de-janeiro-brazil/"
+        },
+        {
+          "label": "Government of Brazil",
+          "url": "https://www.gov.br/g20/en/about-the-g20/host-cities/brasilia-df"
+        }
+      ],
+      "answer": "Landmarks · opened or completed",
+      "attribution": "National Park Service",
+      "detail": "The Statue of Liberty was dedicated in 1886. Christ the Redeemer was completed in 1931, Brasília was inaugurated in 1960, and the Gateway Arch was completed in 1965.",
+      "evidenceSources": [
+        {
+          "label": "National Park Service · reference 1",
+          "url": "https://www.nps.gov/stli/learn/statue-of-liberty-facts.htm"
+        },
+        {
+          "label": "New7Wonders · reference 2",
+          "url": "https://world.new7wonders.com/wonders/cristo-redentor-1931-rio-de-janeiro-brazil/"
+        },
+        {
+          "label": "Government of Brazil · reference 3",
+          "url": "https://www.gov.br/g20/en/about-the-g20/host-cities/brasilia-df"
+        },
+        {
+          "label": "National Park Service · reference 4",
+          "url": "https://www.nps.gov/jeff/learn/historyculture/index.htm"
+        }
+      ],
+      "options": [],
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "prompt": "Order these landmarks by when they were completed or dedicated, earliest first.",
+      "questionNote": "",
+      "rankingDirection": "ascending",
+      "rankingTitle": "Landmarks · opened or completed",
+      "rows": [
+        [
+          "",
+          "Statue of Liberty",
+          "1886"
+        ],
+        [
+          "",
+          "Christ the Redeemer",
+          "1931"
+        ],
+        [
+          "",
+          "Brasília",
+          "1960"
+        ],
+        [
+          "",
+          "Gateway Arch",
+          "1965"
+        ]
+      ],
+      "source": "https://www.nps.gov/stli/learn/statue-of-liberty-facts.htm",
+      "sourceKeys": [
+        "liberty-facts",
+        "redeemer-official",
+        "brasilia-gov",
+        "nps-gateway"
+      ],
+      "sourceVersions": {
+        "brasilia-gov": "a6c6c5e22c38d8f9664d8b45cc55a370187911a1e2fa24b82cb6f7cd1dbbfbc8",
+        "liberty-facts": "36b2c78220f8c63a1229b794436b1e83b16e1876bbd5abd54ef53e4e904a89bc",
+        "nps-gateway": "06e3be9777b0ad0098abca5dc6af09e10afda147926a814eb48831765d909896",
+        "redeemer-official": "cc7407f40905c47e5a66f21ffecec405907a33327f5b68eac38e8548232e8502"
+      },
+      "type": "ranking",
+      "year": "",
+      "clue": "Order these landmarks by when they were completed or dedicated, earliest first."
+    },
+    {
+      "additionalSources": [],
+      "answer": "Name five of the ten countries in the Americas with the most UNESCO cultural or mixed World Heritage sites in 2026.",
+      "attribution": "UNESCO",
+      "boardClues": [
+        "North America",
+        "South America",
+        "North America",
+        "North America",
+        "South America",
+        "South America",
+        "South America",
+        "South America",
+        "North America",
+        "South America"
+      ],
+      "boardLimit": 10,
+      "boardTitle": "Name five of the ten countries in the Americas with the most UNESCO cultural or mixed World Heritage sites in 2026.",
+      "closedSetReason": "",
+      "detail": "Countries with the most UNESCO sites listed for culture, including mixed cultural-and-natural sites. Nature-only sites are excluded. A shared site counts once for each country. Canada and Peru tie on 11; Argentina, Chile, Colombia and Cuba tie on 7. The next country, Guatemala, has 4.",
+      "evidenceSources": [],
+      "hideBoardValues": false,
+      "options": [],
+      "prompt": "Find up to 5 of 10 answers",
+      "questionNote": "",
+      "rows": [
+        [
+          "",
+          "Mexico",
+          "30 sites",
+          1
+        ],
+        [
+          "",
+          "Brazil",
+          "17 sites",
+          2
+        ],
+        [
+          "",
+          "United States",
+          "14 sites",
+          3
+        ],
+        [
+          "",
+          "Canada",
+          "11 sites",
+          4
+        ],
+        [
+          "",
+          "Peru",
+          "11 sites",
+          4
+        ],
+        [
+          "",
+          "Argentina",
+          "7 sites",
+          6
+        ],
+        [
+          "",
+          "Chile",
+          "7 sites",
+          6
+        ],
+        [
+          "",
+          "Colombia",
+          "7 sites",
+          6
+        ],
+        [
+          "",
+          "Cuba",
+          "7 sites",
+          6
+        ],
+        [
+          "",
+          "Bolivia",
+          "6 sites",
+          10
+        ]
+      ],
+      "source": "https://data.unesco.org/api/explore/v2.1/catalog/datasets/whc001/exports/json?lang=en&timezone=UTC",
+      "sourceKeys": [
+        "unesco-open-data"
+      ],
+      "sourceVersions": {
+        "unesco-open-data": "4631c88f54932dd2e9709fb34d98473f2c43b14b3e779d5cef62d20f3d52699a"
+      },
+      "type": "country-board",
+      "unrankedBoard": false,
+      "year": "UNESCO list · 2026 snapshot",
+      "boardContext": "",
+      "suggestions": "spelling",
+      "clue": "Name five of the ten countries in the Americas with the most UNESCO cultural or mixed World Heritage sites in 2026."
+    }
+  ],
+  "guessNames": [
+    "Afghanistan",
+    "Albania",
+    "Algeria",
+    "Andorra",
+    "Angola",
+    "Antigua & Barbuda",
+    "Argentina",
+    "Armenia",
+    "Australia",
+    "Austria",
+    "Azerbaijan",
+    "Bahamas",
+    "Bahrain",
+    "Bangladesh",
+    "Barbados",
+    "Belarus",
+    "Belgium",
+    "Belize",
+    "Benin",
+    "Bhutan",
+    "Bolivia",
+    "Bosnia & Herzegovina",
+    "Botswana",
+    "Brazil",
+    "Brunei",
+    "Bulgaria",
+    "Burkina Faso",
+    "Burundi",
+    "Cambodia",
+    "Cameroon",
+    "Canada",
+    "Cape Verde",
+    "Central African Republic",
+    "Chad",
+    "Chile",
+    "China",
+    "Colombia",
+    "Comoros",
+    "Costa Rica",
+    "Croatia",
+    "Cuba",
+    "Cyprus",
+    "Czech Republic",
+    "Denmark",
+    "Djibouti",
+    "Dominica",
+    "Dominican Republic",
+    "DR Congo",
+    "Ecuador",
+    "Egypt",
+    "El Salvador",
+    "Equatorial Guinea",
+    "Eritrea",
+    "Estonia",
+    "Eswatini",
+    "Ethiopia",
+    "Fiji",
+    "Finland",
+    "France",
+    "Gabon",
+    "Gambia",
+    "Georgia",
+    "Germany",
+    "Ghana",
+    "Greece",
+    "Grenada",
+    "Guatemala",
+    "Guinea",
+    "Guinea-Bissau",
+    "Guyana",
+    "Haiti",
+    "Honduras",
+    "Hungary",
+    "Iceland",
+    "India",
+    "Indonesia",
+    "Iran",
+    "Iraq",
+    "Ireland",
+    "Israel",
+    "Italy",
+    "Ivory Coast",
+    "Jamaica",
+    "Japan",
+    "Jordan",
+    "Kazakhstan",
+    "Kenya",
+    "Kiribati",
+    "Kuwait",
+    "Kyrgyzstan",
+    "Laos",
+    "Latvia",
+    "Lebanon",
+    "Lesotho",
+    "Liberia",
+    "Libya",
+    "Liechtenstein",
+    "Lithuania",
+    "Luxembourg",
+    "Madagascar",
+    "Malawi",
+    "Malaysia",
+    "Maldives",
+    "Mali",
+    "Malta",
+    "Marshall Islands",
+    "Mauritania",
+    "Mauritius",
+    "Mexico",
+    "Micronesia",
+    "Moldova",
+    "Monaco",
+    "Mongolia",
+    "Montenegro",
+    "Morocco",
+    "Mozambique",
+    "Myanmar (Burma)",
+    "Namibia",
+    "Nauru",
+    "Nepal",
+    "Netherlands",
+    "New Zealand",
+    "Nicaragua",
+    "Niger",
+    "Nigeria",
+    "North Korea",
+    "North Macedonia",
+    "Norway",
+    "Oman",
+    "Pakistan",
+    "Palau",
+    "Palestine",
+    "Panama",
+    "Papua New Guinea",
+    "Paraguay",
+    "Peru",
+    "Philippines",
+    "Poland",
+    "Portugal",
+    "Qatar",
+    "Republic of the Congo",
+    "Romania",
+    "Russia",
+    "Rwanda",
+    "Samoa",
+    "San Marino",
+    "São Tomé & Príncipe",
+    "Saudi Arabia",
+    "Senegal",
+    "Serbia",
+    "Seychelles",
+    "Sierra Leone",
+    "Singapore",
+    "Slovakia",
+    "Slovenia",
+    "Solomon Islands",
+    "Somalia",
+    "South Africa",
+    "South Korea",
+    "South Sudan",
+    "Spain",
+    "Sri Lanka",
+    "St. Kitts & Nevis",
+    "St. Lucia",
+    "St. Vincent & Grenadines",
+    "Sudan",
+    "Suriname",
+    "Sweden",
+    "Switzerland",
+    "Syria",
+    "Tajikistan",
+    "Tanzania",
+    "Thailand",
+    "Timor-Leste",
+    "Togo",
+    "Tonga",
+    "Trinidad & Tobago",
+    "Tunisia",
+    "Turkey",
+    "Turkmenistan",
+    "Tuvalu",
+    "Uganda",
+    "Ukraine",
+    "United Arab Emirates",
+    "United Kingdom",
+    "United States",
+    "Uruguay",
+    "Uzbekistan",
+    "Vanuatu",
+    "Vatican City",
+    "Venezuela",
+    "Vietnam",
+    "Yemen",
+    "Zambia",
+    "Zimbabwe"
+  ],
+  "aliases": {
+    "america": "united states",
+    "brasil": "brazil",
+    "uk": "united kingdom",
+    "us": "united states",
+    "usa": "united states",
+    "u s": "united states",
+    "u s a": "united states",
+    "united states of america": "united states",
+    "u k": "united kingdom",
+    "great britain": "united kingdom",
+    "britain": "united kingdom",
+    "lao pdr": "laos",
+    "prc": "china",
+    "p r c": "china",
+    "viet nam": "vietnam",
+    "s korea": "south korea",
+    "republic of korea": "south korea",
+    "n z": "new zealand",
+    "nz": "new zealand",
+    "cote divoire": "ivory coast",
+    "cote d ivoire": "ivory coast",
+    "rsa": "south africa",
+    "holland": "netherlands",
+    "uae": "united arab emirates",
+    "u a e": "united arab emirates",
+    "republic of ireland": "ireland",
+    "czechia": "czech republic"
+  },
+  "reviewStatus": "Private trial; owner review pending",
+  "origin": "Unscheduled library adaptation · HIS-003",
+  "literalAliases": {},
+  "basisHashes": [
+    "5a4ec060be55d95343bc731d758530dcac6e5a23add2ca32775a0b1b8ae912a2",
+    "24d7f6f9982121a7e12afceda64672511026f865897b9d18572c236c729bfda8",
+    "204e6aa3e84d7624e4622d4d1653af132e0be9eddbb426b5475d1eb4644e0ad2",
+    "ec0b7fdeb69372d6f11d8212ed6856e656a126656105f8623a82bfabb595130a",
+    "c0ee26aad5e920d62a614dda69bc3fdc53ff54db815a7dcbcf4af6bad4ffe697"
+  ],
+  "extraPhrases": [
+    "britain",
+    "cote d ivoire",
+    "cote divoire",
+    "czechia",
+    "great britain",
+    "holland",
+    "lao pdr",
+    "n z",
+    "nz",
+    "p r c",
+    "prc",
+    "republic of ireland",
+    "republic of korea",
+    "rsa",
+    "s korea",
+    "u a e",
+    "u k",
+    "u s",
+    "u s a",
+    "uae",
+    "united states of america",
+    "viet nam"
+  ]
+}

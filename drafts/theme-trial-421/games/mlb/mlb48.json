@@ -1,0 +1,307 @@
+{
+  "id": "LOCAL-THEMES-MLB48",
+  "revision": 1,
+  "gameFamily": "mlb",
+  "theme": "The White Sox from 2006 to 2016",
+  "entity": "player",
+  "entities": "players",
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "Which batting stat do these numbers show over the 2006–2016 regular seasons combined for the Chicago White Sox?",
+      "answer": "Home runs",
+      "questionNote": "",
+      "options": [
+        "Home runs",
+        "Stolen bases",
+        "Doubles",
+        "Walks"
+      ],
+      "rows": [
+        [
+          "",
+          "A.J. Pierzynski",
+          "100"
+        ],
+        [
+          "",
+          "Paul Konerko",
+          "229"
+        ],
+        [
+          "",
+          "Juan Pierre",
+          "3"
+        ],
+        [
+          "",
+          "Avisaíl García",
+          "37"
+        ]
+      ],
+      "source": "https://statsapi.mlb.com/api/v1/stats?sportIds=1&gameType=R&limit=10000&playerPool=ALL&stats=byDateRange&group=hitting&startDate=2006-01-01&endDate=2016-12-31&teamId=145",
+      "attribution": "statsapi.mlb.com",
+      "detail": "Paul Konerko had 229, compared with 3 for Juan Pierre. All four totals use the same measure and scope.",
+      "year": "2025–2026",
+      "evidenceSources": [],
+      "hideRows": false,
+      "clue": "Which batting stat do these numbers show over the 2006–2016 regular seasons combined for the Chicago White Sox?"
+    },
+    {
+      "type": "choice",
+      "prompt": "Which pitching stat do these numbers show over the 2006–2016 regular seasons combined for the Chicago White Sox?",
+      "answer": "Starts",
+      "questionNote": "",
+      "options": [
+        "Starts",
+        "Wins",
+        "Saves",
+        "Losses"
+      ],
+      "rows": [
+        [
+          "",
+          "Javier Vazquez",
+          "97"
+        ],
+        [
+          "",
+          "Héctor Santiago",
+          "27"
+        ],
+        [
+          "",
+          "John Danks",
+          "247"
+        ],
+        [
+          "",
+          "Matt Albers",
+          "1"
+        ]
+      ],
+      "source": "https://statsapi.mlb.com/api/v1/stats?sportIds=1&gameType=R&limit=10000&playerPool=ALL&stats=byDateRange&group=pitching&startDate=2006-01-01&endDate=2016-12-31&teamId=145",
+      "attribution": "statsapi.mlb.com",
+      "detail": "John Danks had 247, compared with 1 for Matt Albers. A rotation starter opens games; a reliever can appear more often without a start.",
+      "year": "2025–2026",
+      "evidenceSources": [],
+      "hideRows": false,
+      "clue": "Which pitching stat do these numbers show over the 2006–2016 regular seasons combined for the Chicago White Sox?"
+    },
+    {
+      "type": "odd-one-out",
+      "prompt": "Who had the fewest strikeouts over the 2006–2016 regular seasons combined for the Chicago White Sox?",
+      "answer": "Mark Buehrle",
+      "questionNote": "",
+      "options": [],
+      "rows": [
+        [
+          "",
+          "Chris Sale",
+          "1,244"
+        ],
+        [
+          "",
+          "John Danks",
+          "1,102"
+        ],
+        [
+          "",
+          "Gavin Floyd",
+          "828"
+        ],
+        [
+          "",
+          "Jose Quintana",
+          "781"
+        ]
+      ],
+      "source": "https://statsapi.mlb.com/api/v1/stats?sportIds=1&gameType=R&limit=10000&playerPool=ALL&stats=byDateRange&group=pitching&startDate=2006-01-01&endDate=2016-12-31&teamId=145",
+      "attribution": "statsapi.mlb.com",
+      "detail": "Chris Sale: 1,244; John Danks: 1,102; Gavin Floyd: 828; Jose Quintana: 781; Mark Buehrle: 666.",
+      "year": "2025–2026",
+      "evidenceSources": [],
+      "oddOut": {
+        "country": "Mark Buehrle",
+        "flag": "",
+        "value": "666"
+      },
+      "oddThreshold": true,
+      "comparisonPrompt": "Who had the fewest strikeouts over the 2006–2016 regular seasons combined for the Chicago White Sox?",
+      "comparisonLabel": "Fewest",
+      "comparisonOrderLabel": "Highest to lowest",
+      "comparisonResult": "Chris Sale: 1,244; John Danks: 1,102; Gavin Floyd: 828; Jose Quintana: 781; Mark Buehrle: 666.",
+      "clue": "Who had the fewest strikeouts over the 2006–2016 regular seasons combined for the Chicago White Sox?"
+    },
+    {
+      "type": "ranking",
+      "prompt": "Rank these performances by strikeouts over the 2006–2016 regular seasons combined for the Chicago White Sox, most first.",
+      "answer": "Rank these performances by strikeouts over the 2006–2016 regular seasons combined for the Chicago White Sox, most first.",
+      "questionNote": "",
+      "options": [],
+      "rows": [
+        [
+          "",
+          "Chris Sale",
+          "1,244"
+        ],
+        [
+          "",
+          "Bobby Jenks",
+          "284"
+        ],
+        [
+          "",
+          "Zach Putnam",
+          "140"
+        ],
+        [
+          "",
+          "Matt Lindstrom",
+          "64"
+        ]
+      ],
+      "source": "https://statsapi.mlb.com/api/v1/stats?sportIds=1&gameType=R&limit=10000&playerPool=ALL&stats=byDateRange&group=pitching&startDate=2006-01-01&endDate=2016-12-31&teamId=145",
+      "attribution": "statsapi.mlb.com",
+      "detail": "Chris Sale led this group with 1,244. Matt Lindstrom had 64.",
+      "year": "",
+      "evidenceSources": [],
+      "rankingTitle": "",
+      "rankingDirection": "descending",
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "clue": "Rank these performances by strikeouts over the 2006–2016 regular seasons combined for the Chicago White Sox, most first."
+    },
+    {
+      "type": "country-board",
+      "prompt": "Find up to 5 of 10 answers",
+      "clue": "Name five of the top 10 players by runs batted in over the 2006–2016 regular seasons combined for the Chicago White Sox.",
+      "answer": "Name five of the top 10 players by runs batted in over the 2006–2016 regular seasons combined for the Chicago White Sox.",
+      "boardTitle": "Name five of the top 10 players by runs batted in over the 2006–2016 regular seasons combined for the Chicago White Sox.",
+      "questionNote": "",
+      "rows": [
+        [
+          "",
+          "Paul Konerko",
+          "720",
+          1
+        ],
+        [
+          "",
+          "Alexei Ramirez",
+          "542",
+          2
+        ],
+        [
+          "",
+          "A.J. Pierzynski",
+          "404",
+          3
+        ],
+        [
+          "",
+          "Jermaine Dye",
+          "375",
+          4
+        ],
+        [
+          "",
+          "Jim Thome",
+          "369",
+          5
+        ],
+        [
+          "",
+          "Carlos Quentin",
+          "320",
+          6
+        ],
+        [
+          "",
+          "José Abreu",
+          "308",
+          7
+        ],
+        [
+          "",
+          "Gordon Beckham",
+          "296",
+          8
+        ],
+        [
+          "",
+          "Alex Rios",
+          "287",
+          9
+        ],
+        [
+          "",
+          "Adam Dunn",
+          "278",
+          10
+        ]
+      ],
+      "options": [],
+      "detail": "Paul Konerko led with 720. The last spot was 278; Dayan Viciedo was next with 211.",
+      "year": "",
+      "boardLimit": 10,
+      "unrankedBoard": false,
+      "hideBoardValues": false,
+      "boardClues": [],
+      "boardContext": "",
+      "suggestions": "browse",
+      "askForDetail": [],
+      "source": "https://statsapi.mlb.com/api/v1/stats?sportIds=1&gameType=R&limit=10000&playerPool=ALL&stats=byDateRange&group=hitting&startDate=2006-01-01&endDate=2016-12-31&teamId=145",
+      "attribution": "statsapi.mlb.com",
+      "evidenceSources": []
+    }
+  ],
+  "guessNames": [
+    "Agustin Montero",
+    "Angel Sanchez",
+    "Billy Hamilton",
+    "Blake Tekotte",
+    "Brian Omogrosso",
+    "Casper Wells",
+    "Dewon Day",
+    "Donny Lucy",
+    "Édgar González",
+    "Francisco Rodríguez",
+    "Heath Phillips",
+    "Hector Gimenez",
+    "Jesús Sánchez",
+    "José Álvarez",
+    "José Suarez",
+    "Leyson Septimo",
+    "Luis De Los Santos",
+    "Luis Marté",
+    "Miguel Gonzalez",
+    "Ricardo Rodriguez",
+    "Zach Stewart"
+  ],
+  "aliases": {
+    "simpson": "chandler simpson",
+    "stewart": "sal stewart",
+    "harper": "bryce harper",
+    "turner": "trea turner",
+    "jose martinez": "jose a martinez",
+    "hamilton": "billy hamilton",
+    "howard": "ryan howard",
+    "graves": "danny graves",
+    "shaw": "jeff shaw",
+    "butler": "brett butler",
+    "murray": "eddie murray",
+    "nolan ryan": "nolan ryan jr",
+    "parker": "dave parker",
+    "dusty baker": "dusty baker jr"
+  },
+  "reviewStatus": "Private trial; owner review pending",
+  "origin": "New sequence · season tables",
+  "extraPhrases": [],
+  "literalAliases": {},
+  "$reviewCatalog": "catalogs/mlb.json"
+}

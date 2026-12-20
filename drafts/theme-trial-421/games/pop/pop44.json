@@ -1,0 +1,237 @@
+{
+  "id": "LOCAL-POP44",
+  "revision": 2,
+  "gameFamily": "pop",
+  "theme": "Chess",
+  "entity": "answer",
+  "entities": "answers",
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "In chess, your opponent has no legal move. What determines whether you win or draw?",
+      "answer": "Whether the player is in check",
+      "questionNote": "",
+      "options": [
+        "Whether the player is in check",
+        "Who has more material",
+        "How many moves have been played",
+        "Which color moved first"
+      ],
+      "rows": [],
+      "source": "https://handbook.fide.com/chapter/e012023",
+      "attribution": "handbook.fide.com",
+      "detail": "Stalemate leaves the player safe but unable to move. Being in check changes the result.",
+      "year": "",
+      "evidenceSources": [
+        {
+          "url": "https://handbook.fide.com/chapter/e012023",
+          "label": "handbook.fide.com · 2"
+        }
+      ],
+      "hideRows": true,
+      "clue": "In chess, your opponent has no legal move. What determines whether you win or draw?"
+    },
+    {
+      "type": "choice",
+      "prompt": "Can a chess player finish a legal move with two queens of the same color?",
+      "answer": "Yes, by promotion",
+      "questionNote": "",
+      "options": [
+        "Yes, by promotion",
+        "Yes, by castling",
+        "Only after the opponent loses theirs",
+        "Only if the original was captured"
+      ],
+      "rows": [],
+      "source": "https://handbook.fide.com/chapter/e012023",
+      "attribution": "handbook.fide.com",
+      "detail": "Promotion doesn’t depend on which pieces have already been taken.",
+      "year": "",
+      "evidenceSources": [
+        {
+          "url": "https://handbook.fide.com/chapter/e012023",
+          "label": "handbook.fide.com · 2"
+        }
+      ],
+      "hideRows": true
+    },
+    {
+      "type": "odd-one-out",
+      "prompt": "Four are legal ways to end a standard game of chess. Which is the odd one out?",
+      "answer": "Capturing the opposing king",
+      "questionNote": "",
+      "options": [],
+      "rows": [
+        [
+          "",
+          "Resignation",
+          "Fits"
+        ],
+        [
+          "",
+          "Checkmate",
+          "Fits"
+        ],
+        [
+          "",
+          "Stalemate",
+          "Fits"
+        ],
+        [
+          "",
+          "Agreement to a draw",
+          "Fits"
+        ]
+      ],
+      "source": "https://handbook.fide.com/chapter/e012023",
+      "attribution": "handbook.fide.com",
+      "detail": "Checkmate ends the game before a capture could happen.",
+      "year": "",
+      "evidenceSources": [
+        {
+          "url": "https://handbook.fide.com/chapter/e012023",
+          "label": "handbook.fide.com · 2"
+        }
+      ],
+      "oddOut": {
+        "country": "Capturing the opposing king",
+        "flag": "",
+        "value": "Exception"
+      },
+      "oddRule": true,
+      "comparisonPrompt": "Four are legal ways to end a standard game of chess. Which is the odd one out?",
+      "comparisonResult": "Checkmate ends the game before a capture could happen.",
+      "clue": "Four are legal ways to end a standard game of chess. Which is the odd one out?"
+    },
+    {
+      "type": "ranking",
+      "prompt": "Order these world chess champions by when they first won the title, earliest first.",
+      "answer": "Order these world chess champions by when they first won the title, earliest first.",
+      "questionNote": "",
+      "options": [],
+      "rows": [
+        [
+          "",
+          "José Raúl Capablanca",
+          "1921"
+        ],
+        [
+          "",
+          "Bobby Fischer",
+          "1972"
+        ],
+        [
+          "",
+          "Garry Kasparov",
+          "1985"
+        ],
+        [
+          "",
+          "Magnus Carlsen",
+          "2013"
+        ]
+      ],
+      "source": "https://www.fide.com/fide/world-champions/",
+      "attribution": "fide.com",
+      "detail": "Capablanca’s title predates the modern Soviet era. Fischer, Kasparov and Carlsen became champions in that order.",
+      "year": "",
+      "evidenceSources": [],
+      "rankingTitle": "",
+      "rankingDirection": "descending",
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "clue": "Order these world chess champions by when they first won the title, earliest first."
+    },
+    {
+      "type": "country-board",
+      "prompt": "Find up to 5 of 6 answers",
+      "answer": "Name five of the six types of chess piece.",
+      "questionNote": "",
+      "options": [],
+      "rows": [
+        [
+          "",
+          "King",
+          ""
+        ],
+        [
+          "",
+          "Queen",
+          ""
+        ],
+        [
+          "",
+          "Rook",
+          ""
+        ],
+        [
+          "",
+          "Bishop",
+          ""
+        ],
+        [
+          "",
+          "Knight",
+          ""
+        ],
+        [
+          "",
+          "Pawn",
+          ""
+        ]
+      ],
+      "source": "https://handbook.fide.com/chapter/e012023",
+      "attribution": "handbook.fide.com",
+      "detail": "Each side starts with eight pawns but only one king and one queen.",
+      "year": "",
+      "evidenceSources": [],
+      "boardLimit": 6,
+      "unrankedBoard": true,
+      "hideBoardValues": true,
+      "boardTitle": "Name five of the six types of chess piece.",
+      "boardClues": [],
+      "boardContext": "",
+      "suggestions": "spelling",
+      "clue": "Name five of the six types of chess piece."
+    }
+  ],
+  "guessNames": [
+    "Bishop",
+    "Checker",
+    "Crown",
+    "Guard",
+    "King",
+    "Knight",
+    "Pawn",
+    "Queen",
+    "Rook"
+  ],
+  "aliases": {
+    "castle": "rook",
+    "horse": "knight",
+    "horses": "knight",
+    "castles": "rook",
+    "kings": "king",
+    "queens": "queen",
+    "rooks": "rook",
+    "bishops": "bishop",
+    "knights": "knight",
+    "pawns": "pawn"
+  },
+  "reviewStatus": "Private trial; owner review pending",
+  "origin": "New sequence · editorial trial",
+  "extraPhrases": [
+    "bishops",
+    "castles",
+    "horses",
+    "kings",
+    "knights",
+    "pawns",
+    "queens",
+    "rooks"
+  ]
+}
