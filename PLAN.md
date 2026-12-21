@@ -9,6 +9,8 @@
 - Replaced the three geometric Santa caps with one shared curved hat glyph, folded tip, rounded trim and connected pom-pom. Reused it at a smaller scale over the clock. Seasonal badge rules, names, counters and scoring are unchanged.
 - Validation: 404 unit/API checks, 19 direct-landing/selection browser checks, 32 existing play/onboarding/daily-score regressions, and 12 refined seasonal-notice cases pass. All 215 editions have 860 new current-UI phone/desktop correct/mixed playthroughs; the strict publication gate passes.
 - User approved deploying the complete update. Publishing the stable public landing pages and refined hats with the seasonal badges. Preserve intentional host redirects; after live verification, request indexing for the actual game routes. Prior production baseline: e629061.
+- Live release 10174c4 is deployed. All 15 checked assets match and all 12 phone/desktop game landings retain their route and canonical; Start still requires a confirmed selection. Google’s fresh smartphone live inspection now reports /world/ as its own canonical, successful fetch, and indexing allowed. World was added to Google’s priority crawl queue; actual indexing remains Google’s decision.
+- The first post-release CI run passed units, schema/database, content validation and 882 browser cases but failed three browser fixtures: two expected the removed pre-Start redirect, while one bypassed the picker during asynchronous startup. Updated the two expectations and used the actual home chooser for the saved-round scenario. All 31 selection/announcement checks pass together; no app or game-content change in this follow-up.
 
 
 ## December 20 — seasonal achievements release

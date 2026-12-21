@@ -68,7 +68,9 @@ test('a chosen player still starts directly without another trip through the cho
 });
 
 test('lost selection still gates a saved round and preserves its answers',async({page})=>{
- await fixture(page);await page.addInitScript(()=>localStorage.setItem('gofigure-how-to-play-seen-v1','seen'));await page.goto('/nature/');await page.evaluate(({day,games})=>GoFigureDailySelection.lock(day,games),{day:DAY,games:selected});await page.locator('#start').click();await expect(page.locator('.round')).toBeVisible();
+ await fixture(page);await page.addInitScript(()=>{localStorage.setItem('gofigure-how-to-play-seen-v1','seen');localStorage.setItem('gofigure-four-format-note-v1','done');});await page.goto('/');
+ for(const id of selected)await page.locator(`[data-pick="${id}"]`).click();await page.locator('#lock-four').click();
+ await page.getByRole('link',{name:'Play Nature & Science',exact:true}).click();await page.locator('#start').click();await expect(page.locator('.round')).toBeVisible();
  const saved=await page.evaluate(()=>{const key=Object.keys(localStorage).find(k=>k.startsWith('go-figure-nature-'));const raw=localStorage.getItem(key);localStorage.removeItem('gofigure-daily-four-v1:2026-12-14');return {key,raw};});expect(saved.key).toBeTruthy();
  await page.reload();await expect(page.locator('[data-pick="nature"]')).toHaveClass(/is-requested/);await expect(page.locator('.round')).toHaveCount(0);expect(await page.evaluate(key=>localStorage.getItem(key),saved.key)).toBe(saved.raw);
 });
