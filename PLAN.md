@@ -1,6 +1,26 @@
 # Go Figure roadmap
 
 
+## December 20 — Search Console redirects and Santa hat release
+
+- Both notification links open the same domain indexing report. Its four redirect examples are HTTP apex, HTTPS apex, HTTP www and the World route. The first three correctly lead to the HTTPS www homepage. Direct HTTP checks confirm all six canonical game URLs return 200 with their own canonical and no noindex. The legacy /country route correctly redirects to /world/.
+- A real live Google inspection of /world/ on December 20 reports the homepage as its user-declared canonical after rendering. The shared app immediately redirects an unselected visitor to /?choose=country; this also affects crawlers. Prepared a local fix: load selection quietly, keep a fresh game welcome at its own URL, and enforce selection when Start is clicked or a saved round is resumed. Unconfirmed selections no longer label the welcome For fun. No user-agent detection or crawler-only content.
+- Six-category phone/desktop checks cover route/canonical stability, no premature game_started event or saved round, selection before play, blocked account lookups and the existing locked-player path. Renewed current-UI browser binding passes all 860 dated game flows; source facts, question payloads and assigned dates are unchanged. Expected host redirects are preserved; no request to validate those intentional redirects was sent to Google.
+- Replaced the three geometric Santa caps with one shared curved hat glyph, folded tip, rounded trim and connected pom-pom. Reused it at a smaller scale over the clock. Seasonal badge rules, names, counters and scoring are unchanged.
+- Validation: 404 unit/API checks, 19 direct-landing/selection browser checks, 32 existing play/onboarding/daily-score regressions, and 12 refined seasonal-notice cases pass. All 215 editions have 860 new current-UI phone/desktop correct/mixed playthroughs; the strict publication gate passes.
+- User approved deploying the complete update. Publishing the stable public landing pages and refined hats with the seasonal badges. Preserve intentional host redirects; after live verification, request indexing for the actual game routes. Prior production baseline: e629061.
+
+
+## December 20 — seasonal achievements release
+
+- Added Santa’s Nice List for a verified game finish on Christmas Day and a hidden Santa’s Naughty List for an established player who misses the full Christmas Day. These are annual, using Pacific time. New arrivals after Christmas do not qualify for a missed-day badge; awards never appear before the day is over. A missed year remains earned if the player returns for a later Christmas.
+- Added two one-winner awards: Waiting up for Santa for the first verified finish on December 25, 2026, and Ball Drop 2027 for the first on January 1, 2027. Existing exclusive-award storage, transaction locks and the unique claim key prevent duplicate winners; deletion never reassigns an award. Exclusives stay out of unearned collections and lead their celebrations with event-specific copy.
+- A scored or For fun game counts at any score. Participation requires an accepted result during that Pacific day; late uploads cannot take the first-place claim or rewrite a missed-day determination. The reviewed and approved implementation uses a verified finish.
+- Four distinct SVGs use the existing palette and badge frames. Holidays has its own collection section. The existing celebration/acknowledgment, public-earned badge handling, rarity and XP paths are shared. No changes to puzzle scores, schedules or game content.
+- Validation: 404 unit/API checks, 70 focused collection/celebration browser cases and 19 seasonal database scenarios pass. Existing perfect-day, first-to-last and rarity database suites also pass (43 cases). Boundary checks include Pacific midnight, zero-point For fun finishes, repeat/second finishers, transaction rollback, deleted winners, late uploads, new arrivals, annual participation and idempotent historical backfill. No real accounts or scores were used.
+- After explicit release approval, applied the seasonal migration. The two private helpers and the statistics function retain service-only invoker permissions; exact function hashes match local tests. All 26 profiles and 612 existing results retain their before/after row digests, and no holiday counter or claim is awarded early. The preceding 215-game release is e629061 and GitHub run95 is green.
+
+
 ## December 20 — curated schedule and holiday release
 
 - Combined the 662 original drafts into the reviewed 269-game collection, then selected 215 games for local publication: World 10, Pop 28, History 27, Nature 24, NFL 72 and MLB 54. Deferred 55 older 2006–2016 franchise editions; retain only seven individually reviewed recognizable exceptions. Three donor editions are superseded by stronger holiday games. Originals and exact plain-English decisions remain available.

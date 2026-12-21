@@ -20,7 +20,7 @@ const defaultGameName = catalog.gameName || (baseball ? "MLB" : popCulture ? "Po
 const reviewLabel = reviewMode && ["World History", "History", "Nature & Science"].includes(catalog.reviewLabel) ? catalog.reviewLabel : null;
 const gameName = reviewLabel === "World History" ? "History" : reviewLabel || defaultGameName;
 const theme = window.GoFigureGames?.themeName?.(gameId, catalog.themeLabel || payload.theme || "") ?? (catalog.themeLabel || payload.theme || "");
-const forFun = () => !reviewMode && !!gameDate && window.GoFigureDailySelection && !window.GoFigureDailySelection.isScored(gameId,gameDate);
+const forFun = () => !reviewMode && !!gameDate && window.GoFigureDailySelection?.read(gameDate)?.locked && !window.GoFigureDailySelection.isScored(gameId,gameDate);
 const forFunNote = () => forFun() ? `<p class="message for-fun-note">For fun · Your daily total stays unchanged.</p>` : "";
 const showFootballBoardHints = football && !baseball && footballBoardUsesTeamHints(edition, theme);
 const entity = entityGame ? payload.entity : "country";
@@ -34,7 +34,16 @@ const puzzles = entityGame ? basePuzzles : [
   {...basePuzzles[3],type:"country-board",boardLimit:Math.min(basePuzzles[3].rows.length, Math.max(1, Math.trunc(Number(basePuzzles[3].boardLimit) || 7)))}
 ];
 const boardContextEnabled = !entityGame && !!puzzles[4]?.assistData && !!boardAssists;
-if (!reviewMode && window.GoFigureDailySelection && !(await window.GoFigureDailySelection.ensure(gameDate,{game:gameId}))) return;
+// Keep public landing pages readable at their own URLs. Selection is required
+// when starting or resuming play, rather than redirecting a fresh visit.
+if (!reviewMode && gameDate && window.GoFigureDailySelection) {
+  try { await window.GoFigureDailySelection.load(gameDate); } catch { /* Start still fails closed. */ }
+}
+async function requireDailySelection() {
+  const selection = window.GoFigureDailySelection;
+  if (reviewMode || !gameDate || !selection || selection.read(gameDate)?.locked) return true;
+  return selection.ensure(gameDate,{game:gameId});
+}
 const existingStorageKey = (baseball ? `go-figure-mlb-v${payload.revision || 1}-` : popCulture ? `go-figure-pop-v${payload.revision || 1}-` : football ? `go-figure-football-v${payload.revision || 1}-` : "go-figure-country-v5-") + edition + (!entityGame && payload.revision ? `-r${payload.revision}` : "");
 const storageKey = (boardAssistsEnabled ? "go-figure-assist-prototype-v3-" : "") + (window.GoFigureGames?.storageKey(gameId,edition,payload) || existingStorageKey);
 const previousCountryStorageKeys = ["go-figure-country-v4-","go-figure-country-v3-","go-figure-country-v2-","go-figure-country-v1-"].map(prefix=>prefix+edition);
@@ -201,6 +210,7 @@ function restore() {
   });
 }
 let state = restore();
+if (state && !(await requireDailySelection())) return;
 let cloudSubmission = null, cloudAlreadyCompleted=false;
 function recordCompletedGame() {
   if (reviewMode || !window.GoFigureHistory || !state || state.historyEligible === false || state.rounds.length !== 5 || state.rounds.some(round => !Number.isInteger(round.score))) return;
@@ -228,6 +238,7 @@ if (state && shareReferral && state.referralSource !== "scorecard") {
 }
 let feedback = "";
 async function startDailyGame() {
+  if (!(await requireDailySelection())) return;
   if(window.GoFigureSocialGameReady){await window.GoFigureSocialGameReady;if(cloudAlreadyCompleted)return;if(state?.index===5){show();return;}}
   state = fresh();
   state.historyEligible = !reviewMode;
