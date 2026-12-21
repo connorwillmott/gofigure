@@ -3,6 +3,11 @@
   "framework": null,
   "redirects": [
     {
+      "source": "/tests/fill-board",
+      "destination": "/tests/fill-board/",
+      "permanent": false
+    },
+    {
       "source": "/country",
       "destination": "/world/",
       "permanent": true
@@ -30,6 +35,15 @@
     }
   },
   "headers": [
+    {
+      "source": "/tests/fill-board/:path*",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ]
+    },
     {
       "source": "/(.*)",
       "headers": [
