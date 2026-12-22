@@ -77,7 +77,7 @@
    if(pending)view='shop';else{view=quote&&e.code!=='store_paused'?'preview':'shop';try{const latest=await social.api('avatar-store');if(owner!==account||social.user?.id!==account)return;state=latest;}catch{}}render();announce(message);
   }
  }
- function announceReceipt(){announce(receipt.items.map(i=>all.get(i.id).name+(i.shiny?' · Shiny':'')).join(', ')+'. '+fmt(state.wallet.available)+' XP available.');}
+ function announceReceipt(){window.dispatchEvent(new CustomEvent('gf-avatar-pack-revealed'));announce(receipt.items.map(i=>all.get(i.id).name+(i.shiny?' · Shiny':'')).join(', ')+'. '+fmt(state.wallet.available)+' XP available.');}
  function reveal(){if(view!=='opening')return;clearTimeout(timer);view='results';history.replaceState(null,'','#results');render();announceReceipt();host.querySelector('h2')?.focus({preventScroll:true});}
  async function equip(id,shiny){
   if(busy)return;const account=owner;busy=true;message='';render();

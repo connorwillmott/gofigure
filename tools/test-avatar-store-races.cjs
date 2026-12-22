@@ -22,6 +22,21 @@ async function run({Client,config}){
   await check('a concurrent catalog release invalidates the old preview atomically',async()=>{const a=await player(),q=await quote(one,a),pid=await lockWait(two);await admin.query('begin');await admin.query("update gf_private.avatar_catalog set title=title where id='good-egg'");const pending=buy(two,a,q).then(v=>({value:v}),e=>({error:e}));await blocked(pid);await admin.query('commit');assert.match((await pending).error.message,/store_quote_stale/);assert.equal((await state(a)).wallet.spent,0);});
   await check('deletion locks beat an opening already waiting on the profile',async()=>{const version=(await admin.query('select catalog_version from gf_private.avatar_store_settings')).rows[0].catalog_version,a=await player(),q=await quote(one,a,'common',version),pid=await lockWait(two);await admin.query('begin');await rpc(admin,'gf_avatar_delete_state',[a,true]);const pending=buy(two,a,q).then(v=>({value:v}),e=>({error:e}));await blocked(pid);await admin.query('commit');assert.match((await pending).error.message,/avatar_locked/);assert.equal((await state(a)).wallet.spent,0);});
   await check('two devices claim at most one store announcement',async()=>{const a=await player(),r=await Promise.all([rpc(one,'gf_avatar_store_notice',[a,'claim']),rpc(two,'gf_avatar_store_notice',[a,'claim'])]);assert.equal(r.filter(x=>x.claimed).length,1);assert.equal((await state(a)).wallet.spent,0);});
+  await check('competing shiny openings award exactly one first-ever badge and roll back failed claims',async()=>{
+   await admin.query("delete from gf_private.unique_achievement_claims where achievement='first-glimmer';create function gf_private.force_race_shiny()returns trigger language plpgsql as $$begin new.shiny:=true;return new;end$$;create trigger force_race_shiny before insert on gf_private.avatar_inventory for each row execute function gf_private.force_race_shiny();");
+   try{
+    const version=(await admin.query('select catalog_version from gf_private.avatar_store_settings')).rows[0].catalog_version,a=await player(),b=await player();
+    const qa=await quote(one,a,'rare',version),qb=await quote(two,b,'rare',version),pid=await lockWait(two);
+    await one.query('begin');await buy(one,a,qa);
+    const pending=buy(two,b,qb).then(v=>({value:v}),e=>({error:e}));await blocked(pid);
+    await one.query('rollback');const confirmed=await pending;assert.ok(confirmed.value);assert.equal(confirmed.error,undefined);
+    const claims=(await admin.query("select user_id from gf_private.unique_achievement_claims where achievement='first-glimmer'")).rows;assert.deepEqual(claims,[{user_id:b}]);
+    await buy(one,a,qa);
+    assert.equal((await rpc(one,'gf_achievement_stats',[a])).firstShinyAvatar,0);assert.equal((await rpc(two,'gf_achievement_stats',[b])).firstShinyAvatar,1);
+    assert.equal((await rpc(one,'gf_achievement_stats',[a])).shinyAvatars,3);assert.equal((await rpc(two,'gf_achievement_stats',[b])).shinyAvatars,3);
+    assert.equal((await state(a)).wallet.spent,200);assert.equal((await state(b)).wallet.spent,200);
+   }finally{await one.query('rollback');await admin.query('drop trigger force_race_shiny on gf_private.avatar_inventory;drop function gf_private.force_race_shiny()');}
+  });
   console.log(`PASS ${cases} real PostgreSQL multi-connection scenarios; all data local.`);return cases;
  }finally{for(const c of clients)await c.end();await admin.end();}
 }

@@ -68,3 +68,20 @@ PGlite serializes its connections. A separate PostgreSQL 17.12 runner passed sev
 For future avatars, append artwork and unique IDs in the shared renderer and a new catalog migration. Existing IDs and rarity tiers are immutable. Catalog mutations automatically advance the version and invalidate old previews; ship the matching client version. Keep receipts, ownership and lifetime XP unchanged. Add the new artwork before opening the updated catalog to purchases. No automatic reset when a collection is complete.
 
 The hosted migration version is `20261222163734`, matching the repository filename. Security advisors report no new warnings: the private service-only tables intentionally have RLS with no browser policies. Performance advisors show no new unindexed foreign keys. Existing unrelated advisories are unchanged.
+
+## Collection achievements
+
+| Badge | Unlocks |
+| --- | --- |
+| First Glimmer | First player to unlock a shiny, once globally |
+| That’s Shiny | Any shiny avatar |
+| Common Collection | 1, 5, 10, 18 distinct Common avatars |
+| Uncommon Collection | 1, 3, 6, 12 distinct Uncommon avatars |
+| Rare Collection | 1, 3, 5, 8 distinct Rare avatars |
+| Legendary Collection | 1, 2, 4 distinct Legendary avatars |
+
+Counts come from confirmed private inventory. Starter pictures are excluded, and a shiny is one owned avatar in its original rarity. Collection badges do not award XP: spending XP cannot create new XP. Existing purchases count immediately after the migration is applied. First Glimmer backfills to the earliest existing shiny; exact-time ties use stable receipt/account/avatar IDs. A deleted winner's unique claim stays reserved.
+
+The new migration adds a claim trigger and inventory counters, preserving the existing server-only permissions and all old statistics. Opening, receipt, odds, prices and wallet logic stay unchanged. Profile/public badges use the shared renderer, tiers, privacy settings and notice acknowledgments. A store notice waits until the card reveal finishes and respects Reduce Motion. Apply the new migration before deploying the versioned achievement assets. The approved hosted migration is `20261222195040_avatar_collection_achievements`; a rolled-back deployment check verified counts, one-charge retries and unchanged lifetime XP without retaining a test account or purchase.
+
+`npm run test:avatar-store-db` now also runs `tests/avatar-collection-db.test.cjs`; the store browser configuration includes the dedicated achievement flows. The optional real-PostgreSQL runner has an eighth independent-connection scenario for first-shiny claim competition and transaction rollback. Review images: `outputs/avatar-achievements/first-shiny-390.png` and `collection-1280.png`.

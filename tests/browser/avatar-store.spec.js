@@ -1,6 +1,8 @@
 const {test,expect}=require('@playwright/test');
 test.skip(({baseURL})=>!String(baseURL).endsWith(':8771'),'Use playwright.avatar-store.config.js for isolated store accounts.');
 async function login(page,email='alex@example.invalid'){
+ // Exercise purchases separately from the dedicated earned-badge celebrations.
+ await page.route('**/api/social?action=achievements',r=>r.fulfill({json:{}}));
  await page.route(/posthog\.com/,r=>r.abort());await page.goto('/profile/');
  await page.getByLabel('Email',{exact:true}).fill(email);await page.getByRole('button',{name:'Send a code',exact:true}).click();await page.getByLabel('Sign-in code',{exact:true}).fill('123456');await page.getByRole('button',{name:'Sign in',exact:true}).click();await expect(page.locator('.avatar-store-entry')).toBeVisible();
 }
