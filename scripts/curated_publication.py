@@ -19,7 +19,7 @@ ROOT = Path(__file__).resolve().parents[1]
 BASE = 'content/curated-2026-12-20-publication'
 PLAN = BASE + '/release.json'
 GAMES = ('country', 'pop', 'history', 'nature', 'nfl', 'mlb')
-AUXILIARY_ASSETS = ('dist/history.js','dist/social.js','dist/nfl/catalog.js','dist/mlb/catalog.js','lib/social/catalog.js')
+AUXILIARY_ASSETS = ('dist/history.js','dist/social.js','dist/nfl/catalog.js','dist/mlb/catalog.js','lib/social/catalog.js','dist/answer-catalogs.js')
 
 
 def encoded(value):

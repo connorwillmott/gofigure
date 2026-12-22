@@ -7,7 +7,7 @@ const base='http://127.0.0.1:'+Number(process.env.PORT||4322),out=path.join(__di
 const mode=process.env.GF60_MODE||'correct',keys=process.env.GF60_KEYS?.split(','),groups=process.env.GF60_GAMES?.split(',');
 const items=c.entries().filter(x=>(!keys||keys.includes(x.key))&&(!groups||groups.includes(x.group)));
 const viewports=process.env.GF60_VIEWS==='phone'?[{width:390,height:760}]:process.env.GF60_VIEWS==='desktop'?[{width:1280,height:900}]:[{width:390,height:760},{width:1280,height:900}];
-const assetHashes=Object.fromEntries(['dist/history.js','dist/social.js','dist/nfl/catalog.js','dist/mlb/catalog.js','lib/social/catalog.js'].map(f=>[f,c.digest(fs.readFileSync(path.join(c.root,f)))]));
+const assetHashes=Object.fromEntries(['dist/history.js','dist/social.js','dist/nfl/catalog.js','dist/mlb/catalog.js','lib/social/catalog.js','dist/answer-catalogs.js'].map(f=>[f,c.digest(fs.readFileSync(path.join(c.root,f)))]));
 const report={started:new Date().toISOString(),catalogMode:'dated-public',harnessHash:c.digest(fs.readFileSync(__filename)),assetHashes,uiHash:c.uiHash(),mode,results:[],failures:[]};
 const literal=s=>new RegExp('^'+s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'$');
 async function overflow(page,round){expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'page overflow Q'+round).toBe(true);expect(await page.locator('#game .row').evaluateAll(nodes=>nodes.every(n=>n.scrollWidth<=n.clientWidth+1)),'row overflow Q'+round).toBe(true);}
@@ -59,7 +59,7 @@ async function complete(page,item,viewport){
    const hits=mode==='mixed'?3:5;
    for(let j=0;j<hits;j++){
     const target=inputFor(q.rows[j][1],pool,item.game,payload,j===1);await input.fill(target.value);
-    if(j===2&&c.text.boardSuggestionMode(pool,q.boardLimit,q.suggestions??true)!=='recall'){
+    if(j===2&&c.text.boardSuggestionMode(pool,q.boardLimit,c.answers.enabled(payload,item.game)?'browse':q.suggestions??true)!=='recall'){
      const option=page.locator('[data-country-name="'+encodeURIComponent(target.entry.name)+'"]');await expect(option).toBeVisible();await option.click();tapChecked=true;
     }else{await input.press('Enter');if(target.prefix)prefixChecked=true;}
     if(j===0){await input.fill(target.value);await input.press('Enter');await expect(page.locator('#guess-help')).toContainText('4 guesses left');duplicatesChecked=true;}

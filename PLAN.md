@@ -1,5 +1,12 @@
 # Go Figure roadmap
 
+## December 22 — Expanded autocomplete release
+
+- Owner approved deploying autocomplete separately from the avatar-store prototype. Broad input pools cover all 41 upcoming Pop Culture and 26 upcoming Nature & Science boards from December22. Original question data, aliases, scoring, saves, schedules and submission fingerprints remain unchanged.
+- Early suggestions replace the small-catalog suppression only for these reviewed editions. Blank input stays blank; taps submit once, unique partial names submit on Enter, and uncertain spelling, duplicates and ambiguous terms do not consume guesses.
+- Four dated-public phone/desktop browser checks pass for today’s Bond and Big Cats editions, including real misses, typo suggestions, clarification, completion, review, reload and sharing. All 860 dated-public correct/mixed phone/desktop catalog flows pass, as do 89 focused browser regressions, 408 unit/API checks, 30 publication tests, source catalog/calendar checks and the strict publication gate. Current UI receipts are renewed without changing any source facts or dates. The new input asset is included in the existing publication runtime pins and the regression harness uses the same expanded catalog.
+- Avatar-store code, tests and review documents are excluded from this release. No authentication, database, lifetime XP or live score changes.
+
 
 ## December 20 — Search Console redirects and Santa hat release
 

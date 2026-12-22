@@ -81,6 +81,8 @@ function resolveCatalogGuess(value,catalog,askForDetail){return catalogGuessResu
 // A small topic bank is spelling help, never a menu of the winning answers.
 // Broad country/player catalogs retain the familiar early autocomplete.
 function boardSuggestionMode(catalog, boardSize, enabled = true) {
+  // An editorially expanded candidate pool can opt into early autocomplete.
+  if (enabled === "browse") return "browse";
   const size = new Set(catalog.map(item => normalize(item.name))).size;
   if (!enabled || (size <= 60 && size <= boardSize * 2)) return "recall";
   return enabled === "spelling" || size <= 60 ? "spelling" : "browse";

@@ -522,7 +522,11 @@ for (const [alias, target] of Object.entries(payload.aliases || {})) {
   const key = normalize(target);
   footballAliasesByName.set(key, [...(footballAliasesByName.get(key) || []), alias]);
 }
-const footballGuessCatalog = entityGame ? payload.guessNames.map(name => ({name, code: "", flag: "", aliases: footballAliasesByName.get(normalize(name)) || [], literalAliases: Object.entries(payload.literalAliases || {}).filter(([,target])=>normalize(target)===normalize(name)).map(([alias])=>alias)})) : [];
+// Expand the input catalog, never the payload: existing saves and server-scored
+// board identities must retain their original question data and fingerprint.
+const expandedBoardCatalog = !!window.GoFigureAnswerCatalogs?.enabled(payload,gameId);
+const boardGuessNames = expandedBoardCatalog ? window.GoFigureAnswerCatalogs.namesFor(payload,gameId) : payload.guessNames;
+const footballGuessCatalog = entityGame ? boardGuessNames.map(name => ({name, code: "", flag: "", aliases: footballAliasesByName.get(normalize(name)) || [], literalAliases: Object.entries(payload.literalAliases || {}).filter(([,target])=>normalize(target)===normalize(name)).map(([alias])=>alias)})) : [];
 const footballNames = new Set(footballGuessCatalog.map(({name}) => normalize(name)));
 const footballSurnames = new Map();
 if (entity === "player") {
@@ -553,8 +557,9 @@ function boardReport(puzzle, round) {
   return `You found ${(round.hits || []).length} of ${puzzle.boardLimit} ${entities} on the board.${(boardAssistsEnabled || boardContextEnabled) && round.lastMissFeedback ? ` Last guess: ${round.lastMissFeedback}` : ""}`;
 }
 function boardHasSuggestions(puzzle) {
-  return boardSuggestionMode(entityGame ? footballGuessCatalog : countryCatalog, puzzle.boardLimit, puzzle.suggestions ?? true) !== "recall";
+  return boardSuggestionMode(entityGame ? footballGuessCatalog : countryCatalog, puzzle.boardLimit, boardSuggestionSetting(puzzle)) !== "recall";
 }
+function boardSuggestionSetting(puzzle) { return expandedBoardCatalog ? "browse" : puzzle.suggestions ?? true; }
 function countryGuessView(status, remaining) {
   const suggestions = boardHasSuggestions(puzzles[state.index]);
   return `<form id="country-guess-form" autocomplete="off">
@@ -1107,7 +1112,7 @@ function show(focus, answerHaptic, questionTransition = false) {
       input.addEventListener("input", () => {
         delete input.dataset.countryCode;
         if (!suggestions) { closeSuggestions(); return; }
-        const matches = boardSuggestions(input.value, entityGame ? footballGuessCatalog : countryCatalog, puzzle.boardLimit, puzzle.suggestions ?? true, puzzle.askForDetail);
+        const matches = boardSuggestions(input.value, entityGame ? footballGuessCatalog : countryCatalog, puzzle.boardLimit, boardSuggestionSetting(puzzle), puzzle.askForDetail);
         list.innerHTML = matches.map((country, index) => `<li id="country-suggestion-${index}" role="option" aria-selected="false" data-country-suggestion="${index}" data-country-code="${country.code}" data-country-name="${encodeURIComponent(country.name)}"><span aria-hidden="true">${country.flag}</span> ${country.name}</li>`).join("");
         list.hidden = matches.length === 0;
         input.setAttribute("aria-expanded", String(matches.length > 0));
