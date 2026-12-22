@@ -1,0 +1,27 @@
+<!doctype html><html lang="en">
+<head>
+<meta charset=utf-8>
+<meta name=viewport content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; connect-src 'none'">
+<title>Go Figure • Avatar packs</title>
+
+<link rel="stylesheet" href="store.css">
+<link rel="stylesheet" href="game-menu.css">
+<link rel="stylesheet" href="friends/friends.css">
+<link rel="stylesheet" href="achievements.css">
+<link rel="stylesheet" href="players.css">
+<link rel="stylesheet" href="guest-scores.css">
+<link rel="stylesheet" href="avatars.css">
+<link rel="stylesheet" href="theme.css">
+<meta name="robots" content="noindex,nofollow">
+</head>
+<body class="game-hub">
+<header class="hub-mast hub-shell"><a class="hub-brand" href="/">Go Figure</a><a href="/">Today’s games</a></header>
+<main class="hub-shell friends-shell profile-shell"><div class="friends-heading"><h1>Your profile</h1><button id="account-button" type="button" hidden>Account</button></div><p id="friends-status" role="status" aria-live="polite"></p><section id="friends-content" aria-label="Avatar store demo"></section></main>
+<div id="ledger" class="vh" role="status" aria-live="polite" aria-atomic="true"></div>
+<dialog id="offline"><p>Today’s games are outside this offline demo.</p><form method="dialog"><button>Back to demo</button></form></dialog>
+<script src="avatars.js"></script>
+<script src="packs.js"></script>
+<script src="store.js"></script>
+</body>
+</html>

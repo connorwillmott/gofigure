@@ -1,0 +1,205 @@
+.game-hub{--yellow:var(--accent)}
+
+
+
+
+
+.game-hub .top{position:static;background:var(--paper)}
+
+.game-hub .profile-nav{align-items:center;flex-wrap:wrap;border-width:0 0 1px;margin:0}
+
+.game-hub .profile-nav button{flex:none;box-shadow:none}
+
+.game-hub .profile-nav .is-selected{font-weight:750}
+
+.game-hub .wallet{background:none;padding:0 0 14px;border-bottom:1px solid #2339bd55;gap:12px;justify-content:space-between}
+
+.game-hub .purse{flex:none;outline:none;box-shadow:none;border-radius:0;gap:8px;padding:7px 10px;min-height:60px}
+
+.purse strong,.purse small,.debit,.tag,.cards .back i,.game-hub h1,.game-hub h2,.game-hub .goal,.game-hub .wrap small{font-family:inherit}
+
+.game-hub .purse small{font-size:12px;font-weight:650;letter-spacing:0;text-transform:none}
+
+.game-hub .purse strong{font-size:26px;font-weight:800;letter-spacing:-.4px}
+
+.game-hub .purse svg{width:36px}
+.game-hub .debit{font-size:14px}
+
+.game-hub .career{gap:7px;line-height:1.25}
+.game-hub .career small{font-size:12px}
+.game-hub .career .gf-avatar{width:38px;height:38px}
+
+.game-hub .wrap{padding:18px 0 0}
+
+.wrap h1,.wrap .center h1{font-size:25px;line-height:1.15;letter-spacing:-.4px;font-weight:750}
+
+.wrap h2,.wrap .offer h2{font-size:18px;margin:0;line-height:1.2}
+
+.wrap .lead,.wrap .offer p{margin:5px 0 10px;font-size:14px}
+
+.wrap .offer{border:0;border-bottom:1px solid #2339bd55;margin:0;padding:13px 0;box-shadow:none;grid-template-columns:63px minmax(0,1fr);gap:16px}
+
+.wrap .offer p{margin:3px 0 7px;font-size:13px}
+
+.wrap .offer .foil{margin:auto;width:53px;height:71px}
+
+.wrap .offer button,.wrap .buy{box-shadow:none}
+
+.wrap .link,.wrap footer button{background:none;border:none;padding:5px 0;text-underline-offset:4px;font-size:14px;min-height:44px}
+
+.wrap footer{gap:10px}
+.wrap footer button{font-size:13px}
+
+.wrap .tiers{margin:14px 0}
+
+.wrap .boost label{display:flex;margin:0;line-height:1.3}
+
+.wrap .boost input,.wrap .sample input{margin:0 7px 0 0;width:20px;min-height:20px;height:20px;padding:0}
+
+.wrap .sample{display:flex;align-items:center;justify-content:center;font-size:13px;min-height:40px;margin:0 0 5px}
+
+.wrap .center .compact{margin:0 0 12px 5px}
+
+.wrap .compact b{font-size:13px}
+
+.wrap .center .preview{margin:10px auto 4px}
+
+.wrap .cards button{font-size:13px;padding:10px 2px;gap:7px;line-height:1.25}
+
+.wrap .cards .gf-avatar{width:min(20vw,90px);height:min(20vw,90px)}
+
+.wrap .cards .tag{padding:3px;font-size:11px}
+
+.wrap .cards small{font-size:12px}
+
+.wrap .avatar-grid button{background:transparent;line-height:1.25;font-size:12px;padding-inline:1px;overflow-wrap:anywhere}
+
+.wrap .avatar-grid button[aria-pressed=true]{background:#ffd34b55}
+
+.wrap .avatar-grid button:disabled{opacity:1;color:#404b81}
+
+.wrap .avatar-grid button:disabled .gf-avatar{opacity:.5}
+
+.wrap .avatar-grid small{font-size:11px}
+
+.wrap .avatar-grid{margin:10px 0 22px}
+
+.friends-panel :is(button,summary,input):focus-visible,.hub-brand:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+
+.hub-brand:focus-visible{outline-color:var(--accent)}
+
+.wrap .profile{padding:0}
+.profile .buy{margin-top:16px}
+
+.wrap .profile-identity p{margin:4px 0;font-size:14px}
+
+.profile-identity .avatar-edit-button{padding:0;background:none;border:0}
+
+.game-hub .profile-identity h1{font-size:30px}
+
+.wrap .bonus{font-size:13px}
+.wrap .goal{font-variant-numeric:tabular-nums}
+
+.wrap .center .boost:has(:disabled){color:#630449}
+
+.game-hub .wrap button:disabled{opacity:1;cursor:default}
+
+@media(min-width:720px){.wrap .offer{grid-template-columns:86px 1fr}
+.wrap .offer>div:last-child{display:grid;align-items:center;grid-template-columns:1fr 200px;gap:3px 10px}
+.wrap .offer button{grid-area:1/2/3/3}
+.wrap .offer p{margin:0;font-size:15px}
+.wrap .offer h2{align-self:end;font-size:21px}
+.wrap .offer p{align-self:start}
+.wrap .center,.wrap:has(.cards){max-width:530px;margin:auto}
+.wrap .avatar-grid{grid-template-columns:repeat(6,1fr)}
+}
+
+@media(max-width:365px){.game-hub .wallet{gap:5px}
+.career .gf-avatar,.game-hub .coinArea{display:none}
+.game-hub .career .gf-avatar{display:none}
+.wrap .offer{grid-template-columns:50px 1fr;gap:10px}
+}
+
+
+.game-hub .wallet{color:var(--ink)}
+
+.game-hub .profile-nav .is-selected{font-weight:500}
+
+.wrap .slot button{background:var(--paper)}
+
+.wrap .slot button[aria-pressed=true]{background:var(--accent)}
+
+.wrap .slot button:focus-visible{outline-offset:0}
+
+.top .profile-identity+.profile-nav{margin-top:18px}
+
+.top .profile-identity h1{font-weight:700}
+
+.game-hub .profile-identity .avatar-edit-button{line-height:1.3}
+
+.wrap .offer:first-of-type{margin-top:7px}
+
+.wrap .offer{padding:11px 0}
+
+.wrap .sample input{flex:none}
+
+.wrap .cards button{min-height:205px}
+
+.game-hub .wrap .boost label{cursor:pointer}
+
+.wrap .tiers .wild table,.wrap .tiers .wild td{font-size:13px}
+
+.wrap .tiers .wild th{font-size:12px}
+
+@media(min-width:651px){.game-hub .profile-identity h1{font-size:34px}
+}
+
+@media(max-width:360px){.wrap .tiers .wild th,.wrap .tiers .wild td{font-size:11px}
+}
+
+
+
+#ledger{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+
+#offline{background:var(--paper);color:var(--ink);border:1px solid;max-width:300px}
+
+#offline::backdrop{background:#101e6580}
+
+.game-hub .friends-scope{position:relative;flex-wrap:wrap}
+
+.game-hub .friends-scope:after{content:'Demo';font-size:12px;position:absolute;right:0;align-self:center}
+
+.game-hub .friends-scope button{line-height:1.3;background:none}
+
+.game-hub .top .wallet{padding-bottom:14px}
+
+.wrap .offer h2{font-size:18px;font-weight:750}
+
+.wrap .offer p{font-size:13px;line-height:1.35}
+
+.wrap .offer .foil{box-shadow:none;transform:rotate(-4deg)}
+
+
+.wrap .offer{gap:10px;padding-block:10px}
+
+.wrap .offer button:disabled{padding-inline:3px;font-size:14px}
+
+.wrap .offer:first-of-type{margin-top:3px}
+
+.game-hub .wrap{padding-top:16px}
+
+.wrap h1,.wrap .center h1{font:700 25px/1.2 "Avenir Next","Helvetica Neue",Arial,sans-serif;letter-spacing:normal}
+
+.game-hub .purse strong{font-size:24px;font-weight:700}
+
+.game-hub .purse{padding:6px 10px;min-height:56px}
+
+.game-hub .top .profile-identity{border:none;padding-bottom:0}
+
+.wrap .boost{margin-bottom:14px}
+
+.wrap .link:hover,.wrap footer button:hover,.wrap .avatar-grid button:hover,.wrap .slot button:hover{color:var(--ink);background:#ffd34b55}
+
+@media(max-width:370px){.game-hub .friends-scope:after{display:none}
+.game-hub .friends-scope{gap:12px;padding-right:0}
+}
