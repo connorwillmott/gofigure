@@ -84,6 +84,7 @@ jobs:
           node tools/test-seasonal-achievements-db.cjs
           node tools/test-leaderboard-round-achievements-db.cjs
           node tools/test-avatars-db.cjs
+          npm run test:avatar-store-db
           node tools/test-avatar-notice-db.cjs
           node tools/test-player-summary-db.cjs
           node tools/test-global-days-db.cjs
@@ -93,6 +94,9 @@ jobs:
         run: npx playwright install --with-deps chromium
       - name: Run full browser session tests
         run: npm run test:browser
+      - name: Check avatar-store purchases with isolated accounts
+        if: ${{ !cancelled() && steps.browser-install.outcome == 'success' }}
+        run: npm run test:avatar-store-browser
       - name: Play reviewed handoff editions through dated public catalogs
         if: ${{ !cancelled() && steps.browser-install.outcome == 'success' }}
         run: GF60_BROWSER=chromium node tools/test-gofigure60.cjs

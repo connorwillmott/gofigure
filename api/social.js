@@ -49,7 +49,23 @@ function createHandler({env=process.env,backend=service,now=()=>new Date(),catal
    if(!data||Array.isArray(data)||typeof data!=='object'||Buffer.byteLength(JSON.stringify(data))>bodyLimit)fail('Invalid request.');
    const query=new URL(req.url,'http://localhost').searchParams,action=query.get('action'),today=games.pacificDate(now());
    let result;
-   if(action==='avatar'&&['GET','POST'].includes(req.method)){
+   if(['avatar-store-notice','avatar-store-visit'].includes(action)){
+    if(env.GOFIGURE_AVATAR_STORE_ENABLED!=='true')fail('The avatar store is not open yet.',404);
+    if(action==='avatar-store-visit'?req.method!=='POST':!['GET','POST'].includes(req.method))fail('Method not allowed.',405);
+    if(Object.keys(data).length)fail('Invalid store request.');
+    result=action==='avatar-store-visit'?await api.avatarStoreVisit(user.id):await api.avatarStoreNotice(user.id,req.method==='POST');
+   }else if(['avatar-store','avatar-store-quote','avatar-store-purchase','avatar-store-equip'].includes(action)){
+    if(env.GOFIGURE_AVATAR_STORE_ENABLED!=='true')fail('The avatar store is not open yet.',404);
+    const operation={'avatar-store':'state','avatar-store-quote':'quote','avatar-store-purchase':'purchase','avatar-store-equip':'equip'}[action];
+    if(req.method!==(operation==='state'?'GET':'POST'))fail('Method not allowed.',405);
+    const choice=operation==='state'?null:require('../lib/social/avatar-store').input(operation,data);
+    // Refresh through the existing verified profile calculation, never browser XP.
+    // A receipt retry can then return the old drop with the current wallet balance.
+    const settings=await api.players(user.id,'settings');
+    const raw=await api.players(user.id,'profile',{id:settings.playerId});
+    await api.players(user.id,'experience',{id:settings.playerId,xp:players.experience(raw.stats,raw.earned).xp});
+    result=operation==='state'?await api.avatarStoreState(user.id):operation==='quote'?await api.avatarStoreQuote(user.id,choice):operation==='purchase'?await api.avatarStorePurchase(user.id,choice):await api.saveStoreAvatar(user.id,choice);
+   }else if(action==='avatar'&&['GET','POST'].includes(req.method)){
     result=req.method==='GET'?await api.avatarSettings(user.id):await api.saveAvatar(user.id,require('../lib/social/avatars').input(data));
    }else if(action==='avatar-notice'&&['GET','POST'].includes(req.method)){
     result=await api.avatarNotice(user.id,req.method==='POST',today);
@@ -162,7 +178,7 @@ function createHandler({env=process.env,backend=service,now=()=>new Date(),catal
     const r=catalog(query.get('game'),today);result={id:r.id,edition:r.edition,date:r.date,contentHash:r.hash};
    }else fail('Not found.',404);
    res.statusCode=200;res.end(JSON.stringify(result));
-  }catch(error){res.statusCode=error.status||503;res.end(JSON.stringify({error:error.status?error.message:'Could not connect. Try again.'}));}
+  }catch(error){res.statusCode=error.status||503;res.end(JSON.stringify({error:error.status?error.message:'Could not connect. Try again.',...(/^store_[a-z_]+$/.test(error.code||'')?{code:error.code}:{})}));}
  };
 }
 module.exports=createHandler();module.exports.createHandler=createHandler;

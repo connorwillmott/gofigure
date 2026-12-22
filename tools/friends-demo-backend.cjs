@@ -2,7 +2,7 @@
 const {PGlite}=require('@electric-sql/pglite'),fs=require('node:fs'),path=require('node:path');
 const crypto=require('node:crypto');
 const A='10000000-0000-4000-8000-000000000001',B='10000000-0000-4000-8000-000000000002';
-async function demoBackend(){
+async function demoBackend({avatarStore=false}={}){
  const db=new PGlite(),root=path.resolve(__dirname,'..'),sessions=new Map(),photos=new Map();
  await db.exec(`create role anon;create role authenticated;create role service_role bypassrls;create schema auth;
  create table auth.users(id uuid primary key,email text,email_confirmed_at timestamptz,is_anonymous boolean,banned_until timestamptz,created_at timestamptz default now());
@@ -28,9 +28,21 @@ async function demoBackend(){
   const rpc=async(name,args)=>{try{return {data:(await db.query('select public.'+name+'('+Object.keys(args).map((k,i)=>k+'=> $'+(i+1)).join(',')+') as value',Object.values(args))).rows[0].value};}catch(error){return {error};}};
  const storage={from:()=>({list:async(prefix,{limit=100,offset=0}={})=>({data:[...photos.keys()].filter(k=>k.startsWith(prefix+'/')).slice(offset,offset+limit).map(k=>({name:k.slice(prefix.length+1)}))}),upload:async(key,bytes)=>{photos.set(key,bytes);return {};},remove:async(keys)=>{for(const key of keys)photos.delete(key);return {};},createSignedUrls:async keys=>({data:keys.map(key=>({path:key,signedUrl:'/demo-avatars/'+key}))})})};
  const avatars=require('../lib/social/avatars').avatarService({rpc,storage});
+ if(avatarStore){
+  await db.exec('update gf_private.avatar_store_settings set purchases_enabled=true');
+  await db.query('insert into gf_private.player_experience(user_id,xp)values($1,1080)on conflict(user_id)do update set xp=1080',[A]);
+  // A fictional, disclosed shiny fixture for visual review; no production roll
+  // controls exist. Its receipt, owned item and cost stay internally consistent.
+  await db.query('insert into gf_private.player_experience(user_id,xp)values($1,1080)on conflict(user_id)do update set xp=1080',[B]);
+  const q=(await rpc('gf_avatar_store_quote',{p_actor:B,p_pack:'common',p_avatar:null,p_version:1})).data;
+  const r=(await rpc('gf_avatar_store_purchase',{p_actor:B,p_quote:q.id})).data;
+  await db.query('update gf_private.avatar_inventory set shiny=true where user_id=$1 and avatar_id=$2',[B,r.receipt.items[0].id]);
+  await db.query("update gf_private.avatar_purchases set items=jsonb_set(items,'{0,shiny}','true')where quote_id=$1",[q.id]);
+ }
  for(const [id,,]of demoPeople){const p=(await db.query('select public.gf_avatar_preferences($1) as value',[id])).rows[0].value;await avatars.saveAvatar(id,{kind:'preset',id:id===B?'lucky-duck':id.endsWith('3')?'space-cadet':'good-egg',version:p.version});}
  const backend=()=>({
   ...avatars,
+  ...require('../lib/social/avatar-store').avatarStoreService({rpc}),
   async user(token){const u=sessions.get(token);if(!u)throw Object.assign(Error('Please sign in again.'),{status:401});return u;},
   async call(actor,action,data={}){try{return await db.transaction(async tx=>{await tx.exec('set local role service_role');return (await tx.query('select public.gf_social($1,$2,$3::jsonb) as value',[actor,action,JSON.stringify(data)])).rows[0].value;});}catch(error){throw Object.assign(Error(error.message.split('\n')[0]),{status:error.message.includes('conflict')?409:400});}},
   async dailySelection(actor,date,games=null){return (await db.query('select public.gf_daily_selection($1,$2,$3) as value',[actor,date,games])).rows[0].value;},

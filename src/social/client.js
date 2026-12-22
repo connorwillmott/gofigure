@@ -29,7 +29,7 @@ const api=async(action,{method='GET',data,query={}}={})=>observedRequest(action,
  const response=await fetch('/api/social?'+new URLSearchParams({action,...query}),{method,headers:{Authorization:'Bearer '+sessionData.session.access_token,'Content-Type':'application/json'},body:data===undefined?undefined:JSON.stringify(data),signal:AbortSignal.timeout(15000)});
  const result=await response.json();
  if(gen!==generation)throw Error('Account changed. Please try again.');
- if(!response.ok)throw Object.assign(Error(result.error||'Could not connect.'),{status:response.status});return result;
+ if(!response.ok)throw Object.assign(Error(result.error||'Could not connect.'),{status:response.status,...(typeof result.code==='string'?{code:result.code}:{})});return result;
 },data?.game&&['country','pop','history','nature','nfl','mlb'].includes(data.game)?{game_id:data.game}:{});
 function transcript(state){
  if(state?.scoringVersion!==2||!Array.isArray(state.rounds)||state.rounds.length!==5||!state.rounds.every(r=>r&&Number.isInteger(r.score)))return null;

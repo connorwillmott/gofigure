@@ -1,0 +1,70 @@
+# Avatar store — local production preparation
+
+Status: approved for production release on December 22. Based on main `a61205b53e3248720b144e294e1820c871e0d66e`.
+
+The user approved production plumbing and flow mockups, removed Shiny Boost, retained the distinct shiny colors, and chose future avatar releases as the reason to return after completing a collection. Result cards should feel celebratory.
+
+## Player flow
+
+Profile → Avatar store → Preview pack → Open → See the avatars → Use avatar or return to the store. Collection is always available outside an opening; it shows owned pictures before the free presets and locked pictures. There is one explicit confirmation of the XP price before spending. Wildcard means any rarity. Pack details disclose the current wildcard odds and the 0.5% shiny chance per avatar.
+
+The opening uses a brief pack tear, staggered card flips, character bounce and small bursts. Legendary cards get yellow; shiny cards retain the prototype's hot pink/purple look and reveal last. The final cards stop moving and offer **Use avatar**. Reveal all skips the sequence. Reduce Motion shows the results immediately, including if the preference changes during the sequence. No sound or vibration is added.
+
+Available XP is lifetime XP minus the server's spending ledger. Spending never subtracts lifetime XP, level, game scores or leaderboard points. The existing twenty free pictures, initials and photo uploads remain available. There are forty-two collectible pictures; a shiny unlock includes access to its normal version too.
+
+| Pack | Normal contents | XP |
+| --- | --- | ---: |
+| Common | 2 Common + 1 wildcard | 80 |
+| Rare | 1 Rare + 1 Uncommon + 1 wildcard | 200 |
+| Legendary | 1 Uncommon + 1 Rare + 1 Legendary | 500 |
+
+No duplicates, Boost, paid money, rerolls or repeated purchases for shiny upgrades. When a rarity runs out, the server quotes fewer items at a lower price before confirmation. Remaining Uncommons can be chosen individually for 55 XP after all Rares and Legendaries are owned. A full collection stays accessible; later catalog additions provide new pictures to collect.
+
+A short **New!** announcement offers **Visit store** / **Not now** on the home page or scorecard once the page settles. It shows three example avatars, including a labeled shiny. It is account-scoped, skips anyone who has visited or previewed a pack, and stays dismissed across devices. It waits for achievement celebrations, other dialogs and text entry; it never appears during a round. Guests and disabled/paused stores are excluded. The old picture announcement is suppressed while the store is enabled, avoiding two avatar introductions.
+
+## Server design
+
+`api/social.js` verifies the existing account/session and refreshes XP through the existing server profile calculation. Requests carry only pack choice, a server quote ID or an owned-avatar choice. Browser-supplied XP, prices, drop results and Boost fields are rejected.
+
+Migration `20261222163734_avatar_store.sql` adds private catalog, settings, wallet, quote, receipt, inventory and notice tables. RLS is enabled and browser roles have no table or store-function access. Actual page visits use a separate authenticated POST, so the picture picker reading inventory does not count as a store visit. Announcement claims and visits do not touch XP or create purchases. Store functions are security invoker, have a fixed empty search path and are executable by service_role only. Only the migration owner can alter catalog/rollout fields; the service has a no-op identity-column grant needed for PostgreSQL's row-share lock.
+
+A purchase locks the catalog control row and account profile, validates the ten-minute quote against the current catalog/inventory revision, checks server XP, selects new avatars, writes a receipt/inventory and debits the wallet in one transaction. The quote ID is the idempotency key. Retries return the original receipt, even after expiration or a pause. A failure midway rolls the transaction back. Cosmetic drops use PostgreSQL `random()`; no client seed or roll is accepted.
+
+The UI persists an unconfirmed quote ID per account in session storage. A lost response offers **Check opening**, prevents another purchase and retries the same ID. Reloading restores the confirmed receipt; no new roll or debit. Account-change guards prevent delayed responses showing another account's collection. Equipping uses the existing avatar-version conflict check and photo cleanup. Account deletion removes store-only data through the profile foreign keys.
+
+Launch switches:
+
+- API: `GOFIGURE_AVATAR_STORE_ENABLED=true` is required.
+- Client: `GoFigureSocialConfig.avatarStoreEnabled=true` is required.
+- The database also starts with `purchases_enabled=false`; this is the spending pause switch. It preserves collection/equipping/receipt recovery when the API stays enabled.
+
+## Review locally
+
+```sh
+npm run review:avatar-store
+```
+
+Open `http://127.0.0.1:8773/profile/`. Use `alex@example.invalid`, code `123456`. This is an in-memory database with fictional XP and no email or hosted requests. `sam@example.invalid` has a disclosed, forced-shiny fixture in the last pack, solely for visual review; production has no forced-roll control. Restarting the server resets these accounts.
+
+Review captures are in `outputs/avatar-store/`: phone Profile, shop, price preview, reveal, results, equipped picture, collection and shiny; desktop results/collection; `pack-opening.mp4`. Captures and local test sessions are ignored by Git. The original prototype remains on its original branch and in `work/store-and-autocomplete`; it is not part of this implementation.
+
+## Verification
+
+- `npm run test:unit`: 415 passing unit/API checks across the app.
+- `npm run test:avatar-store-db`: 19 passing local PostgreSQL-compatible cases: grants/RLS/invoker settings, trusted XP, pack recipes, one-charge retries, stale quotes, cross-account isolation, expiry, pause, rollback, shiny ownership, avatar conflicts, deletion, full collection/ledger reconciliation, future releases migration over existing photos/presets/XP, and once-per-account notice/visit state.
+- `AVATAR_STORE_BROWSER=chrome npm run test:avatar-store-browser`: 21 passing isolated Chrome browser cases, including 320/390/1280px flows, reload/recovery, double taps, stale previews, insufficient funds, shiny equip, staggered animation, live Reduce Motion changes, the announcement at phone/desktop widths, cross-device dismissal/visit suppression, quiet offline retries and priority for active play/other dialogs.
+- Existing avatar migration checks pass, as do the separate upload/crop/save/cancel/account/public-profile/leaderboard browser checks at 320/390/1280px.
+- Browser and database checks are wired into the existing GitHub validation workflow for a future approved release.
+
+PGlite serializes its connections. A separate PostgreSQL 17.12 runner passed seven real multi-connection scenarios: same-quote retries, different-quote balance races, avatar-version races, purchase/pause, catalog changes, deletion and announcement claims. Hosted transaction checks passed with every test write rolled back. Chrome mobile emulation is not physical iOS Safari or Android hardware; no physical-device verification is claimed. All 889 shared browser cases pass. The curated catalog has 860 newly executed, hash-bound phone/desktop correct/mixed playthroughs; the handoff catalog has 152 passing playthroughs. Daily questions and schedules are unchanged.
+
+## Approved release procedure
+
+1. Apply the migration to a disposable/staging Supabase project. Inspect the actual diff and security/performance advisors. Check an existing-account upgrade. Keep spending off by default. The migration was applied with purchases off; hosted profiles and all 686 saved results matched their pre-migration checksums.
+2. Test real independent connections/devices: same quote submitted simultaneously; two different quotes racing near the available balance; two tabs equipping; deletion/pause/catalog release racing an opening; lost response and reload. Reconcile receipts, wallet and inventory after each case. Check physical iPhone Safari and Android, including keyboard/focus and Reduce Motion. Run the full repository release checks against the final artifact. The legacy handoff UI test now uses the deployed expanded autocomplete population when choosing prefixes; both 76-flow modes pass.
+3. Deploy the migration and shared assets/API with both launch flags off. Verify existing free presets/photos, profile/leaderboard display and account deletion. Then enable the client/API in a controlled test and open spending only after confirming receipts/equipping on the hosted setup. Do not create a browser service key.
+4. After approval, enable spending for players. For rollback, pause purchases and keep owned-avatar rendering, collection and receipts; do not delete tables or refund/re-roll by altering historical receipts.
+
+For future avatars, append artwork and unique IDs in the shared renderer and a new catalog migration. Existing IDs and rarity tiers are immutable. Catalog mutations automatically advance the version and invalidate old previews; ship the matching client version. Keep receipts, ownership and lifetime XP unchanged. Add the new artwork before opening the updated catalog to purchases. No automatic reset when a collection is complete.
+
+The hosted migration version is `20261222163734`, matching the repository filename. Security advisors report no new warnings: the private service-only tables intentionally have RLS with no browser policies. Performance advisors show no new unindexed foreign keys. Existing unrelated advisories are unchanged.

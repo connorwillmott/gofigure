@@ -7,7 +7,10 @@
     "build:social": "node tools/build-social.js",
     "review:friends": "node tools/friends-server.js",
     "test:social-browser": "node tools/test-friends-browser.cjs",
-    "test:social-db": "node tools/test-friends-db.cjs"
+    "test:social-db": "node tools/test-friends-db.cjs",
+    "review:avatar-store": "node tools/friends-server.js --demo --avatar-store --port=8773",
+    "test:avatar-store-db": "node --test tests/avatar-store-db.test.cjs",
+    "test:avatar-store-browser": "playwright test --config=playwright.avatar-store.config.js"
   },
   "devDependencies": {
     "@electric-sql/pglite": "0.6.2",

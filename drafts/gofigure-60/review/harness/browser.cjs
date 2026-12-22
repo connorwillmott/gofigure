@@ -25,7 +25,8 @@ async function complete(page,item,viewport){
  const scheduled=publication?(item.game==='country'?calendar.releaseSchedule:calendar.releases).find(r=>(r.edition||r.id)===publication.id):null;
  const publicDate=scheduled?.date;
  if(publication){expect(scheduled,'Published edition must remain scheduled').toBeTruthy();expect('dist'+c.games.releaseFor(item.game,calendar,publicDate).file).toBe(publication.payload.public);}
- const stored=publication?c.read(c.root+'/'+publication.payload.public):c.prepare(item,initial),payload=publication?.picker?{...stored,guessNames:c.read(c.root+'/'+publication.picker.public)}:stored,qs=c.canonical(item,payload),pool=c.catalog(payload,item.game),errors=[],external=[];
+ const answerCatalogs=require(c.root+'/dist/answer-catalogs');
+ const stored=publication?c.read(c.root+'/'+publication.payload.public):c.prepare(item,initial),payload=publication?.picker?{...stored,guessNames:c.read(c.root+'/'+publication.picker.public)}:stored,qs=c.canonical(item,payload),expanded=answerCatalogs.enabled(payload,item.game),pool=c.catalog(expanded?{...payload,guessNames:answerCatalogs.namesFor(payload,item.game)}:payload,item.game),errors=[],external=[];
  page.on('pageerror',e=>errors.push(e.message));page.on('request',r=>{if(/^https?:/.test(r.url())&&!r.url().startsWith(base+'/'))external.push(r.url());});
  await page.addInitScript(({day})=>{localStorage.setItem('gofigure-four-format-note-v1','done');const Real=Date;window.Date=class extends Real{constructor(...args){super(...(args.length?args:[day+'T20:00:00Z']));}static now(){return Real.parse(day+'T20:00:00Z');}};for(const style of ['country-games','football','pop-culture','baseball'])localStorage.setItem('gofigure-how-to-play-seen-v1-'+style,'seen');Object.defineProperty(navigator,'clipboard',{configurable:true,value:{writeText:async text=>window.__copied=text}});Object.defineProperty(navigator,'share',{configurable:true,value:async data=>window.__native=data});Object.defineProperty(navigator,'canShare',{configurable:true,value:()=>true});},{day:publicDate||'2026-12-14'});
  await page.route('https://**/*',r=>r.abort());
@@ -60,7 +61,7 @@ async function complete(page,item,viewport){
    const hits=mode==='mixed'?3:5;
    for(let j=0;j<hits;j++){
     const target=inputFor(q.rows[j][1],pool,item.game,payload,j===1);await input.fill(target.value);
-    if(j===2&&c.text.boardSuggestionMode(pool,q.boardLimit,q.suggestions??true)!=='recall'){
+    if(j===2&&c.text.boardSuggestionMode(pool,q.boardLimit,expanded?true:q.suggestions??true)!=='recall'){
      const option=page.locator('[data-country-name="'+encodeURIComponent(target.entry.name)+'"]');await expect(option).toBeVisible();await option.click();tapChecked=true;
     }else{await input.press('Enter');if(target.prefix)prefixChecked=true;}
     if(j===0){await input.fill(target.value);await input.press('Enter');await expect(page.locator('#guess-help')).toContainText('4 guesses left');duplicatesChecked=true;}

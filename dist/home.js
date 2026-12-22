@@ -70,7 +70,7 @@
       shownDate = date;
       shownGames = games;
       let choice;try{choice=await selection?.load(date,{force:!!window.GoFigureSocial?.user});}catch{loading?.finish();container.innerHTML='<section class="four-load-error"><h2>Couldn’t load your four</h2><p>Reconnect before starting a game.</p><button type="button" id="retry-four">Try again</button></section>';container.querySelector('button').onclick=refresh;total.hidden=true;container.setAttribute('aria-busy','false');return;}
-      if(choice&&!choice.locked){renderPicker(games,date);window.GoFigureGuestScores?.mountHome({games,date});window.GoFigureFormatNote?.consider({date,historyPending,historyFailed,available:games.filter(g=>g.status==='available').length});return;}
+      if(choice&&!choice.locked){renderPicker(games,date);window.GoFigureAvatarNotice?.consider({date,complete:false,checking:historyPending||historyFailed});window.GoFigureGuestScores?.mountHome({games,date});window.GoFigureFormatNote?.consider({date,historyPending,historyFailed,available:games.filter(g=>g.status==='available').length});return;}
       if (!historyPending && !historyFailed) api.syncHistory(games);
       const selected=choice?.locked?games.filter(g=>choice.games.includes(g.id)):games,extras=choice?.locked?games.filter(g=>!choice.games.includes(g.id)&&g.status!=='unavailable'):[];
       const summary=api.dailySummary(games,{checkingProgress:historyPending||historyFailed});
