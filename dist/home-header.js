@@ -11,6 +11,7 @@
   const signedIn=!!social?.enabled&&!!social.user&&!social.identityUncertain;
   identity=signedIn?social.user.id:null;toggle.disabled=!social?.enabled||!!social.identityUncertain;toggle.removeAttribute('aria-busy');picture.classList.remove('home-avatar-loading');
   menu.querySelectorAll('[data-home-signed-in]').forEach(el=>el.hidden=!signedIn);menu.querySelector('[data-home-sign-in]').hidden=signedIn;
+  const store=menu.querySelector('[data-home-store]');if(store)store.hidden=!signedIn||window.GoFigureSocialConfig?.avatarStoreEnabled!==true;
   showPicture(null);if(signedIn){picture.replaceChildren();picture.classList.add('home-avatar-loading');}setRequests(0,social?.user?.id);return signedIn;
  }
  async function refresh(){

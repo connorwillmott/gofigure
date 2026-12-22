@@ -36,8 +36,8 @@ async function demoBackend({avatarStore=false}={}){
   await db.query('insert into gf_private.player_experience(user_id,xp)values($1,1080)on conflict(user_id)do update set xp=1080',[B]);
   const q=(await rpc('gf_avatar_store_quote',{p_actor:B,p_pack:'common',p_avatar:null,p_version:1})).data;
   const r=(await rpc('gf_avatar_store_purchase',{p_actor:B,p_quote:q.id})).data;
-  await db.query('update gf_private.avatar_inventory set shiny=true where user_id=$1 and avatar_id=$2',[B,r.receipt.items[0].id]);
-  await db.query("update gf_private.avatar_purchases set items=jsonb_set(items,'{0,shiny}','true')where quote_id=$1",[q.id]);
+  await db.query('update gf_private.avatar_inventory set shiny=(avatar_id=$2) where user_id=$1',[B,r.receipt.items[0].id]);
+  await db.query('update gf_private.avatar_purchases set items=$2::jsonb where quote_id=$1',[q.id,JSON.stringify(r.receipt.items.map((item,i)=>({...item,shiny:i===0})))]);
  }
  for(const [id,,]of demoPeople){const p=(await db.query('select public.gf_avatar_preferences($1) as value',[id])).rows[0].value;await avatars.saveAvatar(id,{kind:'preset',id:id===B?'lucky-duck':id.endsWith('3')?'space-cadet':'good-egg',version:p.version});}
  const backend=()=>({

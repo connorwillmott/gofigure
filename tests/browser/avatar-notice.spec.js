@@ -2,6 +2,8 @@ const{test,expect}=require('@playwright/test'),catalog=require('../../lib/social
 const picks=['country','pop','nfl','mlb'],owner='60000000-0000-4000-8000-000000000001';
 async function fixture(page,{day='2026-12-15',complete=true,kind='initials',version=0,backend={offered:false},busy=false,width=390}={}){
  const calls=[],scores=[12,11,10,13],results=Object.fromEntries(picks.filter((_,i)=>complete||i<3).map((game,i)=>[game+':'+day,{score:scores[i],edition:catalog.release(game,day).edition}]));
+ // This suite explicitly covers the legacy picture introduction; the store has its own invitation suite.
+ await page.route('**/social-config.js*',r=>r.fulfill({contentType:'text/javascript',body:'window.GoFigureSocialConfig={enabled:true,avatarStoreEnabled:false};'}));
  await page.setViewportSize({width,height:760});await page.emulateMedia({reducedMotion:'reduce'});await page.route('https://**/*',r=>r.abort());await page.route('**/analytics.js',r=>r.fulfill({contentType:'text/javascript',body:'window.__noticeEvents=[];window.GoFigureAnalytics={track:(name,props)=>__noticeEvents.push({name,props})};'}));
  await page.addInitScript(({day,picks,busy})=>{const D=Date;window.Date=class extends D{constructor(...args){super(...args.length?args:[day+'T20:00:00Z']);}static now(){return D.parse(day+'T20:00:00Z')}};localStorage.setItem('gofigure-four-format-note-v1','done');localStorage.setItem('gofigure-daily-four-v1:'+day,JSON.stringify({date:day,games:picks,locked:true}));window.__noticeBusy=busy;},{day,picks,busy});
  let choice={kind,...kind==='preset'?{id:'good-egg'}:{}};
