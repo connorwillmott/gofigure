@@ -13,7 +13,10 @@
   let line=host.querySelector('.avatar-equipped');
   if(!label){line?.remove();return;}
   if(!line){line=document.createElement('div');line.className='avatar-equipped';host.append(line);}
-  line.textContent='Avatar · '+label;
+  if(!host.classList.contains('avatar-stack')){line.textContent='Avatar · '+label;return;}
+  const av=window.GoFigureAvatars,preset=av.allPresets.find(p=>p.id===value.id);
+  line.innerHTML='<span>'+esc(preset.name)+'</span>'+av.rarityBadge(preset)+
+   (preset.tier&&value.shiny===true?'<small>✦ Shiny</small>':'');
  }
  function modal(title){
   dialog?.close();dialog?.remove();const previous=document.activeElement,d=document.createElement('dialog');dialog=d;d.className='player-network-dialog';d.setAttribute('aria-labelledby','player-dialog-title');
@@ -51,7 +54,7 @@
   if(!valid(id))return;const {d,body}=modal('Player profile');await social.ready;if(!d.isConnected)return;if(!social.user){signIn(body,'player:'+id);return;}const user=social.user.id;
   try{const p=await social.api('player-profile',{query:{id}});if(!d.isConnected||social.user?.id!==user)return;
    const title=d.querySelector('h2');title.textContent=p.name;
-   {const identity=document.createElement('div');identity.className='avatar-public-heading';identity.innerHTML=(window.GoFigureAvatars?.render(p.avatar,p.name,'avatar-profile')||'')+'<div></div>';title.before(identity);identity.lastElementChild.append(title);const xp=document.createElement('p');xp.className='player-experience';xp.textContent='Level '+p.experience.level+' · '+p.experience.xp.toLocaleString()+' XP';identity.lastElementChild.append(xp);equipped(identity.lastElementChild,p.avatar);window.GoFigureAvatars?.bind(identity);}
+   {const identity=document.createElement('div');identity.className='avatar-public-heading';identity.innerHTML='<figure class="avatar-stack">'+(window.GoFigureAvatars?.render(p.avatar,p.name,'avatar-profile')||'')+'</figure><div></div>';title.before(identity);identity.lastElementChild.append(title);const xp=document.createElement('p');xp.className='player-experience';xp.textContent='Level '+p.experience.level+' · '+p.experience.xp.toLocaleString()+' XP';identity.lastElementChild.append(xp);equipped(identity.firstElementChild,p.avatar);window.GoFigureAvatars?.bind(identity);}
    body.innerHTML='<div class="player-profile-actions"></div><p class="player-status" role="status"></p>'+profileStats(p.profileStats)+'<section class="player-earned"><h3>Achievements</h3></section>';
    window.GoFigureAvatars?.bind(body);const actions=body.querySelector('.player-profile-actions'),note=body.querySelector('.player-status');
    const button=(label,fn,quiet=false)=>{const b=document.createElement('button');b.type='button';b.textContent=label;if(quiet)b.className='player-quiet';b.onclick=async()=>{b.disabled=true;try{await fn();}catch(e){note.textContent=e.message;b.disabled=false;}};actions.append(b);};
@@ -84,9 +87,9 @@
  async function mountOwn(host){
   if(!social.user||!host?.isConnected)return;const user=social.user.id;try{const settings=await social.api('player-settings');const p=await social.api('player-profile',{query:{id:settings.playerId}});if(!host.isConnected||social.user?.id!==user)return;
    const surface=host.getRootNode();const identity=surface.querySelector('.profile-identity>div');
-   if(identity&&window.GoFigureAvatars){const wrapper=identity.parentElement;wrapper.classList.add('has-avatar');let button=wrapper.querySelector('.avatar-edit-button');if(!button){button=document.createElement('button');button.type='button';button.className='avatar-edit-button';button.setAttribute('aria-label','Change your picture');wrapper.prepend(button);button.onclick=()=>window.GoFigureAvatarEditor?.open();}button.innerHTML=window.GoFigureAvatars.render(p.avatar,p.name,'avatar-profile');window.GoFigureAvatars.bind(wrapper);}
+   if(identity&&window.GoFigureAvatars){const wrapper=identity.parentElement;wrapper.classList.add('has-avatar');let button=wrapper.querySelector('.avatar-edit-button');if(!button){button=document.createElement('button');button.type='button';button.className='avatar-edit-button';button.setAttribute('aria-label','Change your picture');const stack=document.createElement('figure');stack.className='avatar-stack';stack.append(button);wrapper.prepend(stack);button.onclick=()=>window.GoFigureAvatarEditor?.open();}button.innerHTML=window.GoFigureAvatars.render(p.avatar,p.name,'avatar-profile');window.GoFigureAvatars.bind(wrapper);}
    if(identity&&!identity.querySelector('.player-experience')){const line=document.createElement('p');line.className='player-experience';line.textContent='Level '+p.experience.level+' · '+p.experience.xp.toLocaleString()+' XP';identity.append(line);}
-   if(identity)equipped(identity,p.avatar);
+   if(identity)equipped(identity.parentElement.querySelector('.avatar-stack'),p.avatar);
    if(identity&&window.GoFigureSocialConfig?.avatarStoreEnabled&&!surface.querySelector('.avatar-store-entry')){
     const link=document.createElement('a');link.className='avatar-store-entry';link.href='/profile/store/';link.innerHTML='<strong>Avatar store</strong><span>Open packs with XP <span aria-hidden="true">→</span></span>';identity.parentElement.after(link);
    }
@@ -117,7 +120,7 @@
  document.addEventListener('click',e=>{const button=e.composedPath().find(n=>n?.matches?.('[data-player-id]'));if(button){e.preventDefault();openPlayer(button.dataset.playerId);}});
  social.subscribe(event=>{if(!event){ownXp=null;pendingXp=null;xpSequence++;inbox=null;owner=null;lastRefresh=0;for(const root of tools)root.hidden=true;dialog?.close();dialog?.remove();dialog=null;}if(!event||event.type==='result_saved')refresh({force:true}).then(resumeIntent);if(!event)loadXp();else if(event.type==='result_saved'&&event.status==='accepted'&&(!event.owner||event.owner===social.user?.id))loadXp(true);});
  function resumeIntent(){if(intentHandled||!social.user)return;let intent;try{intent=new URLSearchParams(location.search).get('requests')==='1'?'requests':sessionStorage.getItem('gf-player-intent');}catch{}if(!intent)return;intentHandled=true;try{sessionStorage.removeItem('gf-player-intent');}catch{}if(intent==='requests')openInbox();else if(intent.startsWith('request:')&&valid(intent.slice(8)))openRequest(intent.slice(8));else if(intent.startsWith('player:'))openPlayer(intent.slice(7));else if(intent==='search')openSearch();}
- window.addEventListener('gf-avatar-changed',e=>{const p=e.detail;for(const surface of [document,...[...document.querySelectorAll('.leaderboard-component')].map(n=>n.shadowRoot).filter(Boolean)]){const own=surface.querySelector('.profile-identity .avatar-edit-button');if(own)own.innerHTML=window.GoFigureAvatars.render(p.avatar,p.name,'avatar-profile');const control=surface.querySelector('.avatar-account-control .gf-avatar');if(control)control.outerHTML=window.GoFigureAvatars.render(p.avatar,p.name);if(own)equipped(own.parentElement.querySelector(':scope > div'),p.avatar);if(control)equipped(surface.querySelector('.avatar-account-control'),p.avatar);window.GoFigureAvatars.bind(surface);}});
+ window.addEventListener('gf-avatar-changed',e=>{const p=e.detail;for(const surface of [document,...[...document.querySelectorAll('.leaderboard-component')].map(n=>n.shadowRoot).filter(Boolean)]){const own=surface.querySelector('.profile-identity .avatar-edit-button');if(own)own.innerHTML=window.GoFigureAvatars.render(p.avatar,p.name,'avatar-profile');const control=surface.querySelector('.avatar-account-control .gf-avatar');if(control)control.outerHTML=window.GoFigureAvatars.render(p.avatar,p.name);if(own)equipped(own.parentElement,p.avatar);if(control)equipped(surface.querySelector('.avatar-account-control'),p.avatar);window.GoFigureAvatars.bind(surface);}});
  window.addEventListener('focus',()=>refresh());document.addEventListener('visibilitychange',()=>{if(!document.hidden)refresh();});
  setInterval(()=>{if(!document.hidden&&social.user)refresh({force:true});},60000);
  const ownObserver=new MutationObserver(()=>{showXp();const host=document.querySelector('#achievement-content');if(host?.querySelector('.achievement-profile')&&!host.dataset.playerMounted){host.dataset.playerMounted='1';mountOwn(host);}});ownObserver.observe(document.body,{childList:true,subtree:true});

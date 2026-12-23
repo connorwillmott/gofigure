@@ -54,7 +54,7 @@ test('the opening has staggered flips, full-strength artwork and an immediate re
  await page.emulateMedia({reducedMotion:'reduce'});await results(page);await expect(page.locator('.store-card-back,.store-sparks')).toHaveCount(0);expect(await page.locator('.store-card').evaluateAll(cards=>cards.flatMap(c=>c.getAnimations({subtree:true})).length)).toBe(0);await expect(page.locator('.store-card [data-equip]').first()).toBeEnabled();
 });
 
-for(const width of [320,390])test('catalog captions and equipped picture at '+width,async({page})=>{
+for(const width of [320,390,1280])test('catalog captions and equipped picture at '+width,async({page})=>{
  await page.setViewportSize({width,height:width===320?690:844});
  await page.route('https://**/*',r=>r.abort());
  await login(page);
@@ -72,7 +72,20 @@ for(const width of [320,390])test('catalog captions and equipped picture at '+wi
   const response=await r.fetch();await r.fulfill({json:{...await response.json(),avatar}});
  });
  await page.reload();
- await expect(page.locator('.profile-identity .avatar-equipped')).toHaveText('Avatar · The Driving Crooner · Legendary · Shiny');
+ async function checkStack(host,name,tier,shiny){
+  const stack=host.locator('.avatar-stack');
+  await expect(stack.locator('.avatar-equipped > span:first-child')).toHaveText(name);
+  await expect(stack.locator('.store-rarity')).toHaveText(tier);
+  await expect(stack.locator('small')).toHaveCount(shiny?1:0);
+  const coords=await stack.evaluate(node=>[...node.querySelectorAll('.gf-avatar,.avatar-equipped > *')].map(el=>{
+   const r=el.getBoundingClientRect();return {x:r.x+r.width/2,y:r.y,bottom:r.bottom};
+  }));
+  for(let i=1;i<coords.length;i++){
+   expect(Math.abs(coords[i].x-coords[0].x)).toBeLessThan(1);
+   expect(coords[i].y).toBeGreaterThanOrEqual(coords[i-1].bottom);
+  }
+ }
+ await checkStack(page.locator('.profile-identity'),'The Driving Crooner','Legendary',true);
  await shot('Profile');
  await page.getByRole('button',{name:'Change your picture'}).click();
  const editor=page.locator('.avatar-editor');
@@ -97,19 +110,26 @@ for(const width of [320,390])test('catalog captions and equipped picture at '+wi
  }
  await expect(tiles.nth(1)).toHaveAttribute('aria-pressed','true');
  await expect(tiles.nth(1)).toContainText('Shiny');
+ const colors=el=>[getComputedStyle(el).backgroundColor,getComputedStyle(el).color,getComputedStyle(el).borderColor];
+ const badges={};
+ for(const tier of ['Legendary','Rare','Free'])badges[tier]=await page.locator('.store-grid .store-rarity.'+tier).first().evaluate(colors);
  await shot('Legendary');
  await page.locator('#store-content h3').last().evaluate(el=>el.scrollIntoView());
  await shot('Free');
  await page.goto('/friends/?scope=world');
- for(const value of [avatar,{kind:'preset',id:'fully-loaded-nacho'},{kind:'preset',id:'cool-globe'},{kind:'initials'},{kind:'photo'},{kind:'preset',id:'retired-fixture'}]){
+ for(const value of [avatar,{kind:'preset',id:'fully-loaded-nacho'},{kind:'preset',id:'millennial-mustache'},{kind:'preset',id:'cool-globe'},{kind:'initials'},{kind:'photo'},{kind:'preset',id:'retired-fixture'}]){
   avatar=value;
   await page.getByRole('button',{name:'Maya',exact:true}).click();
   const dialog=page.getByRole('dialog',{name:'Maya',exact:true});
   await expect(dialog).toBeVisible();
   const caption=value.shiny?'The Driving Crooner · Legendary · Shiny':
    value.id==='fully-loaded-nacho'?'Fully Loaded Nacho · Legendary':
-   value.id==='cool-globe'?'Cool globe · Free':'';
-  if(caption)await expect(dialog.locator('.avatar-equipped')).toHaveText('Avatar · '+caption);
+   value.id==='millennial-mustache'?'Millennial Mustache · Rare':value.id==='cool-globe'?'Cool globe · Free':'';
+  if(caption){
+   const [name,tier]=caption.split(' · ');
+   await checkStack(dialog,name,tier,value.shiny);
+   expect(await dialog.locator('.store-rarity').evaluate(colors)).toEqual(badges[tier]);
+  }
   else await expect(dialog.locator('.avatar-equipped')).toHaveCount(0);
   if(value.shiny)await shot('Public');
   expect(await dialog.evaluate(d=>d.scrollWidth<=d.clientWidth+1)).toBe(true);
@@ -128,11 +148,11 @@ test('collection keyboard selection and editor save retain the correct free avat
  await page.reload();
  await expect(globe).toHaveAttribute('aria-pressed','true');
  await page.getByRole('link',{name:'← Profile'}).click();
- await expect(page.locator('.profile-identity .avatar-equipped')).toHaveText('Avatar · Cool globe · Free');
+ await expect(page.locator('.profile-identity .avatar-equipped > span:first-child')).toHaveText('Cool globe');
  await page.getByRole('button',{name:'Change your picture'}).click();
  await page.getByRole('button',{name:'Busy bee',exact:true}).click();
  await page.getByRole('button',{name:'Save picture',exact:true}).click();
- await expect(page.locator('.profile-identity .avatar-equipped')).toHaveText('Avatar · Busy bee · Free');
+ await expect(page.locator('.profile-identity .avatar-equipped > span:first-child')).toHaveText('Busy bee');
  await page.reload();
- await expect(page.locator('.profile-identity .avatar-equipped')).toHaveText('Avatar · Busy bee · Free');
+ await expect(page.locator('.profile-identity .avatar-equipped > span:first-child')).toHaveText('Busy bee');
 });
