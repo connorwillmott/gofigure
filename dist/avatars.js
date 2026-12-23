@@ -316,6 +316,76 @@
     "art": "<g stroke-width=\"3.2\"><circle cx=\"20\" cy=\"24\" r=\"9.5\" fill=\"#ffd34b\"/><circle cx=\"44\" cy=\"24\" r=\"9.5\" fill=\"#ffd34b\"/><path d=\"M30 23Q32 21 34 23M8 20H11M53 20H56\"/></g><path d=\"M16 24L20 20M40 24L44 20\" stroke=\"#fff8e7\" stroke-width=\"3\"/><path d=\"M32 41C23 30 16 49 11 43C9 41 10 38 14 38C9 35 5 40 10 46C16 53 28 51 32 46C36 51 48 53 54 46C59 40 55 35 50 38C54 38 55 41 53 43C48 49 41 30 32 41Z\" fill=\"#2339bd\"/>",
     "background": "#fff8e7",
     "tier": "Rare"
+  },
+  {
+    "id": "sir-cracks-a-lot",
+    "name": "Sir Cracks-a-Lot",
+    "background": "#ffd34b",
+    "tier": "Rare",
+    "art": "<path d=\"M17 26Q5 29 12 37Q6 45 20 47H44Q58 45 52 37Q59 29 47 26\" fill=\"#fff8e7\" stroke=\"#2339bd\" stroke-width=\"2.4\"/><path d=\"M16 23H48V42L40 52H24L16 42Z\" fill=\"#fff8e7\" stroke=\"#2339bd\" stroke-width=\"2.4\"/><path d=\"M16 24L14 12Q32 4 50 12L48 24Z\" fill=\"#2339bd\" stroke=\"#2339bd\" stroke-width=\"2.4\"/><path d=\"M17 20H47\" fill=\"#ffd34b\" stroke=\"#ffd34b\" stroke-width=\"3\"/><path d=\"M32 10L37 15L32 20L27 15Z\" fill=\"#ffd34b\" stroke=\"none\" stroke-width=\"2.4\"/><path d=\"M20 27L27 29M44 27L37 29\" fill=\"none\" stroke=\"#2339bd\" stroke-width=\"2.4\"/><circle cx=\"24\" cy=\"32\" r=\"2\" fill=\"#2339bd\" stroke=\"none\"/><circle cx=\"40\" cy=\"32\" r=\"2\" fill=\"#2339bd\" stroke=\"none\"/><path d=\"M23 40H41V52H23Z\" fill=\"#fff8e7\" stroke=\"#2339bd\" stroke-width=\"2.4\"/><path d=\"M24 46H40M29 43V49M35 43V49\" fill=\"none\" stroke=\"#2339bd\" stroke-width=\"1.8\"/><path d=\"M32 37C26 31 24 41 17 37Q20 46 32 41Q44 46 47 37C40 41 38 31 32 37Z\" fill=\"#2339bd\" stroke=\"#2339bd\" stroke-width=\"2.4\"/><path d=\"M32 30L35 37H29Z\" fill=\"#ffd34b\" stroke=\"#2339bd\" stroke-width=\"2.4\"/>"
+  },
+  {
+    "id": "the-glow-knight",
+    "name": "The Glow Knight",
+    "background": "#fff8e7",
+    "tier": "Legendary",
+    "art": "<path d=\"M9 46Q16 42 14 32Q13 15 30 9Q45 14 45 32L43 47L34 56Q16 55 9 46Z\" fill=\"#2339bd\" stroke=\"#2339bd\" stroke-width=\"2.4\"/><path d=\"M17 34Q18 21 30 18Q43 22 42 34Q39 42 29 43Q20 42 17 34\" fill=\"#fff8e7\" stroke=\"#2339bd\" stroke-width=\"2.4\"/><path d=\"M21 28L27 30M37 28L32 30\" fill=\"none\" stroke=\"#2339bd\" stroke-width=\"2.4\"/><circle cx=\"25\" cy=\"33\" r=\"2\" fill=\"#2339bd\" stroke=\"none\"/><circle cx=\"34\" cy=\"33\" r=\"2\" fill=\"#2339bd\" stroke=\"none\"/><path d=\"M15 43L30 51L38 45\" fill=\"none\" stroke=\"#ffd34b\" stroke-width=\"2.4\"/><path d=\"M34 50L40 39\" fill=\"#fff8e7\" stroke=\"#2339bd\" stroke-width=\"7\"/><path d=\"M34 50L40 39\" fill=\"#fff8e7\" stroke=\"#fff8e7\" stroke-width=\"3\"/><path d=\"M40 38L52 15\" fill=\"none\" stroke=\"#2339bd\" stroke-width=\"9\"/><path d=\"M40 38L52 15\" fill=\"none\" stroke=\"#ffd34b\" stroke-width=\"6\"/><path d=\"M40 38L52 15\" fill=\"none\" stroke=\"#fff8e7\" stroke-width=\"2.3\"/><path d=\"M37 36L45 41\" fill=\"none\" stroke=\"#2339bd\" stroke-width=\"4\"/><circle cx=\"36\" cy=\"46\" r=\"4\" fill=\"#fff8e7\" stroke=\"#2339bd\"/><path d=\"M10 21.6v4.8m-2.4 -2.4h4.8\" fill=\"none\" stroke=\"#2339bd\" stroke-width=\"2.4\"/><path d=\"M41 8v4m-2 -2h4\" fill=\"none\" stroke=\"#2339bd\" stroke-width=\"2.4\"/>"
+  },
+  {
+    "id": "naptime-menace",
+    "name": "Naptime Menace",
+    "background": "#ffd34b",
+    "tier": "Rare",
+    "art": "<g transform=\"rotate(-9 32 32)\"><circle cx=\"11\" cy=\"35\" r=\"5\" fill=\"#fff8e7\" stroke=\"#2339bd\"/><circle cx=\"53\" cy=\"35\" r=\"5\" fill=\"#fff8e7\" stroke=\"#2339bd\"/><path d=\"M12 34C12 7 52 7 52 34C58 58 6 58 12 34Z\" fill=\"#fff8e7\" stroke=\"#2339bd\" stroke-width=\"2.4\"/><path d=\"M30 20C44 5 22 3 24 12Q25 16 30 13\" fill=\"none\" stroke=\"#2339bd\" stroke-width=\"2.4\"/><path d=\"M10 27H54M14 27H30C30 41 14 41 14 27ZM34 27H50C50 41 34 41 34 27Z\" fill=\"#2339bd\" stroke=\"#2339bd\" stroke-width=\"2.4\"/><path d=\"M19 32L21 30M39 32L41 30\" fill=\"none\" stroke=\"#fff8e7\" stroke-width=\"2\"/><path d=\"M24 44C22 37 42 37 40 44Q38 49 32 49Q26 49 24 44Z\" fill=\"#ffd34b\" stroke=\"#2339bd\" stroke-width=\"2.4\"/><circle cx=\"32\" cy=\"49\" r=\"5\" fill=\"#fff8e7\" stroke=\"#2339bd\"/><circle cx=\"32\" cy=\"45\" r=\"2.8\" fill=\"#2339bd\" stroke=\"none\"/></g>"
+  },
+  {
+    "id": "slug-life",
+    "name": "Slug Life",
+    "background": "#fff8e7",
+    "tier": "Common",
+    "art": "<path d=\"M18 30L15 19M31 30L34 16\" fill=\"none\" stroke=\"#2339bd\" stroke-width=\"4\"/><path d=\"M9 42Q8 26 21 25Q34 23 36 35Q40 45 55 41C50 54 10 55 9 42Z\" fill=\"#ffd34b\" stroke=\"#2339bd\" stroke-width=\"2.4\"/><circle cx=\"14\" cy=\"19\" r=\"6\" fill=\"#fff8e7\" stroke=\"#2339bd\"/><circle cx=\"34\" cy=\"16\" r=\"6\" fill=\"#fff8e7\" stroke=\"#2339bd\"/><circle cx=\"12\" cy=\"20\" r=\"2.6\" fill=\"#2339bd\" stroke=\"none\"/><circle cx=\"32\" cy=\"17\" r=\"2.6\" fill=\"#2339bd\" stroke=\"none\"/><path d=\"M15 34Q20 42 27 33M9 46L5 46M45 51H37\" fill=\"none\" stroke=\"#2339bd\" stroke-width=\"2.4\"/><circle cx=\"32\" cy=\"42\" r=\"1.8\" fill=\"#2339bd\" stroke=\"none\"/><circle cx=\"38\" cy=\"44\" r=\"1.3\" fill=\"#2339bd\" stroke=\"none\"/>"
+  },
+  {
+    "id": "the-can-do-crew",
+    "name": "The Can Do Crew",
+    "background": "#fff8e7",
+    "tier": "Uncommon",
+    "art": "<g transform=\"rotate(14 43.5 34)\"><path d=\"M34.5 19h18v4l2 3v21l-2 3h-18l-2-3v-21l2-3Z\" fill=\"#fff8e7\" stroke=\"#2339bd\" stroke-width=\"2.4\"/><path d=\"M34.5 23h18m-18 23h18m-15-28h6\" fill=\"none\" stroke=\"#2339bd\" stroke-width=\"2.4\"/><circle cx=\"38.5\" cy=\"32\" r=\"1.9\" fill=\"#2339bd\" stroke=\"none\"/><path d=\"M46.5 32l4-1\" fill=\"none\" stroke=\"#2339bd\" stroke-width=\"2.4\"/><path d=\"M39.5 37q4 6 8 0\" fill=\"none\" stroke=\"#2339bd\" stroke-width=\"2.4\"/></g><g transform=\"rotate(-14 20 35)\"><path d=\"M11 20h18v4l2 3v21l-2 3h-18l-2-3v-21l2-3Z\" fill=\"#ffd34b\" stroke=\"#2339bd\" stroke-width=\"2.4\"/><path d=\"M11 24h18m-18 23h18m-15-28h6\" fill=\"none\" stroke=\"#2339bd\" stroke-width=\"2.4\"/><circle cx=\"15\" cy=\"33\" r=\"1.9\" fill=\"#2339bd\" stroke=\"none\"/><circle cx=\"25\" cy=\"33\" r=\"1.9\" fill=\"#2339bd\" stroke=\"none\"/><path d=\"M16 38q4 6 8 0\" fill=\"none\" stroke=\"#2339bd\" stroke-width=\"2.4\"/></g><path d=\"M32 13V7M25 14L22 10M39 14L42 10\" fill=\"none\" stroke=\"#2339bd\" stroke-width=\"2.4\"/>"
+  },
+  {
+    "id": "snow-big-deal",
+    "name": "Snow Big Deal",
+    "background": "#ffd34b",
+    "tier": "Common",
+    "art": "<g transform=\"rotate(7 32 32)\"><circle cx=\"31\" cy=\"34\" r=\"19\" fill=\"#fff8e7\" stroke=\"#2339bd\"/><path d=\"M16 23Q17 11 30 11Q44 11 46 23Z\" fill=\"#2339bd\" stroke=\"#2339bd\" stroke-width=\"2.4\"/><circle cx=\"30\" cy=\"10\" r=\"5\" fill=\"#fff8e7\" stroke=\"#2339bd\"/><path d=\"M14 21Q31 18 48 21V26H14Z\" fill=\"#fff8e7\" stroke=\"#2339bd\" stroke-width=\"2.4\"/><circle cx=\"23\" cy=\"32\" r=\"2.4\" fill=\"#2339bd\" stroke=\"none\"/><circle cx=\"36\" cy=\"31\" r=\"2.2\" fill=\"#2339bd\" stroke=\"none\"/><path d=\"M29 35L53 37L29 41Z\" fill=\"#ffd34b\" stroke=\"#2339bd\" stroke-width=\"2.4\"/><circle cx=\"20\" cy=\"40\" r=\"1.55\" fill=\"#2339bd\" stroke=\"none\"/><circle cx=\"24\" cy=\"43\" r=\"1.55\" fill=\"#2339bd\" stroke=\"none\"/><circle cx=\"29\" cy=\"44\" r=\"1.55\" fill=\"#2339bd\" stroke=\"none\"/><circle cx=\"34\" cy=\"43\" r=\"1.55\" fill=\"#2339bd\" stroke=\"none\"/><circle cx=\"38\" cy=\"41\" r=\"1.55\" fill=\"#2339bd\" stroke=\"none\"/><path d=\"M20 48Q30 52 42 47L52 44L50 51L43 52Q32 58 20 54Z\" fill=\"#2339bd\" stroke=\"#2339bd\" stroke-width=\"2.4\"/></g>"
+  },
+  {
+    "id": "the-flexecutive",
+    "name": "The Flexecutive",
+    "background": "#fff8e7",
+    "tier": "Uncommon",
+    "art": "<path d=\"M21 53L19 44Q8 45 5 38L9 22L15 19L19 25L13 29L12 35Q15 29 23 34L26 31H38L41 34Q49 29 52 35L51 29L45 25L49 19L55 22L59 38Q56 45 45 44L43 53Q32 58 21 53Z\" fill=\"#ffd34b\" stroke=\"#2339bd\" stroke-width=\"2.4\"/><path d=\"M22 19Q23 10 32 11Q42 11 42 20L40 30L35 34H29L24 30Z\" fill=\"#ffd34b\" stroke=\"#2339bd\" stroke-width=\"2.4\"/><path d=\"M22 22L20 13L26 15Q36 6 43 12L41 21L37 17L25 19Z\" fill=\"#2339bd\" stroke=\"#2339bd\" stroke-width=\"2.4\"/><circle cx=\"28\" cy=\"23\" r=\"1.7\" fill=\"#2339bd\" stroke=\"none\"/><circle cx=\"36\" cy=\"23\" r=\"1.7\" fill=\"#2339bd\" stroke=\"none\"/><path d=\"M29 28Q32 30 36 27M20 39L23 44M44 39L41 44\" fill=\"none\" stroke=\"#2339bd\" stroke-width=\"2.4\"/><path d=\"M29 37H35L33 41L36 49L32 53L28 49L31 41Z\" fill=\"#2339bd\" stroke=\"#2339bd\" stroke-width=\"2.4\"/>"
+  },
+  {
+    "id": "the-driving-crooner",
+    "name": "The Driving Crooner",
+    "background": "#ffd34b",
+    "tier": "Legendary",
+    "art": "<path d=\"M6 41V25Q6 18 13 18H39Q45 18 48 24L57 41V46H7Z\" fill=\"#fff8e7\" stroke=\"#2339bd\" stroke-width=\"2.4\"/><path d=\"M11 44Q12 39 20 37L18 25H34L36 31L40 34L36 35Q36 42 31 40V44\" fill=\"#ffd34b\" stroke=\"#2339bd\" stroke-width=\"2.4\"/><path d=\"M18 26L21 34L25 30L26 24\" fill=\"#2339bd\" stroke=\"#2339bd\" stroke-width=\"2.4\"/><circle cx=\"31\" cy=\"31\" r=\"1.8\" fill=\"#2339bd\" stroke=\"none\"/><path d=\"M43 44Q46 36 52 36M48 38L53 44\" fill=\"none\" stroke=\"#2339bd\" stroke-width=\"3\"/><path d=\"M8 44H56L51 50H13Z\" fill=\"#2339bd\" stroke=\"#2339bd\" stroke-width=\"2.4\"/><path d=\"M15 47H21\" fill=\"none\" stroke=\"#fff8e7\" stroke-width=\"2\"/><g transform=\"rotate(-12 25 21)\"><path d=\"M13 22L16 11L24 13L32 10L36 22Z\" fill=\"#2339bd\" stroke=\"#2339bd\" stroke-width=\"2.4\"/><path d=\"M16 19H34\" fill=\"none\" stroke=\"#ffd34b\" stroke-width=\"2.4\"/><path d=\"M8 23H41\" fill=\"none\" stroke=\"#2339bd\" stroke-width=\"4\"/></g><path d=\"M35 37L47 31\" fill=\"none\" stroke=\"#fff8e7\" stroke-width=\"6\"/><path d=\"M35 37L47 31\" fill=\"none\" stroke=\"#2339bd\" stroke-width=\"3.6\"/><path d=\"M44 31L46 34\" fill=\"none\" stroke=\"#ffd34b\" stroke-width=\"1.6\"/><path d=\"M52 29C57 25 49 25 52 21\" fill=\"none\" stroke=\"#2339bd\" stroke-width=\"2.4\"/>"
+  },
+  {
+    "id": "fully-loaded-nacho",
+    "name": "Fully Loaded Nacho",
+    "background": "#fff8e7",
+    "tier": "Legendary",
+    "art": "<g transform=\"rotate(-7 32 32)\"><path d=\"M8 23Q4 18 11 18H53Q60 18 56 24L35 54Q32 58 29 54Z\" fill=\"#ffd34b\" stroke=\"#2339bd\" stroke-width=\"2.4\"/><path d=\"M10 24Q4 22 9 17L16 16Q18 8 26 13Q32 5 38 12Q45 9 48 16Q59 15 55 23L51 25V32C51 37 45 37 45 32V24Q39 21 36 25L29 24Q25 23 22 26V30Q18 35 16 29V24Z\" fill=\"#fff8e7\" stroke=\"#2339bd\" stroke-width=\"2.4\"/><path d=\"M12 19L17 20M23 16L27 18M44 19H48\" fill=\"none\" stroke=\"#2339bd\" stroke-width=\"2.4\"/><circle cx=\"25\" cy=\"32\" r=\"2.3\" fill=\"#2339bd\" stroke=\"none\"/><circle cx=\"39\" cy=\"32\" r=\"2.3\" fill=\"#2339bd\" stroke=\"none\"/><path d=\"M28 38Q32 44 36 38\" fill=\"none\" stroke=\"#2339bd\" stroke-width=\"2.4\"/><circle cx=\"32\" cy=\"48\" r=\"1.4\" fill=\"#2339bd\" stroke=\"none\"/><g transform=\"rotate(27 36 14)\"><ellipse cx=\"36\" cy=\"14\" rx=\"6\" ry=\"9\" fill=\"#ffd34b\"/><ellipse cx=\"36\" cy=\"14\" rx=\"2.5\" ry=\"5\" fill=\"#2339bd\" stroke=\"none\"/></g></g>"
+  },
+  {
+    "id": "frank-on-wheels",
+    "name": "Frank on Wheels",
+    "background": "#ffd34b",
+    "tier": "Rare",
+    "art": "<path d=\"M8 35Q1 20 16 20H48Q62 20 56 35Z\" fill=\"#2339bd\" stroke=\"#2339bd\" stroke-width=\"2.4\"/><path d=\"M11 27C16 19 20 33 26 26S36 33 42 26Q46 22 53 27\" fill=\"none\" stroke=\"#ffd34b\" stroke-width=\"3\"/><path d=\"M7 31Q20 34 36 32Q60 28 58 36L56 41H8Q4 39 7 31Z\" fill=\"#fff8e7\" stroke=\"#2339bd\" stroke-width=\"2.4\"/><path d=\"M27 37H37M21 20L25 15H36L42 20Z\" fill=\"#fff8e7\" stroke=\"#2339bd\" stroke-width=\"2.4\"/><path d=\"M31 16V19\" fill=\"none\" stroke=\"#2339bd\" stroke-width=\"2.4\"/><circle cx=\"18\" cy=\"43\" r=\"7\" fill=\"#2339bd\" stroke=\"none\"/><circle cx=\"46\" cy=\"43\" r=\"7\" fill=\"#2339bd\" stroke=\"none\"/><circle cx=\"18\" cy=\"43\" r=\"3\" fill=\"#fff8e7\" stroke=\"none\"/><circle cx=\"46\" cy=\"43\" r=\"3\" fill=\"#fff8e7\" stroke=\"none\"/>"
   }
 ];
  const allPresets=[...presets,...packPresets];

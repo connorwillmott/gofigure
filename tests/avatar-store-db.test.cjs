@@ -3,15 +3,15 @@ const {fixture}=require('../tools/avatar-store-fixture.cjs'),av=require('../dist
 let f,n=100;
 const player=xp=>f.player('10000000-0000-4000-8000-'+String(n++).padStart(12,'0'),xp);
 const state=actor=>f.rpc('gf_avatar_store_state',{p_actor:actor});
-const quote=(actor,pack='common',avatar=null,version=1)=>f.rpc('gf_avatar_store_quote',{p_actor:actor,p_pack:pack,p_avatar:avatar,p_version:version});
+const quote=(actor,pack='common',avatar=null,version=2)=>f.rpc('gf_avatar_store_quote',{p_actor:actor,p_pack:pack,p_avatar:avatar,p_version:version});
 const buy=(actor,q)=>f.rpc('gf_avatar_store_purchase',{p_actor:actor,p_quote:q.id});
 const equip=(actor,id,shiny=false,version=0)=>f.rpc('gf_avatar_store_equip',{p_actor:actor,p_avatar:id,p_shiny:shiny,p_expected:version});
-before(async()=>{f=await fixture();});after(async()=>{await f.db.close();});
-beforeEach(async()=>{await f.db.exec('update gf_private.avatar_store_settings set purchases_enabled=true,catalog_version=1');});
+before(async()=>{f=await fixture();assert.equal((await f.db.query('select catalog_version from gf_private.avatar_store_settings')).rows[0].catalog_version,2);});after(async()=>{await f.db.close();});
+beforeEach(async()=>{await f.db.exec('update gf_private.avatar_store_settings set purchases_enabled=true,catalog_version=2');});
 test('catalog matches every shipped illustration and free presets retain their identities',async()=>{
  const rows=(await f.db.query('select id,title,tier from gf_private.avatar_catalog order by id')).rows;
  assert.deepEqual(rows,av.allPresets.map(p=>({id:p.id,title:p.name,tier:p.tier||'Free'})).sort((a,b)=>a.id.localeCompare(b.id)));
- assert.equal(av.presets.length,20);assert.equal(av.packPresets.length,42);
+ assert.equal(av.presets.length,20);assert.equal(av.packPresets.length,52);
 });
 test('migration starts with purchases off and does not grant browser access',async()=>{
  const sql=require('fs').readFileSync('supabase/migrations/20261222163734_avatar_store.sql','utf8');assert.match(sql,/values\(true,1,false\)/);
@@ -58,8 +58,8 @@ test('cross-account previews, receipt retries and owned avatars stay isolated',a
 });
 test('expiration, catalog updates and changed drop pools require a new preview',async()=>{
  const a=await player(),q=await quote(a);await f.db.query("update gf_private.avatar_quotes set expires_at=now()-interval '1 second'where id=$1",[q.id]);await assert.rejects(()=>buy(a,q),/store_quote_expired/);
- const newer=await quote(a);await f.db.exec('update gf_private.avatar_store_settings set catalog_version=2');await assert.rejects(()=>buy(a,newer),/store_quote_stale/);await assert.rejects(()=>quote(a),/store_catalog_changed/);
- await f.db.exec('update gf_private.avatar_store_settings set catalog_version=1');await f.db.exec("update gf_private.avatar_catalog set drop_enabled=false where id='leap-year'");
+ const newer=await quote(a);await f.db.exec('update gf_private.avatar_store_settings set catalog_version=3');await assert.rejects(()=>buy(a,newer),/store_quote_stale/);await assert.rejects(()=>quote(a),/store_catalog_changed/);
+ await f.db.exec('update gf_private.avatar_store_settings set catalog_version=2');await f.db.exec("update gf_private.avatar_catalog set drop_enabled=false where id='leap-year'");
  try{await assert.rejects(()=>buy(a,newer),/store_quote_stale/);}finally{await f.db.exec("update gf_private.avatar_catalog set drop_enabled=true where id='leap-year'");}
  assert.equal((await state(a)).wallet.spent,0);
 });
@@ -110,9 +110,9 @@ test('new releases append to the catalog without changing ownership, receipts, X
  const a=await player(),q=await quote(a),r=await buy(a,q),old=await state(a),pending=await quote(a,'rare');
  for(const sql of ["update gf_private.avatar_catalog set id='different-id' where id='good-egg'","update gf_private.avatar_catalog set tier='Rare' where id='good-egg'","delete from gf_private.avatar_catalog where id='good-egg'"])await assert.rejects(()=>f.db.exec(sql),/catalog_identity_immutable/);
  await f.db.exec("insert into gf_private.avatar_catalog(id,title,tier)values('future-fixture','Future fixture','Common')");
- const next=await state(a);assert.equal(next.catalogVersion,2);assert.deepEqual(next.wallet,old.wallet);assert.deepEqual(next.owned,old.owned);assert.deepEqual(next.lastReceipt,r.receipt);
+ const next=await state(a);assert.equal(next.catalogVersion,3);assert.deepEqual(next.wallet,old.wallet);assert.deepEqual(next.owned,old.owned);assert.deepEqual(next.lastReceipt,r.receipt);
  await assert.rejects(()=>buy(a,pending),/store_quote_stale/);await assert.rejects(()=>quote(a),/store_catalog_changed/);
- const fresh=await quote(a,'common',null,2);assert.equal(fresh.catalogVersion,2);
+ const fresh=await quote(a,'common',null,3);assert.equal(fresh.catalogVersion,3);
 });
 test('installing the store preserves existing photos, free avatars, XP and scores',async()=>{
  const a='60000000-0000-4000-8000-000000000001',b='60000000-0000-4000-8000-000000000002';let before;

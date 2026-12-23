@@ -1,7 +1,7 @@
 const {test,expect}=require('@playwright/test');
 test.skip(({baseURL})=>!String(baseURL).endsWith(':8771'),'Use the isolated avatar-store browser config.');
 const owner='70000000-0000-4000-8000-000000000001',day='2026-12-22';
-async function fixture(page,{width=390,backend={shown:false,visited:false},busy=false,signedIn=true,enabled=true}={}){
+async function fixture(page,{width=390,catalogVersion=1,backend={shown:false,visited:false},busy=false,signedIn=true,enabled=true}={}){
  const calls=[];await page.setViewportSize({width,height:844});await page.route('https://**/*',r=>r.abort());
  await page.addInitScript(({day})=>{const D=Date;window.Date=class extends D{constructor(...args){super(...args.length?args:[day+'T20:00:00Z']);}static now(){return D.parse(day+'T20:00:00Z');}};localStorage.setItem('gofigure-four-format-note-v1','done');}, {day});
  await page.exposeFunction('__storeNoticeAPI',async(action,options={})=>{calls.push({action,method:options.method||'GET'});
@@ -11,7 +11,7 @@ async function fixture(page,{width=390,backend={shown:false,visited:false},busy=
    return {eligible,claimed:options.method==='POST'&&eligible,shown:backend.shown,visited:backend.visited};
   }
   if(action==='avatar-store-visit'){backend.visited=true;return {visited:true};}
-  if(action==='avatar-store')return {catalogVersion:1,purchasesEnabled:true,wallet:{earned:1080,spent:0,available:1080,level:11},name:'Connor',avatar:{kind:'initials'},avatarVersion:0,owned:[],singles:[],lastReceipt:null,offers:['common','rare','legendary'].map((pack,i)=>({pack,cost:[80,200,500][i],count:3,slots:['Common','Common','Wildcard'],complete:false}))};
+  if(action==='avatar-store')return {catalogVersion,purchasesEnabled:true,wallet:{earned:1080,spent:0,available:1080,level:11},name:'Connor',avatar:{kind:'initials'},avatarVersion:0,owned:[],singles:[],lastReceipt:null,offers:['common','rare','legendary'].map((pack,i)=>({pack,cost:[80,200,500][i],count:3,slots:['Common','Common','Wildcard'],complete:false}))};
   if(action==='daily-selection')return {date:day,games:['country','pop','nfl','mlb'],locked:true};
   if(action==='profile')return {id:owner,name:'Connor',needsName:false};if(action==='friend-inbox')return {incoming:[],outgoing:[]};if(action==='player-settings')return {playerId:owner,sharing:true,email:true};
   if(action==='player-profile')return {playerId:owner,name:'Connor',relationship:'self',sharing:true,achievements:[],experience:{xp:1080,level:11},avatar:{kind:'initials'}};
@@ -54,4 +54,21 @@ test('the invitation waits for the round to end and can appear on a scorecard',a
  const f=await fixture(page,{busy:true});await page.goto('/');await expect(page.locator('#daily-games')).toHaveAttribute('aria-busy','false');
  await page.evaluate(day=>{document.querySelector('#daily-games').remove();const game=document.createElement('main');game.id='game';game.innerHTML='<section class="round"><h2>Guess the metric</h2></section>';document.body.append(game);window.__awardsBusy=false;GoFigureAvatarNotice.consider({date:day,complete:false,checking:false});},day);await page.waitForTimeout(2100);expect(f.noticeCalls()).toEqual([]);
  await page.evaluate(day=>{document.querySelector('#game').innerHTML='<section class="results"><h2>12 / 15</h2></section>';GoFigureAvatarNotice.consider({date:day,complete:false,checking:false});},day);await expect(page.getByRole('dialog',{name:'Meet the avatar store'})).toBeVisible();
+});
+
+for(const catalogVersion of [1,2])test('collection during catalog rollout v'+catalogVersion,async({page})=>{
+ await fixture(page,{width:375,catalogVersion});
+ await page.goto('/profile/store/#collection');
+ await expect(page.locator('.store-tile')).toHaveCount(catalogVersion===1?62:72);
+ const additions=require('../../dist/avatars').packPresets.slice(42);
+ expect(additions).toHaveLength(10);
+ for(const item of additions){
+  const tile=page.locator('[data-equip="'+item.id+'"]');
+  if(catalogVersion===1)await expect(tile).toHaveCount(0);
+  else{
+   await expect(tile).toBeDisabled();
+   await expect(tile).toHaveAccessibleName(item.name);
+   await expect(tile.locator('svg')).toBeVisible();
+  }
+ }
 });
