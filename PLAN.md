@@ -1,5 +1,13 @@
 # Go Figure roadmap
 
+## December 23 — H5 rewarded ads application preparation
+
+- Owner created AdSense publisher account pub-8214038169521052. The signed-in site dashboard still reports playgofigure.com as Requires review; the account is not yet approved for H5 Games Ads.
+- Prepared Google's exact verification-only google-adsense-account meta tag for the homepage, six public game landings and their publisher templates. No advertising script, ad slot, Auto ads, analytics, consent flow, score, XP or gameplay change.
+- Keep the proposed reward optional and cosmetic: store credit for avatars, with no puzzle/leaderboard advantage. H5 application wording is prepared; no H5 application or site review has been submitted yet. The owner supplied the required phone and US country privately; keep personal contact details out of the repository and use actual analytics for the traffic bracket. Eligibility must be confirmed rather than guessed.
+- Owner explicitly approved publishing the verification tag, linking the site to this AdSense account, requesting review and using the provided business/contact details in Google’s H5 application. Proceed with site verification and review; H5 access still depends on Google’s approval. No ad delivery is enabled by this setup.
+
+
 ## December 23 — Avatar collection and profile PR review
 
 - Reviewed PR #8 against the current main branch, including the deployed NFL, MLB and History autocomplete fixes. Collection groups remain Legendary, Rare, Uncommon, Common and Free, with owned avatars first and shiny variants beside their base. Editor and equipped-profile labels use the shared name/rarity helpers.
