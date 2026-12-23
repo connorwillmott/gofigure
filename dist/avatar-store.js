@@ -51,6 +51,8 @@
    html+=`<div class="store-result"><h2 tabindex="-1">${moving?'Opening…':receipt.pack==='uncommon'?'Avatar unlocked':label(receipt.pack)+' pack opened'}</h2><p>${moving?'Your new avatars are on their way.':receipt.items.length+' new '+(receipt.items.length===1?'avatar':'avatars')+' · '+fmt(receipt.cost)+' XP spent'}</p><div class="store-cards ${moving?'store-revealing':''}" style="--n:${items.length}" ${moving?'inert aria-hidden="true"':''}>${items.map((item,i)=>`<div class="store-card tier-${esc(item.tier.toLowerCase())}${item.shiny?' is-shiny':''}" style="--reveal:${1100+i*750+(item.shiny?400:item.tier==='Legendary'?250:0)}ms;--deal:${650+i*100}ms;--offset:${(items.length-1)/2-i}">${tile(all.get(item.id),{shiny:item.shiny,reveal:moving})}${moving?'<svg class="store-sparks" viewBox="0 0 120 160" aria-hidden="true"><path d="M10 43l-6-8m32-18-3-9m58 22 7-8m13 49 9-2M9 108l-8 3m105 22 7 7"/><path class="store-sparks-accent" d="M13 70l-8-2m55-55v-9m41 38 7-6m-11 69 7 4M27 128l-5 8"/></svg>':''}${moving?'<div class="store-card-back"><span>Go<br>Figure</span></div>':''}</div>`).join('')}${moving?`<div class="store-pouch">${cover(receipt.pack).replace('store-pack ', 'store-pack store-pack-lid ')}${cover(receipt.pack).replace('store-pack ', 'store-pack store-pack-body ')}</div>`:''}</div>${moving?'<button class="store-primary" data-reveal>Reveal all</button>':alert+'<button class="store-primary" data-view="shop">Back to store</button>'+progress()+'<button class="store-secondary" data-view="collection">Your collection →</button>'}</div>`;
   }else if(view==='collection'){
    html+='<h2 tabindex="-1">Your collection</h2><p>Choose an avatar to use on the leaderboard.</p>'+alert+progress();
+   const gifts=av.gifts.filter(p=>state.gifts?.includes(p.id));
+   if(gifts.length)html+='<h3>One of one</h3><div class="store-grid">'+gifts.map(p=>tile(p)).join('')+'</div>';
    const inventory=new Map(state.owned.map(item=>[item.id,item]));
    for(const tier of ['Legendary','Rare','Uncommon','Common','Free']){
     const owned=p=>tier==='Free'||inventory.has(p.id);
@@ -98,7 +100,7 @@
   try{const snapshot=await social.api('avatar-store');if(social.user?.id!==current||request!==sequence)return;
    // During rollout the server still quotes only the original 42 until the catalog insert commits.
    packPresets=snapshot.catalogVersion===1?av.packPresets.slice(0,42):av.packPresets;
-   if(![1,2].includes(snapshot.catalogVersion)||packPresets.length!==(snapshot.catalogVersion===1?42:52))throw Error('New avatars are available. Refresh the store.');
+   if(![1,2,3].includes(snapshot.catalogVersion)||packPresets.length!==(snapshot.catalogVersion===1?42:52))throw Error('New avatars are available. Refresh the store.');
    state=snapshot;pending=saved(owner);view=location.hash==='#collection'?'collection':'shop';
    if(pending&&snapshot.lastReceipt?.id===pending){receipt=snapshot.lastReceipt;remember(null);view='results';}
    else if(!pending&&['#opening','#results'].includes(location.hash)&&snapshot.lastReceipt){receipt=snapshot.lastReceipt;view='results';}

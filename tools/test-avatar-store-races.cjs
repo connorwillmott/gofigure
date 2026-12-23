@@ -10,7 +10,7 @@ async function run({Client,config}){
   for(let i=0;i<2;i++){const c=new Client(config);await c.connect();await c.query('set role service_role');clients.push(c);}
   const [one,two]=clients,rpc=async(c,name,args)=>(await c.query('select public.'+name+'('+args.map((_,i)=>'$'+(i+1)).join(',')+')as value',args)).rows[0].value;
   const player=async(xp=1080)=>{const id=randomUUID();await admin.query('insert into auth.users(id,email,email_confirmed_at,is_anonymous)values($1,$2,now(),false)',[id,'race@example.invalid']);await admin.query("insert into public.gf_profiles(user_id,display_name,name_chosen)values($1,'Local race test',true)",[id]);await admin.query('insert into gf_private.player_experience(user_id,xp)values($1,$2)',[id,xp]);return id;};
-  const quote=(c,id,pack='common',version=2)=>rpc(c,'gf_avatar_store_quote',[id,pack,null,version]),buy=(c,id,q)=>rpc(c,'gf_avatar_store_purchase',[id,q.id]),state=id=>rpc(one,'gf_avatar_store_state',[id]);
+  const quote=(c,id,pack='common',version=3)=>rpc(c,'gf_avatar_store_quote',[id,pack,null,version]),buy=(c,id,q)=>rpc(c,'gf_avatar_store_purchase',[id,q.id]),state=id=>rpc(one,'gf_avatar_store_state',[id]);
   const lockWait=async(c)=>{const pid=(await c.query('select pg_backend_pid() as pid')).rows[0].pid;return pid;};
   async function blocked(pid){for(let i=0;i<100;i++){const row=(await admin.query('select wait_event_type from pg_stat_activity where pid=$1',[pid])).rows[0];if(row?.wait_event_type==='Lock')return;await new Promise(r=>setTimeout(r,20));}throw Error('Expected a real independent connection to wait on a PostgreSQL lock.');}
   let cases=0;

@@ -107,7 +107,7 @@ for(const width of [320,390,1280])test('catalog captions and equipped picture at
  await expect(tiles).toHaveCount(73);
  const labels=await tiles.evaluateAll(nodes=>nodes.map(b=>({id:b.dataset.equip,name:b.querySelector('span:not(.gf-avatar)').innerText,tier:b.querySelector('.store-rarity').innerText,locked:b.disabled,overflow:b.scrollWidth>b.clientWidth+1})));
  expect(labels.slice(0,2).map(i=>i.id)).toEqual([avatar.id,avatar.id]);
- for(const p of catalog.allPresets){
+ for(const p of [...catalog.presets,...catalog.packPresets]){
   const tile=labels.find(i=>i.id===p.id);
   expect(tile).toEqual({id:p.id,name:p.name,tier:p.tier||'Free',locked:!!p.tier&&!owned.some(o=>o.id===p.id),overflow:false});
  }
@@ -163,4 +163,27 @@ test('collection keyboard selection and editor save retain the correct free avat
  await expect(page.locator('.profile-identity .avatar-equipped > span:first-child')).toHaveText('Busy bee');
  await page.reload();
  await expect(page.locator('.profile-identity .avatar-equipped > span:first-child')).toHaveText('Busy bee');
+});
+
+test('exclusive avatar can be selected only from the gift owner’s collection and picker',async({page})=>{
+ await page.setViewportSize({width:375,height:760});
+ await login(page,'sam@example.invalid');
+ await page.locator('.avatar-store-entry').click();
+ await page.locator('.store-nav [data-view=collection]').click();
+ const gift=page.locator('[data-equip="stinky"]');
+ await expect(gift).toHaveCount(1);
+ await expect(gift).toContainText('Exclusive');
+ const before=await snapshot(page);
+ await expect(page.locator('progress')).toHaveAttribute('max','52');
+ await gift.click();
+ await expect(gift).toHaveAttribute('aria-pressed','true');
+ await page.reload();
+ await expect(gift).toHaveAttribute('aria-pressed','true');
+ const after=await snapshot(page);
+ expect(after.wallet).toEqual(before.wallet);
+ expect(after.owned).toEqual(before.owned);
+ await page.getByRole('link',{name:'← Profile'}).click();
+ await expect(page.locator('.profile-identity .avatar-equipped')).toContainText('Stinky');
+ await page.getByRole('button',{name:'Change your picture'}).click();
+ await expect(page.locator('.avatar-grid [data-id=stinky]')).toHaveAttribute('aria-pressed','true');
 });

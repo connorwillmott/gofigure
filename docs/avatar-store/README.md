@@ -89,3 +89,9 @@ The new migration adds a claim trigger and inventory counters, preserving the ex
 ## Catalog 2
 
 Deploy the versioned artwork and store first. The client shows 42 earnable avatars on v1 and 52 on v2. Verify the deployed renderer before applying the single ten_pack_avatars insert. The catalog trigger advances v1 to v2 once. Older clients must refresh and stale previews cannot spend. Verify 20 free presets and 20 Common, 14 Uncommon, 11 Rare and 7 Legendary drops. Collection achievement milestones remain at their original thresholds. Keep the v2 artwork available for owners after activation.
+
+## Exclusive gift
+
+Deploy the v3-compatible client before applying the isolated exclusive_avatar migration. It accepts v2 until the catalog changes. A single disabled Exclusive entry cannot be a free preset, purchase, pack drop or shiny. The gift is separate from pack inventory and returned only in its owner’s store state. The existing equip trigger checks the private entitlement on both profile write paths. Deleting the account retires the unique slot.
+
+The migration assigns no player. Grant separately in a transaction using a verified, locked profile, insert once on the avatar primary key and abort on a mismatched owner. Never put recipient identifiers in the repository. No wallet, receipt or profile edits are required.

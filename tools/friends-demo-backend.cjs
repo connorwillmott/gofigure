@@ -30,12 +30,13 @@ async function demoBackend({avatarStore=false}={}){
  const avatars=require('../lib/social/avatars').avatarService({rpc,storage});
  if(avatarStore){
   await db.exec('update gf_private.avatar_store_settings set purchases_enabled=true');
+  await db.query("insert into gf_private.avatar_gifts(avatar_id,user_id)values('stinky',$1)",[B]);
   await db.query('insert into gf_private.player_experience(user_id,xp)values($1,1080)on conflict(user_id)do update set xp=1080',[A]);
   // A fictional, disclosed shiny fixture for visual review; no production roll
   // controls exist. Its receipt, owned item and cost stay internally consistent.
   await db.query('insert into gf_private.player_experience(user_id,xp)values($1,1080)on conflict(user_id)do update set xp=1080',[B]);
   await db.exec("create function gf_private.demo_shiny()returns trigger language plpgsql as $$begin new.shiny:=not exists(select 1 from gf_private.avatar_inventory where user_id=new.user_id);return new;end$$;create trigger demo_shiny before insert on gf_private.avatar_inventory for each row execute function gf_private.demo_shiny();");
-  const q=(await rpc('gf_avatar_store_quote',{p_actor:B,p_pack:'common',p_avatar:null,p_version:2})).data;
+  const q=(await rpc('gf_avatar_store_quote',{p_actor:B,p_pack:'common',p_avatar:null,p_version:3})).data;
   const r=(await rpc('gf_avatar_store_purchase',{p_actor:B,p_quote:q.id})).data;
   await db.exec('drop trigger demo_shiny on gf_private.avatar_inventory;drop function gf_private.demo_shiny()');
   await db.query('update gf_private.avatar_inventory set shiny=(avatar_id=$2) where user_id=$1',[B,r.receipt.items[0].id]);

@@ -388,7 +388,16 @@
     "art": "<path d=\"M8 35Q1 20 16 20H48Q62 20 56 35Z\" fill=\"#2339bd\" stroke=\"#2339bd\" stroke-width=\"2.4\"/><path d=\"M11 27C16 19 20 33 26 26S36 33 42 26Q46 22 53 27\" fill=\"none\" stroke=\"#ffd34b\" stroke-width=\"3\"/><path d=\"M7 31Q20 34 36 32Q60 28 58 36L56 41H8Q4 39 7 31Z\" fill=\"#fff8e7\" stroke=\"#2339bd\" stroke-width=\"2.4\"/><path d=\"M27 37H37M21 20L25 15H36L42 20Z\" fill=\"#fff8e7\" stroke=\"#2339bd\" stroke-width=\"2.4\"/><path d=\"M31 16V19\" fill=\"none\" stroke=\"#2339bd\" stroke-width=\"2.4\"/><circle cx=\"18\" cy=\"43\" r=\"7\" fill=\"#2339bd\" stroke=\"none\"/><circle cx=\"46\" cy=\"43\" r=\"7\" fill=\"#2339bd\" stroke=\"none\"/><circle cx=\"18\" cy=\"43\" r=\"3\" fill=\"#fff8e7\" stroke=\"none\"/><circle cx=\"46\" cy=\"43\" r=\"3\" fill=\"#fff8e7\" stroke=\"none\"/>"
   }
 ];
- const allPresets=[...presets,...packPresets];
+ const gifts=[
+  {
+    "id": "stinky",
+    "name": "Stinky",
+    "tier": "Exclusive",
+    "background": "#ffd34b",
+    "art": "<path d=\"M16 20C8 20 8 10 16 10Q18 5 24 8C30 2 39 4 39 10C47 5 54 13 47 18Q42 21 36 17Q31 14 27 17\" fill=\"#fff8e7\"/><path d=\"M23 12C32 8 35 13 31 18Q28 21 32 25\"/><circle cx=\"15\" cy=\"27\" r=\"8\" fill=\"#2339bd\"/><circle cx=\"49\" cy=\"27\" r=\"8\" fill=\"#2339bd\"/><circle cx=\"15\" cy=\"27\" r=\"4\" fill=\"#fff8e7\" stroke=\"none\"/><circle cx=\"49\" cy=\"27\" r=\"4\" fill=\"#fff8e7\" stroke=\"none\"/><path d=\"M11 39Q16 19 32 20Q48 19 53 39L57 41L53 45L54 48Q32 65 10 48L11 45L7 41Z\" fill=\"#2339bd\"/><path d=\"M23 23Q32 18 41 23Q34 27 34 36C35 41 43 39 51 38Q44 54 32 54Q20 54 13 38C21 39 29 41 30 36Q30 27 23 23Z\" fill=\"#fff8e7\" stroke=\"none\"/><path d=\"M18 34Q21 29 25 34M39 34Q43 29 46 34\" stroke=\"#fff8e7\" stroke-width=\"3\"/><path d=\"M27 41Q32 39 37 41Q35 45 32 45Q29 45 27 41Z\" fill=\"#2339bd\"/><path d=\"M26 47Q32 54 38 47\" stroke-width=\"2\"/><circle cx=\"18\" cy=\"41\" r=\"2.2\" fill=\"#ffd34b\" stroke=\"none\"/><circle cx=\"46\" cy=\"41\" r=\"2.2\" fill=\"#ffd34b\" stroke=\"none\"/>"
+  }
+];
+ const allPresets=[...presets,...packPresets,...gifts];
  function shinySvg(p){const body=p.art.replaceAll("#2339bd","#2a115c");return '<svg viewBox="0 0 64 64" fill="none" stroke-linecap="round" stroke-linejoin="round"><circle cx="32" cy="32" r="32" fill="#fb199e"/><g transform="translate(3.2 3.2) scale(.9)"><g stroke="#fff8e7" stroke-width="5.4">'+body+'</g><g stroke="#2a115c" stroke-width="2.4">'+body+'</g></g><path fill="#fff8e7" d="M49 7l1.6 4.4L55 13l-4.4 1.6L49 19l-1.6-4.4L43 13l4.4-1.6ZM13 43l1.2 3.8L18 48l-3.8 1.2L13 53l-1.2-3.8L8 48l3.8-1.2Z"/></svg>';}
  const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
  function initials(name){const words=String(name||'Player').trim().split(/\s+/).map(w=>[...w].find(c=>/[\p{L}\p{N}]/u.test(c))).filter(Boolean);return (words.length>1?words[0]+words.at(-1):words[0]||'?').toLocaleUpperCase();}
@@ -400,7 +409,7 @@
  function caption(value){
   const preset=value?.kind==='preset'&&allPresets.find(p=>p.id===value.id);
   if(!preset)return '';
-  return preset.name+' · '+(preset.tier||'Free')+(preset.tier&&value.shiny===true?' · Shiny':'');
+  return preset.name+' · '+(preset.tier||'Free')+(packPresets.includes(preset)&&value.shiny===true?' · Shiny':'');
  }
  function render(value,name,extra=''){
   // Anchor the capitals themselves, rather than centering a font's line box.
@@ -408,5 +417,5 @@
   return '<span class="gf-avatar '+esc(extra)+'" aria-hidden="true">'+(preset?(value.shiny===true&&packPresets.includes(preset)?shinySvg(preset):'<svg viewBox="0 0 64 64" fill="none" stroke="#2339bd" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="32" cy="32" r="32" fill="'+preset.background+'" stroke="none"/>'+preset.art+'</svg>'):url?fallback+'<img src="'+esc(url)+'" alt="" loading="lazy" referrerpolicy="no-referrer">':fallback)+'</span>';
  }
  function bind(host){host.querySelectorAll('.gf-avatar img').forEach(img=>{img.onerror=()=>img.remove();if(img.complete&&!img.naturalWidth)img.remove();});}
- return {presets,packPresets,allPresets,rarityBadge,caption,initials,photoUrl,render,bind};
+ return {presets,packPresets,gifts,allPresets,rarityBadge,caption,initials,photoUrl,render,bind};
 });
