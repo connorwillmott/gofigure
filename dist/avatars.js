@@ -393,11 +393,20 @@
  const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
  function initials(name){const words=String(name||'Player').trim().split(/\s+/).map(w=>[...w].find(c=>/[\p{L}\p{N}]/u.test(c))).filter(Boolean);return (words.length>1?words[0]+words.at(-1):words[0]||'?').toLocaleUpperCase();}
  function photoUrl(value){try{const u=new URL(value,root?.location?.origin||'https://www.playgofigure.com'),base=new URL(root?.GoFigureSocialConfig?.url||'https://aqjekzbyzlfxpvmsjvnx.supabase.co');if(u.protocol==='https:'&&u.origin===base.origin&&/^\/storage\/v1\/object\/sign\/gf-avatars\/[0-9a-f-]{36}\/[0-9a-f-]{36}\.jpg$/.test(u.pathname))return u.href;if(root?.GoFigureSocialConfig?.demo&&u.origin===root.location.origin&&/^\/demo-avatars\/[0-9a-f-]{36}\/[0-9a-f-]{36}\.jpg$/.test(u.pathname))return u.href;}catch{}return null;}
+ function rarityBadge(preset){
+  const tier=esc(preset.tier||'Free');
+  return '<span class="store-rarity '+tier+'">'+tier+'</span>';
+ }
+ function caption(value){
+  const preset=value?.kind==='preset'&&allPresets.find(p=>p.id===value.id);
+  if(!preset)return '';
+  return preset.name+' · '+(preset.tier||'Free')+(preset.tier&&value.shiny===true?' · Shiny':'');
+ }
  function render(value,name,extra=''){
   // Anchor the capitals themselves, rather than centering a font's line box.
   const preset=value?.kind==='preset'&&allPresets.find(p=>p.id===value.id),url=value?.kind==='photo'&&photoUrl(value.url),fallback='<span class="avatar-initials"><svg class="avatar-lettering" focusable="false"><text x="50%" y="50%" dy=".35em" text-anchor="middle" fill="currentColor">'+esc(initials(name))+'</text></svg></span>';
   return '<span class="gf-avatar '+esc(extra)+'" aria-hidden="true">'+(preset?(value.shiny===true&&packPresets.includes(preset)?shinySvg(preset):'<svg viewBox="0 0 64 64" fill="none" stroke="#2339bd" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="32" cy="32" r="32" fill="'+preset.background+'" stroke="none"/>'+preset.art+'</svg>'):url?fallback+'<img src="'+esc(url)+'" alt="" loading="lazy" referrerpolicy="no-referrer">':fallback)+'</span>';
  }
  function bind(host){host.querySelectorAll('.gf-avatar img').forEach(img=>{img.onerror=()=>img.remove();if(img.complete&&!img.naturalWidth)img.remove();});}
- return {presets,packPresets,allPresets,initials,photoUrl,render,bind};
+ return {presets,packPresets,allPresets,rarityBadge,caption,initials,photoUrl,render,bind};
 });

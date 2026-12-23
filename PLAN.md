@@ -1,5 +1,17 @@
 # Go Figure roadmap
 
+## December 23 — Avatar collection and profile PR review
+
+- Reviewed PR #8 against the current main branch, including the deployed NFL, MLB and History autocomplete fixes. Collection groups remain Legendary, Rare, Uncommon, Common and Free, with owned avatars first and shiny variants beside their base. Editor and equipped-profile labels use the shared name/rarity helpers.
+- Kept the cleaner two-column profile spacing. Level and XP remain plain text beneath the player name; no separate level badge. Public-profile close controls stay at the top right even with a longer avatar caption. Initials, uploaded photos and unknown presets do not acquire invented captions.
+- Public profiles use only their existing equipped-avatar data; browser checks confirm they never fetch another player's collection. No database, XP, inventory, question, grading or schedule changes.
+- Verification: 425 unit/API tests, 32 store browser scenarios and 71 shared profile/friends/header/initials browser scenarios. Narrow and desktop checks cover 320, 390 and 1280px, every catalog label, locked and shiny choices, keyboard equip, persistence and the public-profile variants. Real local photo upload/crop/delete integration also passed. Publisher template checks and the strict content publication gate remain required.
+- Updated the sample public-profile previews to include synthetic achievement ownership rates, so the existing achievement rarity labels appear alongside the equipped avatar rarity. The runtime still omits unavailable rarity rather than inventing it.
+- Owner approved deploying the reviewed update. Publish after the combined release checks; no database changes are required.
+- Diagnosed the reported 45-minute catalog CI failure in browser tests after the league-wide autocomplete release: a substring click matched both Tony Gwynn and Tony Gwynn Jr., and older MLB fixtures still expected suggestions to be disabled. Use the exact accessible option name and require the picker on every MLB board. Keep the full score/reveal/review/share assertions; all six initially reproduced phone/desktop cases pass, with the complete scheduled MLB suite included in the release recheck.
+- CI now reports individual browser failures as GitHub annotations, saves failure traces/screenshots for seven days, cancels superseded runs on the same ref, and uses two independent browser workers. Every validation/test step remains enabled; no notification settings or test exclusions were changed.
+
+
 ## December 22 — Expanded autocomplete release
 
 - Owner approved deploying autocomplete separately from the avatar-store prototype. Broad input pools cover all 41 upcoming Pop Culture and 26 upcoming Nature & Science boards from December22. Original question data, aliases, scoring, saves, schedules and submission fingerprints remain unchanged.

@@ -53,3 +53,114 @@ test('the opening has staggered flips, full-strength artwork and an immediate re
  expect(visual).toHaveLength(3);expect(visual[1].deal).toBeGreaterThan(visual[0].deal);expect(visual[1].reveal).toBeGreaterThan(visual[0].reveal);expect(visual.every(c=>c.artOpacity==='1'&&c.animations.includes('store-pop'))).toBe(true);
  await page.emulateMedia({reducedMotion:'reduce'});await results(page);await expect(page.locator('.store-card-back,.store-sparks')).toHaveCount(0);expect(await page.locator('.store-card').evaluateAll(cards=>cards.flatMap(c=>c.getAnimations({subtree:true})).length)).toBe(0);await expect(page.locator('.store-card [data-equip]').first()).toBeEnabled();
 });
+
+for(const width of [320,390,1280])test('catalog captions and equipped picture at '+width,async({page})=>{
+ await page.setViewportSize({width,height:width===320?690:844});
+ await page.route('https://**/*',r=>r.abort());
+ await login(page);
+ const catalog=require('../../dist/avatars');
+ const owned=[{id:'the-driving-crooner',shiny:true},{id:'millennial-mustache'},{id:'naptime-menace'},{id:'the-can-do-crew'}];
+ let avatar={kind:'preset',id:owned[0].id,shiny:true};
+ const shot=async name=>{if(process.env.AVATAR_LABEL_PROOF)await page.screenshot({path:process.env.AVATAR_LABEL_PROOF+'/'+name+width+'.png'})};
+ await page.route('**/api/social?action=avatar-store',async r=>{
+  const response=await r.fetch();await r.fulfill({json:{...await response.json(),avatar,owned}});
+ });
+ await page.route('**/api/social?action=player-profile*',async r=>{
+  const response=await r.fetch(),profile=await response.json();
+  // Synthetic ownership rates make the existing achievement rarity UI visible in previews.
+  const achievementRarity={population:100,counts:Object.fromEntries((profile.achievements||[]).map((id,i)=>[id,[80,30,8,2][i%4]]))};
+  await r.fulfill({json:{...profile,avatar,achievementRarity}});
+ });
+ await page.route('**/api/social?action=avatar',async r=>{
+  const response=await r.fetch();await r.fulfill({json:{...await response.json(),avatar}});
+ });
+ await page.reload();
+ async function checkStack(host,name,tier,shiny){
+  const stack=host.locator('.avatar-stack');
+  await expect(stack.locator('.avatar-equipped > span:first-child')).toHaveText(name);
+  await expect(stack.locator('.store-rarity')).toHaveText(tier);
+  await expect(stack.locator('small')).toHaveCount(shiny?1:0);
+  const coords=await stack.evaluate(node=>[...node.querySelectorAll('.gf-avatar,.avatar-equipped > *')].map(el=>{
+   const r=el.getBoundingClientRect();return {x:r.x+r.width/2,y:r.y,bottom:r.bottom};
+  }));
+  for(let i=1;i<coords.length;i++){
+   expect(Math.abs(coords[i].x-coords[0].x)).toBeLessThan(1);
+   expect(coords[i].y).toBeGreaterThanOrEqual(coords[i-1].bottom);
+  }
+ }
+ await checkStack(page.locator('.profile-identity'),'The Driving Crooner','Legendary',true);
+ await shot('Profile');
+ await page.getByRole('button',{name:'Change your picture'}).click();
+ const editor=page.locator('.avatar-editor');
+ await expect(editor.locator('.avatar-grid button')).toHaveCount(26);
+ const picker=editor.locator('[data-id="the-driving-crooner"][data-shiny=true]');
+ await expect(picker).toHaveAccessibleName('The Driving Crooner · Shiny');
+ await picker.press('Enter');
+ await expect(editor.locator('.avatar-subtext')).toHaveText('The Driving Crooner · Legendary · Shiny');
+ await shot('Picker');
+ await page.keyboard.press('Escape');
+ await page.locator('.avatar-store-entry').click();
+ await page.locator('.store-nav [data-view=collection]').click();
+ await expect(page.locator('.store-grid')).toHaveCount(5);
+ await expect(page.locator('#store-content h3')).toHaveText(['Legendary','Rare','Uncommon','Common','Free']);
+ const tiles=page.locator('.store-grid button');
+ await expect(tiles).toHaveCount(73);
+ const labels=await tiles.evaluateAll(nodes=>nodes.map(b=>({id:b.dataset.equip,name:b.querySelector('span:not(.gf-avatar)').innerText,tier:b.querySelector('.store-rarity').innerText,locked:b.disabled,overflow:b.scrollWidth>b.clientWidth+1})));
+ expect(labels.slice(0,2).map(i=>i.id)).toEqual([avatar.id,avatar.id]);
+ for(const p of catalog.allPresets){
+  const tile=labels.find(i=>i.id===p.id);
+  expect(tile).toEqual({id:p.id,name:p.name,tier:p.tier||'Free',locked:!!p.tier&&!owned.some(o=>o.id===p.id),overflow:false});
+ }
+ await expect(tiles.nth(1)).toHaveAttribute('aria-pressed','true');
+ await expect(tiles.nth(1)).toContainText('Shiny');
+ const colors=el=>[getComputedStyle(el).backgroundColor,getComputedStyle(el).color,getComputedStyle(el).borderColor];
+ const badges={};
+ for(const tier of ['Legendary','Rare','Free'])badges[tier]=await page.locator('.store-grid .store-rarity.'+tier).first().evaluate(colors);
+ await shot('Legendary');
+ await page.locator('#store-content h3').last().evaluate(el=>el.scrollIntoView());
+ await shot('Free');
+ await page.goto('/friends/?scope=world');
+ const privateInventoryRequests=[];const watchInventory=r=>{if(new URL(r.url()).searchParams.get('action')==='avatar-store')privateInventoryRequests.push(r.url());};page.on('request',watchInventory);
+ for(const value of [avatar,{kind:'preset',id:'fully-loaded-nacho'},{kind:'preset',id:'millennial-mustache'},{kind:'preset',id:'cool-globe'},{kind:'initials'},{kind:'photo'},{kind:'preset',id:'retired-fixture'}]){
+  avatar=value;
+  await page.getByRole('button',{name:'Maya',exact:true}).click();
+  const dialog=page.getByRole('dialog',{name:'Maya',exact:true});
+  await expect(dialog).toBeVisible();
+  await expect(dialog.locator('.achievement-rarity').first()).toBeVisible();
+  const headingBox=await dialog.locator('.player-dialog-heading').boundingBox(),closeBox=await dialog.getByRole('button',{name:'Close player dialog'}).boundingBox();
+  expect(closeBox.y-headingBox.y).toBeLessThan(24);
+  const caption=value.shiny?'The Driving Crooner · Legendary · Shiny':
+   value.id==='fully-loaded-nacho'?'Fully Loaded Nacho · Legendary':
+   value.id==='millennial-mustache'?'Millennial Mustache · Rare':value.id==='cool-globe'?'Cool globe · Free':'';
+  if(caption){
+   const [name,tier]=caption.split(' · ');
+   await checkStack(dialog,name,tier,value.shiny);
+   expect(await dialog.locator('.store-rarity').evaluate(colors)).toEqual(badges[tier]);
+  }
+  else await expect(dialog.locator('.avatar-equipped')).toHaveCount(0);
+  if(value.shiny)await shot('Public');
+  expect(await dialog.evaluate(d=>d.scrollWidth<=d.clientWidth+1)).toBe(true);
+  await page.keyboard.press('Escape');
+ }
+ expect(privateInventoryRequests).toEqual([]);page.off('request',watchInventory);
+});
+
+test('collection keyboard selection and editor save retain the correct free avatar on refresh',async({page})=>{
+ await page.setViewportSize({width:320,height:700});
+ await login(page);
+ await page.locator('.avatar-store-entry').click();
+ await page.locator('.store-nav [data-view=collection]').click();
+ const globe=page.locator('[data-equip="cool-globe"]');
+ await globe.press('Enter');
+ await expect(globe).toHaveAttribute('aria-pressed','true');
+ await page.reload();
+ await expect(globe).toHaveAttribute('aria-pressed','true');
+ await page.getByRole('link',{name:'← Profile'}).click();
+ await expect(page.locator('.profile-identity .avatar-equipped > span:first-child')).toHaveText('Cool globe');
+ await page.getByRole('button',{name:'Change your picture'}).click();
+ await page.getByRole('button',{name:'Busy bee',exact:true}).click();
+ await page.getByRole('button',{name:'Save picture',exact:true}).click();
+ await expect(page.locator('.profile-identity .avatar-equipped > span:first-child')).toHaveText('Busy bee');
+ await page.reload();
+ await expect(page.locator('.profile-identity .avatar-equipped > span:first-child')).toHaveText('Busy bee');
+});

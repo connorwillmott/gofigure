@@ -10,3 +10,35 @@
 /* The store announcement shares the existing picture modal's simple layout. */
 .store-announcement #store-notice-copy p+p{margin-top:10px}.store-announcement .notice-avatars{align-items:flex-start;gap:18px;margin:24px 0}.store-announcement .notice-avatars>span{display:flex;flex-direction:column;align-items:center;gap:6px}.store-announcement .notice-avatars .gf-avatar{width:66px;height:66px}.store-announcement .notice-avatars small{font-size:12px;font-weight:750;color:#2a115c;background:#fb199e;padding:1px 6px}.store-announcement .notice-primary{text-decoration:none;display:inline-flex;align-items:center;justify-content:center}.store-announcement a:focus-visible{outline:2px solid currentColor;outline-offset:3px}
 @media(max-width:360px){.store-announcement{padding:22px 20px}.store-announcement h2{font-size:27px}.store-announcement .notice-avatars{gap:14px}}
+
+/* Keep the player name and equipped illustration separate. */
+.avatar-equipped{font-size:13px;font-weight:650;line-height:1.35;margin-top:5px;overflow-wrap:anywhere}
+.avatar-account-control{flex-wrap:wrap}
+.avatar-account-control .avatar-equipped{flex-basis:100%;margin-top:-6px}
+.avatar-current>div{min-width:0}
+.avatar-current .avatar-subtext{overflow-wrap:anywhere;line-height:1.4}
+.avatar-grid button{font-size:13px;font-weight:650;line-height:1.22;text-align:center;white-space:normal}
+.avatar-grid button>span:not(.gf-avatar),.avatar-grid button>small{max-width:100%;overflow-wrap:anywhere}
+.avatar-grid button>small{font-size:12px;font-weight:500;margin-top:auto}
+.avatar-grid button:focus-visible{outline:2px solid var(--ink)}
+@media(max-width:520px){.avatar-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:360px){.avatar-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* Collection and profile badges use the same tier colors and sizing. */
+.store-rarity{--accent:#ffd34b;--ink:#2339bd;--paper:#fff8e7;font-size:11px;border:1px solid #2339bd44;padding:3px 5px;font-weight:700;margin-top:4px}
+.store-rarity.Rare{background:var(--ink);color:var(--paper)}.store-rarity.Legendary{background:var(--accent)}
+@media(max-width:650px){.store-rarity{font-size:10px;padding:3px}}
+
+.avatar-stack{display:flex;flex:none;flex-direction:column;align-items:center;margin:0;text-align:center}
+.avatar-stack:has(.avatar-equipped){width:104px}
+.avatar-stack .avatar-equipped{display:flex;align-items:center;flex-direction:column;margin-top:6px;font-size:12px;line-height:1.25;max-width:100%;text-wrap:balance}
+.avatar-stack .avatar-equipped small{margin-top:3px;font-size:11px}
+.avatar-stack .avatar-edit-button{display:flex}
+@media(max-width:360px){.avatar-stack:has(.avatar-equipped){width:90px}}
+/* The taller avatar caption must not move the profile close action downward. */
+.player-dialog-heading>.avatar-public-heading+.player-close{align-self:flex-start}
+
+/* Keep the profile header spacing consistent with and without an avatar caption. */
+.profile-identity.has-avatar{display:grid;grid-template-columns:104px minmax(0,1fr);gap:12px;align-items:center}
+.avatar-public-heading{display:grid;grid-template-columns:104px minmax(0,1fr);gap:14px;flex:1}
+@media(max-width:360px){.profile-identity.has-avatar,.avatar-public-heading{grid-template-columns:90px minmax(0,1fr);gap:10px}.profile-identity.has-avatar h1{font-size:27px}}
