@@ -10,3 +10,16 @@
 /* The store announcement shares the existing picture modal's simple layout. */
 .store-announcement #store-notice-copy p+p{margin-top:10px}.store-announcement .notice-avatars{align-items:flex-start;gap:18px;margin:24px 0}.store-announcement .notice-avatars>span{display:flex;flex-direction:column;align-items:center;gap:6px}.store-announcement .notice-avatars .gf-avatar{width:66px;height:66px}.store-announcement .notice-avatars small{font-size:12px;font-weight:750;color:#2a115c;background:#fb199e;padding:1px 6px}.store-announcement .notice-primary{text-decoration:none;display:inline-flex;align-items:center;justify-content:center}.store-announcement a:focus-visible{outline:2px solid currentColor;outline-offset:3px}
 @media(max-width:360px){.store-announcement{padding:22px 20px}.store-announcement h2{font-size:27px}.store-announcement .notice-avatars{gap:14px}}
+
+/* Keep the player name and equipped illustration separate. */
+.avatar-equipped{font-size:13px;font-weight:650;line-height:1.35;margin-top:5px;overflow-wrap:anywhere}
+.avatar-account-control{flex-wrap:wrap}
+.avatar-account-control .avatar-equipped{flex-basis:100%;margin-top:-6px}
+.avatar-current>div{min-width:0}
+.avatar-current .avatar-subtext{overflow-wrap:anywhere;line-height:1.4}
+.avatar-grid button{font-size:13px;font-weight:650;line-height:1.22;text-align:center;white-space:normal}
+.avatar-grid button>span:not(.gf-avatar),.avatar-grid button>small{max-width:100%;overflow-wrap:anywhere}
+.avatar-grid button>small{font-size:12px;font-weight:500;margin-top:auto}
+.avatar-grid button:focus-visible{outline:2px solid var(--ink)}
+@media(max-width:520px){.avatar-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:360px){.avatar-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}

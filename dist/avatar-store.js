@@ -29,7 +29,7 @@
  function progress(){return `<div class="store-progress"><div><b>Pack avatars</b><span>${state.owned.length} / ${packPresets.length}</span></div><progress max="${packPresets.length}" value="${state.owned.length}" aria-label="Pack avatars collected"></progress></div>`;}
  function tile(p,{shiny=false,owned=true,reveal=false}={}){
   const using=state.avatar?.kind==='preset'&&state.avatar.id===p.id&&!!state.avatar.shiny===shiny;
-  return `<button class="store-tile" data-equip="${esc(p.id)}" data-shiny="${shiny}" ${!owned||busy||reveal?'disabled':''} aria-pressed="${using}" aria-label="${esc(p.name)}${shiny?' · Shiny':''}${using?' · Using':''}">${av.render({kind:'preset',id:p.id,...shiny?{shiny:true}:{}},state.name)}<span>${esc(p.name)}</span>${reveal||view==='results'?`<span class="store-rarity ${esc(p.tier)}">${esc(p.tier)}</span>`:''}${shiny?'<small>✦ Shiny</small>':''}<small>${using?'Using':!owned?'Locked':view==='results'?'Use avatar':'Use'}</small></button>`;
+  return `<button class="store-tile" aria-description="${p.tier||'Free'} · ${!owned?'Locked':using?'Using':'Available'}" data-equip="${esc(p.id)}" data-shiny="${shiny}" ${!owned||busy||reveal?'disabled':''} aria-pressed="${using}" aria-label="${esc(p.name)}${shiny?' · Shiny':''}${using?' · Using':''}">${av.render({kind:'preset',id:p.id,...shiny?{shiny:true}:{}},state.name)}<span>${esc(p.name)}</span><span class="store-rarity ${p.tier||'Free'}">${p.tier||'Free'}</span>${shiny?'<small>✦ Shiny</small>':''}<small>${using?'Using':!owned?'Locked':view==='results'?'Use avatar':'Use'}</small></button>`;
  }
  function go(next){clearTimeout(timer);view=next;message='';history.pushState(null,'',next==='collection'?'#collection':next==='shop'?location.pathname:'#'+next);render();scrollTo(0,0);host.querySelector('h2')?.focus({preventScroll:true});}
  function render(){
@@ -41,7 +41,7 @@
    else html+=alert;
    if(!state.purchasesEnabled)html+='<p class="store-alert">Pack openings are paused. Your collection is saved.</p>';
    for(const offer of state.offers){html+=`<section class="store-offer">${cover(offer.pack)}<div><h3>${label(offer.pack)} pack</h3><p>${offer.complete?'All '+label(offer.pack)+' avatars collected':contents(offer.slots)}</p>${!offer.complete?`<small>${offer.count} new ${offer.count===1?'avatar':'avatars'}</small>`:''}</div><button data-pack="${offer.pack}" ${offer.complete||!state.purchasesEnabled||pending||busy?'disabled':''}>${offer.complete?'Complete':'Preview · '+fmt(offer.cost)+' XP'}</button></section>`;}
-   if(state.singles?.length){html+='<h3>Choose an Uncommon</h3><p>No Rare or Legendary avatars left. Choose any remaining Uncommon for 55 XP.</p><div class="store-grid">'+state.singles.map(id=>{const p=all.get(id);return `<button class="store-tile" data-single="${esc(id)}" ${pending||busy||!state.purchasesEnabled?'disabled':''}>${av.render({kind:'preset',id},'')}<span>${esc(p.name)}</span><small>55 XP</small></button>`;}).join('')+'</div>';}
+   if(state.singles?.length){html+='<h3>Choose an Uncommon</h3><p>No Rare or Legendary avatars left. Choose any remaining Uncommon for 55 XP.</p><div class="store-grid">'+state.singles.map(id=>{const p=all.get(id);return `<button class="store-tile" data-single="${esc(id)}" ${pending||busy||!state.purchasesEnabled?'disabled':''}>${av.render({kind:'preset',id},'')}<span>${esc(p.name)}</span><span class="store-rarity Uncommon">Uncommon</span><small>55 XP</small></button>`;}).join('')+'</div>';}
    html+=progress()+(state.lastReceipt?'<button class="store-secondary" data-last>View last pack</button>':'');
   }else if(view==='preview'&&quote){
    const left=state.wallet.available-quote.cost,w=quote.weights||{},total=Object.values(w).reduce((s,v)=>s+v,0);
@@ -51,10 +51,15 @@
    html+=`<div class="store-result"><h2 tabindex="-1">${moving?'Opening…':receipt.pack==='uncommon'?'Avatar unlocked':label(receipt.pack)+' pack opened'}</h2><p>${moving?'Your new avatars are on their way.':receipt.items.length+' new '+(receipt.items.length===1?'avatar':'avatars')+' · '+fmt(receipt.cost)+' XP spent'}</p><div class="store-cards ${moving?'store-revealing':''}" style="--n:${items.length}" ${moving?'inert aria-hidden="true"':''}>${items.map((item,i)=>`<div class="store-card tier-${esc(item.tier.toLowerCase())}${item.shiny?' is-shiny':''}" style="--reveal:${1100+i*750+(item.shiny?400:item.tier==='Legendary'?250:0)}ms;--deal:${650+i*100}ms;--offset:${(items.length-1)/2-i}">${tile(all.get(item.id),{shiny:item.shiny,reveal:moving})}${moving?'<svg class="store-sparks" viewBox="0 0 120 160" aria-hidden="true"><path d="M10 43l-6-8m32-18-3-9m58 22 7-8m13 49 9-2M9 108l-8 3m105 22 7 7"/><path class="store-sparks-accent" d="M13 70l-8-2m55-55v-9m41 38 7-6m-11 69 7 4M27 128l-5 8"/></svg>':''}${moving?'<div class="store-card-back"><span>Go<br>Figure</span></div>':''}</div>`).join('')}${moving?`<div class="store-pouch">${cover(receipt.pack).replace('store-pack ', 'store-pack store-pack-lid ')}${cover(receipt.pack).replace('store-pack ', 'store-pack store-pack-body ')}</div>`:''}</div>${moving?'<button class="store-primary" data-reveal>Reveal all</button>':alert+'<button class="store-primary" data-view="shop">Back to store</button>'+progress()+'<button class="store-secondary" data-view="collection">Your collection →</button>'}</div>`;
   }else if(view==='collection'){
    html+='<h2 tabindex="-1">Your collection</h2><p>Choose an avatar to use on the leaderboard.</p>'+alert+progress();
-   if(state.owned.length)html+='<h3>Unlocked</h3><div class="store-grid">'+state.owned.map(item=>tile(all.get(item.id))+(item.shiny?tile(all.get(item.id),{shiny:true}):'')).join('')+'</div>';
-   html+='<h3>Always free</h3><div class="store-grid">'+av.presets.map(p=>tile(p)).join('')+'</div>';
-   const locked=packPresets.filter(p=>!state.owned.some(o=>o.id===p.id));
-   if(locked.length)html+='<h3>To collect</h3><div class="store-grid">'+locked.map(p=>tile(p,{owned:false})).join('')+'</div>';
+   const inventory=new Map(state.owned.map(item=>[item.id,item]));
+   for(const tier of ['Legendary','Rare','Uncommon','Common','Free']){
+    const owned=p=>tier==='Free'||inventory.has(p.id);
+    const group=tier==='Free'?[...av.presets]:packPresets.filter(p=>p.tier===tier);
+    group.sort((a,b)=>Number(owned(b))-Number(owned(a))||a.name.localeCompare(b.name,'en'));
+    html+='<h3>'+tier+'</h3><div class="store-grid">'+group.map(p=>
+     tile(p,{owned:owned(p)})+(inventory.get(p.id)?.shiny?tile(p,{shiny:true}):'')
+    ).join('')+'</div>';
+   }
    html+='<button class="store-secondary" data-view="shop">Back to store</button>';
   }
   host.innerHTML=html;host.setAttribute('aria-busy',String(busy));
