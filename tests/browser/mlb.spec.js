@@ -29,10 +29,12 @@ for(const release of schedule.releases)for(const width of [375,1280])test(`MLB $
  await expect(page.locator('.question-context')).toContainText(String(g.questions[3].year));await expect(page.locator('.question-context')).not.toContainText('countries');await arrange(page,g.questions[3].order);await page.getByRole('button',{name:'Submit ranking',exact:true}).click();await expect(page.locator('.points-earned')).toContainText('4 / 4');await noOverflow(page);await next(page);
  const board=g.questions[4];await expect(page.locator('.country-board .row')).toHaveCount(board.boardLimit);await expect(page.locator('.question-context')).toContainText(board.boardTitle);await expect(page.locator('.country-board img')).toHaveCount(0);
  const input=page.locator('#country-guess-form input[name="guess"]');
- if(board.suggestions===false){await expect(input).not.toHaveAttribute('role','combobox');await expect(page.locator('[data-country-suggestion]')).toHaveCount(0);}
+ // Every player board now uses the league-wide picker, including older editions.
+ await expect(input).toHaveAttribute('role','combobox');
+ await expect(page.getByRole('listbox')).toBeHidden();
  for(const [i,row]of board.rows.slice(0,5).entries()){
   await input.fill(row[1]);
-  if(i===0&&await input.getAttribute('role')==='combobox')await page.locator('[data-country-suggestion]').filter({hasText:row[1]}).click();else await input.press('Enter');
+  if(i===0&&await input.getAttribute('role')==='combobox')await page.getByRole('option',{name:row[1],exact:true}).click();else await input.press('Enter');
   if(i<4)await expect(page.locator('#guess-help')).toContainText(`${4-i} ${4-i===1?'guess':'guesses'} left`);
  }
  await expect(page.locator('.points-earned')).toContainText('5 / 5');await expect(page.locator('.country-board .row')).toHaveCount(board.boardLimit);for(const row of board.rows)await expect(page.locator('.country-board')).toContainText(row[1]);await noOverflow(page);await next(page,true);

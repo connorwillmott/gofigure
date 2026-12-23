@@ -7,7 +7,9 @@
 - Public profiles use only their existing equipped-avatar data; browser checks confirm they never fetch another player's collection. No database, XP, inventory, question, grading or schedule changes.
 - Verification: 425 unit/API tests, 32 store browser scenarios and 71 shared profile/friends/header/initials browser scenarios. Narrow and desktop checks cover 320, 390 and 1280px, every catalog label, locked and shiny choices, keyboard equip, persistence and the public-profile variants. Real local photo upload/crop/delete integration also passed. Publisher template checks and the strict content publication gate remain required.
 - Updated the sample public-profile previews to include synthetic achievement ownership rates, so the existing achievement rarity labels appear alongside the equipped avatar rarity. The runtime still omits unavailable rarity rather than inventing it.
-- Prepared on the PR branch for review; not merged or released to production.
+- Owner approved deploying the reviewed update. Publish after the combined release checks; no database changes are required.
+- Diagnosed the reported 45-minute catalog CI failure in browser tests after the league-wide autocomplete release: a substring click matched both Tony Gwynn and Tony Gwynn Jr., and older MLB fixtures still expected suggestions to be disabled. Use the exact accessible option name and require the picker on every MLB board. Keep the full score/reveal/review/share assertions; all six initially reproduced phone/desktop cases pass, with the complete scheduled MLB suite included in the release recheck.
+- CI now reports individual browser failures as GitHub annotations, saves failure traces/screenshots for seven days, cancels superseded runs on the same ref, and uses two independent browser workers. Every validation/test step remains enabled; no notification settings or test exclusions were changed.
 
 
 ## December 22 — Expanded autocomplete release
