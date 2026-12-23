@@ -16,7 +16,7 @@
   if(!host.classList.contains('avatar-stack')){line.textContent='Avatar · '+label;return;}
   const av=window.GoFigureAvatars,preset=av.allPresets.find(p=>p.id===value.id);
   line.innerHTML='<span>'+esc(preset.name)+'</span>'+av.rarityBadge(preset)+
-   (preset.tier&&value.shiny===true?'<small>✦ Shiny</small>':'');
+   (av.packPresets.includes(preset)&&value.shiny===true?'<small>✦ Shiny</small>':'');
  }
  function modal(title){
   dialog?.close();dialog?.remove();const previous=document.activeElement,d=document.createElement('dialog');dialog=d;d.className='player-network-dialog';d.setAttribute('aria-labelledby','player-dialog-title');

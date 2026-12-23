@@ -3,7 +3,7 @@ test('every shipped avatar has a consistent name and tier caption; only owned-pa
  for(const p of a.allPresets){
   const value={kind:'preset',id:p.id},tier=p.tier||'Free';
   assert.equal(a.caption(value),p.name+' · '+tier);
-  assert.equal(a.caption({...value,shiny:true}),p.name+' · '+tier+(p.tier?' · Shiny':''));
+  assert.equal(a.caption({...value,shiny:true}),p.name+' · '+tier+(a.packPresets.includes(p)?' · Shiny':''));
   assert.equal(a.caption({...value,shiny:'true'}),p.name+' · '+tier);
   assert.match(a.rarityBadge(p),new RegExp('class="store-rarity '+tier+'">'+tier+'<'));
  }
