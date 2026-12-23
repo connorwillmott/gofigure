@@ -1,11 +1,11 @@
 # Go Figure roadmap
 
-## December 23 — H5 rewarded ads application preparation
+## December 23 — H5 rewarded ads application submitted
 
-- Owner created AdSense publisher account pub-8214038169521052. The signed-in site dashboard still reports playgofigure.com as Requires review; the account is not yet approved for H5 Games Ads.
-- Prepared Google's exact verification-only google-adsense-account meta tag for the homepage, six public game landings and their publisher templates. No advertising script, ad slot, Auto ads, analytics, consent flow, score, XP or gameplay change.
-- Keep the proposed reward optional and cosmetic: store credit for avatars, with no puzzle/leaderboard advantage. H5 application wording is prepared; no H5 application or site review has been submitted yet. The owner supplied the required phone and US country privately; keep personal contact details out of the repository and use actual analytics for the traffic bracket. Eligibility must be confirmed rather than guessed.
-- Owner explicitly approved publishing the verification tag, linking the site to this AdSense account, requesting review and using the provided business/contact details in Google’s H5 application. Proceed with site verification and review; H5 access still depends on Google’s approval. No ad delivery is enabled by this setup.
+- Owner created AdSense publisher account pub-8214038169521052. Google confirmed site ownership and accepted the AdSense site-review request; the dashboard now says all setup steps are complete and the site is getting ready. This is a pending review, not approval to show H5 ads.
+- Published Google's exact verification-only google-adsense-account meta tag in ce8053b0 for the homepage, six public game landings and their publisher templates. All seven live pages return 200 and the correct tag, with no advertising script. No ad slot, Auto ads, analytics, consent flow, score, XP or gameplay change.
+- Keep the proposed reward optional and cosmetic: store credit for avatars, with no puzzle/leaderboard advantage. The H5 form is filled with the owner-approved business/contact details, explicit notice that site approval is pending, the analytics-confirmed 0–5,000 daily-user bracket, and optional marketing declined. The owner completed Google’s reCAPTCHA and submitted the form. Google’s confirmation page now says “Thanks for your application” and that its team will review it and provide next steps. This confirms receipt, not acceptance; personal phone details stay out of the repository.
+- Owner explicitly approved publishing the verification tag, linking the site to this AdSense account, requesting review and using the provided business/contact details in Google’s H5 application. Site verification/review setup and H5 application submission are complete. AdSense site review and H5 eligibility/approval remain with Google. No ad delivery is enabled.
 
 
 ## December 23 — Avatar collection and profile PR review
