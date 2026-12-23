@@ -35,3 +35,10 @@
 .avatar-stack .avatar-equipped small{margin-top:3px;font-size:11px}
 .avatar-stack .avatar-edit-button{display:flex}
 @media(max-width:360px){.avatar-stack:has(.avatar-equipped){width:90px}}
+/* The taller avatar caption must not move the profile close action downward. */
+.player-dialog-heading>.avatar-public-heading+.player-close{align-self:flex-start}
+
+/* Keep the profile header spacing consistent with and without an avatar caption. */
+.profile-identity.has-avatar{display:grid;grid-template-columns:104px minmax(0,1fr);gap:12px;align-items:center}
+.avatar-public-heading{display:grid;grid-template-columns:104px minmax(0,1fr);gap:14px;flex:1}
+@media(max-width:360px){.profile-identity.has-avatar,.avatar-public-heading{grid-template-columns:90px minmax(0,1fr);gap:10px}.profile-identity.has-avatar h1{font-size:27px}}

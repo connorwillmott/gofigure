@@ -1,7 +1,7 @@
 /* Input assistance only. These are possible guesses, not answer keys or scoring data.
  * Keep the question's original names and aliases first; additions are always decoys.
  */
-(function(root,factory){const api=factory();if(typeof module==='object'&&module.exports)module.exports=api;if(root)root.GoFigureAnswerCatalogs=api;})(typeof window==='undefined'?null:window,function(){
+(function(root,factory){const api=factory(typeof module==='object'&&module.exports?{nfl:require('./nfl/player-search'),mlb:require('./mlb/player-search')}:root?.GoFigureSportsPlayers||{});if(typeof module==='object'&&module.exports)module.exports=api;if(root)root.GoFigureAnswerCatalogs=api;})(typeof window==='undefined'?null:window,function(sportsPlayers){
   const pools={
     characters:`Indiana Jones|Han Solo|Luke Skywalker|Leia Organa|Darth Vader|Obi-Wan Kenobi|Yoda|Chewbacca|Lando Calrissian|Rey|Finn|Poe Dameron|Kylo Ren|Harry Potter|Hermione Granger|Ron Weasley|Albus Dumbledore|Severus Snape|Hagrid|Voldemort|Frodo Baggins|Samwise Gamgee|Gandalf|Aragorn|Legolas|Gimli|Bilbo Baggins|Gollum|Sherlock Holmes|Dr. Watson|Mary Poppins|Dorothy Gale|Willy Wonka|Beetlejuice|Forrest Gump|John Wick|Ethan Hunt|Jason Bourne|Austin Powers|Mrs. Doubtfire|Elle Woods|Cher Horowitz|Ferris Bueller|Kevin McCallister|The Grinch|Shrek|Donkey|Puss in Boots|Woody|Buzz Lightyear|Nemo|Dory|Elsa|Anna|Olaf|Moana|Maui|Ariel|Belle|Aladdin|Jasmine|Simba|Mufasa|Bambi|Dumbo|Pinocchio|Peter Pan|Tinker Bell|Alice|Winnie the Pooh|Tigger|Eeyore|Mickey Mouse|Minnie Mouse|Donald Duck|Goofy|Pluto|Stitch|Lilo|Rapunzel|Merida|Mulan|Pocahontas|Snow White|Cinderella|Aurora`,
     bond:`Alec Trevelyan|Le Chiffre|Vesper Lynd|Felix Leiter|Ernst Stavro Blofeld|Francisco Scaramanga|Auric Goldfinger|Oddjob|Jaws|Dr. No|Rosa Klebb|Red Grant|Emilio Largo|Max Zorin|May Day|Stromberg|Hugo Drax|Kamal Khan|Octopussy|Kara Milovy|Wai Lin|Paris Carver|Elektra King|Renard|Christmas Jones|Gustav Graves|Miranda Frost|Jinx|Mr. White|Dominic Greene|Camille Montes|Madeleine Swann|Nomi|Lyutsifer Safin|Elliot Carver|Natalya Simonova|Xenia Onatopp|Boris Grishenko|Valentin Zukovsky|Tracy di Vicenzo|Honey Ryder|Pussy Galore|Charles Robinson|General Gogol|General Pushkin|Jack Wade`,
@@ -75,13 +75,14 @@
     'CURATED-NATURE-008':['chemistry'], 'CURATED-NATURE-016':['states']
   };
   const key=value=>String(value).toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g,'').replace(/[’']/g,'').replace(/[^a-z0-9]+/g,' ').trim().replace(/^(the |most )/,'');
-  function enabled(payload,game){return ['pop','nature'].includes(game)&&Object.hasOwn(editions,payload.id);}
+  function enabled(payload,game){return ['nfl','mlb'].includes(game)&&['player','team','coach','manager','college'].includes(payload.entity)||game==='history'&&payload.entity==='state'||['pop','nature'].includes(game)&&Object.hasOwn(editions,payload.id);}
   function namesFor(payload,game){
     const names=[...(payload.guessNames||[])];
     if(!enabled(payload,game))return names;
     // An added spelling of an existing alias must not become a competing answer.
     const seen=new Set([...names,...Object.keys(payload.aliases||{}),...Object.keys(payload.literalAliases||{})].map(key));
-    for(const group of editions[payload.id])for(const name of pools[group].split('|')){
+    const additions=['nfl','mlb'].includes(game)?payload.entity==='player'?sportsPlayers[game]||[]:[]:game==='history'?pools.states.split('|').slice(0,50):(editions[payload.id]||[]).flatMap(group=>pools[group].split('|'));
+    for(const name of additions){
       const normalized=key(name);if(!seen.has(normalized)){names.push(name);seen.add(normalized);}
     }
     return names;

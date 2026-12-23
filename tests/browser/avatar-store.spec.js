@@ -117,11 +117,14 @@ for(const width of [320,390,1280])test('catalog captions and equipped picture at
  await page.locator('#store-content h3').last().evaluate(el=>el.scrollIntoView());
  await shot('Free');
  await page.goto('/friends/?scope=world');
+ const privateInventoryRequests=[];const watchInventory=r=>{if(new URL(r.url()).searchParams.get('action')==='avatar-store')privateInventoryRequests.push(r.url());};page.on('request',watchInventory);
  for(const value of [avatar,{kind:'preset',id:'fully-loaded-nacho'},{kind:'preset',id:'millennial-mustache'},{kind:'preset',id:'cool-globe'},{kind:'initials'},{kind:'photo'},{kind:'preset',id:'retired-fixture'}]){
   avatar=value;
   await page.getByRole('button',{name:'Maya',exact:true}).click();
   const dialog=page.getByRole('dialog',{name:'Maya',exact:true});
   await expect(dialog).toBeVisible();
+  const headingBox=await dialog.locator('.player-dialog-heading').boundingBox(),closeBox=await dialog.getByRole('button',{name:'Close player dialog'}).boundingBox();
+  expect(closeBox.y-headingBox.y).toBeLessThan(24);
   const caption=value.shiny?'The Driving Crooner · Legendary · Shiny':
    value.id==='fully-loaded-nacho'?'Fully Loaded Nacho · Legendary':
    value.id==='millennial-mustache'?'Millennial Mustache · Rare':value.id==='cool-globe'?'Cool globe · Free':'';
@@ -135,6 +138,7 @@ for(const width of [320,390,1280])test('catalog captions and equipped picture at
   expect(await dialog.evaluate(d=>d.scrollWidth<=d.clientWidth+1)).toBe(true);
   await page.keyboard.press('Escape');
  }
+ expect(privateInventoryRequests).toEqual([]);page.off('request',watchInventory);
 });
 
 test('collection keyboard selection and editor save retain the correct free avatar on refresh',async({page})=>{

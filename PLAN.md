@@ -1,5 +1,14 @@
 # Go Figure roadmap
 
+## December 23 — Avatar collection and profile PR review
+
+- Reviewed PR #8 against the current main branch, including the deployed NFL, MLB and History autocomplete fixes. Collection groups remain Legendary, Rare, Uncommon, Common and Free, with owned avatars first and shiny variants beside their base. Editor and equipped-profile labels use the shared name/rarity helpers.
+- Kept the cleaner two-column profile spacing. Level and XP remain plain text beneath the player name; no separate level badge. Public-profile close controls stay at the top right even with a longer avatar caption. Initials, uploaded photos and unknown presets do not acquire invented captions.
+- Public profiles use only their existing equipped-avatar data; browser checks confirm they never fetch another player's collection. No database, XP, inventory, question, grading or schedule changes.
+- Verification: 425 unit/API tests, 32 store browser scenarios and 71 shared profile/friends/header/initials browser scenarios. Narrow and desktop checks cover 320, 390 and 1280px, every catalog label, locked and shiny choices, keyboard equip, persistence and the public-profile variants. Real local photo upload/crop/delete integration also passed. Publisher template checks and the strict content publication gate remain required.
+- Prepared on the PR branch for review; not merged or released to production.
+
+
 ## December 22 — Expanded autocomplete release
 
 - Owner approved deploying autocomplete separately from the avatar-store prototype. Broad input pools cover all 41 upcoming Pop Culture and 26 upcoming Nature & Science boards from December22. Original question data, aliases, scoring, saves, schedules and submission fingerprints remain unchanged.
@@ -632,3 +641,11 @@
 - Security/performance advisors show no new findings. The pre-existing missing index on the small unique-claim table, intentionally policy-free private RLS tables, unused indexes and password-protection advisory are unchanged. All prior local checks remain valid; only the migration history filename and release notes changed. No game content, schedule, scores, pack price/odds or store flags change. Versioned website rollout and live verification follow this commit.
 
 - Live deployment confirmed all six served HTML/JS assets match the tested release, the achievement endpoint rejects anonymous access, and the owner's previously earned collection levels appear in the actual celebration. The popup was left unacknowledged for the owner. GitHub caught three missed source HTML templates (Pop/History/Nature) still pinning the old achievement script version; synchronized those version strings only, preserving all question payloads. Both publication generators and the strict curated check pass after the correction. The follow-up changes templates/docs only; the deployed app and its browser-verified files are unchanged.
+
+## December 23 — NFL, MLB and History autocomplete repair
+
+- Reproduced missing suggestions in today’s 2024 NFL Season, Mets and Route 66 games. Each board explicitly disabled suggestions, and these pages omitted the shared input-assistance helper already used by Pop/Nature. User clarified player-answer sports boards must always search the full player list, rather than restricting suggestions to the theme or team.
+- Added reproducible shared player-name search catalogs from existing sourced public pools (16,358 NFL / 9,993 MLB names), loaded only on the relevant sport page. Blank/duplicate normalized names are removed; daily spellings and aliases retain priority. Sports player boards force the existing browse interaction; team/coach/manager/college boards use their own populations. History state boards offer all fifty US states. Pop/Nature behavior stays intact.
+- Input metadata only: no question payload, source fact, board answer, day order, saved-state key, server scoring or account change. Existing progress and scores are preserved. Versioned the helper on every consumer and updated the History/Pop/Nature source templates. CI checks deterministic catalog generation; actual-public browser receipts now include both additional assets rather than bypassing runtime verification.
+- Focused phone/desktop flows pass for all three reported games and existing Pop/Nature: suggestions, off-theme real-player misses, typos/no-guess handling, single-prefix Enter, single-tap submission, duplicates, all five guesses, correct score, full reveals, share URL, reload and answer review. Full current-runtime catalog replays are running before publication.
+- Final release checks: all 422 unit/API checks and ten targeted phone/desktop autocomplete flows pass. All 860 actual dated-public correct/mixed phone/desktop playthroughs pass; renewed immutable browser receipts pin the changed helper and both league search lists. Strict publication still preserves 215 games / 1,075 rounds / 271 protected files; all 30 publication guard tests pass. Pop/History/Nature generated pages and the deterministic sports-name builder checks pass. User approved pushing once verified; no database change is required. Live rollout follows this commit.
