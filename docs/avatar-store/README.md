@@ -10,7 +10,7 @@ Profile → Avatar store → Preview pack → Open → See the avatars → Use a
 
 The opening uses a brief pack tear, staggered card flips, character bounce and small bursts. Legendary cards get yellow; shiny cards retain the prototype's hot pink/purple look and reveal last. The final cards stop moving and offer **Use avatar**. Reveal all skips the sequence. Reduce Motion shows the results immediately, including if the preference changes during the sequence. No sound or vibration is added.
 
-Available XP is lifetime XP minus the server's spending ledger. Spending never subtracts lifetime XP, level, game scores or leaderboard points. The existing twenty free pictures, initials and photo uploads remain available. There are forty-two collectible pictures; a shiny unlock includes access to its normal version too.
+Available XP is lifetime XP plus store bonuses minus the server’s spending ledger. Spending never subtracts lifetime XP, level, game scores or leaderboard points. The existing twenty free pictures, initials and photo uploads remain available. There are forty-two collectible pictures; a shiny unlock includes access to its normal version too.
 
 | Pack | Normal contents | XP |
 | --- | --- | ---: |
@@ -21,6 +21,12 @@ Available XP is lifetime XP minus the server's spending ledger. Spending never s
 No duplicates, Boost, paid money, rerolls or repeated purchases for shiny upgrades. When a rarity runs out, the server quotes fewer items at a lower price before confirmation. Remaining Uncommons can be chosen individually for 55 XP after all Rares and Legendaries are owned. A full collection stays accessible; later catalog additions provide new pictures to collect.
 
 A short **New!** announcement offers **Visit store** / **Not now** on the home page or scorecard once the page settles. It shows three example avatars, including a labeled shiny. It is account-scoped, skips anyone who has visited or previewed a pack, and stays dismissed across devices. It waits for achievement celebrations, other dialogs and text entry; it never appears during a round. Guests and disabled/paused stores are excluded. The old picture announcement is suppressed while the store is enabled, avoiding two avatar introductions.
+
+## Fictional ad breaks
+
+Players may watch unlimited 15-second spots for 20 store XP each. Every view independently samples all 36 spots. No advertising scripts or third-party requests are involved. The app only sends a claim after 15 seconds of visible playback. Closing the spot returns to the store without a claim.
+
+The service starts one active view per account and checks elapsed time, ownership and expiry on completion. A new start replaces an unfinished one. The latest receipt can be checked again after a network failure. Earlier tokens cannot pay twice. This is a time check, not independent proof of viewing. A paid provider must have its own verified completion flow.
 
 ## Server design
 

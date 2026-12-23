@@ -74,7 +74,7 @@ test('existing shinies backfill by acquisition time; migration does not change a
  try{
   assert.equal((await upgraded.rpc('gf_achievement_stats',{p_actor:ids[0]})).firstShinyAvatar,0);
   assert.equal((await upgraded.rpc('gf_achievement_stats',{p_actor:ids[1]})).firstShinyAvatar,1);
-  const after=(await upgraded.db.query('select to_jsonb(p)as profile,(select to_jsonb(w)from gf_private.avatar_wallets w where w.user_id=p.user_id)as wallet from public.gf_profiles p order by user_id')).rows;assert.deepEqual(after,before);
+  const after=(await upgraded.db.query('select to_jsonb(p)as profile,(select to_jsonb(w)from gf_private.avatar_wallets w where w.user_id=p.user_id)as wallet from public.gf_profiles p order by user_id')).rows;assert.deepEqual(after,before.map(row=>({...row,wallet:{...row.wallet,bonus:0,spot_id:null,spot_started:null,last_reward:null}})));
  }finally{await upgraded.db.close();}
 });
 test('new helpers have fixed search paths, invoker rights and no browser grants',async()=>{

@@ -1,0 +1,70 @@
+.avatar-store .earn{display:flex;align-items:center;gap:12px;width:100%;padding:10px 14px;margin:0 0 24px;background:var(--accent);text-align:left;font-weight:800}
+.earn small{font-size:13px;font-weight:550;margin-left:4px}
+.earn b{margin-left:auto;white-space:nowrap;font-weight:850}
+.earn:active{transform:translateY(2px)}
+#store-spot .controls{display:flex;align-items:center;padding:5px 6px 5px 16px;gap:12px;font-size:16px;background:var(--paper);z-index:1}
+#store-spot .controls b{font-weight:800}
+#store-spot .controls [role=timer]{margin-left:auto;font-variant-numeric:tabular-nums;font-weight:700}
+#store-spot .controls .close{border:0;padding:0;font-size:28px;font-weight:700;line-height:1;width:44px;background:none}
+#store-spot .controls .close:focus-visible,.receipt button:focus-visible{outline:2px solid currentColor;outline-offset:-4px}
+#store-spot .track{background:var(--ink);height:5px}
+#store-spot .track div{height:100%;background:var(--accent);transform-origin:left;transform:scaleX(0)}
+#store-spot footer{text-align:center;font-size:15px;font-weight:650;padding:16px 6px}
+#store-spot .poster{display:flex;container-type:inline-size;flex-direction:column;aspect-ratio:5/6;align-items:center;justify-content:center;text-align:center;overflow:hidden}
+#store-spot .poster strong{font-weight:900;line-height:1.1;letter-spacing:-.05em;font-size:12.1cqw;white-space:nowrap}
+#store-spot .poster.soft strong{font:italic 900 12.3cqw/1.1 Georgia,serif;letter-spacing:-.065em}
+#store-spot .poster.slab strong{font:900 10.9cqw/1.1 Rockwell,Georgia,serif;letter-spacing:-.055em;transform:rotate(-4deg)}
+#store-spot .poster.heavy strong{font:900 10.5cqw/1.05 "Avenir Next Condensed",Impact,"Arial Narrow",sans-serif;letter-spacing:0;word-spacing:.08em;text-transform:uppercase}
+#store-spot .poster svg{width:86%;margin:4cqw auto 2.5cqw;display:block}
+#store-spot .joke{display:grid;place-content:center;width:90%;font-weight:800;font-size:6.15cqw;line-height:1.06;letter-spacing:-.03em;min-height:14cqw;text-wrap:balance}
+#store-spot .punch{margin-top:2cqw;font-size:4.05cqw;line-height:1.16;font-weight:600;width:92%;text-wrap:balance;min-height:9.4cqw;display:grid;place-items:center}
+#store-spot:not(.tagged) .punch{visibility:hidden}
+@media(max-width:365px){
+  .avatar-store .earn{font-size:14px;gap:6px;padding:8px}
+  .earn small{font-size:12px}
+}
+@media(hover:hover){
+ .earn:hover{background:var(--ink);color:var(--paper)}
+}
+@media(prefers-reduced-motion:no-preference){
+ #store-spot svg g[class]{transform-box:fill-box;transform-origin:center}
+ #store-spot .blink{animation:blink 3.1s linear infinite}
+ #store-spot .twinkle{animation:twinkle 1.8s ease-in-out infinite alternate}
+ #store-spot .tilt{animation:tilt 2.4s ease-in-out infinite alternate}
+ #store-spot .bob{animation:bob 1.8s ease-in-out infinite alternate}
+ #store-spot .rain{animation:rain .72s linear infinite}
+ #store-spot .shake{animation:shake 2.8s linear infinite}
+ #store-spot .slide{animation:slide 4.2s ease-in-out infinite alternate}
+ #store-spot .ripen{animation:ripen 15s linear forwards}
+ #store-spot.tagged .punch{animation:tag .35s ease-out}
+ #store-spot .coin{animation:coin .55s cubic-bezier(.22,1.6,.44,1)}
+ #store-spot .rays{animation:burst .45s .15s ease-out both}
+ @keyframes blink{0%,42%,49%,100%{transform:scaleY(1)}45%{transform:scaleY(.1)}}
+ @keyframes twinkle{from{transform:scale(.52) rotate(-16deg)}to{transform:scale(1.1) rotate(16deg)}}
+ @keyframes tilt{from{transform:rotate(-4deg)}to{transform:rotate(5deg)}}
+ @keyframes bob{from{transform:translateY(4px)}to{transform:translateY(-6px)}}
+ @keyframes rain{from{transform:translate(4px,-6px);opacity:0}45%{opacity:1}to{transform:translate(-6px,12px);opacity:0}}
+ @keyframes shake{0%,10%,20%,30%,100%{transform:none}5%,25%{transform:rotate(4deg)}15%{transform:rotate(-4deg)}}
+ @keyframes slide{from{transform:translateX(-7px)}to{transform:translateX(13px)}}
+ @keyframes ripen{0%,72%{fill:#d1eb80}75%,100%{fill:#bf8d4d}}
+ @keyframes tag{from{opacity:0;transform:translateY(5px)}}
+ @keyframes coin{from{transform:rotate(-25deg) scale(.2)}}
+ @keyframes burst{from{transform:scale(.5);opacity:0}}
+}
+@media(prefers-reduced-motion:no-preference){
+ #store-spot .spin{animation:spin 5s linear infinite}
+ #store-spot .snip{animation:snip 2.4s ease-in-out infinite alternate}
+ @keyframes spin{to{transform:rotate(360deg)}}
+ @keyframes snip{from{transform:rotate(4deg)}to{transform:rotate(-5deg)}}
+}
+
+.avatar-store .earn:disabled{pointer-events:none}
+#store-content:has(.earn) .store-wallet{border:0;padding-bottom:0;margin-bottom:16px}
+#store-spot{width:clamp(235px,min(100%,calc((100dvh - 165px)*.83)),416px);max-width:100%;margin:auto}
+#store-spot .receipt{text-align:center;padding:20px 0}
+#store-spot .receipt h2{font-size:52px;letter-spacing:-.05em;line-height:1.1;margin:6px auto;outline:none}
+#store-spot .receipt p{font-size:17px;margin:4px 0 24px}
+#store-spot .medal{width:164px;margin:auto}
+#store-spot .controls .close:focus-visible{outline:2px solid var(--ink)}
+#store-spot .poster.heavy strong{font-size:9.5cqw}
+#store-spot .controls .close{display:grid;place-items:center}

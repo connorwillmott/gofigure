@@ -3,6 +3,7 @@ const {input,avatarStoreService}=require('../lib/social/avatar-store'),{createHa
 const actor='10000000-0000-4000-8000-000000000001',player='20000000-0000-4000-8000-000000000001',qid='30000000-0000-4000-8000-000000000001';
 function setup(enabled=true){const calls=[],api={user:async token=>{if(token!=='fixture')throw Object.assign(Error('Please sign in.'),{status:401});return {id:actor};},
  players:async(id,action,data)=>{calls.push({kind:'players',id,action,data});return action==='settings'?{playerId:player}:action==='profile'?{stats:{},earned:[]}:{};},
+ avatarStoreSpot:async(id,claim)=>(calls.push({kind:'spot',id,claim}),{}),
  avatarStoreState:async id=>(calls.push({kind:'state',id}),{wallet:{earned:0,spent:0,available:0}}),
  avatarStoreQuote:async(id,data)=>(calls.push({kind:'quote',id,data}),{id:qid,cost:80}),
  avatarStorePurchase:async(id,data)=>(calls.push({kind:'purchase',id,data}),{receipt:{id:data.quoteId}}),
@@ -19,7 +20,7 @@ test('store requests accept intent only, including no boost, price, drops or bro
  for(const data of [{id:'disco-otter',shiny:'true',version:0},{id:'no-such-avatar',shiny:false,version:0},{id:'good-egg',shiny:false,version:-1}])assert.throws(()=>input('equip',data));
 });
 test('authentication, allowed origins, methods and the off switch guard every store action',async()=>{
- for(const action of ['avatar-store','avatar-store-quote','avatar-store-purchase','avatar-store-equip','avatar-store-notice','avatar-store-visit']){
+ for(const action of ['avatar-store','avatar-store-quote','avatar-store-purchase','avatar-store-equip','avatar-store-notice','avatar-store-visit','avatar-store-start','avatar-store-claim']){
   const f=setup();assert.equal((await f.request(action,'GET',{},{})).status,401);
   assert.equal((await f.request(action,'GET',{}, {authorization:'Bearer fixture',origin:'https://evil.invalid'})).status,403);
   assert.equal((await setup(false).request(action)).status,404);
@@ -61,4 +62,18 @@ test('store announcement and visit actions use the verified account without touc
  assert.equal((await setup().request('avatar-store-visit','GET')).status,405);
  const calls=[],s=avatarStoreService({rpc:async(name,args)=>(calls.push({name,args}),{data:{ok:true}})});await s.avatarStoreNotice(actor,false);await s.avatarStoreNotice(actor,true);await s.avatarStoreVisit(actor);
  assert.deepEqual(calls.map(c=>c.args),[{p_actor:actor,p_action:'check'},{p_actor:actor,p_action:'claim'},{p_actor:actor,p_action:'visit'}]);assert.ok(calls.every(c=>c.name==='gf_avatar_store_notice'));
+});
+
+test('spot requests accept only a start or an account-bound view ID, never bonus, time or actor',async()=>{
+ const f=setup();
+ for(const action of ['avatar-store-start','avatar-store-claim']){
+  for(const body of [{actor},{bonus:20},{seconds:15},{viewId:'invalid'},{viewId:qid,xp:999}]){
+   assert.equal((await f.request(action,'POST',body)).status,400);
+  }
+ }
+ assert.equal((await f.request('avatar-store-claim','POST',{})).status,400);
+ assert.deepEqual(f.calls,[]);
+ await f.request('avatar-store-start','POST');
+ await f.request('avatar-store-claim','POST',{viewId:qid});
+ assert.deepEqual(f.calls,[{kind:'spot',id:actor,claim:null},{kind:'spot',id:actor,claim:qid}]);
 });

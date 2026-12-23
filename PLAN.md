@@ -1,5 +1,11 @@
 # Go Figure roadmap
 
+## December 23 — Fictional ads in the avatar store
+
+- Signed-in players can watch an optional 15-second illustrated spot for 20 spendable XP. Each play draws independently from all 36 original spots. Repeats are possible and there’s no daily cap. The store shows the spot and receipt inline, with no announcement or confirmation dialog.
+- The browser pauses the timer in hidden tabs and allows early exit. The server checks elapsed time and serializes awards with purchases per account. Rechecking the same reward never adds XP twice. Bonus XP buys cosmetics only and leaves lifetime XP, levels, game scores and leaderboard points unchanged.
+- Google ads are still off. An eventual provider integration must verify provider completion separately. The local timer and server elapsed-time check are for our fictional spots only.
+
 ## December 23 — H5 rewarded ads application submitted
 
 - Owner created AdSense publisher account pub-8214038169521052. Google confirmed site ownership and accepted the AdSense site-review request; the dashboard now says all setup steps are complete and the site is getting ready. This is a pending review, not approval to show H5 ads.

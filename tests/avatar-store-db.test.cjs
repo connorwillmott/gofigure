@@ -16,12 +16,12 @@ test('catalog matches every shipped illustration and free presets retain their i
 test('migration starts with purchases off and does not grant browser access',async()=>{
  const sql=require('fs').readFileSync('supabase/migrations/20261222163734_avatar_store.sql','utf8');assert.match(sql,/values\(true,1,false\)/);
  for(const role of ['anon','authenticated']){
-  for(const signature of ['gf_avatar_store_state(uuid)','gf_avatar_store_quote(uuid,text,text,integer)','gf_avatar_store_purchase(uuid,uuid)','gf_avatar_store_equip(uuid,text,boolean,integer)','gf_avatar_store_notice(uuid,text)'])assert.equal((await f.db.query("select has_function_privilege($1,$2,'EXECUTE') as ok",[role,'public.'+signature])).rows[0].ok,false);
+  for(const signature of ['gf_avatar_store_spot(uuid,uuid)','gf_avatar_store_state(uuid)','gf_avatar_store_quote(uuid,text,text,integer)','gf_avatar_store_purchase(uuid,uuid)','gf_avatar_store_equip(uuid,text,boolean,integer)','gf_avatar_store_notice(uuid,text)'])assert.equal((await f.db.query("select has_function_privilege($1,$2,'EXECUTE') as ok",[role,'public.'+signature])).rows[0].ok,false);
   for(const table of ['avatar_catalog','avatar_store_settings','avatar_wallets','avatar_quotes','avatar_purchases','avatar_inventory','avatar_store_notices'])assert.equal((await f.db.query("select has_table_privilege($1,$2,'SELECT,INSERT,UPDATE,DELETE') as ok",[role,'gf_private.'+table])).rows[0].ok,false);
  }
  const rows=(await f.db.query("select c.relname,c.relrowsecurity from pg_class c join pg_namespace n on n.oid=c.relnamespace where n.nspname='gf_private' and c.relname in ('avatar_catalog','avatar_store_settings','avatar_wallets','avatar_quotes','avatar_purchases','avatar_inventory','avatar_store_notices')")).rows;
  assert.equal(rows.length,7);assert.ok(rows.every(r=>r.relrowsecurity));
- const functions=(await f.db.query("select proname,prosecdef,proconfig from pg_proc where proname like 'gf_avatar_store_%'")).rows;assert.equal(functions.length,5);assert.ok(functions.every(p=>!p.prosecdef&&p.proconfig.some(v=>v.startsWith('search_path='))));
+ const functions=(await f.db.query("select proname,prosecdef,proconfig from pg_proc where proname like 'gf_avatar_store_%'")).rows;assert.equal(functions.length,6);assert.ok(functions.every(p=>!p.prosecdef&&p.proconfig.some(v=>v.startsWith('search_path='))));
 });
 test('unstarted accounts have zero available XP; invalid owners are rejected',async()=>{
  const a=await player(0);assert.equal((await state(a)).wallet.available,0);
@@ -177,4 +177,39 @@ test('one-of-one gift is private, never a purchase, and retires with the recipie
  await f.db.query('delete from auth.users where id=$1',[owner]);
  await grant(other);
  assert.deepEqual((await state(other)).gifts,[]);
+});
+
+const spot=(actor,id=null)=>f.rpc('gf_avatar_store_spot',{p_actor:actor,p_claim:id});
+const ageSpot=actor=>f.db.query("update gf_private.avatar_wallets set spot_started=now()-interval '16 seconds' where user_id=$1",[actor]);
+test('only one account and one active view can receive a timed bonus, with receipt recovery',async()=>{
+ const a=await player(60),b=await player(0),q=await quote(a);
+ const first=await spot(a),second=await spot(a);
+ await assert.rejects(spot(a,first.id),/store_spot_expired/);
+ await assert.rejects(spot(a,second.id),/store_spot_early/);
+ await ageSpot(a);
+ await assert.rejects(spot(b,second.id),/store_spot_expired/);
+ const reward=await spot(a,second.id);
+ assert.equal(reward.wallet.available,80);
+ assert.equal(reward.wallet.bonus,20);
+ assert.equal((await spot(a,second.id)).replayed,true);
+ const purchase=await buy(a,q);
+ assert.equal(purchase.wallet.available,0);
+ assert.equal(purchase.receipt.availableAfter,0);
+ assert.equal(purchase.wallet.earned,60);
+ assert.equal(purchase.wallet.level,1);
+ assert.equal((await spot(a,second.id)).wallet.available,0);
+ assert.equal((await state(b)).wallet.available,0);
+});
+test('expired and paused views do not pay, completed views have no daily cap',async()=>{
+ const a=await player(0),old=await spot(a);
+ await f.db.query("update gf_private.avatar_wallets set spot_started=now()-interval '31 minutes' where user_id=$1",[a]);
+ await assert.rejects(spot(a,old.id),/store_spot_expired/);
+ await f.db.exec('update gf_private.avatar_store_settings set purchases_enabled=false');
+ await assert.rejects(spot(a),/store_paused/);
+ await f.db.exec('update gf_private.avatar_store_settings set purchases_enabled=true');
+ for(let i=0;i<40;i++){
+  const v=await spot(a);await ageSpot(a);
+  assert.equal((await spot(a,v.id)).wallet.available,(i+1)*20);
+ }
+ assert.equal((await state(a)).wallet.earned,0);
 });

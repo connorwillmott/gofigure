@@ -187,3 +187,40 @@ test('exclusive avatar can be selected only from the gift owner’s collection a
  await page.getByRole('button',{name:'Change your picture'}).click();
  await expect(page.locator('.avatar-grid [data-id=stinky]')).toHaveAttribute('aria-pressed','true');
 });
+
+test('unlimited in-store spots roll independently, close freely and settle one reward on retry',async({page})=>{
+ test.setTimeout(65000);
+ await page.setViewportSize({width:390,height:765});
+ await login(page);await store(page);
+ const before=await snapshot(page);
+ const earn=page.locator('[data-earn]');
+ const ids=[];
+ await page.route('**/api/social?action=avatar-store-claim',async route=>{
+  ids.push(route.request().postDataJSON().viewId);
+  const response=await route.fetch();
+  if(ids.length===1)await route.abort('failed');else await route.fulfill({response});
+ });
+ // Force two identical draws, then the opposite end of the list.
+ await page.evaluate(()=>{Math.random=()=>0;});
+ for(let i=0;i<2;i++){
+  await earn.click();
+  await expect(page.locator('#spot-name')).toHaveText('Pocket Bread');
+  await expect(page.locator('dialog[open]')).toHaveCount(0);
+  await page.getByRole('button',{name:'Close ad without XP'}).click();
+ }
+ expect(ids).toHaveLength(0);
+ await page.evaluate(()=>{Math.random=()=>.9999;});
+ await earn.click();
+ await expect(page.locator('#spot-name')).toHaveText('Big Finish');
+ await expect(page.getByRole('button',{name:'Check reward'})).toBeVisible({timeout:22000});
+ await page.getByRole('button',{name:'Check reward'}).click();
+ await expect(page.getByRole('heading',{name:'+20 XP'})).toBeVisible();
+ expect(ids).toHaveLength(2);expect(ids[0]).toEqual(ids[1]);
+ await page.getByRole('button',{name:'Back to store'}).click();
+ await expect(earn).toBeEnabled();
+ await page.reload();await expect(earn).toBeVisible();
+ const after=await snapshot(page);
+ expect(after.wallet.available).toBe(before.wallet.available+20);
+ expect(after.wallet.earned).toBe(before.wallet.earned);
+ expect(after.wallet.level).toBe(before.wallet.level);
+});

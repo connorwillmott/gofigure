@@ -32,10 +32,68 @@
   return `<button class="store-tile" aria-description="${p.tier||'Free'} · ${!owned?'Locked':using?'Using':'Available'}" data-equip="${esc(p.id)}" data-shiny="${shiny}" ${!owned||busy||reveal?'disabled':''} aria-pressed="${using}" aria-label="${esc(p.name)}${shiny?' · Shiny':''}${using?' · Using':''}">${av.render({kind:'preset',id:p.id,...shiny?{shiny:true}:{}},state.name)}<span>${esc(p.name)}</span>${av.rarityBadge(p)}${shiny?'<small>✦ Shiny</small>':''}<small>${using?'Using':!owned?'Locked':view==='results'?'Use avatar':'Use'}</small></button>`;
  }
  function go(next){clearTimeout(timer);view=next;message='';history.pushState(null,'',next==='collection'?'#collection':next==='shop'?location.pathname:'#'+next);render();scrollTo(0,0);host.querySelector('h2')?.focus({preventScroll:true});}
+ // Spots run in place. The store wallet is updated only from a server receipt.
+ const spots=window.GoFigureSpots;
+ let stopClock=null,spotId=null;
+ function endSpot(){
+  stopClock?.();stopClock=null;spotId=null;
+  if(view!=='spot')return;
+  sequence++;busy=false;view='shop';render();
+  host.querySelector('[data-earn]')?.focus({preventScroll:true});
+ }
+ async function watchSpot(){
+  if(!spots||busy||pending||view!=='shop'||!state.purchasesEnabled)return;
+  const seq=++sequence;
+  busy=true;message='';render();
+  host.querySelector('[data-earn]').textContent='Loading ad…';
+  try{
+   const {id}=await social.api('avatar-store-start',{method:'POST',data:{}});
+   if(seq!==sequence||owner!==social.user?.id)return;
+   if(!id)throw Error('Couldn’t load the ad. Try again.');
+   spotId=id;view='spot';
+   host.innerHTML='<section id="store-spot" aria-labelledby="spot-name"></section>';
+   host.setAttribute('aria-busy','false');
+   stopClock=spots.play(host.firstElementChild,endSpot,creditSpot);
+  }catch(e){
+   if(seq!==sequence)return;
+   busy=false;message=e.message;view='shop';render();announce(message);
+  }
+ }
+ async function creditSpot(){
+  if(!spotId||view!=='spot')return;
+  const seq=++sequence;
+  stopClock=null;
+  const stage=host.querySelector('#store-spot');
+  stage.removeAttribute('aria-labelledby');
+  stage.innerHTML='<p role="status">Adding XP…</p>';
+  try{
+   const result=await social.api('avatar-store-claim',{method:'POST',data:{viewId:spotId}});
+   if(seq!==sequence||owner!==social.user?.id)return;
+   state.wallet=result.wallet;
+   spotId=null;busy=false;view='reward';render();
+   host.querySelector('h2').focus({preventScroll:true});
+   host.querySelector('.receipt').scrollIntoView({block:'center',behavior:'instant'});
+   announce('20 XP added. '+fmt(state.wallet.available)+' XP available.');
+  }catch(e){
+   if(seq!==sequence)return;
+   if(['store_spot_expired','store_paused','avatar_locked'].includes(e.code)){
+    message=e.message;endSpot();announce(message);return;
+   }
+   stage.innerHTML='<p role="status">Couldn’t confirm your XP. Check again without rewatching.</p><button class="store-primary">Check reward</button><button class="store-secondary">Back to store</button>';
+   stage.querySelector('.store-primary').onclick=creditSpot;
+   stage.querySelector('.store-secondary').onclick=endSpot;
+   stage.querySelector('button').focus();
+  }
+ }
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&stopClock)endSpot();});
+ window.addEventListener('pagehide',()=>{if(stopClock)endSpot();});
  function render(){
   if(!state)return;let html=wallet();
   const alert=message?`<p class="store-alert" role="status">${esc(message)}</p>`:'';
-  if(view==='shop'){
+  if(view==='reward'){
+   html+='<div id="store-spot">'+spots.receipt(fmt(state.wallet.available))+'</div>';
+  }else if(view==='shop'){
+   if(spots&&state.purchasesEnabled&&!pending)html+=spots.adOffer();
    html+=`<h2 tabindex="-1">${state.owned.length===packPresets.length?'Collection complete':'Choose a pack'}</h2><p>${state.owned.length===packPresets.length?'More avatars will be added.':"Every pack contains new avatars. Your level stays the same."}</p>`;
    if(pending)html+='<div class="store-alert" role="status">'+esc(message||'An opening needs a check. You won’t be charged twice.')+'<button data-recover>Check opening</button></div>';
    else html+=alert;
@@ -108,6 +166,8 @@
   }catch(e){if(social.user?.id!==current||request!==sequence)return;host.setAttribute('aria-busy','false');host.innerHTML='<h2>Couldn’t load the store</h2><p>'+esc(e.message)+'</p><button class="store-primary" data-reload>Try again</button>';}
  }
  document.addEventListener('click',async e=>{const b=e.target.closest('.avatar-store button');if(!b||b.disabled||busy||(view==='opening'&&!b.hasAttribute('data-reveal')))return;
+  if(b.hasAttribute('data-earn')){watchSpot();return;}
+  if(view==='reward'&&b.dataset.view==='shop'){view='shop';render();host.querySelector('[data-earn]')?.focus();return;}
   if(b.dataset.view){if(!state)return;if(b.dataset.view==='shop'){const account=owner,request=++sequence;busy=true;render();try{const latest=await social.api('avatar-store');if(owner!==account||social.user?.id!==account||request!==sequence)return;state=latest;}catch(e){if(owner!==account||social.user?.id!==account||request!==sequence)return;busy=false;message=e.message;render();return;}busy=false;}go(b.dataset.view);}
   else if(b.dataset.pack)preview(b.dataset.pack);
   else if(b.dataset.single)preview('uncommon',b.dataset.single);
@@ -119,9 +179,9 @@
   else if(b.hasAttribute('data-equip'))equip(b.dataset.equip,b.dataset.shiny==='true');
   else if(b.hasAttribute('data-reload'))load();
  });
- window.addEventListener('popstate',()=>{if(!busy&&view!=='opening'){view=location.hash==='#collection'?'collection':'shop';message='';render();}});
+ window.addEventListener('popstate',()=>{if(stopClock)endSpot();if(!busy&&view!=='opening'){view=location.hash==='#collection'?'collection':'shop';message='';render();}});
  matchMedia('(prefers-reduced-motion: reduce)').addEventListener('change',e=>{if(e.matches)reveal();});
  window.addEventListener('online',()=>{if(state&&owner===social.user?.id)markVisit(owner);});
- social.subscribe(()=>{if(social.user?.id!==owner){sequence++;clearTimeout(timer);state=null;quote=null;receipt=null;busy=false;host.setAttribute('aria-busy','true');host.innerHTML='<p role="status">Loading your store…</p>';load();}});
+ social.subscribe(()=>{if(social.user?.id!==owner){stopClock?.();stopClock=null;spotId=null;sequence++;clearTimeout(timer);state=null;quote=null;receipt=null;busy=false;host.setAttribute('aria-busy','true');host.innerHTML='<p role="status">Loading your store…</p>';load();}});
  load();
 })();

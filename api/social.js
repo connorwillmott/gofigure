@@ -54,6 +54,11 @@ function createHandler({env=process.env,backend=service,now=()=>new Date(),catal
     if(action==='avatar-store-visit'?req.method!=='POST':!['GET','POST'].includes(req.method))fail('Method not allowed.',405);
     if(Object.keys(data).length)fail('Invalid store request.');
     result=action==='avatar-store-visit'?await api.avatarStoreVisit(user.id):await api.avatarStoreNotice(user.id,req.method==='POST');
+   }else if(['avatar-store-start','avatar-store-claim'].includes(action)){
+    if(env.GOFIGURE_AVATAR_STORE_ENABLED!=='true')fail('The avatar store is not open yet.',404);
+    if(req.method!=='POST')fail('Method not allowed.',405);
+    const claim=require('../lib/social/avatar-store').input(action==='avatar-store-start'?'start':'claim',data);
+    result=await api.avatarStoreSpot(user.id,claim);
    }else if(['avatar-store','avatar-store-quote','avatar-store-purchase','avatar-store-equip'].includes(action)){
     if(env.GOFIGURE_AVATAR_STORE_ENABLED!=='true')fail('The avatar store is not open yet.',404);
     const operation={'avatar-store':'state','avatar-store-quote':'quote','avatar-store-purchase':'purchase','avatar-store-equip':'equip'}[action];

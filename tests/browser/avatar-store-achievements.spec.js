@@ -34,6 +34,9 @@ test('a new collection celebration waits until the pack is revealed; reduced mot
  await page.getByRole('button',{name:'Reveal all',exact:true}).click();
  const notice=page.locator('dialog.achievement-notice');await expect(notice).toBeVisible();await expect(notice.getByRole('heading')).toHaveText('Uncommon Collection');
  await notice.getByRole('button',{name:'Nice!',exact:true}).click();await expect(page.locator('.store-card [data-equip]').first()).toBeEnabled();
+ // Stop the one-off notification fixture before reload requests another
+ // achievements response, so test teardown cannot dispose an in-flight fetch.
+ await page.unroute('**/api/social?action=achievements');
  await page.emulateMedia({reducedMotion:'reduce'});await page.reload();await expect(page.getByRole('heading',{name:'Rare pack opened'})).toBeVisible();await expect(page.locator('.store-revealing')).toHaveCount(0);
 });
 test('all six badge designs and earned tier copy stay readable in the shared profile',async({page})=>{
