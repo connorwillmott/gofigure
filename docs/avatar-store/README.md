@@ -101,3 +101,13 @@ Deploy the versioned artwork and store first. The client shows 42 earnable avata
 Deploy the v3-compatible client before applying the isolated exclusive_avatar migration. It accepts v2 until the catalog changes. A single disabled Exclusive entry cannot be a free preset, purchase, pack drop or shiny. The gift is separate from pack inventory and returned only in its owner’s store state. The existing equip trigger checks the private entitlement on both profile write paths. Deleting the account retires the unique slot.
 
 The migration assigns no player. Grant separately in a transaction using a verified, locked profile, insert once on the avatar primary key and abort on a mismatched owner. Never put recipient identifiers in the repository. No wallet, receipt or profile edits are required.
+
+## Catalog version 4
+
+Ship the updated artwork, API and store together before running `20261223200631_one_of_one_packs.sql`. Verify that v3 still shows 52 pack avatars. Then apply the migration in one transaction. Its guarded catalog insert advances v3 to v4 and expires earlier previews. An old client must refresh before buying. Confirm 83 regular pack designs (32 Common, 24 Uncommon, 18 Rare and 9 Legendary), the same 20 free presets and four Exclusive entries. The private gift remains outside every pack. If a rollback is needed after the insert, pause purchases and retain the v4 renderer, ledger and claims.
+
+Every new Common, Rare or Legendary purchase rolls once for a bonus, including packs with fewer than three regular slots. The odds are 1 in 10,000 per pack while designs remain, split evenly across the unclaimed designs. A direct Uncommon selection has no bonus. Shiny rolls and regular pack pricing stay unchanged.
+
+The purchase trigger records at most one bonus per receipt. The unique design key prevents double awards. Deleting a winner clears the account and receipt references while keeping the design retired. The receipt includes an optional `oneOfOne` ID and the owner sees the avatar in `gifts`. Regular inventory, achievements and the collection denominator exclude these bonuses. The store reports availability without identifying winners.
+
+The local SQL and browser tests simulate wins without a hosted account. The PostgreSQL concurrency test includes two simultaneous successful rolls for the last design. No production endpoint accepts a requested winner, odds or an extra roll.

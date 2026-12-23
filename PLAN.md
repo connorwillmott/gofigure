@@ -1,5 +1,12 @@
 # Go Figure roadmap
 
+## December 23 — Avatar collection expansion
+
+- Added 12 Common, 10 Uncommon, 7 Rare and 2 Legendary avatars plus three unique bonuses. The regular set now has 83 designs. Each new regular design can also appear shiny.
+- Each Common, Rare or Legendary pack has one chance in 10,000 to include a bonus while any remain. The Oracle, The Sun King and Last Dragon can each go to just one account. They are optional for collection completion. The existing private gift stays separate.
+- The bonus appears after the normal cards. Skipping the animation, enabling reduced motion or reopening the receipt shows the result immediately. An owner can equip it from the receipt, collection or profile.
+- Verified the store at 320, 390 and 1280 pixels and tested simultaneous winners on local PostgreSQL. The client supports both the 52-avatar and 83-avatar catalogs during rollout. See `docs/avatar-store/README.md`.
+
 ## December 23 — Fictional ads in the avatar store
 
 - Signed-in players can watch an optional 15-second illustrated spot for 20 spendable XP. Each play draws independently from all 36 original spots. Repeats are possible and there’s no daily cap. The store shows the spot and receipt inline, with no announcement or confirmation dialog.

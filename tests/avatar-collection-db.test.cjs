@@ -4,7 +4,7 @@ let f,n=700;
 const player=()=>f.player('70000000-0000-4000-8000-'+String(n++).padStart(12,'0'),100000);
 const stats=id=>f.rpc('gf_achievement_stats',{p_actor:id});
 async function open(id,pack='legendary'){
- const q=await f.rpc('gf_avatar_store_quote',{p_actor:id,p_pack:pack,p_avatar:null,p_version:3});
+ const q=await f.rpc('gf_avatar_store_quote',{p_actor:id,p_pack:pack,p_avatar:null,p_version:4});
  return f.rpc('gf_avatar_store_purchase',{p_actor:id,p_quote:q.id});
 }
 before(async()=>{f=await fixture();await f.db.exec('update gf_private.avatar_store_settings set purchases_enabled=true');});
@@ -12,7 +12,7 @@ after(async()=>{await f.db.close();});
 test('previews, free pictures and equips earn no collection progress; confirmed drops do',async()=>{
  const a=await player(),b=await player();
  await f.rpc('gf_avatar_preferences',{p_actor:a,p_kind:'preset',p_value:'good-egg',p_expected:0});
- await f.rpc('gf_avatar_store_quote',{p_actor:a,p_pack:'rare',p_avatar:null,p_version:3});
+ await f.rpc('gf_avatar_store_quote',{p_actor:a,p_pack:'rare',p_avatar:null,p_version:4});
  for(const key of ['commonAvatars','uncommonAvatars','rareAvatars','legendaryAvatars','shinyAvatars','firstShinyAvatar'])assert.equal((await stats(a))[key],0);
  const r=await open(a),s=await stats(a);
  assert.equal(s.uncommonAvatars,1);assert.equal(s.rareAvatars,1);assert.equal(s.legendaryAvatars,1);assert.equal(s.commonAvatars,0);
@@ -21,13 +21,13 @@ test('previews, free pictures and equips earn no collection progress; confirmed 
 });
 test('the whole collection unlocks the right tiers once and preserves game counters and XP',async()=>{
  const a=await player(),old=await stats(a);let s=await f.rpc('gf_avatar_store_state',{p_actor:a});
- for(let i=0;s.owned.length<52&&i<50;i++){
-  const offer=s.offers.filter(p=>!p.complete).at(-1),q=await f.rpc('gf_avatar_store_quote',{p_actor:a,p_pack:offer?.pack||'uncommon',p_avatar:offer?null:s.singles[0],p_version:3});
+ for(let i=0;s.owned.length<83&&i<50;i++){
+  const offer=s.offers.filter(p=>!p.complete).at(-1),q=await f.rpc('gf_avatar_store_quote',{p_actor:a,p_pack:offer?.pack||'uncommon',p_avatar:offer?null:s.singles[0],p_version:4});
   await f.rpc('gf_avatar_store_purchase',{p_actor:a,p_quote:q.id});s=await f.rpc('gf_avatar_store_state',{p_actor:a});
  }
- const current=await stats(a);assert.equal(s.owned.length,52);
+ const current=await stats(a);assert.equal(s.owned.length,83);
  for(const [key,value]of Object.entries(old))if(!/Avatars$/.test(key)&&key!=='firstShinyAvatar')assert.deepEqual(current[key],value,key);
- for(const [tier,total,milestone]of [['common',20,18],['uncommon',14,12],['rare',11,8],['legendary',7,4]]){
+ for(const [tier,total,milestone]of [['common',32,18],['uncommon',24,12],['rare',18,8],['legendary',9,4]]){
   assert.equal(current[tier+'Avatars'],total);assert.ok(awards.unlockIds(current).includes(tier+'-collection-level-'+milestone));
  }
  assert.equal(s.wallet.earned,100000);
@@ -39,7 +39,7 @@ test('shiny claims roll back with failed purchases and remain reserved after win
  await f.db.exec("delete from gf_private.unique_achievement_claims where achievement='first-glimmer';create function gf_private.force_test_shiny()returns trigger language plpgsql as $$begin new.shiny:=true;return new;end$$;create trigger force_test_shiny before insert on gf_private.avatar_inventory for each row execute function gf_private.force_test_shiny();");
  try{
   await assert.rejects(()=>f.db.transaction(async tx=>{
-   const q=(await tx.query("select public.gf_avatar_store_quote($1,'rare',null,3)as v",[a])).rows[0].v;
+   const q=(await tx.query("select public.gf_avatar_store_quote($1,'rare',null,4)as v",[a])).rows[0].v;
    await tx.query('select public.gf_avatar_store_purchase($1,$2)',[a,q.id]);throw Error('rollback_fixture');
   }),/rollback_fixture/);
   assert.equal((await stats(a)).firstShinyAvatar,0);assert.equal((await stats(a)).shinyAvatars,0);

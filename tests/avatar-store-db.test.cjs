@@ -3,24 +3,27 @@ const {fixture}=require('../tools/avatar-store-fixture.cjs'),av=require('../dist
 let f,n=100;
 const player=xp=>f.player('10000000-0000-4000-8000-'+String(n++).padStart(12,'0'),xp);
 const state=actor=>f.rpc('gf_avatar_store_state',{p_actor:actor});
-const quote=(actor,pack='common',avatar=null,version=3)=>f.rpc('gf_avatar_store_quote',{p_actor:actor,p_pack:pack,p_avatar:avatar,p_version:version});
+const quote=(actor,pack='common',avatar=null,version=4)=>f.rpc('gf_avatar_store_quote',{p_actor:actor,p_pack:pack,p_avatar:avatar,p_version:version});
 const buy=(actor,q)=>f.rpc('gf_avatar_store_purchase',{p_actor:actor,p_quote:q.id});
 const equip=(actor,id,shiny=false,version=0)=>f.rpc('gf_avatar_store_equip',{p_actor:actor,p_avatar:id,p_shiny:shiny,p_expected:version});
-before(async()=>{f=await fixture();assert.equal((await f.db.query('select catalog_version from gf_private.avatar_store_settings')).rows[0].catalog_version,3);});after(async()=>{await f.db.close();});
-beforeEach(async()=>{await f.db.exec('update gf_private.avatar_store_settings set purchases_enabled=true,catalog_version=3');});
+before(async()=>{f=await fixture();
+ // Keep normal pack outcomes deterministic. Bonus cases override the roll inside rolled-back transactions.
+ await f.db.exec('create or replace function gf_private.roll_one_of_one() returns boolean language sql as $$select false$$');
+ assert.equal((await f.db.query('select catalog_version from gf_private.avatar_store_settings')).rows[0].catalog_version,4);});after(async()=>{await f.db.close();});
+beforeEach(async()=>{await f.db.exec('update gf_private.avatar_store_settings set purchases_enabled=true,catalog_version=4');});
 test('catalog matches every shipped illustration and free presets retain their identities',async()=>{
  const rows=(await f.db.query('select id,title,tier from gf_private.avatar_catalog order by id')).rows;
  assert.deepEqual(rows,av.allPresets.map(p=>({id:p.id,title:p.name,tier:p.tier||'Free'})).sort((a,b)=>a.id.localeCompare(b.id)));
- assert.equal(av.presets.length,20);assert.equal(av.packPresets.length,52);
+ assert.equal(av.presets.length,20);assert.equal(av.packPresets.length,83);
 });
 test('migration starts with purchases off and does not grant browser access',async()=>{
  const sql=require('fs').readFileSync('supabase/migrations/20261222163734_avatar_store.sql','utf8');assert.match(sql,/values\(true,1,false\)/);
  for(const role of ['anon','authenticated']){
   for(const signature of ['gf_avatar_store_spot(uuid,uuid)','gf_avatar_store_state(uuid)','gf_avatar_store_quote(uuid,text,text,integer)','gf_avatar_store_purchase(uuid,uuid)','gf_avatar_store_equip(uuid,text,boolean,integer)','gf_avatar_store_notice(uuid,text)'])assert.equal((await f.db.query("select has_function_privilege($1,$2,'EXECUTE') as ok",[role,'public.'+signature])).rows[0].ok,false);
-  for(const table of ['avatar_catalog','avatar_store_settings','avatar_wallets','avatar_quotes','avatar_purchases','avatar_inventory','avatar_store_notices'])assert.equal((await f.db.query("select has_table_privilege($1,$2,'SELECT,INSERT,UPDATE,DELETE') as ok",[role,'gf_private.'+table])).rows[0].ok,false);
+  for(const table of ['avatar_catalog','avatar_store_settings','avatar_wallets','avatar_quotes','avatar_purchases','avatar_inventory','avatar_store_notices','avatar_uniques'])assert.equal((await f.db.query("select has_table_privilege($1,$2,'SELECT,INSERT,UPDATE,DELETE') as ok",[role,'gf_private.'+table])).rows[0].ok,false);
  }
- const rows=(await f.db.query("select c.relname,c.relrowsecurity from pg_class c join pg_namespace n on n.oid=c.relnamespace where n.nspname='gf_private' and c.relname in ('avatar_catalog','avatar_store_settings','avatar_wallets','avatar_quotes','avatar_purchases','avatar_inventory','avatar_store_notices')")).rows;
- assert.equal(rows.length,7);assert.ok(rows.every(r=>r.relrowsecurity));
+ const rows=(await f.db.query("select c.relname,c.relrowsecurity from pg_class c join pg_namespace n on n.oid=c.relnamespace where n.nspname='gf_private' and c.relname in ('avatar_catalog','avatar_store_settings','avatar_wallets','avatar_quotes','avatar_purchases','avatar_inventory','avatar_store_notices','avatar_uniques')")).rows;
+ assert.equal(rows.length,8);assert.ok(rows.every(r=>r.relrowsecurity));
  const functions=(await f.db.query("select proname,prosecdef,proconfig from pg_proc where proname like 'gf_avatar_store_%'")).rows;assert.equal(functions.length,6);assert.ok(functions.every(p=>!p.prosecdef&&p.proconfig.some(v=>v.startsWith('search_path='))));
 });
 test('unstarted accounts have zero available XP; invalid owners are rejected',async()=>{
@@ -58,8 +61,8 @@ test('cross-account previews, receipt retries and owned avatars stay isolated',a
 });
 test('expiration, catalog updates and changed drop pools require a new preview',async()=>{
  const a=await player(),q=await quote(a);await f.db.query("update gf_private.avatar_quotes set expires_at=now()-interval '1 second'where id=$1",[q.id]);await assert.rejects(()=>buy(a,q),/store_quote_expired/);
- const newer=await quote(a);await f.db.exec('update gf_private.avatar_store_settings set catalog_version=4');await assert.rejects(()=>buy(a,newer),/store_quote_stale/);await assert.rejects(()=>quote(a),/store_catalog_changed/);
- await f.db.exec('update gf_private.avatar_store_settings set catalog_version=3');await f.db.exec("update gf_private.avatar_catalog set drop_enabled=false where id='leap-year'");
+ const newer=await quote(a);await f.db.exec('update gf_private.avatar_store_settings set catalog_version=5');await assert.rejects(()=>buy(a,newer),/store_quote_stale/);await assert.rejects(()=>quote(a),/store_catalog_changed/);
+ await f.db.exec('update gf_private.avatar_store_settings set catalog_version=4');await f.db.exec("update gf_private.avatar_catalog set drop_enabled=false where id='leap-year'");
  try{await assert.rejects(()=>buy(a,newer),/store_quote_stale/);}finally{await f.db.exec("update gf_private.avatar_catalog set drop_enabled=true where id='leap-year'");}
  assert.equal((await state(a)).wallet.spent,0);
 });
@@ -94,7 +97,7 @@ test('account deletion locks new purchases and cascades store-only data',async()
  const a=await player(),q=await quote(a);await f.rpc('gf_avatar_delete_state',{p_actor:a,p_begin:true});
  await assert.rejects(()=>buy(a,q),/avatar_locked/);await assert.rejects(()=>quote(a),/avatar_locked/);await f.rpc('gf_avatar_delete_state',{p_actor:a,p_begin:false});await buy(a,q);
  await f.db.query('delete from auth.users where id=$1',[a]);
- for(const table of ['avatar_wallets','avatar_quotes','avatar_purchases','avatar_inventory','avatar_store_notices'])assert.equal((await f.db.query(`select count(*)::int as n from gf_private.${table} where user_id=$1`,[a])).rows[0].n,0);
+ for(const table of ['avatar_wallets','avatar_quotes','avatar_purchases','avatar_inventory','avatar_store_notices','avatar_uniques'])assert.equal((await f.db.query(`select count(*)::int as n from gf_private.${table} where user_id=$1`,[a])).rows[0].n,0);
 });
 test('a full collection remains reachable, with no duplicates or negative balance',async()=>{
  const a=await player(100000);let purchases=0,s=await state(a);
@@ -110,9 +113,9 @@ test('new releases append to the catalog without changing ownership, receipts, X
  const a=await player(),q=await quote(a),r=await buy(a,q),old=await state(a),pending=await quote(a,'rare');
  for(const sql of ["update gf_private.avatar_catalog set id='different-id' where id='good-egg'","update gf_private.avatar_catalog set tier='Rare' where id='good-egg'","delete from gf_private.avatar_catalog where id='good-egg'"])await assert.rejects(()=>f.db.exec(sql),/catalog_identity_immutable/);
  await f.db.exec("insert into gf_private.avatar_catalog(id,title,tier)values('future-fixture','Future fixture','Common')");
- const next=await state(a);assert.equal(next.catalogVersion,4);assert.deepEqual(next.wallet,old.wallet);assert.deepEqual(next.owned,old.owned);assert.deepEqual(next.lastReceipt,r.receipt);
+ const next=await state(a);assert.equal(next.catalogVersion,5);assert.deepEqual(next.wallet,old.wallet);assert.deepEqual(next.owned,old.owned);assert.deepEqual(next.lastReceipt,r.receipt);
  await assert.rejects(()=>buy(a,pending),/store_quote_stale/);await assert.rejects(()=>quote(a),/store_catalog_changed/);
- const fresh=await quote(a,'common',null,4);assert.equal(fresh.catalogVersion,4);
+ const fresh=await quote(a,'common',null,5);assert.equal(fresh.catalogVersion,5);
 });
 test('installing the store preserves existing photos, free avatars, XP and scores',async()=>{
  const a='60000000-0000-4000-8000-000000000001',b='60000000-0000-4000-8000-000000000002';let before;
@@ -212,4 +215,63 @@ test('expired and paused views do not pay, completed views have no daily cap',as
   assert.equal((await spot(a,v.id)).wallet.available,(i+1)*20);
  }
  assert.equal((await state(a)).wallet.earned,0);
+});
+
+test('a pack can add a permanent one-of-one without changing pack contents or charging twice',async()=>{
+ const a=await player(),b=await player();
+ const q=await quote(a);
+ for(const role of ['anon','authenticated']){
+  assert.equal((await f.db.query("select has_function_privilege($1,'gf_private.roll_one_of_one()','EXECUTE') as ok",[role])).rows[0].ok,false);
+ }
+ // Deterministic wins in this test database only. Roll back all changes including the function.
+ const rollback=new Error('test complete');
+ await assert.rejects(f.db.transaction(async tx=>{
+  await tx.exec('create or replace function gf_private.roll_one_of_one() returns boolean language sql as $$select true$$');
+  const rpc=async(name,...args)=>(await tx.query('select public.gf_avatar_store_'+name+'('+args.map((_,i)=>'$'+(i+1)).join(',')+') as v',args)).rows[0].v;
+  const open=(actor,id)=>rpc('purchase',actor,id);
+  const status=()=>rpc('state',b);
+  assert.equal((await status()).oneOfOnesLeft,3);
+  await tx.exec('savepoint test_open');
+  const first=await open(a,q.id);
+  assert.ok(first.receipt.oneOfOne);
+  await tx.exec('rollback to savepoint test_open');
+  assert.equal((await status()).oneOfOnesLeft,3);
+  const win=await open(a,q.id),id=win.receipt.oneOfOne;
+  assert.equal(win.receipt.items.length,3);assert.equal(win.wallet.spent,80);
+  assert.equal((await status()).oneOfOnesLeft,2);
+  assert.deepEqual((await open(a,q.id)).receipt,win.receipt);
+  const saved=await rpc('state',a);
+  assert.deepEqual(saved.lastReceipt,win.receipt);assert.deepEqual(saved.gifts,[id]);assert.equal(saved.owned.length,3);
+  assert.deepEqual((await status()).gifts,[]);
+  for(const [actor,shiny] of [[a,true],[b,false]]){
+   await tx.exec('savepoint try_equip');
+   await assert.rejects(rpc('equip',actor,id,shiny,0),/avatar_unowned/);
+   await tx.exec('rollback to savepoint try_equip');
+  }
+  assert.equal((await rpc('equip',a,id,false,0)).avatar.id,id);
+  await tx.query('delete from auth.users where id=$1',[a]);
+  assert.equal((await status()).oneOfOnesLeft,2);
+  const awards=[id];
+  for(const pack of ['rare','legendary','common']){
+   const preview=await rpc('quote',b,pack,null,4);
+   const {receipt}=await open(b,preview.id);
+   if(pack==='common')assert.equal(receipt.oneOfOne,undefined);
+   else awards.push(receipt.oneOfOne);
+  }
+  assert.deepEqual(awards.sort(),av.gifts.slice(1).map(p=>p.id).sort());
+  assert.equal((await status()).oneOfOnesLeft,0);
+  throw rollback;
+ }),e=>e===rollback);
+});
+
+test('choosing an Uncommon directly cannot roll for a bonus',async()=>{
+ const a=await player();
+ await assert.rejects(f.db.transaction(async tx=>{
+  await tx.exec("update gf_private.avatar_catalog set drop_enabled=false where tier in ('Rare','Legendary')");
+  await tx.exec("create or replace function gf_private.roll_one_of_one() returns boolean language plpgsql as $$begin raise exception 'unexpected roll';end;$$");
+  const {rows}=await tx.query("select public.gf_avatar_store_quote($1,'uncommon','always-watching',5) as q",[a]);
+  const {rows:[{r}]}=await tx.query('select public.gf_avatar_store_purchase($1,$2) as r',[a,rows[0].q.id]);
+  assert.equal(r.receipt.oneOfOne,undefined);assert.equal(r.receipt.items[0].id,'always-watching');
+  throw Error('rollback single');
+ }),/^Error: rollback single$/);
 });

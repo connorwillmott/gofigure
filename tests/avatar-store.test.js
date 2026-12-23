@@ -46,7 +46,7 @@ test('the service sends only validated intent to atomic RPCs and gives safe retr
  }
 });
 test('shiny artwork stays distinct and shared presentation preserves free presets',()=>{
- assert.equal(av.allPresets.length,73);assert.equal(new Set(av.allPresets.map(p=>p.id)).size,73);
+ assert.equal(av.allPresets.length,107);assert.equal(new Set(av.allPresets.map(p=>p.id)).size,107);
  assert.match(av.render({kind:'preset',id:'disco-otter',shiny:true},'Alex'),/#fb199e/);
  assert.doesNotMatch(av.render({kind:'preset',id:'disco-otter'},'Alex'),/#fb199e/);
  assert.doesNotMatch(av.render({kind:'preset',id:'good-egg',shiny:true},'Alex'),/#fb199e/);

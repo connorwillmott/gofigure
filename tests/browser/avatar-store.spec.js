@@ -104,7 +104,7 @@ for(const width of [320,390,1280])test('catalog captions and equipped picture at
  await expect(page.locator('.store-grid')).toHaveCount(5);
  await expect(page.locator('#store-content h3')).toHaveText(['Legendary','Rare','Uncommon','Common','Free']);
  const tiles=page.locator('.store-grid button');
- await expect(tiles).toHaveCount(73);
+ await expect(tiles).toHaveCount(104);
  const labels=await tiles.evaluateAll(nodes=>nodes.map(b=>({id:b.dataset.equip,name:b.querySelector('span:not(.gf-avatar)').innerText,tier:b.querySelector('.store-rarity').innerText,locked:b.disabled,overflow:b.scrollWidth>b.clientWidth+1})));
  expect(labels.slice(0,2).map(i=>i.id)).toEqual([avatar.id,avatar.id]);
  for(const p of [...catalog.presets,...catalog.packPresets]){
@@ -174,7 +174,7 @@ test('exclusive avatar can be selected only from the gift owner’s collection a
  await expect(gift).toHaveCount(1);
  await expect(gift).toContainText('Exclusive');
  const before=await snapshot(page);
- await expect(page.locator('progress')).toHaveAttribute('max','52');
+ await expect(page.locator('progress')).toHaveAttribute('max','83');
  await gift.click();
  await expect(gift).toHaveAttribute('aria-pressed','true');
  await page.reload();
@@ -223,4 +223,35 @@ test('unlimited in-store spots roll independently, close freely and settle one r
  expect(after.wallet.available).toBe(before.wallet.available+20);
  expect(after.wallet.earned).toBe(before.wallet.earned);
  expect(after.wallet.level).toBe(before.wallet.level);
+});
+
+for(const width of [320,390,1280])test('one-of-one pack bonus at '+width,async({page})=>{
+ await page.setViewportSize({width,height:740});
+ await login(page);await store(page);
+ const motion=width===390;
+ if(motion)await page.emulateMedia({reducedMotion:'no-preference'});
+ const bonus=width===320?'last-dragon':motion?'the-oracle':'the-sun-king';
+ await page.route('**/api/social?action=avatar-store-purchase',async r=>{
+  const data=await (await r.fetch()).json();
+  data.receipt.oneOfOne=bonus;
+  data.receipt.items[0]={id:'lasagna-lovers-u',tier:'Legendary',shiny:true};
+  await r.fulfill({json:data});
+ });
+ await preview(page);
+ await page.locator('.store-details summary').click();
+ await expect(page.locator('.store-details')).toContainText('1 in 10,000');
+ await page.locator('[data-open]').click();
+ const prize=page.locator('.store-prize');
+ await expect(prize).toBeVisible({timeout:8500});
+ if(motion)await expect(prize).toHaveClass(/store-revealing/);
+ await expect(prize).not.toHaveClass(/store-revealing/);
+ await expect(prize.locator('[data-equip="'+bonus+'"]')).toBeVisible();
+ await expect(page.locator('.store-card')).toHaveCount(3);
+ expect(await page.locator('.store-card button,.store-prize').evaluateAll(nodes=>nodes.every(n=>n.scrollWidth<=n.clientWidth+1))).toBeTruthy();
+ await page.locator('.store-nav [data-view=collection]').click();
+ await expect(page.locator('[data-equip="'+bonus+'"]')).toBeEnabled();
+ await expect(page.locator('progress')).toHaveAttribute('max','83');
+ await expect(page.locator('.store-grid [data-equip="'+bonus+'"]')).toHaveCount(1);
+ await expect(page.locator('.hub-mast .hub-brand')).toBeVisible();
+ expect(await page.evaluate(()=>document.body.scrollWidth<=innerWidth)).toBe(true);
 });

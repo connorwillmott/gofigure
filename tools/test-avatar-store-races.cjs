@@ -7,10 +7,11 @@ async function run({Client,config}){
   await admin.query(`create role anon;create role authenticated;create role service_role bypassrls;create schema auth;create table auth.users(id uuid primary key,email text,email_confirmed_at timestamptz,is_anonymous boolean,banned_until timestamptz,created_at timestamptz default now());create table auth.sessions(id uuid primary key,user_id uuid references auth.users on delete cascade,not_after timestamptz,created_at timestamptz default now());create function auth.uid()returns uuid language sql stable as $$select nullif(current_setting('request.jwt.claim.sub',true),'')::uuid$$;grant usage on schema public,auth to anon,authenticated,service_role;`);
   for(const file of fs.readdirSync(path.join(__dirname,'../supabase/migrations')).filter(f=>f.endsWith('.sql')).sort())await admin.query(fs.readFileSync(path.join(__dirname,'../supabase/migrations',file),'utf8'));
   await admin.query('update gf_private.avatar_store_settings set purchases_enabled=true');
+  await admin.query('create or replace function gf_private.roll_one_of_one() returns boolean language sql as $$select false$$');
   for(let i=0;i<2;i++){const c=new Client(config);await c.connect();await c.query('set role service_role');clients.push(c);}
   const [one,two]=clients,rpc=async(c,name,args)=>(await c.query('select public.'+name+'('+args.map((_,i)=>'$'+(i+1)).join(',')+')as value',args)).rows[0].value;
   const player=async(xp=1080)=>{const id=randomUUID();await admin.query('insert into auth.users(id,email,email_confirmed_at,is_anonymous)values($1,$2,now(),false)',[id,'race@example.invalid']);await admin.query("insert into public.gf_profiles(user_id,display_name,name_chosen)values($1,'Local race test',true)",[id]);await admin.query('insert into gf_private.player_experience(user_id,xp)values($1,$2)',[id,xp]);return id;};
-  const quote=(c,id,pack='common',version=3)=>rpc(c,'gf_avatar_store_quote',[id,pack,null,version]),buy=(c,id,q)=>rpc(c,'gf_avatar_store_purchase',[id,q.id]),state=id=>rpc(one,'gf_avatar_store_state',[id]);
+  const quote=(c,id,pack='common',version=4)=>rpc(c,'gf_avatar_store_quote',[id,pack,null,version]),buy=(c,id,q)=>rpc(c,'gf_avatar_store_purchase',[id,q.id]),state=id=>rpc(one,'gf_avatar_store_state',[id]);
   const lockWait=async(c)=>{const pid=(await c.query('select pg_backend_pid() as pid')).rows[0].pid;return pid;};
   async function blocked(pid){for(let i=0;i<100;i++){const row=(await admin.query('select wait_event_type from pg_stat_activity where pid=$1',[pid])).rows[0];if(row?.wait_event_type==='Lock')return;await new Promise(r=>setTimeout(r,20));}throw Error('Expected a real independent connection to wait on a PostgreSQL lock.');}
   let cases=0;
@@ -36,6 +37,29 @@ async function run({Client,config}){
     assert.equal((await rpc(one,'gf_achievement_stats',[a])).shinyAvatars,3);assert.equal((await rpc(two,'gf_achievement_stats',[b])).shinyAvatars,3);
     assert.equal((await state(a)).wallet.spent,200);assert.equal((await state(b)).wallet.spent,200);
    }finally{await one.query('rollback');await admin.query('drop trigger force_race_shiny on gf_private.avatar_inventory;drop function gf_private.force_race_shiny()');}
+  });
+  await check('two winners race for the final one-of-one without losing their normal pack',async()=>{
+   const version=(await admin.query('select catalog_version from gf_private.avatar_store_settings')).rows[0].catalog_version;
+   await admin.query('create or replace function gf_private.roll_one_of_one() returns boolean language sql as $$select true$$');
+   for(const pack of ['rare','legendary']){
+    const id=await player();
+    assert.ok((await buy(one,id,await quote(one,id,pack,version))).receipt.oneOfOne);
+   }
+   const a=await player(),b=await player(),qa=await quote(one,a,'common',version),qb=await quote(two,b,'common',version);
+   assert.equal((await state(a)).oneOfOnesLeft,1);
+   const pid=await lockWait(two);
+   await one.query('begin');
+   try{
+    const winner=await buy(one,a,qa);
+    const pending=buy(two,b,qb).then(v=>({value:v}),e=>({error:e}));
+    await blocked(pid);await one.query('commit');
+    const other=await pending;assert.ifError(other.error);
+    assert.ok(winner.receipt.oneOfOne);assert.equal(other.value.receipt.oneOfOne,undefined);
+    assert.equal(winner.receipt.items.length,3);assert.equal(other.value.receipt.items.length,3);
+    assert.deepEqual((await buy(one,a,qa)).receipt,winner.receipt);
+    assert.equal((await state(a)).oneOfOnesLeft,0);
+    assert.equal((await state(b)).wallet.spent,80);
+   }finally{await one.query('rollback');}
   });
   console.log(`PASS ${cases} real PostgreSQL multi-connection scenarios; all data local.`);return cases;
  }finally{for(const c of clients)await c.end();await admin.end();}

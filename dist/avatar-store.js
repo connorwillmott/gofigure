@@ -87,7 +87,38 @@
  }
  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&stopClock)endSpot();});
  window.addEventListener('pagehide',()=>{if(stopClock)endSpot();});
- function render(){
+ function bonusAvatar(){
+  return av.gifts.find(p=>p.id===receipt?.oneOfOne&&p.id!=='stinky');
+ }
+ function bonusOdds(){
+  if(quote.pack==='uncommon'||state.oneOfOnesLeft==null)return '';
+  return state.oneOfOnesLeft>0
+   ?'<p>1 in 10,000 chance per pack to get a bonus one-of-one while any remain. Each design has just one owner.</p>'
+   :'<p>All one-of-one avatars have been claimed.</p>';
+ }
+ function prize(animate){
+  const p=bonusAvatar();
+  if(!p)return '';
+  const using=state.avatar?.kind==='preset'&&state.avatar.id===p.id;
+  const stars=Array.from({length:18},(_,i)=>{
+   const a=2*Math.PI*i/18,r=98+i%3*15;
+   return `<use href="#prize-star" transform="translate(${(r*Math.cos(a)).toFixed(2)} ${(r*Math.sin(a)).toFixed(2)}) scale(${[.7,1,.5][i%3]})"/>`;
+  }).join('');
+  return `<section class="store-prize ${animate?'store-revealing':''}" aria-labelledby="prize-name">
+   <div class="prize-medallion" aria-hidden="true">
+    <svg viewBox="-145 -145 290 290"><defs><path id="prize-star" d="M0-11Q0 0 8 0Q0 0 0 11Q0 0-8 0Q0 0 0-11"/></defs>${stars}</svg>
+    ${animate?'<span class="prize-back">?</span>':''}
+    ${av.render({kind:'preset',id:p.id},'')}
+   </div>
+   <div class="prize-caption">
+    <span class="prize-stamp">1 of 1</span>
+    <h3 id="prize-name">${esc(p.name)}</h3>
+    <p>You have the only one in Go Figure.</p>
+    <button data-equip="${esc(p.id)}" data-shiny="false" aria-pressed="${using}" ${busy||using?'disabled':''}>${using?'Using':'Use avatar'}</button>
+   </div>
+  </section>`;
+ }
+ function render(animate=false){
   if(!state)return;let html=wallet();
   const alert=message?`<p class="store-alert" role="status">${esc(message)}</p>`:'';
   if(view==='reward'){
@@ -103,10 +134,10 @@
    html+=progress()+(state.lastReceipt?'<button class="store-secondary" data-last>View last pack</button>':'');
   }else if(view==='preview'&&quote){
    const left=state.wallet.available-quote.cost,w=quote.weights||{},total=Object.values(w).reduce((s,v)=>s+v,0);
-   html+=`<div class="store-preview"><div class="store-preview-heading">${cover(quote.pack)}<div><h2 tabindex="-1">${quote.avatarId?esc(all.get(quote.avatarId).name):label(quote.pack)+' pack'}</h2><p>${quote.count} new ${quote.count===1?'avatar':'avatars'} · no duplicates</p></div></div><div class="store-contents">${quote.slots.map(t=>`<span class="store-slot-label ${esc(t)}">${esc(t)}</span>`).join('')}</div>${quote.slots.includes('Wildcard')?'<p class="store-note">Wildcard: any rarity.</p>':''}<details class="store-details"><summary>Pack details</summary>${total?`<p>The wildcard can be any rarity. These are its current odds:</p><table><thead><tr>${Object.keys(w).map(t=>`<th scope="col">${esc(t)}</th>`).join('')}</tr></thead><tbody><tr>${Object.values(w).map(v=>`<td>${Number((100*v/total).toFixed(2))}%</td>`).join('')}</tr></tbody></table>`:''}<p>Each avatar has a 0.5% chance to be shiny.</p></details>${alert}<button class="store-primary" ${quote.invalid?'data-refresh-quote':'data-open'} ${busy||(!quote.invalid&&left<0)||pending||!state.purchasesEnabled?'disabled':''}>${busy?'Opening…':quote.invalid?'Refresh preview':'Open for '+fmt(quote.cost)+' XP'}</button><p class="store-note">${left<0?fmt(-left)+' more XP needed':fmt(left)+' XP left after opening'}</p><button class="store-secondary" data-view="shop" ${busy?'disabled':''}>Back to store</button></div>`;
+   html+=`<div class="store-preview"><div class="store-preview-heading">${cover(quote.pack)}<div><h2 tabindex="-1">${quote.avatarId?esc(all.get(quote.avatarId).name):label(quote.pack)+' pack'}</h2><p>${quote.count} new ${quote.count===1?'avatar':'avatars'} · no duplicates</p></div></div><div class="store-contents">${quote.slots.map(t=>`<span class="store-slot-label ${esc(t)}">${esc(t)}</span>`).join('')}</div>${quote.slots.includes('Wildcard')?'<p class="store-note">Wildcard: any rarity.</p>':''}<details class="store-details"><summary>Pack details</summary>${total?`<p>The wildcard can be any rarity. These are its current odds:</p><table><thead><tr>${Object.keys(w).map(t=>`<th scope="col">${esc(t)}</th>`).join('')}</tr></thead><tbody><tr>${Object.values(w).map(v=>`<td>${Number((100*v/total).toFixed(2))}%</td>`).join('')}</tr></tbody></table>`:''}<p>Each avatar has a 0.5% chance to be shiny.</p>${bonusOdds()}</details>${alert}<button class="store-primary" ${quote.invalid?'data-refresh-quote':'data-open'} ${busy||(!quote.invalid&&left<0)||pending||!state.purchasesEnabled?'disabled':''}>${busy?'Opening…':quote.invalid?'Refresh preview':'Open for '+fmt(quote.cost)+' XP'}</button><p class="store-note">${left<0?fmt(-left)+' more XP needed':fmt(left)+' XP left after opening'}</p><button class="store-secondary" data-view="shop" ${busy?'disabled':''}>Back to store</button></div>`;
   }else if((view==='opening'||view==='results')&&receipt){
    const moving=view==='opening',items=[...receipt.items].sort((a,b)=>Number(a.shiny)-Number(b.shiny)||tierValue[a.tier]-tierValue[b.tier]);
-   html+=`<div class="store-result"><h2 tabindex="-1">${moving?'Opening…':receipt.pack==='uncommon'?'Avatar unlocked':label(receipt.pack)+' pack opened'}</h2><p>${moving?'Your new avatars are on their way.':receipt.items.length+' new '+(receipt.items.length===1?'avatar':'avatars')+' · '+fmt(receipt.cost)+' XP spent'}</p><div class="store-cards ${moving?'store-revealing':''}" style="--n:${items.length}" ${moving?'inert aria-hidden="true"':''}>${items.map((item,i)=>`<div class="store-card tier-${esc(item.tier.toLowerCase())}${item.shiny?' is-shiny':''}" style="--reveal:${1100+i*750+(item.shiny?400:item.tier==='Legendary'?250:0)}ms;--deal:${650+i*100}ms;--offset:${(items.length-1)/2-i}">${tile(all.get(item.id),{shiny:item.shiny,reveal:moving})}${moving?'<svg class="store-sparks" viewBox="0 0 120 160" aria-hidden="true"><path d="M10 43l-6-8m32-18-3-9m58 22 7-8m13 49 9-2M9 108l-8 3m105 22 7 7"/><path class="store-sparks-accent" d="M13 70l-8-2m55-55v-9m41 38 7-6m-11 69 7 4M27 128l-5 8"/></svg>':''}${moving?'<div class="store-card-back"><span>Go<br>Figure</span></div>':''}</div>`).join('')}${moving?`<div class="store-pouch">${cover(receipt.pack).replace('store-pack ', 'store-pack store-pack-lid ')}${cover(receipt.pack).replace('store-pack ', 'store-pack store-pack-body ')}</div>`:''}</div>${moving?'<button class="store-primary" data-reveal>Reveal all</button>':alert+'<button class="store-primary" data-view="shop">Back to store</button>'+progress()+'<button class="store-secondary" data-view="collection">Your collection →</button>'}</div>`;
+   html+=`<div class="store-result"><h2 tabindex="-1">${moving?'Opening…':receipt.pack==='uncommon'?'Avatar unlocked':label(receipt.pack)+' pack opened'}</h2><p>${moving?'Your new avatars are on their way.':(receipt.items.length+Number(!!bonusAvatar()))+' new '+(receipt.items.length===1&&!bonusAvatar()?'avatar':'avatars')+' · '+fmt(receipt.cost)+' XP spent'}</p>${moving?'':prize(animate)}<div class="store-cards ${moving?'store-revealing':''}" style="--n:${items.length}" ${moving?'inert aria-hidden="true"':''}>${items.map((item,i)=>`<div class="store-card tier-${esc(item.tier.toLowerCase())}${item.shiny?' is-shiny':''}" style="--reveal:${1100+i*750+(item.shiny?400:item.tier==='Legendary'?250:0)}ms;--deal:${650+i*100}ms;--offset:${(items.length-1)/2-i}">${tile(all.get(item.id),{shiny:item.shiny,reveal:moving})}${moving?'<svg class="store-sparks" viewBox="0 0 120 160" aria-hidden="true"><path d="M10 43l-6-8m32-18-3-9m58 22 7-8m13 49 9-2M9 108l-8 3m105 22 7 7"/><path class="store-sparks-accent" d="M13 70l-8-2m55-55v-9m41 38 7-6m-11 69 7 4M27 128l-5 8"/></svg>':''}${moving?'<div class="store-card-back"><span>Go<br>Figure</span></div>':''}</div>`).join('')}${moving?`<div class="store-pouch">${cover(receipt.pack).replace('store-pack ', 'store-pack store-pack-lid ')}${cover(receipt.pack).replace('store-pack ', 'store-pack store-pack-body ')}</div>`:''}</div>${moving?'<button class="store-primary" data-reveal>Reveal all</button>':alert+'<button class="store-primary" data-view="shop">Back to store</button>'+progress()+'<button class="store-secondary" data-view="collection">Your collection →</button>'}</div>`;
   }else if(view==='collection'){
    html+='<h2 tabindex="-1">Your collection</h2><p>Choose an avatar to use on the leaderboard.</p>'+alert+progress();
    const gifts=av.gifts.filter(p=>state.gifts?.includes(p.id));
@@ -135,16 +166,41 @@
   try{const result=await social.api('avatar-store-purchase',{method:'POST',data:{quoteId:id}});if(owner!==account||social.user?.id!==account)return;if(result.receipt?.id!==id)throw Error('Could not confirm this opening. Check it again.');
    receipt=result.receipt;state.wallet=result.wallet;state.lastReceipt=receipt;
    for(const item of receipt.items)if(!state.owned.some(o=>o.id===item.id))state.owned.push({id:item.id,shiny:item.shiny});
+   const bonus=bonusAvatar();
+   if(bonus&&!state.gifts?.includes(bonus.id)){
+    state.gifts=[...(state.gifts||[]),bonus.id];
+    state.oneOfOnesLeft=Math.max(0,state.oneOfOnesLeft-1);
+   }
    remember(null);busy=false;view=result.replayed||matchMedia('(prefers-reduced-motion: reduce)').matches?'results':'opening';history.replaceState(null,'','#'+view);render();scrollTo(0,0);host.querySelector('h2')?.focus({preventScroll:true});
-   if(view==='opening'){animateSpend(before);timer=setTimeout(reveal,1750+receipt.items.length*750);}else announceReceipt();
+   if(view==='opening'){animateSpend(before);timer=setTimeout(()=>reveal(!matchMedia('(prefers-reduced-motion: reduce)').matches),1750+receipt.items.length*750);}else announceReceipt();
   }catch(e){if(owner!==account||social.user?.id!==account)return;busy=false;
    if(['store_quote_unavailable','store_quote_expired','store_quote_stale','store_catalog_changed','store_insufficient_xp','store_paused'].includes(e.code)||e.status===400){remember(null);if(quote)quote.invalid=true;}
    message=pending?'We couldn’t confirm the opening. Check it again. You won’t be charged twice.':e.message;
    if(pending)view='shop';else{view=quote&&e.code!=='store_paused'?'preview':'shop';try{const latest=await social.api('avatar-store');if(owner!==account||social.user?.id!==account)return;state=latest;}catch{}}render();announce(message);
   }
  }
- function announceReceipt(){window.dispatchEvent(new CustomEvent('gf-avatar-pack-revealed'));announce(receipt.items.map(i=>all.get(i.id).name+(i.shiny?' · Shiny':'')).join(', ')+'. '+fmt(state.wallet.available)+' XP available.');}
- function reveal(){if(view!=='opening')return;clearTimeout(timer);view='results';history.replaceState(null,'','#results');render();announceReceipt();host.querySelector('h2')?.focus({preventScroll:true});}
+ function announceReceipt(){
+  window.dispatchEvent(new CustomEvent('gf-avatar-pack-revealed'));
+  const bonus=bonusAvatar();
+  announce((bonus?'One of one! '+bonus.name+'. ':'')+receipt.items.map(i=>all.get(i.id).name+(i.shiny?' · Shiny':'')).join(', ')+'. '+fmt(state.wallet.available)+' XP available.');
+ }
+ function reveal(animate=false){
+  if(view!=='opening')return;
+  clearTimeout(timer);view='results';history.replaceState(null,'','#results');
+  render(animate);host.querySelector('h2')?.focus({preventScroll:true});
+  const stage=host.querySelector('.store-prize.store-revealing');
+  if(!stage){announceReceipt();return;}
+  const bounds=stage.getBoundingClientRect();
+  if(bounds.bottom>innerHeight-16||bounds.top<16){
+   if(bounds.bottom-host.getBoundingClientRect().top<=innerHeight-16)host.scrollIntoView({block:'start',behavior:'instant'});
+   else stage.scrollIntoView({block:'center',behavior:'instant'});
+  }
+  // Hold earned-badge notices until the bonus has landed.
+  timer=setTimeout(()=>{
+   if(view!=='results'||!receipt)return;
+   stage.classList.remove('store-revealing');announceReceipt();
+  },2700);
+ }
  async function equip(id,shiny){
   if(busy)return;const account=owner;busy=true;message='';render();
   try{const p=await social.api('avatar-store-equip',{method:'POST',data:{id,shiny,version:state.avatarVersion}});if(owner!==account||social.user?.id!==account)return;state.avatar=p.avatar;state.avatarVersion=p.version;message='You’re using '+all.get(id).name+(shiny?' · Shiny.':'.');window.dispatchEvent(new CustomEvent('gf-avatar-changed',{detail:p}));}
@@ -156,9 +212,10 @@
   if(!window.GoFigureSocialConfig?.avatarStoreEnabled){host.setAttribute('aria-busy','false');host.innerHTML='<h2>The store isn’t open yet</h2><p>Your current picture is unchanged.</p>';return;}
   if(!owner){host.setAttribute('aria-busy','false');host.innerHTML='<h2>Make it yours</h2><p>Sign in to collect avatars with the XP you earn by playing.</p><p><a href="/profile/">Sign in →</a></p>';return;}
   try{const snapshot=await social.api('avatar-store');if(social.user?.id!==current||request!==sequence)return;
-   // During rollout the server still quotes only the original 42 until the catalog insert commits.
-   packPresets=snapshot.catalogVersion===1?av.packPresets.slice(0,42):av.packPresets;
-   if(![1,2,3].includes(snapshot.catalogVersion)||packPresets.length!==(snapshot.catalogVersion===1?42:52))throw Error('New avatars are available. Refresh the store.');
+   // Ship artwork ahead of the database without promising unreleased designs.
+   const size=new Map([[1,42],[2,52],[3,52],[4,83]]).get(snapshot.catalogVersion);
+   packPresets=av.packPresets.slice(0,size);
+   if(!size||packPresets.length!==size)throw Error('New avatars are available. Refresh the store.');
    state=snapshot;pending=saved(owner);view=location.hash==='#collection'?'collection':'shop';
    if(pending&&snapshot.lastReceipt?.id===pending){receipt=snapshot.lastReceipt;remember(null);view='results';}
    else if(!pending&&['#opening','#results'].includes(location.hash)&&snapshot.lastReceipt){receipt=snapshot.lastReceipt;view='results';}
