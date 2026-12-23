@@ -31,6 +31,7 @@ jobs:
       - name: Check Python and browser scripts
         run: |
           python3 -m py_compile scripts/*.py
+          node tools/build-sports-search-catalogs.cjs --check
           for file in dist/*.js tools/review/*.js; do node --check "$file"; done
       - name: Validate curated publication and immutable evidence
         run: |
