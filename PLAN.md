@@ -6,6 +6,7 @@
 - Kept the cleaner two-column profile spacing. Level and XP remain plain text beneath the player name; no separate level badge. Public-profile close controls stay at the top right even with a longer avatar caption. Initials, uploaded photos and unknown presets do not acquire invented captions.
 - Public profiles use only their existing equipped-avatar data; browser checks confirm they never fetch another player's collection. No database, XP, inventory, question, grading or schedule changes.
 - Verification: 425 unit/API tests, 32 store browser scenarios and 71 shared profile/friends/header/initials browser scenarios. Narrow and desktop checks cover 320, 390 and 1280px, every catalog label, locked and shiny choices, keyboard equip, persistence and the public-profile variants. Real local photo upload/crop/delete integration also passed. Publisher template checks and the strict content publication gate remain required.
+- Updated the sample public-profile previews to include synthetic achievement ownership rates, so the existing achievement rarity labels appear alongside the equipped avatar rarity. The runtime still omits unavailable rarity rather than inventing it.
 - Prepared on the PR branch for review; not merged or released to production.
 
 

@@ -66,7 +66,10 @@ for(const width of [320,390,1280])test('catalog captions and equipped picture at
   const response=await r.fetch();await r.fulfill({json:{...await response.json(),avatar,owned}});
  });
  await page.route('**/api/social?action=player-profile*',async r=>{
-  const response=await r.fetch();await r.fulfill({json:{...await response.json(),avatar}});
+  const response=await r.fetch(),profile=await response.json();
+  // Synthetic ownership rates make the existing achievement rarity UI visible in previews.
+  const achievementRarity={population:100,counts:Object.fromEntries((profile.achievements||[]).map((id,i)=>[id,[80,30,8,2][i%4]]))};
+  await r.fulfill({json:{...profile,avatar,achievementRarity}});
  });
  await page.route('**/api/social?action=avatar',async r=>{
   const response=await r.fetch();await r.fulfill({json:{...await response.json(),avatar}});
@@ -123,6 +126,7 @@ for(const width of [320,390,1280])test('catalog captions and equipped picture at
   await page.getByRole('button',{name:'Maya',exact:true}).click();
   const dialog=page.getByRole('dialog',{name:'Maya',exact:true});
   await expect(dialog).toBeVisible();
+  await expect(dialog.locator('.achievement-rarity').first()).toBeVisible();
   const headingBox=await dialog.locator('.player-dialog-heading').boundingBox(),closeBox=await dialog.getByRole('button',{name:'Close player dialog'}).boundingBox();
   expect(closeBox.y-headingBox.y).toBeLessThan(24);
   const caption=value.shiny?'The Driving Crooner · Legendary · Shiny':
