@@ -14,7 +14,10 @@ test('signed-out visitors get a clear sign-in path and never request a wallet',a
  const actions=[];page.on('request',r=>{if(r.url().includes('action=avatar-store'))actions.push(r.url());});await page.goto('/profile/store/');await expect(page.getByRole('heading',{name:'Make it yours'})).toBeVisible();await expect(page.getByRole('link',{name:'Sign in →'})).toHaveAttribute('href','/profile/');expect(actions).toEqual([]);
 });
 for(const width of [320,390,1280])test(`Profile → preview → open → equip → reload → collection at ${width}px`,async({page})=>{
- const errors=[];page.on('pageerror',e=>errors.push(e.message));await page.setViewportSize({width,height:740});await login(page);await page.locator('.avatar-store-entry').click();const before=await snapshot(page);
+ const errors=[];page.on('pageerror',e=>errors.push(e.message));await page.setViewportSize({width,height:740});await login(page);await page.locator('.avatar-store-entry').click();
+ await expect(page).toHaveURL(/\/profile\/store\/$/);
+ await expect(page.locator('[data-pack=common]')).toBeVisible();
+ const before=await snapshot(page);
  await expect(page.locator('[data-balance]')).toHaveText(before.wallet.available.toLocaleString('en-US'));await expect(page.getByText(/Shiny Boost/)).toHaveCount(0);
  await preview(page);await expect(page.locator('[data-open]')).toHaveText('Open for 80 XP');await page.getByRole('button',{name:'Back to store',exact:true}).click();expect((await snapshot(page)).wallet.spent).toBe(before.wallet.spent);
  await preview(page);await page.locator('[data-open]').click();await results(page);const after=await snapshot(page);expect(after.wallet.available).toBe(before.wallet.available-80);expect(after.wallet.earned).toBe(before.wallet.earned);expect(after.wallet.level).toBe(before.wallet.level);expect(after.owned.length).toBe(before.owned.length+3);

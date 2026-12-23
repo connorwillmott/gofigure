@@ -5,7 +5,8 @@ test('collection milestones count each owned rarity, have attainable tiers and c
  for(const tier of families){
   const id=tier+'-collection',a=awards.lookup(id),capacity=avatars.packPresets.filter(p=>p.tier.toLowerCase()===tier).length;
   const item=awards.evaluate({[a.metric]:capacity}).find(x=>x.id===id);
-  assert.equal(item.levels.at(-1),capacity);
+  assert.equal(item.levels.at(-1),{common:18,uncommon:12,rare:8,legendary:4}[tier]);
+  assert.ok(capacity>=item.levels.at(-1));
   for(const n of item.levels){
    assert.ok(awards.unlockIds({[a.metric]:n}).includes(n===1?id:id+'-level-'+n));
    assert.equal(awards.lookup(n===1?id:id+'-level-'+n).unlock,`Unlock ${n} ${a.avatarTier} avatar${n===1?'':'s'}`);
