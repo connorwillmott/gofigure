@@ -111,8 +111,11 @@ function createHandler({env=process.env,backend=service,now=()=>new Date(),catal
    }else if(action==='achievements'&&req.method==='GET'){
     for(const definition of games.definitions){let r;try{r=catalog(definition.id,today);}catch{continue;}await api.publish(r);}
     const stats=await api.achievements(user.id);
-    const unseen=await api.achievementNotices(user.id,achievements.unlockIds(stats),[]);
-    result={...stats,unseen};
+    const [unseen,podiumRewards]=await Promise.all([
+     api.achievementNotices(user.id,achievements.unlockIds(stats),[]),
+     api.podiumRewards?.(user.id).catch(()=>[]) // A rollout/outage must not hide achievement notices.
+    ]);
+    result={...stats,unseen,...podiumRewards&&{podiumRewards}};
     if(api.achievementRarity)try{const snapshot=await api.achievementRarity(user.id,null,achievements.unlockIds(stats));result.rarity=players.raritySnapshot(snapshot,players.visibleIds(stats));}catch{/* Keep badges usable while rarity is unavailable. */}
    }else if(action==='achievement-activity'&&req.method==='POST'){
     if(!['score-revisit','leaderboard-check','answer-review'].includes(data.kind))fail('Invalid activity.');
@@ -127,7 +130,12 @@ function createHandler({env=process.env,backend=service,now=()=>new Date(),catal
     result=await api.achievementActivity(user.id,data.kind,releaseId,data.round);
    }else if(action==='achievement-notices'&&req.method==='PATCH'){
     if(!Array.isArray(data.ids)||data.ids.length>128||!data.ids.every(id=>typeof id==='string'&&!!achievements.lookup(id)))fail('Invalid achievements.');
+    if(data.podiumDays!==undefined&&(!Array.isArray(data.podiumDays)||data.podiumDays.length>20||!data.podiumDays.every(day=>typeof day==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(day)&&Number.isFinite(Date.parse(day+'T12:00:00Z'))&&new Date(day+'T12:00:00Z').toISOString().slice(0,10)===day&&day<today)))fail('Invalid reward dates.');
     result={unseen:await api.achievementNotices(user.id,[],[...new Set(data.ids)])};
+    if(data.podiumDays?.length){
+     if(!api.podiumRewards)fail('Podium rewards are not available yet.',503);
+     result.podiumRewards=await api.podiumRewards(user.id,[...new Set(data.podiumDays)]);
+    }
    }else if(action==='world-preference'&&['GET','PATCH'].includes(req.method)){
     if(req.method==='PATCH'&&typeof data.enabled!=='boolean')fail('Invalid preference.');
     result=await api.worldPreference(user.id,req.method==='PATCH'?data.enabled:null);
