@@ -15,6 +15,8 @@ function setup(enabled=true){const calls=[],api={user:async token=>{if(token!=='
 test('store requests accept intent only, including no boost, price, drops or browser XP',()=>{
  for(const extra of [{boost:true},{boost:false},{price:1},{xp:999999},{items:['disco-otter']},{actor}])assert.throws(()=>input('quote',{pack:'common',catalogVersion:1,...extra}),e=>e.status===400);
  assert.deepEqual(input('quote',{pack:'rare',catalogVersion:1}),{pack:'rare',avatarId:null,catalogVersion:1});
+ assert.deepEqual(input('quote',{pack:'uncommon',catalogVersion:5}),{pack:'uncommon',avatarId:null,catalogVersion:5});
+ assert.throws(()=>input('quote',{pack:'uncommon',catalogVersion:5,avatarId:'always-watching'}));
  for(const data of [{pack:'free',catalogVersion:1},{pack:'rare',catalogVersion:0},{pack:'rare',catalogVersion:1,avatarId:'good-egg'},{pack:'uncommon',catalogVersion:1,avatarId:'good-egg'}])assert.throws(()=>input('quote',data));
  assert.deepEqual(input('purchase',{quoteId:qid}),{quoteId:qid});for(const value of ['',null,'another-user',-1])assert.throws(()=>input('purchase',{quoteId:value}));
  for(const data of [{id:'disco-otter',shiny:'true',version:0},{id:'no-such-avatar',shiny:false,version:0},{id:'good-egg',shiny:false,version:-1}])assert.throws(()=>input('equip',data));

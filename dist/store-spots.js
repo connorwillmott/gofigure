@@ -192,7 +192,7 @@ const spots = (() => {
   ];
 })();
 
-const bonus=20, duration=15000;
+const bonus=15, duration=15000;
 const playIcon='<svg width="28" height="26" viewBox="0 0 28 26" fill="none" aria-hidden="true"><path d="M1 4H27V22H1Z" stroke="currentColor" stroke-width="2"/><path d="M11 8L19 13L11 18Z" fill="currentColor"/></svg>';
 function adOffer(){
   return `<button class="earn" data-earn>${playIcon}<span>Watch an ad <small>15 sec</small></span><b>+${bonus} XP</b></button>`;
@@ -258,5 +258,5 @@ function receipt(balance,amount=bonus,summary=''){
     <p>You have <b>${balance} XP</b> to spend.</p>
     <button class="store-primary" data-view="shop">Back to store</button></section>`;
 }
-return {adOffer,play,receipt};
+return {adOffer,play,receipt,bonus};
 })();

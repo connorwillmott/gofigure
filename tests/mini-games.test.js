@@ -25,3 +25,106 @@ for(const ad of arcade.games)test(ad.name+' replays the same score across checkp
  assert.equal(session.xp,game.xp());assert.equal(session.best,best);
  assert.equal(session.score,game.score());
 });
+
+function newGame(index,seed=0,saved){
+ return arcade.games[index].make({p:{},seed,burst(){},saved})
+}
+function tickUntil(game,condition){
+ for(let i=1;i<=2400;i++){
+  game.tick(1/120,i/120);
+  if(condition())return
+ }
+ assert.fail('Expected the game to reach the requested state')
+}
+
+for(const [seed,lanes,guests,loss] of [[0,'RLLRRRRR',9,9],[21,'RLLRLLLL',5,6]]){
+ test('Plus Ones ends when '+guests+' guests pass a −'+loss+' gate',()=>{
+  let game=newGame(0,seed);
+  for(const [i,side] of [...lanes].entries()){
+   assert.equal(game.over,false);
+   if(i===7){
+    assert.equal(game.snapshot().n,guests);
+    assert.equal(game.snapshot().queue[0][side==='R'?1:0],'−'+loss);
+   }
+   game.input(side==='R'?300:60);
+   tickUntil(game,()=>game.snapshot().gate===i+1)
+  }
+  assert.equal(game.over,true);
+  assert.equal(game.paused,false);
+  assert.equal(game.snapshot().n,0);
+  const xp=game.xp(),snapshot=game.snapshot();
+  game=newGame(0,seed,snapshot);
+  game.tick(1/120,42);
+  assert.deepEqual(game.snapshot(),snapshot);
+  assert.ok(xp>0);
+  game.input(50);
+  assert.equal(game.over,false);
+  assert.equal(game.snapshot().n,5);
+  assert.equal(game.snapshot().elapsed,0);
+  assert.equal(game.runXP,0);
+  assert.equal(game.xp(),xp);
+  tickUntil(game,()=>game.snapshot().gate===1);
+  assert.equal(game.runXP,0);
+  assert.equal(game.xp(),Math.floor((snapshot.recruits+8)/10));
+  game.input(300);
+  tickUntil(game,()=>game.snapshot().gate===2);
+  assert.equal(game.runXP,1);
+  assert.equal(game.xp(),Math.floor((snapshot.recruits+14)/10))
+ })
+}
+
+test('Brickfast counts three misses across boards and starts a fresh run without losing XP',()=>{
+ let g=newGame(1);
+ assert.equal(g.ballsLeft,3);
+ for(let miss=1;miss<=3;miss++){
+  const state=g.snapshot();
+  if(miss===2){
+   // First board cleared between the first and second misses.
+   Object.assign(state,{level:1,boardsCleared:1,points:31,dead:[]})
+  }
+  g=newGame(1,1,{...state,bx:30,by:436,vy:260,waiting:false});
+  g.tick(1/120,1);
+  assert.equal(g.ballsLeft,3-miss);
+  assert.equal(g.over,miss===3);
+  assert.equal(g.waiting,miss!==3);
+  g=newGame(1,1,g.snapshot());
+  for(let j=0;j<200;j++)g.tick(1/120,2+j/120);
+  assert.equal(g.ballsLeft,3-miss);
+  if(miss<3){g.input(180);assert.equal(g.waiting,false)}
+ }
+ assert.equal(g.over,true);
+ assert.equal(g.runXP,41);
+ g.input(50);
+ assert.equal(g.ballsLeft,3);
+ assert.equal(g.over,false);
+ assert.equal(g.snapshot().level,0);
+ assert.equal(g.runXP,0);
+ assert.equal(g.xp(),41);
+ tickUntil(g,()=>g.xp()>41);
+ assert.equal(g.runXP,1);
+ assert.equal(g.xp(),42)
+});
+
+test('active play counts retries, not time spent between runs, at paused gates or waiting for a serve',()=>{
+ for(const [i,x] of [[0,90],[1,15],[2,0]]){
+  const session={game:arcade.games[i].id,seed:21};
+  const first=arcade.replay(session,{ticks:2400, moves:[x],from:0});
+  assert.equal(first.state.runs,1);
+  assert.ok(first.state.activeTicks>0&&first.state.activeTicks<2400);
+  const idle=arcade.replay({...session,...first},{ticks:1200,moves:[],from:2400});
+  assert.equal(idle.state.activeTicks,first.state.activeTicks);
+  const next=arcade.replay({...session,...idle},{ticks:60,moves:[x],from:3600});
+  assert.equal(next.state.runs,i===2?2:1);
+  assert.equal(next.state.activeTicks,first.state.activeTicks+60)
+ }
+});
+
+test('Plus Ones spends and records 1 XP per 10 guests added, excluding the starting crowd',()=>{
+ for(const recruits of [0,5,9,10,19,20,125]){
+  const seed=newGame(0).snapshot();
+  const game=newGame(0,0,{...seed,recruits});
+  const expected=Math.floor(recruits/10);
+  assert.equal(game.xp(),expected);
+  assert.equal(game.runXP,expected);
+ }
+});

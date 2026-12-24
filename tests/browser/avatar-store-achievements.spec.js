@@ -29,7 +29,7 @@ test('a new collection celebration waits until the pack is revealed; reduced mot
  await page.emulateMedia({reducedMotion:'no-preference'});await login(page,'alex@example.invalid');
  await page.route('**/api/social?action=achievements',async r=>{const response=await r.fetch(),data=await response.json();await r.fulfill({json:{...data,unseen:data.uncommonAvatars>0?['uncommon-collection']:[]}});});
  await page.route('**/api/social?action=achievement-notices',r=>r.fulfill({json:{unseen:[]}}));
- await page.goto('/profile/store/');await page.locator('[data-pack=rare]').click();await page.locator('[data-open]').click();
+ await page.goto('/profile/store/');await page.locator('[data-pack=uncommon]').click();await page.locator('[data-open]').click();
  await expect(page.locator('.store-revealing')).toBeVisible();await expect(page.locator('dialog.achievement-notice')).toHaveCount(0);
  await page.getByRole('button',{name:'Reveal all',exact:true}).click();
  const notice=page.locator('dialog.achievement-notice');await expect(notice).toBeVisible();await expect(notice.getByRole('heading')).toHaveText('Uncommon Collection');
@@ -37,13 +37,29 @@ test('a new collection celebration waits until the pack is revealed; reduced mot
  // Stop the one-off notification fixture before reload requests another
  // achievements response, so test teardown cannot dispose an in-flight fetch.
  await page.unroute('**/api/social?action=achievements');
- await page.emulateMedia({reducedMotion:'reduce'});await page.reload();await expect(page.getByRole('heading',{name:'Rare pack opened'})).toBeVisible();await expect(page.locator('.store-revealing')).toHaveCount(0);
+ await page.emulateMedia({reducedMotion:'reduce'});await page.reload();await expect(page.getByRole('heading',{name:'Uncommon pack opened'})).toBeVisible();await expect(page.locator('.store-revealing')).toHaveCount(0);
 });
-test('all six badge designs and earned tier copy stay readable in the shared profile',async({page})=>{
+test('all ten store badge designs and earned tier copy stay readable in the shared profile',async({page})=>{
  await page.setViewportSize({width:1280,height:1000});await login(page);
- await page.route('**/api/social?action=achievements',r=>r.fulfill({json:{commonAvatars:10,uncommonAvatars:6,rareAvatars:3,legendaryAvatars:2,shinyAvatars:1,firstShinyAvatar:1}}));
+ await page.route('**/api/social?action=achievements',r=>r.fulfill({json:{commonAvatars:10,uncommonAvatars:6,rareAvatars:3,legendaryAvatars:2,shinyAvatars:1,firstShinyAvatar:1,adsWatched:25,miniMinutes:30,miniRuns:100,mostCopies:5}}));
  await page.reload();await page.locator('.achievement-collection>summary').click();
- const group=page.locator('.achievement-collection section').filter({has:page.getByRole('heading',{name:'Avatars',exact:true})});await expect(group.locator('.achievement-item')).toHaveCount(6);
+ const group=page.locator('.achievement-collection section').filter({has:page.getByRole('heading',{name:'Avatars',exact:true})});await expect(group.locator('.achievement-item')).toHaveCount(10);
+ await expect(group).toContainText('Collect 5 copies of the same avatar');
  await expect(group).toContainText('Unlock 10 Common avatars');await expect(group).toContainText('Next level: Unlock 18 Common avatars');
  await group.screenshot({path:'outputs/avatar-achievements/collection-1280.png'});
+});
+
+test('store rewards announce milestones only after the play screen closes',async({page})=>{
+ await login(page,'alex@example.invalid');
+ let earned=false;
+ await page.route('**/api/social?action=achievements',r=>r.fulfill({json:{miniRuns:earned?5:4,unseen:earned?['another-quarter']:[]}}));
+ await page.goto('/profile/store/');
+ await page.locator('[data-games]').click();await page.locator('[data-game="2"]').click();
+ await page.locator('.playable canvas').click();
+ await expect(page.locator('.claim')).toBeEnabled();
+ earned=true;
+ await expect(page.locator('dialog.achievement-notice')).toHaveCount(0);
+ await page.locator('.claim').click();
+ await expect(page.locator('#store-spot .receipt')).toBeVisible();
+ await expect(page.locator('dialog.achievement-notice h2')).toHaveText('One More Quarter');
 });

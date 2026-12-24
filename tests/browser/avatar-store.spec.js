@@ -6,6 +6,7 @@ async function login(page,email='alex@example.invalid'){
  await page.route(/posthog\.com/,r=>r.abort());await page.goto('/profile/');
  await page.getByLabel('Email',{exact:true}).fill(email);await page.getByRole('button',{name:'Send a code',exact:true}).click();await page.getByLabel('Sign-in code',{exact:true}).fill('123456');await page.getByRole('button',{name:'Sign in',exact:true}).click();await expect(page.locator('.avatar-store-entry')).toBeVisible();
 }
+const copies=s=>s.owned.reduce((total,p)=>total+p.copies,0);
 const snapshot=page=>page.evaluate(()=>GoFigureSocial.api('avatar-store'));
 async function store(page){await page.goto('/profile/store/');await expect(page.locator('[data-pack=common]')).toBeVisible();}
 async function preview(page,pack='common'){await page.locator(`[data-pack=${pack}]`).click();await expect(page.locator('[data-open]')).toBeVisible();}
@@ -20,7 +21,7 @@ for(const width of [320,390,1280])test(`Profile → preview → open → equip �
  const before=await snapshot(page);
  await expect(page.locator('[data-balance]')).toHaveText(before.wallet.available.toLocaleString('en-US'));await expect(page.getByText(/Shiny Boost/)).toHaveCount(0);
  await preview(page);await expect(page.locator('[data-open]')).toHaveText('Open for 80 XP');await page.getByRole('button',{name:'Back to store',exact:true}).click();expect((await snapshot(page)).wallet.spent).toBe(before.wallet.spent);
- await preview(page);await page.locator('[data-open]').click();await results(page);const after=await snapshot(page);expect(after.wallet.available).toBe(before.wallet.available-80);expect(after.wallet.earned).toBe(before.wallet.earned);expect(after.wallet.level).toBe(before.wallet.level);expect(after.owned.length).toBe(before.owned.length+3);
+ await preview(page);await page.locator('[data-open]').click();await results(page);const after=await snapshot(page);expect(after.wallet.available).toBe(before.wallet.available-80);expect(after.wallet.earned).toBe(before.wallet.earned);expect(after.wallet.level).toBe(before.wallet.level);expect(copies(after)-copies(before)).toBe(3);
  const picked=page.locator('.store-card [data-equip]').first(),id=await picked.getAttribute('data-equip');await picked.click();await expect(page.locator('.store-card [data-equip="'+id+'"]').first()).toHaveAttribute('aria-pressed','true');await page.reload();await results(page);expect((await snapshot(page)).avatar.id).toBe(id);
  await page.locator('.store-nav [data-view=collection]').click();await expect(page.getByRole('heading',{name:'Your collection'})).toBeVisible();await expect(page.locator('.store-tile[aria-pressed=true]')).toHaveCount(1);
  expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBe(width);await page.getByRole('link',{name:'← Profile'}).click();await page.getByRole('button',{name:'Change your picture'}).click();await expect(page.locator('.avatar-editor [data-id="'+id+'"]').first()).toBeVisible();expect(errors).toEqual([]);
@@ -29,7 +30,7 @@ test('a lost purchase response can recover the same receipt without another debi
  await login(page);await store(page);const before=await snapshot(page);let first=true;const ids=[];
  await page.route('**/api/social?action=avatar-store-purchase',async route=>{ids.push(route.request().postDataJSON().quoteId);const response=await route.fetch();if(first){first=false;await route.abort('failed');}else await route.fulfill({response});});
  await preview(page);await page.locator('[data-open]').click();await expect(page.getByRole('button',{name:'Check opening',exact:true})).toBeVisible();await expect(page.locator('[data-balance]')).toHaveText('Checking…');
- await page.getByRole('button',{name:'Check opening',exact:true}).click();await results(page);const after=await snapshot(page);expect(after.wallet.spent-before.wallet.spent).toBe(80);expect(after.owned.length-before.owned.length).toBe(3);expect(ids).toHaveLength(2);expect(new Set(ids).size).toBe(1);
+ await page.getByRole('button',{name:'Check opening',exact:true}).click();await results(page);const after=await snapshot(page);expect(after.wallet.spent-before.wallet.spent).toBe(80);expect(copies(after)-copies(before)).toBe(3);expect(ids).toHaveLength(2);expect(new Set(ids).size).toBe(1);
 });
 test('double taps submit once and reloading during a reveal preserves the opening',async({page})=>{
  await page.emulateMedia({reducedMotion:'no-preference'});await login(page);await store(page);const before=await snapshot(page),requests=[];
@@ -214,13 +215,13 @@ test('unlimited in-store spots roll independently, close freely and settle one r
  await expect(page.locator('#spot-name')).toHaveText('Big Finish');
  await expect(page.getByRole('button',{name:'Check reward'})).toBeVisible({timeout:22000});
  await page.getByRole('button',{name:'Check reward'}).click();
- await expect(page.getByRole('heading',{name:'+20 XP'})).toBeVisible();
+ await expect(page.getByRole('heading',{name:'+15 XP'})).toBeVisible();
  expect(ids).toHaveLength(2);expect(ids[0]).toEqual(ids[1]);
  await page.getByRole('button',{name:'Back to store'}).click();
  await expect(earn).toBeEnabled();
  await page.reload();await expect(earn).toBeVisible();
  const after=await snapshot(page);
- expect(after.wallet.available).toBe(before.wallet.available+20);
+ expect(after.wallet.available).toBe(before.wallet.available+15);
  expect(after.wallet.earned).toBe(before.wallet.earned);
  expect(after.wallet.level).toBe(before.wallet.level);
 });
@@ -265,7 +266,9 @@ test('choose a mini-game, recover a lost claim and keep private bests without le
  const play=page.locator('[data-games]'),picker=page.locator('.game-choice');
  await expect(play).toHaveCSS('background-color','rgba(0, 0, 0, 0)');
  await expect(page.locator('[data-earn]')).toHaveCSS('background-color','rgba(0, 0, 0, 0)');
+ await expect(page.locator('[data-earn]')).toContainText('+15 XP');
  await play.click();
+ await expect(picker.first()).toContainText('1 XP per 10 guests added');
  await expect(picker.locator('strong')).toHaveText(['Plus Ones','Brickfast','Fossil Fuel']);
  await page.keyboard.press('Escape');
  await expect(play).toBeFocused();
@@ -287,7 +290,7 @@ test('choose a mini-game, recover a lost claim and keep private bests without le
   await expect(game).toBeVisible();
   await expect(claim).toBeDisabled();
   expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBe(width);
-  await game.press(['ArrowLeft','ArrowRight','Space'][i]);
+  await game.press(['ArrowRight','ArrowRight','Space'][i]);
   await expect(claim).toBeEnabled();
   if(i===2){
    await expect(game).toHaveClass(/over/);
@@ -312,4 +315,99 @@ test('choose a mini-game, recover a lost claim and keep private bests without le
  expect(after.wallet.earned).toEqual(before.wallet.earned);
  expect(after.wallet.level).toEqual(before.wallet.level);
  expect(errors).toEqual([]);
+});
+
+for(const width of [320,390,1280])test('four packs, repeat pulls and shiny upgrades at '+width,async({page})=>{
+ await page.setViewportSize({width,height:860});
+ // Prior tests open random packs on this account. Match the inventory to the
+ // controlled receipt below so none of those draws can change this scenario.
+ await page.route('**/api/social?action=avatar-store',async route=>{
+  const response=await route.fetch(),data=await response.json();
+  await route.fulfill({response,json:{...data,owned:[
+   {id:'always-watching',copies:2,shiny:true},
+   {id:'lasagna-lovers-u',copies:1,shiny:false}
+  ]}});
+ });
+ await login(page);await store(page);
+ const shots=async name=>{if(process.env.PACK_PROOF)await page.locator('#store-content').screenshot({path:process.env.PACK_PROOF+'/'+name+width+'.png'})};
+ await expect(page.locator('.store-offer')).toHaveCount(4);
+ await shots('offers');
+ for(const [pack,guarantee,cost] of [['common','Wildcard',80],['rare','Rare',200],['legendary','Legendary',500],['uncommon','Uncommon',125]]){
+  await preview(page,pack);
+  await expect(page.locator('.store-slot-label')).toHaveText([guarantee,'Wildcard','Wildcard']);
+  await expect(page.locator('[data-open]')).toHaveText('Open for '+cost+' XP');
+  await page.locator('summary').first().click();
+  await expect(page.locator('.store-details td')).toHaveText(pack==='legendary'?['60%','27%','10%','3%']:pack==='rare'?['78%','16%','5%','1%']:['88%','9%','2.5%','0.5%']);
+  await expect(page.locator('.store-details')).toContainText('1 in 10,000');
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBe(width);
+  if(pack==='uncommon')await shots('preview');
+  else await page.locator('.store-preview [data-view=shop]').click();
+ }
+ // Fixed outcome drives all three card states regardless of random draws.
+ const s=await snapshot(page);
+ const items=[
+  {id:'always-watching',tier:'Uncommon',copies:3,shiny:false,hadShiny:true},
+  {id:'lasagna-lovers-u',tier:'Legendary',copies:2,shiny:true,hadShiny:false},
+  {id:'pocket-bread',tier:'Common',copies:1,shiny:false,hadShiny:false}
+ ];
+ await page.route('**/api/social?action=avatar-store-purchase',r=>r.fulfill({json:{wallet:{...s.wallet,available:s.wallet.available-125},receipt:{id:r.request().postDataJSON().quoteId,pack:'uncommon',cost:125,items}}}));
+ await page.locator('[data-open]').click();await results(page);
+ await expect(page.locator('.pull-note')).toHaveText(['New','Already owned','✦ Shiny upgrade']);
+ expect(await page.locator('.store-card button').evaluateAll(nodes=>nodes.every(n=>n.scrollWidth<=n.clientWidth+1))).toBeTruthy();
+ await shots('results');
+ await page.locator('.store-nav [data-view=collection]').click();
+ await expect(page.locator('[data-equip=always-watching] .store-count')).toHaveText('×3');
+ await expect(page.locator('[data-equip=lasagna-lovers-u] .store-count')).toHaveText('×2');
+ for(const id of ['always-watching','lasagna-lovers-u'])await expect(page.locator('[data-equip="'+id+'"][data-shiny=true]')).toBeEnabled();
+ await expect(page.locator('[data-equip=pocket-bread] .store-count')).toHaveCount(0);
+ expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBe(width);
+});
+
+test('retry screen waits for new input after a losing gate or three misses',async({page})=>{
+ await page.setViewportSize({width:390,height:844});
+ await page.setContent('<main style="width:340px"></main>');
+ await page.addStyleTag({path:'dist/store-games.css'});
+ await page.addScriptTag({path:'dist/store-games.js'});
+ await page.evaluate(()=>{
+  // Advance the actual canvas at a controlled frame rate.
+  let frame,now;
+  window.requestAnimationFrame=cb=>{frame=cb;return 1};
+  window.cancelAnimationFrame=()=>{frame=null};
+  window.advance=ms=>{
+   if(!now)now=performance.now();
+   for(let i=0;i<ms&&frame;i+=50){const cb=frame;frame=null;cb(now+=50)}
+  };
+  window.mountGame=index=>{
+   window.stopGame?.();now=undefined;
+   window.stopGame=GoFigureArcade.mount(document.querySelector('main'),index,{seed:21,exit(){},complete(){}})
+  }
+ });
+ const canvas=page.locator('canvas');
+ const advance=ms=>page.evaluate(t=>window.advance(t),ms);
+ await page.evaluate(()=>mountGame(0));
+ await canvas.press('ArrowRight');await advance(1450);
+ await canvas.press('ArrowLeft');await advance(2550);
+ await canvas.press('ArrowRight');await advance(1200);
+ await page.keyboard.down('ArrowLeft');await advance(5400);
+ await expect(canvas).toHaveClass(/over/);
+ await page.keyboard.up('ArrowLeft');
+ const claim=page.locator('.claim'),before=await claim.textContent();
+ await expect(claim).toBeEnabled();
+ await canvas.press('Space');await advance(100);
+ await expect(canvas).not.toHaveClass(/over/);
+ await expect(claim).toHaveText(before);
+ await page.evaluate(()=>mountGame(1));
+ const box=await canvas.boundingBox();
+ await page.mouse.move(box.x+15,box.y+80);
+ await page.mouse.down();await advance(4000);
+ await page.mouse.move(box.x+200,box.y+80);await advance(100);
+ await expect(canvas).toHaveAccessibleName(/2 balls left/);
+ await page.mouse.up();
+ await canvas.press('Space');await advance(4000);
+ await expect(canvas).toHaveAccessibleName(/1 ball left/);
+ await page.keyboard.down('ArrowLeft');await advance(4000);
+ await expect(canvas).toHaveClass(/over/);
+ await expect(claim).toBeEnabled();
+ await page.keyboard.up('ArrowLeft');await canvas.press('Space');await advance(150);
+ await expect(canvas).not.toHaveClass(/over|waiting/);
 });

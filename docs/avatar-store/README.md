@@ -1,6 +1,6 @@
 # Avatar store — local production preparation
 
-Status: approved for production release on December 22. Based on main `a61205b53e3248720b144e294e1820c871e0d66e`.
+Catalog v5 introduces four wildcard packs. The original store launched with different pack contents.
 
 The user approved production plumbing and flow mockups, removed Shiny Boost, retained the distinct shiny colors, and chose future avatar releases as the reason to return after completing a collection. Result cards should feel celebratory.
 
@@ -10,21 +10,24 @@ Profile → Avatar store → Preview pack → Open → See the avatars → Use a
 
 The opening uses a brief pack tear, staggered card flips, character bounce and small bursts. Legendary cards get yellow; shiny cards retain the prototype's hot pink/purple look and reveal last. The final cards stop moving and offer **Use avatar**. Reveal all skips the sequence. Reduce Motion shows the results immediately, including if the preference changes during the sequence. No sound or vibration is added.
 
-Available XP is lifetime XP plus store bonuses minus the server’s spending ledger. Spending never subtracts lifetime XP, level, game scores or leaderboard points. The existing twenty free pictures, initials and photo uploads remain available. There are forty-two collectible pictures; a shiny unlock includes access to its normal version too.
+Available XP is lifetime XP plus store bonuses minus the server’s spending ledger. Spending never subtracts lifetime XP, level, game scores or leaderboard points. The existing twenty free pictures, initials and photo uploads remain available. There are 83 collectible pictures; a shiny unlock includes access to its normal version too.
 
-| Pack | Normal contents | XP |
-| --- | --- | ---: |
-| Common | 2 Common + 1 wildcard | 80 |
-| Rare | 1 Rare + 1 Uncommon + 1 wildcard | 200 |
-| Legendary | 1 Uncommon + 1 Rare + 1 Legendary | 500 |
+| Pack | Cards | XP | Common | Uncommon | Rare | Legendary |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| Common | 3 wildcards | 80 | 88% | 9% | 2.5% | 0.5% |
+| Uncommon | 1 Uncommon + 2 wildcards | 125 | 88% | 9% | 2.5% | 0.5% |
+| Rare | 1 Rare + 2 wildcards | 200 | 78% | 16% | 5% | 1% |
+| Legendary | 1 Legendary + 2 wildcards | 500 | 60% | 27% | 10% | 3% |
 
-No duplicates, Boost, paid money, rerolls or repeated purchases for shiny upgrades. When a rarity runs out, the server quotes fewer items at a lower price before confirmation. Remaining Uncommons can be chosen individually for 55 XP after all Rares and Legendaries are owned. A full collection stays accessible; later catalog additions provide new pictures to collect.
+Odds apply to each wildcard. A pack contains three distinct designs drawn from all eligible avatars, including previously collected ones. Every card rolls shiny independently at 0.5%. A repeat never downgrades an existing shiny. The collection shows the total pulls per design on the base tile when that number exceeds one. The shiny tile equips the alternate appearance. A full collection can still open packs. The old direct Uncommon option is retired.
+
+For v5, ship the compatible API, store, game engine and badges together. Then apply `20261224005903_wildcard_avatar_packs.sql` followed by `20261224010213_store_achievement_stats.sql`. Old unspent previews expire while debited receipts remain readable. If a rollback is needed, pause purchases and keep the new receipt reader, wallet and inventory data.
 
 A short **New!** announcement offers **Visit store** / **Not now** on the home page or scorecard once the page settles. It shows three example avatars, including a labeled shiny. It is account-scoped, skips anyone who has visited or previewed a pack, and stays dismissed across devices. It waits for achievement celebrations, other dialogs and text entry; it never appears during a round. Guests and disabled/paused stores are excluded. The old picture announcement is suppressed while the store is enabled, avoiding two avatar introductions.
 
 ## Fictional ad breaks
 
-Players may watch unlimited 15-second spots for 20 store XP each. Every view independently samples all 36 spots. No advertising scripts or third-party requests are involved. The app only sends a claim after 15 seconds of visible playback. Closing the spot returns to the store without a claim.
+Players may watch unlimited 15-second spots for 15 store XP each. Every view independently samples all 36 spots. No advertising scripts or third-party requests are involved. The app only sends a claim after 15 seconds of visible playback. Closing the spot returns to the store without a claim.
 
 The service starts one active view per account and checks elapsed time, ownership and expiry on completion. A new start replaces an unfinished one. The latest receipt can be checked again after a network failure. Earlier tokens cannot pay twice. This is a time check, not independent proof of viewing. A paid provider must have its own verified completion flow.
 
@@ -34,7 +37,7 @@ The service starts one active view per account and checks elapsed time, ownershi
 
 Migration `20261222163734_avatar_store.sql` adds private catalog, settings, wallet, quote, receipt, inventory and notice tables. RLS is enabled and browser roles have no table or store-function access. Actual page visits use a separate authenticated POST, so the picture picker reading inventory does not count as a store visit. Announcement claims and visits do not touch XP or create purchases. Store functions are security invoker, have a fixed empty search path and are executable by service_role only. Only the migration owner can alter catalog/rollout fields; the service has a no-op identity-column grant needed for PostgreSQL's row-share lock.
 
-A purchase locks the catalog control row and account profile, validates the ten-minute quote against the current catalog/inventory revision, checks server XP, selects new avatars, writes a receipt/inventory and debits the wallet in one transaction. The quote ID is the idempotency key. Retries return the original receipt, even after expiration or a pause. A failure midway rolls the transaction back. Cosmetic drops use PostgreSQL `random()`; no client seed or roll is accepted.
+A purchase locks the catalog control row and account profile, validates the ten-minute quote against the current catalog/inventory revision, checks server XP, selects three cards, writes a receipt/inventory and debits the wallet in one transaction. The quote ID is the idempotency key. Retries return the original receipt, even after expiration or a pause. A failure midway rolls the transaction back. Cosmetic drops use PostgreSQL `random()`; no client seed or roll is accepted.
 
 The UI persists an unconfirmed quote ID per account in session storage. A lost response offers **Check opening**, prevents another purchase and retries the same ID. Reloading restores the confirmed receipt; no new roll or debit. Account-change guards prevent delayed responses showing another account's collection. Equipping uses the existing avatar-version conflict check and photo cleanup. Account deletion removes store-only data through the profile foreign keys.
 
@@ -75,6 +78,19 @@ For future avatars, append artwork and unique IDs in the shared renderer and a n
 
 The hosted migration version is `20261222163734`, matching the repository filename. Security advisors report no new warnings: the private service-only tables intentionally have RLS with no browser policies. Performance advisors show no new unindexed foreign keys. Existing unrelated advisories are unchanged.
 
+## Store XP and milestones
+
+Every completed daily game, including a game played for fun, adds 10 XP plus its points. Each distinct Pacific play date adds 10 XP. Each non-cosmetic achievement family adds 25 XP once. Every 100 lifetime XP adds a level starting at Level 1. Store bonuses only increase the spendable balance.
+
+| Badge | Progress | Levels |
+| --- | --- | --- |
+| Commercial Break | Completed ads | 5, 25, 50, 100 |
+| One More Quarter | Mini-game runs in claimed sessions | 5, 25, 100, 250 |
+| Lost Track of Time | Active mini-game minutes in claimed sessions | 10, 30, 60, 180 |
+| Seeing Double | Most copies of any one avatar | 2, 5, 10, 25 |
+
+The game replay counts retries as runs. It ignores paused gates, time between balls and game-over screens. Only the final successful claim adds counters. Earlier accounts receive one copy per inventory row and one run per recorded game best. Accounts with ad-only rewards get their full view count. Mixed rewards retain one confirmed ad when a receipt exists. Earlier playtime was never stored.
+
 ## Collection achievements
 
 | Badge | Unlocks |
@@ -106,7 +122,7 @@ The migration assigns no player. Grant separately in a transaction using a verif
 
 Ship the updated artwork, API and store together before running `20261223200631_one_of_one_packs.sql`. Verify that v3 still shows 52 pack avatars. Then apply the migration in one transaction. Its guarded catalog insert advances v3 to v4 and expires earlier previews. An old client must refresh before buying. Confirm 83 regular pack designs (32 Common, 24 Uncommon, 18 Rare and 9 Legendary), the same 20 free presets and four Exclusive entries. The private gift remains outside every pack. If a rollback is needed after the insert, pause purchases and retain the v4 renderer, ledger and claims.
 
-Every new Common, Rare or Legendary purchase rolls once for a bonus, including packs with fewer than three regular slots. The odds are 1 in 10,000 per pack while designs remain, split evenly across the unclaimed designs. A direct Uncommon selection has no bonus. Shiny rolls and regular pack pricing stay unchanged.
+Each pack rolls once for a bonus. The odds are 1 in 10,000 per pack while designs remain, split evenly across the unclaimed designs. Shiny rolls and regular pack pricing stay unchanged.
 
 The purchase trigger records at most one bonus per receipt. The unique design key prevents double awards. Deleting a winner clears the account and receipt references while keeping the design retired. The receipt includes an optional `oneOfOne` ID and the owner sees the avatar in `gifts`. Regular inventory, achievements and the collection denominator exclude these bonuses. The store reports availability without identifying winners.
 
@@ -118,6 +134,6 @@ Apply `20261224004136_store_mini_games` before deploying the store. The wallet h
 
 The browser submits relative input ticks and steering positions when the player claims XP. The service replays the same fixed-step simulation with the session seed and rejects claims faster than elapsed time. Long runs use bounded batches. Only server-generated checkpoints and the final receipt are stored. A saved checkpoint or last receipt can be retried. This verifies scoring and elapsed time but cannot prove a human made the moves.
 
-Only the bonus balance increases. No game writes to lifetime XP, daily scores, levels or rankings. Fossil Fuel awards all jumps in the session and records the longest individual run. Closing the game with the × button after scoring also claims the reward. Leaving the page before claiming can discard the run.
+Plus Ones pays 1 XP per 10 guests added. Brickfast pays 1 XP per brick plus 10 per cleared board. Fossil Fuel pays 1 XP per jump. Only the bonus balance increases. No game writes to lifetime XP, daily scores, levels or rankings. A run ends at zero guests in Plus Ones, on the third missed ball across boards in Brickfast, or on hitting a rock in Fossil Fuel. Retrying keeps earned XP and resets the individual run for personal bests. Closing the game with the × button after scoring also claims the reward. Leaving the page before claiming can discard the run.
 
 Run `npm run test:unit`, `npm run test:avatar-store-db` and `npm run test:avatar-store-browser`. For rollback, revert the frontend and API together. Leave the additive columns and credited balances intact.

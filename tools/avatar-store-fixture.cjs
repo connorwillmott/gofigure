@@ -1,6 +1,6 @@
 // Isolated PostgreSQL-compatible test database. Never reads hosted credentials.
 const {PGlite}=require('@electric-sql/pglite'),fs=require('node:fs'),path=require('node:path');
-async function fixture({beforeStore,beforeAchievements}={}){
+async function fixture({beforeStore,beforeAchievements,beforeWildcards}={}){
  const db=new PGlite();
  await db.exec(`create role anon;create role authenticated;create role service_role bypassrls;create schema auth;
  create table auth.users(id uuid primary key,email text,email_confirmed_at timestamptz,is_anonymous boolean,banned_until timestamptz,created_at timestamptz default now());
@@ -11,6 +11,7 @@ async function fixture({beforeStore,beforeAchievements}={}){
  for(const file of fs.readdirSync(folder).filter(f=>f.endsWith('.sql')).sort()){
   if(file.endsWith('_avatar_store.sql')&&beforeStore)await beforeStore(db);
   if(file.endsWith('_avatar_collection_achievements.sql')&&beforeAchievements)await beforeAchievements(db);
+  if(file.endsWith('_wildcard_avatar_packs.sql')&&beforeWildcards)await beforeWildcards(db);
   await db.exec(fs.readFileSync(path.join(folder,file),'utf8'));
  }
  const rpc=async(name,args)=>db.transaction(async tx=>{await tx.exec('set local role service_role');return (await tx.query('select public.'+name+'('+Object.keys(args).map((k,i)=>k+'=> $'+(i+1)).join(',')+') as value',Object.values(args))).rows[0].value;});

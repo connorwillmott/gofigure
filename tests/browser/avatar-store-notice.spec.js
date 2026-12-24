@@ -56,10 +56,10 @@ test('the invitation waits for the round to end and can appear on a scorecard',a
  await page.evaluate(day=>{document.querySelector('#game').innerHTML='<section class="results"><h2>12 / 15</h2></section>';GoFigureAvatarNotice.consider({date:day,complete:false,checking:false});},day);await expect(page.getByRole('dialog',{name:'Meet the avatar store'})).toBeVisible();
 });
 
-for(const catalogVersion of [1,2,3,4])test('collection during catalog rollout v'+catalogVersion,async({page})=>{
+for(const catalogVersion of [1,2,3,4,5])test('collection during catalog rollout v'+catalogVersion,async({page})=>{
  await fixture(page,{width:375,catalogVersion});
  await page.goto('/profile/store/#collection');
- await expect(page.locator('.store-tile')).toHaveCount([0,62,72,72,103][catalogVersion]);
+ await expect(page.locator('.store-tile')).toHaveCount([0,62,72,72,103,103][catalogVersion]);
  const additions=require('../../dist/avatars').packPresets.slice(42);
  expect(additions).toHaveLength(41);
  for(const [index,item] of additions.entries()){

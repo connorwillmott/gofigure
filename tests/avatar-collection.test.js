@@ -31,3 +31,16 @@ test('cosmetic achievements never self-fund packs or change lifetime XP and leve
  assert.equal(awards.evaluate(extra).filter(a=>a.earned&&a.group==='avatars').length,6);
  assert.ok(awards.unlockIds(extra).every(id=>id.length<=40&&awards.lookup(id)));
 });
+test('store activity tiers group notices and never award lifetime XP',()=>{
+ const stats={adsWatched:100,miniRuns:250,miniMinutes:180,mostCopies:25};
+ const ids=awards.unlockIds(stats);
+ assert.equal(ids.length,16);
+ assert.equal(awards.notices(ids).length,4);
+ assert.deepEqual(players.experience(stats,ids),players.experience({}));
+ for(const id of ids){
+  const badge=awards.lookup(id);
+  assert.ok(badge.cosmetic&&id.length<=40);
+  assert.equal(awards.unlockIds({[badge.metric]:badge.target-1}).includes(id),false);
+  assert.match(badge.unlock,new RegExp(String(badge.target)));
+ }
+});

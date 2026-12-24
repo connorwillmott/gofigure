@@ -25,26 +25,41 @@ const GoFigureArcade = (()=>{
   })}
   return {box,oval,line,poly,at,text,star,smile,cloud}
  }
+ function retryPanel({box,text},title,bg,fg,accent,y){
+  box(45,y,270,90,bg,fg,3,12);
+  text(title,180,y+27,27,fg);
+  text('Tap to try again',180,y+64,18,accent,'800')
+ }
+ const guestsPerXP=10;
  function plus(g){
   const {box,oval,line,poly,at,text,star,smile,cloud}=g.p;
   const navy='#162653', track='#fff3ce',sea='#279eda',green='#43dd95',chili='#ff664e';
   let n=5,side=0,gate=0,phase=0,flash=-1,delta=0,recruits=0,hitX=180,lastPick=0;
   const lanes=Array(6).fill(180);
-  let queue=[['+8','×2'],['−4','+6']];
+  const opening=()=>[['+8','×2'],['−4','+6']];
+  let queue=opening(),priorGuests=0,elapsed=0;
   const pace=t=>1+.9*(1-Math.exp(-t/25));
   let seed=g.seed;
-  if(g.saved)({seed,queue,n,side,gate,phase,recruits,lastPick}=g.saved);
-  const snapshot=()=>({seed,queue,n,side,gate,phase,recruits,lastPick});
+  if(g.saved)({seed,queue,n,side,gate,phase,recruits,lastPick,priorGuests=0,elapsed=0}=g.saved);
+  const snapshot=()=>({seed,queue,n,side,gate,phase,recruits,lastPick,priorGuests,elapsed});
   function random(min,max){
    seed=(Math.imul(seed,1664525)+1013904223)>>>0;
    return min+Math.floor(seed/4294967296*(max-min+1))
   }
   // Let players stay in a lane for successive gates, but pause unattended runs.
-  const paused=()=>gate-lastPick>=5;
-  function input(u){side=u<180?-1:1;lastPick=gate}
+  const paused=()=>n>0&&gate-lastPick>=5;
+  const runXP=()=>Math.floor(recruits/guestsPerXP);
+  function input(u){
+   if(!n){
+    priorGuests+=recruits;
+    n=5;gate=phase=recruits=elapsed=delta=0;flash=-1;
+    lanes.fill(180);queue=opening()
+   }
+   side=u<180?-1:1;lastPick=gate
+  }
   function apply(op){
    const v=Number(op.slice(1));
-   return Math.max(1,Math.round(op[0]==='×'?n*v:op[0]==='÷'?n/v:n+v*(op[0]==='+'?1:-1)));
+   return Math.max(0,Math.round(op[0]==='×'?n*v:op[0]==='÷'?n/v:n+v*(op[0]==='+'?1:-1)));
   }
   // Always show the next pair before the current one passes. Vary the
   // arithmetic with crowd size so a long run never doubles indefinitely.
@@ -60,19 +75,20 @@ const GoFigureArcade = (()=>{
    return random(0,1)?pair.reverse():pair;
   }
   function tick(dt,t){
-   if(paused())return;
+   if(!n||paused())return;
+   elapsed+=dt;
    for(let i=0;i<lanes.length;i++){
     const target=i?lanes[i-1]:180+side*76;
     lanes[i]+=(target-lanes[i])*(1-Math.exp(-dt*42));
    }
-   phase+=dt*Math.round(1e8*pace(t))/135000000;
+   phase+=dt*Math.round(1e8*pace(elapsed))/135000000;
    if(phase<1)return;
    phase--;gate++;
    const op=queue.shift()[side>0?1:0];
    const next=apply(op);
    delta=next-n;n=next;
    recruits+=Math.max(0,delta);
-   queue.push(nextPair());
+   if(n)queue.push(nextPair());
    flash=t;hitX=180+(side||-1)*76;
    g.burst(hitX,285,delta>0?[green,paper,gold]:[chili,paper],16)
   }
@@ -106,7 +122,7 @@ const GoFigureArcade = (()=>{
     star(-144,-12,13,gold);star(142,5,12,gold)
    });
    if(!side)text('Never show up alone.',180,89,16,navy,'800');
-   else text('GATE '+(gate+1)+'    ·    '+pace(t).toFixed(1)+'× SPEED',180,89,15,navy);
+   else text('GATE '+(n?gate+1:gate)+'    ·    '+pace(elapsed).toFixed(1)+'× SPEED',180,89,15,navy);
    const road=y=>36+(y-132)*.66;
    poly([144,132,216,132,414,432,-54,432],track,navy,3);
    if(side)poly([180,292,180+side*140,292,180+side*240,432,180,432],'#ffcf423f');
@@ -118,7 +134,7 @@ const GoFigureArcade = (()=>{
      poly([a,y,a-d*12*k,y,b-d*12*k,y+24*k,b,y+24*k],red)
     }
    }
-   for(let j=1;j>=0;j--){
+   for(let j=1;n&&j>=0;j--){
     const p=(1+phase-j)/2,y=147+145*(.58*p+.42*p*p),k=.43+.75*p;
     for(const [i,op] of queue[j].entries()){
      const d=i?1:-1,good=op[0]==='+'||op[0]==='×',color=good?green:chili;
@@ -136,7 +152,7 @@ const GoFigureArcade = (()=>{
     }
    }
    const age=t-flash;
-   const count=Math.min(36,n),rows=Math.ceil(count/6),per=Math.ceil(count/rows);
+   const count=Math.min(36,n),rows=Math.ceil(count/6),per=rows?Math.ceil(count/rows):0;
    for(let j=0;j<rows;j++){
     const size=Math.min(per,count-j*per);
     for(let i=0;i<size;i++){
@@ -149,14 +165,16 @@ const GoFigureArcade = (()=>{
     box(-57,-14,114,28,navy,null,0,16);
     text(n+(n===1?' guest':' guests'),0,1,16,paper)
    });
-   if(age<.46)text((delta>0?'+':'')+delta,hitX,285-age*55,30,delta>0?'#067751':'#bf2616','900','"Avenir Next",Arial',paper,4);
+   if(!n)retryPanel(g.p,'No guests left',navy,paper,gold,154);
+   else if(age<.46)text((delta>0?'+':'')+delta,hitX,285-age*55,30,delta>0?'#067751':'#bf2616','900','"Avenir Next",Arial',paper,4);
    if(paused()){
     box(60,178,240,52,navy,paper,2,10);
     text('Tap a lane to resume',180,204,19,paper)
    }
    if(!side){for(const d of [-1,1])at(180+d*74,373,1,d<0?Math.PI:0,()=>line([-8,-10,4,0,-8,10],navy,5))}
   }
-  return {tick,draw,input,snapshot,xp:()=>Math.floor(recruits/5),score:()=>recruits+' guests added',get paused(){return paused()}}
+  return {tick,draw,input,snapshot,xp:()=>Math.floor((priorGuests+recruits)/guestsPerXP),score:()=>(priorGuests+recruits)+' guests added',
+   get runXP(){return runXP()},get over(){return !n},get paused(){return paused()}}
  }
  function breakfast(g){
   const {box,oval,line,poly,at,text,star,smile}=g.p;
@@ -171,7 +189,9 @@ const GoFigureArcade = (()=>{
    ['#..#..#','##.#.##','#######','.#####.','.#####.'],
    ['#######','.#####.','..###..','..###..','.#####.','#######']
   ];
-  let remaining,clearedAt,boardsCleared=0;
+  const balls=3;
+  let remaining,clearedAt,boardsCleared=0,misses=0,priorPoints=0,priorBoards=0;
+  const over=()=>misses>=balls;
   function rack(){
    bricks.length=0;
    const rows=formations[level%formations.length];
@@ -183,13 +203,21 @@ const GoFigureArcade = (()=>{
    });
    remaining=bricks.length;
   }
-  if(g.saved)({x,target,bx,by,vx,vy,points,waiting,level,clearedAt,boardsCleared}=g.saved);
+  if(g.saved)({x,target,bx,by,vx,vy,points,waiting,level,clearedAt,boardsCleared,misses=0,priorPoints=0,priorBoards=0}=g.saved);
   rack();
   if(g.saved)for(const i of g.saved.dead){bricks[i].dead=true;remaining--}
-  const snapshot=()=>({x,target,bx,by,vx,vy,points,waiting,level,clearedAt,boardsCleared,
+  const snapshot=()=>({x,target,bx,by,vx,vy,points,waiting,level,clearedAt,boardsCleared,misses,priorPoints,priorBoards,
    dead:bricks.flatMap((b,i)=>b.dead?[i]:[])});
-  function input(u){target=clamp(u,49,311);waiting=false}
+  function input(u){
+   if(over()){
+    priorPoints+=points;priorBoards+=boardsCleared;
+    misses=points=boardsCleared=level=0;
+    x=180;bx=179;by=292;vx=123;vy=-245;hit=-1;clearedAt=undefined;rack()
+   }
+   target=clamp(u,49,311);waiting=false
+  }
   function tick(dt,t){
+   if(over())return;
    const prev=x;
    x+=clamp(target-x,-1100*dt,1100*dt);
    // Only refill a fully cleared rack, with the ball safely below it.
@@ -226,7 +254,11 @@ const GoFigureArcade = (()=>{
     }
     break
    }
-   if(by>437){waiting=true;vy=-260;vx=x>180?-110:110;bx=x;by=352}
+   if(by>437){
+    misses++;
+    if(over())return;
+    waiting=true;vy=-260;vx=x>180?-110:110;bx=x;by=352
+   }
   }
   function draw(t){
    box(0,0,360,432,bg);
@@ -250,21 +282,30 @@ const GoFigureArcade = (()=>{
     text('Board '+boardsCleared+' clear!',180,148,26,paper);
     text('+10 XP',180,190,38,gold)
    }
-   if(waiting)text('Tap to serve',180,282,23,paper);
+   if(over())retryPanel(g.p,'Out of balls',bg,paper,gold,244);
+   else if(waiting)text('Tap to serve',180,282,23,paper);
    else for(let j=4;j>0;j--){oval(bx-vx*j*.017,by-vy*j*.017,7-j,7-j,'#ffd35655')}
-   oval(bx,by,8,8,paper,bg,1.5);oval(bx,by,4,4,gold);
+   if(!over()){oval(bx,by,8,8,paper,bg,1.5);oval(bx,by,4,4,gold)}
    at(x,375,1,(t-hit)<.13?(t-hit)*.2:0,()=>{
     box(-44,-10,88,22,'#e68228',null,0,6);
     box(-44,-13,88,21,gold,paper,2,6);
     for(let i=-3;i<=3;i++)if(Math.abs(i)>1)line([i*11,-12,i*11,-7],bg,1.5);
     smile(0,-6)
    });
-   text('BOARD '+(level+1)+'    BRICKS '+String(points).padStart(2,'0'),180,410,15,paper,'bold','"Courier New",monospace');
+   text('BOARD '+(level+1)+'   BRICKS '+points,113,410,15,paper,'bold','"Courier New",monospace');
+   for(let i=0;i<balls;i++){
+    const live=i<balls-misses;
+    oval(265+i*23,410,7,7,live?gold:bg,live?paper:'#887f9e',2)
+   }
    if(t===0)for(let d of [-1,1])at(180+d*70,372,1,d===1?0:Math.PI,()=>line([-4,-6,3,0,-4,6],paper,3))
   }
-  return {draw,tick,input,snapshot,xp:()=>points+10*boardsCleared,
-   score:()=>points+' brick'+(points===1?'':'s')+' broken'+(boardsCleared?' · +'+(10*boardsCleared)+' XP for '+boardsCleared+' board'+(boardsCleared===1?'':'s'):''),
-   get paddle(){return target}}
+  function score(){
+   const count=priorPoints+points,boards=priorBoards+boardsCleared;
+   return count+' brick'+(count===1?'':'s')+' broken'+(boards?' · +'+(10*boards)+' XP for '+boards+' board'+(boards===1?'':'s'):'')
+  }
+  return {draw,tick,input,snapshot,score,xp:()=>priorPoints+points+10*(priorBoards+boardsCleared),
+   get runXP(){return points+10*boardsCleared},get over(){return over()},
+   get ballsLeft(){return balls-misses},get waiting(){return waiting},get paddle(){return target}}
  }
  function fossil(g){
   const {box,oval,line,poly,at,text,star,cloud}=g.p;
@@ -382,17 +423,13 @@ const GoFigureArcade = (()=>{
    }
    oval(72,344,27-height*.1,4,'#58203988');dinosaur(t);
    text('JUMPS  '+runJumps,180,401,18,cream);
-   if(over){
-    box(45,134,270,90,dark,cream,3,12);
-    text('Run over',180,161,29,cream);
-    text('Tap to try again',180,198,18,gold,'800')
-   }
+   if(over)retryPanel(g.p,'Run over',dark,cream,gold,134);
   }
   return {tick,draw,input,snapshot,xp:()=>jumps,score:()=>jumps+(jumps===1?' jump':' jumps'),get over(){return over},get runXP(){return runJumps}}
  }
  const games=[
-  {id:'plus-ones',name:'Plus Ones',action:'Tap left or right to pick a gate',rate:'1 XP per 5 guests added',make:plus},
-  {id:'brickfast',name:'Brickfast',action:'Drag to move the butter',rate:'1 XP per brick · +10 XP per board cleared',make:breakfast},
+  {id:'plus-ones',name:'Plus Ones',action:'Tap left or right to pick a gate',rate:'1 XP per '+guestsPerXP+' guests added',make:plus},
+  {id:'brickfast',name:'Brickfast',action:'Drag to move the butter · 3 balls',rate:'1 XP per brick · +10 XP per board cleared',make:breakfast},
   {id:'fossil-fuel',name:'Fossil Fuel',action:'Tap to jump',rate:'1 XP per jump',make:fossil}
  ];
  function mount(host,index,opts={}){
@@ -402,6 +439,7 @@ const GoFigureArcade = (()=>{
    <button type="button" class="claim" disabled></button>
    <div class="pay">${ad.rate}</div></div>`;
   const root=host.firstElementChild,canvas=root.querySelector('canvas'),exit=root.querySelector('.exit');
+  const controls=canvas.getAttribute('aria-label');
   const claim=root.querySelector('.claim'),tip=root.querySelector('.tip');
   const scale=Math.max(2,Math.min(3,devicePixelRatio||1));
   canvas.width=360*scale;canvas.height=432*scale;
@@ -429,13 +467,13 @@ const GoFigureArcade = (()=>{
   showBest();
   function status(){
    const xp=game.xp();
-   if(lastXP===xp)return;
-   lastXP=xp;
    const run=game.runXP??xp;
    if(run>best){
     best=run;
     showBest()
    }
+   if(lastXP===xp)return;
+   lastXP=xp;
    claim.disabled=xp===0;
    claim.textContent=xp?'Claim '+xp+' XP':'0 XP';
    if(xp)exit.setAttribute('aria-label','Claim XP and leave');
@@ -458,20 +496,22 @@ const GoFigureArcade = (()=>{
      pending=undefined
     }
     game.tick(1/120,++steps/120);
+    // A held key or an ongoing drag must never serve another ball or retry.
+    if(game.waiting||game.over)keys.clear();
     for(let i=particles.length-1;i>=0;i--){
      const q=particles[i];q.y+=q.vy/120;q.x+=q.vx/120;q.vy+=6;q.ttl-=1/120;
      if(q.ttl<=0)particles.splice(i,1)
     }
    }
    draw();
-   if(index===0&&game.paused!==canvas.classList.contains('paused')){
-    canvas.classList.toggle('paused',game.paused);
-    canvas.setAttribute('aria-label',game.paused?'Tap a lane or press an arrow key to resume.':'Plus Ones. Tap a lane or use the arrow keys.')
-   }
-   if(index===2&&game.over!==canvas.classList.contains('over')){
-    canvas.classList.toggle('over',game.over);
-    canvas.setAttribute('aria-label',game.over?'Run over. Tap or press Space to retry.':'Fossil Fuel. Tap or press Space to jump.')
-   }
+   const paused=Boolean(game.paused),over=Boolean(game.over),waiting=Boolean(game.waiting);
+   canvas.classList.toggle('paused',paused);
+   canvas.classList.toggle('over',over);
+   canvas.classList.toggle('waiting',waiting);
+   const label=over?'Run over. Tap or press Space to retry.':
+    paused?'Tap a lane or press an arrow key to resume.':
+    waiting?game.ballsLeft+' ball'+(game.ballsLeft===1?'':'s')+' left. Tap or press Space to serve.':controls;
+   if(canvas.getAttribute('aria-label')!==label)canvas.setAttribute('aria-label',label);
    status();
    if(!(game.over||game.paused)||particles.length||pending!==undefined)frame=requestAnimationFrame(tick)
   }
@@ -497,12 +537,13 @@ const GoFigureArcade = (()=>{
    if(!e.isPrimary||e.button!==0)return;
    canvas.setPointerCapture(e.pointerId);canvas.focus({preventScroll:true});start();move(e)
   });
-  listen(canvas,'pointermove',e=>{if(index!==2&&canvas.hasPointerCapture(e.pointerId)){if(game.paused)resume();move(e)}});
+  listen(canvas,'pointermove',e=>{if(index!==2&&!game.over&&!game.waiting&&canvas.hasPointerCapture(e.pointerId)){if(game.paused)resume();move(e)}});
   listen(canvas,'click',e=>{if(e.detail===0&&!e.pointerType){start();steer(90)}});
   listen(canvas,'keydown',e=>{
    if(!['ArrowLeft','ArrowRight','ArrowUp',' ','Enter'].includes(e.key))return;
    e.preventDefault();if(e.repeat)return;start();
    if(index===2)steer();
+   else if(index===1&&!['ArrowLeft','ArrowRight'].includes(e.key))steer(game.over?180:game.paddle);
    else if(index===0&&!['ArrowLeft','ArrowRight'].includes(e.key))steer(90);
    else if(['ArrowLeft','ArrowRight'].includes(e.key)){
     keys.add(e.key);steer(index===0?(e.key==='ArrowLeft'?50:310):game.paddle+(e.key==='ArrowLeft'?-25:25))
@@ -532,13 +573,19 @@ const GoFigureArcade = (()=>{
  function replay(session,part){
   const ad=games.find(a=>a.id===session.game);
   const game=ad.make({p:{},burst(){},seed:session.seed,saved:session.state});
+  // The server keeps these totals inside its checkpoint, never in a client claim.
+  let runs=session.state?.runs??1,activeTicks=session.state?.activeTicks??0;
   let i=0,best=session.best||0;
   for(let j=0;j<part.ticks;j++){
-   if(part.moves[i]<(j+1)*512)game.input(part.moves[i++]%512);
+   if(part.moves[i]<(j+1)*512){
+    if(game.over)runs++;
+    game.input(part.moves[i++]%512)
+   }
+   if(!game.over&&!game.paused&&!game.waiting)activeTicks++;
    game.tick(1/120,(part.from+j+1)/120);
    best=Math.max(best,game.runXP??game.xp());
   }
-  return {state:game.snapshot(),xp:game.xp(),score:game.score(),best}
+  return {state:{...game.snapshot(),activeTicks,runs},xp:game.xp(),score:game.score(),best}
  }
  function thumbnail(canvas,index){
   const source=document.createElement('canvas');

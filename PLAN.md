@@ -1,10 +1,17 @@
 # Go Figure roadmap
 
+## December 23 — Wildcard packs and store achievements
+
+- All four packs have three distinct cards. Repeats from earlier packs count toward the copy total and can upgrade an avatar to shiny. Full collections can keep opening packs.
+- The 80 XP Common pack has three wildcards. Uncommon (125 XP), Rare (200 XP) and Legendary (500 XP) each guarantee one card of their own tier plus two wildcards. See `docs/avatar-store/README.md` for odds and rollout.
+- Added Commercial Break, One More Quarter, Lost Track of Time and Seeing Double. Only confirmed receipts count. Store badges never add XP.
+- Catalog v5 requires the matching store, API and shared game engine, followed by the wildcard pack and store achievement migrations. Prior balances and personal bests stay intact.
+
 ## December 23 — Avatar store mini-games
 
-- The store lets players choose a mini-game from a list with XP rules or watch a random 15-second illustrated ad. Games start at zero, have no timer or XP cap and allow claiming after the first point. Ads still pay 20 XP.
-- Plus Ones speeds up continuously and pays 1 XP for every five guests added. Brickfast pays 1 XP per brick and 10 more when a board clears, rotating through six formations. Fossil Fuel pays 1 XP per jump. A rock ends the run and players can retry with their earned XP intact.
-- The picker and game header show the player’s best single run in XP. Personal bests sync across devices when rewards are claimed. Fossil Fuel retries keep claimable XP but start a new record attempt.
+- The store lets players choose a mini-game from a list with XP rules or watch a random 15-second illustrated ad. Games start at zero, have no timer or XP cap and allow claiming after the first point. Ads pay 15 XP.
+- Plus Ones speeds up continuously, pays 1 XP for every ten guests added and ends when a gate leaves zero or fewer guests. Brickfast pays 1 XP per brick and 10 more when a board clears, rotating through six formations. Three misses end the run, even across boards. Fossil Fuel pays 1 XP per jump. A rock ends the run and players can retry with their earned XP intact.
+- The picker and game header show the player’s best single run in XP. Personal bests sync across devices when rewards are claimed. All three games keep claimable XP on retry but start a new record attempt.
 - The service replays moves before crediting spendable XP. Ads and games leave lifetime XP, levels, daily scores and rankings unchanged. A lost response can be retried without awarding XP twice. See `docs/avatar-store/README.md`.
 
 ## December 23 — Avatar collection expansion
@@ -16,7 +23,7 @@
 
 ## December 23 — Fictional ads in the avatar store
 
-- Signed-in players can watch an optional 15-second illustrated spot for 20 spendable XP. Each play draws independently from all 36 original spots. Repeats are possible and there’s no daily cap. The store shows the spot and receipt inline, with no announcement or confirmation dialog.
+- Signed-in players can watch an optional 15-second illustrated spot for 15 spendable XP. Each play draws independently from all 36 original spots. Repeats are possible and there’s no daily cap. The store shows the spot and receipt inline, with no announcement or confirmation dialog.
 - The browser pauses the timer in hidden tabs and allows early exit. The server checks elapsed time and serializes awards with purchases per account. Rechecking the same reward never adds XP twice. Bonus XP buys cosmetics only and leaves lifetime XP, levels, game scores and leaderboard points unchanged.
 - Google ads are still off. An eventual provider integration must verify provider completion separately. The local timer and server elapsed-time check are for our fictional spots only.
 

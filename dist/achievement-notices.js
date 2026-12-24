@@ -9,7 +9,7 @@
  function eligible(){
   if(document.hidden||document.querySelector('.leaderboard-expanded,.leaderboard-score-toggle[aria-expanded=true]')||document.querySelector('dialog[open]')||[...document.querySelectorAll('.leaderboard-component')].some(el=>el.shadowRoot?.querySelector('dialog[open]')))return false;
   let focused=document.activeElement;while(focused?.shadowRoot?.activeElement)focused=focused.shadowRoot.activeElement;if(focused?.matches('input,textarea,select,[contenteditable]:not([contenteditable=false])'))return false;
-  const store=document.querySelector('.avatar-store');if(store&&(!store.querySelector('.store-result')||store.querySelector('.store-revealing')||store.querySelector('[aria-busy=true]')))return false;
+  const store=document.querySelector('.avatar-store');if(store&&(!store.querySelector('.store-result,#store-spot .receipt')||store.querySelector('.store-revealing')||store.querySelector('[aria-busy=true]')))return false;
   const game=document.querySelector('#game');return !game||!!game.querySelector('.welcome,.results');
  }
  function show(){
@@ -35,6 +35,7 @@
   inFlight=(async()=>{try{const result=await social.api('achievements');if(social.user?.id!==user)return;queued=known(result.unseen).map(a=>({...a,rarity:result.rarity}));if(queued.length)window.dispatchEvent(new CustomEvent('gf-achievements-earned',{detail:queued}));if(queued.length){clearTimeout(timer);timer=setTimeout(show,delay);}}catch{/* Offline/service failures retry on the next visit or focus. */}finally{inFlight=null;if(recheck){recheck=false;check({delay:1400,force:true});}}})();return inFlight;
  }
  social.subscribe(event=>{if(event?.type==='result_saved'&&event.status==='accepted'||event?.type==='achievement_activity')check({delay:1400,force:true});else if(!event){clear();lastCheck=0;check({force:true});}else if(owner&&social.user?.id!==owner)clear();});
+ window.addEventListener('gf-store-reward',()=>check({delay:650,force:true}));
  window.addEventListener('gf-avatar-pack-revealed',()=>check({delay:650,force:true}));
  window.addEventListener('focus',()=>check());window.addEventListener('online',()=>check({force:true}));window.addEventListener('pageshow',()=>check());
  check();

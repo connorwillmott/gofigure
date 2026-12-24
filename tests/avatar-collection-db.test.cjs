@@ -4,7 +4,7 @@ let f,n=700;
 const player=()=>f.player('70000000-0000-4000-8000-'+String(n++).padStart(12,'0'),100000);
 const stats=id=>f.rpc('gf_achievement_stats',{p_actor:id});
 async function open(id,pack='legendary'){
- const q=await f.rpc('gf_avatar_store_quote',{p_actor:id,p_pack:pack,p_avatar:null,p_version:4});
+ const q=await f.rpc('gf_avatar_store_quote',{p_actor:id,p_pack:pack,p_avatar:null,p_version:5});
  return f.rpc('gf_avatar_store_purchase',{p_actor:id,p_quote:q.id});
 }
 before(async()=>{f=await fixture();await f.db.exec('update gf_private.avatar_store_settings set purchases_enabled=true');});
@@ -12,25 +12,44 @@ after(async()=>{await f.db.close();});
 test('previews, free pictures and equips earn no collection progress; confirmed drops do',async()=>{
  const a=await player(),b=await player();
  await f.rpc('gf_avatar_preferences',{p_actor:a,p_kind:'preset',p_value:'good-egg',p_expected:0});
- await f.rpc('gf_avatar_store_quote',{p_actor:a,p_pack:'rare',p_avatar:null,p_version:4});
+ await f.rpc('gf_avatar_store_quote',{p_actor:a,p_pack:'rare',p_avatar:null,p_version:5});
  for(const key of ['commonAvatars','uncommonAvatars','rareAvatars','legendaryAvatars','shinyAvatars','firstShinyAvatar'])assert.equal((await stats(a))[key],0);
  const r=await open(a),s=await stats(a);
- assert.equal(s.uncommonAvatars,1);assert.equal(s.rareAvatars,1);assert.equal(s.legendaryAvatars,1);assert.equal(s.commonAvatars,0);
+ for(const tier of ['Common','Uncommon','Rare','Legendary'])assert.equal(s[tier.toLowerCase()+'Avatars'],r.receipt.items.filter(i=>i.tier===tier).length);
+ assert.ok(s.legendaryAvatars>=1);
  assert.equal((await stats(b)).legendaryAvatars,0);
  await f.rpc('gf_avatar_store_purchase',{p_actor:a,p_quote:r.receipt.id});assert.deepEqual(await stats(a),s);
 });
 test('the whole collection unlocks the right tiers once and preserves game counters and XP',async()=>{
  const a=await player(),old=await stats(a);let s=await f.rpc('gf_avatar_store_state',{p_actor:a});
- for(let i=0;s.owned.length<83&&i<50;i++){
-  const offer=s.offers.filter(p=>!p.complete).at(-1),q=await f.rpc('gf_avatar_store_quote',{p_actor:a,p_pack:offer?.pack||'uncommon',p_avatar:offer?null:s.singles[0],p_version:4});
-  await f.rpc('gf_avatar_store_purchase',{p_actor:a,p_quote:q.id});s=await f.rpc('gf_avatar_store_state',{p_actor:a});
- }
+ const first=await open(a);
+ await f.db.query(`insert into gf_private.avatar_inventory(user_id,avatar_id,purchase_id)
+  select $1,id,$2 from gf_private.avatar_catalog where drop_enabled and tier<>'Free' on conflict do nothing`,[a,first.receipt.id]);
+ await open(a);
+ s=await f.rpc('gf_avatar_store_state',{p_actor:a});
  const current=await stats(a);assert.equal(s.owned.length,83);
- for(const [key,value]of Object.entries(old))if(!/Avatars$/.test(key)&&key!=='firstShinyAvatar')assert.deepEqual(current[key],value,key);
+ for(const [key,value]of Object.entries(old))if(key==='mostCopies')assert.equal(current[key],2);else if(!/Avatars$/.test(key)&&key!=='firstShinyAvatar')assert.deepEqual(current[key],value,key);
  for(const [tier,total,milestone]of [['common',32,18],['uncommon',24,12],['rare',18,8],['legendary',9,4]]){
   assert.equal(current[tier+'Avatars'],total);assert.ok(awards.unlockIds(current).includes(tier+'-collection-level-'+milestone));
  }
  assert.equal(s.wallet.earned,100000);
+});
+test('a repeat can unlock the first shiny without changing distinct counts or acquisition date',async()=>{
+ const a=await player();
+ const first=await open(a);
+ await f.db.query(`insert into gf_private.avatar_inventory(user_id,avatar_id,purchase_id)
+  select $1,id,$2 from gf_private.avatar_catalog where drop_enabled and tier<>'Free' on conflict do nothing`,[a,first.receipt.id]);
+ await f.db.exec("update gf_private.avatar_inventory set shiny=false,acquired_at='2026-01-01'; delete from gf_private.unique_achievement_claims where achievement='first-glimmer'");
+ await f.db.exec("create function gf_private.test_upgrade()returns trigger language plpgsql as $$begin new.shiny:=true;return new;end$$;create trigger test_upgrade before insert on gf_private.avatar_inventory for each row execute function gf_private.test_upgrade()");
+ try{
+  const r=await open(a);
+  assert.ok(r.receipt.items.every(i=>i.copies===2&&!i.hadShiny));
+  const totals=await stats(a);
+  assert.equal(totals.firstShinyAvatar,1);assert.equal(totals.shinyAvatars,3);
+  assert.equal(totals.legendaryAvatars,9);
+  assert.equal((await f.db.query("select count(*)::int n from gf_private.avatar_inventory where user_id=$1 and acquired_at='2026-01-01'",[a])).rows[0].n,83);
+  assert.equal((await f.db.query("select earned_at > '2026-01-01' as valid from gf_private.unique_achievement_claims where achievement='first-glimmer'")).rows[0].valid,true);
+ }finally{await f.db.exec('drop trigger test_upgrade on gf_private.avatar_inventory;drop function gf_private.test_upgrade()')}
 });
 test('shiny claims roll back with failed purchases and remain reserved after winner deletion',async()=>{
  const a=await player(),b=await player();
@@ -39,7 +58,7 @@ test('shiny claims roll back with failed purchases and remain reserved after win
  await f.db.exec("delete from gf_private.unique_achievement_claims where achievement='first-glimmer';create function gf_private.force_test_shiny()returns trigger language plpgsql as $$begin new.shiny:=true;return new;end$$;create trigger force_test_shiny before insert on gf_private.avatar_inventory for each row execute function gf_private.force_test_shiny();");
  try{
   await assert.rejects(()=>f.db.transaction(async tx=>{
-   const q=(await tx.query("select public.gf_avatar_store_quote($1,'rare',null,4)as v",[a])).rows[0].v;
+   const q=(await tx.query("select public.gf_avatar_store_quote($1,'rare',null,5)as v",[a])).rows[0].v;
    await tx.query('select public.gf_avatar_store_purchase($1,$2)',[a,q.id]);throw Error('rollback_fixture');
   }),/rollback_fixture/);
   assert.equal((await stats(a)).firstShinyAvatar,0);assert.equal((await stats(a)).shinyAvatars,0);
@@ -74,7 +93,7 @@ test('existing shinies backfill by acquisition time; migration does not change a
  try{
   assert.equal((await upgraded.rpc('gf_achievement_stats',{p_actor:ids[0]})).firstShinyAvatar,0);
   assert.equal((await upgraded.rpc('gf_achievement_stats',{p_actor:ids[1]})).firstShinyAvatar,1);
-  const after=(await upgraded.db.query('select to_jsonb(p)as profile,(select to_jsonb(w)from gf_private.avatar_wallets w where w.user_id=p.user_id)as wallet from public.gf_profiles p order by user_id')).rows;assert.deepEqual(after,before.map(row=>({...row,wallet:{...row.wallet,bonus:0,spot_id:null,spot_started:null,last_reward:null,game_bests:{},mini_receipt:null,mini_session:null}})));
+  const after=(await upgraded.db.query('select to_jsonb(p)as profile,(select to_jsonb(w)from gf_private.avatar_wallets w where w.user_id=p.user_id)as wallet from public.gf_profiles p order by user_id')).rows;assert.deepEqual(after,before.map(row=>({...row,wallet:{...row.wallet,bonus:0,spot_id:null,spot_started:null,last_reward:null,game_bests:{},ads_watched:0,mini_runs:0,mini_ticks:0,mini_receipt:null,mini_session:null}})));
  }finally{await upgraded.db.close();}
 });
 test('new helpers have fixed search paths, invoker rights and no browser grants',async()=>{
