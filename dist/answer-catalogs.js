@@ -75,10 +75,12 @@
     'CURATED-NATURE-008':['chemistry'], 'CURATED-NATURE-016':['states']
   };
   const key=value=>String(value).toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g,'').replace(/[’']/g,'').replace(/[^a-z0-9]+/g,' ').trim().replace(/^(the |most )/,'');
-  function enabled(payload,game){return ['nfl','mlb'].includes(game)&&['player','team','coach','manager','college'].includes(payload.entity)||game==='history'&&payload.entity==='state'||['pop','nature'].includes(game)&&Object.hasOwn(editions,payload.id);}
+  function enabled(payload,game){return ['nfl','mlb'].includes(game)&&['player','team','coach','manager','college'].includes(payload.entity)||game==='history'&&(payload.entity==='state'||payload.id==='CURATED-HISTORY-021')||['pop','nature'].includes(game)&&Object.hasOwn(editions,payload.id);}
   function namesFor(payload,game){
     const names=[...(payload.guessNames||[])];
     if(!enabled(payload,game))return names;
+    // Ancient Greece already includes the event names and off-board alternatives.
+    if(game==='history'&&payload.id==='CURATED-HISTORY-021')return names;
     // An added spelling of an existing alias must not become a competing answer.
     const seen=new Set([...names,...Object.keys(payload.aliases||{}),...Object.keys(payload.literalAliases||{})].map(key));
     const additions=['nfl','mlb'].includes(game)?payload.entity==='player'?sportsPlayers[game]||[]:[]:game==='history'?pools.states.split('|').slice(0,50):(editions[payload.id]||[]).flatMap(group=>pools[group].split('|'));

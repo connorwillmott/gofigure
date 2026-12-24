@@ -25,3 +25,17 @@ test('History state boards always allow all fifty states; other History subjects
  assert.ok(text.boardSuggestions('Alas',c,8,'browse').some(x=>x.name==='Alaska'));assert.ok(!p.questions[4].rows.some(x=>x[1]==='Alaska'));
  assert.equal(answers.enabled({...p,entity:'president'},'history'),false);
 });
+
+test('Ancient Greece browses only its published event list without changing saved game identity',()=>{
+ const p=release('history','2026-12-24').payload,hash=fingerprint(p,'history');
+ assert.equal(p.id,'CURATED-HISTORY-021');
+ assert.equal(answers.enabled(p,'history'),true);
+ assert.deepEqual(answers.namesFor(p,'history'),p.guessNames);
+ const catalog=pool(p,'history'),q=p.questions[4];
+ assert.deepEqual(text.boardSuggestions('',catalog,q.boardLimit,'browse'),[]);
+ for(const name of p.guessNames){
+  assert.ok(text.boardSuggestions(name.slice(0,3),catalog,q.boardLimit,'browse').some(x=>x.name===name));
+ }
+ assert.equal(answers.enabled({...p,id:'another-edition'},'history'),false);
+ assert.equal(fingerprint(p,'history'),hash);
+});
