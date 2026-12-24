@@ -1,0 +1,15 @@
+# Go Figure product analytics
+
+The PostHog browser client records milestones, not every click. All newly emitted events include `signed_in`: `true` for a signed-in player, `false` for a known guest, and `null` if the app has not established identity. This applies to existing `game_started`, `game_completed`, `app_opened`, `hub_opened`, picker and sign-in funnels as well as new store events. It does not identify accounts or merge existing PostHog browser identities across devices.
+
+| Goal | Event | Counting notes |
+| --- | --- | --- |
+| Daily players | `game_started` OR `game_completed` | Unique PostHog people by calendar day. Filter `signed_in = true` for unique signed-in browser identities. Do not substitute `sign_in_succeeded` for signed-in play. |
+| Store entry | `avatar_store_viewed`, `avatar_store_loaded`, `avatar_collection_viewed` | Entry and successful wallet/catalog load are distinct. Catalog version and purchase availability describe a load, not an order. |
+| Pack funnel | `avatar_pack_previewed`, `avatar_pack_open_requested`, `avatar_pack_opened` | Count only `avatar_pack_opened` as a paid pack. First non-replayed server receipt only. Includes tier, XP cost and item count. A single avatar records `avatar_single_purchased` instead. |
+| Pack receipt UI | `avatar_pack_reveal_viewed`, `avatar_pack_receipt_recovered`, `avatar_pack_receipt_viewed` | Not paid opens. A failed quote/open emits a separate event with a coarse failure category. |
+| Store equipment | `store_avatar_equipped` | Successful equip only; rarity, shiny, and origin surface, not the account or display name. |
+| In-house reward ad | `reward_ad_selected`, `reward_ad_started`, `reward_ad_watch_finished`, `reward_ad_completed` | Count only `reward_ad_completed` for rewarded watches. Playback finishing is not the same as a successful server award. Recovered or abandoned claims, skips, load failures and claim failures have separate events. These are first-party spots, not network ad impressions. |
+| Store mini-games | `store_mini_game_picker_viewed`, `store_mini_game_selected`, `store_mini_game_started`, `store_mini_game_claim_requested`, `store_mini_game_reward_claimed` | Count verified sessions with `store_mini_game_reward_claimed`; sum `runs_verified` on that event for verified runs. One session can contain multiple runs. Recovery, failure and exit are separate. |
+
+The store emits success events from server-confirmed responses, once per receipt/view per page instance. The server refuses duplicate debits/awards. If the original response is lost after the commit, recovery is counted separately; the verified database counts are the financial/reward source of truth. Browser blockers, consent choices, and dropped events also mean counts can differ from the database. No historical backfill. No new account identifiers, raw receipts, player names, emails, answers or input streams are sent. Automatic click capture and session replay remain disabled. GPC and DNT are honored; query strings and fragments are removed from automatic URL context.

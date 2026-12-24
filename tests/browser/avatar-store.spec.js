@@ -411,3 +411,15 @@ test('retry screen waits for new input after a losing gate or three misses',asyn
  await page.keyboard.up('ArrowLeft');await canvas.press('Space');await advance(150);
  await expect(canvas).not.toHaveClass(/over|waiting/);
 });
+
+test('analytics counts a confirmed opening once, not a retry or receipt view',async({page})=>{
+ await page.route('**/analytics.js*',r=>r.fulfill({contentType:'text/javascript',body:"window.__activity=[];window.GoFigureAnalytics={track:(event,props)=>window.__activity.push([event,props])};"}));
+ await login(page);await store(page);await preview(page);await page.locator('[data-open]').click();await results(page);
+ const events=()=>page.evaluate(()=>window.__activity);
+ const opening=(await events()).filter(([name])=>name==='avatar_pack_opened');
+ expect(opening).toEqual([['avatar_pack_opened',{item_type:'pack',pack_tier:'common',xp_cost:80,items_count:3}]]);
+ expect((await events()).filter(([name])=>name==='avatar_pack_reveal_viewed')).toHaveLength(1);
+ await page.reload();await results(page);
+ expect((await events()).filter(([name])=>name==='avatar_pack_opened')).toHaveLength(0);
+ expect((await events()).filter(([name])=>name==='avatar_pack_receipt_viewed')).toHaveLength(1);
+});
