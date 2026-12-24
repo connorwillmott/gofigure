@@ -24,3 +24,41 @@ for(const width of [390,1280])for(const game of ['nfl','mlb','history'])test(`${
  await page.reload();await expect(page.getByRole('heading',{name:'4 / 15',exact:true})).toBeVisible();await page.getByRole('button',{name:'Review answers',exact:true}).click();await page.locator('[data-review-answer="4"]').click();await expect(page.locator('.country-board>li')).toHaveCount(q.boardLimit);
  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);expect(errors).toEqual([]);
 });
+
+test.describe('Ancient Greece',()=>{
+ test.use({hasTouch:true,isMobile:true,viewport:{width:375,height:667}});
+ test('History round five offers touch suggestions without charging for typos',async({page})=>{
+  await page.clock.setFixedTime(new Date('2026-12-24T20:00:00Z'));
+  await page.addInitScript(()=>localStorage.setItem('gofigure-daily-four-v1:2026-12-24',JSON.stringify({date:'2026-12-24',games:['history','nfl','mlb','pop'],locked:true})));
+  await page.route('**/social-config.js*',r=>r.fulfill({contentType:'text/javascript',body:'window.GoFigureSocialConfig={enabled:false};'}));
+  await page.route(/posthog\.com/,r=>r.abort());
+  await page.goto('/history/');
+  const button=name=>page.getByRole('button',{name,exact:true});
+  await button('Got it').tap();
+  await button('Start puzzle').tap();
+  for(let i=0;i<4;i++){
+   await button('Give up').tap();
+   await button('Next round').tap();
+  }
+  const input=page.getByRole('combobox'),help=page.locator('#guess-help'),status=page.locator('.guess-status');
+  const option=name=>page.getByRole('option',{name,exact:true});
+  await expect(input).toBeVisible();
+  await input.fill('Wreslting');
+  await input.press('Enter');
+  await expect(help).toContainText('5 guesses left');
+  await expect(option('Wrestling')).toBeVisible();
+  await input.fill('Box');
+  await option('Boxing').tap();
+  await expect(status).toContainText('Not on the board');
+  await expect(help).toContainText('4 guesses left');
+  await input.fill('spr');
+  await option('Running').tap();
+  await expect(status).toContainText('1 found');
+  await expect(help).toContainText('3 guesses left');
+  await page.reload();
+  await expect(help).toContainText('3 guesses left');
+  await input.fill('Running');
+  await input.press('Enter');
+  await expect(help).toContainText('3 guesses left');
+ });
+});

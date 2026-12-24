@@ -20,7 +20,7 @@
     "dist/nfl/catalog.js": "a66e158e43772e36827fc3b9de200bb899d4168a8ba15be836eaeca9b7c4a618",
     "dist/mlb/catalog.js": "f0815d3d305be4898b389c1c9116c4fbc8fd6aae38ffaac6b69a65798e93359c",
     "lib/social/catalog.js": "7279859dd615af2c0a4f0d3dfbee8d638410a9ad4be1871a993b8eb36ffbb25a",
-    "dist/answer-catalogs.js": "0a904b407f4013d795c84592c7d9553b51ae4961d0d37f66951a10a3f627a6e3",
+    "dist/answer-catalogs.js": "ad526605065f5c43f00c0fa3061d122b09a44118a0103e2a61418c9e2ee2d263",
     "dist/nfl/player-search.js": "d1d0d8c7eb20915d0f5a10d8c6e80a54ab8ed70d2da07cd1a4d3d64c2d37feb4",
     "dist/mlb/player-search.js": "8d20480b19a0075be3195da387a084a1f760080572fc6d40cc06ddd3a0fbc904"
   },
@@ -30,19 +30,36 @@
   },
   "reports": [
     {
-      "file": "content/curated-2026-12-20-publication/browser-reports/df5d66f54f001fbc5c3e058680915a16ebccafb027a69764765d4113b146d8b9.json",
-      "origin": "content/curated-2026-12-20-publication/browser-runs/browser-correct-sports-autocomplete.json",
-      "sha256": "df5d66f54f001fbc5c3e058680915a16ebccafb027a69764765d4113b146d8b9",
+      "file": "content/curated-2026-12-20-publication/browser-reports/41654ba67cbbe4ac6e9c079d0af2f6df11d2bb4969fef5e8eb8e84778b1a7c2b.json",
+      "origin": "content/curated-2026-12-20-publication/browser-runs/browser-correct-done.json",
+      "sha256": "41654ba67cbbe4ac6e9c079d0af2f6df11d2bb4969fef5e8eb8e84778b1a7c2b",
       "results": 430
     },
     {
-      "file": "content/curated-2026-12-20-publication/browser-reports/7ac629a79fe86f7697a5e391ce9120b2bef0cf1471412a27d634dcd77c15ef53.json",
-      "origin": "content/curated-2026-12-20-publication/browser-runs/browser-mixed-sports-autocomplete.json",
-      "sha256": "7ac629a79fe86f7697a5e391ce9120b2bef0cf1471412a27d634dcd77c15ef53",
+      "file": "content/curated-2026-12-20-publication/browser-reports/bae99a35d452766bb70f1d29f9444f5f95fe58c4af2a9cdfef67afe251847746.json",
+      "origin": "content/curated-2026-12-20-publication/browser-runs/browser-mixed-done.json",
+      "sha256": "bae99a35d452766bb70f1d29f9444f5f95fe58c4af2a9cdfef67afe251847746",
       "results": 430
     }
   ],
-  "executionParents": [],
+  "executionParents": [
+    {
+      "file": "content/curated-2026-12-20-publication/browser-reports/bceab7e0c0be87c9cc6a625c006671480194e1bcbb72d2645bb347fc61b10271.json",
+      "origin": "content/curated-2026-12-20-publication/browser-runs/browser-correct-history.json",
+      "sha256": "bceab7e0c0be87c9cc6a625c006671480194e1bcbb72d2645bb347fc61b10271",
+      "reusedExactPasses": 429,
+      "harnessHash": "b966744aa28353393c4d9dac3c3f16aa4136ae6b58fd2060e94eb548cfad05ac",
+      "scope": "Partial dated-public report, interrupted for user-authorized schedule change; only exact-date/runtime/UI/auxiliary successful rows reused. Historical interruption failures are not final failures."
+    },
+    {
+      "file": "content/curated-2026-12-20-publication/browser-reports/a4ed4374f748165a1ff29d852da30d55f3f3c211de663c0c2e02098ad6a6e4b1.json",
+      "origin": "content/curated-2026-12-20-publication/browser-runs/browser-mixed-history.json",
+      "sha256": "a4ed4374f748165a1ff29d852da30d55f3f3c211de663c0c2e02098ad6a6e4b1",
+      "reusedExactPasses": 429,
+      "harnessHash": "b966744aa28353393c4d9dac3c3f16aa4136ae6b58fd2060e94eb548cfad05ac",
+      "scope": "Partial dated-public report, interrupted for user-authorized schedule change; only exact-date/runtime/UI/auxiliary successful rows reused. Historical interruption failures are not final failures."
+    }
+  ],
   "executionTools": {
     "content/curated-2026-12-20-publication/browser.cjs": "b966744aa28353393c4d9dac3c3f16aa4136ae6b58fd2060e94eb548cfad05ac",
     "content/curated-2026-12-20-publication/browser-common.cjs": "b118c442c45f12c5525c030a8180754046edf0b9924df1f5b36f9b4e50a26a03",
