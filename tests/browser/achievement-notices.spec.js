@@ -1,8 +1,8 @@
 const{test,expect}=require('@playwright/test');
-async function fixture(page,{pending=['hat-trick'],active=false,firstCheckGate=null,rarity}={}){
- let unread=[...pending],acks=[],checks=0;const errors=[];page.on('pageerror',e=>errors.push(e.message));
+async function fixture(page,{pending=['hat-trick'],active=false,firstCheckGate=null,rarity,podium=[],onPodiumAck=()=>{}}={}){
+ let unread=[...pending],rewards=[...podium],acks=[],checks=0;const errors=[];page.on('pageerror',e=>errors.push(e.message));
  await page.route('**/notice-test/',r=>r.fulfill({contentType:'text/html',body:`<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="/game-menu.css"><link rel="stylesheet" href="/achievements.css"><body class="game-hub"><header class="hub-mast hub-shell"><a class="hub-brand" href="/">Go Figure</a></header><main class="hub-shell" ${active?'id="game"':''}><h1>${active?'Round 4 of 5':'Today’s games'}</h1><button id="finish" style="min-height:44px" onclick="this.parentElement.innerHTML='<section class=results><h2>39 / 60</h2></section>'">See score</button></main><script>window.__events=[];window.__listeners=[];window.GoFigureAnalytics={track:(...args)=>__events.push(args)};window.GoFigureSocial={enabled:true,ready:Promise.resolve(),user:{id:'fixture'},subscribe:fn=>__listeners.push(fn),api:async(action,options={})=>{const r=await fetch('/api/social?action='+action,{method:options.method||'GET',body:options.data?JSON.stringify(options.data):undefined});if(!r.ok)throw Error('offline');return r.json()}};window.__emit=e=>__listeners.forEach(fn=>fn(e));</script><script src="/achievements.js" defer></script><script src="/achievement-notices.js" defer></script>`}));
- await page.route('**/api/social?*',async r=>{const action=new URL(r.request().url()).searchParams.get('action');if(action==='achievement-notices'){const ids=r.request().postDataJSON().ids;acks.push(ids);unread=unread.filter(id=>!ids.includes(id));return r.fulfill({json:{unseen:unread}});}const snapshot=[...unread];checks++;if(firstCheckGate&&checks===1)await firstCheckGate;return r.fulfill({json:{wins:3,unseen:snapshot,...(rarity?{rarity}:{})}});});
+ await page.route('**/api/social?*',async r=>{const action=new URL(r.request().url()).searchParams.get('action');if(action==='achievement-notices'){const {ids,podiumDays=[]}=r.request().postDataJSON();acks.push(ids);if(podiumDays.length){onPodiumAck(podiumDays);rewards=rewards.filter(item=>!podiumDays.includes(item.day));}unread=unread.filter(id=>!ids.includes(id));return r.fulfill({json:{unseen:unread}});}const snapshot=[...unread];checks++;if(firstCheckGate&&checks===1)await firstCheckGate;return r.fulfill({json:{wins:3,unseen:snapshot,podiumRewards:rewards,...(rarity?{rarity}:{})}});});
  await page.goto('/notice-test/');return {acks,errors,get checks(){return checks;},setPending:ids=>unread=ids};
 }
 for(const width of [320,390,1280])for(const batch of [false,true])test(`first ever 60/60 has its own celebration at ${width}px, batch=${batch}`,async({page})=>{
@@ -71,4 +71,47 @@ for(const width of [320,390,1280])for(const id of ['santas-nice-list','santas-na
 });
 test('Christmas first finisher leads a batch without losing the ordinary holiday badge',async({page})=>{
  await fixture(page,{pending:['first-one-down','santas-nice-list','waiting-up-for-santa']});const dialog=page.getByRole('dialog',{name:'Waiting up for Santa'});await expect(dialog).toContainText('Also earned: First One Down, Santa’s Nice List');await expect(dialog).not.toContainText('First ever 60/60');await dialog.getByRole('button',{name:'Nice!',exact:true}).click();await expect(dialog).toHaveCount(0);
+});
+
+test('a podium reward is already credited and shown once, after an active puzzle',async({page})=>{
+ const yesterday=new Date(Date.now()-36*60*60*1000).toISOString().slice(0,10), seen=[];
+ const f=await fixture(page,{active:true,pending:[],podium:[{day:yesterday,rank:1,xp:500}],onPodiumAck:days=>seen.push(days)});
+ await expect.poll(()=>f.checks).toBeGreaterThan(0);
+ await expect(page.locator('.achievement-notice')).toHaveCount(0);
+ await page.getByRole('button',{name:'See score'}).click();
+ const dialog=page.getByRole('dialog',{name:'+500 XP',exact:true});await expect(dialog).toBeVisible();
+ await expect(dialog).toContainText('1st place');
+ await expect(dialog).toContainText('Added to your lifetime and available XP.');
+ await expect(dialog.getByRole('button',{name:'Nice!'})).toBeFocused();
+ await dialog.getByRole('button',{name:'Nice!'}).click();
+ await expect.poll(()=>seen).toEqual([[yesterday]]);
+ await expect(dialog).toHaveCount(0);
+ await page.reload();
+ await expect.poll(()=>f.checks).toBeGreaterThan(1);
+ await expect(page.locator('.achievement-notice')).toHaveCount(0);
+ expect(f.errors).toEqual([]);
+});
+
+test('podium and badge modals share one slot and restore keyboard focus',async({page})=>{
+ const yesterday=new Date(Date.now()-36*60*60*1000).toISOString().slice(0,10);
+ const f=await fixture(page,{pending:['hat-trick'],podium:[{day:yesterday,rank:2,xp:300}]});
+ const podium=page.getByRole('dialog',{name:'+300 XP',exact:true});
+ await expect(podium).toBeVisible();await expect(podium).toContainText('2nd place');
+ await expect(page.locator('dialog[open]')).toHaveCount(1);
+ await expect(podium.getByRole('button',{name:'Nice!'})).toBeFocused();
+ await page.keyboard.press('Escape');
+ await expect(podium).toHaveCount(0);
+ const badge=page.getByRole('dialog',{name:'Hat Trick'});
+ await expect(badge).toBeVisible();await expect(page.locator('dialog[open]')).toHaveCount(1);
+ await badge.getByRole('button',{name:'Nice!'}).click();
+ await expect(page.locator('dialog[open]')).toHaveCount(0);
+ await expect.poll(()=>f.acks).toEqual([[],['hat-trick']]);
+ expect(f.errors).toEqual([]);
+});
+test('a nonwinner does not get a podium modal',async({page})=>{
+ const f=await fixture(page,{pending:[]});
+ await expect.poll(()=>f.checks).toBeGreaterThan(0);
+ await page.waitForTimeout(700);
+ await expect(page.locator('dialog[open]')).toHaveCount(0);
+ expect(f.acks).toEqual([]);
 });

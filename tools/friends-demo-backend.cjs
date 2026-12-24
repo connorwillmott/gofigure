@@ -52,6 +52,7 @@ async function demoBackend({avatarStore=false}={}){
   async setupProfile(actor,name,globalVisible){return (await db.query('select public.gf_profile_setup($1,$2,$3) as value',[actor,name,globalVisible])).rows[0].value;},
   async worldLeaderboard(actor,date,game){return (await db.query('select public.gf_world_leaderboard($1,$2,$3) as value',[actor,date,game])).rows[0].value;},
   async achievementNotices(actor,earned,ack){return (await db.query('select public.gf_achievement_notices($1,$2,$3) as value',[actor,earned,ack])).rows[0].value;},
+  async podiumRewards(actor,ack=[]){return (await db.query('select public.gf_podium_rewards($1,$2) as value',[actor,ack])).rows[0].value;},
   async achievements(actor){return (await db.query('select public.gf_achievement_stats($1) as value',[actor])).rows[0].value;},
   async players(actor,action,data={}){try{return (await db.query('select public.gf_players($1,$2,$3::jsonb) as value',[actor,action,JSON.stringify(data)])).rows[0].value;}catch{throw Object.assign(Error('Could not update players.'),{status:400});}},
   async deliverFriendMail(){return {status:'preview_disabled'};},
