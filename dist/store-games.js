@@ -524,6 +524,7 @@ const GoFigureArcade = (()=>{
    if(started){if(game.over||game.paused)resume();return}
    tip.hidden=true;
    started=true;
+   opts.started?.();
    if(index===1)steer(game.paddle);
    resume();
   }

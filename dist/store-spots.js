@@ -1,4 +1,4 @@
-// Original in-house shorts. No external ad provider, tracking or client-side credit.
+// Original in-house shorts. No external ad provider or client-side credit.
 window.GoFigureSpots=(()=>{
 // Miniature print campaigns. The last line arrives a few seconds into each spot.
 const spots = (() => {

@@ -4,6 +4,21 @@
  let packPresets=av.packPresets;
  const all=new Map(av.allPresets.map(p=>[p.id,p])),tierValue={Common:1,Uncommon:2,Rare:3,Legendary:4};
  const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ const track=(event,props={})=>{try{window.GoFigureAnalytics?.track(event,props);}catch{}};
+ const once=new Set();
+ function trackOnce(event,id,props){
+  if(!id)return;
+  const key=event+':'+id;
+  if(once.has(key))return;
+  once.add(key);track(event,props);
+ }
+ const errorClass=e=>e?.status===429?'rate_limited':e?.status===401?'signed_out':
+  [400,403,404,409].includes(e?.status)?'rejected':e?.name==='TimeoutError'?'timeout':'unavailable';
+ const tiers=new Set(['common','uncommon','rare','legendary']);
+ const packProps=value=>{
+  const kind=(value.avatarId||value.pack==='uncommon')?'single_avatar':'pack';
+  return {item_type:kind,pack_tier:tiers.has(value.pack)?value.pack:null,xp_cost:value.cost};
+ };
  const fmt=n=>Number(n).toLocaleString('en-US'),label=p=>p[0].toUpperCase()+p.slice(1);
  let state=null,quote=null,receipt=null,view='shop',owner=null,pending=null,busy=false,message='',sequence=0,timer,visitOwner=null,visiting=null;
  function markVisit(account){
@@ -42,7 +57,7 @@
   const using=state.avatar?.kind==='preset'&&state.avatar.id===p.id&&!!state.avatar.shiny===shiny;
   return `<button class="store-tile" aria-description="${note?note+' · ':''}${copies>1?fmt(copies)+' copies · ':''}${p.tier||'Free'} · ${!owned?'Locked':using?'Using':'Available'}" data-equip="${esc(p.id)}" data-shiny="${shiny}" ${!owned||busy||reveal?'disabled':''} aria-pressed="${using}" aria-label="${esc(p.name)}${shiny?' · Shiny':''}${using?' · Using':''}">${av.render({kind:'preset',id:p.id,...shiny?{shiny:true}:{}},state.name)}<span>${esc(p.name)}${count}</span>${av.rarityBadge(p)}${note?'<small class="pull-note">'+(shiny?'✦ ':'')+note+'</small>':shiny?'<small>✦ Shiny</small>':''}<small>${using?'Using':!owned?'Locked':view==='results'?'Use avatar':'Use'}</small></button>`;
  }
- function go(next){clearTimeout(timer);view=next;message='';history.pushState(null,'',next==='collection'?'#collection':next==='shop'?location.pathname:'#'+next);render();scrollTo(0,0);host.querySelector('h2')?.focus({preventScroll:true});}
+ function go(next){if(next==='collection'&&view!=='collection')track('avatar_collection_viewed',{from:view});clearTimeout(timer);view=next;message='';history.pushState(null,'',next==='collection'?'#collection':next==='shop'?location.pathname:'#'+next);render();scrollTo(0,0);host.querySelector('h2')?.focus({preventScroll:true});}
  // Spots run in place. The store wallet is updated only from a server receipt.
  const spots=window.GoFigureSpots,arcade=window.GoFigureArcade;
  const controller='<svg width="28" height="26" viewBox="0 0 28 26" fill="none" aria-hidden="true" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M8 5h12c3 0 4 2 5 6l2 9c0 3-3 4-5 2l-4-5h-8l-4 5c-2 2-5 1-5-2l2-9c1-4 2-6 5-6Z"/><path d="M6 11h6M9 8v6"/><circle cx="18" cy="12" r="1"/><circle cx="21" cy="9" r="1"/></svg>';
@@ -72,7 +87,11 @@
   host.querySelector(target)?.focus({preventScroll:true});
  }
  let stopClock=null,spotId=null;
- function endSpot(){
+ function endSpot(reason='closed'){
+  if(spotId&&view==='spot'){
+   const event=game?'store_mini_game_exited':stopClock?'reward_ad_skipped':'reward_ad_claim_abandoned';
+   trackOnce(event,spotId,{...(game?{game_id:game.id}:{}),reason});
+  }
   stopClock?.();stopClock=null;spotId=null;
   if(view!=='spot')return;
   sequence++;returnToShop();
@@ -81,6 +100,7 @@
   if(!spots||busy||pending||!state.purchasesEnabled)return;
   gameReceipt=null;game=index===null?null:arcade.games[index];
   if(game?view!=='games':view!=='shop')return;
+  track(game?'store_mini_game_selected':'reward_ad_selected',game?{game_id:game.id}:{});
   const seq=++sequence;
   busy=true;message='';render();
   const target=game?'[data-game="'+index+'"]':'[data-earn]';
@@ -93,12 +113,19 @@
    host.innerHTML='<section id="store-spot" aria-labelledby="spot-name"></section>';
    host.setAttribute('aria-busy','false');
    if(game){
-    stopClock=arcade.mount(host.firstElementChild,index,{seed,best:state.wallet.gameBests?.[game.id],exit:endSpot,
-     complete:run=>{batches=arcade.chunks(run);batch=batches.next().value;creditSpot()}
+    stopClock=arcade.mount(host.firstElementChild,index,{seed,best:state.wallet.gameBests?.[game.id],exit:()=>endSpot(),
+     started:()=>trackOnce('store_mini_game_started',spotId,{game_id:game.id}),
+     complete:run=>{trackOnce('store_mini_game_claim_requested',spotId,{game_id:game.id});batches=arcade.chunks(run);batch=batches.next().value;creditSpot()}
     });
-   }else stopClock=spots.play(host.firstElementChild,endSpot,creditSpot);
+   }else{
+    stopClock=spots.play(host.firstElementChild,()=>endSpot(),()=>{
+     trackOnce('reward_ad_watch_finished',spotId);creditSpot();
+    });
+    trackOnce('reward_ad_started',spotId);
+   }
   }catch(e){
    if(seq!==sequence)return;
+   track(game?'store_mini_game_load_failed':'reward_ad_load_failed',{...(game?{game_id:game.id}:{}),reason:errorClass(e)});
    message=e.message;returnToShop();announce(message);
   }
  }
@@ -123,6 +150,12 @@
     gameReceipt=result.receipt;batches=null;batch=null;
    }else result=await social.api('avatar-store-claim',{method:'POST',data:{viewId:spotId}});
    if(seq!==sequence||owner!==social.user?.id)return;
+   if(result.replayed===true){
+    trackOnce(game?'store_mini_game_reward_recovered':'reward_ad_reward_recovered',spotId,game?{game_id:game.id}:{});
+   }else if(result.replayed===false){
+    if(game)trackOnce('store_mini_game_reward_claimed',spotId,{game_id:game.id,reward_xp:gameReceipt.xp,runs_verified:result.verifiedRuns??null});
+    else trackOnce('reward_ad_completed',spotId,{reward_xp:result.rewardXp??spots.bonus});
+   }
    state.wallet=result.wallet;
    spotId=null;busy=false;view='reward';render();
    host.querySelector('h2').focus({preventScroll:true});
@@ -131,17 +164,18 @@
    announce(fmt(gameReceipt?.xp??spots.bonus)+' XP added. '+fmt(state.wallet.available)+' XP available.');
   }catch(e){
    if(seq!==sequence)return;
+   track(game?'store_mini_game_claim_failed':'reward_ad_claim_failed',{...(game?{game_id:game.id}:{}),reason:errorClass(e)});
    if(['store_spot_expired','store_paused','avatar_locked','game_invalid','game_replaced'].includes(e.code)){
-    message=e.message;endSpot();announce(message);return;
+    message=e.message;endSpot('claim_rejected');announce(message);return;
    }
    stage.innerHTML='<p role="status">Couldn’t confirm your XP. Check again in a moment.</p><button class="store-primary">Check reward</button><button class="store-secondary">Back to store</button>';
    stage.querySelector('.store-primary').onclick=creditSpot;
-   stage.querySelector('.store-secondary').onclick=endSpot;
+   stage.querySelector('.store-secondary').onclick=()=>endSpot();
    stage.querySelector('button').focus();
   }
  }
- document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(stopClock)endSpot();else if(view==='games'&&!busy)returnToShop();}});
- window.addEventListener('pagehide',()=>{if(stopClock)endSpot();});
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(stopClock)endSpot('escape');else if(view==='games'&&!busy)returnToShop();}});
+ window.addEventListener('pagehide',e=>{if(!e.persisted&&spotId)endSpot('page_exit');});
  function bonusAvatar(){
   return av.gifts.find(p=>p.id===receipt?.oneOfOne&&p.id!=='stinky');
  }
@@ -218,13 +252,15 @@
  }
  async function preview(pack,avatarId){
   if(busy||pending)return;const seq=++sequence;busy=true;message='';render();
-  try{const q=await social.api('avatar-store-quote',{method:'POST',data:{pack,catalogVersion:state.catalogVersion,...avatarId?{avatarId}:{}}});if(seq!==sequence)return;quote=q;state.wallet=q.wallet;busy=false;go('preview');}
-  catch(e){if(seq!==sequence)return;busy=false;message=e.message;render();}
+  try{const q=await social.api('avatar-store-quote',{method:'POST',data:{pack,catalogVersion:state.catalogVersion,...avatarId?{avatarId}:{}}});if(seq!==sequence)return;quote=q;state.wallet=q.wallet;busy=false;track('avatar_pack_previewed',packProps(quote));go('preview');}
+  catch(e){if(seq!==sequence)return;busy=false;track('avatar_pack_preview_failed',{pack_tier:tiers.has(pack)?pack:null,reason:errorClass(e)});message=e.message;render();}
  }
  async function open(id=quote?.id){
-  if(busy||!id)return;const account=owner,before=state.wallet.available;busy=true;message='';remember(id);render();
+  if(busy||!id)return;const account=owner,before=state.wallet.available;busy=true;message='';track('avatar_pack_open_requested',{...(quote?packProps(quote):{}),is_retry:pending===id});remember(id);render();
   try{const result=await social.api('avatar-store-purchase',{method:'POST',data:{quoteId:id}});if(owner!==account||social.user?.id!==account)return;if(result.receipt?.id!==id)throw Error('Could not confirm this opening. Check it again.');
    receipt=result.receipt;state.wallet=result.wallet;state.lastReceipt=receipt;
+   if(result.replayed===true)trackOnce('avatar_pack_receipt_recovered',id,packProps(receipt));
+   else if(result.replayed===false)trackOnce(packProps(receipt).item_type==='pack'?'avatar_pack_opened':'avatar_single_purchased',id,{...packProps(receipt),items_count:receipt.items.length});
    for(const item of receipt.items){
     let entry=state.owned.find(o=>o.id===item.id);
     if(!entry){entry={id:item.id};state.owned.push(entry);}
@@ -239,12 +275,14 @@
    remember(null);busy=false;view=result.replayed||matchMedia('(prefers-reduced-motion: reduce)').matches?'results':'opening';history.replaceState(null,'','#'+view);render();scrollTo(0,0);host.querySelector('h2')?.focus({preventScroll:true});
    if(view==='opening'){animateSpend(before);timer=setTimeout(()=>reveal(!matchMedia('(prefers-reduced-motion: reduce)').matches),1750+receipt.items.length*750);}else announceReceipt();
   }catch(e){if(owner!==account||social.user?.id!==account)return;busy=false;
+   track('avatar_pack_open_failed',{...(quote?packProps(quote):{}),reason:errorClass(e)});
    if(['store_quote_unavailable','store_quote_expired','store_quote_stale','store_catalog_changed','store_insufficient_xp','store_paused'].includes(e.code)||e.status===400){remember(null);if(quote)quote.invalid=true;}
    message=pending?'We couldn’t confirm the opening. Check it again. You won’t be charged twice.':e.message;
    if(pending)view='shop';else{view=quote&&e.code!=='store_paused'?'preview':'shop';try{const latest=await social.api('avatar-store');if(owner!==account||social.user?.id!==account)return;state=latest;}catch{}}render();announce(message);
   }
  }
  function announceReceipt(){
+  trackOnce('avatar_pack_reveal_viewed',receipt.id,packProps(receipt));
   window.dispatchEvent(new CustomEvent('gf-avatar-pack-revealed'));
   const bonus=bonusAvatar();
   announce((bonus?'One of one! '+bonus.name+'. ':'')+receipt.items.map(i=>all.get(i.id).name+' · '+pullLabel(i)).join(', ')+'. '+fmt(state.wallet.available)+' XP available.');
@@ -268,12 +306,12 @@
  }
  async function equip(id,shiny){
   if(busy)return;const account=owner;busy=true;message='';render();
-  try{const p=await social.api('avatar-store-equip',{method:'POST',data:{id,shiny,version:state.avatarVersion}});if(owner!==account||social.user?.id!==account)return;state.avatar=p.avatar;state.avatarVersion=p.version;message='You’re using '+all.get(id).name+(shiny?' · Shiny.':'.');window.dispatchEvent(new CustomEvent('gf-avatar-changed',{detail:p}));}
+  try{const p=await social.api('avatar-store-equip',{method:'POST',data:{id,shiny,version:state.avatarVersion}});if(owner!==account||social.user?.id!==account)return;state.avatar=p.avatar;state.avatarVersion=p.version;track('store_avatar_equipped',{rarity:all.get(id)?.tier??'Free',shiny:!!shiny,from:view});message='You’re using '+all.get(id).name+(shiny?' · Shiny.':'.');window.dispatchEvent(new CustomEvent('gf-avatar-changed',{detail:p}));}
   catch(e){if(owner!==account||social.user?.id!==account)return;message=e.message;if(e.status===409)try{const latest=await social.api('avatar-store');if(owner!==account||social.user?.id!==account)return;state.avatar=latest.avatar;state.avatarVersion=latest.avatarVersion;}catch{}}
   finally{if(owner===account&&social.user?.id===account){busy=false;render();announce(message);host.querySelector(`[data-equip="${id}"][data-shiny="${shiny}"]`)?.focus({preventScroll:true});}}
  }
  async function load(){
-  await social.ready;owner=social.user?.id;const request=++sequence,current=owner;document.querySelector('.store-nav button').hidden=!owner||!window.GoFigureSocialConfig?.avatarStoreEnabled;
+  await social.ready;owner=social.user?.id;const request=++sequence,current=owner;trackOnce('avatar_store_viewed',owner||'guest');document.querySelector('.store-nav button').hidden=!owner||!window.GoFigureSocialConfig?.avatarStoreEnabled;
   if(!window.GoFigureSocialConfig?.avatarStoreEnabled){host.setAttribute('aria-busy','false');host.innerHTML='<h2>The store isn’t open yet</h2><p>Your current picture is unchanged.</p>';return;}
   if(!owner){host.setAttribute('aria-busy','false');host.innerHTML='<h2>Make it yours</h2><p>Sign in to collect avatars with the XP you earn by playing.</p><p><a href="/profile/">Sign in →</a></p>';return;}
   try{const snapshot=await social.api('avatar-store');if(social.user?.id!==current||request!==sequence)return;
@@ -282,14 +320,16 @@
    packPresets=av.packPresets.slice(0,size);
    if(!size||packPresets.length!==size)throw Error('New avatars are available. Refresh the store.');
    state=snapshot;pending=saved(owner);view=location.hash==='#collection'?'collection':'shop';
-   if(pending&&snapshot.lastReceipt?.id===pending){receipt=snapshot.lastReceipt;remember(null);view='results';}
-   else if(!pending&&['#opening','#results'].includes(location.hash)&&snapshot.lastReceipt){receipt=snapshot.lastReceipt;view='results';}
+   trackOnce('avatar_store_loaded',owner,{catalog_version:snapshot.catalogVersion,purchases_enabled:snapshot.purchasesEnabled});
+   if(view==='collection')track('avatar_collection_viewed',{from:'direct'});
+   if(pending&&snapshot.lastReceipt?.id===pending){receipt=snapshot.lastReceipt;remember(null);view='results';trackOnce('avatar_pack_receipt_recovered',receipt.id,packProps(receipt));}
+   else if(!pending&&['#opening','#results'].includes(location.hash)&&snapshot.lastReceipt){receipt=snapshot.lastReceipt;view='results';track('avatar_pack_receipt_viewed',{...packProps(receipt),from:'return'});}
    busy=false;render();markVisit(current);
   }catch(e){if(social.user?.id!==current||request!==sequence)return;host.setAttribute('aria-busy','false');host.innerHTML='<h2>Couldn’t load the store</h2><p>'+esc(e.message)+'</p><button class="store-primary" data-reload>Try again</button>';}
  }
  document.addEventListener('click',async e=>{const b=e.target.closest('.avatar-store button');if(!b||b.disabled||busy||(view==='opening'&&!b.hasAttribute('data-reveal')))return;
   if(b.hasAttribute('data-games')){
-   view='games';render();host.querySelector('h2').focus({preventScroll:true});
+   track('store_mini_game_picker_viewed');view='games';render();host.querySelector('h2').focus({preventScroll:true});
    host.scrollIntoView({block:'nearest',behavior:'instant'});return
   }
   if(b.hasAttribute('data-return')){returnToShop();return}
@@ -303,11 +343,11 @@
   else if(b.hasAttribute('data-refresh-quote'))preview(quote.pack,quote.avatarId);
   else if(b.hasAttribute('data-recover'))open(pending);
   else if(b.hasAttribute('data-reveal'))reveal();
-  else if(b.hasAttribute('data-last')){receipt=state.lastReceipt;go('results');}
+  else if(b.hasAttribute('data-last')){receipt=state.lastReceipt;track('avatar_pack_receipt_viewed',{...packProps(receipt),from:'last_pack'});go('results');}
   else if(b.hasAttribute('data-equip'))equip(b.dataset.equip,b.dataset.shiny==='true');
   else if(b.hasAttribute('data-reload'))load();
  });
- window.addEventListener('popstate',()=>{if(stopClock)endSpot();if(!busy&&view!=='opening'){view=location.hash==='#collection'?'collection':'shop';message='';render();}});
+ window.addEventListener('popstate',()=>{if(stopClock)endSpot('back');if(!busy&&view!=='opening'){view=location.hash==='#collection'?'collection':'shop';message='';render();}});
  matchMedia('(prefers-reduced-motion: reduce)').addEventListener('change',e=>{if(e.matches)reveal();});
  window.addEventListener('online',()=>{if(state&&owner===social.user?.id)markVisit(owner);});
  social.subscribe(()=>{if(social.user?.id!==owner){stopClock?.();stopClock=null;spotId=null;game=null;gameReceipt=null;batch=null;batches=null;sequence++;clearTimeout(timer);state=null;quote=null;receipt=null;busy=false;host.setAttribute('aria-busy','true');host.innerHTML='<p role="status">Loading your store…</p>';load();}});
