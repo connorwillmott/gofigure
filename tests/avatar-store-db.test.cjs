@@ -275,3 +275,53 @@ test('choosing an Uncommon directly cannot roll for a bonus',async()=>{
   throw Error('rollback single');
  }),/^Error: rollback single$/);
 });
+
+test('mini-game awards are private, verified, spendable once and independent of lifetime XP',async()=>{
+ const {play}=require('../lib/social/mini-games');
+ const {avatarStoreService}=require('../lib/social/avatar-store');
+ const api=avatarStoreService({rpc:async(name,args)=>{
+  try{return {data:await f.rpc(name,args)}}catch(error){return {error}}
+ }});
+ for(const role of ['anon','authenticated']){
+  const granted=await f.db.query("select has_function_privilege($1,'public.gf_avatar_mini_game(uuid,text,uuid,jsonb)','EXECUTE') as ok",[role]);
+  assert.equal(granted.rows[0].ok,false);
+ }
+ const a=await player(79),b=await player(0);
+ const before=(await state(a)).wallet;
+ const start=game=>play(api,a,'avatar-game-start',{game});
+ const claim=(part,id=a)=>play(api,id,'avatar-game-claim',part);
+ const age=()=>f.db.query("update gf_private.avatar_wallets set mini_session=jsonb_set(mini_session,'{started}',to_jsonb(clock_timestamp()-interval '1 hour')) where user_id=$1",[a]);
+ const {id}=await start('fossil-fuel');
+ const body={id,from:0,ticks:240,moves:[0,96*512],final:true};
+ await assert.rejects(claim(body,b),/Another game/);
+ await assert.rejects(claim(body),/ready/);
+ for(const extra of [{xp:777},{moves:[512,1]},{moves:[511]},{moves:[0,0]},{moves:[]},{ticks:36001},{ticks:0},{from:100},{actor:b},{final:1}])await assert.rejects(claim({...body,...extra}),/verify/);
+ await age();
+ const [r1,r2]=await Promise.all([claim(body),claim(body)]);
+ assert.equal(r1.receipt.xp,2);assert.equal(r2.receipt.xp,2);
+ assert.equal(r2.wallet.available,81);
+ assert.equal((await claim(body)).replayed,true);
+ const second=await start('fossil-fuel');
+ await age();
+ const result=await claim({...body,id:second.id,moves:[0]});
+ assert.equal(result.receipt.xp,1);
+ assert.deepEqual(result.wallet.gameBests,{'fossil-fuel':2});
+ assert.equal(result.wallet.available,82);
+ assert.equal(result.wallet.earned,before.earned);
+ assert.equal(result.wallet.level,before.level);
+ assert.equal((await state(b)).wallet.available,0);
+ assert.deepEqual((await state(b)).wallet.gameBests,{});
+ const expired=await start('plus-ones');
+ const fresh=await start('brickfast');
+ await assert.rejects(claim({...body,id:expired.id}),/Another game/);
+ await age();
+ const part={id:fresh.id,from:0,ticks:100,moves:[150],final:false};
+ assert.deepEqual(await claim(part),{tick:100});
+ assert.deepEqual(await claim(part),{tick:100});
+ assert.equal((await state(a)).wallet.available,82);
+ const end=await claim({...part,from:100,ticks:100,moves:[],final:true});
+ assert.equal(end.receipt.xp,1);
+ assert.equal(end.wallet.available,83);
+ assert.equal((await buy(a,await quote(a))).wallet.available,3);
+ assert.equal((await state(a)).wallet.earned,79);
+});

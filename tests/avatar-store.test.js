@@ -20,7 +20,7 @@ test('store requests accept intent only, including no boost, price, drops or bro
  for(const data of [{id:'disco-otter',shiny:'true',version:0},{id:'no-such-avatar',shiny:false,version:0},{id:'good-egg',shiny:false,version:-1}])assert.throws(()=>input('equip',data));
 });
 test('authentication, allowed origins, methods and the off switch guard every store action',async()=>{
- for(const action of ['avatar-store','avatar-store-quote','avatar-store-purchase','avatar-store-equip','avatar-store-notice','avatar-store-visit','avatar-store-start','avatar-store-claim']){
+ for(const action of ['avatar-store','avatar-store-quote','avatar-store-purchase','avatar-store-equip','avatar-store-notice','avatar-store-visit','avatar-store-start','avatar-store-claim','avatar-game-start','avatar-game-claim']){
   const f=setup();assert.equal((await f.request(action,'GET',{},{})).status,401);
   assert.equal((await f.request(action,'GET',{}, {authorization:'Bearer fixture',origin:'https://evil.invalid'})).status,403);
   assert.equal((await setup(false).request(action)).status,404);
@@ -66,7 +66,7 @@ test('store announcement and visit actions use the verified account without touc
 
 test('spot requests accept only a start or an account-bound view ID, never bonus, time or actor',async()=>{
  const f=setup();
- for(const action of ['avatar-store-start','avatar-store-claim']){
+ for(const action of ['avatar-store-start','avatar-store-claim','avatar-game-start','avatar-game-claim']){
   for(const body of [{actor},{bonus:20},{seconds:15},{viewId:'invalid'},{viewId:qid,xp:999}]){
    assert.equal((await f.request(action,'POST',body)).status,400);
   }

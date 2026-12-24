@@ -54,6 +54,10 @@ function createHandler({env=process.env,backend=service,now=()=>new Date(),catal
     if(action==='avatar-store-visit'?req.method!=='POST':!['GET','POST'].includes(req.method))fail('Method not allowed.',405);
     if(Object.keys(data).length)fail('Invalid store request.');
     result=action==='avatar-store-visit'?await api.avatarStoreVisit(user.id):await api.avatarStoreNotice(user.id,req.method==='POST');
+   }else if(['avatar-game-start','avatar-game-claim'].includes(action)){
+    if(env.GOFIGURE_AVATAR_STORE_ENABLED!=='true')fail('The avatar store is not open yet.',404);
+    if(req.method!=='POST')fail('Method not allowed.',405);
+    result=await require('../lib/social/mini-games').play(api,user.id,action,data);
    }else if(['avatar-store-start','avatar-store-claim'].includes(action)){
     if(env.GOFIGURE_AVATAR_STORE_ENABLED!=='true')fail('The avatar store is not open yet.',404);
     if(req.method!=='POST')fail('Method not allowed.',405);
@@ -183,7 +187,7 @@ function createHandler({env=process.env,backend=service,now=()=>new Date(),catal
     const r=catalog(query.get('game'),today);result={id:r.id,edition:r.edition,date:r.date,contentHash:r.hash};
    }else fail('Not found.',404);
    res.statusCode=200;res.end(JSON.stringify(result));
-  }catch(error){res.statusCode=error.status||503;res.end(JSON.stringify({error:error.status?error.message:'Could not connect. Try again.',...(/^store_[a-z_]+$/.test(error.code||'')?{code:error.code}:{})}));}
+  }catch(error){res.statusCode=error.status||503;res.end(JSON.stringify({error:error.status?error.message:'Could not connect. Try again.',...(/^(?:store_[a-z_]+|game_invalid|game_replaced|avatar_locked)$/.test(error.code||'')?{code:error.code}:{})}));}
  };
 }
 module.exports=createHandler();module.exports.createHandler=createHandler;

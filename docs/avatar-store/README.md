@@ -111,3 +111,13 @@ Every new Common, Rare or Legendary purchase rolls once for a bonus, including p
 The purchase trigger records at most one bonus per receipt. The unique design key prevents double awards. Deleting a winner clears the account and receipt references while keeping the design retired. The receipt includes an optional `oneOfOne` ID and the owner sees the avatar in `gifts`. Regular inventory, achievements and the collection denominator exclude these bonuses. The store reports availability without identifying winners.
 
 The local SQL and browser tests simulate wins without a hosted account. The PostgreSQL concurrency test includes two simultaneous successful rolls for the last design. No production endpoint accepts a requested winner, odds or an extra roll.
+
+## Mini-games
+
+Apply `20261224004136_store_mini_games` before deploying the store. The wallet has one active mini-game session per account, a private best for each game and one completed receipt. Starting another mini-game replaces an unfinished one. Choosing a game and starting it are separate actions. Timed ads retain their own session.
+
+The browser submits relative input ticks and steering positions when the player claims XP. The service replays the same fixed-step simulation with the session seed and rejects claims faster than elapsed time. Long runs use bounded batches. Only server-generated checkpoints and the final receipt are stored. A saved checkpoint or last receipt can be retried. This verifies scoring and elapsed time but cannot prove a human made the moves.
+
+Only the bonus balance increases. No game writes to lifetime XP, daily scores, levels or rankings. Fossil Fuel awards all jumps in the session and records the longest individual run. Closing the game with the × button after scoring also claims the reward. Leaving the page before claiming can discard the run.
+
+Run `npm run test:unit`, `npm run test:avatar-store-db` and `npm run test:avatar-store-browser`. For rollback, revert the frontend and API together. Leave the additive columns and credited balances intact.

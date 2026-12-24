@@ -255,3 +255,61 @@ for(const width of [320,390,1280])test('one-of-one pack bonus at '+width,async({
  await expect(page.locator('.hub-mast .hub-brand')).toBeVisible();
  expect(await page.evaluate(()=>document.body.scrollWidth<=innerWidth)).toBe(true);
 });
+
+test('choose a mini-game, recover a lost claim and keep private bests without leveling up',async({page})=>{
+ test.setTimeout(70000);
+ await page.setViewportSize({width:390,height:844});
+ await login(page);await store(page);
+ const before=await snapshot(page),errors=[];
+ page.on('pageerror',e=>errors.push(e.message));
+ const play=page.locator('[data-games]'),picker=page.locator('.game-choice');
+ await expect(play).toHaveCSS('background-color','rgba(0, 0, 0, 0)');
+ await expect(page.locator('[data-earn]')).toHaveCSS('background-color','rgba(0, 0, 0, 0)');
+ await play.click();
+ await expect(picker.locator('strong')).toHaveText(['Plus Ones','Brickfast','Fossil Fuel']);
+ await page.keyboard.press('Escape');
+ await expect(play).toBeFocused();
+ const ids=[];
+ await page.route('**/api/social?action=avatar-game-claim',async route=>{
+  const data=route.request().postDataJSON();
+  ids.push(data.id);
+  expect(Object.keys(data).sort()).toEqual(['final','from','id','moves','ticks']);
+  const response=await route.fetch();
+  if(ids.length===1)await route.abort('failed');else await route.fulfill({response});
+ });
+ let total=0;
+ for(const [i,width] of [320,1280,390].entries()){
+  await page.setViewportSize({width,height:width===320?568:844});
+  await play.click();
+  await expect(picker).toHaveCount(3);
+  await picker.nth(i).click();
+  const game=page.locator('#store-spot canvas'),claim=page.locator('.claim');
+  await expect(game).toBeVisible();
+  await expect(claim).toBeDisabled();
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBe(width);
+  await game.press(['ArrowLeft','ArrowRight','Space'][i]);
+  await expect(claim).toBeEnabled();
+  if(i===2){
+   await expect(game).toHaveClass(/over/);
+   await game.click();
+   await expect(game).not.toHaveClass(/over/);
+   await game.press('Space');
+   await expect(claim).toHaveText('Claim 2 XP');
+  }
+  await claim.click();
+  if(!i)await page.getByRole('button',{name:'Check reward',exact:true}).click();
+  const amount=page.locator('.receipt h2');
+  await expect(amount).toHaveText(/^\+\d+ XP$/);
+  total+=parseInt(await amount.textContent());
+  await page.getByRole('button',{name:'Back to store',exact:true}).click();
+  await expect(play).toBeVisible();
+ }
+ expect(ids).toHaveLength(4);expect(ids[0]).toEqual(ids[1]);
+ await page.reload();await play.click();
+ await expect(picker.locator('.choice-best b')).toHaveText([/^\d+ XP$/,/^\d+ XP$/,'1 XP']);
+ const after=await snapshot(page);
+ expect(after.wallet.available).toEqual(before.wallet.available+total);
+ expect(after.wallet.earned).toEqual(before.wallet.earned);
+ expect(after.wallet.level).toEqual(before.wallet.level);
+ expect(errors).toEqual([]);
+});

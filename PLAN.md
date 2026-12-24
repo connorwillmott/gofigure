@@ -1,5 +1,12 @@
 # Go Figure roadmap
 
+## December 23 — Avatar store mini-games
+
+- The store lets players choose a mini-game from a list with XP rules or watch a random 15-second illustrated ad. Games start at zero, have no timer or XP cap and allow claiming after the first point. Ads still pay 20 XP.
+- Plus Ones speeds up continuously and pays 1 XP for every five guests added. Brickfast pays 1 XP per brick and 10 more when a board clears, rotating through six formations. Fossil Fuel pays 1 XP per jump. A rock ends the run and players can retry with their earned XP intact.
+- The picker and game header show the player’s best single run in XP. Personal bests sync across devices when rewards are claimed. Fossil Fuel retries keep claimable XP but start a new record attempt.
+- The service replays moves before crediting spendable XP. Ads and games leave lifetime XP, levels, daily scores and rankings unchanged. A lost response can be retried without awarding XP twice. See `docs/avatar-store/README.md`.
+
 ## December 23 — Avatar collection expansion
 
 - Added 12 Common, 10 Uncommon, 7 Rare and 2 Legendary avatars plus three unique bonuses. The regular set now has 83 designs. Each new regular design can also appear shiny.

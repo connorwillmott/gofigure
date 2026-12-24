@@ -248,12 +248,13 @@ function play(root,stop,complete){
     if(elapsed>=punchAt)root.classList.add('tagged');
   },complete);
 }
-function receipt(balance){
+function receipt(balance,amount=bonus,summary=''){
   return `<section class="receipt"><div class="medal" aria-hidden="true">
       <svg viewBox="0 0 160 116" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="3">
       <g class="rays"><path d="M19 53H4m18-16L9 29m30-8-9-13m-8 70L9 85m28 9-8 12M141 53h15m-18-16 13-8m-30-8 9-13m8 70 13 7m-28 9 8 12"/></g>
       <g class="coin"><circle cx="80" cy="57" r="46" fill="var(--accent)"/><circle cx="80" cy="57" r="39" stroke-width="1.5"/><text fill="currentColor" stroke="none" font-size="34" font-weight="900" x="80" y="69" text-anchor="middle">XP</text></g></svg>
-      </div><h2 tabindex="-1">+${bonus} XP</h2>
+      </div><h2 tabindex="-1">+${amount} XP</h2>
+    ${summary?`<p class="summary">${summary}</p>`:''}
     <p>You have <b>${balance} XP</b> to spend.</p>
     <button class="store-primary" data-view="shop">Back to store</button></section>`;
 }
