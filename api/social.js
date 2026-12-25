@@ -1,3 +1,4 @@
+const prize=require('../lib/social/private-prize');
 const crypto=require('node:crypto');
 const games=require('../dist/games'),{build}=require('../lib/leaderboard'),{release}=require('../lib/social/catalog'),{grade}=require('../lib/social/scorer'),{service}=require('../lib/social/service');
 const achievements=require('../dist/achievements');
@@ -30,6 +31,16 @@ function createHandler({env=process.env,backend=service,now=()=>new Date(),catal
    if(origin&&!allowed.includes(origin))fail('Request not allowed.',403);
    if(!['GET','POST','PATCH','DELETE'].includes(req.method))fail('Method not allowed.',405);
    const earlyQuery=new URL(req.url,'http://localhost').searchParams;
+   if(earlyQuery.get('action')==='equipped-art'&&req.method==='GET'){
+    if(!prize.enabled(env))fail('Not found.',404);
+    // An absent RPC during rollout is indistinguishable from no equipped image.
+    let png;
+    try{png=prize.decode(await backend(env).prizePicture(null));}catch{}
+
+    if(!png)fail('Not found.',404);
+    res.setHeader('Content-Type','image/png');
+    res.setHeader('Content-Length',png.length);res.end(png);return;
+   }
    if(earlyQuery.get('action')==='world-leaderboard'&&req.method==='GET'){
     const game=earlyQuery.get('game')||'all',day=earlyQuery.get('day')||'today';if(!['today','yesterday'].includes(day)&&!(/^[0-7]$/.test(day)))fail('Invalid day.');if(!['all','country','pop','history','nature','nfl','mlb'].includes(game))fail('Invalid filter.');
     const api=backend(env),bearer=/^Bearer ([^\s]+)$/.exec(req.headers.authorization||'')?.[1];
@@ -38,7 +49,7 @@ function createHandler({env=process.env,backend=service,now=()=>new Date(),catal
     const daysAgo=day==='today'?0:day==='yesterday'?1:Number(day),date=new Date(Date.parse(today+'T12:00:00Z')-daysAgo*86400000).toISOString().slice(0,10);
     if(daysAgo===0)for(const definition of games.definitions){if(game!=='all'&&game!==definition.id)continue;let r;try{r=catalog(definition.id,today);}catch{continue;}await api.publish(r);}
     const result=await withAvatars(api,viewer,await levels(api,viewer,await api.worldLeaderboard(viewer,date,game)));
-    if(!viewer)res.setHeader('Cache-Control','public, max-age=0, s-maxage=30, stale-while-revalidate=30');
+    if(!viewer&&!result.rows?.some(row=>row.avatar?.prize))res.setHeader('Cache-Control','public, max-age=0, s-maxage=30, stale-while-revalidate=30');
     res.statusCode=200;res.end(JSON.stringify(result));return;
    }
    const token=/^Bearer ([^\s]+)$/.exec(req.headers.authorization||'')?.[1];if(!token||token.length>8192)fail('Please sign in.',401);
@@ -68,12 +79,17 @@ function createHandler({env=process.env,backend=service,now=()=>new Date(),catal
     const operation={'avatar-store':'state','avatar-store-quote':'quote','avatar-store-purchase':'purchase','avatar-store-equip':'equip'}[action];
     if(req.method!==(operation==='state'?'GET':'POST'))fail('Method not allowed.',405);
     const choice=operation==='state'?null:require('../lib/social/avatar-store').input(operation,data);
+    if(operation==='equip'&&choice.id===prize.id&&!prize.enabled(env))fail('Not found.',404);
     // Refresh through the existing verified profile calculation, never browser XP.
     // A receipt retry can then return the old drop with the current wallet balance.
     const settings=await api.players(user.id,'settings');
     const raw=await api.players(user.id,'profile',{id:settings.playerId});
     await api.players(user.id,'experience',{id:settings.playerId,xp:players.experience(raw.stats,raw.earned).xp});
     result=operation==='state'?await api.avatarStoreState(user.id):operation==='quote'?await api.avatarStoreQuote(user.id,choice):operation==='purchase'?await api.avatarStorePurchase(user.id,choice):await api.saveStoreAvatar(user.id,choice);
+    if(operation==='state'&&result.gifts?.includes(prize.id)){
+     if(prize.enabled(env))result.privateGift=await prize.artwork(api,user.id);
+     else result.gifts=result.gifts.filter(id=>id!==prize.id);
+    }
    }else if(action==='avatar'&&['GET','POST'].includes(req.method)){
     result=req.method==='GET'?await api.avatarSettings(user.id):await api.saveAvatar(user.id,require('../lib/social/avatars').input(data));
    }else if(action==='avatar-notice'&&['GET','POST'].includes(req.method)){
@@ -116,6 +132,14 @@ function createHandler({env=process.env,backend=service,now=()=>new Date(),catal
      api.podiumRewards?.(user.id).catch(()=>[]) // A rollout/outage must not hide achievement notices.
     ]);
     result={...stats,unseen,...podiumRewards&&{podiumRewards}};
+    if(prize.enabled(env)&&api.privatePrize&&env.GOFIGURE_AVATAR_STORE_ENABLED==='true'){
+     try{
+      const notice=await api.privatePrize(user.id);
+      if(notice?.id===prize.id&&typeof notice.heading==='string'&&notice.heading.trim()&&notice.heading.length<=100){
+       result.privatePrize={heading:notice.heading,using:notice.using===true,version:notice.version,...await prize.artwork(api,user.id)};
+      }
+     }catch{/* Retry on the next visit without losing podium or achievement notices. */}
+    }
     if(api.achievementRarity)try{const snapshot=await api.achievementRarity(user.id,null,achievements.unlockIds(stats));result.rarity=players.raritySnapshot(snapshot,players.visibleIds(stats));}catch{/* Keep badges usable while rarity is unavailable. */}
    }else if(action==='achievement-activity'&&req.method==='POST'){
     if(!['score-revisit','leaderboard-check','answer-review'].includes(data.kind))fail('Invalid activity.');
@@ -128,6 +152,10 @@ function createHandler({env=process.env,backend=service,now=()=>new Date(),catal
      releaseId=data.game+':'+data.date;
     }
     result=await api.achievementActivity(user.id,data.kind,releaseId,data.round);
+   }else if(action==='acknowledge-prize'&&req.method==='POST'){
+    if(!prize.enabled(env))fail('Not found.',404);
+    await api.privatePrize(user.id,true);
+    result={ok:true};
    }else if(action==='achievement-notices'&&req.method==='PATCH'){
     if(!Array.isArray(data.ids)||data.ids.length>128||!data.ids.every(id=>typeof id==='string'&&!!achievements.lookup(id)))fail('Invalid achievements.');
     if(data.podiumDays!==undefined&&(!Array.isArray(data.podiumDays)||data.podiumDays.length>20||!data.podiumDays.every(day=>typeof day==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(day)&&Number.isFinite(Date.parse(day+'T12:00:00Z'))&&new Date(day+'T12:00:00Z').toISOString().slice(0,10)===day&&day<today)))fail('Invalid reward dates.');

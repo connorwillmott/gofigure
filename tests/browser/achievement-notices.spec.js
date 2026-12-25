@@ -1,8 +1,8 @@
 const{test,expect}=require('@playwright/test');
-async function fixture(page,{pending=['hat-trick'],active=false,firstCheckGate=null,rarity,podium=[],onPodiumAck=()=>{}}={}){
+async function fixture(page,{pending=['hat-trick'],active=false,privatePrize=null,firstCheckGate=null,rarity,podium=[],onPodiumAck=()=>{}}={}){
  let unread=[...pending],rewards=[...podium],acks=[],checks=0;const errors=[];page.on('pageerror',e=>errors.push(e.message));
  await page.route('**/notice-test/',r=>r.fulfill({contentType:'text/html',body:`<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="/game-menu.css"><link rel="stylesheet" href="/achievements.css"><body class="game-hub"><header class="hub-mast hub-shell"><a class="hub-brand" href="/">Go Figure</a></header><main class="hub-shell" ${active?'id="game"':''}><h1>${active?'Round 4 of 5':'Today’s games'}</h1><button id="finish" style="min-height:44px" onclick="this.parentElement.innerHTML='<section class=results><h2>39 / 60</h2></section>'">See score</button></main><script>window.__events=[];window.__listeners=[];window.GoFigureAnalytics={track:(...args)=>__events.push(args)};window.GoFigureSocial={enabled:true,ready:Promise.resolve(),user:{id:'fixture'},subscribe:fn=>__listeners.push(fn),api:async(action,options={})=>{const r=await fetch('/api/social?action='+action,{method:options.method||'GET',body:options.data?JSON.stringify(options.data):undefined});if(!r.ok)throw Error('offline');return r.json()}};window.__emit=e=>__listeners.forEach(fn=>fn(e));</script><script src="/achievements.js" defer></script><script src="/achievement-notices.js" defer></script>`}));
- await page.route('**/api/social?*',async r=>{const action=new URL(r.request().url()).searchParams.get('action');if(action==='achievement-notices'){const {ids,podiumDays=[]}=r.request().postDataJSON();acks.push(ids);if(podiumDays.length){onPodiumAck(podiumDays);rewards=rewards.filter(item=>!podiumDays.includes(item.day));}unread=unread.filter(id=>!ids.includes(id));return r.fulfill({json:{unseen:unread}});}const snapshot=[...unread];checks++;if(firstCheckGate&&checks===1)await firstCheckGate;return r.fulfill({json:{wins:3,unseen:snapshot,podiumRewards:rewards,...(rarity?{rarity}:{})}});});
+ await page.route('**/api/social?*',async r=>{const action=new URL(r.request().url()).searchParams.get('action');if(action==='acknowledge-prize'){privatePrize=null;return r.fulfill({json:{ok:true}});}if(action==='achievement-notices'){const {ids,podiumDays=[]}=r.request().postDataJSON();acks.push(ids);if(podiumDays.length){onPodiumAck(podiumDays);rewards=rewards.filter(item=>!podiumDays.includes(item.day));}unread=unread.filter(id=>!ids.includes(id));return r.fulfill({json:{unseen:unread}});}const snapshot=[...unread];checks++;if(firstCheckGate&&checks===1)await firstCheckGate;return r.fulfill({json:{wins:3,unseen:snapshot,privatePrize,podiumRewards:rewards,...(rarity?{rarity}:{})}});});
  await page.goto('/notice-test/');return {acks,errors,get checks(){return checks;},setPending:ids=>unread=ids};
 }
 for(const width of [320,390,1280])for(const batch of [false,true])test(`first ever 60/60 has its own celebration at ${width}px, batch=${batch}`,async({page})=>{
@@ -114,4 +114,25 @@ test('a nonwinner does not get a podium modal',async({page})=>{
  await page.waitForTimeout(700);
  await expect(page.locator('dialog[open]')).toHaveCount(0);
  expect(f.acks).toEqual([]);
+});
+
+test('an earned picture waits for the game, then yields to podium and badge notices',async({page})=>{
+ await page.setViewportSize({width:320,height:640});
+ await page.emulateMedia({reducedMotion:'reduce'});
+ const privatePrize={heading:'Winner',name:'Example',picture:'data:image/png;base64,'};
+ const f=await fixture(page,{active:true,privatePrize,podium:[{day:new Date(Date.now()-86400000).toISOString().slice(0,10),rank:1,xp:500}]});
+ await expect.poll(()=>f.checks).toBeGreaterThan(0);
+ await page.waitForTimeout(850);
+ const visible=page.locator('dialog[open]');
+ await expect(visible).toHaveCount(0);
+ await page.locator('#finish').click();
+ await expect(visible).toHaveCount(1);
+ await expect(visible).toContainText('Winner');
+ expect(await visible.evaluate(d=>d.scrollWidth<=d.clientWidth&&d.scrollHeight<=d.clientHeight)).toBe(true);
+ await page.keyboard.press('Escape');
+ await expect(visible).toHaveCount(1);
+ await expect(visible).toContainText('+500 XP');
+ await visible.getByRole('button',{name:'Nice!'}).click();
+ await expect(visible).toHaveCount(1);
+ await expect(visible).toContainText('Hat Trick');
 });

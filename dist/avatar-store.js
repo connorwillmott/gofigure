@@ -55,7 +55,7 @@
   const note=pull?pullLabel(pull):'';
   const count=copies>1?'<b class="store-count">×'+fmt(copies)+'</b>':'';
   const using=state.avatar?.kind==='preset'&&state.avatar.id===p.id&&!!state.avatar.shiny===shiny;
-  return `<button class="store-tile" aria-description="${note?note+' · ':''}${copies>1?fmt(copies)+' copies · ':''}${p.tier||'Free'} · ${!owned?'Locked':using?'Using':'Available'}" data-equip="${esc(p.id)}" data-shiny="${shiny}" ${!owned||busy||reveal?'disabled':''} aria-pressed="${using}" aria-label="${esc(p.name)}${shiny?' · Shiny':''}${using?' · Using':''}">${av.render({kind:'preset',id:p.id,...shiny?{shiny:true}:{}},state.name)}<span>${esc(p.name)}${count}</span>${av.rarityBadge(p)}${note?'<small class="pull-note">'+(shiny?'✦ ':'')+note+'</small>':shiny?'<small>✦ Shiny</small>':''}<small>${using?'Using':!owned?'Locked':view==='results'?'Use avatar':'Use'}</small></button>`;
+  return `<button class="store-tile" aria-description="${note?note+' · ':''}${copies>1?fmt(copies)+' copies · ':''}${p.tier||'Free'} · ${!owned?'Locked':using?'Using':'Available'}" data-equip="${esc(p.id)}" data-shiny="${shiny}" ${!owned||busy||reveal?'disabled':''} aria-pressed="${using}" aria-label="${esc(p.name)}${shiny?' · Shiny':''}${using?' · Using':''}">${av.render({kind:'preset',id:p.id,prize:p.picture?p:undefined,...shiny?{shiny:true}:{}},state.name)}<span>${esc(p.name)}${count}</span>${av.rarityBadge(p)}${note?'<small class="pull-note">'+(shiny?'✦ ':'')+note+'</small>':shiny?'<small>✦ Shiny</small>':''}<small>${using?'Using':!owned?'Locked':view==='results'?'Use avatar':'Use'}</small></button>`;
  }
  function go(next){if(next==='collection'&&view!=='collection')track('avatar_collection_viewed',{from:view});clearTimeout(timer);view=next;message='';history.pushState(null,'',next==='collection'?'#collection':next==='shop'?location.pathname:'#'+next);render();scrollTo(0,0);host.querySelector('h2')?.focus({preventScroll:true});}
  // Spots run in place. The store wallet is updated only from a server receipt.
@@ -233,6 +233,8 @@
   }else if(view==='collection'){
    html+='<h2 tabindex="-1">Your collection</h2><p>Choose an avatar to use on the leaderboard.</p>'+alert+progress();
    const gifts=av.gifts.filter(p=>state.gifts?.includes(p.id));
+   const special=av.gift(state.privateGift);
+   if(special&&state.gifts?.includes(special.id))gifts.push(special);
    if(gifts.length)html+='<h3>One of one</h3><div class="store-grid">'+gifts.map(p=>tile(p)).join('')+'</div>';
    const inventory=new Map(state.owned.map(item=>[item.id,item]));
    for(const tier of ['Legendary','Rare','Uncommon','Common','Free']){
@@ -306,7 +308,7 @@
  }
  async function equip(id,shiny){
   if(busy)return;const account=owner;busy=true;message='';render();
-  try{const p=await social.api('avatar-store-equip',{method:'POST',data:{id,shiny,version:state.avatarVersion}});if(owner!==account||social.user?.id!==account)return;state.avatar=p.avatar;state.avatarVersion=p.version;track('store_avatar_equipped',{rarity:all.get(id)?.tier??'Free',shiny:!!shiny,from:view});message='You’re using '+all.get(id).name+(shiny?' · Shiny.':'.');window.dispatchEvent(new CustomEvent('gf-avatar-changed',{detail:p}));}
+  try{const p=await social.api('avatar-store-equip',{method:'POST',data:{id,shiny,version:state.avatarVersion}});if(owner!==account||social.user?.id!==account)return;state.avatar=p.avatar;state.avatarVersion=p.version;const item=all.get(id)||av.gift(state.privateGift);track('store_avatar_equipped',{rarity:item?.tier??'Free',shiny:!!shiny,from:view});message='You’re using '+item.name+(shiny?' · Shiny.':'.');window.dispatchEvent(new CustomEvent('gf-avatar-changed',{detail:p}));}
   catch(e){if(owner!==account||social.user?.id!==account)return;message=e.message;if(e.status===409)try{const latest=await social.api('avatar-store');if(owner!==account||social.user?.id!==account)return;state.avatar=latest.avatar;state.avatarVersion=latest.avatarVersion;}catch{}}
   finally{if(owner===account&&social.user?.id===account){busy=false;render();announce(message);host.querySelector(`[data-equip="${id}"][data-shiny="${shiny}"]`)?.focus({preventScroll:true});}}
  }
@@ -316,7 +318,7 @@
   if(!owner){host.setAttribute('aria-busy','false');host.innerHTML='<h2>Make it yours</h2><p>Sign in to collect avatars with the XP you earn by playing.</p><p><a href="/profile/">Sign in →</a></p>';return;}
   try{const snapshot=await social.api('avatar-store');if(social.user?.id!==current||request!==sequence)return;
    // Ship artwork ahead of the database without promising unreleased designs.
-   const size=new Map([[1,42],[2,52],[3,52],[4,83],[5,83]]).get(snapshot.catalogVersion);
+   const size=new Map([[1,42],[2,52],[3,52],[4,83],[5,83],[6,83]]).get(snapshot.catalogVersion);
    packPresets=av.packPresets.slice(0,size);
    if(!size||packPresets.length!==size)throw Error('New avatars are available. Refresh the store.');
    state=snapshot;pending=saved(owner);view=location.hash==='#collection'?'collection':'shop';

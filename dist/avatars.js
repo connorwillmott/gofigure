@@ -644,16 +644,25 @@
   const tier=esc(preset.tier||'Free');
   return '<span class="store-rarity '+tier+'">'+tier+'</span>';
  }
+ function gift(item){
+  if(!item||typeof item.name!=='string'||typeof item.id!=='string'||typeof item.picture!=='string')return;
+  if(item.picture!=='/api/social?action=equipped-art'&&!item.picture.startsWith('data:image/png;base64,'))return;
+  return {id:item.id,name:item.name,picture:item.picture,tier:'Exclusive'};
+ }
+ function lookup(value){
+  if(value?.kind!=='preset')return;
+  return allPresets.find(p=>p.id===value.id)||(value.prize?.id===value.id?gift(value.prize):undefined);
+ }
  function caption(value){
-  const preset=value?.kind==='preset'&&allPresets.find(p=>p.id===value.id);
+  const preset=lookup(value);
   if(!preset)return '';
   return preset.name+' · '+(preset.tier||'Free')+(packPresets.includes(preset)&&value.shiny===true?' · Shiny':'');
  }
  function render(value,name,extra=''){
   // Anchor the capitals themselves, rather than centering a font's line box.
-  const preset=value?.kind==='preset'&&allPresets.find(p=>p.id===value.id),url=value?.kind==='photo'&&photoUrl(value.url),fallback='<span class="avatar-initials"><svg class="avatar-lettering" focusable="false"><text x="50%" y="50%" dy=".35em" text-anchor="middle" fill="currentColor">'+esc(initials(name))+'</text></svg></span>';
-  return '<span class="gf-avatar '+esc(extra)+'" aria-hidden="true">'+(preset?(value.shiny===true&&packPresets.includes(preset)?shinySvg(preset):'<svg viewBox="0 0 64 64" fill="none" stroke="#2339bd" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="32" cy="32" r="32" fill="'+preset.background+'" stroke="none"/>'+preset.art+'</svg>'):url?fallback+'<img src="'+esc(url)+'" alt="" loading="lazy" referrerpolicy="no-referrer">':fallback)+'</span>';
+  const preset=lookup(value),url=value?.kind==='photo'&&photoUrl(value.url),fallback='<span class="avatar-initials"><svg class="avatar-lettering" focusable="false"><text x="50%" y="50%" dy=".35em" text-anchor="middle" fill="currentColor">'+esc(initials(name))+'</text></svg></span>';
+  return '<span class="gf-avatar '+esc(extra)+'" aria-hidden="true">'+(preset?.picture?'<img src="'+esc(preset.picture)+'" alt="">':preset?(value.shiny===true&&packPresets.includes(preset)?shinySvg(preset):'<svg viewBox="0 0 64 64" fill="none" stroke="#2339bd" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="32" cy="32" r="32" fill="'+preset.background+'" stroke="none"/>'+preset.art+'</svg>'):url?fallback+'<img src="'+esc(url)+'" alt="" loading="lazy" referrerpolicy="no-referrer">':fallback)+'</span>';
  }
  function bind(host){host.querySelectorAll('.gf-avatar img').forEach(img=>{img.onerror=()=>img.remove();if(img.complete&&!img.naturalWidth)img.remove();});}
- return {presets,packPresets,gifts,allPresets,rarityBadge,caption,initials,photoUrl,render,bind};
+ return {gift,lookup,presets,packPresets,gifts,allPresets,rarityBadge,caption,initials,photoUrl,render,bind};
 });

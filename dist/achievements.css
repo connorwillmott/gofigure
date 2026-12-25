@@ -17,3 +17,9 @@ dialog.achievement-notice{--ink:#2339bd;--paper:#fff8e7;--accent:#ffd34b;box-siz
 .achievement-notice-list .achievement-rarity{display:inline-block;font-size:11px;opacity:1}
 
 .achievement-rarity.rarity-ultra-legendary{color:var(--paper,#fff8e7);background:var(--ink,#2339bd);border-color:var(--ink,#2339bd);border-width:2px}
+
+dialog.private-award{padding:clamp(16px,4vw,26px);text-align:center}
+.private-award img{display:block;width:min(100%,248px,36dvh);aspect-ratio:1;margin:16px auto 10px;border-radius:50%;object-fit:contain}
+.private-award #private-name{font-size:20px;font-weight:800;margin:0}
+.private-award .achievement-notice-done[hidden]{display:none}
+.private-award h2{text-wrap:balance}

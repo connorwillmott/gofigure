@@ -1,11 +1,11 @@
 /* Own-account celebrations only. Nothing is added to scores or public shares. */
 (()=>{
  const social=window.GoFigureSocial,awards=window.GoFigureAchievements;if(!social?.enabled||!awards||window.GoFigureUrlContext?.reviewMode)return;
- let inFlight=null,queued=[],podium=[],dialog=null,timer=0,lastCheck=0,owner=null,recheck=false;
- window.GoFigureAchievementNotices={get busy(){return !!inFlight||queued.length>0||podium.length>0||!!dialog;}};
+ let inFlight=null,queued=[],podium=[],prize=null,dialog=null,timer=0,lastCheck=0,owner=null,recheck=false;
+ window.GoFigureAchievementNotices={get busy(){return !!inFlight||queued.length>0||!!prize||podium.length>0||!!dialog;}};
  const known=ids=>awards.notices(ids);
  const track=(event,extra={})=>window.GoFigureAnalytics?.track(event,extra);
- function clear(){clearTimeout(timer);queued=[];podium=[];dialog?.remove();dialog=null;owner=null;}
+ function clear(){clearTimeout(timer);queued=[];podium=[];prize=null;dialog?.remove();dialog=null;owner=null;}
  function eligible(){
   if(document.hidden||document.querySelector('.leaderboard-expanded,.leaderboard-score-toggle[aria-expanded=true]')||document.querySelector('dialog[open]')||[...document.querySelectorAll('.leaderboard-component')].some(el=>el.shadowRoot?.querySelector('dialog[open]')))return false;
   let focused=document.activeElement;while(focused?.shadowRoot?.activeElement)focused=focused.shadowRoot.activeElement;if(focused?.matches('input,textarea,select,[contenteditable]:not([contenteditable=false])'))return false;
@@ -41,9 +41,55 @@
   current.addEventListener('cancel',event=>{event.preventDefault();acknowledge({close:true});});
   current.showModal();done.focus({preventScroll:true});track('podium_xp_notice_shown',{award_count:batch.length});
  }
+ function showPrize(){
+  const award=prize,account=owner,previous=document.activeElement;
+  const current=document.createElement('dialog');
+  dialog=current;
+  current.className='achievement-notice private-award';
+  current.setAttribute('aria-labelledby','private-heading');
+  current.setAttribute('aria-describedby','private-name');
+  current.innerHTML='<p class="achievement-notice-eyebrow">Exclusive · 1 of 1</p><h2 id="private-heading"></h2><img alt=""><p id="private-name"></p><div class="achievement-notice-status" role="status"></div><div class="achievement-notice-actions"><button type="button" class="achievement-notice-done">Equip</button><button type="button" class="achievement-notice-view">Not now</button></div>';
+  current.querySelector('h2').textContent=award.heading;
+  current.querySelector('#private-name').textContent=award.name;
+  current.querySelector('img').src=award.picture;
+  const [equip,dismiss]=current.querySelectorAll('button');
+  const active=()=>dialog===current&&social.user?.id===account;
+  let saving=false;
+  if(award.using){equip.hidden=true;dismiss.textContent='Done';}
+  async function finish(use){
+   if(saving||!active())return;
+   saving=true;equip.disabled=dismiss.disabled=true;
+   try{
+    if(use&&!award.using){
+     const updated=await social.api('avatar-store-equip',{method:'POST',data:{id:award.id,shiny:false,version:award.version}});
+     if(!active())return;
+     award.using=true;equip.hidden=true;dismiss.textContent='Done';
+     window.dispatchEvent(new CustomEvent('gf-avatar-changed',{detail:updated}));
+     if(!active())return;
+    }
+    await social.api('acknowledge-prize',{method:'POST',data:{}});
+    if(!active())return;
+    prize=null;current.close();current.remove();dialog=null;
+    if(previous?.isConnected)previous.focus({preventScroll:true});
+    show();
+   }catch(error){
+    if(!active())return;
+    saving=false;equip.disabled=dismiss.disabled=false;
+    current.querySelector('[role=status]').textContent=award.using?'Equipped. Try dismissing again.':error.message||'Try again.';
+    if(!use){
+     // Offline dismissal must never trap someone in a modal. Retry on a later visit.
+     prize=null;current.close();current.remove();dialog=null;show();
+    }
+   }
+  }
+  equip.onclick=()=>finish(true);dismiss.onclick=()=>finish(false);
+  current.oncancel=e=>{e.preventDefault();finish(false);};
+  document.body.append(current);current.showModal();(award.using?dismiss:equip).focus({preventScroll:true});
+ }
  function show(){
-  clearTimeout(timer);if((!queued.length&&!podium.length)||dialog)return;if(social.user?.id!==owner){clear();return;}
+  clearTimeout(timer);if((!prize&&!queued.length&&!podium.length)||dialog)return;if(social.user?.id!==owner){clear();return;}
   if(!eligible()){timer=setTimeout(show,700);return;}
+  if(prize){showPrize();return;}
   if(podium.length){showPodium();return;}
   const batch=queued;queued=[];const single=batch.length===1,exclusive=batch.find(a=>a.exclusive),globalOnly=batch.every(a=>a.group==='global'),previous=document.activeElement;
   dialog=document.createElement('dialog');dialog.className='achievement-notice';dialog.setAttribute('aria-labelledby','new-achievement-title');dialog.setAttribute('aria-describedby','new-achievement-description');
@@ -62,7 +108,7 @@
  }
  async function check({delay=400,force=false}={}){
   await social.ready;if(!social.user){clear();return;}if(inFlight){if(force)recheck=true;return;}if(dialog)return;if(!force&&Date.now()-lastCheck<60000)return;lastCheck=Date.now();const user=social.user.id;owner=user;
-  inFlight=(async()=>{try{const result=await social.api('achievements');if(social.user?.id!==user)return;podium=rewards(result.podiumRewards);queued=known(result.unseen).map(a=>({...a,rarity:result.rarity}));if(queued.length)window.dispatchEvent(new CustomEvent('gf-achievements-earned',{detail:queued}));if(queued.length||podium.length){clearTimeout(timer);timer=setTimeout(show,delay);}}catch{/* Offline/service failures retry on the next visit or focus. */}finally{inFlight=null;if(recheck){recheck=false;check({delay:1400,force:true});}}})();return inFlight;
+  inFlight=(async()=>{try{const result=await social.api('achievements');if(social.user?.id!==user)return;prize=result.privatePrize?.picture?.startsWith('data:image/png;base64,')?result.privatePrize:null;podium=rewards(result.podiumRewards);queued=known(result.unseen).map(a=>({...a,rarity:result.rarity}));if(queued.length)window.dispatchEvent(new CustomEvent('gf-achievements-earned',{detail:queued}));if(prize||queued.length||podium.length){clearTimeout(timer);timer=setTimeout(show,delay);}}catch{/* Offline/service failures retry on the next visit or focus. */}finally{inFlight=null;if(recheck){recheck=false;check({delay:1400,force:true});}}})();return inFlight;
  }
  social.subscribe(event=>{if(event?.type==='result_saved'&&event.status==='accepted'||event?.type==='achievement_activity')check({delay:1400,force:true});else if(!event){clear();lastCheck=0;check({force:true});}else if(owner&&social.user?.id!==owner)clear();});
  window.addEventListener('gf-store-reward',()=>check({delay:650,force:true}));
