@@ -17,3 +17,21 @@ test('past-day Global medals use the real final tied rank and keep numeric ranks
  for(const change of [{day:'today'},{scope:'friends'},{data:{start:'2026-12-16',end:'2026-12-16'}},{data:{start:'2026-12-14',end:'2026-12-15'}}])assert.equal(scores.rank({rank:1,played:4},{...view,...change}),'1');
  assert.equal(scores.rank({rank:1,played:0},view),'1');assert.equal(scores.rank({rank:4,played:4},view),'4');assert.equal(scores.rank({rank:'<img>'},view),'&lt;img&gt;');
 });
+
+test('Global daily icons follow the displayed date and tied ranks',()=>{
+ const date='2026-12-25',view={scope:'world',data:{start:date,end:date}};
+ const render=(rank,options={},played=4)=>scores.rank({rank,played},{...view,...options});
+ for(const day of ['today','yesterday','7']){
+  const icons=[1,2,2,4].map(rank=>render(rank,{day})).join('');
+  assert.match(icons,/🎅/);assert.equal(icons.match(/🧝/gu).length,2);assert.doesNotMatch(icons,/🛷/);
+  assert.match(render(3,{day}),/🛷/);
+ }
+ assert.equal(render(1,{scope:'friends'}),'1');
+ assert.equal(render(1,{data:{start:'2026-12-19',end:date}}),'1');
+ assert.equal(render(1,{},0),'1');assert.equal(render(4),'4');
+ for(const other of ['2026-12-24','2026-12-26','2027-12-25']){
+  const data={start:other,end:other};
+  assert.equal(render(1,{data,today:other}),'1');
+  assert.match(render(1,{data,day:'yesterday',today:'2028-01-01'}),/Gold medal/);
+ }
+});
