@@ -13,7 +13,13 @@
  function rank(row,{scope='friends',day='today',data={},today=new Intl.DateTimeFormat('en-CA',{timeZone:'America/Los_Angeles',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date())}={}){
   const value=esc(row.rank??'—'),place=row.rank;
   const final=scope==='world'&&['yesterday','2','3','4','5','6','7'].includes(day)&&data.start===data.end&&/^\d{4}-\d{2}-\d{2}$/.test(data.end||'')&&data.end<today;
-  if(!final||!Number.isInteger(place)||place<1||place>3||!(row.played>0))return value;
+  if(!Number.isInteger(place)||place<1||place>3||!(row.played>0))return value;
+  // The displayed Global day can differ from the device's calendar date.
+  if(scope==='world'&&data.start==='2026-12-25'&&data.end===data.start){
+   const [icon,name]=[['🎅','Santa'],['🧝','Elf'],['🛷','Sleigh']][place-1];
+   return '<span class="leaderboard-podium-rank" role="img" aria-label="Rank '+value+', '+name+'"><span class="leaderboard-podium-number">'+value+'</span><span aria-hidden="true">'+icon+'</span></span>';
+  }
+  if(!final)return value;
   const label=['','Gold','Silver','Bronze'][place],fill=['','#ffd34b','#c6ccd7','#d7a16c'][place];
   return '<span class="leaderboard-podium-rank"><span class="leaderboard-podium-number">'+value+'</span><svg class="leaderboard-podium-medal" viewBox="0 0 20 24" role="img" aria-label="'+label+' medal"><path d="M4 1h5l4 9-5 2zM11 1h5l-4 11-5-2z" fill="var(--paper)" stroke="currentColor" stroke-width="1.1" stroke-linejoin="round"/><circle cx="10" cy="15" r="7" fill="'+fill+'" stroke="currentColor" stroke-width="1.1"/><path d="m10 11 1.05 2.2 2.45.35-1.75 1.7.4 2.4L10 16.5l-2.15 1.15.4-2.4-1.75-1.7 2.45-.35Z" fill="currentColor"/></svg></span>';
  }
