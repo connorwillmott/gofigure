@@ -50,11 +50,13 @@
      const tier=document.createElement('small');tier.textContent=(item.tier||'Free')+(item.shiny?' · Shiny':'');
      b.setAttribute('aria-description',item.tier||'Free');b.append(tier);
     }
-    b.onclick=()=>{fileSequence++;choice={kind:item.kind,...item.kind==='preset'&&{id:item.id,...(item.shiny?{shiny:true}:{})}};crop.hidden=true;preview();note.textContent='';save.disabled=false;};grid.append(b);}
+    b.onclick=()=>{fileSequence++;choice={kind:item.kind,...item.kind==='preset'&&{id:item.id,...(item.prize?{prize:item.prize}:{}),...(item.shiny?{shiny:true}:{})}};crop.hidden=true;preview();note.textContent='';save.disabled=false;};grid.append(b);}
    for(const item of options)add(item);mark();save.disabled=false;note.textContent='';
    if(window.GoFigureSocialConfig?.avatarStoreEnabled){
     const link=document.createElement('a');link.href='/profile/store/#collection';link.className='avatar-store-collection-link';link.textContent='Your collection →';grid.before(link);
     social.api('avatar-store').then(store=>{if(!d.isConnected||social.user?.id!==owner)return;
+     const special=avatars.gift(store.privateGift);
+     if(special&&store.gifts?.includes(special.id))add({...special,prize:special,kind:'preset'});
      for(const item of avatars.gifts)if(store.gifts?.includes(item.id))add({...item,kind:'preset'});
      for(const owned of store.owned){const item=avatars.packPresets.find(p=>p.id===owned.id);if(!item)continue;add({...item,kind:'preset'});if(owned.shiny)add({...item,kind:'preset',shiny:true});}mark();
     }).catch(()=>{/* Free pictures and uploads stay usable if the store is unavailable. */});
@@ -65,7 +67,7 @@
    const payload={kind:choice.kind,version:settings.version,...choice.kind==='preset'&&{id:choice.id}};
    if(choice.kind==='photo'){if(!image){close();return;}payload.jpeg=canvas.toDataURL('image/jpeg',.85).split(',')[1];}
    saving=true;d.querySelectorAll('button,input').forEach(b=>b.disabled=true);note.textContent='Saving…';
-   try{const packed=choice.kind==='preset'&&avatars.allPresets.some(p=>p.id===choice.id&&p.tier)&&window.GoFigureSocialConfig?.avatarStoreEnabled;
+   try{const packed=choice.kind==='preset'&&avatars.lookup(choice)?.tier&&window.GoFigureSocialConfig?.avatarStoreEnabled;
     const result=await social.api(packed?'avatar-store-equip':'avatar',{method:'POST',data:packed?{id:choice.id,shiny:!!choice.shiny,version:settings.version}:payload});saving=false;close();if(social.user?.id===owner)window.dispatchEvent(new CustomEvent('gf-avatar-changed',{detail:result}));}
    catch(e){saving=false;d.querySelectorAll('button,input').forEach(b=>b.disabled=false);note.textContent=e.message||'Couldn’t save. Try again.';}
   };

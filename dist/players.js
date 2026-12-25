@@ -14,7 +14,7 @@
   if(!label){line?.remove();return;}
   if(!line){line=document.createElement('div');line.className='avatar-equipped';host.append(line);}
   if(!host.classList.contains('avatar-stack')){line.textContent='Avatar · '+label;return;}
-  const av=window.GoFigureAvatars,preset=av.allPresets.find(p=>p.id===value.id);
+  const av=window.GoFigureAvatars,preset=av.lookup(value);
   line.innerHTML='<span>'+esc(preset.name)+'</span>'+av.rarityBadge(preset)+
    (av.packPresets.includes(preset)&&value.shiny===true?'<small>✦ Shiny</small>':'');
  }
