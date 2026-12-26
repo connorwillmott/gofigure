@@ -248,7 +248,7 @@ async function startDailyGame() {
   save();
   show("heading", undefined, true);
 }
-const {normalize, canonicalCountry, countrySuggestions, resolveCatalogGuess, catalogGuessResult, boardSuggestionMode, boardSuggestions} = window.GoFigureText;
+const {normalize, canonicalCountry, boardPicker} = window.GoFigureText;
 const countryRegionNames = new Intl.DisplayNames(["en"],{type:"region"});
 const countryNameOverrides = {
   CN:"China", CV:"Cape Verde (Cabo Verde)", CG:"Republic of the Congo (Congo-Brazzaville)",
@@ -556,15 +556,10 @@ function boardScore(round) {
 function boardReport(puzzle, round) {
   return `You found ${(round.hits || []).length} of ${puzzle.boardLimit} ${entities} on the board.${(boardAssistsEnabled || boardContextEnabled) && round.lastMissFeedback ? ` Last guess: ${round.lastMissFeedback}` : ""}`;
 }
-function boardHasSuggestions(puzzle) {
-  return boardSuggestionMode(entityGame ? footballGuessCatalog : countryCatalog, puzzle.boardLimit, boardSuggestionSetting(puzzle)) !== "recall";
-}
-function boardSuggestionSetting(puzzle) { return expandedBoardCatalog ? "browse" : puzzle.suggestions ?? true; }
 function countryGuessView(status, remaining) {
-  const suggestions = boardHasSuggestions(puzzles[state.index]);
   return `<form id="country-guess-form" autocomplete="off">
     <div class="country-autocomplete">
-      <input aria-label="${popCulture ? "Guess an answer" : `Guess a ${entity}`}" aria-describedby="guess-help" ${suggestions ? 'aria-autocomplete="list" aria-controls="country-suggestions" aria-expanded="false" role="combobox"' : ""} name="guess"
+      <input aria-label="${popCulture ? "Guess an answer" : `Guess a ${entity}`}" aria-describedby="guess-help" aria-autocomplete="list" aria-controls="country-suggestions" aria-expanded="false" role="combobox" name="guess"
         placeholder="${popCulture ? "Guess an answer" : `Guess a ${entity}`}" maxlength="80" autocomplete="off" autocorrect="off"
         spellcheck="false" enterkeyhint="go" required>
       <ul id="country-suggestions" class="country-suggestions" role="listbox" aria-label="${popCulture ? "Answer" : playerSport ? (entity === "team" ? "Team" : "Player") : "Country"} suggestions" hidden></ul>
@@ -1011,7 +1006,9 @@ function show(focus, answerHaptic, questionTransition = false) {
     const countryGuessForm = game.querySelector("#country-guess-form");
     if (countryGuessForm) {
       const input = countryGuessForm.elements.guess;
-      const suggestions = boardHasSuggestions(puzzle);
+      const picker = boardPicker(entityGame ? footballGuessCatalog : countryCatalog, puzzle,
+        window.GoFigureAnswerCatalogs?.menuNames?.(payload,gameId));
+      let selectedName;
       const list = countryGuessForm.querySelector("#country-suggestions");
       const status = game.querySelector(".guess-status");
       const help = game.querySelector("#guess-help");
@@ -1020,13 +1017,13 @@ function show(focus, answerHaptic, questionTransition = false) {
       function closeSuggestions() {
         list.hidden = true;
         list.innerHTML = "";
-        if (suggestions) input.setAttribute("aria-expanded", "false");
-        else input.removeAttribute("aria-expanded");
+        input.setAttribute("aria-expanded", "false");
         input.removeAttribute("aria-activedescendant");
         active = -1;
       }
       function selectSuggestion(option) {
         input.value = decodeURIComponent(option.dataset.countryName);
+        selectedName = input.value;
         input.dataset.countryCode = option.dataset.countryCode;
         closeSuggestions();
         input.focus({preventScroll: true});
@@ -1044,13 +1041,14 @@ function show(focus, answerHaptic, questionTransition = false) {
 
       countryGuessForm.onsubmit = event => {
         event.preventDefault();
-        const resolution = catalogGuessResult(input.value, entityGame ? footballGuessCatalog : countryCatalog, puzzle.askForDetail);
+        const resolution = picker.resolve(input.value, selectedName === input.value);
+        selectedName = undefined;
         const entry = resolution.entry;
         if (!entry) {
           analytics.track("picker_submission_rejected", {...questionProperties(puzzle, round), reason: resolution.reason, guesses_used: round.guesses.length});
           input.dispatchEvent(new Event("input", {bubbles: true}));
           status.textContent = resolution.reason === "clarification" ? "Be more specific. No guess used." : resolution.reason === "ambiguous" ? "More than one name matches. Add more of the name. No guess used."
-            : puzzle.boardCandidates ? `Choose one of the ${entities} listed for this round. No guess used.` : !suggestions ? "Type a full answer or try another spelling. No guess used." : list.children.length ? "Choose a name from the list. No guess used." : "We couldn’t find that name. Try another spelling. No guess used.";
+            : puzzle.boardCandidates ? `Choose one of the ${entities} listed for this round. No guess used.` : list.children.length ? "Choose a name from the list. No guess used." : "We couldn’t find that name. Try another spelling. No guess used.";
           input.focus({preventScroll: true});
           return;
         }
@@ -1074,7 +1072,7 @@ function show(focus, answerHaptic, questionTransition = false) {
           return;
         }
         const matchesRow = row => (code && countryCodeFromFlag(row[0]) === code) || (entityGame ? footballGuessKey(row[1]) : canonicalCountry(row[1])) === canonicalGuess;
-        const hitIndex = puzzle.rows.findIndex(matchesRow);
+        const hitIndex = entry.menuOnly ? -1 : puzzle.rows.findIndex(matchesRow);
         const onBoard = hitIndex >= 0 && hitIndex < puzzle.boardLimit;
         round.socialGuesses ||= [];
         round.socialGuesses.push(hitIndex >= 0 ? hitIndex : `miss-${round.guesses.length}`);
@@ -1114,8 +1112,8 @@ function show(focus, answerHaptic, questionTransition = false) {
       input.addEventListener("focus", () => requestAnimationFrame(keepCountryGuessVisible));
       input.addEventListener("input", () => {
         delete input.dataset.countryCode;
-        if (!suggestions) { closeSuggestions(); return; }
-        const matches = boardSuggestions(input.value, entityGame ? footballGuessCatalog : countryCatalog, puzzle.boardLimit, boardSuggestionSetting(puzzle), puzzle.askForDetail);
+        selectedName = undefined;
+        const matches = picker.suggest(input.value);
         list.innerHTML = matches.map((country, index) => `<li id="country-suggestion-${index}" role="option" aria-selected="false" data-country-suggestion="${index}" data-country-code="${country.code}" data-country-name="${encodeURIComponent(country.name)}"><span aria-hidden="true">${country.flag}</span> ${country.name}</li>`).join("");
         list.hidden = matches.length === 0;
         input.setAttribute("aria-expanded", String(matches.length > 0));
