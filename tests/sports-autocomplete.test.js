@@ -39,3 +39,19 @@ test('Ancient Greece browses only its published event list without changing save
  assert.equal(answers.enabled({...p,id:'another-edition'},'history'),false);
  assert.equal(fingerprint(p,'history'),hash);
 });
+
+test('Dec 26 History searches only published guesses, including aliases and off-board names',()=>{
+ const p=release('history','2026-12-26').payload,hash=fingerprint(p,'history');
+ const q=p.questions[4],catalog=pool(p,'history');
+ assert.equal(p.id,'CURATED-HISTORY-002');
+ assert.equal(answers.enabled(p,'history'),true);
+ assert.deepEqual(catalog.map(x=>x.name),p.guessNames);
+ assert.equal(catalog.length-q.rows.length,8);
+ assert.deepEqual(text.boardSuggestions('',catalog,q.boardLimit,'browse'),[]);
+ for(const item of catalog){
+  for(const term of [item.name,...item.aliases]){
+   assert.ok(text.boardSuggestions(term,catalog,q.boardLimit,'browse').some(x=>x.name===item.name));
+  }
+ }
+ assert.equal(fingerprint(p,'history'),hash);
+});
