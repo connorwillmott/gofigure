@@ -29,7 +29,7 @@ async function demoBackend({avatarStore=false}={}){
  const storage={from:()=>({list:async(prefix,{limit=100,offset=0}={})=>({data:[...photos.keys()].filter(k=>k.startsWith(prefix+'/')).slice(offset,offset+limit).map(k=>({name:k.slice(prefix.length+1)}))}),upload:async(key,bytes)=>{photos.set(key,bytes);return {};},remove:async(keys)=>{for(const key of keys)photos.delete(key);return {};},createSignedUrls:async keys=>({data:keys.map(key=>({path:key,signedUrl:'/demo-avatars/'+key}))})})};
  const avatars=require('../lib/social/avatars').avatarService({rpc,storage});
  if(avatarStore){
-  await db.exec('update gf_private.avatar_store_settings set purchases_enabled=true');
+  await db.exec('update gf_private.avatar_store_settings set purchases_enabled=true,market_enabled=true');
   await db.query("insert into gf_private.avatar_gifts(avatar_id,user_id)values('stinky',$1)",[B]);
   await db.query('insert into gf_private.player_experience(user_id,xp)values($1,1080)on conflict(user_id)do update set xp=1080',[A]);
   // A fictional, disclosed shiny fixture for visual review; no production roll

@@ -3,6 +3,7 @@ const {input,avatarStoreService}=require('../lib/social/avatar-store'),{createHa
 const actor='10000000-0000-4000-8000-000000000001',player='20000000-0000-4000-8000-000000000001',qid='30000000-0000-4000-8000-000000000001';
 function setup(enabled=true){const calls=[],api={user:async token=>{if(token!=='fixture')throw Object.assign(Error('Please sign in.'),{status:401});return {id:actor};},
  players:async(id,action,data)=>{calls.push({kind:'players',id,action,data});return action==='settings'?{playerId:player}:action==='profile'?{stats:{},earned:[]}:{};},
+ marketTrade:async(id,d)=>(calls.push({kind:'trade',id,d}),{receipt:d.request}),
  avatarStoreSpot:async(id,claim)=>(calls.push({kind:'spot',id,claim}),{}),
  avatarStoreState:async id=>(calls.push({kind:'state',id}),{wallet:{earned:0,spent:0,available:0}}),
  avatarStoreQuote:async(id,data)=>(calls.push({kind:'quote',id,data}),{id:qid,cost:80}),
@@ -22,7 +23,7 @@ test('store requests accept intent only, including no boost, price, drops or bro
  for(const data of [{id:'disco-otter',shiny:'true',version:0},{id:'no-such-avatar',shiny:false,version:0},{id:'good-egg',shiny:false,version:-1}])assert.throws(()=>input('equip',data));
 });
 test('authentication, allowed origins, methods and the off switch guard every store action',async()=>{
- for(const action of ['avatar-store','avatar-store-quote','avatar-store-purchase','avatar-store-equip','avatar-store-notice','avatar-store-visit','avatar-store-start','avatar-store-claim','avatar-game-start','avatar-game-claim']){
+ for(const action of ['avatar-market','avatar-store','avatar-store-quote','avatar-store-purchase','avatar-store-equip','avatar-store-notice','avatar-store-visit','avatar-store-start','avatar-store-claim','avatar-game-start','avatar-game-claim']){
   const f=setup();assert.equal((await f.request(action,'GET',{},{})).status,401);
   assert.equal((await f.request(action,'GET',{}, {authorization:'Bearer fixture',origin:'https://evil.invalid'})).status,403);
   assert.equal((await setup(false).request(action)).status,404);
@@ -78,4 +79,21 @@ test('spot requests accept only a start or an account-bound view ID, never bonus
  await f.request('avatar-store-start','POST');
  await f.request('avatar-store-claim','POST',{viewId:qid});
  assert.deepEqual(f.calls,[{kind:'spot',id:actor,claim:null},{kind:'spot',id:actor,claim:qid}]);
+});
+test('market requests cannot specify actors, payouts, variants or buyer prices',()=>{
+ const {marketInput}=require('../lib/social/avatar-store');
+ const quick={request:qid,action:'quick',version:1,revision:1,id:'party-bat',quantity:1};
+ for(const extra of [{actor},{price:500},{shiny:true},{id:'cool-globe'},{id:'stinky'},{quantity:0},{quantity:1.5},{action:'list'},{action:'list',price:-1}])assert.throws(()=>marketInput({...quick,...extra}));
+ assert.equal(marketInput({...quick,action:'list',price:1}).intent.price,1);
+ assert.throws(()=>marketInput({action:'buy',listing:qid,price:1,request:qid}));
+ const awards=require('../dist/achievements'),players=require('../lib/social/players');
+ for(const id of ['market-buyer','market-seller'])assert.ok(awards.lookup(id).silent);
+ assert.deepEqual(players.experience({marketBuyer:1,marketSeller:1}),players.experience({}));
+});
+test('pending trades cannot cross an account change',async()=>{
+ const f=setup(),intent={action:'cancel',listing:player,request:qid};
+ for(const expectedAccount of [undefined,player])assert.equal((await f.request('avatar-market','POST',{...intent,expectedAccount})).status,403);
+ assert.deepEqual(f.calls,[]);
+ assert.equal((await f.request('avatar-market','POST',{...intent,expectedAccount:actor})).data.receipt,qid);
+ assert.deepEqual(f.calls,[{kind:'trade',id:actor,d:{request:qid,intent:{action:'cancel',listing:player}}}]);
 });
