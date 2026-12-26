@@ -55,8 +55,8 @@
  // Individual badge symbols share the app palette and stroke weight.
  const santaHat='<path d="M28 46C30 31 40 22 52 22c10 0 17 7 18 15-6-4-11-4-15-1l5 10"/><rect x="24" y="46" width="48" height="11" rx="5.5"/><circle cx="72" cy="41" r="5"/>';
  const artwork={
-  'market-buyer':'<path d="M20 25h9l9 37h33l8-26H34M53 23v24m-9-8 9 9 9-9"/><circle cx="41" cy="74" r="4"/><circle cx="68" cy="74" r="4"/>',
-  'market-seller':'<path d="M23 49V23h26l30 30-26 26Z M42 54l8 8 14-15"/><circle cx="35" cy="35" r="4"/>',
+  'market-buyer':'<path d="M20 23h9l9 37h33l8-26H34M53 21v24m-9-8 9 9 9-9"/><circle cx="41" cy="72" r="4"/><circle cx="68" cy="72" r="4"/>',
+  'market-seller':'<path d="M22 47V21h26l30 30-26 26Z M41 52l8 8 14-15"/><circle cx="34" cy="33" r="4"/>',
   'commercial-break':'<rect x="21" y="34" width="58" height="40" rx="6"/><path d="m38 21 12 13 12-13M31 74v5m38-5v5M44 45l15 9-15 9Z"/>',
   'another-quarter':'<path d="M46 38v14m8-14v14M26 52h48l6 13v12H20V65Zm-6 13h60M32 59h7m20 0h9"/><circle cx="50" cy="30" r="9"/>',
   'lost-track':'<circle cx="50" cy="54" r="24"/><path d="M50 40v15l11 6M44 20h12m-6 0v10m17 7 6-6m-3-3 6 6"/>',
