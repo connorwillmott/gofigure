@@ -2,6 +2,10 @@
 
 Trading is off by default. The authenticated store supplies the actor, the server computes ownership, payouts and balances, and a trade is one transaction. A request UUID identifies a single intent. A retry returns its receipt. Profile locks in UUID order serialize both sides against pack openings, profile edits and other trades.
 
+## Recovery
+
+Before sending, the store saves an immutable copy of the reviewed intent in account-scoped session storage. Trading requires writable tab storage. Pending trades replace the editable form. Retry is explicit and reuses the original request and parameters. If the transaction committed, it returns its receipt without another transfer. If it never arrived, only a still-valid request can settle. Switching accounts hides the pending trade and the API verifies the expected account against the authenticated session. Reloading in the same tab preserves recovery. Closing that tab can discard the local retry record, so check fresh inventory, listings and wallet before issuing any new action. The server ledger persists.
+
 ## Economy and scope
 
 * Quick Sell retires standard copies for 10 / 15 / 20 / 25 spendable XP, ascending by tier. At 80 / 125 / 200 / 500 XP per pack, even three Legendary draws return only 75 XP. Older pulls require at least 25 XP of pack cost per item. Starter pictures, gifts, unique bonuses, direct unlocks and shiny copies have no resale value. Transfers and cancellations add no pulls. A cheap resale followed by recycling is still bounded by the original issuance. Transfers move the exact seller price from spent to bonus across wallets. No real money, level or lifetime XP change.

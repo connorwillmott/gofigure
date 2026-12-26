@@ -77,7 +77,10 @@ function createHandler({env=process.env,backend=service,now=()=>new Date(),catal
    }else if(action==='avatar-market'){
     if(env.GOFIGURE_AVATAR_STORE_ENABLED!=='true')fail('The avatar store is not open yet.',404);
     if(req.method!=='POST')fail('Method not allowed.',405);
-    result=await api.marketTrade(user.id,require('../lib/social/avatar-store').marketInput(data));
+    // A session change during token refresh must not replay another player's checkout.
+    const {expectedAccount,...intent}=data;
+    if(expectedAccount!==user.id)fail('Account changed. Reload the store.',403);
+    result=await api.marketTrade(user.id,require('../lib/social/avatar-store').marketInput(intent));
    }else if(['avatar-store','avatar-store-quote','avatar-store-purchase','avatar-store-equip'].includes(action)){
     if(env.GOFIGURE_AVATAR_STORE_ENABLED!=='true')fail('The avatar store is not open yet.',404);
     const operation={'avatar-store':'state','avatar-store-quote':'quote','avatar-store-purchase':'purchase','avatar-store-equip':'equip'}[action];
@@ -232,7 +235,7 @@ function createHandler({env=process.env,backend=service,now=()=>new Date(),catal
     const r=catalog(query.get('game'),today);result={id:r.id,edition:r.edition,date:r.date,contentHash:r.hash};
    }else fail('Not found.',404);
    res.statusCode=200;res.end(JSON.stringify(result));
-  }catch(error){res.statusCode=error.status||503;res.end(JSON.stringify({error:error.status?error.message:'Could not connect. Try again.',...(/^(?:store_[a-z_]+|game_invalid|game_replaced|avatar_locked)$/.test(error.code||'')?{code:error.code}:{})}));}
+  }catch(error){res.statusCode=error.status||503;res.end(JSON.stringify({error:error.status?error.message:'Could not connect. Try again.',...(/^(?:store_[a-z_]+|market_[a-z_]+|game_invalid|game_replaced|avatar_locked)$/.test(error.code||'')?{code:error.code}:{})}));}
  };
 }
 module.exports=createHandler();module.exports.createHandler=createHandler;

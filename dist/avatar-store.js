@@ -21,6 +21,34 @@
  };
  const fmt=n=>Number(n).toLocaleString('en-US'),label=p=>p[0].toUpperCase()+p.slice(1);
  let state=null,quote=null,receipt=null,view='shop',owner=null,pending=null,busy=false,message='',sequence=0,timer,visitOwner=null,visiting=null;
+ // Like pending pack quotes, trades live only in this tab, keyed by signed-in account.
+ let checkout=null;
+ const tradeKey=account=>'gf-market-request-v1:'+account;
+ const tradeLabels={quick:'Quick Sell',buy:'Purchase',list:'Listing',cancel:'Cancellation'};
+ function savedTrade(account){
+  try{
+   const record=JSON.parse(sessionStorage.getItem(tradeKey(account)));
+   if(record?.data?.expectedAccount===account&&Object.hasOwn(tradeLabels,record.data.action)&&
+      typeof record.data.request==='string'&&typeof record.summary==='string')
+    return Object.freeze({data:Object.freeze(record.data),summary:record.summary});
+  }catch{}
+  return null;
+ }
+ function beginTrade(intent){
+  const item=state.market.listings.find(x=>x.key===intent.listing);
+  const id=item?.id||intent.id;
+  const price=item?.price??intent.price??state.market.prices[id].quick;
+  const summary=all.get(id).name+' × '+(intent.quantity||1)+' · '+fmt(price*(intent.quantity||1))+' XP';
+  const data=Object.freeze({...intent,expectedAccount:owner});
+  // Never make a trade that cannot be recovered after navigation.
+  try{sessionStorage.setItem(tradeKey(owner),JSON.stringify({summary,data}))}
+  catch{message='Enable tab storage before trading.';render();announce(message);return false}
+  checkout=Object.freeze({summary,data});return true;
+ }
+ function clearTrade(){
+  try{sessionStorage.removeItem(tradeKey(owner))}catch{}
+  checkout=null;
+ }
  const market=window.GoFigureMarket({av,all,esc,fmt,host});
  function markVisit(account){
   try{localStorage.setItem('gf-avatar-store-notice-v1:'+account,'visited');}catch{}
@@ -213,7 +241,16 @@
   </section>`;
  }
  function render(animate=false){
-  if(!state)return;let html=wallet();
+  if(!state)return;
+  if(checkout){
+   const label=tradeLabels[checkout.data.action];
+   document.querySelector('.store-nav [data-view]').disabled=true;
+   host.setAttribute('aria-busy',String(busy));
+   host.innerHTML=`<div class="store-preview"><h2 tabindex="-1">${label} pending</h2><p>${esc(checkout.summary)}</p>
+    ${busy?'<p role="status">Checking…</p>':'<p role="status">Retry the same request to finish or recover its receipt.</p><button class="store-primary" data-retry-trade>Retry '+label+'</button>'}</div>`;
+   return;
+  }
+  let html=wallet();
   const alert=message?`<p class="store-alert" role="status">${esc(message)}</p>`:'';
   if(view==='games'){
    html=picker();
@@ -332,7 +369,7 @@
    const size=new Map([[1,42],[2,52],[3,52],[4,83],[5,83],[6,83]]).get(snapshot.catalogVersion);
    packPresets=av.packPresets.slice(0,size);
    if(!size||packPresets.length!==size)throw Error('New avatars are available. Refresh the store.');
-   state=snapshot;pending=saved(owner);view=location.hash==='#collection'?'collection':'shop';
+   state=snapshot;checkout=savedTrade(owner);pending=saved(owner);view=location.hash==='#collection'?'collection':'shop';
    trackOnce('avatar_store_loaded',owner,{catalog_version:snapshot.catalogVersion,purchases_enabled:snapshot.purchasesEnabled});
    if(view==='collection')track('avatar_collection_viewed',{from:'direct'});
    if(pending&&snapshot.lastReceipt?.id===pending){receipt=snapshot.lastReceipt;remember(null);view='results';trackOnce('avatar_pack_receipt_recovered',receipt.id,packProps(receipt));}
@@ -340,12 +377,15 @@
    busy=false;render();markVisit(current);
   }catch(e){if(social.user?.id!==current||request!==sequence)return;host.setAttribute('aria-busy','false');host.innerHTML='<h2>Couldn’t load the store</h2><p>'+esc(e.message)+'</p><button class="store-primary" data-reload>Try again</button>';}
  }
- // Keep the same intent on ambiguous responses. A retry can only replay that receipt.
+ // Reuse one immutable idempotency key and payload until a definitive outcome.
  async function settle(intent){
-  if(!intent||pending||!state.market)return;
+  if(!owner||owner!==social.user?.id||busy)return;
+  if(!checkout&&(!intent||pending||!state.market||!beginTrade(intent)))return;
+  intent=checkout.data;
+  if(intent.expectedAccount!==owner)return;
   const account=owner,seq=++sequence,current=()=>seq===sequence&&owner===account&&social.user?.id===account;
   busy=true;message='';render();
-  const retry='Could not confirm. Retry this action to check its receipt.';
+  const retry='Trade pending. Retry to recover the receipt.';
   let confirmed=false;
   try{
    const reply=await social.api('avatar-market',{method:'POST',data:intent});
@@ -355,7 +395,7 @@
    const previous=state.avatarVersion;
    const latest=await social.api('avatar-store');
    if(!current())return;
-   state=latest;
+   state=latest;clearTrade();
    if(previous!==state.avatarVersion)window.dispatchEvent(new CustomEvent('gf-avatar-changed',{detail:{avatar:state.avatar,version:state.avatarVersion}}));
    const received=intent.action==='buy'||intent.action==='quick';
    view=received?'collection':'mine';
@@ -363,13 +403,9 @@
    history.replaceState(null,'','#'+view);
   }catch(e){
    if(!current())return;
-   if(confirmed){
-    host.innerHTML='<p>Transaction complete. Refresh your wallet.</p><button class="store-primary" data-reload>Refresh</button>';
-    host.setAttribute('aria-busy','false');busy=false;return;
-   }
-   if(![400,404,409].includes(e.status))message=retry;
+   if(confirmed||!['market_invalid','market_changed','market_funds','market_unavailable','market_paused','avatar_locked'].includes(e.code))message=retry;
    else{
-    message=e.message;view='shop';
+    clearTrade();message=e.message;view='shop';
     try{const next=await social.api('avatar-store');if(!current())return;state=next}catch{}
    }
   }
@@ -387,6 +423,7 @@
   if(e.key==='Enter'&&!e.repeat&&e.target.id==='price'){e.preventDefault();host.querySelector('[data-go=review]')?.click()}
  });
  document.addEventListener('click',async e=>{const b=e.target.closest('.avatar-store button');if(!b||b.disabled||busy||(view==='opening'&&!b.hasAttribute('data-reveal')))return;
+  if(checkout){if(b.hasAttribute('data-retry-trade'))return settle();return}
   if(b.dataset.go){
    const {next,intent,focus}=market.choose(b,view,state);
    if(intent)return settle(intent);
@@ -419,6 +456,6 @@
  window.addEventListener('popstate',()=>{if(stopClock)endSpot('back');if(!busy&&view!=='opening'){view=location.hash==='#collection'?'collection':'shop';message='';render();}});
  matchMedia('(prefers-reduced-motion: reduce)').addEventListener('change',e=>{if(e.matches)reveal();});
  window.addEventListener('online',()=>{if(state&&owner===social.user?.id)markVisit(owner);});
- social.subscribe(()=>{if(social.user?.id!==owner){market.reset();stopClock?.();stopClock=null;spotId=null;game=null;gameReceipt=null;batch=null;batches=null;sequence++;clearTimeout(timer);state=null;quote=null;receipt=null;busy=false;host.setAttribute('aria-busy','true');host.innerHTML='<p role="status">Loading your store…</p>';load();}});
+ social.subscribe(()=>{if(social.user?.id!==owner){market.reset();checkout=null;stopClock?.();stopClock=null;spotId=null;game=null;gameReceipt=null;batch=null;batches=null;sequence++;clearTimeout(timer);state=null;quote=null;receipt=null;busy=false;host.setAttribute('aria-busy','true');host.innerHTML='<p role="status">Loading your store…</p>';load();}});
  load();
 })();
