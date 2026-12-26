@@ -1,0 +1,113 @@
+.market .link{border:0;background:none;padding:4px 0;text-decoration:underline;text-underline-offset:3px;font-size:14px;font-weight:650}
+.market .outline{background:transparent;font-weight:750;padding:10px;border:1px solid var(--ink)}
+.market .gateway{width:100%;display:flex;align-items:center;text-align:left;gap:12px;font-weight:750;padding:13px 12px;margin:0 0 25px}
+.market .gateway .gf-avatar{width:42px;height:42px;border-color:var(--accent)}
+.market .gateway .gf-avatar+.gf-avatar{margin-left:-14px}
+.market .gateway b{font-size:24px;margin-left:auto}
+.market .gateway span.group{display:flex}
+.market .gateway small{display:block;font-size:12px;font-weight:500}
+.market .tabs,.market .actions,.market .filter,.market .pair,.market .row,.market .fallback,.market .sales{display:flex;align-items:center;gap:10px}
+.market .tabs{margin:-6px 0 15px;gap:20px;border-bottom:1px solid #2339bd55}
+.market .tabs button{background:transparent;border:0;border-bottom:3px solid transparent;padding:0 0 7px;font-weight:650;font-size:15px}
+.market .tabs button[aria-pressed=true]{border-bottom-color:var(--ink);font-weight:800}
+.market .filter{margin-bottom:5px;justify-content:space-between}
+.market .filter select,.market .price input{color:var(--ink);font:inherit;background:var(--paper);border:1px solid #2339bd80;min-width:0;border-radius:0;min-height:44px;padding:7px;outline-offset:2px}
+.market .filter select{font-size:14px;flex:1;font-weight:600}
+.market .filter select:focus-visible,.market .price input:focus-visible{outline:2px solid var(--ink)}
+.market .row,.market .sales{width:100%;background:transparent;border:0;border-bottom:1px solid #2339bd44;text-align:left;padding:15px 0;line-height:1.22}
+.market .row .gf-avatar,.market .sales .gf-avatar{width:57px;height:57px}
+.market .name{flex:1;min-width:0;overflow-wrap:anywhere}
+.market .name b{display:block;font-size:16px;line-height:1.15}
+.market .name small,.market .ask small{display:block;font-size:12px;margin-top:5px}
+.market .name .store-rarity,.market .hero .store-rarity{display:inline-block;line-height:1.1}
+.market .ask{text-align:right;white-space:nowrap}
+.market .ask strong{font-size:16px}
+.market .ask i{font-style:normal;margin-left:5px;font-weight:650}
+.market .row:last-of-type{border-bottom:0}
+@media(hover:hover){.avatar-store .row:hover,.avatar-store .outline:hover{background:#ffd34b33}}
+.market .pair{justify-content:space-between;margin-bottom:8px}
+.market .pair h2,.market .pair p,.market .pair h3{margin:0}
+.market .hero{text-align:center;margin:0 auto 16px}
+.market .hero .gf-avatar{width:112px;height:112px}
+.market .hero h2{margin:9px 0 2px;text-wrap:balance}
+.market .hero .store-rarity{font-size:13px;padding:4px 9px}
+.market .hero p{font-size:13px}
+.market .stat{display:grid;grid-template-columns:1fr 1fr;margin:17px 0 10px;padding:13px 0;border-block:1px solid #2339bd44;text-align:center}
+.market .stat div+div{border-left:1px solid #2339bd55}
+.market .stat span{font-size:13px;display:block}
+.market .stat b{font-size:23px;font-weight:800}
+.market .stat div:first-child b{background:var(--accent);padding:0 6px}
+.market p.caption{font-size:13px;margin:0 0 17px;text-align:center}
+.market .actions{margin-top:12px;align-items:stretch}
+.market .actions .store-primary{font-size:16px!important;padding:12px 6px}
+.market .ledger{margin:15px 0 18px;border-top:1px solid #2339bd44}
+.market .ledger .pair{margin:0;padding:9px 0;border-bottom:1px solid #2339bd44;font-size:15px}
+.market .ledger b{text-align:right;overflow-wrap:anywhere}
+.market .ledger .pair:last-child{font-weight:800}
+.market .card-head{display:flex;align-items:center;gap:15px;margin:16px 0}
+.market .card-head .gf-avatar{width:82px;height:82px}
+.market .card-head .name b{font-size:21px}
+.market .price label{font-size:15px;display:block;font-weight:750;margin:15px 0 7px}
+.market .price div{display:flex;gap:8px;align-items:center;font-weight:800}
+.market .price input{width:100%;font-size:23px;font-weight:750;border:1px solid var(--ink);padding:10px}
+.market .price p{margin:7px 0 17px}
+.market .price [role=alert]{color:#9b2828}
+.market .marked{background:var(--accent);padding:4px 7px;font-size:12px;font-weight:750}
+.market .sold{background:#bce6de}
+.market .sales{align-items:center}
+.market .sales .ask strong{display:block;margin-top:8px}
+.market .sales .link{min-height:40px}
+.market .empty{text-align:center;padding:30px 0}
+.market .empty p{margin:8px 0 17px}
+@media(min-width:651px){
+.market .listings{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:32px}
+.market .row{padding:22px 0}
+.market .row .gf-avatar{width:72px;height:72px}
+.market .gateway .gf-avatar{width:50px;height:50px}
+}
+@media(max-width:360px){
+.market .row .gf-avatar,.market .sales .gf-avatar{width:45px;height:45px}
+.market .name b,.market .ask strong{font-size:14px}
+.market .filter select{font-size:13px;padding-inline:3px}
+.market .tabs button{font-size:14px}
+.market .tabs{gap:14px}
+.market .hero .gf-avatar{width:94px;height:94px}
+}
+.market .actions .store-primary{margin:0}
+.market .sales+.outline{margin-top:18px}
+.market .sales .ask{max-width:44%;white-space:normal;overflow-wrap:anywhere}
+.market .price [role=alert]{font-size:13px;text-align:left}
+.market .store-primary{overflow-wrap:anywhere}
+.market .gateway{margin:0 0 10px;min-height:62px;padding:9px 13px}
+.market .gateway+.gateway{margin-bottom:24px;background:transparent;border:1px solid var(--ink)}
+.market .gateway .group{width:60px;justify-content:center;align-items:center;height:42px}
+.market .gateway .gf-avatar{width:37px;height:37px;flex-shrink:0}
+.market .quantity{display:flex;align-items:center;justify-content:space-between;padding:10px 0;border-top:1px solid #2339bd44;font-size:15px}
+.market .quantity small{display:block;font-size:12px}
+.market .quantity div{display:flex;align-items:center}
+.market .quantity output{width:37px;text-align:center;font-size:19px;font-weight:bold}
+.market .quantity button{background:transparent;width:44px;height:44px;border:1px solid var(--ink);font-size:23px;font-weight:bold}
+.market .quantity button:disabled{opacity:.32}
+.market .quantity+.ledger{margin-top:0}
+.market .price label{margin-top:8px}
+.market .earn{border:1px solid var(--ink)}
+.market .ways-to-earn button{min-height:64px}
+.market .stat{margin-bottom:12px}
+.market .quantity button{display:grid;place-items:center;padding:0;line-height:0;appearance:none}
+.market .quantity button svg{display:block;pointer-events:none}
+.market .price input::placeholder{color:#676767;opacity:1;font-size:18px;font-weight:500}
+.market .actions>*{flex:1;min-width:0}
+.market .actions .store-primary{margin:0}
+.market .ask{max-width:42%;white-space:normal;overflow-wrap:anywhere}
+.market .store-primary{margin-top:12px;overflow-wrap:anywhere}
+.market .tabs{margin-top:12px}
+.market .gateway{background:var(--accent);border:1px solid var(--ink)}
+.market .ledger span{flex-shrink:0}
+.market .stat span{font-size:12px}
+.market .stat{grid-template-columns:1fr 1fr}
+.market .earn{border:1px solid var(--ink)}
+.market h2:focus{outline:none}
+.market .fallback{background:#ffd34b51;padding:12px;margin:16px 0;font-size:14px;line-height:1.35}
+.market .fallback .gf-avatar{width:44px;height:44px;flex:none}
+.market .tabs button{min-height:44px}
+.market .store-secondary{width:100%}

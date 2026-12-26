@@ -15,6 +15,8 @@
   {id:'waiting-up-for-santa',name:'Waiting up for Santa',unlock:'Be the first player to finish a game on December 25, 2026 (Pacific time)',description:'Still awake, or very early?',metric:'firstChristmas2026',target:1,mark:'25',group:'seasonal',exclusive:true,noticeLabel:'First finish of Christmas Day'}
  );
  definitions.push(
+  {id:'market-buyer',name:'Found It',unlock:'Buy an avatar on the marketplace',description:'From someone else’s collection to yours.',metric:'marketBuyer',target:1,mark:'B',group:'avatars',cosmetic:true,silent:true},
+  {id:'market-seller',name:'Sold!',unlock:'Sell an avatar to another player',description:'A new home for a familiar face.',metric:'marketSeller',target:1,mark:'S',group:'avatars',cosmetic:true,silent:true},
   {id:'commercial-break',name:'Commercial Break',unlock:'Watch 5 ads in the avatar store',description:'You’ve seen this one. You watched it anyway.',metric:'adsWatched',target:5,mark:'5',group:'avatars',cosmetic:true},
   {id:'another-quarter',name:'One More Quarter',unlock:'Claim XP for 5 mini-game runs',description:'You were leaving after the last one.',metric:'miniRuns',target:5,mark:'5',group:'avatars',cosmetic:true},
   {id:'lost-track',name:'Lost Track of Time',unlock:'Spend 10 minutes playing mini-games',description:'You came in here to change your picture.',metric:'miniMinutes',target:10,mark:'10',group:'avatars',cosmetic:true},
@@ -27,7 +29,7 @@
   {id:'legendary-collection',name:'Legendary Collection',unlock:'Unlock 1 Legendary avatar',description:'Probably worth showing someone.',metric:'legendaryAvatars',target:1,mark:'1',group:'avatars',cosmetic:true,avatarTier:'Legendary'}
  );
  const tierTargets={'commercial-break':[5,25,50,100],'another-quarter':[5,25,100,250],'lost-track':[10,30,60,180],'seeing-double':[2,5,10,25],'common-collection':[1,5,10,18],'uncommon-collection':[1,3,6,12],'rare-collection':[1,3,5,8],'legendary-collection':[1,2,4],'branching-out':[2,4,6],'century-club':[100,365,1000],'repeat-performance':[5,10,25,50,100],'specialist':[10,25,50,100],'clean-sweep':[1,5,10,25],'double-digits':[10,25,50,100],'frequent-flyer':[10,25,50,100],'full-house':[1,7,30,100,365]};
- const hiddenIds=new Set(['santas-naughty-list','mighty-have-fallen','the-full-range','top-billing','other-way-round','i-was-done','still-looks-good','any-movement','just-being-thorough','wooden-spoon','plot-twist','late-bloomer','peaked-early','all-or-nothing','bookends','perfectly-average','board-certified']);
+ const hiddenIds=new Set(['market-buyer','market-seller','santas-naughty-list','mighty-have-fallen','the-full-range','top-billing','other-way-round','i-was-done','still-looks-good','any-movement','just-being-thorough','wooden-spoon','plot-twist','late-bloomer','peaked-early','all-or-nothing','bookends','perfectly-average','board-certified']);
  const count=value=>Number.isSafeInteger(value)&&value>0?value:0;
  function evaluate(stats={}){const specialist=Math.max(0,...Object.values(stats.perfectByGame||{}).map(count));return definitions.map(item=>{const value=item.metric==='specialist'?specialist:count(stats[item.metric]);const activeMetric={bestStreak:'currentStreak',winStreak:'currentWinStreak'}[item.metric],progressValue=activeMetric?count(stats[activeMetric]):value;const levels=tierTargets[item.id]||[item.target],earnedLevels=levels.filter(n=>value>=n),nextTarget=levels.find(n=>n>value);return {...item,value,earned:value>=item.target,progress:Math.min(progressValue,item.target),hidden:(hiddenIds.has(item.id)||item.exclusive===true)&&value<item.target,displayMark:levels.length>1&&earnedLevels.length?String(earnedLevels.at(-1)):item.mark,level:earnedLevels.length,nextTarget,tierProgress:Math.min(progressValue,nextTarget||levels.at(-1)),levels};});}
  function tierRequirement(item,target){if(item.avatarTier)return `Unlock ${target} ${item.avatarTier} avatar${target===1?'':'s'}`;if(item.id==='full-house'&&target>1)return `Finish your four games on ${target} days`;if(item.id==='clean-sweep'&&target>1)return `Score 60/60 in your four games on ${target} days`;return item.unlock.replace(String(item.target),String(target));}
@@ -53,6 +55,8 @@
  // Individual badge symbols share the app palette and stroke weight.
  const santaHat='<path d="M28 46C30 31 40 22 52 22c10 0 17 7 18 15-6-4-11-4-15-1l5 10"/><rect x="24" y="46" width="48" height="11" rx="5.5"/><circle cx="72" cy="41" r="5"/>';
  const artwork={
+  'market-buyer':'<path d="M20 25h9l9 37h33l8-26H34M53 23v24m-9-8 9 9 9-9"/><circle cx="41" cy="74" r="4"/><circle cx="68" cy="74" r="4"/>',
+  'market-seller':'<path d="M23 49V23h26l30 30-26 26Z M42 54l8 8 14-15"/><circle cx="35" cy="35" r="4"/>',
   'commercial-break':'<rect x="21" y="34" width="58" height="40" rx="6"/><path d="m38 21 12 13 12-13M31 74v5m38-5v5M44 45l15 9-15 9Z"/>',
   'another-quarter':'<path d="M46 38v14m8-14v14M26 52h48l6 13v12H20V65Zm-6 13h60M32 59h7m20 0h9"/><circle cx="50" cy="30" r="9"/>',
   'lost-track':'<circle cx="50" cy="54" r="24"/><path d="M50 40v15l11 6M44 20h12m-6 0v10m17 7 6-6m-3-3 6 6"/>',

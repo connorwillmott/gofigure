@@ -194,7 +194,7 @@ test('unlimited in-store spots roll independently, close freely and settle one r
  await page.setViewportSize({width:390,height:765});
  await login(page);await store(page);
  const before=await snapshot(page);
- const earn=page.locator('[data-earn]');
+ await page.locator('[data-go=earn]').click();const earn=page.locator('[data-earn]');
  const ids=[];
  await page.route('**/api/social?action=avatar-store-claim',async route=>{
   ids.push(route.request().postDataJSON().viewId);
@@ -219,7 +219,7 @@ test('unlimited in-store spots roll independently, close freely and settle one r
  expect(ids).toHaveLength(2);expect(ids[0]).toEqual(ids[1]);
  await page.getByRole('button',{name:'Back to store'}).click();
  await expect(earn).toBeEnabled();
- await page.reload();await expect(earn).toBeVisible();
+ await page.reload();await page.locator('[data-go=earn]').click();await expect(earn).toBeVisible();
  const after=await snapshot(page);
  expect(after.wallet.available).toBe(before.wallet.available+15);
  expect(after.wallet.earned).toBe(before.wallet.earned);
@@ -263,7 +263,7 @@ test('choose a mini-game, recover a lost claim and keep private bests without le
  await login(page);await store(page);
  const before=await snapshot(page),errors=[];
  page.on('pageerror',e=>errors.push(e.message));
- const play=page.locator('[data-games]'),picker=page.locator('.game-choice');
+ await page.locator('[data-go=earn]').click();const play=page.locator('[data-games]'),picker=page.locator('.game-choice');
  await expect(play).toHaveCSS('background-color','rgba(0, 0, 0, 0)');
  await expect(page.locator('[data-earn]')).toHaveCSS('background-color','rgba(0, 0, 0, 0)');
  await expect(page.locator('[data-earn]')).toContainText('+15 XP');
@@ -308,7 +308,7 @@ test('choose a mini-game, recover a lost claim and keep private bests without le
   await expect(play).toBeVisible();
  }
  expect(ids).toHaveLength(4);expect(ids[0]).toEqual(ids[1]);
- await page.reload();await play.click();
+ await page.reload();await page.locator('[data-go=earn]').click();await play.click();
  await expect(picker.locator('.choice-best b')).toHaveText([/^\d+ XP$/,/^\d+ XP$/,'1 XP']);
  const after=await snapshot(page);
  expect(after.wallet.available).toEqual(before.wallet.available+total);
@@ -422,4 +422,40 @@ test('analytics counts a confirmed opening once, not a retry or receipt view',as
  await page.reload();await results(page);
  expect((await events()).filter(([name])=>name==='avatar_pack_opened')).toHaveLength(0);
  expect((await events()).filter(([name])=>name==='avatar_pack_receipt_viewed')).toHaveLength(1);
+});
+
+test('two players list, buy, and Quick Sell a copy from the store',async({browser,baseURL})=>{
+ const seller=await browser.newPage({baseURL,viewport:{width:320,height:667},hasTouch:true});
+ const buyer=await browser.newPage({baseURL,viewport:{width:390,height:844},hasTouch:true});
+ const click=(p,a)=>p.locator('[data-go="'+a+'"]').first().tap();
+ const fits=async p=>expect(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
+ try{
+  await login(seller,'sam@example.invalid');await seller.locator('.avatar-store-entry').click();
+  await expect(seller.locator('.gateway')).toHaveCount(2);
+  await expect(seller.locator('[data-earn]')).toHaveCount(0);
+  await seller.locator('.store-nav [data-view=collection]').tap();
+  const tile=seller.locator('[data-go=manage]').first();
+  const id=await tile.getAttribute('data-id');
+  await tile.tap();await click(seller,'price');
+  const price=seller.locator('#price');await expect(price).toHaveValue('');
+  await expect(price).toHaveAttribute('placeholder',/^Suggested · \d+$/);
+  await click(seller,'review');await expect(seller.locator('#price-error')).not.toBeEmpty();
+  await price.fill('1');await price.press('Enter');await fits(seller);
+  const before=await snapshot(seller);
+  await click(seller,'commit');await expect(seller.locator('.sales').first()).toContainText('Listed');
+  await fits(seller);
+  await login(buyer);await store(buyer);const start=await snapshot(buyer);
+  await click(buyer,'browse');await fits(buyer);await click(buyer,'detail');
+  await expect(buyer.locator('.caption')).toContainText('Recorded global pack pulls');
+  await click(buyer,'buy');await click(buyer,'commit');
+  await expect(buyer.locator('.store-alert')).toContainText('Purchased');
+  const sold=await snapshot(seller),received=await snapshot(buyer);
+  expect(sold.wallet.available).toBe(before.wallet.available+1);
+  expect(received.wallet.available).toBe(start.wallet.available-1);
+  expect(received.market.prices[id].pulls).toBe(start.market.prices[id].pulls);
+  await buyer.locator('[data-go=manage][data-id="'+id+'"]').tap();
+  await click(buyer,'quick');await fits(buyer);await click(buyer,'commit');
+  await expect(buyer.locator('.store-alert')).toContainText('Quick Sell complete');
+  expect((await snapshot(buyer)).wallet.available).toBe(received.wallet.available+received.market.prices[id].quick);
+ }finally{await seller.close();await buyer.close()}
 });

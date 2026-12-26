@@ -22,7 +22,7 @@ test('store requests accept intent only, including no boost, price, drops or bro
  for(const data of [{id:'disco-otter',shiny:'true',version:0},{id:'no-such-avatar',shiny:false,version:0},{id:'good-egg',shiny:false,version:-1}])assert.throws(()=>input('equip',data));
 });
 test('authentication, allowed origins, methods and the off switch guard every store action',async()=>{
- for(const action of ['avatar-store','avatar-store-quote','avatar-store-purchase','avatar-store-equip','avatar-store-notice','avatar-store-visit','avatar-store-start','avatar-store-claim','avatar-game-start','avatar-game-claim']){
+ for(const action of ['avatar-market','avatar-store','avatar-store-quote','avatar-store-purchase','avatar-store-equip','avatar-store-notice','avatar-store-visit','avatar-store-start','avatar-store-claim','avatar-game-start','avatar-game-claim']){
   const f=setup();assert.equal((await f.request(action,'GET',{},{})).status,401);
   assert.equal((await f.request(action,'GET',{}, {authorization:'Bearer fixture',origin:'https://evil.invalid'})).status,403);
   assert.equal((await setup(false).request(action)).status,404);
@@ -78,4 +78,14 @@ test('spot requests accept only a start or an account-bound view ID, never bonus
  await f.request('avatar-store-start','POST');
  await f.request('avatar-store-claim','POST',{viewId:qid});
  assert.deepEqual(f.calls,[{kind:'spot',id:actor,claim:null},{kind:'spot',id:actor,claim:qid}]);
+});
+test('market requests cannot specify actors, payouts, variants or buyer prices',()=>{
+ const {marketInput}=require('../lib/social/avatar-store');
+ const quick={request:qid,action:'quick',version:1,revision:1,id:'party-bat',quantity:1};
+ for(const extra of [{actor},{price:500},{shiny:true},{id:'cool-globe'},{id:'stinky'},{quantity:0},{quantity:1.5},{action:'list'},{action:'list',price:-1}])assert.throws(()=>marketInput({...quick,...extra}));
+ assert.equal(marketInput({...quick,action:'list',price:1}).intent.price,1);
+ assert.throws(()=>marketInput({action:'buy',listing:qid,price:1,request:qid}));
+ const awards=require('../dist/achievements'),players=require('../lib/social/players');
+ for(const id of ['market-buyer','market-seller'])assert.ok(awards.lookup(id).silent);
+ assert.deepEqual(players.experience({marketBuyer:1,marketSeller:1}),players.experience({}));
 });

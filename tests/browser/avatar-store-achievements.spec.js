@@ -54,7 +54,7 @@ test('store rewards announce milestones only after the play screen closes',async
  let earned=false;
  await page.route('**/api/social?action=achievements',r=>r.fulfill({json:{miniRuns:earned?5:4,unseen:earned?['another-quarter']:[]}}));
  await page.goto('/profile/store/');
- await page.locator('[data-games]').click();await page.locator('[data-game="2"]').click();
+ await page.locator('[data-go=earn]').click();await page.locator('[data-games]').click();await page.locator('[data-game="2"]').click();
  await page.locator('.playable canvas').click();
  await expect(page.locator('.claim')).toBeEnabled();
  earned=true;

@@ -38,6 +38,32 @@ async function run({Client,config}){
     assert.equal((await state(a)).wallet.spent,200);assert.equal((await state(b)).wallet.spent,200);
    }finally{await one.query('rollback');await admin.query('drop trigger force_race_shiny on gf_private.avatar_inventory;drop function gf_private.force_race_shiny()');}
   });
+  await check('two buyers cannot take the same copy; cancel races settle once',async()=>{
+   await admin.query('update gf_private.avatar_store_settings set market_enabled=true');
+   const a=await player(),b=await player(),c=await player();
+   const version=(await state(a)).catalogVersion;
+   const pull=await buy(one,a,await quote(one,a,'common',version)),trade=(client,user,intent)=>rpc(client,'gf_market_trade',[user,randomUUID(),intent]);
+   const [first,second]=pull.receipt.items;
+   await admin.query('update gf_private.avatar_inventory set shiny=false where user_id=$1',[a]);
+   await admin.query('update gf_private.avatar_purchases set items=$1 where user_id=$2',[JSON.stringify(pull.receipt.items.map(i=>({...i,shiny:false}))),a]);
+   async function list(item){
+    const {wallet,avatarVersion}=await state(a);
+    await trade(one,a,{action:'list',quantity:1,price:77,id:item.id,version:avatarVersion,revision:wallet.revision});
+    return (await rpc(one,'gf_market_state',[a])).listings.find(x=>!x.sold).key;
+   }
+   const listing=await list(first);
+   const race=await Promise.allSettled([trade(one,b,{action:'buy',listing}),trade(two,c,{action:'buy',listing})]);
+   assert.equal(race.filter(r=>r.status==='fulfilled').length,1);
+   assert.match(race.find(r=>r.status==='rejected').reason.message,/market_unavailable/);
+   assert.equal((await state(a)).wallet.available,1077);
+   assert.equal((await state(b)).wallet.available+(await state(c)).wallet.available,2083);
+   const next=await list(second);
+   const cancel=await Promise.allSettled([trade(one,a,{action:'cancel',listing:next}),trade(two,b,{action:'buy',listing:next})]);
+   assert.equal(cancel.filter(r=>r.status==='fulfilled').length,1);
+   const all=[await state(a),await state(b),await state(c)];
+   assert.equal(all.reduce((n,s)=>n+s.wallet.available,0),3160);
+   assert.equal(all.flatMap(s=>s.owned).length,3);
+  });
   await check('two winners race for the final one-of-one without losing their normal pack',async()=>{
    const version=(await admin.query('select catalog_version from gf_private.avatar_store_settings')).rows[0].catalog_version;
    await admin.query('create or replace function gf_private.roll_one_of_one() returns boolean language sql as $$select true$$');
