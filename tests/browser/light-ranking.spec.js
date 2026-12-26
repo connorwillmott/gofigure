@@ -2,7 +2,7 @@ const {test,expect}=require('@playwright/test');
 const {release}=require('../../lib/social/catalog');
 
 test.use({hasTouch:true,isMobile:true,viewport:{width:320,height:667}});
-test('Light clarifies the temperature scale and keeps the published ranking',async({page})=>{
+for(const reverse of [false,true])test('Light shows the temperature prompt and scores the '+(reverse?'reverse':'published')+' order',async({page})=>{
  const p=release('nature','2026-12-26').payload;
  expect(p.id).toBe('CURATED-NATURE-010');
  await page.clock.setFixedTime(new Date('2026-12-26T20:00:00Z'));
@@ -16,13 +16,20 @@ test('Light clarifies the temperature scale and keeps the published ranking',asy
  const heading=page.locator('.round h2');
  await expect(heading).toHaveText('Rank these glow colours by the temperature of the object giving off the light, lowest temperature first.');
  expect(await heading.evaluate(h=>h.scrollHeight<=h.clientHeight+1&&document.documentElement.scrollWidth<=innerWidth)).toBe(true);
- for(const [position,item] of p.questions[3].order.entries()){
+ const order=[...p.questions[3].order];
+ if(reverse)order.reverse();
+ for(const [position,item] of order.entries()){
   const row=page.locator('.sort-row[data-item="'+item+'"]');
   const current=Number(await row.getAttribute('data-pos'));
   for(let i=current;i>position;i--)await row.locator('button[data-step="-1"]').tap();
  }
  await tap('Submit ranking');
- await expect(page.locator('.points-earned .sr-only')).toHaveText(/(\d+) of \1 points earned/);
+ const expected=reverse?0:4;
+ await expect(page.locator('.points-earned .sr-only')).toHaveText(expected+' of 4 points earned');
+ const {grade}=require('../../lib/social/scorer');
+ const rounds=[{attempts:[],gaveUp:true},{attempts:[],gaveUp:true},{attempts:[],gaveUp:true},
+  {order,gaveUp:false},{guesses:[],gaveUp:true}];
+ expect(grade('nature',p,{version:2,rounds}).roundPoints[3]).toBe(expected);
  await tap('Next round');
  const input=page.getByRole('combobox');
  await input.fill('sound');
