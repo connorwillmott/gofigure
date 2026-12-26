@@ -14,7 +14,7 @@ window.GoFigureMarket=({av,all,esc,fmt,host})=>{
  const total=v=>valid(v)?ledger([['Total if sold',xp(+v*qty)]]):'';
  const pair=(a,b)=>'<div class="actions">'+a+b+'</div>';
  const head=c=>`<div class="card-head">${c.art}<div class="name"><b>${c.name}</b>${c.badge}</div></div>`;
- const hero=(c,sub='')=>`<div class="hero">${c.art}<h2>${c.name}</h2>${c.badge}${sub?'<p>'+sub+'</p>':''}</div>`;
+ const hero=(c,sub='')=>`<div class="hero">${c.art}<h2 tabindex="-1">${c.name}</h2>${c.badge}${sub?'<p>'+sub+'</p>':''}</div>`;
  const back='<button class="store-secondary" data-view="shop">Back to store</button>';
  const collection='<button class="store-secondary" data-view="collection">Collection</button>';
  function suggested(i,m){

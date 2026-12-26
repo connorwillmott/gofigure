@@ -459,3 +459,35 @@ test('two players list, buy, and Quick Sell a copy from the store',async({browse
   expect((await snapshot(buyer)).wallet.available).toBe(received.wallet.available+received.market.prices[id].quick);
  }finally{await seller.close();await buyer.close()}
 });
+
+test('market quantity, price hint and return from an unaffordable listing',async({browser,baseURL})=>{
+ const page=await browser.newPage({baseURL,viewport:{width:375,height:667},isMobile:true,hasTouch:true});
+ const id='frank-on-wheels',click=go=>page.locator('[data-go="'+go+'"]').first().tap();
+ try{
+  await login(page);
+  // Presentation-only fixture. Settlement is exercised against the DB above.
+  await page.route('**/api/social?action=avatar-store',async route=>{
+   const data=await (await route.fetch()).json();
+   data.avatar={kind:'preset',id};data.owned=[{id,copies:3,shiny:false}];
+   data.market.prices[id].available=3;
+   data.market.listings=[{key:'preview',id,price:data.wallet.available+1,mine:false,sold:false}];
+   await route.fulfill({json:data});
+  });
+  await store(page);await click('browse');await click('detail');
+  await expect(page.locator('[data-go=buy]')).toBeDisabled();
+  const earn=page.locator('[data-go=earn]'),back=page.locator('[data-go=browse]');
+  expect((await back.boundingBox()).y).toBeGreaterThan((await earn.boundingBox()).y);
+  await click('earn');await expect(page.locator('[data-games]')).toBeVisible();await click('detail');
+  await expect(page.locator('.hero h2')).toHaveText('Frank on Wheels');
+  await page.locator('.store-nav [data-view=collection]').tap();await click('manage');await click('price');
+  const field=page.locator('#price');
+  await expect(field).toHaveAttribute('placeholder','Suggested · 165');await expect(field).toHaveValue('');
+  await field.fill('224');await click('plus');await expect(page.locator('.fallback')).toHaveCount(0);
+  await click('plus');await expect(page.locator('.fallback')).toBeVisible();
+  await expect(page.getByLabel('Increase quantity')).toBeDisabled();
+  await expect(page.locator('#total')).toContainText('672 XP');
+  await click('minus');await expect(page.locator('.fallback')).toHaveCount(0);
+  await click('review');await expect(page.locator('.ledger')).toContainText('448 XP');
+  expect(await page.evaluate(()=>document.body.scrollWidth<=innerWidth)).toBe(true);
+ }finally{await page.close()}
+});
