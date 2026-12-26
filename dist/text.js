@@ -122,5 +122,32 @@ function countrySuggestions(query,countryCatalog) {
     return {country,score};
   }).filter(item=>Number.isFinite(item.score)).sort((a,b)=>a.score-b.score||a.country.name.localeCompare(b.country.name)).slice(0,8).map(item=>item.country);
 }
-  return {normalize,canonicalCountry,editDistance,countrySuggestions,resolveCatalogGuess,catalogGuessResult,boardSuggestionMode,boardSuggestions};
+// Search can include related names without changing the set against which
+// Enter resolves a typed alias, spelling, or previously unambiguous prefix.
+function boardPicker(catalog, puzzle, additions = [], expanded = false) {
+  const guardShort = !expanded && boardSuggestionMode(catalog,puzzle.boardLimit,puzzle.suggestions) !== 'browse';
+  const extra = new Map();
+  for (const name of additions) {
+    if (catalogGuessResult(name,catalog,puzzle.askForDetail).reason === 'unmatched') {
+      extra.set(normalize(name),{name,code:'',flag:'',menuOnly:true});
+    }
+  }
+  const menu = extra.size ? catalog.concat([...extra.values()]) : catalog;
+  return {
+    suggest(query) {
+      // On newly searchable boards one letter is too broad. Preserve exact
+      // symbols and aliases, then allow prefix search from two letters.
+      const matches = boardSuggestions(query,menu,puzzle.boardLimit,'browse',puzzle.askForDetail);
+      if (!guardShort || normalize(query).length >= 2) return matches;
+      return matches.filter(item=>[item.name,...(item.aliases||[]),...(item.literalAliases||[])]
+        .some(term=>normalize(term)===normalize(query)));
+    },
+    resolve(value,selected) {
+      const option = extra.get(normalize(value));
+      if (selected && option?.name === value) return {entry:option};
+      return catalogGuessResult(value,catalog,puzzle.askForDetail);
+    }
+  };
+}
+  return {boardPicker,normalize,canonicalCountry,editDistance,countrySuggestions,resolveCatalogGuess,catalogGuessResult,boardSuggestionMode,boardSuggestions};
 });

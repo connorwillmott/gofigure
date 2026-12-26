@@ -90,5 +90,28 @@
     }
     return names;
   }
-  return {enabled,namesFor};
+  // Small closed subjects need neighbours of the same kind, not generic names.
+  // Sources for these display-only additions are in docs/board-suggestions.md.
+  const neighbours={
+    history:{
+      'CURATED-HISTORY-001':'Brazil|Greece|Portugal|Poland|Romania',
+      'CURATED-HISTORY-006':'Mary Boleyn|Margaret Tudor|Elizabeth of York|Lady Jane Grey|Margaret Beaufort|Anne Neville|Mary of Guise',
+      'CURATED-HISTORY-008':'Norfolk Island|Christmas Island|Cocos (Keeling) Islands|Jervis Bay Territory|Coral Sea Islands|Ashmore and Cartier Islands',
+      'CURATED-HISTORY-009':'Keewatin|Assiniboia|Ungava|Mackenzie|Franklin|Athabaska|Upper Canada|Lower Canada',
+      'CURATED-HISTORY-010':'Overlord|Fortitude|Pegasus|Mulberry|Husky',
+      'CURATED-HISTORY-013':'Vega|Arcturus|Rigel|Capella|Betelgeuse',
+      'CURATED-HISTORY-023':'Due process|Right to counsel|Speedy trial|Equal protection|Protection against self-incrimination|Protection against double jeopardy'
+    },
+    pop:{
+      'POP-004':'Rebels|Ahsoka|Obi-Wan Kenobi|The Bad Batch|The Book of Boba Fett|Skeleton Crew',
+      'POP-006':'The Crimes of Grindelwald|The Secrets of Dumbledore|Hogwarts: An Incomplete and Unreliable Guide|A History of Magic|The Monster Book of Monsters|The Standard Book of Spells',
+      'POP-007':'Speak Now (Taylor’s Version)|1989 (Taylor’s Version)|Speak Now World Tour Live|Lover (Live from Paris)',
+      'POP-014':'Galadriel|Éomer|Denethor|Treebeard|Thranduil',
+      'POP-035':'Sarah Harding|Nick Van Owen|Owen Grady|Claire Dearing|Roland Tembo'
+    }
+  };
+  function menuNames(payload,game){
+    return neighbours[game]?.[payload.id]?.split('|') || [];
+  }
+  return {enabled,namesFor,menuNames};
 });
