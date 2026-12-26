@@ -897,7 +897,10 @@ function show(focus, answerHaptic, questionTransition = false) {
   const fewestStat = fewestRound
     ? puzzle.comparisonLabel || [puzzle.answer, puzzle.questionNote || puzzle.year].filter(Boolean).join(" · ")
     : "";
-  const questionTitle = ranking && puzzle.rankingPrompt ? puzzle.rankingPrompt : popCulture && puzzle.prompt ? puzzle.prompt : ranking
+  const lightRanking = gameId === "nature" && payload.id === "CURATED-NATURE-010" && index === 3 && ranking;
+  const questionTitle = lightRanking
+    ? "Rank these glow colours by the temperature of the object giving off the light, lowest temperature first."
+    : ranking && puzzle.rankingPrompt ? puzzle.rankingPrompt : popCulture && puzzle.prompt ? puzzle.prompt : ranking
     ? rankingPrompt
     : countryBoard ? boardTitle
     : oddOneOut ? roundThreePrompt

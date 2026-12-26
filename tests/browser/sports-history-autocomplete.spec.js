@@ -62,3 +62,33 @@ test.describe('Ancient Greece',()=>{
   await expect(help).toContainText('3 guesses left');
  });
 });
+
+test.describe('Dec 26 History',()=>{
+ test.use({hasTouch:true,isMobile:true,viewport:{width:375,height:667}});
+ test('round five searches on input and supports tap and keyboard selection',async({page})=>{
+  const p=release('history','2026-12-26').payload,q=p.questions[4];
+  const miss=p.guessNames.find(name=>!q.rows.some(row=>row[1]===name));
+  const hit=q.rows[0][1],alias=Object.keys(p.aliases).find(a=>p.aliases[a]===hit.toLowerCase());
+  await page.clock.setFixedTime(new Date('2026-12-26T20:00:00Z'));
+  await page.addInitScript(()=>localStorage.setItem('gofigure-daily-four-v1:2026-12-26',JSON.stringify({date:'2026-12-26',games:['history','nfl','mlb','pop'],locked:true})));
+  await page.route('**/social-config.js*',r=>r.fulfill({contentType:'text/javascript',body:'window.GoFigureSocialConfig={enabled:false};'}));
+  await page.route(/posthog\.com/,r=>r.abort());
+  await page.goto('/history/');
+  const tap=name=>page.getByRole('button',{name,exact:true}).tap();
+  await tap('Got it');await tap('Start puzzle');
+  for(let i=0;i<4;i++){await tap('Give up');await tap('Next round');}
+  const input=page.getByRole('combobox'),help=page.locator('#guess-help'),status=page.locator('.guess-status');
+  await input.tap();await expect(page.getByRole('option')).toHaveCount(0);
+  await input.fill(miss+'z');await input.press('Enter');
+  await expect(help).toContainText('5 guesses left');
+  await input.fill(miss.slice(0,3));
+  await page.getByRole('option',{name:miss,exact:true}).tap();
+  await expect(status).toContainText('Not on the board');
+  await expect(help).toContainText('4 guesses left');
+  await input.fill(alias);await input.press('ArrowDown');
+  await expect(page.getByRole('option',{selected:true})).toHaveText(hit);
+  await input.press('Enter');await expect(status).toContainText('1 found');
+  await expect(help).toContainText('3 guesses left');
+  await page.reload();await expect(help).toContainText('3 guesses left');
+ });
+});
