@@ -27,7 +27,6 @@ for(const version of [5,6])test('market lifecycle on catalog '+version,async t=>
  await db.query('update gf_private.avatar_purchases set items=$1::jsonb where quote_id=$2',[JSON.stringify(pack.receipt.items.map((x,i)=>({id:x.id,tier:x.tier,shiny:i===2}))),q.id]);
  const prices=(await market(a)).prices;
  assert.equal(prices[id].available,1);assert.equal(prices[third.id].available,0);
- assert.ok(Math.max(...Object.values(prices).map(x=>x.quick))*3<80);
  for(const blocked of ['cool-globe','stinky',third.id])await assert.rejects(trade(a,await sell(a,blocked,'list')),/market_(invalid|changed)/);
  await call('avatar_store_equip',a,{p_avatar:id,p_shiny:false,p_expected:0});
  const request=await sell(a,id,'list'),key=randomUUID();
@@ -80,10 +79,13 @@ test('retained pulls, direct unlocks, mixed variants and permanent copy mileston
  await db.exec('update gf_private.avatar_store_settings set purchases_enabled=true,market_enabled=true');
  const item=async()=> (await rpc('gf_market_state',{p_actor:a})).prices[id];
  const quick=quantity=>rpc('gf_market_trade',{p_actor:a,p_request:randomUUID(),p_intent:JSON.stringify({action:'quick',id,revision:0,version:0,quantity})});
- assert.deepEqual(await item(),{pulls:3,available:2,quick:15});
+ assert.deepEqual(await item(),{pulls:3,available:2,quick:30});
  await assert.rejects(quick(3),/market_changed/);
+ const balance=async()=> (await rpc('gf_avatar_store_state',{p_actor:a})).wallet.available;
+ const before=await balance();
  await quick(2);
- assert.deepEqual(await item(),{pulls:3,available:0,quick:15});
+ assert.equal(await balance(),before+60);
+ assert.deepEqual(await item(),{pulls:3,available:0,quick:30});
  const owned=(await rpc('gf_avatar_store_state',{p_actor:a})).owned[0];
  assert.equal(owned.copies,2);assert.equal(owned.shiny,true);
  assert.equal((await rpc('gf_achievement_stats',{p_actor:a})).mostCopies,4);
@@ -110,4 +112,30 @@ test('listing a duplicate preserves the worn copy and the earned milestone',asyn
  await trade({...intent,revision:s.wallet.revision,action:'quick'});
  assert.equal((await rpc('gf_avatar_store_state',{p_actor:a})).avatar.id,'cool-globe');
  assert.equal((await rpc('gf_market_state',{p_actor:a})).listings.length,1);
+});
+
+test('Quick Sell scales by eligible designs and stays below pack cost in expectation at minimum stock',async t=>{
+ const {db,player}=await fixture();
+ t.after(()=>db.close());
+ const a=await player(randomUUID());
+ const rows=(await db.query("select tier,count(*)::int n,gf_private.quick_value(tier) payout from gf_private.avatar_catalog where drop_enabled and gf_private.quick_value(tier) is not null group by tier")).rows;
+ assert.deepEqual(Object.fromEntries(rows.map(r=>[r.tier,r.n])),{Common:32,Uncommon:24,Rare:18,Legendary:9});
+ const value=Object.fromEntries(rows.map(r=>[r.tier,r.payout]));
+ for(const {n,payout} of rows)assert.equal(payout,10*Math.round(80*9/n/10));
+ assert.equal(2*value.Common+value.Legendary,120); // possible profitable single Common pack
+ const plan=async pack=>(await db.query('select gf_private.avatar_store_plan($1,$2) p',[a,pack])).rows[0].p;
+ const packs={common:[80,64.7745],uncommon:[125,73.033],rare:[200,85.968],legendary:[500,132.335]};
+ const plans={};
+ for(const [pack,[cost,mean]] of Object.entries(packs)){
+  const p=plans[pack]=await plan(pack);
+  assert.equal(p.cost,cost);
+  const wild=Object.entries(p.weights).reduce((s,[tier,w])=>s+w*value[tier],0)/Object.values(p.weights).reduce((s,w)=>s+w,0);
+  const gross=p.slots.reduce((s,slot)=>s+(slot==='Wildcard'?wild:value[slot]),0);
+  assert.ok(gross<cost);
+  assert.equal(+(gross*0.995).toFixed(4),mean);
+ }
+ await db.exec("with stock as (select id,row_number() over(partition by tier order by id) n from gf_private.avatar_catalog where drop_enabled and gf_private.quick_value(tier) is not null) update gf_private.avatar_catalog c set drop_enabled=false from stock where c.id=stock.id and stock.n>3");
+ for(const pack of Object.keys(packs))assert.deepEqual(await plan(pack),plans[pack]);
+ await db.exec("update gf_private.avatar_catalog set drop_enabled=false where id=(select id from gf_private.avatar_catalog where tier='Legendary' and drop_enabled limit 1)");
+ for(const pack of Object.keys(packs))assert.equal(await plan(pack),null);
 });

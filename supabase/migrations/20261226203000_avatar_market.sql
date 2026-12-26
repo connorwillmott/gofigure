@@ -70,7 +70,7 @@ returns table(design text, available bigint) language sql stable security invoke
  with flow as (
   select x->>'id' as design,1 as delta,
    case when q.avatar_id is null and x->'shiny'='false'::jsonb and x->>'tier'=c.tier
-    and p.cost>=25*jsonb_array_length(p.items) then 1 else 0 end as movable,
+    and p.cost=q.cost and p.cost>=round(80::numeric*jsonb_array_length(p.items)/3) then 1 else 0 end as movable,
    x->'shiny'='true'::jsonb as shiny
   from gf_private.avatar_purchases p join gf_private.avatar_quotes q on q.id=p.quote_id
   cross join lateral jsonb_array_elements(p.items) x join gf_private.avatar_catalog c on c.id=x->>'id'
@@ -106,8 +106,9 @@ begin
  return result;
 end;$$;
 
+-- Pinned inverse design counts, rounded to tens. Review alongside future pack changes.
 create function gf_private.quick_value(t text) returns int language sql immutable security invoker set search_path='' as $$
- select case t when 'Common' then 10 when 'Uncommon' then 15 when 'Rare' then 20 when 'Legendary' then 25 end
+ select case t when 'Common' then 20 when 'Uncommon' then 30 when 'Rare' then 40 when 'Legendary' then 80 end
 $$;
 
 create function public.gf_market_state(p_actor uuid) returns jsonb

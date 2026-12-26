@@ -8,7 +8,18 @@ Before sending, the store saves an immutable copy of the reviewed intent in acco
 
 ## Economy and scope
 
-* Quick Sell retires standard copies for 10 / 15 / 20 / 25 spendable XP, ascending by tier. At 80 / 125 / 200 / 500 XP per pack, even three Legendary draws return only 75 XP. Older pulls require at least 25 XP of pack cost per item. Starter pictures, gifts, unique bonuses, direct unlocks and shiny copies have no resale value. Transfers and cancellations add no pulls. A cheap resale followed by recycling is still bounded by the original issuance. Transfers move the exact seller price from spent to bonus across wallets. No real money, level or lifetime XP change.
+Quick Sell pays **20 / 30 / 40 / 80** spendable XP per standard copy. The active catalog has 32 Common, 24 Uncommon, 18 Rare and 9 Legendary designs. Round 80 × 9 / eligible tier designs to the nearest 10. Prices are pinned so a new design cannot silently change a quote. Older receipts must match their pack quote and cover at least the prorated cheapest pack cost rounded to whole XP.
+
+| Pack | Cost | First slot, then two wildcards | Wildcard weights C/U/R/L per 1,000 | All standard mean | Mean including shiny exclusion |
+|---|---:|---|---|---:|---:|
+| Common | 80 | Wildcard | 880/90/25/5 | 65.10 | 64.7745 |
+| Uncommon | 125 | Uncommon | 880/90/25/5 | 73.40 | 73.0330 |
+| Rare | 200 | Rare | 780/160/50/10 | 86.40 | 85.9680 |
+| Legendary | 500 | Legendary | 600/270/100/30 | 133.00 | 132.3350 |
+
+Each slot pays its weighted tier value × 0.995 because shiny rolls cannot be sold. A Common pack can return 120 with two standard Commons and a standard Legendary. Repeated liquidation loses at least 15.2255 XP per pack in expectation. Owned designs can repeat across packs, so completing or selling down a collection cannot concentrate the odds. Below three eligible designs in any tier all plans stop instead of redistributing weights. Check the plans again before changing the catalog or odds. Buying a discounted listing can benefit one player, but trades conserve total wallet XP and recycling consumes the underlying copy once.
+
+* Starter pictures, gifts, unique bonuses, direct unlocks and shiny copies have no resale value. Transfers and cancellations add no pulls. A cheap resale followed by recycling is still bounded by the original issuance. Transfers move the exact seller price from spent to bonus across wallets. No real money, level or lifetime XP change.
 * Suggested whole XP is 35 / 70 / 150 / 350 for an empty market. For n positive active listings of the same design it is the nearest integer to base × (1 + 0.2 / (1 + n)). No draft, historical or owned counts enter this estimate. It never commits a price.
 * Both historical receipt shapes record id, tier and boolean shiny. Reconcile purchased counts plus completed incoming copies minus reservations and retirements with available inventory. Only provable standard units move. Keep the original shiny entitlement. Lost or unmatched evidence freezes affected stock. Recorded global counts include retained pack receipts at migration plus subsequent pulls, excluding direct unlocks. Previously deleted accounts cannot be reconstructed. No seller identities are sent to buyers.
 * Listing removes a copy from available inventory. Cancellation returns it even with trading paused. Each copy can settle independently. The last worn copy switches to Cool globe and bumps the profile version. Prior earned peaks survive. Buyer and seller awards are cosmetic and acknowledged within settlement.
@@ -17,10 +28,16 @@ Before sending, the store saves an immutable copy of the reviewed intent in acco
 ## Release procedure
 
 1. Run the normal PR checks. Run npm run test:avatar-store-db, npm run test:avatar-store-browser and the isolated tools/test-avatar-store-races.cjs against a fresh local PostgreSQL database using its documented environment guards. Never point fixture tools at hosted data.
-2. Confirm project and migration history by function signatures and actual schema. Do not repair history or bulk apply outstanding files. Take a backup and test the one migration in a disposable copy. Baselines 5 and 6 use the same pack shape. Stop on unknown catalog, incompatible schema, active paid ads or unexplained drift. Check that the current achievement function has the expected collection keys. These preflight reads reveal no player details.
+2. Confirm project and migration history by function signatures and actual schema. Do not repair history or bulk apply outstanding files. Take a backup and test the one migration in a disposable copy. Baselines 5 and 6 use the same pack shape. Stop on unknown catalog, incompatible schema, active paid ads or unexplained drift. Compare the enabled tier counts, pack plans and shiny probability with the economy table above. Stop on a mismatch and re-evaluate the returns. Check that the current achievement function has the expected collection keys. These preflight reads reveal no player details.
 
 ~~~sql
 select catalog_version,purchases_enabled from gf_private.avatar_store_settings;
+select tier,count(*) from gf_private.avatar_catalog where drop_enabled
+and tier in ('Common','Uncommon','Rare','Legendary') group by tier;
+select pack,gf_private.avatar_store_plan(null::uuid,pack)
+from unnest(array['common','uncommon','rare','legendary']) pack;
+select position('random()<0.005' in replace(pg_get_functiondef(
+  'public.gf_avatar_store_purchase(uuid,uuid)'::regprocedure), ' ', ''))>0 as expected_shiny_roll;
 select to_regprocedure('gf_private.avatar_achievement_counts(uuid)'),
        to_regprocedure('gf_private.avatar_current_counts(uuid)'),
        to_regprocedure('public.gf_market_state(uuid)');
