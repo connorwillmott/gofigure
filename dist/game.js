@@ -1007,7 +1007,7 @@ function show(focus, answerHaptic, questionTransition = false) {
     if (countryGuessForm) {
       const input = countryGuessForm.elements.guess;
       const picker = boardPicker(entityGame ? footballGuessCatalog : countryCatalog, puzzle,
-        window.GoFigureAnswerCatalogs?.menuNames?.(payload,gameId));
+        window.GoFigureAnswerCatalogs?.menuNames?.(payload,gameId), expandedBoardCatalog);
       let selectedName;
       const list = countryGuessForm.querySelector("#country-suggestions");
       const status = game.querySelector(".guess-status");

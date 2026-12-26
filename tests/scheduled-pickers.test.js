@@ -14,7 +14,7 @@ function check(game,payload){
   payload.guessNames=require('../dist/'+game+'/'+(payload.playerCatalog||(game==='nfl'&&payload.entity==='team'?'teams.json':'players.json')));
  }
  const entries=catalog(payload,game),extra=answers.menuNames(payload,game);
- const picker=boardPicker(entries,q,extra);
+ const picker=boardPicker(entries,q,extra,answers.enabled(payload,game));
  const key=world?canonicalCountry:normalize;
  const winners=new Set(q.rows.slice(0,q.boardLimit).map(row=>key(row[1])));
  const byName=new Map(entries.map(e=>[key(e.name),e]));
@@ -96,4 +96,12 @@ test('ties use names, never answer order, and raw input keeps existing prefix an
  assert.equal(picker.resolve('evo',false).entry.name,'Évora');
  assert.equal(picker.resolve('Evora city',false).entry.name,'Évora');
  assert.equal(picker.resolve('ev',false).reason,'clarification');
+});
+
+test('previously limited boards require two letters for prefixes but allow exact short aliases',()=>{
+ const entries=[{name:'Arizona'},{name:'Arkansas'},{name:'Alaska',aliases:['a']}];
+ const picker=boardPicker(entries,{boardLimit:1,suggestions:false});
+ assert.deepEqual(picker.suggest('a'),[entries[2]]);
+ assert.deepEqual(picker.suggest('ar'),entries.slice(0,2));
+ assert.deepEqual(picker.suggest('z'),[]);
 });

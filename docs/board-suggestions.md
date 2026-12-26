@@ -14,7 +14,7 @@ This supersedes the date-specific opt-ins in [the earlier rollout](answer-autoco
 
 ## Input and scoring
 
-The menu opens only on input and returns at most eight matches. Exact matches come first, followed by prefixes, word prefixes, substrings and close spellings. Equal matches sort alphabetically. Neither board position nor whether a name scores is used to sort.
+Previously restricted boards require two letters for prefix search, with exact short names and aliases still available. The menu opens only on input and returns at most eight matches. Exact matches come first, followed by prefixes, word prefixes, substrings and close spellings. Equal matches sort alphabetically. Neither board position nor whether a name scores is used to sort.
 
 The original country, sports and subject lists remain the input for typed guesses. A typed alias, unique prefix, ambiguity or request for clarification follows the same resolver as before. The small additional lists below are available through explicit selection only. Tapping or using the arrow keys and Enter on one submits a normal miss. The client excludes these entries from row matching and uses the existing miss representation. A duplicate never consumes another guess. Typing a new menu-only name without selecting it retains the previous unrecognized-input behavior. These entries never go into a puzzle, a release fingerprint or a server answer key.
 
