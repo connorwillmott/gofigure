@@ -72,11 +72,11 @@
     'CURATED-NATURE-021':['missions'], 'CURATED-NATURE-009':['anatomy'],
     'CURATED-NATURE-022':['energy'], 'CURATED-NATURE-017':['foods'],
     'CURATED-NATURE-001':['flavors'], 'CURATED-NATURE-014':['states'],
-    'CURATED-NATURE-008':['chemistry'], 'CURATED-NATURE-016':['states']
+    'NAT-92001':[], 'CURATED-NATURE-008':['chemistry'], 'CURATED-NATURE-016':['states']
   };
   const key=value=>String(value).toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g,'').replace(/[’']/g,'').replace(/[^a-z0-9]+/g,' ').trim().replace(/^(the |most )/,'');
   // These History boards already include plausible off-board guesses.
-  const historyLists=new Set(['CURATED-HISTORY-021','CURATED-HISTORY-002']);
+  const historyLists=new Set(['HIS-92001','CURATED-HISTORY-021','CURATED-HISTORY-002']);
   function enabled(payload,game){return ['nfl','mlb'].includes(game)&&['player','team','coach','manager','college'].includes(payload.entity)||game==='history'&&(payload.entity==='state'||historyLists.has(payload.id))||['pop','nature'].includes(game)&&Object.hasOwn(editions,payload.id);}
   function namesFor(payload,game){
     const names=[...(payload.guessNames||[])];

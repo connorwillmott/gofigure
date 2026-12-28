@@ -32,9 +32,10 @@ def outputs():
   result[f'dist/game-icons/{game}.svg']=(folder/'icon.svg').read_bytes()
  from nature_board_corrections import publication_outputs
  result.update(publication_outputs())
+ from weekly_publication import extend
  from handoff_publication import extend_calendar,publication_outputs as handoff_outputs
  for game in ['history','nature']:
-  key=f'dist/{game}/schedule.json';result[key]=encoded(extend_calendar(game,json.loads(result[key])))
+  key=f'dist/{game}/schedule.json';result[key]=encoded(extend(key,extend_calendar(game,json.loads(result[key]))))
   result.update(handoff_outputs(game))
  return result
 if __name__=='__main__':

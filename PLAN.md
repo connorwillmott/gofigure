@@ -1,5 +1,11 @@
 # Go Figure roadmap
 
+## December 27 · Weekly content continuation
+
+- [House Cats and Olympic Firsts](content/weekly/2026-12-27/README.md) extend Nature & Science to January 17 and History to January 18. The earlier 414 assignments stay in place. These are two of the pending 60 games. World, Pop Culture, NFL and MLB still need ten each, History and Nature nine each.
+- Use the weekly source and usage registry, exact append and browser receipts for future additions. NAT-018 and the first NAT-92001 pilot are superseded by NAT-92001 revision 2. Never count them again.
+- Sixteen local Chrome paths exercised the two dated games with phone and desktop layouts, both motion settings, perfect and mixed scores, review and sharing.
+
 ## December 23 — Wildcard packs and store achievements
 
 - All four packs have three distinct cards. Repeats from earlier packs count toward the copy total and can upgrade an avatar to shiny. Full collections can keep opening packs.

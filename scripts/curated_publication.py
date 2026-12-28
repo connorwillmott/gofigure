@@ -14,6 +14,7 @@ import subprocess
 import importlib.util
 from datetime import date, timedelta
 from pathlib import Path
+import weekly_publication as weekly
 
 ROOT = Path(__file__).resolve().parents[1]
 BASE = 'content/curated-2026-12-20-publication'
@@ -217,6 +218,7 @@ def publication_outputs(game=None, read=read_file):
         body = source.read_bytes()
         assert sha(body) == e['payload']['sha256'], 'Admitted public payload changed: ' + str(source)
         result[e['payload']['public']] = body
+    result.update(weekly.outputs(game))
     return result
 
 
@@ -297,7 +299,11 @@ def verify_browser(p):
     assert verified['releaseCanonicalSha256']==digest(p), 'Browser verification is for another release mapping'
     assert verified['uiFiles']==ui_files() and verified['uiHash']==ui_hash(), 'Shared UI changed after actual public browser tests'
     assert set(verified['auxiliaryAssets'])==set(AUXILIARY_ASSETS), 'Auxiliary runtime freeze is incomplete'
-    for asset,h in verified['auxiliaryAssets'].items():assert sha((ROOT/asset).read_bytes())==h, 'Auxiliary runtime changed after browser tests'
+    for asset,h in verified['auxiliaryAssets'].items():
+        data=(ROOT/asset).read_bytes()
+        if asset=='dist/answer-catalogs.js' and sha(data)!=h:
+            data=weekly.original_catalog(data)
+        assert sha(data)==h, 'Auxiliary runtime changed after browser tests'
     assert verified['payloads']=={e['payload']['public']:e['payload']['sha256']for e in p['admissions']}, 'Browser admission omitted or changed a selected payload'
     assert verified['loaders']=={e['public']:e['sha256']for e in p['loaderOutputs']}, 'Browser admission omitted or changed a catalog loader'
     for name,h in verified['loaders'].items():assert sha((ROOT/name).read_bytes())==h, 'Catalog loader changed after browser tests'
@@ -393,9 +399,10 @@ def check(p=None, public=True, require_browser=False):
     for e in artifacts['artifacts']:
         if e.get('included'):
             assert sha((ROOT / e['included']).read_bytes()) == e['sha256'], 'Packaged proof artifact changed'
+    weekly.check(public)
     if public:
         for path, e in p['calendars'].items():
-            assert read_file(path) == e['after'], 'Authorized curated calendar not applied: ' + path
+            assert read_file(path) == weekly.extend(path,e['after']), 'Authorized curated calendar not applied: ' + path
         for e in p.get('loaderOutputs', []):
             assert sha((ROOT/e['public']).read_bytes()) == e['sha256'], 'Admitted loader changed'
         if require_browser:verify_browser(p)
@@ -411,7 +418,7 @@ def outputs():
         body=(ROOT/e['source']).read_bytes()
         assert sha(body)==e['sha256'], 'Loader source changed'
         out[e['public']]=body
-    out.update({path:encoded(e['after']) for path,e in p['calendars'].items()})
+    out.update({path:encoded(weekly.extend(path,e['after'])) for path,e in p['calendars'].items()})
     world=p['calendars']['dist/content/manifest.json']['after']
     out['content/release-queue.json']=encoded({'schemaVersion':1,'editions':[r['edition']for r in world.get('releaseHistory',[])+world['releaseSchedule']]})
     status=read_file('content/review-status.json')
