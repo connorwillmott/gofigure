@@ -76,6 +76,18 @@ def extension_outputs(sport):
 def extend_schedule(sport, schedule):
     if not PLAN.exists():
         return schedule
+    from weekly_publication import extend
+    from season_publication import batch
+    path = f'dist/{sport}/schedule.json'
+    # The historical transformation only accepts its own inputs. Peel back
+    # the exact, complete tail when checking a previously built schedule.
+    tail = [a['release'] for a in batch()['entries'] if a['game'] == sport]
+    if tail and schedule['releases'][-len(tail):] == tail:
+        schedule = {**schedule, 'releases':schedule['releases'][:-len(tail)]}
+    return extend(path, historical_schedule(sport, schedule))
+
+
+def historical_schedule(sport, schedule):
     entry = validate_baseline(sport)
     from sports_calendar_revision import POLICY, validate_current, apply_revision
     if (ROOT / POLICY).exists():

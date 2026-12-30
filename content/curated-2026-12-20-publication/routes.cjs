@@ -5,8 +5,10 @@ const read=f=>JSON.parse(fs.readFileSync(path.resolve(root,f))),digest=x=>crypto
 function audit({planned=false}={}){require('./metadata-reader.cjs').ensure();const library=path.join(__dirname,'library/snapshots'),archive=read('content/curated-2026-12-20-publication/library-archive/manifest.json');if(!fs.existsSync(library)||archive.members.some(m=>!fs.existsSync(path.join(library,m.file))))require('node:child_process').execFileSync('python3',[path.join(__dirname,'library_archive.py')],{cwd:root});const p=read('content/curated-2026-12-20-publication/release.json'),admitted=new Map(p.admissions.map(e=>[e.id,e]));let total=0,added=0;
  for(const d of games.definitions){const entry=p.calendars['dist'+d.calendar],calendar=planned?entry.after:read('dist'+d.calendar),key=d.id==='country'?'releaseSchedule':'releases';if(!planned){
    const expected=structuredClone(entry.after);
-   for(const a of read('content/weekly/2026-12-27/release.json').entries){
-    if(a.game===d.id)expected[key].push(a.release);
+   for(const batch of ['2026-12-27','2026-12-29'])for(const a of read('content/weekly/'+batch+'/release.json').entries){
+    if(a.game!==d.id)continue;
+    expected[key].push(a.release);
+    if(a.themeEntry)expected.themeEditions.push(a.themeEntry);
    }
    assert.deepEqual(calendar,expected);
   }

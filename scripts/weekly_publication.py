@@ -1,5 +1,6 @@
 """Append reviewed weekly releases after the exact curated calendar."""
 import copy
+import season_publication as season
 import gzip
 import hashlib
 import json
@@ -40,7 +41,7 @@ def extend(path, original):
             assert row['date'] == str(date.fromisoformat(rows[-1]['date']) + timedelta(days=1))
             assert all(r['edition'] != row['edition'] and r['file'] != row['file'] for r in rows)
             rows.append(row)
-    return result
+    return season.extend(path, result)
 
 
 def outputs(game=None):
@@ -55,11 +56,16 @@ def outputs(game=None):
             data = (folder/'games'/(row['edition']+'.json')).read_bytes()
             assert sha(data) == a['sha256'], 'Changed weekly game'
             result[f'dist/{a["game"]}/{row["file"]}'] = data
+    result.update(season.outputs(game))
     return result
 
 
 def check(public=True):
     from curated_publication import browser_result, digest, ui_hash, BASE, AUXILIARY_ASSETS
+    season.check(public)
+    assets = {asset:(ROOT/asset).read_bytes() for asset in AUXILIARY_ASSETS}
+    assets['dist/nfl/player-search.js'] = season.before_players(assets['dist/nfl/player-search.js'])
+    assets['dist/answer-catalogs.js'] = season.before_catalog(assets['dist/answer-catalogs.js'])
     for name in BATCHES:
         folder = ROOT/'content/weekly'/name
         batch = read(folder/'release.json')
@@ -100,7 +106,7 @@ def check(public=True):
                 assert report['catalogMode'] == 'dated-public' and not report['failures']
                 assert report['uiHash']==ui_hash()
                 assert report['harnessHash']==sha((ROOT/BASE/'browser.cjs').read_bytes())
-                assert report['assetHashes']=={asset:sha((ROOT/asset).read_bytes()) for asset in AUXILIARY_ASSETS}
+                assert report['assetHashes']=={asset:sha(assets[asset]) for asset in AUXILIARY_ASSETS}
                 matches = [r for r in report['results'] if r['key'] == ident]
                 assert len(matches) == 2 and {r['viewport']['width'] for r in matches} == {390,1280}
                 for r in matches:
@@ -111,6 +117,7 @@ def check(public=True):
 
 def original_catalog(data):
     """Invert only the two new list registrations. Any other edit still fails the old hash."""
+    data = season.before_catalog(data)
     for new,old in [
         (b"'NAT-92001':[], 'CURATED-NATURE-008'", b"'CURATED-NATURE-008'"),
         (b"new Set(['HIS-92001','CURATED-HISTORY-021'", b"new Set(['CURATED-HISTORY-021'"),

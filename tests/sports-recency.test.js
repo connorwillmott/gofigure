@@ -15,7 +15,12 @@ for(const sport of ['nfl','mlb']){
   for(const [index,r]of calendar.releases.entries()){
    assert.equal(r.date,new Date(Date.parse(calendar.startDate+'T00:00:00Z')+index*86400000).toISOString().slice(0,10));
    const admission=admitted.get(r.id);
-   const approved=admission?.release||old.get(r.id)||additions.sports[sport].find(x=>x.id===r.id)||handoff.editions.find(x=>x.id===r.id)?.release;
+   const added=require('../content/weekly/2026-12-29/release.json').entries.find(e=>e.game===sport&&e.id===r.id);
+   if(added){
+    assert.deepEqual(r,added.release);
+    assert.equal(hash(fs.readFileSync(path.join(root,added.file))),added.sha256);
+   }
+   const approved=admission?.release||added?.release||old.get(r.id)||additions.sports[sport].find(x=>x.id===r.id)||handoff.editions.find(x=>x.id===r.id)?.release;
    assert.ok(approved,r.id);assert.equal(r.file,approved.file);
    if(admission){const bytes=fs.readFileSync(path.join(root,admission.payload.public));assert.equal(hash(bytes),admission.payload.sha256,r.id);assert.deepEqual(read(admission.payload.public),read(admission.payload.source));}
    const playable=release(sport,r.date);assert.equal(playable.edition,r.id);

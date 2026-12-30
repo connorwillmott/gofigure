@@ -1,5 +1,12 @@
 # Go Figure roadmap
 
+## December 29 · Thirty more days for all six games
+
+- [Release and review notes](content/weekly/2026-12-29/review/EDITORIAL.md) cover 180 scheduled editions and 900 questions. The new games follow the existing 416 dates across six calendars, with no changes to prior assignments.
+- Added clue-based final boards for categories where several other answers could be valid. Matched the values in each result list and replaced repeat prompts with explanations.
+- World and Nature & Science run through February 16, History through February 17, Pop Culture through March 2, MLB through April 12 and NFL through May 14, 2027. Refill World and Nature & Science first, with History one day behind.
+- Future checks should compare each heading with its actual answer set, check for consistent units in all five odd-one-out rows and reject an explanation that simply repeats a prompt. Include the December 29 archive in overlap checks.
+
 ## December 27 · Weekly content continuation
 
 - [House Cats and Olympic Firsts](content/weekly/2026-12-27/README.md) extend Nature & Science to January 17 and History to January 18. The earlier 414 assignments stay in place. These are two of the pending 60 games. World, Pop Culture, NFL and MLB still need ten each, History and Nature nine each.

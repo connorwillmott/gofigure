@@ -15,7 +15,8 @@ def outputs():
   assert len(g['questions'])==5 and [q['type'] for q in g['questions']]==['choice','choice','odd-one-out','ranking','country-board']
   result[r['file']]=(json.dumps(g,ensure_ascii=False,indent=2)+'\n').encode()
  from handoff_publication import extend_calendar,publication_outputs
- result['schedule.json']=(json.dumps(extend_calendar('pop',schedule),ensure_ascii=False,indent=2)+'\n').encode()
+ from weekly_publication import extend
+ result['schedule.json']=(json.dumps(extend('dist/pop/schedule.json',extend_calendar('pop',schedule)),ensure_ascii=False,indent=2)+'\n').encode()
  result.update({name.removeprefix('dist/pop/'):data for name,data in publication_outputs('pop').items()})
  return result
 if __name__=='__main__':
@@ -25,4 +26,4 @@ if __name__=='__main__':
   if args.check:assert path.read_bytes()==data,f'Stale published Pop file: {file}'
   else:path.parent.mkdir(parents=True,exist_ok=True);path.write_bytes(data)
  from handoff_publication import extend_calendar
- schedule=extend_calendar('pop',json.loads((BASE/'release-schedule.json').read_text()));print(f"Pop Culture: {len(schedule['releases'])} approved editions, {schedule['startDate']}–{schedule['releases'][-1]['date']}, Pacific midnight; "+('verified.' if args.check else 'built.'))
+ schedule=json.loads((OUT/'schedule.json').read_text());print(f"Pop Culture: {len(schedule['releases'])} approved editions, {schedule['startDate']}–{schedule['releases'][-1]['date']}, Pacific midnight; "+('verified.' if args.check else 'built.'))

@@ -1,0 +1,494 @@
+{
+  "id": "NFL-93025",
+  "theme": "Super Bowl Sundays",
+  "gameFamily": "nfl",
+  "revision": 1,
+  "entity": "team",
+  "entities": "teams",
+  "questions": [
+    {
+      "type": "choice",
+      "answer": "Completed passes",
+      "rows": [
+        [
+          "",
+          "Patrick Mahomes",
+          "128"
+        ],
+        [
+          "",
+          "Tom Brady",
+          "113"
+        ],
+        [
+          "",
+          "Jalen Hurts",
+          "44"
+        ],
+        [
+          "",
+          "Sam Darnold",
+          "19"
+        ]
+      ],
+      "year": "2016–25",
+      "questionNote": "Super Bowls · 2016–25 seasons",
+      "statKey": "cp",
+      "options": [
+        "Completed passes",
+        "Pass attempts",
+        "First downs by passing",
+        "Carries"
+      ],
+      "source": "https://github.com/nflverse/nflverse-data/releases/tag/stats_player",
+      "attribution": "nflverse · NFL game logs",
+      "detail": "A completed pass counts once, even when the receiver is tackled behind the line for a loss.",
+      "tidbit": "Tom Brady finished higher here despite trailing Jalen Hurts in carries (8 to 26).",
+      "playerIds": [
+        "00-0033873",
+        "00-0019596",
+        "00-0036389",
+        "00-0034869"
+      ],
+      "alternativeStats": {
+        "Pass attempts": [
+          196,
+          174,
+          60,
+          38
+        ],
+        "First downs by passing": [
+          63,
+          73,
+          22,
+          11
+        ],
+        "Carries": [
+          33,
+          8,
+          26,
+          2
+        ]
+      },
+      "sourceKeys": [
+        "season30/NFL-93025/1"
+      ],
+      "sourceVersions": {
+        "season30/NFL-93025/1": "65206d5bd67a463e8bf53f94c960cfd42681a2b39b022fbb4dcb9d6c0bb6dbad"
+      }
+    },
+    {
+      "type": "choice",
+      "answer": "Receiving targets",
+      "rows": [
+        [
+          "",
+          "Zach Ertz",
+          "9"
+        ],
+        [
+          "",
+          "Tee Higgins",
+          "7"
+        ],
+        [
+          "",
+          "DeAndre Hopkins",
+          "5"
+        ],
+        [
+          "",
+          "Julio Jones",
+          "4"
+        ]
+      ],
+      "year": "2016–25",
+      "questionNote": "Super Bowls · 2016–25 seasons",
+      "statKey": "tg",
+      "options": [
+        "Receiving targets",
+        "Receptions",
+        "First downs on catches",
+        "Receiving TDs"
+      ],
+      "source": "https://github.com/nflverse/nflverse-data/releases/tag/stats_player",
+      "attribution": "nflverse · NFL game logs",
+      "detail": "The intended receiver gets a target even if the pass falls incomplete. A throwaway has no intended receiver.",
+      "tidbit": "For receptions, the order flips. Julio Jones had 4 to DeAndre Hopkins’s 2.",
+      "playerIds": [
+        "00-0030061",
+        "00-0036410",
+        "00-0030564",
+        "00-0027944"
+      ],
+      "alternativeStats": {
+        "Receptions": [
+          7,
+          4,
+          2,
+          4
+        ],
+        "First downs on catches": [
+          5,
+          3,
+          2,
+          4
+        ],
+        "Receiving TDs": [
+          1,
+          2,
+          1,
+          0
+        ]
+      },
+      "sourceKeys": [
+        "season30/NFL-93025/2"
+      ],
+      "sourceVersions": {
+        "season30/NFL-93025/2": "691d31719ce89a94846bc8117f3cf653567db3e21aafeedcb5d3c9e40e3a6c16"
+      }
+    },
+    {
+      "type": "odd-one-out",
+      "answer": "Rushing yards",
+      "rows": [
+        [
+          "",
+          "Isiah Pacheco",
+          "142"
+        ],
+        [
+          "",
+          "Leonard Fournette",
+          "89"
+        ],
+        [
+          "",
+          "Deebo Samuel Sr.",
+          "61"
+        ],
+        [
+          "",
+          "Raheem Mostert",
+          "58"
+        ]
+      ],
+      "year": "2016–25",
+      "questionNote": "Super Bowls · 2016–25 seasons",
+      "statKey": "ry",
+      "options": [],
+      "source": "https://github.com/nflverse/nflverse-data/releases/tag/stats_player",
+      "attribution": "nflverse · NFL game logs",
+      "detail": "Losses count against a runner’s total. A ten-yard run followed by a three-yard loss adds seven yards.",
+      "tidbit": "Isiah Pacheco paired that total with 36 carries.",
+      "playerIds": [
+        "00-0037197",
+        "00-0033856",
+        "00-0035719",
+        "00-0031687",
+        "00-0033040"
+      ],
+      "oddOut": {
+        "country": "Tyreek Hill",
+        "value": "5",
+        "flag": "",
+        "rank": 5
+      },
+      "oddRule": false,
+      "oddThreshold": 58,
+      "comparisonPrompt": "Who had the fewest?",
+      "comparisonLabel": "Rushing yards · Super Bowls · 2016–25 seasons",
+      "comparisonOrderLabel": "Highest to lowest",
+      "comparisonResult": "Tyreek Hill had the fewest with 5.",
+      "sourceKeys": [
+        "season30/NFL-93025/3"
+      ],
+      "sourceVersions": {
+        "season30/NFL-93025/3": "873bfbccc70eb52ffbfcd9fab603c0163a4d05673f12fc22cc9b5b3d6364da24"
+      }
+    },
+    {
+      "type": "ranking",
+      "answer": "Solo tackles",
+      "rows": [
+        [
+          "",
+          "Stephon Gilmore",
+          "9"
+        ],
+        [
+          "",
+          "Chris Jones",
+          "7"
+        ],
+        [
+          "",
+          "Darius Slay",
+          "6"
+        ],
+        [
+          "",
+          "Jason Myers",
+          "1"
+        ]
+      ],
+      "year": "2016–25",
+      "questionNote": "Super Bowls · 2016–25 seasons",
+      "statKey": "solo",
+      "options": [],
+      "source": "https://github.com/nflverse/nflverse-data/releases/tag/stats_player",
+      "attribution": "nflverse · NFL game logs",
+      "detail": "Only tackles credited to one defender count. Assisted tackles have a separate total.",
+      "tidbit": "Chris Jones edged Darius Slay by 1 for second here.",
+      "playerIds": [
+        "00-0029542",
+        "00-0032762",
+        "00-0030062",
+        "00-0031492"
+      ],
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "rankingPrompt": "Rank from highest to lowest",
+      "rankingTitle": "Solo tackles · Super Bowls · 2016–25 seasons",
+      "sourceKeys": [
+        "season30/NFL-93025/4"
+      ],
+      "sourceVersions": {
+        "season30/NFL-93025/4": "a102b8a72b62fafc72a76aeedf45e2505d260f653c964f7c9986e18bbfa48243"
+      }
+    },
+    {
+      "type": "country-board",
+      "answer": "Points scored",
+      "rows": [
+        [
+          "",
+          "Chiefs",
+          "125",
+          1
+        ],
+        [
+          "",
+          "Eagles",
+          "116",
+          2
+        ],
+        [
+          "",
+          "Patriots",
+          "93",
+          3
+        ],
+        [
+          "",
+          "49ers",
+          "42",
+          4
+        ],
+        [
+          "",
+          "Buccaneers",
+          "31",
+          5
+        ],
+        [
+          "",
+          "Seahawks",
+          "29",
+          6
+        ],
+        [
+          "",
+          "Falcons",
+          "28",
+          7
+        ],
+        [
+          "",
+          "Rams",
+          "26",
+          8
+        ]
+      ],
+      "year": "2016–25",
+      "questionNote": "Super Bowls · 2016–25 seasons",
+      "statKey": "points",
+      "options": [],
+      "source": "https://github.com/nflverse/nflverse-data/releases/tag/stats_player",
+      "attribution": "nflverse · NFL game logs",
+      "detail": "These are the team’s scoreboard points, including field goals, extra points and scores by the defense.",
+      "tidbit": "The Eagles came within nine points of Kansas City across all those Super Bowls.",
+      "playerIds": [
+        "KC",
+        "PHI",
+        "NE",
+        "SF",
+        "TB",
+        "SEA",
+        "ATL",
+        "LA"
+      ],
+      "boardTitle": "Top 8 teams · Points scored · Super Bowls · 2016–25 seasons",
+      "boardLimit": 8,
+      "suggestions": true,
+      "unrankedBoard": false,
+      "sourceKeys": [
+        "season30/NFL-93025/5"
+      ],
+      "sourceVersions": {
+        "season30/NFL-93025/5": "b28890010117488cbcbbe418dc54f422c5304751a81fc5221ae9652fad22592e"
+      }
+    }
+  ],
+  "aliases": {
+    "sf": "49ers",
+    "niners": "49ers",
+    "ne": "patriots",
+    "pats": "patriots",
+    "kc": "chiefs",
+    "gb": "packers",
+    "tb": "buccaneers",
+    "bucs": "buccaneers",
+    "nyg": "giants",
+    "nyj": "jets",
+    "lv": "raiders",
+    "jax": "jaguars",
+    "jags": "jaguars",
+    "lac": "chargers",
+    "lar": "rams",
+    "philly": "eagles",
+    "san francisco": "49ers",
+    "new england": "patriots",
+    "kansas city": "chiefs",
+    "green bay": "packers",
+    "tampa bay": "buccaneers",
+    "buffalo bills": "bills",
+    "buffalo": "bills",
+    "miami dolphins": "dolphins",
+    "miami": "dolphins",
+    "new england patriots": "patriots",
+    "new york jets": "jets",
+    "baltimore ravens": "ravens",
+    "baltimore": "ravens",
+    "cincinnati bengals": "bengals",
+    "cincinnati": "bengals",
+    "cleveland browns": "browns",
+    "cleveland": "browns",
+    "pittsburgh steelers": "steelers",
+    "pittsburgh": "steelers",
+    "houston texans": "texans",
+    "houston": "texans",
+    "indianapolis colts": "colts",
+    "indianapolis": "colts",
+    "jacksonville jaguars": "jaguars",
+    "jacksonville": "jaguars",
+    "tennessee titans": "titans",
+    "tennessee": "titans",
+    "denver broncos": "broncos",
+    "denver": "broncos",
+    "kansas city chiefs": "chiefs",
+    "las vegas raiders": "raiders",
+    "las vegas": "raiders",
+    "los angeles chargers": "chargers",
+    "dallas cowboys": "cowboys",
+    "dallas": "cowboys",
+    "new york giants": "giants",
+    "philadelphia eagles": "eagles",
+    "philadelphia": "eagles",
+    "washington commanders": "commanders",
+    "washington": "commanders",
+    "chicago bears": "bears",
+    "chicago": "bears",
+    "detroit lions": "lions",
+    "detroit": "lions",
+    "green bay packers": "packers",
+    "minnesota vikings": "vikings",
+    "minnesota": "vikings",
+    "atlanta falcons": "falcons",
+    "atlanta": "falcons",
+    "carolina panthers": "panthers",
+    "carolina": "panthers",
+    "new orleans saints": "saints",
+    "new orleans": "saints",
+    "tampa bay buccaneers": "buccaneers",
+    "arizona cardinals": "cardinals",
+    "arizona": "cardinals",
+    "los angeles rams": "rams",
+    "san francisco 49ers": "49ers",
+    "seattle seahawks": "seahawks",
+    "seattle": "seahawks",
+    "buf": "bills",
+    "mia": "dolphins",
+    "bal": "ravens",
+    "cin": "bengals",
+    "cle": "browns",
+    "pit": "steelers",
+    "hou": "texans",
+    "ind": "colts",
+    "ten": "titans",
+    "den": "broncos",
+    "dal": "cowboys",
+    "phi": "eagles",
+    "was": "commanders",
+    "chi": "bears",
+    "det": "lions",
+    "min": "vikings",
+    "atl": "falcons",
+    "car": "panthers",
+    "no": "saints",
+    "ari": "cardinals",
+    "sea": "seahawks",
+    "oakland": "raiders",
+    "oakland raiders": "raiders",
+    "san diego chargers": "chargers",
+    "san diego": "chargers",
+    "washington football team": "commanders",
+    "washington redskins": "commanders",
+    "st louis rams": "rams",
+    "nola": "saints",
+    "la chargers": "chargers",
+    "la rams": "rams",
+    "new york football giants": "giants",
+    "ny giants": "giants",
+    "ny jets": "jets",
+    "washington dc": "commanders"
+  },
+  "guessNames": [
+    "49ers",
+    "Bears",
+    "Bengals",
+    "Bills",
+    "Broncos",
+    "Browns",
+    "Buccaneers",
+    "Cardinals",
+    "Chargers",
+    "Chiefs",
+    "Colts",
+    "Commanders",
+    "Cowboys",
+    "Dolphins",
+    "Eagles",
+    "Falcons",
+    "Giants",
+    "Jaguars",
+    "Jets",
+    "Lions",
+    "Packers",
+    "Panthers",
+    "Patriots",
+    "Raiders",
+    "Rams",
+    "Ravens",
+    "Saints",
+    "Seahawks",
+    "Steelers",
+    "Texans",
+    "Titans",
+    "Vikings"
+  ]
+}

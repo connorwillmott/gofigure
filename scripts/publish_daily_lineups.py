@@ -81,6 +81,11 @@ def outputs():
     from handoff_publication import extend_calendar,publication_outputs
     pending['dist/content/manifest.json']=extend_calendar('country',pending['dist/content/manifest.json'])
     pending.update({name:json.loads(data)for name,data in publication_outputs('country').items()})
+    from weekly_publication import extend
+    from season_publication import approvals
+    key = 'dist/content/manifest.json'
+    pending[key] = extend(key,pending[key])
+    approvals(pending['content/review-status.json'])
     all_releases=pending['dist/content/manifest.json']['releaseSchedule']
     pending['content/release-queue.json']['editions']=[r['edition']for r in manifest.get('releaseHistory',[])+all_releases]
     for r in all_releases:

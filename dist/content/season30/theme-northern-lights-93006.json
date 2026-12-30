@@ -1,0 +1,580 @@
+{
+  "schemaVersion": 1,
+  "revision": 1,
+  "id": "THEME-northern-lights-93006",
+  "themeId": "the-far-north",
+  "theme": "The Far North",
+  "status": "draft",
+  "category": "world",
+  "gameFamily": "country",
+  "questions": [
+    {
+      "type": "choice",
+      "answer": "Degrees north of the equator",
+      "rows": [
+        [
+          "🇪🇪",
+          "Estonia",
+          "59.4",
+          1
+        ],
+        [
+          "🇬🇧",
+          "United Kingdom",
+          "51.5",
+          2
+        ],
+        [
+          "🇪🇸",
+          "Spain",
+          "40.4",
+          3
+        ],
+        [
+          "🇪🇬",
+          "Egypt",
+          "30.1",
+          4
+        ],
+        [
+          "🇸🇬",
+          "Singapore",
+          "1.3",
+          5
+        ],
+        [
+          "🇱🇻",
+          "Latvia",
+          "56.9",
+          6
+        ],
+        [
+          "🇵🇱",
+          "Poland",
+          "52.3",
+          7
+        ],
+        [
+          "🇵🇹",
+          "Portugal",
+          "38.7",
+          8
+        ],
+        [
+          "🇯🇵",
+          "Japan",
+          "35.7",
+          9
+        ],
+        [
+          "🇮🇳",
+          "India",
+          "28.6",
+          10
+        ]
+      ],
+      "year": "Capital cities · 2026 map",
+      "periodLabel": "Capital cities",
+      "indicatorCode": "S30.lat",
+      "options": [
+        "Degrees north of the equator",
+        "Average July temperature in °F",
+        "Rainy days a year",
+        "Average age"
+      ],
+      "unitFormat": {
+        "prefix": "",
+        "suffix": "",
+        "hideInQuestion": false
+      },
+      "sourceScope": "world",
+      "metricFamily": "the-far-north",
+      "sourceMetric": "lat",
+      "rankingTitle": "Degrees north of the equator",
+      "source": "https://api.worldbank.org/v2/country?format=json&per_page=400",
+      "attribution": "World Bank capital coordinates",
+      "sourceLinks": [
+        {
+          "label": "World Bank capital coordinates",
+          "url": "https://api.worldbank.org/v2/country?format=json&per_page=400"
+        }
+      ],
+      "detail": "Latitude measures how far a capital lies from the equator. Zero is the equator and 90 degrees is a pole.",
+      "tidbit": "Tallinn is farther north than London. Singapore is barely north of the equator.",
+      "clueSample": true,
+      "visibleRows": 5,
+      "sourceKeys": [
+        "season30/THEME-northern-lights-93006/1"
+      ],
+      "sourceVersions": {
+        "season30/THEME-northern-lights-93006/1": "4f202e3513e46f70041fe6ebba5a060ae41f8b827d3c01f876d0c8ed7f52eb9c"
+      }
+    },
+    {
+      "type": "choice",
+      "answer": "Temperature gap between January and July",
+      "rows": [
+        [
+          "🇲🇳",
+          "Mongolia",
+          "40.4",
+          1
+        ],
+        [
+          "🇰🇿",
+          "Kazakhstan",
+          "36.8",
+          2
+        ],
+        [
+          "🇵🇹",
+          "Portugal",
+          "14.6",
+          3
+        ],
+        [
+          "🇬🇧",
+          "United Kingdom",
+          "13.4",
+          4
+        ],
+        [
+          "🇮🇪",
+          "Ireland",
+          "12.1",
+          5
+        ],
+        [
+          "🇰🇷",
+          "South Korea",
+          "28.6",
+          6
+        ],
+        [
+          "🇱🇹",
+          "Lithuania",
+          "26.9",
+          7
+        ],
+        [
+          "🇯🇵",
+          "Japan",
+          "24.3",
+          8
+        ],
+        [
+          "🇵🇱",
+          "Poland",
+          "23.1",
+          9
+        ],
+        [
+          "🇩🇪",
+          "Germany",
+          "20.5",
+          10
+        ]
+      ],
+      "year": "2026",
+      "periodLabel": "2026 · temperatures in °C",
+      "indicatorCode": "S30.0107",
+      "options": [
+        "Temperature gap between January and July",
+        "Average in April",
+        "Average in July",
+        "Average in October"
+      ],
+      "unitFormat": {
+        "prefix": "",
+        "suffix": "",
+        "hideInQuestion": false
+      },
+      "sourceScope": "world",
+      "metricFamily": "the-far-north",
+      "sourceMetric": "0107",
+      "rankingTitle": "Temperature gap between January and July",
+      "source": "https://ourworldindata.org/grapher/average-monthly-surface-temperature",
+      "attribution": "Copernicus via Our World in Data",
+      "sourceLinks": [
+        {
+          "label": "Copernicus via Our World in Data",
+          "url": "https://ourworldindata.org/grapher/average-monthly-surface-temperature"
+        },
+        {
+          "label": "Supporting data",
+          "url": "https://ourworldindata.org/grapher/average-monthly-surface-temperature.csv"
+        }
+      ],
+      "detail": "This is the difference between the two monthly averages. Either month can be the warmer one.",
+      "tidbit": "Inland Mongolia swings from freezing winters to warm summers. The sea softens the swing in Ireland.",
+      "clueSample": true,
+      "visibleRows": 5,
+      "evidenceSources": [
+        {
+          "label": "Copernicus via Our World in Data",
+          "url": "https://ourworldindata.org/grapher/average-monthly-surface-temperature"
+        },
+        {
+          "label": "Supporting data",
+          "url": "https://ourworldindata.org/grapher/average-monthly-surface-temperature.csv"
+        }
+      ],
+      "sourceKeys": [
+        "season30/THEME-northern-lights-93006/2"
+      ],
+      "sourceVersions": {
+        "season30/THEME-northern-lights-93006/2": "7c96ba1d5241290b5e07698f0b67f48962dc1ea95285d18dcbbe89e06d1660b3"
+      }
+    },
+    {
+      "type": "free",
+      "answer": "July average in °C",
+      "rows": [
+        [
+          "🇩🇪",
+          "Germany",
+          "19.6",
+          1
+        ],
+        [
+          "🇵🇱",
+          "Poland",
+          "18.5",
+          2
+        ],
+        [
+          "🇬🇧",
+          "United Kingdom",
+          "17.5",
+          3
+        ],
+        [
+          "🇪🇪",
+          "Estonia",
+          "17.4",
+          4
+        ]
+      ],
+      "year": "July 2026",
+      "periodLabel": "July 2026",
+      "indicatorCode": "S30.temp07",
+      "options": [
+        "July average in °C"
+      ],
+      "unitFormat": {
+        "prefix": "",
+        "suffix": "",
+        "hideInQuestion": false
+      },
+      "sourceScope": "world",
+      "metricFamily": "the-far-north",
+      "sourceMetric": "temp07",
+      "rankingTitle": "July average in °C",
+      "source": "https://ourworldindata.org/grapher/average-monthly-surface-temperature",
+      "attribution": "Copernicus via Our World in Data",
+      "sourceLinks": [
+        {
+          "label": "Copernicus via Our World in Data",
+          "url": "https://ourworldindata.org/grapher/average-monthly-surface-temperature"
+        }
+      ],
+      "detail": "This is the average across the country for the whole month. A capital city or a single hot day can look very different.",
+      "tidbit": "Even in midsummer Iceland was cooler than all four others.",
+      "comparisonPrompt": "Which was coolest?",
+      "oddOut": {
+        "flag": "🇮🇸",
+        "country": "Iceland",
+        "value": "9.2",
+        "rank": null
+      },
+      "explanation": "Even in midsummer Iceland was cooler than all four others.",
+      "oddThreshold": "lowest",
+      "comparisonLabel": "Lowest",
+      "comparisonResult": "Iceland · 9.2",
+      "sourceKeys": [
+        "season30/THEME-northern-lights-93006/3"
+      ],
+      "sourceVersions": {
+        "season30/THEME-northern-lights-93006/3": "9c10e203f7fea93437d9c92775ec956bb7e599771a2ce6a2da78bc8d05cef770"
+      }
+    },
+    {
+      "type": "free",
+      "answer": "The eight Arctic Council countries",
+      "rows": [
+        [
+          "🇨🇦",
+          "Canada",
+          "Member",
+          1
+        ],
+        [
+          "🇩🇰",
+          "Denmark",
+          "Member",
+          2
+        ],
+        [
+          "🇫🇮",
+          "Finland",
+          "Member",
+          3
+        ],
+        [
+          "🇮🇸",
+          "Iceland",
+          "Member",
+          4
+        ],
+        [
+          "🇳🇴",
+          "Norway",
+          "Member",
+          5
+        ],
+        [
+          "🇷🇺",
+          "Russia",
+          "Member",
+          6
+        ],
+        [
+          "🇸🇪",
+          "Sweden",
+          "Member",
+          7
+        ],
+        [
+          "🇺🇸",
+          "United States",
+          "Member",
+          8
+        ]
+      ],
+      "year": "2026",
+      "periodLabel": "2026",
+      "indicatorCode": "S30.arctic",
+      "options": [
+        "The eight Arctic Council countries"
+      ],
+      "unitFormat": {
+        "prefix": "",
+        "suffix": "",
+        "hideInQuestion": false
+      },
+      "sourceScope": "world",
+      "metricFamily": "the-far-north",
+      "sourceMetric": "arctic",
+      "rankingTitle": "The eight Arctic Council countries",
+      "source": "https://www.eee.arctic-council.org/about/states/",
+      "attribution": "Arctic Council",
+      "sourceLinks": [
+        {
+          "label": "Arctic Council",
+          "url": "https://www.eee.arctic-council.org/about/states/"
+        }
+      ],
+      "detail": "The Arctic Council has eight member states. Greenland’s link to Denmark brings the Kingdom of Denmark into the group.",
+      "tidbit": "Denmark has a seat because Greenland is part of the Kingdom of Denmark. Alaska puts the US on the list.",
+      "boardTitle": "The eight Arctic Council countries",
+      "boardLimit": 8,
+      "unrankedBoard": true,
+      "hideBoardValues": true,
+      "assistData": {
+        "source": "https://www.eee.arctic-council.org/about/states/",
+        "geographySource": "https://unstats.un.org/unsd/methodology/m49/overview/",
+        "year": "2026",
+        "countries": {
+          "CA": {
+            "name": "Canada",
+            "continent": "North America",
+            "rank": 1
+          },
+          "DK": {
+            "name": "Denmark",
+            "continent": "Europe",
+            "rank": 2
+          },
+          "FI": {
+            "name": "Finland",
+            "continent": "Europe",
+            "rank": 3
+          },
+          "IS": {
+            "name": "Iceland",
+            "continent": "Europe",
+            "rank": 4
+          },
+          "NO": {
+            "name": "Norway",
+            "continent": "Europe",
+            "rank": 5
+          },
+          "RU": {
+            "name": "Russia",
+            "continent": "Europe",
+            "rank": 6
+          },
+          "SE": {
+            "name": "Sweden",
+            "continent": "Europe",
+            "rank": 7
+          },
+          "US": {
+            "name": "United States",
+            "continent": "North America",
+            "rank": 8
+          }
+        }
+      },
+      "sourceKeys": [
+        "season30/THEME-northern-lights-93006/5"
+      ],
+      "sourceVersions": {
+        "season30/THEME-northern-lights-93006/5": "2504cdbe1172ee0cad8ad80a73ea935a4c4ca76fd5b97511589b253358c3c2b4"
+      }
+    },
+    {
+      "type": "ranking",
+      "answer": "How far north each capital is",
+      "rows": [
+        [
+          "🇳🇴",
+          "Norway",
+          "59.9",
+          1
+        ],
+        [
+          "🇱🇹",
+          "Lithuania",
+          "54.7",
+          2
+        ],
+        [
+          "🇩🇪",
+          "Germany",
+          "52.5",
+          3
+        ],
+        [
+          "🇬🇧",
+          "United Kingdom",
+          "51.5",
+          4
+        ]
+      ],
+      "year": "Capital cities · 2026 map",
+      "periodLabel": "Capital cities · 2026 map",
+      "indicatorCode": "S30.lat",
+      "options": [
+        "How far north each capital is"
+      ],
+      "unitFormat": {
+        "prefix": "",
+        "suffix": "",
+        "hideInQuestion": false
+      },
+      "sourceScope": "world",
+      "metricFamily": "the-far-north",
+      "sourceMetric": "lat",
+      "rankingTitle": "Capital cities by latitude",
+      "source": "https://api.worldbank.org/v2/country?format=json&per_page=400",
+      "attribution": "World Bank capital coordinates",
+      "sourceLinks": [
+        {
+          "label": "World Bank capital coordinates",
+          "url": "https://api.worldbank.org/v2/country?format=json&per_page=400"
+        }
+      ],
+      "detail": "Latitude measures how far a capital lies from the equator. Zero is the equator and 90 degrees is a pole.",
+      "tidbit": "Vilnius is north of Berlin and London, but Oslo is farther north still.",
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "rankingPrompt": "Rank from north to south",
+      "sourceKeys": [
+        "season30/THEME-northern-lights-93006/4"
+      ],
+      "sourceVersions": {
+        "season30/THEME-northern-lights-93006/4": "ca6c0bc3849b59c84025becc7ca40e8f1d54258a7af224b4b1b185c3f771f43d"
+      }
+    }
+  ],
+  "countryGames": {
+    "oddOneOut": {
+      "type": "free",
+      "answer": "July average in °C",
+      "rows": [
+        [
+          "🇩🇪",
+          "Germany",
+          "19.6",
+          1
+        ],
+        [
+          "🇵🇱",
+          "Poland",
+          "18.5",
+          2
+        ],
+        [
+          "🇬🇧",
+          "United Kingdom",
+          "17.5",
+          3
+        ],
+        [
+          "🇪🇪",
+          "Estonia",
+          "17.4",
+          4
+        ]
+      ],
+      "year": "July 2026",
+      "periodLabel": "July 2026",
+      "indicatorCode": "S30.temp07",
+      "options": [
+        "July average in °C"
+      ],
+      "unitFormat": {
+        "prefix": "",
+        "suffix": "",
+        "hideInQuestion": false
+      },
+      "sourceScope": "world",
+      "metricFamily": "the-far-north",
+      "sourceMetric": "temp07",
+      "rankingTitle": "July average in °C",
+      "source": "https://ourworldindata.org/grapher/average-monthly-surface-temperature",
+      "attribution": "Copernicus via Our World in Data",
+      "sourceLinks": [
+        {
+          "label": "Copernicus via Our World in Data",
+          "url": "https://ourworldindata.org/grapher/average-monthly-surface-temperature"
+        }
+      ],
+      "detail": "This is the average across the country for the whole month. A capital city or a single hot day can look very different.",
+      "tidbit": "Even in midsummer Iceland was cooler than all four others.",
+      "comparisonPrompt": "Which was coolest?",
+      "oddOut": {
+        "flag": "🇮🇸",
+        "country": "Iceland",
+        "value": "9.2",
+        "rank": null
+      },
+      "explanation": "Even in midsummer Iceland was cooler than all four others.",
+      "oddThreshold": "lowest",
+      "comparisonLabel": "Lowest",
+      "comparisonResult": "Iceland · 9.2",
+      "sourceKeys": [
+        "season30/THEME-northern-lights-93006/3"
+      ],
+      "sourceVersions": {
+        "season30/THEME-northern-lights-93006/3": "9c10e203f7fea93437d9c92775ec956bb7e599771a2ce6a2da78bc8d05cef770"
+      }
+    }
+  }
+}

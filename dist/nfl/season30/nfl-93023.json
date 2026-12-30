@@ -1,0 +1,508 @@
+{
+  "id": "NFL-93023",
+  "theme": "Division Rivalries",
+  "gameFamily": "nfl",
+  "revision": 1,
+  "entity": "team",
+  "entities": "teams",
+  "questions": [
+    {
+      "type": "choice",
+      "answer": "Completed passes",
+      "rows": [
+        [
+          "",
+          "Kirk Cousins",
+          "1,163"
+        ],
+        [
+          "",
+          "Matthew Stafford",
+          "1,158"
+        ],
+        [
+          "",
+          "Dak Prescott",
+          "1,019"
+        ],
+        [
+          "",
+          "Lamar Jackson",
+          "589"
+        ]
+      ],
+      "year": "2016–25",
+      "questionNote": "Division matchups · 2016–25 regular seasons",
+      "statKey": "cp",
+      "options": [
+        "Completed passes",
+        "Pass attempts",
+        "First downs by passing",
+        "Carries"
+      ],
+      "source": "https://github.com/nflverse/nflverse-data/releases/tag/stats_player",
+      "attribution": "nflverse · NFL game logs",
+      "detail": "A completed pass counts once, even when the receiver is tackled behind the line for a loss.",
+      "tidbit": "For carries, the order flips. Lamar Jackson had 350 to Kirk Cousins’s 93.",
+      "playerIds": [
+        "00-0029604",
+        "00-0026498",
+        "00-0033077",
+        "00-0034796"
+      ],
+      "alternativeStats": {
+        "Pass attempts": [
+          1729,
+          1801,
+          1543,
+          956
+        ],
+        "First downs by passing": [
+          633,
+          664,
+          574,
+          333
+        ],
+        "Carries": [
+          93,
+          94,
+          170,
+          350
+        ]
+      },
+      "sourceKeys": [
+        "season30/NFL-93023/1"
+      ],
+      "sourceVersions": {
+        "season30/NFL-93023/1": "63d90014171e15a511b340a2607e0134799d255c32fedb762aad7b5ef0104f71"
+      }
+    },
+    {
+      "type": "choice",
+      "answer": "Yards after the catch",
+      "rows": [
+        [
+          "",
+          "Austin Ekeler",
+          "1,662"
+        ],
+        [
+          "",
+          "Alvin Kamara",
+          "1,539"
+        ],
+        [
+          "",
+          "Ja'Marr Chase",
+          "1,093"
+        ],
+        [
+          "",
+          "CeeDee Lamb",
+          "886"
+        ]
+      ],
+      "year": "2016–25",
+      "questionNote": "Division matchups · 2016–25 regular seasons",
+      "statKey": "yac",
+      "options": [
+        "Receiving yards",
+        "Rushing yards",
+        "Yards after the catch",
+        "Rushing + receiving yards"
+      ],
+      "source": "https://github.com/nflverse/nflverse-data/releases/tag/stats_player",
+      "attribution": "nflverse · NFL game logs",
+      "detail": "Only the run after the catch counts. A receiver tackled as soon as he catches a long pass can finish the play with zero here.",
+      "tidbit": "Count rushing yards instead and CeeDee Lamb moves ahead of Ja'Marr Chase, 111 to 26.",
+      "playerIds": [
+        "00-0033699",
+        "00-0033906",
+        "00-0036900",
+        "00-0036358"
+      ],
+      "alternativeStats": {
+        "Receiving yards": [
+          1589,
+          1581,
+          2417,
+          2505
+        ],
+        "Rushing yards": [
+          1507,
+          2514,
+          26,
+          111
+        ],
+        "Rushing + receiving yards": [
+          3096,
+          4095,
+          2443,
+          2616
+        ]
+      },
+      "sourceKeys": [
+        "season30/NFL-93023/2"
+      ],
+      "sourceVersions": {
+        "season30/NFL-93023/2": "3aa0c7e6aa64e3673d3621430514904bc1ad667b1d1d2925267ec6e7e24aa3d6"
+      }
+    },
+    {
+      "type": "odd-one-out",
+      "answer": "Sacks",
+      "rows": [
+        [
+          "",
+          "Myles Garrett",
+          "43.0"
+        ],
+        [
+          "",
+          "Danielle Hunter",
+          "38.5"
+        ],
+        [
+          "",
+          "DeForest Buckner",
+          "28.5"
+        ],
+        [
+          "",
+          "Von Miller",
+          "23.5"
+        ]
+      ],
+      "year": "2016–25",
+      "questionNote": "Division matchups · 2016–25 regular seasons",
+      "statKey": "sa",
+      "options": [],
+      "source": "https://github.com/nflverse/nflverse-data/releases/tag/stats_player",
+      "attribution": "nflverse · NFL game logs",
+      "detail": "Two defenders can share a sack. Each gets half, which is why a total can end in .5.",
+      "tidbit": "Myles Garrett paired that total with 81 QB hits.",
+      "playerIds": [
+        "00-0033868",
+        "00-0031565",
+        "00-0032378",
+        "00-0027940",
+        "00-0032210"
+      ],
+      "oddOut": {
+        "country": "Frank Clark",
+        "value": "18.0",
+        "flag": "",
+        "rank": 5
+      },
+      "oddRule": false,
+      "oddThreshold": 23.5,
+      "comparisonPrompt": "Who had the fewest?",
+      "comparisonLabel": "Sacks · Division matchups · 2016–25 regular seasons",
+      "comparisonOrderLabel": "Highest to lowest",
+      "comparisonResult": "Frank Clark had the fewest with 18.0.",
+      "sourceKeys": [
+        "season30/NFL-93023/3"
+      ],
+      "sourceVersions": {
+        "season30/NFL-93023/3": "fc06c1bc69777a8c1262776d8aae6f4f9ecc904b01b1998ffea7b796abe7bedc"
+      }
+    },
+    {
+      "type": "ranking",
+      "answer": "Receiving targets",
+      "rows": [
+        [
+          "",
+          "DeAndre Hopkins",
+          "477"
+        ],
+        [
+          "",
+          "Mike Evans",
+          "442"
+        ],
+        [
+          "",
+          "Keenan Allen",
+          "437"
+        ],
+        [
+          "",
+          "Antonio Brown",
+          "224"
+        ]
+      ],
+      "year": "2016–25",
+      "questionNote": "Division matchups · 2016–25 regular seasons",
+      "statKey": "tg",
+      "options": [],
+      "source": "https://github.com/nflverse/nflverse-data/releases/tag/stats_player",
+      "attribution": "nflverse · NFL game logs",
+      "detail": "The intended receiver gets a target even if the pass falls incomplete. A throwaway has no intended receiver.",
+      "tidbit": "DeAndre Hopkins paired that total with 285 receptions.",
+      "playerIds": [
+        "00-0030564",
+        "00-0031408",
+        "00-0030279",
+        "00-0027793"
+      ],
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "rankingPrompt": "Rank from highest to lowest",
+      "rankingTitle": "Receiving targets · Division matchups · 2016–25 regular seasons",
+      "sourceKeys": [
+        "season30/NFL-93023/4"
+      ],
+      "sourceVersions": {
+        "season30/NFL-93023/4": "33af64be31ed9ab8607cc3d7254447c340bdbec0f220b4b8fdfb6fba329cee30"
+      }
+    },
+    {
+      "type": "country-board",
+      "answer": "Wins",
+      "rows": [
+        [
+          "",
+          "Chiefs",
+          "47",
+          1
+        ],
+        [
+          "",
+          "Cowboys",
+          "42",
+          2
+        ],
+        [
+          "",
+          "Steelers",
+          "41",
+          3
+        ],
+        [
+          "",
+          "Patriots",
+          "38",
+          4
+        ],
+        [
+          "",
+          "Bills",
+          "37",
+          5
+        ],
+        [
+          "",
+          "Eagles",
+          "37",
+          6
+        ],
+        [
+          "",
+          "Texans",
+          "36",
+          7
+        ],
+        [
+          "",
+          "Saints",
+          "36",
+          8
+        ],
+        [
+          "",
+          "Packers",
+          "35",
+          9
+        ],
+        [
+          "",
+          "Rams",
+          "35",
+          10
+        ]
+      ],
+      "year": "2016–25",
+      "questionNote": "Division matchups · 2016–25 regular seasons",
+      "statKey": "wins",
+      "options": [],
+      "source": "https://github.com/nflverse/nflverse-data/releases/tag/stats_player",
+      "attribution": "nflverse · NFL game logs",
+      "detail": "Only wins count here. A tie contributes nothing, even though it counts as half a win in winning percentage.",
+      "tidbit": "Division rivals play twice a year. Kansas City won 47 of 60 division games.",
+      "playerIds": [
+        "KC",
+        "DAL",
+        "PIT",
+        "NE",
+        "BUF",
+        "PHI",
+        "HOU",
+        "NO",
+        "GB",
+        "LA"
+      ],
+      "boardTitle": "Top 10 teams · Wins · Division matchups · 2016–25 regular seasons",
+      "boardLimit": 10,
+      "suggestions": true,
+      "unrankedBoard": false,
+      "sourceKeys": [
+        "season30/NFL-93023/5"
+      ],
+      "sourceVersions": {
+        "season30/NFL-93023/5": "a77365bb1b3d9643f0663aec0f0ddfffd2b2e2bd02961f4704723d3795c8ed16"
+      }
+    }
+  ],
+  "aliases": {
+    "sf": "49ers",
+    "niners": "49ers",
+    "ne": "patriots",
+    "pats": "patriots",
+    "kc": "chiefs",
+    "gb": "packers",
+    "tb": "buccaneers",
+    "bucs": "buccaneers",
+    "nyg": "giants",
+    "nyj": "jets",
+    "lv": "raiders",
+    "jax": "jaguars",
+    "jags": "jaguars",
+    "lac": "chargers",
+    "lar": "rams",
+    "philly": "eagles",
+    "san francisco": "49ers",
+    "new england": "patriots",
+    "kansas city": "chiefs",
+    "green bay": "packers",
+    "tampa bay": "buccaneers",
+    "buffalo bills": "bills",
+    "buffalo": "bills",
+    "miami dolphins": "dolphins",
+    "miami": "dolphins",
+    "new england patriots": "patriots",
+    "new york jets": "jets",
+    "baltimore ravens": "ravens",
+    "baltimore": "ravens",
+    "cincinnati bengals": "bengals",
+    "cincinnati": "bengals",
+    "cleveland browns": "browns",
+    "cleveland": "browns",
+    "pittsburgh steelers": "steelers",
+    "pittsburgh": "steelers",
+    "houston texans": "texans",
+    "houston": "texans",
+    "indianapolis colts": "colts",
+    "indianapolis": "colts",
+    "jacksonville jaguars": "jaguars",
+    "jacksonville": "jaguars",
+    "tennessee titans": "titans",
+    "tennessee": "titans",
+    "denver broncos": "broncos",
+    "denver": "broncos",
+    "kansas city chiefs": "chiefs",
+    "las vegas raiders": "raiders",
+    "las vegas": "raiders",
+    "los angeles chargers": "chargers",
+    "dallas cowboys": "cowboys",
+    "dallas": "cowboys",
+    "new york giants": "giants",
+    "philadelphia eagles": "eagles",
+    "philadelphia": "eagles",
+    "washington commanders": "commanders",
+    "washington": "commanders",
+    "chicago bears": "bears",
+    "chicago": "bears",
+    "detroit lions": "lions",
+    "detroit": "lions",
+    "green bay packers": "packers",
+    "minnesota vikings": "vikings",
+    "minnesota": "vikings",
+    "atlanta falcons": "falcons",
+    "atlanta": "falcons",
+    "carolina panthers": "panthers",
+    "carolina": "panthers",
+    "new orleans saints": "saints",
+    "new orleans": "saints",
+    "tampa bay buccaneers": "buccaneers",
+    "arizona cardinals": "cardinals",
+    "arizona": "cardinals",
+    "los angeles rams": "rams",
+    "san francisco 49ers": "49ers",
+    "seattle seahawks": "seahawks",
+    "seattle": "seahawks",
+    "buf": "bills",
+    "mia": "dolphins",
+    "bal": "ravens",
+    "cin": "bengals",
+    "cle": "browns",
+    "pit": "steelers",
+    "hou": "texans",
+    "ind": "colts",
+    "ten": "titans",
+    "den": "broncos",
+    "dal": "cowboys",
+    "phi": "eagles",
+    "was": "commanders",
+    "chi": "bears",
+    "det": "lions",
+    "min": "vikings",
+    "atl": "falcons",
+    "car": "panthers",
+    "no": "saints",
+    "ari": "cardinals",
+    "sea": "seahawks",
+    "oakland": "raiders",
+    "oakland raiders": "raiders",
+    "san diego chargers": "chargers",
+    "san diego": "chargers",
+    "washington football team": "commanders",
+    "washington redskins": "commanders",
+    "st louis rams": "rams",
+    "nola": "saints",
+    "la chargers": "chargers",
+    "la rams": "rams",
+    "new york football giants": "giants",
+    "ny giants": "giants",
+    "ny jets": "jets",
+    "washington dc": "commanders"
+  },
+  "guessNames": [
+    "49ers",
+    "Bears",
+    "Bengals",
+    "Bills",
+    "Broncos",
+    "Browns",
+    "Buccaneers",
+    "Cardinals",
+    "Chargers",
+    "Chiefs",
+    "Colts",
+    "Commanders",
+    "Cowboys",
+    "Dolphins",
+    "Eagles",
+    "Falcons",
+    "Giants",
+    "Jaguars",
+    "Jets",
+    "Lions",
+    "Packers",
+    "Panthers",
+    "Patriots",
+    "Raiders",
+    "Rams",
+    "Ravens",
+    "Saints",
+    "Seahawks",
+    "Steelers",
+    "Texans",
+    "Titans",
+    "Vikings"
+  ]
+}

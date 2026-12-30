@@ -1,0 +1,508 @@
+{
+  "id": "NFL-93014",
+  "theme": "Road Warriors",
+  "gameFamily": "nfl",
+  "revision": 1,
+  "entity": "team",
+  "entities": "teams",
+  "questions": [
+    {
+      "type": "choice",
+      "answer": "Games with 100+ receiving yards",
+      "rows": [
+        [
+          "",
+          "A.J. Brown",
+          "18"
+        ],
+        [
+          "",
+          "Travis Kelce",
+          "16"
+        ],
+        [
+          "",
+          "Chris Godwin Jr.",
+          "13"
+        ],
+        [
+          "",
+          "Tyler Lockett",
+          "9"
+        ]
+      ],
+      "year": "2016–25",
+      "questionNote": "Away team · 2016–25 regular seasons",
+      "statKey": "big",
+      "options": [
+        "Games with 100+ receiving yards",
+        "Games with a TD catch",
+        "Games with 8+ catches",
+        "Games with 2+ rushing or receiving TDs"
+      ],
+      "source": "https://github.com/nflverse/nflverse-data/releases/tag/stats_player",
+      "attribution": "nflverse · NFL game logs",
+      "detail": "Each qualifying game adds one. Doubling the target in a single game still counts once. The official schedule sets the home team, including games played at neutral sites.",
+      "tidbit": "Games with 8+ catches? Travis Kelce led A.J. Brown by 12 (22 to 10).",
+      "playerIds": [
+        "00-0035676",
+        "00-0030506",
+        "00-0033921",
+        "00-0032211"
+      ],
+      "alternativeStats": {
+        "Games with a TD catch": [
+          19,
+          35,
+          16,
+          19
+        ],
+        "Games with 8+ catches": [
+          10,
+          22,
+          10,
+          9
+        ],
+        "Games with 2+ rushing or receiving TDs": [
+          4,
+          7,
+          4,
+          6
+        ]
+      },
+      "sourceKeys": [
+        "season30/NFL-93014/1"
+      ],
+      "sourceVersions": {
+        "season30/NFL-93014/1": "741e893f99f81f9ac910f131ba39ebb0f64f4fba0c9d04a4d25e6b1de5b2980d"
+      }
+    },
+    {
+      "type": "choice",
+      "answer": "Times sacked",
+      "rows": [
+        [
+          "",
+          "Dak Prescott",
+          "149"
+        ],
+        [
+          "",
+          "Ryan Tannehill",
+          "128"
+        ],
+        [
+          "",
+          "Josh Allen",
+          "122"
+        ],
+        [
+          "",
+          "Ben Roethlisberger",
+          "61"
+        ]
+      ],
+      "year": "2016–25",
+      "questionNote": "Away team · 2016–25 regular seasons",
+      "statKey": "sk",
+      "options": [
+        "Times sacked",
+        "Carries",
+        "Passing TDs",
+        "Interceptions thrown"
+      ],
+      "source": "https://github.com/nflverse/nflverse-data/releases/tag/stats_player",
+      "attribution": "nflverse · NFL game logs",
+      "detail": "This is the passer’s count. When two defenders split a sack, the quarterback still takes one sack. The official schedule sets the home team, including games played at neutral sites.",
+      "tidbit": "Count carries instead and Josh Allen moves ahead of Ryan Tannehill, 450 to 129.",
+      "playerIds": [
+        "00-0033077",
+        "00-0029701",
+        "00-0034857",
+        "00-0022924"
+      ],
+      "alternativeStats": {
+        "Carries": [
+          223,
+          129,
+          450,
+          59
+        ],
+        "Passing TDs": [
+          107,
+          49,
+          100,
+          63
+        ],
+        "Interceptions thrown": [
+          49,
+          34,
+          50,
+          37
+        ]
+      },
+      "sourceKeys": [
+        "season30/NFL-93014/2"
+      ],
+      "sourceVersions": {
+        "season30/NFL-93014/2": "3b8c0b721166dc41962556ae9a8ed094d4b4bd3d4be3740e2998e691b26a92b6"
+      }
+    },
+    {
+      "type": "odd-one-out",
+      "answer": "Rushing yards",
+      "rows": [
+        [
+          "",
+          "Saquon Barkley",
+          "4,341"
+        ],
+        [
+          "",
+          "Aaron Jones",
+          "3,536"
+        ],
+        [
+          "",
+          "Nick Chubb",
+          "3,465"
+        ],
+        [
+          "",
+          "James Conner",
+          "2,724"
+        ]
+      ],
+      "year": "2016–25",
+      "questionNote": "Away team · 2016–25 regular seasons",
+      "statKey": "ry",
+      "options": [],
+      "source": "https://github.com/nflverse/nflverse-data/releases/tag/stats_player",
+      "attribution": "nflverse · NFL game logs",
+      "detail": "Losses count against a runner’s total. A ten-yard run followed by a three-yard loss adds seven yards. The official schedule sets the home team, including games played at neutral sites.",
+      "tidbit": "Saquon Barkley paired that total with 888 carries.",
+      "playerIds": [
+        "00-0034844",
+        "00-0033293",
+        "00-0034791",
+        "00-0033553",
+        "00-0032569"
+      ],
+      "oddOut": {
+        "country": "Wil Lutz",
+        "value": "4",
+        "flag": "",
+        "rank": 5
+      },
+      "oddRule": false,
+      "oddThreshold": 2724,
+      "comparisonPrompt": "Who had the fewest?",
+      "comparisonLabel": "Rushing yards · Away team · 2016–25 regular seasons",
+      "comparisonOrderLabel": "Highest to lowest",
+      "comparisonResult": "Wil Lutz had the fewest with 4.",
+      "sourceKeys": [
+        "season30/NFL-93014/3"
+      ],
+      "sourceVersions": {
+        "season30/NFL-93014/3": "0ee8ef8f22b18457d8127f32e6268f3def19db8545edea6ff11bc3a5986771f9"
+      }
+    },
+    {
+      "type": "ranking",
+      "answer": "Solo tackles",
+      "rows": [
+        [
+          "",
+          "Bobby Wagner",
+          "398"
+        ],
+        [
+          "",
+          "Jalen Ramsey",
+          "208"
+        ],
+        [
+          "",
+          "Justin Simmons",
+          "205"
+        ],
+        [
+          "",
+          "J.C. Jackson",
+          "72"
+        ]
+      ],
+      "year": "2016–25",
+      "questionNote": "Away team · 2016–25 regular seasons",
+      "statKey": "solo",
+      "options": [],
+      "source": "https://github.com/nflverse/nflverse-data/releases/tag/stats_player",
+      "attribution": "nflverse · NFL game logs",
+      "detail": "Only tackles credited to one defender count. Assisted tackles have a separate total. The official schedule sets the home team, including games played at neutral sites.",
+      "tidbit": "Jalen Ramsey edged Justin Simmons by 3 for second here.",
+      "playerIds": [
+        "00-0029255",
+        "00-0033055",
+        "00-0032971",
+        "00-0034591"
+      ],
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "rankingPrompt": "Rank from highest to lowest",
+      "rankingTitle": "Solo tackles · Away team · 2016–25 regular seasons",
+      "sourceKeys": [
+        "season30/NFL-93014/4"
+      ],
+      "sourceVersions": {
+        "season30/NFL-93014/4": "1968cb3022fa7e5b15ec35079a9f7a8a6947c5aa9e0a6af63ac5be9d6e5aa549"
+      }
+    },
+    {
+      "type": "country-board",
+      "answer": "Points scored",
+      "rows": [
+        [
+          "",
+          "Chiefs",
+          "2,277",
+          1
+        ],
+        [
+          "",
+          "Buccaneers",
+          "2,099",
+          2
+        ],
+        [
+          "",
+          "Ravens",
+          "2,082",
+          3
+        ],
+        [
+          "",
+          "Rams",
+          "2,048",
+          4
+        ],
+        [
+          "",
+          "Eagles",
+          "2,031",
+          5
+        ],
+        [
+          "",
+          "Packers",
+          "2,026",
+          6
+        ],
+        [
+          "",
+          "49ers",
+          "2,018",
+          7
+        ],
+        [
+          "",
+          "Saints",
+          "1,967",
+          8
+        ],
+        [
+          "",
+          "Seahawks",
+          "1,934",
+          9
+        ],
+        [
+          "",
+          "Bills",
+          "1,922",
+          10
+        ]
+      ],
+      "year": "2016–25",
+      "questionNote": "Away team · 2016–25 regular seasons",
+      "statKey": "points",
+      "options": [],
+      "source": "https://github.com/nflverse/nflverse-data/releases/tag/stats_player",
+      "attribution": "nflverse · NFL game logs",
+      "detail": "These are the team’s scoreboard points, including field goals, extra points and scores by the defense.",
+      "tidbit": "The Chiefs scored nearly 180 more points on the road than the next team.",
+      "playerIds": [
+        "KC",
+        "TB",
+        "BAL",
+        "LA",
+        "PHI",
+        "GB",
+        "SF",
+        "NO",
+        "SEA",
+        "BUF"
+      ],
+      "boardTitle": "Top 10 teams · Points scored · Away team · 2016–25 regular seasons",
+      "boardLimit": 10,
+      "suggestions": true,
+      "unrankedBoard": false,
+      "sourceKeys": [
+        "season30/NFL-93014/5"
+      ],
+      "sourceVersions": {
+        "season30/NFL-93014/5": "863d9001a12c6971d04c49c3391470efc20be2f70d3254c4ec5262f5bb9208cb"
+      }
+    }
+  ],
+  "aliases": {
+    "sf": "49ers",
+    "niners": "49ers",
+    "ne": "patriots",
+    "pats": "patriots",
+    "kc": "chiefs",
+    "gb": "packers",
+    "tb": "buccaneers",
+    "bucs": "buccaneers",
+    "nyg": "giants",
+    "nyj": "jets",
+    "lv": "raiders",
+    "jax": "jaguars",
+    "jags": "jaguars",
+    "lac": "chargers",
+    "lar": "rams",
+    "philly": "eagles",
+    "san francisco": "49ers",
+    "new england": "patriots",
+    "kansas city": "chiefs",
+    "green bay": "packers",
+    "tampa bay": "buccaneers",
+    "buffalo bills": "bills",
+    "buffalo": "bills",
+    "miami dolphins": "dolphins",
+    "miami": "dolphins",
+    "new england patriots": "patriots",
+    "new york jets": "jets",
+    "baltimore ravens": "ravens",
+    "baltimore": "ravens",
+    "cincinnati bengals": "bengals",
+    "cincinnati": "bengals",
+    "cleveland browns": "browns",
+    "cleveland": "browns",
+    "pittsburgh steelers": "steelers",
+    "pittsburgh": "steelers",
+    "houston texans": "texans",
+    "houston": "texans",
+    "indianapolis colts": "colts",
+    "indianapolis": "colts",
+    "jacksonville jaguars": "jaguars",
+    "jacksonville": "jaguars",
+    "tennessee titans": "titans",
+    "tennessee": "titans",
+    "denver broncos": "broncos",
+    "denver": "broncos",
+    "kansas city chiefs": "chiefs",
+    "las vegas raiders": "raiders",
+    "las vegas": "raiders",
+    "los angeles chargers": "chargers",
+    "dallas cowboys": "cowboys",
+    "dallas": "cowboys",
+    "new york giants": "giants",
+    "philadelphia eagles": "eagles",
+    "philadelphia": "eagles",
+    "washington commanders": "commanders",
+    "washington": "commanders",
+    "chicago bears": "bears",
+    "chicago": "bears",
+    "detroit lions": "lions",
+    "detroit": "lions",
+    "green bay packers": "packers",
+    "minnesota vikings": "vikings",
+    "minnesota": "vikings",
+    "atlanta falcons": "falcons",
+    "atlanta": "falcons",
+    "carolina panthers": "panthers",
+    "carolina": "panthers",
+    "new orleans saints": "saints",
+    "new orleans": "saints",
+    "tampa bay buccaneers": "buccaneers",
+    "arizona cardinals": "cardinals",
+    "arizona": "cardinals",
+    "los angeles rams": "rams",
+    "san francisco 49ers": "49ers",
+    "seattle seahawks": "seahawks",
+    "seattle": "seahawks",
+    "buf": "bills",
+    "mia": "dolphins",
+    "bal": "ravens",
+    "cin": "bengals",
+    "cle": "browns",
+    "pit": "steelers",
+    "hou": "texans",
+    "ind": "colts",
+    "ten": "titans",
+    "den": "broncos",
+    "dal": "cowboys",
+    "phi": "eagles",
+    "was": "commanders",
+    "chi": "bears",
+    "det": "lions",
+    "min": "vikings",
+    "atl": "falcons",
+    "car": "panthers",
+    "no": "saints",
+    "ari": "cardinals",
+    "sea": "seahawks",
+    "oakland": "raiders",
+    "oakland raiders": "raiders",
+    "san diego chargers": "chargers",
+    "san diego": "chargers",
+    "washington football team": "commanders",
+    "washington redskins": "commanders",
+    "st louis rams": "rams",
+    "nola": "saints",
+    "la chargers": "chargers",
+    "la rams": "rams",
+    "new york football giants": "giants",
+    "ny giants": "giants",
+    "ny jets": "jets",
+    "washington dc": "commanders"
+  },
+  "guessNames": [
+    "49ers",
+    "Bears",
+    "Bengals",
+    "Bills",
+    "Broncos",
+    "Browns",
+    "Buccaneers",
+    "Cardinals",
+    "Chargers",
+    "Chiefs",
+    "Colts",
+    "Commanders",
+    "Cowboys",
+    "Dolphins",
+    "Eagles",
+    "Falcons",
+    "Giants",
+    "Jaguars",
+    "Jets",
+    "Lions",
+    "Packers",
+    "Panthers",
+    "Patriots",
+    "Raiders",
+    "Rams",
+    "Ravens",
+    "Saints",
+    "Seahawks",
+    "Steelers",
+    "Texans",
+    "Titans",
+    "Vikings"
+  ]
+}

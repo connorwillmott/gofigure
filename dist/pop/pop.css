@@ -8,10 +8,15 @@
 @media(prefers-reduced-motion:no-preference){.pop-intro-art.is-playing .pop-needle{animation:record-orbit 4.5s ease-in-out 1 both}}
 @keyframes record-orbit{0%{transform:rotate(0) translateX(24px)}100%{transform:rotate(340deg) translateX(24px)}}
 @media(prefers-reduced-motion:reduce){.pop-needle{animation:none;transform:translateX(24px)}}
-.pop-rule-results .value{font-size:.85em;white-space:normal;max-width:15ch;text-align:right}
+/* The exception is the correct answer. Membership ticks and crosses read as grades. */
+.odd-order .pop-rule-results { padding-inline-start:0; list-style:none; }
+.pop-rule-results .row { grid-template-columns:repeat(2,minmax(0,1fr)); gap:.75rem; }
+.pop-rule-results .rank { display:none; }
+.pop-rule-results .value { max-width:none; white-space:normal; text-align:right; }
+.pop-rule-results .odd-answer { box-shadow:inset 3px 0 var(--ink); padding-inline-start:.55rem; }
 .pop-culture .continent-clue{font-size:.72em;line-height:1.25;white-space:normal;max-width:20ch}
 .pop-culture .country-answer:has(.continent-clue){grid-template-columns:2rem minmax(4rem,1fr) minmax(0,1fr)}
 .pop-culture .country-board .country{min-width:0;overflow-wrap:normal}
 .pop-culture .ranking-result .country{overflow-wrap:normal}
 .pop-culture .result-row strong{overflow-wrap:anywhere}
-@media(max-width:480px){.pop-review-nav{font-size:.68rem}.pop-culture .country-answer:has(.continent-clue){grid-template-columns:1.5rem minmax(3rem,1fr) minmax(0,1.3fr)}.pop-rule-results .row{grid-template-columns:1.3rem minmax(0,1fr) minmax(4rem,.65fr)}}
+@media(max-width:480px){.pop-review-nav{font-size:.68rem}.pop-culture .country-answer:has(.continent-clue){grid-template-columns:1.5rem minmax(3rem,1fr) minmax(0,1.3fr)}}

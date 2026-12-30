@@ -303,6 +303,8 @@ def verify_browser(p):
         data=(ROOT/asset).read_bytes()
         if asset=='dist/answer-catalogs.js' and sha(data)!=h:
             data=weekly.original_catalog(data)
+        if asset=="dist/nfl/player-search.js" and sha(data)!=h:
+            data=weekly.season.before_players(data)
         assert sha(data)==h, 'Auxiliary runtime changed after browser tests'
     assert verified['payloads']=={e['payload']['public']:e['payload']['sha256']for e in p['admissions']}, 'Browser admission omitted or changed a selected payload'
     assert verified['loaders']=={e['public']:e['sha256']for e in p['loaderOutputs']}, 'Browser admission omitted or changed a catalog loader'
@@ -419,12 +421,13 @@ def outputs():
         assert sha(body)==e['sha256'], 'Loader source changed'
         out[e['public']]=body
     out.update({path:encoded(weekly.extend(path,e['after'])) for path,e in p['calendars'].items()})
-    world=p['calendars']['dist/content/manifest.json']['after']
+    world=weekly.extend('dist/content/manifest.json',p['calendars']['dist/content/manifest.json']['after'])
     out['content/release-queue.json']=encoded({'schemaVersion':1,'editions':[r['edition']for r in world.get('releaseHistory',[])+world['releaseSchedule']]})
     status=read_file('content/review-status.json')
     for e in p['admissions']:
         if e['game']=='country':
             status['games'][e['id']]=dict(approved=True,approvalBasis='explicit-release-request',approvedAt='2026-12-20',automatedValidation=True,sourceRegistry=BASE+'/library/manifest.json')
+    weekly.season.approvals(status)
     out['content/review-status.json']=encoded(status)
     return out
 

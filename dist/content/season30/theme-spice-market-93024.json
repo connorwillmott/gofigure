@@ -1,0 +1,553 @@
+{
+  "schemaVersion": 1,
+  "revision": 1,
+  "id": "THEME-spice-market-93024",
+  "themeId": "map-quiz",
+  "theme": "Map Quiz",
+  "status": "draft",
+  "category": "world",
+  "gameFamily": "country",
+  "questions": [
+    {
+      "type": "choice",
+      "answer": "Letters in the capital’s name",
+      "rows": [
+        [
+          "🇧🇷",
+          "Brazil",
+          "8",
+          1
+        ],
+        [
+          "🇦🇺",
+          "Australia",
+          "8",
+          2
+        ],
+        [
+          "🇹🇷",
+          "Turkey",
+          "6",
+          3
+        ],
+        [
+          "🇯🇵",
+          "Japan",
+          "5",
+          4
+        ],
+        [
+          "🇮🇹",
+          "Italy",
+          "4",
+          5
+        ],
+        [
+          "🇨🇦",
+          "Canada",
+          "6",
+          6
+        ],
+        [
+          "🇪🇸",
+          "Spain",
+          "6",
+          7
+        ],
+        [
+          "🇬🇧",
+          "United Kingdom",
+          "6",
+          8
+        ],
+        [
+          "🇪🇬",
+          "Egypt",
+          "5",
+          9
+        ],
+        [
+          "🇵🇪",
+          "Peru",
+          "4",
+          10
+        ]
+      ],
+      "year": "2026",
+      "periodLabel": "2026 · English spellings",
+      "indicatorCode": "S30.caplen",
+      "options": [
+        "Letters in the capital’s name",
+        "Land neighbors",
+        "Letters in the currency name",
+        "Number of official languages"
+      ],
+      "unitFormat": {
+        "prefix": "",
+        "suffix": "",
+        "hideInQuestion": false
+      },
+      "sourceScope": "world",
+      "metricFamily": "map-quiz",
+      "sourceMetric": "caplen",
+      "rankingTitle": "Letters in the capital’s name",
+      "source": "https://raw.githubusercontent.com/mledoze/countries/master/countries.json",
+      "attribution": "Country directory",
+      "sourceLinks": [
+        {
+          "label": "Country directory",
+          "url": "https://raw.githubusercontent.com/mledoze/countries/master/countries.json"
+        }
+      ],
+      "detail": "Count the letters of the capital’s English name. Spaces don’t add a letter.",
+      "tidbit": "Tokyo has five letters. Brasília has eight. Accents count as part of the letter.",
+      "clueSample": true,
+      "visibleRows": 5,
+      "sourceKeys": [
+        "season30/THEME-spice-market-93024/1"
+      ],
+      "sourceVersions": {
+        "season30/THEME-spice-market-93024/1": "e9b45f3ebe2b0e64f66de7393ac553959b8278985be2b2f12c0a2dfd72326641"
+      }
+    },
+    {
+      "type": "choice",
+      "answer": "Land neighbors",
+      "rows": [
+        [
+          "🇩🇪",
+          "Germany",
+          "9",
+          1
+        ],
+        [
+          "🇦🇹",
+          "Austria",
+          "8",
+          2
+        ],
+        [
+          "🇮🇹",
+          "Italy",
+          "6",
+          3
+        ],
+        [
+          "🇧🇪",
+          "Belgium",
+          "4",
+          4
+        ],
+        [
+          "🇵🇹",
+          "Portugal",
+          "1",
+          5
+        ],
+        [
+          "🇭🇺",
+          "Hungary",
+          "7",
+          6
+        ],
+        [
+          "🇵🇱",
+          "Poland",
+          "7",
+          7
+        ],
+        [
+          "🇨🇭",
+          "Switzerland",
+          "5",
+          8
+        ],
+        [
+          "🇺🇬",
+          "Uganda",
+          "5",
+          9
+        ],
+        [
+          "🇨🇿",
+          "Czech Republic",
+          "4",
+          10
+        ]
+      ],
+      "year": "2026",
+      "periodLabel": "2026",
+      "indicatorCode": "S30.borders",
+      "options": [
+        "Land neighbors",
+        "Letters in the capital’s name",
+        "Letters in the main language’s name",
+        "Official languages"
+      ],
+      "unitFormat": {
+        "prefix": "",
+        "suffix": "",
+        "hideInQuestion": false
+      },
+      "sourceScope": "world",
+      "metricFamily": "map-quiz",
+      "sourceMetric": "borders",
+      "rankingTitle": "Land neighbors",
+      "source": "https://raw.githubusercontent.com/mledoze/countries/master/countries.json",
+      "attribution": "Countries dataset · mledoze",
+      "sourceLinks": [
+        {
+          "label": "Countries dataset · mledoze",
+          "url": "https://raw.githubusercontent.com/mledoze/countries/master/countries.json"
+        }
+      ],
+      "detail": "Two countries can share one island. The boundary between them counts as a land border.",
+      "tidbit": "Germany has nine neighbors. Portugal has just one, Spain.",
+      "clueSample": true,
+      "visibleRows": 5,
+      "sourceKeys": [
+        "season30/THEME-spice-market-93024/2"
+      ],
+      "sourceVersions": {
+        "season30/THEME-spice-market-93024/2": "c2121e7f740732d16b97327b8cff3451e9e16f85a04f7d7d2a42877e2df144db"
+      }
+    },
+    {
+      "type": "free",
+      "answer": "Capital initials",
+      "rows": [
+        [
+          "🇧🇷",
+          "Brazil",
+          "Same letter",
+          1
+        ],
+        [
+          "🇲🇽",
+          "Mexico",
+          "Same letter",
+          2
+        ],
+        [
+          "🇵🇦",
+          "Panama",
+          "Same letter",
+          3
+        ],
+        [
+          "🇩🇿",
+          "Algeria",
+          "Same letter",
+          4
+        ]
+      ],
+      "year": "English spellings",
+      "periodLabel": "English spellings",
+      "indicatorCode": "S30.sameInitial",
+      "options": [
+        "Capital initials"
+      ],
+      "unitFormat": {
+        "prefix": "",
+        "suffix": "",
+        "hideInQuestion": false
+      },
+      "sourceScope": "world",
+      "metricFamily": "map-quiz",
+      "sourceMetric": "sameInitial",
+      "rankingTitle": "Capital initials",
+      "source": "https://raw.githubusercontent.com/mledoze/countries/master/countries.json",
+      "attribution": "Country directory",
+      "sourceLinks": [
+        {
+          "label": "Country directory",
+          "url": "https://raw.githubusercontent.com/mledoze/countries/master/countries.json"
+        }
+      ],
+      "detail": "The match is between the first letters of the country and its capital in English.",
+      "tidbit": "Brazil has Brasília and Algeria has Algiers. Argentina has Buenos Aires.",
+      "comparisonPrompt": "Which capital starts with a different letter than its country?",
+      "oddOut": {
+        "flag": "🇦🇷",
+        "country": "Argentina",
+        "value": "Different letter",
+        "rank": null
+      },
+      "explanation": "Brazil has Brasília and Algeria has Algiers. Argentina has Buenos Aires.",
+      "oddRule": "Which capital starts with a different letter than its country?",
+      "comparisonResult": "Argentina · Different letter",
+      "sourceKeys": [
+        "season30/THEME-spice-market-93024/3"
+      ],
+      "sourceVersions": {
+        "season30/THEME-spice-market-93024/3": "9c58db23334a4eb90c48a0b6960cb72f0cd3be3a937f6b7fb9f513b6b62e3d08"
+      }
+    },
+    {
+      "type": "free",
+      "answer": "The seven African countries starting with M",
+      "rows": [
+        [
+          "🇲🇬",
+          "Madagascar",
+          "Member",
+          1
+        ],
+        [
+          "🇲🇼",
+          "Malawi",
+          "Member",
+          2
+        ],
+        [
+          "🇲🇱",
+          "Mali",
+          "Member",
+          3
+        ],
+        [
+          "🇲🇷",
+          "Mauritania",
+          "Member",
+          4
+        ],
+        [
+          "🇲🇺",
+          "Mauritius",
+          "Member",
+          5
+        ],
+        [
+          "🇲🇦",
+          "Morocco",
+          "Member",
+          6
+        ],
+        [
+          "🇲🇿",
+          "Mozambique",
+          "Member",
+          7
+        ]
+      ],
+      "year": "2026 · English names",
+      "periodLabel": "2026 · English names",
+      "indicatorCode": "S30.namesM",
+      "options": [
+        "The seven African countries starting with M"
+      ],
+      "unitFormat": {
+        "prefix": "",
+        "suffix": "",
+        "hideInQuestion": false
+      },
+      "sourceScope": "world",
+      "metricFamily": "map-quiz",
+      "sourceMetric": "namesM",
+      "rankingTitle": "The seven African countries starting with M",
+      "source": "https://raw.githubusercontent.com/mledoze/countries/master/countries.json",
+      "attribution": "Country directory",
+      "sourceLinks": [
+        {
+          "label": "Country directory",
+          "url": "https://raw.githubusercontent.com/mledoze/countries/master/countries.json"
+        }
+      ],
+      "detail": "The first letter comes from the short English country name, so a formal prefix like “Republic of” doesn’t change the answer.",
+      "tidbit": "Two are islands in the Indian Ocean. Madagascar is the huge one, Mauritius the much smaller one.",
+      "boardTitle": "The seven African countries starting with M",
+      "boardLimit": 7,
+      "unrankedBoard": true,
+      "hideBoardValues": true,
+      "assistData": {
+        "source": "https://raw.githubusercontent.com/mledoze/countries/master/countries.json",
+        "geographySource": "https://unstats.un.org/unsd/methodology/m49/overview/",
+        "year": "2026",
+        "countries": {
+          "MG": {
+            "name": "Madagascar",
+            "continent": "Africa",
+            "rank": 1
+          },
+          "MW": {
+            "name": "Malawi",
+            "continent": "Africa",
+            "rank": 2
+          },
+          "ML": {
+            "name": "Mali",
+            "continent": "Africa",
+            "rank": 3
+          },
+          "MR": {
+            "name": "Mauritania",
+            "continent": "Africa",
+            "rank": 4
+          },
+          "MU": {
+            "name": "Mauritius",
+            "continent": "Africa",
+            "rank": 5
+          },
+          "MA": {
+            "name": "Morocco",
+            "continent": "Africa",
+            "rank": 6
+          },
+          "MZ": {
+            "name": "Mozambique",
+            "continent": "Africa",
+            "rank": 7
+          }
+        }
+      },
+      "sourceKeys": [
+        "season30/THEME-spice-market-93024/5"
+      ],
+      "sourceVersions": {
+        "season30/THEME-spice-market-93024/5": "777baf8926a5776022a10e29a86d144fa850dc9d0115714e85fc2a3f1a5e6514"
+      }
+    },
+    {
+      "type": "ranking",
+      "answer": "Land area in km² · names ending in “land”",
+      "rows": [
+        [
+          "🇹🇭",
+          "Thailand",
+          "510,890",
+          1
+        ],
+        [
+          "🇫🇮",
+          "Finland",
+          "304,000",
+          2
+        ],
+        [
+          "🇮🇸",
+          "Iceland",
+          "100,830",
+          3
+        ],
+        [
+          "🇮🇪",
+          "Ireland",
+          "68,890",
+          4
+        ]
+      ],
+      "year": "2024",
+      "periodLabel": "2024",
+      "indicatorCode": "S30.AG.LND.TOTL.K2",
+      "options": [
+        "Land area in km² · names ending in “land”"
+      ],
+      "unitFormat": {
+        "prefix": "",
+        "suffix": "",
+        "hideInQuestion": false
+      },
+      "sourceScope": "world",
+      "metricFamily": "map-quiz",
+      "sourceMetric": "AG.LND.TOTL.K2",
+      "rankingTitle": "Land area in km² · names ending in “land”",
+      "source": "https://data.worldbank.org/indicator/AG.LND.TOTL.K2?end=2024&start=2024",
+      "attribution": "World Bank · World Development Indicators",
+      "sourceLinks": [
+        {
+          "label": "World Bank · World Development Indicators",
+          "url": "https://data.worldbank.org/indicator/AG.LND.TOTL.K2?end=2024&start=2024"
+        }
+      ],
+      "detail": "Land area leaves out inland bodies of water. Two countries with similar total areas can have different amounts of land.",
+      "tidbit": "Thailand is larger than Finland. Iceland has more land than the Republic of Ireland.",
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "rankingPrompt": "Rank from highest to lowest",
+      "sourceKeys": [
+        "season30/THEME-spice-market-93024/4"
+      ],
+      "sourceVersions": {
+        "season30/THEME-spice-market-93024/4": "25a63dc978cf7bf604eb1bdb5709e1028cc72516d7e07ed1ff3437b40e9f2514"
+      }
+    }
+  ],
+  "countryGames": {
+    "oddOneOut": {
+      "type": "free",
+      "answer": "Capital initials",
+      "rows": [
+        [
+          "🇧🇷",
+          "Brazil",
+          "Same letter",
+          1
+        ],
+        [
+          "🇲🇽",
+          "Mexico",
+          "Same letter",
+          2
+        ],
+        [
+          "🇵🇦",
+          "Panama",
+          "Same letter",
+          3
+        ],
+        [
+          "🇩🇿",
+          "Algeria",
+          "Same letter",
+          4
+        ]
+      ],
+      "year": "English spellings",
+      "periodLabel": "English spellings",
+      "indicatorCode": "S30.sameInitial",
+      "options": [
+        "Capital initials"
+      ],
+      "unitFormat": {
+        "prefix": "",
+        "suffix": "",
+        "hideInQuestion": false
+      },
+      "sourceScope": "world",
+      "metricFamily": "map-quiz",
+      "sourceMetric": "sameInitial",
+      "rankingTitle": "Capital initials",
+      "source": "https://raw.githubusercontent.com/mledoze/countries/master/countries.json",
+      "attribution": "Country directory",
+      "sourceLinks": [
+        {
+          "label": "Country directory",
+          "url": "https://raw.githubusercontent.com/mledoze/countries/master/countries.json"
+        }
+      ],
+      "detail": "The match is between the first letters of the country and its capital in English.",
+      "tidbit": "Brazil has Brasília and Algeria has Algiers. Argentina has Buenos Aires.",
+      "comparisonPrompt": "Which capital starts with a different letter than its country?",
+      "oddOut": {
+        "flag": "🇦🇷",
+        "country": "Argentina",
+        "value": "Different letter",
+        "rank": null
+      },
+      "explanation": "Brazil has Brasília and Algeria has Algiers. Argentina has Buenos Aires.",
+      "oddRule": "Which capital starts with a different letter than its country?",
+      "comparisonResult": "Argentina · Different letter",
+      "sourceKeys": [
+        "season30/THEME-spice-market-93024/3"
+      ],
+      "sourceVersions": {
+        "season30/THEME-spice-market-93024/3": "9c58db23334a4eb90c48a0b6960cb72f0cd3be3a937f6b7fb9f513b6b62e3d08"
+      }
+    }
+  }
+}
