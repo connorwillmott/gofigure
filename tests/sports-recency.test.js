@@ -12,6 +12,7 @@ for(const sport of ['nfl','mlb']){
   assert.deepEqual(require('../lib/calendar-revision').historical(`dist/${sport}/schedule.json`,calendar).releases.filter(r=>r.date>=plan.effectiveFrom).map(r=>r.id),archivedExpectedFuture(sport));
   const old=new Map(legacy[sport].releases.map(r=>[r.id,r]));
   const admitted=new Map((publication?.admissions||[]).filter(a=>a.game===sport).map(a=>[a.id,a]));
+  const prior = require('../lib/nfl-complete-seasons').previous('dist/'+sport+'/schedule.json',calendar);
   for(const [index,r]of calendar.releases.entries()){
    assert.equal(r.date,new Date(Date.parse(calendar.startDate+'T00:00:00Z')+index*86400000).toISOString().slice(0,10));
    const admission=admitted.get(r.id);
@@ -21,7 +22,10 @@ for(const sport of ['nfl','mlb']){
     assert.equal(hash(fs.readFileSync(path.join(root,added.file))),added.sha256);
    }
    const approved=admission?.release||added?.release||old.get(r.id)||additions.sports[sport].find(x=>x.id===r.id)||handoff.editions.find(x=>x.id===r.id)?.release;
-   assert.ok(approved,r.id);assert.equal(r.file,approved.file);
+   assert.ok(approved,r.id);
+   assert.equal(prior.releases[index].file,approved.file);
+   const corrected = sport==='nfl' && require('../lib/nfl-complete-seasons').byDate.get(r.date);
+   if(corrected)assert.equal(hash(fs.readFileSync(path.join(root,'dist/nfl',r.file))),corrected.sha256);
    if(admission){const bytes=fs.readFileSync(path.join(root,admission.payload.public));assert.equal(hash(bytes),admission.payload.sha256,r.id);assert.deepEqual(read(admission.payload.public),read(admission.payload.source));}
    const playable=release(sport,r.date);assert.equal(playable.edition,r.id);
    assert.deepEqual(playable.payload,read('dist/'+sport+'/'+r.file));

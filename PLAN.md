@@ -1,5 +1,11 @@
 # Go Figure roadmap
 
+## December 30 · NFL season cutoffs
+
+- [Rebuilt 52 upcoming NFL games](content/nfl-complete-seasons/README.md) using completed seasons and events. Same dates and IDs. No change to the December 30 game or existing scores.
+- Check the schedule label, prompts, figures, rankings, board and explanations for partial-season stats. Use completed seasons for totals. Keep a named matchup or specific playoff round when it is the point of the game.
+- The publication check now flags running week cutoffs for both NFL and MLB. Recalculate figures, comparisons and the entire leaderboard before moving any season endpoint.
+
 ## December 29 · Thirty more days for all six games
 
 - [Release and review notes](content/weekly/2026-12-29/review/EDITORIAL.md) cover 180 scheduled editions and 900 questions. The new games follow the existing 416 dates across six calendars, with no changes to prior assignments.

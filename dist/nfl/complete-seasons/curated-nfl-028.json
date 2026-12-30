@@ -1,0 +1,442 @@
+{
+  "id": "CURATED-NFL-028",
+  "revision": 2,
+  "theme": "Chargers · 2016–2025",
+  "entity": "team",
+  "entities": "teams",
+  "questions": [
+    {
+      "type": "choice",
+      "answer": "Passing interceptions",
+      "questionNote": "Chargers only · 2016–2025 regular seasons",
+      "year": "2016–2025",
+      "options": [
+        "Passing interceptions",
+        "Passing touchdowns",
+        "Times sacked",
+        "First downs on runs"
+      ],
+      "source": "https://github.com/nflverse/nflverse-data/releases/tag/stats_player",
+      "attribution": "nflverse",
+      "statKey": "passing_interceptions",
+      "alternativeStats": {
+        "Passing touchdowns": [
+          116.0,
+          163.0,
+          3.0,
+          0
+        ],
+        "Times sacked": [
+          120.0,
+          225.0,
+          14.0,
+          0
+        ],
+        "First downs on runs": [
+          6.0,
+          138.0,
+          11.0,
+          0
+        ]
+      },
+      "rows": [
+        [
+          "",
+          "Philip Rivers",
+          "63"
+        ],
+        [
+          "",
+          "Justin Herbert",
+          "58"
+        ],
+        [
+          "",
+          "Easton Stick",
+          "1"
+        ],
+        [
+          "",
+          "Kellen Clemens",
+          "1"
+        ]
+      ],
+      "playerIds": [
+        "00-0022942",
+        "00-0036355",
+        "00-0035282",
+        "00-0024264"
+      ],
+      "tidbit": "Philip Rivers had 21 of those 63 passing interceptions in the 2016 season.",
+      "detail": "For comparison, Philip Rivers had 116 passing touchdowns in the same stretch.",
+      "sourceKeys": [
+        "nfl-complete-curated-nfl-028-1"
+      ],
+      "sourceVersions": {
+        "nfl-complete-curated-nfl-028-1": "f29feb64d63cd86237dcc860eeb2f1b8781a7354f5624ce5dbbd66e1a7404ce5"
+      }
+    },
+    {
+      "type": "choice",
+      "answer": "First downs on catches",
+      "questionNote": "Chargers only · 2016–2025 regular seasons",
+      "year": "2016–2025",
+      "options": [
+        "First downs on catches",
+        "Carries",
+        "Receiving targets",
+        "Receptions"
+      ],
+      "source": "https://github.com/nflverse/nflverse-data/releases/tag/stats_player",
+      "attribution": "nflverse",
+      "statKey": "receiving_first_downs",
+      "alternativeStats": {
+        "Carries": [
+          18.0,
+          10.0,
+          0,
+          2.0
+        ],
+        "Receiving targets": [
+          1116.0,
+          512.0,
+          284.0,
+          253.0
+        ],
+        "Receptions": [
+          770.0,
+          309.0,
+          196.0,
+          153.0
+        ]
+      },
+      "rows": [
+        [
+          "",
+          "Keenan Allen",
+          "476"
+        ],
+        [
+          "",
+          "Mike Williams",
+          "218"
+        ],
+        [
+          "",
+          "Hunter Henry",
+          "133"
+        ],
+        [
+          "",
+          "Tyrell Williams",
+          "107"
+        ]
+      ],
+      "playerIds": [
+        "00-0030279",
+        "00-0033536",
+        "00-0033090",
+        "00-0032160"
+      ],
+      "tidbit": "Keenan Allen had 74 of those 476 first downs on catches in the 2017 season.",
+      "detail": "For comparison, Keenan Allen had 770 receptions in the same stretch.",
+      "sourceKeys": [
+        "nfl-complete-curated-nfl-028-2"
+      ],
+      "sourceVersions": {
+        "nfl-complete-curated-nfl-028-2": "f29feb64d63cd86237dcc860eeb2f1b8781a7354f5624ce5dbbd66e1a7404ce5"
+      }
+    },
+    {
+      "type": "odd-one-out",
+      "answer": "Receptions",
+      "questionNote": "Chargers only · 2016–2025 regular seasons",
+      "year": "2016–2025",
+      "options": [],
+      "source": "https://github.com/nflverse/nflverse-data/releases/tag/stats_player",
+      "attribution": "nflverse",
+      "statKey": "receptions",
+      "oddRule": false,
+      "oddOut": {
+        "country": "Quentin Johnston",
+        "value": "144",
+        "flag": "",
+        "rank": 5
+      },
+      "oddThreshold": 148.0,
+      "comparisonLabel": "Receptions · Chargers only · 2016–2025 regular seasons",
+      "comparisonPrompt": "Who had the fewest?",
+      "comparisonOrderLabel": "Highest to lowest",
+      "comparisonResult": "Quentin Johnston had the fewest of these five.",
+      "rows": [
+        [
+          "",
+          "Austin Ekeler",
+          "440"
+        ],
+        [
+          "",
+          "Melvin Gordon",
+          "191"
+        ],
+        [
+          "",
+          "Josh Palmer",
+          "182"
+        ],
+        [
+          "",
+          "Ladd McConkey",
+          "148"
+        ]
+      ],
+      "playerIds": [
+        "00-0033699",
+        "00-0032144",
+        "00-0036988",
+        "00-0039915"
+      ],
+      "oddPlayerId": "00-0038544",
+      "tidbit": "Quentin Johnston finished 4 behind Ladd McConkey, the next lowest of these five.",
+      "detail": "In the 2022 season alone, Austin Ekeler recorded 107 receptions.",
+      "sourceKeys": [
+        "nfl-complete-curated-nfl-028-3"
+      ],
+      "sourceVersions": {
+        "nfl-complete-curated-nfl-028-3": "f29feb64d63cd86237dcc860eeb2f1b8781a7354f5624ce5dbbd66e1a7404ce5"
+      }
+    },
+    {
+      "type": "ranking",
+      "answer": "Chargers season wins",
+      "questionNote": "",
+      "year": "2016–2025",
+      "options": [],
+      "source": "https://raw.githubusercontent.com/nflverse/nfldata/master/data/games.csv",
+      "attribution": "nflverse",
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "rankingTitle": "Chargers season wins · 2016–2025 regular seasons",
+      "rows": [
+        [
+          "",
+          "2018",
+          "12"
+        ],
+        [
+          "",
+          "2024",
+          "11"
+        ],
+        [
+          "",
+          "2017",
+          "9"
+        ],
+        [
+          "",
+          "2016",
+          "5"
+        ]
+      ],
+      "tidbit": "The Chargers won 12 of their 16 games in 2018.",
+      "detail": "Only regular-season games count. A tie adds a meeting but no win for either team.",
+      "sourceKeys": [
+        "nfl-complete-curated-nfl-028-4"
+      ],
+      "sourceVersions": {
+        "nfl-complete-curated-nfl-028-4": "f29feb64d63cd86237dcc860eeb2f1b8781a7354f5624ce5dbbd66e1a7404ce5"
+      }
+    },
+    {
+      "type": "country-board",
+      "answer": "Opponents who beat the Chargers most often",
+      "questionNote": "2016–2025 regular seasons",
+      "year": "2016–2025",
+      "options": [],
+      "source": "https://raw.githubusercontent.com/nflverse/nfldata/master/data/games.csv",
+      "attribution": "nflverse",
+      "boardTitle": "Top 9 · Opponents who beat the Chargers most often · 2016–2025 regular seasons",
+      "boardLimit": 9,
+      "boardContext": "2016–2025 regular seasons",
+      "maxGuesses": 5,
+      "suggestions": false,
+      "rows": [
+        [
+          "",
+          "Kansas City Chiefs",
+          "15",
+          1
+        ],
+        [
+          "",
+          "Denver Broncos",
+          "11",
+          2
+        ],
+        [
+          "",
+          "Las Vegas Raiders",
+          "8",
+          3
+        ],
+        [
+          "",
+          "Baltimore Ravens",
+          "4",
+          4
+        ],
+        [
+          "",
+          "Miami Dolphins",
+          "4",
+          5
+        ],
+        [
+          "",
+          "Houston Texans",
+          "3",
+          6
+        ],
+        [
+          "",
+          "Jacksonville Jaguars",
+          "3",
+          7
+        ],
+        [
+          "",
+          "New England Patriots",
+          "3",
+          8
+        ],
+        [
+          "",
+          "Tampa Bay Buccaneers",
+          "3",
+          9
+        ]
+      ],
+      "tidbit": "The Kansas City Chiefs beat the Chargers 15 times in 20 meetings.",
+      "detail": "Only regular-season games count. A tie adds a meeting but no win for either team.",
+      "sourceKeys": [
+        "nfl-complete-curated-nfl-028-5"
+      ],
+      "sourceVersions": {
+        "nfl-complete-curated-nfl-028-5": "f29feb64d63cd86237dcc860eeb2f1b8781a7354f5624ce5dbbd66e1a7404ce5"
+      }
+    }
+  ],
+  "aliases": {
+    "SF": "San Francisco 49ers",
+    "49ers": "San Francisco 49ers",
+    "CHI": "Chicago Bears",
+    "Bears": "Chicago Bears",
+    "CIN": "Cincinnati Bengals",
+    "Bengals": "Cincinnati Bengals",
+    "BUF": "Buffalo Bills",
+    "Bills": "Buffalo Bills",
+    "DEN": "Denver Broncos",
+    "Broncos": "Denver Broncos",
+    "CLE": "Cleveland Browns",
+    "Browns": "Cleveland Browns",
+    "TB": "Tampa Bay Buccaneers",
+    "Buccaneers": "Tampa Bay Buccaneers",
+    "ARI": "Arizona Cardinals",
+    "Cardinals": "Arizona Cardinals",
+    "LAC": "Los Angeles Chargers",
+    "Chargers": "Los Angeles Chargers",
+    "KC": "Kansas City Chiefs",
+    "Chiefs": "Kansas City Chiefs",
+    "IND": "Indianapolis Colts",
+    "Colts": "Indianapolis Colts",
+    "WAS": "Washington Commanders",
+    "Commanders": "Washington Commanders",
+    "DAL": "Dallas Cowboys",
+    "Cowboys": "Dallas Cowboys",
+    "MIA": "Miami Dolphins",
+    "Dolphins": "Miami Dolphins",
+    "PHI": "Philadelphia Eagles",
+    "Eagles": "Philadelphia Eagles",
+    "ATL": "Atlanta Falcons",
+    "Falcons": "Atlanta Falcons",
+    "NYG": "New York Giants",
+    "Giants": "New York Giants",
+    "JAX": "Jacksonville Jaguars",
+    "Jaguars": "Jacksonville Jaguars",
+    "NYJ": "New York Jets",
+    "Jets": "New York Jets",
+    "DET": "Detroit Lions",
+    "Lions": "Detroit Lions",
+    "GB": "Green Bay Packers",
+    "Packers": "Green Bay Packers",
+    "CAR": "Carolina Panthers",
+    "Panthers": "Carolina Panthers",
+    "NE": "New England Patriots",
+    "Patriots": "New England Patriots",
+    "LV": "Las Vegas Raiders",
+    "Raiders": "Las Vegas Raiders",
+    "LAR": "Los Angeles Rams",
+    "Rams": "Los Angeles Rams",
+    "BAL": "Baltimore Ravens",
+    "Ravens": "Baltimore Ravens",
+    "NO": "New Orleans Saints",
+    "Saints": "New Orleans Saints",
+    "SEA": "Seattle Seahawks",
+    "Seahawks": "Seattle Seahawks",
+    "PIT": "Pittsburgh Steelers",
+    "Steelers": "Pittsburgh Steelers",
+    "HOU": "Houston Texans",
+    "Texans": "Houston Texans",
+    "TEN": "Tennessee Titans",
+    "Titans": "Tennessee Titans",
+    "MIN": "Minnesota Vikings",
+    "Vikings": "Minnesota Vikings",
+    "Oakland Raiders": "Las Vegas Raiders",
+    "San Diego Chargers": "Los Angeles Chargers",
+    "St Louis Rams": "Los Angeles Rams",
+    "Washington Redskins": "Washington Commanders",
+    "Washington Football Team": "Washington Commanders",
+    "philly": "philadelphia eagles",
+    "cincy": "cincinnati bengals"
+  },
+  "guessNames": [
+    "San Francisco 49ers",
+    "Chicago Bears",
+    "Cincinnati Bengals",
+    "Buffalo Bills",
+    "Denver Broncos",
+    "Cleveland Browns",
+    "Tampa Bay Buccaneers",
+    "Arizona Cardinals",
+    "Los Angeles Chargers",
+    "Kansas City Chiefs",
+    "Indianapolis Colts",
+    "Washington Commanders",
+    "Dallas Cowboys",
+    "Miami Dolphins",
+    "Philadelphia Eagles",
+    "Atlanta Falcons",
+    "New York Giants",
+    "Jacksonville Jaguars",
+    "New York Jets",
+    "Detroit Lions",
+    "Green Bay Packers",
+    "Carolina Panthers",
+    "New England Patriots",
+    "Las Vegas Raiders",
+    "Los Angeles Rams",
+    "Baltimore Ravens",
+    "New Orleans Saints",
+    "Seattle Seahawks",
+    "Pittsburgh Steelers",
+    "Houston Texans",
+    "Tennessee Titans",
+    "Minnesota Vikings"
+  ],
+  "gameFamily": "nfl"
+}

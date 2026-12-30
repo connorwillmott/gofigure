@@ -173,6 +173,7 @@ def for_legacy_audit(path, current, read=read_file):
     one with the same row count as our baseline. This is not a current-publication
     admission: check() independently requires the exact current after calendar.
     """
+    current=weekly.football.transform(path,current,undo=True)
     p=policy(read)
     if not p or path not in p['calendars']:return copy.deepcopy(current)
     key='releaseSchedule' if path=='dist/content/manifest.json' else 'releases'

@@ -1,6 +1,7 @@
 """Append reviewed weekly releases after the exact curated calendar."""
 import copy
 import season_publication as season
+import nfl_complete_seasons as football
 import gzip
 import hashlib
 import json
@@ -41,7 +42,7 @@ def extend(path, original):
             assert row['date'] == str(date.fromisoformat(rows[-1]['date']) + timedelta(days=1))
             assert all(r['edition'] != row['edition'] and r['file'] != row['file'] for r in rows)
             rows.append(row)
-    return season.extend(path, result)
+    return football.transform(path, season.extend(path, result))
 
 
 def outputs(game=None):
@@ -62,6 +63,7 @@ def outputs(game=None):
 
 def check(public=True):
     from curated_publication import browser_result, digest, ui_hash, BASE, AUXILIARY_ASSETS
+    if public:football.check()
     season.check(public)
     assets = {asset:(ROOT/asset).read_bytes() for asset in AUXILIARY_ASSETS}
     assets['dist/nfl/player-search.js'] = season.before_players(assets['dist/nfl/player-search.js'])

@@ -79,6 +79,8 @@ def extend_schedule(sport, schedule):
     from weekly_publication import extend
     from season_publication import batch
     path = f'dist/{sport}/schedule.json'
+    from nfl_complete_seasons import transform
+    schedule = transform(path,schedule,undo=True)
     # The historical transformation only accepts its own inputs. Peel back
     # the exact, complete tail when checking a previously built schedule.
     tail = [a['release'] for a in batch()['entries'] if a['game'] == sport]

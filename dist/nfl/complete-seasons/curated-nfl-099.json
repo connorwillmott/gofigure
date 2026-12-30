@@ -1,0 +1,547 @@
+{
+  "id": "CURATED-NFL-099",
+  "revision": 2,
+  "theme": "Tight End University",
+  "entity": "college",
+  "entities": "colleges",
+  "questions": [
+    {
+      "type": "choice",
+      "answer": "Rushing yards",
+      "questionNote": "Tight ends · 2006–2025 regular seasons",
+      "year": "2006–2025",
+      "options": [
+        "Rushing yards",
+        "Receiving yards",
+        "Yards after the catch",
+        "Rushing + receiving yards"
+      ],
+      "source": "https://github.com/nflverse/nflverse-data/releases/tag/stats_player",
+      "attribution": "nflverse",
+      "statKey": "rushing_yards",
+      "alternativeStats": {
+        "Receiving yards": [
+          1034.0,
+          3529.0,
+          5383.0,
+          5888.0
+        ],
+        "Yards after the catch": [
+          632.0,
+          2265.0,
+          2851.0,
+          2297.0
+        ],
+        "Rushing + receiving yards": [
+          3585.0,
+          3725.0,
+          5483.0,
+          5977.0
+        ]
+      },
+      "rows": [
+        [
+          "",
+          "Taysom Hill",
+          "2,551"
+        ],
+        [
+          "",
+          "Jonnu Smith",
+          "196"
+        ],
+        [
+          "",
+          "Evan Engram",
+          "100"
+        ],
+        [
+          "",
+          "Delanie Walker",
+          "89"
+        ]
+      ],
+      "playerIds": [
+        "00-0033357",
+        "00-0033858",
+        "00-0033881",
+        "00-0024389"
+      ],
+      "tidbit": "Taysom Hill had 575 of those 2,551 rushing yards in the 2022 season.",
+      "detail": "For comparison, Taysom Hill had 3,585 rushing + receiving yards in the same stretch.",
+      "sourceKeys": [
+        "nfl-complete-curated-nfl-099-1"
+      ],
+      "sourceVersions": {
+        "nfl-complete-curated-nfl-099-1": "f29feb64d63cd86237dcc860eeb2f1b8781a7354f5624ce5dbbd66e1a7404ce5"
+      }
+    },
+    {
+      "type": "choice",
+      "answer": "Yards after the catch",
+      "questionNote": "Tight ends · 2006–2025 regular seasons",
+      "year": "2006–2025",
+      "options": [
+        "Yards after the catch",
+        "Receiving yards",
+        "Yards before the catch",
+        "Air yards on targets"
+      ],
+      "source": "https://github.com/nflverse/nflverse-data/releases/tag/stats_player",
+      "attribution": "nflverse",
+      "statKey": "receiving_yards_after_catch",
+      "alternativeStats": {
+        "Receiving yards": [
+          13002.0,
+          8008.0,
+          9286.0,
+          8545.0
+        ],
+        "Yards before the catch": [
+          6939.0,
+          3881.0,
+          5610.0,
+          5434.0
+        ],
+        "Air yards on targets": [
+          11421.0,
+          5962.0,
+          10074.0,
+          9762.0
+        ]
+      },
+      "rows": [
+        [
+          "",
+          "Travis Kelce",
+          "6,063"
+        ],
+        [
+          "",
+          "George Kittle",
+          "4,127"
+        ],
+        [
+          "",
+          "Rob Gronkowski",
+          "3,676"
+        ],
+        [
+          "",
+          "Jimmy Graham",
+          "3,111"
+        ]
+      ],
+      "playerIds": [
+        "00-0030506",
+        "00-0033288",
+        "00-0027656",
+        "00-0027696"
+      ],
+      "tidbit": "Travis Kelce had 657 of those 6,063 yards after the catch in the 2022 season.",
+      "detail": "For comparison, Travis Kelce had 6,939 yards before the catch in the same stretch.",
+      "sourceKeys": [
+        "nfl-complete-curated-nfl-099-2"
+      ],
+      "sourceVersions": {
+        "nfl-complete-curated-nfl-099-2": "f29feb64d63cd86237dcc860eeb2f1b8781a7354f5624ce5dbbd66e1a7404ce5"
+      }
+    },
+    {
+      "type": "odd-one-out",
+      "answer": "Receiving touchdowns",
+      "questionNote": "Tight ends · 2006–2025 regular seasons",
+      "year": "2006–2025",
+      "options": [],
+      "source": "https://github.com/nflverse/nflverse-data/releases/tag/stats_player",
+      "attribution": "nflverse",
+      "statKey": "receiving_tds",
+      "oddRule": false,
+      "oddOut": {
+        "country": "Jeremy Shockey",
+        "value": "20",
+        "flag": "",
+        "rank": 5
+      },
+      "oddThreshold": 26.0,
+      "comparisonLabel": "Receiving touchdowns · Tight ends · 2006–2025 regular seasons",
+      "comparisonPrompt": "Who had the fewest?",
+      "comparisonOrderLabel": "Highest to lowest",
+      "comparisonResult": "Jeremy Shockey had the fewest of these five.",
+      "rows": [
+        [
+          "",
+          "Antonio Gates",
+          "91"
+        ],
+        [
+          "",
+          "Vernon Davis",
+          "63"
+        ],
+        [
+          "",
+          "Greg Olsen",
+          "60"
+        ],
+        [
+          "",
+          "T.J. Hockenson",
+          "26"
+        ]
+      ],
+      "playerIds": [
+        "00-0021547",
+        "00-0024221",
+        "00-0025418",
+        "00-0035229"
+      ],
+      "oddPlayerId": "00-0021148",
+      "tidbit": "Jeremy Shockey finished 6 behind T.J. Hockenson, the next lowest of these five.",
+      "detail": "In the 2014 season alone, Antonio Gates recorded 12 receiving touchdowns.",
+      "sourceKeys": [
+        "nfl-complete-curated-nfl-099-3"
+      ],
+      "sourceVersions": {
+        "nfl-complete-curated-nfl-099-3": "f29feb64d63cd86237dcc860eeb2f1b8781a7354f5624ce5dbbd66e1a7404ce5"
+      }
+    },
+    {
+      "type": "ranking",
+      "answer": "Receptions",
+      "questionNote": "",
+      "year": "2006–2025",
+      "options": [],
+      "source": "https://github.com/nflverse/nflverse-data/releases/tag/stats_player",
+      "attribution": "nflverse",
+      "statKey": "receptions",
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "rankingTitle": "Receptions · Tight ends · 2006–2025 regular seasons",
+      "rows": [
+        [
+          "",
+          "Jason Witten",
+          "1,040"
+        ],
+        [
+          "",
+          "Zach Ertz",
+          "825"
+        ],
+        [
+          "",
+          "Tony Gonzalez",
+          "677"
+        ],
+        [
+          "",
+          "Kellen Winslow",
+          "464"
+        ]
+      ],
+      "playerIds": [
+        "00-0022127",
+        "00-0030061",
+        "00-0006101",
+        "00-0022922"
+      ],
+      "tidbit": "Jason Witten finished 215 ahead of Zach Ertz.",
+      "detail": "In the 2012 season alone, Jason Witten recorded 110 receptions.",
+      "sourceKeys": [
+        "nfl-complete-curated-nfl-099-4"
+      ],
+      "sourceVersions": {
+        "nfl-complete-curated-nfl-099-4": "f29feb64d63cd86237dcc860eeb2f1b8781a7354f5624ce5dbbd66e1a7404ce5"
+      }
+    },
+    {
+      "type": "country-board",
+      "answer": "NFL tight-end receiving yards by college",
+      "questionNote": "Tight ends · 2006–2025 regular seasons",
+      "year": "2006–2025",
+      "options": [],
+      "boardTitle": "Top 8 · NFL tight-end receiving yards by college · Tight ends · 2006–2025 regular seasons",
+      "boardLimit": 8,
+      "boardContext": "Tight ends · 2006–2025 regular seasons",
+      "maxGuesses": 5,
+      "suggestions": false,
+      "rows": [
+        [
+          "",
+          "Miami (Florida)",
+          "33,474",
+          1
+        ],
+        [
+          "",
+          "Iowa",
+          "29,335",
+          2
+        ],
+        [
+          "",
+          "Stanford",
+          "26,489",
+          3
+        ],
+        [
+          "",
+          "Notre Dame",
+          "20,162",
+          4
+        ],
+        [
+          "",
+          "Cincinnati",
+          "18,899",
+          5
+        ],
+        [
+          "",
+          "Tennessee",
+          "14,528",
+          6
+        ],
+        [
+          "",
+          "Penn State",
+          "12,950",
+          7
+        ],
+        [
+          "",
+          "Georgia",
+          "12,436",
+          8
+        ]
+      ],
+      "source": "https://github.com/nflverse/nflverse-data/releases/tag/stats_player",
+      "attribution": "nflverse",
+      "tidbit": "Miami and Iowa combined for more than 60,000 receiving yards from NFL tight ends.",
+      "detail": "Only games at tight end count. Each player is credited to his draft school or, if undrafted, the first college listed in his NFL biography.",
+      "sourceKeys": [
+        "nfl-complete-curated-nfl-099-5"
+      ],
+      "sourceVersions": {
+        "nfl-complete-curated-nfl-099-5": "f29feb64d63cd86237dcc860eeb2f1b8781a7354f5624ce5dbbd66e1a7404ce5"
+      }
+    }
+  ],
+  "aliases": {
+    "penn state": "penn state",
+    "penn st": "penn state",
+    "miami fl": "miami florida",
+    "miami florida": "miami florida",
+    "miami ohio": "miami ohio",
+    "miami oh": "miami ohio",
+    "cal": "california",
+    "uc berkeley": "california",
+    "cal berkeley": "california",
+    "notre dame university": "notre dame",
+    "university of iowa": "iowa",
+    "university of miami": "miami florida",
+    "university of cincinnati": "cincinnati",
+    "u": "miami florida",
+    "nd": "notre dame",
+    "uga": "georgia",
+    "cincy": "cincinnati"
+  },
+  "gameFamily": "nfl",
+  "guessNames": [
+    "Air Force",
+    "Alabama",
+    "Albany",
+    "Appalachian State",
+    "Arizona",
+    "Arizona State",
+    "Arkansas",
+    "Arkansas State",
+    "Ashland",
+    "Assumption",
+    "Auburn",
+    "BYU",
+    "Baylor",
+    "Beloit College",
+    "Bemidji State University",
+    "Black Hills State University",
+    "Boise State",
+    "Boston Col.",
+    "Boston College",
+    "Bowie State",
+    "Bowling Green",
+    "Bradley University",
+    "Brown",
+    "Bucknell",
+    "Buffalo",
+    "California",
+    "Campbell University",
+    "Canisius College",
+    "Carroll College",
+    "Central Florida",
+    "Central Michigan",
+    "Central Missouri",
+    "Cincinnati",
+    "Clemson",
+    "Coastal Carolina",
+    "Colorado",
+    "Colorado State",
+    "Connecticut",
+    "Dayton",
+    "Delaware",
+    "Drake",
+    "Duke",
+    "Eastern Kentucky",
+    "Ferris State",
+    "Florida",
+    "Florida Atlantic",
+    "Florida International",
+    "Florida State",
+    "Fresno State",
+    "Georgia",
+    "Georgia Tech",
+    "Grambling State",
+    "Grand Valley",
+    "Harvard",
+    "Henderson State University",
+    "Houston",
+    "Idaho State",
+    "Illinois",
+    "Illinois State",
+    "Incarnate Word",
+    "Indiana",
+    "Indiana State",
+    "Iowa",
+    "Iowa State",
+    "James Madison",
+    "Kansas",
+    "Kansas State",
+    "Kent State",
+    "Kentucky",
+    "LSU",
+    "Laval",
+    "Lehigh University",
+    "Louisiana",
+    "Louisiana-Monroe",
+    "Louisville",
+    "Loyola University",
+    "Maine",
+    "Marian",
+    "Marshall",
+    "Maryland",
+    "McNeese State",
+    "Memphis",
+    "Menlo College",
+    "Metropolitan State College",
+    "Miami (Florida)",
+    "Miami (Ohio)",
+    "Michigan",
+    "Michigan State",
+    "Minnesota",
+    "Minnesota State",
+    "Mississippi",
+    "Mississippi State",
+    "Missouri",
+    "Missouri State",
+    "Missouri Western",
+    "Monmouth",
+    "Morgan State",
+    "N.C. State",
+    "NW Missouri State University",
+    "Nebraska",
+    "Nebraska-Omaha",
+    "Nevada",
+    "New Hampshire",
+    "Newberry",
+    "North Alabama",
+    "North Carolina",
+    "North Carolina State",
+    "North Dakota",
+    "North Dakota State",
+    "Northern Illinois",
+    "Notre Dame",
+    "Ohio",
+    "Ohio State",
+    "Oklahoma",
+    "Oklahoma State",
+    "Old Dominion",
+    "Oregon",
+    "Oregon State",
+    "Ouachita Baptist University",
+    "Penn State",
+    "Pittsburgh",
+    "Portland State",
+    "Princeton",
+    "Purdue",
+    "Rice",
+    "Rutgers",
+    "SMU",
+    "Sam Houston State",
+    "Samford",
+    "San Diego",
+    "San Diego State",
+    "San Jose State",
+    "Shepherd",
+    "South Alabama",
+    "South Carolina",
+    "South Carolina State",
+    "South Dakota State",
+    "Southern Arkansas",
+    "Southern California",
+    "Southern Connecticut State",
+    "Southern Illinois",
+    "Southern Miss",
+    "Stanford",
+    "Stetson",
+    "Stony Brook",
+    "Syracuse",
+    "TCU",
+    "Tarleton State",
+    "Temple",
+    "Tennessee",
+    "Tennessee-Martin",
+    "Texas",
+    "Texas A&M",
+    "Texas Tech",
+    "Texas-El Paso",
+    "Texas-San Antonio",
+    "Toledo",
+    "Towson",
+    "Tulane",
+    "Tulsa",
+    "UC Davis",
+    "UC Irvine",
+    "UCF",
+    "UCLA",
+    "UMass Amherst",
+    "UNLV",
+    "University of South Florida",
+    "Utah",
+    "Utah State",
+    "Valdosta State",
+    "Vanderbilt",
+    "Virginia",
+    "Virginia Commonwealth Univ.",
+    "Virginia Tech",
+    "Wake Forest",
+    "Walla Walla Community College",
+    "Washington",
+    "Washington State",
+    "West Virginia",
+    "Western Kentucky",
+    "Western Michigan",
+    "Western New Mexico",
+    "Western Oregon",
+    "Wisconsin",
+    "Wisconsin-Milwaukee",
+    "Wisconsin-Platteville",
+    "Wyoming",
+    "Yale",
+    "York (Canada)",
+    "Youngstown State"
+  ]
+}

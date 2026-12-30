@@ -10,9 +10,9 @@ function audit({planned=false}={}){require('./metadata-reader.cjs').ensure();con
     expected[key].push(a.release);
     if(a.themeEntry)expected.themeEditions.push(a.themeEntry);
    }
-   assert.deepEqual(calendar,expected);
+   assert.deepEqual(require('../../lib/nfl-complete-seasons').previous('dist'+d.calendar,calendar),expected);
   }
-  for(const row of calendar[key]){const id=row.edition||row.id,r=games.releaseFor(d.id,calendar,row.date);assert.equal(r.edition,id);const a=admitted.get(id),payload=read(planned&&a?a.payload.source:'dist'+r.file);if(a){assert.equal('dist'+r.file,a.payload.public);assert.equal(payload.id,id);added++;}if(!planned){const backend=social.release(d.id,row.date),submission={...payload};if(['nfl','mlb'].includes(d.id))delete submission.guessNames;assert.equal(backend.edition,id);assert.equal(backend.hash,digest(submission),'Actual client/server submission fingerprint differs');}total++;}
+  for(const row of calendar[key]){const id=row.edition||row.id,r=games.releaseFor(d.id,calendar,row.date);assert.equal(r.edition,id);const a=admitted.get(id),payload=read(planned&&a?a.payload.source:'dist'+r.file);if(a){const corrected=!planned&&d.id==='nfl'&&require('../../lib/nfl-complete-seasons').byDate.get(row.date);assert.equal('dist'+r.file,corrected?'dist/nfl/'+corrected.file:a.payload.public);assert.equal(payload.id,id);added++;}if(!planned){const backend=social.release(d.id,row.date),submission={...payload};if(['nfl','mlb'].includes(d.id))delete submission.guessNames;assert.equal(backend.edition,id);assert.equal(backend.hash,digest(submission),'Actual client/server submission fingerprint differs');}total++;}
   const end=new Date(calendar[key].at(-1).date+'T20:00Z');end.setUTCDate(end.getUTCDate()+1);assert.equal(games.releaseFor(d.id,calendar,end.toISOString().slice(0,10)),null);
  }
  assert.equal(games.pacificDate(new Date('2026-12-21T07:59:59.999Z')),'2026-12-20');assert.equal(games.pacificDate(new Date('2026-12-21T08:00:00.000Z')),'2026-12-21');
