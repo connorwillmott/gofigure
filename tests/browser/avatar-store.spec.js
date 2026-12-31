@@ -363,6 +363,56 @@ for(const width of [320,390,1280])test('four packs, repeat pulls and shiny upgra
  expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBe(width);
 });
 
+test.describe('Brickfast serve',()=>{
+ test.use({hasTouch:true});
+ test('stops on a settled board and wakes on fresh mouse, touch and keyboard input',async({page})=>{
+  await page.setContent('<main></main>');
+  await page.addScriptTag({path:'dist/store-games.js'});
+  await page.evaluate(()=>{
+   let now=0,id=0;
+   const frames=new Map();
+   performance.now=()=>now;
+   window.requestAnimationFrame=cb=>{frames.set(++id,cb);return id};
+   window.cancelAnimationFrame=id=>frames.delete(id);
+   window.advance=(n,ms=1000/60)=>{
+    let count=0;
+    for(let i=0;i<n;i++){
+     const batch=[...frames.values()];frames.clear();now+=ms;
+     for(const cb of batch){cb(now);count++}
+    }
+    return count
+   };
+   window.mount=()=>GoFigureArcade.mount(document.querySelector('main'),1,{seed:123,complete(claim){
+    const session={game:'brickfast',seed:123};
+    for(const part of GoFigureArcade.chunks(claim))Object.assign(session,GoFigureArcade.replay(session,part));
+    window.result={xp:session.xp,best:session.best,runs:session.state.runs,active:session.state.activeTicks}
+   }});
+  });
+  const canvas=page.locator('canvas');
+  const step=n=>page.evaluate(n=>advance(n),n);
+  for(const input of ['mouse','touch','keyboard']){
+   await page.evaluate(()=>{mount()});
+   await page.keyboard.down('ArrowLeft');
+   await step(120);
+   await expect(canvas).toHaveAccessibleName(/2 balls left/);
+   await page.keyboard.down('ArrowLeft'); // auto-repeat cannot serve
+   await canvas.blur();
+   await page.keyboard.up('ArrowLeft');
+   expect(await step(120)).toBe(0);
+   if(input==='mouse')await canvas.click();
+   if(input==='touch')await canvas.tap();
+   if(input==='keyboard')await canvas.press('Space');
+   // The first callback may arrive before a single simulation step.
+   expect(await page.evaluate(()=>advance(1,0))).toBe(1);
+   expect(await step(8)).toBe(8);
+   await expect(canvas).not.toHaveClass(/waiting/);
+   await page.locator('.claim').click();
+   expect(await page.evaluate(()=>result)).toEqual({xp:1,best:1,runs:1,active:145});
+   expect(await step(1)).toBe(0)
+  }
+ })
+});
+
 test('retry screen waits for new input after a losing gate or three misses',async({page})=>{
  await page.setViewportSize({width:390,height:844});
  await page.setContent('<main style="width:340px"></main>');

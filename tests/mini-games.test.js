@@ -105,6 +105,26 @@ test('Brickfast counts three misses across boards and starts a fresh run without
  assert.equal(g.xp(),42)
 });
 
+test('Brickfast waits for the paddle and next board before sleeping between serves',()=>{
+ const state={...newGame(1).snapshot(),by:436,vy:260,target:311};
+ const moving=newGame(1,1,state);
+ moving.tick(1/120,1/120);
+ assert.equal(moving.waiting,true);
+ assert.equal(moving.serveIdle,false);
+ tickUntil(moving,()=>moving.serveIdle);
+ assert.equal(moving.snapshot().bx,state.target);
+
+ const empty=newGame(1,1,{...state,x:311,dead:Array.from({length:31},(_,i)=>i),clearedAt:0});
+ empty.tick(1/120,.7);
+ assert.equal(empty.waiting,true);
+ assert.equal(empty.serveIdle,false);
+ empty.tick(1/120,.86);
+ assert.equal(empty.snapshot().level,1);
+ assert.equal(empty.serveIdle,true);
+ empty.input(180);
+ assert.equal(empty.serveIdle,false)
+});
+
 test('active play counts retries, not time spent between runs, at paused gates or waiting for a serve',()=>{
  for(const [i,x] of [[0,90],[1,15],[2,0]]){
   const session={game:arcade.games[i].id,seed:21};
