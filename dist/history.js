@@ -143,8 +143,13 @@
   function importSavedCompletions(storage, {now = new Date()} = {}) {
     const candidates = {};
     try {
-      for (let index = 0; index < storage.length; index++) {
-        const key = storage.key(index), identity = typeof key === 'string' ? savedIdentity(key) : null;
+      // The account wrapper filters every key to implement length and key(i).
+      // Snapshot once per import, with a fallback for plain Web Storage.
+      const keys = typeof storage.snapshotKeys === 'function'
+        ? storage.snapshotKeys()
+        : Array.from({length: storage.length}, (_, i) => storage.key(i));
+      for (const key of keys) {
+        const identity = typeof key === 'string' ? savedIdentity(key) : null;
         if (!identity) continue;
         const score = completedScore(storage.getItem(key));
         if (score === null) continue;
