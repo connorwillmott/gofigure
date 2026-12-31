@@ -112,7 +112,24 @@
   });
  }
  function tierRequirement(item,target){if(item.avatarTier)return `Unlock ${target} ${item.avatarTier} avatar${target===1?'':'s'}`;if(item.id==='full-house'&&target>1)return `Finish your four games on ${target} days`;if(item.id==='clean-sweep'&&target>1)return `Score 60/60 in your four games on ${target} days`;return item.unlock.replace(String(item.target),String(target));}
- function lookup(id){const base=definitions.find(a=>a.id===id);if(base)return base;for(const item of definitions){const levels=tierTargets[item.id]||[];const index=levels.findIndex((n,i)=>i>0&&id===item.id+'-level-'+n);if(index>0){const target=levels[index];return {...item,id,familyId:item.id,tier:true,name:item.name+' · Level '+(index+1),target,mark:String(target),unlock:tierRequirement(item,target)};}}return null;}
+ // Only catalog metadata belongs here. Player progress and rarity change per request.
+ const byId=new Map(definitions.map(item=>[item.id,item]));
+ const tiers=new Map();
+ for(const [family,levels] of Object.entries(tierTargets)){
+  for(let index=1;index<levels.length;index++){
+   const target=levels[index];
+   tiers.set(family+'-level-'+target,{item:byId.get(family),index,target});
+  }
+ }
+ function lookup(id){
+  const base=byId.get(id);
+  if(base)return base;
+  const tier=tiers.get(id);
+  if(!tier)return null;
+  // Base definitions are shared. A tier is still a fresh object on every read.
+  const {item,index,target}=tier;
+  return {...item,id,familyId:item.id,tier:true,name:item.name+' · Level '+(index+1),target,mark:String(target),unlock:tierRequirement(item,target)};
+ }
  function isHidden(id){const item=lookup(id);return !!item&&hiddenIds.has(item.familyId||item.id);}
  function notices(ids){const grouped=new Map();for(const id of [...new Set(Array.isArray(ids)?ids:[])]){const item=lookup(id);if(!item)continue;const family=item.familyId||item.id,previous=grouped.get(family),ackIds=[...(previous?.ackIds||[]),id];grouped.set(family,{...(!previous||item.target>previous.target?item:previous),ackIds});}return [...grouped.values()].sort((a,b)=>Number(!!b.exclusive)-Number(!!a.exclusive));}
  function unlockIds(stats){return evaluate(stats).flatMap(a=>!a.earned?[]:[a.id,...a.levels.slice(1).filter(n=>a.value>=n).map(n=>a.id+'-level-'+n)]);}
