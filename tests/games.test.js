@@ -23,3 +23,25 @@ test('optional remaining-game cards omit completed scores, including zero, witho
  const games=[{id:'country',name:'World',href:'/world/',icon:'',status:'available',storageKey:'done'},{id:'nfl',name:'NFL',href:'/nfl/',icon:'',status:'available',storageKey:'partial'},{id:'mlb',name:'MLB',href:'/mlb/',icon:'',status:'available',storageKey:'new'}];
  assert.match(cards(games,{storage}),/Review World/);const remaining=cards(games,{storage,excludePlayed:true});assert.doesNotMatch(remaining,/World|Review/);assert.match(remaining,/Continue NFL/);assert.match(remaining,/Play MLB/);assert.equal(cards(games.slice(0,1),{storage,excludePlayed:true}),'');
 });
+
+test('signed-in cards use only matching dated scores and retain zeroes across history versions', t => {
+ const previous = {social:global.GoFigureSocial,history:global.GoFigureHistory};
+ t.after(()=>{global.GoFigureSocial=previous.social;global.GoFigureHistory=previous.history;});
+ const history=require('../dist/history');
+ const game={id:'nfl',date:'2026-12-07',edition:'NFL-001',status:'available',name:'NFL',storageKey:'fresh'};
+ const release='nfl:2026-12-07';
+ const raw=JSON.stringify({version:1,records:{old:{release,date:game.date,edition:game.edition,game:'nfl',score:0,completedAt:game.date+'T20:00:00Z'}}});
+ const storage={getItem:key=>key===history.STORAGE_KEY ? raw : null};
+ global.GoFigureSocial={user:{id:'fixture'},results:{}};
+ for(const api of [history,{read:history.read,stats:history.stats}]) {
+  global.GoFigureHistory=api;
+  assert.match(cards([game],{storage}),/0\/15/);
+  assert.match(cards([{...game,edition:'NFL-002'}],{storage}),/Play NFL/);
+  assert.match(cards([{...game,date:'2026-12-08'}],{storage}),/Play NFL/);
+  global.GoFigureSocial.results[release]={edition:game.edition,score:9};
+  assert.match(cards([game],{storage}),/9\/15/);
+  delete global.GoFigureSocial.results[release];
+ }
+ global.GoFigureSocial.user=null;
+ assert.match(cards([game],{storage}),/Play NFL/);
+});

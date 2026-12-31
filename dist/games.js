@@ -42,7 +42,11 @@
     if(official&&Number.isInteger(official.score)&&official.score>=0&&official.score<=15&&official.edition===game.edition)return {...game,status:'played',score:official.score};
     // History already lives in the current account's storage namespace. A cached
     // accepted release can render immediately, even when no playable state is local.
-    if(account){const saved=Object.values(globalThis.GoFigureHistory?.read(storage).records||{}).find(r=>r.release===game.id+':'+game.date&&r.game===game.id&&r.edition===game.edition&&r.date===game.date);if(saved)return {...game,status:'played',score:saved.score};}
+    if(account){
+      const history=globalThis.GoFigureHistory, id=game.id+':'+game.date;
+      const saved=history?.readRelease ? history.readRelease(storage,id) : history?.read(storage).records[id];
+      if(saved?.release===id&&saved.game===game.id&&saved.edition===game.edition&&saved.date===game.date)return {...game,status:'played',score:saved.score};
+    }
     try{return {...game,...progress(storage.getItem(game.storageKey))};}catch{return {...game,status:'new'};}
   }
   function syncHistory(games,{storage}={}) {
