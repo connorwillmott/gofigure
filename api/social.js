@@ -6,6 +6,13 @@ const players=require('../lib/social/players');
 const UUID=/^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
 const sha=s=>crypto.createHash('sha256').update(s).digest('hex');
 const fail=(message,status=400)=>{throw Object.assign(Error(message),{status});};
+// Each database call accepts at most 128 IDs and returns the full updated
+// snapshot. Keep writes ordered and still read the snapshot for an empty list.
+async function awardBatches(ids,write){
+ let snapshot;
+ for(let i=0;i<Math.max(1,ids.length);i+=128)snapshot=await write(ids.slice(i,i+128));
+ return snapshot;
+}
 function createHandler({env=process.env,backend=service,now=()=>new Date(),catalog=release}={}){
  async function levels(api,actor,result){
   if(!actor||!api.players||!result.rows?.some(r=>r.playerId))return result;
@@ -125,7 +132,7 @@ function createHandler({env=process.env,backend=service,now=()=>new Date(),catal
     const raw=await api.players(user.id,'profile',{id});const calculated=players.experience(raw.stats,raw.earned);
     const saved=await api.players(user.id,'experience',{id,xp:calculated.xp});result=players.card(raw,saved.xp);
     await Promise.allSettled([
-     (async()=>{if(result.sharing&&api.achievementRarity){const snapshot=await api.achievementRarity(user.id,id,players.qualifiedIds(raw.stats,raw.earned));result.achievementRarity=players.raritySnapshot(snapshot,result.achievements);}})(),
+     (async()=>{if(result.sharing&&api.achievementRarity){const snapshot=await awardBatches(players.qualifiedIds(raw.stats,raw.earned),ids=>api.achievementRarity(user.id,id,ids));result.achievementRarity=players.raritySnapshot(snapshot,result.achievements);}})(),
      (async()=>{if(api.avatars)result.avatar=(await api.avatars(user.id,[id]))[id];})()
     ]); // Optional picture / rarity failures never block the profile.
 
@@ -139,8 +146,9 @@ function createHandler({env=process.env,backend=service,now=()=>new Date(),catal
    }else if(action==='achievements'&&req.method==='GET'){
     for(const definition of games.definitions){let r;try{r=catalog(definition.id,today);}catch{continue;}await api.publish(r);}
     const stats=await api.achievements(user.id);
+    const earned=achievements.unlockIds(stats);
     const [unseen,podiumRewards]=await Promise.all([
-     api.achievementNotices(user.id,achievements.unlockIds(stats).filter(id=>!achievements.lookup(id)?.silent),[]),
+     awardBatches(earned.filter(id=>!achievements.lookup(id)?.silent),ids=>api.achievementNotices(user.id,ids,[])),
      api.podiumRewards?.(user.id).catch(()=>[]) // A rollout/outage must not hide achievement notices.
     ]);
     result={...stats,unseen,...podiumRewards&&{podiumRewards}};
@@ -152,7 +160,7 @@ function createHandler({env=process.env,backend=service,now=()=>new Date(),catal
       }
      }catch{/* Retry on the next visit without losing podium or achievement notices. */}
     }
-    if(api.achievementRarity)try{const snapshot=await api.achievementRarity(user.id,null,achievements.unlockIds(stats));result.rarity=players.raritySnapshot(snapshot,players.visibleIds(stats));}catch{/* Keep badges usable while rarity is unavailable. */}
+    if(api.achievementRarity)try{const snapshot=await awardBatches(earned,ids=>api.achievementRarity(user.id,null,ids));result.rarity=players.raritySnapshot(snapshot,players.visibleIds(stats));}catch{/* Keep badges usable while rarity is unavailable. */}
    }else if(action==='achievement-activity'&&req.method==='POST'){
     if(!['score-revisit','leaderboard-check','answer-review'].includes(data.kind))fail('Invalid activity.');
     let releaseId=null;
@@ -169,9 +177,9 @@ function createHandler({env=process.env,backend=service,now=()=>new Date(),catal
     await api.privatePrize(user.id,true);
     result={ok:true};
    }else if(action==='achievement-notices'&&req.method==='PATCH'){
-    if(!Array.isArray(data.ids)||data.ids.length>128||!data.ids.every(id=>typeof id==='string'&&!!achievements.lookup(id)))fail('Invalid achievements.');
+    if(!Array.isArray(data.ids)||data.ids.length>256||new Set(data.ids).size!==data.ids.length||!data.ids.every(id=>typeof id==='string'&&!!achievements.lookup(id)))fail('Invalid achievements.');
     if(data.podiumDays!==undefined&&(!Array.isArray(data.podiumDays)||data.podiumDays.length>20||!data.podiumDays.every(day=>typeof day==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(day)&&Number.isFinite(Date.parse(day+'T12:00:00Z'))&&new Date(day+'T12:00:00Z').toISOString().slice(0,10)===day&&day<today)))fail('Invalid reward dates.');
-    result={unseen:await api.achievementNotices(user.id,[],[...new Set(data.ids)])};
+    result={unseen:await awardBatches(data.ids,ids=>api.achievementNotices(user.id,[],ids))};
     if(data.podiumDays?.length){
      if(!api.podiumRewards)fail('Podium rewards are not available yet.',503);
      result.podiumRewards=await api.podiumRewards(user.id,[...new Set(data.podiumDays)]);

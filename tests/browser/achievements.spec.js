@@ -30,7 +30,7 @@ test('referral goals are visible and surprise activity stays hidden until earned
  await page.screenshot({path:'outputs/achievement-mockups/referrals-profile-390.png',fullPage:true});
 });
 for(const width of [320,390,1280])test(`private profile fits at ${width}px and account settings stay usable`,async({page})=>{
- await page.setViewportSize({width,height:840});await fixture(page);await page.goto('/profile/?user_id=someone-else');await expect(page.getByRole('heading',{name:'Connor',exact:true})).toBeVisible();await expect(page.locator('.achievement-heading').first()).toContainText('11 earned');await expect(page.getByText('Your achievements are only visible to you.')).toHaveCount(0);await expect(page.locator('.profile-private')).toHaveCount(0);await expect(page.locator('.achievement-featured>div')).toHaveCount(3);await page.locator('.achievement-collection > summary').click();await expect(page.locator('.achievement-item')).toHaveCount(35);expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);await page.getByRole('button',{name:'Account settings',exact:true}).click();await expect(page.getByLabel('Display name',{exact:true})).toHaveValue('Connor');await page.getByRole('button',{name:'Close account',exact:true}).click();await expect(page.locator('#account-dialog')).not.toBeVisible();await page.locator('.achievement-collection > summary').click();if(width!==320)await page.screenshot({path:`outputs/achievement-mockups/implemented-profile-${width}.png`,fullPage:true});
+ await page.setViewportSize({width,height:840});await fixture(page);await page.goto('/profile/?user_id=someone-else');await expect(page.getByRole('heading',{name:'Connor',exact:true})).toBeVisible();await expect(page.locator('.achievement-heading').first()).toContainText('15 earned');await expect(page.getByText('Your achievements are only visible to you.')).toHaveCount(0);await expect(page.locator('.profile-private')).toHaveCount(0);await expect(page.locator('.achievement-featured>div')).toHaveCount(3);await page.locator('.achievement-collection > summary').click();await expect(page.locator('.achievement-item')).toHaveCount(54);expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);await page.getByRole('button',{name:'Account settings',exact:true}).click();await expect(page.getByLabel('Display name',{exact:true})).toHaveValue('Connor');await page.getByRole('button',{name:'Close account',exact:true}).click();await expect(page.locator('#account-dialog')).not.toBeVisible();await page.locator('.achievement-collection > summary').click();if(width!==320)await page.screenshot({path:`outputs/achievement-mockups/implemented-profile-${width}.png`,fullPage:true});
 });
 test('guest signs in before private achievements are requested',async({page})=>{await fixture(page,{signedIn:false});const requests=[];page.on('request',r=>{if(r.url().includes('action=achievements'))requests.push(r.url());});await page.goto('/profile/');await expect(page.getByLabel('Email',{exact:true})).toBeVisible();expect(requests).toHaveLength(0);await page.getByLabel('Email',{exact:true}).fill('test@example.invalid');await page.getByRole('button',{name:'Send a code',exact:true}).click();await page.getByLabel('Sign-in code').fill('123456');await page.getByRole('button',{name:'Sign in',exact:true}).click();await expect(page.getByRole('heading',{name:'Achievements',exact:true})).toBeVisible();expect(requests).toHaveLength(2);});
 test('failure can be retried; no made-up badges appear',async({page})=>{await fixture(page,{fail:true,empty:true});await page.goto('/profile/');await expect(page.getByText('Could not load achievements. Try again.')).toBeVisible();await expect(page.locator('.achievement-featured')).toHaveCount(0);await page.getByRole('button',{name:'Try again',exact:true}).click();await expect(page.locator('.achievement-heading').first()).toContainText('0 earned');await expect(page.locator('.achievement-featured')).toHaveCount(0);});
@@ -66,4 +66,22 @@ for(const width of [320,390,1280])test(`first-to-last badges stay hidden until e
  for(const id of ['mighty-have-fallen','the-full-range']){const award=require('../../dist/achievements').lookup(id),row=page.locator('.achievement-item').filter({has:page.locator(`[data-badge="${id}"]`)});await expect(row.locator('small')).toHaveText(award.unlock);await expect(row.locator('p')).toHaveText(award.description);}
  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
  await page.locator('.achievement-collection').screenshot({path:`outputs/first-to-last/badges-${width}.png`});
+});
+
+for(const width of [320,390,1280])test('podium and collection tiers show earned levels and active progress at '+width,async({page})=>{
+ await page.setViewportSize({width,height:820});await fixture(page,{empty:true});
+ const stats={podiums:12,podiumStreak:7,currentPodiumStreak:1,silver:5,bronze:4,wins:3,
+  distinctAvatars:38,packsOpened:40,packTypes:4,shinyAvatars:3,miniGamesScored:3,duplicatePacks:1};
+ await page.route('**/api/social?action=achievements',r=>r.fulfill({json:stats}));
+ await page.goto('/profile/');
+ await page.locator('.achievement-collection>summary').click();
+ const row=id=>page.locator('.achievement-item').filter({has:page.locator('[data-badge="'+id+'"]')});
+ await expect(row('staying-put')).toContainText('Finish in the Global top three 7 days in a row');
+ await expect(row('staying-put')).toContainText('14 days in a row · 1 / 14');
+ await expect(row('yearbook')).toContainText('Collect 25 different store avatars');
+ await expect(row('yearbook')).toContainText('50 different store avatars · 38 / 50');
+ await expect(row('badge-collector')).toHaveClass(/is-earned/);
+ await expect(row('class-reunion')).toContainText('Open a pack of 3 avatars you already own');
+ await expect(row('secret-handshake')).toHaveCount(0);
+ expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
 });

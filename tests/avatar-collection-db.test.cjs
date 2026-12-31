@@ -28,7 +28,9 @@ test('the whole collection unlocks the right tiers once and preserves game count
  await open(a);
  s=await f.rpc('gf_avatar_store_state',{p_actor:a});
  const current=await stats(a);assert.equal(s.owned.length,83);
- for(const [key,value]of Object.entries(old))if(key==='mostCopies')assert.equal(current[key],2);else if(!/Avatars$/.test(key)&&key!=='firstShinyAvatar')assert.deepEqual(current[key],value,key);
+ assert.equal(current.distinctAvatars,83);assert.equal(current.packsOpened,2);assert.equal(current.duplicatePacks,1);assert.equal(current.packTypes,1);
+ assert.ok(awards.unlockIds(current).includes('yearbook-level-75'));
+ for(const [key,value]of Object.entries(old))if(['packsOpened','packTypes','duplicatePacks'].includes(key))continue;else if(key==='mostCopies')assert.equal(current[key],2);else if(!/Avatars$/.test(key)&&key!=='firstShinyAvatar')assert.deepEqual(current[key],value,key);
  for(const [tier,total,milestone]of [['common',32,18],['uncommon',24,12],['rare',18,8],['legendary',9,4]]){
   assert.equal(current[tier+'Avatars'],total);assert.ok(awards.unlockIds(current).includes(tier+'-collection-level-'+milestone));
  }
@@ -100,4 +102,34 @@ test('new helpers have fixed search paths, invoker rights and no browser grants'
  for(const role of ['anon','authenticated'])for(const sig of ['gf_private.avatar_achievement_counts(uuid)','gf_private.claim_first_shiny_avatar()'])assert.equal((await f.db.query("select has_function_privilege($1,$2,'EXECUTE')as ok",[role,sig])).rows[0].ok,false);
  const r=(await f.db.query("select prosecdef,proconfig from pg_proc where proname in('avatar_achievement_counts','claim_first_shiny_avatar')")).rows;assert.equal(r.length,2);assert.ok(r.every(p=>!p.prosecdef&&p.proconfig.some(v=>v.startsWith('search_path='))));
  await assert.rejects(()=>stats('99999999-0000-4000-8000-000000000001'),/profile_required/);
+});
+
+test('only completed purchases and saved records count toward new store badges',async()=>{
+ const a=await player();
+ for(const pack of ['common','rare','legendary','uncommon'])await open(a,pack);
+ const s=await stats(a);
+ assert.equal(s.packsOpened,4);assert.equal(s.packTypes,4);
+ assert.equal(s.distinctAvatars,(await f.rpc('gf_avatar_store_state',{p_actor:a})).owned.length);
+ assert.ok(awards.unlockIds(s).includes('sampler'));assert.ok(!awards.unlockIds(s).includes('wrappers'));
+ await open(a,'rare');
+ await f.db.query('update gf_private.avatar_wallets set game_bests=$2 where user_id=$1',[a,{'fossil-fuel':1,'brickfast':2,'plus-ones':0,other:5}]);
+ const two=await stats(a);assert.equal(two.miniGamesScored,2);assert.ok(awards.unlockIds(two).includes('wrappers'));
+ await f.db.query('update gf_private.avatar_wallets set game_bests=$2 where user_id=$1',[a,{'fossil-fuel':1,'brickfast':2,'plus-ones':10}]);
+ assert.ok(awards.unlockIds(await stats(a)).includes('arcade-floor'));
+});
+test('only finalized qualifying days count for cumulative podiums and active runs',async()=>{
+ const a=await player();
+ const put=(ago,rank,players=5)=>f.db.query(`insert into gf_private.achievement_placements(user_id,day,rank,players,points,played,available,last_place)
+ values($1,(now() at time zone 'America/Los_Angeles')::date-$2::int,$3,$4,45,4,4,false)`,[a,ago,rank,players]);
+ await put(6,3);await put(5,2);await put(4,1);await put(3,1,4);await put(2,3);await put(0,2);
+ const saved=await stats(a);
+ assert.equal(saved.podiums,4);assert.equal(saved.podiumStreak,3);assert.equal(saved.currentPodiumStreak,0);
+ const run=awards.evaluate(saved).find(a=>a.id==='staying-put');
+ assert.ok(run.earned);assert.equal(run.tierProgress,0);
+ await put(1,2);
+ const now=await stats(a);assert.equal(now.currentPodiumStreak,2);assert.equal(now.podiums,5);
+ assert.ok(awards.unlockIds(now).includes('save-my-spot-level-5'));
+ for(const role of ['anon','authenticated'])for(const schema of ['gf_private','public']){
+  assert.equal((await f.db.query('select has_function_privilege($1,$2,\'EXECUTE\') as allowed',[role,schema+'.gf_achievement_stats(uuid)'])).rows[0].allowed,false);
+ }
 });

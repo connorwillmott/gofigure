@@ -42,3 +42,32 @@ test('own achievement response includes normal goal tiers but never reveals lock
 });
 
 test('profile best Global finish preserves a final rank and rejects invented or malformed ranks',()=>{const {profileStats}=require('../lib/social/players');for(const n of [1,2,51])assert.equal(profileStats({bestGlobalRank:n}).bestGlobalRank,n);for(const value of [undefined,null,0,-1,'1',1.5,Infinity,Number.MAX_SAFE_INTEGER+1])assert.equal(profileStats({bestGlobalRank:value}).bestGlobalRank,null);});
+
+test('large earned collections round-trip through bounded notices, acknowledgment and rarity reads',async()=>{
+ const awards=require('../dist/achievements');
+ const scores=Object.fromEntries(['country','nfl','mlb','pop','history','nature'].map(game=>[game,1000]));
+ const stats={...Object.fromEntries(awards.definitions.map(a=>[a.metric,1000])),bestFourGameScore:60,perfectByGame:scores,completedByGame:scores};
+ const ids=awards.unlockIds(stats),visible=ids.filter(id=>!awards.lookup(id).silent);
+ assert.ok(visible.length>128);
+ const pending=new Set(),rarities=[];
+ const backend=()=>({user:async()=>({id:actor}),achievements:async()=>stats,
+  players:async(_,action,data)=>action==='profile'?{playerId:target,name:'Test',stats,sharing:true}:{xp:data.xp},
+  achievementNotices:async(owner,earned,ack)=>{
+   assert.equal(owner,actor);assert.ok(earned.length<=128&&ack.length<=128);
+   earned.forEach(id=>pending.add(id));ack.forEach(id=>pending.delete(id));return [...pending];
+  },
+  achievementRarity:async(owner,id,batch)=>{
+   assert.equal(owner,actor);assert.ok(batch.length<=128);rarities.push(...batch);
+   return {population:1,counts:Object.fromEntries(rarities.map(k=>[k,1]))};
+  }});
+ const handler=createHandler({env:{GOFIGURE_SOCIAL_ENABLED:'true'},backend,catalog:()=>{throw Error('no release')}});
+ async function run(action,body){
+  let result;const res={setHeader(){},end:s=>result=JSON.parse(s)};
+  await handler({url:'/api/social?action='+action,method:body?'PATCH':'GET',headers:{authorization:'Bearer fixture'},body},res);
+  assert.equal(res.statusCode,200);return result;
+ }
+ const own=await run('achievements');assert.deepEqual(own.unseen,visible);assert.deepEqual(rarities,ids);
+ rarities.length=0;const profile=await run('player-profile&id='+target);
+ assert.deepEqual(rarities,ids);assert.equal(profile.achievementRarity.counts['badge-collector-level-75'],1);
+ const ack=await run('achievement-notices',{ids:own.unseen});assert.deepEqual(ack.unseen,[]);
+});

@@ -2,10 +2,14 @@
 (()=>{
  const social=window.GoFigureSocial,awards=window.GoFigureAchievements;if(!social?.enabled||!awards||window.GoFigureUrlContext?.reviewMode)return;
  let inFlight=null,queued=[],podium=[],prize=null,dialog=null,timer=0,lastCheck=0,owner=null,recheck=false;
- window.GoFigureAchievementNotices={get busy(){return !!inFlight||queued.length>0||!!prize||podium.length>0||!!dialog;}};
+ // Reuse this account's full history, including badges whose celebration was dismissed.
+ let discovered=new Set();
+ window.GoFigureAchievementNotices={
+  hasDiscovered(id){return !!owner&&owner===social.user?.id&&discovered.has(id);},
+  get busy(){return !!inFlight||queued.length>0||!!prize||podium.length>0||!!dialog;}};
  const known=ids=>awards.notices(ids);
  const track=(event,extra={})=>window.GoFigureAnalytics?.track(event,extra);
- function clear(){clearTimeout(timer);queued=[];podium=[];prize=null;dialog?.remove();dialog=null;owner=null;}
+ function clear(){discovered.clear();clearTimeout(timer);queued=[];podium=[];prize=null;dialog?.remove();dialog=null;owner=null;}
  function eligible(){
   if(document.hidden||document.querySelector('.leaderboard-expanded,.leaderboard-score-toggle[aria-expanded=true]')||document.querySelector('dialog[open]')||[...document.querySelectorAll('.leaderboard-component')].some(el=>el.shadowRoot?.querySelector('dialog[open]')))return false;
   let focused=document.activeElement;while(focused?.shadowRoot?.activeElement)focused=focused.shadowRoot.activeElement;if(focused?.matches('input,textarea,select,[contenteditable]:not([contenteditable=false])'))return false;
@@ -107,8 +111,11 @@
   current.showModal();current.querySelector('.achievement-notice-done').focus({preventScroll:true});track('achievement_notice_shown',{count:batch.length,source:batch.every(a=>a.group==='avatars')?'avatar_collection':globalOnly?'final_standings':batch.every(a=>a.group==='friends')?'referrals':batch.every(a=>a.group==='extras')?'private_activity':'verified_scores'});
  }
  async function check({delay=400,force=false}={}){
-  await social.ready;if(!social.user){clear();return;}if(inFlight){if(force)recheck=true;return;}if(dialog)return;if(!force&&Date.now()-lastCheck<60000)return;lastCheck=Date.now();const user=social.user.id;owner=user;
-  inFlight=(async()=>{try{const result=await social.api('achievements');if(social.user?.id!==user)return;prize=result.privatePrize?.picture?.startsWith('data:image/png;base64,')?result.privatePrize:null;podium=rewards(result.podiumRewards);queued=known(result.unseen).map(a=>({...a,rarity:result.rarity}));if(queued.length)window.dispatchEvent(new CustomEvent('gf-achievements-earned',{detail:queued}));if(prize||queued.length||podium.length){clearTimeout(timer);timer=setTimeout(show,delay);}}catch{/* Offline/service failures retry on the next visit or focus. */}finally{inFlight=null;if(recheck){recheck=false;check({delay:1400,force:true});}}})();return inFlight;
+  await social.ready;if(!social.user){clear();return;}if(inFlight){if(force)recheck=true;return;}if(dialog)return;if(!force&&Date.now()-lastCheck<60000)return;lastCheck=Date.now();const user=social.user.id;if(owner!==user)discovered.clear();owner=user;
+  inFlight=(async()=>{try{const result=await social.api('achievements');if(social.user?.id!==user)return;
+   discovered=new Set(awards.unlockIds(result).filter(awards.isHidden));
+   window.dispatchEvent(new Event('gf-discoveries-ready'));
+   prize=result.privatePrize?.picture?.startsWith('data:image/png;base64,')?result.privatePrize:null;podium=rewards(result.podiumRewards);queued=known(result.unseen).map(a=>({...a,rarity:result.rarity}));if(queued.length)window.dispatchEvent(new CustomEvent('gf-achievements-earned',{detail:queued}));if(prize||queued.length||podium.length){clearTimeout(timer);timer=setTimeout(show,delay);}}catch{/* Offline/service failures retry on the next visit or focus. */}finally{inFlight=null;if(recheck){recheck=false;check({delay:1400,force:true});}}})();return inFlight;
  }
  social.subscribe(event=>{if(event?.type==='result_saved'&&event.status==='accepted'||event?.type==='achievement_activity')check({delay:1400,force:true});else if(!event){clear();lastCheck=0;check({force:true});}else if(owner&&social.user?.id!==owner)clear();});
  window.addEventListener('gf-store-reward',()=>check({delay:650,force:true}));

@@ -43,7 +43,7 @@ test('several earned tiers of one badge become one level-up moment',async({page}
 test('a funny award uses its own badge and stays readable on a small phone',async({page})=>{await page.setViewportSize({width:320,height:640});const f=await fixture(page,{pending:['late-bloomer']});const d=page.getByRole('dialog',{name:'Late Bloomer',exact:true});await expect(d).toBeVisible();await expect(d.locator('[data-badge="late-bloomer"]')).toBeVisible();await expect(d).toContainText('Apparently the first three rounds were practice.');expect(await d.evaluate(el=>el.scrollWidth<=el.clientWidth)).toBe(true);await d.getByRole('button',{name:'Nice!',exact:true}).click();await expect.poll(()=>f.acks).toEqual([['late-bloomer']]);});
 for(const interaction of ['expanded leaderboard','typing'])test('an achievement waits while the user is '+interaction,async({page})=>{let release;const gate=new Promise(resolve=>release=resolve);await fixture(page,{pending:['peaked-early'],firstCheckGate:gate});await page.evaluate(interaction=>{if(interaction==='typing'){const input=document.createElement('input');input.id='audit-input';document.body.append(input);input.focus();}else{const board=document.createElement('section');board.className='leaderboard-expanded';board.textContent='Leaderboard';document.body.append(board);}},interaction);release();await page.waitForTimeout(1100);await expect(page.locator('.achievement-notice')).toHaveCount(0);await page.evaluate(()=>{document.querySelector('.leaderboard-expanded')?.remove();document.querySelector('#audit-input')?.blur();});await expect(page.getByRole('dialog',{name:'Peaked Early',exact:true})).toBeVisible();});
 
-for(const id of ['extra-credit','i-was-done','branching-out-level-4','branching-out-level-6','top-billing','other-way-round'])test('new category award celebrates '+id,async({page})=>{
+for(const id of ['extra-credit','i-was-done','branching-out-level-4','branching-out-level-6','top-billing','other-way-round','credits','full-set','range','medal-drawer'])test('new category award celebrates '+id,async({page})=>{
  await page.setViewportSize({width:320,height:700});await page.emulateMedia({reducedMotion:'reduce'});
  const f=await fixture(page,{pending:[id]});const award=require('../../dist/achievements').lookup(id);
  const notice=page.locator('.achievement-notice');await expect(notice).toBeVisible();
@@ -135,4 +135,16 @@ test('an earned picture waits for the game, then yields to podium and badge noti
  await visible.getByRole('button',{name:'Nice!'}).click();
  await expect(visible).toHaveCount(1);
  await expect(visible).toContainText('Hat Trick');
+});
+
+test('returning players get a single notice for the whole new collection',async({page})=>{
+ const pending=require('../../dist/achievements').definitions.slice(58).map(a=>a.id);
+ await page.setViewportSize({width:320,height:650});
+ const f=await fixture(page,{pending});
+ const d=page.getByRole('dialog',{name:'New achievements'});
+ await expect(d).toBeVisible();await expect(d).toContainText('And 28 more');
+ expect(await d.evaluate(node=>node.scrollWidth<=node.clientWidth)).toBe(true);
+ await d.getByRole('button',{name:'Nice!'}).click();
+ await expect.poll(()=>f.acks).toEqual([pending]);
+ await expect(page.locator('dialog[open]')).toHaveCount(0);
 });

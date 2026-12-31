@@ -28,10 +28,89 @@
   {id:'rare-collection',name:'Rare Collection',unlock:'Unlock 1 Rare avatar',description:'Of course you needed that one.',metric:'rareAvatars',target:1,mark:'1',group:'avatars',cosmetic:true,avatarTier:'Rare'},
   {id:'legendary-collection',name:'Legendary Collection',unlock:'Unlock 1 Legendary avatar',description:'Probably worth showing someone.',metric:'legendaryAvatars',target:1,mark:'1',group:'avatars',cosmetic:true,avatarTier:'Legendary'}
  );
- const tierTargets={'commercial-break':[5,25,50,100],'another-quarter':[5,25,100,250],'lost-track':[10,30,60,180],'seeing-double':[2,5,10,25],'common-collection':[1,5,10,18],'uncommon-collection':[1,3,6,12],'rare-collection':[1,3,5,8],'legendary-collection':[1,2,4],'branching-out':[2,4,6],'century-club':[100,365,1000],'repeat-performance':[5,10,25,50,100],'specialist':[10,25,50,100],'clean-sweep':[1,5,10,25],'double-digits':[10,25,50,100],'frequent-flyer':[10,25,50,100],'full-house':[1,7,30,100,365]};
- const hiddenIds=new Set(['market-buyer','market-seller','santas-naughty-list','mighty-have-fallen','the-full-range','top-billing','other-way-round','i-was-done','still-looks-good','any-movement','just-being-thorough','wooden-spoon','plot-twist','late-bloomer','peaked-early','all-or-nothing','bookends','perfectly-average','board-certified']);
+ // All six daily games use the same saved score history, including games played for fun.
+ const gameNames={country:'World',pop:'Pop Culture',history:'History',nature:'Nature & Science',nfl:'NFL',mlb:'MLB'};
+ const categoryAwards=[
+  ['country','no-map','No Map Needed','You can fold that thing up now.'],
+  ['pop','credits','Stay for the Credits','Somebody has to know who played the dentist.'],
+  ['history','there-in-person','I Was There','You look great for your age.'],
+  ['nature','field-notes','Field Notes','We’ll put your name on the next beetle.'],
+  ['nfl','booth-review','Booth Review','After further review, you were right about everything.'],
+  ['mlb','perfect-game','Perfect Game','Nobody said a word to you after the seventh.']
+ ];
+ for(const [game,id,name,description] of categoryAwards){
+  definitions.push({id,name,description,unlock:'Score 15/15 in '+gameNames[game],metric:'perfect-'+game,target:1,mark:'15',group:'categories'});
+ }
+ definitions.push(
+  {id:'round-trip',name:'Round Trip',unlock:'Finish 5 games in each of the 6 categories',description:'Even the one you said you don’t play.',metric:'regularCategories',target:6,mark:'6',group:'categories'},
+  {id:'full-set',name:'The Full Set',unlock:'Score 15/15 at least once in all 6 categories',description:'We’re out of subjects.',metric:'perfectCategories',target:6,mark:'6',group:'categories'},
+  {id:'fifty-club',name:'The 50 Club',unlock:'Score at least 50/60 in your four games',description:'Go ahead. Send it to the group chat.',metric:'bestFourGameScore',target:50,mark:'50',group:'scores'},
+  {id:'usual-table',name:'Your Usual Table',unlock:'Finish 100 games',description:'We stopped asking if you’d been here before.',metric:'completedGames',target:100,mark:'100',group:'scores'},
+  {id:'two-sports',name:'Two-Sport Athlete',unlock:'Score 15/15 in both NFL and MLB',description:'Didn’t even have to change shoes.',metric:'perfectSports',target:2,mark:'2',group:'extras'},
+  {id:'medal-drawer',name:'The Medal Drawer',unlock:'Finish 1st, 2nd and 3rd on Global on different days',description:'They keep getting tangled up in there.',metric:'medalTypes',target:3,mark:'3',group:'global'},
+  {id:'would-have-been',name:'I Had That',unlock:'Finish 5 games one point short of perfect',description:'I know. You had it. You changed it.',metric:'nearPerfect',target:5,mark:'5',group:'extras'},
+  {id:'overtime',name:'Off the Clock',unlock:'Finish 25 games for fun',description:'You know we stopped counting, right?',metric:'extraGames',target:25,mark:'25',group:'extras'},
+  {id:'appeal',name:'Under Protest',unlock:'Review all 5 answers in 5 different games',description:'We looked at it again. The score stands.',metric:'answerInspections',target:5,mark:'5',group:'extras'},
+  {id:'range',name:'Pick a Half',unlock:'Earn both Peaked Early and Late Bloomer',description:'Now do the good parts in the same game.',metric:'halves',target:2,mark:'2',group:'extras'}
+ );
+ definitions.push(
+  {id:'save-my-spot',name:'Save My Spot',unlock:'Finish in the Global top three on 3 days',description:'Leave the little step out. I’ll be back.',metric:'podiums',target:3,mark:'3',group:'global'},
+  {id:'staying-put',name:'Staying Put',unlock:'Finish in the Global top three 3 days in a row',description:'You can go home between ceremonies.',metric:'podiumStreak',target:3,mark:'3',group:'global'},
+  {id:'silver-service',name:'Silver Service',unlock:'Finish second on Global on 3 days',description:'That’s almost a whole place setting.',metric:'silver',target:3,mark:'2',group:'global'},
+  {id:'bronze-age',name:'The Bronze Age',unlock:'Finish third on Global on 3 days',description:'They’re naming a whole era after you.',metric:'bronze',target:3,mark:'3',group:'global'},
+  {id:'three-by-three',name:'Three of Each',unlock:'Place 1st, 2nd and 3rd on Global 3 times each',description:'You could host a small Olympics.',metric:'medalSets',target:3,mark:'9',group:'global'},
+  {id:'by-a-nose',name:'By a Nose',unlock:'Win Global by exactly 1 point on 3 days',description:'You’re taking years off the runner-up’s life.',metric:'photoFinishes',target:3,mark:'1',group:'global'},
+  {id:'yearbook',name:'Yearbook',unlock:'Collect 10 different store avatars',description:'I know all their names. This one’s Dave.',metric:'distinctAvatars',target:10,mark:'10',group:'avatars',cosmetic:true},
+  {id:'wrappers',name:'Where’s the Trash?',unlock:'Open 5 avatar packs',description:'There’s a little strip of foil stuck to your sock.',metric:'packsOpened',target:5,mark:'5',group:'avatars',cosmetic:true},
+  {id:'high-beams',name:'High Beams',unlock:'Collect 3 different shiny avatars',description:'Could you turn those down a little?',metric:'shinyAvatars',target:3,mark:'3',group:'avatars',cosmetic:true},
+  {id:'arcade-floor',name:'Arcade Regular',unlock:'Record a score in all 3 mini-games',description:'Same three initials on every machine.',metric:'miniGamesScored',target:3,mark:'3',group:'avatars',cosmetic:true},
+  {id:'class-reunion',name:'Class Reunion',unlock:'Open a pack of 3 avatars you already own',description:'Oh good. Everybody’s here again.',metric:'duplicatePacks',target:1,mark:'3',group:'avatars',cosmetic:true},
+  {id:'open-for-business',name:'Open for Business',unlock:'Buy and sell on the avatar marketplace',description:'Are you open on Sundays?',metric:'marketSides',target:2,mark:'2',group:'avatars',cosmetic:true},
+  {id:'sampler',name:'One of Everything',unlock:'Open a Common, Uncommon, Rare and Legendary pack',description:'I just wanted to see what came in each one.',metric:'packTypes',target:4,mark:'4',group:'avatars',cosmetic:true},
+  {id:'badge-collector',name:'Badge Collector',unlock:'Earn 10 other achievements',description:'Yes, there’s a badge for having badges.',metric:'badgeCount',target:10,mark:'10',group:'collection',cosmetic:true},
+  {id:'secret-handshake',name:'Secret Handshake',unlock:'Discover 5 hidden achievements',description:'Who told you about this place?',metric:'hiddenCount',target:5,mark:'5',group:'collection',cosmetic:true}
+ );
+ const hiddenGoal=definitions.find(a=>a.id==='secret-handshake');
+ const activeMetrics={bestStreak:'currentStreak',winStreak:'currentWinStreak',podiumStreak:'currentPodiumStreak'};
+ const tierTargets={
+  'save-my-spot':[3,5],'staying-put':[3,7,14,30],'silver-service':[3,10,25,50],'bronze-age':[3,10,25,50],
+  yearbook:[10,25,50,75],wrappers:[5,25,50,100],'high-beams':[3,5,10],'badge-collector':[10,25,50,75],
+  'commercial-break':[5,25,50,100],'another-quarter':[5,25,100,250],'lost-track':[10,30,60,180],'seeing-double':[2,5,10,25],'common-collection':[1,5,10,18],'uncommon-collection':[1,3,6,12],'rare-collection':[1,3,5,8],'legendary-collection':[1,2,4],'branching-out':[2,4,6],'century-club':[100,365,1000],'repeat-performance':[5,10,25,50,100],'specialist':[10,25,50,100],'clean-sweep':[1,5,10,25],'double-digits':[10,25,50,100],'frequent-flyer':[10,25,50,100],'full-house':[1,7,30,100,365]};
+ const hiddenIds=new Set([
+  'three-by-three','by-a-nose','class-reunion','open-for-business','sampler','secret-handshake',
+  'two-sports','medal-drawer','would-have-been','overtime','appeal','range','market-buyer','market-seller','santas-naughty-list','mighty-have-fallen','the-full-range','top-billing','other-way-round','i-was-done','still-looks-good','any-movement','just-being-thorough','wooden-spoon','plot-twist','late-bloomer','peaked-early','all-or-nothing','bookends','perfectly-average','board-certified']);
  const count=value=>Number.isSafeInteger(value)&&value>0?value:0;
- function evaluate(stats={}){const specialist=Math.max(0,...Object.values(stats.perfectByGame||{}).map(count));return definitions.map(item=>{const value=item.metric==='specialist'?specialist:count(stats[item.metric]);const activeMetric={bestStreak:'currentStreak',winStreak:'currentWinStreak'}[item.metric],progressValue=activeMetric?count(stats[activeMetric]):value;const levels=tierTargets[item.id]||[item.target],earnedLevels=levels.filter(n=>value>=n),nextTarget=levels.find(n=>n>value);return {...item,value,earned:value>=item.target,progress:Math.min(progressValue,item.target),hidden:(hiddenIds.has(item.id)||item.exclusive===true)&&value<item.target,displayMark:levels.length>1&&earnedLevels.length?String(earnedLevels.at(-1)):item.mark,level:earnedLevels.length,nextTarget,tierProgress:Math.min(progressValue,nextTarget||levels.at(-1)),levels};});}
+ function evaluate(stats={}){
+  const games=Object.keys(gameNames);
+  const perfect=game=>count(stats.perfectByGame?.[game]);
+  const metrics={
+   ...stats,
+   ...Object.fromEntries(games.map(game=>['perfect-'+game,perfect(game)])),
+   specialist:Math.max(...games.map(perfect)),
+   regularCategories:games.filter(game=>count(stats.completedByGame?.[game])>=5).length,
+   perfectCategories:games.filter(perfect).length,
+   perfectSports:['nfl','mlb'].filter(perfect).length,
+   medalSets:Math.min(...[stats.wins,stats.silver,stats.bronze].map(count)),
+   marketSides:[stats.marketBuyer,stats.marketSeller].filter(count).length,
+   medalTypes:[stats.wins,stats.silver,stats.bronze].filter(count).length,
+   halves:[stats.earlyPeaks,stats.lateBloomers].filter(count).length,
+   bestFourGameScore:count(stats.bestFourGameScore)<=60?count(stats.bestFourGameScore):0
+  };
+  // Resolve hidden discoveries first so Secret Handshake counts toward Badge Collector.
+  // Count a family once across all tiers and never count a badge toward itself.
+  const earned=definitions.filter(a=>a.group!=='collection'&&count(metrics[a.metric])>=a.target);
+  metrics.hiddenCount=earned.filter(a=>hiddenIds.has(a.id)).length;
+  metrics.badgeCount=earned.length+Number(metrics.hiddenCount>=hiddenGoal.target);
+  return definitions.map(item=>{
+   const value=count(metrics[item.metric]),active=activeMetrics[item.metric];
+   const progressValue=active?count(stats[active]):value;
+   const levels=tierTargets[item.id]||[item.target],earnedLevels=levels.filter(n=>value>=n),nextTarget=levels.find(n=>n>value);
+   return {...item,value,earned:value>=item.target,progress:Math.min(progressValue,item.target),
+    hidden:(hiddenIds.has(item.id)||item.exclusive===true)&&value<item.target,
+    displayMark:levels.length>1&&earnedLevels.length?String(earnedLevels.at(-1)):item.mark,
+    level:earnedLevels.length,nextTarget,tierProgress:Math.min(progressValue,nextTarget||levels.at(-1)),levels};
+  });
+ }
  function tierRequirement(item,target){if(item.avatarTier)return `Unlock ${target} ${item.avatarTier} avatar${target===1?'':'s'}`;if(item.id==='full-house'&&target>1)return `Finish your four games on ${target} days`;if(item.id==='clean-sweep'&&target>1)return `Score 60/60 in your four games on ${target} days`;return item.unlock.replace(String(item.target),String(target));}
  function lookup(id){const base=definitions.find(a=>a.id===id);if(base)return base;for(const item of definitions){const levels=tierTargets[item.id]||[];const index=levels.findIndex((n,i)=>i>0&&id===item.id+'-level-'+n);if(index>0){const target=levels[index];return {...item,id,familyId:item.id,tier:true,name:item.name+' · Level '+(index+1),target,mark:String(target),unlock:tierRequirement(item,target)};}}return null;}
  function isHidden(id){const item=lookup(id);return !!item&&hiddenIds.has(item.familyId||item.id);}
@@ -55,6 +134,37 @@
  // Individual badge symbols share the app palette and stroke weight.
  const santaHat='<path d="M28 46C30 31 40 22 52 22c10 0 17 7 18 15-6-4-11-4-15-1l5 10"/><rect x="24" y="46" width="48" height="11" rx="5.5"/><circle cx="72" cy="41" r="5"/>';
  const artwork={
+  'save-my-spot':'<path d="M30 42V25h40v17M32 50h36v10H32ZM38 42v8m24-8v8M43 60 30 76m27-16 13 16M35 70h30"/><path d="M45 33h10"/>',
+  'staying-put':'<rect x="24" y="30" width="52" height="44" rx="5"/><path d="M24 43h52M37 24v12m26-12v12M32 58l4 4 6-8m3 4 4 4 6-8m3 4 4 4 6-8"/>',
+  'silver-service':'<circle cx="50" cy="50" r="13"/><path d="M22 28v13a5 5 0 0 0 10 0V28m-5 0v44M76 72V28q-10 7-9 23h9"/>',
+  'bronze-age':'<path d="M38 24h24l-5 10v5c0 7 12 8 12 18 0 7-8 14-13 16v4H44v-4c-5-2-13-9-13-16 0-10 12-11 12-18v-5zM43 34h14M34 50h32m-33 14h34M43 39c-21-10-24 11-12 18m26-18c21-10 24 11 12 18M40 57h3m5 0h4m5 0h3"/>',
+  'three-by-three':'<circle cx="32" cy="32" r="6"/><circle cx="50" cy="32" r="6"/><circle cx="68" cy="32" r="6"/><circle cx="32" cy="50" r="6"/><circle cx="50" cy="50" r="6"/><circle cx="68" cy="50" r="6"/><circle cx="32" cy="68" r="6"/><circle cx="50" cy="68" r="6"/><circle cx="68" cy="68" r="6"/>',
+  'by-a-nose':'<path d="M29 77V23m0 4c17-12 26 10 44 0v30c-18 10-27-12-44 0m0-15c17-12 26 10 44 0M44 24v30m14-25v30"/>',
+  'yearbook':'<rect x="28" y="22" width="45" height="56" rx="3"/><path d="M36 22v56M45 58c1-12 18-12 19 0M46 67h17"/><circle cx="54.5" cy="40" r="6"/>',
+  'wrappers':'<path d="M29 36l10 5 10-6 10 5 12-5v42H29ZM30 69h40M26 24l42-5 1 8-11 4-10-5-10 6-11-1ZM50 46l3 6 7 2-7 3-3 6-3-6-7-3 7-2z"/>',
+  'high-beams':'<path d="M42 32q4 20 0 36C12 68 12 32 42 32ZM55 34l21-6M56 45h23M56 55h23m-24 11 21 6"/>',
+  'arcade-floor':'<path d="M33 23h37v10l-6 3v20l6 8v13H30V64l6-8V36l-3-3ZM33 33h37M36 56h28M30 64h40M45 71h10M46 42h8v7h-8z"/>',
+  'class-reunion':'<circle cx="50" cy="39" r="9"/><circle cx="29" cy="44" r="7"/><circle cx="71" cy="44" r="7"/><path d="M36 69v-4a14 14 0 0 1 28 0v4ZM36 56q-13-5-16 10h10m34-10q13-5 16 10H70"/>',
+  'open-for-business':'<path d="M25 43l6-16h38l6 16a6.25 6.25 0 0 1-12.5 0 6.25 6.25 0 0 1-12.5 0 6.25 6.25 0 0 1-12.5 0 6.25 6.25 0 0 1-12.5 0ZM41 27l-3.5 16M50 27v16m9-16 3.5 16M29 49v24h42V49M38 73V57h12v16m8-16h6v7h-6z"/>',
+  'sampler':'<rect x="26" y="26" width="48" height="48" rx="5"/><path d="M26 50h48M50 26v48M58 33h8v9h-8zM33 67l5-10 5 10zM62 56l6 6-6 6-6-6z"/><circle cx="38" cy="38" r="5"/>',
+  'badge-collector':'<path d="M25 25h50v41L50 80 25 66zM36 36h28v23l-14 8-14-8zM44 48l5 5 8-9"/>',
+  'secret-handshake':'<path d="M22 37l10-8 12 8m-22 0 5 19 21 16q6 3 8-4 7 1 7-6 7-1 5-8L51 41l-8 7c-6 4-11-2-7-6l13-11 16 4 7-5 6 18-10 6m-5 8-10-8m3 14-9-7M26 51l7-17m32 1 7 15"/>',
+  'no-map':'<circle cx="50" cy="50" r="28"/><path d="M50 22v6m0 44v6M22 50h6m44 0h6M66 34l-10 22-22 10 10-22zM44 44l12 12"/>',
+  'credits':'<path d="M23 43h54v28a4 4 0 0 1-4 4H27a4 4 0 0 1-4-4zM23 43l-3-11 53-12 3 11zM34 29l10 9m7-13 10 9M44 52l14 8-14 8z"/>',
+  'there-in-person':'<path d="M21 40l29-16 29 16ZM26 46h48M29 46v20m14-20v20m14-20v20m14-20v20M26 66h48m-53 7h58"/><circle cx="50" cy="34" r="1.5"/>',
+  'field-notes':'<path d="M40 38c0-14 20-14 20 0M44 29l-5-6m17 6 5-6M33 44h34M50 44v31M33 47l-9-5-2-8m11 20H21m13 8-9 6-1 7M67 47l9-5 2-8M67 54h12M66 62l9 6 1 7"/><rect x="33" y="37" width="34" height="39" rx="16"/>',
+  'booth-review':'<path d="M25 74C19 44 44 19 75 25 81 56 56 81 25 74ZM25 53l21 21M53 26l21 21M39 61l22-22m-21 14 7 7m-1-13 7 7m-1-13 7 7"/>',
+  'perfect-game':'<circle cx="50" cy="50" r="28"/><path d="M30 31q21 19 0 38m40-38q-21 19 0 38M34 43l7-3m-5 10h8m-10 7 7 3m25-17-7-3m5 10h-8m10 7-7 3"/>',
+  'round-trip':'<path d="M31 36a23 23 0 0 1 41 13l6-7m-6 7-8-6M69 64a23 23 0 0 1-41-13l-6 7m6-7 8 6"/><circle cx="50" cy="50" r="7"/>',
+  'full-set':'<path d="M50 22l24 14v28L50 78 26 64V36ZM26 36l24 14 24-14M50 50v28M38 29l24 14v28M62 29 38 43v28M26 50l24 14 24-14"/>',
+  'fifty-club':'<path d="M44 33H28l-2 16h9a10 10 0 1 1-9 15"/><rect x="55" y="33" width="20" height="36" rx="10"/>',
+  'usual-table':'<path d="M24 53h52l-5-10H29ZM34 53l-5 20m37-20 5 20M25 61h50M39 30h17v6a7 7 0 0 1-7 7h-3a7 7 0 0 1-7-7Zm17 1h3a4 4 0 0 1 0 8h-4M45 24v-4m6 4v-4"/>',
+  'two-sports':'<path d="M23 56Q23 29 50 29t27 27zM38 56q0-27 12-27t12 27M23 56q-2 18 12 14l19-5 17 1q7 0 6-10"/><circle cx="50" cy="26" r="2"/>',
+  'medal-drawer':'<path d="M21 27h58M24 27l5 17 5-17m11 0 5 29 5-29m11 0 5 17 5-17"/><circle cx="29" cy="53" r="9"/><circle cx="71" cy="53" r="9"/><circle cx="50" cy="67" r="11"/><path d="M47 65l3-3v10"/>',
+  'would-have-been':'<path d="M27 60l31-31 13 13-31 31-17 4zM58 29l5-5a5 5 0 0 1 7 0l6 6a5 5 0 0 1 0 7l-5 5M27 60l13 13M52 35l13 13M54 75h21"/>',
+  'overtime':'<circle cx="50" cy="50" r="27"/><path d="M50 23v6m0 42v6M23 50h6m42 0h6M50 36v14l12 8"/>',
+  'appeal':'<path d="M27 68h28v7H27zM26 43l21-21 7 7-21 21zm13 11 21-21 7 7-21 21zM33 44l8 8m7-23 8 8m0 15 17 17a4 4 0 0 0 6-6L62 46"/>',
+  'range':'<path d="M50 22v56M40 26a25 25 0 0 0 0 48m20-48a25 25 0 0 1 0 48M31 46h5m28 0h5M31 57q3 8 10 8m18-8q7 0 10 8"/>',
   'market-buyer':'<path d="M20 23h9l9 37h33l8-26H34M53 21v24m-9-8 9 9 9-9"/><circle cx="41" cy="72" r="4"/><circle cx="68" cy="72" r="4"/>',
   'market-seller':'<path d="M22 47V21h26l30 30-26 26Z M41 52l8 8 14-15"/><circle cx="34" cy="33" r="4"/>',
   'commercial-break':'<rect x="21" y="34" width="58" height="40" rx="6"/><path d="m38 21 12 13 12-13M31 74v5m38-5v5M44 45l15 9-15 9Z"/>',
@@ -120,7 +230,16 @@
   'board-certified':'<path d="M29 26h42v50H29Z M40 26v8h20v-8M38 46l3 3 5-6m-8 17 3 3 5-6M53 46h10m-10 14h10"/>'
  };
  // Measured drawing centers keep asymmetric symbols balanced in each frame.
- const glyphCenters={"commercial-break":[50,50],"another-quarter":[50,49],"lost-track":[51,49],"seeing-double":[49.5,49.5],"first-glimmer":[50.5,51],"thats-shiny":[50.5,50.5],"common-collection":[48,55.5],"uncommon-collection":[50,52],"rare-collection":[50,51],"legendary-collection":[50,56],"santas-nice-list":[50.5,52.5],"santas-naughty-list":[50.5,52],"ball-drop-2027":[50,50.5],"waiting-up-for-santa":[50.5,56.5],"mighty-have-fallen":[50,52.5],"the-full-range":[50,52],"first-to-sixty":[50,45],"top-billing":[49.5,50],"other-way-round":[49,50.5],"extra-credit":[54,51],"i-was-done":[51,51],"first-one-down":[46.5,52.5],"branching-out":[50,53],"back-again":[50,50],"plus-one":[49,50],"group-chat":[50,52],"recruiting-department":[50,50.5],"still-looks-good":[50,50],"any-movement":[50,48],"just-being-thorough":[54.5,53],"getting-going":[50.734,48],"weekly-regular":[50,48],"standing-appointment":[50,50.5],"century-club":[50,42.5],"nailed-it":[50,50],"repeat-performance":[47.5,51.5],"specialist":[50,51],"clean-sweep":[50,50.875],"top-of-the-heap":[50,51.5],"hat-trick":[49.5,46],"double-digits":[50,54.5],"three-peat":[50,50],"silver-lining":[50,53],"podium-finish":[50,48],"frequent-flyer":[48.5,51],"photo-finish":[51,51.5],"wooden-spoon":[50,51.25],"plot-twist":[50,51.5],"so-close":[52,52],"full-house":[50,49],"late-bloomer":[50,46.875],"peaked-early":[50,45],"all-or-nothing":[50,50],"bookends":[50,54.5],"perfectly-average":[50,51],"board-certified":[50,51]};
+ const glyphCenters={
+  'save-my-spot':[50,50.5],'staying-put':[50,49],'silver-service':[49,50],'bronze-age':[50,50.5],
+  'three-by-three':[50,50],'by-a-nose':[51,50],yearbook:[50.5,50],wrappers:[48.5,48],
+  'high-beams':[49,50],'arcade-floor':[50,50],'class-reunion':[50,49.5],'open-for-business':[50,50],
+  sampler:[50,50],'badge-collector':[50,52.5],'secret-handshake':[50,51],
+  'no-map':[50,50],credits:[48.5,47.5],'there-in-person':[50,48.5],'field-notes':[50,49.5],
+  'booth-review':[50,49.5],'perfect-game':[50,50],'round-trip':[50,50],'full-set':[50,50],
+  'fifty-club':[50.5,51],'usual-table':[50,46.5],'two-sports':[50,47.35],'medal-drawer':[50,52.5],
+  'would-have-been':[50.2,49.8],overtime:[50,50],appeal:[53,48.5],range:[50,50],
+  "commercial-break":[50,50],"another-quarter":[50,49],"lost-track":[51,49],"seeing-double":[49.5,49.5],"first-glimmer":[50.5,51],"thats-shiny":[50.5,50.5],"common-collection":[48,55.5],"uncommon-collection":[50,52],"rare-collection":[50,51],"legendary-collection":[50,56],"santas-nice-list":[50.5,52.5],"santas-naughty-list":[50.5,52],"ball-drop-2027":[50,50.5],"waiting-up-for-santa":[50.5,56.5],"mighty-have-fallen":[50,52.5],"the-full-range":[50,52],"first-to-sixty":[50,45],"top-billing":[49.5,50],"other-way-round":[49,50.5],"extra-credit":[54,51],"i-was-done":[51,51],"first-one-down":[46.5,52.5],"branching-out":[50,53],"back-again":[50,50],"plus-one":[49,50],"group-chat":[50,52],"recruiting-department":[50,50.5],"still-looks-good":[50,50],"any-movement":[50,48],"just-being-thorough":[54.5,53],"getting-going":[50.734,48],"weekly-regular":[50,48],"standing-appointment":[50,50.5],"century-club":[50,42.5],"nailed-it":[50,50],"repeat-performance":[47.5,51.5],"specialist":[50,51],"clean-sweep":[50,50.875],"top-of-the-heap":[50,51.5],"hat-trick":[49.5,46],"double-digits":[50,54.5],"three-peat":[50,50],"silver-lining":[50,53],"podium-finish":[50,48],"frequent-flyer":[48.5,51],"photo-finish":[51,51.5],"wooden-spoon":[50,51.25],"plot-twist":[50,51.5],"so-close":[52,52],"full-house":[50,49],"late-bloomer":[50,46.875],"peaked-early":[50,45],"all-or-nothing":[50,50],"bookends":[50,54.5],"perfectly-average":[50,51],"board-certified":[50,51]};
  const frames={
   streaks:'M26 8h48l18 18v58L74 102H26L8 84V26Z',
   scores:'M12 10h76v69l-38 24L12 79Z',
@@ -137,15 +256,14 @@
 
  function render(stats={}){
   const items=evaluate(stats),earned=items.filter(a=>a.earned);
-  const priority={'first-to-sixty':1000,'three-peat':100,'double-digits':90,'frequent-flyer':80,'hat-trick':70,'photo-finish':65,'top-of-the-heap':60,'silver-lining':50,'podium-finish':40,'plot-twist':30,'wooden-spoon':20};
+  const priority={'clean-sweep':200,'first-to-sixty':1000,'three-peat':100,'double-digits':90,'frequent-flyer':80,'hat-trick':70,'photo-finish':65,'top-of-the-heap':60,'silver-lining':50,'podium-finish':40,'plot-twist':30,'wooden-spoon':20};
   let featured=[...earned.filter(a=>a.exclusive),...['streaks','scores','global'].flatMap(group=>earned.filter(a=>a.group===group).sort((a,b)=>(priority[b.id]||b.target)-(priority[a.id]||a.target)).slice(0,1))].filter((a,i,list)=>list.findIndex(b=>b.id===a.id)===i).slice(0,3);
   for(const item of earned)if(featured.length<3&&!featured.includes(item))featured.push(item);
   if(stats.rarity?.population>0)featured=sortByRarity(earned.map(a=>({...a,id:displayedId(a),baseId:a.id})),stats.rarity).slice(0,3).map(a=>({...a,id:a.baseId}));
-  const next=items.filter(a=>!a.hidden&&a.nextTarget).map(a=>({...a,target:a.nextTarget,progress:a.tierProgress})).filter(a=>!['bestStreak','winStreak'].includes(a.metric)||a.progress>0).sort((a,b)=>b.progress/b.target-a.progress/a.target).filter((a,i,list)=>list.findIndex(b=>b.metric===a.metric)===i).slice(0,2);
-  const gameNames={country:'World',pop:'Pop Culture',history:'History',nature:'Nature & Science',nfl:'NFL',mlb:'MLB'};
+  const next=items.filter(a=>!a.hidden&&a.nextTarget).map(a=>({...a,target:a.nextTarget,progress:a.tierProgress})).filter(a=>!activeMetrics[a.metric]||a.progress>0).sort((a,b)=>b.progress/b.target-a.progress/a.target).filter((a,i,list)=>list.findIndex(b=>b.metric===a.metric)===i).slice(0,2);
   const specialist=Object.entries(stats.perfectByGame||{}).filter(([game])=>gameNames[game]).sort((a,b)=>count(b[1])-count(a[1]))[0];
   const requirement=(item,{earned=false}={})=>{const target=earned?item.levels[Math.max(0,item.level-1)]:item.nextTarget||item.levels[item.levels.length-1]||item.target;return item.id==='specialist'&&specialist?`Get ${target} perfect ${gameNames[specialist[0]]} games`:tierRequirement(definitions.find(a=>a.id===item.id),target);};
-  return `<section class="achievement-profile" aria-labelledby="achievements-title"><div class="achievement-stats"><div><strong>${count(stats.currentStreak)} ${count(stats.currentStreak)===1?'day':'days'}</strong><span>Current streak</span></div><div><strong>${count(stats.perfectGames)}</strong><span>Perfect games</span></div><div><strong>${count(stats.wins)}</strong><span>Global wins</span></div></div><div class="achievement-heading"><h2 id="achievements-title">Achievements</h2><p>${earned.length} earned</p></div>${featured.length?`<div class="achievement-featured">${featured.map(a=>`<div>${badge(a,true)}<h3>${esc(a.name)}</h3>${rarityLabel(displayedId(a),stats.rarity,{earned:true})}<p>${esc(requirement(a,{earned:true}))}</p></div>`).join('')}</div>`:'<p class="achievement-empty">Play a game or invite a friend to get started.</p>'}${next.length?`<div class="achievement-heading"><h2>Within reach</h2></div><div class="achievement-next">${next.map(a=>`<section><h3>${esc(a.name)}</h3>${rarityLabel(displayedId(a,{next:true}),stats.rarity)}<p>${esc(a.description)}</p><div class="achievement-progress-label"><span>${esc(requirement(a))}</span><strong>${a.progress} / ${a.target}</strong></div><div class="achievement-progress" role="progressbar" aria-label="${esc(a.name)}" aria-valuemin="0" aria-valuemax="${a.target}" aria-valuenow="${a.progress}"><span style="width:${a.progress/a.target*100}%"></span></div></section>`).join('')}</div>`:''}<details class="achievement-collection"><summary>View all achievements <span aria-hidden="true">↓</span></summary>${['starting','streaks','scores','seasonal','friends','global','avatars',...(earned.some(a=>a.group==='extras')?['extras']:[])].map(group=>`<section><h3 class="achievement-group">${{starting:'Starting out',streaks:'Streaks',scores:'Scores',seasonal:'Holidays',global:'Global leaderboard',friends:'Friends',avatars:'Avatars',extras:'A few extras'}[group]}</h3>${items.filter(a=>a.group===group&&!a.hidden).map(a=>`<article class="achievement-item ${a.earned?'is-earned':''}">${badge(a,a.earned)}<div><h3>${esc(a.name)}${a.earned?'<span class="achievement-earned">'+(a.level>1?'Level '+a.level:'Earned')+'</span>':''}</h3>${rarityLabel(displayedId(a,{next:!a.earned}),stats.rarity,{earned:a.earned})}<p>${esc(a.description)}</p><small>${esc(requirement(a,{earned:a.earned}))}${!a.earned&&a.nextTarget?` · ${a.tierProgress} / ${a.nextTarget}`:''}</small>${a.earned&&a.nextTarget?`<small>Next level: ${esc(requirement(a))} · ${a.tierProgress} / ${a.nextTarget}</small>`:''}</div></article>`).join('')}${group==='global'?'<p class="achievement-rules">Global badges use final daily standings with at least 5 players. Ties count.</p>':''}</section>`).join('')}</details></section>`;
+  return `<section class="achievement-profile" aria-labelledby="achievements-title"><div class="achievement-stats"><div><strong>${count(stats.currentStreak)} ${count(stats.currentStreak)===1?'day':'days'}</strong><span>Current streak</span></div><div><strong>${count(stats.perfectGames)}</strong><span>Perfect games</span></div><div><strong>${count(stats.wins)}</strong><span>Global wins</span></div></div><div class="achievement-heading"><h2 id="achievements-title">Achievements</h2><p>${earned.length} earned</p></div>${featured.length?`<div class="achievement-featured">${featured.map(a=>`<div>${badge(a,true)}<h3>${esc(a.name)}</h3>${rarityLabel(displayedId(a),stats.rarity,{earned:true})}<p>${esc(requirement(a,{earned:true}))}</p></div>`).join('')}</div>`:'<p class="achievement-empty">Play a game or invite a friend to get started.</p>'}${next.length?`<div class="achievement-heading"><h2>Within reach</h2></div><div class="achievement-next">${next.map(a=>`<section><h3>${esc(a.name)}</h3>${rarityLabel(displayedId(a,{next:true}),stats.rarity)}<p>${esc(a.description)}</p><div class="achievement-progress-label"><span>${esc(requirement(a))}</span><strong>${a.progress} / ${a.target}</strong></div><div class="achievement-progress" role="progressbar" aria-label="${esc(a.name)}" aria-valuemin="0" aria-valuemax="${a.target}" aria-valuenow="${a.progress}"><span style="width:${a.progress/a.target*100}%"></span></div></section>`).join('')}</div>`:''}<details class="achievement-collection"><summary>View all achievements <span aria-hidden="true">↓</span></summary>${['starting','streaks','scores','categories','seasonal','friends','global','avatars','collection',...(earned.some(a=>a.group==='extras')?['extras']:[])].map(group=>`<section><h3 class="achievement-group">${{starting:'Starting out',streaks:'Streaks',scores:'Scores',categories:'Categories',seasonal:'Holidays',global:'Global leaderboard',friends:'Friends',avatars:'Avatars',collection:'Badge collection',extras:'A few extras'}[group]}</h3>${items.filter(a=>a.group===group&&!a.hidden).map(a=>`<article class="achievement-item ${a.earned?'is-earned':''}">${badge(a,a.earned)}<div><h3>${esc(a.name)}${a.earned?'<span class="achievement-earned">'+(a.level>1?'Level '+a.level:'Earned')+'</span>':''}</h3>${rarityLabel(displayedId(a,{next:!a.earned}),stats.rarity,{earned:a.earned})}<p>${esc(a.description)}</p><small>${esc(requirement(a,{earned:a.earned}))}${!a.earned&&a.nextTarget?` · ${a.tierProgress} / ${a.nextTarget}`:''}</small>${a.earned&&a.nextTarget?`<small>Next level: ${esc(requirement(a))} · ${a.tierProgress} / ${a.nextTarget}</small>`:''}</div></article>`).join('')}${group==='global'?'<p class="achievement-rules">Global badges use final daily standings with at least 5 players. Ties count.</p>':''}</section>`).join('')}</details></section>`;
  }
  return {definitions,evaluate,render,badge,lookup,isHidden,unlockIds,notices,rarityBands,rarity,rarityLabel,sortByRarity};
 });

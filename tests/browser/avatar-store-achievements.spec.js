@@ -39,11 +39,11 @@ test('a new collection celebration waits until the pack is revealed; reduced mot
  await page.unroute('**/api/social?action=achievements');
  await page.emulateMedia({reducedMotion:'reduce'});await page.reload();await expect(page.getByRole('heading',{name:'Uncommon pack opened'})).toBeVisible();await expect(page.locator('.store-revealing')).toHaveCount(0);
 });
-test('all ten store badge designs and earned tier copy stay readable in the shared profile',async({page})=>{
+test('all visible store badge designs and earned tier copy stay readable in the shared profile',async({page})=>{
  await page.setViewportSize({width:1280,height:1000});await login(page);
  await page.route('**/api/social?action=achievements',r=>r.fulfill({json:{commonAvatars:10,uncommonAvatars:6,rareAvatars:3,legendaryAvatars:2,shinyAvatars:1,firstShinyAvatar:1,adsWatched:25,miniMinutes:30,miniRuns:100,mostCopies:5}}));
  await page.reload();await page.locator('.achievement-collection>summary').click();
- const group=page.locator('.achievement-collection section').filter({has:page.getByRole('heading',{name:'Avatars',exact:true})});await expect(group.locator('.achievement-item')).toHaveCount(10);
+ const group=page.locator('.achievement-collection section').filter({has:page.getByRole('heading',{name:'Avatars',exact:true})});await expect(group.locator('.achievement-item')).toHaveCount(14);
  await expect(group).toContainText('Collect 5 copies of the same avatar');
  await expect(group).toContainText('Unlock 10 Common avatars');await expect(group).toContainText('Next level: Unlock 18 Common avatars');
  await group.screenshot({path:'outputs/avatar-achievements/collection-1280.png'});

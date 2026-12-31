@@ -50,6 +50,26 @@
   const rows=[['Most played',favorite],['Best Global finish',global],['Best day',best],['Longest streak',streak.toLocaleString()+' '+(streak===1?'day':'days')],['Games played',number(stats.gamesPlayed).toLocaleString()],['Perfect scores',number(stats.perfectGames).toLocaleString()]];
   return '<section class="player-summary" aria-label="Player stats"><dl>'+rows.map(([label,value],i)=>'<div'+(!i?' class="player-summary-favorite"':'')+'><dt'+(label==='Best day'?' title="Best score after finishing all four scored games"':label==='Best Global finish'?' title="Best final daily rank across all games"':'')+'>'+label+'</dt><dd>'+esc(value)+'</dd></div>').join('')+'</dl></section>';
  }
+ // A profile can open before the signed-in player's badge history arrives.
+ function revealDiscovered(){
+  if(!dialog?.isConnected)return;
+  for(const line of dialog.querySelectorAll('.player-earned [data-hidden-unlock]')){
+   const id=line.dataset.hiddenUnlock;
+   if(window.GoFigureAchievementNotices?.hasDiscovered?.(id)){
+    line.textContent=awards.lookup(id).unlock;
+    delete line.dataset.hiddenUnlock;
+   }
+  }
+ }
+ window.addEventListener('gf-discoveries-ready',revealDiscovered);
+ function publicBadge(a,profile){
+  const hidden=awards.isHidden(a.id);
+  const rule=hidden&&profile.relationship!=='self'
+   ?'<small data-hidden-unlock="'+esc(a.id)+'"><em>Hidden achievement · Find it to unlock it</em></small>'
+   :'<small>'+esc(a.unlock)+'</small>';
+  return '<article'+(hidden?' class="is-hidden-achievement"':'')+'>'+awards.badge(a,true)+'<div><h4>'+esc(a.name)+'</h4>'+
+   awards.rarityLabel(a.id,profile.achievementRarity,{earned:true})+'<p>'+esc(a.description)+'</p>'+rule+'</div></article>';
+ }
  async function openPlayer(id){
   if(!valid(id))return;const {d,body}=modal('Player profile');await social.ready;if(!d.isConnected)return;if(!social.user){signIn(body,'player:'+id);return;}const user=social.user.id;
   try{const p=await social.api('player-profile',{query:{id}});if(!d.isConnected||social.user?.id!==user)return;
@@ -65,7 +85,11 @@
    else button('Add friend',async()=>{await request(id);openPlayer(id);});
    const earned=body.querySelector('.player-earned');
    if(!p.sharing){earned.insertAdjacentHTML('beforeend','<p>Achievements are private.</p>');}
-   else {const items=awards.sortByRarity((p.achievements||[]).map(id=>awards.lookup(id)).filter(Boolean),p.achievementRarity);earned.insertAdjacentHTML('beforeend',items.length?items.map(a=>'<article'+(awards.isHidden(a.id)?' class="is-hidden-achievement"':'')+'>'+awards.badge(a,true)+'<div><h4>'+esc(a.name)+'</h4>'+awards.rarityLabel(a.id,p.achievementRarity,{earned:true})+'<p>'+esc(a.description)+'</p><small>'+(awards.isHidden(a.id)&&p.relationship!=='self'?'<em>Hidden achievement · Find it to unlock it</em>':esc(a.unlock))+'</small>'+'</div></article>').join(''):'<p>No achievements yet.</p>');}
+   else {
+    const items=awards.sortByRarity((p.achievements||[]).map(id=>awards.lookup(id)).filter(Boolean),p.achievementRarity);
+    earned.insertAdjacentHTML('beforeend',items.length?items.map(a=>publicBadge(a,p)).join(''):'<p>No achievements yet.</p>');
+    revealDiscovered();
+   }
   }catch{if(d.isConnected)error(body,()=>openPlayer(id));}
  }
  function openSearch(){const {d,body}=modal('Find players');if(!social.user){signIn(body,'search');return;}

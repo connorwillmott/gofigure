@@ -28,7 +28,9 @@ test('cosmetic achievements never self-fund packs or change lifetime XP and leve
  const extra={commonAvatars:18,uncommonAvatars:12,rareAvatars:8,legendaryAvatars:4,shinyAvatars:5,firstShinyAvatar:1};
  assert.deepEqual(players.experience({...before,...extra}),players.experience(before));
  assert.deepEqual(players.experience(before,awards.unlockIds(extra)),players.experience(before));
- assert.equal(awards.evaluate(extra).filter(a=>a.earned&&a.group==='avatars').length,6);
+ assert.deepEqual(awards.evaluate(extra).filter(a=>a.earned&&a.group==='avatars').map(a=>a.id),[
+  'first-glimmer','thats-shiny','common-collection','uncommon-collection','rare-collection','legendary-collection','high-beams'
+ ]);
  assert.ok(awards.unlockIds(extra).every(id=>id.length<=40&&awards.lookup(id)));
 });
 test('store activity tiers group notices and never award lifetime XP',()=>{

@@ -57,6 +57,9 @@ for(const version of [5,6])test('market lifecycle on catalog '+version,async t=>
  const quick=await sell(b,id,'quick'),k=randomUUID();await trade(b,quick,k);await trade(b,quick,k);
  assert.equal((await store(b)).wallet.available,985+prices[id].quick);
  assert.equal((await store(b)).owned.length,0);
+ assert.equal((await stats(b)).distinctAvatars,1); // retained after quick selling a market purchase
+ assert.equal((await stats(a)).distinctAvatars,3); // a sold pack design still counts
+ assert.equal((await stats(b)).packsOpened,0);
  assert.equal((await stats(b))[item.tier.toLowerCase()+'Avatars'],1);
  assert.equal((await market(b)).prices[id].pulls,1);
  assert.equal((await store(a)).lastReceipt.items.length,3);

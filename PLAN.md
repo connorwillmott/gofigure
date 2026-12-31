@@ -1,5 +1,13 @@
 # Go Figure roadmap
 
+## December 30 · Achievements and shared profiles
+
+- Added 10 visible goals and 6 hidden badges. Each category now has a perfect-score badge. Saved games count, including games played for fun. The 50 Club uses only the four scored games. Existing XP, rarity and notification rules apply.
+- When viewing another player’s shared badges, show the unlock rule for hidden achievements the viewer has already earned. Use the viewer’s existing account check, keep undiscovered rules hidden and clear discoveries when accounts change.
+- Added 15 more achievements for podiums, the store and badge collecting. The catalog has 89 badges and 157 IDs including tiers. Split notice and rarity work into groups of 128, with a single acknowledgment in the UI.
+- Count unique store designs from saved purchases, marketplace buys and inventory. Duplicates and shiny variants do not inflate the total. Selling retains credit. Store and collector badges do not grant XP. Each distinct achievement counts once for Badge Collector, excluding itself.
+- Applied [the stats migration](supabase/migrations/20261231025005_podium_and_collection_stats.sql) to production before the app release. It supplies Pacific-day podium streaks, unique designs, pack history and mini-game records. Current progress resets on a missed podium day. Previously earned levels stay unlocked.
+
 ## December 30 · NFL season cutoffs
 
 - [Rebuilt 52 upcoming NFL games](content/nfl-complete-seasons/README.md) using completed seasons and events. Same dates and IDs. No change to the December 30 game or existing scores.

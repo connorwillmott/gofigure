@@ -3,7 +3,7 @@ test.use({video:{mode:process.env.GF_RECORD_VIDEO?'on':'off',size:{width:390,hei
 const id='74000000-0000-4000-8000-000000000001',requestId='74000000-0000-4000-8000-000000000002';
 async function fixture(page,{sharing=true,pending=true,summary,stats,xpStart=90}={}){
  const calls=[],errors=[];let xp=xpStart,relationship=pending?'incoming':'none';page.on('pageerror',e=>errors.push(e.message));
- await page.route('**/players-test/',r=>r.fulfill({contentType:'text/html',body:`<!doctype html><html data-look="arcade"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="/game-menu.css"><link rel="stylesheet" href="/achievements.css"><link rel="stylesheet" href="/players.css"><link rel="stylesheet" href="/avatars.css"><body class="game-hub"><header class="hub-mast hub-shell"><a class="hub-brand" href="/">Go Figure</a></header><main id="game" class="hub-shell"><button data-player-id="${id}">Maya</button></main><script>window.__listeners=[];window.GoFigureSocial={enabled:true,ready:Promise.resolve(),user:{id:'owner'},subscribe:fn=>__listeners.push(fn),api:async(action,options={})=>{const q=new URLSearchParams({action,...options.query});const r=await fetch('/api/social?'+q,{method:options.method||'GET',body:options.data?JSON.stringify(options.data):undefined});if(!r.ok)throw Error('Could not connect. Try again.');return r.json()}};window.__emit=e=>__listeners.forEach(fn=>fn(e));</script><script src="/games.js" defer></script><script src="/avatars.js" defer></script><script src="/achievements.js" defer></script><script src="/players.js" defer></script>`}));
+ await page.route('**/players-test/',r=>r.fulfill({contentType:'text/html',body:`<!doctype html><html data-look="arcade"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="/game-menu.css"><link rel="stylesheet" href="/achievements.css"><link rel="stylesheet" href="/players.css"><link rel="stylesheet" href="/avatars.css"><body class="game-hub"><header class="hub-mast hub-shell"><a class="hub-brand" href="/">Go Figure</a></header><main id="game" class="hub-shell"><button data-player-id="${id}">Maya</button></main><script>window.__listeners=[];window.GoFigureSocial={enabled:true,ready:Promise.resolve(),user:{id:'owner'},subscribe:fn=>__listeners.push(fn),api:async(action,options={})=>{const q=new URLSearchParams({action,...options.query});const r=await fetch('/api/social?'+q,{method:options.method||'GET',body:options.data?JSON.stringify(options.data):undefined});if(!r.ok)throw Error('Could not connect. Try again.');return r.json()}};window.__emit=e=>__listeners.forEach(fn=>fn(e));</script><script src="/games.js" defer></script><script src="/avatars.js" defer></script><script src="/achievements.js" defer></script><script src="/achievement-notices.js" defer></script><script src="/players.js" defer></script>`}));
  await page.route('**/api/social?*',r=>{const q=new URL(r.request().url()).searchParams,action=q.get('action'),data=r.request().postData()?r.request().postDataJSON():{};calls.push({action,data});let result={};
  if(action==='achievements')result=stats||{};
  if(action==='player-settings')result={playerId:id,sharing,email:true};
@@ -98,3 +98,42 @@ test('own achievements use the earned tier rarity and keep hidden requirements p
 });
 
 for(const width of [320,390,1280])test(`four tied most-played categories fit beside best Global finish at ${width}px`,async({page})=>{await page.setViewportSize({width,height:844});await fixture(page,{pending:false,xpStart:1850,summary:{mostPlayed:['country','pop','nfl','mlb'],bestGlobalRank:2,bestDayScore:56,longestStreak:12,gamesPlayed:86,perfectGames:9}});await page.locator('#game [data-player-id]').click();const d=page.getByRole('dialog',{name:'Maya',exact:true});await expect(d.locator('.player-summary-favorite dd')).toHaveText('World, Pop Culture, NFL, MLB');expect(await d.evaluate(el=>el.scrollWidth<=el.clientWidth)).toBe(true);const left=await d.locator('.player-summary-favorite').boundingBox(),right=await d.locator('.player-summary dl>div').nth(1).boundingBox();expect(left.x+left.width).toBeLessThanOrEqual(right.x);await page.screenshot({path:`outputs/player-summary/four-tied-${width}.png`});});
+
+for(const width of [320,390,1280])test('another profile explains only badges the viewer has discovered at '+width,async({page})=>{
+ const a=require('../../dist/achievements');
+ await page.setViewportSize({width,height:800});
+ const f=await fixture(page,{pending:false,stats:{earlyPeaks:2,unseen:[]}});
+ await page.route('**/api/social?action=player-profile*',r=>r.fulfill({json:{
+  playerId:id,name:'Maya',relationship:'friends',sharing:true,achievements:['no-map','peaked-early','late-bloomer'],
+  experience:{xp:1250,level:13},achievementRarity:{population:100,counts:{'no-map':3,'peaked-early':8,'late-bloomer':11}}
+ }}));
+ const open=()=>page.locator('#game [data-player-id]').click();
+ await open();
+ const d=page.getByRole('dialog',{name:'Maya'});
+ const row=name=>d.locator('.player-earned article').filter({hasText:name});
+ await expect(row('Peaked Early').locator('small')).toHaveText(a.lookup('peaked-early').unlock);
+ await expect(row('Late Bloomer').locator('small em')).toHaveText('Hidden achievement · Find it to unlock it');
+ await expect(d).not.toContainText(a.lookup('late-bloomer').unlock);
+ await expect(row('No Map Needed').locator('small')).toHaveText(a.lookup('no-map').unlock);
+ expect(await d.evaluate(e=>e.scrollWidth<=e.clientWidth)).toBe(true);
+ if(width===390)await d.screenshot({path:'outputs/shared-badges.png'});
+ await page.keyboard.press('Escape');await open();
+ await expect(row('Peaked Early').locator('small')).toHaveText(a.lookup('peaked-early').unlock);
+ expect(f.calls.filter(x=>x.action==='achievements')).toHaveLength(1);
+ await page.route('**/api/social?action=achievements',r=>r.fulfill({json:{}}));
+ await page.evaluate(()=>{window.GoFigureSocial.user={id:'different'};__emit(null);});
+ await open();await expect(d.locator('.is-hidden-achievement small em')).toHaveCount(2);
+ await expect(d).not.toContainText(a.lookup('peaked-early').unlock);
+ expect(f.errors).toEqual([]);
+});
+
+test('an open profile reflects a hidden achievement discovered during the session',async({page})=>{
+ const stats={};
+ await fixture(page,{pending:false,stats});
+ await page.locator('#game [data-player-id]').click();
+ const line=page.locator('.is-hidden-achievement small');
+ await expect(line.locator('em')).toBeVisible();
+ stats.earlyPeaks=1;
+ await page.evaluate(()=>__emit({type:'achievement_activity'}));
+ await expect(line).toHaveText(require('../../dist/achievements').lookup('peaked-early').unlock);
+});
