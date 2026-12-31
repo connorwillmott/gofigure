@@ -87,7 +87,7 @@ function boardSuggestionMode(catalog, boardSize, enabled = true) {
   if (!enabled || (size <= 60 && size <= boardSize * 2)) return "recall";
   return enabled === "spelling" || size <= 60 ? "spelling" : "browse";
 }
-function boardSuggestions(query, catalog, boardSize, enabled = true, askForDetail = []) {
+function boardSuggestions(query, catalog, boardSize, enabled = true, askForDetail = [], prepared) {
   if (askForDetail.some(term => normalize(term) === normalize(String(query || "")))) return [];
   const mode = boardSuggestionMode(catalog, boardSize, enabled);
   if (mode === "recall") return [];
@@ -98,29 +98,68 @@ function boardSuggestions(query, catalog, boardSize, enabled = true, askForDetai
     return catalog.filter(item => [item.name, ...(item.aliases || []), ...(item.literalAliases || [])]
       .some(term => normalize(term) === q)).slice(0, 8);
   }
-  return countrySuggestions(query, catalog);
+  return countrySuggestions(query, catalog, prepared);
 }
-function countrySuggestions(query,countryCatalog) {
+// Suggestion scoring only needs distances up to two. Skip the common prefix,
+// then try substitution, deletion and insertion at the first mismatch.
+// The edit budget bounds recursion to at most two levels.
+function spellingDistance(a,b,limit,j=0,end=b.length,i=0) {
+  if (Math.abs((a.length-i)-(end-j)) > limit) return Infinity;
+  while (i<a.length && j<end && a[i]===b[j]) { i++; j++; }
+  if (i===a.length || j===end) return (a.length-i)+(end-j);
+  if (!limit) return Infinity;
+  return 1+Math.min(
+    spellingDistance(a,b,limit-1,j+1,end,i+1),
+    spellingDistance(a,b,limit-1,j,end,i+1),
+    spellingDistance(a,b,limit-1,j+1,end,i));
+}
+function termDistance(q,term,allowance) {
+  let distance=spellingDistance(q,term,allowance);
+  // Pass word boundaries instead of allocating split strings per key.
+  let start=0, end=term.indexOf(" ");
+  while(end!==-1) {
+    distance=Math.min(distance,spellingDistance(q,term,allowance,start,end));
+    start=end+1;
+    end=term.indexOf(" ",start);
+  }
+  if(start) distance=Math.min(distance,spellingDistance(q,term,allowance,start));
+  return distance;
+}
+function suggestionTerms(country) {
+  const name=normalize(country.name);
+  const terms=[name];
+  if (Array.isArray(country.aliases)) for (const alias of country.aliases) terms.push(normalize(alias));
+  const aliases=countryAliasesByTarget.get(countryAliases[name] || name);
+  if (aliases) terms.push(...aliases);
+  return terms;
+}
+function countrySuggestions(query,countryCatalog,prepared) {
   const q=normalize(query);
   const literal=String(query || "").trim().normalize("NFKC").toLowerCase();
   if(!q) return literal ? countryCatalog.filter(country=>(country.literalAliases || []).some(alias=>String(alias).trim().normalize("NFKC").toLowerCase()===literal)).slice(0,8) : [];
-  return countryCatalog.map(country=>{
-    const key=canonicalCountry(country.name);
-    const terms=[normalize(country.name),...(Array.isArray(country.aliases)?country.aliases:[]).map(normalize),...(countryAliasesByTarget.get(key)||[])];
-    let score=(country.literalAliases || []).some(alias=>String(alias).trim().normalize("NFKC").toLowerCase()===literal)?-1:Infinity;
+  const matches=[];
+  // Once eight direct matches exist no spelling suggestion can be displayed.
+  // Keep scanning for better direct matches and alphabetical tie breakers.
+  let direct=0;
+  const wordPrefix=q.includes(" ") ? null : " "+q;
+  for(let i=0;i<countryCatalog.length;i++) {
+    const country=countryCatalog[i];
+    const terms=prepared ? prepared[i] : suggestionTerms(country);
+    let score=country.literalAliases?.some(alias=>String(alias).trim().normalize("NFKC").toLowerCase()===literal)?-1:Infinity;
     for(const term of terms) {
-      if(term===q) score=Math.min(score,-1);
+      if(term===q) score=-1;
       else if(term.startsWith(q)) score=Math.min(score,0);
-      else if(term.split(" ").some(word=>word.startsWith(q))) score=Math.min(score,1);
+      else if(wordPrefix && term.includes(wordPrefix)) score=Math.min(score,1);
       else if(term.includes(q)) score=Math.min(score,2);
-      else if(q.length>=3) {
-        const distance=Math.min(...term.split(" ").map(word=>editDistance(q,word)),editDistance(q,term));
+      else if(q.length>=3 && score>4 && direct<8) {
         const allowance=q.length>=7?2:1;
-        if(distance<=allowance) score=Math.min(score,3+distance);
+        score=Math.min(score,3+termDistance(q,term,allowance));
       }
     }
-    return {country,score};
-  }).filter(item=>Number.isFinite(item.score)).sort((a,b)=>a.score-b.score||a.country.name.localeCompare(b.country.name)).slice(0,8).map(item=>item.country);
+    if(score<3) direct++;
+    if(Number.isFinite(score)) matches.push({country,score});
+  }
+  return matches.sort((a,b)=>a.score-b.score||a.country.name.localeCompare(b.country.name)).slice(0,8).map(item=>item.country);
 }
 // Search can include related names without changing the set against which
 // Enter resolves a typed alias, spelling, or previously unambiguous prefix.
@@ -133,11 +172,13 @@ function boardPicker(catalog, puzzle, additions = [], expanded = false) {
     }
   }
   const menu = extra.size ? catalog.concat([...extra.values()]) : catalog;
+  // The menu is fixed for this board. Keep prepared terms local to its lifetime.
+  const prepared = menu.map(suggestionTerms);
   return {
     suggest(query) {
       // On newly searchable boards one letter is too broad. Preserve exact
       // symbols and aliases, then allow prefix search from two letters.
-      const matches = boardSuggestions(query,menu,puzzle.boardLimit,'browse',puzzle.askForDetail);
+      const matches = boardSuggestions(query,menu,puzzle.boardLimit,'browse',puzzle.askForDetail,prepared);
       if (!guardShort || normalize(query).length >= 2) return matches;
       return matches.filter(item=>[item.name,...(item.aliases||[]),...(item.literalAliases||[])]
         .some(term=>normalize(term)===normalize(query)));
