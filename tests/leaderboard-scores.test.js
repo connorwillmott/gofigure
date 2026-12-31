@@ -35,3 +35,33 @@ test('Global daily icons follow the displayed date and tied ranks',()=>{
   assert.match(render(1,{data,day:'yesterday',today:'2028-01-01'}),/Gold medal/);
  }
 });
+
+test('leaderboards skip unneeded dates and still roll over at Pacific midnight',()=>{
+ const fs=require('node:fs'),vm=require('node:vm');
+ let instant='2026-12-24T07:59:59Z',formatters=0,reads=0;
+ const context={
+  module:{exports:{}},
+  Date:class extends Date {constructor(){super(instant);reads++;}},
+  Intl:{DateTimeFormat:class extends Intl.DateTimeFormat {
+   constructor(...args){super(...args);formatters++;}
+  }}
+ };
+ vm.runInNewContext(fs.readFileSync(require.resolve('../dist/leaderboard-scores'),'utf8'),context);
+ const {rank,viewKey}=context.module.exports,data={start:'2026-12-23',end:'2026-12-23'};
+ const winner={rank:1,played:4},globalView={scope:'world',day:'yesterday',data};
+ for(let i=1;i<=201;i++){
+  assert.equal(rank({rank:i,played:4},{scope:'friends',data}),String(i));
+  assert.equal(viewKey('friends','all','today',data),'["friends","all","today","2026-12-23","2026-12-23"]');
+ }
+ assert.equal(rank({...winner,rank:4},globalView),'4');
+ assert.equal(rank(winner,{...globalView,day:'today'}),'1');
+ assert.equal(formatters,0);
+ assert.equal(reads,0);
+ assert.equal(rank(winner,globalView),'1');
+ assert.deepEqual(JSON.parse(viewKey('world','all','today')).slice(-2),['2026-12-23','2026-12-23']);
+ instant='2026-12-24T08:00:00Z';
+ assert.match(rank(winner,globalView),/Gold medal/);
+ assert.deepEqual(JSON.parse(viewKey('friends','all','week',{start:data.start})).slice(-2),['2026-12-23','2026-12-24']);
+ assert.deepEqual(JSON.parse(viewKey('friends','all','week',{end:data.end})).slice(-2),['2026-12-24','2026-12-23']);
+ assert.equal(formatters,1);
+});
