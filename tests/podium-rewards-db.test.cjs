@@ -80,3 +80,33 @@ test('each account can dismiss only its own notices; dismissal never awards XP',
  const [acl]=await query("select has_column_privilege('service_role','gf_private.podium_rewards','rank','update') rank,has_column_privilege('service_role','gf_private.podium_reward_settings','starts_on','update') settings");
  assert.deepEqual(acl,{rank:false,settings:false});
 });
+
+test('winner margins, rank gaps and shared last place are calculated per closed day', async () => {
+  const boards = [[], [60], [0,0,0], [55,60,55,2,2], [60,40,60,60,34], [0,1]];
+  const days = [];
+  for (const [i, scores] of boards.entries()) {
+    days.push(await day(-10-i));
+    await enter(days[i], scores);
+  }
+  await finalize();
+  await finalize();
+  for (const [i, scores] of boards.entries()) {
+    const [status] = await query('select finalized from gf_private.achievement_days where day=$1', [days[i]]);
+    assert.equal(status.finalized, true);
+    const rows = await query(`select user_id,rank,players,points,played,available,last_place,margin
+      from gf_private.achievement_placements where day=$1 order by user_id`, [days[i]]);
+    assert.deepEqual(rows, scores.map((points, index) => {
+      const rank = 1 + scores.filter(score => score > points).length;
+      const others = scores.filter((_, j) => j !== index);
+      return {
+        user_id: ids[index], rank, players: scores.length, points, played: 4, available: 4,
+        last_place: rank > 1 && points === Math.min(...scores),
+        margin: rank === 1 && others.length ? points - Math.max(...others) : null
+      };
+    }));
+  }
+  for (const role of ['anon', 'authenticated', 'service_role']) {
+    const [acl] = await query("select has_function_privilege($1,'gf_private.finalize_achievements()','execute') as allowed", [role]);
+    assert.equal(acl.allowed, role === 'service_role');
+  }
+});

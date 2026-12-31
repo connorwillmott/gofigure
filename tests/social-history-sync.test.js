@@ -21,3 +21,26 @@ test('switching from a failed Yesterday board to Today is not reported as recove
  let fail=true;const {api,events}=await setup(async()=>{if(fail)throw TypeError('private');return response({rows:[]});});
  await assert.rejects(api.worldLeaderboard('all','yesterday'));fail=false;await api.worldLeaderboard('all','today');assert.equal(events.length,1);await api.worldLeaderboard('all','yesterday');assert.equal(events.at(-1).name,'service_request_recovered');assert.equal(events.at(-1).properties.day,'yesterday');
 });
+
+test('retry snapshots only this account’s pending scores and keeps dropped submissions', async () => {
+ const sent=[];
+ let disconnected=true;
+ const {api,raw}=await setup(async (url,options)=>{
+  const {game}=JSON.parse(options.body);
+  sent.push(game);
+  if(disconnected && game==='pop')throw TypeError('offline');
+  return response({status:'saved'});
+ });
+ await api.retry();
+ const key=(owner,game)=>'gf-account:'+owner+':social-pending:'+game+':2026-12-23';
+ for(const [owner,game] of [['a','nfl'],['a','pop'],['a','mlb'],['b','nature']]){
+  raw.set(key(owner,game),JSON.stringify({owner,game,date:'2026-12-23'}));
+ }
+ await api.retry();
+ assert.deepEqual(sent,['nfl','pop','mlb']);
+ assert.equal(raw.has(key('a','pop')),true);
+ disconnected=false;
+ await api.retry();
+ assert.deepEqual(sent,['nfl','pop','mlb','pop']);
+ assert.deepEqual([...raw.keys()],[key('b','nature')]);
+});

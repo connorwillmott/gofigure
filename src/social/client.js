@@ -57,7 +57,7 @@ async function sendPending(key,item){
 async function retry(){
  if(!user)return;if(inflight)return inflight;const storage=safeStorage(),gen=generation;
  // Sending removes keys; snapshot first so index shifts cannot skip a result.
- const keys=Array.from({length:storage?.length||0},(_,i)=>storage.key(i)).filter(key=>key?.startsWith('social-pending:'));
+ const keys=(storage?.snapshotKeys()||[]).filter(key=>key.startsWith('social-pending:'));
  inflight=(async()=>{for(const key of keys){let item;try{item=JSON.parse(storage.getItem(key));}catch{continue;}if(gen!==generation)break;try{await sendPending(key,item);}catch{}}})().finally(()=>{inflight=null;});return inflight;
 }
 async function payloadHash(payload,game){const copy={...payload};if(['nfl','mlb'].includes(game))delete copy.guessNames;const digest=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(JSON.stringify(copy)));return [...new Uint8Array(digest)].map(n=>n.toString(16).padStart(2,'0')).join('');}

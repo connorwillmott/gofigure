@@ -1,5 +1,12 @@
 # Go Figure roadmap
 
+## December 31 · Runtime performance
+
+- Combined #18–22. Check visibility only for requested player IDs, scan saved games once per import or retry, calculate winner margins in one ranking pass and reuse the Pacific date formatter. Round five prepares a search index per board. Submitting guesses still uses the existing resolver.
+- The benchmark scripts in `tools/benchmark-*.cjs` use local fixtures. Compare against `bac38de`. Large histories, long player lists and many tied winners show the biggest improvements. Measure picker setup and retained memory alongside typing latency.
+- Replayed 1,852 five-round paths in Chrome at 390 and 1280 px, including perfect and mixed scores. Checked every result against the previous release by edition, viewport and mode. The 215 archived editions use the original dated NFL schedule restored with `nfl_complete_seasons.transform(..., undo=True)` in a disposable copy. The 52 replacement NFL games run separately on the current schedule.
+- For a runtime release, replay the December 27 cases with that batch’s player and answer lists using `season_publication.before_players` and `before_catalog` in a disposable copy. Run December 29 on the current lists, including motion tests on the first and last editions per category. Refresh the weekly browser proofs before using `scripts/curated_publication.py --bind-browser` and `--check`. No changes to game content, schedules or validation rules.
+
 ## December 30 · Achievements and shared profiles
 
 - Added 10 visible goals and 6 hidden badges. Each category now has a perfect-score badge. Saved games count, including games played for fun. The 50 Club uses only the four scored games. Existing XP, rarity and notification rules apply.
