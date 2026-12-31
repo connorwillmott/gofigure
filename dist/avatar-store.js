@@ -80,9 +80,9 @@
   if(item.shiny&&!item.hadShiny)return item.copies>1?'Shiny upgrade':'New shiny';
   return item.copies>1?'Already owned':'New';
  }
- function tile(p,{shiny=false,owned=true,reveal=false,pull=null,copies=1}={}){
+ function tile(p,{shiny=false,owned=true,reveal=false,pull=null,copies=1,reserved=0}={}){
   const m=view==='collection'&&!shiny&&!pending&&state.market;
-  const listed=m?market.reserved(m,p.id):0;
+  const listed=m?reserved:0;
   const manage=listed||m?.enabled&&m.prices[p.id]?.available;
   if(listed){copies=(owned?copies:0)+listed;owned=true}
   const note=pull?pullLabel(pull):'';
@@ -276,17 +276,23 @@
   }else if(view==='collection'){
    html+='<h2 tabindex="-1">Your collection</h2>'+(state.market?'':'<p>Choose an avatar to use on the leaderboard.</p>')+alert+progress();
    if(state.market&&!pending)html+='<div class="market">'+market.link('browse','Marketplace')+' · '+market.link('mine','My listings')+'</div>';
+   // Count our active listings once for this render. Sold or other players'
+   // listings must never unlock a tile or increase the displayed copy count.
+   const reservations=new Map();
+   for(const listing of state.market?.listings||[]){
+    if(listing.mine&&!listing.sold)reservations.set(listing.id,(reservations.get(listing.id)||0)+1);
+   }
    const gifts=av.gifts.filter(p=>state.gifts?.includes(p.id));
    const special=av.gift(state.privateGift);
    if(special&&state.gifts?.includes(special.id))gifts.push(special);
-   if(gifts.length)html+='<h3>One of one</h3><div class="store-grid">'+gifts.map(p=>tile(p)).join('')+'</div>';
+   if(gifts.length)html+='<h3>One of one</h3><div class="store-grid">'+gifts.map(p=>tile(p,{reserved:reservations.get(p.id)})).join('')+'</div>';
    const inventory=new Map(state.owned.map(item=>[item.id,item]));
    for(const tier of ['Legendary','Rare','Uncommon','Common','Free']){
-    const owned=p=>tier==='Free'||inventory.has(p.id)||!!(state.market&&market.reserved(state.market,p.id));
+    const owned=p=>tier==='Free'||inventory.has(p.id)||reservations.has(p.id);
     const group=tier==='Free'?[...av.presets]:packPresets.filter(p=>p.tier===tier);
     group.sort((a,b)=>Number(owned(b))-Number(owned(a))||a.name.localeCompare(b.name,'en'));
     html+='<h3>'+tier+'</h3><div class="store-grid">'+group.map(p=>
-     tile(p,{owned:tier==='Free'||inventory.has(p.id),copies:inventory.get(p.id)?.copies})+(inventory.get(p.id)?.shiny?tile(p,{shiny:true}):'')
+     tile(p,{reserved:reservations.get(p.id),owned:tier==='Free'||inventory.has(p.id),copies:inventory.get(p.id)?.copies})+(inventory.get(p.id)?.shiny?tile(p,{shiny:true}):'')
     ).join('')+'</div>';
    }
    html+='<button class="store-secondary" data-view="shop">Back to store</button>';
