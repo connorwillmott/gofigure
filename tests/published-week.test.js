@@ -40,7 +40,7 @@ test('only service callers can read the seven-day list of published snapshot has
 });
 
 let projectNumber=0;
-function setup(t,reply=()=>Response.json(published)){
+function setup(t,reply=()=>Response.json(published),write){
   const calls={reads:[],writes:[],scores:0};
   let project='project'+(++projectNumber),date=end,fail;
   t.mock.method(global,'fetch',async(url,init)=>{
@@ -51,6 +51,7 @@ function setup(t,reply=()=>Response.json(published)){
     }
     assert(url.endsWith('/gf_publish_release'));
     calls.writes.push(data.p_data.id);
+    if(write)return write(data.p_data);
     if(data.p_data.id===fail)return Response.json({message:'release_conflict'},{status:400});
     return new Response(null,{status:204});
   });
@@ -141,4 +142,42 @@ test('a stalled preflight is aborted promptly and does not suppress publication'
   assert.equal(result.statusCode,200);
   assert.deepEqual(f.calls.writes,week.map(r=>r.id));
   assert.equal(f.calls.scores,1);
+});
+
+test('a failed week cannot preapprove unvisited releases across a restore',async t=>{
+  const {db,rpc}=await fixture();
+  try{
+    const publish=r=>rpc('gf_publish_release',{p_data:r});
+    const change=(r,value)=>db.query('update public.gf_daily_releases set content_hash=$1 where id=$2',[value,r.id]);
+    for(const r of week)await publish(r);
+    const first=week[0],last=week.at(-1),other='b'.repeat(64);
+    await change(first,other);
+    const f=setup(t,async()=>{
+      const rows=await db.transaction(async tx=>{
+        await tx.exec('set local role service_role');
+        return (await tx.query('select * from public.gf_published_week($1)',[end])).rows;
+      });
+      return Response.json(rows);
+    },async r=>{
+      try{await publish(r);return new Response(null,{status:204});}
+      catch(e){return Response.json({message:e.message},{status:400});}
+    });
+    const failures=await Promise.all([f.request(),f.request(),f.request()]);
+    assert.deepEqual(failures.map(r=>r.statusCode),[409,409,409]);
+    assert.equal(f.calls.scores,0);
+    assert.equal(f.calls.reads.length,1);
+
+    // The retry must catch a different conflict on a release the first
+    // requests never reached, even though its old hash was in the preflight.
+    await change(first,hash);
+    await change(last,other);
+    assert.equal((await f.request()).statusCode,409);
+    assert.equal(f.calls.writes.at(-1),last.id);
+    assert.equal(f.calls.scores,0);
+    await change(last,hash);
+    await db.query('delete from gf_private.release_snapshots where release_id=$1',[last.id]);
+    assert.equal((await f.request()).statusCode,200);
+    assert.equal(f.calls.scores,1);
+    assert.deepEqual((await rpc('gf_release_snapshot',{p_id:last.id})).payload,last.payload);
+  }finally{await db.close();}
 });
