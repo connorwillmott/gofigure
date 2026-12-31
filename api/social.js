@@ -216,6 +216,7 @@ function createHandler({env=process.env,backend=service,now=()=>new Date(),catal
     const game=query.get('game')||'all',period=query.get('period')||'today';
     if(!['all','country','pop','history','nature','nfl','mlb'].includes(game)||!['today','week'].includes(period))fail('Invalid filter.');
     const start=period==='week'?new Date(Date.parse(today+'T12:00:00Z')-6*86400000).toISOString().slice(0,10):today;
+    if(period==='week'&&game==='all')await api.primeWeek?.(today,games.definitions);
     // Resolve only releases actually published in the shared calendars.
     for(let day=start;day<=today;day=new Date(Date.parse(day+'T12:00:00Z')+86400000).toISOString().slice(0,10)){
      for(const definition of games.definitions){if(game!=='all'&&game!==definition.id)continue;let r;try{r=catalog(definition.id,day);}catch{continue;}await api.publish(r);}
