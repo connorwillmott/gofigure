@@ -27,7 +27,7 @@ function syncPage(batch){
   }
   rows.push(row);
  }
- return {rows,more:rows.length<batch.length||batch.length===2000};
+ return {rows,more:rows.length<batch.length||batch.length===100||batch.length===2000};
 }
 function createHandler({env=process.env,backend=service,now=()=>new Date(),catalog=release}={}){
  async function levels(api,actor,result){
@@ -211,8 +211,14 @@ function createHandler({env=process.env,backend=service,now=()=>new Date(),catal
     const before=query.get('before'),beforeId=query.get('beforeId');
     if(before&&(!Number.isFinite(Date.parse(before))||typeof beforeId!=='string'||beforeId.length>100))fail('Invalid page.');
     const cursor=before?{before,beforeId}:{};
-    const batch=query.get('sync')==='1'&&api.historySync?await api.historySync(user.id,cursor):null;
-    result=batch?syncPage(batch):await api.call(user.id,'history_page',cursor);
+    const sync=query.get('sync')==='1';
+    if(sync)cursor.sync=true;
+    const batch=await api.call(user.id,'history_page',cursor);
+    if(!Array.isArray(batch))fail('Invalid history page.',503);
+    // Older databases ignore sync. An exact 100 may be their full first
+    // page, so keep the legacy response and let the client continue.
+    const legacy=batch.length===100&&Buffer.byteLength(JSON.stringify(batch))<=256*1024;
+    result=sync&&!legacy?syncPage(batch):batch;
    }else if(action==='review'&&req.method==='GET'){
     const game=query.get('game');if(!games.definitions.some(g=>g.id===game))fail('Invalid game.');
     const releaseId=game+':'+today;

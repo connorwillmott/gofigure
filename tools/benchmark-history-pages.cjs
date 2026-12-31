@@ -43,8 +43,7 @@ async function client(fetch) {
 async function measure({rpc},size,lag,kbps=0) {
   const backend=()=>({
     user:async()=>({id:actor}),
-    call:(id,action,data={})=>rpc('gf_social',{p_actor:id,p_action:action,p_data:data}),
-    historySync:(id,cursor)=>rpc('gf_history_sync',{p_actor:id,p_data:cursor})
+    call:(id,action,data={})=>rpc('gf_social',{p_actor:id,p_action:action,p_data:data})
   });
   const handler=createHandler({env:{GOFIGURE_SOCIAL_ENABLED:'true'},backend});
   let requests,maxBytes,payload;
