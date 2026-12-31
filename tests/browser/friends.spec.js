@@ -177,3 +177,43 @@ for(const width of [320,390,1280])test(`sharing info stays centered and usable a
  await page.setViewportSize({width,height:844});await setup(page);const playerId='78000000-0000-4000-8000-000000000100';await page.route('**/api/social?*',r=>{const action=new URL(r.request().url()).searchParams.get('action');if(action==='player-settings')return r.fulfill({json:{playerId,sharing:false,email:true}});if(action==='player-profile')return r.fulfill({json:{playerId,name:'Alex',relationship:'self',sharing:false,achievements:[],experience:{xp:42,level:1}}});return r.fallback();});
  await page.goto('/profile/');await expect(page.locator('.profile-identity .player-experience')).toHaveText('Level 1 · 42 XP');await page.getByRole('button',{name:'Account settings',exact:true}).click();const d=page.locator('#account-dialog'),detail=d.getByText('Includes hidden achievements. Progress stays private.',{exact:true});await expect(d.getByLabel('Show my earned badges')).toBeVisible();await expect(detail).toBeHidden();const info=d.locator('.player-preference-info summary'),{a,b}=await info.evaluate(el=>({a:el.getBoundingClientRect().toJSON(),b:el.querySelector('svg').getBoundingClientRect().toJSON()}));expect(b.width).toBe(18);expect(b.height).toBe(18);expect(Math.abs(a.x+a.width/2-b.x-b.width/2)).toBeLessThan(.1);expect(Math.abs(a.y+a.height/2-b.y-b.height/2)).toBeLessThan(.1);await info.focus();await page.keyboard.press('Enter');await expect(detail).toBeVisible();await page.keyboard.press('Escape');await expect(detail).toBeHidden();await expect(d).toBeVisible();await d.locator('.player-preference-info summary').click();await expect(detail).toBeVisible();await d.locator('.player-preference-info summary').click();await expect(detail).toBeHidden();await expect(d).not.toContainText('Earn 10 XP');await page.screenshot({path:`outputs/player-network/final-account-info-${width}.png`});expect(await d.evaluate(e=>e.scrollWidth<=e.clientWidth)).toBe(true);
 });
+
+test('Friends: private retries keep score events without reloading unrelated views',async({page})=>{
+ await setup(page);
+ const posts=[];
+ await page.route('**/api/social?action=results',async route=>{
+  const item=route.request().postDataJSON();
+  posts.push(item);
+  await route.fulfill({json:{status:item.date===legacyDay.day?'accepted':'private',points:10}});
+ });
+ await page.goto('/');
+ await expect(page.locator('#home-leaderboard table')).toBeVisible();
+ await expect(page.locator('#daily-games a.game-action')).toHaveCount(4);
+ const replay=await page.evaluate(async({uid,today})=>{
+  const social=window.GoFigureSocial,events=[],reads=[];
+  await social.retry();
+  await window.GoFigurePlayers.refresh({force:true});
+  const api=social.api;
+  social.api=(action,options)=>{
+   if(['friend-inbox','leaderboard'].includes(action))reads.push(action);
+   return api(action,options);
+  };
+  social.subscribe(event=>{if(event?.type==='result_saved')events.push(event);});
+  function queue(game,date){
+   const item={owner:uid,game,date,edition:'fixture',transcript:{version:2,rounds:[]},contentHash:'a'.repeat(64)};
+   localStorage.setItem('gf-account:'+uid+':social-pending:'+game+':'+date,JSON.stringify(item));
+  }
+  for(const game of ['country','pop','nfl','mlb'])queue(game,'2026-12-12');
+  await social.retry();
+  const privateReads=reads.slice();
+  queue('nfl',today);
+  await social.retry();
+  return {privateReads,reads,events,remaining:Object.keys(localStorage).filter(k=>k.includes('social-pending:'))};
+ },{uid,today:legacyDay.day});
+ expect(posts).toHaveLength(5);
+ expect(replay.events.map(event=>event.status)).toEqual(['private','private','private','private','accepted']);
+ expect(replay.remaining).toEqual([]);
+ expect(replay.privateReads).toEqual([]);
+ expect(replay.reads).toContain('leaderboard');
+ expect(replay.reads).toContain('friend-inbox');
+});

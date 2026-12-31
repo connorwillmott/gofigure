@@ -272,12 +272,14 @@ test('choose a mini-game, recover a lost claim and keep private bests without le
  await expect(picker.locator('strong')).toHaveText(['Plus Ones','Brickfast','Fossil Fuel']);
  await page.keyboard.press('Escape');
  await expect(play).toBeFocused();
- const ids=[];
+ const ids=[],bodies=[],responses=[];
  await page.route('**/api/social?action=avatar-game-claim',async route=>{
   const data=route.request().postDataJSON();
   ids.push(data.id);
   expect(Object.keys(data).sort()).toEqual(['final','from','id','moves','ticks']);
   const response=await route.fetch();
+  bodies.push(route.request().postData());
+  responses.push(await response.json());
   if(ids.length===1)await route.abort('failed');else await route.fulfill({response});
  });
  let total=0;
@@ -290,8 +292,10 @@ test('choose a mini-game, recover a lost claim and keep private bests without le
   await expect(game).toBeVisible();
   await expect(claim).toBeDisabled();
   expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBe(width);
-  await game.press(['ArrowRight','ArrowRight','Space'][i]);
+  if(i===0)await page.keyboard.down('ArrowRight');
+  else await game.press(i===1?'ArrowRight':'Space');
   await expect(claim).toBeEnabled();
+  if(i===0)await page.keyboard.up('ArrowRight');
   if(i===2){
    await expect(game).toHaveClass(/over/);
    await game.click();
@@ -308,6 +312,14 @@ test('choose a mini-game, recover a lost claim and keep private bests without le
   await expect(play).toBeVisible();
  }
  expect(ids).toHaveLength(4);expect(ids[0]).toEqual(ids[1]);
+ expect(bodies[1]).toEqual(bodies[0]);
+ const {moves,ticks}=JSON.parse(bodies[0]);
+ expect(moves[0]).toBe(310);
+ expect(moves.length).toBeLessThan(ticks/10);
+ expect(responses[0].replayed).toBe(false);
+ expect(responses[1].replayed).toBe(true);
+ expect(responses[1].receipt).toEqual(responses[0].receipt);
+ expect(responses[1].wallet.available).toBe(responses[0].wallet.available);
  await page.reload();await page.locator('[data-go=earn]').click();await play.click();
  await expect(picker.locator('.choice-best b')).toHaveText([/^\d+ XP$/,/^\d+ XP$/,'1 XP']);
  const after=await snapshot(page);
@@ -361,6 +373,56 @@ for(const width of [320,390,1280])test('four packs, repeat pulls and shiny upgra
  for(const id of ['always-watching','lasagna-lovers-u'])await expect(page.locator('[data-equip="'+id+'"][data-shiny=true]')).toBeEnabled();
  await expect(page.locator('[data-equip=pocket-bread] .store-count')).toHaveCount(0);
  expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBe(width);
+});
+
+test.describe('Brickfast serve',()=>{
+ test.use({hasTouch:true});
+ test('stops on a settled board and wakes on fresh mouse, touch and keyboard input',async({page})=>{
+  await page.setContent('<main></main>');
+  await page.addScriptTag({path:'dist/store-games.js'});
+  await page.evaluate(()=>{
+   let now=0,id=0;
+   const frames=new Map();
+   performance.now=()=>now;
+   window.requestAnimationFrame=cb=>{frames.set(++id,cb);return id};
+   window.cancelAnimationFrame=id=>frames.delete(id);
+   window.advance=(n,ms=1000/60)=>{
+    let count=0;
+    for(let i=0;i<n;i++){
+     const batch=[...frames.values()];frames.clear();now+=ms;
+     for(const cb of batch){cb(now);count++}
+    }
+    return count
+   };
+   window.mount=()=>GoFigureArcade.mount(document.querySelector('main'),1,{seed:123,complete(claim){
+    const session={game:'brickfast',seed:123};
+    for(const part of GoFigureArcade.chunks(claim))Object.assign(session,GoFigureArcade.replay(session,part));
+    window.result={xp:session.xp,best:session.best,runs:session.state.runs,active:session.state.activeTicks}
+   }});
+  });
+  const canvas=page.locator('canvas');
+  const step=n=>page.evaluate(n=>advance(n),n);
+  for(const input of ['mouse','touch','keyboard']){
+   await page.evaluate(()=>{mount()});
+   await page.keyboard.down('ArrowLeft');
+   await step(120);
+   await expect(canvas).toHaveAccessibleName(/2 balls left/);
+   await page.keyboard.down('ArrowLeft'); // auto-repeat cannot serve
+   await canvas.blur();
+   await page.keyboard.up('ArrowLeft');
+   expect(await step(120)).toBe(0);
+   if(input==='mouse')await canvas.click();
+   if(input==='touch')await canvas.tap();
+   if(input==='keyboard')await canvas.press('Space');
+   // The first callback may arrive before a single simulation step.
+   expect(await page.evaluate(()=>advance(1,0))).toBe(1);
+   expect(await step(8)).toBe(8);
+   await expect(canvas).not.toHaveClass(/waiting/);
+   await page.locator('.claim').click();
+   expect(await page.evaluate(()=>result)).toEqual({xp:1,best:1,runs:1,active:145});
+   expect(await step(1)).toBe(0)
+  }
+ })
 });
 
 test('retry screen waits for new input after a losing gate or three misses',async({page})=>{
@@ -510,6 +572,8 @@ test('market quantity, price hint and return from an unaffordable listing',async
   await page.route('**/api/social?action=avatar-store',async route=>{
    const data=await (await route.fetch()).json();
    data.avatar={kind:'preset',id};data.owned=[{id,copies:3,shiny:false}];
+   // Match the mocked collection even if earlier pack openings added other avatars.
+   for(const price of Object.values(data.market.prices))price.available=0;
    data.market.prices[id].available=3;
    data.market.listings=[{key:'preview',id,price:data.wallet.available+1,mine:false,sold:false}];
    await route.fulfill({json:data});
@@ -520,7 +584,10 @@ test('market quantity, price hint and return from an unaffordable listing',async
   expect((await back.boundingBox()).y).toBeGreaterThan((await earn.boundingBox()).y);
   await click('earn');await expect(page.locator('[data-games]')).toBeVisible();await click('detail');
   await expect(page.locator('.hero h2')).toHaveText('Frank on Wheels');
-  await page.locator('.store-nav [data-view=collection]').tap();await click('manage');await click('price');
+  await page.locator('.store-nav [data-view=collection]').tap();
+  const frank=page.locator('[data-go=manage][data-id="'+id+'"]');
+  await expect(frank).toBeEnabled();
+  await frank.tap();await click('price');
   const field=page.locator('#price');
   await expect(field).toHaveAttribute('placeholder','Suggested · 165');await expect(field).toHaveValue('');
   await field.fill('224');await click('plus');await expect(page.locator('.fallback')).toHaveCount(0);

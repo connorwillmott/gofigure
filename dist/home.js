@@ -116,7 +116,14 @@
   window.GoFigureAnalytics?.track('hub_opened', {
     date: api.pacificDate(), referral_source: window.GoFigureUrlContext?.shareReferral ? 'scorecard' : null
   });
-  window.GoFigureSocial?.subscribe(detail=>{if(!detail){historyFailed=false;historyPending=!!window.GoFigureSocial?.user;window.GoFigureSocial?.syncHistory().catch(()=>{historyFailed=true;}).finally(()=>{historyPending=false;refresh();});}if(!detail||detail?.type==='history_updated'||detail?.type==='result_saved')refresh();});
+  window.GoFigureSocial?.subscribe(detail=>{
+    if(api.isPastPrivateResult?.(detail,window.GoFigureSocial)&&shownDate===api.pacificDate())return;
+    if(!detail){
+      historyFailed=false;historyPending=!!window.GoFigureSocial?.user;
+      window.GoFigureSocial?.syncHistory().catch(()=>{historyFailed=true;}).finally(()=>{historyPending=false;refresh();});
+    }
+    if(!detail||detail.type==='history_updated'||detail.type==='result_saved')refresh();
+  });
   selection?.subscribe(()=>{if(!refreshing&&!locking)refresh();});
   window.addEventListener('storage', refresh);
   window.addEventListener('pageshow', refresh);

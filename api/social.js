@@ -13,7 +13,40 @@ async function awardBatches(ids,write){
  for(let i=0;i<Math.max(1,ids.length);i+=128)snapshot=await write(ids.slice(i,i+128));
  return snapshot;
 }
+// Only expose the fields used for sync. Bound uncompressed response bytes
+// as well as rows so longer editions don't silently grow slow-link transfers.
+function syncPage(batch){
+ const rows=[];
+ let bytes=32;
+ for(const {id,game,edition,date,points,acceptedAt} of batch){
+  const row={id,game,edition,date,points,acceptedAt};
+  bytes+=Buffer.byteLength(JSON.stringify(row))+1;
+  if(bytes>256*1024){
+   if(!rows.length)fail('History row is too large.',503);
+   break;
+  }
+  rows.push(row);
+ }
+ return {rows,more:rows.length<batch.length||batch.length===100||batch.length===2000};
+}
 function createHandler({env=process.env,backend=service,now=()=>new Date(),catalog=release}={}){
+ // Only the bundled calendar is immutable for the lifetime of this handler.
+ // Keep fingerprints, never game payloads or account data. The service still
+ // decides if this exact release has been published for its current project.
+ const bundledHashes=new Map();
+ async function ensureRelease(api,game,date){
+  const id=game+':'+date;
+  const remember=catalog===release&&typeof api.isPublished==='function';
+  if(remember&&bundledHashes.has(id)&&api.isPublished(id,bundledHashes.get(id)))return true;
+  let current;
+  try{current=catalog(game,date);}catch{return false;}
+  await api.publish(current);
+  if(remember){
+   if(bundledHashes.size>=128)bundledHashes.delete(bundledHashes.keys().next().value);
+   bundledHashes.set(id,current.hash);
+  }
+  return true;
+ }
  async function levels(api,actor,result){
   if(!actor||!api.players||!result.rows?.some(r=>r.playerId))return result;
   try{
@@ -54,7 +87,7 @@ function createHandler({env=process.env,backend=service,now=()=>new Date(),catal
     if(req.headers.authorization&&(!bearer||bearer.length>8192))fail('Please sign in.',401);
     const viewer=bearer?(await api.user(bearer)).id:null,today=games.pacificDate(now());
     const daysAgo=day==='today'?0:day==='yesterday'?1:Number(day),date=new Date(Date.parse(today+'T12:00:00Z')-daysAgo*86400000).toISOString().slice(0,10);
-    if(daysAgo===0)for(const definition of games.definitions){if(game!=='all'&&game!==definition.id)continue;let r;try{r=catalog(definition.id,today);}catch{continue;}await api.publish(r);}
+    if(daysAgo===0)for(const definition of games.definitions){if(game!=='all'&&game!==definition.id)continue;await ensureRelease(api,definition.id,today);}
     const result=await withAvatars(api,viewer,await levels(api,viewer,await api.worldLeaderboard(viewer,date,game)));
     if(!viewer&&!result.rows?.some(row=>row.avatar?.prize))res.setHeader('Cache-Control','public, max-age=0, s-maxage=30, stale-while-revalidate=30');
     res.statusCode=200;res.end(JSON.stringify(result));return;
@@ -119,7 +152,7 @@ function createHandler({env=process.env,backend=service,now=()=>new Date(),catal
     const requested=req.method==='POST'?data.games:null;
     if(req.method==='POST'&&(!Array.isArray(requested)||requested.length!==4||new Set(requested).size!==4||!requested.every(id=>games.definitions.some(g=>g.id===id))))fail('Choose four different games.');
     const available=[];
-    for(const definition of games.definitions){let r;try{r=catalog(definition.id,date);}catch{continue;}await api.publish(r);available.push(definition.id);}
+    for(const definition of games.definitions){if(await ensureRelease(api,definition.id,date))available.push(definition.id);}
     if(requested&&!requested.every(id=>available.includes(id)))fail('One of those games is not available today.');
     result=await api.dailySelection(user.id,date,requested);
    }else if(action==='player-settings'&&['GET','PATCH'].includes(req.method)){
@@ -144,7 +177,7 @@ function createHandler({env=process.env,backend=service,now=()=>new Date(),catal
    }else if(action==='friend-respond'&&req.method==='POST'){
     if(!UUID.test(data.id||'')||!['accept','decline','cancel'].includes(data.decision))fail('Invalid request.');result=await api.players(user.id,data.decision,{id:data.id});
    }else if(action==='achievements'&&req.method==='GET'){
-    for(const definition of games.definitions){let r;try{r=catalog(definition.id,today);}catch{continue;}await api.publish(r);}
+    for(const definition of games.definitions){await ensureRelease(api,definition.id,today);}
     const stats=await api.achievements(user.id);
     const earned=achievements.unlockIds(stats);
     const [unseen,podiumRewards]=await Promise.all([
@@ -194,7 +227,15 @@ function createHandler({env=process.env,backend=service,now=()=>new Date(),catal
    }else if(action==='history'&&req.method==='GET'){
     const before=query.get('before'),beforeId=query.get('beforeId');
     if(before&&(!Number.isFinite(Date.parse(before))||typeof beforeId!=='string'||beforeId.length>100))fail('Invalid page.');
-    result=await api.call(user.id,'history_page',before?{before,beforeId}:{});
+    const cursor=before?{before,beforeId}:{};
+    const sync=query.get('sync')==='1';
+    if(sync)cursor.sync=true;
+    const batch=await api.call(user.id,'history_page',cursor);
+    if(!Array.isArray(batch))fail('Invalid history page.',503);
+    // Older databases ignore sync. An exact 100 may be their full first
+    // page, so keep the legacy response and let the client continue.
+    const legacy=batch.length===100&&Buffer.byteLength(JSON.stringify(batch))<=256*1024;
+    result=sync&&!legacy?syncPage(batch):batch;
    }else if(action==='review'&&req.method==='GET'){
     const game=query.get('game');if(!games.definitions.some(g=>g.id===game))fail('Invalid game.');
     const releaseId=game+':'+today;
@@ -216,9 +257,10 @@ function createHandler({env=process.env,backend=service,now=()=>new Date(),catal
     const game=query.get('game')||'all',period=query.get('period')||'today';
     if(!['all','country','pop','history','nature','nfl','mlb'].includes(game)||!['today','week'].includes(period))fail('Invalid filter.');
     const start=period==='week'?new Date(Date.parse(today+'T12:00:00Z')-6*86400000).toISOString().slice(0,10):today;
+    if(period==='week'&&game==='all')await api.primeWeek?.(today,games.definitions);
     // Resolve only releases actually published in the shared calendars.
     for(let day=start;day<=today;day=new Date(Date.parse(day+'T12:00:00Z')+86400000).toISOString().slice(0,10)){
-     for(const definition of games.definitions){if(game!=='all'&&game!==definition.id)continue;let r;try{r=catalog(definition.id,day);}catch{continue;}await api.publish(r);}
+     for(const definition of games.definitions){if(game!=='all'&&game!==definition.id)continue;await ensureRelease(api,definition.id,day);}
     }
     const raw=await api.call(user.id,action,{start,end:today,game});
     if(api.players){const links=await api.players(user.id,'links',{ids:raw.people.map(p=>p.id)});raw.people=raw.people.map(p=>({...p,playerId:links[p.id]}));}
@@ -236,7 +278,7 @@ function createHandler({env=process.env,backend=service,now=()=>new Date(),catal
     if(!games.definitions.some(g=>g.id===data.game)||typeof data.date!=='string'||!/^\d{4}-\d{2}-\d{2}$/.test(data.date)||!Number.isFinite(Date.parse(data.date+'T12:00:00Z'))||new Date(data.date+'T12:00:00Z').toISOString().slice(0,10)!==data.date||data.date>today||Date.parse(today+'T12:00:00Z')-Date.parse(data.date+'T12:00:00Z')>7*86400000)fail('This game is closed for the friends leaderboard.');
     const r=await api.snapshot?.(data.game+':'+data.date)||catalog(data.game,data.date);if(data.edition!==r.edition||data.contentHash!==r.hash)fail('Game version changed. Please reload.',409);
     const checked=grade(data.game,r.payload,data.transcript);
-    for(const definition of games.definitions){let current;try{current=catalog(definition.id,today);}catch{continue;}await api.publish(current);}
+    for(const definition of games.definitions){await ensureRelease(api,definition.id,today);}
     await api.publish(r);
     if(data.date<today){const existing=await api.call(user.id,'review',{release:r.id});if(existing){if(!require('node:util').isDeepStrictEqual(existing.transcript,checked.transcript))fail('Your first score is already saved.',409);result={status:'existing',points:existing.points};}else{await api.call(user.id,'import',{records:[{game:r.game,edition:r.edition,score:checked.points}]});result={status:'private',points:checked.points};}}else result=await api.call(user.id,'result',{release:r.id,roundPoints:checked.roundPoints,hash:checked.hash,transcript:checked.transcript});
    }else if(action==='release'&&req.method==='GET'){

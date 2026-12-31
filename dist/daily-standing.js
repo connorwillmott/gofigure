@@ -13,6 +13,8 @@
  function remove(host){const c=contexts.get(host);if(c)c.request++;contexts.delete(host);host.querySelector('.daily-standing')?.remove();host.classList.remove('has-daily-standing');const share=host.querySelector('#share-all-scores');if(share)share.className='primary';}
  async function update(host){
   const c=contexts.get(host);if(!c)return;if(!host.isConnected){remove(host);return;}if(!eligible(c)){remove(host);return;}
+  // Mounts and social events can also arrive in hidden tabs. Visibility restores the rank.
+  if(root.document.hidden)return;
   const social=root.GoFigureSocial,owner=social.user.id,request=++c.request,node=host.querySelector('.daily-standing'),line=node.querySelector('[data-standing-rank]');
   const summary=root.GoFigureGames.dailySummary(c.games),key=[owner,c.date,summary.points,summary.possible].join(':');
   if(c.key!==key){line.textContent='';line.classList.add('standing-pending');c.key=key;}
@@ -37,8 +39,11 @@
   update(host);
  }
  function refresh(){for(const [host,c]of [...contexts]){if(!eligible(c))remove(host);else update(host);}}
- root?.GoFigureSocial?.subscribe(()=>{for(const [host,c]of contexts)if(c.owner!==root.GoFigureSocial.user?.id||root.GoFigureSocial.identityUncertain)remove(host);refresh();});
+ root?.GoFigureSocial?.subscribe(event=>{
+  for(const [host,c]of contexts)if(c.owner!==root.GoFigureSocial.user?.id||root.GoFigureSocial.identityUncertain)remove(host);
+  if(!root.GoFigureGames?.isPastPrivateResult?.(event,root.GoFigureSocial))refresh();
+ });
  root?.addEventListener('focus',refresh);root?.addEventListener('pageshow',refresh);root?.addEventListener('gf-leaderboard-closed',refresh);root?.document?.addEventListener('visibilitychange',()=>{if(!root.document.hidden)refresh();});
- if(root?.document)root.setInterval(refresh,60000);
+ if(root?.document)root.setInterval(()=>{if(!root.document.hidden)refresh();},60000);
  return {standing,mount};
 });

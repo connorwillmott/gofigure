@@ -174,6 +174,9 @@ const GoFigureArcade = (()=>{
    if(!side){for(const d of [-1,1])at(180+d*74,373,1,d<0?Math.PI:0,()=>line([-8,-10,4,0,-8,10],navy,5))}
   }
   return {tick,draw,input,snapshot,xp:()=>Math.floor((priorGuests+recruits)/guestsPerXP),score:()=>(priorGuests+recruits)+' guests added',
+   // Only a repeat within this gate is redundant. New gate picks reset
+   // the unattended timer, and a pick after game over starts another run.
+   repeatsPick:u=>n>0&&lastPick===gate&&side===(u<180?-1:1),
    get runXP(){return runXP()},get over(){return !n},get paused(){return paused()}}
  }
  function breakfast(g){
@@ -305,6 +308,8 @@ const GoFigureArcade = (()=>{
   }
   return {draw,tick,input,snapshot,score,xp:()=>priorPoints+points+10*(priorBoards+boardsCleared),
    get runXP(){return points+10*boardsCleared},get over(){return over()},
+   // A miss can still leave the paddle moving or the next rack due.
+   get serveIdle(){return waiting&&x===target&&remaining>0},
    get ballsLeft(){return balls-misses},get waiting(){return waiting},get paddle(){return target}}
  }
  function fossil(g){
@@ -485,14 +490,16 @@ const GoFigureArcade = (()=>{
    if(game.xp()>0)opts.complete({steps,inputs});
    else opts.exit()
   }
+  const resting=()=>game.over||game.paused||game.serveIdle;
   function tick(now){
    if(done||document.hidden)return;
    const span=clamp((now-last)/1000,0,.25);last=now;gameTime+=span;
    while(steps<Math.floor(gameTime*120)){
     if(index!==2&&keys.size)steer(index===0?(keys.has('ArrowLeft')?50:310):game.paddle+(keys.has('ArrowLeft')?-3:3));
     if(pending!==undefined){
+     const repeat=index===0&&game.repeatsPick(pending);
      game.input(pending);
-     inputs.push(steps*512+pending);
+     if(!repeat)inputs.push(steps*512+pending);
      pending=undefined
     }
     game.tick(1/120,++steps/120);
@@ -513,7 +520,7 @@ const GoFigureArcade = (()=>{
     waiting?game.ballsLeft+' ball'+(game.ballsLeft===1?'':'s')+' left. Tap or press Space to serve.':controls;
    if(canvas.getAttribute('aria-label')!==label)canvas.setAttribute('aria-label',label);
    status();
-   if(!(game.over||game.paused)||particles.length||pending!==undefined)frame=requestAnimationFrame(tick)
+   if(!resting()||particles.length||pending!==undefined)frame=requestAnimationFrame(tick)
   }
   function resume(){
    cancelAnimationFrame(frame);
@@ -521,7 +528,7 @@ const GoFigureArcade = (()=>{
   }
   function start(){
    if(done)return;
-   if(started){if(game.over||game.paused)resume();return}
+   if(started){if(resting())resume();return}
    tip.hidden=true;
    started=true;
    opts.started?.();

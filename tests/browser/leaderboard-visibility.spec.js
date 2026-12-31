@@ -73,3 +73,14 @@ test('account and Pacific day changes cannot emit stale exposure context',async(
  await page.evaluate(()=>dispatchEvent(new Event('gf-avatar-changed')));await seeRow(host);await page.clock.setFixedTime(new Date('2026-12-16T08:00:01Z'));await page.waitForTimeout(1250);expect(await impressions(page)).toHaveLength(0);
  await page.evaluate(()=>dispatchEvent(new Event('gf-avatar-changed')));await seeRow(host);await expect.poll(async()=>(await impressions(page)).length).toBe(1);expect((await impressions(page))[0].properties.date).toBe('2026-12-16');
 });
+
+test('Friends preview loads once and refreshes on a back-forward cache restore',async({page})=>{
+ const host=await fixture(page,{loading:true});
+ await page.waitForFunction(()=>typeof window.__release==='function');
+ expect(await page.evaluate(()=>window.__requests)).toBe(1);
+ await page.evaluate(()=>window.__release());
+ await expect(host.locator('table')).toBeAttached();
+ await page.evaluate(()=>dispatchEvent(new PageTransitionEvent('pageshow',{persisted:true})));
+ await expect.poll(()=>page.evaluate(()=>window.__requests)).toBe(2);
+ await expect(host.locator('table')).toBeAttached();
+});

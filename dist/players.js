@@ -142,7 +142,13 @@
  async function openRequest(id){await refresh({force:true});const found=inbox?.incoming?.find(r=>r.id===id);if(found)return openPlayer(found.playerId);return openInbox();}
  window.GoFigurePlayers={openPlayer,openInbox,openSearch,mountTools,mountOwn,refresh};
  document.addEventListener('click',e=>{const button=e.composedPath().find(n=>n?.matches?.('[data-player-id]'));if(button){e.preventDefault();openPlayer(button.dataset.playerId);}});
- social.subscribe(event=>{if(!event){ownXp=null;pendingXp=null;xpSequence++;inbox=null;owner=null;lastRefresh=0;for(const root of tools)root.hidden=true;dialog?.close();dialog?.remove();dialog=null;}if(!event||event.type==='result_saved')refresh({force:true}).then(resumeIntent);if(!event)loadXp();else if(event.type==='result_saved'&&event.status==='accepted'&&(!event.owner||event.owner===social.user?.id))loadXp(true);});
+ social.subscribe(event=>{
+  if(window.GoFigureGames?.isPastPrivateResult?.(event,social))return;
+  if(!event){ownXp=null;pendingXp=null;xpSequence++;inbox=null;owner=null;lastRefresh=0;for(const root of tools)root.hidden=true;dialog?.close();dialog?.remove();dialog=null;}
+  if(!event||event.type==='result_saved')refresh({force:true}).then(resumeIntent);
+  if(!event)loadXp();
+  else if(event.type==='result_saved'&&event.status==='accepted'&&(!event.owner||event.owner===social.user?.id))loadXp(true);
+ });
  function resumeIntent(){if(intentHandled||!social.user)return;let intent;try{intent=new URLSearchParams(location.search).get('requests')==='1'?'requests':sessionStorage.getItem('gf-player-intent');}catch{}if(!intent)return;intentHandled=true;try{sessionStorage.removeItem('gf-player-intent');}catch{}if(intent==='requests')openInbox();else if(intent.startsWith('request:')&&valid(intent.slice(8)))openRequest(intent.slice(8));else if(intent.startsWith('player:'))openPlayer(intent.slice(7));else if(intent==='search')openSearch();}
  window.addEventListener('gf-avatar-changed',e=>{const p=e.detail;for(const surface of [document,...[...document.querySelectorAll('.leaderboard-component')].map(n=>n.shadowRoot).filter(Boolean)]){const own=surface.querySelector('.profile-identity .avatar-edit-button');if(own)own.innerHTML=window.GoFigureAvatars.render(p.avatar,p.name,'avatar-profile');const control=surface.querySelector('.avatar-account-control .gf-avatar');if(control)control.outerHTML=window.GoFigureAvatars.render(p.avatar,p.name);if(own)equipped(own.parentElement,p.avatar);if(control)equipped(surface.querySelector('.avatar-account-control'),p.avatar);window.GoFigureAvatars.bind(surface);}});
  window.addEventListener('focus',()=>refresh());document.addEventListener('visibilitychange',()=>{if(!document.hidden)refresh();});

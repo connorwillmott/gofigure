@@ -43,9 +43,16 @@
       ...(record.imported === true ? {imported: true, saveRank: Number.isSafeInteger(record.saveRank) ? record.saveRank : 0} : {})
     };
   }
-  function read(storage) {
+  // A single refresh checks the same history for each tile, total and streak.
+  // Re-read the scoped value every time so a cross-tab edit, sign-out or failed
+  // write can never expose an earlier snapshot. Retain just the last version.
+  let cached;
+  function snapshot(storage) {
     try {
-      const saved = JSON.parse(storage?.getItem(STORAGE_KEY) || 'null');
+      const raw = storage?.getItem(STORAGE_KEY);
+      if (cached && cached.storage === storage && cached.raw === raw) return cached.history;
+      cached = null;
+      const saved = JSON.parse(raw || 'null');
       if (!saved || saved.version !== 1 || !saved.records || typeof saved.records !== 'object' || Array.isArray(saved.records)) return empty();
       const history = empty();
       for (const value of Object.values(saved.records)) {
@@ -59,8 +66,22 @@
         const local = keyFor(record.game, record.edition);
         if (history.records[local]?.imported) delete history.records[local];
       }
+      if (typeof raw === 'string') cached = {storage, raw, history};
       return history;
-    } catch { return empty(); }
+    } catch { cached = null; return empty(); }
+  }
+  function read(storage) {
+    // Callers including the import and completion paths own mutable records.
+    // cleanRecord retains only primitive fields, so a shallow copy suffices.
+    const {records} = snapshot(storage);
+    const copy = empty();
+    for (const id of Object.keys(records)) copy.records[id] = {...records[id]};
+    return copy;
+  }
+  // Accepted records are keyed by release. Return a copy of just that row.
+  function readRelease(storage, id) {
+    const record = snapshot(storage).records[id];
+    return record?.release === id ? {...record} : null;
   }
   function write(storage, history) {
     try { storage.setItem(STORAGE_KEY, JSON.stringify(history)); return true; }
@@ -88,7 +109,7 @@
   }
   function stats(storage, game, now = new Date()) {
     const today = ordinal(pacificDate(now));
-    const records = Object.values(read(storage).records).filter(record => record.game === game && (record.date === null || ordinal(record.date) <= today));
+    const records = Object.values(snapshot(storage).records).filter(record => record.game === game && (record.date === null || ordinal(record.date) <= today));
     const distribution = Array(16).fill(0);
     for (const record of records) distribution[record.score]++;
     return {
@@ -100,7 +121,7 @@
   }
   function streak(storage, now = new Date()) {
     const today = ordinal(pacificDate(now));
-    const days = [...new Set(Object.values(read(storage).records).filter(record => record.date !== null).map(record => ordinal(record.date)).filter(day => day <= today))].sort((a, b) => a - b);
+    const days = [...new Set(Object.values(snapshot(storage).records).filter(record => record.date !== null).map(record => ordinal(record.date)).filter(day => day <= today))].sort((a, b) => a - b);
     const played = new Set(days);
     let best = 0, run = 0, previous = null;
     for (const day of days) {
@@ -171,5 +192,5 @@
     if (!imported) return {imported: 0, available: true};
     return write(storage, history) ? {imported, available: true} : {imported: 0, available: false};
   }
-  return {STORAGE_KEY, read, recordCompletion, importSavedCompletions, stats, streak, pacificDate};
+  return {STORAGE_KEY, read, readRelease, recordCompletion, importSavedCompletions, stats, streak, pacificDate};
 });

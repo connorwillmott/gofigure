@@ -1,5 +1,12 @@
 # Go Figure roadmap
 
+## December 31 · Home, leaderboard and game performance
+
+- Combine #23–35. Batch account history, reuse badge lookups and avoid refreshing today's home and leaderboard for previously accepted private scores. Request the leaderboard preview once on initial load and refresh it on back-forward cache restores. Skip background polling in hidden tabs and redundant avatar and mini-game renders.
+- Check the seven-day Friends board against published snapshots in one read. Apply the service-only week lookup and guarded account history migrations before updating the server. Missing snapshots or failed reads still use the existing publication checks. Existing clients keep 100-row pages.
+- Prepare NFL and MLB player search during idle time in the ranking round. Check the immediate jump to the board on slow devices as well as memory at startup.
+- Measure time to usable games and visible rankings separately. Keep cold and warm results separate and include typical histories when comparing the large-account stress tests. Release checks compare the dated browser results by edition, mode and width.
+
 ## December 31 · Runtime performance
 
 - Combined #18–22. Check visibility only for requested player IDs, scan saved games once per import or retry, calculate winner margins in one ranking pass and reuse the Pacific date formatter. Round five prepares a search index per board. Submitting guesses still uses the existing resolver.

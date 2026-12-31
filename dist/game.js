@@ -517,35 +517,77 @@ function keepCountryGuessVisible() {
 });
 window.visualViewport?.addEventListener("scroll", placeCountrySuggestions);
 window.addEventListener("scroll", placeCountrySuggestions, {passive: true});
-const footballAliasesByName = new Map();
-for (const [alias, target] of Object.entries(payload.aliases || {})) {
-  const key = normalize(target);
-  footballAliasesByName.set(key, [...(footballAliasesByName.get(key) || []), alias]);
-}
-// Expand the input catalog, never the payload: existing saves and server-scored
-// board identities must retain their original question data and fingerprint.
-const expandedBoardCatalog = !!window.GoFigureAnswerCatalogs?.enabled(payload,gameId);
-const boardGuessNames = expandedBoardCatalog ? window.GoFigureAnswerCatalogs.namesFor(payload,gameId) : payload.guessNames;
-const footballGuessCatalog = entityGame ? boardGuessNames.map(name => ({name, code: "", flag: "", aliases: footballAliasesByName.get(normalize(name)) || [], literalAliases: Object.entries(payload.literalAliases || {}).filter(([,target])=>normalize(target)===normalize(name)).map(([alias])=>alias)})) : [];
-const footballNames = new Set(footballGuessCatalog.map(({name}) => normalize(name)));
-const footballSurnames = new Map();
-if (entity === "player") {
-  for (const name of footballNames) {
-    const surname = name.replace(/ (jr|sr|ii|iii|iv|v)$/, "").split(" ").at(-1);
-    const matches = footballSurnames.get(surname) || [];
-    matches.push(name);
-    footballSurnames.set(surname, matches);
+// Only an interactive final board needs a search catalog. Scorecards and
+// restored answers use footballGuessKey directly, without retaining player lists.
+function entityBoardCatalog(names) {
+  function byTarget(aliases) {
+    const grouped = new Map();
+    for (const [alias, target] of Object.entries(aliases || {})) {
+      const key = normalize(target);
+      if (!grouped.has(key)) grouped.set(key, []);
+      grouped.get(key).push(alias);
+    }
+    return grouped;
   }
+  const aliases = byTarget(payload.aliases);
+  const literals = byTarget(payload.literalAliases);
+  const empty = [];
+  return names.map(name => {
+    const key = normalize(name);
+    return {name, code: "", flag: "", aliases: aliases.get(key) || empty, literalAliases: literals.get(key) || empty};
+  });
+}
+// Separate the league expansion, alias indexing and picker preparation so
+// each can run in its own idle period while a player ranks round four.
+function* prepareBoard(puzzle) {
+  const expanded = !!window.GoFigureAnswerCatalogs?.enabled(payload,gameId);
+  let catalog = countryCatalog;
+  if (entityGame) {
+    const names = expanded ? window.GoFigureAnswerCatalogs.namesFor(payload,gameId) : payload.guessNames;
+    yield;
+    catalog = entityBoardCatalog(names);
+    yield;
+  }
+  const picker = boardPicker(catalog, puzzle, window.GoFigureAnswerCatalogs?.menuNames?.(payload,gameId), expanded);
+  return {catalog, picker};
+}
+let pendingBoard, readyBoard;
+function warmBoard() {
+  if (!pendingBoard || readyBoard || state?.index !== 3 || document.hidden) return;
+  const step = pendingBoard.next();
+  if (step.done) readyBoard = step.value;
+  else window.requestIdleCallback(warmBoard);
+}
+function takeBoard(puzzle) {
+  // A resume, fast tap or browser without idle callbacks completes any
+  // remaining steps synchronously. No extra copy survives the board form.
+  const work = pendingBoard || prepareBoard(puzzle);
+  pendingBoard = null;
+  if (readyBoard) {
+    const board = readyBoard;
+    readyBoard = null;
+    return board;
+  }
+  let step = work.next();
+  while (!step.done) step = work.next();
+  return step.value;
 }
 function footballGuessKey(value) {
   const key = normalize(value);
   return Object.hasOwn(payload.aliases || {}, key) ? payload.aliases[key] : key;
 }
-function footballGuess(value) {
+function footballGuess(value, entry, catalog) {
   const key = footballGuessKey(value);
-  if (footballNames.has(key) || key !== normalize(value)) return key;
-  const matches = footballSurnames.get(key) || [];
-  return matches.length > 1 ? null : matches[0] || key;
+  // The picker already resolved typed names, prefixes and aliases to a catalog
+  // entry. Only a menu addition can require a separate player surname lookup.
+  if (entity !== "player" || (!entry.menuOnly && value === entry.name) || key !== normalize(value)) return key;
+  const matches = new Set();
+  for (const item of catalog) {
+    const name = normalize(item.name);
+    if (name === key) return key;
+    if (name.replace(/ (jr|sr|ii|iii|iv|v)$/, "").split(" ").at(-1) === key) matches.add(name);
+  }
+  return matches.size > 1 ? null : matches.values().next().value || key;
 }
 function countryGuessHelp(remaining) {
   return `${remaining} ${remaining === 1 ? "guess" : "guesses"} left · one point per ${entity} found.`;
@@ -781,6 +823,8 @@ function show(focus, answerHaptic, questionTransition = false) {
   };
   progress.textContent = puzzle ? `${reviewIndex !== null ? "Reviewing round" : "Round"} ${index + 1} of ${puzzles.length}` : "";
   if (!puzzle) {
+    // An account restore can replace an unfinished round with a saved score.
+    pendingBoard = readyBoard = null;
     const total = rounds.reduce((sum, round) => sum + roundPoints(round), 0);
     if (!state.analyticsCompleted) {
       state.analyticsCompleted = true;
@@ -860,6 +904,11 @@ function show(focus, answerHaptic, questionTransition = false) {
   const remaining = Math.max(0, maxPoints - round.guesses.length);
   const ranking = puzzle.type === "ranking";
   const countryBoard = puzzle.type === "country-board";
+  if (ranking && index === 3 && reviewIndex === null && playerSport && entity === "player" &&
+      window.requestIdleCallback && !pendingBoard) {
+    pendingBoard = prepareBoard(puzzles[4]);
+    window.requestIdleCallback(warmBoard);
+  }
   const oddOneOut = puzzle.type === "odd-one-out";
   const choice = puzzle.type === "choice" || round.converted === true;
   const secondChance = scoringVersion() === 2 && index < 3 && (choice || oddOneOut);
@@ -1006,8 +1055,7 @@ function show(focus, answerHaptic, questionTransition = false) {
     const countryGuessForm = game.querySelector("#country-guess-form");
     if (countryGuessForm) {
       const input = countryGuessForm.elements.guess;
-      const picker = boardPicker(entityGame ? footballGuessCatalog : countryCatalog, puzzle,
-        window.GoFigureAnswerCatalogs?.menuNames?.(payload,gameId), expandedBoardCatalog);
+      const {catalog, picker} = takeBoard(puzzle);
       let selectedName;
       const list = countryGuessForm.querySelector("#country-suggestions");
       const status = game.querySelector(".guess-status");
@@ -1056,7 +1104,7 @@ function show(focus, answerHaptic, questionTransition = false) {
         if (!entityGame) input.dataset.countryCode = entry.code;
         const value = input.value;
         const code = entityGame ? null : input.dataset.countryCode || countryCodeForName(value);
-        const canonicalGuess = entityGame ? footballGuess(value) : canonicalCountry(value);
+        const canonicalGuess = entityGame ? footballGuess(value, entry, catalog) : canonicalCountry(value);
         if (canonicalGuess === null) {
           analytics.track("picker_submission_rejected", {...questionProperties(puzzle, round), reason: "ambiguous", guesses_used: round.guesses.length});
           status.textContent = "More than one player has that last name. Choose a full name.";

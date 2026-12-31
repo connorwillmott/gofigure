@@ -9,6 +9,16 @@
   ];
   const caps=[1,2,3,4,5],secondChanceCaps=[2,2,2,4,5];let cachedDate,cachedGames,recommendationHistoryKey,recommendationHistory;
   function pacificDate(now=new Date()){return new Intl.DateTimeFormat('en-CA',{timeZone:'America/Los_Angeles',year:'numeric',month:'2-digit',day:'2-digit'}).format(now);}
+  // The results API imports a past private score into personal history only.
+  // Keep the normal refresh path for incomplete events and identity changes.
+  function isPastPrivateResult(event,social) {
+    if(event?.type!=='result_saved'||event.status!=='private'||!event.owner||
+       event.owner!==social?.user?.id||social.identityUncertain||!definitions.some(g=>g.id===event.game))return false;
+    const date=event.date;
+    if(typeof date!=='string'||!/^\d{4}-\d{2}-\d{2}$/.test(date))return false;
+    const time=Date.parse(date+'T12:00:00Z');
+    return Number.isFinite(time)&&new Date(time).toISOString().slice(0,10)===date&&date<pacificDate();
+  }
   function themeName(game,value=''){
     const theme=String(value||'');if(game!=='pop')return theme;
     const [name,...rest]=theme.split(' · ');
@@ -42,7 +52,11 @@
     if(official&&Number.isInteger(official.score)&&official.score>=0&&official.score<=15&&official.edition===game.edition)return {...game,status:'played',score:official.score};
     // History already lives in the current account's storage namespace. A cached
     // accepted release can render immediately, even when no playable state is local.
-    if(account){const saved=Object.values(globalThis.GoFigureHistory?.read(storage).records||{}).find(r=>r.release===game.id+':'+game.date&&r.game===game.id&&r.edition===game.edition&&r.date===game.date);if(saved)return {...game,status:'played',score:saved.score};}
+    if(account){
+      const history=globalThis.GoFigureHistory, id=game.id+':'+game.date;
+      const saved=history?.readRelease ? history.readRelease(storage,id) : history?.read(storage).records[id];
+      if(saved?.release===id&&saved.game===game.id&&saved.edition===game.edition&&saved.date===game.date)return {...game,status:'played',score:saved.score};
+    }
     try{return {...game,...progress(storage.getItem(game.storageKey))};}catch{return {...game,status:'new'};}
   }
   function syncHistory(games,{storage}={}) {
@@ -176,5 +190,5 @@
     globalThis.GoFigureGuestScores?.mountResult(results,{game:exclude,date,score:summary.games.find(g=>g.id===exclude)?.score,games,summary});
   }
   if(typeof window!=='undefined'&&window.addEventListener){const refresh=()=>{const c=document.querySelector('#other-games');if(c&&c.dataset.exclude&&document.querySelector('#game .results'))mountRecommendations(c,c.dataset.exclude);};window.addEventListener('storage',refresh);window.addEventListener('pageshow',refresh);window.addEventListener('focus',refresh);document.addEventListener('visibilitychange',()=>{if(!document.hidden)refresh();});setInterval(()=>{const c=document.querySelector('#other-games');if(!document.hidden&&c?.dataset.date&&c.dataset.date!==pacificDate())refresh();},60000);}
-  return {definitions,pacificDate,storageKey,progress,themeName,releaseFor,loadDailyGames,cards,syncHistory,dailySummary,gameShareText,dailyShareText,shareDailyScores,bindTracking,mountRecommendations};
+  return {definitions,pacificDate,isPastPrivateResult,storageKey,progress,themeName,releaseFor,loadDailyGames,cards,syncHistory,dailySummary,gameShareText,dailyShareText,shareDailyScores,bindTracking,mountRecommendations};
 });

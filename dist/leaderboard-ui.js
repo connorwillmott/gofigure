@@ -9,7 +9,8 @@
   if(saved&&Date.now()-saved.at<10000)return saved.promise;
   const promise=social.worldLeaderboard(game,day);globalCache.set(key,{at:Date.now(),promise});promise.catch(()=>{if(globalCache.get(key)?.promise===promise)globalCache.delete(key);});return promise;
  }
- social.subscribe(()=>globalCache.clear());
+ const pastPrivate=detail=>window.GoFigureGames?.isPastPrivateResult?.(detail,social);
+ social.subscribe(detail=>{if(!pastPrivate(detail))globalCache.clear();});
  // A loaded preview is not an impression until its first row is actually seen.
  // Deduplicate each view context for this page, including in-place refreshes.
  function watchPreview(host,body,selection,{content='scores',rows=0}={}){
@@ -138,10 +139,14 @@
  }
  document.addEventListener('click',event=>{const a=event.target.closest('a[data-friends-link]');if(a&&!event.metaKey&&!event.ctrlKey&&!event.shiftKey&&!event.altKey){event.preventDefault();open();}});
  window.addEventListener('gf-leaderboard-selection',()=>{for(const host of mounts.keys())if(active?.host!==host)render(host);});
- social.subscribe(detail=>{if(detail?.type==='result_saved')for(const host of mounts.keys())refresh(host);});
+ social.subscribe(detail=>{if(detail?.type==='result_saved'&&!pastPrivate(detail))for(const host of mounts.keys())refresh(host);});
  window.addEventListener('gf-avatar-changed',()=>{for(const host of mounts.keys())refresh(host);});
  window.addEventListener('gf-friend-requests-updated',()=>{for(const host of mounts.keys())refresh(host);});
- window.addEventListener('pageshow',()=>{for(const host of mounts.keys())refresh(host);});window.addEventListener('focus',()=>{if(!active)for(const host of mounts.keys())refresh(host);});
+ // Mount already starts the first request. Only a restored page skips mount.
+ window.addEventListener('pageshow',event=>{
+  if(event.persisted)for(const host of mounts.keys())refresh(host);
+ });
+ window.addEventListener('focus',()=>{if(!active)for(const host of mounts.keys())refresh(host);});
  let day=new Intl.DateTimeFormat('en-CA',{timeZone:'America/Los_Angeles'}).format(new Date());setInterval(()=>{const next=new Intl.DateTimeFormat('en-CA',{timeZone:'America/Los_Angeles'}).format(new Date());if(next!==day&&!document.hidden){day=next;for(const host of mounts.keys())refresh(host);}},60000);
  window.GoFigureLeaderboardUI={mount,open,close,openSignIn,globalScores};const home=document.querySelector('#home-leaderboard');if(home)mount(home);
 })();

@@ -277,3 +277,67 @@ test('curated and holiday identities reject malformed IDs and review save wrappe
   assert.equal(history.importSavedCompletions(store, {now}).imported, 1);
   assert.equal(history.stats(store, 'country', now).best, 0);
 });
+
+test('reused history remains private across reader mutations, account changes and same-length edits', () => {
+  const id = 'nfl:2026-12-07';
+  const encoded = score => JSON.stringify({version: 1, records: {player: {
+    release: id, game: 'nfl', edition: 'NFL-001', date: '2026-12-07', score, completedAt: now
+  }}});
+  const a = storage({[history.STORAGE_KEY]: encoded(0)});
+  const b = storage({[history.STORAGE_KEY]: encoded(9)});
+  const first = history.read(a);
+  first.records[id].score = 15;
+  delete first.records[id];
+  history.readRelease(a,id).score = 12;
+  assert.equal(history.readRelease(a,id).score, 0);
+  assert.equal(history.stats(a, 'nfl', now).average, 0);
+  assert.equal(history.stats(b, 'nfl', now).average, 9);
+  assert.equal(history.read(a).records[id].score, 0);
+  a.setItem(history.STORAGE_KEY, encoded(4));
+  assert.equal(history.readRelease(a,id).score, 4);
+  assert.equal(history.streak(a, '2026-12-06T20:00:00Z').todayComplete, false);
+  assert.equal(history.streak(a, now).todayComplete, true);
+  a.setItem(history.STORAGE_KEY, '{');
+  assert.equal(history.readRelease(a,id), null);
+  a.setItem(history.STORAGE_KEY, encoded(4));
+  assert.equal(history.readRelease(a,id).score, 4);
+  a.getItem = () => { throw Error('access revoked'); };
+  assert.equal(history.readRelease(a,id), null);
+  assert.equal(history.stats(a, 'nfl', now).played, 0);
+});
+
+test('failed completion and import writes never leak into later history reads', () => {
+  const store = storage();
+  finish(store, {score: 4});
+  const old = history.read(store);
+  store.setItem('go-figure-football-v1-NFL-001', save());
+  store.setItem = () => { throw Error('quota'); };
+  assert.equal(finish(store, {edition:'THEME-quota'}), null);
+  assert.deepEqual(history.read(store), old);
+  assert.deepEqual(history.importSavedCompletions(store), {imported:0,available:false});
+  assert.deepEqual(history.read(store), old);
+  assert.equal(history.readRelease(store,'country:THEME-example'), null);
+});
+
+test('repeated reads recheck the raw value but validate each unchanged record just once', () => {
+  const vm = require('node:vm');
+  const fs = require('node:fs');
+  let reads = 0, parses = 0;
+  const context = {JSON:{parse(raw){parses++; return JSON.parse(raw);}}};
+  vm.runInNewContext(fs.readFileSync(require.resolve('../dist/history.js'),'utf8'),context);
+  const api=context.GoFigureHistory;
+  const id='nfl:2026-12-07';
+  let value=JSON.stringify({version:1,records:{old:{release:id,game:'nfl',edition:'NFL-001',date:'2026-12-07',score:3,completedAt:now}}});
+  const storage={getItem(){reads++; return value;}};
+  api.read(storage);
+  api.streak(storage,now);
+  api.stats(storage,'nfl',now);
+  assert.equal(api.readRelease(storage,id).score,3);
+  assert.equal(reads,4);
+  assert.equal(parses,1);
+  value=value.replace('"score":3','"score":7');
+  assert.equal(api.readRelease(storage,id).score,7);
+  assert.equal(parses,2);
+  assert.equal(api.readRelease({...storage},id).score,7);
+  assert.equal(parses,3);
+});
