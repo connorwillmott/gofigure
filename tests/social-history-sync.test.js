@@ -44,3 +44,88 @@ test('retry snapshots only this account’s pending scores and keeps dropped sub
  assert.deepEqual(sent,['nfl','pop','mlb','pop']);
  assert.deepEqual([...raw.keys()],[key('b','nature')]);
 });
+
+const historyKey = 'gf-account:a:go-figure-history-v1';
+const accepted = {
+  id:'nfl:2026-12-08',game:'nfl',edition:'NFL-001',date:'2026-12-08',
+  points:0,acceptedAt:'2026-12-08T20:00:00Z'
+};
+const imported = (game,edition,score=9) => ({game,edition,score,date:null});
+
+test('history imports retain accepted zeroes, exact pairs, direct saves and the first duplicate', async () => {
+  const imports = [
+    imported('nfl','NFL-001'), imported('pop','NFL-001'), imported('nfl','NFL-002'),
+    imported('nfl','NFL-003'), imported('nfl','NFL-003',11),
+    imported('nfl','NFL-004'), imported('nfl','5'), imported('nfl','alias:6')
+  ];
+  const {api,raw} = await setup(async url => {
+    if (url.includes('action=history')) return response([accepted]);
+    // A different tab made a save while this optional request was in flight.
+    const latest = JSON.parse(raw.get(historyKey));
+    latest.records.extra = {game:'nfl',edition:'NFL-004',score:13};
+    raw.set(historyKey, JSON.stringify(latest));
+    return response(imports);
+  });
+  raw.set(historyKey, JSON.stringify({version:1,records:{
+    'nfl:NFL-001':imported('nfl','NFL-001',15),
+    'nfl:NFL-002':imported('nfl','NFL-002',1),
+    wrongType:{game:'nfl',edition:5},
+    delimiter:{game:'nfl:alias',edition:'6'},
+    broken:null
+  }}));
+  for (let i=0;i<2;i++) {
+    await api.syncHistory();
+    const {records} = JSON.parse(raw.get(historyKey));
+    assert.equal(records[accepted.id].score,0);
+    assert.equal(records['nfl:NFL-001'],undefined);
+    assert.equal(records['pop:NFL-001'].score,9);
+    assert.equal(records['nfl:NFL-002'].score,1);
+    assert.deepEqual(records['nfl:NFL-003'],{...imports[3],completedAt:null,imported:true,saveRank:0});
+    assert.equal(records.extra.score,13);
+    assert.equal(records['nfl:NFL-004'],undefined);
+    assert.equal(records['nfl:5'].score,9);
+    assert.equal(records['nfl:alias:6'].score,9);
+    assert.deepEqual(Object.keys(api.results),[accepted.id]);
+  }
+});
+
+test('a dropped import preserves accepted results and retry fills only missing editions', async () => {
+  let offline=true;
+  const {api,raw}=await setup(async url=>{
+    if(url.includes('action=history'))return response([accepted]);
+    if(offline)throw TypeError('offline');
+    return response([imported('nfl','NFL-001'),imported('nfl','NFL-002')]);
+  });
+  await assert.rejects(api.syncHistory(),/offline/);
+  assert.equal(api.results[accepted.id].score,0);
+  assert.deepEqual(Object.keys(JSON.parse(raw.get(historyKey)).records),[accepted.id]);
+  offline=false;
+  await api.syncHistory();
+  assert.deepEqual(Object.keys(JSON.parse(raw.get(historyKey)).records),[accepted.id,'nfl:NFL-002']);
+});
+
+test('account swap during imports cannot publish optional records to either account', async () => {
+  let start,release;
+  const pending=new Promise(resolve=>start=resolve),gate=new Promise(resolve=>release=resolve);
+  const {api,raw}=await setup(async url=>{
+    if(url.includes('action=history'))return response([accepted]);
+    if(url.includes('action=imports')){start();await gate;return response([imported('nfl','NFL-002')]);}
+    return response({});
+  });
+  const syncing=api.syncHistory();
+  await pending;
+  await api.verifyCode('fixture@example.invalid','123456');
+  release();
+  await assert.rejects(syncing,/Account changed/);
+  assert.deepEqual(Object.keys(JSON.parse(raw.get(historyKey)).records),[accepted.id]);
+  assert.equal(raw.has('gf-account:b:go-figure-history-v1'),false);
+  assert.equal(Object.keys(api.results).length,0);
+});
+
+test('blocked storage does not prevent in-memory accepted scores during imports', async () => {
+  const {api,raw}=await setup(async url=>response(url.includes('action=history')?[accepted]:[imported('nfl','NFL-002')]));
+  raw.get=raw.set=()=>{throw Error('blocked');};
+  await api.syncHistory();
+  assert.equal(api.results[accepted.id].score,0);
+  assert.equal(raw.size,0);
+});

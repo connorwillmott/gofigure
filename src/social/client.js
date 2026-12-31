@@ -92,7 +92,24 @@ async function syncHistory(){
   persist(saved);accountResults=Object.fromEntries(rows.map(r=>[r.id,{score:r.points,edition:r.edition}]));
   emit({type:'history_updated',owner});
   const imports=await api('imports');guard();const latest=readSaved();
-  for(const r of imports){const id=r.game+':'+r.edition;if(!latest.records[id]&&!Object.values(latest.records).some(x=>x.game===r.game&&x.edition===r.edition))latest.records[id]={...r,completedAt:null,imported:true,saveRank:0};}
+  // Accepted results are keyed by release date, imports by edition. Index
+  // the latest saved pairs once, only if a direct lookup misses. Keep the
+  // two fields separate so malformed local values cannot collide by coercion.
+  let editions;
+  for(const r of imports){
+   const id=r.game+':'+r.edition;
+   if(latest.records[id])continue;
+   if(!editions){
+    editions=new Map();
+    for(const saved of Object.values(latest.records)){
+     if(!saved)continue;
+     if(!editions.has(saved.game))editions.set(saved.game,new Set());
+     editions.get(saved.game).add(saved.edition);
+    }
+   }
+   // A second occurrence of this import will hit the direct lookup above.
+   if(!editions.get(r.game)?.has(r.edition))latest.records[id]={...r,completedAt:null,imported:true,saveRank:0};
+  }
   persist(latest);
  })().finally(()=>{if(historySync===job)historySync=null;});
  return job.promise;
