@@ -128,3 +128,53 @@ test('Plus Ones spends and records 1 XP per 10 guests added, excluding the start
   assert.equal(game.runXP,expected);
  }
 });
+
+test('Plus Ones keeps lane changes, new gate picks and same-lane resumes',()=>{
+ const game=newGame(0);
+ assert.equal(game.repeatsPick(179),false);
+ game.input(179);
+ assert.equal(game.repeatsPick(0),true);
+ assert.equal(game.repeatsPick(180),false);
+ game.input(180);
+ assert.equal(game.repeatsPick(360),true);
+ tickUntil(game,()=>game.snapshot().gate===1);
+ assert.equal(game.repeatsPick(310),false);
+ game.input(310);
+ assert.equal(game.snapshot().lastPick,1);
+ tickUntil(game,()=>game.paused);
+ assert.equal(game.snapshot().gate,6);
+ assert.equal(game.repeatsPick(310),false);
+ game.input(310);
+ assert.equal(game.paused,false);
+ assert.equal(game.snapshot().lastPick,6)
+});
+
+test('Plus Ones compressed steering replays like dense legacy inputs across claims and restarts',()=>{
+ const seed=1373,steps=arcade.maxTicks*2+30;
+ for(const hold of [120,1]){
+  const game=newGame(0,seed),dense=[],kept=[];
+  for(let step=0;step<steps;step++){
+   const x=Math.floor(step/hold)%2?50:310;
+   const move=step*512+x;
+   dense.push(move);
+   if(!game.repeatsPick(x))kept.push(move);
+   game.input(x);
+   game.tick(1/120,(step+1)/120)
+  }
+  function replay(inputs){
+   let session={game:'plus-ones',seed};
+   for(const part of arcade.chunks({steps,inputs})){
+    assert.ok(part.moves.length<=arcade.maxInputs && part.ticks<=arcade.maxTicks);
+    session={...session,...JSON.parse(JSON.stringify(arcade.replay(session,part)))}
+   }
+   return session
+  }
+  if(hold===1)assert.deepEqual(kept,dense);
+  else assert.ok(kept.length<steps/10);
+  const result=replay(kept);
+  assert.deepEqual(result,replay(dense));
+  assert.equal(result.xp,game.xp());
+  assert.ok(result.state.runs>1);
+  assert.equal(result.state.activeTicks,steps)
+ }
+});

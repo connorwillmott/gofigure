@@ -174,6 +174,9 @@ const GoFigureArcade = (()=>{
    if(!side){for(const d of [-1,1])at(180+d*74,373,1,d<0?Math.PI:0,()=>line([-8,-10,4,0,-8,10],navy,5))}
   }
   return {tick,draw,input,snapshot,xp:()=>Math.floor((priorGuests+recruits)/guestsPerXP),score:()=>(priorGuests+recruits)+' guests added',
+   // Only a repeat within this gate is redundant. New gate picks reset
+   // the unattended timer, and a pick after game over starts another run.
+   repeatsPick:u=>n>0&&lastPick===gate&&side===(u<180?-1:1),
    get runXP(){return runXP()},get over(){return !n},get paused(){return paused()}}
  }
  function breakfast(g){
@@ -491,8 +494,9 @@ const GoFigureArcade = (()=>{
    while(steps<Math.floor(gameTime*120)){
     if(index!==2&&keys.size)steer(index===0?(keys.has('ArrowLeft')?50:310):game.paddle+(keys.has('ArrowLeft')?-3:3));
     if(pending!==undefined){
+     const repeat=index===0&&game.repeatsPick(pending);
      game.input(pending);
-     inputs.push(steps*512+pending);
+     if(!repeat)inputs.push(steps*512+pending);
      pending=undefined
     }
     game.tick(1/120,++steps/120);

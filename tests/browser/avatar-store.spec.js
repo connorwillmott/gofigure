@@ -272,12 +272,14 @@ test('choose a mini-game, recover a lost claim and keep private bests without le
  await expect(picker.locator('strong')).toHaveText(['Plus Ones','Brickfast','Fossil Fuel']);
  await page.keyboard.press('Escape');
  await expect(play).toBeFocused();
- const ids=[];
+ const ids=[],bodies=[],responses=[];
  await page.route('**/api/social?action=avatar-game-claim',async route=>{
   const data=route.request().postDataJSON();
   ids.push(data.id);
   expect(Object.keys(data).sort()).toEqual(['final','from','id','moves','ticks']);
   const response=await route.fetch();
+  bodies.push(route.request().postData());
+  responses.push(await response.json());
   if(ids.length===1)await route.abort('failed');else await route.fulfill({response});
  });
  let total=0;
@@ -290,8 +292,10 @@ test('choose a mini-game, recover a lost claim and keep private bests without le
   await expect(game).toBeVisible();
   await expect(claim).toBeDisabled();
   expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBe(width);
-  await game.press(['ArrowRight','ArrowRight','Space'][i]);
+  if(i===0)await page.keyboard.down('ArrowRight');
+  else await game.press(i===1?'ArrowRight':'Space');
   await expect(claim).toBeEnabled();
+  if(i===0)await page.keyboard.up('ArrowRight');
   if(i===2){
    await expect(game).toHaveClass(/over/);
    await game.click();
@@ -308,6 +312,14 @@ test('choose a mini-game, recover a lost claim and keep private bests without le
   await expect(play).toBeVisible();
  }
  expect(ids).toHaveLength(4);expect(ids[0]).toEqual(ids[1]);
+ expect(bodies[1]).toEqual(bodies[0]);
+ const {moves,ticks}=JSON.parse(bodies[0]);
+ expect(moves[0]).toBe(310);
+ expect(moves.length).toBeLessThan(ticks/10);
+ expect(responses[0].replayed).toBe(false);
+ expect(responses[1].replayed).toBe(true);
+ expect(responses[1].receipt).toEqual(responses[0].receipt);
+ expect(responses[1].wallet.available).toBe(responses[0].wallet.available);
  await page.reload();await page.locator('[data-go=earn]').click();await play.click();
  await expect(picker.locator('.choice-best b')).toHaveText([/^\d+ XP$/,/^\d+ XP$/,'1 XP']);
  const after=await snapshot(page);
