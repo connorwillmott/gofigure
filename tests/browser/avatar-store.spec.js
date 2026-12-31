@@ -510,6 +510,8 @@ test('market quantity, price hint and return from an unaffordable listing',async
   await page.route('**/api/social?action=avatar-store',async route=>{
    const data=await (await route.fetch()).json();
    data.avatar={kind:'preset',id};data.owned=[{id,copies:3,shiny:false}];
+   // Match the mocked collection even if earlier pack openings added other avatars.
+   for(const price of Object.values(data.market.prices))price.available=0;
    data.market.prices[id].available=3;
    data.market.listings=[{key:'preview',id,price:data.wallet.available+1,mine:false,sold:false}];
    await route.fulfill({json:data});
@@ -520,7 +522,10 @@ test('market quantity, price hint and return from an unaffordable listing',async
   expect((await back.boundingBox()).y).toBeGreaterThan((await earn.boundingBox()).y);
   await click('earn');await expect(page.locator('[data-games]')).toBeVisible();await click('detail');
   await expect(page.locator('.hero h2')).toHaveText('Frank on Wheels');
-  await page.locator('.store-nav [data-view=collection]').tap();await click('manage');await click('price');
+  await page.locator('.store-nav [data-view=collection]').tap();
+  const frank=page.locator('[data-go=manage][data-id="'+id+'"]');
+  await expect(frank).toBeEnabled();
+  await frank.tap();await click('price');
   const field=page.locator('#price');
   await expect(field).toHaveAttribute('placeholder','Suggested · 165');await expect(field).toHaveValue('');
   await field.fill('224');await click('plus');await expect(page.locator('.fallback')).toHaveCount(0);
