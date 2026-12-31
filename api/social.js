@@ -13,6 +13,22 @@ async function awardBatches(ids,write){
  for(let i=0;i<Math.max(1,ids.length);i+=128)snapshot=await write(ids.slice(i,i+128));
  return snapshot;
 }
+// Only expose the fields used for sync. Bound uncompressed response bytes
+// as well as rows so longer editions don't silently grow slow-link transfers.
+function syncPage(batch){
+ const rows=[];
+ let bytes=32;
+ for(const {id,game,edition,date,points,acceptedAt} of batch){
+  const row={id,game,edition,date,points,acceptedAt};
+  bytes+=Buffer.byteLength(JSON.stringify(row))+1;
+  if(bytes>256*1024){
+   if(!rows.length)fail('History row is too large.',503);
+   break;
+  }
+  rows.push(row);
+ }
+ return {rows,more:rows.length<batch.length||batch.length===2000};
+}
 function createHandler({env=process.env,backend=service,now=()=>new Date(),catalog=release}={}){
  async function levels(api,actor,result){
   if(!actor||!api.players||!result.rows?.some(r=>r.playerId))return result;
@@ -194,7 +210,9 @@ function createHandler({env=process.env,backend=service,now=()=>new Date(),catal
    }else if(action==='history'&&req.method==='GET'){
     const before=query.get('before'),beforeId=query.get('beforeId');
     if(before&&(!Number.isFinite(Date.parse(before))||typeof beforeId!=='string'||beforeId.length>100))fail('Invalid page.');
-    result=await api.call(user.id,'history_page',before?{before,beforeId}:{});
+    const cursor=before?{before,beforeId}:{};
+    const batch=query.get('sync')==='1'&&api.historySync?await api.historySync(user.id,cursor):null;
+    result=batch?syncPage(batch):await api.call(user.id,'history_page',cursor);
    }else if(action==='review'&&req.method==='GET'){
     const game=query.get('game');if(!games.definitions.some(g=>g.id===game))fail('Invalid game.');
     const releaseId=game+':'+today;

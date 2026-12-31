@@ -80,10 +80,26 @@ async function syncHistory(){
   const guard=()=>{if(generation!==gen||user?.id!==owner)throw Error('Account changed. Please try again.');};
   const readSaved=()=>{try{const saved=JSON.parse(storage?.getItem('go-figure-history-v1'));if(saved?.version===1&&saved.records&&typeof saved.records==='object'&&!Array.isArray(saved.records))return saved;}catch{}return {version:1,records:{}};};
   const persist=saved=>{try{storage?.setItem('go-figure-history-v1',JSON.stringify(saved));}catch{}};
-  let query={},rows=[];
-  for(let page=0;page<100;page++){
-   const batch=await api('history',{query});guard();rows.push(...batch);
-   if(batch.length<100)break;const last=batch.at(-1);query={before:last.acceptedAt,beforeId:last.id};
+  // A legacy API ignores the opt-in and returns the original 100-row array.
+  let query={sync:'1'},rows=[];
+  while(rows.length<10000){
+   let page;
+   try{page=await api('history',{query});}
+   catch(error){
+    guard();
+    // A very slow link may not fit a larger page within the request timeout.
+    // Retry this cursor once using the smaller legacy pages for the rest.
+    if(!query.sync||error?.name!=='TimeoutError')throw error;
+    delete query.sync;
+    continue;
+   }
+   guard();
+   const legacy=Array.isArray(page),batch=legacy?page:page.rows;
+   if(!legacy&&(!Array.isArray(batch)||typeof page.more!=='boolean'||page.more&&!batch.length))throw Error('Invalid history page.');
+   rows.push(...batch.slice(0,10000-rows.length));
+   if(legacy?batch.length<100:!page.more)break;
+   const last=batch.at(-1);
+   query={...(legacy?{}:{sync:'1'}),before:last.acceptedAt,beforeId:last.id};
   }
   guard();const saved=readSaved();
   for(const r of rows){delete saved.records[r.game+':'+r.edition];saved.records[r.id]={game:r.game,edition:r.edition,score:r.points,date:r.date,completedAt:r.acceptedAt,release:r.id};}
