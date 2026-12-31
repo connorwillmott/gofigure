@@ -37,7 +37,10 @@
   update(host);
  }
  function refresh(){for(const [host,c]of [...contexts]){if(!eligible(c))remove(host);else update(host);}}
- root?.GoFigureSocial?.subscribe(()=>{for(const [host,c]of contexts)if(c.owner!==root.GoFigureSocial.user?.id||root.GoFigureSocial.identityUncertain)remove(host);refresh();});
+ root?.GoFigureSocial?.subscribe(event=>{
+  for(const [host,c]of contexts)if(c.owner!==root.GoFigureSocial.user?.id||root.GoFigureSocial.identityUncertain)remove(host);
+  if(!root.GoFigureGames?.isPastPrivateResult?.(event,root.GoFigureSocial))refresh();
+ });
  root?.addEventListener('focus',refresh);root?.addEventListener('pageshow',refresh);root?.addEventListener('gf-leaderboard-closed',refresh);root?.document?.addEventListener('visibilitychange',()=>{if(!root.document.hidden)refresh();});
  if(root?.document)root.setInterval(refresh,60000);
  return {standing,mount};
