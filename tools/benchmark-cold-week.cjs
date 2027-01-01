@@ -13,7 +13,10 @@ for(let day=1;day<=7;day++)for(const game of definitions){
 }
 const rows=JSON.stringify(hashes);
 const score=JSON.stringify({people:[{id:'viewer',name:'Fixture'}],releases:[],results:[]});
-const req={method:'GET',url:'/api/social?action=leaderboard&period=week',headers:{authorization:'Bearer fixture'}};
+// Pass --global for today's all-games Global board.
+const globalBoard=process.argv.includes('--global');
+const query=globalBoard?'world-leaderboard&game=all&day=today':'leaderboard&period=week';
+const req={method:'GET',url:'/api/social?action='+query,headers:{authorization:'Bearer fixture'}};
 const origin='https://fixture.invalid';
 const servicePath=require.resolve(resolve('lib/social/service'));
 const median=times=>+times.sort((a,b)=>a-b)[Math.floor(times.length/2)].toFixed(2);
@@ -43,7 +46,8 @@ async function measure(latency){
       return new Response(null,{status:204});
     };
     const handler=createHandler({now:()=>new Date(end+'T20:00Z'),env:{GOFIGURE_SOCIAL_ENABLED:'true'},
-      backend:()=>({user:async()=>({id:'viewer'}),primeWeek:api.primeWeek,
+      backend:()=>({user:async()=>({id:'viewer'}),primeWeek:api.primeWeek,primeToday:api.primeToday,
+        async worldLeaderboard(){scoreReads++;if(latency)await delay(latency);return {rows:[{id:'viewer'}]};},
         publish:api.publish,isPublished:api.isPublished,call:api.call})});
     for(const series of [cold,warm]){
       const res={setHeader(){},end(body){this.body=JSON.parse(body)}};
@@ -53,8 +57,9 @@ async function measure(latency){
       assert.equal(res.statusCode,200);
       assert.equal(res.body.rows[0].id,'viewer');
       assert.equal(scoreReads,series===cold?1:2);
-      assert.equal(reads,api.primeWeek?1:0);
-      assert.equal(writes,api.primeWeek?0:42);
+      const probe=globalBoard?api.primeToday:api.primeWeek;
+      assert.equal(reads,probe?1:0);
+      assert.equal(writes,probe?0:definitions.length*(globalBoard?1:7));
     }
     counts={reads,writes,requestBytes,responseBytes};
   }

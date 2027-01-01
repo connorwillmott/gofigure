@@ -1,5 +1,5 @@
 // The standalone page and inline board use the same controls and account flow.
-window.GoFigureFriends={mount:async function({root=window.document,query=location.search,inline=false,onClose,onAccountChange,authOnly=false,authContext={},returnTo,scoreExpanded=new Set()}={}){
+window.GoFigureFriends={mount:async function({root=window.document,query=location.search,inline=false,initialLoad,onClose,onAccountChange,authOnly=false,authContext={},returnTo,scoreExpanded=new Set()}={}){
  const document=root===window.document?root:{querySelector:selector=>root.querySelector(selector),createElement:tag=>window.document.createElement(tag),addEventListener:(...args)=>root.addEventListener(...args),body:root.querySelector('.friends-inline-body')};
  const profileView=root===window.document&&location.pathname.replace(/\/$/,'')==='/profile';
  if(profileView)document.querySelector('.account-profile-link')?.remove();
@@ -68,7 +68,33 @@ window.GoFigureFriends={mount:async function({root=window.document,query=locatio
   document.querySelector('#code-form').onsubmit=async event=>{event.preventDefault();const button=event.target.querySelector('button');button.disabled=true;try{await social.verifyCode(email,event.target.code.value.trim());clearDraft();await initialize();}catch(error){formError(document.querySelector('#code-status'),error);button.disabled=false;}};
  }
  async function initialize(){
-  try{profile=await social.api('profile');document.querySelector('#account-button').hidden=false;document.querySelector('#display-name').value=profile.name;if(profile.needsName){chooseName();return;}await afterSignIn();}catch(error){if(error.status===401){await signedOut();message('Please sign in again.');return;}message(error.message);content.innerHTML='<button id="retry" type="button">Try again</button>';document.querySelector('#retry').onclick=initialize;}
+  const first=initialLoad;
+  initialLoad=null;
+  try{
+   if(first){
+    const result=await first.profile;
+    if(result.error)throw result.error;
+    if(first.owner!==social.user?.id||!content.isConnected)return;
+    profile=result.value;
+   }else profile=await social.api('profile');
+   document.querySelector('#account-button').hidden=false;
+   document.querySelector('#display-name').value=profile.name;
+   if(profile.needsName){chooseName();return;}
+   await afterSignIn(first);
+  }catch(error){
+   if(error.status===401){await signedOut();message('Please sign in again.');return;}
+   message(error.message);content.innerHTML='<button id="retry" type="button">Try again</button>';
+   document.querySelector('#retry').onclick=initialize;
+  }
+ }
+ async function initialScores(first){
+  const result=await first.scores;
+  if(first.owner!==social.user?.id||!content.isConnected)throw Error('Account changed. Please reload.');
+  if(first.date!==window.GoFigureGames?.pacificDate()){
+   return scope==='world'?social.worldLeaderboard(game,globalDay):social.api('leaderboard',{query:{game,period}});
+  }
+  if(result.error)throw result.error;
+  return result.value;
  }
  function chooseName(){
   document.querySelector('#account-button').hidden=true;message('');content.innerHTML='<section class="friends-panel"><h2>Choose a display name</h2><p>Use your name or a nickname. This is what other players see.</p><form id="name-form"><label for="new-name">Display name</label><input id="new-name" autocomplete="nickname" maxlength="30" required><label class="global-signup-choice"><input id="global-opt-in" type="checkbox" checked><span>Show me on the Global leaderboard<small>Your display name and finished scores will be public.</small></span></label><button type="submit">Continue</button><p id="name-status" role="status"></p></form></section>';
@@ -80,10 +106,13 @@ window.GoFigureFriends={mount:async function({root=window.document,query=locatio
  }
  function exitAuth(){if(onClose)onClose();else location.assign(returnTo);}
  function addGuestExit(){const button=document.createElement('button');button.type='button';button.className='plain auth-guest-exit';button.textContent=social.user?'Finish later':'Play without an account';button.onclick=exitAuth;content.querySelector('.friends-panel').append(button);}
- async function afterSignIn(){
+ async function afterSignIn(first){
   const outcome=await claimFinished();
   if(authOnly){authOutcome(outcome);return;}
-  if(invite)await invitation();else if(profileView){await achievements();if(options.get('account')==='1'){options.delete('account');document.querySelector('#account-button').click();}}else await board();
+  if(invite)await invitation();else if(profileView){await achievements();if(options.get('account')==='1'){options.delete('account');document.querySelector('#account-button').click();}}else{
+   const reuse=first&&!outcome&&!sequence;
+   await board({first:reuse?first:null});
+  }
   if(outcome&&(outcome.pending||outcome.conflicts||outcome.syncPending||outcome.unsupported||outcome.unavailable))message(window.GoFigureGuestScores.claimNotice(outcome).copy);
  }
  function authOutcome(outcome){
@@ -95,12 +124,12 @@ window.GoFigureFriends={mount:async function({root=window.document,query=locatio
   if(!claimed&&(pending||force)){try{outcome=await social.claimToday({date:authOnly?authContext.date:undefined});const issues=(outcome?.pending||0)+(outcome?.conflicts||0)+(outcome?.unsupported||0)+(outcome?.unavailable||0)+(outcome?.syncPending?1:0);claimed=!issues;if(claimed)sessionStorage.removeItem('gf-claim-finished');}catch(error){claimed=false;if(authOnly)throw error;message('Signed in. Your scores are still on this device. Try again.');}}
   notifyAccount();return outcome;
  }
- async function worldBoard({navigation=false}={}){
+ async function worldBoard({navigation=false,first}={}){
   const current=++sequence;
   if(navigation){const dateControl=content.querySelector('.leaderboard-day');if(dateControl){dateControl.outerHTML=window.GoFigureLeaderboardState.controls(globalDay);bindFilters();}content.classList.add('friends-day-loading');window.GoFigureLeaderboardState.showSkeleton(content);const table=content.querySelector('.friends-board');if(table)table.inert=true;content.querySelector('.world-join')?.setAttribute('inert','');}
   beginBoardLoading();
   try{
-   const data=await(navigation&&window.GoFigureLeaderboardUI?.globalScores?window.GoFigureLeaderboardUI.globalScores(game,globalDay):social.worldLeaderboard(game,globalDay));if(current!==sequence)return;
+   const data=first?await initialScores(first):await(navigation&&window.GoFigureLeaderboardUI?.globalScores?window.GoFigureLeaderboardUI.globalScores(game,globalDay):social.worldLeaderboard(game,globalDay));if(current!==sequence)return;
    const games=[['all','All games'],['country','World'],['pop','Pop Culture'],['history','History'],['nature','Nature & Science'],['nfl','NFL'],['mlb','MLB']];
    renderBoard('<section class="friends-panel">'+scopeNav()+window.GoFigureLeaderboardState.controls(globalDay,data.start)+filterControls(false)+'<table class="friends-board"><caption>'+games.find(([id])=>id===game)[1]+' · '+window.GoFigureLeaderboardState.label(globalDay,data.start)+(globalDay!=='today'?' · Final scores':'')+'</caption><thead><tr><th scope="col">Rank</th><th scope="col">Player</th><th scope="col">Points</th></tr></thead><tbody>'+data.rows.map((r,i)=>{const part=scoreParts(r,data,i);return '<tr class="'+(r.isYou?'mine':'')+'"><td>'+scoreDetails.rank(r,{scope,day:globalDay,data})+'</td><td><div class="friend-name">'+playerName(r,r.isYou)+'</div></td><td>'+part.value+'<small>'+esc(r.played)+'/'+esc(data.available)+' played</small></td></tr>'+part.details;}).join('')+'</tbody></table>'+(!data.rows.length?'<p>'+(globalDay!=='today'?'No Global scores for this day.':'No Global scores yet today.')+'</p>':'')+'<p class="friends-note">Top 20'+(globalDay==='today'?' today':' for this day')+(data.totalPlayers?' · '+esc(data.totalPlayers)+' players':'')+'</p><div class="world-join">'+(!social.user?'<button type="button" id="join-world">Sign in to join Global</button>':data.joined?'<button type="button" class="plain" id="leave-world">Leave Global leaderboard</button>':'<p>Your display name and scores will be public.</p><button type="button" id="join-world">Join Global leaderboard</button>')+'<p id="world-status" role="status"></p></div></section>');
    if(navigation&&!window.matchMedia('(prefers-reduced-motion: reduce)').matches)content.querySelector('.friends-board')?.animate?.([{opacity:.4},{opacity:1}],{duration:140,easing:'ease-out'});recordBoardVisit();bindScope();bindFilters();
@@ -110,10 +139,10 @@ window.GoFigureFriends={mount:async function({root=window.document,query=locatio
    message('');
   }catch(error){if(current===sequence){message('');renderBoard('<section class="friends-panel">'+scopeNav()+window.GoFigureLeaderboardState.controls(globalDay)+filterControls(false)+'<p role="status">Couldn’t load scores for this day.</p><button type="button" id="retry-world">Try again</button></section>');bindScope();bindFilters();content.querySelector('#retry-world').onclick=()=>worldBoard({navigation:true});}}finally{if(current===sequence)content.classList.remove('friends-day-loading');finishBoardLoading(current);}
  }
- async function board(){
-  if(scope==='world')return worldBoard();
+ async function board({first}={}){
+  if(scope==='world')return worldBoard({first});
   const current=++sequence;beginBoardLoading();
-  try{const data=await social.api('leaderboard',{query:{game,period}});if(current!==sequence)return;
+  try{const data=first?await initialScores(first):await social.api('leaderboard',{query:{game,period}});if(current!==sequence)return;
    const games=[['all','All games'],['country','World'],['pop','Pop Culture'],['history','History'],['nature','Nature & Science'],['nfl','NFL'],['mlb','MLB']];
    renderBoard(`<section class="friends-panel">${scopeNav()}${filterControls()}<table class="friends-board"><caption>${games.find(([id])=>id===game)[1]} · ${period==='today'?'Today':'Last 7 days'}</caption><thead><tr><th scope="col">Rank</th><th scope="col">Player</th><th scope="col">Points</th></tr></thead><tbody>${data.rows.map((r,i)=>{const part=scoreParts(r,data,i);return `<tr class="${r.id===data.viewer?'mine':''}"><td>${r.rank??'—'}</td><td><div class="friend-name">${playerName(r,r.id===data.viewer)}</div></td><td>${r.played?`${part.value}<small>${r.played}/${data.available} played${period==='week'?` · ${r.days} days`:''}</small>`:'Not played'}</td></tr>${part.details}`;}).join('')}</tbody></table>${data.rows.length===1?'<p class="friends-empty">Invite a friend to compare scores.</p>':''}<div class="friends-toolbar"><button type="button" id="invite">Invite a friend</button><button type="button" id="refresh" class="plain">Refresh</button></div><p id="invite-status" role="status"></p><textarea id="invite-text" aria-label="Invitation link" readonly hidden></textarea></section>`);
    message('');recordBoardVisit();bindScope();bindFilters();document.querySelector('#refresh').onclick=()=>{boardVisitRecorded=false;board();};
@@ -152,7 +181,13 @@ window.GoFigureFriends={mount:async function({root=window.document,query=locatio
   const button=document.createElement('button');button.type='button';button.textContent='Add to my private history';button.onclick=async()=>{button.disabled=true;try{localStorage.setItem('gf-guest-history-claimed',social.user.id);for(let i=0;i<records.length;i+=100)await social.api('imports',{method:'POST',data:{records:records.slice(i,i+100)}});await social.syncHistory();note.textContent='Past scores added to your private history.';button.remove();}catch(error){formError(note,error);button.disabled=false;}};host.append(button);
  };
  document.querySelector('#delete-account').onclick=async event=>{if(document.querySelector('#delete-confirm').value!=='DELETE'){document.querySelector('#profile-status').textContent='Type DELETE to confirm.';return;}event.target.disabled=true;try{await social.api('account',{method:'DELETE',data:{confirm:'DELETE'}});await social.clearDeletedAccount();}catch(error){formError(document.querySelector('#profile-status'),error);event.target.disabled=false;}};
- function refreshConnections(){if(!content.isConnected){window.removeEventListener('gf-friend-requests-updated',refreshConnections);window.removeEventListener('gf-avatar-changed',refreshConnections);return;}if(social.user&&!profileView)board();}
+ function refreshConnections(){if(!content.isConnected){window.removeEventListener('gf-friend-requests-updated',refreshConnections);window.removeEventListener('gf-avatar-changed',refreshConnections);return;}if(social.user&&!profileView){
+   // A connection change during setup invalidates the early read. Never
+   // bypass the account check to redraw a panel that isn't ready yet.
+   if(!profile||profile.needsName){sequence++;return;}
+   board();
+  }
+ }
  window.addEventListener('gf-friend-requests-updated',refreshConnections);window.addEventListener('gf-avatar-changed',refreshConnections);
  if(social.user){clearDraft();await initialize();}else if(signInDraft){email=signInDraft.email;if(authOnly){returnTo=(social.safeReturnTo||window.GoFigureGuestScores?.safeReturnTo||((path)=>['/','/world/','/pop/','/nfl/','/mlb/','/history/','/nature/'].includes(path)?path:'/'))(signInDraft.returnTo||returnTo);authContext.date=signInDraft.date||authContext.date;}codeEntry();}else if(!authOnly&&scope==='world'&&!profileView)await worldBoard();else await signedOut();
 }};

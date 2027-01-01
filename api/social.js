@@ -87,6 +87,7 @@ function createHandler({env=process.env,backend=service,now=()=>new Date(),catal
     if(req.headers.authorization&&(!bearer||bearer.length>8192))fail('Please sign in.',401);
     const viewer=bearer?(await api.user(bearer)).id:null,today=games.pacificDate(now());
     const daysAgo=day==='today'?0:day==='yesterday'?1:Number(day),date=new Date(Date.parse(today+'T12:00:00Z')-daysAgo*86400000).toISOString().slice(0,10);
+    if(daysAgo===0&&game==='all')await api.primeToday?.(today,games.definitions);
     if(daysAgo===0)for(const definition of games.definitions){if(game!=='all'&&game!==definition.id)continue;await ensureRelease(api,definition.id,today);}
     const result=await withAvatars(api,viewer,await levels(api,viewer,await api.worldLeaderboard(viewer,date,game)));
     if(!viewer&&!result.rows?.some(row=>row.avatar?.prize))res.setHeader('Cache-Control','public, max-age=0, s-maxage=30, stale-while-revalidate=30');
@@ -151,6 +152,7 @@ function createHandler({env=process.env,backend=service,now=()=>new Date(),catal
     if(typeof date!=='string'||!/^\d{4}-\d{2}-\d{2}$/.test(date)||!Number.isFinite(Date.parse(date+'T12:00:00Z'))||new Date(date+'T12:00:00Z').toISOString().slice(0,10)!==date||date>today||req.method==='POST'&&date!==today)fail('Invalid selection date.');
     const requested=req.method==='POST'?data.games:null;
     if(req.method==='POST'&&(!Array.isArray(requested)||requested.length!==4||new Set(requested).size!==4||!requested.every(id=>games.definitions.some(g=>g.id===id))))fail('Choose four different games.');
+    if(date===today&&req.method==='GET')await api.primeToday?.(today,games.definitions);
     const available=[];
     for(const definition of games.definitions){if(await ensureRelease(api,definition.id,date))available.push(definition.id);}
     if(requested&&!requested.every(id=>available.includes(id)))fail('One of those games is not available today.');
@@ -257,7 +259,10 @@ function createHandler({env=process.env,backend=service,now=()=>new Date(),catal
     const game=query.get('game')||'all',period=query.get('period')||'today';
     if(!['all','country','pop','history','nature','nfl','mlb'].includes(game)||!['today','week'].includes(period))fail('Invalid filter.');
     const start=period==='week'?new Date(Date.parse(today+'T12:00:00Z')-6*86400000).toISOString().slice(0,10):today;
-    if(period==='week'&&game==='all')await api.primeWeek?.(today,games.definitions);
+    if(game==='all'){
+     if(period==='week')await api.primeWeek?.(today,games.definitions);
+     else await api.primeToday?.(today,games.definitions);
+    }
     // Resolve only releases actually published in the shared calendars.
     for(let day=start;day<=today;day=new Date(Date.parse(day+'T12:00:00Z')+86400000).toISOString().slice(0,10)){
      for(const definition of games.definitions){if(game!=='all'&&game!==definition.id)continue;await ensureRelease(api,definition.id,day);}

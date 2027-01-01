@@ -57,34 +57,64 @@ function setup(t,reply=()=>Response.json(published),write){
   });
   const handler=createHandler({catalog,now:()=>new Date(date+'T20:00Z'),env:{GOFIGURE_SOCIAL_ENABLED:'true'},backend:()=>{
     const api=service({SUPABASE_URL:'https://'+project+'.invalid',SUPABASE_SECRET_KEY:'fixture',SUPABASE_PUBLISHABLE_KEY:'fixture'});
-    return {primeWeek:api.primeWeek,publish:api.publish,user:async()=>({id:'viewer'}),
+    return {primeWeek:api.primeWeek,primeToday:api.primeToday,publish:api.publish,
+      async worldLeaderboard(actor,day){return {date:day,rows:[],count:++calls.scores};},
+      async dailySelection(actor,day){return {date:day,locked:false};},user:async()=>({id:'viewer'}),
       async call(){calls.scores++;return {people:[{id:'viewer',name:'Fixture'}],releases:[],results:[]};}};
   }});
   return {calls,fail:id=>fail=id,roll:()=>date='2027-01-08',switchProject:()=>project='project'+(++projectNumber),
-    async request(filter='period=week'){
+    async request(filter='period=week',action='leaderboard'){
       const res={setHeader(){},end(body){this.body=JSON.parse(body)}};
-      await handler({method:'GET',url:'/api/social?action=leaderboard&'+filter,headers:{authorization:'Bearer fixture'}},res);
+      await handler({method:'GET',url:'/api/social?action='+action+'&'+filter,headers:{authorization:'Bearer fixture'}},res);
       return res;
     }};
 }
 
-test('only the all-game week probes, once per project and Pacific day, with fresh scores each time',async t=>{
+test('daily and weekly checks remain independent, with fresh scores per request',async t=>{
   const f=setup(t);
-  await f.request('period=today');
   await f.request('period=week&game=nfl');
   assert.equal(f.calls.reads.length,0);
-  assert.equal(f.calls.writes.length,12);
+  assert.equal(f.calls.writes.length,7);
+  await f.request('period=today');
+  assert.deepEqual(f.calls.reads,[{p_end:end}]);
   const first=await f.request();
   assert.equal(first.statusCode,200);
   assert.deepEqual((await f.request()).body,first.body);
-  assert.deepEqual(f.calls.reads,[{p_end:end}]);
+  assert.deepEqual(f.calls.reads,[{p_end:end},{p_end:end}]);
   f.switchProject();
   await f.request();
   f.roll();
   await f.request();
-  assert.deepEqual(f.calls.reads,[{p_end:end},{p_end:end},{p_end:'2027-01-08'}]);
-  assert.deepEqual(f.calls.writes.slice(12),definitions.map(g=>g.id+':2027-01-08'));
+  assert.deepEqual(f.calls.reads,[{p_end:end},{p_end:end},{p_end:end},{p_end:'2027-01-08'}]);
+  assert.deepEqual(f.calls.writes.slice(7),definitions.map(g=>g.id+':2027-01-08'));
   assert.equal(f.calls.scores,6);
+});
+
+test('Global, Friends and game selection share a single cold check without sharing player results',async t=>{
+  const f=setup(t);
+  const responses=await Promise.all([f.request('','world-leaderboard'),f.request('period=today'),f.request('','daily-selection')]);
+  assert.deepEqual(responses.map(r=>r.statusCode),[200,200,200]);
+  assert.equal(f.calls.scores,2);
+  assert.equal((await f.request('','world-leaderboard')).body.count,3);
+  assert.deepEqual(f.calls.reads,[{p_end:end}]);
+  assert.deepEqual(f.calls.writes,[]);
+  f.switchProject();
+  await f.request('day=yesterday','world-leaderboard');
+  assert.equal(f.calls.reads.length,1);
+  await f.request('game=nfl','world-leaderboard');
+  assert.deepEqual(f.calls.writes,['nfl:'+end]);
+  assert.equal(f.calls.reads.length,1);
+});
+
+test('a mismatched Global snapshot still fails closed, then retries missing releases in order',async t=>{
+  const today=published.slice(-definitions.length);
+  const f=setup(t,()=>Response.json([{...today[0],hash:'b'.repeat(64)},...today.slice(2)]));
+  f.fail(today[0].id);
+  assert.equal((await f.request('','world-leaderboard')).statusCode,409);
+  assert.equal(f.calls.scores,0);
+  f.fail(null);
+  assert.equal((await f.request('','world-leaderboard')).statusCode,200);
+  assert.deepEqual(f.calls.writes,[today[0].id,today[0].id,today[1].id]);
 });
 
 test('missing snapshots and different hashes use ordinary writes, conflicts stop scoring and retry',async t=>{

@@ -1,7 +1,20 @@
 (async () => {
   await window.GoFigureSocial?.ready;
-  let historyPending=!!window.GoFigureSocial?.user, historyFailed=false;
-  window.GoFigureSocial?.syncHistory().catch(()=>{historyFailed=true;}).finally(()=>{historyPending=false;refresh();});
+  let historyPending=false, historyFailed=false, syncVersion=0;
+  async function syncScores(){
+    const social=window.GoFigureSocial,owner=social?.user?.id,version=++syncVersion;
+    historyPending=!!owner;
+    historyFailed=false;
+    if(!owner)return;
+    let failed=false;
+    try{await social.syncHistory();}catch{failed=true;}
+    // Once accepted scores arrive, a failed import of old games cannot
+    // revoke today's total. Older clients may finish without an event.
+    if(version!==syncVersion||owner!==social.user?.id||!historyPending)return;
+    historyPending=false;
+    historyFailed=failed;
+    refresh({reuseSelection:true});
+  }
   const api = window.GoFigureGames;
   const selection = window.GoFigureDailySelection;
   const loading = window.GoFigureHomeLoading;
@@ -57,7 +70,7 @@
     container.querySelector('#retry-game-list')?.addEventListener('click',()=>location.reload());
     container.querySelector('#lock-four').onclick=async()=>{if(locking||chosen.size!==4)return;locking=true;status.textContent='';renderPicker(games,date);try{const saved=await selection.lock(date,[...chosen]);if(!saved.locked)throw Error('Could not save your four. Try again.');status.textContent=saved.conflict?'Your four were already chosen on another tab or device.':'';if(saved.conflict)status.dataset.selectionNotice=date;window.GoFigureAnalytics?.track('daily_four_locked',{date,games:saved.games});if(requested&&ids.has(requested)){location.href=available.find(g=>g.id===requested).href;return;}}catch(error){status.textContent=error.message;}finally{locking=false;}refresh();};
   }
-  async function refresh() {
+  async function refresh({reuseSelection=false}={}) {
     if (refreshing) return;
     refreshing = true;
     try {
@@ -69,7 +82,7 @@
       if (date !== api.pacificDate()) { refreshing = false; return refresh(); }
       shownDate = date;
       shownGames = games;
-      let choice;try{choice=await selection?.load(date,{force:!!window.GoFigureSocial?.user});}catch{loading?.finish();container.innerHTML='<section class="four-load-error"><h2>Couldn’t load your four</h2><p>Reconnect before starting a game.</p><button type="button" id="retry-four">Try again</button></section>';container.querySelector('button').onclick=refresh;total.hidden=true;container.setAttribute('aria-busy','false');return;}
+      let choice;try{choice=await selection?.load(date,{force:!!window.GoFigureSocial?.user&&!(reuseSelection&&selection.read(date)?.locked)});}catch{loading?.finish();container.innerHTML='<section class="four-load-error"><h2>Couldn’t load your four</h2><p>Reconnect before starting a game.</p><button type="button" id="retry-four">Try again</button></section>';container.querySelector('button').onclick=refresh;total.hidden=true;container.setAttribute('aria-busy','false');return;}
       if(choice&&!choice.locked){renderPicker(games,date);window.GoFigureAvatarNotice?.consider({date,complete:false,checking:historyPending||historyFailed});window.GoFigureGuestScores?.mountHome({games,date});window.GoFigureFormatNote?.consider({date,historyPending,historyFailed,available:games.filter(g=>g.status==='available').length});return;}
       if (!historyPending && !historyFailed) api.syncHistory(games);
       const selected=choice?.locked?games.filter(g=>choice.games.includes(g.id)):games,extras=choice?.locked?games.filter(g=>!choice.games.includes(g.id)&&g.status!=='unavailable'):[];
@@ -112,18 +125,23 @@
   container.style.setProperty('--game-count', api.definitions.filter(g=>!g.launchDate||api.pacificDate()>=g.launchDate).length);
   if(loading)loading.show({games:api.definitions,date:api.pacificDate()});
   else container.innerHTML = api.cards(api.definitions.filter(g=>!g.launchDate||api.pacificDate()>=g.launchDate).map(game => ({...game, status: 'loading'})));
-  refresh();
   window.GoFigureAnalytics?.track('hub_opened', {
     date: api.pacificDate(), referral_source: window.GoFigureUrlContext?.shareReferral ? 'scorecard' : null
   });
   window.GoFigureSocial?.subscribe(detail=>{
     if(api.isPastPrivateResult?.(detail,window.GoFigureSocial)&&shownDate===api.pacificDate())return;
-    if(!detail){
-      historyFailed=false;historyPending=!!window.GoFigureSocial?.user;
-      window.GoFigureSocial?.syncHistory().catch(()=>{historyFailed=true;}).finally(()=>{historyPending=false;refresh();});
+    if(detail?.type==='history_updated'){
+      if(!detail.owner||detail.owner!==window.GoFigureSocial.user?.id)return;
+      historyPending=false;
+      historyFailed=false;
+      refresh({reuseSelection:true});
+      return;
     }
-    if(!detail||detail.type==='history_updated'||detail.type==='result_saved')refresh();
+    if(!detail)syncScores();
+    if(!detail||detail.type==='result_saved')refresh();
   });
+  syncScores();
+  refresh();
   selection?.subscribe(()=>{if(!refreshing&&!locking)refresh();});
   window.addEventListener('storage', refresh);
   window.addEventListener('pageshow', refresh);

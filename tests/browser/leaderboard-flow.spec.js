@@ -139,3 +139,89 @@ test('History and Nature filters persist between the full page and inline leader
  await page.goto('/friends/');await expect(page.locator('#leaderboard-game')).toHaveValue('nature');
  await expect(page.locator('.friends-board caption')).toHaveText('Nature & Science · Today · Sun, Dec 13');
 });
+
+test('one verified game makes the total available even if old imports stall and fail',async({page})=>{
+ await fixture(page);
+ let release;
+ const gate=new Promise(resolve=>release=resolve);
+ const rows=dailyAccountScores().slice(0,1);
+ await page.route('**/api/social?*',async r=>{
+  const action=new URL(r.request().url()).searchParams.get('action');
+  if(action==='history')return r.fulfill({json:rows});
+  if(action!=='imports')return r.fallback();
+  await gate;
+  return r.fulfill({status:503,json:{error:'Offline'}});
+ });
+ await page.goto('/');
+ await expect(page.locator('#daily-points')).toHaveText('10 / 60');
+ await expect(page.locator('#share-day')).toBeEnabled();
+ const failed=page.waitForResponse(r=>r.url().includes('action=imports')&&r.status()===503);
+ release();
+ await failed;
+ await page.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve))));
+ await expect(page.locator('#daily-points')).toHaveText('10 / 60');
+ await expect(page.locator('#daily-share-status')).not.toContainText('Couldn’t sync');
+ await expect(page.getByRole('link',{name:'Play NFL',exact:true})).toBeVisible();
+});
+
+for(const scope of ['friends','world'])test('expanded '+scope+' loads scores alongside the profile and waits for verification',async({page})=>{
+ const calls=await fixture(page);
+ await page.addInitScript(scope=>localStorage.setItem('gofigure-leaderboard-view-v1',JSON.stringify({scope,game:'all',period:'today'})),scope);
+ await page.goto('/');
+ const preview=page.locator('#home-leaderboard');
+ await expect(preview.getByRole('table')).toBeVisible();
+ let release;
+ const gate=new Promise(resolve=>release=resolve);
+ await page.route('**/api/social?*',async r=>{
+  if(new URL(r.request().url()).searchParams.get('action')==='profile')await gate;
+  return r.fallback();
+ });
+ const action=scope==='world'?'world-leaderboard':'leaderboard';
+ const reads=()=>calls.filter(c=>c.action===action).length;
+ const before=reads();
+ await preview.locator('[data-open-board]').click();
+ const panel=page.locator('.leaderboard-expanded');
+ await expect.poll(reads).toBe(before+1);
+ await expect(panel.locator('.friends-board')).toHaveCount(0);
+ release();
+ await expect(panel.getByRole('table')).toContainText(scope==='world'?'Riley':'Sam');
+ expect(reads()).toBe(before+1);
+});
+
+test('a delayed profile requiring a name cannot expose the prefetched leaderboard',async({page})=>{
+ await fixture(page);await page.goto('/');
+ await expect(page.locator('#home-leaderboard table')).toBeVisible();
+ await page.route('**/api/social?*',r=>new URL(r.request().url()).searchParams.get('action')==='profile'
+  ?r.fulfill({json:{id:uid,needsName:true,name:''}}):r.fallback());
+ await page.locator('#home-leaderboard [data-open-board]').click();
+ const panel=page.locator('.leaderboard-expanded');
+ await expect(panel.locator('#new-name')).toBeVisible();
+ await page.evaluate(()=>window.dispatchEvent(new Event('gf-avatar-changed')));
+ await expect(panel.locator('#new-name')).toBeVisible();
+ await expect(panel.locator('.friends-board')).toHaveCount(0);
+});
+
+test('discard expanded scores prefetched before Pacific midnight',async({page})=>{
+ await fixture(page);
+ await page.goto('/');
+ await expect(page.locator('#home-leaderboard table')).toBeVisible();
+ let release,reads=0;
+ const gate=new Promise(resolve=>release=resolve);
+ await page.route('**/api/social?*',async r=>{
+  const action=new URL(r.request().url()).searchParams.get('action');
+  if(action!=='leaderboard')return r.fallback();
+  if(++reads===1){
+   await gate;
+   return r.fulfill({json:{viewer:uid,rows:[{id:uid,name:'Stale row',played:4,points:42}],possible:60}});
+  }
+  return r.fallback();
+ });
+ await page.locator('#home-leaderboard [data-open-board]').click();
+ await expect.poll(()=>reads).toBe(1);
+ await page.evaluate(()=>{window.GoFigureGames.pacificDate=()=>'2027-01-02';});
+ release();
+ const table=page.locator('.leaderboard-expanded').getByRole('table');
+ await expect(table).toContainText('Alex');
+ await expect(table).not.toContainText('Stale row');
+ expect(reads).toBe(2);
+});

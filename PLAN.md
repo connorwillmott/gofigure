@@ -1,5 +1,12 @@
 # Go Figure roadmap
 
+## December 31 · Faster daily scores and rankings
+
+- Check the six current releases together for Global, Friends and daily selection. A matching database snapshot skips a redundant publish. Missing or mismatched releases still go through the normal checks. Rankings stay fresh per viewer.
+- Show the total when the current account's accepted scores arrive. Older imports continue in the background. Keep the existing offline and cached progress states.
+- Start profile and ranking requests alongside the expanded leaderboard assets. Verify the account before showing scores and discard rows from the previous Pacific day.
+- Run `node tools/benchmark-cold-week.cjs --global` for the cold and warm handler comparison. Use the default command for the weekly Friends view. Both run locally against simulated database latency.
+
 ## December 31 · Home, leaderboard and game performance
 
 - Combine #23–35. Batch account history, reuse badge lookups and avoid refreshing today's home and leaderboard for previously accepted private scores. Request the leaderboard preview once on initial load and refresh it on back-forward cache restores. Skip background polling in hidden tabs and redundant avatar and mini-game renders.

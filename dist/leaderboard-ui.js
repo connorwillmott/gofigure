@@ -51,6 +51,18 @@
   const focus=previous.opener?.isConnected?previous.opener:previous.host.querySelector('[data-open-board]');focus?.focus({preventScroll:true});
   window.scrollTo({top:previous.scrollY,behavior:'instant'});
  }
+ // Start signed-in reads while the expanded panel assets load. The panel
+ // still checks the profile before showing rows. Never race a score claim.
+ function startPanelReads(selection,owner){
+  if(!owner||social.identityUncertain||location.hash.includes('invite='))return;
+  try{if(sessionStorage.getItem('gf-invite')||sessionStorage.getItem('gf-claim-finished')==='1')return;}catch{return;}
+  const {scope,game,period,globalDay}=selection;
+  // Both requests may finish before the panel mounts or after it closes.
+  const load=async read=>{try{return {value:await read()};}catch(error){return {error};}};
+  return {owner,date:window.GoFigureGames?.pacificDate(),
+   profile:load(()=>social.api('profile')),
+   scores:load(()=>scope==='world'?social.worldLeaderboard(game,globalDay):social.api('leaderboard',{query:{game,period}}))};
+ }
  async function open({selected,game,globalDay,from='header',host,focusViewer=false,scrollBehavior='instant'}={}){
   const behavior=scrollBehavior==='smooth'&&!window.matchMedia('(prefers-reduced-motion: reduce)').matches?'smooth':'instant';
   if(active){if(!selected&&!game&&!globalDay&&(active.host===host||!host)){active.panel.scrollIntoView({block:'start',behavior});active.panel.querySelector('h2').focus({preventScroll:true});return;}close();}
@@ -69,12 +81,13 @@
   if(behavior==='instant')panel.scrollIntoView({block:'start',behavior});panel.querySelector('h2').focus({preventScroll:true});
   window.GoFigureAnalytics?.track('leaderboard_opened',{from,scope:selection.scope,game:selection.game,presentation:'inline'});
   try{
+   const initialLoad=startPanelReads(selection,current.user);
    const [html]=await loadModule();if(active!==current)return;
    const parsed=new DOMParser().parseFromString(html,'text/html');parsed.querySelectorAll('script').forEach(node=>node.remove());
    const root=panel.querySelector('.leaderboard-component').attachShadow({mode:'open'});
    root.innerHTML='<link rel="stylesheet" href="/game-menu.css?v=home-header-1"><link rel="stylesheet" href="/friends/friends.css?v=google-sign-in-1"><link rel="stylesheet" href="/achievements.css?v=achievement-rarity-2"><link rel="stylesheet" href="/players.css?v=achievement-rarity-2"><link rel="stylesheet" href="/avatars.css?v=store-2"><style>:host{display:block} .friends-inline-body{background:var(--paper);color:var(--ink);font:500 16px/1.4 "Avenir Next","Helvetica Neue",Arial,sans-serif}.friends-inline-body .friends-shell{padding-bottom:0}.friends-inline-body .friends-panel{padding:6px 0 12px}.friends-inline-body .friends-heading{right:0;top:5px}.friends-inline-body .friends-note{margin-inline:0}.friends-inline-body .hub-mast{display:none}</style><div class="friends-inline-body game-hub friends-embedded">'+parsed.body.innerHTML+'</div>';
    await Promise.all([...root.querySelectorAll('link[rel=stylesheet]')].map(link=>new Promise(resolve=>{if(link.sheet)return resolve();link.addEventListener('load',resolve,{once:true});link.addEventListener('error',resolve,{once:true});})));if(active!==current)return;
-   await window.GoFigureFriends.mount({root,query:new URLSearchParams({embedded:'1',scope:selection.scope,game:selection.game,period:selection.period,globalDay:selection.globalDay}).toString(),inline:true,scoreExpanded:config.scores,onClose:close,onAccountChange:()=>{if(active===current)current.accountChanged=true;}});
+   await window.GoFigureFriends.mount({root,query:new URLSearchParams({embedded:'1',scope:selection.scope,game:selection.game,period:selection.period,globalDay:selection.globalDay}).toString(),inline:true,initialLoad,scoreExpanded:config.scores,onClose:close,onAccountChange:()=>{if(active===current)current.accountChanged=true;}});
    if(active===current&&!current.interacted){
     const mine=focusViewer&&root.querySelector('tr.mine'),heading=panel.querySelector('h2');
     if(behavior==='smooth'){
