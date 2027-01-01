@@ -48,7 +48,7 @@ function createHandler({env=process.env,backend=service,now=()=>new Date(),catal
   if(remember)rememberHash(id,current.hash);
   return true;
  }
- async function globalSnapshot(api,viewer,date,game){
+ async function globalSnapshot(api,viewer,date,game,trace){
   if(!api.globalSnapshot||catalog!==release)return null;
   const hashes={};
   for(const definition of games.definitions){
@@ -61,7 +61,7 @@ function createHandler({env=process.env,backend=service,now=()=>new Date(),catal
    }
    hashes[id]=bundledHashes.get(id);
   }
-  return api.globalSnapshot(viewer,date,game,hashes);
+  return api.globalSnapshot(viewer,date,game,hashes,trace);
  }
  async function levels(api,actor,result){
   if(!actor||!api.players||!result.rows?.some(r=>r.playerId))return result;
@@ -113,7 +113,8 @@ function createHandler({env=process.env,backend=service,now=()=>new Date(),catal
     const viewer=bearer?(await api.user(bearer)).id:null,today=games.pacificDate(now());
     const daysAgo=day==='today'?0:day==='yesterday'?1:Number(day),date=new Date(Date.parse(today+'T12:00:00Z')-daysAgo*86400000).toISOString().slice(0,10);
     const ready=performance.now();
-    const snapshot=daysAgo===0?await globalSnapshot(api,viewer,date,game):null;
+    const trace={};
+    const snapshot=daysAgo===0?await globalSnapshot(api,viewer,date,game,trace):null;
     const checked=performance.now();
     let board=snapshot?.board;
     if(!board){
@@ -124,7 +125,9 @@ function createHandler({env=process.env,backend=service,now=()=>new Date(),catal
     const ranked=performance.now();
     const result=await decorateBoard(api,viewer,board,snapshot?.avatars);
     const timings={setup:ready-start,snapshot:checked-ready,standard:ranked-checked,profiles:performance.now()-ranked};
-    res.setHeader('Server-Timing',Object.entries(timings).map(([key,ms])=>key+';dur='+ms.toFixed(1)).join(', '));
+    const phases=Object.entries(timings).map(([key,ms])=>key+';dur='+ms.toFixed(1));
+    if(trace.path)phases.push('snapshot_path;desc="'+trace.path+'"');
+    res.setHeader('Server-Timing',phases.join(', '));
     if(!viewer&&!result.rows?.some(row=>row.avatar?.prize))res.setHeader('Cache-Control','public, max-age=0, s-maxage=30, stale-while-revalidate=30');
     res.statusCode=200;res.end(JSON.stringify(result));return;
    }

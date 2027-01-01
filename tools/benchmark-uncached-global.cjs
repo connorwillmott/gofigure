@@ -39,12 +39,14 @@ async function request({db,rpc},scenario,handlerFactory=createHandler,mod=servic
   const {service}=require(mod);
   const api=service({SUPABASE_URL:origin,SUPABASE_SECRET_KEY:'fixture',SUPABASE_PUBLISHABLE_KEY:'fixture'});
   const calls=[];
-  let writes=0,failure;
+  let writes=0,failure,warming=scenario.warm;
   const original=global.fetch;
   global.fetch=async(url,init)=>{
     const name=String(url).split('/').pop();
     calls.push(name);
-    const latency=calls.length===1?scenario.first:name==='gf_publish_release'?scenario.write[writes++]:
+    const latency=warming?1:calls.length===1?scenario.first:
+      name==='gf_global_board_snapshot'?(scenario.recovery??scenario.rank):
+      name==='gf_publish_release'?scenario.write[writes++]:
       name==='gf_players'?scenario.xp:name==='gf_player_avatars'?scenario.avatar:scenario.rank;
     await delay(latency,undefined,{signal:init.signal});
     try{
@@ -58,7 +60,13 @@ async function request({db,rpc},scenario,handlerFactory=createHandler,mod=servic
   try{
     const handler=handlerFactory({now:()=>new Date(date+'T20:00Z'),env:{GOFIGURE_SOCIAL_ENABLED:'true'},
       backend:()=>({...api,user:async()=>({id:player(0)})})});
-    const res={setHeader(){},end(body){this.body=JSON.parse(body)}};
+    const res={setHeader(k,v){if(k==='Server-Timing')this.header=v;},end(body){this.body=JSON.parse(body)}};
+    if(scenario.warm){
+      await handler({method:'GET',url,headers:{}},res);
+      assert.equal(res.statusCode,200);
+      calls.length=0;
+      warming=false;
+    }
     const start=performance.now();
     await handler({method:'GET',url,headers:scenario.xp?{authorization:'Bearer fixture'}:{}},res);
     const ms=Math.round(performance.now()-start);
@@ -66,29 +74,47 @@ async function request({db,rpc},scenario,handlerFactory=createHandler,mod=servic
     assert.equal(res.statusCode,200);
     assert.equal(res.body.rows.length,20);
     assert(res.body.rows.every(r=>r.avatar.kind==='initials'&&r.experience.xp===125));
-    return {ms,body:res.body,calls};
+    return {ms,body:res.body,calls,header:res.header};
   }finally{global.fetch=original;}
 }
 
 async function main(){
   const data=await database();
   try{
-    for(const [name,scenario] of Object.entries({
+    // --spikes recreates the warm publication state of the slow live GET.
+    // Its first call was canceled. Model both a hung read and a late reply.
+    // Recovery delays are scenarios, not measurements of an unmade request.
+    const spike={...slow,warm:true,first:5000,rank:1652,avatar:536};
+    const spikes=process.argv.includes('--spikes');
+    const cases=spikes?{
+      normal:{...spike,first:131},
+      normalRecovery:{...spike,recovery:131},
+      latePrimary:{...spike,first:1652,recovery:1652},
+      slowRecovery:{...spike,recovery:1652},
+      bothStalled:{...spike,recovery:5000,rank:131,avatar:74}
+    }:{
       healthy:{...slow,first:30,rank:30,avatar:30},
       slow,
       signedIn:{...slow,first:150,rank:150,avatar:150,xp:150},
       stalledFirstCall:{...slow,first:5000}
-    })){
+    };
+    let reference;
+    for(const [name,scenario] of Object.entries(cases)){
       const times=[];
-      let calls;
-      for(let i=0;i<(name==='stalledFirstCall'?1:5);i++){
+      let calls,header;
+      for(let i=0;i<(spikes||name==='stalledFirstCall'?1:5);i++){
         const run=await request(data,scenario);
+        if(spikes){
+          reference??=run.body;
+          assert.deepEqual(run.body,reference);
+          header=run.header;
+        }
         if(calls)assert.deepEqual(run.calls,calls);
         calls=run.calls;
         times.push(run.ms);
       }
       const medianMs=times.slice().sort((a,b)=>a-b)[Math.floor(times.length/2)];
-      console.log(JSON.stringify({name,medianMs,times,calls}));
+      console.log(JSON.stringify({name,medianMs,times,calls,header}));
     }
   }finally{await data.db.close();}
 }

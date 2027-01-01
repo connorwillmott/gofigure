@@ -1,10 +1,16 @@
 # Go Figure roadmap
 
+## January 1 · Slow Global leaderboard requests
+
+- The 3.98 s live request spent 1.50 s on the canceled snapshot, 1.67 s on the separate ranking lookup and 0.57 s on pictures. The first lookup has no completed edge trace, so its underlying delay is unknown.
+- Local change. Give an unusually slow read one identical backup at 850 ms, limited to one extra read per server worker per 30 seconds. Start normal recovery at 1.5 s. Only previously verified games can use a late snapshot while the standard read is running. Cancel outstanding reads when the result is decided. Never race publication, scoring, or XP updates.
+- Use `node tools/benchmark-uncached-global.cjs --spikes` for delayed, failed and stalled transport scenarios against disposable Postgres. Check `Server-Timing` for `snapshot_path` on slow requests after deployment. No new database migration.
+
 ## December 31 · Uncached Global rankings
 
-- Local release candidate. Three slow production requests each made six redundant publish calls. Today's Global read now checks the exact bundled hashes, rankings and allowed pictures in one database request. Keep the existing path for a missing release, older schema, timeout or previous day. Fetch XP and prepare pictures concurrently. No new player caches.
-- Deploy the service-only migration `20270101013000_global_board_snapshot.sql` before the server. Check an uncached Global request for the new `Server-Timing` phases, no repeated publishes and unchanged public and private cache headers. Rolling the server back leaves the additive function unused.
-- Run `node tools/benchmark-uncached-global.cjs` with the desired checkout as the working directory. The benchmark uses disposable Postgres, simulated transport delays and a verified test identity. Compared with `7df5c1c`, median mobile Chrome tap to first row fell from 2,533 to 693 ms over five runs per version with a 650 ms first database round trip. Verify live timings separately after rollout.
+- Released in `7ffc20b`. Three slow production requests each made six redundant publish calls. Today's Global read now checks the exact bundled hashes, rankings and allowed pictures in one database request. Keep the existing path for a missing release, older schema, timeout or previous day. Fetch XP and prepare pictures concurrently. No new player caches.
+- Applied the service-only migration `20270101013000_global_board_snapshot.sql` before the server. Verified all seven game filters and server-only grants. Uncached requests had a median of 427 ms across 21 live samples, down from 511 ms across seven, including one slow fallback.
+- Run `node tools/benchmark-uncached-global.cjs` with the desired checkout as the working directory. The benchmark uses disposable Postgres, simulated transport delays and a verified test identity. Compared with `7df5c1c`, median mobile Chrome tap to first row fell from 2,533 to 693 ms over five runs per version with a 650 ms first database round trip.
 
 ## December 31 · Faster daily scores and rankings
 
