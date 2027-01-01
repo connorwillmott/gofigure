@@ -34,6 +34,10 @@ function createHandler({env=process.env,backend=service,now=()=>new Date(),catal
  // Keep fingerprints, never game payloads or account data. The service still
  // decides if this exact release has been published for its current project.
  const bundledHashes=new Map();
+ function rememberHash(id,hash){
+  if(bundledHashes.size>=128)bundledHashes.delete(bundledHashes.keys().next().value);
+  bundledHashes.set(id,hash);
+ }
  async function ensureRelease(api,game,date){
   const id=game+':'+date;
   const remember=catalog===release&&typeof api.isPublished==='function';
@@ -41,11 +45,23 @@ function createHandler({env=process.env,backend=service,now=()=>new Date(),catal
   let current;
   try{current=catalog(game,date);}catch{return false;}
   await api.publish(current);
-  if(remember){
-   if(bundledHashes.size>=128)bundledHashes.delete(bundledHashes.keys().next().value);
-   bundledHashes.set(id,current.hash);
-  }
+  if(remember)rememberHash(id,current.hash);
   return true;
+ }
+ async function globalSnapshot(api,viewer,date,game){
+  if(!api.globalSnapshot||catalog!==release)return null;
+  const hashes={};
+  for(const definition of games.definitions){
+   if(game!=='all'&&game!==definition.id)continue;
+   const id=definition.id+':'+date;
+   if(!bundledHashes.has(id)){
+    let current;
+    try{current=catalog(definition.id,date);}catch{return null;}
+    rememberHash(id,current.hash);
+   }
+   hashes[id]=bundledHashes.get(id);
+  }
+  return api.globalSnapshot(viewer,date,game,hashes);
  }
  async function levels(api,actor,result){
   if(!actor||!api.players||!result.rows?.some(r=>r.playerId))return result;
@@ -59,9 +75,17 @@ function createHandler({env=process.env,backend=service,now=()=>new Date(),catal
    return {...result,rows:result.rows.map(r=>byId.has(r.playerId)?{...r,experience:{xp:byId.get(r.playerId),level:1+Math.floor(byId.get(r.playerId)/100)}}:r)};
   }catch{return result;}
  }
- async function withAvatars(api,actor,result){
-  if(!api.avatars||!result.rows?.length)return result;
-  try{const map=await api.avatars(actor,result.rows.map(r=>r.playerId).filter(Boolean).slice(0,201));return {...result,rows:result.rows.map(r=>({...r,avatar:map[r.playerId]||{kind:'initials'}}))};}catch{return result;}
+ async function avatarMap(avatars,actor,result){
+  if(!avatars||!result.rows?.length)return;
+  const ids=result.rows.map(r=>r.playerId).filter(Boolean).slice(0,201);
+  if(!ids.length)return;
+  try{return await avatars(actor,ids);}catch{/* Keep ranks and XP if pictures fail. */}
+ }
+ async function decorateBoard(api,actor,board,avatars=api.avatars){
+  // Both lookups use only the verified viewer and the ranked player IDs.
+  const [result,map]=await Promise.all([levels(api,actor,board),avatarMap(avatars,actor,board)]);
+  if(!map)return result;
+  return {...result,rows:result.rows.map(r=>({...r,avatar:map[r.playerId]||{kind:'initials'}}))};
  }
  return async(req,res)=>{
   res.setHeader('Content-Type','application/json; charset=utf-8');res.setHeader('Cache-Control','private, no-store');res.setHeader('Vary','Origin, Authorization');res.setHeader('X-Content-Type-Options','nosniff');
@@ -83,13 +107,24 @@ function createHandler({env=process.env,backend=service,now=()=>new Date(),catal
    }
    if(earlyQuery.get('action')==='world-leaderboard'&&req.method==='GET'){
     const game=earlyQuery.get('game')||'all',day=earlyQuery.get('day')||'today';if(!['today','yesterday'].includes(day)&&!(/^[0-7]$/.test(day)))fail('Invalid day.');if(!['all','country','pop','history','nature','nfl','mlb'].includes(game))fail('Invalid filter.');
+    const start=performance.now();
     const api=backend(env),bearer=/^Bearer ([^\s]+)$/.exec(req.headers.authorization||'')?.[1];
     if(req.headers.authorization&&(!bearer||bearer.length>8192))fail('Please sign in.',401);
     const viewer=bearer?(await api.user(bearer)).id:null,today=games.pacificDate(now());
     const daysAgo=day==='today'?0:day==='yesterday'?1:Number(day),date=new Date(Date.parse(today+'T12:00:00Z')-daysAgo*86400000).toISOString().slice(0,10);
-    if(daysAgo===0&&game==='all')await api.primeToday?.(today,games.definitions);
-    if(daysAgo===0)for(const definition of games.definitions){if(game!=='all'&&game!==definition.id)continue;await ensureRelease(api,definition.id,today);}
-    const result=await withAvatars(api,viewer,await levels(api,viewer,await api.worldLeaderboard(viewer,date,game)));
+    const ready=performance.now();
+    const snapshot=daysAgo===0?await globalSnapshot(api,viewer,date,game):null;
+    const checked=performance.now();
+    let board=snapshot?.board;
+    if(!board){
+     if(daysAgo===0&&game==='all')await api.primeToday?.(today,games.definitions);
+     if(daysAgo===0)for(const definition of games.definitions){if(game!=='all'&&game!==definition.id)continue;await ensureRelease(api,definition.id,today);}
+     board=await api.worldLeaderboard(viewer,date,game);
+    }
+    const ranked=performance.now();
+    const result=await decorateBoard(api,viewer,board,snapshot?.avatars);
+    const timings={setup:ready-start,snapshot:checked-ready,standard:ranked-checked,profiles:performance.now()-ranked};
+    res.setHeader('Server-Timing',Object.entries(timings).map(([key,ms])=>key+';dur='+ms.toFixed(1)).join(', '));
     if(!viewer&&!result.rows?.some(row=>row.avatar?.prize))res.setHeader('Cache-Control','public, max-age=0, s-maxage=30, stale-while-revalidate=30');
     res.statusCode=200;res.end(JSON.stringify(result));return;
    }
@@ -269,7 +304,7 @@ function createHandler({env=process.env,backend=service,now=()=>new Date(),catal
     }
     const raw=await api.call(user.id,action,{start,end:today,game});
     if(api.players){const links=await api.players(user.id,'links',{ids:raw.people.map(p=>p.id)});raw.people=raw.people.map(p=>({...p,playerId:links[p.id]}));}
-    result=await withAvatars(api,user.id,await levels(api,user.id,{...build({...raw,start,end:today,game}),viewer:user.id,start,end:today}));
+    result=await decorateBoard(api,user.id,{...build({...raw,start,end:today,game}),viewer:user.id,start,end:today});
    }else if(action==='invites'&&req.method==='POST'){
     const token=crypto.randomBytes(32).toString('base64url');await api.call(user.id,'invite_create',{hash:sha(token)});result={token,expiresInDays:7};
    }else if(action==='invites'&&req.method==='GET')result=await api.call(user.id,'invites');

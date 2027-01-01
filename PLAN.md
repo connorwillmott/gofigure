@@ -1,11 +1,17 @@
 # Go Figure roadmap
 
+## December 31 · Uncached Global rankings
+
+- Local release candidate. Three slow production requests each made six redundant publish calls. Today's Global read now checks the exact bundled hashes, rankings and allowed pictures in one database request. Keep the existing path for a missing release, older schema, timeout or previous day. Fetch XP and prepare pictures concurrently. No new player caches.
+- Deploy the service-only migration `20270101013000_global_board_snapshot.sql` before the server. Check an uncached Global request for the new `Server-Timing` phases, no repeated publishes and unchanged public and private cache headers. Rolling the server back leaves the additive function unused.
+- Run `node tools/benchmark-uncached-global.cjs` with the desired checkout as the working directory. The benchmark uses disposable Postgres, simulated transport delays and a verified test identity. Compared with `7df5c1c`, median mobile Chrome tap to first row fell from 2,533 to 693 ms over five runs per version with a 650 ms first database round trip. Verify live timings separately after rollout.
+
 ## December 31 · Faster daily scores and rankings
 
 - Check the six current releases together for Global, Friends and daily selection. A matching database snapshot skips a redundant publish. Missing or mismatched releases still go through the normal checks. Rankings stay fresh per viewer.
 - Show the total when the current account's accepted scores arrive. Older imports continue in the background. Keep the existing offline and cached progress states.
 - Start profile and ranking requests alongside the expanded leaderboard assets. Verify the account before showing scores and discard rows from the previous Pacific day.
-- Run `node tools/benchmark-cold-week.cjs --global` for the cold and warm handler comparison. Use the default command for the weekly Friends view. Both run locally against simulated database latency.
+- Run `node tools/benchmark-cold-week.cjs --global` for the original publication fallback comparison. Use the default command for the weekly Friends view. Both run locally against simulated database latency.
 
 ## December 31 · Home, leaderboard and game performance
 
